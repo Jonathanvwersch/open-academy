@@ -250,6 +250,7 @@ concepts:
     }
   - {
       id: ml-compilers,
+      supplemental: true,
       title: ML compilers,
       description: "How compilers such as XLA, TVM, tinygrad and Luminal make models fast: recording a model as a computation graph instead of running it op by op, lowering it to a few primitive ops, fusing kernels with graph rewrites, e-graphs and search, and autotuning for a specific GPU and shape.",
       difficulty: 4,
