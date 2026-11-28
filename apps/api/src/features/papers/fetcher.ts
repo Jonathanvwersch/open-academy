@@ -15,7 +15,7 @@ export interface PaperFetcher {
   fetch(paper: IndexedPaper): Promise<Uint8Array>;
 }
 
-export class FixturePaperFetcher implements PaperFetcher {
+class FixturePaperFetcher implements PaperFetcher {
   constructor(private readonly directory: string) {}
 
   fetch(paper: IndexedPaper) {

@@ -47,7 +47,7 @@ import {
   users,
   xpEvents,
 } from '../src/db/schema.js';
-import { fsrsFuzzEnabled } from '../src/learning/fsrs-fuzz.js';
+import { fsrsFuzzEnabled } from '../src/http/engine.js';
 
 const repositoryFor = (db: Database, userId: string) =>
   new EngineLearnerRepository(
@@ -59,7 +59,7 @@ const repositoryFor = (db: Database, userId: string) =>
   );
 
 /** Drives the real Hono app with a fake clock, and checks learner state in PostgreSQL. */
-export class HttpPostgresDriver implements SimulatorDriver {
+class HttpPostgresDriver implements SimulatorDriver {
   private readonly quizClock = new QuizClock();
   private readonly randomness: RequestRandomness;
   private app: ReturnType<typeof createApp>;
@@ -193,7 +193,7 @@ export function httpPostgresDriver(db: Database): SimulatorDriverFactory {
   return (input) => new HttpPostgresDriver(db, input);
 }
 
-export function postgresSimulatorAudit(db: Database): SimulatorAudit {
+function postgresSimulatorAudit(db: Database): SimulatorAudit {
   return {
     async progressRows(userId) {
       const [masteryRows, runs, placements, flags] = await Promise.all([
@@ -528,7 +528,7 @@ export function postgresSimulatorAudit(db: Database): SimulatorAudit {
   };
 }
 
-export function postgresSimulatorFixtures(db: Database): SimulatorFixtures {
+function postgresSimulatorFixtures(db: Database): SimulatorFixtures {
   return {
     async seedScriptedScenario({ userId, now, courseId, masteryRows, reviewCards: cards }) {
       await repositoryFor(db, userId).startCourse(courseId, 'beginning', now);

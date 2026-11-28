@@ -1,7 +1,7 @@
 import type { HTMLAttributes } from 'react';
 import { cn } from '@/lib/utils.js';
 
-export type MessageProps = HTMLAttributes<HTMLDivElement> & {
+type MessageProps = HTMLAttributes<HTMLDivElement> & {
   from: 'user' | 'assistant';
 };
 
@@ -18,7 +18,7 @@ export function Message({ className, from, ...props }: MessageProps) {
   );
 }
 
-export type MessageContentProps = HTMLAttributes<HTMLDivElement>;
+type MessageContentProps = HTMLAttributes<HTMLDivElement>;
 
 export function MessageContent({ children, className, ...props }: MessageContentProps) {
   return (

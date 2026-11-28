@@ -1,5 +1,4 @@
 export {
-  PageLayoutSkeleton as CourseSkeleton,
   PageLayoutSkeleton as LearnSkeleton,
   PageLayoutSkeleton as LessonReviewSkeleton,
   PageLayoutSkeleton as PageSkeleton,

@@ -37,7 +37,7 @@ import {
   users,
   xpEvents,
 } from '../../src/db/schema.js';
-import { fsrsFuzzEnabled } from '../../src/learning/fsrs-fuzz.js';
+import { fsrsFuzzEnabled } from '../../src/http/engine.js';
 import { hardPrerequisiteAncestors, withStubConcept } from '../content-test-utils.js';
 
 const db = createDb(env.TEST_DATABASE_URL);

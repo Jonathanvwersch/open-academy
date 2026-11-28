@@ -29,9 +29,8 @@ import {
 } from '../features/tutor/provider.js';
 import { registerTutorThreadRoutes } from '../features/tutor/routes.js';
 import { TutorService } from '../features/tutor/service.js';
-import { fsrsFuzzEnabled } from '../learning/fsrs-fuzz.js';
 import type { ApiEnv, LearnerOptions } from './context.js';
-import { createApiEngine } from './engine.js';
+import { createApiEngine, fsrsFuzzEnabled } from './engine.js';
 import { isValidTimeZone, requestNow } from './request-context.js';
 export function createApiRoutes(deps: {
   db: Database;

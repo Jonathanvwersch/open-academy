@@ -1,6 +1,6 @@
-export type UnitOpenOverrides = Record<string, boolean>;
+type UnitOpenOverrides = Record<string, boolean>;
 
-export const COURSE_UNIT_OPEN_STORAGE_KEY = 'course:units-open';
+const COURSE_UNIT_OPEN_STORAGE_KEY = 'course:units-open';
 
 export function isUnitOpen(
   courseId: string,

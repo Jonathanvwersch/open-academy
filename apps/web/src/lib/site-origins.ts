@@ -1,4 +1,4 @@
-export type HostRole = 'site' | 'app' | 'combined';
+type HostRole = 'site' | 'app' | 'combined';
 
 function asOrigin(value: string | undefined) {
   if (!value) return undefined;

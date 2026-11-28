@@ -501,7 +501,7 @@ function MobileAppHeader({ hidden = false }: { hidden?: boolean } = {}) {
   );
 }
 
-export function AppShellSkeleton() {
+function AppShellSkeleton() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const isPaperReader = pathname.startsWith('/papers/');
   const { sidebarOpen, updateSidebarOpen } = useAppSidebarOpenState();

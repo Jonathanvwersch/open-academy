@@ -62,7 +62,7 @@ import {
 } from './queries.js';
 import { checkTutorSvg, tutorSvgPlaceholder } from './tutor-svg.js';
 
-export interface TutorRequestContext {
+interface TutorRequestContext {
   conceptId?: string;
   conceptTitle?: string;
   activityId?: string;

@@ -2,7 +2,7 @@ import type { CoursePayload } from '@open-academy/engine/api';
 
 type BuildsOnCourse = CoursePayload['buildsOn'][number];
 
-export interface BuildsOnLineItem extends BuildsOnCourse {
+interface BuildsOnLineItem extends BuildsOnCourse {
   separator: string;
   suffix: string;
 }

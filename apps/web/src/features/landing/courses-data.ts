@@ -1,4 +1,4 @@
-export type PublicCourse = {
+type PublicCourse = {
   id: string;
   title: string;
   description: string;

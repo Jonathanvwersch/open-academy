@@ -36,7 +36,7 @@ function readPrompt(id: TutorPromptId): string {
   return prompt;
 }
 
-export function renderTutorSystemPrompt(content: ContentIndex): string {
+function renderTutorSystemPrompt(content: ContentIndex): string {
   const curriculum = content.curriculum;
   const prompt = readPrompt('tutor-system').replaceAll(
     '{{subject}}',
@@ -54,7 +54,7 @@ export function tutorPromptVersion(id: TutorPromptId, content?: ContentIndex): s
   return createHash('sha256').update(prompt).digest('hex').slice(0, 12);
 }
 
-export type TutorInputMessage = {
+type TutorInputMessage = {
   role: 'system' | 'user' | 'assistant';
   content: string;
 };

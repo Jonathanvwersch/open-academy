@@ -1,6 +1,6 @@
 import { isPublicPath, normalizePath, PUBLIC_PATHS } from './public-paths.js';
 
-export type HostAuth = {
+type HostAuth = {
   authRequired: boolean;
   authenticated: boolean;
 };
@@ -13,7 +13,7 @@ type RouteRedirect =
       search?: { redirect: string };
     };
 
-export type HostRouteDecision =
+type HostRouteDecision =
   | { type: 'auth' }
   | { type: 'render'; auth: HostAuth | undefined }
   | RouteRedirect;

@@ -1,3 +1,9 @@
+import type {
+  AttemptResponse,
+  ReviewsPayload,
+  SessionActivity,
+  TodayPayload,
+} from '@open-academy/engine/api';
 import { subjectForCourse } from '@open-academy/engine/internal/course/index';
 import { isTemplate } from '@open-academy/engine/internal/course/templates';
 import type { ContentIndex } from '@open-academy/engine/internal/course/types';
@@ -51,7 +57,7 @@ import {
   users,
 } from '../../src/db/schema.js';
 import { FakeProvider } from '../../src/features/tutor/provider.js';
-import { fsrsFuzzEnabled } from '../../src/learning/fsrs-fuzz.js';
+import { fsrsFuzzEnabled } from '../../src/http/engine.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
 const realDataAuditMode = process.env.REVIEW_AUDIT_REALDATA === '1';
@@ -69,6 +75,58 @@ const simulationFindings = new Map<string, string[]>();
 const auditTrail: string[] = [];
 const attemptFailures: string[] = [];
 type ApiCall = { method: string; path: string; now: Date };
+type AuditActivity = {
+  id?: string;
+  idx?: number;
+  kind: SessionActivity['kind'];
+  status?: SessionActivity['status'];
+  exerciseIds?: string[];
+  conceptId?: string | null;
+  projectId?: string | null;
+  plannedMinutes?: number;
+};
+type AuditTopicSource = Pick<AuditActivity, 'conceptId' | 'id' | 'projectId' | 'exerciseIds'> & {
+  kind?: AuditActivity['kind'];
+};
+type AuditApiResponse = {
+  id?: string;
+  attemptId?: string;
+  correct?: number;
+  error?: string;
+  retryAllowed?: boolean;
+  status?: string;
+  activities?: SessionActivity[];
+};
+type AuditTodayPayload = Pick<TodayPayload, 'activeSessionId' | 'dueReviews' | 'sessionKind'> & {
+  plan: { activities: AuditActivity[] };
+  activities?: AuditActivity[];
+};
+type AuditActiveSessionPayload = { id: string; activities: SessionActivity[] };
+type AuditSessionPayload = AuditApiResponse & {
+  activities: SessionActivity[];
+  plannedMinutes: number;
+  startedAt?: string;
+};
+type CreatedSessionPayload = AuditSessionPayload & { id: string };
+type AuditStepPayload<Path extends string> = Path extends '/today'
+  ? AuditApiResponse & AuditTodayPayload
+  : Path extends '/sessions/active'
+    ? (AuditApiResponse & AuditActiveSessionPayload) | null
+    : Path extends '/reviews'
+      ? AuditApiResponse & ReviewsPayload
+      : Path extends '/sessions'
+        ? CreatedSessionPayload
+        : Path extends `/sessions/${string}/activities/${string}/progress`
+          ? AuditApiResponse
+          : Path extends `/sessions/${string}/end`
+            ? AuditApiResponse
+            : Path extends `/sessions/${string}/replan`
+              ? AuditSessionPayload
+              : Path extends `/sessions/${string}`
+                ? AuditSessionPayload
+                : Path extends '/attempts'
+                  ? AuditApiResponse & AttemptResponse
+                  : AuditApiResponse;
 type SchedulerCall =
   | {
       kind: 'plan';
@@ -131,20 +189,20 @@ function headersAt(now: Date) {
   };
 }
 
-async function readApi(path: string, now: Date): Promise<any> {
+async function readApi<T>(path: string, now: Date): Promise<T> {
   const response =
     realDataAuditMode && apiBaseUrl
       ? await fetch(`${apiBaseUrl}/api${path}`, { headers: headersAt(now) })
       : await app.request(`/api${path}`, { headers: headersAt(now) });
-  return response.json() as Promise<Record<string, any>>;
+  return (await response.json()) as T;
 }
 
 type AuditContext = {
   now: Date;
   label: string;
-  today: Record<string, any>;
-  active: Record<string, any> | null;
-  reviews: Record<string, any>;
+  today: AuditTodayPayload;
+  active: AuditActiveSessionPayload | null;
+  reviews: ReviewsPayload;
   selection?: PlannerSelection;
   coverageResults?: PlannerSelection['results'];
 };
@@ -188,17 +246,20 @@ function topicIds(exerciseIds: string[] = []) {
   ];
 }
 
-function activityTopics(activity: Record<string, any>) {
+function activityTopics(activity: AuditTopicSource) {
   return topicIds(activity.exerciseIds ?? []);
 }
 
-function todayActivities(payload: Record<string, any>) {
+function todayActivities(payload: {
+  plan?: { activities: AuditActivity[] };
+  activities?: AuditActivity[];
+}) {
   return payload.plan?.activities ?? payload.activities ?? [];
 }
 
 function selectedTaskCoverage(
   results: PlannerSelection['results'] | undefined,
-  activities: Array<Record<string, any>>,
+  activities: AuditTopicSource[],
 ) {
   const plannedTopics = new Set(
     activities.flatMap((activity) => [
@@ -431,8 +492,8 @@ async function checkI2({ now, today }: AuditContext): Promise<string[]> {
       ),
     );
   const plannedTopics = todayActivities(today)
-    .filter((activity: Record<string, any>) => activity.kind === 'review')
-    .flatMap((activity: Record<string, any>) => activityTopics(activity));
+    .filter((activity) => activity.kind === 'review')
+    .flatMap((activity) => activityTopics(activity));
   return completed.flatMap(({ activity, session }) => {
     if (
       !session.startedAt ||
@@ -491,13 +552,13 @@ async function checkI3({
   coverageResults,
 }: AuditContext): Promise<string[]> {
   const isReplan = label.endsWith('/replan');
-  const replannedActivities = (active?.activities ?? []).filter((activity: Record<string, any>) =>
+  const replannedActivities = (active?.activities ?? []).filter((activity) =>
     ['planned', 'in_progress'].includes(activity.status),
   );
   const activitiesForReviewCheck = isReplan ? replannedActivities : todayActivities(today);
   const planned = activitiesForReviewCheck
-    .filter((activity: Record<string, any>) => activity.kind === 'review')
-    .flatMap((activity: Record<string, any>) => activity.exerciseIds ?? []);
+    .filter((activity) => activity.kind === 'review')
+    .flatMap((activity) => activity.exerciseIds ?? []);
   const plannedReviewDimensions = new Set(
     planned.flatMap((exerciseId: string) => {
       const exercise = content.exercisesById.get(exerciseId);
@@ -512,7 +573,7 @@ async function checkI3({
       ? replannedActivities
       : [
           ...todayActivities(today),
-          ...(active?.activities ?? []).filter((activity: Record<string, any>) =>
+          ...(active?.activities ?? []).filter((activity) =>
             ['planned', 'in_progress'].includes(activity.status),
           ),
         ],
@@ -530,10 +591,10 @@ async function checkI3({
     .innerJoin(reviewCards, eq(reviewLogs.cardId, reviewCards.id))
     .where(eq(reviewCards.userId, userId));
   const completedReviewActivities = (active?.activities ?? []).filter(
-    (item: Record<string, any>) => item.kind === 'review' && item.status === 'completed',
+    (item) => item.kind === 'review' && item.status === 'completed',
   );
   const completedReviewActivityIds = completedReviewActivities.map(
-    (activity: Record<string, any>) => activity.id as string,
+    (activity) => activity.id as string,
   );
   const ratingsByActivityConcept = new Map<string, number[]>();
   if (completedReviewActivityIds.length > 0) {
@@ -810,15 +871,15 @@ async function checkI6({
     .where(and(eq(studySessions.userId, userId), eq(sessionActivities.kind, 'review')));
   const planned = [
     ...todayActivities(today),
-    ...(active?.activities ?? []).filter((activity: Record<string, any>) =>
+    ...(active?.activities ?? []).filter((activity) =>
       ['planned', 'in_progress'].includes(activity.status),
     ),
   ]
-    .filter((activity: Record<string, any>) => activity.kind === 'review')
-    .flatMap((activity: Record<string, any>) => activityTopics(activity));
+    .filter((activity) => activity.kind === 'review')
+    .flatMap((activity) => activityTopics(activity));
   const selectedCoverage = selectedTaskCoverage(coverageResults, [
     ...todayActivities(today),
-    ...(active?.activities ?? []).filter((activity: Record<string, any>) =>
+    ...(active?.activities ?? []).filter((activity) =>
       ['planned', 'in_progress'].includes(activity.status),
     ),
   ]);
@@ -924,13 +985,13 @@ async function checkI7({
   reviews,
   coverageResults,
 }: AuditContext): Promise<string[]> {
-  const learn = (await readApi('/learn', now)) as {
+  const learn = await readApi<{
     tasks?: {
       activityKind?: string;
       conceptId?: string;
       reviewTopics?: { conceptId: string }[];
     }[];
-  };
+  }>('/learn', now);
   const home = (learn.tasks ?? [])
     .filter((task) => task.activityKind === 'review')
     .flatMap(
@@ -956,13 +1017,13 @@ async function checkI7({
   );
   const reviewsDueTopics = new Set<string>(
     (reviews.topics ?? [])
-      .filter((topic: Record<string, any>) => topic.due)
-      .map((topic: Record<string, any>) => topic.conceptId as string),
+      .filter((topic: ReviewsPayload['topics'][number]) => topic.due)
+      .map((topic: ReviewsPayload['topics'][number]) => topic.conceptId),
   );
   const homeTopics = new Set<string>(home);
   const selectedCoverage = selectedTaskCoverage(coverageResults, [
     ...todayActivities(today),
-    ...(active?.activities ?? []).filter((activity: Record<string, any>) =>
+    ...(active?.activities ?? []).filter((activity) =>
       ['planned', 'in_progress'].includes(activity.status),
     ),
     ...home.map((conceptId) => ({ conceptId })),
@@ -970,10 +1031,10 @@ async function checkI7({
   const activeReviewTopics = new Set(
     (active?.activities ?? [])
       .filter(
-        (activity: Record<string, any>) =>
+        (activity) =>
           activity.kind === 'review' && ['planned', 'in_progress'].includes(activity.status),
       )
-      .flatMap((activity: Record<string, any>) => activityTopics(activity)),
+      .flatMap((activity) => activityTopics(activity)),
   );
   const budgetNoteShown = today.dueReviews < reviews.dueNow;
   const failures: string[] = [];
@@ -1048,7 +1109,7 @@ async function checkI8(): Promise<string[]> {
 }
 
 async function checkI9({ today, now }: AuditContext): Promise<string[]> {
-  const second = await readApi('/today', now);
+  const second = await readApi<AuditTodayPayload>('/today', now);
   return JSON.stringify(today.plan?.activities) === JSON.stringify(second.plan?.activities)
     ? []
     : ['identical state and X-Now returned different plans'];
@@ -1070,9 +1131,9 @@ async function auditAll(now: Date, label: string) {
   auditTrail.push(label);
   checkpointBudgetDeferrals.clear();
   const [today, active, reviews] = await Promise.all([
-    readApi('/today', now),
-    readApi('/sessions/active', now),
-    readApi('/reviews', now),
+    readApi<AuditTodayPayload>('/today', now),
+    readApi<AuditActiveSessionPayload | null>('/sessions/active', now),
+    readApi<ReviewsPayload>('/reviews', now),
   ]);
   const isNewTodayPlan = label === 'GET /today' && today.activeSessionId === null;
   const replanCall = label.endsWith('/replan')
@@ -1093,7 +1154,7 @@ async function auditAll(now: Date, label: string) {
   const coverageResults = selection?.results ?? (await plannerSelectionAt(now, today)).results;
   currentPlanActivityIds = new Set(
     [...todayActivities(today), ...(active?.activities ?? [])]
-      .map((activity: Record<string, any>) => activity.id)
+      .map((activity) => activity.id)
       .filter((id: unknown): id is string => typeof id === 'string'),
   );
   const context = {
@@ -1107,8 +1168,12 @@ async function auditAll(now: Date, label: string) {
   };
   const findings = new Map<string, string[]>();
   for (let index = 0; index < checkers.length; index += 1) {
-    const name = checkerNames[index]!;
-    const details = await checkers[index]!(context);
+    const name = checkerNames[index];
+    const checker = checkers[index];
+    if (name === undefined || checker === undefined) {
+      throw new Error(`Missing review invariant checker at index ${index}`);
+    }
+    const details = await checker(context);
     findings.set(name, details);
     for (const detail of details) invariantViolation(name, detail);
   }
@@ -1272,8 +1337,8 @@ async function recordDueAtChanges(before: Awaited<ReturnType<typeof cardSnapshot
   }
 }
 
-function plannerEvidenceForSession(active: Record<string, any> | null, conceptId: string) {
-  const activities: Record<string, any>[] = active?.activities ?? [];
+function plannerEvidenceForSession(active: AuditActiveSessionPayload | null, conceptId: string) {
+  const activities: SessionActivity[] = active?.activities ?? [];
   const evidence = [
     ...new Set<PlanningEvidence>(
       activities
@@ -1283,7 +1348,7 @@ function plannerEvidenceForSession(active: Record<string, any> | null, conceptId
   ];
   return {
     id: active?.id ?? null,
-    activities: activities.map((activity: Record<string, any>) => {
+    activities: activities.map((activity: SessionActivity) => {
       const origin = activityPlanningEvidence.get(activity.id);
       const creationCall = activityCreationCalls.get(activity.id);
       return {
@@ -1311,7 +1376,12 @@ function plannerEvidenceForSession(active: Record<string, any> | null, conceptId
   };
 }
 
-async function step(method: string, path: string, now: Date, body?: unknown) {
+async function step<Path extends string>(
+  method: string,
+  path: Path,
+  now: Date,
+  body?: unknown,
+): Promise<{ response: Response; data: AuditStepPayload<Path> }> {
   const routeSessionId = path.match(/^\/sessions\/([^/]+)/)?.[1];
   const attemptActivityId =
     method === 'POST' &&
@@ -1365,19 +1435,25 @@ async function step(method: string, path: string, now: Date, body?: unknown) {
   } finally {
     currentApiCall = undefined;
   }
-  const data = (await response.json()) as Record<string, any>;
-  if (method === 'POST' && path === '/attempts' && typeof data.attemptId === 'string') {
-    runCreatedAttemptIds.add(data.attemptId);
+  const responseJson: unknown = await response.json();
+  const responseData: AuditApiResponse =
+    responseJson !== null && typeof responseJson === 'object'
+      ? (responseJson as AuditApiResponse)
+      : {};
+  const data = responseJson as AuditStepPayload<Path>;
+  if (method === 'POST' && path === '/attempts' && typeof responseData.attemptId === 'string') {
+    runCreatedAttemptIds.add(responseData.attemptId);
     if (realDataAuditMode) {
       const createdLogs = await db
         .select({ id: reviewLogs.id })
         .from(reviewLogs)
-        .where(eq(reviewLogs.attemptId, data.attemptId));
+        .where(eq(reviewLogs.attemptId, responseData.attemptId));
       for (const log of createdLogs) runCreatedReviewLogIds.add(log.id);
     }
   }
   if (cardsBeforeAttempt) await recordDueAtChanges(cardsBeforeAttempt, now);
-  let sessionId = path === '/sessions' ? data.id : sessionIdBefore;
+  let sessionId =
+    path === '/sessions' && typeof responseData.id === 'string' ? responseData.id : sessionIdBefore;
   if (!sessionId && schedulerCalls.length > callStart) {
     const activeSession = await db
       .select({ id: studySessions.id })
@@ -1542,11 +1618,7 @@ async function withReviewCandidateScope<T>(
   }
 }
 
-async function activateReviewIfPlanned(
-  sessionId: string,
-  activity: Record<string, any>,
-  now: Date,
-) {
+async function activateReviewIfPlanned(sessionId: string, activity: SessionActivity, now: Date) {
   if (activity.status !== 'planned') return;
   const { response, data } = await step(
     'POST',
@@ -1559,7 +1631,7 @@ async function activateReviewIfPlanned(
   }
 }
 
-async function completeReviewIfNeeded(sessionId: string, activity: Record<string, any>, now: Date) {
+async function completeReviewIfNeeded(sessionId: string, activity: SessionActivity, now: Date) {
   const [current] = await db
     .select({ status: sessionActivities.status })
     .from(sessionActivities)
@@ -1665,10 +1737,7 @@ function localDateTime(day: string, wallTime: string): Date {
   return new Date(instant);
 }
 
-async function plannerSelectionAt(
-  now: Date,
-  today: Record<string, any>,
-): Promise<PlannerSelection> {
+async function plannerSelectionAt(now: Date, today: AuditTodayPayload): Promise<PlannerSelection> {
   const repo = new EngineLearnerRepository(
     drizzleLearnerStore(db),
     userId,
@@ -1714,7 +1783,7 @@ function resumedSelectionSnapshot(): ResumedSelectionSnapshot | undefined {
 
 async function plannerSelectionForAudit(
   now: Date,
-  today: Record<string, any>,
+  today: AuditTodayPayload,
 ): Promise<PlannerSelection> {
   const day = localDateKey(now, timezone);
   const cached = morningPlannerSelections.get(day);
@@ -1802,8 +1871,8 @@ function updateBudgetDeferralStreaks(day: string, reviewedToday: Set<string>) {
 
 async function explainSelectionAt08(
   now: Date,
-  today: Record<string, any>,
-  active: Record<string, any> | null,
+  today: AuditTodayPayload,
+  active: AuditActiveSessionPayload | null,
 ) {
   const day = localDateKey(now, timezone);
   const { state, budget, results } = await plannerSelectionForAudit(now, today);
@@ -1823,8 +1892,8 @@ async function explainSelectionAt08(
   }
   const selectedInPlan = new Set<string>(
     todayActivities(today)
-      .filter((activity: Record<string, any>) => activity.kind === 'review')
-      .flatMap((activity: Record<string, any>) => activityTopics(activity)),
+      .filter((activity) => activity.kind === 'review')
+      .flatMap((activity) => activityTopics(activity)),
   );
   const deferredResults = results.filter((result) => result.result === 'rejected:reviewMinuteCap');
   for (const result of deferredResults) {
@@ -1943,7 +2012,7 @@ type MorningSelectionAudit = Awaited<ReturnType<typeof explainSelectionAt08>>;
 const reviewAnswerStats = { attempted: 0, seededWrong: 0, actuallyWrong: 0 };
 
 async function submitSeededAnswer(
-  activity: Record<string, any>,
+  activity: SessionActivity,
   exerciseId: string,
   now: Date,
   mode: 'practice' | 'assessment' | 'review',
@@ -2017,11 +2086,7 @@ async function submitSeededAnswer(
   }
 }
 
-async function completeActivityThroughApi(
-  sessionId: string,
-  activity: Record<string, any>,
-  now: Date,
-) {
+async function completeActivityThroughApi(sessionId: string, activity: SessionActivity, now: Date) {
   const result = await step(
     'POST',
     `/sessions/${sessionId}/activities/${activity.id}/progress`,
@@ -2076,7 +2141,7 @@ async function runSessionAt08(
     );
   }
   for (const activity of [...(session.activities ?? [])].sort(
-    (left: Record<string, any>, right: Record<string, any>) => (left.idx ?? 0) - (right.idx ?? 0),
+    (left, right) => (left.idx ?? 0) - (right.idx ?? 0),
   )) {
     if (activity.status === 'completed' || activity.status === 'skipped') continue;
     if (activity.kind === 'learn') {
@@ -2177,13 +2242,13 @@ async function runRealDataAudit() {
   }
   const session = opened.data;
   const priorReviewActivities = (session.activities ?? []).filter(
-    (activity: Record<string, any>) => activity.kind === 'review',
+    (activity) => activity.kind === 'review',
   );
   const coveredReviewTopics = new Set(
-    priorReviewActivities.flatMap((activity: Record<string, any>) => activityTopics(activity)),
+    priorReviewActivities.flatMap((activity) => activityTopics(activity)),
   );
   const priorReviewExerciseIds = new Set(
-    priorReviewActivities.flatMap((activity: Record<string, any>) => activity.exerciseIds ?? []),
+    priorReviewActivities.flatMap((activity) => activity.exerciseIds ?? []),
   );
   const maximumLikelihoodMathCovered = (
     content.exercisesByConcept.get('maximum-likelihood') ?? []
@@ -2208,19 +2273,19 @@ async function runRealDataAudit() {
     throw new Error(`Could not refresh replanned session: ${JSON.stringify(refreshed.data)}`);
   }
   const newReviewActivities = (refreshed.data.activities ?? []).filter(
-    (activity: Record<string, any>) =>
+    (activity) =>
       activity.kind === 'review' &&
       activityCreationCalls.has(activity.id) &&
       !previousActivityIds.has(activity.id),
   );
   const addedReviewTopics = new Set(
-    newReviewActivities.flatMap((activity: Record<string, any>) => activityTopics(activity)),
+    newReviewActivities.flatMap((activity) => activityTopics(activity)),
   );
   const addedDimensions: Array<{
     conceptId: string | undefined;
     dimension: string | undefined;
     exerciseId: string;
-  }> = newReviewActivities.flatMap((activity: Record<string, any>) =>
+  }> = newReviewActivities.flatMap((activity) =>
     (activity.exerciseIds ?? []).map((exerciseId: string) => {
       const conceptId = activityTopics(activity).find((topic) =>
         content.exercisesByConcept.get(topic)?.some((candidate) => candidate.id === exerciseId),
@@ -2516,7 +2581,7 @@ beforeAll(async () => {
   };
   const simulateActivities = async (
     sessionId: string,
-    activities: Array<Record<string, any>>,
+    activities: SessionActivity[],
     nowAtDay: Date,
     activatePlannedReviews = false,
   ) => {
@@ -2605,9 +2670,7 @@ beforeAll(async () => {
     await step('GET', '/sessions/active', nowAtDay);
     await simulateActivities(session.id, session.activities ?? [], nowAtDay);
     if (dateIndex === 0) {
-      const later = (session.activities ?? []).find(
-        (activity: Record<string, any>) => activity.status === 'planned',
-      );
+      const later = (session.activities ?? []).find((activity) => activity.status === 'planned');
       if (later) {
         const { response: replanResponse, data: replanned } = await step(
           'POST',
@@ -2621,9 +2684,7 @@ beforeAll(async () => {
           );
         await simulateActivities(
           session.id,
-          (replanned.activities ?? []).filter(
-            (activity: Record<string, any>) => activity.status === 'planned',
-          ),
+          (replanned.activities ?? []).filter((activity) => activity.status === 'planned'),
           nowAtDay,
           true,
         );
@@ -2764,8 +2825,7 @@ it('I3 replan audit does not reuse a Home preview when the replan is empty', asy
   const { data: today } = await step('GET', '/today', now);
   expect(
     todayActivities(today).some(
-      (activity: Record<string, any>) =>
-        activity.kind === 'review' && activityTopics(activity).includes('derivatives'),
+      (activity) => activity.kind === 'review' && activityTopics(activity).includes('derivatives'),
     ),
   ).toBe(true);
 
@@ -2773,8 +2833,8 @@ it('I3 replan audit does not reuse a Home preview when the replan is empty', asy
     now,
     label: 'POST /sessions/empty/replan',
     today,
-    active: { activities: [] },
-    reviews: {},
+    active: { id: 'empty-session', activities: [] },
+    reviews: { dueNow: 0, upcoming: [], topics: [] },
   });
   expect(failures.some((failure) => failure.includes('derivatives/math'))).toBe(true);
 });
@@ -2811,7 +2871,7 @@ it('I3 replans a due prerequisite after a completed low-credit coverer', async (
   });
   expect(sessionResponse.ok).toBe(true);
   const coverer = session.activities.find(
-    (activity: Record<string, any>) =>
+    (activity) =>
       activity.kind === 'review' && activityTopics(activity).includes('gradient-descent'),
   );
   if (!coverer) throw new Error('Missing gradient-descent covering review');
@@ -2906,8 +2966,8 @@ it('I3 replans a due prerequisite after a completed low-credit coverer', async (
       .dueTopicsCoveredBy('gradient-descent', replanSelection.state, content, now)
       .has('derivatives'),
   ).toBe(true);
-  const replanActivities = todayActivities(replanned).filter((activity: Record<string, any>) =>
-    ['planned', 'in_progress'].includes(activity.status),
+  const replanActivities = todayActivities(replanned).filter(
+    (activity) => activity.status === 'planned' || activity.status === 'in_progress',
   );
   const replanCoverage = selectedTaskCoverage(replanSelection.results, replanActivities);
   const derivativeResult = replanSelection.results.find(
@@ -2915,8 +2975,7 @@ it('I3 replans a due prerequisite after a completed low-credit coverer', async (
   );
   expect(
     replanActivities.some(
-      (activity: Record<string, any>) =>
-        activity.kind === 'review' && activityTopics(activity).includes('derivatives'),
+      (activity) => activity.kind === 'review' && activityTopics(activity).includes('derivatives'),
     ) ||
       (replanCoverage.coveredConceptIds.has('derivatives') &&
         derivativeResult?.coveringConceptId !== 'gradient-descent'),
@@ -2927,11 +2986,10 @@ it('I3 replans a due prerequisite after a completed low-credit coverer', async (
   const { data: today } = await step('GET', '/today', now);
   expect(
     todayActivities(today).some(
-      (activity: Record<string, any>) =>
-        activity.kind === 'review' && activityTopics(activity).includes('derivatives'),
+      (activity) => activity.kind === 'review' && activityTopics(activity).includes('derivatives'),
     ),
     JSON.stringify(
-      todayActivities(today).map((activity: Record<string, any>) => ({
+      todayActivities(today).map((activity) => ({
         kind: activity.kind,
         status: activity.status,
         conceptId: activity.conceptId,
@@ -2958,12 +3016,11 @@ it('S2 keeps a partial review available while it remains active', async () => {
   await seedCards(now);
   const { data: today } = await step('GET', '/today', now);
   const { data: session } = await step('POST', '/sessions', now, { budgetMinutes: 600 });
-  const activity = (session.activities ?? []).find(
-    (item: Record<string, any>) => item.kind === 'review',
-  );
+  const activity = (session.activities ?? []).find((item) => item.kind === 'review');
   if (!activity)
     throw new Error(`No review activity in plan ${JSON.stringify(today.plan?.activities)}`);
   const firstExercise = activity.exerciseIds[0];
+  if (!firstExercise) throw new Error('Review activity has no exercise');
   await step('POST', '/attempts', now, {
     exerciseId: firstExercise,
     activityId: activity.id,
@@ -2972,9 +3029,10 @@ it('S2 keeps a partial review available while it remains active', async () => {
   });
   await step('POST', `/sessions/${session.id}/replan`, now, {});
   const { data: active } = await step('GET', '/sessions/active', now);
+  if (!active) throw new Error('No active session after replan');
   expect(
     (active.activities ?? []).some(
-      (item: Record<string, any>) => item.id === activity.id && item.status === 'in_progress',
+      (item) => item.id === activity.id && item.status === 'in_progress',
     ),
   ).toBe(true);
   const found = [...(violations.get('I6') ?? [])];
@@ -2989,9 +3047,7 @@ it('S1 keeps mixed review topics out of a replan', async () => {
   await seedLearner(now);
   await seedCards(now);
   const { data: session } = await step('POST', '/sessions', now, { budgetMinutes: 600 });
-  const first = (session.activities ?? []).find(
-    (item: Record<string, any>) => item.kind === 'review',
-  );
+  const first = (session.activities ?? []).find((item) => item.kind === 'review');
   if (!first) throw new Error('No review activity to replan');
   await step('POST', `/sessions/${session.id}/replan`, now, {});
   const found = [...(violations.get('I1') ?? [])];
@@ -3009,12 +3065,12 @@ it('S3 Today and Home expose the active session review topics', async () => {
   const { data: today } = await step('GET', '/today', now);
   expect(
     today.plan.activities
-      .filter((activity: Record<string, any>) => activity.kind === 'review')
-      .flatMap((activity: Record<string, any>) => activityTopics(activity)),
+      .filter((activity) => activity.kind === 'review')
+      .flatMap((activity) => activityTopics(activity)),
   ).toEqual(
     session.activities
-      .filter((activity: Record<string, any>) => activity.kind === 'review')
-      .flatMap((activity: Record<string, any>) => activityTopics(activity)),
+      .filter((activity) => activity.kind === 'review')
+      .flatMap((activity) => activityTopics(activity)),
   );
   const found = [...(violations.get('I7') ?? [])];
   expect(found, 'Home and Today should expose the same active review plan').toEqual([]);
@@ -3025,19 +3081,21 @@ it('S4 starting another session preserves answers from an abandoned partial revi
   await seedLearner(now);
   await addReviewCard(now, 'vectors', 'math', -5, 0);
   const { data: session } = await step('POST', '/sessions', now, { budgetMinutes: 600 });
-  const review = session.activities.find((item: Record<string, any>) => item.kind === 'review');
+  const review = session.activities.find((item) => item.kind === 'review');
   if (!review) throw new Error('No review activity');
+  const exerciseId = review.exerciseIds[0];
+  if (!exerciseId) throw new Error('Review activity has no exercise');
   await step('POST', '/attempts', now, {
-    exerciseId: review.exerciseIds[0],
+    exerciseId,
     activityId: review.id,
-    answer: answerFor(review.exerciseIds[0]),
+    answer: answerFor(exerciseId),
     mode: 'review',
   });
   await step('POST', '/sessions', new Date(now.getTime() + 60_000), { budgetMinutes: 600 });
   const preserved = await db
     .select()
     .from(attempts)
-    .where(and(eq(attempts.activityId, review.id), eq(attempts.exerciseId, review.exerciseIds[0])));
+    .where(and(eq(attempts.activityId, review.id), eq(attempts.exerciseId, exerciseId)));
   expect(preserved).toHaveLength(1);
   const found = [...(violations.get('I6') ?? [])];
   expect(found, 'an ungraded attempt must not hide a due topic').toEqual([]);
@@ -3111,9 +3169,7 @@ it('rejects completing a review before every activity exercise has an attempt', 
   await seedLearner(now);
   await seedCards(now);
   const { data: session } = await step('POST', '/sessions', now, { budgetMinutes: 600 });
-  const review = session.activities.find(
-    (activity: Record<string, any>) => activity.kind === 'review',
-  );
+  const review = session.activities.find((activity) => activity.kind === 'review');
   if (!review) throw new Error('No review activity');
   const { response, data } = await step(
     'POST',
@@ -3176,8 +3232,7 @@ it('a review log on one dimension hides every due dimension for that topic today
   const { data: today } = await step('GET', '/today', now);
   expect(
     today.plan.activities.some(
-      (activity: Record<string, any>) =>
-        activity.kind === 'review' && activityTopics(activity).includes('vectors'),
+      (activity) => activity.kind === 'review' && activityTopics(activity).includes('vectors'),
     ),
   ).toBe(false);
 });
@@ -3190,7 +3245,7 @@ it('S7 checks card updates for two uncovered due topics in one mixed review', as
     await addReviewCard(now, 'switching-topic', 'math', -4, 1);
     const { data: session } = await step('POST', '/sessions', now, { budgetMinutes: 600 });
     const activity = session.activities.find(
-      (item: Record<string, any>) =>
+      (item) =>
         item.kind === 'review' &&
         activityTopics(item).includes('vectors') &&
         activityTopics(item).includes('switching-topic'),
@@ -3230,8 +3285,7 @@ it('S7 keeps a covered prerequisite out of a mixed review of uncovered topics', 
       budgetMinutes: 600,
     });
     const vectorReview = vectorSession.activities.find(
-      (activity: Record<string, any>) =>
-        activity.kind === 'review' && activityTopics(activity).includes('vectors'),
+      (activity) => activity.kind === 'review' && activityTopics(activity).includes('vectors'),
     );
     if (!vectorReview) throw new Error('No vectors review before prerequisite re-plan');
     await activateReviewIfPlanned(vectorSession.id, vectorReview, now);
@@ -3305,7 +3359,7 @@ it('S7 keeps a covered prerequisite out of a mixed review of uncovered topics', 
       .where(eq(reviewCards.id, card.id));
     const { data: session } = await step('POST', '/sessions', now, { budgetMinutes: 600 });
     const activity = session.activities.find(
-      (item: Record<string, any>) =>
+      (item) =>
         item.kind === 'review' &&
         activityTopics(item).includes('derivatives') &&
         activityTopics(item).includes('switching-topic'),
@@ -3359,7 +3413,7 @@ it('covers local midnight, DST, deterministic plans, and skipped-review advancem
   await step('GET', '/today', now);
   await step('GET', '/today', now);
   const { data: session } = await step('POST', '/sessions', now, { budgetMinutes: 600 });
-  const first = session.activities.find((item: Record<string, any>) => item.kind === 'review');
+  const first = session.activities.find((item) => item.kind === 'review');
   if (first) {
     const completedAt = new Date('2026-03-07T07:59:30.000Z');
     for (const exerciseId of first.exerciseIds) {
@@ -3375,10 +3429,9 @@ it('covers local midnight, DST, deterministic plans, and skipped-review advancem
       '/sessions/active',
       new Date('2026-03-07T07:59:40.000Z'),
     );
+    if (!activeSameDay.data) throw new Error('No active session before midnight');
     expect(
-      activeSameDay.data.activities?.find(
-        (activity: Record<string, any>) => activity.status === 'in_progress',
-      )?.id,
+      activeSameDay.data.activities?.find((activity) => activity.status === 'in_progress')?.id,
     ).not.toBe(first.id);
     const afterMidnight = new Date('2026-03-07T08:01:00.000Z');
     await step('GET', '/sessions/active', afterMidnight);
@@ -3399,8 +3452,7 @@ it('exercises the activity-progress prerequisite replan path', async () => {
     focusConceptId: 'derivatives',
   });
   const derivative = session.activities.find(
-    (activity: Record<string, any>) =>
-      activity.kind === 'learn' && activity.conceptId === 'derivatives',
+    (activity) => activity.kind === 'learn' && activity.conceptId === 'derivatives',
   );
   if (!derivative) throw new Error('No derivatives lesson activity to exercise replan');
   await db.update(mastery).set({ state: 'not_assessed' }).where(eq(mastery.conceptId, 'vectors'));
