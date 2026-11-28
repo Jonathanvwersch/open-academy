@@ -159,6 +159,7 @@ export interface CourseTopic {
   number: string;
   conceptId: string;
   title: string;
+  supplemental?: true;
   hasLesson: boolean;
   status: 'locked' | 'not_started' | 'in_progress' | 'quiz' | 'complete';
   retry?: {

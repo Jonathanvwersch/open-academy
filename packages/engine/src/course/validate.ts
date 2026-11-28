@@ -288,6 +288,43 @@ function findCycles(data: ContentSourceData, issues: ContentIssue[]) {
   }
 }
 
+function findSupplementalPrerequisites(data: ContentSourceData, issues: ContentIssue[]) {
+  const concepts = new Map(data.concepts.map(({ value, file }) => [value.id, { value, file }]));
+
+  for (const { value: coreConcept, file } of data.concepts) {
+    if (coreConcept.supplemental) continue;
+    const visited = new Set<string>();
+    const reported = new Set<string>();
+
+    const visit = (conceptId: string, path: string[]) => {
+      const entry = concepts.get(conceptId);
+      if (!entry) return;
+      if (entry.value.supplemental && !reported.has(conceptId)) {
+        reported.add(conceptId);
+        addIssue(
+          issues,
+          file,
+          coreConcept.id,
+          `core topic "${coreConcept.title}" (${coreConcept.id}) has supplemental hard prerequisite "${entry.value.title}" (${conceptId}) through ${[...path, conceptId].join(' -> ')}`,
+        );
+      }
+      if (visited.has(conceptId)) return;
+      visited.add(conceptId);
+      for (const prerequisite of entry.value.prereqs) {
+        if (prerequisite.strength === 'hard') {
+          visit(prerequisite.id, [...path, conceptId]);
+        }
+      }
+    };
+
+    for (const prerequisite of coreConcept.prereqs) {
+      if (prerequisite.strength === 'hard') {
+        visit(prerequisite.id, [coreConcept.id]);
+      }
+    }
+  }
+}
+
 export function validateContent(data: ContentSourceData): ContentIssue[] {
   const issues: ContentIssue[] = [];
   const concepts = new Map(data.concepts.map(({ value, file }) => [value.id, { value, file }]));
@@ -717,6 +754,7 @@ export function validateContent(data: ContentSourceData): ContentIssue[] {
   validateEncompassings(data, issues);
   validateKnowledgePointContent(data, issues);
   validateNotationUsage(data, issues);
+  findSupplementalPrerequisites(data, issues);
   findCycles(data, issues);
   return issues;
 }

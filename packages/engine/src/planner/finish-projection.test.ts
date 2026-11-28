@@ -173,6 +173,46 @@ describe('projectCourseFinishes', () => {
     expect(result.upcoming[0]?.courseId).toBe('math');
   });
 
+  it('projects core topics before supplemental topics and preserves each group order', () => {
+    const result = projectCourseFinishes({
+      courses: [
+        {
+          id: 'supplemental-course',
+          subjectId: 'math',
+          subjectOrder: 0,
+          topics: [
+            { conceptId: 'supplemental-first', supplemental: true, done: false, hardPrereqIds: [] },
+            {
+              conceptId: 'supplemental-second',
+              supplemental: true,
+              done: false,
+              hardPrereqIds: [],
+            },
+          ],
+        },
+        {
+          id: 'core-course',
+          subjectId: 'ai',
+          subjectOrder: 1,
+          topics: [
+            { conceptId: 'core-first', done: false, hardPrereqIds: [] },
+            { conceptId: 'core-second', done: false, hardPrereqIds: [] },
+          ],
+        },
+      ],
+      dailyXp: 1000,
+      maxNewTopicsPerDay: 2,
+      today,
+    });
+
+    expect(result.upcoming.map(({ conceptId }) => conceptId)).toEqual([
+      'core-first',
+      'core-second',
+      'supplemental-first',
+      'supplemental-second',
+    ]);
+  });
+
   it('uses recent learn minutes to balance the first projected subject', () => {
     const result = projectCourseFinishes({
       courses: [

@@ -71,6 +71,8 @@ Then the `worked` example, then the questions.
 
 **Use what the learner already knows.** New topics should give the learner practice on the topics under them. Math Academy calls this layering, and it's what makes earlier skills stick. So when a topic has required (`hard`) prerequisites, at least one difficulty 2 or 3 question in each step needs a skill from one of them to reach the answer. For example, a projection question where the learner works out a dot product along the way. The prerequisite skill is used as a step towards the answer, not asked about on its own. Passing a topic counts as partial review of its required prerequisites, so list a prerequisite as required only when the lesson's questions actually use it. If it's only useful background, mark it `strength: soft`.
 
+A topic is supplemental when nothing later in its course or in another course builds on it. It is still taught, just later than core topics.
+
 **Step titles.** Each step's `title` is shown under the lesson name while the learner works through it. Write it in plain words that a beginner understands _before_ reading the step, saying what the step does ("Take one step downhill", "Multiply a matrix by a vector"). At most about 6 words. No slogans, no wordplay, and no term that only the step itself explains ("Step against the gradient" fails).
 
 ### The end (`final`, `summary`)
