@@ -77,7 +77,7 @@ Each topic has a mastery state for each of its dimensions (conceptual, math, imp
 - Hints reduce the credit for an answer. AI-graded and self-graded answers give at most half credit. **[Ours]**
 - **Baseline mastery** means the learner passed each knowledge point in the topic. **[MA]**
 - **Full mastery** means spaced reviews have built long-term retention over months. **[MA]**
-- A completed topic has full mastery only when it has at least one active review card and every card has a last review date and a gap at the 60-day cap. Allow one hour of slack for scheduler fuzz and daylight saving time. **[Ours]**
+- A completed topic has full mastery when every active review card has FSRS memory stability of at least 60 days. Stability is the number of days until predicted recall falls to 90%. Implicit FIRe credit moves due dates but does not change stability, so it does not count toward full mastery. **[Ours]**
 - Otherwise, a completed topic has baseline mastery. Its next review is the earliest due date on an active card. **[Ours]**
 - The internal `retained` state is ours. It is not shown as a separate mastery level; an incomplete topic in that state shows as "Proficient". **[Ours]**
 

@@ -10,7 +10,6 @@ import type { Dimension } from './schemas.js';
 import type { ContentIndex } from './types.js';
 
 const DAY_MS = 86_400_000;
-const HOUR_MS = 3_600_000;
 let content: ContentIndex;
 
 beforeAll(async () => {
@@ -37,12 +36,13 @@ function reviewCard(
   lastReviewAt: Date | null,
   dueAt: Date,
   suspendedAt: Date | null = null,
+  stability = 1,
 ): StoredReviewCard {
   return {
     id: `vectors-${dimension}`,
     conceptId: 'vectors',
     dimension,
-    fsrs: newReviewCard(lastReviewAt ?? dueAt),
+    fsrs: { ...newReviewCard(lastReviewAt ?? dueAt), stability },
     dueAt,
     lastReviewAt,
     reps: 1,
@@ -77,7 +77,7 @@ function vectorTopic(
   return topic;
 }
 
-it('uses baseline mastery and the earliest due date for a short review gap', () => {
+it('uses baseline mastery for low stability and shows the earliest due date', () => {
   const lastReviewAt = new Date('2026-01-01T12:00:00.000Z');
   const dueAt = new Date('2026-01-11T12:00:00.000Z');
   const [dimension] = vectorDimensions();
@@ -89,26 +89,30 @@ it('uses baseline mastery and the earliest due date for a short review gap', () 
   });
 });
 
-it('uses full mastery when every review gap reaches the maximum interval', () => {
+it('uses full mastery when every active card reaches the maximum stability', () => {
   const lastReviewAt = new Date('2026-01-01T12:00:00.000Z');
   const dueAt = new Date(lastReviewAt.getTime() + MAXIMUM_INTERVAL_DAYS * DAY_MS);
   const cards = vectorDimensions()
     .slice(0, 2)
-    .map((dimension) => reviewCard(dimension, lastReviewAt, dueAt));
+    .map((dimension, index) =>
+      reviewCard(dimension, index === 0 ? null : lastReviewAt, dueAt, null, MAXIMUM_INTERVAL_DAYS),
+    );
 
   expect(vectorTopic(cards).mastery).toBe('Full mastery');
 });
 
-it('allows one hour of slack below the maximum interval', () => {
+it('uses baseline mastery when stability is just below the maximum', () => {
   const lastReviewAt = new Date('2026-01-01T12:00:00.000Z');
-  const dueAt = new Date(lastReviewAt.getTime() + MAXIMUM_INTERVAL_DAYS * DAY_MS - HOUR_MS);
+  const dueAt = new Date(lastReviewAt.getTime() + MAXIMUM_INTERVAL_DAYS * DAY_MS);
   const [dimension] = vectorDimensions();
   if (!dimension) throw new Error('Missing vectors dimension');
 
-  expect(vectorTopic([reviewCard(dimension, lastReviewAt, dueAt)]).mastery).toBe('Full mastery');
+  expect(vectorTopic([reviewCard(dimension, lastReviewAt, dueAt, null, 59.9)]).mastery).toBe(
+    'Baseline mastery',
+  );
 });
 
-it('keeps baseline mastery when one of two review gaps is short', () => {
+it('keeps baseline mastery when one of two cards has short stability', () => {
   const lastReviewAt = new Date('2026-01-01T12:00:00.000Z');
   const dimensions = vectorDimensions();
   const [firstDimension, secondDimension] = dimensions;
@@ -116,8 +120,8 @@ it('keeps baseline mastery when one of two review gaps is short', () => {
   const shortDueAt = new Date(lastReviewAt.getTime() + 10 * DAY_MS);
   const longDueAt = new Date(lastReviewAt.getTime() + MAXIMUM_INTERVAL_DAYS * DAY_MS);
   const topic = vectorTopic([
-    reviewCard(firstDimension, lastReviewAt, longDueAt),
-    reviewCard(secondDimension, lastReviewAt, shortDueAt),
+    reviewCard(firstDimension, lastReviewAt, longDueAt, null, MAXIMUM_INTERVAL_DAYS),
+    reviewCard(secondDimension, lastReviewAt, shortDueAt, null, 59.9),
   ]);
 
   expect(topic).toMatchObject({
@@ -136,8 +140,8 @@ it('ignores suspended review cards when determining mastery and the next review'
 
   expect(
     vectorTopic([
-      reviewCard(activeDimension, lastReviewAt, activeDueAt),
-      reviewCard(suspendedDimension, lastReviewAt, suspendedDueAt, new Date()),
+      reviewCard(activeDimension, lastReviewAt, activeDueAt, null, MAXIMUM_INTERVAL_DAYS),
+      reviewCard(suspendedDimension, lastReviewAt, suspendedDueAt, new Date(), 1),
     ]),
   ).toMatchObject({
     mastery: 'Full mastery',
@@ -166,12 +170,4 @@ it('shows retained as proficient for an incomplete topic', () => {
     status: 'in_progress',
     mastery: 'Proficient',
   });
-});
-
-it('does not give full mastery to a card without a last review date', () => {
-  const [dimension] = vectorDimensions();
-  if (!dimension) throw new Error('Missing vectors dimension');
-  const dueAt = new Date('2026-03-02T12:00:00.000Z');
-
-  expect(vectorTopic([reviewCard(dimension, null, dueAt)]).mastery).toBe('Baseline mastery');
 });

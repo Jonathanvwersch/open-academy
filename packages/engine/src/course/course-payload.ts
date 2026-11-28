@@ -13,7 +13,7 @@ import {
   masteryKey,
   projectReady,
 } from '../graph/prerequisites.js';
-import { MAXIMUM_INTERVAL_DAYS } from '../memory/fsrs.js';
+import { hasFullMastery } from '../memory/mastery-level.js';
 import type { MasteryRecord } from '../memory/types.js';
 import {
   currentPlacementCredit,
@@ -23,9 +23,6 @@ import {
 import { currentLearnerUnit, type SchedulerState } from '../planner/scheduler.js';
 import type { StoredReviewCard } from '../store/learner-store.js';
 import type { LessonRun } from '../store/lesson-store.js';
-
-const DAY_MS = 86_400_000;
-const HOUR_MS = 3_600_000;
 
 type MasteryRecords = MasteryRecord[];
 type RunRecords = LessonRun[];
@@ -43,18 +40,6 @@ function groupActiveReviewCards(cards: readonly StoredReviewCard[]): ReviewCards
     byConcept.set(card.conceptId, conceptCards);
   }
   return byConcept;
-}
-
-function fullMastery(cards: readonly StoredReviewCard[]): boolean {
-  const minimumGap = MAXIMUM_INTERVAL_DAYS * DAY_MS - HOUR_MS;
-  return (
-    cards.length > 0 &&
-    cards.every(
-      (card) =>
-        card.lastReviewAt !== null &&
-        card.dueAt.getTime() - card.lastReviewAt.getTime() >= minimumGap,
-    )
-  );
 }
 
 function nextReviewAt(cards: readonly StoredReviewCard[]): string | undefined {
@@ -395,7 +380,7 @@ function buildUnits(
         );
         const mastery: CourseTopic['mastery'] =
           status === 'complete'
-            ? fullMastery(reviewCards)
+            ? hasFullMastery(reviewCards)
               ? 'Full mastery'
               : 'Baseline mastery'
             : masteryLabel(lowestMasteryState(dimensionStates));
