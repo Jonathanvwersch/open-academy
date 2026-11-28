@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router';
+import type { ReactNode } from 'react';
 import { Button } from '../../components/ui/button.js';
 
 export interface LessonLink {
@@ -12,12 +13,14 @@ export function SessionActivityHeader({
   lessonLink,
   lessonLinkPosition = 'aside',
   subtitle,
+  context,
 }: {
   title: string;
   label: string;
   lessonLink?: LessonLink;
   lessonLinkPosition?: 'aside' | 'below';
   subtitle?: string;
+  context?: ReactNode;
 }) {
   const headerSubtitle =
     subtitle ?? (label.toLowerCase() !== title.toLowerCase() ? label : undefined);
@@ -41,6 +44,7 @@ export function SessionActivityHeader({
       }
     >
       <div>
+        {context}
         <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h1>
         {headerSubtitle !== undefined ? (
           <h2 className="mt-1 text-base text-muted-foreground">{headerSubtitle}</h2>
