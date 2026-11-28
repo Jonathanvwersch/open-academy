@@ -186,7 +186,10 @@ it('rounds the full multistep duration up to a whole minute', () => {
   const firstPart = document.parts[0];
   if (!firstPart) throw new Error('Fixture multistep has no parts');
   firstPart.exercise.est_minutes = 2.5;
-  const content = parseCourses({ ...fixtureFiles, [path]: stringify(document) }, { validate: true });
+  const content = parseCourses(
+    { ...fixtureFiles, [path]: stringify(document) },
+    { validate: true },
+  );
   const topics = [...new Set(document.parts.map(({ concept }) => concept))];
   const [activity] = plannedMultisteps(content, multistepState(content, topics));
 
@@ -258,8 +261,7 @@ it('counts multistep minutes against the same review cap as ordinary reviews', (
   const generousPlan = planSession(state, content, now, 300);
   const generousReview = generousPlan.activities.find(
     (activity) =>
-      activity.kind === 'review' &&
-      activity.exerciseIds.includes('derivatives-explain'),
+      activity.kind === 'review' && activity.exerciseIds.includes('derivatives-explain'),
   );
   const constrainedPlan = planSession(state, content, now, budget);
   const reviewMinutes = constrainedPlan.activities
@@ -267,9 +269,9 @@ it('counts multistep minutes against the same review cap as ordinary reviews', (
     .reduce((total, activity) => total + activity.plannedMinutes, 0);
 
   expect(generousReview).toBeDefined();
-  expect(constrainedPlan.activities.filter((activity) => activity.kind === 'multistep')).toHaveLength(
-    1,
-  );
+  expect(
+    constrainedPlan.activities.filter((activity) => activity.kind === 'multistep'),
+  ).toHaveLength(1);
   expect(constrainedPlan.activities.some((activity) => activity.kind === 'review')).toBe(false);
   expect(reviewMinutes).toBeLessThanOrEqual(Math.floor(budget * 0.3));
 });

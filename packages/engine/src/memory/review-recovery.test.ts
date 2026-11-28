@@ -97,11 +97,7 @@ async function reviewFixture() {
       ]);
       return review;
     },
-    addMultistep: async (
-      exerciseIds: string[],
-      status: 'planned' | 'in_progress',
-      idx: number,
-    ) => {
+    addMultistep: async (exerciseIds: string[], status: 'planned' | 'in_progress', idx: number) => {
       const [multistep] = await store.insertActivities(userId, savedSession.id, [
         activityRow(idx, {
           kind: 'multistep',
@@ -443,11 +439,7 @@ test.each(['planned', 'in_progress'] as const)(
       { conceptId: 'gradients', reason: {} },
       1,
     );
-    const multistep = await fixture.addMultistep(
-      ['fixture-multistep-derivative'],
-      status,
-      2,
-    );
+    const multistep = await fixture.addMultistep(['fixture-multistep-derivative'], status, 2);
     expect((await fixture.answer(secondReview.id, 'dx-gradients', 1000, 0)).activityCompleted).toBe(
       true,
     );
