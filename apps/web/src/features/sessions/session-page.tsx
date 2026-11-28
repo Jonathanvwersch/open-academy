@@ -684,11 +684,11 @@ export function SessionPage() {
             isMixedReview
               ? reviewTopicTitles
               : activity.multistep
-                ? `Part ${activity.multistep.partNumber} of ${activity.multistep.partCount}`
+                ? activity.multistep.conceptTitle
                 : undefined
           }
-          context={multistepContext}
         />
+        {multistepContext}
         <p role="status">{title} complete.</p>
         <Button asChild>
           <Link to="/session/$id" params={{ id }} search={{}}>
@@ -783,6 +783,7 @@ export function SessionPage() {
     }
     return 'upcoming';
   });
+  const questionProgressLabel = activity.kind === 'multistep' ? 'Part' : 'Question';
   const finalAnswered =
     !lesson?.final || (activity?.progress?.completedExerciseIds ?? []).includes(lesson.final);
   if (lessonRunnerActive && activity?.kind === 'learn' && activity.conceptId) {
@@ -902,16 +903,17 @@ export function SessionPage() {
         lessonLink={
           isMixedReview || (isExplainQuestion && canSubmitAnswer) ? undefined : lessonLink
         }
+        lessonLinkPosition={activity.multistep ? 'below' : undefined}
         subtitle={
           isMixedReview
             ? reviewTopicTitles
             : activity.multistep
-              ? `Part ${activity.multistep.partNumber} of ${activity.multistep.partCount}`
+              ? activity.multistep.conceptTitle
               : (recapPoint?.title ??
                 (isExplainQuestion ? 'Explain it in your own words' : undefined))
         }
-        context={multistepContext}
       />
+      {multistepContext}
       {explainRun ? (
         <LessonSteps
           state={explainRun}
@@ -973,7 +975,7 @@ export function SessionPage() {
             style={{ minHeight: questionMinHeight }}
           >
             <CardContent className="flex flex-1 flex-col gap-5">
-              <QuestionProgress states={questionStates} />
+              <QuestionProgress states={questionStates} itemLabel={questionProgressLabel} />
               <div className="flex flex-1 items-center justify-center py-6">
                 <ThinkingIndicator />
               </div>
@@ -986,7 +988,7 @@ export function SessionPage() {
             style={{ minHeight: questionMinHeight }}
           >
             <CardContent ref={questionContent} className="space-y-5">
-              <QuestionProgress states={questionStates} />
+              <QuestionProgress states={questionStates} itemLabel={questionProgressLabel} />
               {isMixedReview ? (
                 <p className="text-sm text-muted-foreground">
                   From:{' '}

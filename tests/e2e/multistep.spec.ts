@@ -22,6 +22,9 @@ test('shows multistep context and the current part on desktop and mobile', async
   const index = await content;
   const multistep = index.multistepsById.get('fixture-gradient-path');
   if (!multistep) throw new Error('Fixture multistep was not indexed');
+  const firstPart = multistep.parts[0];
+  const topicTitle = firstPart ? index.conceptsById.get(firstPart.concept)?.title : undefined;
+  if (!topicTitle) throw new Error('Fixture multistep first part has no topic title');
   await db.delete(users);
   const [user] = await db
     .insert(users)
@@ -65,7 +68,11 @@ test('shows multistep context and the current part on desktop and mobile', async
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(`/session/${session.id}`);
   await expect(page.getByRole('heading', { name: multistep.title })).toBeVisible();
-  await expect(page.getByText('Part 1 of 3', { exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: topicTitle })).toBeVisible();
+  const questionCard = page.getByTestId('session-exercise');
+  await expect(questionCard).toBeVisible();
+  await expect(questionCard.getByText('Part 1 of 3', { exact: true })).toBeVisible();
+  await expect(questionCard.getByText('Question 1 of 3', { exact: true })).toHaveCount(0);
   const contextWord = multistep.context.match(/[A-Za-z]{4,}/)?.[0];
   if (!contextWord) throw new Error('Fixture multistep context is empty');
   await expect(page.getByText(new RegExp(contextWord, 'i')).first()).toBeVisible();
@@ -80,7 +87,8 @@ test('shows multistep context and the current part on desktop and mobile', async
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.reload();
-  await expect(page.getByText('Part 1 of 3', { exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: topicTitle })).toBeVisible();
+  await expect(questionCard.getByText('Part 1 of 3', { exact: true })).toBeVisible();
   const context = page.getByText('Problem context', { exact: true });
   await expect(context).toBeVisible();
   await context.click();
