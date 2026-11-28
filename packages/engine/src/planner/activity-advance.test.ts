@@ -38,7 +38,7 @@ function attemptRow(
 }
 
 async function createActivity(
-  kind: 'practice' | 'learn' | 'lab' | 'mixed_quiz' | 'paper',
+  kind: 'practice' | 'review' | 'learn' | 'lab' | 'mixed_quiz' | 'paper',
   exerciseIds = ['vectors-q1', 'vectors-q2'],
 ) {
   const store = memoryStore();
@@ -79,6 +79,61 @@ it('scores each question from its first answer', async () => {
 
   expect(await store.listXpEvents(learnerId, {})).toMatchObject([
     { sourceKey: `activity:${activity.id}`, amount: 5, reason: null },
+  ]);
+});
+
+it('scores only current exercise IDs after a review replaces a question', async () => {
+  const { store, activity } = await createActivity('review');
+  await store.insertAttempt(
+    learnerId,
+    attemptRow('removed-first', activity.id, 'vectors-q1', 0, 5_000),
+  );
+  await store.insertAttempt(
+    learnerId,
+    attemptRow('current-first', activity.id, 'vectors-q2', 1, 5_000),
+  );
+  await store.patchActivities(learnerId, { ids: [activity.id] }, { exerciseIds: ['vectors-q2'] });
+
+  await updateActivityAndAdvance(store, {
+    activityId: activity.id,
+    completed: true,
+    now,
+    userId: learnerId,
+    timeZone: 'UTC',
+  });
+
+  expect(await store.listXpEvents(learnerId, {})).toMatchObject([
+    { sourceKey: `activity:${activity.id}`, amount: 25, reason: 'perfect_bonus' },
+  ]);
+});
+
+it('still counts rushed answers to replaced review questions', async () => {
+  const exerciseIds = ['old-1', 'old-2', 'old-3', 'current'];
+  const { store, activity } = await createActivity('review', exerciseIds);
+  for (const [index, exerciseId] of exerciseIds.entries()) {
+    await store.insertAttempt(
+      learnerId,
+      attemptRow(
+        `recovered-${exerciseId}`,
+        activity.id,
+        exerciseId,
+        index === 3 ? 1 : 0,
+        index === 3 ? 5_000 : 3_000,
+      ),
+    );
+  }
+  await store.patchActivities(learnerId, { ids: [activity.id] }, { exerciseIds: ['current'] });
+
+  await updateActivityAndAdvance(store, {
+    activityId: activity.id,
+    completed: true,
+    now,
+    userId: learnerId,
+    timeZone: 'UTC',
+  });
+
+  expect(await store.listXpEvents(learnerId, {})).toMatchObject([
+    { sourceKey: `activity:${activity.id}`, amount: -10, reason: 'rushed_answers' },
   ]);
 });
 

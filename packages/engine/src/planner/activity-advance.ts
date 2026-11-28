@@ -37,13 +37,17 @@ export async function updateActivityAndAdvance(
         activityIds: [input.activityId],
       });
       if (activityAttempts.length > 0) {
+        const currentExerciseIds = new Set(activity.exerciseIds);
         const firstAttemptsByExercise = new Map<string, (typeof activityAttempts)[number]>();
         for (const attempt of [...activityAttempts].sort(
           (left, right) =>
             left.attemptNo - right.attemptNo ||
             left.createdAt.getTime() - right.createdAt.getTime(),
         )) {
-          if (!firstAttemptsByExercise.has(attempt.exerciseId)) {
+          if (
+            currentExerciseIds.has(attempt.exerciseId) &&
+            !firstAttemptsByExercise.has(attempt.exerciseId)
+          ) {
             firstAttemptsByExercise.set(attempt.exerciseId, attempt);
           }
         }
