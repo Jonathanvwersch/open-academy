@@ -1,6 +1,6 @@
 import type { ContentIndex } from '../course/types.js';
 import type { MasteryRecord } from '../memory/types.js';
-import type { SchedulerState } from '../planner/scheduler.js';
+import { multistepIdOf, type SchedulerState } from '../planner/scheduler.js';
 
 export function filterMasteryRecordsForContent(
   content: ContentIndex,
@@ -85,13 +85,7 @@ export function sessionActivityIsInContent(
     reason?: unknown;
   },
 ): boolean {
-  const multistepId =
-    typeof activity.reason === 'object' &&
-    activity.reason !== null &&
-    'multistepId' in activity.reason &&
-    typeof activity.reason.multistepId === 'string'
-      ? activity.reason.multistepId
-      : undefined;
+  const multistepId = multistepIdOf(activity.reason);
   const multistep = multistepId ? content.multistepsById.get(multistepId) : undefined;
   return (
     (!activity.conceptId || content.conceptsById.has(activity.conceptId)) &&

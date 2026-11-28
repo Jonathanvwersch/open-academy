@@ -89,6 +89,12 @@ export interface ActivityReason {
   summary: string;
 }
 
+export function multistepIdOf(reason: unknown): string | undefined {
+  if (typeof reason !== 'object' || reason === null) return undefined;
+  const id = (reason as { multistepId?: unknown }).multistepId;
+  return typeof id === 'string' ? id : undefined;
+}
+
 export interface PlannedActivity {
   kind: ActivityKind;
   conceptId?: string | null;

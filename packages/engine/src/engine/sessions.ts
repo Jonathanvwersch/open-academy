@@ -10,7 +10,7 @@ import { readLessonReviewStatus } from '../lessons/run-state.js';
 import { attemptAllowsRetry } from '../memory/retry.js';
 import { withReviewTopics } from '../planner/home-plan.js';
 import { attemptedExerciseIdsByActivity } from '../planner/review-topics.js';
-import type { SessionPreferences } from '../planner/scheduler.js';
+import { multistepIdOf, type SessionPreferences } from '../planner/scheduler.js';
 import { createSession, replacePlannedActivities } from '../planner/session-commands.js';
 import { updateSessionProgress } from '../planner/session-progress.js';
 import { localDateKey, xpGoalFor } from '../progress/xp.js';
@@ -81,11 +81,7 @@ function activeActivity(activities: SessionActivity[]) {
 }
 
 function multistepIdFor(activity: { kind: string; reason: unknown }) {
-  if (activity.kind !== 'multistep' || typeof activity.reason !== 'object' || !activity.reason) {
-    return undefined;
-  }
-  const id = (activity.reason as { multistepId?: unknown }).multistepId;
-  return typeof id === 'string' ? id : undefined;
+  return activity.kind === 'multistep' ? multistepIdOf(activity.reason) : undefined;
 }
 
 export function currentActivity(

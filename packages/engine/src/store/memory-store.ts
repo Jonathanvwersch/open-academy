@@ -2,6 +2,7 @@ import type { Dimension } from '../course/schemas.js';
 import { startOfNextCalendarDay } from '../memory/fsrs.js';
 import { TOPIC_SPEED_DECAY, TOPIC_SPEED_POLICY, type TopicSpeedEvidence } from '../memory/speed.js';
 import type { MasteryRecord } from '../memory/types.js';
+import { multistepIdOf } from '../planner/scheduler.js';
 import type {
   Attempt,
   AttemptQuery,
@@ -1667,10 +1668,8 @@ function scopedStore(
           !activity.completedAt
         )
           return [];
-        const reason = activity.reason as { multistepId?: unknown } | null;
-        return typeof reason?.multistepId === 'string'
-          ? [{ multistepId: reason.multistepId, completedAt: activity.completedAt }]
-          : [];
+        const multistepId = multistepIdOf(activity.reason);
+        return multistepId ? [{ multistepId, completedAt: activity.completedAt }] : [];
       });
       const recall = new Set(query.recallExerciseIds);
       const recallRows = (state?.attempts ?? [])

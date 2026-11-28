@@ -7,7 +7,7 @@ import { parse, stringify } from 'yaml';
 import { parseCourses } from '../course/load.js';
 import type { ContentIndex } from '../course/types.js';
 import { initialMastery } from '../memory/types.js';
-import { planSession, replan, type SchedulerState } from './scheduler.js';
+import { multistepIdOf, planSession, replan, type SchedulerState } from './scheduler.js';
 
 const fixtureDirectory = fileURLToPath(
   new URL('../../../../tests/fixtures/content', import.meta.url),
@@ -35,6 +35,12 @@ async function readYamlFiles(directory: string): Promise<Record<string, string>>
 
 beforeAll(async () => {
   fixtureFiles = await readYamlFiles(fixtureDirectory);
+});
+
+it('extracts a multistep id from an unknown reason', () => {
+  expect(multistepIdOf({ multistepId: 'fixture-gradient-path' })).toBe('fixture-gradient-path');
+  expect(multistepIdOf({ multistepId: 1 })).toBeUndefined();
+  expect(multistepIdOf(null)).toBeUndefined();
 });
 
 function contentWithSupplemental(supplementalIds: ReadonlySet<string>): ContentIndex {
