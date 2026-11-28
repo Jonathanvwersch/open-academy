@@ -58,7 +58,6 @@ export interface SessionActivity {
     conceptTitle: string;
     lessonAvailable: boolean;
   };
-  reason?: unknown;
   lessonRunner?: boolean;
   lessonQuiz?: boolean;
   lastAttempt?: {
