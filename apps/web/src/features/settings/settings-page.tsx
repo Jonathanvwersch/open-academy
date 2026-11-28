@@ -95,7 +95,7 @@ export function SettingsPage() {
             <CardDescription>Set how many minutes you aim to study each day.</CardDescription>
           </CardHeader>
           <CardContent className="@container/study-goal space-y-6">
-            <div className="grid gap-x-2 gap-y-4 @min-[12.5rem]/study-goal:grid-cols-2 @min-[32rem]/study-goal:grid-cols-4 @min-[32rem]/study-goal:gap-x-4">
+            <div className="grid gap-x-2 gap-y-4 @min-[13rem]/study-goal:grid-cols-2 @min-[32rem]/study-goal:grid-cols-4 @min-[32rem]/study-goal:gap-x-4">
               {studyDays.map((day) => (
                 <div key={day} className="grid gap-2.5">
                   <Label htmlFor={day}>{day[0].toUpperCase() + day.slice(1)}</Label>
