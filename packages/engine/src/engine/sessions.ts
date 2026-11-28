@@ -195,10 +195,14 @@ export async function sessionById(request: EngineRequest, sessionId: string) {
           store.listXpEvents(userId, { since: sessionStartedAt, through: sessionEndedAt }),
           store.listXpEvents(userId, { localDate: todayLocal }),
         ]);
+        const activitySourceKeys = new Set(
+          session.activities.map((activity) => `activity:${activity.id}`),
+        );
         const activityResults = sessionEvents
           .filter(
             (event) =>
               event.kind === 'activity' &&
+              activitySourceKeys.has(event.sourceKey) &&
               (event.reason === 'perfect_bonus' || event.reason === 'rushed_answers'),
           )
           .sort(
