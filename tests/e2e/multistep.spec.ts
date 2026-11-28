@@ -102,6 +102,42 @@ test('shows multistep context and the current part on desktop and mobile', async
     path: 'test-results/screenshots/multistep/mobile.png',
     fullPage: true,
   });
+
+  await page.getByLabel('Your answer').fill('0');
+  await questionCard.getByRole('button', { name: 'Submit answer' }).click();
+  await expect(page.getByText('Not quite', { exact: true })).toBeVisible();
+  await questionCard.getByRole('button', { name: 'Continue', exact: true }).click();
+  await expect(questionCard.getByText('Part 2 of 3', { exact: true })).toBeVisible();
+  await expect(page.getByTestId('exercise-prompt')).toContainText(
+    'second component of the gradient',
+  );
+
+  await page.reload();
+  await expect(questionCard.getByText('Part 2 of 3', { exact: true })).toBeVisible();
+  await expect(page.getByTestId('exercise-prompt')).toContainText(
+    'second component of the gradient',
+  );
+
+  await page.getByLabel('Your answer').fill('6');
+  await questionCard.getByRole('button', { name: 'Submit answer' }).click();
+  await expect(page.getByText('Correct', { exact: true })).toBeVisible();
+  await questionCard.getByRole('button', { name: 'Continue', exact: true }).click();
+  await expect(questionCard.getByText('Part 3 of 3', { exact: true })).toBeVisible();
+
+  await page.getByLabel('Your answer').fill('-1');
+  await questionCard.getByRole('button', { name: 'Submit answer' }).click();
+  await expect(page.getByText('Correct', { exact: true })).toBeVisible();
+  const completedResponse = await page.request.get(`/api/sessions/${session.id}`);
+  await expect(completedResponse).toBeOK();
+  const completedPayload = await completedResponse.json();
+  expect(completedPayload.activities[0]).toMatchObject({
+    kind: 'multistep',
+    status: 'completed',
+    progress: {
+      completedExerciseIds: multistep.parts.map(({ exercise }) => exercise.id),
+    },
+  });
+
   await testInfo.attach('multistep session id', {
     body: session.id,
     contentType: 'text/plain',
