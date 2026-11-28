@@ -1,4 +1,4 @@
-import type { CourseQueueStatus } from '../api/course.js';
+import type { CourseQueueStatus, CourseTopic } from '../api/course.js';
 import { orderCourseIdsBySubject } from '../course/course-order.js';
 import { subjectForCourse } from '../course/index.js';
 import type { ContentIndex, IndexedConcept, IndexedCourse } from '../course/types.js';
@@ -13,6 +13,7 @@ import {
   masteryKey,
   projectReady,
 } from '../graph/prerequisites.js';
+import { MAXIMUM_INTERVAL_DAYS } from '../memory/fsrs.js';
 import type { MasteryRecord } from '../memory/types.js';
 import {
   currentPlacementCredit,
@@ -20,13 +21,49 @@ import {
   withdrawnPlacementCredit,
 } from '../placement/grants.js';
 import { currentLearnerUnit, type SchedulerState } from '../planner/scheduler.js';
+import type { StoredReviewCard } from '../store/learner-store.js';
 import type { LessonRun } from '../store/lesson-store.js';
+
+const DAY_MS = 86_400_000;
+const HOUR_MS = 3_600_000;
 
 type MasteryRecords = MasteryRecord[];
 type RunRecords = LessonRun[];
 type PaperStatuses = Map<string, 'not_started' | 'reading' | 'completed'>;
 type ProjectStatuses = Map<string, 'not_started' | 'in_progress' | 'completed'>;
 type EnrollmentStatus = 'not_started' | 'active' | 'paused' | 'completed';
+type ReviewCardsByConcept = ReadonlyMap<string, readonly StoredReviewCard[]>;
+
+function groupActiveReviewCards(cards: readonly StoredReviewCard[]): ReviewCardsByConcept {
+  const byConcept = new Map<string, StoredReviewCard[]>();
+  for (const card of cards) {
+    if (card.suspendedAt !== null) continue;
+    const conceptCards = byConcept.get(card.conceptId) ?? [];
+    conceptCards.push(card);
+    byConcept.set(card.conceptId, conceptCards);
+  }
+  return byConcept;
+}
+
+function fullMastery(cards: readonly StoredReviewCard[]): boolean {
+  const minimumGap = MAXIMUM_INTERVAL_DAYS * DAY_MS - HOUR_MS;
+  return (
+    cards.length > 0 &&
+    cards.every(
+      (card) =>
+        card.lastReviewAt !== null &&
+        card.dueAt.getTime() - card.lastReviewAt.getTime() >= minimumGap,
+    )
+  );
+}
+
+function nextReviewAt(cards: readonly StoredReviewCard[]): string | undefined {
+  const earliest = cards.reduce<Date | undefined>(
+    (current, card) => (!current || card.dueAt < current ? card.dueAt : current),
+    undefined,
+  );
+  return earliest?.toISOString();
+}
 
 export type PlacementCreditSet = ReadonlySet<string> & {
   readonly withdrawn?: ReadonlySet<string>;
@@ -270,6 +307,7 @@ function buildUnits(
   projectStatuses: ProjectStatuses,
   placedOutConcepts: PlacementCreditSet,
   remediationFlags: SchedulerState['remediationFlags'],
+  reviewCardsByConcept: ReviewCardsByConcept,
 ) {
   const topicState = courseTopicState(
     index,
@@ -337,6 +375,8 @@ function buildUnits(
         }
         const { status, dimensionStates, placedOut, movedBack, missingPrereqs, retry } =
           topicState(concept);
+        const reviewCards = reviewCardsByConcept.get(conceptId) ?? [];
+        const nextReview = nextReviewAt(reviewCards);
         const needs = missingPrereqs
           .sort((left, right) => compareOutlinePosition(left.id, right.id, index, course.id))
           .map((prerequisite) => ({
@@ -353,6 +393,12 @@ function buildUnits(
         const nextConcepts = outlineConcepts.filter((candidate) =>
           candidate.prereqs.some((prerequisite) => prerequisite.id === concept.id),
         );
+        const mastery: CourseTopic['mastery'] =
+          status === 'complete'
+            ? fullMastery(reviewCards)
+              ? 'Full mastery'
+              : 'Baseline mastery'
+            : masteryLabel(lowestMasteryState(dimensionStates));
         return {
           number: courseTopicPosition(unitIndex, topicIndex),
           conceptId,
@@ -360,7 +406,8 @@ function buildUnits(
           hasLesson: index.lessonsByConcept.has(concept.id),
           status,
           ...(retry ? { retry } : {}),
-          mastery: masteryLabel(lowestMasteryState(dimensionStates)),
+          mastery,
+          ...(nextReview ? { nextReviewAt: nextReview } : {}),
           placedOut,
           ...(movedBack ? { movedBack } : {}),
           buildsOn,
@@ -391,9 +438,11 @@ export function buildCoursePayload(
     placementRunId: null,
   },
   remediationFlags: SchedulerState['remediationFlags'] = [],
+  reviewCards: readonly StoredReviewCard[] = [],
 ) {
   const activeCourse = activeCourseFor(index, activeCourseId);
   const resolvedCourseId = activeCourse?.id;
+  const reviewCardsByConcept = groupActiveReviewCards(reviewCards);
   const units = activeCourse
     ? buildUnits(
         index,
@@ -404,6 +453,7 @@ export function buildCoursePayload(
         projectStatuses,
         placedOutConcepts,
         remediationFlags,
+        reviewCardsByConcept,
       )
     : [];
   const done = (topic: { status: string }) => topic.status === 'complete';
@@ -417,6 +467,7 @@ export function buildCoursePayload(
       projectStatuses,
       placedOutConcepts,
       remediationFlags,
+      reviewCardsByConcept,
     ).flatMap((unit) => unit.topics);
     return {
       id: course.id,
@@ -450,6 +501,7 @@ export function buildCoursePayload(
                 projectStatuses,
                 placedOutConcepts,
                 remediationFlags,
+                reviewCardsByConcept,
               )
                 .flatMap((unit) => unit.topics)
                 .filter((topic) => topic.conceptId === concept.id)

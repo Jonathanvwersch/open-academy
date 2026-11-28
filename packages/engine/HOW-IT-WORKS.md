@@ -54,10 +54,11 @@ The learner does the steps in order. Each step has a worked example, then questi
 - A step earns 10 XP if it passes in 2 questions, 9 in 3, 8 in 4 and 7 in 5 or more. **[Ours]**
 - After 3 wrong answers on one step, the lesson stops. **[MA]** (the number 3 is ours) The learner can try the lesson again the next day.
 - If the lesson stops again at the same step or an earlier step, the engine opens a review for each key prerequisite of that step. **[MA]** The lesson stays locked until those reviews are done.
-- After the last step, the learner answers an "Explain it" written question.
+- After the last step, the learner answers an "Explain it" written question. **[Ours]**
 - Then the learner takes the lesson quiz. A 1-step lesson gives 6 questions. A 2-step lesson gives 3 for each step. A 3- or 4-step lesson gives 2 for each step. **[Ours]**
 - The pass mark is 80%. **[Ours]** If the learner fails, they practise each step that had a wrong answer, then take a new quiz.
-- When the learner passes the quiz for the first time, the topic is complete and gets its first review card.
+- Math Academy completes a topic once each knowledge point is passed (The Math Academy Way p.75); we add the quiz as an extra check.
+- When the learner passes the quiz for the first time, the topic is complete and gets its first review card. **[Ours]**
 - If a saved question was removed from the course, keep the learner's past grades. Replace a pending step question through normal selection. In an open quiz, replace an unanswered question with an unused question from the topic if one exists. Otherwise drop that item. Keep the grade and record the assessment once on Submit, even if the question is gone. If no questions remain, discard the open quiz without recording a grade. The learner can start a new quiz using the current questions. **[Ours]**
 - Save the topics planned for a review. Keep the questions that still exist. Fill gaps in mixed review coverage from the planned topics first. Use other due topics only for slots that remain. For an older review without saved topics, look at the remaining questions and saved attempts. If no eligible questions remain, let the learner continue. Earned review XP still counts once. **[Ours]**
 - When a recovered review ends, rate cards from saved answers, including answers to deleted questions. A card without an answer keeps its due date. If the target time is gone, do not count the answer as slow. **[Ours]**
@@ -74,6 +75,11 @@ Each topic has a mastery state for each of its dimensions (conceptual, math, imp
 - If the second independent answer comes 3 or more days after the first, the state becomes `retained`.
 - An independent wrong answer moves `retained` down to `independent`, and `independent` down to `assisted`. `introduced` and `assisted` do not go down. A provisional `independent` state goes back to `introduced`.
 - Hints reduce the credit for an answer. AI-graded and self-graded answers give at most half credit. **[Ours]**
+- **Baseline mastery** means the learner passed each knowledge point in the topic. **[MA]**
+- **Full mastery** means spaced reviews have built long-term retention over months. **[MA]**
+- A completed topic has full mastery only when it has at least one active review card and every card has a last review date and a gap at the 60-day cap. Allow one hour of slack for scheduler fuzz and daylight saving time. **[Ours]**
+- Otherwise, a completed topic has baseline mastery. Its next review is the earliest due date on an active card. **[Ours]**
+- The internal `retained` state is ours. It is not shown as a separate mastery level; an incomplete topic in that state shows as "Proficient". **[Ours]**
 
 ## 6. Spaced reviews (`memory/fsrs.ts`)
 

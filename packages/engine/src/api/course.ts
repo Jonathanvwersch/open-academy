@@ -167,7 +167,14 @@ export interface CourseTopic {
   };
   placedOut: boolean;
   movedBack?: boolean;
-  mastery: 'Not started' | 'Attempted' | 'Familiar' | 'Proficient' | 'Mastered';
+  mastery:
+    | 'Not started'
+    | 'Attempted'
+    | 'Familiar'
+    | 'Proficient'
+    | 'Baseline mastery'
+    | 'Full mastery';
+  nextReviewAt?: string;
   needs?: Array<{ id: string; title: string; quiz?: boolean }>;
   buildsOn: Array<{ id: string; title: string }>;
   leadsTo: Array<{ id: string; title: string }>;

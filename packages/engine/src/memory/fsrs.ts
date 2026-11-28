@@ -3,11 +3,13 @@ import { createEmptyCard, fsrs, generatorParameters, Rating } from 'ts-fsrs';
 
 export type ReviewRating = 'again' | 'hard' | 'good';
 
+export const MAXIMUM_INTERVAL_DAYS = 60;
+
 export function fsrsScheduler(enableFuzz = true) {
   return fsrs(
     generatorParameters({
       request_retention: 0.9,
-      maximum_interval: 60,
+      maximum_interval: MAXIMUM_INTERVAL_DAYS,
       enable_short_term: false,
       enable_fuzz: enableFuzz,
     }),
@@ -120,7 +122,8 @@ export function scheduleReviewWithDetails(
   const scale = speed !== 1 && safeRating !== Rating.Again;
   const dayMs = 86_400_000;
   const dueTime = scale
-    ? now.getTime() + Math.min(60 * dayMs, (rawDueAt.getTime() - now.getTime()) * speed)
+    ? now.getTime() +
+      Math.min(MAXIMUM_INTERVAL_DAYS * dayMs, (rawDueAt.getTime() - now.getTime()) * speed)
     : rawDueAt.getTime();
   const due = new Date(Math.max(earliestDue.getTime(), dueTime));
   return {

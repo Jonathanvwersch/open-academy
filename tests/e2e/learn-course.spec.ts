@@ -1,6 +1,7 @@
 import { mkdirSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { LessonSchema, normalizeLesson } from '@open-academy/engine/internal/course/schemas';
+import { newReviewCard } from '@open-academy/engine/internal/memory/fsrs';
 import { expect, type Page, test } from '@playwright/test';
 import { eq } from 'drizzle-orm';
 import { parse } from 'yaml';
@@ -12,6 +13,7 @@ import {
   mastery,
   projectProgress,
   projectSubmissions,
+  reviewCards,
   sessionActivities,
   studySessions,
   users,
@@ -34,6 +36,7 @@ const chooseLessonScreenshotDir = 'test-results/screenshots/screenshots/choose-l
 const failedQuizScreenshotDir = 'test-results/screenshots/failed-quiz';
 const courseModelScreenshotDir = 'test-results/screenshots/courses';
 const restartTopicScreenshotDir = 'test-results/screenshots/restart-topic';
+const masteryLevelsScreenshotDir = 'test-results/screenshots/mastery-levels';
 mkdirSync(screenshotDir, { recursive: true });
 mkdirSync(brandScreenshotDir, { recursive: true });
 mkdirSync(courseStructureScreenshotDir, { recursive: true });
@@ -48,6 +51,7 @@ mkdirSync(chooseLessonScreenshotDir, { recursive: true });
 mkdirSync(failedQuizScreenshotDir, { recursive: true });
 mkdirSync(courseModelScreenshotDir, { recursive: true });
 mkdirSync(restartTopicScreenshotDir, { recursive: true });
+mkdirSync(masteryLevelsScreenshotDir, { recursive: true });
 let userId = '';
 
 test.beforeEach(async ({ page }) => {
@@ -1228,16 +1232,70 @@ test('Course marks completed lessons green and links the whole row', async ({ pa
     updatedAt: new Date('2026-01-01T10:10:00.000Z'),
     completedAt: new Date('2026-01-01T10:10:00.000Z'),
   });
+  const lastReviewAt = new Date();
+  const reviewDates = new Map<string, Date>();
+  for (const [conceptId, daysFromToday] of [
+    ['vectors', 10],
+    ['derivatives', -1],
+    ['linear-algebra', 1],
+  ] as const) {
+    const dueAt = new Date(lastReviewAt);
+    dueAt.setDate(dueAt.getDate() + daysFromToday);
+    reviewDates.set(conceptId, dueAt);
+  }
+  const completedTopics = [
+    ['vectors', ['conceptual', 'math', 'transfer']],
+    ['derivatives', ['conceptual', 'math', 'transfer']],
+    ['linear-algebra', ['conceptual', 'math', 'implementation']],
+  ] as const;
+  await db.insert(mastery).values(
+    completedTopics.flatMap(([conceptId, dimensions]) =>
+      dimensions.map((dimension) => ({
+        userId,
+        conceptId,
+        dimension,
+        state: 'assisted' as const,
+      })),
+    ),
+  );
   await db.insert(mastery).values([
-    { userId, conceptId: 'vectors', dimension: 'conceptual', state: 'assisted' },
-    { userId, conceptId: 'vectors', dimension: 'math', state: 'assisted' },
-    { userId, conceptId: 'vectors', dimension: 'transfer', state: 'assisted' },
+    {
+      userId,
+      conceptId: 'supervised-learning',
+      dimension: 'conceptual',
+      state: 'introduced',
+    },
+    {
+      userId,
+      conceptId: 'supervised-learning',
+      dimension: 'math',
+      state: 'introduced',
+    },
   ]);
+  await db.insert(reviewCards).values(
+    [...reviewDates].map(([conceptId, dueAt]) => ({
+      userId,
+      conceptId,
+      dimension: 'math',
+      fsrs: newReviewCard(lastReviewAt),
+      dueAt,
+      lastReviewAt,
+      reps: 1,
+      lapses: 0,
+      suspendedAt: null,
+    })),
+  );
   await page.goto('/courses/fixture-course');
   const completedRow = page.getByRole('link', { name: /1\.1.*Vectors/ });
   await expect(completedRow).toContainText('Complete');
-  await expect(completedRow).toContainText('Mastery: Familiar');
+  await expect(completedRow).toContainText('Baseline mastery · Next review in 10 days');
   await expect(completedRow).toHaveClass(/emerald/);
+  const dueTodayRow = page.getByRole('link', { name: /1\.2.*Derivatives/ });
+  const dueTomorrowRow = page.getByRole('link', { name: /1\.3.*Linear algebra for ML/ });
+  await expect(dueTodayRow).toContainText('Baseline mastery · Review due today');
+  await expect(dueTomorrowRow).toContainText('Baseline mastery · Next review tomorrow');
+  const incompleteRow = page.getByRole('link', { name: /1\.4.*Supervised learning/ });
+  await expect(incompleteRow).toContainText('Mastery: Attempted');
   await expect(
     page.locator('[data-slot="sidebar"][aria-label="Tutor"] [data-slot="sidebar-container"]'),
   ).toBeHidden();
@@ -1245,6 +1303,15 @@ test('Course marks completed lessons green and links the whole row', async ({ pa
     path: `${screenshotDir}/course-closed-1280x720.png`,
   });
   await page.screenshot({ path: `${screenshotDir}/course-complete-row.png`, fullPage: true });
+  await page.screenshot({
+    path: `${masteryLevelsScreenshotDir}/desktop.png`,
+    fullPage: true,
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.screenshot({
+    path: `${masteryLevelsScreenshotDir}/mobile.png`,
+    fullPage: true,
+  });
   await completedRow.click();
   await expect(page).toHaveURL(/\/lessons\/vectors$/);
 });
