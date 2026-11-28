@@ -75,6 +75,7 @@ it('validates multistep parts against the outline and exercise rules', async () 
       'multistep part exercise must not be a template',
       'multistep part exercise must not be type explain',
       'dimension "implementation" is not supported by concept "derivatives"',
+      'multiple-choice exercise must have at least one correct option',
     ]),
   );
 

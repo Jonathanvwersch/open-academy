@@ -240,6 +240,121 @@ function addIssue(issues: ContentIssue[], file: string, id: string, message: str
   issues.push({ file, id: id || '<file>', message });
 }
 
+type ExerciseDefinition = ContentSourceData['exercises'][number]['value'];
+
+function validateExerciseRules(exercise: ExerciseDefinition, file: string, issues: ContentIssue[]) {
+  if (exercise.type === 'explain') {
+    const requiredCount = exercise.rubric.filter((criterion) => criterion.required).length;
+    const totalCount = exercise.rubric.length;
+    if (requiredCount > 4 || totalCount > 6) {
+      addIssue(
+        issues,
+        file,
+        exercise.id,
+        `explain rubric has ${requiredCount} required and ${totalCount} total criteria; limits are 4 required and 6 total`,
+      );
+    }
+  }
+  if (exercise.type === 'mc') {
+    if (!exercise.options.some((option) => option.correct)) {
+      addIssue(
+        issues,
+        file,
+        exercise.id,
+        'multiple-choice exercise must have at least one correct option',
+      );
+    }
+    const optionTexts = new Set<string>();
+    for (const option of exercise.options) {
+      const normalizedText = option.text.trim().toLowerCase();
+      if (optionTexts.has(normalizedText)) {
+        addIssue(issues, file, exercise.id, 'multiple-choice option texts must be unique');
+        break;
+      }
+      optionTexts.add(normalizedText);
+    }
+    if (exercise.role !== 'diagnostic' && exercise.role !== 'basics') {
+      for (const option of exercise.options) {
+        if (!option.correct && !option.feedback?.trim()) {
+          addIssue(
+            issues,
+            file,
+            exercise.id,
+            `incorrect option "${option.id}" must include feedback`,
+          );
+        }
+      }
+    }
+    for (const option of exercise.options) {
+      const mixedNumbers = mixedNumberFormatting(option.text);
+      if (mixedNumbers) {
+        addIssue(
+          issues,
+          file,
+          exercise.id,
+          `option "${option.id}" mixes plain and maths numbers (${JSON.stringify(mixedNumbers)}); write them all in maths, e.g. "$3$ and $-2$"`,
+        );
+      }
+      const plainNegative = plainNegativeNumber(option.text);
+      if (plainNegative) {
+        addIssue(
+          issues,
+          file,
+          exercise.id,
+          `option "${option.id}" writes a negative number in plain text (${JSON.stringify(plainNegative)}); write it in maths, e.g. "$-1$"`,
+        );
+      }
+    }
+  }
+  if (exercise.type === 'debug' && !exercise.fix_options.some((option) => option.correct)) {
+    addIssue(issues, file, exercise.id, 'debug exercise must have at least one correct fix option');
+  }
+  if (exercise.type === 'expression') {
+    if (!isTemplate(exercise)) {
+      const grade = gradeExpression(exercise, exercise.answer, { random: mulberry32(0x5eed1234) });
+      if (grade.status !== 'graded' || grade.correct !== 1) {
+        addIssue(
+          issues,
+          file,
+          exercise.id,
+          `expression answer does not grade as correct against itself: ${grade.feedback}`,
+        );
+      }
+    }
+    for (const commonWrong of exercise.common_wrong ?? []) {
+      try {
+        parseExpression(commonWrong.answer);
+      } catch (error) {
+        addIssue(
+          issues,
+          file,
+          exercise.id,
+          `common_wrong expression does not parse: ${messageOf(error)}`,
+        );
+      }
+    }
+  }
+  if (
+    exercise.role !== 'diagnostic' &&
+    !exercise.lesson_only &&
+    LESSON_CONTEXT_PROMPT.test(exercise.prompt)
+  ) {
+    addIssue(
+      issues,
+      file,
+      exercise.id,
+      'exercise prompt references lesson-only context; set lesson_only: true or make it stand alone',
+    );
+  }
+  if (containsPlainTextMath(exercise)) {
+    addIssue(issues, file, exercise.id, 'plain-text maths; wrap in $…$');
+  }
+  for (const text of stringValues(exercise)) {
+    validateSvgText(text, file, exercise.id, issues);
+    validateCurrencyText(text, file, exercise.id, issues);
+  }
+}
+
 function findCycles(data: ContentSourceData, issues: ContentIssue[]) {
   const concepts = new Map(data.concepts.map(({ value, file }) => [value.id, { value, file }]));
   const active = new Set<string>();
@@ -420,77 +535,7 @@ export function validateContent(data: ContentSourceData): ContentIssue[] {
     }
     seenExercises.add(value.id);
     exercises.set(value.id, { concept, file, value });
-    if (value.type === 'explain') {
-      const requiredCount = value.rubric.filter((criterion) => criterion.required).length;
-      const totalCount = value.rubric.length;
-      if (requiredCount > 4 || totalCount > 6) {
-        addIssue(
-          issues,
-          file,
-          value.id,
-          `explain rubric has ${requiredCount} required and ${totalCount} total criteria; limits are 4 required and 6 total`,
-        );
-      }
-    }
-    if (value.type === 'mc' && !value.options.some((option) => option.correct)) {
-      addIssue(
-        issues,
-        file,
-        value.id,
-        'multiple-choice exercise must have at least one correct option',
-      );
-    }
-    if (value.type === 'mc') {
-      const optionTexts = new Set<string>();
-      for (const option of value.options) {
-        const normalizedText = option.text.trim().toLowerCase();
-        if (optionTexts.has(normalizedText)) {
-          addIssue(issues, file, value.id, 'multiple-choice option texts must be unique');
-          break;
-        }
-        optionTexts.add(normalizedText);
-      }
-      if (value.role !== 'diagnostic' && value.role !== 'basics') {
-        for (const option of value.options) {
-          if (!option.correct && !option.feedback?.trim()) {
-            addIssue(
-              issues,
-              file,
-              value.id,
-              `incorrect option "${option.id}" must include feedback`,
-            );
-          }
-        }
-      }
-    }
-    if (value.type === 'debug' && !value.fix_options.some((option) => option.correct)) {
-      addIssue(issues, file, value.id, 'debug exercise must have at least one correct fix option');
-    }
-    if (value.type === 'expression') {
-      if (!isTemplate(value)) {
-        const grade = gradeExpression(value, value.answer, { random: mulberry32(0x5eed1234) });
-        if (grade.status !== 'graded' || grade.correct !== 1) {
-          addIssue(
-            issues,
-            file,
-            value.id,
-            `expression answer does not grade as correct against itself: ${grade.feedback}`,
-          );
-        }
-      }
-      for (const commonWrong of value.common_wrong ?? []) {
-        try {
-          parseExpression(commonWrong.answer);
-        } catch (error) {
-          addIssue(
-            issues,
-            file,
-            value.id,
-            `common_wrong expression does not parse: ${messageOf(error)}`,
-          );
-        }
-      }
-    }
+    validateExerciseRules(value, file, issues);
   }
 
   const seenMultisteps = new Set<string>();
@@ -529,18 +574,12 @@ export function validateContent(data: ContentSourceData): ContentIssue[] {
         addIssue(issues, file, exercise.id, 'duplicate exercise id');
       }
       seenExercises.add(exercise.id);
+      validateExerciseRules(exercise, file, issues);
       if (isTemplate(exercise)) {
         addIssue(issues, file, exercise.id, 'multistep part exercise must not be a template');
       }
       if (exercise.type === 'explain') {
         addIssue(issues, file, exercise.id, 'multistep part exercise must not be type explain');
-      }
-      if (containsPlainTextMath(exercise)) {
-        addIssue(issues, file, exercise.id, 'plain-text maths; wrap in $…$');
-      }
-      for (const text of stringValues(exercise)) {
-        validateSvgText(text, file, exercise.id, issues);
-        validateCurrencyText(text, file, exercise.id, issues);
       }
     }
     if (partConcepts.size < 2) {
@@ -1316,47 +1355,6 @@ function validateKnowledgePointContent(data: ContentSourceData, issues: ContentI
   }
 
   for (const { value: exercise, file } of data.exercises) {
-    if (
-      exercise.role !== 'diagnostic' &&
-      !exercise.lesson_only &&
-      LESSON_CONTEXT_PROMPT.test(exercise.prompt)
-    ) {
-      addIssue(
-        issues,
-        file,
-        exercise.id,
-        'exercise prompt references lesson-only context; set lesson_only: true or make it stand alone',
-      );
-    }
-    if (containsPlainTextMath(exercise)) {
-      addIssue(issues, file, exercise.id, 'plain-text maths; wrap in $…$');
-    }
-    if (exercise.type === 'mc') {
-      for (const option of exercise.options) {
-        const mixedNumbers = mixedNumberFormatting(option.text);
-        if (mixedNumbers) {
-          addIssue(
-            issues,
-            file,
-            exercise.id,
-            `option "${option.id}" mixes plain and maths numbers (${JSON.stringify(mixedNumbers)}); write them all in maths, e.g. "$3$ and $-2$"`,
-          );
-        }
-        const plainNegative = plainNegativeNumber(option.text);
-        if (plainNegative) {
-          addIssue(
-            issues,
-            file,
-            exercise.id,
-            `option "${option.id}" writes a negative number in plain text (${JSON.stringify(plainNegative)}); write it in maths, e.g. "$-1$"`,
-          );
-        }
-      }
-    }
-    for (const text of stringValues(exercise)) {
-      validateSvgText(text, file, exercise.id, issues);
-      validateCurrencyText(text, file, exercise.id, issues);
-    }
     if (exercise.role === 'practice' && references.get(exercise.id) !== 1) {
       addIssue(
         issues,

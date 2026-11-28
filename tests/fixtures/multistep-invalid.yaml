@@ -45,3 +45,17 @@ parts:
       rubric:
         - { id: result, criterion: Gives the result, weight: 1, required: true }
       exemplar: "The result is 4."
+  - concept: derivatives
+    exercise:
+      id: ms-invalid-no-correct-option
+      dimension: math
+      type: mc
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt: "Which value is correct?"
+      hints: []
+      solution: "The derivative is 4."
+      options:
+        - { id: three, text: "$3$", correct: false, feedback: "Check the derivative." }
+        - { id: five, text: "$5$", correct: false, feedback: "Check the derivative." }
