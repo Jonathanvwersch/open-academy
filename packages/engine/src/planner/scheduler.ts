@@ -1103,30 +1103,33 @@ function packWeekday(
     if (added) newConceptCount += 1;
   }
   let selectedMultisteps = 0;
-  const selectedReviewConcepts = new Set(
+  const dimensionKeysForExercises = (exerciseIds: readonly string[]) =>
+    exerciseIds.flatMap((exerciseId) => {
+      const exercise = content.exercisesById.get(exerciseId);
+      return exercise ? [`${exercise.concept}/${exercise.dimension}`] : [];
+    });
+  const selectedReviewDimensions = new Set(
     selected
       .filter(({ activity }) => activity.kind === 'review')
-      .flatMap(({ activity }) => (activity.conceptId ? [activity.conceptId] : [])),
+      .flatMap(({ activity }) => dimensionKeysForExercises(activity.exerciseIds)),
   );
+  const multistepReviewDimensions = new Set<string>();
   for (const candidate of candidates.filter(({ activity }) => activity.kind === 'multistep')) {
     if (selectedMultisteps >= SCHEDULER_CONFIG.multistep.maxPerSession) break;
-    const topicIds = candidate.activity.reason.topicIds ?? [];
-    if (topicIds.some((conceptId) => selectedReviewConcepts.has(conceptId))) continue;
-    if (add(candidate)) selectedMultisteps += 1;
+    const dimensionKeys = dimensionKeysForExercises(candidate.activity.exerciseIds);
+    if (dimensionKeys.some((key) => selectedReviewDimensions.has(key))) continue;
+    if (add(candidate)) {
+      selectedMultisteps += 1;
+      for (const key of dimensionKeys) {
+        selectedReviewDimensions.add(key);
+        multistepReviewDimensions.add(key);
+      }
+    }
   }
 
-  const replacedReviewConcepts = new Set(
-    selected
-      .filter(({ activity }) => activity.kind === 'multistep')
-      .flatMap(({ activity }) => activity.reason.topicIds ?? []),
-  );
   const reviewCandidateDetails = candidates
     .map((candidate, index) => ({ candidate, index }))
-    .filter(
-      ({ candidate }) =>
-        candidate.activity.kind === 'review' &&
-        !replacedReviewConcepts.has(candidate.activity.conceptId ?? ''),
-    )
+    .filter(({ candidate }) => candidate.activity.kind === 'review')
     .map((entry) => {
       const dimensions = new Set(
         entry.candidate.activity.exerciseIds.flatMap((exerciseId) => {
@@ -1140,6 +1143,11 @@ function packWeekday(
           dimensions.has(card.dimension) &&
           isDueToday(card.dueAt, now, timezone),
       );
+      const replacedByMultistep =
+        includedCards.length > 0 &&
+        includedCards.every((card) =>
+          multistepReviewDimensions.has(`${card.conceptId}/${card.dimension}`),
+        );
       const earliestDueAt =
         includedCards.length > 0
           ? Math.min(...includedCards.map((card) => Date.parse(card.dueAt)))
@@ -1150,6 +1158,7 @@ function packWeekday(
           : undefined;
       return {
         ...entry,
+        replacedByMultistep,
         earliestDueAt,
         currentRetrievability,
         overdue:
@@ -1157,7 +1166,8 @@ function packWeekday(
           (earliestDueAt !== undefined &&
             localDateKey(new Date(earliestDueAt), timezone) <= shiftLocalDateKey(localToday, -2)),
       };
-    });
+    })
+    .filter(({ replacedByMultistep }) => !replacedByMultistep);
   const byUrgency = (
     left: (typeof reviewCandidateDetails)[number],
     right: (typeof reviewCandidateDetails)[number],
@@ -2067,15 +2077,11 @@ function buildMultistepCandidate(
   if (state.multistepsAllowed === false || SCHEDULER_CONFIG.multistep.maxPerSession < 1)
     return undefined;
   const eligibleCourseIds = new Set(courseContexts.map(({ course }) => course.id));
-  const dueConceptIds = new Set(
-    state.cards
-      .filter(
-        (card) =>
-          card.fsrs &&
-          card.fsrs.state !== State.New &&
-          isDueToday(card.dueAt, now, state.timezone ?? 'UTC'),
-      )
-      .map((card) => card.conceptId),
+  const dueCards = state.cards.filter(
+    (card) =>
+      card.fsrs &&
+      card.fsrs.state !== State.New &&
+      isDueToday(card.dueAt, now, state.timezone ?? 'UTC'),
   );
   const recentCutoff = now.getTime() - SCHEDULER_CONFIG.multistep.repeatDays * 86_400_000;
   const recentlyCompleted = new Set(
@@ -2085,11 +2091,18 @@ function buildMultistepCandidate(
   );
   for (const multistep of content.multisteps) {
     const topicIds = [...new Set(multistep.parts.map(({ concept }) => concept))];
+    const testedDimensions = new Set(
+      multistep.parts.map(({ concept, exercise }) => `${concept}/${exercise.dimension}`),
+    );
+    const dueTopicIds = new Set(
+      dueCards
+        .filter((card) => testedDimensions.has(`${card.conceptId}/${card.dimension}`))
+        .map((card) => card.conceptId),
+    );
     if (
       !eligibleCourseIds.has(multistep.course) ||
       recentlyCompleted.has(multistep.id) ||
-      topicIds.filter((conceptId) => dueConceptIds.has(conceptId)).length <
-        SCHEDULER_CONFIG.multistep.minimumDueTopics ||
+      dueTopicIds.size < SCHEDULER_CONFIG.multistep.minimumDueTopics ||
       !topicIds.every((conceptId) => {
         const concept = content.conceptsById.get(conceptId);
         if (!concept || concept.status === 'stub') return false;
@@ -2111,7 +2124,7 @@ function buildMultistepCandidate(
         SCHEDULER_CONFIG.multistep.extraMinutes,
     );
     const terms = noTerms();
-    terms.review = topicIds.filter((conceptId) => dueConceptIds.has(conceptId)).length;
+    terms.review = dueTopicIds.size;
     const reason: ActivityReason = {
       courseId: multistep.course,
       multistepId: multistep.id,
