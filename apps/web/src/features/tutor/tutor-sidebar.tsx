@@ -55,6 +55,7 @@ import { Skeleton } from '../../components/ui/skeleton.js';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../components/ui/tooltip.js';
 import { useIsMobile } from '../../hooks/use-mobile.js';
 import { readBrowserStorage, writeBrowserStorage } from '../../lib/browser-storage.js';
+import { localDayOrdinal } from '../../lib/local-date.js';
 import {
   tutorStatusQueryOptions,
   tutorThreadQueryOptions,
@@ -219,10 +220,6 @@ interface LocalTutorMessage {
   status: 'sending' | 'failed';
   reason?: string;
   sendId: number;
-}
-
-function localDayOrdinal(date: Date): number {
-  return Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86_400_000);
 }
 
 function groupThreads(threads: TutorThreadSummary[]) {

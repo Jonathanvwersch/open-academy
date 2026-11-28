@@ -11,6 +11,7 @@ import {
 import { Badge } from '../../components/ui/badge.js';
 import { Button } from '../../components/ui/button.js';
 import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/card.js';
+import { localDayOrdinal } from '../../lib/local-date.js';
 import { paperStatusLabel } from '../papers/queries.js';
 import { useTutorSidebar } from '../tutor/tutor-sidebar.js';
 import { buildsOnLineItems, buildsOnLineText } from './builds-on-line.js';
@@ -26,6 +27,12 @@ import {
 } from './week-open-state.js';
 
 const CourseRoute = getRouteApi('/courses/$courseId');
+
+function nextReviewLabel(nextReviewAt: string): string {
+  const days = localDayOrdinal(new Date(nextReviewAt)) - localDayOrdinal(new Date());
+  if (days <= 0) return 'Review due today';
+  return days === 1 ? 'Next review tomorrow' : `Next review in ${days} days`;
+}
 
 function foundationSourceLabel(courseTitles: string[], hasMore: boolean): string {
   const titles = [...courseTitles, ...(hasMore ? ['others'] : [])];
@@ -288,63 +295,46 @@ export function CoursePage() {
                                 </p>
                                 <div className="flex flex-wrap items-center gap-2">
                                   {topic.hasLesson ? (
-                                    <>
-                                      {topic.retry ? (
-                                        <span className="text-xs text-muted-foreground">
-                                          {retryStatusLine(topic.retry)}
-                                        </span>
-                                      ) : topic.status === 'locked' ? (
-                                        <span className="text-xs text-muted-foreground">
-                                          {topic.needs?.some(
-                                            (prerequisite) => prerequisite.quiz,
-                                          ) ? (
-                                            <>
-                                              Pass the{' '}
-                                              {
-                                                topic.needs.find(
-                                                  (prerequisite) => prerequisite.quiz,
-                                                )?.title
-                                              }{' '}
-                                              quiz first
-                                            </>
-                                          ) : (
-                                            <>
-                                              Needs{' '}
-                                              {topic.needs
-                                                ?.map((prerequisite) => prerequisite.title)
-                                                .join(', ')}
-                                            </>
-                                          )}
-                                        </span>
-                                      ) : topic.status !== 'not_started' ? (
-                                        <Badge
-                                          variant="secondary"
-                                          className={
-                                            topic.status === 'complete'
-                                              ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
-                                              : topic.status === 'quiz'
-                                                ? 'border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200'
-                                                : ''
-                                          }
-                                        >
-                                          {topic.placedOut
-                                            ? 'Placed out'
-                                            : COURSE_STATUS_LABEL[topic.status]}
-                                        </Badge>
-                                      ) : null}
-                                      {topic.status !== 'locked' &&
-                                      topic.mastery !== 'Not started' ? (
-                                        <span
-                                          className={`text-xs ${
-                                            topic.status === 'complete'
-                                              ? 'text-emerald-700 dark:text-emerald-300'
-                                              : 'text-muted-foreground'
-                                          }`}
-                                        >
-                                          Mastery: {topic.mastery}
-                                        </span>
-                                      ) : null}
-                                    </>
+                                    topic.retry ? (
+                                      <span className="text-xs text-muted-foreground">
+                                        {retryStatusLine(topic.retry)}
+                                      </span>
+                                    ) : topic.status === 'locked' ? (
+                                      <span className="text-xs text-muted-foreground">
+                                        {topic.needs?.some((prerequisite) => prerequisite.quiz) ? (
+                                          <>
+                                            Pass the{' '}
+                                            {
+                                              topic.needs.find((prerequisite) => prerequisite.quiz)
+                                                ?.title
+                                            }{' '}
+                                            quiz first
+                                          </>
+                                        ) : (
+                                          <>
+                                            Needs{' '}
+                                            {topic.needs
+                                              ?.map((prerequisite) => prerequisite.title)
+                                              .join(', ')}
+                                          </>
+                                        )}
+                                      </span>
+                                    ) : topic.status !== 'not_started' ? (
+                                      <Badge
+                                        variant="secondary"
+                                        className={
+                                          topic.status === 'complete'
+                                            ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
+                                            : topic.status === 'quiz'
+                                              ? 'border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200'
+                                              : ''
+                                        }
+                                      >
+                                        {topic.placedOut
+                                          ? 'Placed out'
+                                          : COURSE_STATUS_LABEL[topic.status]}
+                                      </Badge>
+                                    ) : null
                                   ) : (
                                     <span className="text-xs text-muted-foreground">
                                       {topic.status === 'locked' ? (
@@ -372,9 +362,25 @@ export function CoursePage() {
                                           ·{' '}
                                         </>
                                       ) : null}
-                                      Lesson coming soon
+                                      {topic.status !== 'complete' ? 'Lesson coming soon' : null}
                                     </span>
                                   )}
+                                  {topic.status !== 'locked' && topic.mastery !== 'Not started' ? (
+                                    <span
+                                      className={`text-xs ${
+                                        topic.status === 'complete'
+                                          ? 'text-emerald-700 dark:text-emerald-300'
+                                          : 'text-muted-foreground'
+                                      }`}
+                                    >
+                                      {topic.status === 'complete'
+                                        ? topic.mastery
+                                        : `Mastery: ${topic.mastery}`}
+                                      {topic.status === 'complete' && topic.nextReviewAt
+                                        ? ` · ${nextReviewLabel(topic.nextReviewAt)}`
+                                        : null}
+                                    </span>
+                                  ) : null}
                                 </div>
                                 {topic.movedBack ? (
                                   <p className="text-xs text-muted-foreground">

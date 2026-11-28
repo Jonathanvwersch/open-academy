@@ -226,6 +226,7 @@ async function loadCourseSnapshot(reader: CourseReader, alwaysReadFlags: boolean
   const studyCourseIds = await reader.studyCourseIds();
   const [
     masteryRows,
+    reviewCards,
     activeCourseId,
     runsRaw,
     paperRows,
@@ -236,6 +237,7 @@ async function loadCourseSnapshot(reader: CourseReader, alwaysReadFlags: boolean
     initialFlags,
   ] = await Promise.all([
     store.listMastery(userId),
+    store.listReviewCards(userId, [...index.conceptsById.keys()], { activeOnly: true }),
     reader.activeCourseId(),
     store.listLessonRuns(userId),
     store.listPaperProgress(userId),
@@ -293,6 +295,7 @@ async function loadCourseSnapshot(reader: CourseReader, alwaysReadFlags: boolean
           startState.startedCourseIds,
           startState.courseStart,
           openRemediationFlags,
+          reviewCards,
         ),
       };
     },

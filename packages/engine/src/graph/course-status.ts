@@ -8,8 +8,10 @@ const masteryLabels = {
   introduced: 'Attempted',
   assisted: 'Familiar',
   independent: 'Proficient',
-  retained: 'Mastered',
+  retained: 'Proficient',
 } as const satisfies Record<MasteryState, string>;
+
+type MasteryLabel = (typeof masteryLabels)[MasteryState];
 
 export function lowestMasteryState(states: readonly MasteryState[]): MasteryState {
   return states.length
@@ -17,7 +19,7 @@ export function lowestMasteryState(states: readonly MasteryState[]): MasteryStat
     : 'not_assessed';
 }
 
-export function masteryLabel(state: MasteryState) {
+export function masteryLabel(state: MasteryState): MasteryLabel {
   return masteryLabels[state];
 }
 

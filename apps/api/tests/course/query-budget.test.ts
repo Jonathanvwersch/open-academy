@@ -30,15 +30,16 @@ afterAll(async () => {
   await client.end();
 });
 
-test('Course reads progress without loading review scheduling or attempt history', async () => {
+test('Course reads review cards without loading attempt history or remediation flags', async () => {
   const initialization = await app.request('/api/course');
   expect(initialization.status).toBe(200);
   statements = [];
   const response = await app.request('/api/course');
   expect(response.status).toBe(200);
   expect((await response.json()).units.length).toBeGreaterThan(0);
-  expect(statements.length).toBeLessThanOrEqual(8); // Steady-state membership uses no extra reads.
-  expect(statements.join('\n')).not.toMatch(/"review_cards"|"attempts"|"remediation_flags"/);
+  expect(statements.length).toBeLessThanOrEqual(9); // Review card metadata adds one bounded read.
+  expect(statements.join('\n')).toMatch(/"review_cards"/);
+  expect(statements.join('\n')).not.toMatch(/"attempts"|"remediation_flags"/);
 });
 
 test('tutor availability does not read any learning state', async () => {

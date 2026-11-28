@@ -12,7 +12,7 @@ describe('course mastery and status', () => {
     expect(masteryLabel('introduced')).toBe('Attempted');
     expect(masteryLabel('assisted')).toBe('Familiar');
     expect(masteryLabel('independent')).toBe('Proficient');
-    expect(masteryLabel('retained')).toBe('Mastered');
+    expect(masteryLabel('retained')).toBe('Proficient');
     expect(lowestMasteryState(['retained', 'assisted', 'independent'])).toBe('assisted');
     expect(lowestMasteryState([])).toBe('not_assessed');
   });
