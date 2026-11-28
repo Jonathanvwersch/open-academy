@@ -210,6 +210,7 @@ type ReviewSelectionTrace = {
   results: Map<string, ReviewSelectionResult>;
   coveringConceptIds: Map<string, string>;
   exerciseIds: Map<string, string[]>;
+  selectedExerciseIds: Map<string, string[]>;
   candidateMinutes: Map<string, number>;
   selectionOrder: string[];
   metrics: Map<
@@ -490,6 +491,7 @@ export function explainReviewSelection(
     results: new Map(),
     coveringConceptIds: new Map(),
     exerciseIds: new Map(),
+    selectedExerciseIds: new Map(),
     candidateMinutes: new Map(),
     selectionOrder: [],
     metrics: new Map(),
@@ -904,22 +906,23 @@ function packWeekday(
   ) => {
     if (!reviewSelectionTrace) return;
     reviewSelectionTrace.results.set(conceptId, result);
-    if (result === 'selected' || result === 'selected:overdue') {
+    const isSelected = result === 'selected' || result === 'selected:overdue';
+    if (isSelected) {
       reviewSelectionTrace.selectionOrder.push(conceptId);
     }
     if (coveringConceptId) {
       reviewSelectionTrace.coveringConceptIds.set(conceptId, coveringConceptId);
     }
     if (candidate) {
-      const exerciseIds =
-        result === 'selected' || result === 'selected:overdue'
-          ? [
-              ...new Set([
-                ...(reviewSelectionTrace.exerciseIds.get(conceptId) ?? []),
-                ...candidate.activity.exerciseIds,
-              ]),
-            ]
-          : candidate.activity.exerciseIds;
+      const exerciseIds = isSelected
+        ? [
+            ...new Set([
+              ...(reviewSelectionTrace.selectedExerciseIds.get(conceptId) ?? []),
+              ...candidate.activity.exerciseIds,
+            ]),
+          ]
+        : candidate.activity.exerciseIds;
+      if (isSelected) reviewSelectionTrace.selectedExerciseIds.set(conceptId, exerciseIds);
       reviewSelectionTrace.exerciseIds.set(conceptId, exerciseIds);
       reviewSelectionTrace.candidateMinutes.set(conceptId, candidate.adjustedMinutes);
     }
@@ -1136,20 +1139,6 @@ function packWeekday(
       for (const key of dimensionKeys) {
         selectedReviewDimensions.add(key);
         multistepReviewDimensions.add(key);
-      }
-      const exerciseIdsByConcept = new Map<string, string[]>();
-      for (const exerciseId of candidate.activity.exerciseIds) {
-        const conceptId = content.exercisesById.get(exerciseId)?.concept;
-        if (!conceptId) continue;
-        const exerciseIds = exerciseIdsByConcept.get(conceptId) ?? [];
-        exerciseIds.push(exerciseId);
-        exerciseIdsByConcept.set(conceptId, exerciseIds);
-      }
-      for (const [conceptId, exerciseIds] of exerciseIdsByConcept) {
-        recordReviewResult(conceptId, 'selected', {
-          ...candidate,
-          activity: { ...candidate.activity, exerciseIds },
-        });
       }
     }
   }
@@ -1685,6 +1674,23 @@ function packWeekday(
         coveredBy.set(dueId, conceptId);
         recordCoveredDueTopic(dueId, candidate);
       }
+    }
+  }
+
+  for (const candidate of selected.filter(({ activity }) => activity.kind === 'multistep')) {
+    const exerciseIdsByConcept = new Map<string, string[]>();
+    for (const exerciseId of candidate.activity.exerciseIds) {
+      const conceptId = content.exercisesById.get(exerciseId)?.concept;
+      if (!conceptId) continue;
+      const exerciseIds = exerciseIdsByConcept.get(conceptId) ?? [];
+      exerciseIds.push(exerciseId);
+      exerciseIdsByConcept.set(conceptId, exerciseIds);
+    }
+    for (const [conceptId, exerciseIds] of exerciseIdsByConcept) {
+      recordReviewResult(conceptId, 'selected', {
+        ...candidate,
+        activity: { ...candidate.activity, exerciseIds },
+      });
     }
   }
 
