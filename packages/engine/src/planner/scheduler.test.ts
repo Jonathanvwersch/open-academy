@@ -24,6 +24,15 @@ type ConceptsDocument = {
   concepts: Array<Record<string, unknown> & { id: string; supplemental?: true }>;
 };
 
+type FixtureMultistep = {
+  id: string;
+  title: string;
+  parts: Array<{
+    concept: string;
+    exercise: Record<string, unknown> & { id: string; est_minutes: number };
+  }>;
+};
+
 let fixtureFiles: Record<string, string>;
 
 async function readYamlFiles(directory: string): Promise<Record<string, string>> {
@@ -169,6 +178,136 @@ it('plans a multistep only for complete part concepts with two due topics', () =
     ),
   };
   expect(plannedMultisteps(content, incomplete)).toHaveLength(0);
+});
+
+it('rounds the full multistep duration up to a whole minute', () => {
+  const path = 'multisteps/fixture-gradient-path.yaml';
+  const document = parse(fixtureFiles[path] ?? '') as FixtureMultistep;
+  const firstPart = document.parts[0];
+  if (!firstPart) throw new Error('Fixture multistep has no parts');
+  firstPart.exercise.est_minutes = 2.5;
+  const content = parseCourses({ ...fixtureFiles, [path]: stringify(document) }, { validate: true });
+  const topics = [...new Set(document.parts.map(({ concept }) => concept))];
+  const [activity] = plannedMultisteps(content, multistepState(content, topics));
+
+  expect(activity?.plannedMinutes).toBe(
+    Math.ceil(document.parts.reduce((total, { exercise }) => total + exercise.est_minutes, 0) + 2),
+  );
+});
+
+it('counts only due cards whose concept and dimension are tested by a multistep part', () => {
+  const content = parseCourses(fixtureFiles, { validate: true });
+  const multistep = content.multisteps[0];
+  expect(multistep).toBeDefined();
+  if (!multistep) throw new Error('Fixture multistep was not indexed');
+  const topics = [...new Set(multistep.parts.map(({ concept }) => concept))];
+  const state = multistepState(content, topics);
+
+  const mismatchedDimensions = {
+    ...state,
+    cards: state.cards.map((card, index) =>
+      index === 0 ? card : { ...card, dimension: 'conceptual' as const },
+    ),
+  };
+
+  expect(plannedMultisteps(content, mismatchedDimensions)).toHaveLength(0);
+});
+
+it('keeps a due review when a multistep covers only another dimension of its concept', () => {
+  const content = parseCourses(fixtureFiles, { validate: true });
+  const multistep = content.multisteps[0];
+  expect(multistep).toBeDefined();
+  if (!multistep) throw new Error('Fixture multistep was not indexed');
+  const topics = [...new Set(multistep.parts.map(({ concept }) => concept))];
+  const baseState = multistepState(content, topics);
+  const derivativesMathCard = baseState.cards.find(({ conceptId }) => conceptId === 'derivatives');
+  if (!derivativesMathCard) throw new Error('No due derivatives card');
+  const state = {
+    ...baseState,
+    cards: [...baseState.cards, { ...derivativesMathCard, dimension: 'conceptual' as const }],
+  };
+  const plan = planSession(state, content, new Date('2026-01-01T12:00:00.000Z'), 300);
+  const review = plan.activities.find(
+    (activity) =>
+      activity.kind === 'review' &&
+      activity.exerciseIds.some((id) => {
+        const exercise = content.exercisesById.get(id);
+        return exercise?.concept === 'derivatives' && exercise.dimension === 'conceptual';
+      }),
+  );
+
+  expect(plan.activities.some((activity) => activity.kind === 'multistep')).toBe(true);
+  expect(review).toBeDefined();
+});
+
+it('counts multistep minutes against the same review cap as ordinary reviews', () => {
+  const content = parseCourses(fixtureFiles, { validate: true });
+  const multistep = content.multisteps[0];
+  expect(multistep).toBeDefined();
+  if (!multistep) throw new Error('Fixture multistep was not indexed');
+  const topics = [...new Set(multistep.parts.map(({ concept }) => concept))];
+  const baseState = multistepState(content, topics);
+  const derivativesMathCard = baseState.cards.find(({ conceptId }) => conceptId === 'derivatives');
+  if (!derivativesMathCard) throw new Error('No due derivatives card');
+  const state = {
+    ...baseState,
+    cards: [...baseState.cards, { ...derivativesMathCard, dimension: 'conceptual' as const }],
+  };
+  const now = new Date('2026-01-01T12:00:00.000Z');
+  const budget = 30;
+  const generousPlan = planSession(state, content, now, 300);
+  const generousReview = generousPlan.activities.find(
+    (activity) =>
+      activity.kind === 'review' &&
+      activity.exerciseIds.includes('derivatives-explain'),
+  );
+  const constrainedPlan = planSession(state, content, now, budget);
+  const reviewMinutes = constrainedPlan.activities
+    .filter((activity) => activity.kind === 'review' || activity.kind === 'multistep')
+    .reduce((total, activity) => total + activity.plannedMinutes, 0);
+
+  expect(generousReview).toBeDefined();
+  expect(constrainedPlan.activities.filter((activity) => activity.kind === 'multistep')).toHaveLength(
+    1,
+  );
+  expect(constrainedPlan.activities.some((activity) => activity.kind === 'review')).toBe(false);
+  expect(reviewMinutes).toBeLessThanOrEqual(Math.floor(budget * 0.3));
+});
+
+it('tries a later eligible multistep when the first candidate exceeds the budget', () => {
+  const path = 'multisteps/fixture-gradient-path.yaml';
+  const longDocument = parse(fixtureFiles[path] ?? '') as FixtureMultistep;
+  const shortDocument = parse(fixtureFiles[path] ?? '') as FixtureMultistep;
+  longDocument.id = 'fixture-long-gradient-path';
+  longDocument.title = 'Long gradient path';
+  for (const part of longDocument.parts) {
+    part.exercise.id = `long-${part.exercise.id}`;
+    part.exercise.est_minutes = 20;
+  }
+  shortDocument.id = 'fixture-short-gradient-path';
+  shortDocument.title = 'Short gradient path';
+  for (const part of shortDocument.parts) {
+    part.exercise.id = `short-${part.exercise.id}`;
+  }
+  const content = parseCourses(
+    {
+      ...fixtureFiles,
+      [path]: stringify(longDocument),
+      'multisteps/fixture-short-gradient-path.yaml': stringify(shortDocument),
+    },
+    { validate: true },
+  );
+  const topics = [...new Set(shortDocument.parts.map(({ concept }) => concept))];
+  const plan = planSession(
+    multistepState(content, topics),
+    content,
+    new Date('2026-01-01T12:00:00.000Z'),
+    30,
+  );
+  const multisteps = plan.activities.filter((activity) => activity.kind === 'multistep');
+
+  expect(multisteps).toHaveLength(1);
+  expect(multistepIdOf(multisteps[0]?.reason)).toBe('fixture-short-gradient-path');
 });
 
 it('explains multistep review coverage by part concept and dimension', () => {
