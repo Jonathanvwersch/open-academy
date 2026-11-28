@@ -9,6 +9,7 @@ export interface ProjectionCourse {
   topics: Array<{
     conceptId: string;
     status?: 'authored' | 'stub';
+    supplemental?: true;
     done: boolean;
     hardPrereqIds: string[];
     title?: string;
@@ -207,32 +208,37 @@ function nextAvailableTopic(
   doneConcepts: ReadonlySet<string>,
   spentBySubject: ReadonlyMap<string, number>,
 ) {
-  const frontCourseBySubject = new Map<
-    string,
-    { conceptId: string; courseId: string; subjectId: string; subjectOrder: number }
-  >();
-  courses.forEach((course) => {
-    const subjectId = course.subjectId ?? 'default';
-    if (frontCourseBySubject.has(subjectId) || !unfinishedCourses.has(course.id)) return;
-    const topic = course.topics.find(
-      (candidate) =>
-        !doneConcepts.has(candidate.conceptId) &&
-        candidate.hardPrereqIds.every((prereqId) => doneConcepts.has(prereqId)),
-    );
-    if (topic) {
-      frontCourseBySubject.set(subjectId, {
-        conceptId: topic.conceptId,
-        courseId: course.id,
-        subjectId,
-        subjectOrder: course.subjectOrder ?? Infinity,
-      });
-    }
-  });
-  return [...frontCourseBySubject.values()].sort(
-    (left, right) =>
-      (spentBySubject.get(left.subjectId) ?? 0) - (spentBySubject.get(right.subjectId) ?? 0) ||
-      left.subjectOrder - right.subjectOrder,
-  )[0];
+  for (const supplemental of [false, true]) {
+    const frontCourseBySubject = new Map<
+      string,
+      { conceptId: string; courseId: string; subjectId: string; subjectOrder: number }
+    >();
+    courses.forEach((course) => {
+      const subjectId = course.subjectId ?? 'default';
+      if (frontCourseBySubject.has(subjectId) || !unfinishedCourses.has(course.id)) return;
+      const topic = course.topics.find(
+        (candidate) =>
+          (candidate.supplemental === true) === supplemental &&
+          !doneConcepts.has(candidate.conceptId) &&
+          candidate.hardPrereqIds.every((prereqId) => doneConcepts.has(prereqId)),
+      );
+      if (topic) {
+        frontCourseBySubject.set(subjectId, {
+          conceptId: topic.conceptId,
+          courseId: course.id,
+          subjectId,
+          subjectOrder: course.subjectOrder ?? Infinity,
+        });
+      }
+    });
+    const nextTopic = [...frontCourseBySubject.values()].sort(
+      (left, right) =>
+        (spentBySubject.get(left.subjectId) ?? 0) - (spentBySubject.get(right.subjectId) ?? 0) ||
+        left.subjectOrder - right.subjectOrder,
+    )[0];
+    if (nextTopic) return nextTopic;
+  }
+  return undefined;
 }
 
 function spendOnTopic(
