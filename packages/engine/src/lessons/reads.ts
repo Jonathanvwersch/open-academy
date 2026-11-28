@@ -54,11 +54,16 @@ export async function readLessonReview(
   const concept = content.conceptsById.get(conceptId);
   if (!lesson || !concept) return respond({ error: 'Lesson not found' }, 404);
   const checkAnswers = Object.fromEntries(
-    lesson.blocks.flatMap((block) =>
-      block.kind === 'check' && block.exercise
-        ? [[block.exercise, content.exercisesById.get(block.exercise)?.solution ?? '']]
-        : [],
-    ),
+    lesson.blocks.flatMap((block) => {
+      const exercise =
+        block.kind === 'check' && block.exercise
+          ? content.exercisesById.get(block.exercise)
+          : undefined;
+      if (!exercise) return [];
+      return [
+        [exercise.id, exercise.type === 'explain' ? exercise.exemplar : (exercise.solution ?? '')],
+      ];
+    }),
   );
   const visibleChecks = lesson.blocks.filter(
     (block) =>
