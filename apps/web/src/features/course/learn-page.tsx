@@ -17,6 +17,10 @@ function formatXp(amount: number) {
   return `${amount < 0 ? '−' : '+'}${Math.abs(amount)}`;
 }
 
+function formatXpTotal(amount: number) {
+  return amount < 0 ? `−${Math.abs(amount)}` : String(amount);
+}
+
 export function LearnPage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -357,7 +361,7 @@ export function LearnPage() {
                 <div>
                   <p className="text-sm text-muted-foreground">XP today</p>
                   <p className="text-xl font-semibold">
-                    {formatXp(data.xp.today)}{' '}
+                    {formatXpTotal(data.xp.today)}{' '}
                     <span className="text-sm font-normal text-muted-foreground">
                       / {data.xp.goal} XP
                     </span>
@@ -365,7 +369,7 @@ export function LearnPage() {
                 </div>
                 <div className="text-right">
                   <p className="text-sm text-muted-foreground">Total XP</p>
-                  <p className="text-xl font-semibold">{formatXp(data.xp.total)}</p>
+                  <p className="text-xl font-semibold">{formatXpTotal(data.xp.total)}</p>
                 </div>
               </div>
               <Progress
@@ -378,7 +382,7 @@ export function LearnPage() {
             <div className="space-y-3 border-t pt-5">
               <div className="flex items-baseline justify-between">
                 <h2 className="text-sm font-medium">This week</h2>
-                <span className="text-sm text-muted-foreground">{formatXp(dayTotal)} XP</span>
+                <span className="text-sm text-muted-foreground">{formatXpTotal(dayTotal)} XP</span>
               </div>
               <div
                 aria-label="XP earned each day this week"
@@ -392,7 +396,7 @@ export function LearnPage() {
                     <div key={day.date} className="flex h-full min-w-0 flex-col justify-end gap-1">
                       <div
                         className="relative h-16 overflow-hidden rounded-sm bg-muted"
-                        title={`${formatXp(day.xp)} XP earned; goal ${day.goal} XP`}
+                        title={`${formatXpTotal(day.xp)} XP earned; goal ${day.goal} XP`}
                       >
                         <div
                           aria-hidden="true"
@@ -409,7 +413,7 @@ export function LearnPage() {
                         {weekdayLabel(day.date)}
                       </span>
                       <span className="sr-only">
-                        {day.date}: {formatXp(day.xp)} of {day.goal} XP
+                        {day.date}: {formatXpTotal(day.xp)} of {day.goal} XP
                       </span>
                     </div>
                   );
