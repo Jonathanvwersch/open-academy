@@ -911,7 +911,16 @@ function packWeekday(
       reviewSelectionTrace.coveringConceptIds.set(conceptId, coveringConceptId);
     }
     if (candidate) {
-      reviewSelectionTrace.exerciseIds.set(conceptId, candidate.activity.exerciseIds);
+      const exerciseIds =
+        result === 'selected' || result === 'selected:overdue'
+          ? [
+              ...new Set([
+                ...(reviewSelectionTrace.exerciseIds.get(conceptId) ?? []),
+                ...candidate.activity.exerciseIds,
+              ]),
+            ]
+          : candidate.activity.exerciseIds;
+      reviewSelectionTrace.exerciseIds.set(conceptId, exerciseIds);
       reviewSelectionTrace.candidateMinutes.set(conceptId, candidate.adjustedMinutes);
     }
     reviewSelectionTrace.metrics.set(conceptId, metrics());
@@ -1127,6 +1136,20 @@ function packWeekday(
       for (const key of dimensionKeys) {
         selectedReviewDimensions.add(key);
         multistepReviewDimensions.add(key);
+      }
+      const exerciseIdsByConcept = new Map<string, string[]>();
+      for (const exerciseId of candidate.activity.exerciseIds) {
+        const conceptId = content.exercisesById.get(exerciseId)?.concept;
+        if (!conceptId) continue;
+        const exerciseIds = exerciseIdsByConcept.get(conceptId) ?? [];
+        exerciseIds.push(exerciseId);
+        exerciseIdsByConcept.set(conceptId, exerciseIds);
+      }
+      for (const [conceptId, exerciseIds] of exerciseIdsByConcept) {
+        recordReviewResult(conceptId, 'selected', {
+          ...candidate,
+          activity: { ...candidate.activity, exerciseIds },
+        });
       }
     }
   }

@@ -7,7 +7,13 @@ import { parse, stringify } from 'yaml';
 import { parseCourses } from '../course/load.js';
 import type { ContentIndex } from '../course/types.js';
 import { initialMastery } from '../memory/types.js';
-import { multistepIdOf, planSession, replan, type SchedulerState } from './scheduler.js';
+import {
+  explainReviewSelection,
+  multistepIdOf,
+  planSession,
+  replan,
+  type SchedulerState,
+} from './scheduler.js';
 
 const fixtureDirectory = fileURLToPath(
   new URL('../../../../tests/fixtures/content', import.meta.url),
@@ -163,6 +169,29 @@ it('plans a multistep only for complete part concepts with two due topics', () =
     ),
   };
   expect(plannedMultisteps(content, incomplete)).toHaveLength(0);
+});
+
+it('explains multistep review coverage by part concept and dimension', () => {
+  const content = parseCourses(fixtureFiles, { validate: true });
+  const multistep = content.multisteps[0];
+  expect(multistep).toBeDefined();
+  if (!multistep) throw new Error('Fixture multistep was not indexed');
+  const topicIds = [...new Set(multistep.parts.map(({ concept }) => concept))];
+  const state = multistepState(content, topicIds);
+  const explanations = explainReviewSelection(
+    state,
+    content,
+    new Date('2026-01-01T12:00:00.000Z'),
+    300,
+  );
+
+  for (const { concept, exercise } of multistep.parts) {
+    expect(explanations.find(({ conceptId }) => conceptId === concept)).toMatchObject({
+      result: 'selected',
+      exerciseIds: expect.arrayContaining([exercise.id]),
+      exerciseDimensions: expect.arrayContaining([exercise.dimension]),
+    });
+  }
 });
 
 it('accepts placed-out part concepts and suppresses a recently completed multistep', () => {
