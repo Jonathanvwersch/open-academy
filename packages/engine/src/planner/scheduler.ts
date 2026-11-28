@@ -1992,14 +1992,14 @@ function generateCandidates(
     );
     if (candidate) candidates.push(candidate);
   }
-  const multistepCandidate = buildMultistepCandidate(
+  const multistepCandidates = buildMultistepCandidates(
     state,
     content,
     now,
     courseContexts,
     masteryByKey,
   );
-  if (multistepCandidate) candidates.push(multistepCandidate);
+  candidates.push(...multistepCandidates);
   const cardsByConcept = new Map<string, SchedulerState['cards']>();
   for (const card of state.cards) {
     const conceptCards = cardsByConcept.get(card.conceptId) ?? [];
@@ -2069,15 +2069,15 @@ function generateCandidates(
   return candidates;
 }
 
-function buildMultistepCandidate(
+function buildMultistepCandidates(
   state: SchedulerState,
   content: ContentIndex,
   now: Date,
   courseContexts: SchedulerCourseContext[],
   masteryByKey: Map<string, MasteryRecord>,
-): Candidate | undefined {
-  if (state.multistepsAllowed === false || SCHEDULER_CONFIG.multistep.maxPerSession < 1)
-    return undefined;
+): Candidate[] {
+  if (state.multistepsAllowed === false || SCHEDULER_CONFIG.multistep.maxPerSession < 1) return [];
+  const candidates: Candidate[] = [];
   const eligibleCourseIds = new Set(courseContexts.map(({ course }) => course.id));
   const dueCards = state.cards.filter(
     (card) =>
@@ -2134,7 +2134,7 @@ function buildMultistepCandidate(
       terms,
       summary: `Multistep problem: ${multistep.title}`,
     };
-    return {
+    candidates.push({
       activity: {
         kind: 'multistep',
         exerciseIds,
@@ -2145,9 +2145,9 @@ function buildMultistepCandidate(
       adjustedMinutes: plannedMinutes,
       newConcept: false,
       courseId: multistep.course,
-    };
+    });
   }
-  return undefined;
+  return candidates;
 }
 
 function buildReviewCandidateForConcept(
