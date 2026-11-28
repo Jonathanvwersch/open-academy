@@ -115,7 +115,7 @@ export function LearnPage() {
                   params={{ courseId: course.id }}
                   className="block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  <Card size="sm" className="transition-colors hover:border-primary/50">
+                  <Card size="sm" className="hover:border-primary/50">
                     <CardContent className="flex items-center justify-between gap-3">
                       <div className="min-w-0 space-y-1">
                         <h2 className="font-medium">{course.title}</h2>
@@ -155,7 +155,7 @@ export function LearnPage() {
     <section className="space-y-6">
       <h1 className="sr-only">Home</h1>
       <StreakCard streak={data.streak} />
-      <div className="grid gap-5 lg:grid-cols-2 lg:items-start">
+      <div className="grid gap-5 @min-[40rem]/page:grid-cols-2 @min-[40rem]/page:items-start">
         <div className="space-y-5">
           <Card>
             <CardHeader>

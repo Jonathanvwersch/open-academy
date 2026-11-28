@@ -527,7 +527,23 @@ test('tutor sidebar width resizes, persists, responds to the keyboard, and clamp
   const insetWidthBefore = await inset.evaluate((element) => element.getBoundingClientRect().width);
   await expect.poll(width).toBe(448);
 
-  const dragBy = async (amount: number) => {
+  const startCard = page.locator('#course-start-card');
+  const actionLayout = () =>
+    startCard.evaluate((element) => {
+      const card = element.getBoundingClientRect();
+      const actions = [...element.querySelectorAll('[data-pressable]')].map((action) =>
+        action.getBoundingClientRect(),
+      );
+      return actions.map((action) => ({
+        top: action.top,
+        leftPadding: action.left - card.left,
+        rightPadding: card.right - action.right,
+      }));
+    });
+  const [placementBefore, beginningBefore] = await actionLayout();
+  expect(placementBefore.top).toBeCloseTo(beginningBefore.top);
+
+  const startDrag = async (amount: number) => {
     const box = await separator.boundingBox();
     if (!box) throw new Error('Tutor resize separator is not visible');
     const x = box.x + box.width / 2;
@@ -535,16 +551,33 @@ test('tutor sidebar width resizes, persists, responds to the keyboard, and clamp
     await page.mouse.move(x, y);
     await page.mouse.down();
     await page.mouse.move(x - amount, y, { steps: 8 });
-    await page.mouse.up();
   };
 
-  await dragBy(200);
+  await startDrag(200);
+  await expect(separator).toHaveAttribute('data-dragging', '');
+  expect(await width()).toBe(448);
+  await page.keyboard.press('Escape');
+  await page.mouse.up();
+  await expect(separator).not.toHaveAttribute('data-dragging', '');
+  expect(await width()).toBe(448);
+
+  await startDrag(200);
+  await page.mouse.up();
   await expect.poll(width).toBe(648);
   await expect
     .poll(() => page.evaluate(() => localStorage.getItem('academy.tutor.width')))
     .toBe('648');
   const insetWidthAfter = await inset.evaluate((element) => element.getBoundingClientRect().width);
   expect(Math.abs(insetWidthBefore - insetWidthAfter - 200)).toBeLessThanOrEqual(4);
+  const [placementAfter, beginningAfter] = await actionLayout();
+  expect(beginningAfter.top).toBeGreaterThan(placementAfter.top);
+  for (const action of [placementAfter, beginningAfter]) {
+    expect(action.leftPadding).toBeGreaterThanOrEqual(24);
+    expect(action.rightPadding).toBeGreaterThanOrEqual(24);
+  }
+  await startCard.screenshot({
+    path: `${tutorSidebarScreenshotDir}/course-actions-with-tutor.png`,
+  });
   await page.screenshot({ path: `${tutorSidebarScreenshotDir}/widened.png` });
 
   await page.reload();

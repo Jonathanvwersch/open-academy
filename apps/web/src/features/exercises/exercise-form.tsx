@@ -338,7 +338,7 @@ export function ExerciseForm({
                       key={option.id}
                       htmlFor={optionId}
                       data-option-state={state}
-                      className={`flex min-h-12 items-start gap-3 rounded-lg border px-4 py-3 transition-colors focus-within:border-foreground/40 ${
+                      className={`flex min-h-12 items-start gap-3 rounded-lg border px-4 py-3 focus-within:border-foreground/40 ${
                         inputsLocked ? 'cursor-default' : 'cursor-pointer'
                       } ${optionClassName(state, selected.includes(option.id))}`}
                     >
@@ -380,7 +380,7 @@ export function ExerciseForm({
                       key={option.id}
                       htmlFor={optionId}
                       data-option-state={state}
-                      className={`flex min-h-12 items-start gap-3 rounded-lg border px-4 py-3 transition-colors focus-within:border-foreground/40 ${
+                      className={`flex min-h-12 items-start gap-3 rounded-lg border px-4 py-3 focus-within:border-foreground/40 ${
                         inputsLocked ? 'cursor-default' : 'cursor-pointer'
                       } ${optionClassName(state, selected.includes(option.id))}`}
                     >
@@ -405,7 +405,7 @@ export function ExerciseForm({
           </fieldset>
         ) : null}
         {exercise.type === 'debug' ? (
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-3 @min-[34rem]/page:grid-cols-2">
             <div className="grid gap-2.5">
               <Label htmlFor={`${exercise.id}-line`}>Buggy line</Label>
               <div className="relative">
@@ -508,7 +508,7 @@ export function ExerciseForm({
           onClick={primaryAction?.onClick}
           disabled={primaryAction?.disabled ?? disabled}
           loading={primaryAction?.loading ?? loading}
-          className={`${compactActions ? 'px-3' : 'min-w-48 px-4'} ${primaryAction ? 'max-w-full h-auto min-h-10 whitespace-normal' : 'h-10'}`}
+          className={`${compactActions ? 'px-3' : 'min-w-[min(12rem,100%)] px-4'} h-auto min-h-10 max-w-full text-center whitespace-normal`}
         >
           {primaryAction?.label ?? submitLabel}
         </Button>

@@ -297,7 +297,6 @@ export function TutorContextProvider({
   const newThreadId = useRef('');
   const [sidebarWidth, setSidebarWidth] = useState(initialSidebarWidth);
   const [viewportWidth, setViewportWidth] = useState(() => window.innerWidth);
-  const [isResizing, setIsResizing] = useState(false);
   const resizeStart = useRef<{
     pointerId: number;
     startX: number;
@@ -345,14 +344,6 @@ export function TutorContextProvider({
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
-  useEffect(() => {
-    if (!isResizing) return;
-    const previousUserSelect = document.body.style.userSelect;
-    document.body.style.userSelect = 'none';
-    return () => {
-      document.body.style.userSelect = previousUserSelect;
-    };
-  }, [isResizing]);
   useEffect(() => {
     if (!focusComposerOnOpen || !open || view !== 'conversation' || !routeAllowed) return;
     const frame = window.requestAnimationFrame(() => {
@@ -808,20 +799,29 @@ export function TutorContextProvider({
     setError('');
   };
   const handleResizePointerDown = (event: React.PointerEvent<HTMLHRElement>) => {
-    if (event.button !== 0 || isMobile) return;
+    if (event.button !== 0 || !event.isPrimary || isMobile || resizeStart.current) return;
     event.preventDefault();
-    event.currentTarget.setPointerCapture(event.pointerId);
+    const handle = event.currentTarget;
+    handle.focus({ preventScroll: true });
+    handle.setPointerCapture(event.pointerId);
+    handle.setAttribute('data-dragging', '');
     resizeStart.current = {
       pointerId: event.pointerId,
       startX: event.clientX,
       startWidth: sidebarWidth,
     };
-    setIsResizing(true);
   };
   const handleResizePointerMove = (event: React.PointerEvent<HTMLHRElement>) => {
     const start = resizeStart.current;
     if (!start || start.pointerId !== event.pointerId) return;
-    setSidebarWidth(clampSidebarWidth(start.startWidth + start.startX - event.clientX));
+    const width = clampSidebarWidth(start.startWidth + start.startX - event.clientX);
+    event.currentTarget.style.transform = `translateX(${start.startWidth - width}px)`;
+  };
+  const finishResize = (handle: HTMLHRElement, pointerId: number) => {
+    resizeStart.current = null;
+    handle.removeAttribute('data-dragging');
+    handle.style.removeProperty('transform');
+    if (handle.hasPointerCapture(pointerId)) handle.releasePointerCapture(pointerId);
   };
   const handleResizePointerUp = (event: React.PointerEvent<HTMLHRElement>) => {
     const start = resizeStart.current;
@@ -829,17 +829,22 @@ export function TutorContextProvider({
     const width = clampSidebarWidth(start.startWidth + start.startX - event.clientX);
     setSidebarWidth(width);
     writeBrowserStorage('localStorage', WIDTH_KEY, String(Math.round(width)));
-    resizeStart.current = null;
-    setIsResizing(false);
+    finishResize(event.currentTarget, event.pointerId);
   };
   const handleResizePointerCancel = (event: React.PointerEvent<HTMLHRElement>) => {
-    const start = resizeStart.current;
-    if (!start || start.pointerId !== event.pointerId) return;
-    setSidebarWidth(start.startWidth);
-    resizeStart.current = null;
-    setIsResizing(false);
+    if (resizeStart.current?.pointerId === event.pointerId) {
+      finishResize(event.currentTarget, event.pointerId);
+    }
   };
   const handleResizeKeyDown = (event: React.KeyboardEvent<HTMLHRElement>) => {
+    const drag = resizeStart.current;
+    if (drag) {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        finishResize(event.currentTarget, drag.pointerId);
+      }
+      return;
+    }
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
     const width = clampSidebarWidth(sidebarWidth + (event.key === 'ArrowLeft' ? 16 : -16));
@@ -862,7 +867,6 @@ export function TutorContextProvider({
         if (context.allowed && routeAllowed) setOpen(nextOpen);
       }}
       disableKeyboardShortcut={!context.allowed || !routeAllowed}
-      data-resizing={isResizing ? 'true' : undefined}
       className="min-h-0 flex-1"
       style={{ '--sidebar-width': `${sidebarWidth}px` } as React.CSSProperties}
     >
@@ -890,6 +894,7 @@ export function TutorContextProvider({
                 onPointerMove={handleResizePointerMove}
                 onPointerUp={handleResizePointerUp}
                 onPointerCancel={handleResizePointerCancel}
+                onLostPointerCapture={handleResizePointerCancel}
                 onKeyDown={handleResizeKeyDown}
                 onDoubleClick={resetSidebarWidth}
                 className="tutor-resize-handle absolute inset-y-0 left-[-4px] z-20 m-0 h-full w-2 cursor-col-resize border-0 bg-transparent p-0 touch-none select-none"
@@ -1231,7 +1236,7 @@ export function TutorContextProvider({
                       </div>
                     ) : null}
                     <PromptInput
-                      className="w-full space-y-2 rounded-xl border bg-card p-2 transition-shadow focus-within:ring-2 focus-within:ring-ring/30"
+                      className="w-full space-y-2 rounded-xl border bg-card p-2 focus-within:ring-2 focus-within:ring-ring/30"
                       onSubmit={(event) => {
                         event.preventDefault();
                         send();

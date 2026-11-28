@@ -52,6 +52,25 @@ if (!rootElement) {
   throw new Error('Root element not found');
 }
 
+const documentRoot = document.documentElement;
+window.addEventListener(
+  'keydown',
+  (event) => {
+    if (
+      !documentRoot.hasAttribute('data-keyboard') &&
+      !['Alt', 'Control', 'Meta', 'Shift'].includes(event.key)
+    ) {
+      documentRoot.setAttribute('data-keyboard', '');
+    }
+  },
+  true,
+);
+const usePointerMotion = () => {
+  if (documentRoot.hasAttribute('data-keyboard')) documentRoot.removeAttribute('data-keyboard');
+};
+window.addEventListener('pointerdown', usePointerMotion, true);
+window.addEventListener('pointermove', usePointerMotion, { capture: true, passive: true });
+
 createRoot(rootElement).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>

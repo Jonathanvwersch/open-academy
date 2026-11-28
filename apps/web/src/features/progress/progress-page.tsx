@@ -24,7 +24,7 @@ export function ProgressPage() {
         <CardHeader>
           <CardTitle>Summary</CardTitle>
         </CardHeader>
-        <CardContent className="grid gap-4 sm:grid-cols-2">
+        <CardContent className="grid gap-4 @min-[30rem]/page:grid-cols-2">
           <p className="text-sm">
             Topics done:{' '}
             <span className="font-semibold tabular-nums">

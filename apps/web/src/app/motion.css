@@ -1,0 +1,188 @@
+@custom-variant hover {
+  &:hover {
+    @media (hover: hover) and (pointer: fine) {
+      @slot;
+    }
+  }
+}
+
+@theme inline {
+  --default-transition-duration: var(--ui-control-duration);
+  --default-transition-timing-function: var(--ui-ease-out);
+  --animate-spin: spin 700ms linear infinite;
+}
+
+:root {
+  --ui-control-duration: 120ms;
+  --ui-tooltip-duration: 150ms;
+  --ui-panel-duration: 180ms;
+  --ui-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+[data-pressable] {
+  transition: scale var(--ui-control-duration) var(--ui-ease-out);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-keyboard])
+    [data-pressable]:active:not([aria-haspopup], :disabled, [aria-disabled="true"]) {
+    scale: 0.97;
+  }
+}
+
+[data-slot="tooltip-content"],
+[data-slot="select-content"][data-align-trigger="false"] {
+  opacity: 1;
+  scale: 1;
+  transition:
+    opacity var(--overlay-duration) var(--ui-ease-out),
+    scale var(--overlay-duration) var(--ui-ease-out);
+
+  @starting-style {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+
+[data-slot="tooltip-content"] {
+  --overlay-duration: var(--ui-tooltip-duration);
+}
+
+[data-slot="select-content"] {
+  --overlay-duration: var(--ui-panel-duration);
+}
+
+[data-slot="sheet-overlay"],
+[data-motion-side] {
+  opacity: 1;
+  transition: opacity var(--ui-panel-duration) var(--ui-ease-out);
+
+  &[data-state="closed"] {
+    opacity: 0;
+  }
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+[data-motion-side] {
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform var(--ui-panel-duration) var(--ui-ease-out),
+    opacity var(--ui-panel-duration) var(--ui-ease-out);
+
+  &[data-motion-side="left"] {
+    --sheet-offscreen: translate3d(-100%, 0, 0);
+    touch-action: pan-y pinch-zoom;
+  }
+
+  &[data-motion-side="right"] {
+    --sheet-offscreen: translate3d(100%, 0, 0);
+    touch-action: pan-y pinch-zoom;
+  }
+
+  &[data-motion-side="top"] {
+    --sheet-offscreen: translate3d(0, -100%, 0);
+    touch-action: pan-x pinch-zoom;
+  }
+
+  &[data-motion-side="bottom"] {
+    --sheet-offscreen: translate3d(0, 100%, 0);
+    touch-action: pan-x pinch-zoom;
+  }
+
+  &[data-state="closed"] {
+    transform: var(--sheet-offscreen);
+  }
+
+  &[data-dragging] {
+    transition: none;
+  }
+
+  @starting-style {
+    transform: var(--sheet-offscreen);
+  }
+}
+
+[data-slot="sidebar-container"][data-offcanvas] {
+  opacity: 1;
+  transform: translateX(0);
+  transition:
+    transform var(--ui-panel-duration) var(--ui-ease-out),
+    opacity var(--ui-panel-duration) var(--ui-ease-out);
+
+  &[data-side="left"] {
+    --sidebar-offscreen: -100%;
+  }
+
+  &[data-side="right"] {
+    --sidebar-offscreen: 100%;
+  }
+
+  &[inert] {
+    opacity: 0;
+    transform: translateX(var(--sidebar-offscreen));
+    visibility: hidden;
+    transition:
+      transform var(--ui-panel-duration) var(--ui-ease-out),
+      opacity var(--ui-panel-duration) var(--ui-ease-out),
+      visibility 0s var(--ui-panel-duration);
+  }
+}
+
+/* Preserve Sonner's stacked spacing, hidden-tab timers and pointer tracking. */
+[data-sonner-toaster] [data-sonner-toast][data-mounted] {
+  transition:
+    transform var(--ui-panel-duration) var(--ui-ease-out),
+    opacity var(--ui-panel-duration) var(--ui-ease-out);
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-swiping="true"] {
+  transition: none;
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-swipe-out="true"] {
+  animation-duration: var(--ui-panel-duration);
+  animation-timing-function: var(--ui-ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ui-control-duration: 0ms;
+    --ui-tooltip-duration: 90ms;
+    --ui-panel-duration: 90ms;
+  }
+
+  [data-slot="tooltip-content"],
+  [data-slot="select-content"][data-align-trigger="false"] {
+    transition-property: opacity;
+
+    @starting-style {
+      scale: 1;
+    }
+  }
+
+  [data-motion-side] {
+    transform: none;
+    transition-property: opacity;
+
+    &[data-state="closed"] {
+      transform: none;
+    }
+
+    @starting-style {
+      transform: none;
+    }
+  }
+
+  [data-slot="sidebar-container"][data-offcanvas][inert] {
+    transform: none;
+  }
+}
+
+:root[data-keyboard] {
+  --ui-control-duration: 0ms;
+  --ui-tooltip-duration: 0ms;
+  --ui-panel-duration: 0ms;
+}
