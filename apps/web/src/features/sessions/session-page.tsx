@@ -343,7 +343,7 @@ export function SessionPage() {
       tutorSidebar.clearContext();
       return;
     }
-    const allowed = !['review', 'quick_check', 'assessment'].includes(activity.kind);
+    const allowed = !['review', 'multistep', 'quick_check', 'assessment'].includes(activity.kind);
     tutorSidebar.setContext({
       conceptId: activity.conceptId ?? undefined,
       conceptTitle: activity.conceptTitle ?? undefined,
@@ -421,7 +421,7 @@ export function SessionPage() {
     const mode =
       activity.kind === 'quick_check'
         ? 'assessment'
-        : activity.kind === 'review'
+        : activity.kind === 'review' || activity.kind === 'multistep'
           ? 'review'
           : 'practice';
     try {
@@ -1043,7 +1043,7 @@ export function SessionPage() {
                 <FeedbackPanel
                   result={currentResult}
                   slowTargetSeconds={
-                    activity.kind === 'review' &&
+                    (activity.kind === 'review' || activity.kind === 'multistep') &&
                     typeof currentResult.durationMs === 'number' &&
                     typeof exerciseQuery.data.target_seconds === 'number' &&
                     currentResult.durationMs > exerciseQuery.data.target_seconds * 1000
