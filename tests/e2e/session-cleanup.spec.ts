@@ -313,7 +313,10 @@ test('knowledge-point lesson review shows explanations, final check and summary 
   await expect(finalCheckCard.getByRole('button', { name: 'Show answer' })).toBeVisible();
   await finalCheckCard.getByRole('button', { name: 'Show answer' }).click();
   await expect(
-    finalCheckCard.getByText('No answer is available for this check.', { exact: true }),
+    finalCheckCard.getByText(
+      'Predict delivery time in minutes from distance and time of day. Inputs: distance and time of day; target: delivery time. Model: a line that combines the two inputs. Loss: squared error. Data: 5,000 past deliveries.',
+      { exact: true },
+    ),
   ).toBeVisible();
   await expect(summary).toBeVisible();
   expect(
