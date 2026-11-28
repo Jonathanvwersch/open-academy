@@ -107,6 +107,35 @@ it('scores only current exercise IDs after a review replaces a question', async 
   ]);
 });
 
+it('scores all first answers when review recovery replaces every answered exercise', async () => {
+  const { store, activity } = await createActivity('review');
+  await store.insertAttempt(
+    learnerId,
+    attemptRow('replaced-first', activity.id, 'vectors-q1', 1, 5_000),
+  );
+  await store.insertAttempt(
+    learnerId,
+    attemptRow('replaced-second', activity.id, 'vectors-q2', 1, 5_000),
+  );
+  await store.patchActivities(
+    learnerId,
+    { ids: [activity.id] },
+    { exerciseIds: ['replacement-one', 'replacement-two'] },
+  );
+
+  await updateActivityAndAdvance(store, {
+    activityId: activity.id,
+    completed: true,
+    now,
+    userId: learnerId,
+    timeZone: 'UTC',
+  });
+
+  expect(await store.listXpEvents(learnerId, {})).toMatchObject([
+    { sourceKey: `activity:${activity.id}`, amount: 25, reason: 'perfect_bonus' },
+  ]);
+});
+
 it('still counts rushed answers to replaced review questions', async () => {
   const exerciseIds = ['old-1', 'old-2', 'old-3', 'current'];
   const { store, activity } = await createActivity('review', exerciseIds);

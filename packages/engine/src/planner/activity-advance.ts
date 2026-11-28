@@ -38,24 +38,28 @@ export async function updateActivityAndAdvance(
       });
       if (activityAttempts.length > 0) {
         const currentExerciseIds = new Set(activity.exerciseIds);
+        const allFirstAttemptsByExercise = new Map<string, (typeof activityAttempts)[number]>();
         const firstAttemptsByExercise = new Map<string, (typeof activityAttempts)[number]>();
         for (const attempt of [...activityAttempts].sort(
           (left, right) =>
             left.attemptNo - right.attemptNo ||
             left.createdAt.getTime() - right.createdAt.getTime(),
         )) {
-          if (
-            currentExerciseIds.has(attempt.exerciseId) &&
-            !firstAttemptsByExercise.has(attempt.exerciseId)
-          ) {
-            firstAttemptsByExercise.set(attempt.exerciseId, attempt);
+          if (!allFirstAttemptsByExercise.has(attempt.exerciseId)) {
+            allFirstAttemptsByExercise.set(attempt.exerciseId, attempt);
+            if (currentExerciseIds.has(attempt.exerciseId)) {
+              firstAttemptsByExercise.set(attempt.exerciseId, attempt);
+            }
           }
         }
+        const scoredAttempts = firstAttemptsByExercise.size
+          ? firstAttemptsByExercise
+          : allFirstAttemptsByExercise;
         const localDate = localDateKey(input.now, input.timeZone);
         const priorPenalties = await store.listXpEvents(input.userId, { localDate });
         const award = activityXpAward(
           activity.plannedMinutes,
-          [...firstAttemptsByExercise.values()],
+          [...scoredAttempts.values()],
           activityAttempts,
           priorPenalties.some(
             (event) =>
