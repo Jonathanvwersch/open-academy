@@ -1118,8 +1118,10 @@ function packWeekday(
     if (selectedMultisteps >= SCHEDULER_CONFIG.multistep.maxPerSession) break;
     const dimensionKeys = dimensionKeysForExercises(candidate.activity.exerciseIds);
     if (dimensionKeys.some((key) => selectedReviewDimensions.has(key))) continue;
+    if (reviewMinutes + candidate.adjustedMinutes > reviewCap) continue;
     if (add(candidate)) {
       selectedMultisteps += 1;
+      reviewMinutes += candidate.adjustedMinutes;
       for (const key of dimensionKeys) {
         selectedReviewDimensions.add(key);
         multistepReviewDimensions.add(key);
