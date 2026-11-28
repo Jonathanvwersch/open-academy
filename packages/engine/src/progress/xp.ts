@@ -74,6 +74,7 @@ export function activityXpAward(
 export interface XpEventDate {
   amount: number;
   localDate: string;
+  reason?: string | null;
 }
 
 export interface LessonXpState {

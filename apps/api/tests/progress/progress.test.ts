@@ -96,6 +96,18 @@ describe('buildProgress', () => {
     expect(result).not.toHaveProperty('domains');
   });
 
+  it('keeps study time unchanged when a rushed-answer penalty is recorded', () => {
+    const xpEvents = [{ amount: 90, localDate: '2026-01-01' }];
+    const beforePenalty = buildProgress(progressInput({ xpEvents }));
+    const afterPenalty = buildProgress(
+      progressInput({
+        xpEvents: [...xpEvents, { amount: -30, localDate: '2026-01-01', reason: 'rushed_answers' }],
+      }),
+    );
+
+    expect(afterPenalty.studyTimeHours).toBe(beforePenalty.studyTimeHours);
+  });
+
   it('counts a streak using XP dates recorded in the learner timezone', () => {
     const result = buildProgress(
       progressInput({

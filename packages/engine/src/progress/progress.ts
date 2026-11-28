@@ -73,7 +73,11 @@ export function buildProgress(input: {
   });
   const dateKey = (date: Date) => localDateKey(date, timeZone);
   const today = dateKey(now);
-  const studyTimeHours = input.xpEvents.reduce((total, event) => total + event.amount, 0) / 60;
+  const studyTimeHours =
+    input.xpEvents.reduce(
+      (total, event) => total + (event.reason === 'rushed_answers' ? 0 : event.amount),
+      0,
+    ) / 60;
   const streak = buildStreak(input.xpEvents, today);
   const orderedCourseIds = orderCourseIdsBySubject(content);
   const courseUrl = (conceptId: string) => {
