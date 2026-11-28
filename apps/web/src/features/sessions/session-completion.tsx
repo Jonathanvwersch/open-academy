@@ -16,23 +16,29 @@ export function SessionCompletion({
   error?: string;
 }) {
   const sessionXp = `${xp.session < 0 ? '−' : '+'}${Math.abs(xp.session)} XP`;
+  const activityResults = xp.activityResults ?? [];
+  const todayXp = xp.today < 0 ? `−${Math.abs(xp.today)}` : xp.today;
 
   return (
     <section className="space-y-4">
       <AcademyMascot celebrating className="size-28" />
       <h1 className="text-3xl font-semibold">Session complete</h1>
       <p className="text-4xl font-bold">{sessionXp}</p>
-      {xp.activityResults?.map(({ id, amount, reason }) => (
-        <p key={id} className="text-muted-foreground">
-          {amount < 0 ? '−' : '+'}
-          {Math.abs(amount)} XP ·{' '}
-          {reason === 'perfect_bonus'
-            ? 'perfect bonus'
-            : 'answers were too quick to be careful work'}
-        </p>
-      ))}
+      {activityResults.map(({ id, amount, reason }) => {
+        const label =
+          reason === 'perfect_bonus'
+            ? 'Perfect bonus'
+            : 'Answers were too quick to be careful work';
+        return (
+          <p key={id} className="text-muted-foreground">
+            {activityResults.length === 1
+              ? label
+              : `${amount < 0 ? '−' : '+'}${Math.abs(amount)} XP · ${label}`}
+          </p>
+        );
+      })}
       <p className="text-muted-foreground">
-        Today: {xp.today} / {xp.goal} XP
+        Today: {todayXp} / {xp.goal} XP
       </p>
       <XpGoalBar today={xp.today} goal={xp.goal} previousToday={xp.today - xp.session} />
       {xp.today >= xp.goal ? <p className="font-medium">Daily goal reached</p> : null}

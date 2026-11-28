@@ -229,9 +229,7 @@ test('session completion shows XP and daily goal progress', async ({ page }) => 
   const bonus = xp.activityResults.find(({ reason }) => reason === 'perfect_bonus');
   if (!bonus) throw new Error('Expected a perfect-bonus activity result');
   await expect(page.getByText(`+${xp.session} XP`, { exact: true })).toBeVisible();
-  await expect(
-    page.getByText(`+${bonus.amount} XP · perfect bonus`, { exact: true }),
-  ).toBeVisible();
+  await expect(page.getByText('Perfect bonus', { exact: true })).toBeVisible();
   await expect(page.getByText(`Today: ${xp.today} / ${xp.goal} XP`, { exact: true })).toBeVisible();
   const goalBar = page.getByRole('progressbar', { name: "Today's XP goal" });
   await expect
@@ -254,6 +252,50 @@ test('session completion shows XP and daily goal progress', async ({ page }) => 
     path: `${xpFinishScreenshotDir}/session-complete-mobile.png`,
     fullPage: true,
   });
+});
+
+test('session completion keeps amounts for multiple activity results', async ({ page }) => {
+  const sessionId = await createActivity('vectors', 'vectors-magnitude');
+  const [activity] = await db
+    .select({ id: sessionActivities.id })
+    .from(sessionActivities)
+    .where(eq(sessionActivities.sessionId, sessionId));
+  if (!activity) throw new Error('Could not load the E2E activity');
+  const earnedAt = new Date('2026-01-01T12:00:00.000Z');
+  await db
+    .update(sessionActivities)
+    .set({ status: 'completed', completedAt: earnedAt })
+    .where(eq(sessionActivities.id, activity.id));
+  await db.insert(xpEvents).values([
+    {
+      userId,
+      kind: 'activity',
+      sourceKey: `activity:${activity.id}`,
+      conceptId: 'vectors',
+      amount: 6,
+      reason: 'perfect_bonus',
+      earnedAt,
+      localDate: '2026-01-01',
+    },
+    {
+      userId,
+      kind: 'activity',
+      sourceKey: `activity:${activity.id}:rushed`,
+      conceptId: 'vectors',
+      amount: -10,
+      reason: 'rushed_answers',
+      earnedAt,
+      localDate: '2026-01-01',
+    },
+  ]);
+
+  await page.goto(`/session/${sessionId}`);
+  await expect(page.getByText('−4 XP', { exact: true })).toBeVisible();
+  await expect(page.getByText('+6 XP · Perfect bonus', { exact: true })).toBeVisible();
+  await expect(
+    page.getByText('−10 XP · Answers were too quick to be careful work', { exact: true }),
+  ).toBeVisible();
+  await expect(page.getByText('Today: −4 / 60 XP', { exact: true })).toBeVisible();
 });
 
 test('session completion identifies a rushed-answer penalty', async ({ page }) => {
@@ -283,9 +325,9 @@ test('session completion identifies a rushed-answer penalty', async ({ page }) =
   await page.goto(`/session/${sessionId}`);
   await expect(page.getByText('−10 XP', { exact: true })).toBeVisible();
   await expect(
-    page.getByText('−10 XP · answers were too quick to be careful work', { exact: true }),
+    page.getByText('Answers were too quick to be careful work', { exact: true }),
   ).toBeVisible();
-  await expect(page.getByText('Today: -10 / 60 XP', { exact: true })).toBeVisible();
+  await expect(page.getByText('Today: −10 / 60 XP', { exact: true })).toBeVisible();
   await page.screenshot({
     path: `${xpFinishScreenshotDir}/session-penalty-desktop.png`,
     fullPage: true,
@@ -293,7 +335,7 @@ test('session completion identifies a rushed-answer penalty', async ({ page }) =
 
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(
-    page.getByText('−10 XP · answers were too quick to be careful work', { exact: true }),
+    page.getByText('Answers were too quick to be careful work', { exact: true }),
   ).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   await page.screenshot({

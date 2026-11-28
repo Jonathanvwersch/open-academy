@@ -124,8 +124,8 @@ it('applies a stronger penalty after an earlier penalty on the local day', async
   ]);
 });
 
-it.each(['learn', 'lab', 'mixed_quiz', 'paper'] as const)(
-  'does not award scored-activity XP for %s activities',
+it.each(['learn', 'mixed_quiz', 'paper'] as const)(
+  'awards XP to %s activities when they have attempts',
   async (kind) => {
     const { store, activity } = await createActivity(kind, ['vectors-q1']);
     await store.insertAttempt(
@@ -139,6 +139,41 @@ it.each(['learn', 'lab', 'mixed_quiz', 'paper'] as const)(
       userId: learnerId,
       timeZone: 'UTC',
     });
-    expect(await store.listXpEvents(learnerId, {})).toEqual([]);
+    expect(await store.listXpEvents(learnerId, {})).toMatchObject([
+      { sourceKey: `activity:${activity.id}`, amount: 25, reason: 'perfect_bonus' },
+    ]);
   },
 );
+
+it('does not award activity XP for lab activities', async () => {
+  const { store, activity } = await createActivity('lab', ['vectors-q1']);
+  await store.insertAttempt(
+    learnerId,
+    attemptRow(`${activity.id}-q1`, activity.id, 'vectors-q1', 1, 1_000),
+  );
+  await updateActivityAndAdvance(store, {
+    activityId: activity.id,
+    completed: true,
+    now,
+    userId: learnerId,
+    timeZone: 'UTC',
+  });
+  expect(await store.listXpEvents(learnerId, {})).toEqual([]);
+});
+
+it('keeps lesson-step XP separate for knowledge-point activities', async () => {
+  const { store, activity } = await createActivity('learn', ['vectors-q1']);
+  await store.insertAttempt(
+    learnerId,
+    attemptRow(`${activity.id}-q1`, activity.id, 'vectors-q1', 1, 5_000),
+  );
+  await updateActivityAndAdvance(store, {
+    activityId: activity.id,
+    completed: true,
+    now,
+    userId: learnerId,
+    timeZone: 'UTC',
+    knowledgePointActivity: true,
+  });
+  expect(await store.listXpEvents(learnerId, {})).toEqual([]);
+});

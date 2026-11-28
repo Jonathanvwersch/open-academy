@@ -1,17 +1,6 @@
 import { activityXpAward, localDateKey } from '../progress/xp.js';
 import type { SessionStore } from '../store/session-store.js';
 
-const SCORED_ACTIVITY_KINDS: ReadonlySet<string> = new Set([
-  'review',
-  'diagnostic',
-  'practice',
-  'remediate',
-  'quick_check',
-  'transfer',
-  'reflect',
-  'teachback',
-]);
-
 interface SessionActivityList {
   activities: Array<{ id: string; idx: number; status: string }>;
 }
@@ -43,7 +32,7 @@ export async function updateActivityAndAdvance(
   if (!input.completed) return;
   if (!input.knowledgePointActivity && input.timeZone) {
     const [activity] = await store.listActivities(input.userId, { ids: [input.activityId] });
-    if (activity && SCORED_ACTIVITY_KINDS.has(activity.kind)) {
+    if (activity && activity.kind !== 'lab') {
       const activityAttempts = await store.listAttempts(input.userId, {
         activityIds: [input.activityId],
       });
