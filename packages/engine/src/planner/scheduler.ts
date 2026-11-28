@@ -2106,9 +2106,10 @@ function buildMultistepCandidate(
       continue;
     }
     const exerciseIds = multistep.parts.map(({ exercise }) => exercise.id);
-    const plannedMinutes =
+    const plannedMinutes = Math.ceil(
       multistep.parts.reduce((total, { exercise }) => total + exercise.est_minutes, 0) +
-      SCHEDULER_CONFIG.multistep.extraMinutes;
+        SCHEDULER_CONFIG.multistep.extraMinutes,
+    );
     const terms = noTerms();
     terms.review = topicIds.filter((conceptId) => dueConceptIds.has(conceptId)).length;
     const reason: ActivityReason = {
