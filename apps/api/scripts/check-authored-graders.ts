@@ -12,7 +12,13 @@ import { parse } from 'yaml';
 import { resolveContentDirectory } from '../src/content/load.js';
 
 const directory = join(resolveContentDirectory(), 'exercises');
-const files = (await readdir(directory)).filter((file) => file.endsWith('.yaml')).sort();
+let files: string[];
+try {
+  files = (await readdir(directory)).filter((file) => file.endsWith('.yaml')).sort();
+} catch (error) {
+  if (!(error instanceof Error && 'code' in error && error.code === 'ENOENT')) throw error;
+  files = [];
+}
 const failures: string[] = [];
 let exerciseCount = 0;
 let commonWrongCount = 0;
