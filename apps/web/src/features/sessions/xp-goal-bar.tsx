@@ -25,7 +25,7 @@ export function XpGoalBar({
       value={progress}
       aria-label="Today's XP goal"
       className="h-3"
-      indicatorClassName="transition-[transform] duration-700 motion-reduce:transition-none"
+      indicatorClassName="transition-transform duration-(--ui-panel-duration) ease-(--ui-ease-out) motion-reduce:transition-none"
     />
   );
 }

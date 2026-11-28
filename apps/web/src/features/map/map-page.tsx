@@ -51,7 +51,7 @@ function TopicList({ topics }: { topics: UpNextPayload['upcoming'] }) {
               <Link
                 to="/courses/$courseId"
                 params={{ courseId: topic.courseId }}
-                className="flex items-start justify-between gap-4 px-5 py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex items-start justify-between gap-4 px-(--card-spacing) py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <span className="min-w-0 space-y-1">
                   <span className="block font-medium">{topic.title}</span>
@@ -81,7 +81,7 @@ export function MapPage() {
   );
 
   return (
-    <section className="mx-auto w-full max-w-3xl space-y-6 px-4 pb-10 sm:px-6">
+    <section className="space-y-6">
       <header className="space-y-3">
         <h1 className="sr-only">Up next</h1>
         <p className="text-sm text-muted-foreground">
@@ -132,7 +132,7 @@ export function MapPage() {
                   {data.finished.map((topic) => (
                     <li
                       key={`${topic.courseId}:${topic.conceptId}`}
-                      className="flex items-start justify-between gap-4 px-5 py-3"
+                      className="flex items-start justify-between gap-4 px-(--card-spacing) py-3"
                     >
                       <span className="min-w-0 space-y-1">
                         <span className="block font-medium">{topic.title}</span>
@@ -149,7 +149,9 @@ export function MapPage() {
                   ))}
                 </ol>
               ) : (
-                <p className="px-5 py-3 text-sm text-muted-foreground">No finished topics yet.</p>
+                <p className="px-(--card-spacing) py-3 text-sm text-muted-foreground">
+                  No finished topics yet.
+                </p>
               )}
             </CardContent>
           </Card>

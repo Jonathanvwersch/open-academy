@@ -1,7 +1,7 @@
 import type { AuthPayload, CourseCatalogPayload } from '@open-academy/engine/api';
 import { useQuery } from '@tanstack/react-query';
 import { Link, Outlet, useRouterState } from '@tanstack/react-router';
-import { Activity, BookOpen, House, ListOrdered, RotateCcw, Settings } from 'lucide-react';
+import { Activity, BookOpen, House, ListOrdered, RotateCcw, Settings, X } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import { Toaster } from 'sonner';
 import { BrandLockup } from '../components/brand-lockup.js';
@@ -13,6 +13,7 @@ import {
   useCapturePageLayout,
 } from '../components/page-layout-skeleton.js';
 import { PageSkeleton } from '../components/skeletons.js';
+import { Button } from '../components/ui/button.js';
 import {
   Sidebar,
   SidebarContent,
@@ -132,10 +133,7 @@ function pageFrameClassName(pathname: string) {
   if (pathname.startsWith('/papers/')) {
     return 'flex min-h-0 min-w-0 w-full flex-1 flex-col px-0 py-0';
   }
-  if (pathname === '/map') {
-    return 'flex w-full flex-1 flex-col py-4 md:pt-3';
-  }
-  return 'mx-auto flex w-full max-w-3xl flex-1 flex-col px-4 pt-6 pb-20 sm:px-6 sm:py-8 md:pt-3';
+  return '@container/page mx-auto flex w-full min-w-0 max-w-3xl flex-1 flex-col px-4 pt-6 pb-20 sm:px-6 sm:py-8 md:pt-3';
 }
 
 interface AppSidebarViewProps {
@@ -322,13 +320,24 @@ function AppSidebarView({
             >
               <BrandLockup size="sm" />
             </Link>
-            {!isMobile ? (
+            {isMobile ? (
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                aria-label="Close navigation"
+                className="shrink-0"
+                onClick={closeMobile}
+              >
+                <X aria-hidden="true" />
+              </Button>
+            ) : (
               <SidebarTrigger
                 aria-label="Collapse navigation"
                 title="Collapse navigation"
                 className="shrink-0"
               />
-            ) : null}
+            )}
           </>
         )}
       </SidebarHeader>
@@ -501,6 +510,17 @@ function MobileAppHeader({ hidden = false }: { hidden?: boolean } = {}) {
   );
 }
 
+function SkipToContent() {
+  return (
+    <a
+      href="#main-content"
+      className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-card focus:px-4 focus:py-2 focus:font-medium"
+    >
+      Skip to main content
+    </a>
+  );
+}
+
 function AppShellSkeleton() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const isPaperReader = pathname.startsWith('/papers/');
@@ -513,12 +533,18 @@ function AppShellSkeleton() {
         onOpenChange={updateSidebarOpen}
         disableKeyboardShortcut
       >
+        <SkipToContent />
         <AppSidebarView loadingCourses loadingReviews />
         <SidebarInset
           className={isPaperReader ? 'h-dvh min-h-0 min-w-0 overflow-hidden' : 'min-w-0'}
         >
           <MobileAppHeader />
-          <div data-page-frame className={pageFrameClassName(pathname)}>
+          <div
+            id="main-content"
+            tabIndex={-1}
+            data-page-frame
+            className={pageFrameClassName(pathname)}
+          >
             <PageSkeleton />
           </div>
         </SidebarInset>
@@ -584,6 +610,7 @@ function ApplicationShell({ me, pathname }: { me: AuthPayload | undefined; pathn
         onOpenChange={isQuiz ? () => undefined : updateSidebarOpen}
         disableKeyboardShortcut
       >
+        <SkipToContent />
         <AppSidebar />
         <SidebarInset
           className={isPaperReader ? 'h-dvh min-h-0 min-w-0 overflow-hidden' : 'min-w-0'}
@@ -605,7 +632,13 @@ function ApplicationShell({ me, pathname }: { me: AuthPayload | undefined; pathn
                 </a>
               </div>
             ) : null}
-            <div ref={contentRef} data-page-frame className={pageFrameClassName(pathname)}>
+            <div
+              ref={contentRef}
+              id="main-content"
+              tabIndex={-1}
+              data-page-frame
+              className={pageFrameClassName(pathname)}
+            >
               <Outlet />
             </div>
           </TutorContextProvider>

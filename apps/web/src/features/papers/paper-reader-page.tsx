@@ -154,7 +154,9 @@ export function PaperReaderPage() {
     ),
   );
   const zoom = manualZoom ?? (pageWidth > 0 && pageHeight > 0 ? fitZoom : 100);
-  const [guideOpen, setGuideOpen] = useState(() => window.matchMedia('(min-width: 768px)').matches);
+  const [guideChoice, setGuideChoice] = useState<boolean | null>(null);
+  const [sideBySide, setSideBySide] = useState(false);
+  const guideOpen = guideChoice ?? sideBySide;
   const [pdfError, setPdfError] = useState(false);
   const [retry, setRetry] = useState(0);
   const [notes, setNotes] = useState<Record<string, string>>(data.progress?.notes ?? {});
@@ -180,6 +182,7 @@ export function PaperReaderPage() {
     null,
   );
   const notesRef = useRef(notes);
+  const reader = useRef<HTMLElement>(null);
   const viewer = useRef<HTMLDivElement>(null);
   const askTutorButton = useRef<HTMLButtonElement>(null);
   const progressCreated = useRef(Boolean(data.progress));
@@ -193,14 +196,17 @@ export function PaperReaderPage() {
 
   useLayoutEffect(() => {
     const element = viewer.current;
-    if (!element) return;
+    const frame = reader.current;
+    if (!element || !frame) return;
     const updatePageSize = () => {
-      setPageWidth(Math.max(1, element.clientWidth - 32));
+      setSideBySide(frame.clientWidth >= 768);
+      setPageWidth(Math.max(1, element.clientWidth));
       setPageHeight(element.clientHeight);
     };
     updatePageSize();
     const resizeObserver = new ResizeObserver(updatePageSize);
     resizeObserver.observe(element);
+    resizeObserver.observe(frame);
     return () => resizeObserver.disconnect();
   }, []);
 
@@ -317,7 +323,7 @@ export function PaperReaderPage() {
   }, [boundedPage, data.paper.title, pageCount, paperId, tutor.setContext, tutor.clearContext]);
 
   useEffect(() => {
-    if (tutor.isOpen) setGuideOpen(false);
+    if (tutor.isOpen) setGuideChoice(false);
   }, [tutor.isOpen]);
 
   const updatePageFromScroll = useCallback(() => {
@@ -417,8 +423,8 @@ export function PaperReaderPage() {
   );
 
   return (
-    <section className="flex min-h-0 w-full min-w-0 flex-1 flex-col">
-      <header className="sticky top-0 z-20 flex min-h-14 shrink-0 flex-wrap items-center gap-2 border-b bg-background px-4 py-1 sm:h-14 sm:flex-nowrap">
+    <section ref={reader} className="@container/paper flex min-h-0 w-full min-w-0 flex-1 flex-col">
+      <header className="sticky top-0 z-20 flex min-h-14 shrink-0 flex-wrap items-center gap-2 border-b bg-background px-4 py-1 @min-[42rem]/paper:flex-nowrap">
         {from ? (
           <Button asChild variant="ghost" size="sm">
             <Link
@@ -446,16 +452,16 @@ export function PaperReaderPage() {
             )}
           </Button>
         )}
-        <div className="flex min-w-0 flex-1 items-center gap-2">
+        <div className="flex min-w-0 flex-1 basis-32 items-center gap-2">
           <h1 className="min-w-0 truncate text-sm font-semibold">
             <Markdown inline>{data.paper.title}</Markdown>
           </h1>
-          <p className="hidden shrink-0 text-sm text-muted-foreground lg:inline">
+          <p className="hidden shrink-0 text-sm text-muted-foreground @min-[56rem]/paper:inline">
             <Markdown inline>{data.paper.authors}</Markdown> · {data.paper.year} · ~
             {data.paper.est_minutes} min
           </p>
         </div>
-        <div className="ml-auto flex shrink-0 items-center gap-1">
+        <div className="ml-auto flex max-w-full shrink-0 flex-wrap items-center gap-1">
           <Button
             variant="ghost"
             size="icon-sm"
@@ -490,7 +496,7 @@ export function PaperReaderPage() {
                 setPageNumber(targetPage);
                 viewer.current
                   ?.querySelector(`[data-page="${targetPage}"]`)
-                  ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  ?.scrollIntoView({ block: 'start' });
               }}
             />
             of {pageCount || '…'}
@@ -500,19 +506,19 @@ export function PaperReaderPage() {
             size="sm"
             aria-expanded={guideOpen}
             aria-controls="paper-guide"
-            onClick={() => setGuideOpen((open) => !open)}
+            onClick={() => setGuideChoice(!guideOpen)}
           >
             Guide
           </Button>
         </div>
       </header>
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-hidden px-4 md:flex-row">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-hidden px-4 @min-[768px]/paper:flex-row">
         <section
           ref={viewer}
           onMouseUp={onSelection}
           aria-label="PDF reader"
-          className={`min-h-0 min-w-0 flex-1 overflow-auto px-4 ${
-            guideOpen ? 'hidden md:block' : 'w-full'
+          className={`min-h-0 min-w-0 flex-1 overflow-auto ${
+            guideOpen ? 'hidden @min-[768px]/paper:block' : 'w-full'
           }`}
         >
           {pdfError ? (
@@ -572,7 +578,8 @@ export function PaperReaderPage() {
         {guideOpen ? (
           <aside
             id="paper-guide"
-            className="min-h-0 w-full shrink-0 space-y-6 overflow-y-auto pt-4 pb-6 pr-1 md:w-[380px] md:border-l md:pl-4"
+            onFocusCapture={() => setGuideChoice(true)}
+            className="min-h-0 w-full shrink-0 space-y-6 overflow-y-auto pt-4 pb-6 @min-[768px]/paper:w-[380px] @min-[768px]/paper:border-l @min-[768px]/paper:pl-4"
           >
             <Collapsible.Root
               open={readingGuideOpen}
@@ -587,7 +594,7 @@ export function PaperReaderPage() {
                     <span>How to read any paper</span>
                     <ChevronDown
                       aria-hidden="true"
-                      className={`size-4 shrink-0 text-muted-foreground transition-transform duration-200 ${readingGuideOpen ? 'rotate-180' : ''}`}
+                      className={`size-4 shrink-0 text-muted-foreground transition-transform ${readingGuideOpen ? 'rotate-180' : ''}`}
                     />
                   </Collapsible.Trigger>
                 </h2>
@@ -700,7 +707,7 @@ export function PaperReaderPage() {
           className="fixed z-50"
           style={askTutorPosition ? askTutorPosition : { left: 8, top: 8, visibility: 'hidden' }}
           onClick={() => {
-            setGuideOpen(false);
+            setGuideChoice(false);
             tutor.openConversation({
               page: 'paper',
               paperId,

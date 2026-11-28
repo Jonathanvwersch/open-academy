@@ -1,5 +1,6 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
+import { ChevronRight } from 'lucide-react';
 import { Badge } from '../../components/ui/badge.js';
 import { Card, CardContent } from '../../components/ui/card.js';
 import { coursesQueryOptions } from './queries.js';
@@ -12,6 +13,7 @@ const statusLabels = {
 
 export function CoursesPage() {
   const { data } = useSuspenseQuery(coursesQueryOptions());
+  const CourseHeading = data.subjects.length > 1 ? 'h3' : 'h2';
 
   return (
     <section className="space-y-8">
@@ -21,7 +23,7 @@ export function CoursesPage() {
           {data.subjects.length > 1 ? (
             <h2 className="text-lg font-semibold tracking-tight">{subject.title}</h2>
           ) : null}
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 @min-[34rem]/page:grid-cols-2">
             {subject.courses.map((course) => (
               <Link
                 key={course.id}
@@ -29,9 +31,17 @@ export function CoursesPage() {
                 params={{ courseId: course.id }}
                 className="group block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <Card className="h-full transition-colors group-hover:border-primary/50">
+                <Card className="h-full group-hover:bg-muted/40">
                   <CardContent className="space-y-3">
-                    <h3 className="font-medium leading-6">{course.title}</h3>
+                    <div className="flex items-start justify-between gap-3">
+                      <CourseHeading className="font-medium leading-6">
+                        {course.title}
+                      </CourseHeading>
+                      <ChevronRight
+                        aria-hidden="true"
+                        className="mt-1 size-4 shrink-0 text-muted-foreground"
+                      />
+                    </div>
                     <p className="line-clamp-2 min-h-10 text-sm text-muted-foreground">
                       {course.description}
                     </p>

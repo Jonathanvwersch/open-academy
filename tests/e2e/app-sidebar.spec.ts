@@ -702,6 +702,121 @@ test('mobile sidebar closes after navigating to Reviews', async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });
 
+test('mobile navigation opens and closes instantly by keyboard', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const trigger = page.getByRole('button', { name: 'Open navigation' });
+  await trigger.press('Enter');
+
+  const navigation = page.getByRole('navigation', { name: 'Main navigation' });
+  await expect(navigation).toBeVisible();
+  await expect(navigation).toHaveCSS('transition-duration', '0s, 0s');
+  await page.keyboard.press('Escape');
+  await expect(navigation).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+});
+
+test('a closing mobile sheet reverses from its current position when reopened', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const trigger = page.getByRole('button', { name: 'Open navigation' });
+  const bounds = await trigger.boundingBox();
+  if (!bounds) throw new Error('Navigation trigger is unavailable');
+  await trigger.click();
+
+  const sheet = page.locator('[data-slot="sidebar"][data-mobile="true"]');
+  await expect(sheet).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)');
+  const node = await sheet.elementHandle();
+  const session = await page.context().newCDPSession(page);
+  await session.send('Animation.enable');
+  await session.send('Animation.setPlaybackRate', { playbackRate: 0.25 });
+  await page.mouse.click(360, 120);
+  await expect(sheet).toHaveAttribute('data-state', 'closed');
+  await expect
+    .poll(() => sheet.evaluate((element) => element.getBoundingClientRect().left))
+    .toBeLessThan(-1);
+  const x = bounds.x + bounds.width / 2;
+  const y = bounds.y + bounds.height / 2;
+  await expect
+    .poll(() =>
+      page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.closest('button')?.ariaLabel, {
+        x,
+        y,
+      }),
+    )
+    .toBe('Open navigation');
+  await page.mouse.click(x, y);
+  await expect(sheet).toHaveAttribute('data-state', 'open');
+  expect(await node.evaluate((element) => element.isConnected)).toBe(true);
+  await expect(sheet).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)');
+  await session.detach();
+});
+
+test('collapsed navigation delays the first tooltip and opens the next one immediately', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const navigation = page.getByRole('navigation', { name: 'Main navigation' });
+  await navigation.getByRole('button', { name: 'Collapse navigation' }).click();
+  const home = navigation.getByRole('link', { name: 'Home', exact: true });
+  await home.hover();
+  await expect(home).toHaveAttribute('data-state', 'closed');
+  await expect(home).toHaveAttribute('data-state', 'delayed-open');
+
+  const courses = navigation.getByRole('link', { name: 'Courses', exact: true });
+  await courses.hover();
+  await expect(courses).toHaveAttribute('data-state', 'instant-open');
+});
+
+test.describe('mobile touch navigation', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+  test('a swipe that reverses stays open and a dismissal returns focus', async ({ page }) => {
+    await page.goto('/');
+    const trigger = page.getByRole('button', { name: 'Open navigation' });
+    await trigger.tap();
+    const navigation = page.getByRole('navigation', { name: 'Main navigation' });
+    await expect(navigation).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)');
+
+    const session = await page.context().newCDPSession(page);
+    const drag = (type: 'touchStart' | 'touchMove' | 'touchEnd', x?: number) =>
+      session.send('Input.dispatchTouchEvent', {
+        type,
+        touchPoints: x === undefined ? [] : [{ x, y: 140 }],
+      });
+    await drag('touchStart', 220);
+    await drag('touchMove', 180);
+    await expect(navigation).toHaveAttribute('data-dragging', '');
+    await drag('touchMove', 215);
+    await drag('touchEnd');
+    await expect(navigation).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)');
+
+    await drag('touchStart', 220);
+    await drag('touchMove', 100);
+    await drag('touchEnd');
+    await expect(navigation).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+    await session.detach();
+  });
+});
+
+test('reduced motion keeps the mobile navigation fade without moving the sheet', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Open navigation' }).click();
+
+  const navigation = page.getByRole('navigation', { name: 'Main navigation' });
+  await expect(navigation).toHaveCSS('transform', 'none');
+  await expect(navigation).toHaveCSS('transition-property', 'opacity');
+  await expect(navigation).toHaveCSS('transition-duration', '0.09s, 0.09s');
+});
+
 test('My courses links open course details directly', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');

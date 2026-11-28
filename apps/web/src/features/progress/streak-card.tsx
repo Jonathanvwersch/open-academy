@@ -10,8 +10,8 @@ export function StreakCard({ streak }: { streak: StreakPayload }) {
       ? 'Earn XP today to keep your streak going.'
       : 'Earn your first XP today to start a streak.';
   return (
-    <Card data-testid="streak-card">
-      <CardContent className="flex flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
+    <Card data-testid="streak-card" className="@container/streak">
+      <CardContent className="flex flex-col gap-4 @min-[36rem]/streak:flex-row @min-[36rem]/streak:items-center @min-[36rem]/streak:justify-between">
         <div className="flex min-w-0 items-center gap-3">
           <AcademyMascot celebrating={streak.todayComplete} className="size-14 shrink-0" />
           <div className="min-w-0 space-y-1">
@@ -24,7 +24,7 @@ export function StreakCard({ streak }: { streak: StreakPayload }) {
         </div>
         <ol
           aria-label="Streak activity over the last seven days"
-          className="grid shrink-0 grid-cols-7 gap-2 sm:gap-2.5"
+          className="grid shrink-0 grid-cols-4 gap-1 @min-[17rem]/streak:grid-cols-7 @min-[36rem]/streak:gap-2.5"
         >
           {streak.days.map((day, index) => {
             const today = index === streak.days.length - 1;
