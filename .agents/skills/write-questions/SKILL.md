@@ -97,7 +97,21 @@ Run the same Prerequisite check as the lesson skill for every batch of new or re
 
 Keep concept-pool questions within what the output lists or the lesson teaches. Put lab questions that need a later topic in the project.
 
-## 10. Checking before you ship
+## 10. Multistep problems
+
+A multistep problem (`content/multisteps/<id>.yaml`) gives one realistic context, then asks 3 to 6 parts in order. Each part uses one skill the learner already has from an earlier topic and is tagged with that topic's `concept`. A correct part counts as a review of its topic, and a wrong one counts against that topic only. The problem teaches nothing new; its value is recalling several skills and choosing the right one for each part.
+
+- **The context does real work.** One situation a practitioner meets, such as sizing a model, debugging a training run or reading an eval, holds the numbers every part needs. Give every quantity a name and a unit. Don't add story that no part uses.
+- **One skill per part.** Each part needs exactly one earlier topic, named in `concept`. If a part needs two ideas at once, split it into two parts. Use at least two different topics, and order the parts the way you'd work the problem.
+- **No hidden chain.** A part may build on an earlier part, but its stem restates the value it needs ("The scores from part 1 are $2$ and $1$"). A wrong part 1 must never make part 2 wrong.
+- **Only taught skills.** Every part must match a question type that its topic's lesson teaches with a worked example, because a stuck learner is sent back to that lesson. If no lesson teaches the step, it doesn't belong in the problem.
+- **No templates and no explain questions.** Parts are graded automatically from fixed numbers. Every other rule in this skill applies to each part: the giveaway test, real-mistake wrong options, one right answer, and scripted answers.
+- **Write the parts so they stand alone.** Cold-read each stem with only the context and that stem open.
+- **Prerequisite check.** Every part's concept must be complete before the problem is offered, so the problem may draw on everything those topics and their prerequisites teach, and nothing more.
+
+Write at least one multistep problem per unit, after the unit's topics have questions, and more in units whose topics are often used together.
+
+## 11. Checking before you ship
 
 1. Run the giveaway test (§1) on every question.
 2. Cold-read every stem with nothing else open, as it would appear in a mixed review. Rewrite any stem where a symbol, unit or quantity could mean two things (§2).
@@ -108,6 +122,6 @@ Keep concept-pool questions within what the output lists or the lesson teaches. 
 7. Once the topic's questions are done, follow `../set-weights/SKILL.md` to work out its encompassing weights and have a separate agent check them before you record them.
 8. Check each dimension's review pool has at least five questions (§7).
 
-## 11. Reviewing existing questions
+## 12. Reviewing existing questions
 
-To audit a set, read every question and apply §1 to §6. Rewrite only the ones that fail. Keep each exercise's `id`, `dimension`, `role`, `difficulty`, `lesson_only` and place in the lesson, because learner progress depends on them. Rewrite `prompt`, the answer, `options`, `feedback` and `solution` as needed, and change `type` if it makes a better question. If lesson text such as a `faded` block refers to the exercise, keep it consistent. Report each rewrite as `id`: the reason, then the old stem and the new stem.
+To audit a set, read every question and apply §1 to §6 (and §10 for multistep problems). Rewrite only the ones that fail. Keep each exercise's `id`, `dimension`, `role`, `difficulty`, `lesson_only` and place in the lesson, because learner progress depends on them. Rewrite `prompt`, the answer, `options`, `feedback` and `solution` as needed, and change `type` if it makes a better question. If lesson text such as a `faded` block refers to the exercise, keep it consistent. Report each rewrite as `id`: the reason, then the old stem and the new stem.
