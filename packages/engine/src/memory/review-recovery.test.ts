@@ -306,7 +306,11 @@ test('Continue awards earned review XP once even when none of the saved question
   }
   expect(await fixture.store.listAttempts(userId, { activityIds: [review.id] })).toHaveLength(1);
   expect(await fixture.store.listXpEvents(userId, {})).toMatchObject([
-    { sourceKey: `activity:${review.id}`, amount: review.plannedMinutes },
+    {
+      sourceKey: `activity:${review.id}`,
+      amount: Math.round(review.plannedMinutes * 1.25),
+      reason: 'perfect_bonus',
+    },
   ]);
 });
 

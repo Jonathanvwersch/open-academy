@@ -264,9 +264,13 @@ A _withdrawn_ grant gives no credit.
 
 ## 11. XP and streaks (`progress/`)
 
-- Lesson steps give XP as in section 4. Timed mixed quizzes use the rules in section 9. Other activities give XP equal to their planned minutes, times the score.
+- Reviews and other scored activities use this scale. Lesson steps give XP as in section 4. Timed mixed quizzes use the rules in section 9. Papers and projects do not use the activity XP scale.
+- The shape of the activity XP scale follows _The Math Academy Way_, chapter 22, pages 311–313. **[MA]**
+- Let P be planned XP. Score is the share of the activity's current questions, among those the learner answered, that were right on the first try. If review recovery replaced every answered question, the score uses the replaced questions the learner answered instead. **[Ours]**
+- A perfect score gives 1.25 × P. A score of 0.8 or higher gives P. A score of 0.6 or higher gives 0.75 × P. A score of 0.4 or higher gives 0.25 × P. A lower score gives 0 XP. Round scaled XP to the nearest integer. **[Ours]**
+- A penalty applies when at least 3 wrong answers were each submitted in under 4 seconds, and they make up at least half of all answers saved under the activity, including answers to questions later removed during review recovery. The first penalty that local day is −round(0.5 × P). A later penalty that day is −P. Answers without a recorded duration do not count as rushed. **[Ours]**
 - The daily XP goal is the day's time budget.
-- A day counts for the streak when the learner earns any XP that day, in their own time zone.
+- The daily goal uses net XP. A day counts for the streak when the learner earns positive XP in their own time zone. Penalties do not break a streak.
 
 ## 12. Tutor context
 
@@ -307,7 +311,7 @@ Starting placement locks the learner row. Answering a placement question locks t
 
 ## 14. How we check the engine
 
-The simulator runs 12 simulated learners for 120 days each. Seven learners study courses. Five learners follow scripts, for example a learner who is placed too high or a learner who takes a timed quiz again. The learners follow fixed rules and use a fixed random seed. A fake grader marks written answers. No AI is used.
+The simulator runs 13 simulated learners for up to 120 days each. Eight learners study courses, including one who answers quickly and often gets questions wrong. Five learners follow scripts, for example a learner who is placed too high or a learner who takes a timed quiz again. The learners follow fixed rules and use a fixed random seed. A fake grader marks written answers. No AI is used.
 
 The simulator has two drivers:
 

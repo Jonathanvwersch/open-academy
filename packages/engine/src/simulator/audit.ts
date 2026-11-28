@@ -133,6 +133,7 @@ export interface SimulatorAudit {
   timedQuizHistory(userId: string): Promise<Array<Pick<AuditQuizItemRow, 'question' | 'runId'>>>;
   openTimedQuizActivityIds(userId: string): Promise<string[]>;
   xpAmounts(userId: string, sourceKey: string): Promise<number[]>;
+  activityPenaltyCount(userId: string): Promise<number>;
   activityStatus(activityId: string): Promise<string | undefined>;
   /** Activities ordered by position. */
   sessionActivities(sessionId: string): Promise<AuditSessionActivityRow[]>;

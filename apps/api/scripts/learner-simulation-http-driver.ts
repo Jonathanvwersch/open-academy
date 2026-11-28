@@ -437,6 +437,13 @@ function postgresSimulatorAudit(db: Database): SimulatorAudit {
         .where(and(eq(xpEvents.userId, userId), eq(xpEvents.sourceKey, sourceKey)));
       return rows.map(({ amount }) => amount);
     },
+    async activityPenaltyCount(userId) {
+      const rows = await db
+        .select({ id: xpEvents.id })
+        .from(xpEvents)
+        .where(and(eq(xpEvents.userId, userId), eq(xpEvents.reason, 'rushed_answers')));
+      return rows.length;
+    },
     async activityStatus(activityId) {
       const [row] = await db
         .select({ status: sessionActivities.status })

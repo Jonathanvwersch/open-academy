@@ -64,6 +64,7 @@ export const simulationProfiles = [
   'average',
   'struggling',
   'forgetful',
+  'rushing',
   'placement',
   'graph-change',
   'gap',
@@ -419,6 +420,7 @@ export interface ProfileSimulationReport {
     answers: number;
     wrongAnswers: number;
     wrongPercent: number;
+    activityPenalties: number;
   };
   violationCounts: Record<InvariantId, number>;
   violations: SimulationViolation[];
@@ -2167,6 +2169,7 @@ function profileAccuracy(
 ): number {
   if (profile === 'diligent' || profile === 'graph-change') return 1;
   if (profile === 'struggling') return 0.6;
+  if (profile === 'rushing') return 0.4;
   if (profile === 'forgetful') {
     const lastDay = lastPracticed.get(conceptId);
     const daysSince = lastDay === undefined ? 0 : Math.max(0, day - lastDay);
@@ -2733,7 +2736,7 @@ async function attemptExercise(
         mode,
         sessionId,
         activityId,
-        durationMs: 5_000,
+        durationMs: runtime.profile === 'rushing' ? 3_000 : 5_000,
       },
     },
     now,
@@ -2754,7 +2757,7 @@ async function attemptExercise(
           mode,
           sessionId,
           activityId,
-          durationMs: 5_000,
+          durationMs: runtime.profile === 'rushing' ? 3_000 : 5_000,
         },
       },
       now,
@@ -5139,6 +5142,7 @@ async function simulateProfile(
       coveredSkips: 0,
       wrongAnswers: 0,
       wrongPercent: 0,
+      activityPenalties: 0,
     },
     violationCounts: getViolationCounts([]),
     violations: [],
@@ -5906,6 +5910,7 @@ async function simulateProfile(
       answers: runtime.answered,
       wrongAnswers: runtime.wrongAnswers,
       wrongPercent: runtime.answered === 0 ? 0 : (runtime.wrongAnswers / runtime.answered) * 100,
+      activityPenalties: api.userId ? await audit.activityPenaltyCount(api.userId) : 0,
     };
     report.remediation = remediationReport(runtime, realContent);
     for (const speed of runtime.p28Audit.speeds().values()) {
@@ -6022,11 +6027,11 @@ export function renderMarkdownReport(report: LearnerSimulationReport): string {
     '',
     '## Summary',
     '',
-    '| Profile | Courses finished | Days simulated | Lessons/day mean / max | Reviews/day mean / max | Explicit reviews | Implicit + / − | Covered skips | P11 checks | P11 ambiguous | Wrong |',
-    '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
+    '| Profile | Courses finished | Days simulated | Lessons/day mean / max | Reviews/day mean / max | Explicit reviews | Implicit + / − | Covered skips | P11 checks | P11 ambiguous | Activity penalties | Wrong |',
+    '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
     ...report.profiles.map(
       (profile) =>
-        `| ${profile.profile} | ${profile.courses.filter((course) => course.finishedDay !== null).length}/${profile.courses.length} | ${profile.daysSimulated} | ${profile.totals.lessonsPerDayMean.toFixed(2)} / ${profile.totals.lessonsPerDayMax} | ${profile.totals.reviewsPerDayMean.toFixed(2)} / ${profile.totals.reviewsPerDayMax} | ${profile.totals.explicitReviews} | ${profile.totals.positiveImplicitCredits} / ${profile.totals.negativeImplicitCredits} | ${profile.totals.coveredSkips} | ${profile.p11CheckedEvents} | ${profile.p11AmbiguousEvents} | ${profile.totals.wrongPercent.toFixed(1)}% |`,
+        `| ${profile.profile} | ${profile.courses.filter((course) => course.finishedDay !== null).length}/${profile.courses.length} | ${profile.daysSimulated} | ${profile.totals.lessonsPerDayMean.toFixed(2)} / ${profile.totals.lessonsPerDayMax} | ${profile.totals.reviewsPerDayMean.toFixed(2)} / ${profile.totals.reviewsPerDayMax} | ${profile.totals.explicitReviews} | ${profile.totals.positiveImplicitCredits} / ${profile.totals.negativeImplicitCredits} | ${profile.totals.coveredSkips} | ${profile.p11CheckedEvents} | ${profile.p11AmbiguousEvents} | ${profile.totals.activityPenalties} | ${profile.totals.wrongPercent.toFixed(1)}% |`,
     ),
     '',
   ];
@@ -6069,7 +6074,7 @@ export function renderMarkdownReport(report: LearnerSimulationReport): string {
       `Reviews/day: mean ${profile.totals.reviewsPerDayMean.toFixed(2)}, max ${profile.totals.reviewsPerDayMax}.`,
       `P11 checked events: ${profile.p11CheckedEvents}.`,
       `P11 ambiguous events: ${profile.p11AmbiguousEvents}.`,
-      `Wrong answers: ${profile.totals.wrongAnswers}/${profile.totals.answers} (${profile.totals.wrongPercent.toFixed(1)}%).`,
+      `Activity penalties: ${profile.totals.activityPenalties}. Wrong answers: ${profile.totals.wrongAnswers}/${profile.totals.answers} (${profile.totals.wrongPercent.toFixed(1)}%).`,
       `Remediation: ${remediation.totals.halts} halts (${remediation.totals.noProgressHalts} no-progress); ${remediation.totals.remediationFlagsOpened} flags opened [${flagList}]; ${remediation.totals.remedialReviewsCompleted} remedial reviews completed; ${remediation.totals.retriesStarted} retries started; ${remediation.totals.lessonsCompletedAfterRetry} lessons completed after retry.`,
       '',
     );

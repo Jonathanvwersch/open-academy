@@ -298,6 +298,7 @@ export const xpEvents = pgTable(
     sourceKey: text('source_key').notNull(),
     conceptId: text('concept_id'),
     amount: integer('amount').notNull(),
+    reason: text('reason'),
     earnedAt: timestamp('earned_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
     localDate: text('local_date').notNull(),
   },

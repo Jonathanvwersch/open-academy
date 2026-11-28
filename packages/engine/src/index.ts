@@ -30,5 +30,5 @@ export type {
 } from './engine/create-engine.js';
 export { createEngine } from './engine/create-engine.js';
 export { gradeExercise } from './lessons/grading/index.js';
-export { localDateKey } from './progress/xp.js';
+export { ACTIVITY_XP_SCALE, localDateKey } from './progress/xp.js';
 export { memoryStore } from './store/memory-store.js';

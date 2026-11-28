@@ -508,6 +508,11 @@ export function memorySimulatorAudit(store: () => MemoryLearnerStore): Simulator
     async xpAmounts(userId, sourceKey) {
       return (await store().listXpEvents(userId, { sourceKey })).map(({ amount }) => amount);
     },
+    async activityPenaltyCount(userId) {
+      return (await store().listXpEvents(userId, {})).filter(
+        ({ reason }) => reason === 'rushed_answers',
+      ).length;
+    },
     async activityStatus(activityId) {
       const [row] = await store().listActivities(learnerId, { ids: [activityId] });
       return row?.status;

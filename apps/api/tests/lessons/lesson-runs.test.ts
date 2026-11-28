@@ -428,7 +428,7 @@ test('continuing a recovered review finalizes the surviving answers exactly once
       .select()
       .from(xpEvents)
       .where(eq(xpEvents.sourceKey, `activity:${activity.id}`)),
-  ).toEqual([expect.objectContaining({ amount: 5 })]);
+  ).toEqual([expect.objectContaining({ amount: 6, reason: 'perfect_bonus' })]);
   expect(await db.select().from(attempts).where(eq(attempts.activityId, activity.id))).toHaveLength(
     1,
   );
