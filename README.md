@@ -85,7 +85,7 @@ Your source files stay on your machine and aren't committed. [Writing your first
 | Path                                 | What's there                                                     |
 | ------------------------------------ | ---------------------------------------------------------------- |
 | `apps/web`                           | The React app                                                    |
-| `apps/api`                           | The API: loading content, grading, mastery, scheduling, tutor    |
+| `apps/api`                           | The HTTP API, PostgreSQL persistence, content loading and tutor  |
 | `packages/engine/src/cli`            | The `academy` authoring and memory-simulation CLI                |
 | `packages/engine/src/simulator`      | The learner simulator and its audit rules                        |
 | `packages/engine`, `packages/shared` | The learning engine, API types, and shared helpers               |
