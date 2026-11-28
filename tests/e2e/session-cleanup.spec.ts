@@ -262,6 +262,20 @@ test('session completion keeps amounts for multiple activity results', async ({ 
     .where(eq(sessionActivities.sessionId, sessionId));
   if (!activity) throw new Error('Could not load the E2E activity');
   const earnedAt = new Date('2026-01-01T12:00:00.000Z');
+  const [secondActivity] = await db
+    .insert(sessionActivities)
+    .values({
+      sessionId,
+      idx: 1,
+      kind: 'practice',
+      conceptId: 'vectors',
+      exerciseIds: ['vectors-magnitude'],
+      plannedMinutes: 10,
+      status: 'completed',
+      completedAt: earnedAt,
+    })
+    .returning({ id: sessionActivities.id });
+  if (!secondActivity) throw new Error('Could not create the second E2E activity');
   await db
     .update(sessionActivities)
     .set({ status: 'completed', completedAt: earnedAt })
@@ -280,7 +294,7 @@ test('session completion keeps amounts for multiple activity results', async ({ 
     {
       userId,
       kind: 'activity',
-      sourceKey: `activity:${activity.id}:rushed`,
+      sourceKey: `activity:${secondActivity.id}`,
       conceptId: 'vectors',
       amount: -10,
       reason: 'rushed_answers',
