@@ -198,6 +198,33 @@ test('Home shows XP and tasks, starts a session, and Course links to lessons and
   expect(await page.evaluate(() => performance.timeOrigin)).toBe(documentStartedAt);
 });
 
+test('Home formats net-negative XP and keeps the weekly bar at zero', async ({ page }) => {
+  await markCourseStarted();
+  await db.insert(xpEvents).values({
+    userId,
+    kind: 'activity',
+    sourceKey: 'activity:rushed-negative-home',
+    conceptId: 'vectors',
+    amount: -10,
+    reason: 'rushed_answers',
+    earnedAt: new Date('2026-01-01T12:00:00.000Z'),
+    localDate: '2026-01-01',
+  });
+
+  await page.goto('/');
+  const learn = await page.evaluate(async () => {
+    const response = await fetch('/api/learn');
+    return response.json();
+  });
+  const negativeDay = learn.xp.week.find((day: { date: string }) => day.date === '2026-01-01');
+  if (!negativeDay) throw new Error('Missing the negative XP day from the weekly chart');
+  await expect(page.getByText(`−10 / ${learn.xp.goal} XP`, { exact: true })).toBeVisible();
+  await expect(page.getByText('−10 XP', { exact: true })).toBeVisible();
+  await expect(
+    page.locator(`[title="−10 XP earned; goal ${negativeDay.goal} XP"] .bg-emerald-600`),
+  ).toHaveCSS('height', '0px');
+});
+
 test('Home focus changes the plan and keeps outside reviews visible', async ({ page }) => {
   let focusSubjectId: string | null = null;
   await page.route('**/api/learn', async (route) => {
