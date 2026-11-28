@@ -1268,10 +1268,7 @@ exercises:
     answer: "theta + eta*(G - b)*d"
     variables: { theta: [-3, 3], eta: [0.01, 0.5], G: [-10, 15], b: [-5, 12], d: [-1, 1] }
     common_wrong:
-      - answer: "theta + eta*(b - G)*d"
-        category: math_error
-        feedback: The baseline is subtracted from the return, so the factor is $G-b$.
       - answer: "theta - eta*(G - b)*d"
-        category: misapplied_technique
-        feedback: Subtracting is gradient descent. REINFORCE adds the step to raise the score.
+        category: math_error
+        feedback: Check the sign. REINFORCE adds the step, and the factor is $G-b$.
     solution: "$\\theta_{\\text{new}}=\\theta+\\eta\\,(G-b)\\,d$."

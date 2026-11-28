@@ -12,8 +12,7 @@
     "db:migrate": "drizzle-kit migrate --config drizzle.config.ts",
     "db:seed": "tsx scripts/seed.ts",
     "db:reset": "tsx scripts/db-reset.ts",
-    "content:check": "tsx src/content/check.ts",
-    "check:authored-graders": "tsx scripts/check-authored-graders.ts",
+    "content:check": "tsx src/content/check.ts && tsx scripts/check-authored-graders.ts",
     "simulate": "tsx scripts/simulate-learners.ts",
     "vercel:migrate": "tsx scripts/vercel-migrate.ts"
   },
