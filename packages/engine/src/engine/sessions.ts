@@ -10,8 +10,12 @@ import { readLessonReviewStatus } from '../lessons/run-state.js';
 import { attemptAllowsRetry } from '../memory/retry.js';
 import { withReviewTopics } from '../planner/home-plan.js';
 import { attemptedExerciseIdsByActivity } from '../planner/review-topics.js';
-import { multistepIdOf, type SessionPreferences } from '../planner/scheduler.js';
-import { createSession, replacePlannedActivities } from '../planner/session-commands.js';
+import type { SessionPreferences } from '../planner/scheduler.js';
+import {
+  createSession,
+  replacePlannedActivities,
+  sessionActivityPayload,
+} from '../planner/session-commands.js';
 import { updateSessionProgress } from '../planner/session-progress.js';
 import { localDateKey, xpGoalFor } from '../progress/xp.js';
 import type { EngineLearnerRepository } from './repository.js';
@@ -78,19 +82,6 @@ function activeActivity(activities: SessionActivity[]) {
     activities.find((item) => item.status === 'in_progress') ??
     activities.find((item) => item.status === 'planned')
   );
-}
-
-function multistepIdFor(activity: { kind: string; reason: unknown }) {
-  return activity.kind === 'multistep' ? multistepIdOf(activity.reason) : undefined;
-}
-
-function sessionActivityPayload<T extends { kind: string; reason: unknown }>(activity: T) {
-  const { reason, ...activityWithoutReason } = activity;
-  const multistepId = multistepIdFor({ kind: activity.kind, reason });
-  return {
-    ...activityWithoutReason,
-    ...(multistepId ? { multistepId } : {}),
-  };
 }
 
 export function currentActivity(

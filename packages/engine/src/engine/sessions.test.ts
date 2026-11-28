@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url';
 import { expect, test } from 'vitest';
 import type { SessionActivity } from '../api/sessions.js';
 import { loadContentFromDirectory } from '../course/load.js';
+import { sessionActivityPayload } from '../planner/session-commands.js';
 import { currentActivity } from './sessions.js';
 
 const activity = (id: string, overrides: Partial<SessionActivity> = {}): SessionActivity => ({
@@ -36,6 +37,20 @@ const content = {
 };
 
 const noRuns = new Map<string, { status: string }>();
+
+test('session activity payload strips internal reasons and keeps multistep identity', () => {
+  expect(
+    sessionActivityPayload({
+      id: 'activity',
+      kind: 'multistep',
+      reason: { multistepId: 'fixture-gradient-path' },
+    }),
+  ).toEqual({
+    id: 'activity',
+    kind: 'multistep',
+    multistepId: 'fixture-gradient-path',
+  });
+});
 
 test('uses the active activity unless a completed lesson or final is pinned', () => {
   const current = activity('current');
