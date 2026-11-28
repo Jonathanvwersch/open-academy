@@ -11,6 +11,7 @@ import {
   type LessonKey,
   type MasteryRecord,
   type MasteryState,
+  MULTISTEP_REPEAT_DAYS,
   type PlacementGrant,
   type ReviewLogRecord,
   type SessionQuery,
@@ -1315,8 +1316,7 @@ export function drizzleLearnerStore(
       const { now, recallExerciseIds } = query;
       const timezone = schedulerTimezone ?? (await this.getSettings(learnerId))?.timeZone ?? 'UTC';
       const endOfDay = startOfNextCalendarDay(now, timezone);
-      // Keep in sync with SCHEDULER_CONFIG.multistep.repeatDays in the engine.
-      const multistepRepeatCutoff = new Date(now.getTime() - 30 * 86_400_000);
+      const multistepRepeatCutoff = new Date(now.getTime() - MULTISTEP_REPEAT_DAYS * 86_400_000);
       const [
         masteryRows,
         cards,

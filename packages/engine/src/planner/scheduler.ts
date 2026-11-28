@@ -67,6 +67,8 @@ export const SCHEDULER_CONFIG = {
   },
 } as const;
 
+export const MULTISTEP_REPEAT_DAYS = SCHEDULER_CONFIG.multistep.repeatDays;
+
 const RETRY_OVERDUE_DAYS = 2;
 const REVIEW_ROLES = ['review', 'core', 'practice', 'transfer', 'basics'] as const;
 const INDEPENDENT_REVIEW_ROLES = ['transfer', 'review', 'core', 'practice', 'basics'] as const;
