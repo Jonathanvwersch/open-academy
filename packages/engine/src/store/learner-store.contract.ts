@@ -224,6 +224,12 @@ export function describeLearnerStoreContract(
           completedAt: date,
           reason: { multistepId: 'fixture-gradient-path' },
         }),
+        activityRow(1, {
+          kind: 'multistep',
+          status: 'completed',
+          completedAt: new Date(later.getTime() - 31 * 86_400_000),
+          reason: { multistepId: 'expired-multistep' },
+        }),
       ]);
 
       const facts = await store.readSchedulerFacts(learnerId, {

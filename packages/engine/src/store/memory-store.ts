@@ -2,7 +2,7 @@ import type { Dimension } from '../course/schemas.js';
 import { startOfNextCalendarDay } from '../memory/fsrs.js';
 import { TOPIC_SPEED_DECAY, TOPIC_SPEED_POLICY, type TopicSpeedEvidence } from '../memory/speed.js';
 import type { MasteryRecord } from '../memory/types.js';
-import { multistepIdOf } from '../planner/scheduler.js';
+import { multistepIdOf, SCHEDULER_CONFIG } from '../planner/scheduler.js';
 import type {
   Attempt,
   AttemptQuery,
@@ -1661,11 +1661,15 @@ function scopedStore(
           });
         }
       }
+      const multistepRepeatCutoff =
+        query.now.getTime() - SCHEDULER_CONFIG.multistep.repeatDays * 86_400_000;
       const multistepCompletions = [...(state?.activities.values() ?? [])].flatMap((activity) => {
         if (
           activity.kind !== 'multistep' ||
           activity.status !== 'completed' ||
-          !activity.completedAt
+          !activity.completedAt ||
+          activity.completedAt.getTime() < multistepRepeatCutoff ||
+          activity.completedAt > query.now
         )
           return [];
         const multistepId = multistepIdOf(activity.reason);

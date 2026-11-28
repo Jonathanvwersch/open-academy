@@ -1315,6 +1315,8 @@ export function drizzleLearnerStore(
       const { now, recallExerciseIds } = query;
       const timezone = schedulerTimezone ?? (await this.getSettings(learnerId))?.timeZone ?? 'UTC';
       const endOfDay = startOfNextCalendarDay(now, timezone);
+      // Keep in sync with SCHEDULER_CONFIG.multistep.repeatDays in the engine.
+      const multistepRepeatCutoff = new Date(now.getTime() - 30 * 86_400_000);
       const [
         masteryRows,
         cards,
@@ -1404,7 +1406,10 @@ export function drizzleLearnerStore(
                   eq(sessionActivities.kind, 'learn'),
                   gte(sessionActivities.completedAt, new Date(now.getTime() - 7 * 86_400_000)),
                 ),
-                eq(sessionActivities.kind, 'multistep'),
+                and(
+                  eq(sessionActivities.kind, 'multistep'),
+                  gte(sessionActivities.completedAt, multistepRepeatCutoff),
+                ),
               ),
             ),
           )
