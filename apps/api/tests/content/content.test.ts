@@ -70,6 +70,7 @@ test('loads the fixture graph and builds lookup indexes', async () => {
     new Set(['math', 'ml']),
   );
   expect(content.conceptsById.get('matrix-products')?.status).toBe('stub');
+  expect(content.conceptsById.get('matrix-products')?.supplemental).toBe(true);
   expect(content.conceptsById.get('switching-topic')).toMatchObject({
     id: 'switching-topic',
     title: 'Switching topic',
@@ -140,6 +141,56 @@ test('loads the fixture graph and builds lookup indexes', async () => {
     ]),
   );
   expect(content.concepts[0]?.contentVersion).toMatch(/^[a-f0-9]{12}$/);
+});
+
+test('supplemental topics cannot be hard prerequisites of core topics', async () => {
+  const validFixture = await notationFixture();
+  const supplementalLeaf = required(
+    validFixture.concepts.find(({ value }) => value.id === 'matrix-products'),
+    'matrix-products concept',
+  );
+  supplementalLeaf.value.supplemental = true;
+  expect(ConceptSchema.safeParse(supplementalLeaf.value).success).toBe(true);
+  expect(validateContent(validFixture)).toEqual([]);
+
+  const invalidFixture = await notationFixture();
+  const supplementalPrerequisite = required(
+    invalidFixture.concepts.find(({ value }) => value.id === 'derivatives'),
+    'derivatives concept',
+  );
+  supplementalPrerequisite.value.supplemental = true;
+  const issues = validateContent(invalidFixture);
+
+  expect(
+    issues.find(
+      ({ id, message }) => id === 'gradients' && message.includes('gradients -> derivatives'),
+    ),
+  ).toBeDefined();
+  const transitiveIssue = issues.find(({ id }) => id === 'gradient-descent');
+  expect(transitiveIssue?.message).toContain('core topic "Gradient descent" (gradient-descent)');
+  expect(transitiveIssue?.message).toContain(
+    'supplemental hard prerequisite "Derivatives" (derivatives)',
+  );
+  expect(transitiveIssue?.message).toContain('gradient-descent -> gradients -> derivatives');
+
+  const softFixture = await notationFixture();
+  const softSupplemental = required(
+    softFixture.concepts.find(({ value }) => value.id === 'derivatives'),
+    'derivatives concept',
+  );
+  const gradients = required(
+    softFixture.concepts.find(({ value }) => value.id === 'gradients'),
+    'gradients concept',
+  );
+  softSupplemental.value.supplemental = true;
+  const softPrerequisite = gradients.value.prereqs.find(({ id }) => id === 'derivatives');
+  if (!softPrerequisite) throw new Error('Missing gradients prerequisite fixture');
+  softPrerequisite.strength = 'soft';
+  expect(
+    validateContent(softFixture).filter((issue) =>
+      issue.message.includes('supplemental hard prerequisite'),
+    ),
+  ).toEqual([]);
 });
 
 test('confused_with rejects unknown concepts and self-references', async () => {

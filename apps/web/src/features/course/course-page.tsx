@@ -285,6 +285,11 @@ export function CoursePage() {
                                   className={`font-medium ${topic.hasLesson ? '' : 'text-muted-foreground'}`}
                                 >
                                   {topic.title}
+                                  {topic.supplemental ? (
+                                    <span className="ml-2 text-xs font-normal text-muted-foreground">
+                                      Supplemental
+                                    </span>
+                                  ) : null}
                                 </p>
                                 <div className="flex flex-wrap items-center gap-2">
                                   {topic.hasLesson ? (
@@ -563,6 +568,11 @@ function TopicRows({ topics }: { topics: CourseTopic[] }) {
                 className={`block font-medium ${topic.hasLesson ? '' : 'text-muted-foreground'}`}
               >
                 {topic.title}
+                {topic.supplemental ? (
+                  <span className="ml-2 text-xs font-normal text-muted-foreground">
+                    Supplemental
+                  </span>
+                ) : null}
               </span>
               {topic.retry ? (
                 <span className="text-xs text-muted-foreground">

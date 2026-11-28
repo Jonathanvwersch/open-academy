@@ -1180,15 +1180,17 @@ test('a fresh started learner sees outline order and prerequisite needs', async 
     .filter({ has: page.getByRole('heading', { name: 'Unit 2 · Optimization' }) });
   await weekTwoCard.getByRole('button', { name: 'Expand unit 2' }).click();
   const noLessonRow = page.getByRole('listitem').filter({
-    has: page.getByText('Matrix products', { exact: true }),
+    has: page.getByText('Matrix products'),
   });
   await expect(noLessonRow).toContainText('Needs Vectors · Lesson coming soon');
+  await expect(noLessonRow.getByText('Supplemental', { exact: true })).toBeVisible();
   await expect(noLessonRow.getByRole('link')).toHaveCount(0);
   await expect(noLessonRow.locator('p.font-medium')).toHaveClass(/text-muted-foreground/);
   await expect(noLessonRow.locator(':scope > div')).not.toHaveClass(/opacity-60/);
   const lessonRow = page
     .getByRole('listitem')
     .filter({ has: page.getByText('Vectors', { exact: true }) });
+  await expect(lessonRow.getByText('Supplemental', { exact: true })).toHaveCount(0);
   await expect(lessonRow.getByRole('link')).toHaveCount(1);
   await expect(lessonRow).not.toContainText('Lesson coming soon');
   const projectSections = page.getByRole('region', { name: 'Project' });

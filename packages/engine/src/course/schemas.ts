@@ -128,6 +128,7 @@ export const ConceptSchema = z
     difficulty: z.number().int().min(1).max(5),
     est_minutes: z.number().positive(),
     goal_weight: z.number().min(0).max(3),
+    supplemental: z.literal(true).optional(),
     dimensions: z.array(DimensionSchema).min(1),
     prereqs: z
       .array(

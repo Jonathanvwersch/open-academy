@@ -1230,70 +1230,79 @@ function packWeekday(
     candidatesByCourse.set(candidate.courseId, group);
   }
   for (const group of candidatesByCourse.values()) group.sort(compareLearnCandidates);
-  const eligibleCandidatesForCourse = (course: SchedulerCourseContext) =>
-    (candidatesByCourse.get(course.course.id) ?? []).filter(canSelectFreshLearn);
+  const isSupplementalCandidate = (candidate: Candidate) =>
+    content.conceptsById.get(candidate.activity.conceptId ?? '')?.supplemental === true;
+  const eligibleCandidatesForCourse = (course: SchedulerCourseContext, supplemental: boolean) =>
+    (candidatesByCourse.get(course.course.id) ?? []).filter(
+      (candidate) =>
+        isSupplementalCandidate(candidate) === supplemental && canSelectFreshLearn(candidate),
+    );
   const coursesBySubject = groupSchedulerCoursesBySubject(courseContexts, content);
   const subjectOrder = new Map(
     (content.curriculum?.subjects ?? []).map((subject, position) => [subject.id, position]),
   );
   const selectedLearnMinutesBySubject = new Map<string, number>();
   const subjectRecentMinutes = recentLearnMinutesForSubjects(state, coursesBySubject);
-  while (newConceptCount < SCHEDULER_CONFIG.weekday.maxNewConcepts) {
-    const frontCourseBySubject = new Map<string, SchedulerCourseContext>();
-    for (const [subjectId, courses] of coursesBySubject) {
-      const frontCourse = courses.find((course) => eligibleCandidatesForCourse(course).length > 0);
-      if (frontCourse) frontCourseBySubject.set(subjectId, frontCourse);
+  for (const supplemental of [false, true]) {
+    while (newConceptCount < SCHEDULER_CONFIG.weekday.maxNewConcepts) {
+      const frontCourseBySubject = new Map<string, SchedulerCourseContext>();
+      for (const [subjectId, courses] of coursesBySubject) {
+        const frontCourse = courses.find(
+          (course) => eligibleCandidatesForCourse(course, supplemental).length > 0,
+        );
+        if (frontCourse) frontCourseBySubject.set(subjectId, frontCourse);
+      }
+      const nextSubject = [...frontCourseBySubject.keys()]
+        .filter((subjectId) => {
+          const course = frontCourseBySubject.get(subjectId);
+          return course && eligibleCandidatesForCourse(course, supplemental).length > 0;
+        })
+        .sort(
+          (left, right) =>
+            (subjectRecentMinutes.get(left) ?? 0) +
+              (selectedLearnMinutesBySubject.get(left) ?? 0) -
+              ((subjectRecentMinutes.get(right) ?? 0) +
+                (selectedLearnMinutesBySubject.get(right) ?? 0)) ||
+            (subjectOrder.get(left) ?? Infinity) - (subjectOrder.get(right) ?? Infinity),
+        )[0];
+      if (!nextSubject) break;
+      const nextCourse = frontCourseBySubject.get(nextSubject);
+      if (!nextCourse) break;
+      const nextCandidates = candidatesByCourse.get(nextCourse.course.id) ?? [];
+      const eligibleCandidates = eligibleCandidatesForCourse(nextCourse, supplemental);
+      const selectedUnits = new Set(
+        selected.flatMap((selectedCandidate) => {
+          const conceptId = selectedCandidate.activity.conceptId;
+          if (
+            selectedCandidate.activity.kind !== 'learn' ||
+            selectedCandidate.courseId !== nextCourse.course.id ||
+            !conceptId
+          ) {
+            return [];
+          }
+          const unit = nextCourse.unitPositions.get(conceptId);
+          return unit === undefined ? [] : [unit];
+        }),
+      );
+      const candidate =
+        eligibleCandidates.find((entry) => {
+          const conceptId = entry.activity.conceptId;
+          const unit = conceptId ? nextCourse.unitPositions.get(conceptId) : undefined;
+          return unit !== undefined && !selectedUnits.has(unit);
+        }) ?? eligibleCandidates[0];
+      if (!candidate) break;
+      if (!canSelectLearn(candidate)) {
+        if (!canSelectWithFallbackReservation(candidate)) break;
+        releaseFallbackReservation();
+      }
+      if (!canSelectLearn(candidate) || !add(candidate)) break;
+      newConceptCount += 1;
+      selectedLearnMinutesBySubject.set(
+        nextSubject,
+        (selectedLearnMinutesBySubject.get(nextSubject) ?? 0) + candidate.activity.plannedMinutes,
+      );
+      nextCandidates.splice(nextCandidates.indexOf(candidate), 1);
     }
-    const nextSubject = [...frontCourseBySubject.keys()]
-      .filter((subjectId) => {
-        const course = frontCourseBySubject.get(subjectId);
-        return course && eligibleCandidatesForCourse(course).length > 0;
-      })
-      .sort(
-        (left, right) =>
-          (subjectRecentMinutes.get(left) ?? 0) +
-            (selectedLearnMinutesBySubject.get(left) ?? 0) -
-            ((subjectRecentMinutes.get(right) ?? 0) +
-              (selectedLearnMinutesBySubject.get(right) ?? 0)) ||
-          (subjectOrder.get(left) ?? Infinity) - (subjectOrder.get(right) ?? Infinity),
-      )[0];
-    if (!nextSubject) break;
-    const nextCourse = frontCourseBySubject.get(nextSubject);
-    if (!nextCourse) break;
-    const nextCandidates = candidatesByCourse.get(nextCourse.course.id) ?? [];
-    const eligibleCandidates = eligibleCandidatesForCourse(nextCourse);
-    const selectedUnits = new Set(
-      selected.flatMap((selectedCandidate) => {
-        const conceptId = selectedCandidate.activity.conceptId;
-        if (
-          selectedCandidate.activity.kind !== 'learn' ||
-          selectedCandidate.courseId !== nextCourse.course.id ||
-          !conceptId
-        ) {
-          return [];
-        }
-        const unit = nextCourse.unitPositions.get(conceptId);
-        return unit === undefined ? [] : [unit];
-      }),
-    );
-    const candidate =
-      eligibleCandidates.find((entry) => {
-        const conceptId = entry.activity.conceptId;
-        const unit = conceptId ? nextCourse.unitPositions.get(conceptId) : undefined;
-        return unit !== undefined && !selectedUnits.has(unit);
-      }) ?? eligibleCandidates[0];
-    if (!candidate) break;
-    if (!canSelectLearn(candidate)) {
-      if (!canSelectWithFallbackReservation(candidate)) break;
-      releaseFallbackReservation();
-    }
-    if (!canSelectLearn(candidate) || !add(candidate)) break;
-    newConceptCount += 1;
-    selectedLearnMinutesBySubject.set(
-      nextSubject,
-      (selectedLearnMinutesBySubject.get(nextSubject) ?? 0) + candidate.activity.plannedMinutes,
-    );
-    nextCandidates.splice(nextCandidates.indexOf(candidate), 1);
   }
 
   for (const candidate of candidates
