@@ -25,7 +25,7 @@ import {
   users,
   xpEvents,
 } from '../../src/db/schema.js';
-import { fsrsFuzzEnabled } from '../../src/learning/fsrs-fuzz.js';
+import { fsrsFuzzEnabled } from '../../src/http/engine.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
 const userId = '00000000-0000-4000-8000-000000000321';

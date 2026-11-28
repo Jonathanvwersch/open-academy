@@ -84,7 +84,7 @@ test('permits the API Vercel entry point and generated deployment adapter', () =
 test('permits public engine entries and relative imports within the engine', () => {
   fixture(
     {
-      'apps/api/src/learning/scheduler.ts':
+      'apps/api/src/http/scheduler.ts':
         "import '@open-academy/engine'; import '@open-academy/engine/api'; import '@open-academy/engine/node'; import '@open-academy/engine/simulator'; import '@open-academy/engine/store'; import '@open-academy/engine/testing';",
       'packages/engine/src/course/load.ts':
         "import {createHash} from 'node:crypto'; import {readFile} from 'node:fs/promises'; import {resolve} from 'node:path'; export {createHash,readFile,resolve};",

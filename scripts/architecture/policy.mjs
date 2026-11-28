@@ -29,20 +29,12 @@ export const publicFeatureModules = {
 
 export const sourceLayers = {
   web: new Set(['app', 'routes', 'features', 'components', 'api', 'lib', 'hooks']),
-  api: new Set(['features', 'learning', 'content', 'db', 'http']),
+  api: new Set(['features', 'content', 'db', 'http']),
 };
 
 export const sourceEntries = {
   web: new Set(['main.tsx', 'routeTree.gen.ts', 'katex-contrib.d.ts', 'vite-env.d.ts']),
-  api: new Set([
-    'app.ts',
-    'index.ts',
-    'prod.ts',
-    'vercel.ts',
-    'config.ts',
-    'paths.ts',
-    'service-context.ts',
-  ]),
+  api: new Set(['app.ts', 'index.ts', 'prod.ts', 'vercel.ts', 'config.ts', 'paths.ts']),
 };
 
 // The Vercel entry point is a deployment adapter, not a second application.
