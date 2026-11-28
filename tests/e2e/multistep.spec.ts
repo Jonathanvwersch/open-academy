@@ -67,6 +67,11 @@ test('shows multistep context and the current part on desktop and mobile', async
   mkdirSync('test-results/screenshots/multistep', { recursive: true });
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(`/session/${session.id}`);
+  const sessionResponse = await page.request.get(`/api/sessions/${session.id}`);
+  await expect(sessionResponse).toBeOK();
+  const sessionPayload = await sessionResponse.json();
+  expect(sessionPayload.activities[0]).not.toHaveProperty('reason');
+  expect(sessionPayload.activities[0].multistepId).toBe(multistep.id);
   await expect(page.getByRole('heading', { name: multistep.title })).toBeVisible();
   await expect(page.getByRole('heading', { level: 2, name: topicTitle })).toBeVisible();
   const questionCard = page.getByTestId('session-exercise');

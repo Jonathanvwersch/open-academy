@@ -84,6 +84,15 @@ function multistepIdFor(activity: { kind: string; reason: unknown }) {
   return activity.kind === 'multistep' ? multistepIdOf(activity.reason) : undefined;
 }
 
+function sessionActivityPayload<T extends { kind: string; reason: unknown }>(activity: T) {
+  const { reason, ...activityWithoutReason } = activity;
+  const multistepId = multistepIdFor({ kind: activity.kind, reason });
+  return {
+    ...activityWithoutReason,
+    ...(multistepId ? { multistepId } : {}),
+  };
+}
+
 export function currentActivity(
   activities: SessionActivity[],
   runStatuses: ReadonlyMap<string, { status: string } | undefined>,
@@ -257,17 +266,18 @@ export async function sessionById(request: EngineRequest, sessionId: string) {
     : undefined;
   if (!session) return respond({ error: 'Session not found' }, 404);
   const serializedActivities: SessionActivity[] = activities.map((activity) => ({
-    ...withReviewTopics(
-      {
-        ...activity,
-        conceptTitle: activity.conceptId
-          ? index.conceptsById.get(activity.conceptId)?.title
-          : undefined,
-      },
-      index,
-      attemptedByActivity.get(activity.id),
+    ...sessionActivityPayload(
+      withReviewTopics(
+        {
+          ...activity,
+          conceptTitle: activity.conceptId
+            ? index.conceptsById.get(activity.conceptId)?.title
+            : undefined,
+        },
+        index,
+        attemptedByActivity.get(activity.id),
+      ),
     ),
-    ...(multistepIdFor(activity) ? { multistepId: multistepIdFor(activity) } : {}),
     progress: activity.progress as SessionActivity['progress'],
     lessonAvailable: activity.conceptId ? index.lessonsByConcept.has(activity.conceptId) : false,
     startedAt: activity.startedAt === null ? null : activity.startedAt?.toISOString(),
@@ -353,16 +363,17 @@ export async function activeSession(request: EngineRequest) {
       ? {
           ...fullSession,
           activities: activities.map((activity) =>
-            withReviewTopics(
-              {
-                ...activity,
-                ...(multistepIdFor(activity) ? { multistepId: multistepIdFor(activity) } : {}),
-                conceptTitle: activity.conceptId
-                  ? request.content.conceptsById.get(activity.conceptId)?.title
-                  : undefined,
-              },
-              request.content,
-              attemptedByActivity.get(activity.id),
+            sessionActivityPayload(
+              withReviewTopics(
+                {
+                  ...activity,
+                  conceptTitle: activity.conceptId
+                    ? request.content.conceptsById.get(activity.conceptId)?.title
+                    : undefined,
+                },
+                request.content,
+                attemptedByActivity.get(activity.id),
+              ),
             ),
           ),
           serverNow: now,

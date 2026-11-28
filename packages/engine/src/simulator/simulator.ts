@@ -34,7 +34,6 @@ import {
   explainReviewSelection,
   explainReviewSelectionForReplan,
   lessonRetryOverdue,
-  multistepIdOf,
   type PlannedActivity,
   type ReviewSelectionExplanation,
   SCHEDULER_CONFIG,
@@ -2129,8 +2128,9 @@ async function auditSessionActivity(
   content: ContentIndex,
 ) {
   if (activity.kind === 'multistep') {
-    const multistepId = multistepIdOf(activity.reason);
-    const multistep = multistepId ? content.multistepsById.get(multistepId) : undefined;
+    const multistep = activity.multistepId
+      ? content.multistepsById.get(activity.multistepId)
+      : undefined;
     const incompleteConceptIds =
       multistep?.parts.flatMap(({ concept }) => {
         const topic = content.conceptsById.get(concept);
