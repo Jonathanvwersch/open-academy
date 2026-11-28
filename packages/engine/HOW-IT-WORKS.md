@@ -266,7 +266,7 @@ A _withdrawn_ grant gives no credit.
 
 - Reviews and other scored activities use this scale. Lesson steps give XP as in section 4. Timed mixed quizzes use the rules in section 9. Papers and projects do not use the activity XP scale.
 - The shape of the activity XP scale follows _The Math Academy Way_, chapter 22, pages 311–313. **[MA]**
-- Let P be planned XP. Score is the number of current questions answered correctly on the first try divided by the number of questions in the activity's current exercise list. If review recovery replaced every answered question, the score uses the first answers to the replaced questions instead. **[Ours]**
+- Let P be planned XP. Score is the share of the activity's current questions, among those the learner answered, that were right on the first try. If review recovery replaced every answered question, the score uses the replaced questions the learner answered instead. **[Ours]**
 - A perfect score gives 1.25 × P. A score of 0.8 or higher gives P. A score of 0.6 or higher gives 0.75 × P. A score of 0.4 or higher gives 0.25 × P. A lower score gives 0 XP. Round scaled XP to the nearest integer. **[Ours]**
 - A penalty applies when at least 3 wrong answers were each submitted in under 4 seconds, and they make up at least half of all answers saved under the activity, including answers to questions later removed during review recovery. The first penalty that local day is −round(0.5 × P). A later penalty that day is −P. Answers without a recorded duration do not count as rushed. **[Ours]**
 - The daily XP goal is the day's time budget.
