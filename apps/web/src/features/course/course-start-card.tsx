@@ -3,6 +3,8 @@ import { Button } from '../../components/ui/button.js';
 import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/card.js';
 import { useStartCourse } from './mutations.js';
 
+const actionClassName = 'h-auto min-h-9 max-w-full py-1.5 text-center whitespace-normal';
+
 export function CourseStartCard({
   courseId,
   courseTitle,
@@ -23,8 +25,8 @@ export function CourseStartCard({
         <p className="text-sm leading-6 text-muted-foreground">
           Take a short placement check to skip topics you already know, or start from the beginning.
         </p>
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <Button asChild>
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <Button asChild className={actionClassName}>
             <Link to="/placement" search={{ id: placementRunId ?? undefined, course: courseId }}>
               {placementRunId ? 'Continue placement check' : 'Take the placement check'}
             </Link>
@@ -32,6 +34,7 @@ export function CourseStartCard({
           <Button
             type="button"
             variant="outline"
+            className={actionClassName}
             loading={startFromBeginning.isPending}
             onClick={() => startFromBeginning.mutate('active')}
           >

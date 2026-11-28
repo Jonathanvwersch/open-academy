@@ -118,7 +118,7 @@ export function CoursePage() {
   }, [tutorSidebar]);
   return (
     <section className="space-y-6">
-      <header className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+      <header className="flex flex-col items-start justify-between gap-4 @min-[34rem]/page:flex-row @min-[34rem]/page:items-center">
         <div className="space-y-1">
           <h1 className="text-2xl font-semibold tracking-tight">{data.course.title}</h1>
           <p className="max-w-[70ch] text-sm text-muted-foreground">{data.course.description}</p>
@@ -222,7 +222,7 @@ export function CoursePage() {
                   <span>{foundationsHeading(data.foundations.length)}</span>
                   <ChevronDown
                     aria-hidden="true"
-                    className={`size-4 shrink-0 text-muted-foreground transition-transform duration-200 ${foundationsOpen ? 'rotate-180' : ''}`}
+                    className={`size-4 shrink-0 text-muted-foreground transition-transform ${foundationsOpen ? 'rotate-180' : ''}`}
                   />
                 </Collapsible.Trigger>
               </CardTitle>
@@ -267,7 +267,7 @@ export function CoursePage() {
                       </span>
                       <ChevronDown
                         aria-hidden="true"
-                        className={`size-4 shrink-0 text-muted-foreground transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
+                        className={`size-4 shrink-0 text-muted-foreground transition-transform ${open ? 'rotate-180' : ''}`}
                       />
                     </Collapsible.Trigger>
                   </CardTitle>

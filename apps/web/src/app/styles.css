@@ -4,6 +4,7 @@
 @import "@fontsource-variable/newsreader";
 @import "@fontsource-variable/source-sans-3";
 @import "@fontsource-variable/source-sans-3/wght-italic.css";
+@import "./motion.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -59,11 +60,6 @@ body {
   margin: 0;
 }
 
-[data-slot="sidebar-wrapper"][data-resizing="true"] [data-slot="sidebar-gap"],
-[data-slot="sidebar-wrapper"][data-resizing="true"] [data-slot="sidebar-container"] {
-  transition: none;
-}
-
 .tutor-resize-handle::after {
   position: absolute;
   inset-block: 0;
@@ -74,9 +70,19 @@ body {
   content: "";
 }
 
-.tutor-resize-handle:hover::after,
+.tutor-resize-handle[data-dragging]::after,
 .tutor-resize-handle:focus-visible::after {
   background: var(--sidebar-border);
+}
+
+body:has(.tutor-resize-handle[data-dragging]) {
+  user-select: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tutor-resize-handle:hover::after {
+    background: var(--sidebar-border);
+  }
 }
 
 button:not(:disabled),

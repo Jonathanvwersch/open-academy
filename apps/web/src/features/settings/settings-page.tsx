@@ -94,8 +94,8 @@ export function SettingsPage() {
             <CardTitle>Weekly study goal</CardTitle>
             <CardDescription>Set how many minutes you aim to study each day.</CardDescription>
           </CardHeader>
-          <CardContent className="space-y-6">
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+          <CardContent className="@container/study-goal space-y-6">
+            <div className="grid gap-4 @min-[13.5rem]/study-goal:grid-cols-2 @min-[32rem]/study-goal:grid-cols-4">
               {studyDays.map((day) => (
                 <div key={day} className="grid gap-2.5">
                   <Label htmlFor={day}>{day[0].toUpperCase() + day.slice(1)}</Label>
@@ -119,7 +119,7 @@ export function SettingsPage() {
                           },
                         });
                       }}
-                      className="h-12 bg-background pl-3.5 pr-13 text-xl font-medium tabular-nums md:text-xl"
+                      className="h-12 bg-background pl-3.5 pr-9 text-xl font-medium tabular-nums"
                     />
                     <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-muted-foreground">
                       min
