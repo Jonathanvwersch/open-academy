@@ -304,6 +304,7 @@ async function bringPrerequisiteReviewForward(
     if (completedActivity) return;
     const coveredActivity = sessionReviewActivities.find(
       (sessionActivity) =>
+        sessionActivity.kind === 'review' &&
         ['planned', 'in_progress'].includes(sessionActivity.status) &&
         coversPrerequisite(sessionActivity),
     );
