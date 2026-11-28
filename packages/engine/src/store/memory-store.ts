@@ -569,7 +569,10 @@ function scopedStore(
       const { xpEvents } = stateFor(learnerId);
       if (xpEvents.has(event.sourceKey)) return false;
       const id = `00000000-0000-4000-8000-${(++ids.xpCount).toString(16).padStart(12, '0')}`;
-      xpEvents.set(event.sourceKey, structuredClone({ ...event, id }));
+      xpEvents.set(
+        event.sourceKey,
+        structuredClone({ ...event, reason: event.reason ?? null, id }),
+      );
       markWrite(learnerId);
       return true;
     },

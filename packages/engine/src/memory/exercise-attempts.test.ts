@@ -96,7 +96,11 @@ test('a graded review updates mastery, records one schedule and completes the ac
     { id: next.id, status: 'in_progress' },
   ]);
   expect(await store.listXpEvents(userId, {})).toMatchObject([
-    { sourceKey: `activity:${review.id}`, amount: review.plannedMinutes },
+    {
+      sourceKey: `activity:${review.id}`,
+      amount: Math.round(review.plannedMinutes * 1.25),
+      reason: 'perfect_bonus',
+    },
   ]);
   expect(linkTimedQuizFollowUps).toHaveBeenCalledWith(userId, [exercise.concept], review.id);
 

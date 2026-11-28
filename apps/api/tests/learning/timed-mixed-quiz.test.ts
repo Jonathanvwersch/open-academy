@@ -150,17 +150,32 @@ test('mixed quizzes use only effective confirmed, non-legacy grants for the lear
   );
 });
 
-test('concurrent finalization and retake requests use one original result and one retake', async () => {
+test('follow-up XP stays on its session when resuming the original timed quiz', async () => {
   const userId = await createLearner();
   const content = await loadContent('content');
   const now = new Date('2026-01-14T12:00:00.000Z');
   const exercise = content.exercisesByConcept.get('vectors')?.find(({ type }) => type === 'mc');
   if (!exercise) throw new Error('No multiple-choice exercise for vectors');
   const question = { exercise: exercise as QuizQuestion['exercise'], seed: 0, key: exercise.id };
+  const [originalSession] = await db
+    .insert(studySessions)
+    .values({ userId, kind: 'custom', startedAt: now, status: 'active', plannedMinutes: 5 })
+    .returning();
+  const [quizActivity] = await db
+    .insert(sessionActivities)
+    .values({
+      sessionId: originalSession.id,
+      idx: 0,
+      kind: 'mixed_quiz',
+      plannedMinutes: 5,
+      status: 'in_progress',
+    })
+    .returning();
   const [run] = await db
     .insert(quizRuns)
     .values({
       userId,
+      activityId: quizActivity.id,
       seed: 0,
       difficulty: 2,
       plannedMinutes: 5,
@@ -191,6 +206,23 @@ test('concurrent finalization and retake requests use one original result and on
     .select()
     .from(sessionActivities)
     .where(eq(sessionActivities.sessionId, followUpBody.sessionId));
+  await db.insert(xpEvents).values({
+    userId,
+    kind: 'activity',
+    sourceKey: `activity:${review.id}`,
+    conceptId: review.conceptId,
+    amount: -10,
+    reason: 'rushed_answers',
+    earnedAt: now,
+    localDate: '2026-01-14',
+  });
+  const followUpSession = await learner.session({ sessionId: followUpBody.sessionId });
+  expect(followUpSession.body).toMatchObject({
+    xp: { activityResults: [{ id: `activity:${review.id}`, reason: 'rushed_answers' }] },
+  });
+  const resumedOriginal = await learner.session({ sessionId: originalSession.id });
+  expect(resumedOriginal.status).toBe(200);
+  expect(resumedOriginal.body).not.toHaveProperty('xp.activityResults');
   const store = drizzleLearnerStore(db);
   await store.linkTimedQuizFollowUps(userId, ['vectors'], review.id);
   const retakes = await Promise.all([

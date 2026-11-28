@@ -86,7 +86,15 @@ function attempt(n: number, overrides: Partial<Attempt> = {}): Attempt {
 }
 
 function xpEvent(sourceKey: string, earnedAt = new Date(date)): NewRow<XpEvent> {
-  return { kind: 'quiz', sourceKey, conceptId: null, amount: 5, earnedAt, localDate: '2026-01-17' };
+  return {
+    kind: 'quiz',
+    sourceKey,
+    conceptId: null,
+    amount: 5,
+    reason: null,
+    earnedAt,
+    localDate: '2026-01-17',
+  };
 }
 
 function cardFor(conceptId: string, dimension: Dimension = 'math'): NewReviewCard {
@@ -1460,7 +1468,7 @@ export function describeLearnerStoreContract(
 
     it('inserts XP only once per learner and source key and matches literal prefixes', async () => {
       const { store, learnerId, otherLearnerId } = await makeStore();
-      const event = xpEvent('kp:x_%\\:first');
+      const event = { ...xpEvent('kp:x_%\\:first'), reason: 'rushed_answers' as const };
       expect(await store.insertXpEventOnce(learnerId, event)).toBe(true);
       expect(await store.insertXpEventOnce(learnerId, { ...event, amount: 999 })).toBe(false);
       expect(await store.insertXpEventOnce(otherLearnerId, { ...event, amount: 999 })).toBe(true);
@@ -1476,7 +1484,7 @@ export function describeLearnerStoreContract(
       event.earnedAt.setTime(0);
       row.earnedAt.setTime(0);
       expect(await store.listXpEvents(learnerId, { sourceKey: event.sourceKey })).toEqual([
-        { ...xpEvent(event.sourceKey), id: row.id },
+        { ...xpEvent(event.sourceKey), reason: 'rushed_answers', id: row.id },
       ]);
       expect(await store.listXpEvents(otherLearnerId, query)).toEqual([
         expect.objectContaining({ amount: 999 }),

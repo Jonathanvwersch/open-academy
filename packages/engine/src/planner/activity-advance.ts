@@ -1,4 +1,4 @@
-import { localDateKey } from '../progress/xp.js';
+import { activityXpAward, localDateKey } from '../progress/xp.js';
 import type { SessionStore } from '../store/session-store.js';
 
 interface SessionActivityList {
@@ -32,21 +32,51 @@ export async function updateActivityAndAdvance(
   if (!input.completed) return;
   if (!input.knowledgePointActivity && input.timeZone) {
     const [activity] = await store.listActivities(input.userId, { ids: [input.activityId] });
-    const activityAttempts = await store.listAttempts(input.userId, {
-      activityIds: [input.activityId],
-    });
-    if (activity && activity.kind !== 'lab' && activityAttempts.length > 0) {
-      const meanCorrectness =
-        activityAttempts.reduce((total, attempt) => total + attempt.correct, 0) /
-        activityAttempts.length;
-      await store.insertXpEventOnce(input.userId, {
-        kind: 'activity',
-        sourceKey: `activity:${input.activityId}`,
-        conceptId: activity.conceptId,
-        amount: Math.round(activity.plannedMinutes * meanCorrectness),
-        earnedAt: input.now,
-        localDate: localDateKey(input.now, input.timeZone),
+    if (activity && activity.kind !== 'lab') {
+      const activityAttempts = await store.listAttempts(input.userId, {
+        activityIds: [input.activityId],
       });
+      if (activityAttempts.length > 0) {
+        const currentExerciseIds = new Set(activity.exerciseIds);
+        const allFirstAttemptsByExercise = new Map<string, (typeof activityAttempts)[number]>();
+        const firstAttemptsByExercise = new Map<string, (typeof activityAttempts)[number]>();
+        for (const attempt of [...activityAttempts].sort(
+          (left, right) =>
+            left.attemptNo - right.attemptNo ||
+            left.createdAt.getTime() - right.createdAt.getTime(),
+        )) {
+          if (!allFirstAttemptsByExercise.has(attempt.exerciseId)) {
+            allFirstAttemptsByExercise.set(attempt.exerciseId, attempt);
+            if (currentExerciseIds.has(attempt.exerciseId)) {
+              firstAttemptsByExercise.set(attempt.exerciseId, attempt);
+            }
+          }
+        }
+        const scoredAttempts = firstAttemptsByExercise.size
+          ? firstAttemptsByExercise
+          : allFirstAttemptsByExercise;
+        const localDate = localDateKey(input.now, input.timeZone);
+        const priorPenalties = await store.listXpEvents(input.userId, { localDate });
+        const award = activityXpAward(
+          activity.plannedMinutes,
+          [...scoredAttempts.values()],
+          activityAttempts,
+          priorPenalties.some(
+            (event) =>
+              event.reason === 'rushed_answers' &&
+              event.sourceKey !== `activity:${input.activityId}`,
+          ),
+        );
+        await store.insertXpEventOnce(input.userId, {
+          kind: 'activity',
+          sourceKey: `activity:${input.activityId}`,
+          conceptId: activity.conceptId,
+          amount: award.amount,
+          ...(award.reason ? { reason: award.reason } : {}),
+          earnedAt: input.now,
+          localDate,
+        });
+      }
     }
   }
   await advanceActivity(store, input.userId, input.session, input.now);

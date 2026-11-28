@@ -1,0 +1,1 @@
+ALTER TABLE "xp_events" ADD COLUMN "reason" text;

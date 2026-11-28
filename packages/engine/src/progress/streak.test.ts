@@ -31,6 +31,19 @@ describe('daily XP streaks', () => {
     expect(buildStreak(earned, '2026-01-02')).toMatchObject({ current: 0, longest: 2 });
   });
 
+  it('keeps a penalty day active when it also has positive XP', () => {
+    const earned = [
+      { amount: 10, localDate: '2026-01-01' },
+      { amount: -20, localDate: '2026-01-02' },
+      { amount: 5, localDate: '2026-01-02' },
+    ];
+    expect(buildStreak(earned, '2026-01-02')).toMatchObject({
+      current: 2,
+      longest: 2,
+      todayComplete: true,
+    });
+  });
+
   it('deduplicates days, ignores event order, and preserves the best after restarting', () => {
     const earned = events('2026-01-04', '2026-01-01', '2025-12-31', '2026-01-01', '2026-01-02');
     const result = buildStreak(earned, '2026-01-04');

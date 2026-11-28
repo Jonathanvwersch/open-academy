@@ -366,7 +366,7 @@ export function drizzleLearnerStore(
     async insertXpEventOnce(learnerId, event) {
       const rows = await db
         .insert(xpEvents)
-        .values({ ...event, userId: learnerId })
+        .values({ ...event, reason: event.reason ?? null, userId: learnerId })
         .onConflictDoNothing()
         .returning({ id: xpEvents.id });
       return rows.length > 0;

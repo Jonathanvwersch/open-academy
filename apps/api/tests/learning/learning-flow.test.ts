@@ -2479,7 +2479,7 @@ test('partial explain answers get one follow-up before the exemplar and activity
     .from(xpEvents)
     .where(eq(xpEvents.sourceKey, `activity:${activity.id}`));
   expect(activityXp).toHaveLength(1);
-  expect(activityXp[0]?.amount).toBe(4);
+  expect(activityXp[0]?.amount).toBe(0);
 
   const thirdResponse = await completeApp.request('/api/attempts', {
     method: 'POST',
