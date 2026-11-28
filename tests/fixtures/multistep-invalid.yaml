@@ -1,0 +1,47 @@
+id: ms-invalid-fixture
+course: fixture-course
+title: Invalid multistep fixture
+context: A fixture that violates the multistep content rules.
+parts:
+  - concept: derivatives
+    exercise:
+      id: derivatives-power-rule
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt: "What is the answer?"
+      hints: []
+      solution: "The answer is 4."
+      answer: 4
+      tolerance: { abs: 0.000001 }
+  - concept: derivatives
+    exercise:
+      id: ms-invalid-template
+      dimension: conceptual
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt: "What is the answer?"
+      hints: []
+      solution: "The answer is twice $x$."
+      answer_expr: "2 * x"
+      params:
+        x: { min: 1, max: 5 }
+      tolerance: { abs: 0.000001 }
+  - concept: derivatives
+    exercise:
+      id: ms-invalid-explain
+      dimension: implementation
+      type: explain
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt: "Explain the result."
+      hints: []
+      solution: "The result is 4."
+      rubric:
+        - { id: result, criterion: Gives the result, weight: 1, required: true }
+      exemplar: "The result is 4."

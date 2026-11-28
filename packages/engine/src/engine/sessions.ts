@@ -80,10 +80,18 @@ function activeActivity(activities: SessionActivity[]) {
   );
 }
 
+function multistepIdFor(activity: { kind: string; reason: unknown }) {
+  if (activity.kind !== 'multistep' || typeof activity.reason !== 'object' || !activity.reason) {
+    return undefined;
+  }
+  const id = (activity.reason as { multistepId?: unknown }).multistepId;
+  return typeof id === 'string' ? id : undefined;
+}
+
 export function currentActivity(
   activities: SessionActivity[],
   runStatuses: ReadonlyMap<string, { status: string } | undefined>,
-  content: Pick<EngineRequest['content'], 'lessonsByConcept'>,
+  content: Pick<EngineRequest['content'], 'lessonsByConcept' | 'multistepsById' | 'conceptsById'>,
 ): { activities: SessionActivity[]; current: SessionPayload['current'] } {
   const withLessonState: SessionActivity[] = activities.map((activity) => {
     if (activity.kind !== 'learn') return activity;
@@ -122,7 +130,35 @@ export function currentActivity(
       activity.id === final?.id
         ? activity.exerciseIds.find((id) => completedIds.has(id))
         : activity.exerciseIds.find((id) => !completedIds.has(id));
-    return { ...activity, ...(exerciseId ? { exerciseId } : {}) };
+    const multistep = activity.multistepId
+      ? content.multistepsById.get(activity.multistepId)
+      : undefined;
+    const partExerciseId =
+      exerciseId ??
+      [...activity.exerciseIds].reverse().find((id) => completedIds.has(id)) ??
+      activity.exerciseIds[0];
+    const partIndex =
+      multistep?.parts.findIndex(({ exercise }) => exercise.id === partExerciseId) ?? -1;
+    const part = partIndex < 0 ? undefined : multistep?.parts[partIndex];
+    const partConcept = part ? content.conceptsById.get(part.concept) : undefined;
+    return {
+      ...activity,
+      ...(exerciseId ? { exerciseId } : {}),
+      ...(multistep && part && partConcept
+        ? {
+            multistep: {
+              title: multistep.title,
+              context: multistep.context,
+              partNumber: partIndex + 1,
+              partCount: multistep.parts.length,
+              conceptId: part.concept,
+              conceptTitle: partConcept.title,
+              lessonAvailable: content.lessonsByConcept.has(part.concept),
+            },
+            lessonAvailable: content.lessonsByConcept.has(part.concept),
+          }
+        : {}),
+    };
   });
   return {
     activities: sessionActivities,
@@ -235,6 +271,7 @@ export async function sessionById(request: EngineRequest, sessionId: string) {
       index,
       attemptedByActivity.get(activity.id),
     ),
+    ...(multistepIdFor(activity) ? { multistepId: multistepIdFor(activity) } : {}),
     progress: activity.progress as SessionActivity['progress'],
     lessonAvailable: activity.conceptId ? index.lessonsByConcept.has(activity.conceptId) : false,
     startedAt: activity.startedAt === null ? null : activity.startedAt?.toISOString(),
@@ -323,6 +360,7 @@ export async function activeSession(request: EngineRequest) {
             withReviewTopics(
               {
                 ...activity,
+                ...(multistepIdFor(activity) ? { multistepId: multistepIdFor(activity) } : {}),
                 conceptTitle: activity.conceptId
                   ? request.content.conceptsById.get(activity.conceptId)?.title
                   : undefined,

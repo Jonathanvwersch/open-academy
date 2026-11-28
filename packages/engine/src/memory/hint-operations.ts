@@ -51,8 +51,8 @@ export async function hintOperation(request: EngineRequest, input: unknown): Pro
       return respond({ error: 'Assessment activities do not allow hints.' }, 403);
     }
     if (
-      (active.kind === 'review' && body.data.mode !== 'review') ||
-      (active.kind !== 'review' && body.data.mode !== 'practice')
+      ((active.kind === 'review' || active.kind === 'multistep') && body.data.mode !== 'review') ||
+      (active.kind !== 'review' && active.kind !== 'multistep' && body.data.mode !== 'practice')
     ) {
       return respond({ error: 'Hint mode does not match this activity.' }, 400);
     }

@@ -6,6 +6,7 @@ import type {
   ContentSourceData,
   IndexedCourse,
   IndexedExercise,
+  IndexedMultistep,
   IndexedPaper,
 } from './types.js';
 
@@ -89,7 +90,25 @@ export function buildContentIndex(data: ContentSourceData): ContentIndex {
     concept,
     contentVersion: contentVersion({ ...value, concept }),
   }));
+  const multisteps: IndexedMultistep[] = (data.multisteps ?? []).map(({ value }) => ({
+    ...value,
+    parts: value.parts.map(({ concept, exercise }) => ({
+      concept,
+      exercise: {
+        ...exercise,
+        concept,
+        contentVersion: contentVersion({ ...exercise, concept }),
+      },
+    })),
+    contentVersion: contentVersion(value),
+  }));
   const exercisesById = new Map(exercises.map((exercise) => [exercise.id, exercise]));
+  for (const multistep of multisteps) {
+    for (const { exercise } of multistep.parts) {
+      exercisesById.set(exercise.id, exercise);
+    }
+  }
+  const multistepsById = new Map(multisteps.map((multistep) => [multistep.id, multistep]));
   const exercisesByConcept = new Map<string, IndexedExercise[]>();
   const exercisesByDimension = new Map<Dimension, IndexedExercise[]>();
   const exercisesByRole = new Map<ExerciseRole, IndexedExercise[]>();
@@ -134,6 +153,8 @@ export function buildContentIndex(data: ContentSourceData): ContentIndex {
     exercisesByRole,
     lessons,
     lessonsByConcept,
+    multisteps,
+    multistepsById,
     projects,
     projectsById,
     papers,

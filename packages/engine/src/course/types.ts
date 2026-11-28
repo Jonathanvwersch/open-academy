@@ -6,6 +6,7 @@ import type {
   Exercise,
   ExerciseRole,
   Lesson,
+  Multistep,
   NotationRegistry,
   Paper,
   Project,
@@ -24,6 +25,7 @@ export interface ContentSourceData {
   concepts: Array<{ value: Concept; domain: string; file: string }>;
   lessons: Array<{ value: Lesson; file: string }>;
   exercises: Array<{ value: Exercise; concept: string; file: string }>;
+  multisteps?: Array<{ value: Multistep; file: string }>;
   notation?: { value: NotationRegistry; file: string };
   sourceIndex?: { value: SourceIndex; file: string };
   projects: Array<{ value: Project; file: string }>;
@@ -56,6 +58,11 @@ export type IndexedPaper = Paper & {
   contentVersion: string;
 };
 
+export type IndexedMultistep = Omit<Multistep, 'parts'> & {
+  parts: Array<{ concept: string; exercise: IndexedExercise }>;
+  contentVersion: string;
+};
+
 export interface ContentEdge {
   conceptId: string;
   prerequisiteId: string;
@@ -78,6 +85,8 @@ export interface ContentIndex {
   exercisesByRole: Map<ExerciseRole, IndexedExercise[]>;
   lessons: IndexedLesson[];
   lessonsByConcept: Map<string, IndexedLesson>;
+  multisteps: IndexedMultistep[];
+  multistepsById: Map<string, IndexedMultistep>;
   projects: IndexedProject[];
   projectsById: Map<string, IndexedProject>;
   papers: IndexedPaper[];

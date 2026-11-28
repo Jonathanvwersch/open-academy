@@ -651,18 +651,43 @@ export function SessionPage() {
   const headerTopics = activity.allReviewTopics ?? reviewTopics;
   const isMixedReview = activity.kind === 'review' && headerTopics.length >= 2;
   const reviewTopicTitles = headerTopics.map((topic) => topic.title).join(', ');
+  const multistepContext = activity.multistep ? (
+    <>
+      <div className="hidden rounded-lg border bg-card p-4 md:block">
+        <p className="text-sm font-medium">Context</p>
+        <div className="mt-2">
+          <Markdown>{activity.multistep.context}</Markdown>
+        </div>
+      </div>
+      <details className="rounded-lg border bg-card p-4 md:hidden">
+        <summary className="cursor-pointer text-sm font-medium">Problem context</summary>
+        <div className="mt-3">
+          <Markdown>{activity.multistep.context}</Markdown>
+        </div>
+      </details>
+    </>
+  ) : undefined;
   if (showingRequestedCompletedActivity) {
     const title = isMixedReview
       ? 'Mixed review'
       : activity.kind === 'paper'
         ? 'Paper reading'
-        : (activity.conceptTitle ?? sessionActivityLabel(activity.kind));
+        : (activity.multistep?.title ??
+          activity.conceptTitle ??
+          sessionActivityLabel(activity.kind));
     return (
       <section className="space-y-6">
         <SessionActivityHeader
           title={title}
           label={sessionActivityLabel(activity.kind)}
-          subtitle={isMixedReview ? reviewTopicTitles : undefined}
+          subtitle={
+            isMixedReview
+              ? reviewTopicTitles
+              : activity.multistep
+                ? `Part ${activity.multistep.partNumber} of ${activity.multistep.partCount}`
+                : undefined
+          }
+          context={multistepContext}
         />
         <p role="status">{title} complete.</p>
         <Button asChild>
@@ -674,7 +699,7 @@ export function SessionPage() {
     );
   }
   const mode =
-    activity.kind === 'review'
+    activity.kind === 'review' || activity.kind === 'multistep'
       ? 'review'
       : activity.kind === 'quick_check'
         ? 'assessment'
@@ -683,6 +708,7 @@ export function SessionPage() {
   const activityTitle =
     (isMixedReview ? 'Mixed review' : undefined) ??
     (activity.kind === 'lab' ? labProjectQuery.data?.project.title : undefined) ??
+    activity.multistep?.title ??
     activity.conceptTitle ??
     (activity.kind === 'paper'
       ? 'Paper reading'
@@ -693,8 +719,9 @@ export function SessionPage() {
           : ['quick_check', 'assessment'].includes(activity.kind)
             ? 'Quiz'
             : sessionActivityLabel(activity.kind));
-  const lessonLink =
-    activity.conceptId && activity.lessonAvailable
+  const lessonLink = activity.multistep?.lessonAvailable
+    ? { conceptId: activity.multistep.conceptId, from: id }
+    : activity.conceptId && activity.lessonAvailable
       ? { conceptId: activity.conceptId, from: id }
       : undefined;
   const canSubmitAnswer =
@@ -878,9 +905,12 @@ export function SessionPage() {
         subtitle={
           isMixedReview
             ? reviewTopicTitles
-            : (recapPoint?.title ??
-              (isExplainQuestion ? 'Explain it in your own words' : undefined))
+            : activity.multistep
+              ? `Part ${activity.multistep.partNumber} of ${activity.multistep.partCount}`
+              : (recapPoint?.title ??
+                (isExplainQuestion ? 'Explain it in your own words' : undefined))
         }
+        context={multistepContext}
       />
       {explainRun ? (
         <LessonSteps

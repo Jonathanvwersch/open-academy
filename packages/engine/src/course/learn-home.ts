@@ -898,9 +898,10 @@ async function getProblemsByRun(store: CourseStore, userId: string, runIds: stri
 
 function activityLabel(
   kind: string,
-): 'Lesson' | 'Review' | 'Practice' | 'Project' | 'Quiz' | 'Paper' {
+): 'Lesson' | 'Review' | 'Practice' | 'Project' | 'Quiz' | 'Paper' | 'Multistep' {
   if (kind === 'learn') return 'Lesson';
   if (kind === 'review') return 'Review';
+  if (kind === 'multistep') return 'Multistep';
   if (kind === 'lab') return 'Project';
   if (kind === 'paper') return 'Paper';
   if (kind === 'quick_check' || kind === 'mixed_quiz') return 'Quiz';
@@ -908,6 +909,7 @@ function activityLabel(
 }
 
 function titleForKind(kind: string): string {
+  if (kind === 'multistep') return 'Multistep problem';
   if (kind === 'paper') return 'Paper reading';
   if (kind === 'quick_check') return 'Quick check';
   if (kind === 'mixed_quiz') return 'Timed quiz';

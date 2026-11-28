@@ -214,6 +214,27 @@ export function describeLearnerStoreContract(
       expect(await store.listDueReviewConcepts(learnerId, later)).toEqual(['algebra', 'vectors']);
     });
 
+    it('reads completed multistep ids and timestamps for repeat suppression', async () => {
+      const { store, learnerId } = await makeStore();
+      const session = await store.insertSession(learnerId, sessionRow(date));
+      await store.insertActivities(learnerId, session.id, [
+        activityRow(0, {
+          kind: 'multistep',
+          status: 'completed',
+          completedAt: date,
+          reason: { multistepId: 'fixture-gradient-path' },
+        }),
+      ]);
+
+      const facts = await store.readSchedulerFacts(learnerId, {
+        now: later,
+        recallExerciseIds: [],
+      });
+      expect(facts.multistepCompletions).toEqual([
+        { multistepId: 'fixture-gradient-path', completedAt: date },
+      ]);
+    });
+
     it('reads owned project and paper progress in content key order', async () => {
       const { store, learnerId, otherLearnerId } = await makeStore({ seedCourseProgress: true });
       expect(await store.listProjectProgress(learnerId)).toEqual([

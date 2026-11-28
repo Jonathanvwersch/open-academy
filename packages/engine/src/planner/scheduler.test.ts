@@ -1,12 +1,13 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createEmptyCard, State } from 'ts-fsrs';
 import { beforeAll, expect, it } from 'vitest';
 import { parse, stringify } from 'yaml';
 import { parseCourses } from '../course/load.js';
 import type { ContentIndex } from '../course/types.js';
 import { initialMastery } from '../memory/types.js';
-import { planSession, type SchedulerState } from './scheduler.js';
+import { planSession, replan, type SchedulerState } from './scheduler.js';
 
 const fixtureDirectory = fileURLToPath(
   new URL('../../../../tests/fixtures/content', import.meta.url),
@@ -77,6 +78,33 @@ function plannedLearnConcepts(content: ContentIndex, state: SchedulerState): str
     .map((activity) => activity.conceptId ?? '');
 }
 
+function multistepState(content: ContentIndex, dueConceptIds: string[]): SchedulerState {
+  const state = schedulerState(content, new Set());
+  const now = new Date('2026-01-01T12:00:00.000Z');
+  return {
+    ...state,
+    cards: dueConceptIds.map((conceptId) => ({
+      conceptId,
+      dimension:
+        content.multisteps
+          .flatMap(({ parts }) => parts)
+          .find(({ concept }) => concept === conceptId)?.exercise.dimension ?? 'math',
+      dueAt: '2026-01-01T00:00:00.000Z',
+      fsrs: {
+        ...createEmptyCard(now),
+        state: State.Review,
+        due: new Date('2026-01-01T00:00:00.000Z'),
+      },
+    })),
+  };
+}
+
+function plannedMultisteps(content: ContentIndex, state: SchedulerState) {
+  return planSession(state, content, new Date('2026-01-01T12:00:00.000Z'), 300).activities.filter(
+    (activity) => activity.kind === 'multistep',
+  );
+}
+
 it('selects core topics before an earlier supplemental topic while preserving core order', () => {
   const supplemental = contentWithSupplemental(new Set(['supervised-learning']));
   expect(supplemental.conceptsById.get('supervised-learning')).toMatchObject({
@@ -102,4 +130,77 @@ it('preserves outline order among supplemental topics when no core topic is avai
     'supervised-learning',
     'gradient-descent',
   ]);
+});
+
+it('plans a multistep only for complete part concepts with two due topics', () => {
+  const content = parseCourses(fixtureFiles, { validate: true });
+  const multistep = content.multisteps[0];
+  expect(multistep).toBeDefined();
+  if (!multistep) throw new Error('Fixture multistep was not indexed');
+  const topicIds = [...new Set(multistep.parts.map(({ concept }) => concept))];
+  const dueState = multistepState(content, topicIds);
+  const [activity] = plannedMultisteps(content, dueState);
+
+  expect(activity).toMatchObject({
+    kind: 'multistep',
+    exerciseIds: multistep.parts.map(({ exercise }) => exercise.id),
+    plannedMinutes:
+      multistep.parts.reduce((total, { exercise }) => total + exercise.est_minutes, 0) + 2,
+  });
+  const oneDueTopic = multistepState(content, topicIds.slice(0, 1));
+  expect(plannedMultisteps(content, oneDueTopic)).toHaveLength(0);
+
+  const incomplete = {
+    ...dueState,
+    mastery: dueState.mastery.map((record) =>
+      record.conceptId === topicIds[0] ? { ...record, state: 'not_assessed' as const } : record,
+    ),
+  };
+  expect(plannedMultisteps(content, incomplete)).toHaveLength(0);
+});
+
+it('accepts placed-out part concepts and suppresses a recently completed multistep', () => {
+  const content = parseCourses(fixtureFiles, { validate: true });
+  const multistep = content.multisteps[0];
+  expect(multistep).toBeDefined();
+  if (!multistep) throw new Error('Fixture multistep was not indexed');
+  const topicIds = [...new Set(multistep.parts.map(({ concept }) => concept))];
+  const dueState = multistepState(content, topicIds);
+  const placedOut = {
+    ...dueState,
+    mastery: dueState.mastery.map((record) =>
+      topicIds.includes(record.conceptId)
+        ? { ...record, state: 'assisted' as const, inferred: true }
+        : record,
+    ),
+  };
+  expect(plannedMultisteps(content, placedOut)).toHaveLength(1);
+  expect(
+    plannedMultisteps(content, {
+      ...placedOut,
+      multistepCompletions: [
+        {
+          multistepId: multistep.id,
+          completedAt: new Date('2025-12-03T12:00:00.000Z'),
+        },
+      ],
+    }),
+  ).toHaveLength(0);
+});
+
+it('does not add a second multistep when replanning a session with one in progress', () => {
+  const content = parseCourses(fixtureFiles, { validate: true });
+  const multistep = content.multisteps[0];
+  expect(multistep).toBeDefined();
+  if (!multistep) throw new Error('Fixture multistep was not indexed');
+  const topicIds = [...new Set(multistep.parts.map(({ concept }) => concept))];
+  const state = multistepState(content, topicIds);
+  const [existing] = plannedMultisteps(content, state);
+  if (!existing) throw new Error('Fixture multistep was not planned');
+
+  const plan = replan(state, content, new Date('2026-01-01T12:00:00.000Z'), 300, [
+    { ...existing, status: 'in_progress' },
+  ]);
+
+  expect(plan.activities.filter((activity) => activity.kind === 'multistep')).toHaveLength(1);
 });

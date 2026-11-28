@@ -79,6 +79,7 @@ export type SchedulerFacts = {
     rating: string;
     createdAt: Date;
   }[];
+  multistepCompletions?: Array<{ multistepId: Id; completedAt: Date }>;
   recallAttempts: Pick<Attempt, 'exerciseId' | 'correct' | 'createdAt'>[];
 };
 

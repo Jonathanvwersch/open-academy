@@ -39,6 +39,7 @@ export const activityKindEnum = pgEnum('activity_kind', [
   'diagnostic',
   'mixed_quiz',
   'paper',
+  'multistep',
 ]);
 export const activityStatusEnum = pgEnum('activity_status', [
   'planned',

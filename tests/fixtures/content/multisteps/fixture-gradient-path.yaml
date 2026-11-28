@@ -1,0 +1,47 @@
+id: fixture-gradient-path
+course: fixture-course
+title: Following a gradient step
+context: |
+  A tiny model has loss $L(w_1,w_2)=w_1^2+3w_2^2$. At the current weights
+  $(w_1,w_2)=(2,1)$, an engineer checks its local change and considers a step
+  $(-0.1,-0.1)$.
+parts:
+  - concept: derivatives
+    exercise:
+      id: fixture-multistep-derivative
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt: "If $w_2=1$, what is the derivative of $L$ with respect to $w_1$ at $w_1=2$?"
+      hints: []
+      solution: "With $w_2$ fixed, $L=w_1^2+3$, so the derivative is $2w_1=4$."
+      answer: 4
+      tolerance: { abs: 0.000001 }
+  - concept: gradients
+    exercise:
+      id: fixture-multistep-gradient
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt: "What is the second component of the gradient at $(2,1)$?"
+      hints: []
+      solution: "The derivative with respect to $w_2$ is $6w_2$, so the second component is $6$."
+      answer: 6
+      tolerance: { abs: 0.000001 }
+  - concept: linear-algebra
+    exercise:
+      id: fixture-multistep-gradient-step
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 2
+      est_minutes: 2
+      prompt: "What is the dot product of the gradient $(4,6)$ and the proposed step $(-0.1,-0.1)$?"
+      hints: []
+      solution: "The dot product is $4(-0.1)+6(-0.1)=-1$."
+      answer: -1
+      tolerance: { abs: 0.000001 }

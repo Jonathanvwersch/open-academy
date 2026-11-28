@@ -228,6 +228,37 @@ metric when equality should pass, for example an accuracy requirement of at leas
 Lab code lives in `labs/<project-id>/` (starter/, tests/, README.md); `labs/verify.py <project-id>` writes `labs/<project-id>/work/results.json`:
 `{ "project": id, "version": 1, "tests": [{ "id", "passed", "message" }], "metrics": { id: number }, "generated_at": iso }`.
 
+## content/multisteps/<id>.yaml
+```yaml
+id: ms-attention-cost
+course: transformers-llms
+title: Sizing attention for a long document
+context: |
+  A single scenario with all the information needed for the questions.
+parts:
+  - concept: attention-scores
+    exercise:
+      id: ms-attention-score
+      dimension: math
+      type: numeric
+      role: review
+      difficulty: 3
+      est_minutes: 3
+      prompt: "..."
+      hints: []
+      solution: "..."
+      answer: 128
+      tolerance: { abs: 0.000001 }
+  - concept: causal-masking
+    exercise: { ... }
+  - concept: kv-cache
+    exercise: { ... }
+```
+The course must exist, and every part concept must appear in its outline. Each multistep has
+3–6 parts across at least two distinct concepts. Each part has one normal authored exercise;
+its ID must be unique across exercise files and all multistep parts, and its dimension must
+belong to its concept. Templates and `type: explain` are not allowed.
+
 ## content/papers/<paper-id>.yaml
 ```yaml
 id: attention-is-all-you-need

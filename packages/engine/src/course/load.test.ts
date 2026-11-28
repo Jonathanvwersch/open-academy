@@ -36,6 +36,61 @@ it('parses the same content as the directory loader', async () => {
   );
 });
 
+it('indexes multistep parts without adding them to regular exercise pools', async () => {
+  const content = await loadContentFromDirectory(resolve('tests/fixtures/content'));
+
+  expect(content.multistepsById.get('fixture-gradient-path')?.parts).toEqual([
+    expect.objectContaining({
+      concept: 'derivatives',
+      exercise: expect.objectContaining({ id: 'fixture-multistep-derivative' }),
+    }),
+    expect.objectContaining({
+      concept: 'gradients',
+      exercise: expect.objectContaining({ id: 'fixture-multistep-gradient' }),
+    }),
+    expect.objectContaining({
+      concept: 'linear-algebra',
+      exercise: expect.objectContaining({ id: 'fixture-multistep-gradient-step' }),
+    }),
+  ]);
+  expect(content.exercisesById.get('fixture-multistep-gradient')?.concept).toBe('gradients');
+  expect(
+    content.exercisesByConcept
+      .get('gradients')
+      ?.some(({ id }) => id === 'fixture-multistep-gradient'),
+  ).toBe(false);
+});
+
+it('validates multistep parts against the outline and exercise rules', async () => {
+  const files = await readPackFiles(resolve('tests/fixtures/content'));
+  const invalidMultistep = await readFile(resolve('tests/fixtures/multistep-invalid.yaml'), 'utf8');
+  files['multisteps/invalid.yaml'] = invalidMultistep;
+
+  const invalid = await captureValidationError(() => parseCourses(files));
+  const messages = invalid.issues.map(({ message }) => message);
+  expect(messages).toEqual(
+    expect.arrayContaining([
+      'duplicate exercise id',
+      'multistep must have at least 2 distinct concepts',
+      'multistep part exercise must not be a template',
+      'multistep part exercise must not be type explain',
+      'dimension "implementation" is not supported by concept "derivatives"',
+    ]),
+  );
+
+  files['multisteps/invalid.yaml'] = invalidMultistep.replace(
+    '  - concept: derivatives\n    exercise:\n      id: ms-invalid-template',
+    '  - concept: switching-topic\n    exercise:\n      id: ms-invalid-template',
+  );
+  const outsideOutline = await captureValidationError(() => parseCourses(files));
+  expect(outsideOutline.issues).toContainEqual(
+    expect.objectContaining({
+      file: 'multisteps/invalid.yaml',
+      message: 'concept "switching-topic" is not in course outline "fixture-course"',
+    }),
+  );
+});
+
 it('normalizes ./-prefixed paths', async () => {
   const files = await readPackFiles(resolve('tests/fixtures/content'));
   const prefixedFiles = Object.fromEntries(

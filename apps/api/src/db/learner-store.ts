@@ -337,7 +337,7 @@ export function drizzleLearnerStore(
         .where(
           and(
             eq(studySessions.userId, learnerId),
-            inArray(sessionActivities.kind, ['learn', 'review']),
+            inArray(sessionActivities.kind, ['learn', 'review', 'multistep']),
           ),
         );
       const before = lastQuizAt ? lte(xpEvents.earnedAt, lastQuizAt) : sql`false`;
@@ -1379,17 +1379,33 @@ export function drizzleLearnerStore(
         db
           .select({
             conceptId: sessionActivities.conceptId,
-            plannedMinutes: sql<number>`coalesce(sum(${sessionActivities.plannedMinutes}), 0)::int`,
+            plannedMinutes: sql<number>`coalesce(sum(${sessionActivities.plannedMinutes}) filter (where ${eq(sessionActivities.kind, 'learn')}), 0)::int`,
+            multistepCompletions: sql<
+              Array<{ multistepId: string | null; completedAt: string }>
+            >`coalesce(
+                json_agg(
+                  json_build_object(
+                    'multistepId', ${sessionActivities.reason}->>'multistepId',
+                    'completedAt', ${sessionActivities.completedAt}
+                  )
+                ) filter (where ${eq(sessionActivities.kind, 'multistep')}),
+                '[]'::json
+              )`,
           })
           .from(sessionActivities)
           .innerJoin(studySessions, eq(sessionActivities.sessionId, studySessions.id))
           .where(
             and(
               eq(studySessions.userId, learnerId),
-              eq(sessionActivities.kind, 'learn'),
               eq(sessionActivities.status, 'completed'),
-              gte(sessionActivities.completedAt, new Date(now.getTime() - 7 * 86_400_000)),
               lte(sessionActivities.completedAt, now),
+              or(
+                and(
+                  eq(sessionActivities.kind, 'learn'),
+                  gte(sessionActivities.completedAt, new Date(now.getTime() - 7 * 86_400_000)),
+                ),
+                eq(sessionActivities.kind, 'multistep'),
+              ),
             ),
           )
           .groupBy(sessionActivities.conceptId),
@@ -1419,7 +1435,7 @@ export function drizzleLearnerStore(
           .where(
             and(
               eq(reviewCards.userId, learnerId),
-              eq(sessionActivities.kind, 'review'),
+              inArray(sessionActivities.kind, ['review', 'multistep']),
               eq(sessionActivities.status, 'completed'),
               gte(reviewLogs.createdAt, new Date(now.getTime() - 36 * 60 * 60 * 1000)),
               lt(reviewLogs.createdAt, endOfDay),
@@ -1470,9 +1486,18 @@ export function drizzleLearnerStore(
         ),
         flags,
         paperProgress: paperRows,
-        learnMinutes: recentLearnActivities,
+        learnMinutes: recentLearnActivities.flatMap(({ conceptId, plannedMinutes }) =>
+          conceptId && plannedMinutes > 0 ? [{ conceptId, plannedMinutes }] : [],
+        ),
         reviewLogFacts: todayReviewLogs,
         completedReviewLogFacts: completedReviewLogsToday,
+        multistepCompletions: recentLearnActivities.flatMap(({ multistepCompletions }) =>
+          multistepCompletions.flatMap(({ multistepId, completedAt }) =>
+            typeof multistepId === 'string'
+              ? [{ multistepId, completedAt: new Date(completedAt) }]
+              : [],
+          ),
+        ),
         recallAttempts: recallAttemptRows,
       };
     },

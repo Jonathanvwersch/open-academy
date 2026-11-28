@@ -68,18 +68,24 @@ export async function prepareExerciseAttempt(
   ) {
     return { kind: 'invalid' as const, body: { error: 'This activity requires assessment mode.' } };
   }
-  if (activity?.kind === 'review' && input.mode !== 'review') {
+  if ((activity?.kind === 'review' || activity?.kind === 'multistep') && input.mode !== 'review') {
     return { kind: 'invalid' as const, body: { error: 'Review attempts must use review mode.' } };
   }
   if (
     activity &&
     activity.kind !== 'review' &&
+    activity.kind !== 'multistep' &&
     activity.kind !== 'quick_check' &&
     input.mode !== 'practice'
   ) {
     return { kind: 'invalid' as const, body: { error: 'This activity requires practice mode.' } };
   }
-  if (activity && activity.kind !== 'review' && input.mode === 'review') {
+  if (
+    activity &&
+    activity.kind !== 'review' &&
+    activity.kind !== 'multistep' &&
+    input.mode === 'review'
+  ) {
     return {
       kind: 'invalid' as const,
       body: { error: 'Review mode is only available for review activities.' },
@@ -223,7 +229,11 @@ export async function recordExerciseAttempt(
     enableFuzz: runtime.enableFsrsFuzz,
     ...(withdrawnCredit ? { createReviewCard: false } : {}),
   });
-  if (input.mode === 'review' && !followUp && activity?.kind === 'review') {
+  if (
+    input.mode === 'review' &&
+    !followUp &&
+    (activity?.kind === 'review' || activity?.kind === 'multistep')
+  ) {
     activity = await recordReviewRating(
       store,
       runtime,
@@ -316,7 +326,7 @@ export async function recordExerciseAttempt(
     const sessionForAdvance =
       completed && session ? ((await runtime.session(session.id)) ?? session) : session;
     const activityProgress = { ...progress, completedExerciseIds, outcomes };
-    if (completed && activity.kind === 'review') {
+    if (completed && (activity.kind === 'review' || activity.kind === 'multistep')) {
       await completeReviewActivity(
         store,
         {

@@ -327,3 +327,13 @@ The in-memory store copies two PostgreSQL details, so that both drivers see the 
 When you change the engine, run both drivers on the same code. Remove `generatedAt` and `runtimeMs` from both reports. The two reports must then be the same, byte for byte.
 
 After every activity, the simulator checks 28 rules (P1–P28). Examples: no topic opens before its prerequisite chain is complete, every due review is planned or covered, and no session goes over its budget. Two runs of the same code must give the same result.
+
+## 15. Multistep problems
+
+A multistep uses one complex context and presents one part at a time. Each part tests one skill from an earlier topic and links to that topic's lesson. A result credits or penalizes only that part's topic. The activity does not teach a new idea or give a worked example. A stuck learner returns to the topic's lesson in reference mode. There is no "I don't know" button. **[MA]**
+
+The author writes 3–6 parts with at least two distinct topics. **[Ours]** The planner offers a multistep only when every part topic is complete, including topics completed by placement, and the learner has not done that multistep in the last 30 days. It offers one when at least two part topics have review cards due today. The multistep replaces those due reviews, and a session has at most one multistep. Its planned time is the sum of the part estimates plus 2 minutes. **[Ours]**
+
+The first answer to each part sets that part's review rating: Good when correct and Again when wrong. The engine uses the normal review path for FIRe, speed and mastery evidence. Activity XP depends on the share of parts correct on the first try and uses the tiered activity XP rule. **[Ours]**
+
+The session keeps the context above the current part and links to that part's lesson. On a small screen, the context can collapse. The tutor follows the same rules as for a review question. The simulator answers each part using the learner's skill for its topic and checks that every multistep topic is complete before it is offered. **[Ours]**

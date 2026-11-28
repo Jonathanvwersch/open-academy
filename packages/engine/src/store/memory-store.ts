@@ -554,7 +554,9 @@ function scopedStore(
         if (
           event.kind === 'knowledge_point' ||
           event.kind === 'review' ||
-          ((activity?.kind === 'learn' || activity?.kind === 'review') &&
+          ((activity?.kind === 'learn' ||
+            activity?.kind === 'review' ||
+            activity?.kind === 'multistep') &&
             state?.sessions.has(activity.sessionId))
         ) {
           result[
@@ -1646,7 +1648,10 @@ function scopedStore(
           reviewLogFacts.push({ conceptId, createdAt: log.createdAt });
         const activityId = log.attemptId ? activityIds.get(log.attemptId) : undefined;
         const activity = activityId ? state?.activities.get(activityId) : undefined;
-        if (activity?.kind === 'review' && activity.status === 'completed') {
+        if (
+          (activity?.kind === 'review' || activity?.kind === 'multistep') &&
+          activity.status === 'completed'
+        ) {
           completedReviewLogFacts.push({
             activityId: activity.id,
             conceptId,
@@ -1655,6 +1660,18 @@ function scopedStore(
           });
         }
       }
+      const multistepCompletions = [...(state?.activities.values() ?? [])].flatMap((activity) => {
+        if (
+          activity.kind !== 'multistep' ||
+          activity.status !== 'completed' ||
+          !activity.completedAt
+        )
+          return [];
+        const reason = activity.reason as { multistepId?: unknown } | null;
+        return typeof reason?.multistepId === 'string'
+          ? [{ multistepId: reason.multistepId, completedAt: activity.completedAt }]
+          : [];
+      });
       const recall = new Set(query.recallExerciseIds);
       const recallRows = (state?.attempts ?? [])
         .filter(({ exerciseId }) => recall.has(exerciseId))
@@ -1705,6 +1722,7 @@ function scopedStore(
         })),
         reviewLogFacts,
         completedReviewLogFacts,
+        multistepCompletions,
         recallAttempts: recallRows
           .filter(({ exerciseId }, i) => recallRows[i - 1]?.exerciseId !== exerciseId)
           .map(({ exerciseId, correct, createdAt }) => ({ exerciseId, correct, createdAt })),

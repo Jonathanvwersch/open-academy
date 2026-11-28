@@ -93,19 +93,24 @@ export async function recordReviewRating(
   });
   if (existingLogs.length > 0) return activity;
 
-  const rating = reviewActivityRating(
-    exerciseAttempts.map((items) => {
-      const lastAttempt = items.at(-1);
-      return {
-        correct: lastAttempt?.correct ?? 0,
-        hintsUsed: items.reduce((total, attempt) => total + attempt.hintsUsed, 0),
-        durationMs: lastAttempt?.durationMs,
-        targetSeconds: lastAttempt
-          ? index.exercisesById.get(lastAttempt.exerciseId)?.target_seconds
-          : undefined,
-      };
-    }),
-  );
+  const rating =
+    activity.kind === 'multistep'
+      ? exerciseAttempts.some((items) => (items[0]?.correct ?? 0) < 1)
+        ? Rating.Again
+        : Rating.Good
+      : reviewActivityRating(
+          exerciseAttempts.map((items) => {
+            const lastAttempt = items.at(-1);
+            return {
+              correct: lastAttempt?.correct ?? 0,
+              hintsUsed: items.reduce((total, attempt) => total + attempt.hintsUsed, 0),
+              durationMs: lastAttempt?.durationMs,
+              targetSeconds: lastAttempt
+                ? index.exercisesById.get(lastAttempt.exerciseId)?.target_seconds
+                : undefined,
+            };
+          }),
+        );
   const [previousLog] =
     rating === Rating.Again
       ? await store.listReviewLogs(userId, { cardIds: [card.id], limit: 1 })
@@ -229,7 +234,10 @@ async function bringPrerequisiteReviewForward(
   );
   const completedReviewConceptIds = new Set(
     (session?.activities ?? [])
-      .filter((item) => item.kind === 'review' && item.status === 'completed')
+      .filter(
+        (item) =>
+          (item.kind === 'review' || item.kind === 'multistep') && item.status === 'completed',
+      )
       .flatMap((item) =>
         item.exerciseIds.flatMap((exerciseId) => {
           const conceptId = index.exercisesById.get(exerciseId)?.concept;
@@ -285,7 +293,7 @@ async function bringPrerequisiteReviewForward(
       sessionIds: [activity.sessionId],
     });
     const coversPrerequisite = (sessionActivity: (typeof sessionReviewActivities)[number]) =>
-      sessionActivity.kind === 'review' &&
+      (sessionActivity.kind === 'review' || sessionActivity.kind === 'multistep') &&
       sessionActivity.exerciseIds.some(
         (exerciseId) => index.exercisesById.get(exerciseId)?.concept === weakest.conceptId,
       );
