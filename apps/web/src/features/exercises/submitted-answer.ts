@@ -1,4 +1,4 @@
-export interface PrefilledExerciseAnswer {
+interface PrefilledExerciseAnswer {
   value?: string;
   line?: string;
   selected?: string[];

@@ -11,7 +11,7 @@ import {
 } from './provider.js';
 import type { ExplanationContext, TutorContext, TutorLevel } from './schemas.js';
 
-export type TutorFailureDetails = {
+type TutorFailureDetails = {
   name: string;
   status?: number | string;
   code?: string;

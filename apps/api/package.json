@@ -13,6 +13,7 @@
     "db:seed": "tsx scripts/seed.ts",
     "db:reset": "tsx scripts/db-reset.ts",
     "content:check": "tsx src/content/check.ts",
+    "check:authored-graders": "tsx scripts/check-authored-graders.ts",
     "simulate": "tsx scripts/simulate-learners.ts",
     "vercel:migrate": "tsx scripts/vercel-migrate.ts"
   },
@@ -20,26 +21,25 @@
     "./content": "./src/content/public.ts"
   },
   "dependencies": {
-    "yaml": "2.9.1",
+    "@academy/shared": "workspace:*",
+    "@hono/node-server": "2.1.6",
+    "@open-academy/engine": "workspace:*",
+    "dotenv": "18.0.9",
     "drizzle-orm": "0.45.4",
     "hono": "4.13.16",
-    "@open-academy/engine": "workspace:*",
-    "zod": "4.6.7",
-    "mathjs": "15.2.0",
+    "openai": "7.47.0",
+    "pdfjs-dist": "6.3.289",
     "postgres": "4.0.0",
     "ts-fsrs": "6.0.0",
-    "@academy/shared": "workspace:*",
-    "pdfjs-dist": "6.3.289",
-    "openai": "7.47.0",
-    "@hono/node-server": "2.1.6",
     "tsx": "4.23.15",
-    "dotenv": "18.0.9"
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
   },
   "devDependencies": {
-    "drizzle-kit": "0.31.11",
-    "vitest": "5.1.0",
-    "typescript": "7.0.2",
     "@types/node": "26.6.6",
-    "esbuild": "0.28.2"
+    "drizzle-kit": "0.31.11",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2",
+    "vitest": "5.1.0"
   }
 }
