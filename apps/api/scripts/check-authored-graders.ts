@@ -9,9 +9,9 @@ import {
   isTemplate,
 } from '@open-academy/engine';
 import { parse } from 'yaml';
-import { repositoryPath } from '../src/paths.js';
+import { resolveContentDirectory } from '../src/content/load.js';
 
-const directory = repositoryPath('content/exercises');
+const directory = join(resolveContentDirectory(), 'exercises');
 const files = (await readdir(directory)).filter((file) => file.endsWith('.yaml')).sort();
 const failures: string[] = [];
 let exerciseCount = 0;
