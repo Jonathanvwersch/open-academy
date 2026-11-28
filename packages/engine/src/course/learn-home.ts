@@ -148,6 +148,7 @@ function buildProjectionCourses(
       topics.push({
         conceptId,
         status: concept.status,
+        ...(concept.supplemental ? { supplemental: true as const } : {}),
         done: state.status === 'complete',
         hardPrereqIds,
         title: concept.title,

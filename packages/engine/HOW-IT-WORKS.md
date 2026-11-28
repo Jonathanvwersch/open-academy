@@ -141,7 +141,7 @@ The planner adds work in this order:
 1. **Timed mixed quiz.** Reserve time for the chosen lesson before checking if the pending quiz fits. Put the quiz first if it fits. Count its minutes against the budget. Count it as one of the 6 activities. **[Ours]**
 2. **Chosen lesson.** Add the chosen lesson next, if there is one. Its time counts against the budget.
 3. **Unfinished lessons.** Resume lessons in progress first. Review the key prerequisites that block a stopped lesson. **[MA]** Then add eligible lesson retries that have waited 2 or more days. **[Ours]**
-4. **New lessons.** At most 2 new topics in one session. **[Ours]** The planner follows the course order. It spreads lessons across units and subjects. It does not put two easily confused topics on the same day. **[MA]**
+4. **New lessons.** At most 2 new topics in one session. **[Ours]** The planner teaches unlocked core topics before supplemental topics and does not skip topics. **[MA]** The curriculum balances core and supplemental topics. **[MA]** The planner spreads lessons across units and subjects. It does not put two easily confused topics on the same day. **[MA]**
 5. **Ready retries.** Stopped lessons that can now be tried again.
 6. **Reviews.** Due review cards, overdue cards first. Reviews can use at most 30% of the budget. **[Ours]** Overdue reviews can go past this limit.
 7. **Other work.** Projects and papers, if time is left.

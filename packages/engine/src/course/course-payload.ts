@@ -388,6 +388,7 @@ function buildUnits(
           number: courseTopicPosition(unitIndex, topicIndex),
           conceptId,
           title: concept.title,
+          ...(concept.supplemental ? { supplemental: true as const } : {}),
           hasLesson: index.lessonsByConcept.has(concept.id),
           status,
           ...(retry ? { retry } : {}),
