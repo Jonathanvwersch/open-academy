@@ -195,10 +195,27 @@ export async function sessionById(request: EngineRequest, sessionId: string) {
           store.listXpEvents(userId, { since: sessionStartedAt, through: sessionEndedAt }),
           store.listXpEvents(userId, { localDate: todayLocal }),
         ]);
+        const activityResults = sessionEvents
+          .filter(
+            (event) =>
+              event.kind === 'activity' &&
+              (event.reason === 'perfect_bonus' || event.reason === 'rushed_answers'),
+          )
+          .sort(
+            (left, right) =>
+              left.earnedAt.getTime() - right.earnedAt.getTime() ||
+              left.sourceKey.localeCompare(right.sourceKey),
+          )
+          .map(({ sourceKey, amount, reason }) => ({
+            id: sourceKey,
+            amount,
+            reason: reason === 'perfect_bonus' ? 'perfect_bonus' : 'rushed_answers',
+          }));
         return {
           session: sessionEvents.reduce((total, event) => total + event.amount, 0),
           today: todayEvents.reduce((total, event) => total + event.amount, 0),
           goal: xpGoalFor(todayLocal, (user?.prefs ?? {}) as SessionPreferences),
+          ...(activityResults.length > 0 ? { activityResults } : {}),
         };
       })()
     : undefined;

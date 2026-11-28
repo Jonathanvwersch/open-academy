@@ -52,7 +52,7 @@ async function createActivity() {
   return activity;
 }
 
-test('awards mean correctness XP once when an activity is completed repeatedly', async () => {
+test('scores only the first attempt once when an activity is completed repeatedly', async () => {
   const activity = await createActivity();
   await db.insert(attempts).values([
     {
@@ -105,7 +105,7 @@ test('awards mean correctness XP once when an activity is completed repeatedly',
   expect(events[0]).toMatchObject({
     kind: 'activity',
     conceptId: 'vectors',
-    amount: 15,
+    amount: 0,
     localDate: '2026-11-08',
   });
 });

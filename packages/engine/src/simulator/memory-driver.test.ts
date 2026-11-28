@@ -6,7 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { expect, test } from 'vitest';
 import { loadContentFromDirectory } from '../course/load.js';
-import { directMemoryDriver } from './memory-driver.js';
+import { memoryStore } from '../store/memory-store.js';
+import { directMemoryDriver, memorySimulatorAudit } from './memory-driver.js';
 import { type SimulationProfile, simulateLearners } from './simulator.js';
 
 const contentDirectory = fileURLToPath(new URL('../../../../content', import.meta.url));
@@ -40,6 +41,7 @@ test('two direct 15-day runs from the same seed produce byte-identical reports',
       JSON.stringify(profile.violations.map(({ invariant, details }) => ({ invariant, details }))),
     ).toEqual([]);
     expect(profile.p28.successfulReviewsChecked).toBeGreaterThan(0);
+    expect(profile.totals.activityPenalties).toBe(0);
   }
   expect(first.profiles.some((profile) => profile.p28.topicsBelowOne > 0)).toBe(true);
   expect(first.profiles.some((profile) => profile.p28.topicsAboveOne > 0)).toBe(true);
@@ -48,6 +50,30 @@ test('two direct 15-day runs from the same seed produce byte-identical reports',
     JSON.stringify(stripWallClockFields(first)),
   );
 }, 120_000);
+
+test('memory simulator audit counts only XP events with a rushing reason', async () => {
+  const store = memoryStore();
+  await store.insertXpEventOnce('learner', {
+    kind: 'activity',
+    sourceKey: 'activity:penalty',
+    conceptId: 'vectors',
+    amount: -10,
+    reason: 'rushed_answers',
+    earnedAt: new Date('2026-01-17T12:00:00Z'),
+    localDate: '2026-01-17',
+  });
+  await store.insertXpEventOnce('learner', {
+    kind: 'activity',
+    sourceKey: 'activity:normal',
+    conceptId: 'vectors',
+    amount: 10,
+    reason: null,
+    earnedAt: new Date('2026-01-17T12:00:00Z'),
+    localDate: '2026-01-17',
+  });
+
+  expect(await memorySimulatorAudit(() => store).activityPenaltyCount('learner')).toBe(1);
+});
 
 test('direct simulator modules do not load the app, the database or its config', async () => {
   const forbidden =

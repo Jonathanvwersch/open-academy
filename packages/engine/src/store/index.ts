@@ -18,6 +18,7 @@ export type {
   Id,
   LockStrength,
   NewRow,
+  NewXpEvent,
   Settings,
   XpEvent,
   XpQuery,

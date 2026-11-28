@@ -2,7 +2,74 @@ import type { SessionKind, SessionPreferences } from '../planner/session-budget.
 import { dailyStudyMinutes, sessionBudget } from '../planner/session-budget.js';
 
 export const XP_PER_REMAINING_TOPIC = 40;
+export const ACTIVITY_XP_SCALE = {
+  perfectScore: 1,
+  perfectMultiplier: 1.25,
+  fullCreditScore: 0.8,
+  fullCreditMultiplier: 1,
+  reducedCreditScore: 0.6,
+  reducedCreditMultiplier: 0.75,
+  minimalCreditScore: 0.4,
+  minimalCreditMultiplier: 0.25,
+  rushedAnswerMaxDurationMs: 4_000,
+  rushedWrongAnswerMinimum: 3,
+  rushedWrongAnswerRatio: 0.5,
+  firstPenaltyMultiplier: 0.5,
+  repeatPenaltyMultiplier: 1,
+} as const;
+
 const DAY_MS = 86_400_000;
+
+export type ActivityXpReason = 'perfect_bonus' | 'rushed_answers';
+
+export interface ActivityAnswer {
+  correct: number;
+  durationMs: number | null;
+}
+
+export function activityXpAward(
+  plannedXp: number,
+  firstAnswers: readonly ActivityAnswer[],
+  allAnswers: readonly ActivityAnswer[],
+  hadPenaltyToday: boolean,
+): { amount: number; reason?: ActivityXpReason } {
+  if (allAnswers.length > 0) {
+    const rushedWrongAnswers = allAnswers.filter(
+      (answer) =>
+        answer.correct < 1 &&
+        answer.durationMs !== null &&
+        answer.durationMs < ACTIVITY_XP_SCALE.rushedAnswerMaxDurationMs,
+    ).length;
+    if (
+      rushedWrongAnswers >= ACTIVITY_XP_SCALE.rushedWrongAnswerMinimum &&
+      rushedWrongAnswers / allAnswers.length >= ACTIVITY_XP_SCALE.rushedWrongAnswerRatio
+    ) {
+      const multiplier = hadPenaltyToday
+        ? ACTIVITY_XP_SCALE.repeatPenaltyMultiplier
+        : ACTIVITY_XP_SCALE.firstPenaltyMultiplier;
+      return { amount: -Math.round(plannedXp * multiplier), reason: 'rushed_answers' };
+    }
+  }
+
+  if (firstAnswers.length === 0) return { amount: 0 };
+  const score = firstAnswers.filter((answer) => answer.correct >= 1).length / firstAnswers.length;
+  if (score >= ACTIVITY_XP_SCALE.perfectScore) {
+    return {
+      amount: Math.round(plannedXp * ACTIVITY_XP_SCALE.perfectMultiplier),
+      reason: 'perfect_bonus',
+    };
+  }
+  if (score >= ACTIVITY_XP_SCALE.fullCreditScore) {
+    return { amount: plannedXp * ACTIVITY_XP_SCALE.fullCreditMultiplier };
+  }
+  if (score >= ACTIVITY_XP_SCALE.reducedCreditScore) {
+    return { amount: Math.round(plannedXp * ACTIVITY_XP_SCALE.reducedCreditMultiplier) };
+  }
+  if (score >= ACTIVITY_XP_SCALE.minimalCreditScore) {
+    return { amount: Math.round(plannedXp * ACTIVITY_XP_SCALE.minimalCreditMultiplier) };
+  }
+  return { amount: 0 };
+}
 
 export interface XpEventDate {
   amount: number;

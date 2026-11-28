@@ -93,5 +93,14 @@ export interface SessionPayload {
   startedAt?: string;
   serverNow?: string;
   tutorEnabled: boolean;
-  xp: { session: number; today: number; goal: number };
+  xp: {
+    session: number;
+    today: number;
+    goal: number;
+    activityResults?: Array<{
+      id: string;
+      amount: number;
+      reason: 'perfect_bonus' | 'rushed_answers';
+    }>;
+  };
 }

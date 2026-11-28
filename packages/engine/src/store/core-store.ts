@@ -49,8 +49,13 @@ export type XpEvent = {
   sourceKey: string;
   conceptId: Id | null;
   amount: number;
+  reason: string | null;
   earnedAt: Date;
   localDate: DayKey;
+};
+
+export type NewXpEvent = Omit<NewRow<XpEvent>, 'reason'> & {
+  reason?: XpEvent['reason'];
 };
 
 export type XpQuery = {
@@ -115,7 +120,7 @@ export interface CoreStore extends LearnerStore {
   }>;
   insertHintEvent(learnerId: Id, event: HintEventInput): Promise<HintEventReceipt>;
   listXpEvents(learnerId: Id, query: XpQuery): Promise<XpEvent[]>;
-  insertXpEventOnce(learnerId: Id, event: NewRow<XpEvent>): Promise<boolean>;
+  insertXpEventOnce(learnerId: Id, event: NewXpEvent): Promise<boolean>;
   getSettings(learnerId: Id): Promise<Settings | undefined>;
   patchSettings(learnerId: Id, patch: Partial<Settings>): Promise<void>;
   listEnrollments(learnerId: Id): Promise<Enrollment[]>;
