@@ -1,0 +1,832 @@
+concept: request-scheduling
+exercises:
+  - id: rs-admit-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: "When does a language model server admit a waiting request?"
+    options:
+      - id: a
+        text: "The server records the prompt in its waiting queue."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The request is still waiting at that point."
+      - id: b
+        text: "The scheduler first includes the request in a model step."
+        correct: true
+        feedback: "The request now has a place in the batch."
+      - id: c
+        text: "The server frees the last blocks held by the request."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Releasing its cache at the end happens after it has run."
+    solution: "Admission is when a waiting request gets its first place in the running batch."
+  - id: rs-admit-self
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In the worked example, why can't C use the single free block?"
+    lesson_only: true
+    options:
+      - id: a
+        text: "A model step always gives a new request at least two blocks."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "A four-token prompt could fit in one block on this server."
+      - id: b
+        text: "C has to reserve blocks for the longest possible reply."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The example allocates blocks for the prompt at admission."
+      - id: c
+        text: "C's last prompt token needs space beyond that block."
+        correct: true
+        feedback: "Five prompt tokens require two four-token blocks."
+    solution: "The block holds four of C's five prompt tokens, so one more block is needed."
+  - id: rs-admit-free
+    dimension: implementation
+    type: numeric
+    role: practice
+    difficulty: 1
+    est_minutes: 2
+    prompt: "A model server has {{= total }} KV cache blocks, each holding four tokens. Running requests occupy {{= used }} blocks. A waiting request with a seven-token prompt can start if its prompt fits; assume its blocks are separate from all others. How many blocks will still be free right after allocating its prompt cache?"
+    params:
+      { "total": { "min": 18, "max": 20, "step": 1 }, "used": { "min": 10, "max": 12, "step": 1 } }
+    constraints:
+      - total - used - 2 != 4
+      - total - used - 2 != 7
+    answer_expr: "total - used - 2"
+    tolerance: { "abs": 0 }
+    common_wrong:
+      - answer_expr: "total - used - 1"
+        category: math_error
+        feedback: "Seven tokens need a second block even though that block is partly filled."
+      - answer_expr: "total - used"
+        category: math_error
+        feedback: "The waiting request will occupy two of these free blocks."
+    solution: "The seven-token prompt needs two four-token blocks. Subtract both the {{= used }} occupied blocks and the two newly allocated blocks from {{= total }}."
+  - id: rs-admit-rounding
+    dimension: implementation
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A server has two free KV cache blocks of eight tokens each. A new 16-token prompt can use them both, with no sharing, and the server has time to process it. Which change by itself makes the prompt wait under the prompt-fit rule?"
+    options:
+      - id: a
+        text: "The prompt grows by one token."
+        correct: true
+        feedback: "The new token spills into a third block."
+      - id: b
+        text: "The maximum reply grows by one token."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Prompt-fit admission leaves later output allocations until generation."
+      - id: c
+        text: "A running reply adds one token in its own partly filled block."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The running reply uses an already allocated slot, so the two free blocks remain."
+    solution: "A 17-token prompt needs a third block; the available two can hold only 16 tokens."
+  - id: rs-admit-fit
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "This admission check returns `True` when a prompt fits into two free blocks of eight tokens each. What does the call print? Type `True` or `False`."
+    code: |-
+      def fits(prompt_tokens):
+          needed = prompt_tokens // 8
+          if prompt_tokens % 8 > 0:
+              needed += 1
+          return needed <= 2
+
+      print(fits(15))
+    accept: ["True"]
+    solution: "The 15-token prompt needs two blocks. The comparison includes equality, so the check prints `True`."
+  - id: rs-admit-reuse
+    dimension: math
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A code assistant is about to start a model step with one free eight-token KV block and a waiting ten-token prompt. One running reply will finish at the end of that model step and release two blocks; other replies will still be running. Requests share no blocks, and only cache space limits which requests can join the running batch. When can the new prompt first join?"
+    options:
+      - id: a
+        text: "It can join before the upcoming model step."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Ten tokens need two eight-token blocks, and only one is free."
+      - id: b
+        text: "It can join before the following model step."
+        correct: true
+        feedback: "Continuous batching can add the prompt at that next step."
+      - id: c
+        text: "It has to wait for the other running replies to finish."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The two released blocks are enough to add it to the live batch."
+    solution: "The prompt needs two blocks. The release brings the free count from one to three, so the scheduler can add the request to the running batch before the following model step."
+  - id: rs-admit-boundary
+    dimension: transfer
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A summariser can process a whole 12-token prompt immediately using three of its four free four-token blocks. It shares no cache across requests. What risk does the prompt-fit admission rule leave open?"
+    options:
+      - id: a
+        text: "A partial prompt block may also be allocated to a different request."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Without sharing, a block allocated to one request belongs to it."
+      - id: b
+        text: "The scheduler may need to reserve the full output before processing the prompt."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "This rule checks the prompt alone, so a reservation for maximum output isn't needed."
+      - id: c
+        text: "The running replies may compete for more blocks after the prompt fits."
+        correct: true
+        feedback: "Fitting the prompt leaves the question of future growth open."
+    solution: "The initial allocation guarantees room for the prompt. Later growth can use up the remaining blocks, so the server may have to pause a request."
+  - id: rs-pause-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: "What happens when a model server preempts a reply?"
+    options:
+      - id: a
+        text: "Pause a running reply and release its cache blocks."
+        correct: true
+        feedback: "Other requests can use the freed blocks while the paused reply waits."
+      - id: b
+        text: "Keep a new prompt waiting for its initial blocks."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "That prompt is still awaiting admission."
+      - id: c
+        text: "Release the cache once a reply has finished."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Completion leaves no unfinished work to resume."
+    solution: "Preemption temporarily stops an unfinished request to let other work use its resources."
+  - id: rs-pause-self
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In the worked example, why does the server pause B to give A its next block?"
+    lesson_only: true
+    options:
+      - id: a
+        text: "B needs a cache allocation for its first prompt."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "B already has three blocks and is midway through its reply."
+      - id: b
+        text: "B holds more blocks than the reply that continues."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "A and B each hold three blocks before the pause."
+      - id: c
+        text: "B arrived later than the reply that continues."
+        correct: true
+        feedback: "This arrival-order policy favours the earlier reply."
+    solution: "B arrived later, so the scheduler pauses B to let the earlier reply A continue."
+  - id: rs-pause-free
+    dimension: implementation
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A model server has no free KV cache blocks. Two running replies can be paused: the earlier one holds {{= e }} blocks and the later one holds {{= l }} blocks. To make room for a still earlier reply that needs {{= g }} more blocks, the server pauses one reply, newest first. There is no sharing. How many blocks remain free after making the new allocation?"
+    params:
+      {
+        "e": { "min": 15, "max": 17, "step": 1 },
+        "l": { "min": 9, "max": 11, "step": 1 },
+        "g": { "min": 2, "max": 3, "step": 1 },
+      }
+    answer_expr: "l - g"
+    tolerance: { "abs": 0 }
+    common_wrong:
+      - answer_expr: "e - g"
+        category: math_error
+        feedback: "Use the blocks from the later arrival, which is taken out first."
+      - answer_expr: l
+        category: math_error
+        feedback: "The still earlier reply immediately takes some of these blocks."
+    solution: "The latest reply releases all {{= l }} of its blocks. After the still earlier reply takes {{= g }}, {{= l - g }} remain free."
+  - id: rs-pause-order
+    dimension: implementation
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "Replies A, B and C arrived in that order. The cache pool is full. A needs a new block; B holds four blocks and C holds two, and nothing is shared. What does a scheduler that gives priority to earlier arrivals do?"
+    options:
+      - id: a
+        text: "Pause B first because it would release more blocks."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "This policy ranks requests by arrival, even if pausing a different reply would free more blocks."
+      - id: b
+        text: "Pause C first because it arrived last."
+        correct: true
+        feedback: "C is last in arrival order, and its release is enough for A's allocation."
+      - id: c
+        text: "Pause A first because it asks for another block."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "A has the highest priority, so the later-running replies give up space first."
+    solution: "Take C out first because it arrived last. Releasing its two blocks is enough for A to get one."
+  - id: rs-pause-resume
+    dimension: implementation
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A paused reply must restore its saved KV cache for 21 tokens before it can generate another token. Each block holds eight tokens, and no cache blocks are shared. Two blocks are currently free. One running reply will finish and release two more before the next model step. When can the paused reply resume if it has priority over waiting new requests?"
+    options:
+      - id: a
+        text: "After the next release, when the whole saved cache fits."
+        correct: true
+        feedback: "The release raises the free count to four and the cache needs three."
+      - id: b
+        text: "Now, after copying the two most recent cache blocks."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The next token needs the cached keys and values for all of the reply's earlier tokens, including its prompt."
+      - id: c
+        text: "After all the remaining running replies have finished."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "It can resume as soon as the full saved cache fits."
+    solution: "The 21 tokens need three blocks after rounding up. The release makes four free blocks, which is enough to restore the full cache."
+  - id: rs-pause-rebuild
+    dimension: transfer
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A document assistant discards the KV blocks of a paused reply. It still has the original prompt and the user's streamed output so far. What input should it process to resume by recomputation?"
+    options:
+      - id: a
+        text: "Process the original prompt and carry on from its end."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "That omits the reply's already generated tokens from the cache."
+      - id: b
+        text: "Process the streamed output and carry on from its end."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The cache also needs the original input context that preceded the output."
+      - id: c
+        text: "Process the prompt followed by the output so far."
+        correct: true
+        feedback: "This rebuilds the cache for the prefix at which the reply paused."
+    solution: "Recomputation runs a pass over the original prompt followed by the output so far. That recreates the cache needed to continue the same reply."
+  - id: rs-pause-stream
+    dimension: transfer
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A code assistant pauses a reply just after sending its fourth token, then copies back its saved cache blocks. The first four tokens arrived at the same times as in a run without pausing; the fifth arrives later. Which user-visible time increases because of the pause?"
+    options:
+      - id: a
+        text: "The time from the request to token one."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "That wait ended before the request was paused."
+      - id: b
+        text: "The time from token four to token five."
+        correct: true
+        feedback: "The pause and recovery delay the next visible token."
+      - id: c
+        text: "The time from token three to token four."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Both tokens had already arrived before the pause."
+    solution: "The first token arrived at the same time in both runs. The delay increases the inter-token gap from token four to token five."
+  - id: rs-target-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: "A chat service sets limits on both time to first token and average inter-token latency. Which requests count as meeting this pair of limits?"
+    options:
+      - id: a
+        text: "Requests that meet each of the two limits."
+        correct: true
+        feedback: "Both the start and streaming pace have to pass for the same request."
+      - id: b
+        text: "Requests that meet either of the two limits."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Passing a single limit leaves the other service commitment unmet."
+      - id: c
+        text: "Requests whose two times add up to less than the two limits combined."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Adding the metrics can hide a miss on one of them."
+    solution: "A request passes only if its first-token wait and its average inter-token gap each meet their own limit."
+  - id: rs-target-self
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: "Why does the worked example leave J out of the count of requests that pass under the whole-prompt policy?"
+    lesson_only: true
+    options:
+      - id: a
+        text: "J's first token arrives too late."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "J's first token arrives at 100 ms, within the 200 ms limit."
+      - id: b
+        text: "J's reply streams with too large an average gap."
+        correct: true
+        feedback: "J averages 50 ms per gap, above the 40 ms limit."
+      - id: c
+        text: "J reaches one of the limits exactly."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "An exact match counts as a pass; J exceeds the average gap limit."
+    solution: "Under the whole-prompt policy, J meets the start target but misses the average streaming gap target, so it cannot count toward the joint target."
+  - id: rs-target-rate
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 1
+    est_minutes: 2
+    prompt: "A chat service counts a request as passing if it starts within 200 ms and has an average inter-token gap of at most 40 ms. Its test log has {{= a }} requests at (150 ms, 35 ms), {{= b }} at (100 ms, 50 ms), {{= c }} at (200 ms, 40 ms) and {{= d }} at (250 ms, 20 ms); each pair is (time to first token, average gap). What percentage pass? Round to the nearest whole percent and enter the number without the % sign."
+    params:
+      {
+        "a": { "min": 3, "max": 5, "step": 1 },
+        "b": { "min": 2, "max": 3, "step": 1 },
+        "c": { "min": 1, "max": 2, "step": 1 },
+        "d": { "min": 2, "max": 4, "step": 1 },
+      }
+    constraints:
+      - round(100 * (a + c) / (a + b + c + d)) != 40
+      - round(100 * (a + c) / (a + b + c + d)) != 50
+    answer_expr: "round(100 * (a + c) / (a + b + c + d))"
+    tolerance: { "abs": 0 }
+    common_wrong:
+      - answer_expr: "round(100 * (a + b + c) / (a + b + c + d))"
+        category: math_error
+        feedback: "The second group starts fast enough but its average gap exceeds 40 ms."
+      - answer_expr: "round(100 * (a + c + d) / (a + b + c + d))"
+        category: math_error
+        feedback: "The fourth group streams fast enough but starts after 200 ms."
+    solution: "The first and third groups meet both limits. Divide their combined count by the total log count, multiply by 100 and round to {{= round(100 * (a + c) / (a + b + c + d)) }}%."
+  - id: rs-target-trace
+    dimension: implementation
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "Three requests are sent at time 0. Their output token arrivals (in ms) are A: 100, 150, 200; B: 160, 170, 200; C: 120, 160, 200. The limits are 150 ms from request to first token and 40 ms for the average inter-token gap, with equality allowed. How many requests pass both limits?"
+    answer: 1
+    tolerance: { abs: 0 }
+    solution: "A averages 50 ms per gap and B takes 160 ms to start. C starts at 120 ms and averages 40 ms per gap, so only C passes."
+  - id: rs-target-overlap
+    dimension: math
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "Out of ten requests with at least two output tokens each, eight meet a time-to-first-token limit and eight meet an average inter-token latency limit. The two requests that start too late are different from the two that miss the average gap limit. The service wants at least seven requests to meet both. What should the team conclude?"
+    options:
+      - id: a
+        text: "It passes because at most two replies miss the pair of limits."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "That counts only one pair of misses. The other pair consists of different requests."
+      - id: b
+        text: "It falls short because four distinct replies miss a limit."
+        correct: true
+        feedback: "Removing four distinct misses leaves six joint passes."
+      - id: c
+        text: "It falls short because only four replies pass both limits."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Four is the number of distinct misses, so six replies pass."
+    solution: "The four misses are on four different requests. Six requests meet both limits, so the policy falls short."
+  - id: rs-target-chunk
+    dimension: transfer
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A chat server has room for a long new prompt while other replies are streaming. Under either choice all work fits in cache. Without the prompt, the current model step would take 20 ms; processing it whole in that step makes it take 80 ms. Which change could start working on the prompt now while avoiding one 80 ms gap for the streaming users?"
+    options:
+      - id: a
+        text: "Wait to start the prompt until the streaming replies finish."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "That protects the current stream but postpones all work on the prompt."
+      - id: b
+        text: "Process the whole prompt with the current batch."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "This starts the prompt now but incurs the specified long gap."
+      - id: c
+        text: "Process the prompt in smaller parts across model steps."
+        correct: true
+        feedback: "A smaller part can fit into the current step without doing all 80 ms of work at once."
+    solution: "Process part of the prompt alongside the ongoing replies, then process the rest across later steps. This spreads out the prompt work rather than placing it all in one step."
+  - id: rs-target-select
+    dimension: math
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: "Two schedulers serve the same four requests, sent at the same times. Every reply has two tokens. In each pair below, the first number is time to first token and the second is the inter-token gap, both in ms. Scheduler A: (100, 45), (120, 35), (160, 40), (170, 20). Scheduler B: (150, 30), (150, 30), (155, 30), (220, 30). The limits are at most 160 ms and at most 40 ms. The target is at least three joint passes. Which policy reaches it?"
+    options:
+      - id: a
+        text: "Only B; three of its replies pass both limits."
+        correct: true
+        feedback: "The fourth reply starts too late, and each of the first three passes both."
+      - id: b
+        text: "Both; each has three replies that pass the first-token limit."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "A has three fast starts, but one of those replies streams too slowly."
+      - id: c
+        text: "Neither; A misses its gap limit and B misses its start limit."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The goal allows one miss, and B's other three replies meet both limits."
+    solution: "A passes on requests two and three only. B passes on the first three requests, so only B reaches the target."
+  - id: rs-final
+    dimension: conceptual
+    type: explain
+    role: core
+    difficulty: 2
+    est_minutes: 3
+    prompt: |-
+      You're checking whether a chat server's scheduling policy meets its latency target. Explain three decisions:
+
+      1. How does the scheduler check whether a waiting prompt fits?
+      2. What happens to the KV cache when the server pauses a running reply and later resumes it?
+      3. How does the server measure whether enough requests meet both time limits?
+    rubric:
+      - id: prompt-fit
+        criterion: "Explain that a prompt needs one block per group of tokens rounded up, and can start if it needs no more blocks than are free."
+        weight: 1
+        required: true
+      - id: pause-recover
+        criterion: "Explain that preemption frees a running reply's cache blocks and resuming uses a restored or recomputed cache."
+        weight: 1
+        required: true
+      - id: joint-pass
+        criterion: "Explain that the fraction is the count of requests meeting both time limits divided by the total measured."
+        weight: 1
+        required: true
+    exemplar: "The scheduler divides the prompt length by the tokens per block, rounds up and checks whether that many blocks are free. When the server pauses a running reply, it frees the reply's KV blocks. To resume, it can copy the saved blocks back or rebuild them from the prompt and output so far. For the latency target, it counts requests that meet both limits and divides by the total measured."
+    solution: "The scheduler divides the prompt length by the tokens per block, rounds up and checks whether that many blocks are free. When the server pauses a running reply, it frees the reply's KV blocks. To resume, it can copy the saved blocks back or rebuild them from the prompt and output so far. For the latency target, it counts requests that meet both limits and divides by the total measured."
+  - id: rs-admit-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, say what happens when a waiting request is admitted and what must fit under the prompt-fit rule."
+    knowledge_point: rs-admission
+    rubric:
+      - id: batch
+        criterion: "Explain that the waiting request joins the running batch."
+        weight: 1
+        required: true
+      - id: fit
+        criterion: "Explain that enough free KV blocks must be available to hold its prompt."
+        weight: 1
+        required: true
+    exemplar: "The waiting request joins the running batch. Under the prompt-fit rule it needs enough free KV blocks for its prompt."
+    solution: "The waiting request joins the running batch. Under the prompt-fit rule it needs enough free KV blocks for its prompt."
+  - id: rs-admit-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which decision changes the state of a request that is still waiting for its first model step?"
+    knowledge_point: rs-admission
+    options:
+      - id: a
+        text: "Preempt a request to release blocks."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Preemption acts on unfinished work that is already running."
+      - id: b
+        text: "Recompute the cache so a paused reply can resume."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Recomputation here recovers state from earlier work."
+      - id: c
+        text: "Admit a request to the next batch."
+        correct: true
+        feedback: "This makes a previously waiting request runnable in the batch."
+    solution: "Admission is the decision to give a waiting request its first step."
+  - id: rs-admit-formula
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A KV cache block pool has $t$ total blocks and $o$ occupied blocks, where $0\\le o\\le t$. Write an expression in `t` and `o` for the number of free blocks."
+    knowledge_point: rs-admission
+    answer: t-o
+    variables: { "t": [12, 20], "o": [1, 11] }
+    solution: "Subtract the occupied count from the total, giving $t-o$."
+  - id: rs-pause-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, what is preemption, and what does it free on a model server faced with a full KV cache?"
+    knowledge_point: rs-preemption
+    rubric:
+      - id: stop
+        criterion: "Explain that the scheduler temporarily stops running an unfinished request."
+        weight: 1
+        required: true
+      - id: free
+        criterion: "Explain that the pause frees the request's KV cache blocks for other work."
+        weight: 1
+        required: true
+    exemplar: "Preemption temporarily stops an unfinished request. It lets the server release the request's KV cache blocks for other work."
+    solution: "Preemption temporarily stops an unfinished request. It lets the server release the request's KV cache blocks for other work."
+  - id: rs-pause-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "What allows a server to resume a reply after it has discarded that reply's KV cache blocks but kept the prompt and output tokens?"
+    knowledge_point: rs-preemption
+    options:
+      - id: a
+        text: "Swapping the cache back into the block pool."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Swapping back requires a saved copy of those blocks."
+      - id: b
+        text: "Recomputing the cache from the saved tokens."
+        correct: true
+        feedback: "Processing the prompt and reply so far creates those keys and values again."
+      - id: c
+        text: "Admitting the next waiting prompt."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Giving a new request a step does not rebuild the paused request's cache."
+    solution: "Recomputation recreates the missing cache from the saved tokens."
+  - id: rs-pause-swap
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A server saves the preempted reply's KV cache in its main memory, outside the model's active cache. Which operation restores that saved state?"
+    knowledge_point: rs-preemption
+    options:
+      - id: a
+        text: "Recompute the cache from the prompt and reply so far."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "That rebuilds the cache from tokens instead of restoring the saved blocks."
+      - id: b
+        text: "Free the blocks that other running replies currently hold."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Freeing blocks can make space for the saved copy, but the server still has to restore it."
+      - id: c
+        text: "Swap the cache blocks back from main memory."
+        correct: true
+        feedback: "The saved keys and values can be copied back into the available blocks."
+    solution: "Swapping copies the saved blocks back to the GPU so the reply can use its cache again."
+  - id: rs-target-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: "What counts as a passing request under paired first-token and average inter-token latency limits, and what fraction is reported as SLO attainment?"
+    knowledge_point: rs-latency
+    rubric:
+      - id: both
+        criterion: "Explain that the same request has to meet both limits."
+        weight: 1
+        required: true
+      - id: fraction
+        criterion: "Explain that attainment divides the number of passing requests by all measured requests."
+        weight: 1
+        required: true
+    exemplar: "A passing request meets both limits. Attainment is the number of passing requests divided by the number measured."
+    solution: "A passing request meets both limits. Attainment is the number of passing requests divided by the number measured."
+  - id: rs-target-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which quantity answers how often the same reply starts and streams within its latency limits?"
+    knowledge_point: rs-latency
+    options:
+      - id: a
+        text: "The fraction of requests that pass both limits."
+        correct: true
+        feedback: "This checks start and streaming latency together on each request."
+      - id: b
+        text: "The average time to first token across requests."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "That describes starts on average and leaves streaming pace out."
+      - id: c
+        text: "The average inter-token gap across requests."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "That describes streaming pace and leaves the first-token wait out."
+    solution: "Joint SLO attainment is the share of requests whose two measurements pass."
+  - id: rs-target-formula
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "For a chat service, $n$ is the positive number of measured requests and $m$ is the number whose first-token wait and average inter-token gap both meet their limits. Write the attainment as a fraction using `m` and `n`."
+    knowledge_point: rs-latency
+    answer: "m/n"
+    variables: { "m": [1, 7], "n": [8, 20] }
+    solution: "Each joint pass contributes one to the numerator and every measured request contributes one to the denominator, so attainment is $m/n$."
+  - id: rs-review-queue
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A code assistant's prompts spend longer in the waiting queue today. The time from batch entry to the first visible token and all subsequent token gaps match yesterday's measurements. Which part of the latency changes?"
+    options:
+      - id: a
+        text: "The first-token wait stays steady and the average gap rises."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The additional wait occurs before the first token."
+      - id: b
+        text: "The first-token wait rises and the average gap stays steady."
+        correct: true
+        feedback: "Time to first token begins when the request is sent."
+      - id: c
+        text: "The first-token wait and the average gap both rise."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "All subsequent token gaps in the prompt are unchanged."
+    solution: "Time to first token includes the queue, so it increases while the measured gaps stay the same."
+  - id: rs-review-all-blocks
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A model server pauses a running chat reply and frees all of its cache blocks together. No other request shares those blocks. What makes it possible to release all of them until the reply resumes?"
+    options:
+      - id: a
+        text: "None of the paused reply's blocks are needed while it's out of the running batch."
+        correct: true
+        feedback: "The cache for that reply is used when the model works on it; other requests use their own blocks."
+      - id: b
+        text: "The remaining replies already store a copy of the paused reply's blocks."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The requests use separate allocations; the other replies don't need copies of these blocks."
+      - id: c
+        text: "The remaining replies wait until the paused reply can resume."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The remaining replies can keep running while the paused reply waits for space."
+    solution: "The model stops using the paused reply's cache until that reply runs again. The server can free the whole allocation and restore or rebuild it before resuming."
+  - id: rs-review-prompt
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A model server has 16 KV blocks, each holding four tokens, and eight blocks are currently occupied. It admits a 22-token prompt and gives it separate blocks. How many blocks are still free after that allocation?"
+    answer: 2
+    tolerance: { abs: 0 }
+    solution: "The prompt needs six blocks after rounding up. Of the eight initially free blocks, two remain."
+  - id: rs-review-swap
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A scheduler has paused a reply and saved its KV cache for 29 tokens. Each block holds eight tokens and there is no sharing. There are now two free blocks. How many additional free blocks must the scheduler have before it can restore the reply's full cache?"
+    answer: 2
+    tolerance: { abs: 0 }
+    solution: "The full cache needs four blocks because three hold only 24 tokens. Two blocks are already free, so two more are needed."
+  - id: rs-review-longer
+    dimension: transfer
+    type: mc
+    role: review
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A chat service switches its tests from short to much longer prompts. The number of requests sent per second and the output lengths stay the same. It processes whole new prompts alongside streams in one model step and still has enough cache. Why should it recheck both latency limits?"
+    options:
+      - id: a
+        text: "Longer prompt work can change when a new reply starts and how long ongoing streams wait."
+        correct: true
+        feedback: "A memory-fit check alone says nothing about the duration of a model step."
+      - id: b
+        text: "The latency limits themselves have to grow in proportion to input length."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The team can keep its service limits and measure how often the workload meets them."
+      - id: c
+        text: "The latter gaps are fixed as long as the number of output tokens stays the same."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The number of output tokens determines how many gaps there are; step duration can change how long they are."
+    solution: "More prompt work can extend mixed model steps. That can change the time new requests take to start and the gaps in streams already underway."
+  - id: rs-review-boundaries
+    dimension: transfer
+    type: mc
+    role: review
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A summariser splits long prompts across several model steps while continuing to stream existing replies. In a trial it improves the average gap for streams but reduces the share of requests whose first-token wait meets its limit. What would show whether the policy meets a goal of at least 90% of requests passing both limits?"
+    options:
+      - id: a
+        text: "Check that the average gap across all streams lies below its time limit."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "That doesn't count which requests fail either limit."
+      - id: b
+        text: "Average the two percentages of requests passing the separate limits."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Two separate percentages can come from different sets of requests."
+      - id: c
+        text: "Measure the percentage of requests that pass both limits individually."
+        correct: true
+        feedback: "Check both on each request before counting it as a pass."
+    solution: "Check both limits on each measured request. The policy needs at least 90% of requests to pass both limits."
+  - id: rs-review-pause-trace
+    dimension: implementation
+    type: mc
+    role: review
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A serving batch has no free KV cache blocks. Replies A, B and C arrived in that order. A needs three more blocks to continue, B holds five and C holds two. The scheduler pauses the newest running reply first and repeats if it still cannot fit A's allocation. No blocks are shared. Which replies does the scheduler pause, and how many blocks are free after it allocates space to A?"
+    options:
+      - id: a
+        text: "Pause B only, then allocate A's blocks and leave two free."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "B would free enough by itself, but C arrived later, so the scheduler tries C first."
+      - id: b
+        text: "Pause C, then B, allocate A's blocks and leave four free."
+        correct: true
+        feedback: "C frees two blocks and B frees five more. A takes three of the seven."
+      - id: c
+        text: "Pause C only and keep two blocks free while A waits."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Two blocks cannot cover A's allocation. The scheduler pauses B next to make enough room."
+    solution: "Pausing C frees two blocks, so the scheduler pauses B next to free five more. A takes three of the seven free blocks, leaving four."
+  - id: rs-review-latency-counters
+    dimension: implementation
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A chat server counts completed two-token replies in a total counter and counts replies that meet both time limits in a pass counter. The limits are at most 140 ms to the first token and at most 60 ms between tokens. One request is sent at 100 ms and its tokens arrive at 235 ms and 300 ms on the same clock. How should the server update its counters?"
+    options:
+      - id: a
+        text: "Increase the total by one. Increase the pass count by one."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The initial wait of 135 ms meets its limit, but the gap of 65 ms is too long."
+      - id: b
+        text: "Leave the total unchanged. Leave the pass count unchanged."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "A completed two-token reply is included in the total even if it misses a time limit."
+      - id: c
+        text: "Increase the total by one. Leave the pass count unchanged."
+        correct: true
+        feedback: "The reply is measured, but it does not pass both time limits."
+    solution: "The first-token wait is 135 ms and the gap is 65 ms. The gap exceeds 60 ms, so only the total increases."
