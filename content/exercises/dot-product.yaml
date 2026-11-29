@@ -41,33 +41,33 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 1
-    prompt: "What does the sign of a dot product tell you about two arrows?"
+    prompt: "What does the sign of a dot product tell you about two non-zero vectors?"
     options:
       - {
           id: a,
-          text: "Positive means the first arrow is longer, and negative means it is shorter.",
+          text: "Positive means the first vector is longer, and negative means it is shorter.",
           correct: false,
           feedback: "Length is measured by the norm; the sign depends on how the directions compare.",
         }
       - {
           id: b,
-          text: "Positive means the arrows' tips are far apart, and negative means they are close.",
+          text: "Positive means their tips are far apart, and negative means they are close.",
           correct: false,
           feedback: "Distance between tips is never negative, but a dot product can be.",
         }
       - {
           id: c,
-          text: "Positive means roughly the same way, zero means a right angle, and negative means more than a right angle apart.",
+          text: "Positive means the angle is smaller than a right angle, zero means it is a right angle, and negative means it is larger.",
           correct: true,
-          feedback: "The sign follows whether one arrow's shadow on the other points forwards, nowhere or backwards.",
+          feedback: "The sign follows whether the scalar projection is positive, zero or negative.",
         }
       - {
           id: d,
-          text: "Positive means every component of both arrows is positive, and negative means one is not.",
+          text: "Positive means every component of both vectors is positive, and negative means one is not.",
           correct: false,
           feedback: "Signs of single components are not enough; $(3,-1)\\cdot(1,0)=3$ is positive even with a negative component.",
         }
-    solution: "A dot product is positive for arrows less than a right angle apart, zero for perpendicular arrows and negative for arrows more than a right angle apart."
+    solution: "The scalar projection gives the sign. It is positive for an angle smaller than a right angle, zero at a right angle and negative for an angle larger than a right angle."
   - id: dot-direction-only-basics
     dimension: conceptual
     type: mc
