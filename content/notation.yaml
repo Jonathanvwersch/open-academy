@@ -1740,3 +1740,27 @@ terms:
   - \bdistribution models\b(?!\s+(?:a|an|the|one|this|that|these|those|its|their|each|every)\b)
   introduced_by:
   - model-based-rl
+- id: svm-margins
+  label: functional and geometric margins
+  match:
+  - \b(?:functional|geometric) margins?\b
+  introduced_by:
+  - svm
+- id: svm-support-vectors
+  label: support vectors
+  match:
+  - \bsupport vectors?\b(?! machines?)
+  introduced_by:
+  - svm
+- id: svm-margin-rules
+  label: hard-margin and soft-margin SVMs
+  match:
+  - \b(?:hard|soft)-margin SVMs?\b
+  introduced_by:
+  - svm
+- id: hinge-loss
+  label: hinge loss
+  match:
+  - \bhinge loss(?:es)?\b
+  introduced_by:
+  - svm
