@@ -590,7 +590,7 @@ exercises:
         criterion: "Mention mode collapse as a training failure where the generator maps many noise inputs to the same few outputs."
         weight: 0.5
         required: false
-    exemplar: "A GAN trains two competing networks: the generator $G$ maps a random noise vector $z$ to a synthetic sample $G(z)$, and the discriminator $D$ estimates the probability in $(0,1)$ that a sample came from the real data. For a fixed generator, the optimal discriminator is $D^*_G(x)=p_{\\text{data}}(x)/(p_{\\text{data}}(x)+p_g(x))$, so at equilibrium when $p_g=p_{\\text{data}}$ it outputs $0.5$ everywhere because real and generated samples cannot be told apart. Early in training, $D$ easily rejects generated samples so $D(G(z))\\approx 0$, making the minimax generator loss $\\ln(1-D(G(z)))$ nearly flat with a vanishing gradient; switching to the non-saturating loss $-\\ln D(G(z))$ gives a strong gradient when $G$ is losing while keeping the same equilibrium. Keeping $G$ and $D$ synchronized also helps prevent mode collapse, where $G$ maps many noise inputs to the same few outputs."
+    exemplar: "A GAN trains two competing networks: the generator $G$ maps a random noise vector $z$ to a synthetic sample $G(z)$, and the discriminator $D$ estimates the probability in $(0,1)$ that a sample came from the real data. For a fixed generator, the optimal discriminator is $D^*_G(x)=p_{\\text{data}}(x)/(p_{\\text{data}}(x)+p_g(x))$, so at equilibrium when $p_g=p_{\\text{data}}$ it outputs $0.5$ everywhere because real and generated samples cannot be told apart. Early in training, $D$ easily rejects generated samples so $D(G(z))\\approx 0$, making the minimax generator loss $\\ln(1-D(G(z)))$ nearly flat with a near-zero gradient; switching to the non-saturating loss $-\\ln D(G(z))$ gives a strong gradient when $G$ is losing while keeping the same equilibrium. Keeping $G$ and $D$ synchronized also helps prevent mode collapse, where $G$ maps many noise inputs to the same few outputs."
 
   - id: gan-review-conceptual-1
     dimension: conceptual
@@ -933,7 +933,7 @@ exercises:
     role: recall
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Which generator loss avoids vanishing gradients early in training when $D(G(z))$ is close to $0$?"
+    prompt: "Which generator loss avoids near-zero gradients early in training when $D(G(z))$ is close to $0$?"
     options:
       - id: a
         text: "The non-saturating loss $-\\ln D(G(z))$"
@@ -943,7 +943,7 @@ exercises:
         text: "The minimax generator loss $\\ln(1-D(G(z)))$"
         correct: false
         category: recall_failure
-        feedback: "The minimax loss has score slope $-D(G(z))\\approx 0$ when $D(G(z))\\approx 0$, which is what causes vanishing gradients."
+        feedback: "The minimax loss has score slope $-D(G(z))\\approx 0$ when $D(G(z))\\approx 0$, which is what causes near-zero gradients."
       - id: c
         text: "Mean squared error on the noise vector $z$"
         correct: false

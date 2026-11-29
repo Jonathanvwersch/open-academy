@@ -257,6 +257,7 @@ terms:
       - \bposteriors?\b
     introduced_by:
       - bayes-rule
+      - vaes
   - id: one-hot-token-vector
     label: one-hot vector $u_i$
     match:
@@ -931,6 +932,7 @@ terms:
       - \\mathbb\s*\{?E
     introduced_by:
       - vaes
+      - gans
   - id: gaussian-notation
     label: Gaussian mean and variance notation
     match:

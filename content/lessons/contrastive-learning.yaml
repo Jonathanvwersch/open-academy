@@ -284,4 +284,4 @@ summary: |
   - Views are scored by the cosine similarity of their projection-head outputs, divided by a temperature $\tau$. The NT-Xent loss $-\ln\big(e^{\text{sim}(z_i,z_j)/\tau}/\sum_{k\neq i}e^{\text{sim}(z_i,z_k)/\tau}\big)$ is softmax cross-entropy with the positive as the true class.
   - CLIP pairs images with captions. In a batch of $N$ pairs the $N$ true pairings are positives and the $N^2-N$ others are negatives, and the loss averages cross-entropy over rows and columns. Comparing an image with prompts such as "A photo of a {label}." gives zero-shot classification.
 
-  **Next:** Variational autoencoders return to rebuilding inputs, and add randomness to the latent vector so the model can make new examples.
+  **Next:** Generative latent-variable models return to rebuilding inputs, adding randomness to the latent vector so the model can generate new examples.
