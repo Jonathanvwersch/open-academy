@@ -253,6 +253,7 @@ terms:
   - \blikelihood(?:\*\*)?\s+\$P\(
   - \bevidence(?:\*\*)?\s+\$P\(
   - \bproduct rule for probabilities\b
+  - \bposteriors?\b
   introduced_by:
   - bayes-rule
 - id: one-hot-token-vector
@@ -1069,3 +1070,22 @@ terms:
   - \bdevelopment data\b
   introduced_by:
   - perplexity
+- id: naive-bayes-classifier
+  label: Naive Bayes
+  match:
+  - \bnaive bayes\b
+  introduced_by:
+  - naive-bayes
+- id: conditional-independence
+  label: conditional independence
+  match:
+  - \bconditional independence\b
+  - \bconditionally independent\b
+  introduced_by:
+  - naive-bayes
+- id: laplace-smoothing
+  label: Laplace smoothing
+  match:
+  - \blaplace smoothing\b
+  introduced_by:
+  - naive-bayes

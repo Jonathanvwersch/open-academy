@@ -258,9 +258,23 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math, implementation]
     prereqs: [{ id: bayes-rule }, { id: logistic-regression, strength: soft }]
+    encompassings: [{ id: bayes-rule, weight: 0.25 }, { id: probability-basics, weight: 0.31 }]
     objectives:
-      [{ text: "Compute a Naive Bayes classification from feature likelihoods", dimension: math }]
-    status: stub
+      [
+        {
+          text: "Explain the within-class independence assumption and what happens when a feature is duplicated",
+          dimension: conceptual,
+        },
+        {
+          text: "Estimate class priors and smoothed binary feature probabilities, then compute a Naive Bayes prediction",
+          dimension: math,
+        },
+        {
+          text: "Compute and compare class scores in plain Python using the probabilities of the observed feature values",
+          dimension: implementation,
+        },
+      ]
+    status: authored
   - id: bias-variance
     title: Bias–variance trade-off
     description: Understanding how model complexity changes error on new data.
