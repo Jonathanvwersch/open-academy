@@ -341,7 +341,7 @@ exercises:
           correct: false,
           feedback: "The multiplier of $v$ in this output is zero. The information given does not establish a negative eigenvalue.",
         }
-    solution: "Since $v$ is nonzero and the output is zero, $v$ has eigenvalue $0$. The required Cholesky factor exists only for a positive definite matrix."
+    solution: "Since $v$ is nonzero and the output is zero, $v$ has eigenvalue $0$. Multiplying by the required triangular factor and its transpose can only send the zero vector to zero, so this factor is impossible."
   - id: pd-review-symmetry
     dimension: conceptual
     type: mc

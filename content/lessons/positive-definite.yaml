@@ -8,49 +8,52 @@ recap:
 where_this_fits: |
   ### What are positive definite matrices?
 
-  A real symmetric matrix is a square grid of numbers from the number line with matching entries across its main diagonal, which runs from top left to bottom right. Multiply the matrix by an input vector of real numbers, then dot the output with the input. The matrix is positive definite if this score is positive for every nonzero input. It is positive semidefinite if the score is always nonnegative.
+  A symmetric matrix is a square matrix whose entries match across the diagonal from top left to bottom right. We use real numbers, the ordinary numbers you calculate with, such as $2$, $-1$, and $1/2$. To score a vector, multiply it by the matrix. Then take the dot product of the original vector and the result. A real symmetric matrix is positive definite if every nonzero vector scores above zero. It is positive semidefinite if no vector scores below zero.
 
-  A prediction model multiplies measured inputs, called features, by numbers called weights. Squaring and adding the changes in its predictions gives a score for how much a weight change affects those predictions. A zero score means the predictions stayed the same, even if the weights changed.
+  A program predicts a document's label score by multiplying two word counts by two weights and adding the results. We'll build a matrix that measures the effect of changing the weights by squaring the change in the prediction.
 knowledge_points:
   - id: pd-score-input
     key_prereqs: [matrices]
-    title: Score a vector with a matrix
+    title: Give each vector a score
     tldr: |
-      - A symmetric matrix matches entries across its diagonal from top left to bottom right.
-      - Multiply the matrix by an input vector and take the dot product with the input.
-      - Positive definite means every nonzero input scores above zero.
-      - Positive semidefinite means every input scores zero or above.
+      - A square matrix is symmetric when its entries match across the main diagonal, from top left to bottom right.
+      - Multiply the matrix by a vector and take the dot product of the result and the original vector.
+      - One test requires positive scores on nonzero vectors. The other allows zero scores.
     explain: |
-      ### Find the two entries that must match
+      ### Check which entries match
 
-      A square matrix $A$ with real entries, such as integers and fractions, is **symmetric** if it equals its transpose $A^\top$, the matrix with rows and columns swapped. An entry outside the main diagonal is called **off-diagonal**. So in a two-by-two symmetric matrix, the upper right and lower left entries must match.
+      Follow the entries of a square matrix $A$ from top left to bottom right. Those entries form the **main diagonal**. The matrix is **symmetric** if it equals its transpose $A^\top$, which swaps the rows and columns. In a two-by-two matrix, that swap exchanges the upper right and lower left entries. These two **off-diagonal** entries, named for their position outside the main diagonal, must match.
 
-      ### Score a weight change
+      ### Calculate the score
 
-      The **quadratic form** of $A$ is the function $q$ that gives the following score for a real input column vector $x$ of matching size.
-      $$q(x)=x^\top A x.$$
-      The transpose $x^\top$ writes the entries of $x$ in a row. Multiplying that row by the column $Ax$ takes a dot product and gives one number. The name *quadratic* comes from multiplying input entries in pairs, with one entry from the row and one from the matrix output.
+      The **quadratic form** of $A$ is the function $q$ that scores a real input column vector $x$. The column has one entry for each column of $A$.
+      $$q(x)=x^\top Ax$$
+      First compute $Ax$. Then take its dot product with $x$. In the formula, $x^\top$ writes the entries of $x$ as a row so that it can multiply the column $Ax$.
 
-      For symmetric $A$, **positive definite** means $q(x)>0$ for every nonzero $x$, and **positive semidefinite** means $q(x)\ge 0$ for every $x$. The zero vector always scores zero, so positive definite matrices pass both tests. A nonzero input that scores zero rules out strict positivity. For example, if both features have value $1$ on one document, changes of $1$ and $-1$ in their weights cancel in the prediction.
+      For a real symmetric $A$, **positive definite** means every nonzero $x$ scores above zero. **Positive semidefinite** means every $x$ scores zero or above. The zero vector itself always scores zero. So a positive definite matrix has a nonnegative score on every input and passes both tests.
 
-      ### What if both weights change?
+      ### Check inputs with two nonzero entries
 
-      Testing one weight change at a time may seem easier. Let $a$ and $c$ be the two diagonal entries of a symmetric matrix, in order, and $b$ its matching off-diagonal entry. For weight changes $u$ and $v$, the row products give $au+bv$ and $bu+cv$. Dotting those with the input gives
-      $$u(au+bv)+v(bu+cv)=au^2+2buv+cv^2.$$
-      If just one weight changes, the middle term is zero. The score can still be negative when both change. For example, with $a=c=2$ and $b=3$, changes of $1$ and $-1$ give $2-6+2=-2$. That single negative score rules out both tests.
+      For a two-by-two symmetric matrix, label the diagonal entries $a$ and $c$ and the two matching entries $b$. Let $u$ and $v$ be the entries of $x$. Multiplying the matrix by $x$ gives entries $au+bv$ and $bu+cv$. Take the dot product and expand it.
+      $$\begin{aligned}
+      q(x)&=u(au+bv)+v(bu+cv)\\
+          &=au^2+buv+buv+cv^2\\
+          &=au^2+2buv+cv^2
+      \end{aligned}$$
+      The score is called quadratic because its terms contain two input entries multiplied together, as in $uv$ or $u^2$. Be careful if you test only $(1,0)$ and $(0,1)$. This checks the diagonal entries but misses the middle term, which can make the score negative even when the diagonal entries are positive. For example, $a=c=2$ and $b=3$ give a score of $-2$ on $(1,-1)$.
     worked: |
-      For a document with both feature values equal to $1$, the change in the prediction is the sum of the two weight changes. Let's see why $B=\begin{bmatrix}1&1\\1&1\end{bmatrix}$ gives the square of that sum as its score.
+      A program predicts a label score from how often two chosen words appear in a document. It multiplies each word count by a weight and adds the two results. In one document, each word appears once. Let $x$ be the column of weight changes $u$ and $v$. The prediction changes by $u+v$. We'll use the square of that change as our score, since either an increase or a decrease moves the prediction.
 
-      1. **Add the changes in each row.** Write the two weight changes as the entries $u$ and $v$ of the column vector $x$. Each row of $B$ adds them.
-         $$Bx=\begin{bmatrix}u+v\\u+v\end{bmatrix}$$
-      2. **Take the dot product.** Both entries of the output equal the sum of the changes, so we can factor that sum out.
-         $$x^\top Bx=u(u+v)+v(u+v)=(u+v)^2$$
+      1. **Expand the square.** We want a matrix whose quadratic form gives this expression.
+         $$(u+v)^2=u^2+2uv+v^2$$
+      2. **Read off the matrix.** Compare these three terms with the general two-by-two formula above. The numbers multiplying $u^2$, $2uv$, and $v^2$ are all $1$. So put $1$ in both diagonal entries and both off-diagonal entries.
+         $$B=\begin{bmatrix}1&1\\1&1\end{bmatrix}$$
       3. **Increase both weights.** If both weights increase by $1$, the prediction changes by $2$.
-         $$q\!\left(\begin{bmatrix}1\\1\end{bmatrix}\right)=4$$
+         $$2^2=4$$
       4. **Increase one and decrease the other.** When the changes cancel, the prediction stays the same.
-         $$q\!\left(\begin{bmatrix}1\\-1\end{bmatrix}\right)=0$$
+         $$0^2=0$$
 
-      The square gives a nonnegative score for every input, so $B$ passes the positive semidefinite test. The last input gives zero even though the weights changed, so $B$ fails the positive definite test.
+      The square is never negative, so $B$ is positive semidefinite. The last input scores zero even though the weights changed, so $B$ fails the positive definite test.
     problems: [pd-form-basics, pd-form-self, pd-form-compute, pd-form-axis-error, pd-form-witness]
   - id: pd-check-eigenvalues
     key_prereqs: [eigen-svd]
@@ -60,106 +63,120 @@ knowledge_points:
       - Each eigenvalue gives the score of an eigenvector of length one.
       - Positive definiteness requires all positive eigenvalues, and positive semidefiniteness requires all nonnegative eigenvalues.
     explain: |
-      ### Score one eigenvector at a time
+      ### Follow two eigenvectors
 
-      A **basis** is a list of vectors whose scaled copies add up to any input in exactly one way. By the **spectral theorem**, a real symmetric matrix $A$ has a basis of perpendicular eigenvectors of length one. It also says the eigenvalues are real numbers, so we can compare their signs. This theorem gives us enough directions to check every input.
-
-      For the all-ones matrix $B$, input $(1,1)$ gives $(2,2)$ because each row adds the two input entries. The entries of $(1,-1)$ add to zero, so its output is the origin. These inputs show perpendicular eigenvector directions. To get length-one vectors, divide each by its length $\sqrt{2}$. This leaves the multipliers unchanged.
+      In the word-count example, each row of the all-ones matrix $B$ adds the two changes. Thus $(1,1)$ goes to $(2,2)$ and $(1,-1)$ goes to $(0,0)$. The dot product of the two inputs is $1-1=0$, so the inputs are perpendicular.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 378 240" aria-label="Two perpendicular eigenvector lines for B. Blue arrows are inputs and green marks are outputs. On the equal changes line, the input (1, 1) and output (2, 2) point the same way, and the output arrow is twice as long. On the opposite changes line, the input (1, minus 1) goes to the green dot at the origin.">
-        <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717">
-          <path d="M18 116 H356 M106 211 V20" stroke="#d4d4d4"/>
-          <path d="M38 184 L199 23 M38 48 L199 209" stroke="#737373" stroke-dasharray="4 4"/>
-          <path d="M106 116 L178 44" stroke="#10b981" stroke-width="7"/>
-          <path d="M106 116 L142 80 M106 116 L142 152" stroke="#3b82f6" stroke-width="3"/>
-          <path d="M164 48 L178 44 L174 58 Z" fill="#10b981"/>
-          <path d="M131 84 L142 80 L138 91 Z M138 141 L142 152 L131 148 Z" fill="#3b82f6"/>
-          <circle cx="106" cy="116" r="5" fill="#10b981"/>
-          <text x="187" y="42">(2, 2) output</text>
-          <text x="151" y="84">(1, 1) input</text>
-          <text x="151" y="151">(1, −1) input</text>
-          <text x="13" y="108">(0, 0) output</text>
-          <text x="248" y="17" fill="#737373">Equal changes</text>
-          <text x="207" y="210" fill="#737373">Opposite changes</text>
-          <text x="111" y="17" fill="#737373">Second weight</text>
-          <text x="249" y="134" fill="#737373">First weight</text>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 378 180" aria-label="Two plots on the same scale. The inputs are on the left, the outputs of B on the right. The input arrow ending at (1, 1) becomes an arrow twice as long ending at (2, 2). The input arrow ending at (1, minus 1) goes to the dot labeled (0, 0) at the origin.">
+        <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
+          <path d="M17 103 H173 M65 153 V38 M199 103 H362 M247 153 V38" stroke="#d4d4d4"/>
+          <text x="18" y="20">Inputs</text>
+          <text x="200" y="20">Outputs of B</text>
+          <path d="M65 103 L89 79 M65 103 L89 127" stroke="#3b82f6" stroke-width="3"/>
+          <path d="M77 83 L89 79 L85 91 Z M85 115 L89 127 L77 123 Z" fill="#3b82f6"/>
+          <path d="M247 103 L295 55" stroke="#10b981" stroke-width="3"/>
+          <path d="M283 59 L295 55 L291 67 Z" fill="#10b981"/>
+          <circle cx="247" cy="103" r="4" fill="#10b981"/>
+          <text x="96" y="79">(1, 1)</text>
+          <text x="96" y="131">(1, −1)</text>
+          <text x="302" y="55">(2, 2)</text>
+          <text x="254" y="121">(0, 0)</text>
         </g>
       </svg>
       ```
 
-      ### Add the scores from the basis directions
+      ### Score any input using eigenvalues
 
-      Let $v_i$ be basis vector number $i$, $\lambda_i$ its eigenvalue, and $c_i$ the number that scales $v_i$ in the input $x$. The indices $i$ and $j$ run from $1$ to the number $n$ of basis vectors.
+      A **basis** is a set of vectors that build every input in exactly one way by scaling and adding. Every real symmetric matrix has a basis of perpendicular eigenvectors of length one, and its eigenvalues are real. This is the **spectral theorem**. For $B$, divide each arrow on the left by its length $\sqrt{2}$ to get a length-one vector. Each row adds the two input entries, so dividing both entries by $\sqrt{2}$ divides both outputs by $\sqrt{2}$ as well. The eigenvalue stays the same.
 
-      1. **Write the input as a sum of vectors.**
-         $$x=\sum_{i=1}^n c_i v_i$$
-      2. **Multiply by the matrix.** Each row dot product scales with its input, so $A(c_i v_i)=c_i Av_i$. Then $Av_i=\lambda_i v_i$.
-         $$Ax=\sum_{i=1}^n \lambda_i c_i v_i$$
-      3. **Take the dot product.** Pair each term of $x$ with each term of $Ax$.
-         $$x^\top Ax=\sum_{i=1}^n\sum_{j=1}^n c_i\lambda_j c_j(v_i^\top v_j)$$
-      4. **Keep the terms from the same direction.** Different basis vectors are perpendicular, so their dot product is zero. Each basis vector has length one, so its dot product with itself is $1$.
-         $$x^\top Ax=\sum_{i=1}^n\lambda_i c_i^2$$
-
-      If all eigenvalues are nonnegative, every term is nonnegative. If they're all positive, every nonzero input has some nonzero $c_i$, since all-zero coefficients would give the zero vector. That term makes the score positive. Conversely, input $v_i$ scores exactly $\lambda_i$, so a negative eigenvalue rules out both tests and a zero eigenvalue rules out strict positivity.
-
-      The basis supplies every eigenvalue. If another eigenvector is scaled by a multiplier, compare its basis coefficients before and after multiplication. Every direction with a nonzero coefficient must have that same multiplier, because the coefficients in a basis are unique.
+      For a two-by-two symmetric matrix $A$, call the two length-one eigenvectors in its basis $v$ and $w$, with eigenvalues $m$ and $n$. Write any input $x$ using amounts $c$ and $d$ of the two vectors. A matrix sends a sum to the sum of the outputs, and multiplying an input by a number multiplies its output by that number.
+      $$\begin{aligned}
+      x&=cv+dw\\
+      Ax&=cAv+dAw\\
+        &=cmv+dnw
+      \end{aligned}$$
+      Take the dot product of those two expressions, using $\cdot$ for the dot product. The pairs $v\cdot w$ and $w\cdot v$ give zero. The pairs $v\cdot v$ and $w\cdot w$ give one.
+      $$\begin{aligned}
+      x\cdot(Ax)&=(cv+dw)\cdot(cmv+dnw)\\
+                &=c^2m(v\cdot v)+cdn(v\cdot w)\\
+                &\quad+cdm(w\cdot v)+d^2n(w\cdot w)\\
+                &=c^2m+d^2n
+      \end{aligned}$$
+      The same rule holds with more directions. The only terms left pair a direction with itself. Each gives its eigenvalue times the square of its amount. So if no eigenvalue is negative, no score is negative. If every eigenvalue is positive, a nonzero input has a nonzero amount in at least one direction, and the term for that direction makes the score positive. In reverse, choosing a length-one eigenvector gives its eigenvalue as the score. A zero eigenvalue rules out positive definiteness, and a negative eigenvalue rules out both properties.
     worked: |
-      Let's classify $B$ and change it so even opposite weight changes get a positive score. We can add the squared size of each weight change to the old score by adding the identity matrix $I$, which has ones on the diagonal and zeros elsewhere.
+      Let's give the all-ones matrix $B$ a positive score for every nonzero weight change. We want to add the square of the first change and the square of the second change to the old score. Adding the identity matrix $I$, with ones on the diagonal and zeros elsewhere, makes exactly that change to the quadratic form.
 
-      1. **Read the old multipliers.** The diagram shows multipliers of $2$ and $0$. Those two perpendicular directions give a basis for inputs with two entries, so these are all the eigenvalues of $B$. It passes the nonnegative test and fails the strict test.
+      1. **Find the eigenvalues of $B$.** The output $(2,2)$ is twice $(1,1)$, and $(0,0)$ is zero times $(1,-1)$. These two directions are a basis. Any eigenvector must have a single multiplier even if it uses both directions, so the only possible multipliers are the two we found. They are $2$ and $0$, so $B$ is positive semidefinite and the zero rules out positive definiteness.
       2. **Add one to each diagonal entry.** The identity matrix gives the input back, so the new output is the old output plus the input.
          $$A=B+I=\begin{bmatrix}2&1\\1&2\end{bmatrix}$$
-      3. **Increase each multiplier by one.** Let $v$ be either of the old eigenvectors, with eigenvalue $\lambda$. Adding $v$ keeps the output on its line.
-         $$Av=Bv+Iv=\lambda v+v=(\lambda+1)v$$
+      3. **Increase each multiplier by one.** Let $v$ be either old eigenvector and $\lambda$ its old eigenvalue. Both parts of the new output are multiples of $v$.
+         $$\begin{aligned}
+         Av&=Bv+Iv\\
+           &=\lambda v+v\\
+           &=(\lambda+1)v
+         \end{aligned}$$
 
       The eigenvalues are now $3$ and $1$. Both are positive, so $A$ is positive definite.
     problems:
       [pd-eigen-basics, pd-eigen-self, pd-eigen-smallest, pd-eigen-classify, pd-eigen-similarity]
   - id: pd-find-factor
     key_prereqs: [matrices]
-    title: Build a matrix by multiplication
+    title: Multiply by the transpose
     tldr: |
       - A positive definite matrix is the product of a matrix and its transpose.
       - The first matrix has zeros above its diagonal and positive numbers along it.
-      - Match the entries of the product to find the first matrix.
+      - You can find its entries by comparing the product with the original matrix.
     explain: |
-      ### Write the score as squares
+      ### Use two matrices to make one
 
-      Every real symmetric positive definite matrix $A$ can be written as
-      $$A=LL^\top.$$
-      The **Cholesky factor** is the unique matrix $L$ in this product with positive diagonal entries and zeros above the main diagonal. A matrix with zeros above the diagonal is called **lower-triangular**. This way of writing $A$ is its **Cholesky decomposition**. It lets you score an input by applying $L^\top$ and squaring and adding the resulting entries.
+      A matrix is **lower-triangular** if all its entries above the main diagonal are zero. A **Cholesky factor** of a real symmetric matrix $A$ is a lower-triangular matrix $L$ with positive diagonal entries such that
+      $$A=LL^\top$$
+      Every real symmetric positive definite matrix has this factor. The product is called a **Cholesky decomposition**. In the worked example, you'll see how the factor tells you which expressions to square and add to get the score.
 
-      ### Find the entries of the first matrix
+      ### Find the three missing entries
 
-      For a two-by-two factor, call the upper left entry $p$, the lower left entry $r$, and the lower right entry $s$. Multiplying by the transpose gives
+      In a two-by-two factor, call the upper left entry $p$, the lower left entry $r$, and the lower right entry $s$. Multiply by the transpose. Each entry of the product is a dot product of two rows of $L$.
       $$\begin{bmatrix}p&0\\r&s\end{bmatrix}\begin{bmatrix}p&r\\0&s\end{bmatrix}
-      =\begin{bmatrix}p^2&pr\\pr&r^2+s^2\end{bmatrix}.$$
-      Write $a_{ij}$ for the entry of $A$ in row $i$, column $j$. The score on $(1,0)$ is $a_{11}$, so it is positive and determines $p=\sqrt{a_{11}}$. Divide $a_{21}$ by $p$ to get $r$. Finally take the positive square root of $a_{22}-r^2$ to get $s$. This remainder is positive because it's the score on the nonzero input $(-r/p,1)$:
-      $$p^2(-r/p)^2+2pr(-r/p)+a_{22}=a_{22}-r^2$$
+      =\begin{bmatrix}p^2&pr\\pr&r^2+s^2\end{bmatrix}$$
+      Let $a_{ij}$ be the entry of $A$ in row $i$, column $j$. Match the upper left, lower left, and lower right entries in that order.
+      $$\begin{aligned}
+      p^2&=a_{11}\\
+      pr&=a_{21}\\
+      r^2+s^2&=a_{22}
+      \end{aligned}$$
+      Take the positive square root to find $p$. Divide the second equation by $p$ to find $r$. Then subtract $r^2$ and take the positive square root to find $s$.
 
-      Each entry follows from the last with just one choice, which gives existence and uniqueness for two-by-two matrices. The Cholesky theorem gives the same guarantee in any size.
+      ### Check what happens if an eigenvalue is zero
 
-      ### Why a zero score rules it out
-
-      Try matching the entries for $B$, the all-ones matrix. The first two entries give $p=1$ and $r=1$, which leaves zero for $s^2$. So $B$ cannot have the required positive diagonal.
-
-      Matrix multiplication lets us regroup factors in the same order. Transposing $L^\top x$ reverses the factors, giving $x^\top L$. Together these rules give
-      $$x^\top(LL^\top)x=(x^\top L)(L^\top x)=(L^\top x)^\top(L^\top x)$$
-      A sum of squares is zero only if $L^\top x=0$. The transpose puts zeros below the diagonal. With a positive diagonal, solving from the bottom row upwards then forces every entry of $x$ to zero. So a nonzero input must score above zero. A zero or negative eigenvalue would give an input that scores zero or below, making this factor impossible.
+      A zero eigenvalue means $A$ sends some nonzero vector to zero. A product $LL^\top$ of the required kind can't do that. In $L^\top$, the entries below the main diagonal are zero. The bottom row multiplies the last input entry by a positive number. If the output is zero, that input entry must be zero. The row above then forces the next entry to be zero, and so on. For $L$, the same reasoning starts at the top row. So applying $L^\top$ and then $L$ to a nonzero input can never give zero.
     worked: |
-      Let's check the scoring matrix $C=\begin{bmatrix}9&6\\6&5\end{bmatrix}$ and then find its Cholesky factor. Call the entries of the input vector $x$ by the names $u$ and $v$.
+      Let's use a new matrix $C=\begin{bmatrix}9&6\\6&5\end{bmatrix}$. We want to check that it is positive definite before we find its Cholesky factor. Let $u$ and $v$ be the two entries of the input vector $x$.
 
-      1. **Check the score is positive.** Expand the quadratic form, then rewrite it as a sum of two squares. Both squares are zero only when $v=0$ and then $u=0$, so $C$ is positive definite.
-         $$9u^2+12uv+5v^2=(3u+2v)^2+v^2$$
-      2. **Find the upper left entry.** We want the positive value whose square gives the upper left entry of $C$.
-         $$p=\sqrt{9}=3$$
-      3. **Find the lower left entry.** The lower left entry of the product is $pr$, so divide $6$ by $p$.
-         $$r=\frac{6}{3}=2$$
-      4. **Find the lower right entry.** The lower right entry includes $r^2$, so subtract that contribution before taking the positive square root.
-         $$s=\sqrt{5-2^2}=1$$
+      1. **Write the score.** Use the two-by-two formula from the first step.
+         $$x^\top Cx=9u^2+12uv+5v^2$$
+      2. **Match the first two terms with a square.** Use $3u$ to get $9u^2$. To get the middle term $12uv$, pair $3u$ with $2v$, since the product appears twice.
+         $$(3u+2v)^2=9u^2+12uv+4v^2$$
+      3. **Add the missing square.** The score needs $5v^2$, so add one more $v^2$. Both squares are zero only when $v=0$ and then $u=0$. This confirms that $C$ is positive definite.
+         $$x^\top Cx=(3u+2v)^2+v^2$$
+      4. **Find the upper left entry.** We want the positive value whose square gives the upper left entry of $C$.
+         $$\begin{aligned}
+         p&=\sqrt{9}\\
+          &=3
+         \end{aligned}$$
+      5. **Find the lower left entry.** The lower left entry of the product is $pr$, so divide $6$ by $p$.
+         $$\begin{aligned}
+         r&=\frac{6}{3}\\
+          &=2
+         \end{aligned}$$
+      6. **Find the lower right entry.** The lower right entry includes $r^2$, so subtract that contribution before taking the positive square root.
+         $$\begin{aligned}
+         s&=\sqrt{5-2^2}\\
+          &=1
+         \end{aligned}$$
 
-      That gives $L=\begin{bmatrix}3&0\\2&1\end{bmatrix}$. The two entries of $L^\top x$ are exactly the two expressions we squared to check the score, $3u+2v$ and $v$.
+      That gives $L=\begin{bmatrix}3&0\\2&1\end{bmatrix}$. Multiply the input by $L^\top$. The result has exactly the two entries we squared to get the score.
+      $$L^\top x=\begin{bmatrix}3u+2v\\v\end{bmatrix}$$
     problems: [pd-factor-basics, pd-factor-self, pd-factor-last, pd-factor-rebuild, pd-factor-zero]
 final: pd-connect
 summary: |
@@ -168,4 +185,4 @@ summary: |
   - The eigenvalues of a real symmetric matrix give the scores on its eigenvectors of length one, so the matrix is positive definite exactly when they are all positive and positive semidefinite exactly when they are all nonnegative.
   - A real symmetric positive definite matrix has a Cholesky decomposition $A=LL^\top$, where $L$ is lower-triangular and has positive diagonal entries.
 
-  **Next:** In [derivatives](/lessons/derivatives), you'll measure how fast a function changes as you vary an input, starting with functions such as a square.
+  **Next:** Here we asked which weight changes give a score of zero. In [Derivatives](/lessons/derivatives), you'll ask how fast a score changes when you vary an input.
