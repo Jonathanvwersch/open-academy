@@ -289,7 +289,7 @@ exercises:
           correct: false,
           feedback: "The off-diagonal entries already match because each is the dot product of the same two rows, in opposite orders.",
         }
-    solution: "The lower right entry of the product is the dot product of the second row with itself. Its lower left entry has already contributed its square, leaving the square of the last diagonal entry."
+    solution: "The lower right entry of the product comes from squaring and adding the entries in the factor's second row. Subtract the square of the factor's lower left entry, $2$, from $5$. What remains is the square of the factor's lower right entry."
   - id: pd-factor-last
     dimension: math
     type: numeric
