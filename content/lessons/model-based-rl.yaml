@@ -13,7 +13,7 @@ where_this_fits: |
   Model-based reinforcement learning uses an **environment model**, which predicts what an action will lead to, to improve how an agent chooses actions. Using those predictions to improve choices is called **planning**. **Dyna-Q** makes the usual Q-learning update after a real action and then makes extra updates from predictions. If a search takes time, for example, the agent can update its estimate for a previous search without running another one.
 knowledge_points:
   - id: dyna-environment-model
-    key_prereqs: [q-learning]
+    key_prereqs: [q-learning, dynamic-programming]
     title: Predict what an action does
     tldr: |
       - Given a state and action, a model predicts the next state and reward.

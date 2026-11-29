@@ -330,7 +330,7 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, math, implementation],
       prereqs: [{ id: dynamic-programming }, { id: q-learning }],
-      encompassings: [{ id: dynamic-programming, weight: 0 }, { id: q-learning, weight: 0.16 }],
+      encompassings: [{ id: dynamic-programming, weight: 0.05 }, { id: q-learning, weight: 0.16 }],
       objectives:
         [
           {
