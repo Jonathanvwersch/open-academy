@@ -129,33 +129,13 @@ export const sourceLineAllowlist = {
     max: 1531,
     reason: 'Large tutor integration tests remain untouched for PR C.',
   },
-  'apps/web/src/app/app-shell.tsx': {
-    max: 650,
-    reason: 'Application shell composition remains in its single route boundary.',
-  },
   'apps/web/src/components/ui/sidebar.tsx': {
     max: 553,
     reason: 'The shared sidebar implementation keeps its stateful accessibility behavior together.',
   },
-  'apps/web/src/features/course/course-page.tsx': {
-    max: 630,
-    reason: 'Course-page rendering composes one route-owned content projection.',
-  },
-  'apps/web/src/features/course/learn-page.tsx': {
-    max: 517,
-    reason: 'Learn-page layout composes one route-owned activity surface.',
-  },
-  'apps/web/src/features/exercises/exercise-form.tsx': {
-    max: 552,
-    reason: 'Exercise form state and grading interaction remain within one feature form.',
-  },
   'apps/web/src/features/lessons/lesson-runner.tsx': {
     max: 1264,
     reason: 'Lesson progression and local grading state remain coordinated in one runner.',
-  },
-  'apps/web/src/features/papers/paper-reader-page.tsx': {
-    max: 729,
-    reason: 'Paper reading state and pagination share one reader view.',
   },
   'apps/web/src/features/sessions/session-page.tsx': {
     max: 1129,
