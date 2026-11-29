@@ -32,6 +32,8 @@ knowledge_points:
 
       $$y=r+\gamma\max_{a'}Q(s',a').$$
 
+      If the transition ends the episode, the target is just the logged reward $r$.
+
       At “details received”, the chatbot's current Q estimates are $4$ for the help link and $10$ for the account form. There are no logged outcomes for sending the form in this state. Asking for details takes the chatbot to “details received”, so the larger estimate, $10$, raises the target for asking for details.
 
       ```svg
