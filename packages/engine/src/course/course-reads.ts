@@ -23,10 +23,11 @@ export async function getCourseCatalog(
   const { content: index } = input;
   const reader = new CourseReader(store, input);
   const now = input.now();
+  await input.reopenCompletedCourses(index);
   const snapshot = await loadCourseSnapshot(reader, true);
   const activeCourseId = snapshot.studyCourseIds[0] ?? snapshot.activeCourseId;
   const { payload } = snapshot.buildPayload(activeCourseId);
-  const reopenedCourseIds = await reader.completePayloadCourses(payload, now);
+  await reader.completePayloadCourses(payload, now);
   const enrollmentByCourse = new Map(snapshot.enrollments.map((row) => [row.courseId, row]));
   const completedIds = new Set(
     payload.courses
@@ -51,11 +52,7 @@ export async function getCourseCatalog(
     const progress = payload.courses.find((item) => item.id === courseId);
     if (!course || !progress) continue;
     const enrollment = enrollmentByCourse.get(courseId);
-    const status = reopenedCourseIds.has(courseId)
-      ? 'active'
-      : completedIds.has(courseId)
-        ? 'completed'
-        : (enrollment?.status ?? 'not_started');
+    const status = completedIds.has(courseId) ? 'completed' : (enrollment?.status ?? 'not_started');
     const startState = buildCourseStartState({
       content: index,
       activeCourseId: courseId,
@@ -101,10 +98,11 @@ export async function getCourseDetail(
   const reader = new CourseReader(store, input);
   const course = index.coursesById.get(courseId);
   if (!course) return;
+  await input.reopenCompletedCourses(index);
   const snapshot = await loadCourseSnapshot(reader, true);
   const now = input.now();
   const { payload } = snapshot.buildPayload(courseId);
-  const reopenedCourseIds = await reader.completePayloadCourses(payload, now);
+  await reader.completePayloadCourses(payload, now);
   const completedIds = new Set(
     payload.courses
       .filter((course) => course.topicsTotal > 0 && course.topicsDone === course.topicsTotal)
@@ -116,11 +114,9 @@ export async function getCourseDetail(
       (course) =>
         [
           course.id,
-          reopenedCourseIds.has(course.id)
-            ? 'active'
-            : completedIds.has(course.id)
-              ? 'completed'
-              : (enrollmentByCourse.get(course.id)?.status ?? 'not_started'),
+          completedIds.has(course.id)
+            ? 'completed'
+            : (enrollmentByCourse.get(course.id)?.status ?? 'not_started'),
         ] as const,
     ),
   );

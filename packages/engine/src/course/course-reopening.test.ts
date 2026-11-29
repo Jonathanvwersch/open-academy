@@ -76,7 +76,9 @@ it.each(['catalog', 'detail'] as const)(
         .find(({ id }) => id === course.id);
       expect(courseSummary?.status).toBe('active');
     } else {
-      expect((result.body as CourseDetailPayload).status).toBe('active');
+      const detail = result.body as CourseDetailPayload;
+      expect(detail.status).toBe('active');
+      expect(detail.queue).toMatchObject({ kind: 'studying' });
     }
   },
 );

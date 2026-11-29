@@ -62,7 +62,13 @@ it('projects Done today from original timed quiz XP in memory, without counting 
       localDate: '2026-01-17',
     });
   }
-  const home = await getLearnHome(store, { userId, content, timeZone: 'UTC', now: () => now });
+  const home = await getLearnHome(store, {
+    userId,
+    content,
+    timeZone: 'UTC',
+    now: () => now,
+    reopenCompletedCourses: async () => {},
+  });
   expect(home.doneToday).toEqual([
     {
       activityId: activity.id,
