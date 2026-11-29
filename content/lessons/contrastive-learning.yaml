@@ -16,7 +16,7 @@ where_this_fits: |
 
   **Contrastive learning** is a self-supervised method that trains an encoder so that the vectors of a **positive pair**, two inputs we know belong together, are more similar than the vectors of **negative pairs**, inputs we treat as unrelated.
 
-  Labels take people time to make, while unlabelled photos are plentiful. SimCLR, a contrastive method, trained an image encoder on ImageNet's 1.28 million photos without their labels. A classifier then trained on its vectors reached 76.5% accuracy, matching ResNet-50, a standard network trained on the labels. CLIP used the idea on 400 million image–caption pairs.
+  Labelling takes people time, but unlabelled photos are plentiful. SimCLR, a contrastive method, trained an image encoder on ImageNet's 1.28 million training photos, each labelled with the object it shows, without using the labels. A linear classifier then trained on its vectors labelled 76.5% of test photos correctly, matching ResNet-50, a standard network trained with the labels.
 
 knowledge_points:
   - id: cl-pairs
@@ -31,7 +31,7 @@ knowledge_points:
 
       A **data augmentation** is a random change to an input that keeps what it shows, such as cropping a photo, flipping it or shifting its colours. SimCLR applies two random augmentations to each photo, giving two **views** of it. The two views of the same photo form a **positive pair**. Any two views that come from different photos form a **negative pair**.
 
-      Think of a cat photo cropped to its face and the same photo cropped to its tail with paler colours. The pixels are very different, yet both views show the same cat. If an encoder gives them similar vectors, it must have picked up on what the photo shows.
+      Think of a cat photo cropped to its face and the same photo cropped to its tail with paler colours. The pixels are very different, yet both views show the same cat. If an encoder gives them similar vectors, it has likely picked up on what the photo shows.
 
       ### Counting pairs in a batch
 
@@ -68,7 +68,7 @@ knowledge_points:
 
       4. **Find its negatives.** The other views, B1, B2, C1 and C2, come from other photos. That is $2(N-1)=2\times2=4$ negatives.
 
-      The same counting works for every batch size. SimCLR tried batches from 256 to 8192 photos and used 4096 by default:
+      The same counting works for every batch size. SimCLR found that bigger batches help, because each anchor gets more negatives. It tried batches from 256 to 8192 photos:
 
       | Photos $N$ | Views $2N$ | Positives per view | Negatives per view $2(N-1)$ |
       | --- | --- | --- | --- |
@@ -97,13 +97,13 @@ knowledge_points:
 
       SimCLR passes each view through an **encoder** $f$, a neural network that turns the view into a **representation** vector $h$, playing the same role as an autoencoder's latent vector. A small extra network $g$, called the **projection head**, turns $h$ into a shorter vector $z=g(h)$, so each view goes view $\to h\to z$. The loss compares $z$ vectors.
 
-      SimCLR judged an encoder by training a simple classifier on its vectors and measuring the accuracy. Training with a projection head made $h$ more than 10% more accurate than training with no head. After training, SimCLR throws the head away and keeps the encoder, because $h$ also beat $z$ by more than 10%. The paper suggests why. The loss teaches $z$ to ignore what the augmentations change, such as colour, so $z$ loses details that $h$ still keeps.
+      SimCLR judged vectors by training a linear classifier on them and measuring its accuracy. Training with a head gave better $h$ vectors than training without one, by more than 10% accuracy. After training, the head is thrown away and $h$ is kept, because $h$ also beat $z$ by more than 10%. The SimCLR paper suggests a reason. The loss teaches $z$ to ignore what the augmentations change, such as colour, so $z$ loses details that $h$ still keeps.
 
       ### The similarity score
 
       For two views with vectors $z_i$ and $z_j$, SimCLR's similarity is their cosine similarity,
       $$\text{sim}(z_i,z_j)=\frac{z_i\cdot z_j}{\|z_i\|\,\|z_j\|}.$$
-      Cosine similarity ignores length, so the encoder cannot raise a score just by making vectors longer. It can only raise the score by pointing two vectors the same way. Dividing by both lengths is called normalisation, and in SimCLR's tests, dropping it made the vectors $h$ worse.
+      Cosine similarity ignores length, so the encoder cannot raise a score just by making vectors longer. It can only raise the score by pointing two vectors the same way. Dividing by both lengths is called normalisation. In SimCLR's tests, leaving it out made $h$ worse.
 
       ### Temperature
 
@@ -115,7 +115,7 @@ knowledge_points:
       | 0.5 | 1.6 | 0 | −1.2 |
       | 0.1 | 8 | 0 | −6 |
 
-      The order never changes. Only the gaps grow. This matters because the next step turns the scaled scores into probabilities, and the temperature sets how much a given gap counts.
+      The order never changes. Only the gaps grow. This matters because the next step turns the scaled scores into probabilities, and bigger gaps give more lopsided probabilities.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" aria-label="Four vectors drawn from one origin. The anchor z1 = (2, 0) points right. The positive z2 = (4, 3) points up and to the right, with cosine similarity 0.8 to the anchor. The negative z3 = (0, 1) points straight up, with cosine similarity 0. The negative z4 = (-3, 4) points up and to the left, with cosine similarity -0.6.">
@@ -164,15 +164,15 @@ knowledge_points:
       $$\ell_{i,j}=-\ln\frac{\exp\big(\text{sim}(z_i,z_j)/\tau\big)}{\sum_{k\neq i}\exp\big(\text{sim}(z_i,z_k)/\tau\big)}.$$
       Here $\ell_{i,j}$ is the loss for anchor $i$ with positive $j$, and $\exp(x)$ means $e^x$. The sum runs over every view $k$ in the batch except the anchor itself. The fraction is the positive's softmax probability, so the loss is near 0 when that probability is near 1.
 
-      **Be careful:** leave the anchor out of the denominator. Its similarity with itself is always 1, so the positive could never beat it.
+      **Be careful:** leave the anchor out of the denominator. Its similarity with itself is always 1, so the positive could at best tie with it.
 
       ### What the gradient does
 
-      Write $s_k$ for candidate $k$'s scaled score and $p_k$ for its softmax probability. As in the softmax lesson, the slope of the loss with respect to $s_k$ is $p_k-y_k$, where $y_k$ is 1 for the positive and 0 otherwise. For the positive this is $p_j-1$, which is negative, so gradient descent raises its score. For each negative it is $p_k$, which is positive, so its score goes down. Gradient descent on the encoder's weights then moves the anchor's vector towards its positive and away from its negatives.
+      Write $s_k$ for candidate $k$'s scaled score and $p_k$ for its softmax probability. The slope of the loss with respect to $s_k$ is $p_k-y_k$, where $y_k$ is 1 for the positive and 0 otherwise. For the positive this is $p_j-1$, which is negative, so gradient descent raises its score. For each negative it is $p_k$, which is positive, so its score goes down. Gradient descent then adjusts the encoder's weights along these slopes, moving the anchor's vector towards its positive and away from its negatives.
 
       ### Temperature again
 
-      Our anchor's similarities $0.8$, $0$ and $-0.6$ give these results, worked out as in the example below:
+      Our anchor's similarities give these results, worked out as in the example below:
 
       | $\tau$ | Positive's probability | Loss |
       | --- | --- | --- |
@@ -180,7 +180,7 @@ knowledge_points:
       | 0.5 | 0.79 | 0.23 |
       | 0.1 | 0.9997 | 0.0003 |
 
-      A smaller $\tau$ makes softmax sharper. Our negatives are easy, so at $\tau=0.1$ they are already beaten. A **hard negative** has a similarity close to the positive's. With a small $\tau$ it takes much of the probability and so gets most of the gradient. The SimCLR authors say a suitable temperature helps the model learn from hard negatives, and $\tau=0.1$ worked best in their tests.
+      A smaller $\tau$ makes softmax sharper. At a small $\tau$, negatives far below the positive get almost no probability, so nearly all the gradient goes to **hard negatives**, whose similarity is close to the positive's. The SimCLR authors say a suitable temperature helps the model learn from hard negatives, and $\tau=0.1$ worked best in their tests. Our anchor has no hard negative, so its loss is already near 0.
 
       The full loss averages $\ell_{i,j}$ over all $2N$ anchors. Every view takes a turn as the anchor, so both $\ell_{i,j}$ and $\ell_{j,i}$ count.
     worked: |
@@ -228,15 +228,15 @@ knowledge_points:
     explain: |
       ### Two encoders, one space
 
-      CLIP, which stands for Contrastive Language–Image Pre-training, applies contrastive learning to images paired with their captions. An image encoder turns each image into a vector and a text encoder turns each caption into a vector of the same length. Both vectors are scaled to length 1, so their dot product is their cosine similarity.
+      CLIP, which stands for Contrastive Language–Image Pre-training, applies contrastive learning to images paired with their captions. Pre-training means first training on a large general task. An image encoder turns each image into a vector and a text encoder turns each caption into a vector of the same length. Both vectors are scaled to length 1, so their dot product is their cosine similarity.
 
       A batch holds $N$ images with their $N$ captions. Comparing every image with every caption gives an $N\times N$ grid of cosine similarities. The $N$ true pairings sit on the diagonal, where row $i$ meets column $i$, and act as positives. The other $N^2-N$ pairings are negatives.
 
       ### A symmetric loss
 
-      CLIP divides every similarity in the grid by a temperature, then uses cross-entropy twice. Each row asks an image to pick its own caption: row $i$'s loss is $-\ln$ of the softmax probability of cell $(i,i)$, with softmax over the $N$ scores in row $i$. Each column asks a caption to pick its own image in the same way, with softmax over column $i$. The loss averages the row and column losses, so it is called **symmetric**.
+      CLIP divides every similarity in the grid by a temperature, then uses cross-entropy twice. Each row asks an image to pick its own caption. Row $i$'s loss is $-\ln$ of the softmax probability of cell $(i,i)$, with softmax over the $N$ scores in row $i$. Each column asks a caption to pick its own image in the same way, with softmax over column $i$. The loss averages the row and column losses, so it is called **symmetric**.
 
-      CLIP does not pick its temperature by hand. It starts the temperature at $0.07$ and updates it by gradient descent along with the weights. CLIP trained on batches of 32,768 pairs.
+      CLIP does not pick its temperature by hand. It starts the temperature at $0.07$ and updates it by gradient descent along with the weights, capped so scores are never multiplied by more than 100. CLIP's batches held 32,768 pairs, so each image had 32,767 wrong captions to beat.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" aria-label="A 3 by 3 grid of cosine similarities. Rows are images I1, I2 and I3; columns are captions T1, T2 and T3. The three diagonal cells, I1 with T1, I2 with T2 and I3 with T3, are green and marked as the true pairs. The six off-diagonal cells are grey negatives.">
@@ -254,7 +254,7 @@ knowledge_points:
 
       After training, CLIP can sort images into classes without any labelled examples, which is called **zero-shot** classification. Write each class name into a sentence such as "A photo of a {label}.", encode the sentences, and choose the class whose text vector has the highest cosine similarity with the image's vector. On ImageNet this reached 76.2% accuracy, matching ResNet-50, without using any of ImageNet's 1.28 million labelled training photos.
 
-      **Be careful:** a class name alone can be ambiguous. ImageNet labels each photo with one class, and two of its classes are called "crane", a building machine and a bird, so the name alone cannot tell them apart. Adding context helps, and on a pet-photo dataset CLIP's authors used "A photo of a {label}, a type of pet."
+      **Be careful:** a class name alone can be ambiguous. ImageNet has two classes called "crane", a building machine and a bird, so the name alone cannot tell them apart. Adding context helps, and on Oxford-IIIT Pets, a dataset of cat and dog breed photos, CLIP's authors used "A photo of a {label}, a type of pet."
     worked: |
       A trained CLIP model compares one image with three prompts and gets these cosine similarities: "A photo of a dog." $0.30$, "A photo of a cat." $0.20$ and "A photo of a car." $0.10$. Suppose the learned temperature is $\tau=0.05$. Let's find the predicted class and its probability.
 

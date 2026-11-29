@@ -384,7 +384,7 @@ exercises:
     prompt: In this step, the anchor $z_1$ was left out of the denominator of its own loss. Why?
     options:
       - id: a
-        text: Its similarity with itself is always 1, so it would be a candidate the positive could never beat
+        text: Its similarity with itself is always 1, so the positive could at best tie with it
         correct: true
       - id: b
         text: Its similarity with itself is always 0, so it would add nothing
@@ -513,7 +513,7 @@ exercises:
       - id: a
         text: "Only add to `total` when `k != i`"
         correct: true
-        feedback: The anchor's similarity with itself is always 1, so including it adds a term the positive can never beat.
+        feedback: The anchor's similarity with itself is always 1, so including it adds a term the positive can at best tie.
       - id: b
         text: "Only add to `total` when `k != j`"
         correct: false
