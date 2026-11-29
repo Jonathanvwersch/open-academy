@@ -1,0 +1,389 @@
+concept: pruning-distillation
+version: 1
+objective: |
+  **Goal:** shrink a trained classifier by pruning its smallest weights and retraining, tell which pruning patterns actually run faster, and train a smaller student model on a teacher's temperature-softened probabilities.
+recap:
+  - concept: inference-metrics
+    text: "Each 16-bit weight takes 2 bytes. With one request, each output token reads all the weights once. Read time is weight bytes divided by bytes read per second, so fewer bytes shorten the inter-token latency (ITL)."
+  - concept: classification-softmax
+    text: "Softmax turns a vector of scores $z$, also called logits, into probabilities $p_k=e^{z_k}/\\sum_j e^{z_j}$. Multiclass cross-entropy is $-\\ln p_{\\text{true}}$, and its gradient with respect to the logits is $p-y$, where $y$ is the one-hot label."
+where_this_fits: |
+  ### What are pruning and distillation?
+
+  Pruning and distillation are two ways to make a trained model smaller so it costs less to run. Pruning removes weights from the model itself. Distillation trains a new, smaller model to copy the outputs of the big one.
+
+  Both matter because a model is trained once but run for every request. A model with fewer weights needs less memory and can answer faster. What we try to keep is the big model's accuracy, the fraction of inputs it labels correctly. The same ideas apply to language models, whose weights are read for every output token. Each method has a catch. Removing weights does not always make the model faster, and distillation means training a whole new model.
+knowledge_points:
+  - id: prn-magnitude
+    key_prereqs: [mlp-forward-pass]
+    title: "Remove the weights closest to zero"
+    tldr: |
+      - Pruning sets chosen weights of a trained model to zero and keeps them there.
+      - A common rule removes the weights closest to zero, because they change each sum the least.
+      - Training the remaining weights again wins back the accuracy that pruning costs.
+    explain: |
+      ### Removing weights by size
+
+      A neuron in a trained network adds up its inputs, each multiplied by a weight. Some of those weights are tiny, so their products barely change the sum. Can we drop them?
+
+      **Pruning** removes parameters from a trained model. It sets chosen weights to zero and keeps them at zero from then on. The fraction of a model's weights that are zero is its **sparsity**. **Magnitude pruning** chooses the weights by size. For a threshold $\tau>0$, it keeps each weight $w$ with $|w|\ge\tau$ and replaces the rest with zero:
+
+      $$w_{\text{pruned}}=\begin{cases}w & \text{if } |w|\ge\tau\\ 0 & \text{if } |w|<\tau\end{cases}$$
+
+      The idea is that a weight near zero contributes little to any sum it is in, so removing it changes the output least. Take one neuron of an image classifier, a model that labels pictures, with weights $(0.8,-0.1,0.05,-0.6)$ and threshold $\tau=0.2$. The weights $-0.1$ and $0.05$ are below $0.2$ in size, so they become zero, leaving $(0.8,0,0,-0.6)$. Two of the four weights are zero, so the sparsity is $2/4=50\%$.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 230" role="img" aria-label="One neuron with four input weights 0.8, −0.1, 0.05 and −0.6. With threshold 0.2, the two connections with weights −0.1 and 0.05 are pruned and drawn dashed in red; the connections with weights 0.8 and −0.6 are kept and drawn solid in blue.">
+      <circle cx="80" cy="40" r="14" fill="#ffffff" stroke="#737373" stroke-width="1.5"/>
+      <text x="80" y="45" font-size="14" fill="#171717" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">x₁</text>
+      <line x1="172" y1="40" x2="390" y2="115" stroke="#3b82f6" stroke-width="2.5"/>
+      <text x="102" y="45" font-size="14" fill="#3b82f6" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">w = 0.8</text>
+      <circle cx="80" cy="90" r="14" fill="#ffffff" stroke="#737373" stroke-width="1.5"/>
+      <text x="80" y="95" font-size="14" fill="#171717" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">x₂</text>
+      <line x1="172" y1="90" x2="390" y2="115" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="6 5"/>
+      <text x="102" y="95" font-size="14" fill="#ef4444" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">w = −0.1</text>
+      <circle cx="80" cy="140" r="14" fill="#ffffff" stroke="#737373" stroke-width="1.5"/>
+      <text x="80" y="145" font-size="14" fill="#171717" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">x₃</text>
+      <line x1="172" y1="140" x2="390" y2="115" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="6 5"/>
+      <text x="102" y="145" font-size="14" fill="#ef4444" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">w = 0.05</text>
+      <circle cx="80" cy="190" r="14" fill="#ffffff" stroke="#737373" stroke-width="1.5"/>
+      <text x="80" y="195" font-size="14" fill="#171717" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">x₄</text>
+      <line x1="172" y1="190" x2="390" y2="115" stroke="#3b82f6" stroke-width="2.5"/>
+      <text x="102" y="195" font-size="14" fill="#3b82f6" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">w = −0.6</text>
+      <circle cx="420" cy="115" r="30" fill="#ffffff" stroke="#171717" stroke-width="1.5"/>
+      <text x="420" y="120" font-size="14" fill="#171717" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">Σ</text>
+      <text x="460" y="120" font-size="14" fill="#171717" text-anchor="start" font-family="ui-sans-serif, system-ui, sans-serif">output</text>
+      <text x="280" y="222" font-size="13" fill="#737373" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">kept (|w| ≥ 0.2) in solid blue · pruned (|w| &lt; 0.2) in dashed red</text>
+      </svg>
+      ```
+
+      For the input $x=(1,2,2,1)$, the sum was $0.8-0.2+0.1-0.6=0.1$ and is now $0.8-0.6=0.2$. The two pruned products, $-0.2$ and $0.1$, were small next to the kept products $0.8$ and $-0.6$, and they partly cancelled, so the sum moved by only $0.1$.
+
+      ### Train, prune, retrain
+
+      In a 2015 paper on pruning, Han et al. work in three stages. First train the network as usual. Then prune every weight below the threshold. Finally train the remaining weights again. The pruned weights count as removed from the network, so retraining updates only the kept weights, which learn to make up for what was removed. They found this retraining critical. Without retraining, the pruned network loses a lot of accuracy. Repeating the prune-and-retrain cycle let them remove more. On AlexNet, the image classifier that won the ImageNet photo-labelling competition, with 61 million weights, this cut the weights to 6.7 million, about 9 times fewer, with no loss of accuracy.
+
+      The pruned weights are still stored as zeros in the layer's weight matrix, though, so the model may not run any faster yet.
+    worked: |
+      Let's prune a small layer of 2 neurons with 3 inputs each, at threshold $\tau=0.2$, and see how its outputs change for the input $x=(2,1,1)$. Each row of the weight matrix holds one neuron's weights, and the biases are zero.
+      $$W=\begin{pmatrix}0.5&-0.05&0.3\\0.02&-0.4&0.1\end{pmatrix}$$
+
+      1. **Compare each weight's size with the threshold.** The weights $-0.05$, $0.02$ and $0.1$ have size below $0.2$, so they become zero.
+         $$W_{\text{pruned}}=\begin{pmatrix}0.5&0&0.3\\0&-0.4&0\end{pmatrix}$$
+
+      2. **Find the sparsity.** Three of the six weights are now zero.
+         $$3/6=50\%$$
+
+      3. **Compute the outputs before pruning.** Each output is the dot product of a row with $x$.
+         $$(0.5\cdot2-0.05\cdot1+0.3\cdot1,\ 0.02\cdot2-0.4\cdot1+0.1\cdot1)=(1.25,\,-0.26)$$
+
+      4. **Compute the outputs after pruning.** The zeros drop out of each sum.
+         $$(0.5\cdot2+0.3\cdot1,\ -0.4\cdot1)=(1.3,\,-0.4)$$
+
+      Half the weights are gone and the outputs moved by $0.05$ and $0.14$. Retraining would adjust the kept weights to close that gap.
+
+      In Python, a list comprehension such as `[f(w) for w in row]` builds a new list by applying `f` to each item, and `a if condition else b` picks one of two values. In `prune`, one comprehension sits inside another, so the inner one builds each pruned row and the outer one collects the rows. `row.count(0.0)` counts how many items of `row` equal `0.0`.
+
+      ```python
+      def prune(weights, threshold):
+          return [[w if abs(w) >= threshold else 0.0 for w in row]
+                  for row in weights]
+
+      W = [[0.5, -0.05, 0.3], [0.02, -0.4, 0.1]]
+      P = prune(W, 0.2)
+      zeros = sum(row.count(0.0) for row in P)
+      print(P, zeros / 6)
+      # [[0.5, 0.0, 0.3], [0.0, -0.4, 0.0]] 0.5
+      ```
+    problems:
+      - prn-mag-basics
+      - prnp-mag-self-explain
+      - prnp-mag-sparsity-template
+      - prnp-mag-threshold-read
+      - prnp-mag-output-change
+      - prnp-mag-retrain
+      - prnp-mag-language-model
+  - id: prn-structure
+    key_prereqs: [inference-metrics, mlp-forward-pass]
+    title: "Make a pruned model actually run faster"
+    tldr: |
+      - Zeros scattered through an ordinary weight table are still read and multiplied.
+      - Storing only the nonzero weights means storing their positions too, and the irregular pattern is hard to run fast.
+      - Removing whole rows, or keeping 2 of every 4 weights in a fixed pattern, gives a smaller layer, and a faster one on hardware built to skip that pattern.
+    explain: |
+      ### Why scattered zeros save nothing
+
+      Magnitude pruning leaves zeros wherever small weights happened to be. If the layer is still stored as a full table of numbers, called a **dense** matrix, every entry is read from memory and multiplied, zero or not. At 50% sparsity it costs exactly what it did before.
+
+      A computer stores each number as a fixed count of **bits**, binary digits that are each 0 or 1, and 8 bits make 1 byte. Storing only the nonzero weights means storing their positions too. Suppose a position takes 16 bits, enough to name any of $2^{16}=65{,}536$ places in a long row. Then each kept 16-bit weight takes 32 bits, and at 50% sparsity that averages $0.5\times32=16$ bits per original weight, no saving at all. The multiply also slows, because the processor must read each position before fetching the matching input.
+
+      ### Removing whole rows
+
+      **Unstructured pruning** removes individual weights anywhere in a matrix. **Structured pruning** removes whole groups of weights together, such as an entire row of a layer's weight matrix, which is one neuron. A common rule removes the row whose weight sizes $\sum_j|w_j|$ add up to the least. The next layer loses that input too. What remains are smaller dense matrices, so the model reads and multiplies fewer numbers, and in a language model the ITL can fall. The cost is accuracy, since a removed row may hold large weights.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 240" role="img" aria-label="Three 4 by 4 weight matrices, each with 8 of 16 weights kept in blue and 8 pruned in white. Unstructured: the zeros are scattered with no pattern. Row (structured): rows 2 and 4 are entirely zero, so they can be deleted to leave a smaller 2 by 4 matrix. 2:4: every row of 4 weights has exactly 2 kept and 2 zero.">
+      <text x="96" y="44" font-size="15" fill="#171717" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">Unstructured</text>
+      <rect x="40" y="60" width="28" height="28" fill="#3b82f6" stroke="#737373" stroke-width="1"/>
+      <rect x="68" y="60" width="28" height="28" fill="#ffffff" stroke="#737373" stroke-width="1"/>
+      <rect x="96" y="60" width="28" height="28" fill="#3b82f6" stroke="#737373" stroke-width="1"/>
+      <rect x="124" y="60" width="28" height="28" fill="#3b82f6" stroke="#737373" stroke-width="1"/>
+      <rect x="40" y="88" width="28" height="28" fill="#ffffff" stroke="#737373" stroke-width="1"/>
+      <rect x="68" y="88" width="28" height="28" fill="#ffffff" stroke="#737373" stroke-width="1"/>
+      <rect x="96" y="88" width="28" height="28" fill="#3b82f6" stroke="#737373" stroke-width="1"/>
+      <rect x="124" y="88" width="28" height="28" fill="#ffffff" stroke="#737373" stroke-width="1"/>
+      <rect x="40" y="116" width="28" height="28" fill="#3b82f6" stroke="#737373" stroke-width="1"/>
+      <rect x="68" y="116" width="28" height="28" fill="#3b82f6" stroke="#737373" stroke-width="1"/>
+      <rect x="96" y="116" width="28" height="28" fill="#ffffff" stroke="#737373" stroke-width="1"/>
+      <rect x="124" y="116" width="28" height="28" fill="#ffffff" stroke="#737373" stroke-width="1"/>
+      <rect x="40" y="144" width="28" height="28" fill="#ffffff" stroke="#737373" stroke-width="1"/>
+      <rect x="68" y="144" width="28" height="28" fill="#3b82f6" stroke="#737373" stroke-width="1"/>
+      <rect x="96" y="144" width="28" height="28" fill="#3b82f6" stroke="#737373" stroke-width="1"/>
+      <rect x="124" y="144" width="28" height="28" fill="#ffffff" stroke="#737373" stroke-width="1"/>
+      <text x="296" y="44" font-size="15" fill="#171717" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">Row (structured)</text>
+      <rect x="240" y="60" width="28" height="28" fill="#3b82f6" stroke="#737373" stroke-width="1"/>
+      <rect x="268" y="60" width="28" height="28" fill="#3b82f6" stroke="#737373" stroke-width="1"/>
+      <rect x="296" y="60" width="28" height="28" fill="#3b82f6" stroke="#737373" stroke-width="1"/>
+      <rect x="324" y="60" width="28" height="28" fill="#3b82f6" stroke="#737373" stroke-width="1"/>
+      <rect x="240" y="88" width="28" height="28" fill="#ffffff" stroke="#737373" stroke-width="1"/>
+      <rect x="268" y="88" width="28" height="28" fill="#ffffff" stroke="#737373" stroke-width="1"/>
+      <rect x="296" y="88" width="28" height="28" fill="#ffffff" stroke="#737373" stroke-width="1"/>
+      <rect x="324" y="88" width="28" height="28" fill="#ffffff" stroke="#737373" stroke-width="1"/>
+      <rect x="240" y="116" width="28" height="28" fill="#3b82f6" stroke="#737373" stroke-width="1"/>
+      <rect x="268" y="116" width="28" height="28" fill="#3b82f6" stroke="#737373" stroke-width="1"/>
+      <rect x="296" y="116" width="28" height="28" fill="#3b82f6" stroke="#737373" stroke-width="1"/>
+      <rect x="324" y="116" width="28" height="28" fill="#3b82f6" stroke="#737373" stroke-width="1"/>
+      <rect x="240" y="144" width="28" height="28" fill="#ffffff" stroke="#737373" stroke-width="1"/>
+      <rect x="268" y="144" width="28" height="28" fill="#ffffff" stroke="#737373" stroke-width="1"/>
+      <rect x="296" y="144" width="28" height="28" fill="#ffffff" stroke="#737373" stroke-width="1"/>
+      <rect x="324" y="144" width="28" height="28" fill="#ffffff" stroke="#737373" stroke-width="1"/>
+      <text x="496" y="44" font-size="15" fill="#171717" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">2:4</text>
+      <rect x="440" y="60" width="28" height="28" fill="#3b82f6" stroke="#737373" stroke-width="1"/>
+      <rect x="468" y="60" width="28" height="28" fill="#ffffff" stroke="#737373" stroke-width="1"/>
+      <rect x="496" y="60" width="28" height="28" fill="#ffffff" stroke="#737373" stroke-width="1"/>
+      <rect x="524" y="60" width="28" height="28" fill="#3b82f6" stroke="#737373" stroke-width="1"/>
+      <rect x="440" y="88" width="28" height="28" fill="#ffffff" stroke="#737373" stroke-width="1"/>
+      <rect x="468" y="88" width="28" height="28" fill="#3b82f6" stroke="#737373" stroke-width="1"/>
+      <rect x="496" y="88" width="28" height="28" fill="#3b82f6" stroke="#737373" stroke-width="1"/>
+      <rect x="524" y="88" width="28" height="28" fill="#ffffff" stroke="#737373" stroke-width="1"/>
+      <rect x="440" y="116" width="28" height="28" fill="#3b82f6" stroke="#737373" stroke-width="1"/>
+      <rect x="468" y="116" width="28" height="28" fill="#3b82f6" stroke="#737373" stroke-width="1"/>
+      <rect x="496" y="116" width="28" height="28" fill="#ffffff" stroke="#737373" stroke-width="1"/>
+      <rect x="524" y="116" width="28" height="28" fill="#ffffff" stroke="#737373" stroke-width="1"/>
+      <rect x="440" y="144" width="28" height="28" fill="#ffffff" stroke="#737373" stroke-width="1"/>
+      <rect x="468" y="144" width="28" height="28" fill="#3b82f6" stroke="#737373" stroke-width="1"/>
+      <rect x="496" y="144" width="28" height="28" fill="#ffffff" stroke="#737373" stroke-width="1"/>
+      <rect x="524" y="144" width="28" height="28" fill="#3b82f6" stroke="#737373" stroke-width="1"/>
+      <text x="310" y="212" font-size="13" fill="#737373" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">kept weight in blue · zero (pruned) in white</text>
+      <text x="310" y="234" font-size="13" fill="#737373" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">Each matrix keeps 8 of 16 weights, so each has 50% sparsity.</text>
+      </svg>
+      ```
+
+      ### A fixed pattern in between
+
+      **2:4 sparsity** requires that in every group of 4 consecutive weights along a row, at least 2 are zero. Keeping the 2 largest per group gives 50% sparsity. Each group stores its 2 kept values plus a 2-bit position for each, since 2 bits can name $2^2=4$ places. With 16-bit weights a group takes $2\times16+2\times2=36$ bits instead of $64$. Because every group has the same layout, a chip can use the positions to pick the matching inputs and skip the zeros. NVIDIA's A100 graphics processing unit (GPU), a chip widely used to run large models, multiplies 2:4 matrices up to twice as fast as dense ones at best. On BERT, a widely used language model, MIT's efficient deep learning course (6.5940) reports a measured whole-model speedup of about 1.5 times, below that best case.
+    worked: |
+      Let's choose which neuron to remove from a layer of 3 neurons with 3 inputs, ranking each row of the weight matrix by the sum of its weights' sizes. The layer's 3 outputs feed a next layer, which therefore reads 3 inputs.
+      $$W=\begin{pmatrix}0.5&-0.4&0.3\\0.1&-0.2&0.1\\-0.6&0.2&0.4\end{pmatrix}$$
+
+      1. **Sum the sizes in each row.** Taking absolute values stops positive and negative weights from cancelling.
+         $$(0.5+0.4+0.3,\ 0.1+0.2+0.1,\ 0.6+0.2+0.4)=(1.2,\,0.4,\,1.2)$$
+
+      2. **Remove the smallest row.** Row 2 has the smallest sum, so neuron 2 goes, leaving a $2\times3$ matrix.
+         $$W_{\text{pruned}}=\begin{pmatrix}0.5&-0.4&0.3\\-0.6&0.2&0.4\end{pmatrix}$$
+
+      3. **Count what is left.** The layer had $3\times3$ weights and now has fewer.
+         $$3\times3-3=2\times3=6$$
+
+         It holds no zeros, so it needs no stored positions.
+
+      4. **Shrink the next layer.** The next layer's weight matrix has one row per next-layer neuron and one column per output of this layer, so its column 2 holds the weights that multiply neuron 2's output. That column is deleted, so the next layer now takes 2 inputs instead of 3.
+
+      Neuron 2's weights were all $0.2$ or less in size, so for inputs of similar size its output tends to be small, and the next layer loses little without it. The whole layer is now a smaller ordinary matrix.
+
+      In Python, `sum(abs(w) for w in row)` adds up the sizes of the weights in a row, and `round(v, 2)` rounds to 2 decimal places. `sizes.index(m)` gives the position, counting from 0, of the first item equal to `m`, and `enumerate(W)` pairs each row with its position.
+
+      ```python
+      W = [[0.5, -0.4, 0.3], [0.1, -0.2, 0.1], [-0.6, 0.2, 0.4]]
+      sizes = [round(sum(abs(w) for w in row), 2) for row in W]
+      drop = sizes.index(min(sizes))
+      kept = [row for i, row in enumerate(W) if i != drop]
+      print(sizes, drop, len(kept))
+      # [1.2, 0.4, 1.2] 1 2
+      ```
+    problems:
+      - prn-struct-basics
+      - prnp-struct-self-explain
+      - prnp-struct-dense-zeros
+      - prnp-struct-row-sizes
+      - prnp-struct-24-valid
+      - prnp-struct-24-bits-template
+      - prnp-struct-latency
+      - prnp-struct-transfer
+  - id: prn-temperature
+    key_prereqs: [classification-softmax]
+    title: "Use a big model's probabilities as targets"
+    tldr: |
+      - Distillation trains a small model to match the probabilities a large trained model gives.
+      - The large model's small probabilities for wrong classes show which classes it finds alike.
+      - Dividing the logits by a number above 1, called the temperature, spreads the probabilities out, so those small values become visible.
+    explain: |
+      ### Learning from another model's outputs
+
+      Distillation trains a separate, smaller model instead of cutting the one we have. **Knowledge distillation** trains a small model, the **student**, to match the output probabilities of a larger trained model, the **teacher**. The teacher's probabilities used as training targets are called **soft targets**, and the one-hot labels are **hard targets**.
+
+      Soft targets carry more than the answer. In the 2015 paper introducing it, Hinton et al. point out that an image of a BMW car may get a tiny probability of being a garbage truck, and a far tinier one of being a carrot. Those small values record which classes the teacher finds alike. A truck looks more like a car than a carrot does, and the one-hot label "car" never says so.
+
+      Take an image classifier whose teacher gives the logits $(4,2,0)$ for car, truck and carrot. Softmax gives about $(0.87,0.12,0.02)$. Hinton et al. point out that a value this close to zero, like the carrot's $0.02$, has very little influence on the student's training loss, so the student would learn little about how truck and carrot compare.
+
+      ### Temperature
+
+      To spread the probabilities out, we divide every logit by a **temperature** $T>0$ before the softmax:
+
+      $$q_i=\frac{e^{z_i/T}}{\sum_j e^{z_j/T}}$$
+
+      Here $z_i$ is the logit of class $i$ and $q_i$ is its probability. At $T=1$ this is the ordinary softmax. A higher temperature shrinks the gaps between the logits, so the probabilities move closer to equal:
+
+      | $T$ | car | truck | carrot |
+      |---|---|---|---|
+      | $1$ | $0.87$ | $0.12$ | $0.02$ |
+      | $2$ | $0.67$ | $0.24$ | $0.09$ |
+      | $10$ | $0.40$ | $0.33$ | $0.27$ |
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" role="img" aria-label="Bar charts of softmax probabilities for logits 4, 2 and 0 for car, truck and carrot. At temperature 1 the bars are 0.87, 0.12 and 0.02, so car takes almost everything. At temperature 2 they are 0.67, 0.24 and 0.09, so truck and carrot get visible probability.">
+      <text x="155" y="30" font-size="15" fill="#171717" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">T = 1</text>
+      <line x1="50" y1="200" x2="270" y2="200" stroke="#d4d4d4" stroke-width="1.5"/>
+      <rect x="65" y="70.0" width="50" height="130.0" fill="#3b82f6"/>
+      <text x="90" y="64.0" font-size="14" fill="#171717" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">0.87</text>
+      <text x="90" y="220" font-size="14" fill="#171717" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">car</text>
+      <rect x="135" y="182.4" width="50" height="17.6" fill="#3b82f6"/>
+      <text x="160" y="176.4" font-size="14" fill="#171717" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">0.12</text>
+      <text x="160" y="220" font-size="14" fill="#171717" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">truck</text>
+      <rect x="205" y="197.6" width="50" height="2.4" fill="#3b82f6"/>
+      <text x="230" y="191.6" font-size="14" fill="#171717" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">0.02</text>
+      <text x="230" y="220" font-size="14" fill="#171717" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">carrot</text>
+      <text x="445" y="30" font-size="15" fill="#171717" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">T = 2</text>
+      <line x1="340" y1="200" x2="560" y2="200" stroke="#d4d4d4" stroke-width="1.5"/>
+      <rect x="355" y="100.2" width="50" height="99.8" fill="#f59e0b"/>
+      <text x="380" y="94.2" font-size="14" fill="#171717" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">0.67</text>
+      <text x="380" y="220" font-size="14" fill="#171717" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">car</text>
+      <rect x="425" y="163.3" width="50" height="36.7" fill="#f59e0b"/>
+      <text x="450" y="157.3" font-size="14" fill="#171717" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">0.24</text>
+      <text x="450" y="220" font-size="14" fill="#171717" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">truck</text>
+      <rect x="495" y="186.5" width="50" height="13.5" fill="#f59e0b"/>
+      <text x="520" y="180.5" font-size="14" fill="#171717" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">0.09</text>
+      <text x="520" y="220" font-size="14" fill="#171717" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">carrot</text>
+      <text x="300" y="250" font-size="13" fill="#737373" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif">logits: car 4, truck 2, carrot 0</text>
+      </svg>
+      ```
+
+      At $T=2$ the soft targets show clearly that truck is more likely than carrot. At $T=10$ the three are nearly equal, and the distribution says less about which class is right. Hinton et al. note two benefits of softer targets. Each training example gives the student more information, because every class gets a probability worth matching. The gradients also vary less from one example to the next, so the student can often learn from less data with a higher learning rate.
+
+      Dividing all logits by the same positive $T$ keeps their order, so the most likely class never changes.
+    worked: |
+      Let's compute the teacher's soft targets at $T=2$ from the logits $(4,2,0)$ for car, truck and carrot.
+
+      1. **Divide each logit by the temperature.** This halves every gap between the logits.
+         $$(4/2,\ 2/2,\ 0/2)=(2,\,1,\,0)$$
+
+      2. **Exponentiate.** Use $e\approx2.718$.
+         $$(e^2,\ e^1,\ e^0)\approx(7.389,\,2.718,\,1)$$
+
+      3. **Add them up.** This total makes the probabilities sum to 1.
+         $$7.389+2.718+1=11.107$$
+
+      4. **Divide each by the total.**
+         $$(7.389,\ 2.718,\ 1)/11.107\approx(0.67,\,0.24,\,0.09)$$
+
+      The car stays most likely. The truck now gets more than twice the carrot's probability, and both values are large enough to affect the student's loss.
+
+      In Python, `e ** x` raises `e` to the power `x`, and `round(v, 2)` rounds `v` to 2 decimal places.
+
+      ```python
+      e = 2.718281828459045
+
+      def soft_targets(logits, T):
+          exps = [e ** (z / T) for z in logits]
+          total = sum(exps)
+          return [v / total for v in exps]
+
+      for T in [1, 2]:
+          print([round(q, 2) for q in soft_targets([4, 2, 0], T)])
+      # [0.87, 0.12, 0.02]
+      # [0.67, 0.24, 0.09]
+      ```
+    problems:
+      - prn-temp-basics
+      - prnp-temp-self-explain
+      - prnp-temp-two-class-template
+      - prnp-temp-raise
+      - prnp-temp-mistake
+      - prnp-temp-code-read
+      - prnp-temp-next-token
+  - id: prn-student
+    key_prereqs: [classification-softmax, information-theory]
+    title: "Train a small model to copy a big one"
+    tldr: |
+      - The student learns from the teacher's soft targets, and usually from the labels too.
+      - The loss adds a soft loss against the teacher and a hard loss against the label, with the soft part times the temperature squared.
+      - After training, the student runs alone at temperature 1, so only its own size sets the cost of running it.
+    explain: |
+      ### The distillation loss
+
+      Each input in the **transfer set**, which can simply be the teacher's training data, is fed to both models, and both divide their logits by the same temperature $T$. This gives the teacher's soft targets $p_i$ and the student's probabilities $q_i$ for each class $i$. The **soft loss** is the cross-entropy of the student's probabilities against the teacher's, $H(p,q)=-\sum_i p_i\ln q_i$, which is smallest when $q$ matches $p$.
+
+      When the true labels are known, Hinton et al. add the **hard loss**, the ordinary cross-entropy $-\ln q_{\text{true}}$, using the student's probabilities at $T=1$ because that is how the student will run after training. The **distillation loss** weights the two with a number $\alpha$ between 0 and 1, and multiplies the soft loss by $T^2$ for a reason we'll see next:
+
+      $$L=\alpha\,T^2\,H(p,q)+(1-\alpha)\left(-\ln q_{\text{true}}\right)$$
+
+      ### Why multiply by the temperature squared
+
+      For the soft loss, the gradient with respect to the student's logit $z_i$ is
+
+      $$\frac{\partial H}{\partial z_i}=\frac{1}{T}(q_i-p_i)$$
+
+      This is the recap's softmax gradient $p-y$, with the student's $q$ in place of $p$ and the teacher's $p$ in place of the label $y$, times $1/T$ from the chain rule, because the softmax input is $z_i/T$. At high temperature both distributions also move toward equal, and Hinton et al. show that the gaps $q_i-p_i$ then shrink roughly like $1/T$ too. Hinton et al. show the soft gradients therefore shrink in proportion to $1/T^2$, so doubling $T$ cuts them to about a quarter. Multiplying the soft loss by $T^2$ undoes that shrinking. Without it, raising $T$ would quietly give the hard loss more weight than $\alpha$ says.
+
+      ### What runs at inference
+
+      The teacher runs only during training. Once trained, the student runs alone at $T=1$, so its own size sets the memory and time per request. On MNIST, a set of handwritten-digit images, Hinton et al.'s teacher made 67 errors on 10,000 test images. A smaller network trained on labels alone made 146, and the same small network distilled at $T=20$ made 74. DistilBERT, a student distilled from the BERT language model, is 40% smaller and 60% faster. It keeps 97% of BERT's language-understanding performance.
+
+      Distillation does cost more up front, because someone must design the student's layers and train it from scratch.
+    worked: |
+      Let's compute the distillation loss for one car image. The teacher's soft targets at $T=2$ are $p=(0.67,0.24,0.09)$ for car, truck and carrot. Partway through training, the student's logits are $(2,2,0)$, the true label is car, and $\alpha=0.9$, since Hinton et al. got their best results with a much lower weight on the hard loss.
+
+      1. **Find the student's probabilities at $T=2$.** Dividing by 2 gives $(1,1,0)$, and softmax gives
+         $$(e,\ e,\ 1)/(2e+1)\approx(0.42,\,0.42,\,0.16)$$
+
+      2. **Compute the soft loss.** Weight each log by the teacher's probability.
+         $$H=-(0.67\ln0.42+0.24\ln0.42+0.09\ln0.16)\approx0.95$$
+
+      3. **Compute the hard loss at $T=1$.** The car probability is $e^2/(2e^2+1)\approx0.47$.
+         $$-\ln0.47\approx0.76$$
+
+      4. **Combine them.** Multiply the soft loss by $T^2=4$.
+         $$L=0.9\times4\times0.95+0.1\times0.76\approx3.50$$
+
+      5. **Find the soft gradient for the car logit.** The student gives car less probability than the teacher does.
+         $$\tfrac12(0.42-0.67)\approx-0.12$$
+
+         This is the gradient of $H$ alone. Inside $L$ it is multiplied by $\alpha T^2=3.6$, and the hard loss adds $(1-\alpha)(0.47-1)\approx-0.05$, which pulls the same way.
+
+      A step against this gradient raises the car logit. The truck and carrot gradients, $\tfrac12(0.42-0.24)=0.09$ and $\tfrac12(0.16-0.09)\approx0.03$, are positive, so their logits fall.
+    problems:
+      - prn-student-basics
+      - prnp-student-self-explain
+      - prnp-student-soft-loss
+      - prnp-student-gradient-template
+      - prnp-student-t-squared
+      - prnp-student-deploy
+      - prnp-student-choose
+final: prn-explain
+summary: |
+  - Pruning sets chosen weights of a trained model to zero for good. Magnitude pruning keeps $w$ when $|w|\ge\tau$, and retraining the remaining weights wins back accuracy. Han et al. cut AlexNet from 61 million to 6.7 million weights this way.
+  - Scattered zeros in a dense matrix are still read and multiplied. Structured pruning removes whole rows, leaving a smaller dense matrix, and 2:4 sparsity keeps 2 of every 4 weights in a fixed pattern that some GPUs can skip.
+  - Knowledge distillation trains a small student to match a large teacher's soft targets, computed with temperature $q_i=e^{z_i/T}/\sum_j e^{z_j/T}$; a higher $T$ gives softer probabilities with the same order.
+  - The distillation loss is $L=\alpha\,T^2\,H(p,q)+(1-\alpha)(-\ln q_{\text{true}})$. After training the student runs alone at $T=1$, so its own size sets the inference cost.
+
+  **Next:** this is the last topic in the inference unit, so the next step is the unit's project, which builds a small inference engine, a program that runs a trained model to answer requests.

@@ -5,6 +5,8 @@ objective: |
 recap:
   - concept: gradients
     text: "The gradient $\\nabla f$ lists one partial derivative per input and points steepest uphill. The slope in a unit direction $\\mathbf u$ is $\\nabla f\\cdot\\mathbf u$, which is $0$ at right angles to a nonzero gradient. At a minimum the gradient is zero."
+  - concept: taylor-approximation
+    text: "Near a point $x_0$, a function is close to its tangent line $f(x_0)+f'(x_0)(x-x_0)$. With several inputs it is close to $f(\\mathbf x_0)+\\nabla f(\\mathbf x_0)\\cdot(\\mathbf x-\\mathbf x_0)$. The second derivative $f''$ measures how the curve bends."
 where_this_fits: |-
   ### What is convex optimisation?
 
