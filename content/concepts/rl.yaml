@@ -210,9 +210,23 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, math, implementation],
       prereqs: [{ id: value-functions }],
+      encompassings: [{ id: value-functions, weight: 0.18 }],
       objectives:
-        [{ text: "Perform a value-iteration or policy-iteration update", dimension: math }],
-      status: stub,
+        [
+          {
+            text: "Distinguish fixed-policy evaluation, policy iteration and value iteration",
+            dimension: conceptual,
+          },
+          {
+            text: "Compute a fixed-policy backup, a greedy improvement or an optimality backup",
+            dimension: math,
+          },
+          {
+            text: "Trace and diagnose a two-table value-iteration loop and extract a greedy policy",
+            dimension: implementation,
+          },
+        ],
+      status: authored,
     }
   - {
       id: monte-carlo-td,
