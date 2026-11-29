@@ -39,7 +39,7 @@ test.describe('Probability basics real-content rendering', () => {
     ];
     const firstHeadings = [
       'Six faces of a die',
-      'A number decided by chance',
+      'From outcomes to numbers',
       'Averaging many spins',
       'Ruling out faces',
     ];
