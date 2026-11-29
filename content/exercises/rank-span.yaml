@@ -563,7 +563,7 @@ exercises:
         text: Yes, two inputs always give two independent output directions.
         correct: false
         category: misunderstood_definition
-        feedback: At this pose the two columns give the same line of motion.
+        feedback: The second column is twice the first. Both inputs contribute along the same output direction.
       - id: c
         text: No, every possible output is a multiple of $(1,2)$.
         correct: true
@@ -573,7 +573,7 @@ exercises:
         correct: false
         category: incorrect_reasoning
         feedback: Larger inputs can change the output length but keep it on the same line.
-    solution: $Jq=(q_1+2q_2)(1,2)$. Every nonzero reachable velocity has second component twice its first, so direction $(1,0)$ is unreachable.
+    solution: $Jq=(q_1+2q_2)(1,2)$. Every output has its second score equal to twice its first, so $(1,0)$ is unreachable.
   - id: rsp-low-rank-basics
     dimension: conceptual
     type: mc
@@ -742,7 +742,7 @@ exercises:
       Let $A$ be a coefficient matrix, $x$ a vector of unknowns and $b$ a right-hand-side vector in the column space of $A$. Explain how elimination gives the rank of $A$, and how that rank tells whether $Ax=b$ has one or infinitely many solutions.
     rubric:
       - id: count-pivots
-        criterion: Explain that row elimination leaves pivots and that their count is the rank, the number of independent columns.
+        criterion: Explain that counting the pivots left by elimination gives the rank.
         weight: 1
         required: true
       - id: unique
@@ -761,8 +761,8 @@ exercises:
         criterion: Explain that $b$ outside the column space leaves a row $0=$ a nonzero number and gives no solution.
         weight: 1
         required: false
-    exemplar: Row elimination clears entries below pivots. Counting those pivots gives the rank, which is the number of independent columns. When $b$ is in the column space, rank equal to the number of unknowns gives exactly one solution; smaller rank leaves infinitely many solutions.
-    solution: Row elimination reveals the pivots, and their count equals the rank and the number of independent columns. For $b$ in the column space, a pivot for every unknown gives one solution, while fewer pivots than unknowns give infinitely many solutions.
+    exemplar: Row elimination clears entries below pivots. Their count is the rank, the largest number of columns you can choose that are independent together. When $b$ is in the column space, a pivot for every unknown gives exactly one solution. Fewer pivots leave infinitely many solutions.
+    solution: Elimination reveals the pivots. Their count is the rank, the largest number of columns you can choose that are independent together. For $b$ in the column space, a pivot for every unknown gives one solution, while fewer pivots leave infinitely many solutions.
   - id: rsp-recall-span-say
     dimension: conceptual
     type: explain
@@ -794,7 +794,7 @@ exercises:
       - id: a
         text: All of three-dimensional space.
         correct: false
-        feedback: Two such vectors span a plane. Three vectors outside one plane are needed to span all of space.
+        feedback: These vectors span a plane. A third vector outside that plane would add the direction needed to span all of space.
       - id: b
         text: A plane through the origin.
         correct: true
@@ -823,7 +823,7 @@ exercises:
         "c₁u+c₂v",
         "c₁u + c₂v",
       ]
-    regex: '^\s*(?:(?:c(?:_?\{?1\}?|₁)\s*(?:\*|×|·|\\cdot|\\times)?\s*u|u\s*(?:\*|×|·|\\cdot|\\times)?\s*c(?:_?\{?1\}?|₁))\s*\+\s*(?:c(?:_?\{?2\}?|₂)\s*(?:\*|×|·|\\cdot|\\times)?\s*v|v\s*(?:\*|×|·|\\cdot|\\times)?\s*c(?:_?\{?2\}?|₂))|(?:c(?:_?\{?2\}?|₂)\s*(?:\*|×|·|\\cdot|\\times)?\s*v|v\s*(?:\*|×|·|\\cdot|\\times)?\s*c(?:_?\{?2\}?|₂))\s*\+\s*(?:c(?:_?\{?1\}?|₁)\s*(?:\*|×|·|\\cdot|\\times)?\s*u|u\s*(?:\*|×|·|\\cdot|\\times)?\s*c(?:_?\{?1\}?|₁)))\s*$'
+    regex: '^\s*(?:(?:c(?:_?1|_\{1\}|₁)(?:\s|\\[,;!:])*(?:\*|×|·|⋅|\\cdot|\\times)?(?:\s|\\[,;!:])*(?:u|\(\s*u\s*\))|(?:u|\(\s*u\s*\))(?:\s|\\[,;!:])*(?:\*|×|·|⋅|\\cdot|\\times)?(?:\s|\\[,;!:])*c(?:_?1|_\{1\}|₁))(?:\s|\\[,;!:])*\+(?:\s|\\[,;!:])*(?:c(?:_?2|_\{2\}|₂)(?:\s|\\[,;!:])*(?:\*|×|·|⋅|\\cdot|\\times)?(?:\s|\\[,;!:])*(?:v|\(\s*v\s*\))|(?:v|\(\s*v\s*\))(?:\s|\\[,;!:])*(?:\*|×|·|⋅|\\cdot|\\times)?(?:\s|\\[,;!:])*c(?:_?2|_\{2\}|₂))|(?:c(?:_?2|_\{2\}|₂)(?:\s|\\[,;!:])*(?:\*|×|·|⋅|\\cdot|\\times)?(?:\s|\\[,;!:])*(?:v|\(\s*v\s*\))|(?:v|\(\s*v\s*\))(?:\s|\\[,;!:])*(?:\*|×|·|⋅|\\cdot|\\times)?(?:\s|\\[,;!:])*c(?:_?2|_\{2\}|₂))(?:\s|\\[,;!:])*\+(?:\s|\\[,;!:])*(?:c(?:_?1|_\{1\}|₁)(?:\s|\\[,;!:])*(?:\*|×|·|⋅|\\cdot|\\times)?(?:\s|\\[,;!:])*(?:u|\(\s*u\s*\))|(?:u|\(\s*u\s*\))(?:\s|\\[,;!:])*(?:\*|×|·|⋅|\\cdot|\\times)?(?:\s|\\[,;!:])*c(?:_?1|_\{1\}|₁)))\s*$'
     solution: A linear combination is $c_1u+c_2v$, with any numbers as coefficients.
   - id: rsp-recall-independence-rank-say
     dimension: conceptual
@@ -832,7 +832,7 @@ exercises:
     knowledge_point: rsp-independence-rank
     difficulty: 1
     est_minutes: 1
-    prompt: In one or two sentences, when are vectors linearly independent, and what is a matrix’s rank?
+    prompt: When are vectors linearly independent? Define a matrix's rank and explain how to find it by elimination.
     rubric:
       - id: meaning
         criterion: Explain that vectors are independent when none of them is a linear combination of the others.
@@ -949,7 +949,7 @@ exercises:
         "x₁a₁+x₂a₂",
         "x₁a₁ + x₂a₂",
       ]
-    regex: '^\s*(?:(?:x(?:_?\{?1\}?|₁)\s*(?:\*|×|·|\\cdot|\\times)?\s*a(?:_?\{?1\}?|₁)|a(?:_?\{?1\}?|₁)\s*(?:\*|×|·|\\cdot|\\times)?\s*x(?:_?\{?1\}?|₁))\s*\+\s*(?:x(?:_?\{?2\}?|₂)\s*(?:\*|×|·|\\cdot|\\times)?\s*a(?:_?\{?2\}?|₂)|a(?:_?\{?2\}?|₂)\s*(?:\*|×|·|\\cdot|\\times)?\s*x(?:_?\{?2\}?|₂))|(?:x(?:_?\{?2\}?|₂)\s*(?:\*|×|·|\\cdot|\\times)?\s*a(?:_?\{?2\}?|₂)|a(?:_?\{?2\}?|₂)\s*(?:\*|×|·|\\cdot|\\times)?\s*x(?:_?\{?2\}?|₂))\s*\+\s*(?:x(?:_?\{?1\}?|₁)\s*(?:\*|×|·|\\cdot|\\times)?\s*a(?:_?\{?1\}?|₁)|a(?:_?\{?1\}?|₁)\s*(?:\*|×|·|\\cdot|\\times)?\s*x(?:_?\{?1\}?|₁)))\s*$'
+    regex: '^\s*(?:A\s*x\s*=\s*)?(?:(?:x(?:_?1|_\{1\}|₁)(?:\s|\\[,;!:])*(?:\*|×|·|⋅|\\cdot|\\times)?(?:\s|\\[,;!:])*(?:a(?:_?1|_\{1\}|₁)|\(\s*a(?:_?1|_\{1\}|₁)\s*\))|(?:a(?:_?1|_\{1\}|₁)|\(\s*a(?:_?1|_\{1\}|₁)\s*\))(?:\s|\\[,;!:])*(?:\*|×|·|⋅|\\cdot|\\times)?(?:\s|\\[,;!:])*x(?:_?1|_\{1\}|₁))(?:\s|\\[,;!:])*\+(?:\s|\\[,;!:])*(?:x(?:_?2|_\{2\}|₂)(?:\s|\\[,;!:])*(?:\*|×|·|⋅|\\cdot|\\times)?(?:\s|\\[,;!:])*(?:a(?:_?2|_\{2\}|₂)|\(\s*a(?:_?2|_\{2\}|₂)\s*\))|(?:a(?:_?2|_\{2\}|₂)|\(\s*a(?:_?2|_\{2\}|₂)\s*\))(?:\s|\\[,;!:])*(?:\*|×|·|⋅|\\cdot|\\times)?(?:\s|\\[,;!:])*x(?:_?2|_\{2\}|₂))|(?:x(?:_?2|_\{2\}|₂)(?:\s|\\[,;!:])*(?:\*|×|·|⋅|\\cdot|\\times)?(?:\s|\\[,;!:])*(?:a(?:_?2|_\{2\}|₂)|\(\s*a(?:_?2|_\{2\}|₂)\s*\))|(?:a(?:_?2|_\{2\}|₂)|\(\s*a(?:_?2|_\{2\}|₂)\s*\))(?:\s|\\[,;!:])*(?:\*|×|·|⋅|\\cdot|\\times)?(?:\s|\\[,;!:])*x(?:_?2|_\{2\}|₂))(?:\s|\\[,;!:])*\+(?:\s|\\[,;!:])*(?:x(?:_?1|_\{1\}|₁)(?:\s|\\[,;!:])*(?:\*|×|·|⋅|\\cdot|\\times)?(?:\s|\\[,;!:])*(?:a(?:_?1|_\{1\}|₁)|\(\s*a(?:_?1|_\{1\}|₁)\s*\))|(?:a(?:_?1|_\{1\}|₁)|\(\s*a(?:_?1|_\{1\}|₁)\s*\))(?:\s|\\[,;!:])*(?:\*|×|·|⋅|\\cdot|\\times)?(?:\s|\\[,;!:])*x(?:_?1|_\{1\}|₁)))\s*$'
     solution: "Each input entry scales its matching column: $Ax=x_1a_1+x_2a_2$."
   - id: rsp-recall-low-rank-say
     dimension: conceptual
