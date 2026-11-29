@@ -308,7 +308,7 @@ exercises:
     role: core
     difficulty: 2
     est_minutes: 1
-    prompt: "Consider a residual block that takes a single number as input. It has an identity shortcut and no operation after the sum. How does the block build its output, and how do its two paths contribute to the input loss slope?"
+    prompt: "Consider a residual block that takes a single number as input. It has an identity shortcut and no operation after the sum. How does the block build its output? What slope does each path send back, and how do you combine those contributions to get the loss slope at the block input?"
     solution: "The block adds the layers' correction to a copy of the input. To find the input loss slope, add the unchanged arriving slope from the shortcut and the arriving slope times the layers' local derivative."
     rubric:
       - id: output
