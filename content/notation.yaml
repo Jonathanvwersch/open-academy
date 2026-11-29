@@ -8,7 +8,7 @@ terms:
   - {
       id: retrieval-augmented-generation,
       label: "Retrieval-augmented generation",
-      match: ['\bretrieval[- ]augmented generation\b', '\bprompt[- ]based RAG\b'],
+      match: ['\bretrieval[- ]augmented generation\b', '(?<![\w-])RAG(?![\w-])'],
       introduced_by: [retrieval-augmented-generation],
     }
   - {

@@ -103,7 +103,7 @@ knowledge_points:
     explain: |
       ### What goes into the model
 
-      Once the search returns text, we need to give it to the model along with the question. The **prompt** is the input text given to a language model to guide what it produces. **Prompt-based RAG** puts the user's question and the retrieved passages together in that input. The **generator**, the language model that writes the answer, can then use the passages as evidence. This form of RAG can use an existing model without changing its weights, the numbers learned during training.
+      Once the search returns text, we need to give it to the model along with the question. The **prompt** is the input text given to a language model to guide what it produces. In **prompt-based retrieval-augmented generation** (RAG), we put the user's question and the retrieved passages together in that input. The **generator**, the language model that writes the answer, can then use the passages as evidence. This form of RAG can use an existing model without changing its weights, the numbers learned during training.
 
       For the question "How do I save job logs?", we retrieved passage A: "Export job logs from the Runs page." The diagram shows the question and the text meeting in the prompt. The dot-product score was useful for choosing that text; the text itself is what tells the model which page to use.
 
