@@ -218,9 +218,9 @@ knowledge_points:
       - dp-maximize-basics
       - dp-maximize-worked
       - dp-maximize-code
+      - dp-maximize-readout
       - dp-maximize-template
       - dp-maximize-outcomes
-      - dp-maximize-readout
 final: dp-explain-iterations
 summary: |
   - Iterative policy evaluation uses $V_{k+1}(s)=E_\pi[r+\gamma V_k(s')\mid s]$ to estimate values while keeping the policy fixed.
