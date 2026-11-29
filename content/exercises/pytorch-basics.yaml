@@ -6,23 +6,23 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: "What does a tensor's shape describe?"
+    prompt: "What does a dataset table's shape describe?"
     options:
       - {
           id: a,
-          text: "The size of each dimension of its array.",
+          text: "The size of each dimension, such as rows and columns.",
           correct: true,
-          feedback: "Shape records the arrangement, such as rows and columns.",
+          feedback: "Shape records the arrangement, such as the number of example rows and feature columns.",
         }
       - {
           id: b,
           text: "The numerical value of each of its entries.",
           correct: false,
-          feedback: "Values can change without changing the array's shape.",
+          feedback: "Values can change without changing the table's shape.",
         }
       - {
           id: c,
-          text: "The kind of number it stores, such as decimals.",
+          text: "The kind of number it stores, such as decimals or integers.",
           correct: false,
           feedback: "That is the data type, not the shape.",
         }
@@ -30,7 +30,7 @@ exercises:
           id: d,
           text: "The derivative of each of its entries.",
           correct: false,
-          feedback: "Gradients are calculated separately; shape describes sizes.",
+          feedback: "Gradients are calculated separately; shape describes dimension sizes.",
         }
     solution: "Shape lists dimension sizes, so `(2, 1)` means two rows and one column."
   - id: ptb-tensors-why
@@ -43,11 +43,11 @@ exercises:
     prompt: In the worked example, what changes if `[[1.0], [2.0]]` is replaced by `[1.0, 2.0]`?
     options:
       - id: a
-        text: The shape changes from `(2, 1)` to `(2,)`, removing the explicit input-column axis.
+        text: The shape changes from `(2, 1)` to `(2,)`, removing the explicit feature-column axis.
         correct: true
         feedback: Nested rows create a second axis; the flat list has only one.
       - id: b
-        text: The shape changes from `(2, 1)` to `(1, 2)`, making one row with two inputs.
+        text: The shape changes from `(2, 1)` to `(1, 2)`, making one row with two features.
         correct: false
         feedback: A flat list has shape `(2,)`; a one-row table would need `[[1.0, 2.0]]`.
       - id: c
@@ -60,20 +60,20 @@ exercises:
         feedback: The nested table starts with two rows and one column, so its shape is `(2, 1)`.
     solution:
       The nested version has two axes, with two rows and one column. Removing the inner lists
-      produces shape `(2,)`, so the explicit column axis is lost.
+      produces a flat list of shape `(2,)`, so the explicit column axis is lost.
   - id: ptb-tensor-complete
     dimension: implementation
     type: code_complete
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: "Fill the blank with PyTorch's standard type for decimal numbers."
+    prompt: "Fill the blank with the Python built-in type for decimal numbers so each entry is converted to a decimal."
     code: |
-      import torch
-      x = torch.tensor([[1.0], [2.0]], dtype=____)
-      print(x.dtype)
-    accept: ["torch.float32", "torch.float"]
-    solution: "`torch.float32` is PyTorch's standard type for decimal numbers, suitable for these calculations."
+      raw = [1, 2]
+      x = [[____(v)] for v in raw]
+      print(x)  # [[1.0], [2.0]]
+    accept: ["float"]
+    solution: "`float` is Python's built-in type for decimal numbers, needed because parameter updates nudge weights by small fractions."
   - id: ptb-tensor-template
     dimension: implementation
     type: numeric
@@ -88,43 +88,42 @@ exercises:
         min: 2
         max: 3
     prompt:
-      Tensor `x` is `[[{{= x }}.0, 2.0]]` and tensor `w` is `[[{{= w }}.0], [-1.0]]`. What number
-      does `(x @ w).item()` return?
+      An input row is `[{{= x }}.0, 2.0]` and the corresponding weight list is `[{{= w }}.0, -1.0]`. What number
+      does `sum(xi * wi for xi, wi in zip(row, weights))` return?
     answer_expr: x*w-2
     tolerance:
       abs: 1.0e-06
-    solution:
-      "Matrix multiplication pairs each row entry with its matching weight and adds the products:
-      ${{= x }}({{= w }})+2(-1)={{= x*w-2 }}$. The result has one entry, which `.item()` extracts."
+    solution: "The weighted sum pairs each row entry with its matching weight and adds the products:
+      ${{= x }}({{= w }})+2(-1)={{= x*w-2 }}$."
   - id: ptb-tensor-nesting
     dimension: implementation
     type: mc
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "Which tensor represents two examples with one input each?"
+    prompt: "Which Python list represents a table of two examples with one feature each?"
     options:
       - {
           id: a,
-          text: "`torch.tensor([[3.0, 4.0]])` makes the required table.",
+          text: "`[[3.0, 4.0]]`",
           correct: false,
-          feedback: "This has one row and two columns: one example with two inputs.",
+          feedback: "This has one row and two columns: one example with two features.",
         }
       - {
           id: b,
-          text: "`torch.tensor([3.0, 4.0])` makes the required table.",
+          text: "`[3.0, 4.0]`",
           correct: false,
-          feedback: "This is a plain list of shape `(2,)`, not a two-row table.",
+          feedback: "This is a flat list of shape `(2,)`, not a two-row table.",
         }
       - {
           id: c,
-          text: "`torch.tensor([[3.0], [4.0]])` makes the required table.",
+          text: "`[[3.0], [4.0]]`",
           correct: true,
-          feedback: "Each inner list holds the one input of one example.",
+          feedback: "Each inner list holds the one feature of one example.",
         }
       - {
           id: d,
-          text: "`torch.tensor([[3.0]])` makes the required table.",
+          text: "`[[3.0]]`",
           correct: false,
           feedback: "This table contains only one example, not two.",
         }
@@ -135,27 +134,24 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "What number does this matrix multiplication print?"
+    prompt: "What number does this plain-Python weighted sum print?"
     code: |
-      import torch
-      x = torch.tensor([[2.0, 3.0]])
-      w = torch.tensor([[4.0], [2.0]])
-      print((x @ w).item())
+      row = [2.0, 3.0]
+      weights = [4.0, 2.0]
+      print(sum(x * w for x, w in zip(row, weights)))
     answer: 14
     tolerance: { abs: 0.000001 }
     solution: |
-      Pair each row entry with its matching weight, then add the contributions.
+      Pair each row entry with its matching weight, then add the products.
 
       $$2(4)+3(2)=14.$$
-
-      The result contains one number, so `.item()` can extract it.
   - id: ptb-tensor-transfer
     dimension: implementation
     type: numeric
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: "Two examples with two inputs each form `[[1.0, 2.0], [3.0, 4.0]]`. Multiply this input table by the weight table `[[2.0], [-1.0]]`. What number is in the second output row?"
+    prompt: "Two examples with two features each form `[[1.0, 2.0], [3.0, 4.0]]`. Compute the weighted sum of each row using weights `[2.0, -1.0]`. What number is in the second output row?"
     answer: 2
     tolerance: { abs: 0.000001 }
     solution: |
@@ -170,33 +166,33 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: "What does a PyTorch linear module provide?"
+    prompt: "What does a linear model's forward pass produce?"
     options:
       - {
           id: a,
-          text: "A prediction rule whose weights and biases training adjusts.",
+          text: "Predictions computed from each input row using the model's weights and biases.",
           correct: true,
-          feedback: "The rule computes outputs and exposes its parameters for training.",
+          feedback: "The forward pass computes predictions from the inputs and current parameters.",
         }
       - {
           id: b,
           text: "A training dataset with recorded inputs and targets.",
           correct: false,
-          feedback: "A module uses data; it does not supply the training examples.",
+          feedback: "The model consumes data; it does not supply the training examples.",
         }
       - {
           id: c,
           text: "A loss rule with squared errors and their average.",
           correct: false,
-          feedback: "A linear module predicts outputs rather than scoring errors.",
+          feedback: "The forward pass predicts outputs rather than scoring errors against targets.",
         }
       - {
           id: d,
           text: "An update rule with gradients and a learning rate.",
           correct: false,
-          feedback: "An update changes parameters; Linear only computes predictions.",
+          feedback: "An update changes parameters; the forward pass only computes predictions.",
         }
-    solution: "A linear module packages weighted sums and biases with the trainable tensors that implement them."
+    solution: "A linear model computes weighted sums plus biases using the trainable weights and biases."
   - id: ptb-linear-why
     lesson_only: true
     dimension: implementation
@@ -204,53 +200,57 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: "Why does the worked example set the weight and bias inside `torch.no_grad()`?"
+    prompt: "Why does the worked example set `w = 2.0` and `b = 1.0` directly before running the forward pass?"
     options:
       - {
           id: a,
-          text: "To set starting values without PyTorch recording the edits for slopes.",
+          text: "To set known starting parameter values without running a gradient calculation.",
           correct: true,
-          feedback: "The assignments set known starting values without recording their slopes.",
+          feedback: "Initialization assigns starting values to the parameters before any forward or backward pass.",
         }
       - {
           id: b,
-          text: "To stop the model from treating its weight and bias as parameters.",
+          text: "To stop training from ever changing `w` and `b` later.",
           correct: false,
-          feedback: "They remain parameters that the optimiser can train after the setup block.",
+          feedback: "They remain trainable parameters that the training loop will update.",
         }
       - {
           id: c,
-          text: "To make the layer choose different parameters for every input row.",
+          text: "To make the model choose different parameters for every input row.",
           correct: false,
-          feedback: "Every row uses the same parameters, regardless of this block.",
+          feedback: "Every row shares the same `w` and `b`.",
         }
       - {
           id: d,
-          text: "To keep future predictions from depending on the weight and bias.",
+          text: "To keep future predictions from depending on `w` and `b`.",
           correct: false,
-          feedback: "Future calls still use the parameters and can track their gradients.",
+          feedback: "Future calls to `forward(x, w, b)` still compute predictions from `w` and `b`.",
         }
-    solution: "The block sets known weight and bias values without recording the setup for slope calculations. Later model calls outside it can still calculate slopes for training."
+    solution: "Assigning `w` and `b` sets known starting parameter values before training begins. Later updates still adjust them."
   - id: ptb-linear-complete
     dimension: implementation
     type: code_complete
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: "Create a linear module with one input and one output per example."
+    prompt: "Fill the blank to compute the linear prediction for each one-feature row in `x`."
     code: |
-      import torch
-      from torch import nn
-      model = ____
-      print(tuple(model(torch.tensor([[1.0], [2.0]])).shape))
+      def forward(x, w, b):
+          return [____ for row in x]
+
+      print(forward([[1.0], [2.0]], 2.0, 1.0))  # [3.0, 5.0]
     accept:
       [
-        "nn.Linear(1, 1)",
-        "torch.nn.Linear(1, 1)",
-        "nn.Linear(in_features=1, out_features=1)",
-        "torch.nn.Linear(in_features=1, out_features=1)",
+        "w * row[0] + b",
+        "row[0] * w + b",
+        "b + w * row[0]",
+        "b + row[0] * w",
+        "(w * row[0]) + b",
+        "(row[0] * w) + b",
+        "b + (w * row[0])",
+        "b + (row[0] * w)",
       ]
-    solution: "The arguments specify one input and one output per example, so two input rows give an output of shape `(2, 1)`."
+    solution: "Each row has one feature `row[0]`, so `w * row[0] + b` applies the same linear rule to every row."
   - id: ptb-linear-template
     dimension: implementation
     type: numeric
@@ -268,13 +268,13 @@ exercises:
         min: 0
         max: 2
     prompt:
-      A one-input linear module has weight {{= w }}, bias {{= b }} and input {{= x }}. What output
-      does the module produce?
+      A one-input linear model has weight {{= w }}, bias {{= b }} and input {{= x }}. What output
+      does the forward pass produce?
     answer_expr: w * x + b
     tolerance:
       abs: 1.0e-06
     solution: |
-      The same linear rule multiplies the input by its weight, then adds the bias.
+      The linear rule multiplies the input by its weight, then adds the bias.
 
       $${{= w }}({{= x }})+{{= b }}={{= w * x + b }}.$$
   - id: ptb-linear-sizes
@@ -283,63 +283,60 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "What do the arguments in `nn.Linear(2, 1)` mean?"
+    prompt: "What does it mean for a linear layer to have input size $2$ and output size $1$?"
     options:
       - {
           id: a,
-          text: "Two inputs and one output for each example.",
+          text: "Two input features and one output prediction for each example.",
           correct: true,
-          feedback: "They specify input and output counts, not parameter values.",
+          feedback: "The sizes specify feature counts per example, not parameter values or row count.",
         }
       - {
           id: b,
           text: "Two input rows and one output for the whole table.",
           correct: false,
-          feedback: "The row count comes from the input table, not the constructor.",
+          feedback: "The row count comes from the dataset, not the layer's feature sizes.",
         }
       - {
           id: c,
-          text: "Two as every weight and one as the shared bias.",
+          text: "Weight equal to $2$ and bias equal to $1$.",
           correct: false,
-          feedback: "Initial parameters are random; the arguments are sizes.",
+          feedback: "Sizes tell you how many parameters exist, not their numerical values.",
         }
       - {
           id: d,
-          text: "Two outputs and one input for each example.",
+          text: "Two output predictions and one input feature for each example.",
           correct: false,
-          feedback: "The input size comes first and the output size second.",
+          feedback: "Input size is the number of features going in; output size is the number of outputs coming out.",
         }
-    solution: "`nn.Linear` takes the input count followed by the output count per example. It uses the same weight and bias values for every row."
+    solution: "Input size $2$ and output size $1$ means each example row has $2$ input features and produces $1$ output value, using the same parameters for every row."
   - id: ptb-linear-read
     dimension: implementation
     type: code_read
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "What number does the configured module print?"
+    prompt: "What number does this linear forward pass print?"
     code: |
-      import torch
-      from torch import nn
-      model = nn.Linear(1, 1)
-      with torch.no_grad():
-          model.weight.fill_(3.0)
-          model.bias.fill_(-1.0)
-      print(model(torch.tensor([[2.0]])).item())
+      def forward(x, w, b):
+          return [w * row[0] + b for row in x]
+
+      w = 3.0
+      b = -1.0
+      print(forward([[2.0]], w, b)[0])
     answer: 5
     tolerance: { abs: 0.000001 }
     solution: |
-      Apply the assigned weight, then add the bias.
+      Apply the weight to the input feature, then add the bias.
 
       $$3(2)-1=5.$$
-
-      The constructor's sizes do not replace the explicitly assigned parameters.
   - id: ptb-linear-transfer
     dimension: implementation
     type: numeric
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: "A two-input linear module has weight row `[3.0, -1.0]`. For input row `[2.0, 4.0]` it must output $8$. What bias must you set?"
+    prompt: "A two-input linear model has weight list `[3.0, -1.0]`. For input row `[2.0, 4.0]` it must output $8$. What bias must you set?"
     answer: 6
     tolerance: { abs: 0.000001 }
     solution: |
@@ -349,40 +346,40 @@ exercises:
 
       $$8-2=6.$$
 
-      The module adds this bias once to the row's total.
+      The model adds this bias once to the row's weighted sum.
   - id: ptb-loss-basics
     dimension: conceptual
     type: mc
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: "Which operation changes parameter values using stored gradients?"
+    prompt: "Which stage of a training step changes parameter values using the computed gradients?"
     options:
       - {
           id: a,
-          text: "`loss.backward()`, since it works out the slopes.",
+          text: "The backward pass, since it works out the slopes.",
           correct: false,
-          feedback: "Backward stores gradients but does not change parameter values.",
+          feedback: "The backward pass computes gradients without changing parameter values.",
         }
       - {
           id: b,
-          text: "`optimizer.step()`, since it reads the stored slopes.",
+          text: "The parameter update step, since it subtracts the scaled gradients.",
           correct: true,
-          feedback: "It reads the stored gradients and applies the configured update rule.",
+          feedback: "The update step reads the gradients and applies the gradient-descent rule.",
         }
       - {
           id: c,
-          text: "`loss.item()`, since it reads the loss value.",
+          text: "The loss function, since it scores the predictions.",
           correct: false,
-          feedback: "Item only extracts a number from a single-entry tensor.",
+          feedback: "The loss function only measures how far predictions are from targets.",
         }
       - {
           id: d,
-          text: "`model.parameters()`, since it lists the parameters.",
+          text: "The forward pass, since it computes predictions.",
           correct: false,
-          feedback: "This provides parameter tensors; it does not change them.",
+          feedback: "The forward pass evaluates the model with the current parameters.",
         }
-    solution: "An optimiser step changes parameters using gradients that backward has already stored."
+    solution: "The parameter update step changes the weights and biases using gradients that the backward pass has already computed."
   - id: ptb-loss-why
     lesson_only: true
     dimension: implementation
@@ -390,48 +387,43 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: In the worked update, what does `loss.backward()` supply for `optimizer.step()`?
+    prompt: In the worked update, what does the gradient calculation supply for the parameter update step?
     options:
       - id: a
-        text: It stores the current loss gradients in the parameters' `.grad` fields.
+        text: The loss slopes `grad_w` and `grad_b` for the current predictions.
         correct: true
-        feedback: Step reads the gradients that backward calculated for the current loss.
+        feedback: The update step subtracts `lr * grad_w` and `lr * grad_b` from `w` and `b`.
       - id: b
-        text: It updates the parameters, leaving step to calculate their new gradients.
+        text: Updated values of `w` and `b`, leaving the update step to compute new slopes.
         correct: false
-        feedback: Backward calculates gradients; step uses them to change parameters.
+        feedback: Gradient computation finds slopes; the update step uses them to change `w` and `b`.
       - id: c
-        text: It clears the previous gradients, leaving step to calculate fresh ones.
+        text: Reset zero values, leaving the update step to compute fresh slopes.
         correct: false
-        feedback: "`zero_grad()` clears gradients, and backward calculates and adds the fresh ones."
+        feedback: Resetting clears old slopes before the gradient calculation computes the fresh ones.
       - id: d
-        text: It converts the loss to a number, leaving step to differentiate that number.
+        text: The scalar MSE value alone, which the update step subtracts from `w` and `b`.
         correct: false
-        feedback: Step reads `.grad`; extracting a Python number with `.item()` does not provide gradients.
-    solution:
-      Backward calculates the current loss gradients and stores them in `.grad`. The optimiser
-      step then reads those gradients to update the parameters.
+        feedback: The update step needs each parameter's derivative, not the scalar loss value.
+    solution: The backward pass calculates the current loss slopes `grad_w` and `grad_b`. The update
+      step then uses those gradients to move `w` and `b`.
   - id: ptb-loss-complete
     dimension: implementation
     type: code_complete
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: "Fill the blank with the mean squared error module."
+    prompt: "Fill the blank to compute the mean squared error between `preds` and `targets`."
     code: |
-      import torch
-      from torch import nn
-      loss_fn = ____
-      print(loss_fn(torch.tensor([1.0, 3.0]), torch.tensor([3.0, 3.0])).item())
-    accept: ["nn.MSELoss()", "torch.nn.MSELoss()"]
+      preds = [1.0, 3.0]
+      targets = [3.0, 3.0]
+      loss = sum((p - y) ** 2 for p, y in zip(preds, targets)) / ____
+      print(loss)  # 2.0
+    accept: ["len(targets)", "len(preds)", "2", "2.0"]
     solution: |
-      MSELoss averages the squared differences rather than returning their sum.
+      Mean squared error averages the squared differences by dividing by the number of examples (`len(targets)`).
 
-      $$(1-3)^2=4.$$
-
-      $$(3-3)^2=0.$$
-
-      $$\frac{4+0}{2}=2.$$
+      $$(1-3)^2=4,\qquad (3-3)^2=0,\qquad \frac{4+0}{2}=2.$$
   - id: ptb-loss-template
     dimension: implementation
     type: numeric
@@ -441,11 +433,11 @@ exercises:
     params:
       w: { min: 1, max: 4 }
       t: { min: 5, max: 8 }
-    prompt: "A parameter has value ${{= w }}$ and target ${{= t }}$. The squared-error slope stored in `.grad` is ${{= 2 * (w - t) }}$. With SGD learning rate $0.25$, what value does `optimizer.step()` produce?"
+    prompt: "A parameter has value ${{= w }}$ and target ${{= t }}$. Its squared-error gradient is ${{= 2 * (w - t) }}$. With learning rate $0.25$, what value does one gradient-descent update produce?"
     answer_expr: "w - 0.25 * 2 * (w - t)"
     tolerance: { abs: 0.000001 }
     solution: |
-      SGD subtracts the scaled gradient from the current value.
+      Gradient descent subtracts the learning rate times the gradient from the current value.
 
       $${{= w }}-0.25({{= 2 * (w - t) }})={{= w - 0.25 * 2 * (w - t) }}.$$
   - id: ptb-loss-backward
@@ -454,106 +446,97 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A parameter starts at $2$ and `loss.backward()` stores slope $-4$ in `.grad`. Before any `optimizer.step()` call, what is the parameter value?"
+    prompt: "A parameter `w` starts at $2$ and the backward step computes `grad_w = -4`. Before the update step runs, what is the value of `w`?"
     options:
       - {
           id: a,
-          text: "It is still $2$, because backward only stored a slope.",
+          text: "It is still $2$, because the backward step only computed a slope.",
           correct: true,
           feedback: "No update has run, so the parameter value is unchanged.",
         }
       - {
           id: b,
-          text: "It is now $-4$, because backward replaced it with its slope.",
+          text: "It is now $-4$, because the backward step replaced `w` with its slope.",
           correct: false,
-          feedback: "The slope is stored separately in `.grad`, not in the parameter value.",
+          feedback: "The slope is stored in `grad_w`, separate from `w`.",
         }
       - {
           id: c,
-          text: "It is now $3$, because backward used learning rate $0.25$.",
+          text: "It is now $3$, because the backward step used learning rate $0.25$.",
           correct: false,
-          feedback: "Only the optimiser applies the learning rate and changes the value.",
+          feedback: "Only the update step applies the learning rate and changes `w`.",
         }
       - {
           id: d,
-          text: "It is now $4$, because backward copied over the target.",
+          text: "It is now $4$, because the backward step copied over the target.",
           correct: false,
-          feedback: "Backward calculates slopes; it does not copy targets into parameters.",
+          feedback: "The backward step calculates slopes; it does not copy targets into parameters.",
         }
-    solution: "The value remains $2$ while its `.grad` contains $-4$. Backward stores the slope; only the optimiser step changes the parameter."
+    solution: "The parameter `w` remains $2$ while `grad_w` holds $-4$. Only the update step changes `w`."
   - id: ptb-loss-read
     dimension: implementation
     type: code_read
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "What mean squared error does this print?"
+    prompt: "What mean squared error does this code print?"
     code: |
-      import torch
-      from torch import nn
-      prediction = torch.tensor([[1.0], [5.0]])
-      target = torch.tensor([[3.0], [1.0]])
-      print(nn.MSELoss()(prediction, target).item())
+      preds = [1.0, 5.0]
+      targets = [3.0, 1.0]
+      loss = sum((p - y) ** 2 for p, y in zip(preds, targets)) / len(targets)
+      print(loss)
     answer: 10
     tolerance: { abs: 0.000001 }
     solution: |
-      Calculate both squared differences, then average them rather than adding them alone.
+      Calculate both squared differences, then average them rather than summing alone.
 
-      $$(1-3)^2=4.$$
-
-      $$(5-1)^2=16.$$
-
-      $$\frac{4+16}{2}=10.$$
+      $$(1-3)^2=4,\qquad (5-1)^2=16,\qquad \frac{4+16}{2}=10.$$
   - id: ptb-loss-transfer
     dimension: implementation
     type: numeric
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: "A parameter has value $5$ and target $1$. Use squared error and one SGD step with learning rate $0.125$. What is the new parameter value?"
+    prompt: "A parameter has value $5$ and target $1$. Use squared error $(w - 1)^2$ and one gradient-descent step with learning rate $0.125$. What is the new parameter value?"
     answer: 4
     tolerance: { abs: 0.000001 }
     solution: |
-      Find the slope, then subtract the scaled gradient to move towards the target.
+      Find the slope, then subtract the scaled gradient to move toward the target.
 
-      $$2(5-1)=8.$$
-
-      $$0.125(8)=1.$$
-
-      $$5-1=4.$$
+      $$2(5-1)=8,\qquad 0.125(8)=1,\qquad 5-1=4.$$
   - id: ptb-loop-basics
     dimension: conceptual
     type: mc
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: "Which sequence is a complete fresh PyTorch training update?"
+    prompt: "Which sequence is a complete fresh training iteration?"
     options:
       - {
           id: a,
-          text: "Clear gradients, predict, measure loss, run backward, then step.",
+          text: "Reset gradients, predict, measure loss, compute gradients, then update parameters.",
           correct: true,
-          feedback: "The step can use freshly calculated gradients from the current predictions.",
+          feedback: "The update uses freshly computed gradients from the current predictions.",
         }
       - {
           id: b,
-          text: "Clear gradients, predict, measure loss, take a step, then backward.",
+          text: "Reset gradients, predict, measure loss, update parameters, then compute gradients.",
           correct: false,
-          feedback: "The step runs before the current gradients have been calculated.",
+          feedback: "The update runs before the current gradients have been computed.",
         }
       - {
           id: c,
-          text: "Predict, measure loss, run backward, clear gradients, then step.",
+          text: "Predict, measure loss, compute gradients, reset gradients, then update parameters.",
           correct: false,
-          feedback: "This clears the new gradients before the step can use them.",
+          feedback: "This clears the new gradients before the update can use them.",
         }
       - {
           id: d,
-          text: "Predict, measure loss, take a step, clear gradients, then backward.",
+          text: "Predict, measure loss, update parameters, reset gradients, then compute gradients.",
           correct: false,
-          feedback: "The update lacks current gradients, and backward happens too late.",
+          feedback: "The update lacks current gradients, and computing gradients happens too late.",
         }
-    solution: "Clear old gradients first, then calculate predictions, loss and gradients before applying the update."
+    solution: "Reset old gradient accumulators first, then compute predictions, loss, and gradients before applying the parameter update."
   - id: ptb-loop-why
     lesson_only: true
     dimension: implementation
@@ -561,66 +544,60 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: The worked loop ends with `model(x)` inside `torch.no_grad()` to measure `new_loss`. Why
-      are fresh predictions needed?
+    prompt: The worked loop ends by calling `predict(x, w, b, training=False)` to compute `new_loss`. Why are fresh predictions needed?
     options:
       - id: a
-        text:
-          The saved predictions use earlier parameters, so the final parameters need a new forward
+        text: The saved `preds` used earlier parameters, so the final parameters need a new forward
           pass.
         correct: true
-        feedback: Changing parameters does not recalculate existing prediction tensors.
+        feedback: Changing `w` and `b` does not recalculate earlier prediction lists.
       - id: b
-        text: The saved predictions are current, but `no_grad()` must convert them into Python numbers.
+        text: The saved `preds` are current, but `training=False` must convert them into floats.
         correct: false
-        feedback: "`no_grad()` pauses gradient recording; `.item()` extracts a number."
+        feedback: "`training=False` selects evaluation behavior; `preds` already hold floats."
       - id: c
-        text:
-          The saved predictions update with the parameters, but the loss must be given the targets
-          again.
+        text: The saved `preds` update automatically with `w` and `b`, but `mse_loss` needs the targets again.
         correct: false
-        feedback:
-          Existing predictions keep their old values, so passing them to the loss again would
-          still use old outputs.
+        feedback: Earlier `preds` keep their old values, so passing them to `mse_loss` again would
+          still score the old parameters.
       - id: d
-        text:
-          The saved predictions update only after `zero_grad()`, which the new forward pass calls
-          internally.
+        text: The saved `preds` update only after resetting gradients, which `predict` does internally.
         correct: false
-        feedback:
-          A forward pass neither clears gradients nor refreshes earlier tensors; it calculates
-          new predictions.
-    solution:
-      The last stored predictions were calculated before the final update. A new forward pass
-      uses the final parameters, allowing the new loss to measure that model.
+        feedback: A forward pass neither clears gradients nor refreshes earlier lists; it calculates
+          new predictions from the current parameters.
+    solution: The last stored `preds` were calculated before the final update. A new forward pass
+      uses the final `w` and `b`, allowing `new_loss` to score that updated model.
   - id: ptb-loop-complete
     dimension: implementation
     type: code_complete
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: "Fill the blank to clear gradients before calculating this update."
+    prompt: "Fill the blank to reset `grad_w` and `grad_b` to zero before accumulating this iteration's gradients."
     code: |
-      import torch
-      from torch import nn
-      model = nn.Linear(1, 1)
-      with torch.no_grad():
-          model.weight.fill_(1.0)
-          model.bias.zero_()
-      optimizer = torch.optim.SGD(model.parameters(), lr=0.125)
+      x, y = [1.0], [3.0]
+      w, b, lr = 1.0, 0.0, 0.125
+      grad_w, grad_b = -8.0, -5.0  # left over from a previous step
       ____
-      loss = nn.MSELoss()(model(torch.tensor([[1.0]])), torch.tensor([[3.0]]))
-      loss.backward()
-      optimizer.step()
-      print(model(torch.tensor([[1.0]])).item())
+      preds = [w * xi + b for xi in x]
+      for xi, pi, yi in zip(x, preds, y):
+          grad_w += 2 * (pi - yi) * xi / len(x)
+          grad_b += 2 * (pi - yi) / len(x)
+      w -= lr * grad_w
+      b -= lr * grad_b
+      print(w * x[0] + b)  # 2.0
     accept:
       [
-        "optimizer.zero_grad()",
-        "optimizer.zero_grad(set_to_none=True)",
-        "model.zero_grad()",
-        "model.zero_grad(set_to_none=True)",
+        "grad_w, grad_b = 0.0, 0.0",
+        "grad_w, grad_b = 0, 0",
+        "grad_b, grad_w = 0.0, 0.0",
+        "grad_b, grad_w = 0, 0",
+        "grad_w = grad_b = 0.0",
+        "grad_w = grad_b = 0",
+        "grad_b = grad_w = 0.0",
+        "grad_b = grad_w = 0",
       ]
-    solution: "`zero_grad()` clears any stored gradients, so this update uses only the current loss gradient. The new prediction is 2."
+    solution: "Resetting `grad_w, grad_b = 0.0, 0.0` clears the leftover slopes so this update uses only the current gradients. The new prediction is 2."
   - id: ptb-loop-template
     dimension: implementation
     type: numeric
@@ -630,15 +607,13 @@ exercises:
     params:
       w: { min: 0, max: 2 }
       t: { min: 3, max: 5 }
-    prompt: "A one-input model starts with weight {{= w }}, bias 0, input 1 and target {{= t }}. Both parameter gradients are {{= 2 * (w - t) }}. One fresh SGD step uses learning rate 0.125. What is the new prediction, including the updated bias?"
+    prompt: "A one-input model starts with weight {{= w }}, bias 0, input 1 and target {{= t }}. Both parameter gradients are {{= 2 * (w - t) }}. One fresh gradient-descent step uses learning rate 0.125. What is the new prediction, including the updated bias?"
     answer_expr: "w - 0.5 * (w - t)"
     tolerance: { abs: 0.000001 }
     solution: |
       Both weight and bias subtract the same scaled slope; with input 1, both changes enter the new prediction.
 
-      $$\text{weight change}=-0.125({{= 2 * (w - t) }}).$$
-
-      $$\text{bias change}=-0.125({{= 2 * (w - t) }}).$$
+      $$\text{weight change}=-0.125({{= 2 * (w - t) }}),\qquad \text{bias change}=-0.125({{= 2 * (w - t) }}).$$
 
       $$\text{new prediction}={{= w }}-0.5({{= w }}-{{= t }})={{= w - 0.5 * (w - t) }}.$$
   - id: ptb-loop-stale
@@ -647,73 +622,68 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "The first backward call stores weight gradient -4. The next fresh calculation gives gradient -2, but you omit `zero_grad()`. What gradient is stored now?"
+    prompt: "Pass 1 leaves `grad_w = -4`. Pass 2 computes a fresh gradient of `-2` and adds it with `grad_w += -2`, but you forgot to reset `grad_w = 0.0` first. What value does `grad_w` hold now?"
     options:
       - {
           id: a,
           text: "It is $-6$, because the new gradient is added to the old one.",
           correct: true,
-          feedback: "Backward accumulates: $-4$ plus $-2$ gives $-6$.",
+          feedback: "Accumulating without resetting gives $-4 + (-2) = -6$.",
         }
       - {
           id: b,
           text: "It is $-2$, because the new gradient replaces the old one.",
           correct: false,
-          feedback: "Replacement requires clearing first; backward adds rather than replaces.",
+          feedback: "Replacement requires resetting first; `+=` adds rather than replaces.",
         }
       - {
           id: c,
           text: "It is $-4$, because the first gradient remains unchanged.",
           correct: false,
-          feedback: "The second backward call adds its new contribution.",
+          feedback: "Pass 2 still added its new contribution.",
         }
       - {
           id: d,
-          text: "It is $0$, because the optimiser step cleared the old one.",
+          text: "It is $0$, because the parameter update cleared the old gradient.",
           correct: false,
-          feedback: "Step changes parameters but does not clear their stored gradients.",
+          feedback: "Updating `w` changes the parameter; it does not clear `grad_w`.",
         }
     solution: |
-      Without clearing, backward adds the new slope to the stored value.
-
-      $$-4+(-2)=-6.$$
-
-      That is not the current model's slope $-2$.
+      Without resetting, accumulating adds the new slope to the leftover value: $-4+(-2)=-6$, not the current slope $-2$.
   - id: ptb-loop-read
     dimension: implementation
     type: code_read
     role: practice
     difficulty: 2
     est_minutes: 3
-    prompt: "What number is printed: the loss before the update or a freshly measured loss?"
+    prompt: "What number does this training step print?"
     code: |
-      import torch
-      from torch import nn
-      model = nn.Linear(1, 1)
-      with torch.no_grad():
-          model.weight.fill_(1.0)
-          model.bias.zero_()
-      optimizer = torch.optim.SGD(model.parameters(), lr=0.125)
-      optimizer.zero_grad()
-      loss = nn.MSELoss()(model(torch.tensor([[1.0]])), torch.tensor([[3.0]]))
-      loss.backward()
-      optimizer.step()
-      print(loss.item())
+      x, y = [1.0], [3.0]
+      w, b, lr = 1.0, 0.0, 0.125
+      grad_w, grad_b = 0.0, 0.0
+      preds = [w * xi + b for xi in x]
+      loss = sum((p - yi) ** 2 for p, yi in zip(preds, y)) / len(x)
+      for xi, pi, yi in zip(x, preds, y):
+          grad_w += 2 * (pi - yi) * xi / len(x)
+          grad_b += 2 * (pi - yi) / len(x)
+      w -= lr * grad_w
+      b -= lr * grad_b
+      print(loss)
     answer: 4
     tolerance: { abs: 0.000001 }
     solution: |
-      The printed loss was measured before the step.
+      The printed `loss` was measured before `w` and `b` were updated:
 
       $$(1-3)^2=4.$$
 
-      Step changed the parameters, but this loss tensor was not recomputed.
+      Updating `w` and `b` does not recompute `loss`.
   - id: ptb-loop-transfer
     dimension: implementation
     type: numeric
     role: practice
     difficulty: 3
     est_minutes: 4
-    prompt: "A linear model has weight $0$ and bias $0$. Train once on input $2$ and target $4$ using squared error and SGD learning rate $0.125$, updating both parameters. What is the fresh loss after the step?"
+    prompt: "A linear model has weight $0$ and bias $0$. Train once on input $2$ and target $4$ using squared error and learning rate $0.125$, updating both parameters. What is the fresh loss after the step?"
     answer: 1
     tolerance: { abs: 0.000001 }
     hints:
@@ -724,13 +694,9 @@ exercises:
     solution: |
       Update both parameters, then calculate a fresh prediction and squared error.
 
-      $$w_{\text{new}}=0-0.125(-16)=2.$$
+      $$w_{\text{new}}=0-0.125(-16)=2,\qquad b_{\text{new}}=0-0.125(-8)=1.$$
 
-      $$b_{\text{new}}=0-0.125(-8)=1.$$
-
-      $$\hat y_{\text{new}}=2(2)+1=5.$$
-
-      $$(5-4)^2=1.$$
+      $$\hat y_{\text{new}}=2(2)+1=5,\qquad (5-4)^2=1.$$
 
       The fresh loss is 1, not the original loss 16.
   - id: ptb-explain-loop
@@ -739,21 +705,21 @@ exercises:
     role: core
     difficulty: 3
     est_minutes: 5
-    prompt: "Assume a PyTorch model, loss and optimiser are already created. Explain one update's call order, the different jobs of backward and step, and why gradients must be cleared between updates."
+    prompt: "Assume you already have a dataset, initial parameters, a loss function, and a learning rate. Explain one training iteration's five-stage order, the different jobs of gradient computation and the parameter update, and why gradient accumulators must be reset between iterations."
     rubric:
       - id: order
-        criterion: Repeat clearing gradients, predicting, measuring loss, calling backward and stepping, in that order.
+        criterion: State resetting gradients, running the forward pass, measuring loss, computing gradients, and updating parameters in that order.
         weight: 1
         required: true
       - id: roles
-        criterion: Explain that `loss.backward()` stores slopes in `.grad` and `optimizer.step()` updates parameters.
+        criterion: Explain that gradient computation finds and stores parameter slopes without changing parameters, while the update step changes parameters using those slopes.
         weight: 1
         required: true
       - id: clearing
-        criterion: Explain that backward adds to stored slopes, so clearing prevents accumulation across updates.
+        criterion: Explain that accumulating gradients adds new slopes to stored ones, so resetting prevents leftover slopes from earlier iterations from corrupting the new update.
         weight: 1
         required: true
-    exemplar: "Clear gradients with `optimizer.zero_grad()`, compute predictions and loss, call `loss.backward()`, then call `optimizer.step()`. Backward stores slopes in `.grad`, and step uses them to change parameters. Clearing prevents backward from adding the new slopes to slopes left by an earlier update."
+    exemplar: "Reset the gradient accumulators to zero, run the forward pass to get predictions, compute the loss, compute the gradients, and then update the parameters. Computing gradients only finds the slopes while leaving parameters fixed; the update step moves each parameter against its slope. Resetting prevents new gradients from adding onto slopes left over from the previous iteration."
   - id: ptb-loop-dropout-mode
     dimension: implementation
     type: mc
@@ -761,32 +727,25 @@ exercises:
     difficulty: 2
     est_minutes: 1
     prompt: |
-      `model` is a PyTorch model with a layer whose behavior differs between training and evaluation, and it starts in training mode. `x` holds inputs, `y` holds targets, and `loss_fn` measures loss. If the `model.eval()` line were left out, what would happen during the indented loss calculation?
-
-      ```python
-      model.eval()
-      with torch.no_grad():
-          loss = loss_fn(model(x), y)
-      model.train()
-      ```
+      A model has a layer whose behavior differs between training (`training=True`) and evaluation (`training=False`), and it starts in training mode. During evaluation, a script skips computing gradients (`record_grads = False`) but forgets to pass `training=False` when calling `predict`. What happens during that evaluation loss calculation?
     options:
       - id: a
-        text: "The layer uses evaluation behavior; calculation recording is on."
+        text: "The layer uses evaluation behavior; gradient tracking is on."
         correct: false
-        feedback: "This swaps the controls. `model.eval()` selects evaluation behavior, while `no_grad()` pauses recording calculations for slopes."
+        feedback: "This swaps the two controls. `training=False` selects evaluation behavior, while `record_grads = False` skips gradient tracking."
       - id: b
-        text: "The layer uses training behavior; calculation recording is off."
+        text: "The layer uses training behavior; gradient tracking is off."
         correct: true
-        feedback: "Without the `model.eval()` call, the model stays in training mode during the loss calculation. `torch.no_grad()` pauses recording calculations for slopes."
+        feedback: "Without setting `training=False`, the layer stays in training mode, while `record_grads = False` skips gradient tracking."
       - id: c
-        text: "The layer uses evaluation behavior; calculation recording is off."
+        text: "The layer uses evaluation behavior; gradient tracking is off."
         correct: false
-        feedback: "`torch.no_grad()` pauses calculation recording. Selecting evaluation behavior requires `model.eval()`."
+        feedback: "Skipping gradient tracking does not switch the layer to evaluation behavior; that requires `training=False`."
       - id: d
-        text: "The layer uses training behavior; calculation recording is on."
+        text: "The layer uses training behavior; gradient tracking is on."
         correct: false
-        feedback: "Training mode keeps the layer's training behavior active, while `torch.no_grad()` pauses calculation recording."
-    solution: "Leaving out `model.eval()` keeps the layer in its training behavior during the loss calculation. `torch.no_grad()` still stops recording the calculations needed to find slopes."
+        feedback: "The layer stays in training behavior, but `record_grads = False` still disables gradient tracking."
+    solution: "Leaving out `training=False` keeps the layer in training behavior during the loss calculation, while `record_grads = False` still skips gradient tracking."
   - id: ptb-recall-tensor-say
     dimension: conceptual
     type: explain
@@ -794,17 +753,17 @@ exercises:
     knowledge_point: ptb-tensors
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, what is a PyTorch tensor, and what does its shape tell you?"
+    prompt: "In one or two sentences, how is a dataset table arranged in rows and columns, and what does its shape tell you?"
     rubric:
       - id: meaning
-        criterion: "State that a tensor is an array of numbers that can have any number of dimensions."
+        criterion: "State that a dataset table puts one example in each row and one feature in each column."
         weight: 1
         required: true
       - id: shape
-        criterion: "State that its shape gives the length of each dimension."
+        criterion: "State that its shape gives the length of each dimension (rows and columns)."
         weight: 1
         required: true
-    exemplar: "A tensor is an array of numbers, from a single number to a list, a table or an array with more dimensions. Its shape gives the length of each dimension."
+    exemplar: "A dataset table stores one example per row and one feature per column. Its shape gives the length of each dimension, such as `(rows, columns)`."
   - id: ptb-recall-tensor-contrast
     dimension: conceptual
     type: mc
@@ -812,7 +771,7 @@ exercises:
     knowledge_point: ptb-tensors
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Two PyTorch input tensors each hold six numbers. The first has three examples with two inputs each. The second has six examples with one input each. What are their shapes if both are stored as tables?"
+    prompt: "Two dataset tables each hold six numbers. The first has three examples with two features each. The second has six examples with one feature each. What are their shapes?"
     options:
       - id: a
         text: "`(2, 3)` and `(1, 6)`."
@@ -821,12 +780,12 @@ exercises:
       - id: b
         text: "`(3, 2)` and `(6, 1)`."
         correct: true
-        feedback: "The first dimension counts examples. The second counts inputs per example."
+        feedback: "The first dimension counts examples. The second counts features per example."
       - id: c
         text: "`(3, 2)` and `(6,)`."
         correct: false
-        feedback: "The shape `(6,)` describes a plain list. The second table needs six rows and one column."
-    solution: "The first table has three rows of two values. The second has six rows of one value."
+        feedback: "The shape `(6,)` describes a flat list. The second table needs six rows and one column."
+    solution: "The first table has three rows of two values, `(3, 2)`. The second has six rows of one value, `(6, 1)`."
   - id: ptb-recall-tensor-contrast2
     dimension: conceptual
     type: mc
@@ -834,21 +793,21 @@ exercises:
     knowledge_point: ptb-tensors
     difficulty: 1
     est_minutes: 0.5
-    prompt: "You want to know whether the PyTorch tensor x stores its entries as `torch.float32`. Which would tell you?"
+    prompt: "Why do we store weights and inputs as decimal numbers (`float`) rather than integers (`int`) in a training loop?"
     options:
       - id: a
-        text: "`x.dtype`"
+        text: "Gradient updates nudge parameters by small fractions such as $0.1$."
         correct: true
-        feedback: "The data type tells you what kind of number each entry holds."
+        feedback: "Fractional learning rates and slopes produce decimal parameter values."
       - id: b
-        text: "`x.shape`"
+        text: "Python lists cannot hold integers in nested tables."
         correct: false
-        feedback: "Shape gives the length of each dimension. Tensors of different data types can have the same shape."
+        feedback: "Python lists can hold integers; we choose floats because training updates are fractional."
       - id: c
-        text: "`x.tolist()`"
+        text: "Integers cannot be added or multiplied in a forward pass."
         correct: false
-        feedback: "This gives the values as plain Python lists. Use the tensor's data type to check how PyTorch stores its entries."
-    solution: "Read `x.dtype` to see the kind of number stored in the tensor."
+        feedback: "Integers support addition and multiplication, but they cannot represent fractional updates."
+    solution: "Training nudges weights by small fractional steps, so parameters and data are stored as decimals (`float`)."
   - id: ptb-recall-linear-say
     dimension: conceptual
     type: explain
@@ -856,17 +815,17 @@ exercises:
     knowledge_point: ptb-linear
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, what calculation does a PyTorch `nn.Linear` module do for each row, and what trainable numbers does it keep?"
+    prompt: "In one or two sentences, what calculation does a linear model perform for each input row, and which numbers does training adjust?"
     rubric:
       - id: row
-        criterion: "Explain that it computes a weighted sum of the inputs plus a bias for each output, using the same rule for every row."
+        criterion: "Explain that it computes a weighted sum of the input features plus a bias for each output, using the same rule for every row."
         weight: 1
         required: true
       - id: params
-        criterion: "State that the module keeps the weight and bias as parameters that training can adjust."
+        criterion: "State that training adjusts the weights and biases (the parameters)."
         weight: 1
         required: true
-    exemplar: "For each example row, `nn.Linear` adds a bias to a weighted sum of the inputs. The module stores the weights and biases as trainable parameters."
+    exemplar: "For each example row, a linear model computes a weighted sum of the input features plus a bias. Training adjusts the weights and biases, which are the model's parameters."
   - id: ptb-recall-linear-contrast
     dimension: conceptual
     type: mc
@@ -874,21 +833,21 @@ exercises:
     knowledge_point: ptb-linear
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A PyTorch `nn.Linear(4, 2)` module receives seven rows of four inputs. Which part of the setup determines the number of rows in its output?"
+    prompt: "A linear model with input size $4$ and output size $2$ receives seven rows of four features. Which number determines the number of rows in its output?"
     options:
       - id: a
-        text: "The first constructor size, 4."
+        text: "The input size, $4$."
         correct: false
-        feedback: "This gives the input count per example, so it determines how many columns the input needs."
+        feedback: "This gives the feature count per example, so it determines how many columns the input needs."
       - id: b
-        text: "The second constructor size, 2."
+        text: "The output size, $2$."
         correct: false
         feedback: "This gives the output count per example, so it determines how many output columns there are."
       - id: c
-        text: "The row count of the input, 7."
+        text: "The row count of the input, $7$."
         correct: true
-        feedback: "Each input row gets an output row, with the same weights and bias used on every row."
-    solution: "The output has seven rows and two columns. The module gives two outputs for each example."
+        feedback: "Each input row gets an output row, with the same weights and biases used on every row."
+    solution: "The output has seven rows and two columns. The model produces two outputs for each of the seven examples."
   - id: ptb-recall-linear-formula
     dimension: math
     type: expression
@@ -896,10 +855,10 @@ exercises:
     knowledge_point: ptb-linear
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A PyTorch linear module has one input and one output, a weight $w$ and a bias $b$. Write the prediction $\\hat y$ for the input value $x$."
+    prompt: "A linear model has one input and one output, a weight $w$ and a bias $b$. Write the prediction $\\hat y$ for the input value $x$."
     answer: "w*x+b"
     variables: { w: [-3, 3], x: [-4, 4], b: [-3, 3] }
-    solution: "The module multiplies the input by the weight and adds the bias, so $\\hat y=wx+b$."
+    solution: "The model multiplies the input by the weight and adds the bias, so $\\hat y=wx+b$."
   - id: ptb-recall-update-say
     dimension: conceptual
     type: explain
@@ -907,17 +866,17 @@ exercises:
     knowledge_point: ptb-loss-optimizer
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, what does `loss.backward()` do to the model's gradients, and how does an SGD optimiser use them when you call `optimizer.step()`?"
+    prompt: "In one or two sentences, what does the backward step do to the gradients, and how does the gradient-descent update step use them?"
     rubric:
       - id: backward
-        criterion: "State that backward finds the loss slope for each parameter and adds it to that parameter's stored gradient."
+        criterion: "State that the backward step computes each parameter's loss slope without changing the parameters."
         weight: 1
         required: true
       - id: update
-        criterion: "State that the optimiser uses the stored slopes to move the parameters against those slopes."
+        criterion: "State that the update step moves each parameter against its slope, scaled by the learning rate."
         weight: 1
         required: true
-    exemplar: "`loss.backward()` finds each parameter's loss slope and adds it to its stored gradient. For gradient descent, `optimizer.step()` uses the stored slopes to move the parameters in the opposite direction."
+    exemplar: "The backward step computes each parameter's loss gradient while leaving the parameters unchanged. The update step subtracts the learning rate times each gradient to move the parameters downhill."
   - id: ptb-recall-update-contrast
     dimension: conceptual
     type: mc
@@ -925,21 +884,21 @@ exercises:
     knowledge_point: ptb-loss-optimizer
     difficulty: 1
     est_minutes: 0.5
-    prompt: "The gradients have been cleared. The model has made predictions, and an `nn.MSELoss` object has scored them against the targets. What has been calculated from that score so far?"
+    prompt: "Gradients have been reset. The model has made predictions, and the mean squared error function has scored them against the targets. What has been calculated so far?"
     options:
       - id: a
         text: "The slopes, with no parameter update."
         correct: false
-        feedback: "Computing the loss gives a loss value. Calling backward on it finds the slopes."
+        feedback: "Computing the loss gives a scalar score. The backward step finds the slopes."
       - id: b
         text: "Neither the slopes nor a parameter update."
         correct: true
-        feedback: "The loss function scores predictions. Backward and the parameter update are separate calls."
+        feedback: "The loss function scores predictions. Computing gradients and updating parameters are separate stages."
       - id: c
         text: "Both the slopes and a parameter update."
         correct: false
-        feedback: "The parameters move when the optimiser uses the slopes in `optimizer.step()`."
-    solution: "The loss function gives a score for the predictions. The gradients and parameter update come in later calls."
+        feedback: "Parameters only move during the update step after gradients are computed."
+    solution: "The loss function produces a scalar error score. Computing gradients and updating parameters happen in the next two stages."
   - id: ptb-recall-update-formula
     dimension: math
     type: expression
@@ -947,7 +906,7 @@ exercises:
     knowledge_point: ptb-loss-optimizer
     difficulty: 1
     est_minutes: 0.5
-    prompt: "You pass predictions and targets for two examples to `nn.MSELoss()`. The two errors, each prediction minus its target, are $e_1$ and $e_2$. Write the loss. Type e1 and e2 for the errors."
+    prompt: "Two examples have prediction errors $e_1$ and $e_2$ (each prediction minus its target). Write the mean squared error loss. Type e1 and e2 for the errors."
     answer: "(e1^2+e2^2)/2"
     variables: { e1: [-4, 4], e2: [-4, 4] }
     solution: "Square both errors and average the squares to get $(e_1^2+e_2^2)/2$."
@@ -958,17 +917,17 @@ exercises:
     knowledge_point: ptb-training-loop
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, why does a PyTorch training loop make new predictions each time, and why does it clear old gradients before computing the new ones?"
+    prompt: "In one or two sentences, why does a training loop make new predictions on every iteration, and why does it reset gradient accumulators before computing the new gradients?"
     rubric:
       - id: fresh
         criterion: "Explain that the last update changed the parameters, so new predictions and slopes depend on the new parameter values."
         weight: 1
         required: true
       - id: clear
-        criterion: "Explain that backward adds to stored gradients, so clearing keeps the earlier slopes out of the new update."
+        criterion: "Explain that accumulating adds to stored gradients, so resetting keeps earlier slopes out of the new update."
         weight: 1
         required: true
-    exemplar: "Each update changes the parameters, so the loop predicts with the new values and finds fresh slopes. Backward adds to stored gradients, so the loop clears them first to keep old slopes out of the new update."
+    exemplar: "Each update changes the parameters, so the loop predicts with the new values and finds fresh slopes. Because accumulating adds to stored gradients, the loop resets them first to keep old slopes out of the new update."
   - id: ptb-recall-loop-contrast
     dimension: conceptual
     type: mc
@@ -976,21 +935,21 @@ exercises:
     knowledge_point: ptb-training-loop
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A PyTorch loop computes `loss`, calls `loss.backward()` and then runs `optimizer.step()`. Its next line prints that same `loss`. Which predictions did the printed loss score?"
+    prompt: "A training loop computes `loss`, computes gradients, and then updates `w` and `b`. Its next line prints that same `loss` variable. Which predictions did the printed loss score?"
     options:
       - id: a
         text: "The predictions made before this update."
         correct: true
-        feedback: "The loss was computed using the weights and bias before `optimizer.step()` changed them."
+        feedback: "The loss was computed using the weights and bias before the update step changed them."
       - id: b
         text: "The predictions from the newly updated model."
         correct: false
-        feedback: "The update changes the parameters. To score the new predictions, run the model and compute the loss again."
+        feedback: "The update changes `w` and `b`. Scoring the new parameters requires a fresh forward pass and loss calculation."
       - id: c
         text: "Predictions from both sides of the update."
         correct: false
-        feedback: "This loss call used one set of predictions. The stored value contains no results from after the update."
-    solution: "The printed value scores the forward pass before the update. Computing a loss with the new parameters requires a fresh forward pass."
+        feedback: "That loss call used one set of predictions from before the update."
+    solution: "The printed value scores the forward pass before the update. Measuring the updated model requires a fresh forward pass."
   - id: ptb-recall-loop-contrast2
     dimension: conceptual
     type: mc
@@ -998,18 +957,18 @@ exercises:
     knowledge_point: ptb-training-loop
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A PyTorch model has a layer whose behavior differs between training and evaluation and starts in training mode with gradient recording enabled. You call only `model.eval()` before measuring its loss. What happens during that measurement?"
+    prompt: "A model has a layer whose behavior differs between training and evaluation, and gradient tracking is currently enabled. You switch only to evaluation mode (`training=False`) before measuring its loss. What happens during that measurement?"
     options:
       - id: a
-        text: "The layer keeps its training behavior and recording stops."
+        text: "The layer keeps its training behavior and gradient tracking stops."
         correct: false
-        feedback: "Stopping recording is the job of `torch.no_grad()`. Evaluation mode selects the layer's evaluation behavior."
+        feedback: "Switching to evaluation mode changes the layer's behavior; disabling gradient tracking is a separate control."
       - id: b
-        text: "The layer uses evaluation behavior and recording stops."
+        text: "The layer uses evaluation behavior and gradient tracking stops."
         correct: false
-        feedback: "Evaluation mode selects the layer's evaluation behavior. Use `torch.no_grad()` as well to stop recording."
+        feedback: "Evaluation mode selects the layer's evaluation behavior, while disabling gradient tracking must be set separately."
       - id: c
-        text: "The layer uses evaluation behavior and recording stays on."
+        text: "The layer uses evaluation behavior and gradient tracking stays on."
         correct: true
-        feedback: "Evaluation mode changes the model's settings. It leaves gradient recording enabled."
-    solution: "`model.eval()` selects evaluation behavior. A `torch.no_grad()` block separately stops gradient recording."
+        feedback: "Evaluation mode changes the layer's behavior and leaves gradient tracking enabled."
+    solution: "Setting `training=False` selects evaluation behavior; disabling gradient tracking is a separate control."

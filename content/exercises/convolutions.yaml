@@ -115,7 +115,7 @@ exercises:
     role: "practice"
     difficulty: 3
     est_minutes: 2
-    prompt: "A robot moves a camera past a dark-to-bright vertical boundary. What can the example's filter detect?"
+    prompt: "An image classifier slides a filter across an image containing a dark-to-bright vertical boundary. What can the example's filter detect?"
     options:
       [
         {
@@ -259,7 +259,7 @@ exercises:
     role: "practice"
     difficulty: 3
     est_minutes: 2
-    prompt: "A robot's camera pipeline needs fewer output positions without changing filter weights. Which change does that?"
+    prompt: "An image-classification pipeline needs fewer output positions without changing filter weights. Which change does that?"
     options:
       [
         {
@@ -414,7 +414,7 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt:
-      A robot receives an image array of shape $(3,12,18)$ in channels, height, width order. Its
+      An image classifier receives an image array of shape $(3,12,18)$ in channels, height, width order. Its
       convolution uses 4 filters of size $3\times3$, padding of 1 pixel on each side and a stride of 2
       pixels. What is the output shape in the same axis order?
     options:
@@ -591,7 +591,7 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt:
-      A robot needs an edge's exact position within a 2×2 area. Which two patterns show why keeping
+      An OCR model needs an edge's exact position within a 2×2 area. Which two patterns show why keeping
       only that area's max-pooled value can lose needed information?
     options:
       - id: a

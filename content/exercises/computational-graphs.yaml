@@ -144,7 +144,7 @@ exercises:
     role: "practice"
     difficulty: 3
     est_minutes: 2
-    prompt: "A robot's movement calculation uses a setting $w={{= w}}$, a sensor input $x={{= x}}$ and target $t={{= t}}$. It computes $p=w\\cdot x$, $e=p-t$, then cost $C=e^2$. What is $C$?"
+    prompt: "A latency predictor uses a weight $w={{= w}}$, a query-load feature $x={{= x}}$ and measured latency $t={{= t}}$. It computes prediction $p=w\\cdot x$, error $e=p-t$, then loss $C=e^2$. What is $C$?"
     params:
       { "w": { "min": 2, "max": 4 }, "x": { "min": 2, "max": 4 }, "t": { "min": 1, "max": 3 } }
     answer_expr: "(w*x-t)^2"
@@ -290,7 +290,7 @@ exercises:
     role: "practice"
     difficulty: 3
     est_minutes: 2
-    prompt: "A robot computes error $e=p-t$, where $p$ is position and $t$ is the target. What is the local derivative $\\partial e/\\partial t$?"
+    prompt: "A latency model computes error $e=p-t$, where $p$ is predicted latency and $t$ is measured latency. What is the local derivative $\\partial e/\\partial t$?"
     options:
       - id: a
         text: "It is $1$: raising the target raises the error."
@@ -299,7 +299,7 @@ exercises:
       - id: b
         text: "It is $-1$: raising the target lowers the error."
         correct: true
-        feedback: "With position fixed, one extra target unit removes one error unit."
+        feedback: "With predicted latency fixed, one extra unit of measured latency removes one error unit."
       - id: c
         text: "It is $p$: the derivative equals the other input."
         correct: false
@@ -442,19 +442,19 @@ exercises:
     role: "practice"
     difficulty: 3
     est_minutes: 2
-    prompt: "A robot's position is $p=k\\cdot u$, with setting $k={{= k}}$ and command $u={{= u}}$. It computes error $e=p-t$ for target $t={{= t}}$, then cost $C=e^2$. What is $\\partial C/\\partial u$?"
+    prompt: "A latency model predicts $p=k\\cdot u$, with scaling factor $k={{= k}}$ and query load $u={{= u}}$. It computes error $e=p-t$ for measured latency $t={{= t}}$, then loss $C=e^2$. What is $\\partial C/\\partial u$?"
     params:
       { "k": { "min": 2, "max": 4 }, "u": { "min": 2, "max": 4 }, "t": { "min": 1, "max": 3 } }
     answer_expr: "2*(k*u-t)*k"
     tolerance: { abs: 0.001 }
-    solution: "Trace the command's path: the local derivatives are $k$, 1 and $2e$, so $\\partial C/\\partial u=2(k u-t)k={{= 2*(k*u-t)*k}}$."
+    solution: "Trace the query load's path: the local derivatives are $k$, 1 and $2e$, so $\\partial C/\\partial u=2(k u-t)k={{= 2*(k*u-t)*k}}$."
   - id: cg-check-1
     dimension: "math"
     type: "numeric"
     role: "check"
     difficulty: 1
     est_minutes: 2
-    prompt: "A robot calculates a movement command by adding a position error $x = -2$ to a correction $y = 5$, then multiplying by a setting $z = -4$. Its graph is $q = x + y$, then $f = q \\cdot z$. How much does the command change per unit change in $z$, that is, what is $\\partial f/\\partial z$?"
+    prompt: "A recommender adjusts a base score $x = -2$ by adding a calibration offset $y = 5$, then multiplies by a weight $z = -4$. Its graph is $q = x + y$, then $f = q \\cdot z$. How much does the final score change per unit change in $z$, that is, what is $\\partial f/\\partial z$?"
     answer: 3
     tolerance: { "abs": 0.001 }
     common_wrong:
@@ -472,7 +472,7 @@ exercises:
     role: "core"
     difficulty: 2
     est_minutes: 3
-    prompt: "A robot cart uses command $b = -3$ in two movement calculations. They give distances $a \\cdot b$ and $c \\cdot b$ centimetres, with $a = 2$ and $c = 4$. Its total movement is $f = a \\cdot b + c \\cdot b$. How much does the total change per unit change in $b$, that is, what is $\\partial f/\\partial b$?"
+    prompt: "A ranking model uses a document feature $b = -3$ in two score terms, $a \\cdot b$ and $c \\cdot b$, with weights $a = 2$ and $c = 4$. Its combined score is $f = a \\cdot b + c \\cdot b$. How much does the combined score change per unit change in $b$, that is, what is $\\partial f/\\partial b$?"
     answer: 6
     tolerance: { "abs": 0.001 }
     common_wrong:
@@ -492,8 +492,8 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt:
-      A robot multiplies its input $x$ by the weight $w$ to predict position $p=w\cdot x$, subtracts
-      the target position $t$ to get error $e=p-t$, then computes the cost $C=e^2$. At $w=-1$, $x=3$,
+      A sentiment model multiplies a feature $x$ by a weight $w$ to predict a score $p=w\cdot x$, subtracts
+      the target score $t$ to get error $e=p-t$, then computes the loss $C=e^2$. At $w=-1$, $x=3$,
       $t=-3$, what is $\partial C/\partial w$?
     answer: 0
     tolerance: { "abs": 0.001 }

@@ -124,7 +124,7 @@ exercises:
     role: "practice"
     difficulty: 3
     est_minutes: 3
-    prompt: "A robot scores two adjustable settings $u$ and $v$ with the loss $L=z^2$, where $z=3u+v$. At $u=1$ and $v=2$, what is $\\partial L/\\partial v$?"
+    prompt: "A ranking model scores two adjustable weights $u$ and $v$ with the loss $L=z^2$, where $z=3u+v$. At $u=1$ and $v=2$, what is $\\partial L/\\partial v$?"
     answer: 10
     tolerance: { "abs": 0.001 }
     solution: "The saved value is $z=5$, so the shared slope at $z$ is $2\\times5=10$. The local derivative of $z$ for $v$ is 1, leaving 10."
@@ -228,7 +228,7 @@ exercises:
     role: "practice"
     difficulty: 3
     est_minutes: 3
-    prompt: "A robot predicts a distance $\\hat y=2\\operatorname{ReLU}(wx)$ and uses the loss $L=(\\hat y-3)^2$. With fixed sensor input $x=2$ and weight $w=1$, what is $\\partial L/\\partial w$?"
+    prompt: "A latency model predicts a response time $\\hat y=2\\operatorname{ReLU}(wx)$ and uses the loss $L=(\\hat y-3)^2$. With fixed feature input $x=2$ and weight $w=1$, what is $\\partial L/\\partial w$?"
     answer: 8
     tolerance: { "abs": 0.001 }
     solution: "The score is $2$ and the prediction is $4$. The backward factors are the prediction’s slope $2(4-3)=2$, the output weight $2$, ReLU’s local derivative $1$ and the input $2$, giving $8$."
@@ -359,7 +359,7 @@ exercises:
     role: "practice"
     difficulty: 3
     est_minutes: 3
-    prompt: "A robot uses one shared sensor weight on two examples with inputs 2 and 3. Backpropagation returns the prediction slopes -1 and 2, already including the MSE’s division. What is the weight’s slope?"
+    prompt: "A regression model uses one shared feature weight on two examples with inputs 2 and 3. Backpropagation returns the prediction slopes -1 and 2, already including the MSE’s division. What is the weight’s slope?"
     answer: 4
     tolerance: { "abs": 0.001 }
     solution: "Sum the two contributions: $2(-1)+3(2)=4$. Dividing again would count the mean-loss scaling twice."
@@ -493,7 +493,7 @@ exercises:
     difficulty: 3
     est_minutes: 3
     prompt: >-
-      A robot's calibration loss depends on weight $w$ as $L(w)=(3w-1)^2$. To check the derivative at
+      A regression model's loss depends on weight $w$ as $L(w)=(3w-1)^2$. To check the derivative at
       $w=1$, nudge the weight by 0.1 in each direction: $L(1.1)=5.29$ and $L(0.9)=2.89$. What central
       estimate should the backward derivative match?
     answer: 12
@@ -546,7 +546,7 @@ exercises:
     role: diagnostic
     difficulty: 3
     est_minutes: 4
-    prompt: "A robot's network predicts a signed movement $y$ in centimetres, where negative means backwards. The required movement is $t = 1$ cm. The network calculates $y = w_2\\,\\mathrm{ReLU}(w_1 x)$ and squared error $L = (y - t)^2$, with sensor input $x = 2$, $w_1 = 1.5$ and $w_2 = -1$. Compute $\\partial L/\\partial w_1$."
+    prompt: "A ranking model predicts a signed relevance adjustment $y$, where negative means lowering the rank. The target adjustment is $t = 1$. The network calculates $y = w_2\\,\\mathrm{ReLU}(w_1 x)$ and squared error $L = (y - t)^2$, with feature input $x = 2$, $w_1 = 1.5$ and $w_2 = -1$. Compute $\\partial L/\\partial w_1$."
     answer: 16
     tolerance: { abs: 0.001 }
     common_wrong:
@@ -567,7 +567,7 @@ exercises:
     role: review
     difficulty: 2
     est_minutes: 2
-    prompt: "A robot uses the same network to learn from 64 recorded images and, later, to predict a movement without changing its settings. Why does training need to keep more calculated values in memory than prediction alone, also called inference?"
+    prompt: "An image classifier uses the same network to train on 64 labelled images and, later, to classify a new image without changing its weights. Why does training need to keep more calculated values in memory than prediction alone, also called inference?"
     options:
       - {
           id: a,
@@ -980,7 +980,7 @@ exercises:
     role: review
     difficulty: 1
     est_minutes: 1
-    prompt: "A steering model predicts an angle larger than the target. The training program runs only the backward pass, then predicts again for the same input. How does this prediction compare with the first one?"
+    prompt: "A demand-forecasting model predicts a value larger than the target. The training program runs only the backward pass, then predicts again for the same input. How does this prediction compare with the first one?"
     options:
       - id: a
         text: "It moves closer to the target."
@@ -1001,7 +1001,7 @@ exercises:
     role: review
     difficulty: 2
     est_minutes: 2
-    prompt: "A valve controller uses one ReLU neuron to pass a sensor signal on to its prediction. On one training example, the score fed into ReLU is $-2$. The loss slope with respect to the neuron's output is $5$. What is the loss slope with respect to a weight used only in that neuron's score?"
+    prompt: "A sentiment model uses one ReLU neuron to pass a text feature on to its prediction. On one training example, the score fed into ReLU is $-2$. The loss slope with respect to the neuron's output is $5$. What is the loss slope with respect to a weight used only in that neuron's score?"
     answer: 0
     tolerance: { abs: 0 }
     solution: "The local slope of ReLU at $-2$ is zero. The weight only affects the loss through that neuron, so its slope is zero as well."
@@ -1012,7 +1012,7 @@ exercises:
     role: review
     difficulty: 3
     est_minutes: 2
-    prompt: "A thermostat model adds the same bias to every temperature prediction in a batch. Its predictions are $18$, $23$ and $22$ degrees Celsius, and the corresponding targets are $20$, $20$ and $24$ degrees Celsius. The loss is the mean squared error. What is the loss slope with respect to the shared bias? Enter a fraction or round to four decimal places."
+    prompt: "A latency model adds the same bias to every response-time prediction in a batch. Its predictions are $18$, $23$ and $22$ milliseconds, and the corresponding targets are $20$, $20$ and $24$ milliseconds. The loss is the mean squared error. What is the loss slope with respect to the shared bias? Enter a fraction or round to four decimal places."
     answer: -0.6666666666666666
     tolerance: { abs: 0.0001 }
     solution: "The signed errors are $-2$, $3$ and $-2$. The bias contributes equally to all three predictions, so its slope is $2(-2+3-2)/3=-2/3$."
@@ -1023,7 +1023,7 @@ exercises:
     role: review
     difficulty: 2
     est_minutes: 2
-    prompt: "An engineer checks a pump model's backpropagation slope for one weight. The finite-difference estimate agrees with backpropagation at that weight's starting value. Later in training, another weight gives a surprising slope. Which action tests whether that slope is right?"
+    prompt: "An engineer checks a demand model's backpropagation slope for one weight. The finite-difference estimate agrees with backpropagation at that weight's starting value. Later in training, another weight gives a surprising slope. Which action tests whether that slope is right?"
     options:
       - id: a
         text: "Repeat the check for the original weight at its current value."
@@ -1044,7 +1044,7 @@ exercises:
     role: review
     difficulty: 3
     est_minutes: 2
-    prompt: "A camera controller has a positive score going into ReLU. A gradient check nudges one weight up and down to measure that weight's loss slope. The upward nudge leaves the score positive, but the downward nudge makes it negative. What is the best next check at the same starting weight?"
+    prompt: "A text classifier has a positive score going into ReLU. A gradient check nudges one weight up and down to measure that weight's loss slope. The upward nudge leaves the score positive, but the downward nudge makes it negative. What is the best next check at the same starting weight?"
     options:
       - id: a
         text: "Shrink the nudge until both scores stay positive."

@@ -207,12 +207,12 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt:
-      A robot arm learns how far to turn its gripper from camera readings. It trains with squared
+      A regression model predicts article reading time from text features. It trains with squared
       error plus an L2 penalty. The data loss is only a few units, but an engineer sets the penalty
       strength to $\lambda=1000$. What will training most likely produce?
     options:
       - id: a
-        text: Weights very close to $0$, so the turns barely respond to the readings.
+        text: Weights very close to $0$, so the predictions barely respond to the features.
         correct: true
         feedback: Any sizeable weight costs far more in penalty than it saves in data loss, so the model underfits.
       - id: b
@@ -224,10 +224,10 @@ exercises:
         correct: false
         feedback: $\lambda$ multiplies the penalty on the weights, so a large $\lambda$ makes large weights more costly.
       - id: d
-        text: The best turns on new readings, because a stronger penalty always helps.
+        text: The best predictions on new articles, because a stronger penalty always helps.
         correct: false
         feedback: Too strong a penalty underfits; $\lambda$ is chosen by validation error.
-    solution: With $\lambda=1000$, the penalty dominates the total loss, so training keeps every weight near $0$ and the arm's turns hardly depend on what the camera sees, which is underfitting.
+    solution: With $\lambda=1000$, the penalty dominates the total loss, so training keeps every weight near $0$ and the predictions hardly depend on the input features, which is underfitting.
   - id: rg-weight-decay-basics
     dimension: conceptual
     type: mc
@@ -637,8 +637,8 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt:
-      A robot predicts whether each grasp will succeed. With penalty strength $\lambda=0$, it gets
-      $1\%$ of its training grasps wrong and 6 of its 20 validation grasps wrong. What should you try?
+      A spam classifier predicts whether each email is spam. With penalty strength $\lambda=0$, it gets
+      $1\%$ of its training emails wrong and 6 of its 20 validation emails wrong. What should you try?
     options:
       - id: a
         text: Train with several larger values of $\lambda$ and compare their validation errors.
@@ -653,10 +653,10 @@ exercises:
         correct: false
         feedback: Low training error with high validation error is the sign of overfitting.
       - id: d
-        text: Choose $\lambda$ on the test grasps, because $20$ grasps is too few to validate.
+        text: Choose $\lambda$ on the test emails, because $20$ emails is too few to validate.
         correct: false
-        feedback: Test grasps stay untouched until one final score, however few examples there are.
-    solution: Training error $1\%$ with validation error $30\%$ means the model overfits its $20$ grasps. Trying larger $\lambda$ values and keeping the one with the lowest validation error is the fix to test.
+        feedback: Test emails stay untouched until one final score, however few examples there are.
+    solution: Training error $1\%$ with validation error $30\%$ means the model overfits its $20$ validation emails. Trying larger $\lambda$ values and keeping the one with the lowest validation error is the fix to test.
   - id: rg-l1-basics
     dimension: conceptual
     type: mc
@@ -800,25 +800,25 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A robot predicts its battery use from $30$ sensor readings, trained with an L1 penalty. Afterwards, the weights for $8$ of the sensors are exactly $0$. What does that tell you?
+    prompt: A churn model predicts customer retention from $30$ account features, trained with an L1 penalty. Afterwards, the weights for $8$ of the features are exactly $0$. What does that tell you?
     options:
       - id: a
-        text: Those $8$ sensors are broken and always read $0$.
+        text: Those $8$ features are broken and always equal $0$.
         correct: false
-        feedback: A weight of $0$ says the model ignores a reading, not that the reading is $0$.
+        feedback: A weight of $0$ says the model ignores a feature, not that the feature is $0$.
       - id: b
         text: Training failed, because every weight should be nonzero.
         correct: false
         feedback: Setting unhelpful weights to exactly $0$ is what L1 is meant to do.
       - id: c
-        text: The model ignores those $8$ readings, since they didn't help enough to pay their penalty.
+        text: The model ignores those $8$ features, since they didn't help enough to pay their penalty.
         correct: true
         feedback: Their weights couldn't lower the data loss by more than the penalty costs, so L1 switched them off.
       - id: d
-        text: Those $8$ sensors matter most, because L1 pulls hardest on important weights.
+        text: Those $8$ features matter most, because L1 pulls hardest on important weights.
         correct: false
         feedback: L1 pulls every weight equally hard; useful ones resist because the data pulls back.
-    solution: L1 sets a weight to exactly $0$ when its input doesn't lower the data loss enough to pay the penalty, so the model makes its predictions without those $8$ readings.
+    solution: L1 sets a weight to exactly $0$ when its input doesn't lower the data loss enough to pay the penalty, so the model makes its predictions without those $8$ features.
   - id: rg-explain-decay
     dimension: math
     type: explain

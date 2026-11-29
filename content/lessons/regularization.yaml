@@ -168,7 +168,7 @@ knowledge_points:
       \end{aligned}
       $$
 
-      This is called **weight decay**. On every update, each weight is multiplied by $1-2\eta\lambda$ and the usual data step, worked out at the same old weight, is added on. With $\eta=0.1$ and $\lambda=0.5$, that number is $0.9$, so every update takes away $10\%$ of the weight on top of the data step.
+      This is called **weight decay**. Under plain gradient descent, an L2 penalty is equivalent to multiplying each weight by $1-2\eta\lambda$ and adding the usual data step worked out at the same old weight. With $\eta=0.1$ and $\lambda=0.5$, that number is $0.9$, so every update takes away $10\%$ of the weight on top of the data step. With optimizers that rescale each parameter's step separately (such as Adam), adding L2 to the loss and shrinking weights directly are not identical.
 
       ### Two updates on our example
 
@@ -357,7 +357,7 @@ knowledge_points:
       \text{L1 after five updates}&=1-5(0.2)=0 &&\text{subtract five equal steps}
       \end{aligned}
       $$
-      L2, in orange, gets ever closer to $0$ without reaching it. L1, in red, reaches $0$. If an L1 update would cross $0$, we set it to exactly $0$, because on the other side L1 would pull it back.
+      L2, in orange, gets ever closer to $0$ without reaching it. L1, in red, reaches $0$. When a finite step would cross $0$ instead of landing on it, clamping the weight to $0$ (rather than bouncing back and forth across $0$) matches the true L1 minimum at $0$.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" aria-label="A weight starting at 1, followed for six updates with no pull from the data and learning rate 0.1. Under L2 with λ = 0.5, in orange, it is multiplied by 0.9 each update: 0.9, 0.81, 0.73, 0.66, 0.59 and 0.53. Under L1 with λ = 2, in red, it falls by 0.2 each update: 0.8, 0.6, 0.4, 0.2, then 0 at update 5, where it stays.">

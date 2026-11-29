@@ -231,7 +231,7 @@ knowledge_points:
 
       ### Rescaling four outputs
 
-      Feed one example, such as a robot's sensor readings, into a layer whose four neurons output $1$, $7$, $9$ and $15$. The **standard deviation** is the typical size of their differences from the mean. We use it to rescale them:
+      Feed one example, such as a document's feature vector, into a layer whose four neurons output $1$, $7$, $9$ and $15$. The **standard deviation** is the typical size of their differences from the mean. We use it to rescale them:
       $$
       \begin{aligned}
       \mu&=(1+7+9+15)/4=8 &&\text{find the mean}\\
@@ -275,11 +275,11 @@ knowledge_points:
 
       ### What layer normalization does
 
-      **Layer normalization**, or LayerNorm, takes one example's outputs from a layer, subtracts their mean and divides by their standard deviation:
+      **Layer normalization**, or LayerNorm, rescales one example's layer outputs and applies a learned **gain** $\gamma$ (gamma) and **shift** $\beta$ (beta). First it subtracts the outputs' mean $\mu$ and divides by $\sqrt{s^2+\epsilon}$, where $s^2$ is their squared standard deviation and $\epsilon>0$ prevents division by zero. Then it outputs $\gamma\hat h_i+\beta$:
 
-      $$\hat h_i=\frac{h_i-\mu}{s}$$
+      $$\hat h_i=\frac{h_i-\mu}{\sqrt{s^2+\epsilon}},\qquad y_i=\gamma\hat h_i+\beta$$
 
-      Here $h_i$ is the output of neuron $i$, the hat on $\hat h_i$ (read "h-hat") marks its normalized value, $\mu$ (the Greek letter mu) is the mean of the outputs, and $s$ is their standard deviation. Then LayerNorm multiplies each $\hat h_i$ by a learned **gain** $\gamma$ (gamma) and adds a learned **shift** $\beta$ (beta), giving $\gamma\hat h_i+\beta$. Training adjusts these like weights, so the network can still pick another size or centre if that helps. They usually start at $\gamma=1$ and $\beta=0$.
+      Here $h_i$ is the output of neuron $i$, the hat on $\hat h_i$ (read "h-hat") marks its normalized value, $\mu$ (mu) is the mean, and $s$ is the standard deviation. Training adjusts $\gamma$ and $\beta$ (usually starting at $\gamma=1$, $\beta=0$) so the network can still pick another size or centre if that helps. With a tiny $\epsilon$ (such as $10^{-5}$) and $s>0$, dividing by $\sqrt{s^2+\epsilon}$ is practically the same as dividing by $s$, so we use $s$ in the hand arithmetic below.
 
       Now let's see what happens when the outputs drift, changing size or all moving up, keeping the gain at $1$ and the shift at $0$.
 
@@ -303,7 +303,7 @@ knowledge_points:
       $$
       Both changes leave the normalized outputs unchanged.
 
-      If all the outputs are equal, then $s=0$ and we'd divide by zero. So in practice we add a tiny number to $s^2$ before the square root, dividing by $\sqrt{s^2+0.00001}$ instead.
+      If all the outputs are equal, then $s=0$ and $\epsilon>0$ inside $\sqrt{s^2+\epsilon}$ prevents division by zero.
     worked: |
       Let's normalize the outputs $4$, $8$, $10$, $12$ and $16$ of a five-neuron layer for one example, with the gain $\gamma=1$ and the shift $\beta=0$.
 
@@ -375,7 +375,7 @@ knowledge_points:
 
       ### Batch normalization
 
-      **Batch normalization**, or BatchNorm, normalizes each neuron's column separately: it subtracts that neuron's mean over the examples in the batch and divides by its standard deviation over them. Then, like LayerNorm, it applies a learned gain and shift. BatchNorm came first, and it's still common in networks trained on large batches. The two methods do the same arithmetic in different directions. LayerNorm goes along a row, the green outline, and BatchNorm goes down a column, the orange outline.
+      **Batch normalization**, or BatchNorm, normalizes each neuron's column separately: it subtracts that neuron's batch mean $\mu_B$, divides by $\sqrt{s_B^2+\epsilon}$ (using its batch squared standard deviation $s_B^2$ and small $\epsilon>0$), and applies a learned gain $\gamma$ and shift $\beta$. BatchNorm came first, and it's still common in networks trained on large batches. The two methods do the same arithmetic in different directions. LayerNorm goes along a row, the green outline, and BatchNorm goes down a column, the orange outline.
 
       Neuron 1's column holds $1$, $5$, $1$ and $5$, and the worked example below normalizes it.
 
@@ -395,7 +395,7 @@ knowledge_points:
            $$((a-\mu)/s,(b-\mu)/s)=(-1,1).$$
       - A trained network often runs on one example, with no batch to average over. During training, BatchNorm saves each neuron's mean and squared standard deviation, updating those values after every batch. Afterwards it uses the saved values, and the network behaves a little differently than it did in training.
 
-      LayerNorm needs only the example itself, so it works the same in training and afterwards, with any batch size. That suits a network that often runs on one input at a time, such as a robot's controller reading its sensors.
+      LayerNorm needs only the example itself, so it works the same in training and afterwards, with any batch size. That suits a network that often runs on one input at a time, such as a language model predicting one word at a time.
     worked: |
       Let's apply BatchNorm to neuron 1 in the grid, whose outputs for the four examples are $1$, $5$, $1$ and $5$, with the gain $1$ and the shift $0$.
 
@@ -419,7 +419,7 @@ final: wi-explain
 summary: |
   - Each layer multiplies the numbers passing through it, so after $d$ layers a chain with weight $w$ gives $h_d=w^dx$: activations explode when the factor's size is above $1$ and vanish when it's below $1$, and backpropagation's slopes do the same.
   - A neuron with $n$ inputs and random weights of typical size $a$ gives scores whose average square is $n\,a^2$ when the inputs have typical size $1$, so LeCun initialization uses $a=1/\sqrt n$, and He initialization uses $a=\sqrt{2/n}$ for ReLU layers.
-  - Layer normalization rescales one example's outputs from a layer to $\hat h_i=(h_i-\mu)/s$, mean $0$ and standard deviation $1$, then applies a learned gain $\gamma$ and shift $\beta$, so drift in the weights doesn't change the size the next layer sees.
+  - Layer normalization rescales one example's outputs from a layer via $\hat h_i=(h_i-\mu)/\sqrt{s^2+\epsilon}$, then applies a learned gain $\gamma$ and shift $\beta$, so drift in the weights doesn't change the size the next layer sees.
   - Batch normalization does the same for each neuron across the examples in a batch, which makes it depend on the batch, while LayerNorm needs only the example itself.
 
   **Next:** The transformer block lesson builds the repeated block inside language models, which uses layer normalization to keep a very deep network trainable.

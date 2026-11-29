@@ -195,20 +195,20 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: A team has a million robot camera frames and no labels. Why can they still train an autoencoder on them?
+    prompt: A team has a million unlabelled images and no class labels. Why can they still train an autoencoder on them?
     options:
       - id: a
-        text: Each frame is its own target, so the reconstruction error needs only the frame
+        text: Each image is its own target, so the reconstruction error needs only the image
         correct: true
       - id: b
-        text: The encoder makes up labels for the frames as it trains
+        text: The encoder makes up labels for the images as it trains
         correct: false
-        feedback: No labels are made; the error compares the rebuilt frame with the frame itself.
+        feedback: No labels are made; the error compares the rebuilt image with the image itself.
       - id: c
         text: They can't; every network needs labelled examples
         correct: false
-        feedback: An autoencoder's target is its input, so unlabelled frames are enough.
-    solution: The reconstruction error compares $\hat x$ with $x$, and both come from the frame itself, so no labels are needed.
+        feedback: An autoencoder's target is its input, so unlabelled images are enough.
+    solution: The reconstruction error compares $\hat x$ with $x$, and both come from the image itself, so no labels are needed.
   - id: aep-error-template
     dimension: math
     type: numeric
@@ -313,22 +313,21 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt:
-      An autoencoder trained on a warehouse robot's ordinary camera frames usually gets a small
-      reconstruction error $E$. One frame suddenly gets a large $E$. What's the best reading?
+    prompt: An autoencoder trained on normal product photos usually gets a small
+      reconstruction error $E$. One photo suddenly gets a large $E$. What's the best reading?
     options:
       - id: a
-        text: The frame is unlike the training frames, so something unusual may be in view
+        text: The photo is unlike the training photos, so something unusual may be present
         correct: true
       - id: b
-        text: The frame is especially clear, so it has more detail to rebuild
+        text: The photo is especially clear, so it has more detail to rebuild
         correct: false
-        feedback: A large error means the network couldn't rebuild the frame well, which happens when it doesn't fit the learned patterns.
+        feedback: A large error means the network couldn't rebuild the photo well, which happens when it doesn't fit the learned patterns.
       - id: c
-        text: The latent vector must have become longer for that frame
+        text: The latent vector must have become longer for that photo
         correct: false
-        feedback: The latent length is fixed by the network's layers; it's the same for every frame.
-    solution: The network learned to rebuild frames like its training frames, so a large $E$ flags a frame that doesn't fit those patterns, such as an obstacle in an aisle.
+        feedback: The latent length is fixed by the network's layers; it's the same for every photo.
+    solution: The network learned to rebuild photos like its training photos, so a large $E$ flags a photo that doesn't fit those patterns, such as a rare defect or out-of-distribution image.
   - id: ae-sizes-basics
     dimension: conceptual
     type: mc
@@ -490,7 +489,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: A robot's camera gives $96\times96$ RGB frames, and its autoencoder has a latent vector of $64$ numbers. What is the compression factor?
+    prompt: An image dataset has $96\times96$ RGB images, and an autoencoder has a latent vector of $64$ numbers. What is the compression factor?
     answer: 432
     tolerance: { abs: 0.001 }
     common_wrong:
@@ -500,7 +499,7 @@ exercises:
       - answer: 4.5
         category: math_error
         feedback: That divides one side, $288/64$; flatten the whole image first.
-    solution: The frame has $96\times96\times3=27{,}648$ numbers, and $27{,}648/64=432$.
+    solution: The image has $96\times96\times3=27{,}648$ numbers, and $27{,}648/64=432$.
   - id: ae-latent-space-basics
     dimension: conceptual
     type: mc
@@ -650,17 +649,18 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt:
-      A robot autoencoder uses a short latent vector and a sum of squared pixel errors. It rebuilds
-      a large tabletop accurately but often loses a tiny screw. Which explanation fits this training goal?
+      An image autoencoder uses a short latent vector and a sum of squared pixel errors. It rebuilds
+      a large background accurately but often loses a tiny icon. Which explanation fits this training goal?
     options:
       - id: a
         text:
-          The many tabletop pixels can dominate total error, so the short code has room for fewer
-          patterns and favours the broad tabletop.
+          The many background pixels can dominate total error, so the short code has room for fewer
+          patterns and favours the broad background.
         correct: true
-        feedback: A few wrong screw pixels can add little to an error summed over the entire frame.
+        feedback: A few wrong icon pixels can add little to an error summed over the entire image.
       - id: b
-        text: The error assigns equal total weight to each object, so the tabletop and screw receive
+        text:
+          The error assigns equal total weight to each object, so the background and icon receive
           equal emphasis.
         correct: false
         feedback: The loss counts pixel errors, so objects covering different numbers of pixels need
@@ -671,11 +671,11 @@ exercises:
           image go unmeasured.
         correct: false
         feedback:
-          The training target is the input image; missing screw pixels count, but may contribute
+          The training target is the input image; missing icon pixels count, but may contribute
           little to the total.
     solution:
-      Training adds the errors over all pixels, so a few missing screw pixels can matter less than
-      small improvements over a large tabletop. A short latent vector can favour those broad patterns
+      Training adds the errors over all pixels, so a few missing icon pixels can matter less than
+      small improvements over a large background. A short latent vector can favour those broad patterns
       while losing small details.
   - id: aep-sum-difference
     dimension: math
@@ -700,14 +700,14 @@ exercises:
     role: core
     difficulty: 3
     est_minutes: 5
-    prompt: A robot team wants a short summary of each $64\times64$ RGB camera frame, but nobody has labelled the frames. Explain how an autoencoder can learn such a summary from the frames alone, compare the input length with a latent vector of $256$ numbers, and say why the latent vector has to be shorter than the input.
+    prompt: A vision team wants a short summary of each $64\times64$ RGB image, but nobody has labelled the images. Explain how an autoencoder can learn such a summary from the images alone, compare the input length with a latent vector of $256$ numbers, and say why an undercomplete autoencoder's latent vector has to be shorter than the input.
     rubric:
       - id: mechanism
-        criterion: Describe the encoder squeezing the frame into a latent vector and the decoder rebuilding the frame from it.
+        criterion: Describe the encoder squeezing the image into a latent vector and the decoder rebuilding the image from it.
         weight: 0.5
         required: true
       - id: training
-        criterion: Explain that training makes the reconstruction error small using each frame as its own target, so no labels are needed.
+        criterion: Explain that training makes the reconstruction error small using each image as its own target, so no labels are needed.
         weight: 0.5
         required: true
       - id: sizes
@@ -715,11 +715,11 @@ exercises:
         weight: 1
         required: true
       - id: bottleneck
-        criterion: Explain that a latent vector as long as the input could pass every pixel straight through, while a short one forces the network to keep the patterns that matter for rebuilding the frame.
+        criterion: Explain that a latent vector as long as the input could pass every pixel straight through, while a short one forces the network to keep the patterns that matter for rebuilding the image.
         weight: 1
         required: true
-    exemplar: The encoder turns each frame into a latent vector of $256$ numbers, and the decoder rebuilds the frame from that vector. Training compares the rebuilt frame with the frame itself, squaring and adding the pixel differences, and nudges the weights to make that error small, so the frames are their own targets and need no labels. A frame flattens to $64\times64\times3=12{,}288$ numbers, so the compression factor is $12{,}288/256=48$. A latent vector as long as the input could copy each pixel straight through without needing to find patterns; squeezing through $256$ numbers forces it to keep the patterns that matter for rebuilding the frame.
-    solution: An autoencoder learns a summary because rebuilding the frame through a narrow latent vector forces it to capture the frame's main patterns.
+    exemplar: The encoder turns each image into a latent vector of $256$ numbers, and the decoder rebuilds the image from that vector. Training compares the rebuilt image with the image itself, squaring and adding the pixel differences, and nudges the weights to make that error small, so the images are their own targets and need no labels. An image flattens to $64\times64\times3=12{,}288$ numbers, so the compression factor is $12{,}288/256=48$. A latent vector as long as the input could copy each pixel straight through without needing to find patterns; squeezing through $256$ numbers forces it to keep the patterns that matter for rebuilding the image.
+    solution: An autoencoder learns a summary because rebuilding the image through a narrow latent vector forces it to capture the image's main patterns.
   - id: ae-recall-encode-say
     dimension: conceptual
     type: explain
