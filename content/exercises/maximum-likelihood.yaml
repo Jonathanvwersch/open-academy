@@ -650,7 +650,7 @@ exercises:
     difficulty: 3
     est_minutes: 3
     prompt: >-
-      A learner fits a Gaussian mean $\mu$ and standard deviation $\sigma$ to distance readings. For each reading $x$, the log density is $\ln\frac{1}{\sigma\sqrt{2\pi}}-\frac{(x-\mu)^2}{2\sigma^2}$. They leave out the first term because it is the same for every $\mu$. Holding $\mu$ fixed at a value that differs from at least one reading, they try every $\sigma$ from 0.5 to 6 ms. Which $\sigma$ gets the highest score?
+      A learner fits a Gaussian mean $\mu$ and standard deviation $\sigma$ to response times measured in milliseconds. For each time $x$, the log density is $\ln\frac{1}{\sigma\sqrt{2\pi}}-\frac{(x-\mu)^2}{2\sigma^2}$. They leave out the first term because it is the same for every $\mu$. Holding $\mu$ fixed at a value that differs from at least one reading, they try every $\sigma$ from 0.5 to 6 ms. Which $\sigma$ gets the highest score?
     options:
       - id: a
         text: 6 ms, the widest bell tried, since the remaining term only gets closer to 0 as $\sigma$ grows
