@@ -1,0 +1,712 @@
+concept: test-time-reasoning
+exercises:
+  - id: ttr-steps-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A table starts with 90 rows. A program drops 10 rows and keeps half of what remains. The model is asked how many rows the program keeps. Which reply contains a chain of thought leading to its answer?"
+    options:
+      - {
+          id: a,
+          text: "“Answer: 40 rows. I am confident this result is correct.”",
+          correct: false,
+          feedback: "A confidence statement gives no intermediate reasoning.",
+        }
+      - {
+          id: b,
+          text: "“Drop 10 rows from 90, leaving 80. Keep half of 80. Answer: 40 rows.”",
+          correct: true,
+          feedback: "The intermediate count of 80 is used to reach the final answer.",
+        }
+      - {
+          id: c,
+          text: "“Start with 90 rows. The program writes the kept rows to a file. Answer: 40 rows.”",
+          correct: false,
+          feedback: "Mentioning the output file leaves out how the row count changes.",
+        }
+    solution: "The reply shows how to get the intermediate count of 80 and use it to get the final count of 40."
+  - id: ttr-steps-worked
+    dimension: conceptual
+    type: mc
+    role: practice
+    lesson_only: true
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "In the worked prompt's solved example, why does the reply find 30 before dividing by 3?"
+    options:
+      - {
+          id: a,
+          text: "It needs to show how many rows were discarded before the split.",
+          correct: false,
+          feedback: "The discarded count is 6. The intermediate result is the count that survives.",
+        }
+      - {
+          id: b,
+          text: "It needs to count rows in all the files after the split.",
+          correct: false,
+          feedback: "The total is computed from the input and removals before any rows are split.",
+        }
+      - {
+          id: c,
+          text: "It needs the count of remaining rows as the input to the split.",
+          correct: true,
+        }
+    solution: "The files share the remaining 30 rows, so the demonstration divides that intermediate result by 3."
+  - id: ttr-steps-template
+    dimension: implementation
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    params:
+      jobs: { min: 8, max: 12 }
+      stages: { min: 3, max: 5 }
+      failed: { min: 4, max: 7 }
+    answer_expr: "jobs * stages - failed"
+    tolerance: { abs: 0 }
+    prompt: |
+      Complete the working in a prompt demonstration. A service runs {{= stages }} batches of {{= jobs }} jobs and discards {{= failed }} failed jobs in total. The demonstration first counts how many jobs ran. What integer should go on its final `Answer:` line for the number of successful jobs?
+    solution: "Multiply the number of batches by the jobs per batch, then subtract the total failures. This gives {{= jobs * stages - failed }} successful jobs."
+  - id: ttr-steps-check-reply
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |
+      A program starts with 80 rows, drops 24 duplicates and splits what remains equally into 7 files. A checker reads each model reply's final `Answer:` line and compares it with the correct rows per file. Which reply passes the checker even though its working is wrong?
+    options:
+      - {
+          id: a,
+          text: "“Removing 24 leaves 63. Dividing by 7 gives 9. Answer: 9”",
+          correct: false,
+          feedback: "The checker reads 9, but 80 minus 24 gives 56 and each file gets 8.",
+        }
+      - {
+          id: b,
+          text: "“Removing 24 leaves 56. Dividing by 7 gives 8. Answer: 7”",
+          correct: false,
+          feedback: "The working gives the right result, but the checker only reads the final 7.",
+        }
+      - { id: c, text: "“Removing 24 leaves 63. Dividing by 7 gives 9. Answer: 8”", correct: true }
+    solution: "The correct count is 56 divided by 7, or 8 per file. The checker accepts 8 on the last line even though the reply's subtraction is wrong."
+  - id: ttr-steps-new-prompt
+    dimension: transfer
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 1
+    prompt: "A monitoring app keeps only distinct alerts and shares them equally among queues. A prompt example starts with 66 alerts, including 18 duplicates, and uses 6 queues. Which example correctly demonstrates how to find the number of alerts in each queue?"
+    options:
+      - {
+          id: a,
+          text: "“66 minus 18 leaves 48 distinct alerts. Dividing 48 by 6 gives 8 per queue.”",
+          correct: true,
+        }
+      - {
+          id: b,
+          text: "“Keeping the 18 duplicate alerts leaves 18 to share. Dividing 18 by 6 gives 3 per queue.”",
+          correct: false,
+          feedback: "The 18 alerts are the ones to remove. The app shares the distinct alerts across queues.",
+        }
+      - {
+          id: c,
+          text: "“66 minus 6 leaves 60 alerts to share. Dividing 60 by 6 gives 10 per queue.”",
+          correct: false,
+          feedback: "The 6 is the queue count. Subtract the 18 duplicates to get the alerts to share.",
+        }
+    solution: "Removing 18 duplicates leaves 48 distinct alerts. Those 48 alerts are split equally, giving 8 per queue."
+  - id: ttr-vote-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "How does self-consistency turn several sampled reasoning replies to a single prompt into one answer when there is a unique winner?"
+    options:
+      - {
+          id: a,
+          text: "Select the reply whose full text has the highest generation probability.",
+          correct: false,
+          feedback: "That ranks whole replies by probability instead of pooling matching answers.",
+        }
+      - {
+          id: b,
+          text: "Select the final answer that occurs in the most replies.",
+          correct: true,
+          feedback: "Each sampled reply adds one vote to its final answer.",
+        }
+      - {
+          id: c,
+          text: "Show each reply to the model and select its last revised answer.",
+          correct: false,
+          feedback: "Self-consistency samples anew from the original prompt; each reply contributes a vote.",
+        }
+    solution: "Count one vote for each extracted final answer. Return the answer with the largest count."
+  - id: ttr-vote-worked
+    dimension: conceptual
+    type: mc
+    role: practice
+    lesson_only: true
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "In the worked tally, why does the code strip a full stop from an extracted answer?"
+    options:
+      - {
+          id: a,
+          text: "It makes the reply that ends in 12 with a full stop count twice.",
+          correct: false,
+          feedback: "Every reply gets one vote regardless of how its answer is stored.",
+        }
+      - {
+          id: b,
+          text: "It finds the last sentence in the reply so the tally can read it.",
+          correct: false,
+          feedback: "The input already consists of final answer lines. This operation cleans the extracted value.",
+        }
+      - {
+          id: c,
+          text: "It puts the two versions of the answer 12 under one dictionary key.",
+          correct: true,
+        }
+    solution: "Removing the punctuation makes both strings equal to `12`, so both votes update the same entry."
+  - id: ttr-vote-code
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "These are the final labels sampled from a document classifier. What integer does the tally print for `billing`?"
+    code: |
+      labels = ["billing", "login", "billing", "billing", "login"]
+      counts = {}
+      for label in labels:
+          counts[label] = counts.get(label, 0) + 1
+      print(counts["billing"])
+    answer: 3
+    tolerance: { abs: 0 }
+    solution: "Each occurrence of `billing` adds one to its own count. It occurs in replies 1, 3 and 4, for 3 votes."
+  - id: ttr-vote-template
+    dimension: implementation
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    params:
+      first: { min: 5, max: 7 }
+      second: { min: 4, max: 6 }
+      other: { min: 2, max: 3 }
+    prompt: |
+      For one question about a software version, {{= first }} sampled replies end in “Answer: 12.”, {{= second }} end in “Answer: 12”, and {{= other }} end in “Answer: 15”. The period is punctuation. By how many votes does the winning answer lead? Enter an integer.
+    answer_expr: "first + second - other"
+    tolerance: { abs: 0 }
+    solution: "Both forms of 12 vote for the same answer, giving {{= first + second }} votes. Subtract the {{= other }} votes for 15 to get a lead of {{= first + second - other }}."
+  - id: ttr-vote-normalize
+    dimension: implementation
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |
+      On a data sizing question, the final lines of five sampled replies are `Answer: 64.`, `Answer: 32`, `Answer: 64`, `Answer: 32`, and `Answer: 64 .`. Before counting, the tally program takes the text after the colon and uses Python's `strip(" .")` to remove spaces and full stops from both ends. How many votes does the winning answer receive? Enter an integer.
+    answer: 3
+    tolerance: { abs: 0 }
+    solution: "After removing the trailing spaces and punctuation, the first, third and fifth replies all vote for 64. That gives 64 three votes and 32 two."
+  - id: ttr-vote-tie
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 1
+    prompt: "An AI labels six independently sampled replies about a support ticket with these final labels in order: billing, login, billing, login, setup, setup. What result can the self-consistency vote determine by itself?"
+    options:
+      - {
+          id: a,
+          text: "Billing wins because it is the first label to get a vote.",
+          correct: false,
+          feedback: "The vote counts replies. It has no rule that favours an early label.",
+        }
+      - {
+          id: b,
+          text: "Setup wins because it appears last among the sampled replies.",
+          correct: false,
+          feedback: "The final reply contributes the same single vote as each other reply.",
+        }
+      - {
+          id: c,
+          text: "The vote is tied because the three labels each get two votes.",
+          correct: true,
+        }
+    solution: "Billing, login and setup share the largest count, so the vote alone identifies no unique winner."
+  - id: ttr-budget-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A model generates three solutions to a coding prompt without updating its weights. Which selection rule uses a verifier at inference time?"
+    options:
+      - {
+          id: a,
+          text: "Run tests on the solutions and keep a solution that passes.",
+          correct: true,
+          feedback: "The tests supply evidence about how the candidate code behaves.",
+        }
+      - {
+          id: b,
+          text: "Tally the proposed solutions and keep the one that occurs most often.",
+          correct: false,
+          feedback: "Frequency gives a vote winner without checking what the code does.",
+        }
+      - {
+          id: c,
+          text: "Compare the solution lengths and keep the shortest one.",
+          correct: false,
+          feedback: "Length alone gives no evidence that the program behaves as required.",
+        }
+    solution: "Tests check the behaviour of each candidate program. The system can select a passing solution while keeping the model fixed."
+  - id: ttr-budget-worked
+    dimension: conceptual
+    type: mc
+    role: practice
+    lesson_only: true
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "In the worked budget example, why does the checker return the second reply even though two replies agree on 15?"
+    options:
+      - {
+          id: a,
+          text: "The checker favours an answer that occurs just once in the batch.",
+          correct: false,
+          feedback: "A rare answer still fails if it misses the reference.",
+        }
+      - {
+          id: b,
+          text: "The checker compares the extracted values with the known answer of 12.",
+          correct: true,
+        }
+      - {
+          id: c,
+          text: "The checker picks the reply with the smallest numerical answer in the batch.",
+          correct: false,
+          feedback: "The checker uses equality to 12. The relative sizes of candidates do not determine the result.",
+        }
+    solution: "Only the second reply contains the reference value, 12. Each of the two replies with 15 fails the check."
+  - id: ttr-budget-template
+    dimension: implementation
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    params:
+      budget: { min: 240, max: 300, step: 20 }
+      attempts: { min: 3, max: 5 }
+      cap: { min: 25, max: 35, step: 5 }
+    answer_expr: "budget - attempts * cap"
+    tolerance: { abs: 0 }
+    prompt: |
+      An AI assistant has a budget of {{= budget }} generated tokens for one request. It reserves {{= attempts }} attempts, with a cap of {{= cap }} new tokens per attempt. If each attempt reaches its cap, how many tokens remain for another reply? Enter an integer.
+    solution: "The attempts use {{= attempts * cap }} tokens at their caps. Subtract that total from the budget to get {{= budget - attempts * cap }} tokens left."
+  - id: ttr-budget-checker
+    dimension: transfer
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |
+      An inference service can afford to generate four replies to a question about how many rows a data file contains. The checker compares each reply's final count with the reference count of 18. The four replies end, in generation order, with `Answer: 10`, `Answer: 10`, `Answer: 18`, and `Answer: 10`. What is the generation index of the reply the service should return if it uses the checker? Number the first reply as 1.
+    answer: 3
+    tolerance: { abs: 0 }
+    solution: "Only reply 3 gives the reference count of 18. The three votes for 10 have no effect on which reply passes the check."
+  - id: ttr-budget-tests
+    dimension: transfer
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 1
+    prompt: "An assistant generates several functions to count unique file names. Its only test uses names that are all distinct. A function that counts all names passes. What change gives the inference-time checker evidence it currently lacks?"
+    options:
+      - {
+          id: a,
+          text: "Generate more functions and run the current test on each one.",
+          correct: false,
+          feedback: "More candidates cannot make the current test distinguish total count from unique count.",
+        }
+      - {
+          id: b,
+          text: "Add a test with a longer list that still has all distinct names.",
+          correct: false,
+          feedback: "Both functions would still return the same count for that input.",
+        }
+      - {
+          id: c,
+          text: "Add a test with repeated names and check the expected unique count.",
+          correct: true,
+        }
+    solution: "A repeated name changes the total without changing the unique count. This test distinguishes the intended behaviour from counting every entry."
+  - id: ttr-review-steps-wrong
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A generated solution says that a job starts with 72 records, removes 16, then divides the reported remainder of 54 into 6 groups of 9. Which statement identifies the first error in the written reasoning?"
+    options:
+      - {
+          id: a,
+          text: "The starting count was used where the removal count was needed.",
+          correct: false,
+          feedback: "Both given counts are used in the right roles: subtract 16 from 72.",
+        }
+      - { id: b, text: "The removal step should leave 56 records.", correct: true }
+      - {
+          id: c,
+          text: "The division of the reported remainder should give 8 per group.",
+          correct: false,
+          feedback: "Dividing the reported 54 by 6 does give 9. Check how the reply obtained 54.",
+        }
+    solution: "The first mistake is that 72 minus 16 is 56. The division uses the wrong intermediate result."
+  - id: ttr-review-vote-plurality
+    dimension: conceptual
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 0.5
+    prompt: "Nine replies to a data problem give these final answers: 41, 17, 41, 23, 17, 41, 23, 17, 41. What integer does self-consistency return?"
+    answer: 41
+    tolerance: { abs: 0 }
+    solution: "The answer 41 has four votes, 17 has three, and 23 has two. The largest count wins even though four is less than half of nine."
+  - id: ttr-review-vote-complete
+    dimension: implementation
+    type: code_complete
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: "Fill the blank with a Python expression so every extracted document label adds one vote to its own count. Use the dictionary's `get` method to read the current count."
+    code: |
+      labels = ["receipt", "invoice", "receipt"]
+      counts = {}
+      for label in labels:
+          counts[label] = ____ + 1
+    accept: ["counts.get(label, 0)"]
+    solution: "Use `counts.get(label, 0)` to read that label's count, starting from zero when it first appears."
+  - id: ttr-review-vote-reset
+    dimension: implementation
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: |
+      A tally gives one vote to one of two labels for each sampled reply. It runs `counts[label] = 1` every time it sees a label, then compares the two entries. What failure can this cause?
+    options:
+      - {
+          id: a,
+          text: "It drops any label that appears only once from the dictionary.",
+          correct: false,
+          feedback: "An assignment creates a key if the label is new.",
+        }
+      - {
+          id: b,
+          text: "It makes the two counts equal when their true vote totals differ.",
+          correct: true,
+        }
+      - {
+          id: c,
+          text: "It adds a vote to both labels each time a new reply arrives.",
+          correct: false,
+          feedback: "The assignment touches only the entry for the current label.",
+        }
+    solution: "Each observed label's count is reset to 1 on every occurrence. The two observed labels then tie even if one appears more often."
+  - id: ttr-review-budget-attempts
+    dimension: implementation
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 0.5
+    prompt: "A model service has 190 tokens of total generation budget left. It reserves 45 tokens for every full attempt, regardless of how early an answer finishes. How many full attempts can it reserve? Enter an integer."
+    answer: 4
+    tolerance: { abs: 0 }
+    solution: "Four attempts reserve 180 tokens. A fifth raises the reservation to 225, which exceeds 190."
+  - id: ttr-review-checker-empty
+    dimension: transfer
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: |
+      A model generates three programs to count rows in a table. To qualify, a program must return 0 for an empty table and 3 for a table with three rows. Program A returns 0 and 4 on those inputs, program B returns 1 and 3, and program C returns 0 and 2. What can the checker return?
+    options:
+      - { id: a, text: "No program passes both tests.", correct: true }
+      - {
+          id: b,
+          text: "Program A passes because it handles empty input.",
+          correct: false,
+          feedback: "Program A returns 4 on the three-row input. Passing the empty-input test by itself is insufficient.",
+        }
+      - {
+          id: c,
+          text: "Program B passes because it counts three rows correctly.",
+          correct: false,
+          feedback: "Program B returns 1 on an empty table, where the expected count is 0.",
+        }
+    solution: "A and C return the wrong count for the three-row table, and B returns the wrong count for the empty table. None passes both tests."
+  - id: ttr-review-repeat
+    dimension: transfer
+    type: mc
+    role: review
+    difficulty: 3
+    est_minutes: 1
+    prompt: |
+      A model writes code to count the data rows in a spreadsheet. A sheet may begin with a header row containing column names. Two plausible routines count all rows and count only data rows, respectively. Which test would pass the second routine and fail the first?
+    options:
+      - {
+          id: a,
+          text: "Give it a sheet with two data rows and no header. Expect 2.",
+          correct: false,
+          feedback: "With no header, both routines count the same two rows.",
+        }
+      - { id: b, text: "Give it a sheet with two data rows and a header. Expect 2.", correct: true }
+      - {
+          id: c,
+          text: "Give it a sheet with no data rows and no header. Expect 0.",
+          correct: false,
+          feedback: "Both routines return 0 for this empty sheet.",
+        }
+    solution: "With a header and two data rows, counting every row gives 3. Counting only the two data rows gives 2."
+  - id: ttr-steps-recall-explain
+    knowledge_point: ttr-write-the-steps
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: "What does a chain of thought contain, and where does that material go relative to the final answer?"
+    rubric:
+      - {
+          id: contents,
+          criterion: "Explain that it contains intermediate reasoning steps.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: order,
+          criterion: "Say that those steps lead to the final answer and come before it.",
+          weight: 1,
+          required: true,
+        }
+    exemplar: "A chain of thought contains the intermediate reasoning steps that lead to a final answer. Those steps are written before the final answer."
+    solution: "Name the intermediate working and place it before the final result."
+  - id: ttr-steps-recall-prompt
+    knowledge_point: ttr-write-the-steps
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "What belongs before the new task in a chain-of-thought prompt written with demonstrations?"
+    options:
+      - {
+          id: a,
+          text: "Several drafts for the new task, with no final answers included.",
+          correct: false,
+          feedback: "Voting works with sampled replies for the current task. The prompt demonstration is a solved example.",
+        }
+      - {
+          id: b,
+          text: "A solved example that includes the working prior to its final answer.",
+          correct: true,
+        }
+      - {
+          id: c,
+          text: "A solved example that gives the final answer and leaves out its working.",
+          correct: false,
+          feedback: "Showing only the answer does not demonstrate the intermediate reasoning steps.",
+        }
+    solution: "Demonstrate the task in a solved example: write its intermediate working and then the final answer."
+  - id: ttr-steps-recall-check
+    knowledge_point: ttr-write-the-steps
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A reply gives a clear sequence of intermediate calculations before its final answer. What can you infer about correctness from the presence of those steps?"
+    options:
+      - {
+          id: a,
+          text: "The answer is correct if the final calculation uses the preceding result.",
+          correct: false,
+          feedback: "The preceding result may already be wrong.",
+        }
+      - {
+          id: b,
+          text: "The answer is correct if the reply puts its result on a separate line.",
+          correct: false,
+          feedback: "A separate line helps with extraction, but it can still contain a wrong value.",
+        }
+      - {
+          id: c,
+          text: "The steps show how the reply reaches its answer, which can still be wrong.",
+          correct: true,
+        }
+    solution: "Written intermediate results make errors easier to locate. The final result can still inherit an earlier error."
+  - id: ttr-vote-recall-explain
+    knowledge_point: ttr-vote-on-answers
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: "How does self-consistency get its candidate replies, and how does it select a final answer from them?"
+    rubric:
+      - {
+          id: draw,
+          criterion: "Say that it samples multiple reasoning replies to the same prompt.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: tally,
+          criterion: "Explain that it tallies the extracted final answers and chooses the most frequent answer.",
+          weight: 1,
+          required: true,
+        }
+    exemplar: "Sample several reasoning replies to the same prompt. Extract each final answer, give it one vote, and choose the answer with the most votes when there is a unique winner."
+    solution: "Describe both the repeated sampling and the vote over the extracted answers."
+  - id: ttr-vote-recall-clean
+    knowledge_point: ttr-vote-on-answers
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Two arithmetic replies give the same whole number, but one writes a trailing full stop. How should the self-consistency tally handle them?"
+    options:
+      - { id: a, text: "Give each reply a vote for the same number.", correct: true }
+      - {
+          id: b,
+          text: "Give only one vote because the numerical answers agree.",
+          correct: false,
+          feedback: "Duplicates supply evidence of agreement. Both replies cast votes.",
+        }
+      - {
+          id: c,
+          text: "Give each reply a vote for a separate answer string.",
+          correct: false,
+          feedback: "The task treats a trailing full stop as punctuation. The extracted numbers should share a count.",
+        }
+    solution: "Put the extracted answers in a common format and count both replies for the same number."
+  - id: ttr-vote-recall-routes
+    knowledge_point: ttr-vote-on-answers
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Two sampled replies use different calculations and end with the same extracted answer. What is the effect on the vote?"
+    options:
+      - {
+          id: a,
+          text: "The two replies are counted together as just one vote.",
+          correct: false,
+          feedback: "Sharing an answer pools the votes without dropping either reply.",
+        }
+      - {
+          id: b,
+          text: "The calculations are counted as votes for separate answers.",
+          correct: false,
+          feedback: "The unit being tallied is the extracted final answer.",
+        }
+      - { id: c, text: "The shared answer's tally increases by two votes.", correct: true }
+    solution: "Replies that take different paths can still agree. Each reply contributes one vote to its final answer."
+  - id: ttr-budget-recall-explain
+    knowledge_point: ttr-spend-a-budget
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: "What does a generation budget cap, and what trade-off does it create when you plan several attempts?"
+    rubric:
+      - {
+          id: cap,
+          criterion: "Say that it caps the total number of new tokens generated for one prompt.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: split,
+          criterion: "Explain that the same allowance can go to one longer attempt or be split among shorter attempts.",
+          weight: 1,
+          required: true,
+        }
+    exemplar: "A generation budget caps the total number of new tokens for one prompt. You can give one attempt a larger token cap or divide the allowance among several attempts with smaller caps."
+    solution: "Name the total generated tokens and explain the choice between more room in one reply and room for multiple replies."
+  - id: ttr-budget-recall-check
+    knowledge_point: ttr-spend-a-budget
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A model samples candidates and a program checks their answers. What distinguishes using that check for selection at inference from using it as a reward during training?"
+    options:
+      - {
+          id: a,
+          text: "Selection uses the checker to decide which reply to return.",
+          correct: true,
+        }
+      - {
+          id: b,
+          text: "Selection uses the checker to update the model's weights.",
+          correct: false,
+          feedback: "Updating weights with the checker reward is a training use.",
+        }
+      - {
+          id: c,
+          text: "Selection uses the checker score as the number of replies to generate.",
+          correct: false,
+          feedback: "The test judges the candidates. The generation budget determines how many attempts can fit.",
+        }
+    solution: "At inference the checker helps select a generated reply. The model's weights stay fixed."
+  - id: ttr-budget-recall-formula
+    knowledge_point: ttr-spend-a-budget
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A model makes $n$ attempts with a cap of $c$ generated tokens per attempt. Type an expression in `n` and `c` for the maximum total number of generated tokens. Use `*` for multiplication."
+    answer: "n*c"
+    variables: { n: [2, 10], c: [20, 100] }
+    solution: "Every attempt can use up to $c$ tokens, so the maximum for $n$ attempts is $n$ times $c$."
+  - id: ttr-final
+    dimension: conceptual
+    type: explain
+    role: core
+    difficulty: 2
+    est_minutes: 1
+    prompt: "Explain what a chain-of-thought reply puts before the answer, how self-consistency combines several replies, and how an inference-time checker could choose a different answer."
+    rubric:
+      - {
+          id: steps,
+          criterion: "Say that the reply includes intermediate reasoning steps before the final answer.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: vote,
+          criterion: "Explain that each sampled reply votes for its final answer and the answer with the highest count wins if there is no tie.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: check,
+          criterion: "Explain that a checker can pick a passing candidate even if another answer gets more votes.",
+          weight: 1,
+          required: true,
+        }
+    exemplar: "A chain of thought writes intermediate reasoning steps before the final answer. Self-consistency draws several replies and chooses the most frequent extracted answer when there is a unique winner. A checker can test those replies and pick one that passes even if a failing answer got more votes."
+    solution: "Connect the working inside a reply, the vote across replies, and the use of an external correctness check."

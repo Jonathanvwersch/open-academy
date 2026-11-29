@@ -321,14 +321,23 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, implementation, transfer],
       prereqs: [{ id: prompting }, { id: rl-verifiable-rewards }],
+      encompassings: [{ id: prompting, weight: 0 }, { id: rl-verifiable-rewards, weight: 0.08 }],
       objectives:
         [
           {
-            text: "Compare chain of thought and self-consistency as test-time strategies",
+            text: "Explain how a worked demonstration prompts intermediate reasoning steps before a final answer",
             dimension: conceptual,
           },
+          {
+            text: "Extract and tally final answers from several sampled replies",
+            dimension: implementation,
+          },
+          {
+            text: "Choose how to allocate a generation budget and use a checker to select a passing reply",
+            dimension: transfer,
+          },
         ],
-      status: stub,
+      status: authored,
     }
   - {
       id: interpretability,

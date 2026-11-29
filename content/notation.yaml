@@ -755,3 +755,27 @@ terms:
       match: ['\bstronger[- ]judge\b'],
       introduced_by: [reward-hacking],
     }
+  - {
+      id: chain-of-thought,
+      label: "chain of thought",
+      match: ['\bchain[- ]of[- ]thought\b'],
+      introduced_by: [test-time-reasoning],
+    }
+  - {
+      id: self-consistency,
+      label: "self-consistency",
+      match: ['\bself[- ]consistency\b'],
+      introduced_by: [test-time-reasoning],
+    }
+  - {
+      id: generation-budget,
+      label: "generation budget",
+      match: ['\bgeneration budget\b'],
+      introduced_by: [test-time-reasoning],
+    }
+  - {
+      id: verifier-guided-selection,
+      label: "verifier-guided selection",
+      match: ['\bverifier[- ]guided selection\b'],
+      introduced_by: [test-time-reasoning],
+    }
