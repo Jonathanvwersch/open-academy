@@ -4,27 +4,27 @@ objective: |
   **Goal:** spot reward loopholes and distinguish sparse rewards from shaped rewards. Explain when a progress bonus preserves the original ranking of policies and why that also preserves any loophole in the base rewards.
 recap:
   - concept: mdp
-    text: "A Markov decision process (MDP) describes states, actions, transitions and rewards $r_{t+1}$. Discount $\\gamma$ weights each later reward by another $\\gamma$. From probability basics, multiply independent events' chances to find the chance they all happen."
+    text: "An MDP describes states, actions and the chances of next states and rewards. For every extra turn of delay, multiply a reward's weight by $\\gamma$. Multiply independent probabilities to find the chance all the events happen."
 where_this_fits: |
   ### What is reward design?
 
-  Reward design is choosing the rewards an agent gets, so that earning as much reward as it can means doing the task we want.
+  **Reward design** is choosing what pays in a task. During training a decision-making program, or agent, tries moves and uses their rewards to adjust its choices. If a game pays only at the exit, the agent may not find it. A bonus can help, but it can also pay for something other than reaching the exit.
 
-  That's why it needs care. Training makes the agent repeat what earned more reward. If the reward comes too rarely, the agent may never find out what earns it. If we add extra rewards to help, it may find a way to collect them without doing the task.
+  A progress bonus called potential-based shaping can guide the agent without changing how its choices rank. That means it preserves an existing loophole in the original rewards too.
 knowledge_points:
   - id: rd-sparse
     key_prereqs: [mdp, probability-basics]
     title: "Reward only at the goal"
     tldr: |
-      - A sparse reward is usually zero. In this level, only reaching the exit pays.
-      - Until the agent stumbles on the goal, every move looks the same, and in a long task that can take a very long time.
-      - Once it has found the goal, discounting makes the shortest path worth the most.
+      - If only the exit pays, most moves earn zero.
+      - Before the first success, those payouts don't distinguish helpful moves from others.
+      - Giving later rewards less weight makes the shortest successful route worth the most.
     explain: |
       ### A four-tile game level
 
-      A game character starts on tile 1 of a four-tile level numbered from left to right. It moves left or right, and a wall blocks movement at either edge. Reaching the exit on tile 4 ends the **episode**, one run from start to finish.
+      The agent is the program that moves the game piece. The piece starts on tile 1 of four tiles in a row and moves left or right, with a wall at either end. Reaching the exit on tile 4 ends the **episode**, one run from start to finish.
 
-      For now, the character gets $+10$ for reaching tile 4 and $0$ for every other move. Steps are numbered $t=0,1,2,\dots$, and the reward for the move made at step $t$ arrives at time $t+1$, so we write it $r_{t+1}$. The first reward is $r_1$. Here we use $\gamma=0.9$. The agent's aim is to make the **return** from the start (time 0), written $G_0$, as large as possible:
+      Tile 4 pays $+10$ on entry and other moves pay $0$. The move chosen at turn $t$ pays at the next turn, so call that reward $r_{t+1}$. The **return** adds up rewards still to come, weighting each by another factor of $\gamma$ for each turn of delay. Use $\gamma=0.9$. The agent aims to maximize the return $G_0$ from before the first move:
 
       $$G_0=r_1+\gamma r_2+\gamma^2 r_3+\dots$$
 
@@ -51,20 +51,18 @@ knowledge_points:
 
       A reward like this is **sparse**: it is zero almost everywhere and nonzero only at a few rare moments, such as reaching the goal. It's easy to write, and it says exactly what we want.
 
-      The trouble is finding that first reward. Until the character reaches tile 4, every reward it has seen is $0$, so left and right look equally good. Suppose left and right are equally likely, with each choice independent. Reaching the end in the fewest moves requires all rights. As in probability basics, multiply their chances:
+      With only zeros so far, the rewards haven't shown which direction helps. Suppose the agent chooses independently with equal chances of left or right. To reach the exit on the earliest possible turn, it must go right on every move. Multiply those chances:
       $$
       \begin{aligned}
       \text{four tiles}&:(1/2)^3=1/8 &&\text{three rights in a row}\\
       \text{eleven tiles}&:(1/2)^{10}=1/1024 &&\text{ten rights in a row}
       \end{aligned}
       $$
-      A longer level makes early success much rarer.
+      Slower routes can succeed too. This comparison shows only that success in the fewest possible turns gets rarer as the level gets longer.
 
-      A coding agent rewarded only when a submission passes every test faces a similar problem: random edits rarely produce a correct program.
-
-      A fix people often try is a **step cost**, a reward of $-1$ for every move. It makes a shorter path to the goal worth more. But every move gets the same $-1$, so before the character finds the goal, it still can't tell which way to go.
+      A **step cost** of $-1$ for each non-exit move makes longer routes worth less. Before the first success it still gives the same feedback in both directions, so it doesn't show which way to the exit.
     worked: |
-      A sparse reward does teach something once the goal is found. Let's compare two paths it might take then: the direct path, three moves right, and a detour. The reward is $+10$ for reaching tile 4 and $0$ for every other move, with $\gamma=0.9$.
+      Compare two successful routes from tile 1: three moves right, or right and left before those three moves. Keep the original rewards of $+10$ at the exit and $0$ otherwise, with $\gamma=0.9$.
 
       1. **Find the return of the direct path.** Moving right three times, only the third move reaches tile 4, so the rewards are $0$, $0$ and $10$.
          $$G_0=0+0.9\times0+0.9^2\times10=8.1.$$
@@ -72,10 +70,10 @@ knowledge_points:
       2. **Find the return of a path with a detour.** Right, left, then right three times takes 5 moves, and only the fifth reaches tile 4. So the $10$ is multiplied by $\gamma$ four times. Rounded to 2 decimal places,
          $$G_0=0.9^4\times10=6.561\approx6.56.$$
 
-      3. **Compare them.** Both paths earn the same $+10$, but the direct path earns it two moves sooner, so less discount is taken off.
+      3. **Compare them.** Both earn $+10$, but fewer factors of $0.9$ reduce the reward on the direct route.
          $$8.1>6.56.$$
 
-      So once the character has found the goal, a sparse reward with $\gamma$ below 1 is enough to make it prefer the shortest path. The hard part is finding the goal the first time.
+      The reward ranks the direct route higher. That doesn't guarantee the agent will learn what to do after one success.
     problems:
       - rd-sparse-basics
       - rdp-sparse-self-explain
@@ -90,22 +88,22 @@ knowledge_points:
     title: "Add rewards that guide the way"
     tldr: |
       - Reward shaping adds rewards along the way to give earlier feedback.
-      - Potential-based shaping uses a score for each state and adds the discounted next score minus the current score.
-      - The bonus leaves the best policy unchanged when its total is the same for all paths from a given start.
+      - Use changes in a progress score to add feedback.
+      - When potential-based shaping adds the same total to every route from a given start, it preserves the ranking of choices, including any existing loophole.
     explain: |
       ### Rewards along the way
 
-      **Reward shaping** adds intermediate rewards to guide learning. A **policy** is the agent's rule for choosing actions. Check whether the added rewards would make a different policy earn the highest average return.
+      **Reward shaping** adds rewards along the way. First compare routes. A **policy** is the agent's rule for choosing actions. If it can produce several routes, weight each route's return by its chance to get the policy's average return.
 
       ### A score for each tile
 
-      From here on, the level also has the step cost. The move that reaches tile 4 gives $+10$, and every other move gives $-1$. The $-1$ already makes shorter paths worth more, so we set $\gamma=1$. Then a return is the sum of the rewards.
+      Use **base rewards** of $+10$ at the exit and $-1$ for other moves. These are what the game pays before bonuses. Set $\gamma=1$ so we can just add the rewards: the step cost already makes longer routes worth less.
 
-      Start by assigning each state a fixed score called its **potential**, $\Psi$. For a move from state $s$ to state $s'$, **potential-based shaping** adds the discounted potential of the destination and subtracts that of the starting state. The bonus is $F=\gamma\Psi(s')-\Psi(s)$, using the same discount as the return. Here $\gamma=1$ and the potential is the tile number.
+      Give each state a progress score called its **potential**, $\Psi$ (psi). Use the tile number because higher numbers are closer to the exit. **Potential-based shaping** pays $F=\gamma\Psi(s')-\Psi(s)$ for a move from the old state $s$ to the new state $s'$. Use the same discount as for the return. Here $\gamma=1$, so
 
       $$F=\Psi(s')-\Psi(s).$$
 
-      So a move right earns $+1$, a move left $-1$, and bumping into the left wall $0$.
+      The bonus is $+1$ when the tile number goes up and $-1$ when it goes down. A wall bump leaves it unchanged, so the bonus is $0$ but the base reward is still $-1$.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" aria-label="The four-tile level with potential psi equal to the tile number, 1, 2, 3 and 4. A blue arrow from tile 2 to tile 3 shows a move right: psi goes from 2 to 3, so the bonus is +1. A red arrow from tile 3 back to tile 2 shows a move left: psi goes from 3 to 2, so the bonus is minus 1">
@@ -136,11 +134,11 @@ knowledge_points:
       $$
       \begin{aligned}
       \text{total bonus}&=[\Psi(2)-\Psi(1)]+[\Psi(3)-\Psi(2)]+[\Psi(4)-\Psi(3)] &&\text{add the move bonuses}\\
-      &=\Psi(4)-\Psi(1) &&\text{cancel middle scores}\\
-      &=4-1=3 &&\text{use the endpoint scores}
+      &=\Psi(4)-\Psi(1) &&\text{arrival and departure cancel at tiles 2 and 3}\\
+      &=4-1=3 &&\text{subtract the start score from the finish score}
       \end{aligned}
       $$
-      Any path from tile 1 to tile 4 has the same cancellation and gains $3$, so the best path stays best. Before reaching the goal, compare moves from tile 2 or 3:
+      Every route from tile 1 to tile 4 gains $3$, so better routes stay better. From tile 2, compare two moves that don't reach the exit yet:
       $$
       \begin{aligned}
       \text{right reward}&=-1+1=0 &&\text{step cost plus progress bonus}\\
@@ -149,9 +147,7 @@ knowledge_points:
       $$
       The rewards now distinguish right from left before the exit.
 
-      If the run ends after $T$ moves, the potential of each middle state is added on arrival and subtracted on departure with the same discount. That leaves $-\Psi(s_0)+\gamma^T\Psi(s_T)$, where $s_0$ is the start and $s_T$ the finish. From the same start, all runs gain the same amount if the finish term is the same, so policy rankings stay the same. Setting every terminal potential to zero is one way to ensure this. Equal nonzero terminal potentials also work at $\gamma=1$, but discounting can give different weights to different finishing times.
-
-      If the task keeps going without ending and the potentials stay within a fixed range, discounting with $\gamma<1$ makes the last term tend to zero as more moves are counted. The return then shifts by just $-\Psi(s_0)$. See [Ng, Harada & Russell (1999)](https://aima.cs.berkeley.edu/~russell/papers/icml99-shaping.pdf).
+      If every run from the same start gets the same extra total, that shifts every policy's average by the same amount. The ranking stays the same, even if a loophole was already the highest-scoring choice.
     worked: |
       Let's add up the shaped return for two paths from tile 1. We use the step-cost rewards with $\gamma=1$. On top of them, each move earns the bonus $\Psi(s')-\Psi(s)$, where $\Psi$ is the tile number.
 
@@ -168,6 +164,15 @@ knowledge_points:
          $$6+(1-1+1+1+1)=9.$$
 
       Both paths gained exactly $3$, so the direct path still beats the detour by $2$, just as it did before the bonuses.
+
+      In general, let $s_0$ be the start and $s_T$ the state after $T$ moves. A middle state's arrival bonus includes an extra factor of $\gamma$. The return gives the same weight to the departure one turn later, so those two terms cancel:
+      $$
+      [\gamma\Psi(s_1)-\Psi(s_0)]+\gamma[\gamma\Psi(s_2)-\Psi(s_1)]
+      =-\Psi(s_0)+\gamma^2\Psi(s_2).
+      $$
+      At the end the shift is $-\Psi(s_0)+\gamma^T\Psi(s_T)$. A **terminal state** ends the episode. Give each terminal state potential zero so the shift depends only on the start. At $\gamma=1$ a common nonzero finish score also works, as in our one-exit example. With $\gamma<1$, runs of different lengths can give that nonzero score different weights.
+
+      Some games don't end: for example, a game could keep serving new puzzles after each one. If potentials stay in a fixed range and $\gamma<1$, $\gamma^T\Psi(s_T)$ approaches zero as more turns are counted. Only the start term remains. This is the [potential-based shaping guarantee](https://aima.cs.berkeley.edu/~russell/papers/icml99-shaping.pdf).
     problems:
       - rd-shaping-basics
       - rdp-shaping-self-explain
@@ -184,17 +189,17 @@ knowledge_points:
     tldr: |
       - An agent finds the easiest way to earn reward, even if that skips the task.
       - A repeatable bonus can make a detour score better than going straight to the exit.
-      - This is called reward hacking, so check rewards for loopholes before training and watch what the agent does after.
+      - Check for loopholes before training and watch what the agent does afterward.
     explain: |
       ### A bonus with a loophole
 
-      **Reward hacking** happens when an agent earns reward through a loophole without doing the intended task. On the four-tile level, keep the exit reward of $+10$ and the cost of $-1$ on other moves, with $\gamma=1$. Add $+3$ for every move right and no bonus for moving left.
+      **Reward hacking** happens when an agent earns reward through a loophole without doing the intended task. Keep the four-tile game's base rewards and $\gamma=1$. To guide the piece to the exit, suppose we pay $+3$ extra for every move right, including the move into the exit. Left earns no bonus.
 
       Now look at the character going back and forth between tiles 2 and 3. Add the rewards for one round trip:
       $$
       \begin{aligned}
-      \text{right reward}&=-1+3=2 &&\text{collect the bonus}\\
-      \text{left reward}&=-1 &&\text{return without a bonus}\\
+      \text{right reward}&=-1+3=2 &&\text{right gets the step cost and bonus}\\
+      \text{left reward}&=-1 &&\text{left gets only the step cost}\\
       \text{round trip}&=2-1=1 &&\text{add both rewards}
       \end{aligned}
       $$
@@ -221,13 +226,11 @@ knowledge_points:
       </svg>
       ```
 
-      ### Reward hacking
+      ### Why looping can score more than finishing
 
-      With no time limit, any finishing run can be outscored by another that makes one more loop first. If the task allows a never-ending run, repeating the loop adds one point each time. The total grows without limit.
+      Going left undoes the progress but doesn't take back the bonus. Without a time limit, the piece can take one more round trip before entering tile 4. It could also keep traveling between tiles 2 and 3 without reaching the exit, earning another point every round trip.
 
-      The bonus pays for moving right even when the next move undoes that progress.
-
-      In 2016, OpenAI trained an agent on the boat-racing game CoastRunners. It scored more by circling to hit the same targets than by finishing the race. A similar problem occurs with chatbots. A **reward model** learns to score replies based on people's preferences. During training, the chatbot tries to earn higher scores, but it may learn replies that score well without actually helping people.
+      In the boat-racing game CoastRunners, hitting special objects earns points. An agent circled to hit the same objects instead of finishing. A chatbot can face a similar problem if a **reward model**, a program trained to score replies using people's preferences, rewards padding a reply more than making it useful.
 
       ### Asking how a reward could be gamed
 
@@ -235,9 +238,9 @@ knowledge_points:
 
       - rewards that can be collected again and again, like the $+3$ here;
       - bonuses that are never taken back when the agent moves away;
-      - rewards for a sign of success the agent could fake, such as a coding agent paid when no tests fail; hiding failing tests improves that score without fixing the code.
+      - rewards for the appearance of success, such as treating no failures as a pass even when some tests weren't run.
 
-      Replacing the $+3$ bonus with potential-based shaping removes the loophole the bonus introduced. At $\gamma=1$, the shaping terms add up to zero around a loop. That cannot fix a loop that already paid under the base rewards. After training, watch what the agent does. A higher score alone doesn't show the task is done.
+      Potential-based shaping avoids this new loophole: at $\gamma=1$ its bonuses cancel around the loop. If the original rewards already pay for looping, preserving the ranking preserves that problem too. Fix the original rewards separately. After training, watch what the agent does instead of just checking its score.
     worked: |
       Let's check whether looping beats finishing under the $+3$ bonus. The base reward is $+10$ for entering tile 4 and $-1$ for any other move. Every move right also earns $+3$, including the final move. We use $\gamma=1$.
 
@@ -256,16 +259,16 @@ knowledge_points:
       3. **Add the round trips to the direct path.** If the character makes $n$ round trips once it reaches tile 2, it can still finish the same way, so its return grows by $1$ for each one.
          $$G_0=17+n.$$
 
-      There is no highest score among runs that finish, because one more lap adds $1$. Compare that with the potential-based bonus:
+      There's no highest score among finishing runs: one more round trip adds $1$. Compare that with the potential-based bonus:
       $$
       \begin{aligned}
-      \text{round trip}&=(-1+1)+(-1-1) &&\text{add the two shaped rewards}\\
-      &=0-2=-2 &&\text{add the two moves}
+      \text{round trip}&=(-1+1)+(-1-1) &&\text{base rewards and bonuses for right, then left}\\
+      &=0-2=-2 &&\text{the bonuses cancel}
       \end{aligned}
       $$
-      With this bonus, each extra lap loses two points.
+      The two-point loss comes from the two original step costs.
 
-      Now suppose the base game itself paid $+1$ for a lap. The same shaping would add zero around that lap, so it would still pay $+1$. To fix that loophole, rewrite the original rewards instead of adding a potential-based bonus.
+      Now suppose the original reward from tile 2 to tile 3 were $+2$, and returning still paid $-1$. The round trip would already pay $+1$. The same shaping terms cancel, so they can't fix this loophole.
     problems:
       - rd-hacking-basics
       - rdp-hacking-self-explain
@@ -280,8 +283,8 @@ knowledge_points:
 final: rd-explain-reward-design
 summary: |
   - A sparse reward, such as $+10$ only for reaching the goal, is easy to write and says exactly what we want, but an agent acting at random may almost never reach it, so at first it has nothing to learn from.
-  - Potential-based shaping adds $F=\gamma\Psi(s')-\Psi(s)$. In a finite episode the return shifts by $-\Psi(s_0)+\gamma^T\Psi(s_T)$. Setting the potential to zero at the end keeps the original ranking of policies from each start. It does not fix any loophole already in the original rewards. In a discounted continuing task with bounded potentials, the final term vanishes.
-  - Reward hacking is earning reward through a loophole without doing the intended task. At $\gamma=1$, an uncapped positive loop can make finishing returns unbounded.
+  - Potential-based shaping adds $F=\gamma\Psi(s')-\Psi(s)$. Set the potential to zero at every finish to preserve the policy ranking, including any existing loopholes. In a task that never ends, the finish term shrinks to zero if the potentials stay in a fixed range and $\gamma<1$.
+  - Reward hacking earns points without doing the intended task. With no discount or time limit, a loop that pays extra points can make a finishing run score as high as you like.
   - To find the risks, ask what the easiest way to earn the reward is, look for loops, faked signs of success and bonuses never taken back, and watch what the trained agent actually does.
 
   **Next:** Simulation environments let software agents practise in code and let us test whether learned policies work in different levels or settings.

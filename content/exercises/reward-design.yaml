@@ -689,7 +689,7 @@ exercises:
     role: core
     difficulty: 2
     est_minutes: 4
-    prompt: A team trains a coding agent to fix a bug using a series of edits. Explain why rewarding it only when all tests pass can be hard to learn from, how the team could add progress rewards without changing which behavior is best, and how the agent could exploit a careless bonus.
+    prompt: A team trains a coding agent to fix a bug using a series of edits. Explain why rewarding it only when all tests pass can be hard to learn from, how to use a progress score such as the number of passing tests without changing which behavior is best, and how the agent could exploit a careless bonus.
     rubric:
       - id: r1
         criterion:
