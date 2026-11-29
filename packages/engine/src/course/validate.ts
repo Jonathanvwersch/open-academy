@@ -22,6 +22,8 @@ const SVG_COLOR_PROPERTIES = new Set([
 ]);
 const LESSON_CONTEXT_PROMPT =
   /worked example|\bthe worked\b|\bin steps? \d|\bsteps? \d\b|\bthis step\b|\bin the picture\b|\bin the table\b|\bthe lesson'?s?\b|\bin the lesson\b|taught in the lesson|the car example|\bthe [\w-]+ (?:example|picture|argument|calculation)\b|\bthe example's\b/i;
+const SHARED_CONTEXT_REFERENCE =
+  /\b(?:in|from|according to|using) the (table|picture|example|argument|calculation)\b/gi;
 const MATH_PROSE_KEYS = new Set([
   'criterion',
   'exemplar',
@@ -242,7 +244,12 @@ function addIssue(issues: ContentIssue[], file: string, id: string, message: str
 
 type ExerciseDefinition = ContentSourceData['exercises'][number]['value'];
 
-function validateExerciseRules(exercise: ExerciseDefinition, file: string, issues: ContentIssue[]) {
+function validateExerciseRules(
+  exercise: ExerciseDefinition,
+  file: string,
+  issues: ContentIssue[],
+  { sharedContext }: { sharedContext?: string } = {},
+) {
   if (exercise.type === 'explain') {
     const requiredCount = exercise.rubric.filter((criterion) => criterion.required).length;
     const totalCount = exercise.rubric.length;
@@ -334,10 +341,16 @@ function validateExerciseRules(exercise: ExerciseDefinition, file: string, issue
       }
     }
   }
+  const prompt =
+    sharedContext === undefined
+      ? exercise.prompt
+      : exercise.prompt.replace(SHARED_CONTEXT_REFERENCE, (reference, item: string) =>
+          new RegExp(`\\b${item}\\b`, 'i').test(sharedContext) ? '' : reference,
+        );
   if (
     exercise.role !== 'diagnostic' &&
     !exercise.lesson_only &&
-    LESSON_CONTEXT_PROMPT.test(exercise.prompt)
+    LESSON_CONTEXT_PROMPT.test(prompt)
   ) {
     addIssue(
       issues,
@@ -574,7 +587,7 @@ export function validateContent(data: ContentSourceData): ContentIssue[] {
         addIssue(issues, file, exercise.id, 'duplicate exercise id');
       }
       seenExercises.add(exercise.id);
-      validateExerciseRules(exercise, file, issues);
+      validateExerciseRules(exercise, file, issues, { sharedContext: value.context });
       if (isTemplate(exercise)) {
         addIssue(issues, file, exercise.id, 'multistep part exercise must not be a template');
       }

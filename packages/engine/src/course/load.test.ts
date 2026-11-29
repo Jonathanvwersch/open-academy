@@ -2,7 +2,13 @@ import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promis
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { expect, it } from 'vitest';
+import { parse, stringify } from 'yaml';
 import { ContentValidationError, loadContentFromDirectory, parseCourses } from './load.js';
+
+type FixtureMultistepDocument = {
+  context: string;
+  parts: Array<{ exercise: { prompt: string } }>;
+};
 
 async function readPackFiles(root: string): Promise<Record<string, string>> {
   return Object.fromEntries(
@@ -59,6 +65,21 @@ it('indexes multistep parts without adding them to regular exercise pools', asyn
       .get('gradients')
       ?.some(({ id }) => id === 'fixture-multistep-gradient'),
   ).toBe(false);
+});
+
+it('allows a part prompt to refer to a table in multistep context', async () => {
+  const files = await readPackFiles(resolve('tests/fixtures/content'));
+  const path = 'multisteps/fixture-gradient-path.yaml';
+  const multistep = parse(files[path] ?? '') as FixtureMultistepDocument;
+  const firstPart = multistep.parts[0];
+  if (!firstPart) throw new Error('Fixture multistep has no parts');
+  multistep.context +=
+    '\n\nThe table lists the derivative of L with respect to w1 at w1=2.\n\n| Quantity | Value |\n| --- | --- |\n| Derivative | $4$ |';
+  firstPart.exercise.prompt =
+    'What is the derivative of $L$ with respect to $w_1$ at $w_1=2$, as shown in the table?';
+  files[path] = stringify(multistep);
+
+  expect(() => parseCourses(files)).not.toThrow();
 });
 
 it('validates multistep parts against the outline and exercise rules', async () => {
