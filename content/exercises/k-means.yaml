@@ -6,17 +6,17 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 0.5
-    prompt: "You use k-means to group unlabelled account activity vectors into four clusters. Which quantity should be as small as possible?"
+    prompt: "You use k-means to group app accounts into four clusters based on their saved-search counts. Which quantity should be as small as possible?"
     options:
       - {
           id: "a",
-          text: "The sum of squared distances from accounts to the overall mean.",
+          text: "The sum of squared distances from the counts to the mean across all accounts.",
           correct: false,
-          feedback: "The overall mean describes the whole dataset and stays fixed when the groups change.",
+          feedback: "The mean across all accounts stays fixed when the groups change.",
         }
       - {
           id: "b",
-          text: "The sum of squared distances from accounts to their own centres.",
+          text: "The sum of squared distances from the counts to their own group centres.",
           correct: true,
           feedback: "This score measures the spread around each group's own centre.",
         }
@@ -37,7 +37,7 @@ exercises:
     options:
       - {
           id: "a",
-          text: "Its signed difference is squared, so either side of the centre adds a cost.",
+          text: "Subtracting the centre gives $-1$, which becomes positive when squared.",
           correct: true,
         }
       - {
@@ -48,9 +48,9 @@ exercises:
         }
       - {
           id: "c",
-          text: "Its signed difference is averaged with the other account's difference.",
+          text: "Its difference from the centre is averaged with the other account's difference.",
           correct: false,
-          feedback: "Averaging the signed differences would cancel them here. Distortion adds squared differences.",
+          feedback: "Averaging $-1$ and $1$ would give zero. Distortion adds squared differences.",
         }
     solution: "The difference $0-1$ is $-1$, and squaring it gives a contribution of $1$."
     lesson_only: true
@@ -98,23 +98,23 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 1
-    prompt: "A mail app has a feature vector and a human spam-or-legitimate label for every email in its training set. Its goal is to predict that human label for new emails. Which plan uses the information that directly serves this goal?"
+    prompt: "A mail app has measurements for each past email and a human decision about whether the email is spam. The app needs to predict those decisions for new emails. Which plan uses the known answers to learn how to make that prediction?"
     options:
       - {
           id: "a",
-          text: "Fit two k-means centres to the features and use their cluster IDs as predictions.",
+          text: "Use k-means to split the emails into two groups and predict the group numbers.",
           correct: false,
-          feedback: "The two cluster IDs come from distances. A matching number of groups does not tell you which messages humans labelled as spam.",
+          feedback: "The two group numbers come from distances. A matching number of groups does not tell you which messages people marked as spam.",
         }
       - {
           id: "b",
-          text: "Fit two k-means centres to the features and use distance to a centre as a spam score.",
+          text: "Use k-means to find two groups and use distance to a centre as a spam score.",
           correct: false,
-          feedback: "Distances describe how well a feature vector fits a group. They give no measure of agreement with human labels.",
+          feedback: "Distance describes how well an email fits a group. This plan never uses the known human decisions.",
         }
       - {
           id: "c",
-          text: "Fit a supervised model to the features using the human labels as targets.",
+          text: "Use supervised learning with the email measurements and the known spam decisions.",
           correct: true,
         }
     solution: "The known answers are the human spam decisions, so supervised learning can fit a rule to predict those answers. K-means groups points by their feature distances."
@@ -124,7 +124,7 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A k-means run uses squared Euclidean distance to group app sessions. Every session has been assigned, and each group has at least one member. How does the run update a centre?"
+    prompt: "K-means groups app sessions using their search and click counts and squared Euclidean distance. Every session has been assigned, and each group has at least one member. How does k-means update a centre?"
     options:
       - {
           id: "a",
@@ -151,7 +151,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Starting at centres $0$ and $7$, k-means puts the account with $2$ saved searches in the first group. Why does that choice use the centre at $0$ before the centre moves to $1$?"
+    prompt: "In a k-means round, the centres start at $0$ and $7$. The first centre ends the round at $1$. Why do you use $0$ when deciding whether the point at $2$ belongs to the first group?"
     options:
       - {
           id: "a",
@@ -234,7 +234,7 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Three k-means runs on the same unlabelled documents use the same number of clusters and different starting centres. Their group memberships have stopped changing. Which rule chooses a run according to the k-means objective?"
+    prompt: "Three k-means runs group the same documents by their word counts. They use the same number of clusters and different starting centres. Their group memberships have stopped changing. Which rule chooses a run according to the k-means objective?"
     options:
       - {
           id: "a",
@@ -408,7 +408,7 @@ exercises:
     role: review
     difficulty: 2
     est_minutes: 1
-    prompt: "A cluster's app sessions have download counts $3$ and $9$. What is the cluster's within-cluster variation under the ordered-pair definition with squared Euclidean distance?"
+    prompt: "A cluster's app sessions have download counts $3$ and $9$. To find its within-cluster variation, add the squared straight-line distances from each count to each count, including itself, then divide by the number of sessions. What is the result?"
     answer: 36
     tolerance: { abs: 0.000001 }
     solution: "The two directions between the sessions each contribute $6^2=36$, and each self-pair contributes zero. Divide $72$ by $2$ to get $36$."
@@ -421,7 +421,7 @@ exercises:
       - {
           answer: 18,
           category: "misapplied_technique",
-          feedback: "That is the point-to-centre score. The ordered-pair version is twice as large at the mean.",
+          feedback: "That is the point-to-centre score. Within-cluster variation is twice as large when the centre is at the mean.",
         }
   - id: km-review-update-cost
     dimension: math
@@ -429,7 +429,7 @@ exercises:
     role: review
     difficulty: 3
     est_minutes: 1
-    prompt: "In a k-means round on search-query lengths, the centre at $1$ receives queries of lengths $1$ and $5$ tokens. Holding these assignments fixed, by how much does updating this centre decrease the group's contribution to distortion using squared Euclidean distance?"
+    prompt: "In a k-means round on search-query lengths, the centre at $1$ receives a one-word query and a five-word query. Holding these assignments fixed, by how much does updating this centre decrease the group's contribution to distortion using squared Euclidean distance?"
     answer: 8
     tolerance: { abs: 0.000001 }
     solution: "The old centre scores $0+16=16$. The new mean is $3$, which scores $4+4=8$, so the score decreases by $8$."
@@ -518,9 +518,9 @@ exercises:
         }
       - {
           id: "b",
-          text: "The updated centroid.",
+          text: "The updated group centre.",
           correct: false,
-          feedback: "A centroid gives a centre location for one group.",
+          feedback: "An updated centre gives the location of one group's mean.",
         }
       - { id: "c", text: "The total distortion.", correct: true }
     solution: "Distortion adds the contributions of all data points, so it gives one score for the whole grouping."
@@ -670,7 +670,7 @@ exercises:
     role: core
     difficulty: 2
     est_minutes: 2
-    prompt: "You want to use k-means to group unlabelled usage vectors into a fixed number of nonempty groups. Explain how you score a grouping, how you carry out one round, and how you pick a result if you start the algorithm several times."
+    prompt: "You want to use k-means to put app accounts into a fixed number of nonempty groups based on measurements such as saved-search counts. Explain how you score a grouping, carry out one round, and choose a result after trying different starting centres."
     rubric:
       - {
           id: "score",
@@ -692,8 +692,8 @@ exercises:
         }
       - {
           id: "choose",
-          criterion: "Keep the completed run with the lowest final distortion.",
+          criterion: "Keep the run with the lowest distortion after the assignments in each run stop changing.",
           weight: 1,
           required: true,
         }
-    exemplar: "Add the squared straight-line distances from all points to their assigned centres to get distortion. A round assigns each point to its nearest current centre, then moves each centre to the mean of its assigned points, one coordinate at a time. Keep the completed run with the lowest distortion."
+    exemplar: "Add the squared straight-line distances from all points to their assigned centres to get distortion. A round assigns each point to its nearest current centre, then moves each centre to the mean of its assigned points, one coordinate at a time. Continue each run until its assignments stop changing, then keep the run with the lowest distortion."

@@ -355,6 +355,7 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math, implementation]
     prereqs: [{ id: vectors }, { id: what-is-ml }]
+    encompassings: [{ id: vectors, weight: 0.09 }, { id: what-is-ml, weight: 0.02 }]
     objectives:
       [
         {
