@@ -6,6 +6,36 @@ avoid:
     use: 'write "learning rate" or $\eta$'
 terms:
   - {
+      id: iterative-policy-evaluation,
+      label: "iterative policy evaluation",
+      match: ['\biterative policy evaluation\b'],
+      introduced_by: [dynamic-programming],
+    }
+  - {
+      id: policy-improvement,
+      label: "policy improvement",
+      match: ['\bpolicy[- ]improvement\b'],
+      introduced_by: [dynamic-programming],
+    }
+  - {
+      id: generalized-policy-iteration,
+      label: "generalized policy iteration",
+      match: ['\bgenerali[sz]ed policy iteration\b'],
+      introduced_by: [dynamic-programming],
+    }
+  - {
+      id: policy-iteration,
+      label: "policy iteration",
+      match: ['\bpolicy[- ]iteration\b'],
+      introduced_by: [dynamic-programming],
+    }
+  - {
+      id: value-iteration,
+      label: "value iteration",
+      match: ['\bvalue[- ]iteration\b'],
+      introduced_by: [value-functions, dynamic-programming],
+    }
+  - {
       id: python-random-seed,
       label: "Python's random.seed",
       match: ['\brandom\.seed\('],
