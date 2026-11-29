@@ -75,6 +75,9 @@ exercises:
       x1: { min: 0, max: 4, step: 1 }
       y1: { min: 0, max: 4, step: 1 }
       s: { min: 1, max: 4, step: 1 }
+    constraints:
+      - "x1 != 2 * s"
+      - "y1 != s"
     common_wrong:
       - answer_expr: "7 * s"
         category: math_error
