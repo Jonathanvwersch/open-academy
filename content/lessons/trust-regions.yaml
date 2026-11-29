@@ -68,7 +68,7 @@ knowledge_points:
     explain: |
       ### Compare an action with the usual return
 
-      KL divergence tells us how much a candidate changes the old policy's choices. Now we want to know whether those changes look like an improvement.
+      KL tells us how much the choices change. Now let's see whether the change looks like an improvement.
 
       The **advantage** of an action in a state is the expected return if we take that action now minus the expected return if the old policy picks what to do now. In both cases the old policy makes all later choices.
 
