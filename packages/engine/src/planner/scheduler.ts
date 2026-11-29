@@ -1538,7 +1538,8 @@ function packWeekday(
       .find(
         ({ candidate, overdue }) =>
           canAdd(candidate) &&
-          (candidate.remediation ||
+          (selectedMultisteps === 0 ||
+            candidate.remediation ||
             overdue ||
             reviewMinutes + candidate.adjustedMinutes <= reviewCap),
       )?.candidate;
