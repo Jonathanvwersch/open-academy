@@ -10,9 +10,9 @@ The repo also includes a sample web app, a sample API and a full AI course, so y
 
 ## How the engine works
 
-**Knowledge graph.** Each topic lists the topics it needs first. A topic unlocks only when every topic below it in the graph is done, all the way down. Topics also record which earlier topics they practise implicitly, with a weight for each.
+**Knowledge graph.** Each topic lists the topics it needs first. A topic unlocks only when all of its required prerequisites are done, all the way down the graph. Topics also record which earlier topics they practise implicitly, with a weight for each.
 
-**Placement.** A new learner can take a short diagnostic. Topics they show they know count as done, and the topics those depend on get credit too. If a placed topic later turns out to be shaky, the engine takes the credit back and sends the learner to the lesson.
+**Placement.** A new learner can take a short diagnostic. Topics they show they know count as done, and the topics those depend on get credit too. If the learner then struggles with a topic they placed out of, the engine can take that credit back and send them to the lesson.
 
 **Lessons.** A lesson is a few short steps. Each step has an explanation, a worked example and questions. A learner who fails a step twice gets a review of that step's key prerequisites before trying again.
 
@@ -24,7 +24,7 @@ The repo also includes a sample web app, a sample API and a full AI course, so y
 
 **XP and streaks.** Activities earn XP based on their planned time and score, with a bonus for a perfect score and a penalty for rushing through wrong answers.
 
-**Simulator.** A built-in learner simulator runs whole courses with different kinds of learners and checks the schedule for problems. Every engine change is compared against it.
+**Simulator.** A built-in learner simulator runs whole courses with different kinds of learners and checks the schedule for problems. We check engine changes against its reports.
 
 [How the engine works](packages/engine/HOW-IT-WORKS.md) covers every rule in detail and says which come from Math Academy and which numbers are our own.
 
@@ -35,6 +35,7 @@ The engine lives in [`packages/engine`](packages/engine) as `@open-academy/engin
 ```js
 import { createEngine, memoryStore, parseCourses } from '@open-academy/engine';
 
+// files maps each YAML path in a course pack to its text
 const engine = createEngine({ content: async () => parseCourses(files), store: memoryStore() });
 const learner = engine.learner({
   id: 'learner-1',
@@ -53,13 +54,13 @@ The [engine README](packages/engine/README.md) lists the entry points, the store
 | Path              | What's there                                                                     |
 | ----------------- | -------------------------------------------------------------------------------- |
 | `packages/engine` | The engine, the `academy` CLI and the learner simulator                          |
-| `apps/api`        | A sample API: sign-in, PostgreSQL storage, AI grading and the tutor              |
+| `apps/api`        | A sample API: sign-in, PostgreSQL storage and the tutor                          |
 | `apps/web`        | A sample React app built on that API                                             |
 | `content`         | A full AI course pack, from the maths through to LLMs and reinforcement learning |
 | `labs`            | Starter code and tests for the course's programming projects                     |
 | `packages/shared` | Small helpers shared by the two apps                                             |
 
-The sample app adds an optional AI tutor next to every lesson if you set an OpenAI API key. The tutor can see the question and the answer key, so it can explain and give hints. Grading is done by code.
+The sample app adds an optional AI tutor next to every lesson if you set an OpenAI API key. The tutor gives hints while you work on a question and walks through the solution once you've answered. Grading is done by code.
 
 ### The AI course
 
