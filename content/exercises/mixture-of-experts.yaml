@@ -349,9 +349,7 @@ exercises:
         weight: 1
         required: true
       - id: counts
-        criterion:
-          Distinguish $nC+nd$ stored parameters from $kC+nd$ active per token, for equal experts with $C$ parameters
-          and a bias-free width-$d$ router.
+        criterion: Explain that all expert parameters are stored, while only the chosen experts' parameters are active for one token. Both counts include the router.
         weight: 1
         required: true
       - id: balance
@@ -365,7 +363,7 @@ exercises:
         weight: 0.5
         required: false
     exemplar: The router scores all n experts, selects k for each token, and combines their outputs. With C parameters per expert and a bias-free width-d router, the layer stores nC+nd parameters but uses kC+nd per token. Different tokens can still crowd onto the same experts, leaving others idle and possibly creating device bottlenecks, so a balancing loss encourages sharing work while the main loss teaches prediction.
-    solution: Running only selected experts reduces work per token. The router also needs to spread tokens across experts to use them well and avoid bottlenecks.
+    solution: The router scores every expert, runs the selected ones, and combines their outputs. The layer stores every expert's parameters, while each token uses the router and only its selected experts. Tokens can still crowd onto the same experts, leaving others idle and the busiest device holding up the rest.
 
   - id: "moe-recall-route-say"
     dimension: "conceptual"

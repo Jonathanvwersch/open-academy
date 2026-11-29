@@ -51,6 +51,7 @@ The learner does the steps in order. Each step has a worked example, then questi
 
 - A step passes after 2 correct answers in a row. **[MA]** (the number 2 is ours)
 - Questions get harder after a correct answer and easier after a wrong answer.
+- Text answers ignore case and extra spaces by default. An exercise that asks for exact text, such as a tool call, checks case and the text within the answer. Numeric answers accept both minus-sign forms, `-` and `−`. **[Ours]**
 - A step earns 10 XP if it passes in 2 questions, 9 in 3, 8 in 4 and 7 in 5 or more. **[Ours]**
 - After 3 wrong answers on one step, the lesson stops. **[MA]** (the number 3 is ours) The learner can try the lesson again the next day.
 - If the lesson stops again at the same step or an earlier step, the engine opens a review for each key prerequisite of that step. **[MA]** The lesson stays locked until those reviews are done.

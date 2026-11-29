@@ -430,7 +430,19 @@ exercises:
     prompt: A top-k filter has already sorted token indices by decreasing probability in `order`. Complete `keep` so it contains the indices still eligible when the filter keeps `k` tokens, where $1\le k\le$ the vocabulary size.
     code: |
       keep = ____
-    accept: ["order[:k]", "order[0:k]"]
+    accept:
+      - order[:k]
+      - order[0:k]
+      - "order[:k:]"
+      - "order[0:k:]"
+      - order[:k:1]
+      - order[0:k:1]
+      - (order[:k])
+      - (order[0:k])
+      - (order[:k:])
+      - (order[0:k:])
+      - (order[:k:1])
+      - (order[0:k:1])
     solution: The first `k` sorted indices name the eligible tokens. The slice `order[:k]` takes those entries.
   - id: pd-topk-new-setting
     dimension: conceptual
@@ -746,7 +758,7 @@ exercises:
     prompt: "In one or two sentences, why can keeping a fixed number $k$ of tokens be a poor choice, and how are the kept tokens' probabilities adjusted before the draw?"
     rubric:
       - id: fixed
-        criterion: "Explain that with a clear favourite a fixed $k$ can keep very unlikely tokens, and with an even spread it can throw away tokens as likely as the ones kept."
+        criterion: "Explain one drawback of fixed $k$: with a clear favourite it can keep very unlikely tokens, or with an even spread it can discard tokens as likely as the ones kept."
         weight: 1
         required: true
       - id: normalise

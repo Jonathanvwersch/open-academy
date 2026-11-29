@@ -97,6 +97,7 @@ exercises:
     est_minutes: 2
     prompt: "For $f(x, y) = x^2 + 3y^2$, what is $\\nabla f$ at $(2, -1)$? Answer as `(a, b)`."
     accept: ["(4,-6)", "(4, -6)", "4,-6", "4, -6", "[4,-6]", "[4, -6]"]
+    regex: '^\s*\(\s*\+?4(?:\.0*)?\s*,\s*[-−]6(?:\.0*)?\s*\)\s*$'
     hints: ["$\\nabla f = (2x, 6y)$."]
     solution: "$(2\\cdot2,\\ 6\\cdot(-1)) = (4, -6)$."
   - id: dx-math-4
@@ -107,6 +108,7 @@ exercises:
     est_minutes: 3
     prompt: "For $f(w_1, w_2) = w_1^2 + 3w_1w_2$, compute $\\nabla f$ at $(w_1, w_2) = (1, 2)$. Answer as `(a, b)`."
     accept: ["(8,3)", "(8, 3)", "8,3", "8, 3", "[8,3]", "[8, 3]"]
+    regex: '^\s*\(\s*\+?8(?:\.0*)?\s*,\s*\+?3(?:\.0*)?\s*\)\s*$'
     solution: "$\\partial f/\\partial w_1 = 2w_1 + 3w_2 = 8$ and $\\partial f/\\partial w_2 = 3w_1 = 3$, so $\\nabla f = (8, 3)$."
   - id: grad-core-1
     dimension: math
@@ -116,6 +118,7 @@ exercises:
     est_minutes: 3
     prompt: "For $f(x, y) = x y^2 - 2x$, compute $\\nabla f(3, 1)$. Answer as `(a, b)`."
     accept: ["(-1,6)", "(-1, 6)", "-1,6", "-1, 6", "[-1,6]", "[-1, 6]"]
+    regex: '^\s*\(\s*[-−]1(?:\.0*)?\s*,\s*\+?6(?:\.0*)?\s*\)\s*$'
     hints: ["$\\partial f/\\partial x = y^2 - 2$.", "$\\partial f/\\partial y = 2xy$."]
     solution: "$(1 - 2,\\ 2\\cdot3\\cdot1) = (-1, 6)$."
   - id: grad-descent-direction
@@ -299,6 +302,7 @@ exercises:
     est_minutes: 2
     prompt: "For $f(x,y)=x^2+2y^2$, compute $\\nabla f$ at $P=(1.5,1)$. Answer as `(a, b)`."
     accept: ["(3,4)", "(3, 4)", "3,4", "3, 4", "[3,4]", "[3, 4]"]
+    regex: '^\s*\(\s*\+?3(?:\.0*)?\s*,\s*\+?4(?:\.0*)?\s*\)\s*$'
     hints: ["Differentiate with respect to x and y separately."]
     solution: "The partials are $2x=3$ and $4y=4$ at $P$, so in input order $\\nabla f(P)=(3,4)$."
   - id: gradp-component
@@ -325,6 +329,7 @@ exercises:
     est_minutes: 3
     prompt: "For $q(x,y,z)=x^2+yz$, compute $\\nabla q$ at $(1,2,3)$. Answer as `(a, b, c)`."
     accept: ["(2,3,2)", "(2, 3, 2)", "2,3,2", "2, 3, 2", "[2,3,2]", "[2, 3, 2]"]
+    regex: '^\s*\(\s*\+?2(?:\.0*)?\s*,\s*\+?3(?:\.0*)?\s*,\s*\+?2(?:\.0*)?\s*\)\s*$'
     hints: ["Take one partial for x, one for y and one for z."]
     solution: "The partials are $2x$, $z$ and $y$, so at $(1,2,3)$ the gradient is $(2,3,2)$."
   - id: gradp-flat-point
@@ -335,6 +340,7 @@ exercises:
     est_minutes: 3
     prompt: "For $f(x,y)=x^2-2x+y^2+4y$, at which point is $\\nabla f=(0,0)$? Answer as `(a, b)`."
     accept: ["(1,-2)", "(1, -2)", "1,-2", "1, -2", "[1,-2]", "[1, -2]"]
+    regex: '^\s*\(\s*\+?1(?:\.0*)?\s*,\s*[-−]2(?:\.0*)?\s*\)\s*$'
     hints:
       - "$\\nabla f=(2x-2,2y+4)$."
       - "Set both components to zero."
@@ -781,6 +787,8 @@ exercises:
         "partial f/partial y",
         "f_y",
         "fy",
+        '\frac{\partial f}{\partial y}',
+        "partial f with respect to y",
         "partial derivative with respect to y",
         "the partial derivative with respect to y",
       ]

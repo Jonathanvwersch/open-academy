@@ -7,6 +7,7 @@ const privateFields = new Set([
   'constraints',
   'accept',
   'regex',
+  'exact_match',
   'tolerance',
   'solution',
   'hints',

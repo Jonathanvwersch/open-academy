@@ -893,7 +893,7 @@ exercises:
 
       print(round(quad_term([3.0, 6.0], [1.0, 4.0], [0.0, math.log(2.0)]), 2))
     answer: -2.5
-    tolerance: { abs: 0.01 }
+    tolerance: { abs: 0 }
     solution: >-
       Component 1 gives $-(3-1)^2/(2\times1^2)=-2.0$. Component 2 has $\sigma_2=2$ and gives $-(6-4)^2/(2\times4)=-0.5$. Their sum is $-2.5$.
 

@@ -73,7 +73,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: "A training set contains four log rows labelled A through D. Which list could be the bootstrap sample for one bagged tree?"
+    prompt: "A training set contains four log rows labelled A through D. Each bagged tree uses a bootstrap sample the same size as the training set. Which list could be one tree's sample?"
     options:
       - id: a
         text: "A, B, E, B"
@@ -82,7 +82,7 @@ exercises:
       - id: b
         text: "A, B, B, D, D"
         correct: false
-        feedback: "A bootstrap sample from four rows has four draws."
+        feedback: "This sample must have the same size as the training set, so it has four draws."
       - id: c
         text: "A, B, D"
         correct: false
@@ -191,7 +191,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: "A tree trains on a bootstrap sample from a dataset of two software build logs. What is the probability that the first log is out of bag for this tree? Give a fraction or decimal."
+    prompt: "A tree trains on a bootstrap sample of two draws from a dataset of two software build logs. What is the probability that the first log is out of bag for this tree? Give a fraction or decimal."
     answer: 0.25
     tolerance: { abs: 0 }
     solution: "Two independent draws must both miss the first log. The chance is $(1/2)^2=1/4$."

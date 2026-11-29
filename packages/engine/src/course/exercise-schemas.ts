@@ -133,6 +133,7 @@ const TextExerciseSchema = CommonExerciseSchema.extend({
   type: z.literal('text'),
   accept: z.array(z.string().min(1)).min(1),
   regex: z.string().optional(),
+  exact_match: z.boolean().optional(),
 }).strict();
 
 const CodeReadNumericExerciseSchema = CommonExerciseSchema.extend({
@@ -148,6 +149,7 @@ const CodeReadTextExerciseSchema = CommonExerciseSchema.extend({
   code: z.string().min(1),
   accept: z.array(z.string().min(1)).min(1),
   regex: z.string().optional(),
+  exact_match: z.boolean().optional(),
 }).strict();
 
 const CodeCompleteExerciseSchema = CommonExerciseSchema.extend({

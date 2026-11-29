@@ -345,7 +345,7 @@ exercises:
         step: 10
     answer_expr: 4 * n * (k - 1) / 3.35
     tolerance:
-      abs: 0.71
+      abs: 0.5
     common_wrong:
       - answer_expr: 2 * n * (k - 1) / 3.35
         category: math_error
@@ -735,7 +735,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A tuned kernel on an H100 GPU, with 3.35 TB/s of memory bandwidth, moves {{= m }} MB and takes {{= t }} µs. What percentage of the memory bandwidth does it reach? Round to the nearest whole percent.
+    prompt: A tuned kernel on an H100 GPU, with 3.35 TB/s of memory bandwidth, moves {{= m }} MB and takes {{= t }} µs. What percentage of the memory bandwidth does it reach? Round to the nearest whole percent and omit the percent sign.
     params:
       m:
         min: 100
@@ -750,7 +750,7 @@ exercises:
       - m / (3.35 * t) >= 0.3
     answer_expr: 100 * m / (3.35 * t)
     tolerance:
-      abs: 0.6
+      abs: 0.5
     common_wrong:
       - answer_expr: m / t
         category: math_error

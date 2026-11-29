@@ -401,9 +401,9 @@ exercises:
     prompt: What is tensor parallelism?
     options:
       - id: a
-        text: Split weight matrices across GPUs and exchange the partial results.
+        text: Split individual matrix calculations across multiple GPUs.
         correct: true
-        feedback: Each GPU stores and reads its share of each matrix.
+        feedback: Each GPU stores and reads its share of a split matrix.
       - id: b
         text: Keep a full model copy on each GPU and give each copy different requests.
         correct: false
@@ -419,7 +419,7 @@ exercises:
         correct: false
         feedback: That splits by whole layers. Each weight matrix still lives on one GPU.
         category: incorrect_reasoning
-    solution: Tensor parallelism splits each weight matrix so each GPU stores and reads only its share. The GPUs exchange partial results in every layer.
+    solution: Tensor parallelism splits large calculations across GPUs. Each GPU stores and reads its share of a split matrix. The GPUs exchange data when they need to combine their results.
   - id: lsv-parallel-self-explain
     dimension: conceptual
     type: mc
@@ -442,7 +442,7 @@ exercises:
       - id: c
         text: Tensor parallelism skips all result exchanges, which accounts for the entire time saving.
         correct: false
-        feedback: Tensor parallelism needs exchanges. The 2.4 ms estimate leaves their time out.
+        feedback: The 2.4 ms estimate counts weight reads alone. It leaves out any exchanges needed to combine results.
         category: incorrect_reasoning
       - id: d
         text: Each tensor-parallel GPU reads 8 GB of weights; each replica still reads all 16 GB.
@@ -929,6 +929,8 @@ exercises:
       - "T over S"
       - "T divided by S"
       - "T S^-1"
+      - "T*S^-1"
+      - "T * S^(-1)"
     regex: '^\s*\$?\s*(?:\(?\s*t\s*(?:[/÷]|\s+(?:over|divided\s+by))\s*s\s*\)?|\\(?:d|t)?frac\s*(?:\{\s*t\s*\}|t)\s*(?:\{\s*s\s*\}|s))\s*\$?\s*$'
     solution: "Divide the token count by tokens per block, then round up to allow for a partly full last block: $\\lceil T/S\\rceil$."
   - id: lsv-recall-parallel-say
@@ -941,14 +943,14 @@ exercises:
     prompt: "In one or two sentences, how can tensor parallelism shorten a weight-read-bound decode step compared with replicas, and what cost does it add?"
     rubric:
       - id: share
-        criterion: "Explain that with tensor parallelism each GPU reads only its share of the weights, while each replica still reads all the weights every step."
+        criterion: "Explain that each tensor-parallel GPU reads its share of the split weights, while each replica reads a full copy."
         weight: 1
         required: true
       - id: swap
-        criterion: "State that the GPUs must exchange results in every layer, which adds time to every step."
+        criterion: "State that exchanging partial results between GPUs adds communication time."
         weight: 1
         required: true
-    exemplar: "With tensor parallelism each GPU reads only its share of the weights, while a replica still reads all of them every step. The GPUs must exchange results in every layer, and that time is added to each step."
+    exemplar: "With tensor parallelism each GPU reads its share of the split weights, while a replica reads a full copy. Combining results from different GPUs takes communication time."
   - id: lsv-recall-parallel-contrast
     dimension: conceptual
     type: mc
@@ -970,7 +972,7 @@ exercises:
         text: "Put different experts on different GPUs."
         correct: false
         feedback: "Expert parallelism applies to a mixture-of-experts model. This model has no experts to split."
-    solution: "Tensor parallelism divides the weights read per GPU. The GPUs still have to exchange results, so the saving depends on the cost of that exchange."
+    solution: "Tensor parallelism divides the weights read per GPU. If the split requires exchanging results, the communication cost reduces the time saved."
   - id: lsv-recall-parallel-formula
     dimension: math
     type: expression

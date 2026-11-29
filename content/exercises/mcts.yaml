@@ -82,6 +82,7 @@ exercises:
       for move in ["left", "open"]:
           position = next_position[(position, move)]
       print(position)
+    exact_match: true
     accept: ["Exit"]
   - id: "mcts-tree-terminal"
     type: "mc"
@@ -514,6 +515,7 @@ exercises:
           print("terminal")
       else:
           print("expand")
+    exact_match: true
     accept: ["terminal"]
   - id: "mcts-review-prior-code"
     type: "code_read"
@@ -532,6 +534,7 @@ exercises:
           "Right": score(0.3125, 0.5, 4, 9, 1),
       }
       print(max(scores, key=scores.get))
+    exact_match: true
     accept: ["Left"]
   - id: "mcts-recall-tree-say"
     type: "explain"

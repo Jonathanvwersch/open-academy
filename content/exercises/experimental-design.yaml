@@ -1350,7 +1350,7 @@ exercises:
       - id: r2
         criterion:
           Explain that an ablation removes one part at a time, keeps everything else the same and
-          measures the rise in validation error.
+          measures the change in validation error.
         weight: 1
         required: true
       - id: r3
@@ -1362,10 +1362,11 @@ exercises:
           State that the final model is scored once on the test set after validation comparisons
           are finished.
         weight: 1
+        required: true
     exemplar:
       I would compare with the previous best and a simple mean predictor, using the same split,
       training length and validation tuning effort. I would remove each new part separately, keep
       everything else fixed and measure the change in validation error. I would use the same seeds for each model and compare the errors within each seed to see whether the improvement is consistent. After choosing on validation data, I would score the final model once on the test set.
     solution:
-      Use matched baselines, one-part ablations and repeated comparisons on the same seeds. A
-      single reduction from 500 to 480 cannot separate the new parts from unequal training or luck.
+      Use matched baselines, one-part ablations and repeated comparisons on the same seeds. After
+      choosing the model on validation data, score it once on the test set.

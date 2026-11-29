@@ -380,7 +380,7 @@ exercises:
         }
       - {
           id: root,
-          criterion: Explain that perplexity takes the root of the reciprocal of that product using the number of scored tokens as the root degree.,
+          criterion: Explain that perplexity is the reciprocal of that product raised to $1/T$ for $T$ scored tokens. Accept the equivalent calculation that exponentiates the mean negative log probability when the logarithm is natural.,
           weight: 1,
           required: true,
         }

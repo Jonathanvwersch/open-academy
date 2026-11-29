@@ -468,5 +468,5 @@ exercises:
       - mask entries set to one
       - sum of the mask values
       - sum of the mask entries
-    regex: '^\s*(?:(?:the\s+)?(?:number|count)\s+of\s+)?(?:(?:assistant[ -]+)?(?:answer|response)[ -]+(?:token[ -]+)?(?:tokens?|targets?|predictions?)|(?:kept|selected|unmasked)[ -]+(?:prediction[ -]+)?(?:tokens?|targets?|losses|predictions?)|mask[ -]+(?:entries|values)(?:[ -]+(?:set[ -]+to|equal[ -]+to|of))?[ -]+(?:1|one)|ones[ -]+in[ -]+the[ -]+mask)\s*[.]?\s*$'
+    regex: '^\s*(?:the\s+)?(?:(?:(?:number|count)\s+of\s+)?(?:(?:assistant[ -]+)?(?:answer|response)[ -]+(?:token[ -]+)?(?:tokens?|targets?|predictions?)|(?:kept|selected|unmasked)[ -]+(?:prediction[ -]+)?(?:tokens?|targets?|losses|predictions?)|mask[ -]+(?:entries|values)(?:[ -]+(?:set[ -]+to|equal[ -]+to|of))?[ -]+(?:1|one)|ones[ -]+in[ -]+(?:the[ -]+)?mask)|(?:sum|total)\s+of\s+(?:all\s+)?(?:the\s+)?(?:mask\s+(?:entries|values)|(?:entries|values)\s+in\s+(?:the\s+)?mask))\s*[.]?\s*$'
     solution: "Divide by the number of response targets. Their mask entries are one, so adding the mask entries gives that count."

@@ -1124,13 +1124,13 @@ exercises:
         },
         {
           "id": "r2",
-          "criterion": "State that it subtracts the group mean reward and divides by the group standard deviation.",
+          "criterion": "State that it subtracts the group mean reward and divides by the group standard deviation when rewards vary. Identical rewards give zero advantages.",
           "weight": 1,
           "required": true,
         },
       ]
-    exemplar: "It measures how an answer's reward compares with the group for the same prompt. Subtract the group's mean reward and divide by its standard deviation."
-    solution: "It measures how an answer's reward compares with the group for the same prompt. Subtract the group's mean reward and divide by its standard deviation."
+    exemplar: "It measures how an answer's reward compares with the group for the same prompt. If the rewards vary, subtract the group mean and divide by the group standard deviation. If all rewards match, every advantage is zero."
+    solution: "Subtract the group mean reward and divide by the group standard deviation when the rewards vary. Identical rewards give every answer an advantage of zero."
   - id: "rlvr3-recall-contrast"
     dimension: "conceptual"
     type: "mc"
@@ -1304,7 +1304,7 @@ exercises:
         },
         {
           "id": "r2",
-          "criterion": "Explain that GRPO subtracts the group mean reward from each reward and divides by the population standard deviation.",
+          "criterion": "Explain that GRPO subtracts the group mean reward from each reward and divides by the group standard deviation when the rewards vary.",
           "weight": 1,
           "required": true,
         },

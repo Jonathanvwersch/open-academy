@@ -542,10 +542,10 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: Llama 3 8B, with about 8 billion parameters, is stored in INT8 on an H100 SXM GPU with a memory bandwidth of 3.35 TB/s. Assume each decode pass reads every weight once, ignoring scales and other traffic. What is the weight-read ceiling in tokens per second for one conversation, to the nearest whole number?
+    prompt: Llama 3 8B is stored in INT8 on an H100 SXM GPU with memory bandwidth of 3.35 TB/s. For this estimate, use 8 billion weights and assume each decode pass reads every weight once. Ignore scales and other traffic. What is the weight-read ceiling in tokens per second for one conversation, rounded to the nearest whole number?
     answer: 419
     tolerance:
-      abs: 3
+      abs: 0
     common_wrong:
       - answer: 209
         category: misunderstood_definition

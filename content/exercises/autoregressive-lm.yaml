@@ -10,15 +10,15 @@ exercises:
       A character decoder predicts the next character in a sequence. A training window is a contiguous chunk of text used as one input, and the same fixed windows are reused for comparison. Its loss falls from $3.3$ to $1.1$, but its generated text still contains mistakes. Explain what the lower training loss says about predictions after the true training prefixes, and why mistakes can build up when the model generates text from its own sampled characters.
     rubric:
       - id: training
-        criterion: Explains that lower training cross-entropy means higher probability on the observed next characters given their true prefixes.
+        criterion: Explain that the average negative log probability of the true next characters decreased on these same windows.
         weight: 1
         required: true
       - id: generation
         criterion: Explain that a sampled mistake stays in the prefix used for later predictions, so one mistake can lead to more.
         weight: 1
         required: true
-    exemplar: Lower training loss means the model gives the observed next characters a higher chance after their true training prefixes. During generation it uses its own sampled characters as the prefix. A sampled mistake stays in that prefix, which training only supplied as real text, so later predictions can be poor and one mistake can lead to more.
-    solution: Lower training loss means better predictions after true training prefixes. During generation a sampled mistake becomes part of the next input and can lead to more mistakes.
+    exemplar: On these training windows, the true next characters have a lower average negative log probability. That is an aggregate improvement over the true prefixes. During generation, a sampled mistake stays in the prefix, so later predictions can build on it and make further errors.
+    solution: Lower training loss means a lower average negative log probability for the true next characters after their training prefixes. In generation, a sampled mistake becomes part of the next prefix and can lead to more mistakes.
   - id: alm-next-basics
     dimension: conceptual
     type: mc
@@ -359,6 +359,7 @@ exercises:
       inputs = tokens[:-1]
       targets = tokens[1:]
       print(inputs[2], targets[2])
+    exact_match: true
     accept: ["sat on"]
     solution: "`inputs` drops the last token and `targets` drops the first, so index 2 (the third item) is sat in `inputs` and on in `targets`: the target for each input is the next token."
   - id: alm-tf-total-loss
@@ -580,6 +581,7 @@ exercises:
           return words[-1]
 
       print(sample(words, probs, 0.25))
+    exact_match: true
     accept: ["cat"]
     solution: "`total` runs $0.2$, then $0.3$; $0.25$ is first below $0.3$, the end of cat's stretch, so it returns cat."
   - id: alm-gen-drift
@@ -869,6 +871,7 @@ exercises:
           return words[-1]
 
       sample(["oak", "elm", "ash", "yew"], [0.25, 0.25, 0.25, 0.25], 0.5)
+    exact_match: true
     accept: ["ash", '"ash"', "'ash'"]
     solution: "After `elm` the running total equals the draw $0.5$, so the strict comparison is false. The total first exceeds the draw at `ash`."
   - id: alm-code-refresh-prefix

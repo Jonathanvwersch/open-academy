@@ -1092,6 +1092,7 @@ exercises:
         theta minus,
         '\theta^{-}',
         target network weights,
+        the target weights,
         weights of the frozen copy,
       ]
     regex: "^\\s*(?:(?:\\\\?(?:θ|theta)\\s*(?:\\^\\s*(?:\\{\\s*[-−]\\s*\\}|[-−])|[-−⁻]|\\s+minus)|(?:the\\s+)?(?:frozen\\s+)?(?:target[- ]network|frozen\\s+(?:network|copy))(?:['’]s)?\\s+(?:weights|parameters)|(?:the\\s+)?(?:weights|parameters)\\s+of\\s+(?:the\\s+)?(?:frozen\\s+)?(?:target[- ]network|frozen\\s+(?:network|copy))))\\s*$"
@@ -1154,6 +1155,7 @@ exercises:
         1 minus done,
         one minus done,
         not done,
+        done == 0,
       ]
     regex: '^\s*(?:(?:1(?:\.0+)?\s*[-−]\s*(?:done|\\(?:text|mathrm)\{\s*done\s*\})|(?:one|1)\s+minus\s+done)|\(\s*(?:1(?:\.0+)?\s*[-−]\s*(?:done|\\(?:text|mathrm)\{\s*done\s*\})|(?:one|1)\s+minus\s+done)\s*\)|(?:the\s+)?complement\s+of\s+done|(?:!\s*|not\s+)done)\s*$'
     solution: "$y=r+\\gamma\\,(1-\\text{done})\\max_{a'}Q(s',a';\\theta^-)$, so the future term drops out when done is $1$."

@@ -150,8 +150,8 @@ Type-specific fields:
   ```
   Exactly one of `answer` and `answer_expr` is required; `answer_expr` requires `params`. Text fields may use `{{= expression }}` to show a sampled calculation. Templates must have role `practice` and be referenced by one knowledge point.
 - `expression`: `answer: "2*w*x - 2*x*y"` (mathjs syntax), `variables: { w: [-3, 3], x: [-3, 3] }` (sample ranges), `common_wrong?: [{ answer, category, feedback }]`. Learner may type `^`, `*`, implicit multiplication is allowed by mathjs.
-- `text`: `accept: ["..."]` (compared case/whitespace-normalized), `regex?: "..."`.
-- `code_read`: `code: "..."` (python), plus either numeric fields (`answer`, `tolerance`) or text fields (`accept`).
+- `text`: `accept: ["..."]` (compared case/whitespace-normalized), `regex?: "..."`. Use `exact_match: true` for literal tokens and tool calls whose case, punctuation or internal spaces matter. The grader trims surrounding whitespace and checks the regex with case sensitivity.
+- `code_read`: `code: "..."` (Python), plus either numeric fields (`answer`, `tolerance`) or text fields (`accept`, optional `regex` and `exact_match`).
 - `code_complete`: `code: "... ____ ..."` (one blank), `accept: ["..."]` (whitespace-insensitive, `'`≡`"`).
 - `debug`: `code: "..."`, `buggy_line: 3` (1-based), `fix_options: [{ id, text, correct, feedback? }]`. Full credit = line and fix correct; line only = 0.5.
 - `explain`: `rubric: [{ id, criterion, weight, required?: bool }]`, `exemplar: "..."`.

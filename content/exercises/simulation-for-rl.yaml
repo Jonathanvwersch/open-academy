@@ -306,6 +306,14 @@ exercises:
     accept:
       - terminated or truncated
       - truncated or terminated
+      - (terminated or truncated)
+      - (truncated or terminated)
+      - terminated | truncated
+      - truncated | terminated
+      - any((terminated, truncated))
+      - any((truncated, terminated))
+      - any([terminated, truncated])
+      - any([truncated, terminated])
     solution: Use `terminated or truncated`. The episode is over when either one is true. Checking only `terminated` loops forever when the agent never reaches a terminal state.
   - id: sim-limit-template
     dimension: implementation
