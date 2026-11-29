@@ -453,10 +453,10 @@ exercises:
     knowledge_point: jac-compose-rates
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A differentiable pipeline applies a feature stage and then a score stage. At the values passed through it, call the feature-stage Jacobian $A$ and the score-stage Jacobian $B$. Complete the product for the whole pipeline. Its Jacobian is ___ times the feature-stage Jacobian. Type the missing matrix's letter."
-    accept: ["B", "matrix B", "score-stage Jacobian", "$B$"]
-    regex: '^\s*(?:(?:the\s+)?matrix\s+)?\$?b\$?\s*\.?$|^\s*(?:the\s+)?score[- ]stage(?:''s)?\s+jacobian\s*\.?$'
-    solution: "The later stage supplies the left factor, which is $B$."
+    prompt: "A differentiable program turns inputs into features, then features into scores. For one run, $A$ is the feature Jacobian and $B$ is the score Jacobian, each measured at its own inputs. The full Jacobian is ___. Type the matrix letters in multiplication order, using * for multiplication."
+    accept: ["B*A", "BA", "B A", "B × A", "B · A"]
+    regex: '^\s*\$?\s*b\s*(?:\*|×|·|\\times|\\cdot)?\s*a\s*\$?\s*\.?\s*$'
+    solution: "The full Jacobian is $BA$. The score Jacobian supplies the rows and the feature Jacobian supplies the columns."
   - id: jac-recall-loss-say
     dimension: conceptual
     type: explain
