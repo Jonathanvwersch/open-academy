@@ -95,23 +95,23 @@ exercises:
     difficulty: 3
     est_minutes: 3
     prompt:
-      A robot predicts a dropped object with probability $1/8$ on one grasp and $1/2$ on another.
-      If each drops, which outcome is more surprising?
+      A model predicts a test failure with probability $1/8$ on one submission and $1/2$ on another.
+      If both submissions fail, which failure is more surprising?
     options:
       - id: a
-        text: Both drops have the same surprise.
+        text: Both failures have the same surprise.
         correct: false
         feedback: The physical outcome is the same, but the probabilities differ.
       - id: b
-        text: The first drop gives 3 bits rather than 1 bit.
+        text: The first failure gives 3 bits rather than 1 bit.
         correct: true
         feedback: The first was less likely, so its surprise is greater.
       - id: c
-        text: The second drop gives 3 bits rather than 1 bit.
+        text: The second failure gives 3 bits rather than 1 bit.
         correct: false
         feedback: Probability 1/2 gives 1 bit, while probability 1/8 gives 3 bits.
     solution:
-      The first drop was assigned probability 1/8, so it gives 3 bits. The second gives 1 bit
+      The first failure was assigned probability 1/8, so it gives 3 bits. The second gives 1 bit
       because it was assigned probability 1/2.
   - id: it-entropy-basics
     dimension: conceptual
@@ -218,7 +218,7 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt:
-      A sensor reports four labels with probabilities $(1/2,1/4,1/8,1/8)$. What is the entropy in
+      A classifier predicts four labels with probabilities $(1/2,1/4,1/8,1/8)$. What is the entropy in
       bits?
     answer: 1.75
     tolerance:
@@ -265,7 +265,7 @@ exercises:
         correct: false
         feedback: Surprise depends on the assigned probability, not simply correctness.
       - id: c
-        text: Sun happens half the time, but the model assigns it a 2-bit surprise.
+        text: Sun happens half the time, and its forecast probability gives 2 bits.
         correct: true
         feedback: The actual probability is 1/2, while the forecast probability is 1/4.
     solution:
@@ -331,8 +331,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt:
-      On two labelled robot grasps, the correct classes receive probabilities $1/4$ and $1/16$.
+    prompt: On two labelled documents, the correct classes receive probabilities $1/4$ and $1/16$.
       What is the average cross-entropy loss in bits?
     answer: 3
     tolerance:
@@ -344,9 +343,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt:
-      On an example labelled cat, two classifiers both pick dog. One gives cat probability $1/4$, while the other
-      gives cat probability $1/8$. What do their scores show?
+    prompt: On an example labelled cat, two classifiers both pick dog. The first gives cat probability $1/4$, and the second gives cat probability $1/8$. How do their accuracy and per-example log losses in bits compare?
     options:
       - id: a
         text: Accuracy ties, but the second gets a larger loss of 3 bits rather than 2 bits.
@@ -361,7 +358,7 @@ exercises:
         correct: false
         feedback: The lower correct-class probability gets the larger loss.
     solution: Both are wrong by accuracy, but the correct-class probabilities give losses of 2 and 3
-      bits, distinguishing their confidence.
+      bits, distinguishing the probability each assigned to the observed class.
   - id: it-kl-basics
     dimension: conceptual
     type: mc
@@ -476,7 +473,7 @@ exercises:
     difficulty: 3
     est_minutes: 3
     prompt:
-      A robot model's cross-entropy falls from 2 to 1.5 bits on the same observed-outcome distribution. What
+      A classifier's cross-entropy falls from 2 to 1.5 bits on the same observed-outcome distribution. What
       follows?
     options:
       - id: a
@@ -571,7 +568,7 @@ exercises:
     role: transfer
     difficulty: 3
     est_minutes: 3
-    prompt: Two robot grasp classifiers have equal accuracy on the same labelled grasps. Can their
+    prompt: Two text classifiers have equal accuracy on the same labelled documents. Can their
       average cross-entropy losses differ?
     options:
       - id: a
@@ -594,7 +591,7 @@ exercises:
     role: core
     difficulty: 3
     est_minutes: 4
-    prompt: "Explain how an observed class's forecast probability gives its surprise, how averaging surprise over actual outcomes gives cross-entropy, and why lowering cross-entropy lowers KL."
+    prompt: "For forecasts scored against the same target distribution, explain how an observed class's forecast probability gives its surprise, how averaging surprise over actual outcomes gives cross-entropy, and why lowering cross-entropy lowers KL."
     rubric:
       - id: surprise
         criterion:
@@ -619,7 +616,7 @@ exercises:
     difficulty: 2
     est_minutes: 3
     prompt:
-      A distance sensor's readings land in the bins 99, 100 and 101 cm with fractions $1/4$, $1/2$ and
+      A model's response times land in the bins 99, 100 and 101 ms with fractions $1/4$, $1/2$ and
       $1/4$. A forecast gives the same bins probabilities $1/2$, $1/4$ and $1/4$. How many bits larger is
       the cross-entropy of this forecast than the entropy of the readings?
     answer: 0.25

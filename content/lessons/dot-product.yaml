@@ -10,24 +10,32 @@ where_this_fits: |
 
   The dot product is a way of multiplying two vectors that gives a single number. You multiply the matching components and add the results up.
 
-  It's useful because so much of machine learning is adding up weighted inputs. A model that predicts a house's price multiplies each measurement by its own weight and adds the results, and that total is a dot product. The same number also tells us how closely two vectors point the same way, which is how a robot can check that it's heading towards its goal. In the vectors lesson, we added, scaled and measured vectors, but none of those turns two vectors into one number. That's what this lesson builds.
+  A program can estimate a house's price by multiplying each measurement by its price per unit and adding the results. The dot product also helps compare directions. A search program can count the same words in a search phrase and a document, write each list of counts as a vector, and compare their directions.
 knowledge_points:
   - id: dot-weighted-total
     key_prereqs: [vectors]
     title: "Multiply matching numbers and add"
     tldr: |
-      - Two vectors can hold matching lists, such as answer counts and points per answer.
-      - Multiply each matching pair and add the products.
-      - This total is the dot product, which can turn measurements into a prediction.
+      - Put the same categories in the same order in both vectors.
+      - For a quiz, pair each answer count with the points for that kind of answer.
+      - Multiply each pair and add the products to get the dot product.
     explain: |
+      ### The general rule
+
+      The **dot product** of two vectors with the same number of components is the sum of the products of components in the same position. For vectors $a$ and $b$ with $n$ components each, we write it $a\cdot b$.
+
+      $$a\cdot b=a_1b_1+a_2b_2+\dots+a_nb_n=\sum_{i=1}^{n}a_ib_i.$$
+
+      Here $a_1$ is $a$'s first component, $a_1b_1$ means $a_1$ times $b_1$, and $\sum$ adds one such product for each position $i$, from 1 to $n$.
+
       ### Scoring a quiz
 
-      Let's see how two vectors become one number, using a quiz score. The quiz gives 3 points for a correct answer, 0 for a skipped question, and takes 1 point away for a wrong answer. A student gets 6 correct, skips 2 and gets 2 wrong.
+      Let's use the rule to score a quiz. The quiz gives 3 points for a correct answer, 0 for a skipped question, and takes 1 point away for a wrong answer. A student gets 6 correct, skips 2 and gets 2 wrong.
 
       We can write both lists as vectors, keeping the same order in each: correct, skipped, wrong. So the counts are $c=(6,2,2)$ and the points are $p=(3,0,-1)$. In the picture, each count sits above its points. A count times its points is what that kind of answer adds to the score, and adding those three amounts gives the score.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" aria-label="Quiz counts c = (6, 2, 2) for correct, skipped and wrong answers sit above the points p = (3, 0, −1) for each kind. Each pair multiplies to a contribution, 18, 0 and −2, and the contributions add up to a score of 16">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" aria-label="Quiz counts c = (6, 2, 2) for correct, skipped and wrong answers sit above their points p = (3, 0, −1). The three contributions to add are 6 × 3, 2 × 0 and 2 × (−1)">
       <defs><marker id="q-m" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#737373"/></marker></defs>
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717">
       <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="220" y="52" fill="#737373" text-anchor="middle">correct</text>
@@ -43,7 +51,7 @@ knowledge_points:
       <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="220" y="146" fill="#737373" text-anchor="middle" font-size="18">×</text>
       <path d="M220 202 L220 244" stroke="#737373" stroke-width="2" marker-end="url(#q-m)"/>
       <rect x="184" y="250" width="72" height="40" rx="6" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
-      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="220" y="276" fill="#f59e0b" text-anchor="middle" font-size="16" font-weight="600">18</text>
+      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="220" y="276" fill="#f59e0b" text-anchor="middle" font-size="16" font-weight="600">6 × 3</text>
       <rect x="284" y="80" width="72" height="40" rx="6" fill="#ffffff" stroke="#d4d4d4" stroke-width="1.5"/>
       <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="320" y="106" fill="#171717" text-anchor="middle" font-size="16">2</text>
       <rect x="284" y="160" width="72" height="40" rx="6" fill="#ffffff" stroke="#d4d4d4" stroke-width="1.5"/>
@@ -51,7 +59,7 @@ knowledge_points:
       <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="320" y="146" fill="#737373" text-anchor="middle" font-size="18">×</text>
       <path d="M320 202 L320 244" stroke="#737373" stroke-width="2" marker-end="url(#q-m)"/>
       <rect x="284" y="250" width="72" height="40" rx="6" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
-      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="320" y="276" fill="#f59e0b" text-anchor="middle" font-size="16" font-weight="600">0</text>
+      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="320" y="276" fill="#f59e0b" text-anchor="middle" font-size="16" font-weight="600">2 × 0</text>
       <rect x="384" y="80" width="72" height="40" rx="6" fill="#ffffff" stroke="#d4d4d4" stroke-width="1.5"/>
       <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="420" y="106" fill="#171717" text-anchor="middle" font-size="16">2</text>
       <rect x="384" y="160" width="72" height="40" rx="6" fill="#ffffff" stroke="#d4d4d4" stroke-width="1.5"/>
@@ -59,56 +67,33 @@ knowledge_points:
       <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="420" y="146" fill="#737373" text-anchor="middle" font-size="18">×</text>
       <path d="M420 202 L420 244" stroke="#737373" stroke-width="2" marker-end="url(#q-m)"/>
       <rect x="384" y="250" width="72" height="40" rx="6" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
-      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="420" y="276" fill="#f59e0b" text-anchor="middle" font-size="16" font-weight="600">−2</text>
+      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="420" y="276" fill="#f59e0b" text-anchor="middle" font-size="16" font-weight="600">2 × (−1)</text>
       <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="270" y="276" fill="#737373" text-anchor="middle" font-size="18">+</text>
       <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="370" y="276" fill="#737373" text-anchor="middle" font-size="18">+</text>
       <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="484" y="276" fill="#737373" text-anchor="middle" font-size="18">=</text>
       <rect x="508" y="250" width="112" height="40" rx="6" fill="#ffffff" stroke="#171717" stroke-width="2"/>
-      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="564" y="276" fill="#171717" text-anchor="middle" font-size="16" font-weight="600">score 16</text>
+      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="564" y="276" fill="#171717" text-anchor="middle" font-size="16" font-weight="600">quiz score</text>
       </g>
       </svg>
       ```
 
-      ### The general rule
-
-      The **dot product** of two vectors with the same number of components multiplies each pair of matching components and adds up the products. For vectors $a$ and $b$ with $n$ components each, we write it $a\cdot b$:
-
-      $$a\cdot b=a_1b_1+a_2b_2+\dots+a_nb_n=\sum_{i=1}^{n}a_ib_i.$$
-
-      Here $a_1$ is $a$'s first component, $a_1b_1$ means $a_1$ times $b_1$, and the $\sum$ adds one such product for each position $i$, from 1 to $n$.
-
-      The two vectors must list their components in the same order, or we'd multiply a count by the wrong points.
-
-      Be careful not to add up each list first and then multiply the totals. Here's what that mistaken calculation does:
+      Be careful with the shortcut of adding each list first and multiplying the totals. Watch what happens when we expand those brackets.
       $$
       \begin{aligned}
-      \text{total count}&=6+2+2 &&\text{gather the counts}\\
-      &=10 &&\text{add them}\\
-      \text{total points value}&=3+0-1 &&\text{gather the points values}\\
-      &=2 &&\text{add them}\\
-      \text{product of totals}&=10\times2 &&\text{multiply the totals}\\
-      &=20 &&\text{work out the product}
+      (6+2+2)(3+0-1)&=6(3+0-1)+2(3+0-1)+2(3+0-1)\\
+      &=6\times2+2\times2+2\times2\\
+      &=20
       \end{aligned}
       $$
-      This pairs every count with every points value. The dot product pairs each count with its own points value and gives 16.
+      In the first term, the six correct answers get multiplied by all three point amounts. The dot product pairs those answers with just the three points for a correct answer.
 
       ### Weights
 
-      When one vector holds an amount per unit, like the points per answer, the dot product is called a **weighted sum**, and those amounts are the **weights**. A positive weight adds to the total, a weight of 0 ignores its component, and a negative weight takes away.
+      A **weighted sum** multiplies each input by its own number, called its **weight**, then adds the products. That's a dot product of the input vector and the weight vector. A weight tells us how much the total changes when its input goes up by one. On the quiz, one extra correct answer adds three points and one extra wrong answer takes away a point. An extra skip changes nothing.
 
-      This is how a model turns a house into a price. Say a house has an area of 120 square metres, 3 bedrooms and an age of 20 years. The model counts area in tens of square metres, so $x=(12,3,20)$. The model's weights are $w=(25,10,-1)$, in thousands of pounds, so it adds £25,000 for every ten square metres and £10,000 for every bedroom, and takes away £1,000 for every year of age. It predicts
-
-      $$
-      \begin{aligned}
-      w\cdot x&=25\times12+10\times3+(-1)\times20 &&\text{pair measurements with weights}\\
-      &=300+30-20 &&\text{multiply each pair}\\
-      &=310 &&\text{add the contributions}
-      \end{aligned}
-      $$
-
-      which is £310,000.
+      A price **model** is a rule that uses measurements about a house to make a **prediction**, an estimate of what it will sell for. The person building the model chooses the units and can use past sales to find weights that give estimates close to actual prices.
     worked: |
-      Let's work out the quiz score $c\cdot p$ for the counts $c=(6,2,2)$ and the points $p=(3,0,-1)$.
+      Let's finish the quiz calculation from the diagram, then use a weighted sum to estimate a house price.
 
       1. **Multiply the correct answers by their points.** The first components belong together, because both are about correct answers.
          $$6\times3=18$$
@@ -122,7 +107,21 @@ knowledge_points:
       4. **Add the three contributions.** Each one is already in points, so they add up to one score.
          $$c\cdot p=18+0+(-2)=16$$
 
-      The student scores 16, and we can trace every point of it to one kind of answer.
+      The student scores 16. Let's use the same rule for a house with 120 square metres of floor area, 3 bedrooms and an age of 20 years.
+
+      5. **Write the measurements in the model's units.** We'll use tens of square metres to keep the area number small. We divide 120 by 10 to get the first component; the others are bedrooms and years.
+         $$x=(120/10,3,20)=(12,3,20)$$
+
+      6. **Multiply by the weights and add.** We'll use example weights $w=(25,10,-1)$. In order, those are thousands of pounds per ten square metres, per bedroom and per year of age.
+         $$
+         \begin{aligned}
+         w\cdot x&=25\times12+10\times3+(-1)\times20 &&\text{pair measurements with weights}\\
+         &=300+30-20 &&\text{multiply each pair}\\
+         &=310 &&\text{add the contributions}
+         \end{aligned}
+         $$
+
+      The model estimates £310,000.
     problems:
       - dot-weighted-total-basics
       - dotp-why-total
@@ -136,14 +135,16 @@ knowledge_points:
     key_prereqs: [vectors]
     title: "How the dot product measures direction"
     tldr: |
-      - A vector's shadow shows how far it points along another vector's line.
-      - Count it as negative when it points backwards.
-      - Multiplying this signed distance by the other vector's length gives the dot product.
-      - The result is positive below a right angle, zero at one and negative beyond it.
+      - Draw both vectors from the same point and extend the second, which must have a direction, into a line.
+      - Drop from the first vector's tip to the line at a right angle.
+      - Measure from the start to the landing point, using a minus sign on the side opposite the second vector.
+      - Multiply by the second vector's length.
     explain: |
-      ### A vector that points right
+      ### How far one vector goes along another
 
-      In the vectors lesson, we also drew vectors as arrows, so what does the dot product tell us about their directions? Let's start with $b=(1,0)$, which has length $1$ and points right. For any vector $a=(a_1,a_2)$,
+      The **scalar projection** of $a$ onto a non-zero vector $b$ is a distance with a sign. Draw both vectors from the origin and extend $b$ in both directions. From $a$'s tip, drop a line that meets $b$'s line at a right angle. Measure from the origin to the landing point. The number is positive on $b$'s side of the origin, negative on the opposite side, and zero at the origin.
+
+      Think of that distance as the length of $a$'s shadow, with a sign to tell you which way it goes. Start with $b=(1,0)$, which points right and has length $1$. For $a=(a_1,a_2)$, the dot product reads off the horizontal component.
 
       $$
       \begin{aligned}
@@ -153,7 +154,7 @@ knowledge_points:
       \end{aligned}
       $$
 
-      So with this $b$, the dot product is just how far $a$ goes to the right, and the upward part doesn't count. The picture shows three cases, which score $3$, $0$ and $-3$.
+      The orange bars show the shadows. The labels give their signed distances: $3$, $0$ and $-3$. The middle shadow has length zero and is drawn as a dot.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290" aria-label="Three panels, each with the blue arrow b = (1,0) pointing right. The green arrow a = (3,4) goes 3 to the right, so a·b = 3. The green arrow a = (0,4) goes straight up, so a·b = 0. The green arrow a = (−3,4) goes 3 to the left, so a·b = −3. An orange bar under each shows how far a goes along b">
@@ -184,13 +185,22 @@ knowledge_points:
       </svg>
       ```
 
-      ### The shadow of one vector on another
+      ### Why the length of the second vector matters
 
-      The orange bar under each arrow is the **projection** of $a$ onto $b$. Think of it as the shadow $a$ casts on $b$'s line, the line through $b$ extended in both directions, when light falls at right angles to that line. To find it, we draw a line, called the drop, from $a$'s tip that meets $b$'s line at a right angle, and measure from the origin to where it lands. The projection is negative when the shadow points the opposite way to $b$, and for $(0,4)$ it shrinks to a dot. For nonzero $b$,
+      When $b$ has length $1$, turn the axes so $b$ points right. The horizontal component of $a$ is again its scalar projection. To see why the dot product stays the same, expand the squared length of $a-b$ and rearrange.
 
-      $$a\cdot b=(\text{projection of }a\text{ onto }b)\times\|b\|.$$
+      $$
+      \begin{aligned}
+      \|a-b\|^2&=\|a\|^2-2(a\cdot b)+\|b\|^2\\
+      a\cdot b&=\frac{\|a\|^2+\|b\|^2-\|a-b\|^2}{2}.
+      \end{aligned}
+      $$
 
-      Why times $b$'s length? If we stretch $b$ by a positive number, every product $a_ib_i$ gets multiplied by that number, and so does the dot product. The shadow doesn't move, because $b$'s line is the same.
+      Turning the axes preserves all three lengths.
+
+      Starting from length $1$, we multiply the second vector by $\|b\|$ to reach $b$'s actual length. This multiplies every product in the dot product by $\|b\|$ and leaves the shadow where it is. The rule works with any number of components and any non-zero $b$.
+
+      $$a\cdot b=(\text{scalar projection of }a\text{ onto }b)\times\|b\|.$$
 
       The picture below shows a tilted pair, which the worked example checks.
 
@@ -217,48 +227,40 @@ knowledge_points:
 
       ### What the sign tells us
 
-      The **angle** between two vectors is how far we'd turn one to line it up with the other. It's $0^\circ$ when they point the same way and $180^\circ$ when they point opposite ways. While the angle is less than a right angle, the shadow points along $b$. At a right angle it shrinks to nothing, and beyond that it points backwards, like the shadow of $(-3,4)$ in the first picture.
+      The **angle** between non-zero vectors is the smallest turn that lines up their directions. Imagine rotating the three panels until the blue arrows point along $b$. The line perpendicular to $b$, meaning at right angles to it, still divides the two sides. At a right angle the tip drops onto the origin, giving zero. At smaller angles the tip lies on $b$'s side, giving a positive dot product; at larger angles it lies on the opposite side, giving a negative one.
 
-      So the dot product is positive below a right angle, zero when the vectors are **perpendicular**, meaning at a right angle, and negative beyond it.
-
-      Be careful not to read a bigger dot product as vectors that agree more. Compare:
+      Length can give a pair with a wider angle a higher dot product.
       $$
       \begin{aligned}
-      (3,4)\cdot(1,0)&=3 &&\text{the first vector points mostly up}\\
+      (3,4)\cdot(1,0)&=3 &&\text{the vectors point in different directions}\\
       (1,0)\cdot(1,0)&=1 &&\text{both vectors point right}
       \end{aligned}
       $$
-      The less aligned pair scores higher because length counts too. The next step removes that effect.
     worked: |
-      Let's check the rule on the tilted vectors $a=(7,1)$ and $b=(6,8)$. Here we can't read the shadow off an axis. So we'll use the rule to predict where the shadow ends, then check that a line from there to $a$'s tip really meets $b$ at a right angle.
+      Let's check the projection rule for $a=(7,1)$ and $b=(6,8)$. We'll use it to locate the shadow's endpoint, then check the corner at that point.
 
-      1. **Multiply matching components and add.** This is the dot product from the first step.
-         $$a\cdot b=7\times6+1\times8=50$$
-
-      2. **Find $b$'s length.** We need it to turn the dot product into a projection.
-         $$\|b\|=\sqrt{6^2+8^2}=\sqrt{100}=10$$
-
-      3. **Divide to get the projection.** The dot product is the projection times $\|b\|$, so dividing by $\|b\|$ undoes that.
-         $$\text{projection}=\frac{50}{10}=5$$
-
-      4. **Find where the shadow should end.** A projection of 5 is half of $b$'s length, so the shadow should end halfway along $b$.
-         $$\tfrac{1}{2}\times(6,8)=(3,4)$$
-
-      5. **Find the drop.** Subtract the shadow's endpoint from $a$'s tip to get the move between them.
-         $$(7,1)-(3,4)=(4,-3)$$
-
-      6. **Check that the drop meets $b$ at a right angle.** The drop, the shadow and $a$ make a triangle. Pythagoras' rule works backwards, so matching the squared lengths proves the corner at $(3,4)$ is a right angle.
+      1. **Find the signed distance.** Divide the dot product by $b$'s length.
          $$
          \begin{aligned}
-         \|(3,4)\|^2+\|(4,-3)\|^2&=(3^2+4^2)+(4^2+(-3)^2) &&\text{square the components}\\
-         &=25+25 &&\text{add within each vector}\\
-         &=50 &&\text{add the two squared lengths}\\
-         \|(7,1)\|^2&=7^2+1^2 &&\text{square the long side's components}\\
-         &=50 &&\text{the squared lengths match}
+         a\cdot b &= 7\times6+1\times8=50 &&\text{find the dot product}\\
+         \|b\| &= \sqrt{6^2+8^2}=10 &&\text{find the length}\\
+         \text{scalar projection} &= 50/10=5 &&\text{divide}
          \end{aligned}
          $$
 
-      So the right-angle drop from $a$'s tip lands at $(3,4)$, exactly where the rule said the shadow ends.
+      2. **Mark the predicted endpoint.** The distance is positive, so move along $b$. A distance of $5$ is half of $b$'s length.
+         $$\tfrac{1}{2}\times(6,8)=(3,4)$$
+
+      3. **Check the right angle.** The drop from the endpoint to $a$'s tip is $(7,1)-(3,4)=(4,-3)$. Compare the squared lengths of the shadow and the drop with the squared length of $a$.
+
+         $$
+         \begin{aligned}
+         \|(3,4)\|^2+\|(4,-3)\|^2&=(3^2+4^2)+(4^2+(-3)^2)=50 &&\text{shadow and drop}\\
+         \|(7,1)\|^2&=7^2+1^2=50 &&\text{long side}
+         \end{aligned}
+         $$
+
+      If we joined sides of those two shorter lengths at a right angle, Pythagoras' rule would give the same third length. The three lengths fix the shape of a triangle, so this triangle has the same right angle. The drop lands at $(3,4)$, where the rule said it would.
     problems:
       - dot-arrow-alignment-basics
       - dotp-why-shadow
@@ -275,13 +277,17 @@ knowledge_points:
     tldr: |
       - A dot product depends on vector lengths as well as their directions.
       - Dividing by both lengths removes that effect.
-      - The result is cosine similarity, a score for how closely the directions agree.
+      - The result scores how closely two vectors with non-zero length point the same way.
     explain: |
-      ### Dot products grow with length
+      ### A score for the angle
 
-      The dot product mixes up how closely two vectors' directions agree with how long they are. How can we score direction alone?
+      A **unit vector** has length $1$. The **cosine** of an angle $\theta$ ("theta"), written $\cos\theta$, is the scalar projection of a unit vector at that angle onto a unit vector pointing right. It's the horizontal component of the first unit vector. For any pair of unit vectors at that angle, turn the drawing until the second points right. This leaves both the angle and the scalar projection unchanged.
 
-      The picture shows the same two directions twice, with the right-hand arrows twice as long. The angle between the arrows, written $\theta$ ("theta"), is the same in both, but the dot product grows from 12 to 48. Dividing each dot product by the two lengths multiplied together gives 0.6 in both panels.
+      **Cosine similarity** is the cosine of the angle between two non-zero vectors. We can calculate it by dividing the dot product by the product of their lengths.
+
+      $$\text{cosine similarity}=\frac{a\cdot b}{\|a\|\,\|b\|}.$$
+
+      Doubling both lengths leaves the angle and cosine similarity unchanged. In the two panels, the dot product goes from 12 to 48.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" aria-label="Two panels with the same angle θ between the arrows. Left: a = (3,4) and b = (4,0), dot product 12, lengths 5 and 4, so the score is 12 ÷ 20 = 0.6. Right: a = (6,8) and b = (8,0), twice as long, dot product 48, lengths 10 and 8, so the score is 48 ÷ 80 = 0.6">
@@ -309,41 +315,30 @@ knowledge_points:
       </svg>
       ```
 
-      ### Cosine similarity
+      ### Why we divide by both lengths
 
-      **Cosine similarity** compares the directions of two non-zero vectors by dividing their dot product by both their lengths:
-
-      $$\text{cosine similarity}=\frac{a\cdot b}{\|a\|\,\|b\|}.$$
-
-      ### Shrinking vectors to length 1
-
-      A vector of length 1 is called a **unit vector**. We shrink a non-zero vector to one, without turning it, by dividing each component by its length. In the left panel, the lengths are 5 and 4. Keep the fractions visible to see why both lengths divide the dot product:
+      To keep just the directions, divide each vector by its length before taking the dot product. This sets both lengths to $1$ without turning either vector. Try it on the left panel, where $a$ has length $5$ and $b$ has length $4$.
       $$
       \begin{aligned}
-      (3,4)/5&=(0.6,0.8) &&\text{make the first length }1\\
-      (4,0)/4&=(1,0) &&\text{make the second length }1\\
-      (0.6,0.8)\cdot(1,0)&=\frac35\times\frac44+\frac45\times\frac04 &&\text{use each component's original fraction}\\
+      \left(\frac35,\frac45\right)\cdot\left(\frac44,\frac04\right)&=\frac35\times\frac44+\frac45\times\frac04 &&\text{pair the components}\\
       &=\frac{3\times4+4\times0}{5\times4} &&\text{put both products over the same denominator}\\
-      &=\frac{12}{5\times4} &&\text{work out the numerator}\\
-      &=0.6 &&\text{divide by both lengths}
+      &=\frac{12}{5\times4}=0.6 &&\text{get the score}
       \end{aligned}
       $$
 
-      For two unit vectors, the dot product is the shadow of one on the other times a length of 1, so it's just the shadow. Two unit vectors at the same angle always look the same, just turned, so the shadow depends only on the angle. It's called the **cosine** of $\theta$, written $\cos\theta$, and it's 1 when the vectors point the same way, 0 at a right angle and $-1$ when they point opposite ways. So
+      Both lengths appear in the denominator. The projection rule gives the dot product of two unit vectors as their scalar projection times $1$, which is $\cos\theta$. The score ranges from $1$ for the same direction to $-1$ for opposite directions, with $0$ at a right angle.
 
-      $$\frac{a\cdot b}{\|a\|\,\|b\|}=\cos\theta,$$
-
-      and multiplying both sides by $\|a\|\,\|b\|$ gives a form worth remembering:
+      Multiply the similarity by the two original lengths to recover the dot product.
 
       $$a\cdot b=\|a\|\,\|b\|\cos\theta.$$
 
-      A robot can use this to check its heading. If its movement vector and the vector from its position to its goal score near 1, it's heading towards the goal.
+      ### Comparing word counts
+
+      Suppose a search program counts the words “red” and “apple”, in that order. The search phrase “red apple” gives $(1,1)$. A document with ten uses of each word gives $(10,10)$. Multiplying both counts by ten keeps their ratio and the vector's direction, so the score is $1$. A slight change in the ratio turns the vector a little and gives a score close to $1$.
 
       ### Limitations
 
-      Cosine similarity ignores length, but sometimes length matters. A robot that moves $(1,1)$ metres east and north and one that moves $(10,10)$ both score 1, even though the second goes ten times as far. So be careful not to read a score of 1 as the same move. It only means the same direction.
-
-      It also fails for the zero vector, which has length 0 and no direction, so the fraction would divide by zero.
+      The score leaves out how many times the words occur in total. If a document contains neither word, its count vector is $(0,0)$, the zero vector from the vectors lesson. It has no direction and its length is $0$, so cosine similarity would divide by zero.
     worked: |
       Let's find the cosine similarity of $a=(3,4)$ and $b=(4,3)$, then double $a$ and see whether the score changes.
 
@@ -375,7 +370,7 @@ knowledge_points:
 final: dot-explain
 summary: |
   - The dot product multiplies the matching components of two vectors and adds up the products, $a\cdot b=\sum_{i=1}^{n}a_ib_i$. When one vector holds weights, it's a weighted sum, which is how a model combines its inputs.
-  - For vectors, $a\cdot b$ is the projection of $a$ onto $b$ times $b$'s length. It's positive when the angle between them is less than a right angle, zero when they're perpendicular, and negative when the angle is more.
+  - For any number of components and non-zero $b$, $a\cdot b$ is the scalar projection of $a$ onto $b$ times $b$'s length. When both vectors have a direction, their dot product is positive for an angle smaller than a right angle, zero at a right angle and negative for a larger angle.
   - Cosine similarity, $\frac{a\cdot b}{\|a\|\,\|b\|}=\cos\theta$, compares the directions of two non-zero vectors whatever their lengths, from 1 for the same way to $-1$ for opposite ways.
 
   **Next:** The matrices lesson does many dot products at once, for example predicting prices for a whole list of houses.

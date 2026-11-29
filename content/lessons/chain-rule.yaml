@@ -12,7 +12,7 @@ where_this_fits: |
 
   The chain rule tells us how to find a derivative when a calculation happens in steps, with each step's output feeding into the next. We find how fast each step responds to its own input, and then multiply those rates together.
 
-  Why do we need it? Our derivative rules work on one formula at a time. But in machine learning, a model predicts from numbers called weights, and a loss scores how wrong they are. A weight rarely affects the loss directly. Changing it changes the prediction, which changes the error, which changes the loss. For a real model, one formula for all that is hopeless. The chain rule follows the steps one at a time, and it's how every neural network learns.
+  A prediction of house price might multiply the floor area by an adjustable price per square metre, called a weight. Changing that weight changes the prediction and then the loss, a number that measures prediction error. The chain rule connects those two changes so a training program can adjust the weight to reduce the loss.
 knowledge_points:
   - id: cr-rates-multiply
     key_prereqs: [derivatives]
@@ -24,9 +24,9 @@ knowledge_points:
     explain: |
       ### A nudge passing through two steps
 
-      Let's start with the simplest chain we can draw. A first step triples its input, so $u=3x$, and a second step doubles what it receives, so $y=2u$. We'll call $u$ the in-between value, because it's the output of the first step and the input of the second.
+      The chain rule multiplies the rates of the steps in a calculation to find its overall rate of change. Let's start with a step that triples its input, $u=3x$, and a step that doubles what it receives, $y=2u$. We'll call $u$ the in-between value, because it's the output of the first step and the input of the second.
 
-      The picture shows $x$, $u$ and $y$ on three number lines with the same scale. Nudge $x$ by $0.1$, shown in orange on the top line. Write $\Delta$ for "change in" and follow the nudge:
+      The picture shows $x$, $u$ and $y$ on three number lines with the same scale. Nudge $x$ by $0.1$, shown in orange on the top line. We'll write $\Delta$ for "change in" as we follow the nudge.
       $$\begin{aligned}\Delta u&=3\times0.1=0.3 &&\text{triple the input nudge}\\\Delta y&=2\times0.3=0.6 &&\text{double the received change}\\\frac{\Delta y}{\Delta x}&=0.6/0.1=6 &&\text{compare output and input changes}\end{aligned}$$
       The total rate $6$ is the product of the rates $3$ and $2$.
 
@@ -56,23 +56,24 @@ knowledge_points:
 
       ### The chain rule
 
-      So a nudge passes through each step in turn and gets scaled by that step's rate, which means the rates multiply. When a step's rate changes from place to place, this still holds for small nudges, and small nudges are what derivatives describe.
+      This works with changing rates too. From the derivatives lesson, a small change in a step's output is approximately its derivative times the change it receives. So the first step's estimate for $\Delta u$ becomes the second step's input nudge.
 
-      We write $\frac{du}{dx}$, read "d u by d x", for the derivative of $u$ with respect to $x$, meaning units $u$ moves per unit of $x$. Read the whole symbol as a derivative. The **chain rule** says that if $y$ depends on $u$ and $u$ depends on $x$, then
+      $$\begin{aligned}\Delta u&\approx\frac{du}{dx}\cdot\Delta x &&\text{estimate the first change}\\\Delta y&\approx\frac{dy}{du}\cdot\Delta u &&\text{estimate the second change}\\&\approx\frac{dy}{du}\cdot\frac{du}{dx}\cdot\Delta x &&\text{put the first estimate into the second}\end{aligned}$$
+
+      As the input nudge shrinks, the output change per unit of input approaches the product of the two derivatives. This gives the **chain rule** for the derivative of $y$ with respect to $x$.
 
       $$\frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx}$$
 
-      Here $\frac{dy}{du}$ is the second step's rate and $\frac{du}{dx}$ is the first step's. A longer chain just multiplies more rates.
+      The letters in the derivative notation tell us which output and input to compare. Here $\frac{dy}{du}$ is how fast $y$ changes as $u$ changes, and $\frac{du}{dx}$ is how fast $u$ changes as $x$ changes. The $du$ looks like it cancels, but each derivative is a single rate. The nudge calculation explains why multiplying the rates works. A longer chain just multiplies more rates.
 
       ### How the second rate changes the answer
 
-      Here are three chains whose first step is still $u=3x$:
+      Try a first step that quadruples its input, $u=4x$. Now see what happens when the second step reverses the change or leaves the output fixed.
 
-      - If the second step doubles, $\frac{dy}{du}=2$, the total is $3\times2=6$.
-      - If it doubles and flips the sign, $\frac{dy}{du}=-2$, the total is $-6$, so $y$ falls when $x$ rises.
-      - If the second step is constant, $\frac{dy}{du}=0$, so the total is $0$, however fast the first step is.
+      - If $y=-u$, the second rate is $-1$. The overall rate is $-1\times4=-4$, so $y$ falls when $x$ rises.
+      - If $y=7$ for every $u$, the second rate is $0$. The overall rate is $0\times4=0$, so $y$ stays at $7$ as $x$ changes.
 
-      Be careful not to add the rates and get $3+2=5$. The second step never sees the original nudge of $0.1$. It sees the tripled nudge of $0.3$ and doubles that, and scaling something that's already been scaled is multiplication.
+      Be careful if you're tempted to add the rates. The second step acts on the change that the first step has already scaled. Scaling that change again multiplies the two rates.
     worked: |
       Let's use the chain rule on an everyday chain of rates. A car drives at $50$ km per hour, uses $0.08$ litres of fuel per km, and fuel costs $1.5$ pounds per litre. Time $t$ determines the distance $s$, distance determines the fuel used $F$, and fuel determines the cost $C$. How fast does the cost grow, in pounds per hour?
 
@@ -88,7 +89,15 @@ knowledge_points:
       4. **Check the units.** The units of each rate cancel against the next, which is a good sign we multiplied the right things.
          $$\frac{\text{pounds}}{\text{litre}}\times\frac{\text{litres}}{\text{km}}\times\frac{\text{km}}{\text{hour}}=\frac{\text{pounds}}{\text{hour}}$$
 
-      So driving costs $6$ pounds an hour. A model works the same way: if its loss $L$ depends on its prediction $p$, and $p$ depends on a weight $w$, then $\frac{dL}{dw}=\frac{dL}{dp}\cdot\frac{dp}{dw}$.
+      So driving costs $6$ pounds an hour. We can follow a change through a price prediction in the same way.
+
+      Suppose a house sold for $190$ thousand pounds and has $100$ square metres of floor area. Our prediction rule multiplies that area by an adjustable price per square metre $w$, called a weight. With $w=2$ thousand pounds per square metre, the predicted price $p=100w$ is $200$ thousand pounds.
+
+      To score the error, square the gap between the predicted and sale prices. This gives a loss of $L=(p-190)^2$. Let's find how fast that score is changing with the weight.
+
+      $$\begin{aligned}\frac{dp}{dw}&=100 &&\text{find the prediction rate}\\\frac{dL}{dp}&=2(p-190) &&\text{differentiate the squared gap}\\&=2(200-190)=20 &&\text{evaluate at the prediction}\\\frac{dL}{dw}&=20\times100=2000 &&\text{multiply the rates}\end{aligned}$$
+
+      The rate is positive, so a small increase in the weight raises the loss. A small decrease brings the prediction closer to the sale price.
     problems:
       - cr-rates-multiply-basics
       - crp-why-multiply
@@ -100,15 +109,18 @@ knowledge_points:
     title: "Differentiate a formula inside a formula"
     tldr: |
       - A formula inside another formula is a chain of two steps.
-      - The outer step's slope depends on the value the inner step gives it.
+      - The outer step's slope, or rate of change, depends on the inner step's output.
       - Find that outer slope and multiply by the inner slope to get the full derivative.
     explain: |
       ### Splitting a formula into two steps
 
-      So far every step had a fixed rate. How would we differentiate $y=(3x+1)^2$ without expanding the bracket? The power rule handles $u^2$, and $3x+1$ is easy, but here one sits inside the other.
+      A formula inside another formula gives us a chain of two steps. The inside formula runs first, and its result goes into the outside formula.
 
-      Read the formula as a chain. An **inner** step gives $u=3x+1$, then an **outer** step squares it, $y=u^2$. Follow $x=1$ through the picture, evaluating the outer rate at the value it receives:
-      $$\begin{aligned}u&=3\times1+1=4 &&\text{find the inner value}\\y&=4^2=16 &&\text{square it}\\\frac{du}{dx}&=3 &&\text{differentiate the inner step}\\\frac{dy}{du}&=2\times4=8 &&\text{evaluate the outer rate}\\\frac{dy}{dx}&=8\times3=24 &&\text{multiply the rates}\\\Delta y&\approx24\times0.01=0.24 &&\text{estimate a small change}\end{aligned}$$
+      Take $y=(3x+1)^2$. The **inner** step gives $u=3x+1$, then the **outer** step squares it, so $y=u^2$. Follow $x=1$ through the picture to see which value the outer step receives.
+      $$\begin{aligned}u&=3\times1+1=4 &&\text{find the inner value}\\y&=4^2=16 &&\text{square it}\\\frac{du}{dx}&=3 &&\text{differentiate the inner step}\\\frac{dy}{du}&=2u &&\text{differentiate the outer step}\\&=2\times4=8 &&\text{put in }u=4\\\frac{dy}{dx}&=8\times3=24 &&\text{multiply the rates}\end{aligned}$$
+
+      The combined rate of $24$ is the slope of $y$ as a function of $x$ at $x=1$. We can use it to predict what happens if we raise $x$ by a small amount, say $0.01$.
+      $$\Delta y\approx24\times0.01=0.24$$
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" aria-label="The value x equals 1 passes through two boxes. The inner step u equals 3x plus 1 gives u equals 4 with rate 3. The outer step y equals u squared gives y equals 16 with rate 2u, which is 8 at u equals 4. So the slope is 8 times 3, which is 24, and a nudge of 0.01 in x moves y by about 0.24">
@@ -139,28 +151,28 @@ knowledge_points:
 
       ### The rule for a formula inside a formula
 
-      A **composite function** applies one function to the output of another. We write $f\circ g$, read "f after g", for the function that applies $g$ first and then $f$, so $(f\circ g)(x)=f(g(x))$. The chain rule for a composite function is
+      A **composite function** applies one function to the output of another. Call the inner function $g$, so $u=g(x)$, and the outer function $f$, so $y=f(u)$. We write $f\circ g$, read "f after g", for the function that applies $g$ first and then $f$, so $(f\circ g)(x)=f(g(x))$. The chain rule for a composite function is
 
       $$(f\circ g)'(x)=f'(g(x))\cdot g'(x)$$
 
-      Here $f'(g(x))$ is the outer rate at the inner value, and $g'(x)$ is the inner rate. For $g(x)=3x+1$ and $f(u)=u^2$:
-      $$\begin{aligned}f'(g(x))&=2(3x+1) &&\text{evaluate the outer rate}\\g'(x)&=3 &&\text{differentiate the inner step}\\(f\circ g)'(x)&=2(3x+1)\cdot3 &&\text{multiply the rates}\\&=6(3x+1) &&\text{combine the constants}\end{aligned}$$
+      Here $f'(g(x))$ is the outer rate at the inner value, and $g'(x)$ is the inner rate. Let's find the derivative for any $x$ in our example, where $g(x)=3x+1$ and $f(u)=u^2$.
+      $$\begin{aligned}f'(u)&=2u &&\text{differentiate the outer step}\\f'(g(x))&=2(3x+1) &&\text{put }u=3x+1\text{ into }2u\\g'(x)&=3 &&\text{differentiate the inner step}\\(f\circ g)'(x)&=2(3x+1)\cdot3 &&\text{multiply the rates}\\&=6(3x+1) &&\text{combine the constants}\end{aligned}$$
 
       ### The outer rate depends on x
 
-      The inner rate stays $3$, but the outer rate $2u$ changes with the value it receives:
+      The inner rate stays $3$, but the outer rate $2u$ changes with the value it receives.
 
-      | Input | Inner value | Slope |
-      | --- | --- | --- |
-      | $1$ | $4$ | $8\times3=24$ |
-      | $-\frac13$ | $0$ | $0$ |
-      | $-1$ | $-2$ | $-4\times3=-12$ |
+      | Input $x$ | Inner value $u$ | Outer rate $2u$ | Overall rate $\frac{dy}{dx}$ |
+      | --- | --- | --- | --- |
+      | $1$ | $4$ | $8$ | $8\times3=24$ |
+      | $-\frac13$ | $0$ | $0$ | $0\times3=0$ |
+      | $-1$ | $-2$ | $-4$ | $-4\times3=-12$ |
 
-      A zero inner value makes the outer step flat here; a negative one makes the curve fall.
+      At $x=-\frac13$ the inner value is zero, so the graph of $y=(3x+1)^2$ is flat there. At $x=-1$ the inner value is negative, so the graph falls as $x$ increases near that point.
 
       Be careful not to stop at the power rule and write $2(3x+1)$. That's only the outer rate. The bracket changes $3$ times as fast as $x$, so we still have to multiply by $3$.
 
-      This shape is common in machine learning, where a loss is often the square of an error, the gap between a prediction and the right answer. The error is the inner step.
+      The house-price loss works the same way. Finding the gap between the prediction and the sale price is the inner step, and squaring it is the outer step.
     worked: |
       Let's find the slope of $y=(2x-1)^3$ at $x=2$, and then check it with a small nudge.
 
@@ -189,7 +201,7 @@ knowledge_points:
       - crp-root-slope
   - id: cr-two-routes
     key_prereqs: [partial-derivatives, derivatives]
-    title: "When one input feeds two values"
+    title: "Add the changes along two routes"
     tldr: |
       - One input can affect the output through several routes.
       - Multiplying the rates along one route measures that route's contribution.
@@ -197,13 +209,12 @@ knowledge_points:
     explain: |
       ### One input, two routes
 
-      Sometimes one input feeds two in-between values, and both feed the output. How do we combine two chains?
+      A **route** is a path from the input to the output. If there are two routes, multiply the rates along each one, then add the results.
 
-      Let's take $u=2x$ and $v=x+3$, and let the output be their product, $f=uv$. In the picture, each arrow shows what depends on what, labelled with its rate at $x=1$. There are two **routes** from $x$ to $f$, one through $u$ in blue and one through $v$ in green.
+      Let $u=2x$ and $v=x+3$, with output $f=uv$. The diagram shows the rates at $x=1$. Follow the blue route through $u$ and the green route through $v$.
 
-      Since $f$ has two inputs, the rates out of $u$ and $v$ are partial derivatives. At $x=1$:
+      Both $u$ and $v$ depend on $x$ alone, so their rates are ordinary derivatives. The function $f$ has two inputs, so the last leg of each route uses a partial derivative. We hold one input fixed while the other changes.
       $$\begin{aligned}u&=2 &&\text{evaluate the first value}\\v&=4 &&\text{evaluate the second value}\\\frac{\partial f}{\partial u}&=v=4 &&\text{hold }v\text{ fixed}\\\frac{\partial f}{\partial v}&=u=2 &&\text{hold }u\text{ fixed}\end{aligned}$$
-      Each partial measures one route; a nudge to $x$ moves both values.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" aria-label="A diagram at x equals 1. A blue route goes from x to u equals 2x with rate 2, then to f equals uv with rate v equals 4. A green route goes from x to v equals x plus 3 with rate 1, then to f with rate u equals 2. The blue route gives 4 times 2, which is 8, the green route gives 2 times 1, which is 2, and df/dx is 10">
@@ -241,17 +252,21 @@ knowledge_points:
 
       ### Multiply along each route, then add
 
-      Calculate each route's contribution before adding them:
+      Multiply the rates on each route. Then add the products to find how fast $f$ changes with $x$.
       $$\begin{aligned}\frac{\partial f}{\partial u}\frac{du}{dx}&=4\times2=8 &&\text{blue route}\\\frac{\partial f}{\partial v}\frac{dv}{dx}&=2\times1=2 &&\text{green route}\\\frac{df}{dx}&=8+2=10 &&\text{add both routes}\end{aligned}$$
       If $f$ depends on $u$ and $v$, and both depend on $x$, the **multivariable chain rule** is
 
       $$\frac{df}{dx}=\frac{\partial f}{\partial u}\cdot\frac{du}{dx}+\frac{\partial f}{\partial v}\cdot\frac{dv}{dx}$$
 
-      Each term is one route's product, and with more routes we add more terms. The routes add because, for a small nudge, each route's effect is small and the effects simply pile up. The extra effect of $u$ and $v$ moving together is a small nudge times a small nudge, too tiny to count. It's the tiny corner from the product rule's growing rectangle.
+      We write $df/dx$ because we vary just $x$ and let both $u$ and $v$ respond. Why can we add their effects? In our product example, the two changes also interact when we multiply the new values.
+
+      $$(u+\Delta u)(v+\Delta v)-uv=v\Delta u+u\Delta v+\Delta u\Delta v$$
+
+      The first two terms are the separate effects. To find the rate, divide each term by $\Delta x$. In the extra term, $\Delta u\cdot(\Delta v/\Delta x)$ tends to zero because $\Delta u$ shrinks to zero and $\Delta v/\Delta x$ stays at $1$.
 
       ### Routes that add up or cancel
 
-      The blue route gives $v\times2$ and the green route gives $u\times1$, so their sizes change with $x$:
+      The blue route gives $v\times2$ and the green route gives $u\times1$, so their sizes change with $x$.
 
       | Input $x$ | $u$ | $v$ | Blue route | Green route | Total slope |
       | --- | --- | --- | --- | --- | --- |
@@ -278,9 +293,9 @@ knowledge_points:
          $$\frac{df}{dx}=28+12=40$$
 
       5. **Check by substituting first.** Writing $f$ in terms of $x$ alone gives a polynomial we can differentiate with the power rule.
-         $$\begin{aligned}f&=x^2(3x+1) &&\text{substitute both values' formulas}\\&=3x^3+x^2 &&\text{expand the brackets}\\f'(x)&=9x^2+2x &&\text{differentiate each term}\\f'(2)&=9\times2^2+2\times2=40 &&\text{evaluate at }x=2\end{aligned}$$
+         $$\begin{aligned}f&=x^2(3x+1) &&\text{put in the formulas for }u\text{ and }v\\&=3x^3+x^2 &&\text{expand the brackets}\\f'(x)&=9x^2+2x &&\text{differentiate each term}\\f'(2)&=9\times2^2+2\times2=40 &&\text{evaluate at }x=2\end{aligned}$$
 
-      Both ways give $40$. The route method only used each step's own rate and never needed the combined formula for $f$, which is what lets it work for a model whose combined formula would be far too long to write out.
+      Both ways give $40$. Think back to the house-price example. If we add separate calculations for floor area, location and condition, writing one formula for the loss means fitting all three calculations inside the squared gap. The route method lets us keep the steps separate and use the rate from each one as it stands.
     problems:
       - cr-two-routes-basics
       - crp-why-both-routes
@@ -293,4 +308,4 @@ summary: |
   - To differentiate a formula inside a formula, take the outer rate at the inner value and multiply by the inner rate: $(f\circ g)'(x)=f'(g(x))\cdot g'(x)$.
   - When an input reaches the output by more than one route, multiply the rates along each route and add the routes: $\frac{df}{dx}=\frac{\partial f}{\partial u}\cdot\frac{du}{dx}+\frac{\partial f}{\partial v}\cdot\frac{dv}{dx}$.
 
-  **Next:** Computational graphs draw every step and route of a calculation as a diagram like the one in the last step, so the chain rule can be applied without missing any.
+  **Next:** You'll draw longer calculations as diagrams of values and arrows, like the one in the last step, and use them to follow every route in the chain rule.

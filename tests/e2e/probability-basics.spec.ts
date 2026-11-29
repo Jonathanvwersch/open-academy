@@ -33,13 +33,13 @@ test.describe('Probability basics real-content rendering', () => {
 
     const titles = [
       'Measure how likely something is',
-      'List the chance of each possible number',
+      'Find chances for offer counts',
       'Average the results over many tries',
       'Update a chance with new information',
     ];
     const firstHeadings = [
       'Six faces of a die',
-      'A number decided by chance',
+      'From outcomes to numbers',
       'Averaging many spins',
       'Ruling out faces',
     ];
