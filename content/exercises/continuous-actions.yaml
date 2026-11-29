@@ -1,0 +1,1249 @@
+concept: continuous-actions
+exercises:
+  # --- Step 1: ca-gaussian-policy ---
+  - id: ca-policy-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 2
+    prompt: >-
+      In a continuous-action reinforcement learning task, what does a Gaussian policy $\pi_\theta(a\mid s)$ output for a given state $s$?
+    options:
+      - id: a
+        text: A mean $\mu_\theta(s)$ and positive standard deviation $\sigma_\theta(s)$ defining a normal density over real-valued actions.
+        correct: true
+        feedback: A Gaussian policy maps each state to the centre and positive spread of a normal density over continuous actions.
+      - id: b
+        text: A separate probability for every possible real-valued action in the action space.
+        correct: false
+        category: misunderstood_definition
+        feedback: Infinitely many real actions exist, so a policy cannot list an individual probability for each one.
+      - id: c
+        text: A single deterministic action $a$ with no randomness during training.
+        correct: false
+        category: misunderstood_definition
+        feedback: A Gaussian policy is stochastic and samples actions around the mean according to its standard deviation.
+      - id: d
+        text: The expected return of the whole episode under the policy.
+        correct: false
+        category: misunderstood_definition
+        feedback: Expected return scores the policy's episodes overall, whereas $\pi_\theta(a\mid s)$ is the action density in state $s$.
+    solution: >-
+      A Gaussian policy outputs a state-dependent mean $\mu_\theta(s)$ and a positive standard deviation $\sigma_\theta(s)$ that define a normal density over real-valued actions.
+
+  - id: ca-policy-self-explain
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 2
+    lesson_only: true
+    prompt: >-
+      In the worked example, why did step 2 compute $\sigma=e^0=1$ instead of using $\theta_\sigma=0$ directly as the standard deviation?
+    options:
+      - id: a
+        text: Because $\theta_\sigma$ is the log standard deviation, and exponentiating guarantees $\sigma>0$ for every real value of $\theta_\sigma$.
+        correct: true
+        feedback: Exponentiating $\theta_\sigma$ ensures the standard deviation is always strictly positive, even when $\theta_\sigma\le 0$.
+      - id: b
+        text: Because $e^0$ is always equal to the mean $\mu$ of the Gaussian policy.
+        correct: false
+        category: misunderstood_definition
+        feedback: The mean $\mu$ comes from $\theta_\mu x$, while $e^{\theta_\sigma}$ sets the standard deviation $\sigma$.
+      - id: c
+        text: Because the standard deviation of a Gaussian policy must always equal $1$.
+        correct: false
+        category: incorrect_reasoning
+        feedback: The standard deviation can be any positive number; it equals $1$ here only because $\theta_\sigma=0$.
+      - id: d
+        text: Because exponentiating turns a probability density into a discrete probability.
+        correct: false
+        category: misunderstood_definition
+        feedback: Exponentiating $\theta_\sigma$ keeps the spread positive; $\pi_\theta(a\mid s)$ remains a probability density.
+    solution: >-
+      The parameter $\theta_\sigma$ represents $\ln\sigma$, so we take $\sigma=e^{\theta_\sigma}$. That guarantees $\sigma>0$ even when $\theta_\sigma$ is zero or negative.
+
+  - id: ca-sample-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 1
+    est_minutes: 2
+    params:
+      theta_mu: { min: 1, max: 4, step: 1 }
+      x: { min: 1, max: 3, step: 1 }
+      sigma: { min: 2, max: 4, step: 1 }
+      eps: { min: -2, max: 2, step: 1 }
+    constraints:
+      [
+        "eps != 0",
+        "theta_mu * x + sigma * eps != 0",
+        "theta_mu * x + sigma * eps != theta_mu",
+        "theta_mu * x + sigma * eps != x",
+        "theta_mu * x + sigma * eps != sigma",
+        "theta_mu * x + sigma * eps != eps",
+      ]
+    prompt: >-
+      A Gaussian policy for a server rate controller computes its mean as $\mu_\theta(x)=\theta_\mu x$ from a scalar load feature $x$. Given parameter $\theta_\mu={{= theta_mu}}$, feature $x={{= x}}$, standard deviation $\sigma={{= sigma}}$, and standard normal noise draw $\varepsilon={{= eps}}$, what continuous action $a$ does the policy sample?
+    answer_expr: "theta_mu * x + sigma * eps"
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer_expr: "theta_mu * x + eps"
+        category: misapplied_technique
+        feedback: Remember to multiply the standard normal noise $\varepsilon$ by the standard deviation $\sigma$ before adding it to $\mu$.
+      - answer_expr: "theta_mu * x - sigma * eps"
+        category: math_error
+        feedback: Add $\sigma\varepsilon$ to $\mu$ with its sign intact; do not flip the sign of $\varepsilon$.
+    solution: >-
+      First compute the mean $\mu=\theta_\mu x={{= theta_mu * x}}$. Then shift and scale the noise draw: $a=\mu+\sigma\varepsilon={{= theta_mu * x}}+{{= sigma}}\times({{= eps}})={{= theta_mu * x + sigma * eps}}$.
+
+  - id: ca-log-std-why
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: >-
+      Why do Gaussian policies usually store an unconstrained log standard deviation parameter $\theta_\sigma$ and set $\sigma=e^{\theta_\sigma}$, rather than updating $\sigma$ directly with gradient ascent?
+    options:
+      - id: a
+        text: Unconstrained gradient steps can push a parameter to zero or below, whereas $e^{\theta_\sigma}$ is strictly positive for every real $\theta_\sigma$.
+        correct: true
+        feedback: A Gaussian needs $\sigma>0$, and exponentiating an unconstrained real parameter enforces that automatically.
+      - id: b
+        text: Exponentiating $\theta_\sigma$ guarantees that the policy density $\pi_\theta(a\mid s)$ never exceeds $1$.
+        correct: false
+        category: misunderstood_definition
+        feedback: When $\theta_\sigma$ is negative, $\sigma=e^{\theta_\sigma}$ is small and the Gaussian peak density $1/(\sigma\sqrt{2\pi})$ can exceed $1$.
+      - id: c
+        text: Updating $\sigma$ directly cannot change the spread of sampled actions $a=\mu+\sigma\varepsilon$.
+        correct: false
+        category: incorrect_reasoning
+        feedback: Changing $\sigma$ directly would change the spread, but gradient ascent could step it to invalid zero or negative values.
+      - id: d
+        text: Using $\theta_\sigma$ forces the standard deviation to stay fixed at $1$ across all states.
+        correct: false
+        category: misunderstood_definition
+        feedback: Varying $\theta_\sigma$ over the real line lets $\sigma=e^{\theta_\sigma}$ take any positive value.
+    solution: >-
+      Gradient ascent can move an unconstrained parameter to zero or negative values, which would break the Gaussian density. Setting $\sigma=e^{\theta_\sigma}$ ensures $\sigma>0$ for every real $\theta_\sigma$.
+
+  - id: ca-density-gt-one
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    prompt: >-
+      A cache-budget controller uses a Gaussian policy with mean $\mu=5$ and standard deviation $\sigma=0.2$ for the current state $s$. What is the policy density $\pi_\theta(5\mid s)$ at the peak action $a=5$? Round only at the end to two decimal places.
+    answer: 1.99
+    tolerance: { abs: 0.01 }
+    common_wrong:
+      - answer: 0.40
+        tolerance: { abs: 0.01 }
+        category: math_error
+        feedback: That is $1/\sqrt{2\pi}$ for $\sigma=1$. Remember to divide by $\sigma=0.2$ as well.
+      - answer: 1
+        tolerance: { abs: 0.01 }
+        category: misunderstood_definition
+        feedback: A Gaussian density can exceed $1$ when $\sigma$ is small; only the total area under the curve equals $1$.
+    solution: >-
+      At $a=\mu=5$, the exponential factor is $e^0=1$, so $\pi_\theta(5\mid s)=\frac{1}{0.2\sqrt{2\pi}}\approx1.99$.
+
+  - id: ca-sample-code-read
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: >-
+      An ad-bidding controller uses a Gaussian policy with linear mean $\mu=w x+b$ and log standard deviation `log_std`. What number does this Python snippet print?
+    code: |
+      import math
+
+      def sample_bid_adjustment(x, w, b, log_std, eps):
+          mu = w * x + b
+          sigma = math.exp(log_std)
+          return mu + sigma * eps
+
+      print(sample_bid_adjustment(3.0, 2.0, -1.0, 0.0, -0.5))
+    answer: 4.5
+    tolerance: { abs: 0.001 }
+    solution: >-
+      The mean is $2.0\times3.0+(-1.0)=5.0$ and the standard deviation is $e^0=1.0$. Shifting and scaling gives $5.0+1.0\times(-0.5)=4.5$.
+
+  # --- Step 2: ca-log-density ---
+  - id: ca-log-density-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 2
+    prompt: >-
+      For a one-dimensional Gaussian policy with mean $\mu$ and standard deviation $\sigma>0$, which expression equals the log-density $\ln\pi_\theta(a\mid s)$ of action $a$?
+    options:
+      - id: a
+        text: $-\frac{(a-\mu)^2}{2\sigma^2}-\ln\sigma-\frac{1}{2}\ln(2\pi)$
+        correct: true
+        feedback: Taking the natural log of the Gaussian density turns the exponential into $-\frac{(a-\mu)^2}{2\sigma^2}$ and the normalising factor into $-\ln\sigma-\frac{1}{2}\ln(2\pi)$.
+      - id: b
+        text: $-\frac{(a-\mu)^2}{2\sigma^2}+\ln\sigma+\frac{1}{2}\ln(2\pi)$
+        correct: false
+        category: math_error
+        feedback: Because $\sigma\sqrt{2\pi}$ is in the denominator of the density, its log enters with a minus sign.
+      - id: c
+        text: $-\frac{a-\mu}{\sigma^2}-\ln\sigma-\frac{1}{2}\ln(2\pi)$
+        correct: false
+        category: misunderstood_definition
+        feedback: The exponent of the Gaussian density squares $a-\mu$ and divides by $2\sigma^2$; $(a-\mu)/\sigma^2$ is the derivative with respect to $\mu$.
+      - id: d
+        text: $-\frac{(a-\mu)^2}{2\sigma^2}-\frac{1}{2}\ln(2\pi)$
+        correct: false
+        category: incomplete_explanation
+        feedback: This drops the $-\ln\sigma$ term, which depends on $\theta_\sigma$ and is required for the spread gradient.
+    solution: >-
+      Applying the log product, reciprocal, and inverse rules to $\frac{1}{\sigma\sqrt{2\pi}}e^{-(a-\mu)^2/(2\sigma^2)}$ gives $-\frac{(a-\mu)^2}{2\sigma^2}-\ln\sigma-\frac{1}{2}\ln(2\pi)$.
+
+  - id: ca-log-density-self-explain
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 2
+    lesson_only: true
+    prompt: >-
+      In the worked example for a two-component action $a=(5,2)$, why did step 3 add the two component log-densities together?
+    options:
+      - id: a
+        text: A diagonal Gaussian draws the components independently, so their densities multiply and their logarithms add.
+        correct: true
+        feedback: Because $\pi_\theta((a_1,a_2)\mid s)=\pi_\theta(a_1\mid s)\pi_\theta(a_2\mid s)$, taking $\ln$ turns the product into a sum.
+      - id: b
+        text: Adding log-densities averages out the constant $-\frac{1}{2}\ln(2\pi)$ across components.
+        correct: false
+        category: incorrect_reasoning
+        feedback: Each component contributes its own $-\frac{1}{2}\ln(2\pi)$ term, so adding doubles that constant rather than averaging it.
+      - id: c
+        text: Adding is required only because the second action component equals its mean.
+        correct: false
+        category: incorrect_reasoning
+        feedback: Independent component log-densities always add, regardless of whether an action equals its mean.
+      - id: d
+        text: Because densities of independent actions add before taking the logarithm.
+        correct: false
+        category: misunderstood_definition
+        feedback: Independent densities multiply, not add; only after taking the logarithm do they add.
+    solution: >-
+      In a diagonal Gaussian policy, action components are independent, so the joint density is the product of the component densities. Since $\ln(uv)=\ln u+\ln v$, the joint log-density is the sum of the component log-densities.
+
+  - id: ca-log-density-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    params:
+      mu: { min: 1, max: 5, step: 1 }
+      delta: { min: 1, max: 3, step: 1 }
+      sigma: { min: 2, max: 3, step: 1 }
+    prompt: >-
+      A one-dimensional Gaussian policy has mean $\mu={{= mu}}$ and standard deviation $\sigma={{= sigma}}$. Compute the log-density $\ln\pi_\theta(a\mid s)$ at action $a={{= mu + delta}}$. Round only at the end to two decimal places.
+    answer_expr: "-(delta^2) / (2 * sigma^2) - log(sigma) - 0.5 * log(2 * 3.141592653589793)"
+    tolerance: { abs: 0.01 }
+    common_wrong:
+      - answer_expr: "-(delta^2) / (2 * sigma^2) - log(sigma)"
+        category: math_error
+        feedback: Remember to include the constant term $-\frac{1}{2}\ln(2\pi)\approx-0.919$.
+      - answer_expr: "-(delta^2) / (2 * sigma^2) + log(sigma) - 0.5 * log(2 * 3.141592653589793)"
+        category: math_error
+        feedback: Because $\sigma$ sits in the denominator of the density, $\ln\sigma$ is subtracted, not added.
+    solution: >-
+      With $a-\mu={{= delta}}$ and $\sigma={{= sigma}}$, we get $-\frac{{{= delta}}^2}{2\times{{= sigma}}^2}-\ln({{= sigma}})-\frac{1}{2}\ln(2\pi)\approx{{= round(-(delta^2)/(2*sigma^2) - log(sigma) - 0.5*log(2*3.141592653589793), 2)}}$.
+
+  - id: ca-diagonal-sum-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    params:
+      d1: { min: 1, max: 2, step: 1 }
+      d2: { min: 0, max: 2, step: 1 }
+    constraints: ["d1 + d2 >= 1"]
+    prompt: >-
+      A two-dimensional diagonal Gaussian policy has mean vector $\mu=(2,3)$ and standard deviations $\sigma=(1,1)$. What is the joint log-density $\ln\pi_\theta(a\mid s)$ for the action vector $a=({{= 2 + d1}},{{= 3 + d2}})$? Round only at the end to two decimal places.
+    answer_expr: "-(d1^2 + d2^2) / 2 - log(2 * 3.141592653589793)"
+    tolerance: { abs: 0.01 }
+    common_wrong:
+      - answer_expr: "-(d1^2 + d2^2) / 2 - 0.5 * log(2 * 3.141592653589793)"
+        category: math_error
+        feedback: Each of the two independent components contributes $-\frac{1}{2}\ln(2\pi)$, so the constant sum is $-\ln(2\pi)$.
+      - answer_expr: "-(d1^2 + d2^2) / 2"
+        category: incomplete_explanation
+        feedback: Include the normalising constant $-\frac{1}{2}\ln(2\pi)$ for each component.
+    solution: >-
+      Each component has $\sigma_j=1$ so $\ln\sigma_j=0$. Summing both components gives $-\frac{{{= d1}}^2+{{= d2}}^2}{2}-2\times\frac{1}{2}\ln(2\pi)\approx{{= round(-(d1^2+d2^2)/2 - log(2*3.141592653589793), 2)}}$.
+
+  - id: ca-positive-log-density
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: >-
+      While debugging a continuous-action policy, a developer sees $\ln\pi_\theta(a\mid s)=+0.69$ for a sampled action and concludes the log-density code must have a sign bug because log-probabilities cannot be positive. What is wrong with that conclusion?
+    options:
+      - id: a
+        text: For a continuous action, $\pi_\theta(a\mid s)$ is a probability density that can exceed $1$ when $\sigma$ is small, making $\ln\pi_\theta(a\mid s)$ positive.
+        correct: true
+        feedback: When $\sigma < 1/\sqrt{2\pi}\approx 0.40$, the peak density exceeds $1$, so its natural log is positive.
+      - id: b
+        text: The log-density is positive only when the return $G$ is positive.
+        correct: false
+        category: misunderstood_definition
+        feedback: The log-density $\ln\pi_\theta(a\mid s)$ depends only on $a$, $\mu$, and $\sigma$, never on the return $G$.
+      - id: c
+        text: In a diagonal Gaussian policy, summing negative component logs always produces a positive total.
+        correct: false
+        category: math_error
+        feedback: Adding negative numbers produces a more negative number, not a positive one.
+      - id: d
+        text: A Gaussian density is always greater than $1$ everywhere, so its log is always positive.
+        correct: false
+        category: misunderstood_definition
+        feedback: Far from the mean, a Gaussian density is close to $0$, so its log is large and negative.
+    solution: >-
+      Unlike a discrete probability, a probability density $\pi_\theta(a\mid s)$ can be greater than $1$ when $\sigma$ is small (for example $\sigma=0.2$ gives peak density $\approx1.99$ and $\ln\pi\approx+0.69$). A positive log-density is therefore valid.
+
+  - id: ca-log-density-code-complete
+    dimension: implementation
+    type: code_complete
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: >-
+      Complete the missing term in this plain Python function that returns the natural log-density $\ln\pi_\theta(a\mid s)$ of a one-dimensional Gaussian policy given action `a`, mean `mu`, and log standard deviation `log_std`.
+    code: |
+      import math
+
+      def gaussian_log_density(a, mu, log_std):
+          sigma = math.exp(log_std)
+          return -((a - mu) ** 2) / (2 * sigma ** 2) - ____ - 0.5 * math.log(2 * math.pi)
+    accept:
+      - "log_std"
+      - "(log_std)"
+      - "math.log(sigma)"
+      - "(math.log(sigma))"
+    solution: >-
+      The second term of $\ln\pi_\theta(a\mid s)$ is $-\ln\sigma$. Since `log_std` already stores $\ln\sigma$, writing `log_std` (or `math.log(sigma)`) completes the formula.
+
+  # --- Step 3: ca-mean-gradient ---
+  - id: ca-mean-grad-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 2
+    prompt: >-
+      For a one-dimensional Gaussian policy with mean $\mu$ and standard deviation $\sigma>0$, what is $\frac{\partial\ln\pi_\theta(a\mid s)}{\partial\mu}$?
+    options:
+      - id: a
+        text: $\frac{a-\mu}{\sigma^2}$
+        correct: true
+        feedback: Differentiating $-\frac{(a-\mu)^2}{2\sigma^2}$ with respect to $\mu$ cancels the $2$ and minus signs, leaving $\frac{a-\mu}{\sigma^2}$.
+      - id: b
+        text: $\frac{\mu-a}{\sigma^2}$
+        correct: false
+        category: math_error
+        feedback: Check the inner derivative of $(a-\mu)$ with respect to $\mu$, which is $-1$ and cancels the leading minus sign.
+      - id: c
+        text: $\frac{a-\mu}{\sigma}$
+        correct: false
+        category: math_error
+        feedback: The denominator of the log-density has $2\sigma^2$, so $\sigma^2$ remains in the denominator after differentiating.
+      - id: d
+        text: $\frac{(a-\mu)^2}{\sigma^2}-1$
+        correct: false
+        category: misunderstood_definition
+        feedback: That expression is the derivative with respect to the log standard deviation $\theta_\sigma$, not the mean $\mu$.
+    solution: >-
+      Differentiating $-\frac{(a-\mu)^2}{2\sigma^2}-\ln\sigma-\frac{1}{2}\ln(2\pi)$ with respect to $\mu$ gives $-\frac{2(a-\mu)(-1)}{2\sigma^2}=\frac{a-\mu}{\sigma^2}$.
+
+  - id: ca-mean-grad-self-explain
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 2
+    lesson_only: true
+    prompt: >-
+      In the worked example for updating $\theta_\mu$, why did step 3 multiply $\frac{\partial\ln\pi_\theta}{\partial\mu}=0.5$ by $x=2$?
+    options:
+      - id: a
+        text: By the chain rule, $\nabla_{\theta_\mu}\ln\pi_\theta$ multiplies $\frac{\partial\ln\pi_\theta}{\partial\mu}$ by $\frac{\partial\mu}{\partial\theta_\mu}=x$.
+        correct: true
+        feedback: Since $\mu=\theta_\mu x$, changing $\theta_\mu$ changes $\mu$ at rate $x$, so the chain rule multiplies by $x=2$.
+      - id: b
+        text: Because $\sigma=2$, and we always multiply the mean gradient by $\sigma$.
+        correct: false
+        category: misunderstood_definition
+        feedback: We already divided by $\sigma^2=4$ in step 2; the factor $2$ in step 3 is the state feature $x=\partial\mu/\partial\theta_\mu$.
+      - id: c
+        text: Because $a-\mu=2$, so we square the offset in step 3.
+        correct: false
+        category: math_error
+        feedback: Step 2 already used $a-\mu=2$; step 3 applies the chain rule through $\mu=\theta_\mu x$.
+      - id: d
+        text: Because gradient ascent always doubles the derivative before adding it to $\theta_\mu$.
+        correct: false
+        category: incorrect_reasoning
+        feedback: Gradient ascent multiplies by the learning rate $\eta$ and $(G-b)$, not by a fixed factor of $2$.
+    solution: >-
+      Since $\mu_\theta(x)=\theta_\mu x$, the chain rule gives $\nabla_{\theta_\mu}\ln\pi_\theta=\frac{\partial\ln\pi_\theta}{\partial\mu}\cdot\frac{\partial\mu}{\partial\theta_\mu}=0.5\times x=0.5\times2=1$.
+
+  - id: ca-mean-grad-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    params:
+      mu: { min: 2, max: 6, step: 2 }
+      diff: { min: -4, max: 4, step: 2 }
+      sigma: { min: 2, max: 4, step: 2 }
+    constraints: ["diff != 0"]
+    prompt: >-
+      A one-dimensional Gaussian policy has mean $\mu={{= mu}}$ and standard deviation $\sigma={{= sigma}}$. What is $\frac{\partial\ln\pi_\theta(a\mid s)}{\partial\mu}$ for the sampled action $a={{= mu + diff}}$?
+    answer_expr: "diff / (sigma^2)"
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer_expr: "-diff / (sigma^2)"
+        category: math_error
+        feedback: 'Check the sign: $\frac{\partial\ln\pi}{\partial\mu}=\frac{a-\mu}{\sigma^2}$, which is positive when $a>\mu$.'
+      - answer_expr: "diff / sigma"
+        category: math_error
+        feedback: Divide $a-\mu$ by the variance $\sigma^2$, not by $\sigma$.
+    solution: >-
+      Using $\frac{\partial\ln\pi_\theta(a\mid s)}{\partial\mu}=\frac{a-\mu}{\sigma^2}$ gives $\frac{{{= diff}}}{{{= sigma}}^2}={{= diff / (sigma^2)}}$.
+
+  - id: ca-mean-update-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    params:
+      theta_mu: { min: 1, max: 3, step: 1 }
+      x: { min: 2, max: 4, step: 1 }
+      diff: { min: -2, max: 2, step: 2 }
+      adv: { min: -3, max: 3, step: 1 }
+    constraints: ["diff != 0", "adv != 0"]
+    prompt: >-
+      A Gaussian policy has linear mean $\mu_\theta(x)=\theta_\mu x$ with $\theta_\mu={{= theta_mu}}$, state feature $x={{= x}}$, and fixed standard deviation $\sigma=2$. It samples action $a={{= theta_mu * x + diff}}$ and observes return $G={{= 10 + adv}}$ against baseline $b=10$. With learning rate $\eta=0.1$, what is the updated parameter $\theta_{\mu,\text{new}}$ after one REINFORCE-with-baseline step?
+    answer_expr: "theta_mu + 0.1 * adv * (diff / 4) * x"
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer_expr: "theta_mu - 0.1 * adv * (diff / 4) * x"
+        category: math_error
+        feedback: Policy gradients use gradient ascent, so add the update rather than subtracting it.
+      - answer_expr: "theta_mu + 0.1 * adv * (diff / 4)"
+        category: misapplied_technique
+        feedback: Multiply by $\frac{\partial\mu}{\partial\theta_\mu}=x$ via the chain rule.
+    solution: >-
+      Here $\mu={{= theta_mu * x}}$, $a-\mu={{= diff}}$, and $\sigma^2=4$, so $\nabla_{\theta_\mu}\ln\pi=\frac{{{= diff}}}{4}\times{{= x}}={{= (diff/4)*x}}$. Adding $\eta(G-b)\nabla_{\theta_\mu}\ln\pi=0.1\times({{= adv}})\times({{= (diff/4)*x}})$ gives $\theta_{\mu,\text{new}}={{= theta_mu + 0.1 * adv * (diff / 4) * x}}$.
+
+  - id: ca-mean-zero-grad
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: >-
+      A cache-sizing controller using a Gaussian policy samples an action $a$ that lands exactly on its current mean $\mu_\theta(s)$, and receives a much higher return than its baseline ($G-b=+50$). How does one REINFORCE-with-baseline step change the mean parameter $\theta_\mu$?
+    options:
+      - id: a
+        text: It does not change $\theta_\mu$ at all, because $a-\mu_\theta(s)=0$ makes $\nabla_{\theta_\mu}\ln\pi_\theta(a\mid s)=0$.
+        correct: true
+        feedback: Because the sampled action already sits at the peak $\mu$, moving $\mu$ left or right lowers its density, so the mean gradient is zero.
+      - id: b
+        text: It increases $\theta_\mu$ strongly because $G-b=+50$ is large and positive.
+        correct: false
+        category: incorrect_reasoning
+        feedback: Even with a large return, multiplying by $a-\mu=0$ produces a zero update for $\theta_\mu$.
+      - id: c
+        text: It decreases $\theta_\mu$ so the policy explores farther from the current mean.
+        correct: false
+        category: incorrect_reasoning
+        feedback: The mean gradient is zero when $a=\mu$; exploration width is controlled by $\theta_\sigma$, not by shifting $\theta_\mu$.
+      - id: d
+        text: It divides $\theta_\mu$ by $\sigma^2$ to keep the policy centred.
+        correct: false
+        category: misunderstood_definition
+        feedback: The update adds $\eta(G-b)\frac{a-\mu}{\sigma^2}\nabla_{\theta_\mu}\mu_\theta(s)$, which is zero when $a=\mu$.
+    solution: >-
+      When $a=\mu_\theta(s)$, the factor $a-\mu_\theta(s)$ is zero, so $\nabla_{\theta_\mu}\ln\pi_\theta(a\mid s)=0$ and $\theta_\mu$ does not move on that step.
+
+  - id: ca-mean-grad-debug
+    dimension: implementation
+    type: debug
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: >-
+      This plain Python function should perform one REINFORCE-with-baseline update on `theta_mu` for a Gaussian policy with linear mean $\mu=\theta_\mu x$ and standard deviation `sigma`. Find the buggy line and choose the correct fix.
+    code: |
+      def update_mean_param(theta_mu, x, sigma, action, return_diff, eta):
+          mu = theta_mu * x
+          d_logp_d_mu = (action - mu) / sigma
+          grad_theta_mu = d_logp_d_mu * x
+          return theta_mu + eta * return_diff * grad_theta_mu
+    buggy_line: 3
+    fix_options:
+      - id: a
+        text: "`d_logp_d_mu = (action - mu) / (sigma ** 2)`"
+        correct: true
+        feedback: The derivative of $\ln\pi_\theta$ with respect to $\mu$ divides by the variance $\sigma^2$, not by $\sigma$.
+      - id: b
+        text: "`d_logp_d_mu = (mu - action) / (sigma ** 2)`"
+        correct: false
+        category: math_error
+        feedback: Reversing `action - mu` flips the sign of the gradient and pushes the mean away from good actions.
+      - id: c
+        text: "`d_logp_d_mu = ((action - mu) ** 2) / (sigma ** 2)`"
+        correct: false
+        category: misunderstood_definition
+        feedback: Squaring `action - mu` removes the sign needed to tell whether the action was above or below the mean.
+      - id: d
+        text: "`d_logp_d_mu = (action - mu) / (2 * sigma ** 2)`"
+        correct: false
+        category: math_error
+        feedback: Differentiating $(a-\mu)^2/(2\sigma^2)$ brings down a factor of $2$ that cancels the $2$ in the denominator.
+    solution: >-
+      Line 3 divides by `sigma` instead of `sigma ** 2`. Since $\frac{\partial\ln\pi}{\partial\mu}=\frac{a-\mu}{\sigma^2}$, line 3 should be `d_logp_d_mu = (action - mu) / (sigma ** 2)`.
+
+  # --- Step 4: ca-spread-gradient ---
+  - id: ca-spread-grad-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 2
+    prompt: >-
+      For a Gaussian policy with mean $\mu$ and standard deviation $\sigma=e^{\theta_\sigma}$, what is $\frac{\partial\ln\pi_\theta(a\mid s)}{\partial\theta_\sigma}$?
+    options:
+      - id: a
+        text: $\frac{(a-\mu)^2}{\sigma^2}-1$
+        correct: true
+        feedback: Differentiating $-\frac{(a-\mu)^2}{2}e^{-2\theta_\sigma}-\theta_\sigma$ with respect to $\theta_\sigma$ gives $\frac{(a-\mu)^2}{\sigma^2}-1$.
+      - id: b
+        text: $\frac{a-\mu}{\sigma^2}-1$
+        correct: false
+        category: math_error
+        feedback: The numerator keeps $(a-\mu)^2$ because the derivative is taken with respect to $\theta_\sigma$, not $\mu$.
+      - id: c
+        text: $\frac{(a-\mu)^2}{2\sigma^2}-1$
+        correct: false
+        category: math_error
+        feedback: Differentiating $e^{-2\theta_\sigma}$ brings down $-2$, which cancels the $2$ in the denominator.
+      - id: d
+        text: $1-\frac{(a-\mu)^2}{\sigma^2}$
+        correct: false
+        category: math_error
+        feedback: The signs are reversed; an action farther than one standard deviation from $\mu$ has a positive spread gradient.
+    solution: >-
+      Writing $\ln\pi_\theta=-\frac{(a-\mu)^2}{2}e^{-2\theta_\sigma}-\theta_\sigma-\frac{1}{2}\ln(2\pi)$ and differentiating with respect to $\theta_\sigma$ gives $\frac{(a-\mu)^2}{\sigma^2}-1$.
+
+  - id: ca-spread-grad-self-explain
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 2
+    lesson_only: true
+    prompt: >-
+      In the worked example with $\mu=4$, $\sigma=1$, and $G-b=2$, why did $a=6$ increase $\theta_\sigma$ while $a=4.5$ decreased $\theta_\sigma$?
+    options:
+      - id: a
+        text: Because $|6-4|=2>\sigma$ made $z^2-1$ positive, whereas $|4.5-4|=0.5<\sigma$ made $z^2-1$ negative.
+        correct: true
+        feedback: Actions beyond one standard deviation from the mean give $z^2-1>0$, while actions within one standard deviation give $z^2-1<0$.
+      - id: b
+        text: Because $a=6$ is an integer whereas $a=4.5$ is a decimal.
+        correct: false
+        category: incorrect_reasoning
+        feedback: The sign depends only on whether $|a-\mu|$ is greater or less than $\sigma$, not on whether $a$ is an integer.
+      - id: c
+        text: Because $a=6$ had a positive return $G-b$ while $a=4.5$ had a negative return $G-b$.
+        correct: false
+        category: incorrect_reasoning
+        feedback: Both actions used the same positive value $G-b=2$; the sign change came from $z^2-1$.
+      - id: d
+        text: Because $a=4.5$ is below the mean $\mu=4$ while $a=6$ is above it.
+        correct: false
+        category: math_error
+        feedback: Both $4.5$ and $6$ are above $\mu=4$; what differs is their distance relative to $\sigma=1$.
+    solution: >-
+      With $\sigma=1$, the action $a=6$ has $|a-\mu|=2>1$, giving $\frac{(a-\mu)^2}{\sigma^2}-1=+3>0$, so $\theta_\sigma$ rises. The action $a=4.5$ has $|a-\mu|=0.5<1$, giving $-0.75<0$, so $\theta_\sigma$ falls.
+
+  - id: ca-spread-grad-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    params:
+      mu: { min: 1, max: 4, step: 1 }
+      diff: { min: -4, max: 4, step: 2 }
+      sigma: { min: 1, max: 2, step: 1 }
+    constraints:
+      [
+        "diff != 0",
+        "(diff^2) / (sigma^2) - 1 != mu",
+        "(diff^2) / (sigma^2) - 1 != sigma",
+        "(diff^2) / (sigma^2) - 1 != mu + diff",
+      ]
+    prompt: >-
+      A one-dimensional Gaussian policy has mean $\mu={{= mu}}$ and standard deviation $\sigma=e^{\theta_\sigma}={{= sigma}}$. What is $\frac{\partial\ln\pi_\theta(a\mid s)}{\partial\theta_\sigma}$ for the sampled action $a={{= mu + diff}}$?
+    answer_expr: "(diff^2) / (sigma^2) - 1"
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer_expr: "(diff^2) / (sigma^2)"
+        category: math_error
+        feedback: Remember to subtract $1$ from the derivative of $-\theta_\sigma$.
+      - answer_expr: "diff / (sigma^2) - 1"
+        category: math_error
+        feedback: Square the offset $(a-\mu)$ before dividing by $\sigma^2$.
+    solution: >-
+      Using $\frac{\partial\ln\pi_\theta}{\partial\theta_\sigma}=\frac{(a-\mu)^2}{\sigma^2}-1$ gives $\frac{({{= diff}})^2}{{{= sigma}}^2}-1={{= (diff^2)/(sigma^2) - 1}}$.
+
+  - id: ca-spread-direction
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: >-
+      A database query-timeout controller has a Gaussian policy with mean $\mu=10$ and standard deviation $\sigma=2$. It samples $a=11$ and receives a return below its baseline, $G-b=-4$. How does one REINFORCE-with-baseline step change the log standard deviation $\theta_\sigma$?
+    options:
+      - id: a
+        text: It raises $\theta_\sigma$, widening the policy, because both $z^2-1$ and $G-b$ are negative.
+        correct: true
+        feedback: Here $z=(11-10)/2=0.5$, so $z^2-1=-0.75<0$. Multiplying by $G-b=-4<0$ gives a positive step $+3$, widening $\sigma$ to search farther from the poor nearby action.
+      - id: b
+        text: It lowers $\theta_\sigma$, narrowing the policy, because $G-b$ is negative.
+        correct: false
+        category: math_error
+        feedback: 'Check the sign of $z^2-1$: because $a=11$ is inside one standard deviation of $\mu=10$, $z^2-1=-0.75$ is also negative, so the product is positive.'
+      - id: c
+        text: It leaves $\theta_\sigma$ unchanged because $a=11$ is within one standard deviation of $\mu$.
+        correct: false
+        category: misunderstood_definition
+        feedback: The gradient $z^2-1$ is zero only when $|a-\mu|=\sigma$, not everywhere inside one standard deviation.
+      - id: d
+        text: It lowers $\theta_\sigma$ because $a=11$ is above the mean $\mu=10$.
+        correct: false
+        category: incorrect_reasoning
+        feedback: The spread gradient depends on $(a-\mu)^2/\sigma^2-1$, which uses distance squared rather than whether $a$ is above or below $\mu$.
+    solution: >-
+      With $a=11$, $\mu=10$, and $\sigma=2$, we have $z^2-1=(1/2)^2-1=-0.75$. Multiplying by $G-b=-4$ gives $+3>0$, so gradient ascent raises $\theta_\sigma$ and widens the policy.
+
+  - id: ca-limits-collapse
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: >-
+      In a continuous-action policy-gradient implementation, why do practitioners clamp the log standard deviation $\theta_\sigma$ above a minimum value?
+    options:
+      - id: a
+        text: Letting $\sigma$ approach zero stops exploration and causes the $1/\sigma^2$ factor in the mean gradient to blow up updates.
+        correct: true
+        feedback: Tiny $\sigma$ both collapses exploration around the current mean and inflates $(a-\mu)/\sigma^2$, making training unstable.
+      - id: b
+        text: Clamping $\theta_\sigma$ above a minimum forces all sampled actions to stay inside a bounded interval $[a_{\min},a_{\max}]$.
+        correct: false
+        category: misunderstood_definition
+        feedback: A Gaussian still has nonzero density on the entire real line for every $\sigma>0$; clamping $\theta_\sigma$ does not bound sampled actions.
+      - id: c
+        text: Without a minimum bound, $\sigma=e^{\theta_\sigma}$ becomes negative.
+        correct: false
+        category: math_error
+        feedback: The exponential $e^{\theta_\sigma}$ is always positive, though it can become tiny enough to break exploration and gradients.
+      - id: d
+        text: Clamping $\theta_\sigma$ allows a single Gaussian to put separate peaks on two different good actions.
+        correct: false
+        category: misunderstood_definition
+        feedback: Every Gaussian distribution has a single peak regardless of its standard deviation.
+    solution: >-
+      If $\theta_\sigma$ drops too low, $\sigma=e^{\theta_\sigma}$ shrinks toward zero, ending exploration and making the $1/\sigma^2$ factor in the mean gradient huge. Clamping $\theta_\sigma$ prevents both failure modes.
+
+  - id: ca-step-code-read
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: >-
+      What number does this plain Python snippet print for the updated `log_std` after one Gaussian policy-gradient step?
+    code: |
+      import math
+
+      def step_log_std(mu, log_std, action, return_diff, eta):
+          sigma = math.exp(log_std)
+          grad = ((action - mu) ** 2) / (sigma ** 2) - 1.0
+          return log_std + eta * return_diff * grad
+
+      print(round(step_log_std(2.0, 0.0, 4.0, -1.0, 0.1), 2))
+    answer: -0.3
+    tolerance: { abs: 0.001 }
+    solution: >-
+      Here $\sigma=e^0=1.0$, so `grad` is $(4-2)^2/1^2-1=3.0$. The update is $0.0+0.1\times(-1.0)\times3.0=-0.3$.
+
+  # --- Final core explain question ---
+  - id: ca-explain-gaussian-policy
+    dimension: conceptual
+    type: explain
+    role: core
+    difficulty: 3
+    est_minutes: 4
+    prompt: >-
+      In a few sentences, explain (1) how a Gaussian policy represents and samples continuous actions while keeping its spread positive, (2) how the mean update reacts to $(G-b)$ and $(a-\mu)$, and (3) how the log-standard-deviation update decides whether to widen or narrow the policy.
+    rubric:
+      - id: param-sample
+        criterion: Explain that the policy outputs a state-dependent mean $\mu_\theta(s)$ and sets $\sigma=e^{\theta_\sigma}>0$ from an unconstrained log standard deviation, sampling actions as $a=\mu+\sigma\varepsilon$.
+        weight: 1
+        required: true
+      - id: mean-update
+        criterion: Explain that the mean gradient is proportional to $(a-\mu)/\sigma^2$, so multiplying by $(G-b)$ shifts $\mu$ toward actions with $G-b>0$ and away from actions with $G-b<0$.
+        weight: 1
+        required: true
+      - id: spread-update
+        criterion: Explain that the log-standard-deviation gradient is $(a-\mu)^2/\sigma^2-1$, so for $G-b>0$ actions farther than $\sigma$ from $\mu$ widen the spread while actions closer than $\sigma$ narrow it.
+        weight: 1
+        required: true
+      - id: limits-extra
+        criterion: Mention clamping $\theta_\sigma$ above a floor to keep exploration alive and prevent $1/\sigma^2$ gradient blow-up, or handling bounded action ranges.
+        weight: 0.5
+        required: false
+    exemplar: >-
+      A Gaussian policy outputs a mean $\mu_\theta(s)$ and parameterises a log standard deviation $\theta_\sigma$ so that $\sigma=e^{\theta_\sigma}$ is always positive, then samples actions by shifting and scaling standard normal noise as $a=\mu+\sigma\varepsilon$. In REINFORCE with baseline $b$, the mean log-density gradient is $\frac{a-\mu}{\sigma^2}\nabla_{\theta_\mu}\mu_\theta(s)$, so actions with $G-b>0$ pull $\mu$ toward $a$ and actions with $G-b<0$ push $\mu$ away from $a$. The log-standard-deviation gradient is $\frac{(a-\mu)^2}{\sigma^2}-1$, so good actions farther than one standard deviation from $\mu$ widen $\sigma$ while good actions within one standard deviation narrow $\sigma$. In practice, $\theta_\sigma$ is clamped above a floor to prevent exploration from stopping and $1/\sigma^2$ gradients from blowing up.
+
+  # --- Standalone review-pool questions (role: review) ---
+  - id: ca-rev-unimodal
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: >-
+      A cloud-routing task has two equally good continuous rate adjustments, $a=-5$ and $a=+5$, while adjustments near $a=0$ cause severe queue timeouts. Why is a single Gaussian policy a poor fit for this task?
+    options:
+      - id: a
+        text: A Gaussian density has only one peak, so placing density on both $-5$ and $+5$ also puts high density on the bad actions near $0$.
+        correct: true
+        feedback: Because a Gaussian is unimodal and peaks at its mean, stretching it to cover $-5$ and $+5$ puts its peak right over $0$.
+      - id: b
+        text: A Gaussian policy can only sample positive numbers, so it can never choose $a=-5$.
+        correct: false
+        category: misunderstood_definition
+        feedback: A Gaussian density covers the entire real line, including negative actions.
+      - id: c
+        text: The log-density of a Gaussian is undefined at $a=0$.
+        correct: false
+        category: math_error
+        feedback: The Gaussian log-density is defined and finite for every real action $a$, including $0$.
+      - id: d
+        text: Policy gradients cannot compute $\frac{\partial\ln\pi}{\partial\mu}$ when the optimal action is negative.
+        correct: false
+        category: incorrect_reasoning
+        feedback: The formula $(a-\mu)/\sigma^2$ works identically for positive and negative actions.
+    solution: >-
+      A Gaussian distribution has a single peak at $\mu$. Covering both $a=-5$ and $a=+5$ forces a wide bell centred near $0$, which puts the highest density on the bad actions in the middle.
+
+  - id: ca-rev-clipping
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: >-
+      A server-scaling controller requires its continuous rate cap to lie in $[0,10]$, so the developer draws $a$ from a Gaussian policy $\pi_\theta(a\mid s)$ and clips $a$ into $[0,10]$ before sending it to the server. What practical issue does naive clipping introduce?
+    options:
+      - id: a
+        text: Values outside $[0,10]$ pile up at the endpoints $0$ and $10$, so the executed action distribution no longer matches the unclipped Gaussian density used in $\ln\pi_\theta$.
+        correct: true
+        feedback: Clipping alters the effective distribution near the boundary while the raw Gaussian formula ignores that change.
+      - id: b
+        text: Clipping makes $\sigma=e^{\theta_\sigma}$ become negative whenever an action hits $0$.
+        correct: false
+        category: math_error
+        feedback: Clipping the sampled action does not change the positivity of $e^{\theta_\sigma}$.
+      - id: c
+        text: Clipping makes the Gaussian log-density equal to zero for every action inside $(0,10)$.
+        correct: false
+        category: misunderstood_definition
+        feedback: Inside $(0,10)$ the Gaussian log-density retains its usual value; the mismatch occurs at the clipped boundaries.
+      - id: d
+        text: Clipping prevents the policy from computing $\mu_\theta(s)$ from the state features.
+        correct: false
+        category: incorrect_reasoning
+        feedback: The mean $\mu_\theta(s)$ is computed before sampling and is unaffected by clipping the sampled action.
+    solution: >-
+      Because a Gaussian assigns nonzero density outside $[0,10]$, clipping maps all out-of-range samples onto the boundaries $0$ and $10$, changing the effective action distribution relative to the unclipped Gaussian density.
+
+  - id: ca-rev-sample-num
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 1
+    est_minutes: 2
+    prompt: >-
+      A Gaussian policy for a batch-size controller has mean $\mu=12$ and log standard deviation $\theta_\sigma=0$. If the standard normal noise draw is $\varepsilon=-2.5$, what continuous action $a$ does the policy sample?
+    answer: 9.5
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: 14.5
+        tolerance: { abs: 0.001 }
+        category: math_error
+        feedback: 'Keep the minus sign on $\varepsilon=-2.5$: $12+1\times(-2.5)=9.5$.'
+    solution: >-
+      Since $\theta_\sigma=0$, $\sigma=e^0=1$. Therefore $a=\mu+\sigma\varepsilon=12+1\times(-2.5)=9.5$.
+
+  - id: ca-rev-log-density-num
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 3
+    prompt: >-
+      A one-dimensional Gaussian policy has mean $\mu=3$ and standard deviation $\sigma=2$. Compute the log-density $\ln\pi_\theta(7\mid s)$ at action $a=7$. Round only at the end to two decimal places.
+    answer: -3.61
+    tolerance: { abs: 0.01 }
+    common_wrong:
+      - answer: -2.92
+        tolerance: { abs: 0.01 }
+        category: math_error
+        feedback: Remember to subtract $\ln(2)\approx0.693$ as well as $\frac{1}{2}\ln(2\pi)\approx0.919$.
+    solution: >-
+      Here $a-\mu=4$ and $\sigma^2=4$, so $\ln\pi_\theta(7\mid s)=-\frac{16}{8}-\ln 2-\frac{1}{2}\ln(2\pi)\approx-2-0.693-0.919=-3.61$.
+
+  - id: ca-rev-mean-update-num
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 3
+    prompt: >-
+      A Gaussian policy has linear mean $\mu_\theta(x)=\theta_\mu x$ with $\theta_\mu=3$, state feature $x=2$, and fixed standard deviation $\sigma=2$. It samples $a=2$ and observes $G-b=-2$. With learning rate $\eta=0.2$, what is $\theta_{\mu,\text{new}}$ after one REINFORCE-with-baseline step?
+    answer: 3.8
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: 2.2
+        tolerance: { abs: 0.001 }
+        category: math_error
+        feedback: Both $a-\mu=-4$ and $G-b=-2$ are negative, so their product is positive and $\theta_\mu$ increases.
+      - answer: 3.4
+        tolerance: { abs: 0.001 }
+        category: misapplied_technique
+        feedback: Multiply by $\frac{\partial\mu}{\partial\theta_\mu}=x=2$ via the chain rule.
+    solution: >-
+      The mean is $\mu=6$, so $\nabla_{\theta_\mu}\ln\pi=\frac{2-6}{4}\times2=-2$. Then $\theta_{\mu,\text{new}}=3+0.2\times(-2)\times(-2)=3.8$.
+
+  - id: ca-rev-spread-update-num
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 3
+    prompt: >-
+      A Gaussian policy has mean $\mu=5$ and log standard deviation $\theta_\sigma=0$ ($\sigma=1$). It samples $a=5$ and receives $G-b=+4$. With learning rate $\eta=0.1$, what is the updated log standard deviation $\theta_{\sigma,\text{new}}$?
+    answer: -0.4
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: 0.4
+        tolerance: { abs: 0.001 }
+        category: math_error
+        feedback: At $a=\mu$, $(a-\mu)^2/\sigma^2-1=0-1=-1$, so a positive $G-b$ lowers $\theta_\sigma$.
+      - answer: 0
+        tolerance: { abs: 0.001 }
+        category: misunderstood_definition
+        feedback: The mean gradient is $0$ at $a=\mu$, but the spread gradient is $0-1=-1$, which narrows the bell.
+    solution: >-
+      At $a=\mu=5$, $\frac{\partial\ln\pi}{\partial\theta_\sigma}=\frac{0^2}{1^2}-1=-1$. Thus $\theta_{\sigma,\text{new}}=0+0.1\times4\times(-1)=-0.4$.
+
+  - id: ca-rev-diag-code-read
+    dimension: implementation
+    type: code_read
+    role: review
+    difficulty: 2
+    est_minutes: 3
+    prompt: >-
+      What number (rounded to two decimal places) does this plain Python snippet print for the quadratic part of a two-dimensional diagonal Gaussian log-density?
+    code: |
+      import math
+
+      def quad_term(actions, means, log_stds):
+          total = 0.0
+          for a_j, mu_j, l_j in zip(actions, means, log_stds):
+              sigma_j = math.exp(l_j)
+              total += -((a_j - mu_j) ** 2) / (2 * sigma_j ** 2)
+          return total
+
+      print(round(quad_term([3.0, 6.0], [1.0, 4.0], [0.0, math.log(2.0)]), 2))
+    answer: -2.5
+    tolerance: { abs: 0.01 }
+    solution: >-
+      Component 1 gives $-(3-1)^2/(2\times1^2)=-2.0$. Component 2 has $\sigma_2=2$ and gives $-(6-4)^2/(2\times4)=-0.5$. Their sum is $-2.5$.
+
+  - id: ca-rev-clamp-debug
+    dimension: implementation
+    type: debug
+    role: review
+    difficulty: 3
+    est_minutes: 3
+    prompt: >-
+      This plain Python function should update `log_std` for a Gaussian policy and clamp the result to stay within `[min_log_std, max_log_std]`. Find the buggy line and choose the correct fix.
+    code: |
+      import math
+
+      def update_clamped_log_std(mu, log_std, action, return_diff, eta, min_log_std, max_log_std):
+          sigma = math.exp(log_std)
+          grad = ((action - mu) ** 2) / (sigma ** 2) + 1.0
+          updated = log_std + eta * return_diff * grad
+          return max(min_log_std, min(max_log_std, updated))
+    buggy_line: 5
+    fix_options:
+      - id: a
+        text: "grad = ((action - mu) ** 2) / (sigma ** 2) - 1.0"
+        correct: true
+        feedback: The derivative of $-\theta_\sigma$ contributes $-1$, not $+1$.
+      - id: b
+        text: "grad = (action - mu) / (sigma ** 2) - 1.0"
+        correct: false
+        category: math_error
+        feedback: The spread gradient uses the squared offset $(a-\mu)^2$, not $a-\mu$.
+      - id: c
+        text: "grad = ((action - mu) ** 2) / (2 * sigma ** 2) - 1.0"
+        correct: false
+        category: math_error
+        feedback: Differentiating $e^{-2\theta_\sigma}$ cancels the factor of $2$ in the denominator.
+      - id: d
+        text: "grad = 1.0 - ((action - mu) ** 2) / (sigma ** 2)"
+        correct: false
+        category: math_error
+        feedback: Reversing the sign widens the policy on nearby good actions instead of narrowing it.
+    solution: >-
+      Line 5 adds `1.0` instead of subtracting `1.0`. Since $\frac{\partial\ln\pi}{\partial\theta_\sigma}=\frac{(a-\mu)^2}{\sigma^2}-1$, line 5 should subtract `1.0`.
+
+  # --- Recall questions (3 per step = 12 total) ---
+  - id: ca-recall-policy-explain
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: ca-gaussian-policy
+    difficulty: 1
+    est_minutes: 1
+    prompt: >-
+      In one or two sentences, what is a Gaussian policy $\pi_\theta(a\mid s)$, and how does it keep its standard deviation positive?
+    rubric:
+      - id: normal-density
+        criterion: Explain that a Gaussian policy maps each state to a normal probability density over real-valued actions defined by a mean $\mu_\theta(s)$ and standard deviation $\sigma_\theta(s)$.
+        weight: 1
+        required: true
+      - id: log-std
+        criterion: Explain that it parameterises the log standard deviation $\theta_\sigma$ and sets $\sigma=e^{\theta_\sigma}$ so $\sigma$ is strictly positive for every real parameter value.
+        weight: 1
+        required: true
+      - id: sampling-extra
+        criterion: Mention that actions are sampled as $a=\mu+\sigma\varepsilon$ from standard normal noise $\varepsilon$.
+        weight: 0.5
+        required: false
+    exemplar: >-
+      A Gaussian policy maps each state $s$ to a normal probability density over continuous actions with parameterised mean $\mu_\theta(s)$ and standard deviation $\sigma_\theta(s)$. It keeps the spread strictly positive by storing an unconstrained log standard deviation $\theta_\sigma$ and exponentiating, $\sigma=e^{\theta_\sigma}$.
+
+  - id: ca-recall-policy-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: ca-gaussian-policy
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: >-
+      Which choice represents a stochastic policy over a real-valued continuous action $a$ without listing a separate probability for each action?
+    options:
+      - id: a
+        text: A Gaussian policy outputting a mean $\mu_\theta(s)$ and positive spread $\sigma_\theta(s)$ that define a normal density.
+        correct: true
+        feedback: A Gaussian policy specifies a density over all real numbers using two parameters, $\mu$ and $\sigma$.
+      - id: b
+        text: A discrete action-probability table assigning one probability to each action in a finite list.
+        correct: false
+        category: misunderstood_definition
+        feedback: A finite probability table works for discrete moves, whereas continuous actions span infinitely many real numbers.
+      - id: c
+        text: A baseline $b$ subtracted from each episode's return $G_0$.
+        correct: false
+        category: misunderstood_definition
+        feedback: A baseline reduces gradient noise in REINFORCE; it does not define an action distribution.
+      - id: d
+        text: A discounted return $G_t$ summing future rewards along an episode.
+        correct: false
+        category: misunderstood_definition
+        feedback: The return scores an episode's rewards rather than selecting actions.
+    solution: >-
+      A Gaussian policy outputs a mean and positive standard deviation that define a normal density over real-valued actions.
+
+  - id: ca-recall-policy-formula
+    dimension: math
+    type: expression
+    role: recall
+    knowledge_point: ca-gaussian-policy
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: >-
+      Write the formula for sampling a continuous action $a$ from a Gaussian policy with mean `mu`, log standard deviation `l` (so $\sigma=e^l$), and standard normal noise `eps`. Use `exp(...)` and `*` for multiplication.
+    answer: "mu + exp(l) * eps"
+    variables:
+      mu: [-3, 3]
+      l: [-1, 1]
+      eps: [-2, 2]
+    common_wrong:
+      - answer: "mu + l * eps"
+        category: misunderstood_definition
+        feedback: Exponentiate the log standard deviation `l` to get $\sigma=e^l$ before multiplying by `eps`.
+    solution: >-
+      Since $\sigma=e^l$, shifting and scaling standard normal noise gives $a=\mu+e^l\varepsilon$, written `mu + exp(l) * eps`.
+
+  - id: ca-recall-log-density-explain
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: ca-log-density
+    difficulty: 1
+    est_minutes: 1
+    prompt: >-
+      In one or two sentences, what is a diagonal Gaussian policy for a vector action $a=(a_1,\dots,a_k)$, and how do we compute its joint log-density?
+    rubric:
+      - id: independent-components
+        criterion: Explain that a diagonal Gaussian policy models each action component independently with its own mean and standard deviation.
+        weight: 1
+        required: true
+      - id: sum-log-densities
+        criterion: Explain that because independent densities multiply, the joint log-density is the sum of the individual component log-densities.
+        weight: 1
+        required: true
+    exemplar: >-
+      A diagonal Gaussian policy models each component of a vector action as an independent Gaussian with its own mean and standard deviation. Because independent densities multiply, its joint log-density is the sum of each component's log-density.
+
+  - id: ca-recall-log-density-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: ca-log-density
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: >-
+      In a one-dimensional Gaussian policy, which quantity equals $-\frac{(a-\mu)^2}{2\sigma^2}-\ln\sigma-\frac{1}{2}\ln(2\pi)$?
+    options:
+      - id: a
+        text: The action log-density $\ln\pi_\theta(a\mid s)$.
+        correct: true
+        feedback: Taking the natural log of the Gaussian density yields those three terms.
+      - id: b
+        text: The Gaussian density $\pi_\theta(a\mid s)$ itself.
+        correct: false
+        category: misunderstood_definition
+        feedback: The density itself has $1/(\sigma\sqrt{2\pi})$ multiplying an exponential, not a sum of logarithms.
+      - id: c
+        text: The mean gradient $\frac{\partial\ln\pi_\theta(a\mid s)}{\partial\mu}$.
+        correct: false
+        category: misunderstood_definition
+        feedback: Differentiating with respect to $\mu$ drops $-\ln\sigma$ and $-\frac{1}{2}\ln(2\pi)$, leaving $(a-\mu)/\sigma^2$.
+      - id: d
+        text: The log-standard-deviation gradient $\frac{\partial\ln\pi_\theta(a\mid s)}{\partial\theta_\sigma}$.
+        correct: false
+        category: misunderstood_definition
+        feedback: The spread gradient is $(a-\mu)^2/\sigma^2-1$.
+    solution: >-
+      Taking the natural logarithm of the normal density gives the log-density $\ln\pi_\theta(a\mid s)=-\frac{(a-\mu)^2}{2\sigma^2}-\ln\sigma-\frac{1}{2}\ln(2\pi)$.
+
+  - id: ca-recall-log-density-formula
+    dimension: math
+    type: expression
+    role: recall
+    knowledge_point: ca-log-density
+    difficulty: 2
+    est_minutes: 0.5
+    prompt: >-
+      Write the log-density $\ln\pi_\theta(a\mid s)$ for a one-dimensional Gaussian policy with action `a`, mean `mu`, and standard deviation `s` ($\sigma>0$). Use `log(...)` for natural log, `pi` for $\pi$, and `*` for multiplication.
+    answer: "-(a - mu)^2 / (2 * s^2) - log(s) - 0.5 * log(2 * pi)"
+    variables:
+      a: [-3, 3]
+      mu: [-3, 3]
+      s: [0.5, 3]
+    common_wrong:
+      - answer: "-(a - mu)^2 / (2 * s^2) - log(s)"
+        category: incomplete_explanation
+        feedback: Include the normalising constant `- 0.5 * log(2 * pi)`.
+    solution: >-
+      The one-dimensional Gaussian log-density is `-(a - mu)^2 / (2 * s^2) - log(s) - 0.5 * log(2 * pi)`.
+
+  - id: ca-recall-mean-grad-explain
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: ca-mean-gradient
+    difficulty: 1
+    est_minutes: 1
+    prompt: >-
+      In one or two sentences, how does the REINFORCE-with-baseline mean update move a Gaussian policy's mean $\mu$ after sampling action $a$?
+    rubric:
+      - id: direction-above
+        criterion: Explain that when $G-b>0$, the update shifts $\mu$ toward the sampled action $a$.
+        weight: 1
+        required: true
+      - id: direction-below
+        criterion: Explain that when $G-b<0$, the update shifts $\mu$ away from the sampled action $a$.
+        weight: 1
+        required: true
+      - id: scaling-variance
+        criterion: Explain that the log-density gradient scales as $(a-\mu)/\sigma^2$ (and multiplies by $\nabla_{\theta_\mu}\mu_\theta(s)$ via the chain rule).
+        weight: 0.5
+        required: false
+    exemplar: >-
+      Because $\frac{\partial\ln\pi_\theta}{\partial\mu}=\frac{a-\mu}{\sigma^2}$, multiplying by $\eta(G-b)\nabla_{\theta_\mu}\mu_\theta(s)$ moves the mean toward $a$ when $G-b>0$ and away from $a$ when $G-b<0$, with a larger step when $a$ is farther from $\mu$ or $\sigma$ is smaller.
+
+  - id: ca-recall-mean-grad-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: ca-mean-gradient
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: >-
+      In a Gaussian policy update, which expression gives the direction and scale for shifting the mean $\mu$ before multiplying by $\nabla_{\theta_\mu}\mu_\theta(s)$?
+    options:
+      - id: a
+        text: $\frac{a-\mu}{\sigma^2}$
+        correct: true
+        feedback: This is $\frac{\partial\ln\pi_\theta(a\mid s)}{\partial\mu}$, which steers $\mu$ toward or away from $a$.
+      - id: b
+        text: $\frac{(a-\mu)^2}{\sigma^2}-1$
+        correct: false
+        category: misunderstood_definition
+        feedback: That is the log-standard-deviation gradient $\frac{\partial\ln\pi_\theta}{\partial\theta_\sigma}$, which widens or narrows the bell.
+      - id: c
+        text: $-\frac{(a-\mu)^2}{2\sigma^2}-\ln\sigma-\frac{1}{2}\ln(2\pi)$
+        correct: false
+        category: misunderstood_definition
+        feedback: That is the log-density $\ln\pi_\theta(a\mid s)$ itself, before differentiating.
+      - id: d
+        text: $\mu+\sigma\varepsilon$
+        correct: false
+        category: misunderstood_definition
+        feedback: That is the sampling formula for drawing action $a$, not a gradient.
+    solution: >-
+      Differentiating the Gaussian log-density with respect to $\mu$ gives $\frac{a-\mu}{\sigma^2}$.
+
+  - id: ca-recall-mean-grad-formula
+    dimension: math
+    type: expression
+    role: recall
+    knowledge_point: ca-mean-gradient
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: >-
+      Write the partial derivative $\frac{\partial\ln\pi_\theta(a\mid s)}{\partial\mu}$ for a one-dimensional Gaussian policy with action `a`, mean `mu`, and standard deviation `s`. Use `*` and `^` as needed.
+    answer: "(a - mu) / s^2"
+    variables:
+      a: [-3, 3]
+      mu: [-3, 3]
+      s: [0.5, 3]
+    common_wrong:
+      - answer: "(a - mu) / s"
+        category: math_error
+        feedback: Divide by the variance `s^2`, not by `s`.
+      - answer: "(mu - a) / s^2"
+        category: math_error
+        feedback: "Check the sign: it is `(a - mu) / s^2`, positive when `a > mu`."
+    solution: >-
+      Differentiating $-\frac{(a-\mu)^2}{2\sigma^2}$ with respect to $\mu$ yields `(a - mu) / s^2`.
+
+  - id: ca-recall-spread-grad-explain
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: ca-spread-gradient
+    difficulty: 1
+    est_minutes: 1
+    prompt: >-
+      In one or two sentences, when $G-b>0$, how does the log-standard-deviation gradient $\frac{\partial\ln\pi_\theta}{\partial\theta_\sigma}$ decide whether to widen or narrow a Gaussian policy?
+    rubric:
+      - id: widen-far
+        criterion: Explain that when $|a-\mu|>\sigma$ (more than one standard deviation away), the gradient $(a-\mu)^2/\sigma^2-1$ is positive, so $G-b>0$ raises $\theta_\sigma$ and widens the policy.
+        weight: 1
+        required: true
+      - id: narrow-near
+        criterion: Explain that when $|a-\mu|<\sigma$ (within one standard deviation), the gradient is negative, so $G-b>0$ lowers $\theta_\sigma$ and narrows the policy.
+        weight: 1
+        required: true
+    exemplar: >-
+      The log-standard-deviation gradient is $\frac{(a-\mu)^2}{\sigma^2}-1$, which changes sign at $|a-\mu|=\sigma$. When $G-b>0$, a good action farther than one standard deviation from $\mu$ gives a positive gradient and widens $\sigma$, whereas a good action inside one standard deviation gives a negative gradient and narrows $\sigma$.
+
+  - id: ca-recall-spread-grad-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: ca-spread-gradient
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: >-
+      Which failure mode happens when a Gaussian policy's standard deviation $\sigma$ is allowed to shrink toward zero without a lower clamp on $\theta_\sigma$?
+    options:
+      - id: a
+        text: Exploration collapses and the $1/\sigma^2$ factor in the mean gradient causes huge, unstable updates.
+        correct: true
+        feedback: Near-zero $\sigma$ both ends exploration and inflates $(a-\mu)/\sigma^2$, destabilising training.
+      - id: b
+        text: Sampled actions spread across the whole real line and repeatedly exceed valid bounds.
+        correct: false
+        category: misunderstood_definition
+        feedback: Wide spread (large $\sigma$) pushes samples far out; shrinking $\sigma$ concentrates samples tightly around $\mu$.
+      - id: c
+        text: The bell splits into two separate peaks over different actions.
+        correct: false
+        category: misunderstood_definition
+        feedback: A Gaussian always has a single peak regardless of how small $\sigma$ becomes.
+      - id: d
+        text: The independent component log-densities of a diagonal Gaussian stop adding together.
+        correct: false
+        category: incorrect_reasoning
+        feedback: Independent component log-densities still add; small $\sigma$ causes exploration collapse and gradient blow-up.
+    solution: >-
+      Letting $\sigma$ shrink toward zero stops exploration and causes the $1/\sigma^2$ factor in $\frac{a-\mu}{\sigma^2}$ to blow up parameter updates.
+
+  - id: ca-recall-spread-grad-formula
+    dimension: math
+    type: expression
+    role: recall
+    knowledge_point: ca-spread-gradient
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: >-
+      Write the partial derivative $\frac{\partial\ln\pi_\theta(a\mid s)}{\partial\theta_\sigma}$ for a one-dimensional Gaussian policy with action `a`, mean `mu`, and standard deviation `s` ($\sigma=e^{\theta_\sigma}$). Use `*` and `^` as needed.
+    answer: "(a - mu)^2 / s^2 - 1"
+    variables:
+      a: [-3, 3]
+      mu: [-3, 3]
+      s: [0.5, 3]
+    common_wrong:
+      - answer: "(a - mu)^2 / s^2"
+        category: math_error
+        feedback: Remember the `- 1` from differentiating `-theta_sigma`.
+      - answer: "(a - mu) / s^2 - 1"
+        category: math_error
+        feedback: Square `a - mu` before dividing by `s^2`.
+    solution: >-
+      Differentiating $-\frac{(a-\mu)^2}{2}e^{-2\theta_\sigma}-\theta_\sigma-\frac{1}{2}\ln(2\pi)$ with respect to $\theta_\sigma$ gives `(a - mu)^2 / s^2 - 1`.

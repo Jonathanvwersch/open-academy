@@ -319,9 +319,32 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, math, implementation],
       prereqs: [{ id: policy-gradients }, { id: gaussian-distribution }],
+      encompassings:
+        [
+          { id: policy-gradients, weight: 0.18 },
+          { id: gaussian-distribution, weight: 0.11 },
+          { id: linear-regression, weight: 0.04 },
+          { id: derivatives, weight: 0.03 },
+          { id: maximum-likelihood, weight: 0.02 },
+          { id: chain-rule, weight: 0.06 },
+          { id: partial-derivatives, weight: 0.03 },
+        ],
       objectives:
-        [{ text: "Compute a likelihood for an action under a Gaussian policy", dimension: math }],
-      status: stub,
+        [
+          {
+            text: "Parameterise a Gaussian policy over continuous actions with a mean and log standard deviation, and sample actions from it",
+            dimension: conceptual,
+          },
+          {
+            text: "Compute the log-density of a Gaussian or diagonal Gaussian policy and derive its gradients with respect to the mean and log standard deviation",
+            dimension: math,
+          },
+          {
+            text: "Implement Gaussian log-density and policy-gradient parameter updates in plain Python",
+            dimension: implementation,
+          },
+        ],
+      status: authored,
     }
   - {
       id: trust-regions,
