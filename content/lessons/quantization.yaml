@@ -397,7 +397,7 @@ knowledge_points:
          $$\sqrt{\frac{90(1-0.08)^2+50(-1-0.08)^2+360(0-0.08)^2}{499\times500}}\approx0.0234.$$
          That's about 2.34 percentage points. The 8-point drop is about 3.4 standard errors from zero. A rough two-standard-error interval runs from 3.3 to 12.7 percentage points. It assumes independent trials, so don't count related variations as independent problems.
 
-      The loss rose by $0.08$, but the maths accuracy dropped by eight percentage points. Even the lower end of the rough interval exceeds a two-point drop, so this model misses that service target.
+      The loss rose by $0.08$, and the maths accuracy dropped by eight percentage points. If the service can accept at most a two-point drop, even the lower end of the rough interval exceeds that limit.
     problems:
       - qz-quality-basics
       - qzp-quality-self-explain

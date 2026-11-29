@@ -352,7 +352,7 @@ knowledge_points:
 
       ### Targets for a whole minibatch
 
-      For each transition, start with the reward. The factor $(1-\text{terminated})$ is zero when the game ends and one otherwise. Skip the maximum entirely for a terminal state. When the game can continue, use the largest output from the frozen network.
+      For each transition, start with the reward. The switch $(1-\text{terminated})$ is zero when the game ends and one otherwise. Skip the maximum for a terminal state. When the game can continue, use the largest output from the frozen network.
 
       $$y=r+\gamma\,(1-\text{terminated})\max_{a'}Q(s',a';\theta^-).$$
 
