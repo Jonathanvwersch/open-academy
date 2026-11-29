@@ -72,6 +72,23 @@ def layer_checks(candidate):
                                atol=1e-7, rtol=1e-5, err_msg="Max pooling input gradient.")
 
 
+def dropout_scaling(model):
+    model.params = dict(kernel=np.zeros((8, 1, 3, 3), dtype=np.float32),
+                        conv_bias=np.ones(8, dtype=np.float32),
+                        dense=np.zeros((288, 1), dtype=np.float32),
+                        dense_bias=np.zeros(1, dtype=np.float32))
+    model.params["dense"][0, 0] = 1
+    model.dropout_rng = np.random.default_rng(814)
+    x = np.ones((64, 1, 12, 12), dtype=np.float32)
+    eval_logits, _ = model.forward(x, training=False, record_grads=False)
+    np.testing.assert_array_equal(eval_logits, np.ones((64, 1)))
+    logits, _ = model.forward(x, training=True, record_grads=False)
+    retained = logits != 0
+    assert retained.any() and not retained.all(), "Drop some activations and retain others."
+    np.testing.assert_allclose(logits[retained], eval_logits[retained] / (1 - model.dropout),
+                               err_msg="Scale retained activations by 1 / (1 - dropout).")
+
+
 def network_gradients(candidate, model):
     rng = np.random.default_rng(14)
     x = (rng.permutation(288).reshape(2, 1, 12, 12) - 143.5) / 144
@@ -167,6 +184,7 @@ def run(candidate, seed):
             repeated, _ = other.forward(x, training=True, record_grads=False)
             np.testing.assert_array_equal(dropped, repeated, err_msg="Seed dropout independently from evaluation.")
             assert not np.array_equal(output, dropped), "Apply dropout in training mode."
+        dropout_scaling(model)
         layer_checks(candidate)
         network_gradients(candidate, model)
 
