@@ -145,15 +145,26 @@ knowledge_points:
       In Python, `** 0.5` takes the square root. `scores.get` is a function that looks up a move's score. The `key=` argument tells `max` to compare the moves by those scores and return the move with the highest one.
 
       ```python
-      def score(mean, prior, visits, total_visits, exploration):
-          bonus = exploration * prior * total_visits ** 0.5
-          return mean + bonus / (1 + visits)
+      def score(
+          mean, prior, visits,
+          total_visits, exploration,
+      ):
+          scale = exploration * prior
+          size = total_visits ** 0.5
+          bonus = scale * size
+          bonus = bonus / (1 + visits)
+          return mean + bonus
 
       scores = {
-          "Bridge": score(0.5, 0.5, 3, 4, 1),
-          "Tunnel": score(0.375, 0.5, 1, 4, 1),
+          "Bridge": score(
+              0.5, 0.5, 3, 4, 1
+          ),
+          "Tunnel": score(
+              0.375, 0.5, 1, 4, 1
+          ),
       }
-      print(max(scores, key=scores.get))  # Tunnel
+      best = max(scores, key=scores.get)
+      print(best)  # Tunnel
       ```
     problems:
       [
