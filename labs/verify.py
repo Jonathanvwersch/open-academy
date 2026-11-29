@@ -1,4 +1,5 @@
 import argparse
+import os
 from pathlib import Path
 import runpy
 import sys
@@ -23,6 +24,9 @@ def main():
     if not verifier.is_file():
         parser.error(f"no verifier found for project {args.project!r}")
 
+    for variable in ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS",
+                     "BLIS_NUM_THREADS", "OMP_NUM_THREADS"):
+        os.environ.setdefault(variable, "1")
     sys.argv = [str(verifier), *forwarded]
     runpy.run_path(str(verifier), run_name="__main__")
 
