@@ -181,7 +181,7 @@ exercises:
         }
       - {
           id: c,
-          text: "The policy visits some states more often than the expert did.",
+          text: "The policy makes a larger share of its decisions in some states than the expert did.",
           correct: true,
           feedback: "The same state can appear at different rates on the expert’s path and the learner’s path.",
         }
@@ -571,7 +571,7 @@ exercises:
     difficulty: 2
     est_minutes: 1
     prompt: |
-      An expert text editor encounters the state **unfinished** once per session. A cloned editor encounters **unfinished** repeatedly because its edits often leave the job incomplete. Both editors encounter the same kinds of states. What does this tell us about the states the learned policy sees?
+      In each four-decision session, an expert text editor encounters **unfinished** once. A cloned editor encounters **unfinished** three times because its edits often leave the job incomplete. Both editors encounter the same kinds of states. What does this tell us about the states the learned policy sees?
     options:
       - {
           id: a,
@@ -581,7 +581,7 @@ exercises:
         }
       - {
           id: b,
-          text: "There is state distribution shift because visit frequencies differ.",
+          text: "There is state distribution shift because the share of visits to unfinished changed.",
           correct: true,
         }
       - {
@@ -590,7 +590,7 @@ exercises:
           correct: false,
           feedback: "Both policies reach unfinished. Its frequency changed.",
         }
-    solution: A distribution describes frequencies, so a state can appear in both runs and still contribute to a shift.
+    solution: The expert makes one in four decisions in **unfinished**. The learner makes three in four decisions there. A change in that share is a distribution shift even when both policies visit the same kinds of states.
 
   - id: il-review-static-step
     dimension: transfer

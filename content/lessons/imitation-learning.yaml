@@ -78,7 +78,7 @@ knowledge_points:
     explain: |
       ### What happens when a request is urgent?
 
-      A **state distribution** describes how often each state occurs, such as how often `checked` appears in the training rows. **State distribution shift** means those frequencies change. Here we’ll compare the training rows with the states that Rule B visits after training.
+      A **state distribution** describes the share of decisions made in each state. **State distribution shift** means those shares change. Here we’ll compare the states in the training rows with the states that Rule B visits after training.
 
       Rule B is our **learner**, the policy we fitted to the training data. Our program starts ordinary requests in **new** and high-priority requests in **urgent**. Our demonstration only covered an ordinary request. Now the program receives a high-priority request. The expert would verify the account number first, as on an ordinary request. Rule B falls back to **route**. The program refuses to send a request that hasn’t been checked and marks it **unchecked**. Rule B tries to route it again and the request stays **unchecked**. Asked what to do in **unchecked**, the expert says to verify the account number.
 
