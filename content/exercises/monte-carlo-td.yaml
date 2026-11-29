@@ -983,7 +983,7 @@ exercises:
     role: recall
     difficulty: 1
     est_minutes: 0.5
-    prompt: "When state $s$ appears twice inside the same episode, which Monte Carlo variant includes only the return after the first occurrence of $s$ in that episode?"
+    prompt: "An episode passes through state $s$ twice, yielding returns $4$ and $8$. Which Monte Carlo variant records only the return $4$ from this episode?"
     options:
       - id: a
         text: First-visit Monte Carlo
