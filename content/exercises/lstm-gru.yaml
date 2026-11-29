@@ -1,0 +1,793 @@
+concept: lstm-gru
+exercises:
+  - id: lg-grad-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |
+      A recurrent text classifier computes its loss only after reading the whole input. What does it mean if the gradient contribution from that loss to an early state vanishes?
+    options:
+      - id: a
+        text: "The late loss has very little sensitivity to the early state."
+        correct: true
+        feedback: "Exactly. A small backward slope means the final loss changes very little when the early state changes."
+      - id: b
+        text: "The early state itself has a value close to zero."
+        correct: false
+        feedback: "The state value belongs to the forward pass. Vanishing describes the size of the backward derivative."
+      - id: c
+        text: "The late loss itself has a value close to zero."
+        correct: false
+        feedback: "The loss value scores a prediction. Its derivative describes how it changes when the state changes."
+    solution: |
+      The derivative of the late loss with respect to the early state becomes tiny along the long chain of updates.
+
+  - id: lg-grad-worked
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |
+      Why did we use the factor $1/2$ three times in the worked example?
+    lesson_only: true
+    options:
+      - id: a
+        text: "Each state update contributes its own loss."
+        correct: false
+        feedback: "The example has a single loss after the final state."
+      - id: b
+        text: "Each state update contributes its own slope."
+        correct: true
+      - id: c
+        text: "Each state update contributes its own hidden value."
+        correct: false
+        feedback: "The chain rule uses the derivative of each update. In this example the slope is the same for every hidden value."
+    solution: |
+      The loss slope passes backward through three state updates, and the chain rule multiplies their slopes.
+
+  - id: lg-grad-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |
+      A scalar recurrent model multiplies its state by a shared weight of $1/2$ at every update. It takes ${{= t }}$ updates. The loss at the end has slope ${{= g }}$ with respect to the final state. What is the loss slope with respect to the starting state? Give an exact answer.
+    params:
+      t: { "min": 2, "max": 4, "step": 1 }
+      g: { "min": 5, "max": 7, "step": 1 }
+    answer_expr: "g * (1/2)^t"
+    tolerance: { abs: 0.000001 }
+    solution: |
+      Multiply the final slope by $1/2$ once per update to get ${{= g }}\,(1/2)^{ {{= t }} }={{= g*(1/2)^t }}$.
+
+  - id: lg-grad-local-slopes
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |
+      A scalar text model makes three recurrent updates with slopes $1/2$, $-1/2$ and $1/4$ with respect to their previous states, in that order. The loss has slope $4$ with respect to the last state. What is the loss slope with respect to the starting state?
+    answer: -0.25
+    tolerance: { abs: 0.000001 }
+    solution: |
+      Follow the loss back through all three updates. Multiplying the slopes gives $4\cdot(1/4)\cdot(-1/2)\cdot(1/2)=-1/4$.
+
+  - id: lg-grad-clip
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |
+      A text model has a parameter gradient of $(6,8)$ on a training batch. The trainer uses gradient norm clipping with threshold $5$. What is the first component of the resulting gradient?
+    answer: 3
+    tolerance: { abs: 0.000001 }
+    solution: |
+      The gradient's length is $\sqrt{6^2+8^2}=10$, so both components are scaled by $5/10$. The first becomes $6\cdot(5/10)=3$.
+
+  - id: lg-grad-compare
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: |
+      Two scalar recurrent models score search queries after three state updates. Each update multiplies its old state by a constant: $1/2$ in model A and $2$ in model B. In both models the loss has slope $1$ with respect to the final state. How many times as large is the loss slope with respect to the starting state in B as in A?
+    answer: 64
+    tolerance: { abs: 0.000001 }
+    solution: |
+      The starting slopes are $(1/2)^3=1/8$ in A and $2^3=8$ in B. Their ratio is $8/(1/8)=64$.
+
+  - id: lg-leak-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |
+      Two leaky averages start with the same positive topic score and then receive a long string of zero scores. One gives more weight to its old average. How does that choice change the decay of the original score?
+    options:
+      - id: a
+        text: "It makes the original score fade more slowly."
+        correct: true
+        feedback: "Exactly. Each zero input leaves a larger fraction of the old state when its share is larger."
+      - id: b
+        text: "It makes the original score fade more quickly."
+        correct: false
+        feedback: "A larger old-state weight leaves more of the previous average at every step."
+      - id: c
+        text: "It makes the original score fade at the same rate."
+        correct: false
+        feedback: "The fraction retained at each step controls the rate of decay."
+    solution: |
+      Each zero score leaves a larger fraction of the old average in the update, so the clue fades more slowly.
+
+  - id: lg-leak-worked
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |
+      Why did we use the first word's updated average when processing the second word?
+    lesson_only: true
+    options:
+      - id: a
+        text: "The first result is the second update's input score."
+        correct: false
+        feedback: "The input score comes from the second word."
+      - id: b
+        text: "The first result is the second update's old state."
+        correct: true
+      - id: c
+        text: "The first result is the second update's old-state share."
+        correct: false
+        feedback: "The share stays fixed while the old state changes."
+    solution: |
+      The running average carries the result of each update forward as the state for the next update.
+
+  - id: lg-leak-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |
+      A topic tracker uses a leaky average. Its current average is ${{= old }}$, the next input score is ${{= score }}$, and the old-state share is $1/4$. What is the updated average?
+    params:
+      old: { "min": 2, "max": 4, "step": 1 }
+      score: { "min": 6, "max": 8, "step": 1 }
+    answer_expr: "(old + 3 * score) / 4"
+    tolerance: { abs: 0.000001 }
+    solution: |
+      Use $1/4$ of the old average and $3/4$ of the new score. The result is $(1/4)\cdot{{= old }}+(3/4)\cdot{{= score }}={{= (old+3*score)/4 }}$.
+
+  - id: lg-leak-slope
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |
+      A leaky average tracks validation scores. It gives the old average a share of $1/4$ at each update. There are two updates, and both input scores are held fixed. What is the slope of the final average with respect to the starting average?
+    answer: 0.0625
+    tolerance: { abs: 0.000001 }
+    solution: |
+      One update has slope $1/4$ with respect to its old average. The two slopes multiply to give $1/16$.
+
+  - id: lg-leak-code
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: |
+      A ranking service smooths scores with a leaky average. What number does this Python code print at the end?
+    code: |
+      average = 0
+      keep = 0.5
+      for score in [8, 8, 4]:
+          average = keep * average + (1 - keep) * score
+      print(average)
+    answer: 5
+    tolerance: { abs: 0.000001 }
+    solution: |
+      The running average is $4$ after the first score, $6$ after the second and $5$ after the third. Each result becomes the old value on the next pass.
+
+  - id: lg-lstm-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |
+      An LSTM has just stored a clue in its cell state. Which gate controls how much of the activated cell value appears in the hidden state?
+    options:
+      - id: a
+        text: "The forget gate."
+        correct: false
+        feedback: "The forget gate scales the old memory as part of forming the new cell."
+      - id: b
+        text: "The input gate."
+        correct: false
+        feedback: "The input gate scales the candidate before it is added to the cell state."
+      - id: c
+        text: "The output gate."
+        correct: true
+        feedback: "Exactly. The output gate scales the activated cell value."
+    solution: |
+      The output gate scales the activated cell value to give the hidden state.
+
+  - id: lg-lstm-worked
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |
+      Why was the hidden state zero in the worked update even though the output gate was halfway open?
+    lesson_only: true
+    options:
+      - id: a
+        text: "The new cell value is zero before the output gate acts."
+        correct: true
+      - id: b
+        text: "The old cell value is zero before the forget gate acts."
+        correct: false
+        feedback: "The old cell value starts positive. Its scaled contribution cancels the scaled candidate."
+      - id: c
+        text: "The candidate is zero before the input gate acts."
+        correct: false
+        feedback: "The candidate starts negative. Its scaled contribution cancels the scaled old cell value."
+    solution: |
+      The cell contributions cancel, so the output gate scales the zero result of applying the activation.
+
+  - id: lg-lstm-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |
+      An LSTM for next-word prediction has an old cell value of ${{= c }}$ and a candidate addition of ${{= a }}$. The forget gate is $1/2$ and the input gate is $1/4$. What is the updated cell value?
+    params:
+      c: { "min": 2, "max": 4, "step": 1 }
+      a: { "min": 0.25, "max": 0.75, "step": 0.25 }
+    answer_expr: "c / 2 + a / 4"
+    tolerance: { abs: 0.000001 }
+    solution: |
+      Add the forget-gated old cell to the input-gated candidate. The sum is $(1/2)\cdot{{= c }}+(1/4)\cdot{{= a }}={{= c/2+a/4 }}$.
+
+  - id: lg-lstm-slope
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |
+      An LSTM reads two more words. In order, its forget gates are $1/2$ and $3/4$, and its output gates are $1/4$ and $1/2$. Hold all gates and candidates fixed. What is the slope of the final cell value with respect to the starting cell value along the direct cell-to-cell path?
+    answer: 0.375
+    tolerance: { abs: 0.000001 }
+    solution: |
+      The forget gates supply the two slopes on the cell path. The chain rule gives $(1/2)\cdot(3/4)=3/8$.
+
+  - id: lg-lstm-code
+    dimension: implementation
+    type: code_complete
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: |
+      A message classifier runs its LSTM over two words. Complete the single Python expression that updates the stored cell value. Use the variables in the code.
+    code: |
+      cell = 2
+      updates = [(0.5, 0.25, 0.5, 0.5), (0.75, 0.5, 0.25, -0.5)]
+      for forget, write, reveal, candidate in updates:
+          cell = ____
+    accept:
+      - "forget * cell + write * candidate"
+      - "cell * forget + write * candidate"
+      - "forget * cell + candidate * write"
+      - "cell * forget + candidate * write"
+      - "write * candidate + forget * cell"
+      - "candidate * write + forget * cell"
+      - "write * candidate + cell * forget"
+      - "candidate * write + cell * forget"
+    solution: |
+      Scale the stored cell by the forget gate and the candidate by the input gate, then add the results. The output gate acts on the exposed hidden state.
+
+  - id: lg-gru-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |
+      A GRU uses its update gate as the old-state share. What happens when its reset gate is near zero and its update gate is near one?
+    options:
+      - id: a
+        text: "The candidate uses little history, and the new state stays close to the candidate."
+        correct: false
+        feedback: "A large old-state share gives the candidate little weight."
+      - id: b
+        text: "The candidate uses little history, and the new state stays close to the old state."
+        correct: true
+        feedback: "Exactly. The reset gate reduces history in the candidate, and the update gate keeps it on the direct route."
+      - id: c
+        text: "The candidate uses most of the history, and the new state stays close to the old state."
+        correct: false
+        feedback: "A small reset gate weakens the contribution from the old state when the candidate is formed."
+    solution: |
+      A small reset gate reduces history in the candidate. A large old-state share still carries most of the old state into the blend.
+
+  - id: lg-gru-worked
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |
+      Why did the GRU in the worked example end with a nonzero hidden state even though its candidate was zero?
+    lesson_only: true
+    options:
+      - id: a
+        text: "The reset gate carried a share of the previous state into the blend."
+        correct: false
+        feedback: "The reset gate affects the candidate. That contribution was zero."
+      - id: b
+        text: "The candidate activation carried a share of the previous state into the blend."
+        correct: false
+        feedback: "The candidate activation outputs zero here, so that route contributed zero."
+      - id: c
+        text: "The update gate carried a share of the previous state into the blend."
+        correct: true
+    solution: |
+      The old state has its own term in the blend, so that term remains when the candidate is zero.
+
+  - id: lg-gru-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |
+      A GRU that predicts the next event has previous hidden state ${{= h }}$ and candidate ${{= a }}$. Its update gate, using the old-state-share convention, is $3/4$. What is its new hidden state?
+    params:
+      h: { "min": 0.5, "max": 0.75, "step": 0.25 }
+      a: { "min": 0.125, "max": 0.375, "step": 0.125 }
+    answer_expr: "(3 * h + a) / 4"
+    tolerance: { abs: 0.000001 }
+    solution: |
+      The candidate gets the remaining share of $1/4$. The blend is $(3/4)\cdot{{= h }}+(1/4)\cdot{{= a }}={{= (3*h+a)/4 }}$.
+
+  - id: lg-gru-cancel
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |
+      A scalar GRU forms a candidate for a word. The input is $1/4$, the input weight is $1$, the previous hidden state is $1/2$ and the recurrent weight is $-2$. There is no candidate bias. What reset gate value makes the input to the candidate's $\tanh$ activation zero?
+    answer: 0.25
+    tolerance: { abs: 0.000001 }
+    solution: |
+      If the reset gate is $r$, the activation input is $1/4+(-2)\cdot r\cdot(1/2)=1/4-r$. This is zero at $r=1/4$.
+
+  - id: lg-gru-code
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: |
+      A GRU scores the next event in a session. A developer logs the score going into the candidate activation to inspect the effect of the gates. What does the code print?
+    code: |
+      old, event = 0.5, 0.5
+      reset, keep = 0.25, 0.75
+      input_weight, recurrent_weight = 1, -2
+      candidate_score = input_weight * event + recurrent_weight * (reset * old)
+      print(candidate_score)
+    answer: 0.25
+    tolerance: { abs: 0.000001 }
+    solution: |
+      The reset gate scales the old state to $1/8$. The recurrent weight makes its contribution $-1/4$, so the candidate score is $1/2-1/4=1/4$.
+
+  - id: lg-grad-recall-words
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: |
+      In one or two sentences, what is a vanishing gradient through time, and what operation across steps can make it vanish?
+    knowledge_point: lstm-gru-gradient-path
+    rubric:
+      - id: criterion-1
+        criterion: "Say that a backward contribution from a later loss shrinks toward zero as it crosses many steps."
+        weight: 1
+        required: true
+      - id: criterion-2
+        criterion: "Say that the chain rule multiplies the state update slopes along the path."
+        weight: 1
+        required: true
+    exemplar: |
+      A vanishing gradient is a contribution from a later loss that shrinks toward zero as it goes back through many updates. The chain rule multiplies the slopes along the way, so repeated factors with magnitude below one can make it tiny.
+    solution: |
+      The chain rule multiplies update slopes, so repeated factors smaller than one in magnitude can shrink the contribution.
+
+  - id: lg-grad-recall-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |
+      Which mechanism explains why the same final loss slope can produce very different slopes at the beginning of a recurrent sequence?
+    knowledge_point: lstm-gru-gradient-path
+    options:
+      - id: a
+        text: "Mixing new and old state values."
+        correct: false
+        feedback: "A leaky average mixes state values on the forward pass. The backward pass uses derivatives of updates."
+      - id: b
+        text: "Multiplying slopes of intervening state updates."
+        correct: true
+      - id: c
+        text: "Capping the length of the parameter gradient."
+        correct: false
+        feedback: "Clipping rescales a large gradient after it has been computed."
+    solution: |
+      The backward path scales the final loss slope by the product of the local update slopes.
+
+  - id: lg-grad-recall-formula
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |
+      Let $g$ be the loss slope at the final state of a scalar recurrence, $w$ the shared multiplier of the state, and $t$ the number of updates. Type the loss slope at the starting state in terms of g, w and t. Use * for multiplication and ^ for powers.
+    knowledge_point: lstm-gru-gradient-path
+    answer: "g * w^t"
+    variables:
+      g: [-3, 3]
+      w: [0.25, 2]
+      t: [1, 4]
+    solution: |
+      The chain rule multiplies the final slope by one copy of the multiplier per update.
+
+  - id: lg-leak-recall-words
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: |
+      In one or two sentences, how does a leaky running average combine old and new values, and how does increasing the old-state share affect memory?
+    knowledge_point: lstm-gru-leaky-state
+    rubric:
+      - id: criterion-1
+        criterion: "Say that the old average gets the fixed share and the new value gets the remaining share."
+        weight: 1
+        required: true
+      - id: criterion-2
+        criterion: "Say that a larger old-state share makes older values fade more slowly."
+        weight: 1
+        required: true
+    exemplar: |
+      A leaky average adds a fixed share of the old average to the remaining share of the new value. Increasing the old-state share lets older values fade more slowly.
+    solution: |
+      A larger old-state share leaves more of the previous average at each update.
+
+  - id: lg-leak-recall-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |
+      Which sequence update uses the same old-state share at every step regardless of the input?
+    knowledge_point: lstm-gru-leaky-state
+    options:
+      - id: a
+        text: "An LSTM's cell update."
+        correct: false
+        feedback: "The LSTM computes its forget gate from the current input and previous hidden state."
+      - id: b
+        text: "A leaky running average."
+        correct: true
+      - id: c
+        text: "A GRU's hidden-state update."
+        correct: false
+        feedback: "The GRU computes its mixing share from the current input and previous hidden state."
+    solution: |
+      A leaky running average uses its fixed coefficient every time. In a gated unit the share is computed for each input and state.
+
+  - id: lg-leak-recall-formula
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |
+      Let $m$ be the previous leaky average, $v$ the new value and $a$ the fixed old-state share. Type the updated average in terms of m, v and a. Use * for multiplication.
+    knowledge_point: lstm-gru-leaky-state
+    answer: "a*m + (1-a)*v"
+    variables:
+      m: [-2, 2]
+      v: [-2, 2]
+      a: [0, 1]
+    solution: |
+      Weight the old average by its fixed share and the new value by the remainder.
+
+  - id: lg-lstm-recall-words
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: |
+      In one or two sentences, how does an LSTM update its cell state, and how does it produce its hidden state?
+    knowledge_point: lstm-gru-lstm-cell
+    rubric:
+      - id: criterion-1
+        criterion: "Say that the new cell is the sum of the forget-gated old cell and input-gated candidate."
+        weight: 1
+        required: true
+      - id: criterion-2
+        criterion: "Say that the hidden state is the output gate times the activated new cell state."
+        weight: 1
+        required: true
+    exemplar: |
+      The LSTM adds the old cell scaled by the forget gate and the candidate scaled by the input gate. Its hidden state is the output gate times the hyperbolic tangent of the updated cell.
+    solution: |
+      The stored and exposed values follow separate calculations.
+
+  - id: lg-lstm-recall-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |
+      Holding the gates and candidate fixed, which LSTM value is the slope of the direct path from the previous cell state to the next cell state?
+    knowledge_point: lstm-gru-lstm-cell
+    options:
+      - id: a
+        text: "The input gate value."
+        correct: false
+        feedback: "The input gate is the multiplier of the candidate addition."
+      - id: b
+        text: "The forget gate value."
+        correct: true
+      - id: c
+        text: "The output gate value."
+        correct: false
+        feedback: "The output gate scales the activated cell state on the path to the hidden state."
+    solution: |
+      The forget gate multiplies the previous cell value, so it is also the slope along that direct path.
+
+  - id: lg-lstm-recall-formula
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |
+      Let $c$ be an LSTM's old cell value, $a$ its candidate, $f$ its forget gate and $b$ its input gate. Type the new cell value in terms of c, a, f and b. Use * for multiplication.
+    knowledge_point: lstm-gru-lstm-cell
+    answer: "f*c + b*a"
+    variables:
+      c: [-2, 2]
+      a: [-0.9, 0.9]
+      f: [0.01, 0.99]
+      b: [0.01, 0.99]
+    solution: |
+      Add the old cell weighted by the forget gate to the candidate weighted by the input gate.
+
+  - id: lg-gru-recall-words
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: |
+      In one or two sentences, what does a GRU's reset gate control, and what does its update gate control?
+    knowledge_point: lstm-gru-gru-state
+    rubric:
+      - id: criterion-1
+        criterion: "Say that the reset gate scales the old state used to compute the candidate."
+        weight: 1
+        required: true
+      - id: criterion-2
+        criterion: "Say that the update gate controls the shares of the old state and the candidate in the new hidden state."
+        weight: 1
+        required: true
+    exemplar: |
+      The reset gate scales the old state used to compute the candidate. The update gate controls the blend of the old state and the candidate in the new hidden state.
+    solution: |
+      The reset gate acts when the proposal is formed. The update gate acts when the new state is formed.
+
+  - id: lg-gru-recall-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |
+      Which gate controls how much of the old hidden state is used to form a GRU's candidate?
+    knowledge_point: lstm-gru-gru-state
+    options:
+      - id: a
+        text: "The GRU update gate."
+        correct: false
+        feedback: "The update gate mixes the old state with the candidate after it has been computed."
+      - id: b
+        text: "The GRU reset gate."
+        correct: true
+      - id: c
+        text: "The LSTM forget gate."
+        correct: false
+        feedback: "The forget gate scales the old LSTM cell when forming the new cell value."
+    solution: |
+      The reset gate scales the old state on the route computing the candidate.
+
+  - id: lg-gru-recall-formula
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |
+      Let $h$ be the old GRU state, $a$ the candidate and $z$ the update gate in the old-state-share convention. Type the new hidden state in terms of h, a and z. Use * for multiplication.
+    knowledge_point: lstm-gru-gru-state
+    answer: "z*h + (1-z)*a"
+    variables:
+      h: [-0.9, 0.9]
+      a: [-0.9, 0.9]
+      z: [0.01, 0.99]
+    solution: |
+      The old state gets the update gate's share, and the candidate gets the complementary share.
+
+  - id: lg-review-clip
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: |
+      A language model's trainer uses gradient norm clipping with threshold $1$. On two batches, the parameter gradients have lengths $0.01$ and $4$. How does clipping affect those gradients?
+    options:
+      - id: a
+        text: "The first stays unchanged, and the second shrinks."
+        correct: true
+      - id: b
+        text: "The first grows, and the second shrinks."
+        correct: false
+        feedback: "The threshold is an upper bound. A gradient already below the threshold stays unchanged."
+      - id: c
+        text: "The first stays unchanged, and the second turns."
+        correct: false
+        feedback: "Each component of the longer gradient is multiplied by the same positive factor, which preserves its direction."
+    solution: |
+      Clipping leaves the shorter gradient unchanged and shrinks the longer gradient to length $1$.
+
+  - id: lg-review-hide
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 3
+    est_minutes: 2
+    prompt: |
+      A text classifier uses an LSTM. At one word it should keep an existing clue, write very little and expose very little of the stored clue. Which gate settings support that behavior?
+    options:
+      - id: a
+        text: "Forget near zero, input near zero, output near one."
+        correct: false
+        feedback: "A small forget gate discards most of the old cell. A large output gate exposes most of the activated new cell."
+      - id: b
+        text: "Forget near one, input near zero, output near zero."
+        correct: true
+      - id: c
+        text: "Forget near one, input near one, output near zero."
+        correct: false
+        feedback: "A large input gate writes most of the candidate's value into the cell."
+    solution: |
+      A large forget gate preserves the cell, a small input gate limits what is written and a small output gate limits exposure.
+
+  - id: lg-review-lstm-output
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: |
+      An LSTM in a text model has updated cell value $c$, with $\tanh(c)=-1/2$. Its input gate is $1/2$ and its output gate is $1/4$. What hidden state does this cell produce?
+    answer: -0.125
+    tolerance: { abs: 0.000001 }
+    solution: |
+      The output gate scales the activated updated cell. The result is $(1/4)\cdot(-1/2)=-1/8$.
+
+  - id: lg-review-gru-repeat
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 3
+    est_minutes: 2
+    prompt: |
+      A GRU for a search session starts at hidden state $1/2$. At each of the next two events its candidate is $-1/2$ and its update gate is $3/4$ in the old-state-share convention. What is its hidden state after both events?
+    answer: 0.0625
+    tolerance: { abs: 0.000001 }
+    solution: |
+      The first blend gives $1/4$. The second gives $(3/4)\cdot(1/4)+(1/4)\cdot(-1/2)=1/16$.
+
+  - id: lg-review-gru-code
+    dimension: implementation
+    type: code_read
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: |
+      A GRU starts with zero hidden state. This Python trace receives two computed candidates and their old-state shares. What is the printed final state?
+    code: |
+      state = 0
+      for keep, candidate in [(0.5, 0.5), (0.5, -0.5)]:
+          state = keep * state + (1 - keep) * candidate
+      print(state)
+    answer: -0.125
+    tolerance: { abs: 0.000001 }
+    solution: |
+      The first blend gives $1/4$. The second gives $(1/2)\cdot(1/4)+(1/2)\cdot(-1/2)=-1/8$.
+
+  - id: lg-review-lstm-code
+    dimension: implementation
+    type: code_read
+    role: review
+    difficulty: 3
+    est_minutes: 2
+    prompt: |
+      A text model's LSTM tracks both its stored cell and its exposed hidden state. The trace receives an approximation of the activated cell value as the last entry for each word. What number does the code print after both words?
+    code: |
+      cell = 0
+      for forget, write, reveal, candidate, activated_cell in [
+          (0.5, 0.5, 0.25, 0.5, 0.24),
+          (0.5, 0.5, 0.75, 0.0, 0.12),
+      ]:
+          cell = forget * cell + write * candidate
+          hidden = reveal * activated_cell
+      print(cell)
+    answer: 0.125
+    tolerance: { abs: 0.000001 }
+    solution: |
+      The cell is $1/4$ after the first word and $1/8$ after the second. The hidden state is separate from the cell carried to the next update.
+
+  - id: lg-final
+    dimension: conceptual
+    type: explain
+    role: core
+    difficulty: 3
+    est_minutes: 1
+    prompt: |
+      In three or four sentences, explain why the training signal can shrink across many recurrent updates, how an LSTM can preserve it along its cell path, and how a GRU controls the share of old state it carries forward.
+    rubric:
+      - id: criterion-1
+        criterion: "Explain that multiplying many state-to-state slopes with magnitude below one can shrink a backward signal toward zero."
+        weight: 1
+        required: true
+      - id: criterion-2
+        criterion: "Explain that forget gates near one preserve the signal along an LSTM's direct cell path."
+        weight: 1
+        required: true
+      - id: criterion-3
+        criterion: "Explain that the GRU update gate sets the old-state share and leaves the complementary share for the candidate."
+        weight: 1
+        required: true
+    exemplar: |
+      The chain rule multiplies the state-to-state slopes, so many factors smaller than one in magnitude can make the training signal tiny. On the LSTM's direct cell path those factors are the forget gates, which can stay close to one over several steps. In the GRU convention with the update gate as the old-state share, the candidate gets the remaining share.
+    solution: |
+      A product of small slopes can fade. The LSTM can keep its direct cell slope near one, and the GRU has a gate for the direct old-state share.

@@ -310,8 +310,19 @@ concepts:
     dimensions: [conceptual, math, implementation]
     prereqs: [{ id: rnns }]
     objectives:
-      [{ text: "Explain how an LSTM or GRU gate controls information flow", dimension: conceptual }]
-    status: stub
+      - {
+          text: "Explain how repeated state updates weaken or amplify a backward signal",
+          dimension: conceptual,
+        }
+      - {
+          text: "Compute state updates and trace direct gradient paths through recurrent units",
+          dimension: math,
+        }
+      - {
+          text: "Trace leaky, LSTM and GRU state updates in plain Python",
+          dimension: implementation,
+        }
+    status: authored
   - id: contrastive-learning
     title: Contrastive and self-supervised learning
     description: Learning representations by bringing related views together and separating negatives.
