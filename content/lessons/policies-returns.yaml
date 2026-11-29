@@ -8,7 +8,7 @@ recap:
 where_this_fits: |
   ### What are policies and returns?
 
-  A state-based **policy** assigns a probability to each available action given the current state. A **discounted return** is the sum of the rewards still to come on one run, weighted by when they arrive. The next reward counts in full, and each extra step of delay multiplies a reward's weight by the discount factor.
+  A **policy** can use the agent's current state to assign a probability to each available action. A **discounted return** adds the rewards still to come on one run, giving less weight to rewards that arrive later. Use it when getting the same reward sooner should count for more.
 
   A policy tells a game agent which moves to try. A return scores the moves' consequences, including the points for reaching the exit several moves later.
 knowledge_points:
@@ -22,7 +22,7 @@ knowledge_points:
     explain: |
       ### A rule for choosing moves
 
-      A state-based **policy** gives the probabilities of the available actions in each state. A **deterministic policy** gives one action probability $1$, so it always picks the same action in the same state.
+      A **state-based policy** uses only the current state, not the route the agent took to get there. A **deterministic policy** gives one action probability $1$, so it always picks the same action in the same state.
 
       A game agent controls a character on a level of four tiles numbered 1 to 4 from left to right. The character starts on tile 1 and can move left or right. A move into a wall leaves the character in place. Entering the exit on tile 4 earns $+10$ and ends the run, or episode. Any move that does not reach the exit earns $-1$.
 
@@ -59,17 +59,16 @@ knowledge_points:
       | Usually right | 0.2 | 0.8 |
       | Either equally | 0.5 | 0.5 |
 
-      Random choices can take the character from tile 1 to 2, back to 1, then to 2 again. Trying different actions lets us compare the rewards they earn.
+      Random choices can take the character from tile 1 to 2, back to 1, then to 2 again. So the same starting tile and policy can lead to different runs.
 
-      Be careful not to read $\pi(\text{right}\mid2)=0.8$ as the chance that a chosen move succeeds. It is the probability of choosing right. In this level, choosing right from tile 2 always reaches tile 3.
+      If tile 2 were icy, a chosen right move could slip. That would be a separate chance set by the game. Here, $0.8$ is the chance the agent chooses right, and the move always works.
     worked: |
       Let's verify the "usually right" policy on tile 2 and describe what its probabilities mean.
 
       1. **Check the left probability.** Left and right are the only choices, so their probabilities must add to one.
          $$\pi(\text{left}\mid2)=1-0.8=0.2.$$
 
-      2. **Follow a chosen action.** If the agent chooses right, the character moves one tile to the right.
-         $$\text{next tile}=2+1=3.$$
+      2. **Separate the choice from the result.** The policy chooses right on about 80 of 100 visits to tile 2. On every one of those right moves, the character reaches tile 3.
 
       This policy is stochastic because both left and right have a chance of being chosen. On this level, each action leads to a certain destination.
     problems:
@@ -91,7 +90,7 @@ knowledge_points:
     explain: |
       ### Rewards arrive after actions
 
-      Let's score a run of the four-tile game level. Three right moves from tile 1 reach the exit at tile 4 for $+10$, after two moves that each give $-1$.
+      Let's score three right moves from tile 1. Reaching tiles 2 and 3 costs a point each. The last move reaches the exit at tile 4 and pays $+10$.
 
       An **episode** is one complete run. It starts at time $t=0$. Each action advances time by one. After $T$ actions, the episode ends at time $T$. We label rewards by their arrival time, so the action at time $0$ earns reward $r_1$ at time $1$. Let's follow three right moves on the timeline. This episode has $T=3$.
 
@@ -125,13 +124,13 @@ knowledge_points:
 
       Here $r_{t+1}$ is the reward from the action at time $t$. Each later reward gets one more factor of $\gamma$. Stop after the term containing the final reward $r_T$. At time $T$, reward $r_T$ has already arrived. No rewards remain, so $G_T=0$.
 
-      ### Score the remaining rewards
+      ### Restart the weights at the next reward
 
       After the first move, $G_1$ includes only the last two rewards. Be careful not to discount the first reward of a return. Even when the episode is already underway, the next reward gets weight $1$. Then use $\gamma$, $\gamma^2$ and so on for the later rewards.
     worked: |
       Let's score the game run at its start, then score what remains after one move. Its rewards are $r_1=-1$, $r_2=-1$, $r_3=10$, and we use $\gamma=0.9$.
 
-      1. **Assign weights from the start.** The goal reward arrives on the third action, two steps later than the next reward.
+      1. **Assign weights from the start.** The exit pays reward $r_3$, two steps after the first reward $r_1$.
          $$(1,\gamma,\gamma^2)=(1,0.9,0.81).$$
 
       2. **Add the weighted rewards.** Each reward keeps its sign when we multiply by its weight.
@@ -175,7 +174,7 @@ knowledge_points:
 
       Changing the discount factor lets us score the same trip in different ways. Keep the three rewards $-1$, $-1$, then $+10$ fixed as we change $\gamma$.
 
-      The **discount factor** $\gamma$ controls the weight given to each extra step of delay. It lies between $0$ and $1$, including both ends. The first three weights are
+      We can set $\gamma$ anywhere from $0$ to $1$. The first three weights are
 
       $$1,\quad\gamma,\quad\gamma^2.$$
 
@@ -193,7 +192,7 @@ knowledge_points:
 
       For $0<\gamma<1$, the same positive reward counts for more when it arrives sooner.
 
-      Discounting also reduces the weight of delayed penalties. Be careful not to assume that raising $\gamma$ always raises a return. Imagine a two-action game. Its first action earns $0$. Its second earns $-10$ and ends the game. Weight that penalty to compare the starting returns:
+      Discounting also reduces the weight of delayed penalties. Imagine a version of the level where the first move earns $0$ and the second hits a trap, loses $10$ and ends the run.
       $$
       \begin{aligned}
       G_0&=0+0.5(-10) &&\text{use the smaller discount factor}\\
@@ -205,9 +204,11 @@ knowledge_points:
       \end{aligned}
       $$
 
+      Here the larger discount factor lowers the return, because the delayed penalty counts for more.
+
       ### What one run can tell you about a policy
 
-      A single trip's return gives limited evidence about a policy. Suppose left and right each have probability $0.5$ on tiles 1 to 3. With $\gamma=0.9$, three rights give return $6.2$. A left wall bump followed by three rights adds a cost and delays those rewards:
+      Suppose left and right each have probability $0.5$. Three rights still return $6.2$. Starting with left hits the wall on tile 1 for $-1$ and leaves the character there. The same three right moves now start one step later, so multiply their whole return by $0.9$.
       $$
       \begin{aligned}
       G_0&=-1+0.9(6.2) &&\text{add the bump and discount the rest}\\
@@ -215,9 +216,11 @@ knowledge_points:
       &=4.58 &&\text{add}
       \end{aligned}
       $$
-      Both trips can occur under this policy. Judging it requires their chances too.
+      The policy can produce either run. To compare it with another policy, we need to know what each possible run earns and how likely it is.
 
-      We use $\gamma=1$ only for finite episodes here. A monitoring agent that checks a service forever for $+1$ per check has an ever-growing total at $\gamma=1$. Its weights form a **geometric series**: each term is the one before times $\gamma$. For $0\leq\gamma<1$, call its total $S$:
+      ### Discounting a run that never ends
+
+      Moving left into the wall forever costs $1$ per step. At $\gamma=1$ the losses grow without bound. For $\gamma<1$, the weights shrink as a **geometric series**, a sum where each term is the previous one times $\gamma$. The weight after the first step is another copy of all the weights scaled by $\gamma$.
 
       $$
       \begin{aligned}
@@ -229,19 +232,19 @@ knowledge_points:
       \end{aligned}
       $$
 
-      The monitoring agent's return at $\gamma=0.9$ is $1/(1-0.9)=10$. Earning $-1$ each step instead gives $-10$.
+      At $\gamma=0.9$ the weights add to $10$. Each move pays $-1$, so the return is $-10$.
     worked: |
       Let's compare how much the end reward adds to our three-move game return at $\gamma=0.5$ and $\gamma=0.9$.
 
       1. **Find its delay.** Two rewards come before the end reward, so its contribution uses two factors of the discount.
          $$\text{end reward contribution}=\gamma^2\times10.$$
 
-      2. **Score with the smaller factor.** At $\gamma=0.5$, the goal's contribution is $2.5$, and we include the two step costs.
+      2. **Score with the smaller factor.** With $\gamma=0.5$, the weighted exit reward is $2.5$. Include both $-1$ rewards earned before it.
          $$
          \begin{aligned}
          G_0&=(-1)+0.5(-1)+0.5^2(10) &&\text{insert rewards and weights}\\
          &=(-1)+0.5(-1)+0.25(10) &&\text{square the discount}\\
-         &=-1-0.5+0.25(10) &&\text{weight the step cost}\\
+         &=-1-0.5+0.25(10) &&\text{weight the second reward}\\
          &=-1-0.5+2.5 &&\text{weight the goal reward}\\
          &=1 &&\text{add the contributions}
          \end{aligned}
@@ -274,7 +277,7 @@ knowledge_points:
 final: pr-explain-trip
 summary: |
   - A deterministic policy $\pi(s)$ picks one action in each state. A stochastic policy $\pi(a\mid s)$ assigns action probabilities that add to $1$.
-  - A return adds rewards from the current time onward, with weights $1,\gamma,\gamma^2,\dots$: $G_t=r_{t+1}+\gamma r_{t+2}+\dots$ through the episode's end.
+  - A return starts with the next reward at full weight. In $G_t=r_{t+1}+\gamma r_{t+2}+\dots$, each later reward gets one more factor of $\gamma$.
   - The discount $\gamma$ controls the weight of delay: $0$ counts only the next reward, while $1$ counts every reward fully in a finite episode.
   - A return scores one episode. Judging a policy with random outcomes requires considering the possible episodes and how often they occur.
 
