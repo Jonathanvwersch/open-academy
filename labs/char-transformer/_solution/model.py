@@ -147,7 +147,7 @@ def cross_entropy(logits, targets):
     loss = (np.log(totals[:, 0]) - shifted[selected]).mean()
     grad = exp / totals
     grad[selected] -= 1
-    return float(loss), grad.reshape(logits.shape) / targets.size
+    return loss, grad.reshape(logits.shape) / targets.size
 
 def sample_next(logits, temperature, generator):
     if not temperature > 0:

@@ -242,7 +242,7 @@ def run_checks(m):
         assert math.isfinite(initial) and initial > 0 and math.isfinite(final) and math.isfinite(val_loss), (
             "Loss must be finite. Check that the mask keeps the diagonal and softmax has an allowed key."
         )
-        metrics.update(final_loss=final, loss_ratio=final / initial, val_loss=val_loss)
+        metrics.update(final_loss=float(final), loss_ratio=float(final / initial), val_loss=float(val_loss))
         assert final < 2.1, f"Final fixed-batch loss {final:.4f} must be below 2.1."
         assert final / initial < 0.7, "Loss must fall by more than 30%."
         assert val_loss < 1.8, f"Held-out loss {val_loss:.4f} must be below 1.8."
