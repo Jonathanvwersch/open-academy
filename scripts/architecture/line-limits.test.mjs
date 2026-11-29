@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { sourceLineLimitError } from './check.mjs';
 import { fixture } from './fixture.test-support.mjs';
+import { sourceLineAllowlist } from './policy.mjs';
 
 test('enforces the 500-line threshold and documented caps', () => {
   assert.equal(sourceLineLimitError(500), null);
@@ -22,7 +23,7 @@ test('ignores the generated Vercel bundle output directory', () => {
 });
 
 test('checks source line limits, exact allowlist caps, and stale caps in fixtures', () => {
-  const sidebar = 'apps/web/src/features/tutor/tutor-sidebar.tsx';
+  const [allowlistedFile, { max }] = Object.entries(sourceLineAllowlist)[0];
   const lines = (count) => `${'// line\n'.repeat(count)}`;
 
   fixture(
@@ -36,16 +37,16 @@ test('checks source line limits, exact allowlist caps, and stale caps in fixture
       ),
   );
 
-  fixture({ [sidebar]: lines(1383) }, (errors) => assert.deepEqual(errors, []));
-  fixture({ [sidebar]: lines(1384) }, (errors) =>
+  fixture({ [allowlistedFile]: lines(max) }, (errors) => assert.deepEqual(errors, []));
+  fixture({ [allowlistedFile]: lines(max + 1) }, (errors) =>
     assert.ok(
-      errors.some((error) => error.includes('above its 1383-line cap')),
+      errors.some((error) => error.includes(`above its ${max}-line cap`)),
       errors.join('\n'),
     ),
   );
-  fixture({ [sidebar]: lines(1382) }, (errors) =>
+  fixture({ [allowlistedFile]: lines(max - 1) }, (errors) =>
     assert.ok(
-      errors.some((error) => error.includes('line cap is stale: lower it to 1382')),
+      errors.some((error) => error.includes(`line cap is stale: lower it to ${max - 1}`)),
       errors.join('\n'),
     ),
   );
