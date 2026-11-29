@@ -786,6 +786,6 @@ exercises:
         required: true
       - id: curve
         criterion: |-
-          Say to add a squared word-count feature so the prediction can curve.
+          Say to add a feature that changes nonlinearly with word count, such as its square or cube, so the prediction can curve.
         weight: 1
         required: true
