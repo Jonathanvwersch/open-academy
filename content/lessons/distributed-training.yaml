@@ -189,7 +189,7 @@ knowledge_points:
 
       Sharding saves room between layer computations. During a layer the worker still needs room for the gathered weights, activations and temporary results. Each weight gather also takes time.
     worked: |
-      In stages 1 and 2, each worker updates its own group of weights. The workers then all-gather the updated working weights so every worker has a refreshed full copy.
+      Stage 1 uses all-reduce so each worker keeps the full gradient, while stage 2 uses reduce-scatter so each worker keeps just the sums for the weights it updates. In both stages, each worker updates its own group of weights. The workers then all-gather the updated working weights so every worker has a refreshed full copy.
 
       Our 2-million-parameter text model has 32 million bytes of model state. Let's compare ZeRO stages with two workers and equal shards. All byte counts in the calculations below are in millions. The working weights and gradients each take 4 million bytes, and Adam's state takes 24 million bytes.
 
