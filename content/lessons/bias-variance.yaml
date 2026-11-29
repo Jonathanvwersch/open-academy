@@ -42,7 +42,25 @@ knowledge_points:
 
       $$\mathbb E[(y_0-\hat f(x_0))^2]=\operatorname{Var}(\hat f(x_0))+[\operatorname{Bias}(\hat f(x_0))]^2+\operatorname{Var}(\epsilon).$$
 
-      The miss combines test noise, the fixed bias and the prediction's deviation from its mean. Squaring gives three squared parts and products between parts. The products average to zero because noise is independent of training and both noise and prediction deviations have mean zero. The two variances already average squared quantities.
+      ### Why the three parts add up
+
+      Let $b=m-f(x_0)$ be the bias and $d=\hat f(x_0)-m$ be the prediction's deviation from its mean. The average of a sum is the sum of the averages. A constant multiplier can come outside an average.
+
+      $$\begin{aligned}
+      y_0-\hat f(x_0)&=\epsilon-b-d\\
+      (\epsilon-b-d)^2&=\epsilon^2+b^2+d^2-2b\epsilon-2\epsilon d+2bd\\
+      \mathbb E[(\epsilon-b-d)^2]&=\mathbb E[\epsilon^2]+b^2+\mathbb E[d^2]\\
+      &\quad-2b\mathbb E[\epsilon]-2\mathbb E[\epsilon d]+2b\mathbb E[d].
+      \end{aligned}$$
+
+      Both $\mathbb E[\epsilon]$ and $\mathbb E[d]=m-m$ are zero. Noise and deviation are independent because the deviation comes from training alone. Independent quantities have an average product equal to the product of their averages.
+
+      $$\begin{aligned}
+      \mathbb E[\epsilon d]&=\mathbb E[\epsilon]\,\mathbb E[d]=0\\
+      \mathbb E[(\epsilon-b-d)^2]&=\mathbb E[\epsilon^2]+b^2+\mathbb E[d^2].
+      \end{aligned}$$
+
+      The two averages of squares are noise variance and prediction variance.
 
       ### Predict load time across fits
 
