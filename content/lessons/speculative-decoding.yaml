@@ -37,7 +37,7 @@ knowledge_points:
 
       Both models use **greedy decoding** here, choosing their most probable token. In one **round**, the draft guesses $k$ tokens in sequence, then the target checks them in one pass. The last token of the reply was chosen by the previous pass but hasn't been processed as input yet, so it has no cache entry. The check processes that token plus the $k$ guesses.
 
-      At the last text position, the target predicts a token to compare with guess 1. It uses the input at each guess position to predict the following token. Its prediction after the last guess is the **bonus token** if all guesses pass. Causal attention lets each check see only its prefix. We keep the matches and use the first correction. The cache keeps only the last text token and the accepted guesses from this pass, since the correction or bonus becomes an input next round.
+      At the last text position, the target predicts a token to compare with guess 1. It uses the input at each guess position to predict the following token. Its prediction after the last guess is the **bonus token** if all guesses pass. Causal attention lets each check see only its prefix. We keep guesses only up to the first mismatch, use the target's correction there, and discard all later guesses. The cache keeps only the last text token and the accepted guesses from this pass, since the correction or bonus becomes an input next round.
 
       Suppose the reply so far ends "The capital of France is", and the target chose "is" on its previous pass. Treat each word or punctuation mark in the draft "Paris . It is" as one token.
 
