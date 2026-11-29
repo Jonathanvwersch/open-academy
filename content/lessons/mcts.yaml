@@ -24,7 +24,7 @@ knowledge_points:
 
       Ada starts on one bank. She wins by reaching the other bank. Ben wins if he stops her. From Start, Ada can take Bridge above the water or Tunnel below it.
 
-      At Bridge, Ben can Wait or Raise the bridge to win. After Wait, Ada can Advance or Retreat. If she advances, Ben can Yield and let her cross, or Lift the far end to win. At Tunnel, Ben can Block the tunnel or Pass and let Ada cross. Block leads to Gate, where Ada can Push or Retreat. If she pushes, Ben can Lock the gate to win or Miss the lever and let her cross. Retreat on either route gives Ben the win.
+      At Bridge, Ben can Wait or Raise the bridge to win. After Wait, Ada can Advance or Retreat. If she advances, Ben can Yield and let her cross, or Lift the far end to win. At Tunnel, Ben can Block the tunnel or Pass and let Ada cross. Block leads to Gate, where Ada can Push or Retreat. If she pushes, Ben can Lock the gate and end in a draw or Miss the lever and let her cross. Retreat on either route gives Ben the win.
 
       A **model** tells the program where a trial move leads. The MDP lesson allowed several possible next states. This game is **deterministic**: each position and move always lead to the same next position.
 
@@ -207,7 +207,7 @@ knowledge_points:
       </svg>
       ```
 
-      With more trials, the search could find that Lock stops Ada after Push. That known loss would count in the average alongside earlier estimates, even if the network's prediction stayed the same.
+      With more trials, the search could find that Lock forces a draw after Push. That known result would count in the average alongside earlier estimates, even if the network's prediction stayed the same.
     worked: |
       The network at Gate gives Push a probability of $0.75$ and Retreat a probability of $0.25$. It also gives a score of $v=0.5$ for Ada. Let's send that score back. Tunnel had one visit and a total of $0.375$. This is the first visit to Block.
 
