@@ -216,8 +216,9 @@ def run_checks(m):
         optimizer.step(params, {"x": np.array([2., 0.]), "y": np.array([-3.])})
         assert_allclose(params["x"], [0.88, 1.96])
         assert_allclose(params["y"], [-0.88])
-        optimizer.step(params, {"x": np.array([-1., 0.]), "y": np.array([-3.])})
-        assert_allclose(params["x"], [0.88 * 0.98, 1.96 * 0.98])
+        optimizer.step(params, {"x": np.array([-0.5, 0.]), "y": np.array([-3.])})
+        adaptive_step = 0.1 * (1 / 3) / (math.sqrt(13 / 7) + 1e-8)
+        assert_allclose(params["x"], [0.88 * 0.98 - adaptive_step, 1.96 * 0.98])
         assert_allclose(params["y"], [-0.88 * 0.98 + 0.1])
 
         numbered = np.arange(100)
