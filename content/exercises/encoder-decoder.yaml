@@ -673,7 +673,7 @@ exercises:
     role: "review"
     difficulty: 3
     est_minutes: 2
-    prompt: "A GPT training function marks which scores can be used. `t` is the current decoder position and `j` is the position for each key. Both start at zero. Write a comparison that returns `True` exactly when the key can be read."
+    prompt: "A GPT training function marks which scores can be used. `t` is the current decoder position and `j` is the position for each key. Both start at zero. Use a single comparison between `j` and `t` directly. It should return `True` exactly when the key can be read."
     solution: "The mask allows positions up to and including the current position. The comparison is `j <= t`."
     code: |
       def readable_keys(scores, t):
@@ -684,8 +684,10 @@ exercises:
         "t >= j",
         "(j <= t)",
         "(t >= j)",
-        "j < t + 1",
-        "t + 1 > j",
-        "not j > t",
-        "not (j > t)",
+        "(j) <= t",
+        "j <= (t)",
+        "(j) <= (t)",
+        "(t) >= j",
+        "t >= (j)",
+        "(t) >= (j)",
       ]
