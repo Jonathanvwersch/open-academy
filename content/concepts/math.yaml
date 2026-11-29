@@ -317,8 +317,22 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math]
     prereqs: [{ id: rank-span }]
-    objectives: [{ text: "Change a vector's coordinates between two bases", dimension: math }]
-    status: stub
+    encompassings:
+      - { id: rank-span, weight: 0.11 }
+      - { id: vectors, weight: 0.05 }
+      - { id: determinants, weight: 0.07 }
+      - { id: inverses-linear-systems, weight: 0.18 }
+      - { id: matrices, weight: 0.14 }
+    objectives:
+      - {
+          text: "Explain what a basis is and why every vector has unique coordinates in it",
+          dimension: conceptual,
+        }
+      - {
+          text: "Convert a vector's coordinates and a transformation matrix between bases",
+          dimension: math,
+        }
+    status: authored
   - id: positive-definite
     title: Symmetric and positive (semi)definite matrices
     description: Recognising matrix properties through symmetry, quadratic forms and eigenvalues.
