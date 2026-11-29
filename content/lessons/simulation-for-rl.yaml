@@ -4,13 +4,13 @@ objective: |
   **Goal:** Write a simulator loop that distinguishes termination from truncation, collect moves from several copies, and compare a policy's returns across game settings.
 recap:
   - concept: mdp
-    text: "An MDP specifies the joint probability of the next state and reward given the current state and action. Multiply independent chances along a path and add the chances of distinct paths with the same outcome."
+    text: "An MDP gives the chances of each next state and reward given the current state and action. Multiply independent probabilities to find the chance they all happen, and add the probabilities of mutually exclusive ways to get the same result."
 where_this_fits: |
   ### What is a simulation environment?
 
-  A **simulation environment** is a program that runs the rules of a task and works out what happens after each action. When more than one outcome is possible, it picks one at random according to those rules. It updates what it knows about the task and sends the agent a reward and an **observation**, the information the agent gets to see. For example, the game may show nearby tiles while keeping the whole map in memory.
+  A **simulation environment** runs the rules of a task. For each action it picks an outcome according to those rules. It updates its internal state, such as the position of a game piece, and reports a reward and an **observation**, the information the agent can see.
 
-  A simulator lets an agent try out actions without affecting the system it will eventually use. You'll write a small game in Python, run several copies together, and compare what happens when you change a rule.
+  An agent can practice in a local copy of a game before playing elsewhere. We'll run a simple game in Python, use several copies to gather practice moves, and compare the same policies before and after a rule changes.
 knowledge_points:
   - id: sim-reset-step
     key_prereqs: [mdp, probability-basics]
@@ -55,15 +55,15 @@ knowledge_points:
       In Python, parentheses call a function. Its return value is the result it hands back.
 
       - `reset()` starts a new episode and returns its first observation, here tile 1.
-      - `step(action)` applies one action and returns the next observation, reward, `terminated`, and `truncated`. The last two values tell the program recording the moves whether it's time to stop.
+      - `step(action)` applies one move. It returns the new observation, reward, and whether the game's own ending was reached (`terminated`) or an outside cap stopped the run first (`truncated`).
 
-      For an MDP, the simulator uses the current state and action to draw one next state and reward together. An **observation** is the information the simulator gives the agent. Here it is the tile number, which also describes the full game state. In a version with a hidden map, the observation would only show part of the state.
+      In an MDP, use the current state and action to choose a next state and reward together. An **observation** is the part of the state the agent can see. Here it sees the tile number, the whole game state. Imagine instead a maze that stores the whole map but only shows the tiles next to the piece. Its observation would reveal only part of that state.
 
       ### When a move can fail
 
-      Imagine an ice version of the level where a move succeeds 80 percent of the time. One way to implement that rule is to draw a number uniformly between 0 and 1 and move only if the number is below $0.8$. The program that supplies these numbers is a random number generator. A **seed** is its starting input. To replay a run for debugging, use the same simulator, same starting conditions and seed, and same actions, with all randomness coming from that generator.
+      Imagine an ice version where a move succeeds 80 percent of the time. Draw a number uniformly between 0 and 1. Move if it's below $0.8$; otherwise slip and stay put. A random number generator supplies these numbers. A **seed** is its starting input. To reproduce a run, use the same rules, starting conditions, seed and actions. Draw all random numbers from that seeded generator.
 
-      To check how often your simulator should slip, call the success chance $u$. The ice example has $u=0.8$. For independent draws, multiply the chances along one sequence of moves and add the chances of different sequences that give the slip count you want. One slip and one success can happen in two orders.
+      Does the ice simulator slip as often as intended? Compare the measured frequency with the chance predicted by its rules. With success chance $u=0.8$, exactly one slip in two independent attempts can happen in two orders:
       $$
       \begin{aligned}
       P(\text{slip then success})&=(1-u)u &&\text{multiply the first order's chances}\\
@@ -73,11 +73,11 @@ knowledge_points:
       \end{aligned}
       $$
 
-      After either ending, start a new episode with `reset()` before calling `step(action)` again.
+      When either ending flag is true, call `reset()` before taking another action.
     worked: |
       Let's run one episode by hand in the level where moves always work, with the actions left, right, right, right.
 
-      1. **Start the episode.** reset puts the character in its start tile and returns that state.
+      1. **Start the episode.** Reset places the piece on tile 1 and returns that observation.
          $$s=1$$
 
       2. **Step left.** The character is against the left wall, so it stays put and the step costs $-1$.
@@ -97,7 +97,7 @@ knowledge_points:
 
       The episode took 4 steps and earned 7. Moving right on every step would have earned 8, because it skips the wasted bump into the wall.
 
-      To check the icy version instead, count the ways to slip once in three attempts. The slip can come first, second or third. Each order has a slip and two successes, so each has chance $(1-u)u^2$. Add all three to get $3(1-u)u^2$.
+      For a second check of the ice simulator, repeat the calculation for exactly one slip in three independent attempts. The slip can come first, second or third. Each order has chance $(1-u)u^2$, so the result is $3(1-u)u^2$.
     problems:
       - sim-reset-step-basics
       - sim-reset-self-explain
@@ -141,7 +141,7 @@ knowledge_points:
       </svg>
       ```
 
-      This pattern is called the **interaction loop**. Running it repeatedly supplies moves and rewards for **training**, when the agent uses those records to improve its policy.
+      This is the **interaction loop**. Run it repeatedly to gather the moves and rewards an agent uses to improve its policy during **training**.
 
       ### Two ways an episode can end
 
@@ -152,25 +152,25 @@ knowledge_points:
       - **terminated** is true when the task reaches a terminal state, such as the exit.
       - **truncated** is true when the external cap stops the run before the character reaches a terminal state.
 
-      Stop recording moves when either flag is true. When the agent uses a move to estimate how much reward is ahead, the exit has no future rewards. But a cutoff on tile 3 still leaves the exit reward ahead. Using an estimate from tile 3, the last observation before the reset, is called **bootstrapping**. If the game itself ends when a timer runs out, the countdown is part of the state: use the tile and seconds left together, and treat zero seconds as terminal.
+      Stop recording moves when either flag is true. They differ when training a value predictor. The reward on entry to the exit is the final reward, so there is nothing left to predict. If an outside cap stops you on tile 3, the exit reward is still ahead. Use the agent's current estimate of future rewards from tile 3, not the estimate from the restarted tile 1. Using a prediction for the part you haven't played is called **bootstrapping**.
 
-      Be careful not to stop the loop on terminated alone. With a policy that never reaches tile 4, that loop runs forever.
+      In a different game, suppose the game's own rules say the episode ends when its countdown runs out. Include time left alongside the tile in that game's state, and report zero time left as termination. In our original game, stopping only on `terminated` would let an always-left policy run forever.
     worked: |
       Let's run two episodes with the five-step cap: one with the policy "always move right" and one with "always move left".
 
       1. **Always right.** After reset puts the character on tile 1, it moves to tiles 2, 3 and 4, with rewards $-1$, $-1$ and $+10$. Tile 4 is terminal, so step says terminated after 3 steps.
          $$\text{total}=-1-1+10=8$$
 
-      2. **Always left.** The character bumps into the left wall on every step and stays on tile 1, each time for $-1$. It never reaches tile 4, so on step 5 the time limit makes step say truncated.
+      2. **Always left.** Each move bumps the wall on tile 1 for $-1$. The exit is never reached, so on step 5 the external cap makes `step` report `truncated`.
          $$\text{total}=5\times(-1)=-5$$
 
-      Here are the same two episodes in Python. Some pieces of Python may be new.
+      Try left, left, right, right, right as a third check. The game reaches its own ending exactly at the cap: `terminated` is true and `truncated` is false. Here are the first two episodes in Python.
 
       - `class GameLevel` groups the level's data, `self.tile` and the step count `self.steps`, with its two functions `reset` and `step`. Inside them, `self` means "this level".
-      - `self.steps += 1` adds 1 to the step count.
+      - `def` names a function and its inputs. `if` runs code only when a condition is true; `else` handles the other case. `==` tests equality. `not in` checks whether the action is missing from the list of choices, and `raise ValueError` stops with an error message if so.
       - `min(self.tile + 1, 4)` and `max(self.tile - 1, 1)` keep the character between the walls, since `min` picks the smaller number and `max` the larger.
       - `10 if terminated else -1` gives 10 when `terminated` is true and $-1$ otherwise.
-      - Try left, left, right, right, right. The last move reaches the exit on step 5. The game has ended on its own, so the code sets `terminated` and leaves `truncated` false.
+      - `self.steps += 1` adds 1 to the step count.
       - `return` can hand back several values, and `a, b = ...` unpacks them into separate names.
       - `run_episode` takes the environment `env` and a policy function that reads an observation and chooses an action. These two policies always choose the same move. The `return` inside `while True` leaves the function when either flag is true, so the loop can't step a finished episode.
       - `env = GameLevel()` makes one level, and `run_episode` calls its reset.
@@ -199,7 +199,8 @@ knowledge_points:
           total = 0
           while True:
               action = policy(observation)
-              observation, reward, terminated, truncated = env.step(action)
+              result = env.step(action)
+              observation, reward, terminated, truncated = result
               total += reward
               if terminated or truncated:
                   return total, env.steps, terminated
@@ -235,17 +236,17 @@ knowledge_points:
     explain: |
       ### How several copies collect moves faster
 
-      A **transition** records one observation, the action, its reward and the observation it reached. To collect more transitions, a program can run several games side by side. Separate processor cores can step the copies at the same time. This is faster if the time to assign work and gather results is less than the time saved by stepping copies simultaneously.
+      A **transition** records one move: the old observation, action, reward and observation reached. A program with several processing units can run separate games at the same time. That helps if assigning the work and gathering the results takes less time than the program saves.
 
       ### Many levels side by side
 
-      A **vectorised environment** takes a list of actions and steps a separate simulator copy for each one. It reports results in the same order. Each copy has its own state and makes its own random draws if the game uses them.
+      A **vectorised environment** handles an ordered list of actions in one call instead of stepping a single game. Each action goes to its own simulator copy. Each copy tracks its own game state and random draws.
 
       The loop checks the ending flags for each copy. Finished copies restart while the others carry on.
 
-      We also record the ending flags with each transition to distinguish termination from truncation.
+      Store each copy's ending flags so a learner can tell whether to predict more reward after the final move.
 
-      Our batch resets each finished copy on the same call. It saves the action's final observation in the transition and gives the reset observation to the policy for its next choice. With $N$ copies, one call records $N$ transitions. A different design can wait until the next call to reset; then the reset uses that copy's turn, so there is no action or transition for that copy on that call.
+      Call the group of copies a **batch**. In one design, a copy that finishes a move is reset before that same call returns. If the move lands on tile 4, save 4 in the move's record but give tile 1 to the policy for its next decision. This produces one move per copy per call. In a delayed-reset design, the next call resets that copy instead of applying its action, so that call produces no new move for that copy.
 
       The picture shows two copies of the level over four calls. Normally all copies share one policy, but here they differ so their episodes end at different times. In copy A the policy always moves right, and in copy B it always moves left.
 
@@ -289,7 +290,7 @@ knowledge_points:
 
       A vectorised environment resets each finished copy alone and keeps stepping the others.
 
-      In the picture, copy A reaches tile 4 on call 3. Its transition stores tile 4; the next action uses the fresh observation, tile 1. Copy B stays in its own episode.
+      In the picture, copy A reaches tile 4 on call 3 while copy B stays in its own episode.
     worked: |
       Let's follow the two copies with the five-step cap. Copy A always moves right and copy B always moves left.
 
@@ -324,7 +325,7 @@ knowledge_points:
       - sim-walker-fall
   - id: sim-to-real
     key_prereqs: [probability-basics, mdp]
-    title: "Test a policy on different game settings"
+    title: "Test what happens when a game rule changes"
     tldr: |
       - A policy can score lower on levels or settings that differ from training.
       - Domain randomisation samples training settings at reset.
@@ -332,11 +333,11 @@ knowledge_points:
     explain: |
       ### The train/test environment gap
 
-      A **train/test environment gap** is a drop in the score a policy earns when it plays under different conditions from those it trained on. To test that gap, set aside some layouts or rules and use them only to measure the score after training. Even the observation can change. For example, random speckles on the screen, called **noise**, can hide parts of the picture.
+      A **train/test environment gap** occurs when a policy scores worse after a rule changes. For example, an agent that usually jumps across a hurdle might struggle if jumps sometimes fail. First let an agent learn and choose its policy with some rules. Then keep the policy fixed and measure how it does under rules you didn't train it on.
 
       ### A jump with different success rates
 
-      Add a jump from tile 1 to tile 3. A successful jump costs $-1$, and a right move into the exit pays $+10$. Walking stays the same across settings. Here the setting is the jump's chance of working. It works every time in training and half the time in the test. A failed jump ends the game without reaching the exit and gives $-10$ for that move.
+      Add a jump from tile 1 to tile 3. A success costs $-1$, and a right move into the exit pays $+10$. On failure the piece stays on tile 1, the run ends and the jump pays $-10$. Compare games that differ only in this setting: how often the jump works. In the first comparison, it always works during training but works half the time at test.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" aria-label="The four-tile level. Green arrows below the tiles walk from 1 to 2 to 3 to 4, total 8. An orange arc above jumps from tile 1 to tile 3 and is followed by one step right, total 9 in training. A red note says that on the test setting the jump works half the time, and otherwise the jump fails, which ends the episode with minus 10">
@@ -364,9 +365,9 @@ knowledge_points:
 
       ### Vary training and test separately
 
-      **Domain randomisation** draws training settings at reset, such as a jump's success probability. This exposes the agent to a wider range. A run's total reward is its return here. Training to maximize the expected return across those draws favors a policy with a high average. That policy can still do poorly in individual settings, even ones used in training.
+      Instead of training under a single rule, **domain randomisation** samples a rule at reset, such as how often a jump succeeds. With no discount, add up the rewards in a run to get its return. Maximizing average return across sampled rules favors a policy with a high average, not necessarily one that works well under every rule.
 
-      If you know the rules the agent will face after training, you can train it with those rules. To check how well the policy handles unfamiliar rules, set aside some rules during training and test on them later. Look at each score as well as the average.
+      To test a rule the agent hasn't learned from, leave it out of training. Look at each rule's score as well as their average.
     worked: |
       Let's compare the two policies, jumping and walking, using the expected value. That's the average total reward over many episodes. Each outcome is weighted by its probability, so an outcome that happens half the time counts for half.
 
@@ -379,7 +380,7 @@ knowledge_points:
       3. **Walking in the test setting.** Moves left and right work the same way as in training.
          $$-1-1+10=8$$
 
-      4. **Jumping under each randomised setting.** Each reset draws a jump success probability from $0.5$, $0.75$ and $1$, equally likely. Compare the same two fixed policies in every setting: jump then move right, or always move right. A successful jump gives a total of $9$; failure gives $-10$.
+      4. **Start a separate comparison with randomised training.** Add an intermediate success chance of $0.75$ alongside $0.5$ and $1$. Draw one of the three equally often at reset. Walking still earns $8$ for each rule. Jumping earns $9$ if the jump works and $-10$ if it fails; calculate its average separately under each rule.
          $$
          \begin{aligned}
          0.5\times9+0.5\times(-10)&=-0.5 &&\text{success chance one half}\\
@@ -393,7 +394,7 @@ knowledge_points:
 
          Walking still takes three right moves in all three settings, so its total is $8$ every time.
 
-      Among these two fixed policies, training for the highest average would favor walking, $8$ versus $4.25$. That choice loses on the setting where the jump always succeeds, $8$ versus $9$. A higher average does not make walking the stronger choice in every setting.
+      If training scores each fixed policy by its average over all three rules, walking wins, $8$ versus $4.25$. But on the rule where the jump always succeeds, walking loses $8$ to $9$. A better average doesn't make it better under every rule.
     problems:
       - sim-gap-basics
       - sim-gap-self-explain
@@ -406,8 +407,8 @@ knowledge_points:
 final: sim-explain-loop
 summary: |
   - A simulator samples outcomes. `reset()` returns the first observation. `step(action)` returns the observation reached, reward, and two ending flags. An observation can reveal only part of the internal state.
-  - When the task ends, the run has no rewards left. When an outside cap truncates the run, estimate the rewards still ahead from the observation just before reset. If a timer is part of the game rules, include time left in the state and treat zero as a terminal state.
-  - A batched call can collect $N$ transitions from $N$ independent copies, resetting only completed copies. Keep the last observation for the transition and the reset observation for the next action.
+  - After termination there are no rewards left. After truncation the agent can use its current prediction of future rewards from the last observation. If a countdown is part of the game's rules, include the time left in the state and treat zero as terminal.
+  - One call can step several independent copies. When a copy ends, record where the action landed and give the policy the fresh observation from the reset.
   - A policy can score differently on new game settings. Training with random settings favors a higher average total reward across them. Test individual settings to see where the policy struggles.
 
-  **Next:** In the game-agent project, compare a random policy with REINFORCE and PPO on the same grid using held-out seeds for start cells and action sampling.
+  **Next:** Compare a random policy with two trained policies in the game-agent project. The board stays fixed, but testing uses random seeds left out of training to vary starting tiles and action draws.

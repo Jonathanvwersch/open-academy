@@ -42,7 +42,7 @@ exercises:
         correct: true
         feedback: The wall keeps it on tile 1, and the reward depends only on whether the step reached tile 4.
       - id: b
-        text: The move failed by chance, as on a icy tile.
+        text: The move failed by chance, as on an icy tile.
         correct: false
         category: misunderstood_definition
         feedback: In the worked example every move works. The character stays because of the wall.
@@ -435,7 +435,7 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: What does one call to step do in a vectorised environment with $N$ copies, when each copy is active?
+    prompt: What does one batched step do when all $N$ simulator copies are ready to take an action?
     options:
       - id: a
         text: It takes $N$ actions, one for each copy, and records each action's outcome separately.
@@ -900,7 +900,7 @@ exercises:
     knowledge_point: sim-reset-step
     difficulty: 2
     est_minutes: 0.5
-    prompt: "A simulator attempts two moves away from walls on a icy tile. Each move works with probability $p$ and otherwise slips, leaving the character in place. The draws are independent. Write the probability of one slip and one success, in either order."
+    prompt: "A simulator attempts two moves away from walls on an icy tile. Each move works with probability $p$ and otherwise slips, leaving the character in place. The draws are independent. Write the probability of one slip and one success, in either order."
     answer: "2*p*(1-p)"
     variables: { p: [0.05, 0.95] }
     common_wrong:
