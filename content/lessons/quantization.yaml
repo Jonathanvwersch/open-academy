@@ -379,7 +379,7 @@ knowledge_points:
 
       ### Tests on real tasks
 
-      Loss can barely move while coding gets worse. Test both models on the same problems, since easy problems can help both scores. Record $+1$ if only the original solves it, $-1$ if only the quantised model solves it, or $0$ if both succeed or both fail. The mean is the drop. For $n$ independent problems, divide squared deviations by $n-1$ to estimate variance because we fit the mean too. Divide the resulting standard deviation by $\sqrt{n}$ for the standard error.
+      Loss can barely move while coding gets worse. Test both models on the same problems, since easy problems can help both scores. Record $+1$ if only the original solves it, $-1$ if only the quantised model solves it, or $0$ if both succeed or both fail. The mean is the drop. For $n$ independent problems, sum the squared deviations from the mean and divide by $n-1$ to estimate variance. Take its square root for the standard deviation, then divide by $\sqrt{n}$ for the standard error.
 
       If both checks show only a small drop that is acceptable for the product, we ship the quantised model. If a task gets clearly worse, we can try a finer scale, such as one per row or per group, or keep some layers at 16 bits. Some layers are more sensitive to rounding. Quantise one at a time to see which hurts the score most.
     worked: |
