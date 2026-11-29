@@ -423,6 +423,10 @@ exercises:
       - "-w_d * d_fake"
       - "-(d_fake * w_d)"
       - "w_d * (-d_fake)"
+      - "d_fake * -w_d"
+      - "d_fake * (-w_d)"
+      - "-1 * d_fake * w_d"
+      - "-1.0 * d_fake * w_d"
     solution: "The score slope of $\\ln(1-\\sigma(s))$ is `-d_fake`, and multiplying by the discriminator's local derivative `w_d` gives `-d_fake * w_d`."
 
   - id: gan-failures-basics
