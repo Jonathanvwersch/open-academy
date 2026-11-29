@@ -616,10 +616,16 @@ terms:
       introduced_by: [autoregressive-lm],
     }
   - {
+      id: perplexity,
+      label: "Perplexity (PPL)",
+      match: ['\bperplexity\b|\bPPL\b'],
+      introduced_by: [perplexity, quantization],
+    }
+  - {
       id: held-out-test-text,
       label: "Held-out test text",
       match: ['\bheld[- ]out test text\b', '\btest text is held out\b'],
-      introduced_by: [pretraining],
+      introduced_by: [perplexity, pretraining],
     }
   - {
       id: success-rate-se,

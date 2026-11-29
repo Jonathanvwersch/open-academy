@@ -1,0 +1,150 @@
+concept: perplexity
+version: 1
+objective: |
+  **Goal:** Calculate perplexity from next-token probabilities and use it to compare language models on text kept separate from training and model selection.
+recap:
+  - concept: autoregressive-lm
+    text: A language model gives each next token a probability based on the tokens before it. Multiplying the probabilities of successive tokens gives the probability of the continuation.
+  - concept: information-theory
+    text: Cross-entropy averages the surprise of observed outcomes under the model's probabilities. The surprise of an outcome with probability $p$ is the negative log of $p$.
+where_this_fits: |
+  ### What is perplexity?
+
+  Perplexity is a score calculated from the probability a language model gives to the text we score. Divide one by that probability, then take the root for the number of tokens scored. For two scored tokens, that's a square root.
+
+  Perplexity of four is like giving each observed token a one-in-four chance. This puts the average log loss on a scale we can read as an effective number of choices. To see how well a model predicts new text, we score **held-out** text, which we set aside before training or choosing the model.
+knowledge_points:
+  - id: ppl-score-tokens
+    title: Score the next-token predictions
+    key_prereqs: [autoregressive-lm, information-theory]
+    tldr: |
+      - Multiply the probabilities of the actual next tokens.
+      - Divide one by that product, then take a root based on how many tokens you scored.
+      - A lower score means the model was less surprised by the observed text.
+    explain: |
+      ### The probability of the observed text
+
+      A build log records what happened when software was built. We'll score the line `build passed today`, using each word as one token. We give the model `build` as starting text, so there's no prediction to score for `build`. The **continuation** is the text that follows it, `passed today`.
+
+      For each token in the continuation, we give the model the tokens before it. We record the probability it gives to the token that actually comes next. Call this probability $p_i$ at position $i$ in the continuation. Here we score $N=2$ tokens.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 124" role="img" aria-label="After build, score passed with probability one half. After build passed, score today with probability one eighth.">
+        <g fill="#171717" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">
+          <text x="12" y="23">Tokens read</text><text x="175" y="23">Token scored</text><text x="301" y="23">Probability</text>
+          <text x="12" y="60">build</text><text x="175" y="60">passed</text><text x="301" y="60">1/2</text>
+          <text x="12" y="99">build passed</text><text x="175" y="99">today</text><text x="301" y="99">1/8</text>
+        </g>
+        <path d="M12 34H392 M12 73H392 M12 112H392" stroke="#d4d4d4"/>
+      </svg>
+      ```
+
+      Be careful to follow the log even if the model thinks `yesterday` is more likely than `today`. We still score `today` because it's the word the log contains. If there were another word, we'd give the model `build passed today` before scoring it.
+
+      ### Put the probability on a per-token scale
+
+      Multiply the probabilities to get the continuation probability $Q=p_1p_2\cdots p_N$. **Perplexity**, abbreviated PPL, takes the reciprocal $1/Q$, then the root of degree $N$.
+
+      $$\mathrm{PPL}=\sqrt[N]{1/Q}$$
+
+      The reciprocal makes larger probabilities give smaller scores. If every observed token has probability $1/4$, multiplying the reciprocals gives one factor of $4$ per token. The root brings the score back to $4$ whether we score two tokens or twenty. A probability of zero makes the entire product zero, so the model gets an infinite score: it ruled out text that actually occurred.
+
+      ### Find perplexity from average loss
+
+      With positive probabilities, the mean cross-entropy loss $L$ averages the scores $-\ln p_i$. These scores use natural logs, so their units are called **nats**. Adding logs gives the log of the product, so we can write the average in terms of $Q$.
+
+      $$\begin{aligned}
+      L&=\frac{-\ln p_1-\cdots-\ln p_N}{N}\\
+       &=\frac{\ln(1/Q)}{N}
+      \end{aligned}$$
+
+      Raising $e$ to this power undoes the natural log. The division by $N$ becomes the root.
+
+      $$\begin{aligned}
+      e^L&=\sqrt[N]{e^{\ln(1/Q)}}\\
+         &=\sqrt[N]{1/Q}
+      \end{aligned}$$
+
+      If $L$ uses base-two logs, it is measured in bits. Raise $2$ to that loss, giving $2^L$, to get the same perplexity.
+    worked: |
+      Let's score `passed today` given `build`, using the two next-token probabilities shown above.
+
+      1. **Multiply the probabilities.** Both tokens must occur in order, so we multiply their successive probabilities.
+         $$Q=\frac12\times\frac18=\frac1{16}$$
+      2. **Take the reciprocal.** For a continuation probability of $1/16$, dividing one by that probability gives $16$.
+         $$1/Q=1/(1/16)=16$$
+      3. **Take the root.** We scored two tokens, so we take the square root.
+         $$\mathrm{PPL}=\sqrt{16}=4$$
+      4. **Check with average loss.** We'll use bits here because $2$ and $8$ are powers of two. The losses are $\log_2 2=1$ and $\log_2 8=3$, so the mean loss is $(1+3)/2=2$ bits.
+         $$\mathrm{PPL}=2^2=4$$
+
+      The model gets the same score as if it had given each true next token probability $1/4$.
+    problems:
+      [
+        ppl-score-basics,
+        ppl-score-self,
+        ppl-score-loss,
+        ppl-score-prefix,
+        ppl-score-product,
+        ppl-score-zero,
+        ppl-score-bits,
+      ]
+  - id: ppl-compare-models
+    title: Compare models on unseen text
+    key_prereqs: [autoregressive-lm, information-theory]
+    tldr: |
+      - Train the models on one group of texts and make choices on a separate group.
+      - Save a third group to evaluate the finished model.
+      - Score both models on the same text split into the same tokens.
+    explain: |
+      ### Which texts go into training and testing?
+
+      We can score any build logs with perplexity. To see how well a model will predict new logs, we need logs that haven't already helped us train or choose it.
+
+      The **training set** is the group of logs the model learns from. The **development set** is a separate group we use to choose between models. The **test set** is a third group we use to evaluate the finished model. It's our **held-out test text**, because it stays out of both training and model selection.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 142" role="img" aria-label="Three separate groups of build logs: training logs to train the model, development logs to choose a model, and test logs for the final evaluation.">
+        <path d="M12 42H408 M12 81H408 M12 120H408" stroke="#d4d4d4"/>
+        <g fill="#171717" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15">
+          <text x="14" y="28">Training logs</text><text x="201" y="28">Train the model</text>
+          <text x="14" y="67">Development logs</text><text x="201" y="67">Choose a model</text>
+          <text x="14" y="106">Test logs</text><text x="201" y="106">Evaluate the final model</text>
+        </g>
+      </svg>
+      ```
+
+      A model can get a misleadingly low score on test logs it saw in training. Even without that overlap, repeatedly choosing the model that scores best on the test set can favor a model that happens to do well on those logs. Choose on development logs and save the test logs for the final report. If we want to predict build logs in use, we should test on build logs: a score on support tickets would answer a different question.
+
+      ### Keep the unit of comparison fixed
+
+      A **tokenizer** splits text into tokens. Use the same test text, tokenizer and scored positions for both models. Even with the same tokens, one model could skip `today` while another counts it, so their scores would cover different predictions.
+
+      Changing tokenizers can change the root even when the probability of the whole text stays the same. For probability $1/16$, scoring two tokens gives $\sqrt{16}=4$ and scoring four gives $\sqrt[4]{16}=2$. That drop alone says nothing about which model predicts better.
+
+      A lower score in a fair comparison means better next-token prediction on those logs. Suppose we also want to use the model to answer questions about logs, such as why a build failed. To compare the models at that job, we need to test their answers directly.
+    worked: |
+      Let's choose between two models on a development log. Both use the same tokenizer, start with `build` and score `passed today` at the same two positions. Model A gives the true tokens probabilities $1/2$ and $1/8$, while Model B gives them $1/2$ and $1/2$.
+
+      1. **Find the probability of the continuation.** Multiply along the observed text for each model.
+         $$\begin{aligned} Q_A&=(1/2)(1/8)=1/16 \\ Q_B&=(1/2)(1/2)=1/4 \end{aligned}$$
+      2. **Calculate both perplexities.** Take each reciprocal, then take a square root because we scored two tokens.
+         $$\begin{aligned} \mathrm{PPL}_A&=\sqrt{16}=4 \\ \mathrm{PPL}_B&=\sqrt{4}=2 \end{aligned}$$
+      3. **Use each set for its own job.** Model B scored lower on the development log, so we choose B here. To report how B does on new logs after this choice, we would score it on separate test logs.
+    problems:
+      [
+        ppl-eval-basics,
+        ppl-eval-self,
+        ppl-eval-tokenizer,
+        ppl-eval-leak,
+        ppl-eval-compare,
+        ppl-eval-task,
+      ]
+final: ppl-final
+summary: |
+  - To score observed text, take the probability the model gives to each true next token after reading the real tokens before it.
+  - For $N$ scored tokens with combined probability $Q$, perplexity is $\sqrt[N]{1/Q}$. Equivalently, it is $e^L$ when the mean cross-entropy loss $L$ is in nats.
+  - Use development data to make model choices and separate test data to evaluate the finished model.
+  - Compare perplexities on the same text with the same tokenizer and scored positions. A lower score means better next-token prediction there. To compare models at a job like answering questions about build failures, test that job directly.
+
+  **Next:** The mixture-of-experts lesson looks at a way to grow a language model while using only part of it for each token.

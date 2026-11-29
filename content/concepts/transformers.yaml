@@ -236,9 +236,20 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, math],
       prereqs: [{ id: autoregressive-lm }, { id: information-theory }],
+      encompassings:
+        [{ id: autoregressive-lm, weight: 0.18 }, { id: information-theory, weight: 0.05 }],
       objectives:
-        [{ text: "Calculate perplexity from held-out token probabilities", dimension: math }],
-      status: stub,
+        [
+          {
+            text: "Calculate perplexity from next-token probabilities or mean cross-entropy",
+            dimension: math,
+          },
+          {
+            text: "Choose data and scoring rules for a fair held-out comparison",
+            dimension: conceptual,
+          },
+        ],
+      status: authored,
     }
   - {
       id: distributed-training,
