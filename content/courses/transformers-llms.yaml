@@ -4,7 +4,7 @@ description: "How language models work and are trained: tokens, attention, the t
 subject: ai
 units:
   - title: Transformers and LLMs
-    intro: "The model design behind ChatGPT and many robot models: tokens, embeddings and attention, built up into a small language model."
+    intro: "Build a small language model from tokens, embeddings and attention to see how text assistants generate replies."
     project: char-transformer
     papers:
       - attention-is-all-you-need
@@ -22,7 +22,7 @@ units:
       - mixture-of-experts
       - pretraining
   - title: Post-training LLMs
-    intro: "Turning a pretrained language model into a useful assistant: supervised fine-tuning, learning rewards from human preferences, RLHF and DPO, and reinforcement learning on problems with checkable answers, the recipe behind reasoning models."
+    intro: "Adapt a pretrained language model for use as a text assistant. Compare supervised fine-tuning, RLHF and DPO, then see how reinforcement learning with checkable answers can train models on reasoning tasks."
     project: llm-post-training
     papers:
       - instructgpt

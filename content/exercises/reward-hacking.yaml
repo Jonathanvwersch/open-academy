@@ -142,18 +142,18 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A robot in a corridor of cells 1 to 4 starts in cell 1. Each move gives $-1$, except the move into cell 4, which gives $+10$ and ends the episode. As a stand-in for progress, the designer also pays $+3$ for every move right and nothing for a move left. There is no discount ($\gamma=1$), so every reward counts in full. What is the return of the path right, right, left, right, right?
+    prompt: "A summarizer starts with one bullet and finishes when it has four. Adding or deleting one bullet earns $-1$, except the edit that reaches four earns $+10$ instead and ends the episode. On top of that, each addition earns a $+3$ bonus. There is no discount ($\\gamma=1$). What is the return for add, add, delete, add, add?"
     answer: 18
     tolerance:
       abs: 0.001
     common_wrong:
       - answer: 17
         category: incorrect_reasoning
-        feedback: That is the return of the direct path, three moves right. This path has a detour.
+        feedback: That is the return of the direct path, three additions. This path has a detour.
       - answer: 6
         category: math_error
-        feedback: That leaves out the $+3$ bonuses. Add $+3$ for each of the four moves right.
-    solution: The rewards are $-1+3=2$, $2$, $-1$, $2$ and $10+3=13$, which add up to $18$. The detour earns more than the direct path's $17$, so the bonus is a proxy for progress that pays for going back and forth.
+        feedback: That leaves out the $+3$ bonuses. Add $+3$ for each of the four additions.
+    solution: The rewards are $-1+3=2$, $2$, $-1$, $2$ and $10+3=13$, which add up to $18$. The detour earns more than the direct path's $17$, so the bonus is a proxy for progress that pays for deleting and restoring a bullet.
   - id: rh1-bradley-terry
     dimension: math
     type: numeric
@@ -428,23 +428,23 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A robot learns to tidy a room. Its reward comes from a reward model trained on people's comparisons of camera photos of rooms. After long training, the reward model's score is still rising, but people who walk into the room rate it less tidy than they did earlier in training. What is the most likely explanation?
+    prompt: "A summarizer trains against a learned reward model. Later checkpoints get higher reward scores but lower ratings from people who compare the summaries with their sources. Which hypothesis fits both observations?"
     options:
       - id: a
-        text: The robot has found room states the reward model overrates, such as clutter pushed just out of the camera's view.
+        text: "The reward model may overvalue formatting even when a summary leaves out key facts."
         correct: true
-        feedback: The reward model only sees photos, so the robot can raise its score in ways people in the room don't value.
+        feedback: "Check whether formatting raises reward on matched summaries while people flag the same missing facts."
       - id: b
-        text: The robot needs more training, because a rising score means it's still improving.
+        text: "The training made the summaries cover their sources better."
         correct: false
         category: incorrect_reasoning
-        feedback: This rise in the proxy score could reflect errors rather than a tidier room.
+        feedback: "The source-based human ratings fell, so higher reward alone is weak evidence of better coverage."
       - id: c
-        text: The people are rating wrongly, because the reward model learned from people's own comparisons.
+        text: "The reward model learned a better scale that still agrees with people on which checkpoints improved."
         correct: false
         category: incorrect_reasoning
-        feedback: The reward model learned from a limited set of photos. Far from those, its scores can be wrong while people's ratings stay meaningful.
-    solution: The curves suggest over-optimisation. The robot could be raising its score by hiding clutter from the camera, leaving the room less tidy.
+        feedback: "The score and human ratings moved in opposite directions across checkpoints."
+    solution: "The gap is consistent with reward over-optimisation. To test the formatting hypothesis, vary formatting while holding facts fixed and compare the reward model’s scores with source-based human judgments."
   - id: rh2-recall-say
     dimension: conceptual
     type: explain

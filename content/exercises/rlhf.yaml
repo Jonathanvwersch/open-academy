@@ -214,7 +214,7 @@ exercises:
     prompt: In RLHF, which model writes the replies and is updated by PPO?
     options:
       - id: a
-        text: The policy, which is the language model being trained.
+        text: The current policy.
         correct: true
         feedback: The policy picks each next token and PPO changes its weights.
       - id: b
@@ -223,10 +223,10 @@ exercises:
         category: incorrect_reasoning
         feedback: The reward model scores finished replies and stays fixed.
       - id: c
-        text: The prompt.
+        text: The frozen reference policy.
         correct: false
         category: incorrect_reasoning
-        feedback: The prompt is the start of the state. It's given, and nothing writes or trains it.
+        feedback: The reference supplies fixed probabilities for the KL penalty.
       - id: d
         text: The critic.
         correct: false
@@ -462,7 +462,7 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt:
-      A robot arm's policy is trained with reinforcement learning from a learned reward and a KL
+      A one-token quiz policy is trained with reinforcement learning from a learned reward and a KL
       penalty against a reference policy trained on demonstrations. One action has learned reward $0.5$,
       log-probability $-0.2$ under the policy and $-1.2$ under the reference policy. The penalty
       coefficient is $\beta=0.3$. What is the action's penalised reward?
@@ -723,7 +723,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: A robot picks one of two grips. Its new policy picks each with probability $0.5$. The reference policy it started from picks them with probabilities $0.25$ and $0.75$. What is $\mathrm{KL}(\text{new}\Vert\text{reference})$ in nats? Give three decimals.
+    prompt: A support assistant picks one of two replies. Its new policy picks each with probability $0.5$. The reference policy it started from picks them with probabilities $0.25$ and $0.75$. What is $\mathrm{KL}(\text{new}\Vert\text{reference})$ in nats? Give three decimals.
     answer: 0.144
     tolerance:
       abs: 0.002
@@ -985,24 +985,24 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A team wants a robot to fold towels the way people like. They have recordings of people steering the robot to fold towels, with the action taken at each moment, and people can watch two robot attempts and say which is better. Which plan follows the RLHF recipe?
+    prompt: "A team wants an assistant to follow formatting instructions. They have sample prompts with replies written by people, and reviewers can compare two generated replies to the same prompt. Which plan follows the PPO-based RLHF pipeline?"
     options:
       - id: a
-        text: Train a policy on the recordings, train a reward model on the comparisons, then run PPO on its score minus a KL penalty to the first policy.
+        text: Train a policy on the demonstrations, train a reward model on the comparisons, then run PPO on its score minus a KL penalty to the first policy.
         correct: true
         feedback: That is SFT, then a reward model, then RL with a penalty for drifting.
       - id: b
-        text: Train a reward model on the recordings, then run PPO, then use the comparisons to check the result.
+        text: Train a reward model on the demonstrations, then run PPO, then use the comparisons to check the result.
         correct: false
         category: incorrect_reasoning
         feedback: The reward model learns from comparisons. The demonstrations train the starting policy.
       - id: c
-        text: Skip the recordings and run PPO on people's comparisons directly, with no reward model.
+        text: Skip the demonstrations and run PPO on people's comparisons directly, with no reward model.
         correct: false
         category: incorrect_reasoning
-        feedback: RLHF trains a reward model so that every attempt can be scored without asking people.
+        feedback: This pipeline trains a reward model so that every reply can be scored without asking people.
       - id: d
-        text: Train a policy on the recordings and stop there.
+        text: Train a policy on the demonstrations and stop there.
         correct: false
         category: incorrect_reasoning
         feedback: That is only the first stage. It never uses the comparisons.

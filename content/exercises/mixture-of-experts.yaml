@@ -60,7 +60,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A four-expert top-2 router gives A probability ${{= a }}/10$, B probability ${{= b }}/10$, and C and D probability $(10-{{= a }}-{{= b }})/20$ each. What weight does A receive in the layer's output? Give two decimal places."
+    prompt: "A four-expert top-2 router gives A probability ${{= a }}/10$, B probability ${{= b }}/10$, and C and D probability $(10-{{= a }}-{{= b }})/20$ each. The router renormalizes the selected probabilities to sum to $1$. What weight does A receive in the layer's output? Give two decimal places."
     params:
       a: { min: 3, max: 4 }
       b: { min: 3, max: 4 }
@@ -99,7 +99,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: "A robot's mixture-of-experts layer selects two experts with routing weights $1/4$ and $3/4$. Their outputs are $({{= u }},2)$ and $({{= v }},0)$. What is the first entry returned by the layer?"
+    prompt: "A multilingual text model's mixture-of-experts layer selects two experts with routing weights $1/4$ and $3/4$. Their outputs are $({{= u }},2)$ and $({{= v }},0)$. What is the first entry returned by the layer?"
     params:
       u: { min: 2, max: 6, step: 2 }
       v: { min: 4, max: 8, step: 2 }
@@ -202,7 +202,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A robot has too little memory for all experts in its layer. An engineer lowers k but leaves the expert count and expert sizes unchanged. Does that solve parameter storage?
+    prompt: A laptop lacks the memory to store all experts of a local text assistant. An engineer lowers k but leaves the expert count and expert sizes unchanged. Does that solve parameter storage?
     options:
       - {
           id: a,
@@ -320,25 +320,20 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: Two routers for a robot have the same total and active parameter counts. Router A sends almost everything to one GPU; B spreads work evenly. Which prediction about their running times is justified?
+    prompt: "Two routers process the same batch for a news summarizer, with the same expert sizes and number of experts selected per token. Experts are spread across GPUs. Router A sends almost all expert work to one GPU. Router B spreads it evenly but sends more token vectors between GPUs. What can you infer from this information?"
     options:
-      - {
-          id: a,
-          text: "B may avoid a busy-device bottleneck, but communication and other work still matter.",
-          correct: true,
-        }
-      - {
-          id: b,
-          text: "Their times should match because equal active counts mean equal use of each GPU.",
-          correct: false,
-          feedback: "Equal active counts can still leave one GPU overloaded while the others wait.",
-        }
-      - {
-          id: c,
-          text: "B must be faster because equal GPU loads make communication cost negligible.",
-          correct: false,
-          feedback: "Balanced devices may still exchange token vectors; equal work does not remove communication.",
-        }
+      - id: a
+        text: "B spreads expert compute better, and the extra communication can offset that gain."
+        correct: true
+        feedback: "Compare the busiest GPU’s compute time and the time spent moving token vectors."
+      - id: b
+        text: "Both routers spread expert compute equally, so only communication changes."
+        correct: false
+        feedback: "The same total expert work can leave different amounts of work on the busiest GPU."
+      - id: c
+        text: "B spreads expert compute better, so its communication time is lower too."
+        correct: false
+        feedback: "Evenly loaded GPUs can still spend more time sending token vectors between devices."
     solution: Spreading assignments can reduce the wait for one overloaded expert device. Counts alone do not predict exact running time because communication and other model computations also contribute.
   - id: moe-explain
     type: explain
@@ -526,7 +521,7 @@ exercises:
     knowledge_point: "moe-balance"
     difficulty: 2
     est_minutes: 0.5
-    prompt: "A router selects one of two experts per token. Expert 1 gets fraction $f_1$ of the batch and its mean router probability before selection is $P_1$. Write the auxiliary load-balancing loss. Type `f1` and `P1`."
+    prompt: "A router selects one of two experts per token. Expert 1 gets fraction $f_1$ of the batch and its mean router probability before selection is $P_1$. Write the auxiliary load-balancing loss using the convention that scales the sum by the number of experts. Use no additional coefficient. Type `f1` and `P1`."
     answer: "2*(f1*P1+(1-f1)*(1-P1))"
     variables: { f1: [0.2, 0.8], P1: [0.41, 0.59] }
     solution: "For two experts, multiply the sum of the two fraction-probability products by 2."

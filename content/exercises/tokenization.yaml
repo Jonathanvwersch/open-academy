@@ -227,28 +227,28 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: A robot reads typed commands. Its word tokenizer's vocabulary holds every word in its manual, "mug" isn't in the manual, so in "grab the mug" the tokenizer turns it into the unknown-word id and the robot never sees which word it was. An engineer switches to one token per character. What changes?
+    prompt: "A support message reads “open the app”. A word tokenizer knows “open” and “the” but has no ID for “app” except its shared unknown-word ID. A second tokenizer has one ID for each lowercase English letter and one for a space. Which description gives a token stream that preserves the full message?"
     options:
       - id: a
-        text: Nothing, because "mug" is still missing from the manual.
+        text: "Three word tokens, with the last one the unknown-word token."
         correct: false
         category: incorrect_reasoning
-        feedback: A character tokenizer only needs the letters m, u and g, so the word itself doesn't have to be in any list.
+        feedback: "The last token could stand for any word outside the vocabulary."
       - id: b
-        text: '"mug" can now be encoded, but every command becomes many more tokens.'
+        text: "Twelve character tokens, including the two spaces."
         correct: true
-        feedback: Characters can spell any word made from them, at the cost of one token per character.
+        feedback: "Each letter and space has its own ID, so decoding preserves the message."
       - id: c
-        text: Commands become shorter, because characters are smaller than words.
+        text: "Ten character tokens, with both spaces dropped."
         correct: false
         category: incorrect_reasoning
-        feedback: Smaller pieces mean more of them, so each command takes more tokens.
+        feedback: "Dropping spaces loses the original word boundaries."
       - id: d
-        text: The vocabulary grows larger, because it now needs every possible word.
+        text: "Three word tokens, with the last one a new ID for “app”."
         correct: false
         category: misunderstood_definition
-        feedback: A character vocabulary only lists characters, so it is much smaller than a word vocabulary.
-    solution: With one token per character, any word made from known characters can be encoded, so "mug" works. But "grab the mug" becomes $12$ tokens, spaces included, instead of $3$.
+        feedback: "The word tokenizer has a fixed vocabulary with no separate ID for “app”."
+    solution: "The character tokenizer encodes every letter and both spaces, giving 12 tokens. The word tokenizer emits 3 tokens, but its last token loses the identity of “app”."
   - id: tok-bpe-basics
     dimension: conceptual
     type: mc
@@ -669,7 +669,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: 'A robot''s BPE tokenizer learned three merges, in this order: g + r, then a + b, then gr + ab. How many tokens does it split the word "grabbed" into?'
+    prompt: 'A search engine''s BPE tokenizer learned three merges, in this order: g + r, then a + b, then gr + ab. How many tokens does it split the word "grabbed" into?'
     answer: 4
     tolerance:
       abs: 0.001

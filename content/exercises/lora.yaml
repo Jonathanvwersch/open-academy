@@ -175,23 +175,23 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A team has a pretrained model that controls several robot arms. They want to adapt it to one new gripper while keeping the original behaviour available for the other arms. Why does training a separate change to frozen weights suit this?
+    prompt: A team has a pretrained text model. They want to adapt it to summarise legal documents while keeping the base model available for general writing. Why does training a separate change to frozen weights suit this?
     options:
       - id: a
         text: The original weights stay untouched, so removing the change gives back the original model exactly.
         correct: true
         feedback: The frozen $W$ never moves, so the old model is always $W$ itself, with the change left out.
       - id: b
-        text: The separate change makes the new gripper's model run faster than the original model does.
+        text: The separate change makes the legal summarizer run faster than the original model does.
         correct: false
         category: incorrect_reasoning
         feedback: Keeping the change separate adds work on each input, since the layer computes two products.
       - id: c
-        text: Freezing the weights makes the new model more accurate on the new gripper than full fine-tuning.
+        text: Freezing the weights makes the new model more accurate at legal summarization than full fine-tuning.
         correct: false
         category: incorrect_reasoning
         feedback: Freezing limits what training can move. Its benefit here is keeping the original weights intact.
-    solution: Because $W$ is frozen, the original model is untouched. The gripper-specific change lives in $\Delta W$, and leaving it out recovers the original behaviour for the other arms.
+    solution: Because $W$ is frozen, the original model is untouched. The task-specific change lives in $\Delta W$, and leaving it out recovers the original behaviour for general writing.
   - id: lora-two-thin-matrices-basics
     dimension: conceptual
     type: mc
@@ -361,10 +361,10 @@ exercises:
         correct: true
         feedback: Row $i$ is the $i$th entry of $B$ times $A$.
       - id: b
-        text: Every entry of $\Delta W$ is different from every other entry.
+        text: Every column of $\Delta W$ is a multiple of the row $A$.
         correct: false
         category: incorrect_reasoning
-        feedback: Entries can repeat, and a zero in $B$ makes a whole row of zeros.
+        feedback: The columns follow the column $B$. Each is $B$ times one entry of $A$.
       - id: c
         text: Every row of $\Delta W$ is a multiple of the column $B$.
         correct: false
@@ -377,8 +377,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt:
-      A robot's vision model uses a $512\times256$ weight matrix $W$, which maps 256 inputs to 512
+    prompt: A text classifier uses a $512\times256$ weight matrix $W$, which maps 256 inputs to 512
       outputs. An engineer adds a rank-4 LoRA change made from the factor matrices $B$ and $A$ as $BA$.
       For one input vector $x$, what are the shapes of $Ax$ and $B(Ax)$?
     options:
@@ -568,7 +567,7 @@ exercises:
     prompt: Why can a low-rank change $BA$ adapt a large pretrained model well, even though it can't express every possible change?
     options:
       - id: a
-        text: The change that fine-tuning needs is usually close to low rank, so a few column-times-row tables capture most of it.
+        text: A task can need a change that a few column-times-row tables can approximate.
         correct: true
         feedback: The needed change is mostly a few large scaled column-times-row tables, and a rank-$r$ change can match those.
       - id: b
@@ -581,14 +580,14 @@ exercises:
         correct: false
         category: math_error
         feedback: LoRA relies on the change needed for adaptation being close to low rank. The full pretrained matrix need not be low rank.
-    solution: Any matrix is a sum of column-times-row tables, each scaled by a number, and keeping the few with the largest numbers gives a close low-rank approximation when the rest are small. The change fine-tuning needs is usually close to low rank, so a rank-$r$ change $BA$ can match most of it with far fewer numbers.
+    solution: The SVD writes a matrix as a sum of scaled column-times-row tables. If most of a task's needed change is captured by the first few tables, a small-rank product $BA$ can approximate it with fewer numbers.
   - id: lorp-raise-rank
     dimension: transfer
     type: mc
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A team adapts a robot's language model to a new task with rank-2 LoRA changes. Full fine-tuning of the same model reaches a clearly lower loss on the task. What is a sensible next step?
+    prompt: A team adapts a base language model to write technical documentation with rank-2 LoRA changes. Full fine-tuning of the same model reaches a clearly lower loss on the task. What is a sensible next step?
     options:
       - id: a
         text: Try a higher rank, then compare its loss with rank 2 under matched training conditions.
@@ -770,7 +769,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A robot model's layer was merged with a LoRA change for a sorting task. Only the merged matrix $W'$ and the adapter matrices $B$ and $A$ were saved. How can the team recover the original matrix $W$?
+    prompt: "A sentiment classifier merged its base matrix $W$ with a LoRA adapter whose change is $BA$ at scale $1$. Only the merged matrix $W'$ and factors $B$ and $A$ were saved. Assuming exact arithmetic, how can the team recover $W$?"
     options:
       - id: a
         text: Subtract the change from the merged matrix, $W=W'-BA$.
@@ -856,7 +855,7 @@ exercises:
     knowledge_point: "lora-frozen-change"
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A LoRA layer has a frozen weight matrix $W$ and a trained change $\\Delta W$. Complete the output formula using a single matrix times the input: $h=\\underline{\\quad}\\,x$. Type the matrix using $W$ and $\\Delta W$."
+    prompt: "A LoRA layer has a frozen weight matrix $W$ and a trained change $\\Delta W$. Complete the output formula using a single matrix times the input: $h=\\underline{\\quad}\\,x$. You can type deltaW for $\\Delta W$."
     accept: ["W+ΔW", "W+deltaW", "W+\\Delta W", "ΔW+W", "deltaW+W", "\\Delta W+W"]
     regex: '^\s*(?:\(\s*(?=[^()]+\)\s*$)|(?=[^()]+$))(?:w\s*\+\s*(?:δ|\\?delta)\s*w|(?:δ|\\?delta)\s*w\s*\+\s*w)\s*\)?\s*$'
     solution: "The matrix is $W+\\Delta W$. Applying it to $x$ adds the original output and the change."

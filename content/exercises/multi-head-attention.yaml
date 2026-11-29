@@ -85,7 +85,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: A multi-head attention layer has embedding width $d={{=h*k}}$ and $h={{=h}}$ heads. How many entries does each head's query vector have?
+    prompt: A multi-head attention layer has embedding width $d={{=h*k}}$ and $h={{=h}}$ heads. The layer splits the embedding width equally across the heads' query vectors. How many entries does each head's query vector have?
     params:
       h: { min: 2, max: 8 }
       k: { min: 16, max: 64, step: 16 }
@@ -198,28 +198,28 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A robot's model turns its last 4 joint-angle readings into 4 tokens and runs attention over them. For each reading, it needs to take in both the newest reading and the readings most similar to it. Why does multi-head attention suit this better than one head?
+    prompt: At its newest token, a chat model can attend to a window of 4 tokens. It needs information from the immediately preceding token and from a different earlier token with related meaning. How can using several attention heads help?
     options:
       - id: a
-        text: Each head has its own weights, so one head can put most weight on the newest reading and another on similar ones.
+        text: One head can put most weight on the preceding token and another can put most weight on the related token.
         correct: true
-        feedback: One head's weights add up to 1, so it struggles to put a lot of weight on two different readings at once.
+        feedback: One head's weights add up to 1, so it struggles to put a lot of weight on two different tokens at once.
       - id: b
-        text: With one head per reading, every reading gets a head to itself.
+        text: With one head per token, every token gets a head to itself.
         correct: false
         category: misunderstood_definition
-        feedback: Every head works on all the readings, each with its own matrices.
+        feedback: Every head works on all the tokens, each with its own matrices.
       - id: c
-        text: Several heads let each reading's weights add up to more than 1, so it can take in more.
+        text: Several heads let each token's weights add up to more than 1, so it can take in more.
         correct: false
         category: misunderstood_definition
         feedback: Each head's weights for a token still add up to 1; the gain is having several separate sets of weights.
       - id: d
-        text: One head can't compare a reading with itself, so it can never take in the newest reading.
+        text: Several heads let the model assign weight to earlier tokens that one head cannot see.
         correct: false
         category: incorrect_reasoning
-        feedback: A single head scores each token against every key, including its own.
-    solution: A single head gives each token one set of weights that adds up to 1. Several heads give several sets, so one can follow the newest reading while another follows similar readings.
+        feedback: Each head can attend to the same earlier tokens. The heads differ in how they weight those tokens.
+    solution: A single head gives the newest token one set of weights that adds up to 1. With several heads, one can favour the preceding token while another favours the related earlier token.
   - id: mha-combine-basics
     dimension: conceptual
     type: mc
@@ -368,7 +368,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A robot's model turns each of its last 10 joint readings into a token with an embedding of width 32, and runs multi-head attention with 4 heads. What does the layer give for each reading?
+    prompt: A text model embeds 10 tokens at width 32. Its attention layer splits that width equally across 4 heads and projects their concatenation back to width 32. What does the layer give for each token?
     options:
       - id: a
         text: One vector of width 32, made by concatenating four head outputs of width 8 and multiplying by $W_O$.
@@ -380,7 +380,7 @@ exercises:
         category: misunderstood_definition
         feedback: Each head's output has width $d_k=8$, and the four are joined into one vector.
       - id: c
-        text: One vector of width 8, the average of the four heads' outputs for that reading.
+        text: One vector of width 8, the average of the four heads' outputs for that token.
         correct: false
         category: misunderstood_definition
         feedback: The head outputs are concatenated, giving width 32; averaging would shrink it to 8.

@@ -302,7 +302,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A model answers robot-maintenance requests using response-only loss. An engineer says this freezes every weight involved in processing the prompt. Is that correct?
+    prompt: A model answers software troubleshooting requests using response-only loss. An engineer says this freezes every weight involved in processing the prompt. Is that correct?
     options:
       - id: a
         text: No; response predictions use the prompt, so their losses can change those weights.

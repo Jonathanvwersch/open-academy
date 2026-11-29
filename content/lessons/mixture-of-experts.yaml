@@ -4,7 +4,7 @@ objective: |
   **Goal:** explain how a router chooses expert MLPs, count total and active parameters per token, and explain why training needs a load-balancing loss.
 recap:
   - concept: transformer-block
-    text: "A transformer block combines attention with an MLP applied separately to each token's vector, using residual connections and normalization around these parts."
+    text: "A transformer block combines attention with an MLP applied separately to each token's vector, using residual shortcuts and normalization around these parts."
   - concept: classification-softmax
     text: "Softmax turns scores into positive probabilities that sum to one. A larger score gets a larger probability; dividing each probability by a shared total preserves their ordering."
 where_this_fits: |
@@ -59,13 +59,13 @@ knowledge_points:
 
       $$p_i=\frac{e^{r_i}}{\sum_{j=1}^{n}e^{r_j}}.$$
 
-      The scores $r$ become probabilities $p$. We call the set of chosen experts $S$ and their rescaled weights $g$. In the worked example below, the two chosen probabilities add to about 0.73. Using them directly would shrink the output compared with a weighted average. One common choice, which we use throughout this lesson, is to divide by their sum to get weights $g_i$ adding to 1, then combine expert outputs $F_i(x)$. The sums below include only chosen experts, as indicated by $j\in S$ and $i\in S$.
+      We write $S$ for the set of selected expert indices. The notation $j\in S$ means $j$ is one of those indices. In this lesson we divide their probabilities by their sum to get weights $g_i$ that add to 1. We use those weights to combine the selected experts' outputs $F_i(x)$.
 
       $$g_i=\frac{p_i}{\sum_{j\in S}p_j},\qquad y=\sum_{i\in S}g_iF_i(x).$$
 
       Each expert maps width $d$ back to width $d$, so these vectors can be added. Different tokens can choose different experts, and training shapes each expert's role.
 
-      A common confusion is thinking that a positive softmax probability means an expert runs. The router selects only $k$ experts. Choosing one gives it weight 1 after rescaling; choosing all $n$ runs every expert.
+      The router runs only the $k$ selected experts, even if the other experts have positive probabilities. When we renormalize a single expert's weight, $p_i/p_i=1$. While the choice stays fixed, the prediction loss has no slope through that mixing weight. The load-balancing loss in step 3 can still train the router through the original probabilities. Switch Transformers is a model with a different rule for selecting one expert. It multiplies the selected expert's output by its original $p_i$, so the prediction loss can train the router through that weight.
     worked: |
       Let's route the “cat” vector $x=(1,0)$ to two of four experts. We made up the router's rows for this example; training learns them in practice. We give the expert outputs $F_1(x)=(2,0)$ and $F_2(x)=(0,4)$ so we can focus on routing.
 
@@ -207,7 +207,7 @@ knowledge_points:
 
       ### Limitations
 
-      Too large an $\alpha$ can send a token to an expert that is worse for it, raising prediction loss. Be careful: probabilities $(0.51,0.49)$ for every token send all tokens to expert 1 under top-1, despite looking nearly uniform.
+      Too large an $\alpha$ can route tokens to worse experts and raise prediction loss. With probabilities $(0.51,0.49)$ for every token, top-1 always picks expert 1 even though the probabilities are nearly equal.
     worked: |
       Let's compare two routers on the four tokens “the cat sat on,” using two experts and top-1. Probabilities below are given before selection.
 
