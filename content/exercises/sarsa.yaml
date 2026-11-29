@@ -401,7 +401,7 @@ exercises:
     role: "review"
     difficulty: 2
     est_minutes: 1
-    prompt: "A SARSA scoring service receives a reward and a flag that says the episode ended. The table only stores actions for states where a job is still running. Which branch handles this outcome correctly?"
+    prompt: "A SARSA scoring service receives a reward and a flag that says the job reached a terminal state. The table stores actions only for states where a job is still running. Which branch handles this outcome correctly?"
     options:
       - id: "a"
         text: "Update the visited entry with the reward as target, then exit."

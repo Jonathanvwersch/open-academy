@@ -165,7 +165,7 @@ exercises:
         correct: false
         category: incorrect_reasoning
         feedback: Every multiple of an eigenvector is stretched by the same eigenvalue, so $A(4,4)=4\times(3,3)$.
-    solution: $(1,1)$ is an eigenvector with eigenvalue $3$, and so is any multiple of it. So $A(4,4)=3(4,4)=(12,12)$.
+    solution: $(1,1)$ is an eigenvector with eigenvalue $3$, as is any nonzero multiple of it. So $A(4,4)=3(4,4)=(12,12)$.
   - id: eigp-not-eigenvector
     dimension: math
     type: mc
@@ -548,7 +548,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: Every matrix, of any shape, has an SVD.
-    solution: Every matrix has an SVD. Applying it to all length-$1$ input vectors gives an ellipse; the longest and shortest output lengths are the singular values.
+    solution: Every matrix has an SVD. For this matrix, the outputs of all unit inputs trace an ellipse. Its longest and shortest output lengths are the singular values.
   - id: eigp-robot-arm
     dimension: conceptual
     type: mc
@@ -758,7 +758,7 @@ exercises:
     prompt: A grayscale image is a $600\times800$ matrix of brightness values. You store its rank-20 approximation as $20$ columns of length $600$ and $20$ rows of length $800$. How many numbers is that, as a percentage of the full image? Give the percentage to two decimal places, without the % sign.
     answer: 5.833333333
     tolerance:
-      abs: 0.01
+      abs: 0.005000000001
     common_wrong:
       - answer: 28000
         category: incorrect_reasoning

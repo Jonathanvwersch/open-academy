@@ -386,4 +386,4 @@ summary: |
   - Knowledge distillation trains a small student to match a large teacher's soft targets, computed with temperature $q_i=e^{z_i/T}/\sum_j e^{z_j/T}$; a higher $T$ gives softer probabilities with the same order.
   - The distillation loss is $L=\alpha\,T^2\,H(p,q)+(1-\alpha)(-\ln q_{\text{true}})$. After training, the student can make predictions on its own.
 
-  **Next:** this is the last topic in the inference unit, so the next step is the unit's project, which builds a small inference engine, a program that runs a trained model to answer requests.
+  **Next:** Review the inference techniques by asking which ones change the model, which change how its operations run and which change how requests are grouped.

@@ -1380,11 +1380,7 @@ exercises:
     role: core
     difficulty: 2
     est_minutes: 4
-    prompt:
-      You add two new parts to a house-price model, and in one run its validation error falls from
-      500 to 480. In 2–4 sentences, explain what you would compare it with and how to keep that
-      comparison fair, how you would find out what each new part adds, and how you would tell
-      whether a gap is more than luck.
+    prompt: You add two parts to a house-price model, and its validation error falls from 500 to 480 in one run. In 2–4 sentences, explain how you would make a fair comparison including the final test, isolate what each part adds, and check whether variation across runs could explain the improvement.
     rubric:
       - id: r1
         criterion:
@@ -1399,9 +1395,7 @@ exercises:
         weight: 1
         required: true
       - id: r3
-        criterion:
-          Run several seeds, the same for each model, and believe a mean gap only if it clearly
-          exceeds the spread across seeds.
+        criterion: Use the same several seeds for each model and check whether the differences within those pairs support a consistent improvement.
         weight: 1
         required: true
       - id: r4
@@ -1412,10 +1406,7 @@ exercises:
     exemplar:
       I would compare with the previous best and a simple mean predictor, using the same split,
       training length and validation tuning effort. I would remove each new part separately, keep
-      everything else fixed and measure its rise in validation error. I would run the same several
-      seeds for every model and believe a mean gap only if it clearly exceeds the spreads and one
-      model wins nearly every seed. After choosing on validation data, I would score the final model
-      once on the test set.
+      everything else fixed and measure the change in validation error. I would use the same seeds for each model and compare the errors within each seed to see whether the improvement is consistent. After choosing on validation data, I would score the final model once on the test set.
     solution:
       Use matched baselines, one-part ablations and repeated comparisons on the same seeds. A
       single reduction from 500 to 480 cannot separate the new parts from unequal training or luck.

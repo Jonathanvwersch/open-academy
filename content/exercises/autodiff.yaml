@@ -174,7 +174,7 @@ exercises:
     prompt: What does a reverse-mode backward pass do starting from a recorded scalar loss?
     options:
       - id: a
-        text: It works back through the record to compute each leaf's loss slope (accumulating into its stored gradient in eager engines).
+        text: It works backward through the record to compute the loss slope for each leaf.
         correct: true
         feedback: The backward pass multiplies local slopes in reverse order to compute each leaf's loss slope without changing the weights.
       - id: b
@@ -189,8 +189,7 @@ exercises:
         text: It runs the forward model again and stores predictions in each leaf's gradient slot.
         correct: false
         feedback: Gradients are derivatives, not predictions.
-    solution: The backward pass multiplies local slopes in reverse order and adds each leaf's slope
-      to its stored gradient, without changing the weights.
+    solution: The backward pass multiplies local slopes along each path and adds the contributions from all paths to each leaf. An engine can also accumulate that result in a stored gradient for the leaf.
   - id: ad-reverse-why-multiply
     lesson_only: true
     dimension: conceptual

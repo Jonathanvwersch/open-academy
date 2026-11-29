@@ -270,7 +270,7 @@ knowledge_points:
     explain: |
       ### Repeating the five stages
 
-      One update dropped the loss from $6.5$ to $0.65$, but $w=1.8$ and $b=0.5$ are not yet $2$ and $1$. A **training loop** repeats the update in a `for` loop, always in this five-stage order:
+      One update dropped the loss from $6.5$ to $0.65$. To keep fitting the data, we can repeat the update in a `for` loop called a **training loop**. Here are the five operations our loop runs on each pass.
 
       1. **Reset gradient accumulators** (`grad_w = 0.0`, `grad_b = 0.0`) so slopes from the previous pass are cleared.
       2. **Forward pass:** compute fresh predictions with the current parameters.

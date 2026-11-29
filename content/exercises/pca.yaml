@@ -29,7 +29,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: A count ignores how far each value is from its mean. Covariance averages the products of the centred values.
-    solution: The covariance is $S_{jk}=\frac{1}{n-1}\sum_i c_{ij}c_{ik}$, the average product of the centred values with the $n-1$ divisor.
+    solution: The covariance is $S_{jk}=\frac{1}{n-1}\sum_i c_{ij}c_{ik}$, the sum of the products of the centred values divided by $n-1$.
   - id: pcap-centre-self-explain
     dimension: conceptual
     type: mc
@@ -499,7 +499,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A data table has four features. The eigenvalues of its sample covariance matrix are $\lambda_1={{=a}}$, $\lambda_2={{=b}}$, $\lambda_3={{=c}}$ and $\lambda_4={{=d}}$. PCA keeps the first two components and rebuilds every example from them. What is the average squared rebuild error, using the $n-1$ divisor, where $n$ is the number of examples?
+    prompt: A data table has four features. The eigenvalues of its sample covariance matrix are $\lambda_1={{=a}}$, $\lambda_2={{=b}}$, $\lambda_3={{=c}}$ and $\lambda_4={{=d}}$. PCA keeps the first two components and rebuilds every example from them. What is the sum of squared rebuild errors divided by $n-1$, where $n$ is the number of examples?
     params:
       a:
         min: 20
@@ -773,7 +773,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: A language model describes each sentence by an embedding, a list of 768 numbers. On a centred sample of them, the 768 feature variances add up to $80$, and the 10 largest eigenvalues of the sample covariance matrix add up to $60$. PCA keeps 10 components and rebuilds each embedding from them. What is the average squared rebuild error, using the $n-1$ divisor, where $n$ is the number of embeddings?
+    prompt: A language model describes each sentence by an embedding, a list of 768 numbers. On a centred sample of them, the 768 feature variances add up to $80$, and the 10 largest eigenvalues of the sample covariance matrix add up to $60$. PCA keeps 10 components and rebuilds each embedding from them. What is the sum of squared rebuild errors divided by $n-1$, where $n$ is the number of embeddings?
     answer: 20
     tolerance:
       abs: 0.001
@@ -784,7 +784,7 @@ exercises:
       - answer: 0.25
         category: incorrect_reasoning
         feedback: $0.25$ is the fraction of variance lost. The question asks for the error itself, in squared units.
-    solution: The eigenvalues add up to the total variance, $80$, so the dropped eigenvalues add to $80-60=20$, which is the average squared error.
+    solution: The eigenvalues add up to the total variance, $80$, so the dropped eigenvalues add to $80-60=20$, which is the sum of the squared rebuild errors divided by $n-1$.
   - id: pcap-pve-code-read
     dimension: implementation
     type: code_read
@@ -842,7 +842,7 @@ exercises:
         weight: 1
         required: true
       - id: r4
-        criterion: Mention that the average squared rebuild error equals the sum of the dropped eigenvalues.
+        criterion: Mention that the sum of squared rebuild errors divided by $n-1$ equals the sum of the dropped eigenvalues.
         weight: 1
         required: false
       - id: r5
@@ -895,7 +895,7 @@ exercises:
         text: The feature mean
         correct: false
         feedback: The mean averages one feature's raw values, and it is what centring subtracts.
-    solution: That average of products is the covariance; with the same feature twice it becomes the variance.
+    solution: That sum of products divided by $n-1$ is the sample covariance. Use the same feature twice to get its sample variance.
   - id: pca-recall-centre-covariance-formula
     dimension: math
     type: expression
@@ -999,17 +999,17 @@ exercises:
     knowledge_point: pca-project-reconstruct
     difficulty: 1
     est_minutes: 1
-    prompt: In one or two sentences, how does PCA with $k$ components compress an example and rebuild it, and how large is the average squared rebuild error (using the $n-1$ divisor)?
+    prompt: In one or two sentences, how does PCA with $k$ components compress an example and rebuild it, and what quantity equals the sum of squared rebuild errors divided by $n-1$, where $n$ is the number of examples?
     rubric:
       - id: rule
         criterion: Explain that the example is centred and described by its $k$ scores, its dot products with the first $k$ components, and is rebuilt as the mean plus each score times its component.
         weight: 1
         required: true
       - id: error
-        criterion: Explain that the average squared rebuild error, with the $n-1$ divisor, equals the sum of the dropped eigenvalues.
+        criterion: Explain that the sum of squared rebuild errors divided by $n-1$ equals the sum of the dropped eigenvalues.
         weight: 1
         required: true
-    exemplar: Centre the example and keep its $k$ scores, its dot products with the first $k$ components; rebuild it as the mean plus the sum of each score times its component. The average squared rebuild error is the sum of the eigenvalues that were dropped.
+    exemplar: Centre the example and keep its $k$ scores, its dot products with the first $k$ components; rebuild it as the mean plus the sum of each score times its component. The sum of squared rebuild errors divided by $n-1$ equals the sum of the dropped eigenvalues.
   - id: pca-recall-project-reconstruct-contrast
     dimension: conceptual
     type: mc
@@ -1018,12 +1018,12 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 0.5
-    prompt: PCA keeps $k$ of $p$ components and rebuilds every example. Which quantity equals the average squared rebuild error, using the $n-1$ divisor?
+    prompt: PCA keeps $k$ of $p$ components and rebuilds every example. Which quantity equals the sum of squared rebuild errors divided by $n-1$, where $n$ is the number of examples?
     options:
       - id: a
         text: The sum of the $p-k$ dropped eigenvalues
         correct: true
-        feedback: Each dropped component leaves out scores whose average square is its eigenvalue.
+        feedback: For each dropped component, the sum of its squared scores divided by $n-1$ is its eigenvalue.
       - id: b
         text: The sum of the $k$ kept eigenvalues
         correct: false
@@ -1192,7 +1192,7 @@ exercises:
     role: review
     difficulty: 1
     est_minutes: 1
-    prompt: The sample covariance matrix of a centred 3-feature table of request logs has eigenvalues $9$, $4$ and $2$. PCA keeps the first two components. What is the average squared rebuild error, using the $n-1$ divisor?
+    prompt: The sample covariance matrix of a centred 3-feature table of request logs has eigenvalues $9$, $4$ and $2$. PCA keeps the first two components. What is the sum of squared rebuild errors divided by $n-1$, where $n$ is the number of examples?
     answer: 2
     tolerance:
       abs: 0.001
@@ -1208,7 +1208,7 @@ exercises:
           abs: 0.001
         category: misunderstood_definition
         feedback: That is the share of variance lost. The question asks for the error itself, the dropped eigenvalue.
-    solution: The average squared rebuild error is the sum of the dropped eigenvalues, which here is just $2$.
+    solution: The sum of squared rebuild errors divided by $n-1$ equals the sum of the dropped eigenvalues, which here is just $2$.
   - id: pcap-review-score
     dimension: math
     type: numeric

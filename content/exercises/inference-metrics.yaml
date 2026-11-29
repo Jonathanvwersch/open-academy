@@ -86,7 +86,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: A chat reply has {{= n }} output tokens. Its time to first token is {{= t }} ms and its inter-token latency is {{= g }} ms. What is its end-to-end latency, in ms?
+    prompt: A chat reply has {{= n }} output tokens. Its time to first token is {{= t }} ms and its average inter-token latency is {{= g }} ms. The reply completes when the last token arrives. What is its end-to-end latency in milliseconds?
     params:
       t: { min: 200, max: 500, step: 50 }
       n: { min: 51, max: 201, step: 50 }
@@ -124,7 +124,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A reply has 41 output tokens, a time to first token of 200 ms and an inter-token latency of 25 ms. A learner writes: end-to-end latency $=200+41\\times25=1225$ ms. What went wrong?"
+    prompt: "A reply ends with the arrival of its 41st output token. Its time to first token is 200 ms and its average inter-token latency is 25 ms. A learner calculates $200+41\\times25=1225$ ms for the end-to-end latency. What went wrong?"
     options:
       - id: a
         text: "It counts 41 gaps, but 41 tokens have only 40, so the answer is $200+40\\times25=1200$ ms."
@@ -174,7 +174,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 3
-    prompt: Assistant A has a time to first token of 0.2 s and an inter-token latency of 50 ms. Assistant B has a time to first token of 1.0 s and an inter-token latency of 10 ms. Both write the same 101-token reply. Which one finishes first?
+    prompt: Assistant A has a time to first token of 0.2 s and average inter-token latency of 50 ms. Assistant B has a time to first token of 1.0 s and average inter-token latency of 10 ms. Each reply is complete when its 101st token arrives. Which assistant finishes first?
     options:
       - id: a
         text: B finishes first, at 2.0 s, while A finishes at 5.2 s.

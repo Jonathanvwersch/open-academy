@@ -9,7 +9,7 @@ exercises:
     prompt: In a simulation environment, what does reset do?
     options:
       - id: a
-        text: "It starts a new episode: it puts the task back in its start state and returns that state."
+        text: "It starts a new episode by setting the starting state and returning the first observation."
         correct: true
         feedback: reset begins every episode from the start state.
       - id: b
@@ -27,7 +27,7 @@ exercises:
         correct: false
         category: incorrect_reasoning
         feedback: reset only restarts the environment's task. The agent keeps what it has learned.
-    solution: reset starts a new episode. It puts the task in its start state, such as the character back on tile 1, and returns that state. step is the command that applies actions.
+    solution: Reset starts a new episode and returns the first observation. In the tile game that observation is the tile number. Step applies an action and returns the resulting observation and reward.
   - id: sim-reset-self-explain
     lesson_only: true
     dimension: conceptual
@@ -66,7 +66,7 @@ exercises:
     prompt: In a simulation environment, what is a terminal state?
     options:
       - id: a
-        text: A state where the episode ends, so the next call must be reset.
+        text: A state where the task's rules end the episode.
         correct: true
         feedback: Reaching a terminal state, like the goal tile, ends the episode.
       - id: b
@@ -113,7 +113,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A student's code plays a maze game through a simulation environment. step returns that the episode has ended, and the code then calls step again with the next action. What is wrong?
+    prompt: A student's maze simulator requires a reset to start a new episode. Its step call reports the end of an episode, and the code immediately calls step with another action. What should the code do first?
     options:
       - id: a
         text: The episode is over, so the next call must be reset to start a new episode.
@@ -172,7 +172,7 @@ exercises:
         step: 0.1
     answer_expr: 3 * (1 - p) * p^3
     tolerance:
-      abs: 0.001
+      abs: 0.000500000001
     common_wrong:
       - answer_expr: (1 - p) * p^3
         category: incorrect_reasoning
@@ -236,7 +236,7 @@ exercises:
         correct: false
         category: incorrect_reasoning
         feedback: The loop follows one path through the states, starting from reset and taking one step at a time.
-    solution: "The loop calls reset once to start the episode. Then it repeats three things: the policy picks an action from the current state, step applies it, and the reward is added. It stops when step says terminated or truncated."
+    solution: "The loop calls reset once to get the first observation. The policy chooses an action from the latest observation, step applies it, and the loop adds the reward. It stops when step reports termination or truncation."
   - id: sim-loop-self-explain
     lesson_only: true
     dimension: conceptual
@@ -766,9 +766,9 @@ exercises:
     prompt: 'An engineer says: "Our policy gets the highest possible return on the training levels, so it is ready for new levels." What is wrong with this reasoning?'
     options:
       - id: a
-        text: A top score can come from a shortcut that only works in the simulator.
+        text: A top score can come from a strategy that only works under the training rules.
         correct: true
-        feedback: Policies find shortcuts that only work in the simulator.
+        feedback: A strategy that works under the training rules can fail when the rules change.
       - id: b
         text: Nothing. A high training score transfers to every test level.
         correct: false
@@ -779,7 +779,7 @@ exercises:
         correct: false
         category: misapplied_technique
         feedback: Training less doesn't fix a mismatch between training and test settings.
-    solution: A policy can earn its top score by using a flaw in the simulator, like a jump that never fails there. Training across varied settings can help the policy adapt to changes; held-out tests show whether it does.
+    solution: A policy might earn a top score by relying on a jump that always works in training. To find out whether it handles changes, evaluate it on levels with different rules.
   - id: sim-range-outside
     dimension: conceptual
     type: mc
@@ -860,17 +860,17 @@ exercises:
     prompt: In one or two sentences, what do reset and step do in a simulation environment?
     rubric:
       - id: reset
-        criterion: Explain that reset starts a new episode and returns the start state.
+        criterion: Explain that reset starts a new episode and returns the first observation.
         weight: 1
         required: true
       - id: step
-        criterion: Explain that step applies one action and returns the next state, the reward for that step and whether the episode has ended.
+        criterion: Explain that step applies one action and returns the next observation, its reward and whether the episode has ended.
         weight: 1
         required: true
       - id: order
-        criterion: Mention that after an episode ends, the next call must be reset, because step's answers then mean nothing.
+        criterion: Mention that in a simulator without automatic resets, the caller resets before starting another episode.
         weight: 1
-    exemplar: "Reset starts a new episode and returns the start state. Step applies one action and returns the next state, the reward for that step and whether the episode has ended."
+    exemplar: "Reset starts a new episode and returns the first observation. Step applies an action and returns the next observation, its reward and the flags that say whether the episode has ended."
   - id: sim-recall-reset-step-contrast
     dimension: conceptual
     type: mc

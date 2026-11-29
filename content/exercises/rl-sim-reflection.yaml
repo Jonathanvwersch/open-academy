@@ -90,7 +90,7 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt: |
-      We train a policy in a deterministic gridworld. It beats a random policy
+      We train a policy in a deterministic gridworld. It earns higher mean return than a random policy
       on 100 evaluation seeds excluded from training. Training and evaluation
       draw start cells from the same 24 cells. The seeds select start cells
       and action-sampling sequences. Which conclusion does this support?

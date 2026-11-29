@@ -29,7 +29,7 @@ knowledge_points:
 
       $$P(X=x)=p^x(1-p)^{1-x}\quad\text{for }x\in\{0,1\}.$$
 
-      Plugging in $x=1$ gives $p$, and plugging in $x=0$ gives $1-p$. For example, a moderation service outputs $X=1$ if it flags a post as spam and $X=0$ otherwise. By the expected-value rule, $E[X]=1\cdot p+0\cdot(1-p)=p$. Computing the probability-weighted average of $(X-p)^2$ gives $\text{Var}(X)=(1-p)^2p+(0-p)^2(1-p)=p(1-p)$. Notice that $p(1-p)$ peaks at $p=0.5$ (where it equals $0.25$) and drops to $0$ at $p=0$ or $p=1$, because a certain outcome has no spread.
+      The zero exponent means we leave that factor out, even at $p=0$ or $p=1$. For example, a moderation service outputs $X=1$ if it flags a post as spam and $X=0$ otherwise. By the expected-value rule, $E[X]=1\cdot p+0\cdot(1-p)=p$. Averaging the squared distances from $p$ gives $\text{Var}(X)=(1-p)^2p+(0-p)^2(1-p)=p(1-p)$. This variance peaks at $0.25$ when $p=0.5$. It drops to $0$ at either endpoint because a certain outcome has no spread.
 
       ### Choosing among several classes
 
@@ -139,7 +139,7 @@ knowledge_points:
 
       ### Mean, variance and limitations
 
-      A general probability rule states that expected values always add ($E[X_1+\dots+X_n]=E[X_1]+\dots+E[X_n]$), and when variables are independent, their variances add too ($\text{Var}(X_1+\dots+X_n)=\text{Var}(X_1)+\dots+\text{Var}(X_n)$). Applying this to $n$ independent $\text{Bern}(p)$ trials gives:
+      For these trials, expected values add even if the trials depend on each other. Independence means the variances add too. Each Bernoulli trial has mean $p$ and variance $p(1-p)$, so for the count of successes in $n$ independent trials we get
 
       $$E[X]=np,\qquad \text{Var}(X)=np(1-p).$$
 

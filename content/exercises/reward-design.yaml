@@ -202,7 +202,7 @@ exercises:
         correct: false
         feedback: The $-1$ also comes only at the end of a game. Every other move earns $0$.
         category: misunderstood_definition
-    solution: "The reward is sparse: one nonzero number per game, and a weak player almost always loses, so it rarely learns what leads to a win."
+    solution: "A win or loss gives a nonzero reward only at the end of a game. A weak player rarely wins, so it gets little direct evidence about the earlier moves that lead to a win."
   - id: rd-shaping-basics
     dimension: conceptual
     type: mc
@@ -613,7 +613,7 @@ exercises:
         correct: false
         feedback: An agent that is learning usually earns more reward over time.
         category: misunderstood_definition
-    solution: A hacking agent's reward rises too, so the designer must also look at the agent's behaviour to see whether it does the task.
+    solution: Exploiting a loophole can also raise the reward. Check the agent's behaviour to see whether it is doing the intended task.
   - id: rdp-hacking-cleaner
     dimension: transfer
     type: mc

@@ -302,12 +302,12 @@ knowledge_points:
 
       So the **LLM training pipeline** is the sequence of data, tokenizer, pretraining and post-training, with evaluation running alongside.
     worked: |
-      Let's compare the compute of pretraining and supervised fine-tuning for one model with $P=10^9$ parameters, using $C\approx6PD$.
+      Let's compare the compute of pretraining and supervised fine-tuning for one dense model with $P=10^9$ parameters. Both stages train the whole model, and we'll use the estimate $C\approx6PD$ for both.
 
       1. **Pick the pretraining tokens.** We'll use the Chinchilla ratio of $20$ tokens per parameter as a planning assumption, so pretraining uses
          $$D_{\text{pre}}=20\times10^9=2\times10^{10}\text{ tokens}.$$
 
-      2. **Count the fine-tuning tokens.** Suppose we fine-tune on $10^4$ example conversations of $500$ tokens each.
+      2. **Count the fine-tuning tokens.** Suppose we make one pass over $10^4$ example conversations of $500$ tokens each.
          $$D_{\text{fine}}=10^4\times500=5\times10^6\text{ tokens}.$$
 
       3. **Find each stage's compute.** Both stages train the same model, so each costs $6P$ FLOPs per token. Fine-tuning costs $C_{\text{fine}}=6\times10^9\times5\times10^6=3\times10^{16}$ FLOPs, and pretraining costs

@@ -12,7 +12,7 @@ where_this_fits: |
 
   A **Taylor approximation** replaces a complicated smooth function near a chosen point with a simple polynomial built from its value and derivatives there.
 
-  In machine learning, a model's **loss function** depends on adjustable **parameters** and often mixes exponentials, logarithms and high powers that are hard to analyse directly. Zooming in on a small neighbourhood replaces the curve or surface with a line or quadratic we can evaluate immediately to find the downhill direction or, when it bends upward, a local minimum.
+  In machine learning, a model's **loss function** depends on adjustable **parameters** and can mix exponentials, logarithms and high powers. Near a point, a linear approximation shows the downhill direction. If the point has zero slope, a quadratic approximation can show whether the curve bends up into a valley or down from a peak.
 
   **Next:** local linear and quadratic models let us tell whether a zero-gradient point is a valley or a peak and understand how training chooses updates.
 knowledge_points:
@@ -112,7 +112,7 @@ knowledge_points:
 
       Why is $\frac{1}{2}$ in front of $f''(x_0)$? Differentiate the quadratic term twice: the first derivative of $(x - x_0)^2$ is $2(x - x_0)$, and the second derivative is $2$. Multiplying by $\frac{1}{2}$ cancels that $2$ so that $T_2''(x_0) = f''(x_0)$, matching the value, slope and curvature of $f$ at $x_0$.
 
-      If $f$ is already a quadratic polynomial $ax^2 + bx + c$, matching its value, first derivative and second derivative at $x_0$ fixes all three coefficients, so $T_2(x)$ equals $f(x)$ everywhere. Adding higher powers $(x - x_0)^3, (x - x_0)^4, \dots$ divided by $1\cdot 2\cdot 3 = 6$, $1\cdot 2\cdot 3\cdot 4 = 24$, and so on extends this pattern to match higher derivatives too.
+      If $f$ is already quadratic, its value and first two derivatives at $x_0$ determine it completely. For other functions, higher terms match higher derivatives when they exist. Multiply $(x-x_0)^3$ by the third derivative at $x_0$ and divide by $3!=6$. The fourth term uses the fourth derivative and $4!=24$.
 
       ### Comparing linear and quadratic on $e^x$
 

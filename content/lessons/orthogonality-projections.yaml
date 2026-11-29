@@ -388,7 +388,7 @@ knowledge_points:
       3. **Read the one equation.** Both rows say $3c+3m=6$. Divide by $3$ to find the predicted delay at $t=1$.
          $$c+m=2$$
 
-      This delay is the **mean**: add the three delays and divide by their count, giving $(1+3+2)/3=2$. The lines $y=2$ and $y=1+t$ both pass through $(1,2)$. Every line through that point gives the same predictions and squared errors, so the measurements at that single time leave the slope undetermined.
+      This delay is the **mean**. Add the three delays and divide by their count to get $(1+3+2)/3=2$. The lines $y=2$ and $y=1+t$ both pass through $(1,2)$. Every line of the form $y=c+mt$ through that point gives the same predictions and squared errors, so the measurements at that single time leave the slope undetermined.
     problems:
       - orth-least-squares-basics
       - orthp-normal-self-explain

@@ -209,7 +209,7 @@ knowledge_points:
     explain: |
       ### The simplified training objective
 
-      To reverse the forward process and generate new data later, we need a neural network that can look at a noisy vector $x_t$ and tell which part of it is noise. A single network $\epsilon_\theta(x_t, t)$ with learned weights and biases (written together as $\theta$) takes the noisy vector $x_t$ and the step number $t$, and outputs a predicted noise vector $\hat\epsilon$ of the same size (the hat marks a predicted value).
+      To generate new data, we train a network to estimate the noise from the noisy vector $x_t$ and the step number $t$. Different clean inputs and noise draws can produce the same noisy vector. The network $\epsilon_\theta(x_t,t)$ uses its learned parameters $\theta$ to return an estimate $\hat\epsilon$ of the same size as $x_t$.
 
       One training step works as follows:
 
@@ -257,7 +257,7 @@ knowledge_points:
 
       A single neural network handles every step from $1$ to $T$, so passing $t$ alongside $x_t$ (as an extra input) tells it how noisy $x_t$ is. A rough-looking image could be a textured photo at small $t$ or heavy noise over a smooth photo at large $t$.
 
-      Ho et al. (2020) found that this simple unweighted squared error trains better image models than more complex likelihood-weighted formulas. Predicting $\hat\epsilon$ is also equivalent to estimating the clean image $x_0$, because rearranging $x_t = \sqrt{\bar\alpha_t}\, x_0 + \sqrt{1 - \bar\alpha_t}\, \epsilon$ gives
+      Ho et al. (2020) reported better image samples with this unweighted squared error on their tests. The weighted objective gave better likelihood. A prediction $\hat\epsilon$ also gives an estimate of the clean image $x_0$. Rearrange $x_t = \sqrt{\bar\alpha_t}\, x_0 + \sqrt{1 - \bar\alpha_t}\, \epsilon$ to get
 
       $$\hat x_0 = \frac{x_t - \sqrt{1 - \bar\alpha_t}\,\hat\epsilon}{\sqrt{\bar\alpha_t}}.$$
 
@@ -337,7 +337,7 @@ knowledge_points:
 
       ### Slow sampling with many steps
 
-      The main limitation of standard diffusion models is generation speed. Each reverse step stays close to a single Gaussian only when the forward step $\beta_t$ is tiny, so Ho et al. (2020) run $T = 1000$ sequential network calls to generate one image. Each step depends on the previous output $x_t$, so the $T$ steps cannot run in parallel for one image. Newer diffusion methods speed this up by taking larger reverse steps that skip intermediate $t$ values, or by running diffusion on smaller latent vectors from an autoencoder.
+      Generation can be slow. With image data, small forward steps help a single Gaussian approximate each reverse transition. Ho et al. (2020) used $T=1000$ sequential network calls to generate one image. Each step needs the previous output, so those calls run in order. Other methods can skip intermediate steps or run diffusion on smaller latent vectors from an autoencoder.
     worked: |
       Let's run one reverse step from $t = 2$ to $t = 1$ on a new 2-pixel noisy sample $x_2 = (0.58, -1.16)$ during generation, with schedule values $\beta_2 = 0.36$ ($\alpha_2 = 0.64$) and $\bar\alpha_2 = 0.36$, predicted noise $\hat\epsilon = (0.4, -0.8)$, reverse scale $\sigma_2 = \sqrt{\beta_2} = 0.6$, and fresh noise draw $z = (0.5, -0.5)$.
 

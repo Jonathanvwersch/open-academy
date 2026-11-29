@@ -380,21 +380,21 @@ exercises:
     prompt: A linear transformation on $\mathbb{R}^n$ has matrix $A$ in the standard basis. If $P$ is the basis matrix for an ordered basis $B$, which matrix represents the same transformation in $B$-coordinates?
     options:
       - id: a
-        text: "$\tilde A = P^{-1} A P$"
+        text: '$\tilde A = P^{-1} A P$'
         correct: true
         feedback: Reading right to left, $P$ converts input to standard coordinates, $A$ applies the transformation, and $P^{-1}$ converts the output back to $B$-coordinates.
       - id: b
-        text: "$\tilde A = P A P^{-1}$"
+        text: '$\tilde A = P A P^{-1}$'
         correct: false
         category: misapplied_technique
         feedback: That converts the opposite way, from a $B$-basis matrix back to the standard basis.
       - id: c
-        text: "$\tilde A = A P$"
+        text: '$\tilde A = A P$'
         correct: false
         category: misapplied_technique
         feedback: Multiplying by $AP$ produces the output in standard coordinates instead of converting it back to $B$-coordinates.
       - id: d
-        text: "$\tilde A = P^{-1} A$"
+        text: '$\tilde A = P^{-1} A$'
         correct: false
         category: misapplied_technique
         feedback: Multiplying by $P^{-1}A$ expects a standard-coordinate input instead of a $B$-coordinate input.

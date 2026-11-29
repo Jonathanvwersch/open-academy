@@ -26,7 +26,7 @@ exercises:
         text: The largest discounted return that any policy at all could collect from state $s$.
         correct: false
         category: misunderstood_definition
-        feedback: That is the optimal value $V^*(s)$. The value $V^\pi(s)$ belongs to one policy $\pi$.
+        feedback: That describes a best-case outcome. The optimal value $V^*(s)$ maximises the expected return across policies, and $V^\pi(s)$ is the expected return for just policy $\pi$.
     solution: '$V^\pi(s)$ is the expected return, $E[G_t\mid s_t=s]$, when the agent starts in $s$ and follows $\pi$ from then on.'
   - id: vfp-start-self-explain
     lesson_only: true

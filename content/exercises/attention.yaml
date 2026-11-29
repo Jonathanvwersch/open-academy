@@ -247,7 +247,7 @@ exercises:
       s: { min: -3, max: 3, step: 0.25 }
     constraints: ["s != -2", "s != -1", "s != 0", "s != 1", "s != 2"]
     answer_expr: exp(s)/(exp(s)+1)
-    tolerance: { abs: 0.006 }
+    tolerance: { abs: 0.005000000001 }
     solution: 'The positive numbers are $e^{ {{=s}} }$ and $e^0=1$. Dividing the first by their sum gives $e^{ {{=s}} }/(e^{ {{=s}} }+1)\approx{{=round(exp(s)/(exp(s)+1),2)}}$.'
   - id: attn-weight-confusion
     dimension: conceptual
@@ -487,7 +487,7 @@ exercises:
 
       What is the first component of the scaled dot-product attention output? Round only at the end and give two decimal places.
     answer: 8.0443
-    tolerance: { abs: 0.02 }
+    tolerance: { abs: 0.005000000001 }
     common_wrong:
       - {
           answer: 8.808,

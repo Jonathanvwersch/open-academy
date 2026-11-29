@@ -398,4 +398,4 @@ summary: |
   - An e-graph keeps equivalent versions in groups. Equality saturation applies rewrite rules until nothing new appears, and extraction picks the cheapest by a cost model. Our toy rules assume no rounding. Real rewrites have to account for rounding and overflow.
   - Autotuning times candidate kernels on the real GPU and shape and keeps the fastest. Bytes moved divided by bandwidth gives the fastest time a memory-bound kernel could possibly take.
 
-  **Next:** In the course project, you'll write a tiny graph compiler in Python that records elementwise operations, fuses each chain into one kernel and measures the speed-up.
+  **Next:** Look at ways to reduce how much work the model itself needs to do.

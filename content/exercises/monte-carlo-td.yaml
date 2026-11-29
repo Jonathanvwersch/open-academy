@@ -93,7 +93,7 @@ exercises:
       - abs((g*R + g^2*R + g*R)/3 - R) > 0.1
     answer_expr: "(2 * g * R + g^2 * R) / 3"
     tolerance:
-      abs: 0.01
+      abs: 0.005000000001
     common_wrong:
       - answer_expr: "(g * R + g^2 * R) / 2"
         category: misapplied_technique
@@ -157,10 +157,10 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: "A continuous-integration build system has active states $L$ (lint), $B$ (build), and terminal state $T$ (deploy), with discount factor $\\gamma = 0.5$. Each retry of $B$ pays reward $-2$, passing from $L$ to $B$ pays $0$, and deploying from $B$ to $T$ pays $+10$. Two completed episodes are Episode 1 ($L \\xrightarrow{0} B \\xrightarrow{+10} T$) and Episode 2 ($L \\xrightarrow{0} B \\xrightarrow{-2} B \\xrightarrow{+10} T$). What is the every-visit Monte Carlo estimate of $V(B)$?"
+    prompt: "A continuous-integration build system has active states $L$ (lint), $B$ (build), and terminal state $T$ (deploy), with discount factor $\\gamma = 0.5$. Each retry of $B$ pays reward $-2$, passing from $L$ to $B$ pays $0$, and deploying from $B$ to $T$ pays $+10$. Two completed episodes are Episode 1 ($L \\xrightarrow{0} B \\xrightarrow{+10} T$) and Episode 2 ($L \\xrightarrow{0} B \\xrightarrow{-2} B \\xrightarrow{+10} T$). What is the every-visit Monte Carlo estimate of $V(B)$ to two decimal places?"
     answer: 7.67
     tolerance:
-      abs: 0.01
+      abs: 0.005
     common_wrong:
       - answer: 6.5
         category: misapplied_technique
@@ -182,7 +182,7 @@ exercises:
       - id: a
         text: To weight recent episodes more heavily so the estimate can track an environment whose rules change over time.
         correct: true
-        feedback: "A fixed $\\alpha$ keeps moving toward new returns, whereas $1/N(s_t)$ shrinks toward $0$ and freezes old averages."
+        feedback: "With fixed $\\alpha$, each new return gets the same weight at the moment it arrives. With $1/N(s_t)$, each new return has less influence as the count grows."
       - id: b
         text: To eliminate the need to wait until the end of an episode before updating $V(s_t)$.
         correct: false
@@ -602,7 +602,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: "A database query scheduler runs continuously for weeks with no episode boundary, and its value table must improve online after every request. Which prediction method fits?"
+    prompt: "A database query scheduler runs continuously for weeks with no episode boundary, and its value table must update after every request. Which prediction method fits?"
     options:
       - id: a
         text: TD(0) prediction, because it updates after every single transition and works on continuing tasks.
@@ -690,7 +690,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: "Monte Carlo is model-free and never estimates transition probabilities."
-    solution: "Because Monte Carlo uses actual returns instead of bootstrapping from $V(s_{t+1})$, it does not depend on the Markov property and stays reliable even when state labels omit history."
+    solution: "Monte Carlo averages the actual returns that follow each state label under the observed policy. It can estimate that average when labels omit history, but it cannot tell apart different histories assigned to the same label."
 
   - id: mctdp-cmp-code-compare
     dimension: implementation

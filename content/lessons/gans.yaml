@@ -12,7 +12,7 @@ recap:
 where_this_fits: |
   ### What is a generative adversarial network?
 
-  A **generative adversarial network (GAN)** pairs two differentiable neural networks that train against each other. The generator turns fresh random numbers into synthetic data samples, and the discriminator estimates the probability that a sample came from the real dataset.
+  A **generative adversarial network (GAN)** trains two neural networks against each other. In the GAN we'll build here, the generator turns random numbers into synthetic data samples. The discriminator estimates the probability that a sample came from the real dataset.
 
   Classifiers predict a label for an existing input, while generative models create new examples—such as synthetic images or extra training records—that look like the training data. Writing a formula that assigns a probability to every possible image or dataset record is hard. A GAN skips that explicit formula by turning generation into a two-player game trained with ordinary backpropagation.
 knowledge_points:
@@ -28,9 +28,9 @@ knowledge_points:
 
       Suppose we want a model that creates synthetic server response times (in milliseconds, centred near $4$) that match a real dataset. We build two multilayer perceptrons with separate weights.
 
-      A **generator** $G(z;\theta_g)$ is a differentiable function from a simple noise input to the data format we want to generate. The semicolon separates input $z$ from parameters $\theta_g$; once understood, we shorten $G(z;\theta_g)$ to $G(z)$. The input $z$ is a **noise vector** of fresh random numbers (not a corrupted real example) sampled from a simple starting distribution $p_z$, such as numbers picked evenly between $-1$ and $1$. Running many sampled inputs $z$ through $G$ creates a distribution $p_g$ of generated samples.
+      A **generator** $G(z;\theta_g)$ maps random numbers to the data format we want to generate. Write $z$ for the input and $\theta_g$ for the generator's parameters. We'll shorten this to $G(z)$. The input $z$ is a **noise vector** drawn from a starting distribution $p_z$, such as numbers picked uniformly between $-1$ and $1$. Generating samples from many draws of $z$ gives a distribution $p_g$.
 
-      A **discriminator** $D(x;\theta_d)$ is a differentiable function mapping one sample $x$ to a probability in $(0,1)$. It ends with a sigmoid, keeping its output strictly between $0$ and $1$. On each call, $D$ receives one sample $x$—either from the real data distribution $p_{\text{data}}$ or from $G$—without knowing its source, and outputs $D(x)$, the estimated probability that $x$ is real.
+      A **discriminator** $D(x;\theta_d)$ receives a sample $x$ from either the real data distribution $p_{\text{data}}$ or the generator. Its final sigmoid gives a number strictly between $0$ and $1$. We read $D(x)$ as its estimate of the probability that $x$ is real.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" aria-label="Architecture of a generative adversarial network. On the top branch, random noise z feeds into the orange Generator G, producing a synthetic sample G(z). On the bottom branch, a real sample x comes from the green real data distribution. The blue Discriminator D takes one sample at a time—either x or G(z)—and outputs a probability between 0 and 1.">
@@ -58,7 +58,7 @@ knowledge_points:
 
       When a real value $x=4$ enters $D$, the discriminator computes the score $4-2=2$ and outputs $D(4)=\sigma(2)\approx 0.88$. When a random noise draw $z=-0.5$ enters $G$, the generator outputs $G(-0.5)=0$, and then $D(0)=\sigma(-2)\approx 0.12$.
 
-      ### Why both networks must be differentiable
+      ### How the gradient reaches the generator
 
       Both $G$ and $D$ use layers that backpropagation can differentiate through (including standard activations like ReLU and sigmoid), so gradients from the training loss can travel back through $D$ into $G$'s weights. Notice that $G$ never reads the real training examples directly. Instead, $G$ learns purely from the gradients that flow backwards through $D$.
 
@@ -148,7 +148,7 @@ knowledge_points:
       </svg>
       ```
 
-      At **equilibrium**, neither network can improve against the other. The generator minimizes $V(D^*_G,G)$ by matching the data distribution. The optimal discriminator then outputs $1/2$ on samples from either source, so $V(D^*_G,G)=\ln\frac{1}{2}+\ln\frac{1}{2}=-\ln 4\approx -1.39$.
+      At **equilibrium**, neither network can improve against the other. A discriminator that outputs $1/2$ everywhere gives $V=-\ln 4$ for any generator, so the best discriminator always gets at least that value. If the generator matches the data distribution, $D=1/2$ is already a best response, so the generator reaches that lower bound. Together these choices form an equilibrium.
     worked: |
       Let's compute the batch estimate $\hat V(D,G)$ on a batch of two real samples and two generated samples, and then check $D^*_G(x)$ across three hypothetical points.
 
@@ -329,7 +329,7 @@ knowledge_points:
       - gan-failures-code-read
 final: gans-explain
 summary: |
-  - A GAN trains two differentiable networks against each other: a generator $G(z;\theta_g)$ maps random noise $z\sim p_z$ to synthetic samples, and a discriminator $D(x;\theta_d)\in(0,1)$ estimates the probability that a sample is real.
+  - A GAN trains two networks against each other. Here the generator $G(z;\theta_g)$ maps random noise $z\sim p_z$ to synthetic samples. The discriminator $D(x;\theta_d)\in(0,1)$ estimates the probability that a sample is real.
   - Both networks play the minimax game $\min_G\max_D V(D,G)$. For a fixed $G$, the optimal discriminator is $D^*_G(x)=\frac{p_{\text{data}}(x)}{p_{\text{data}}(x)+p_g(x)}$ wherever $p_{\text{data}}(x)+p_g(x)>0$, reaching $D^*_G(x)=\frac{1}{2}$ and $V=-\ln 4$ when $p_g=p_{\text{data}}$.
   - Training alternates $k$ gradient-ascent steps on $D$ with one gradient-descent step on $G$, backpropagating through $D$ while leaving $\theta_d$ unchanged.
   - Switching the generator to the non-saturating loss $-\ln D(G(z))$ keeps early score slopes strong, while keeping $G$ and $D$ synchronized helps prevent mode collapse.

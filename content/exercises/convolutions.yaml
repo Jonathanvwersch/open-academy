@@ -551,7 +551,7 @@ exercises:
     role: "practice"
     difficulty: 3
     est_minutes: 2
-    prompt: "Stack {{= l }} square convolutions with filter side {{= k }}, all stride 1 and no pooling. For an interior output cell, what is its receptive-field side in the original input?"
+    prompt: "Stack {{= l }} convolutions, each sliding a contiguous square filter of side {{= k }} with stride 1 and no pooling. For an interior output cell, how wide is its receptive field in the original input?"
     params: { "l": { "min": 1, "max": 4 }, "k": { "min": 3, "max": 5, "step": 2 } }
     answer_expr: "1+l*(k-1)"
     solution: "Start with one input cell and add {{= k-1 }} per layer. The side is {{= 1+l*(k-1) }}."
@@ -561,7 +561,7 @@ exercises:
     role: "practice"
     difficulty: 2
     est_minutes: 2
-    prompt: "Two 3×3 convolutions both have stride 1. What is the receptive-field side of an interior output cell?"
+    prompt: "Two convolutions in a row each use a contiguous 3×3 filter and stride 1. How wide is the second layer's receptive field in the original input for an interior output cell?"
     options:
       [
         {

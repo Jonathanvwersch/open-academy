@@ -641,7 +641,7 @@ exercises:
     knowledge_point: pd-request-phases
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, why can prefill handle all the prompt positions together, and why must decode within one request make one token at a time?"
+    prompt: "In ordinary autoregressive generation, why can prefill handle the prompt positions together, while decode within one request generates one token at a time?"
     rubric:
       - id: prefill
         criterion: "Explain that every prompt token is known before generation starts, so prefill can process those positions together."

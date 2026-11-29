@@ -31,7 +31,7 @@ knowledge_points:
 
       Three learned matrices transform each embedding. The **query** from $W_Q$ says what to look for, the **key** from $W_K$ says what matches, and the **value** from $W_V$ carries the information to pass along.
 
-      Put cat's embedding $(1,0)$ on the left of each matrix as a row. This takes one copy of the first row and none of the second. The first rows of $W_Q$, $W_K$ and $W_V$ give cat its query $(2,0,0,0)$, key $(0,1,0,0)$ and value $(0,2)$.
+      Put cat's embedding $(1,0)$ on the left of each matrix as a row. This selects the first row of each matrix, giving cat the query $(2,0,0,0)$, the key $(0,1,0,0)$ and the value $(0,2)$. Give "the" the embedding $(0,1)$ so it selects each second row. Its key is $(1,0,0,0)$ and its value is $(2,0)$.
 
       ### Compare the query with every key
 
@@ -84,7 +84,7 @@ knowledge_points:
       5. **Scale the second comparison.** Use the same divisor for both sources.
          $$s_{22}=\frac{0}{2}=0.$$
 
-      For this invented query, "the" scores higher than "cat", so it will have more influence on cat's output. Training adjusts the matrices to make useful comparisons.
+      For this invented query, "the" scores higher than "cat", so its value will get a larger weight in cat's output. Training adjusts the matrices to make useful comparisons.
     problems:
       - attn-score-basics
       - attn-score-reason

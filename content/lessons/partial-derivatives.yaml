@@ -282,7 +282,7 @@ knowledge_points:
 
       $$L=(wx+b-y)^2.$$
 
-      It contains four quantities, but training can only change $w$ and $b$, because the house's area and price are recorded facts. So $x$ and $y$ are constants, and only $w$ and $b$ get partials.
+      The loss depends on four quantities. For this training example, we hold the observed area $x$ and price $y$ fixed and take partial derivatives with respect to the adjustable parameters $w$ and $b$.
 
       Since $L=e\cdot e$, the product rule gives its slope with $b$ frozen:
       $$\begin{aligned}\frac{\partial L}{\partial w}&=\frac{\partial e}{\partial w}e+e\frac{\partial e}{\partial w} &&\text{differentiate both factors}\\&=2e\frac{\partial e}{\partial w} &&\text{combine equal terms}\\&=2ex &&\text{error changes at rate }x\end{aligned}$$
@@ -323,6 +323,6 @@ summary: |
   - A partial derivative is the slope of a function of several inputs when only one input changes and every other input is held fixed. We write it $\frac{\partial f}{\partial x}$.
   - A function has one partial derivative for each input, and they usually differ. At $(1.5,1)$, $x^2+2y^2$ rises at $3$ along $x$ and at $4$ along $y$.
   - To find a partial-derivative formula, treat the other inputs as constants and use the ordinary derivative rules. A constant factor stays, and a term without the moving input gives $0$.
-  - For a model's squared error $L=(wx+b-y)^2$, only the parameters get slopes, $\frac{\partial L}{\partial w}=2(wx+b-y)x$ and $\frac{\partial L}{\partial b}=2(wx+b-y)$, while the data stay fixed.
+  - For a model's squared error $L=(wx+b-y)^2$, training holds the observed $x$ and $y$ fixed. The parameter slopes are $\frac{\partial L}{\partial w}=2(wx+b-y)x$ and $\frac{\partial L}{\partial b}=2(wx+b-y)$.
 
   **Next:** The gradients lesson collects a function's partial derivatives into one list and uses it to find the direction in which the function rises fastest.

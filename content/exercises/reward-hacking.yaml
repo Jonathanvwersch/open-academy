@@ -178,7 +178,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A model that writes summaries of news articles is trained with a hand-written reward, the fraction of the summary's words that also appear in the article. What will a model that maximises this reward most likely learn?
+    prompt: A summarizer earns a reward equal to the fraction of words in its summary that also appear in the article. Which shortcut could maximise this reward even if the summary misses the main points?
     options:
       - id: a
         text: To copy sentences from the article word for word, whether or not they are the main points.

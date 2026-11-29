@@ -295,7 +295,7 @@ knowledge_points:
 
       In pre-norm, follow the grey shortcuts from $x$ to $y$. There are only additions on that path, so slopes can travel backwards along it. In post-norm, every LayerNorm sits on that path. In a [2020 study of these layouts](https://proceedings.mlr.press/v119/xiong20b.html), post-norm had large slopes near the output at the start of training. Starting with a small learning rate helped post-norm in their experiments, and they could skip that warm-up for the pre-norm models they tested.
 
-      The shortcuts carry the vectors through the stack without rescaling them. A pre-norm model applies one final LayerNorm after its last block, before turning the vectors into scores for the next token.
+      The shortcuts carry the vectors through the stack without rescaling them. In the pre-norm model shown here, one final LayerNorm rescales the vectors after the last block, before the output layer turns them into scores for the next token.
 
       Be careful not to add the sublayer's output to the normalized copy. The normalized copy only feeds the sublayer, and the sum uses the original $x$.
     worked: |
@@ -426,8 +426,8 @@ knowledge_points:
 final: tb-explain-block
 summary: |
   - A residual connection adds a sublayer's output to its input, $y=x+f(x)$, so every sublayer returns width $d$ and the shortcut contributes an identity term to the backward pass.
-  - A transformer block has two sublayers, each with its own shortcut. Attention lets each token read every token, giving $u_t=x_t+\text{Attn}(x_1,\dots,x_T)_t$. Then an MLP with the same weights at every position processes each token's vector on its own, giving $y_t=u_t+\text{MLP}(u_t)$.
-  - In a pre-norm block, LayerNorm rescales only the copy that goes into each sublayer, so $u_t=x_t+\text{Attn}(\text{LN}(x_1),\dots,\text{LN}(x_T))_t$ and $y_t=u_t+\text{MLP}(\text{LN}(u_t))$. The shortcuts carry only additions, so the model adds one final LayerNorm after its last block.
+  - A transformer block has two sublayers, each with its own shortcut. Attention lets each token gather information from the tokens it is allowed to read, giving $u_t=x_t+\text{Attn}(x_1,\dots,x_T)_t$. Then an MLP with the same weights at every position processes each token's vector on its own, giving $y_t=u_t+\text{MLP}(u_t)$.
+  - In a pre-norm block, LayerNorm rescales only the copy that goes into each sublayer, so $u_t=x_t+\text{Attn}(\text{LN}(x_1),\dots,\text{LN}(x_T))_t$ and $y_t=u_t+\text{MLP}(\text{LN}(u_t))$. The model in this lesson uses a final LayerNorm to rescale the vectors after the last block.
   - Each block maps $T\times d$ to $T\times d$, so blocks stack. In our counting setup, one block has $12d^2+13d$ parameters: $4d^2$ in attention's weights and $8d^2$ in the MLP's.
 
   **Next:** The causal masking lesson stops each token's attention from reading the tokens after it, so a stack of these blocks can learn to predict the next token.

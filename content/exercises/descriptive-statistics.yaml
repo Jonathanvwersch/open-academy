@@ -257,7 +257,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: "An engineer estimates standard error after evaluating a text model on 100 copies of one randomly sampled prompt. How should the sample size be treated?"
+    prompt: "An engineer wants to estimate a text model's mean performance across new prompts. They sample one prompt at random and run the model on it 100 times. How many independent prompts does this provide?"
     options:
       - id: a
         text: "The copies provide only one independent prompt's evidence."
@@ -812,7 +812,7 @@ exercises:
     knowledge_point: ds-success-uncertainty
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A success rate $\\hat p$ comes from $n$ independent attempts. Write its approximate standard error, typing `p` for $\\hat p$ and `sqrt(...)` for a square root."
+    prompt: "A success rate $\\hat p$ comes from $n$ independent attempts, each with the same success probability. Write its approximate standard error, typing `p` for $\\hat p$ and `sqrt(...)` for a square root."
     answer: "sqrt(p*(1-p)/n)"
     variables: { "p": [0.2, 0.8], "n": [100, 400] }
     solution: "The rate's standard error is $\\sqrt{\\hat p(1-\\hat p)/n}$."

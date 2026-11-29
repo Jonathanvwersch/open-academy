@@ -10,7 +10,7 @@ exercises:
     prompt: "Two random variables $X$ and $Y$ have a positive covariance $\\operatorname{Cov}[X,Y]$. What does that tell us?"
     options:
       - id: a
-        text: "$X$ and $Y$ tend to be above their expected values together and below them together."
+        text: "The average product of the deviations of $X$ and $Y$ from their means is positive."
         correct: true
         feedback: "Matching sides give positive products of deviations, and those outweigh the negative ones."
       - id: b
@@ -553,7 +553,7 @@ exercises:
         correct: false
         feedback: "Diagonal entries are variances, which are averages of squares and can't be negative."
         category: misunderstood_definition
-    solution: "A covariance matrix is symmetric, and its diagonal holds variances, which are never negative. Only the first matrix meets both conditions, and its correlation $2/(2\times3)=\tfrac13$ lies between $-1$ and $1$, so it is possible."
+    solution: A covariance matrix is symmetric, and its diagonal holds variances, which are never negative. Only the first matrix meets both conditions, and its correlation $2/(2\times3)=\tfrac13$ lies between $-1$ and $1$, so it is possible.
   - id: cov-matrix-total-template
     dimension: math
     type: numeric
@@ -603,7 +603,7 @@ exercises:
     prompt: "Two features $X$ and $Y$ of a dataset have sample correlation $r=0.02$. What can we conclude?"
     options:
       - id: a
-        text: "There is almost no straight-line link, but $Y$ could still depend on $X$ in another way."
+        text: "The sample shows little linear association. It could still show a curved relationship."
         correct: true
         feedback: "Correlation only measures how close the pairs are to a straight line."
       - id: b
@@ -616,7 +616,7 @@ exercises:
         correct: false
         feedback: "Correlation is unit-free and measures straightness, not the size of the change."
         category: misunderstood_definition
-    solution: "A correlation near $0$ means the points don't follow a straight line. They might follow a curve, so plot them before concluding there is no relationship."
+    solution: "This sample has a measured linear association close to zero. A curved pattern can still be present, and the sample alone doesn't establish the population correlation."
   - id: cov-review-sample
     dimension: math
     type: numeric
@@ -640,7 +640,7 @@ exercises:
     prompt: "In a few sentences, explain what the covariance of two quantities measures, why their correlation is easier to compare across datasets, and why a correlation of zero doesn't prove the quantities are independent."
     rubric:
       - id: point1
-        criterion: "Explain that covariance is the average product of the two deviations from their means, positive when the quantities tend to be above or below their means together."
+        criterion: "Explain that covariance is the expected product of the deviations from the two means. It is positive when the positive products outweigh the negative ones after weighting by probability."
         weight: 1
         required: true
       - id: point2
@@ -651,7 +651,7 @@ exercises:
         criterion: "Explain that correlation only measures a straight-line link, so quantities linked by a curve can have zero correlation."
         weight: 1
         required: true
-    exemplar: "Covariance is the average product of how far each quantity is from its mean, so it is positive when they tend to be high or low together. Correlation divides the covariance by both standard deviations, which removes the units and puts it between -1 and 1. Zero correlation only rules out a straight-line link: if X is -1, 0 or 1 with equal chances and Y is X squared, the covariance is 0 even though X fixes Y."
+    exemplar: "Covariance is the expected product of the deviations from the two means. Same-side deviations give positive products, and opposite-side deviations give negative ones. Correlation divides covariance by both standard deviations, removing the units and giving a value from minus one to one. A curved relationship can have zero correlation. For example, if X is equally likely to be minus one, zero or one, X determines its square Y even though their covariance is zero."
   - id: cov-recall-together-say
     dimension: conceptual
     type: explain
@@ -666,10 +666,10 @@ exercises:
         weight: 1
         required: true
       - id: point2
-        criterion: "Explain that it is positive when the variables tend to be on the same side of their expected values and negative when on opposite sides."
+        criterion: "Explain how positive products from same-side deviations and negative products from opposite-side deviations determine the sign."
         weight: 1
         required: true
-    exemplar: "Covariance is the expected value of (X - E[X])(Y - E[Y]). It is positive when X and Y tend to be above or below their averages together, and negative when one tends to be above while the other is below."
+    exemplar: "Covariance is the expected value of (X - E[X])(Y - E[Y]). When both deviations have the same sign their product is positive. When they have opposite signs it is negative. The probability-weighted sum of the products determines the sign of the covariance."
   - id: cov-recall-together-contrast
     dimension: conceptual
     type: mc
@@ -782,7 +782,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 0.5
-    prompt: "Which statement about two random variables $X$ and $Y$ is always true?"
+    prompt: "Which statement is always true for two random variables $X$ and $Y$ with finite variances?"
     options:
       - id: a
         text: "If $X$ and $Y$ are independent, their covariance is $0$."

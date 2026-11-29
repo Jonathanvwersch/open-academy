@@ -69,7 +69,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: An autoencoder for $2\times2$ grayscale images has encoder weights $(0.5,0.5,0,0)$ and bias $0$ for its first latent coordinate. What is that coordinate for the flattened image $x=({{= p/10+0.01 }},{{= q/10-0.01 }},0.21,0.22)$?
+    prompt: An autoencoder for $2\times2$ grayscale images uses a linear encoder with weights $(0.5,0.5,0,0)$ and bias $0$ for its first latent coordinate. What is that coordinate for the flattened image $x=({{= p/10+0.01 }},{{= q/10-0.01 }},0.21,0.22)$?
     params:
       p:
         min: 1
@@ -422,7 +422,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A one-layer encoder turns {{= n }} input numbers into a latent vector of {{= k }}. How many parameters does it have?
+    prompt: A fully connected encoder layer maps {{= n }} inputs to {{= k }} outputs, with one bias per output. How many parameters does the layer have?
     params:
       n:
         min: 50
@@ -448,7 +448,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A batch of $16$ digit images, each flattened to $784$ numbers, goes through an encoder with a latent vector of $32$. What shape is the batch of latent vectors?
+    prompt: An encoder maps each of $16$ digit images to a latent vector with $32$ entries. If you store one latent vector per row, what shape is the resulting array?
     options:
       - id: a
         text: $16\times32$

@@ -520,23 +520,23 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: Why does a pre-norm model add a final LayerNorm after its last block?
+    prompt: A pre-norm transformer applies LayerNorm once more after its last block, before the output layer. What does that last normalization do that the LayerNorms inside the blocks don't do?
     options:
       - {
           id: a,
-          text: "Residual additions leave the shortcut path without normalization of its own.",
+          text: "It normalizes the vector carried along the shortcuts through the blocks.",
           correct: true,
         }
       - {
           id: b,
-          text: "Residual additions have removed all information about the token positions.",
+          text: "It adds position information that the residual additions erased.",
           correct: false,
           category: incorrect_reasoning,
           feedback: "Residual addition does not inherently erase position information; the final LayerNorm controls scale.",
         }
       - {
           id: c,
-          text: "Residual additions have reduced each token vector to a single scalar.",
+          text: "It turns each token's vector into a single scalar for the output layer.",
           correct: false,
           category: misunderstood_definition,
           feedback: "The vector carried along the shortcuts retains width d throughout the blocks.",
@@ -949,7 +949,7 @@ exercises:
       - id: c
         text: "Final LayerNorm"
         correct: false
-        feedback: "The final LayerNorm follows the last block of a pre-norm model. It is a single final normalization."
+        feedback: "Some pre-norm stacks apply a single final LayerNorm after the last block. That leaves the order of operations inside each block unchanged."
     solution: "Post-norm places LayerNorm after each sublayer's residual addition."
   - id: tb-recall-prenorm-formula
     dimension: math

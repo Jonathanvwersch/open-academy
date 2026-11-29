@@ -183,7 +183,7 @@ exercises:
     prompt: "In the worked example, why is the optimal discriminator output $D^*_G(x)=0.75$ when $p_{\\text{data}}(x)=0.6$ and $p_g(x)=0.2$?"
     options:
       - id: a
-        text: "Because $D^*_G(x)=\\frac{p_{\\text{data}}(x)}{p_{\\text{data}}(x)+p_g(x)}=\\frac{0.6}{0.6+0.2}=0.75$, reflecting that real data is three times as likely as generated data at $x$."
+        text: "Because $D^*_G(x)=\\frac{p_{\\text{data}}(x)}{p_{\\text{data}}(x)+p_g(x)}=\\frac{0.6}{0.6+0.2}=0.75$, reflecting that the real data density is three times the generated density at $x$."
         correct: true
         feedback: "Correct: the optimal discriminator equals the real density divided by the sum of real and generated densities."
       - id: b

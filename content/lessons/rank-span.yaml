@@ -8,7 +8,7 @@ recap:
 where_this_fits: |
   ### What are span and rank?
 
-  The span of a set of vectors is every vector we can build from them by scaling them and adding the results. The rank of a matrix counts the columns we really need, after dropping each column we could build from the others.
+  The span of a set of vectors contains everything we can build by scaling and adding them. To find a matrix's rank, remove redundant columns one at a time until the remaining columns are independent. The rank is the number left.
 
   Why do we need them? In the lesson on inverses and linear systems, we wrote equations as $Ax=b$ and solved them. A $2\times2$ matrix with a nonzero determinant always gives one answer. But what if the determinant is zero, or the matrix isn't square? Span and rank tell us whether $Ax=b$ has one solution, none or infinitely many. They also explain why a tall, narrow matrix times a short, wide one can be stored with far fewer numbers than the product.
 knowledge_points:
@@ -69,16 +69,16 @@ knowledge_points:
 
       ### Linear combinations and span
 
-      A **linear combination** of some vectors is what we get by multiplying each one by a number and adding the results. For two vectors $u$ and $v$ and any numbers $c_1$ and $c_2$, it's
+      A **linear combination** scales each vector and adds the results. With vectors $u$ and $v$ and numbers $c_1$ and $c_2$, it's
 
       $$c_1u+c_2v.$$
 
       The **span** of a set of vectors is the set of all their linear combinations, every point we can reach with them.
 
       - One nonzero vector spans a line through the origin.
-      - In a flat plane, two vectors that don't lie on one line span the whole plane.
-      - In three-dimensional space, two vectors that don't lie on one line span a flat plane through the origin.
-      - In three-dimensional space, three vectors that don't all lie in one plane span all of space.
+      - In a flat plane, two vectors that don't lie on a line through the origin span the whole plane.
+      - In three-dimensional space, two vectors that don't lie on a line through the origin span a plane through the origin.
+      - In three-dimensional space, three vectors that don't all lie in a plane through the origin span all of space.
 
       ### Is a vector in the span?
 

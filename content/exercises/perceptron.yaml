@@ -627,7 +627,7 @@ exercises:
           text: "It stays put and the yes and no sides swap",
           correct: false,
           category: incorrect_reasoning,
-          feedback: "The sides swap only if you flip the signs of all the weights and the bias together.",
+          feedback: "Negating all the weights and the bias together would swap the two sides while keeping the line in place.",
         }
       - {
           id: d,
@@ -1051,4 +1051,4 @@ exercises:
         "¬(x₁ ∧ x₂)",
       ]
     regex: '^\s*(?:(?:the\s+)?(?:n\s*[- ]?\s*and|(?:not|negated)\s*[- ]?\s*\(?\s*and\s*\)?)(?:\s+gate)?|(?:!|¬)\s*and|(?:not\s+both|(?:yes|1|one|true|it\s+says\s+yes)\s+(?:unless|except\s+when)\s+both)\s+(?:inputs\s+)?(?:are|equal|say)\s+(?:1|one|yes|true)|(?:at\s+least\s+one|one\s+or\s+both)(?:\s+inputs?)?\s+(?:is|are)\s+(?:0|zero|no|false)|(?:!|¬|not)\s*\(\s*(?:x\s*_?\s*[1₁]\s*(?:&&|∧|and)\s*x\s*_?\s*[2₂]|x\s*_?\s*[2₂]\s*(?:&&|∧|and)\s*x\s*_?\s*[1₁])\s*\))\s*[.!]?\s*$'
-    solution: "OR requires at least one yes. NAND rules out two yes inputs, so their AND says yes exactly when one input is yes."
+    solution: "The second perceptron must say yes when exactly one input is on and no when both are on. OR already rules out two off inputs. The second perceptron has to say yes for two off inputs, since saying no there would make it compute XOR on its own. That gives NAND."

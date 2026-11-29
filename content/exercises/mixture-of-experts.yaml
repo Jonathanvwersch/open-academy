@@ -103,6 +103,7 @@ exercises:
     params:
       u: { min: 2, max: 6, step: 2 }
       v: { min: 4, max: 8, step: 2 }
+    constraints: ["u != v"]
     answer_expr: (u + 3*v) / 4
     tolerance: { abs: 0.001 }
     solution: 'Multiply the matching first entries by their weights and add. This gives $({{= u }}+3\times{{= v }})/4$; the second entries do not enter this coordinate.'
@@ -116,7 +117,7 @@ exercises:
     options:
       - {
           id: a,
-          text: "Total counts all experts; active counts selected experts and the router.",
+          text: "Total counts the router and all experts. Active counts the router and selected experts.",
           correct: true,
           feedback: "Skipped experts remain stored but do not run for this token.",
         }
@@ -391,7 +392,7 @@ exercises:
     knowledge_point: "moe-choose"
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A router has picked its experts for one token. Which way of weighting their outputs preserves the relative probabilities and makes the weights add to one?"
+    prompt: "A router has picked its experts for one token. Which rule always preserves the ratios between the selected probabilities and makes their weights add to one?"
     options:
       - id: "a"
         text: "Divide each selected probability by the sum for the selected experts."

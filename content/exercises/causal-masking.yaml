@@ -382,7 +382,7 @@ exercises:
     constraints: ["a != b"]
     answer_expr: exp(b) / (exp(a) + exp(b))
     tolerance:
-      abs: 0.01
+      abs: 0.005000000001
     common_wrong:
       - answer_expr: exp(b) / (exp(a) + exp(b) + exp(c))
         tolerance:

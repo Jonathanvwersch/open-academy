@@ -10,9 +10,9 @@ exercises:
     prompt: What does it mean for an agent that learns from rewards to explore?
     options:
       - id: a
-        text: To take an action, usually not the best-looking one, to learn more about what it pays.
+        text: To choose an action to gather evidence about its rewards.
         correct: true
-        feedback: Exploring gives up some reward now to improve the agent's estimate of another action.
+        feedback: A trial can improve an estimate. A random trial can even pick the action that currently looks best.
       - id: b
         text: To take the action with the highest estimated reward so far, to collect reward now.
         correct: false
@@ -28,7 +28,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: Exploring keeps the estimates and adds information to them by trying other actions.
-    solution: Exploring means trying an action that doesn't currently look best, so the agent learns more about what it pays. Exploiting means taking the best-looking action.
+    solution: Exploration gathers evidence about what actions pay. Exploitation uses the current estimates to pick the best-looking action.
   - id: xpl-trap-self-explain
     lesson_only: true
     dimension: conceptual
@@ -123,7 +123,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: Always pulling the lowest estimate wastes pulls on arms that really are poor. The fix is to keep trying others some of the time.
-    solution: After one pull, each estimate is based on a single reward. If the best arm looks worse than the others and their estimates stay higher, a greedy agent never pulls the best arm again.
+    solution: After one pull, each estimate is based on a single reward. If A's estimate stays above B's, the greedy agent may never try B again.
   - id: xpl-trap-cost
     dimension: conceptual
     type: numeric
@@ -516,7 +516,7 @@ exercises:
       - id: a
         text: Random actions almost never produce that exact sequence, so it has no reward to learn from.
         correct: true
-        feedback: Both methods explore by acting at random, which rarely finds a reward that needs a long, exact sequence.
+        feedback: Random exploration rarely finds a reward that requires a long, exact sequence.
       - id: b
         text: Its exploration rate is too large, so it should set $\varepsilon=0$ and act greedily.
         correct: false

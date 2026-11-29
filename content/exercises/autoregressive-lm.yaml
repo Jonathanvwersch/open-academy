@@ -310,7 +310,7 @@ exercises:
       k2: { min: 1, max: 9 }
       k3: { min: 1, max: 9 }
     answer_expr: -(log(k1/10)+log(k2/10)+log(k3/10))/3
-    tolerance: { abs: 0.01 }
+    tolerance: { abs: 0.005000000001 }
     common_wrong:
       - answer_expr: -(log(k1/10)+log(k2/10)+log(k3/10))
         category: math_error

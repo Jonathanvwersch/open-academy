@@ -720,7 +720,7 @@ exercises:
         step: 100
     answer_expr: m / 3.35
     tolerance:
-      abs: 0.06
+      abs: 0.050000000001
     common_wrong:
       - answer_expr: m * 3.35
         category: math_error

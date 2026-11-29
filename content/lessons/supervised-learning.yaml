@@ -189,7 +189,7 @@ knowledge_points:
     tldr: |
       - Each choice of weight and bias gives a squared error for every house.
       - Averaging those squared errors gives that choice one score.
-      - Training picks the weight and bias with the smallest average.
+      - Training tries to find the weight and bias that give the smallest average loss.
     explain: |
       ### One score for a whole dataset
 
@@ -252,7 +252,7 @@ knowledge_points:
 
       $$\frac{1}{n}\sum_{i=1}^{n}L\big(f_\theta(x_i),y_i\big),$$
 
-      and with squared error it's called the **mean squared error (MSE)**. **Training** means choosing the parameters that make the average loss on the dataset as small as possible:
+      and with squared error it's called the **mean squared error (MSE)**. **Training** uses this average as a score and searches for parameters that lower it. The best possible setting solves
 
       $$\theta^\star=\arg\min_\theta\ \frac{1}{n}\sum_{i=1}^{n}L\big(f_\theta(x_i),y_i\big).$$
 
@@ -381,7 +381,7 @@ final: sl-explain-setup
 summary: |
   - Supervised learning fits a model $f_\theta$ to examples with inputs $x$ and known targets $y$. The model maps $x$ to a prediction $\hat y$.
   - A loss function scores how poorly a prediction matches its target. Squared error, $(\hat y-y)^2$, prevents positive and negative misses from cancelling and gives larger misses more weight.
-  - Training picks the parameters with the smallest average loss on the training examples, $\theta^\star=\arg\min_\theta\frac1n\sum_{i=1}^{n}L\big(f_\theta(x_i),y_i\big)$.
+  - Training seeks to lower average training loss. The setting that achieves the lowest possible loss is $\theta^\star=\arg\min_\theta\frac1n\sum_{i=1}^{n}L\big(f_\theta(x_i),y_i\big)$.
   - Regression predicts numerical quantities and classification predicts categories. We use held-out examples to estimate how well the model predicts on new data.
 
   **Next:** The vectors lesson shows how to hold a house's several measurements, such as size and bedrooms, in one ordered list.

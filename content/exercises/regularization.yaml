@@ -285,7 +285,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: With learning rate $\eta={{=e}}$ and penalty strength $\lambda={{=l}}$, weight decay multiplies each weight by what number on every step?
+    prompt: You train with gradient descent at learning rate $\eta={{=e}}$ and add the penalty $\lambda\sum_j w_j^2$ to the loss, where $\lambda={{=l}}$ and $w_j$ are the model weights. What is the multiplicative decay factor for each weight in one step?
     params:
       e: { min: 0.05, max: 0.2, step: 0.05 }
       l: { min: 0.1, max: 1, step: 0.1 }
@@ -305,7 +305,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: With $\eta=0.1$ and $\lambda=0.5$, a weight is $w={{=w}}$ and the data loss has slope $\partial L_{\text{data}}/\partial w={{=g}}$ there. What is the weight after one update with weight decay?
+    prompt: A model's weight is $w={{=w}}$. At this value the data loss has slope ${{=g}}$ with respect to $w$. Add the L2 penalty $0.5w^2$ to the loss. What is the new weight after one gradient descent step with learning rate $0.1$?
     params:
       w: { min: 1, max: 5, step: 0.5 }
       g: { min: -4, max: 4, step: 1 }
@@ -471,7 +471,7 @@ exercises:
         text: It gives the largest weight in the table.
         correct: false
         feedback: $\lambda=0$ gives the largest weight, $w=3$; a larger weight isn't the aim.
-    solution: Training loss always favours $\lambda=0$, so we compare validation losses instead, and $\lambda=0.5$ has the lowest, $0$.
+    solution: The unpenalised fit achieves the lowest possible loss on the training data. To choose a penalty, compare validation losses. Here $\lambda=0.5$ gives the lowest one, $0$.
   - id: rgp-diagnose-large
     dimension: conceptual
     type: mc
@@ -552,7 +552,7 @@ exercises:
         feedback: A penalty on the input weights does not include a separate bias term.
     solution:
       The bias moves every prediction by the same amount, so it can't make predictions swing between examples.
-      Shrinking it only adds error.
+      Penalising it pulls every prediction toward zero by shifting the intercept. This can introduce a systematic offset.
   - id: rgp-early-stop
     dimension: conceptual
     type: mc
@@ -584,7 +584,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: During training, dropout sets each unit's output to $0$ on half of the training steps, chosen at random. Why can this help the model do better on new examples?
+    prompt: During training, dropout gives each unit's output a $50\%$ chance of being set to $0$ each time it is computed. Why can this help the model do better on new examples?
     options:
       - id: a
         text: It shrinks every weight by a fixed fraction on each step.
@@ -644,7 +644,7 @@ exercises:
       - id: a
         text: Train with several larger values of $\lambda$ and compare their validation errors.
         correct: true
-        feedback: The gap says it overfits, so a stronger penalty may help, and validation picks how strong.
+        feedback: The gap suggests overfitting. Testing stronger penalties on the same validation emails can show whether they help.
       - id: b
         text: Lower $\lambda$ below $0$ so the model can fit even more closely.
         correct: false
@@ -657,7 +657,7 @@ exercises:
         text: Choose $\lambda$ on the test emails, because $20$ emails is too few to validate.
         correct: false
         feedback: Test emails stay untouched until one final score, however few examples there are.
-    solution: Training error $1\%$ with validation error $30\%$ means the model overfits its $20$ validation emails. Trying larger $\lambda$ values and keeping the one with the lowest validation error is the fix to test.
+    solution: The low training error and higher validation error suggest the model may be overfitting the training emails. Train with stronger penalties and compare the results on the same validation emails.
   - id: rg-l1-basics
     dimension: conceptual
     type: mc
@@ -738,9 +738,9 @@ exercises:
     prompt: A model has $50$ inputs, and you expect only a few of them to matter. Which penalty suits it best, and why?
     options:
       - id: a
-        text: L1, because it sets weights that don't help to exactly $0$.
+        text: L1, because it can leave some weights exactly $0$.
         correct: true
-        feedback: L1 switches off the unhelpful inputs and keeps the few that pay for their penalty.
+        feedback: L1 can favour a sparse model that uses fewer inputs.
       - id: b
         text: L2, because it sets weights that don't help to exactly $0$.
         correct: false

@@ -71,7 +71,7 @@ knowledge_points:
       3. **Read the continuation with greedy decoding.** Suppose the model's next-token probabilities after this prompt are $0.6$ for "positive", $0.3$ for "negative" and $0.05$ for "The", the likeliest other token, and every other token in the vocabulary shares the remaining $0.05$. Greedy decoding writes the token whose probability is highest.
          $$\max(0.6,\ 0.3,\ 0.05)=0.6\ \Rightarrow\ \text{positive}$$
 
-      The model has labelled the review without any training on this task. To label another review, we change only the middle line and run the model again with the same weights.
+      The model has labelled the review without another training run. To label another review, we change only the middle line and run the model again with the same weights.
     problems:
       - pr-task-basics
       - pr-task-self-explain
@@ -283,7 +283,7 @@ knowledge_points:
 
       We test a prompt the way we test a model. We keep some labelled examples out of the prompt and measure accuracy on them, since they play the part of held-out test text. We can compare a few wordings and orders this way. Choosing the best one on these examples makes its score a little optimistic, so check the chosen prompt again on fresh labelled examples.
 
-      A **benchmark** is a published test set used to compare models, and public benchmarks carry an extra risk. The GPT-3 paper checked for contamination, meaning test questions that also appeared in the pretraining text. A model that has seen the answers can score higher than its real ability.
+      A **benchmark** is a fixed set of test tasks and scoring rules used to compare models. Public benchmarks carry an extra risk. The GPT-3 paper checked for contamination, meaning test questions that also appeared in the pretraining text. A model that has seen the answers can score higher than it would on fresh questions.
 
       With many labelled examples and many predictions to make, fine-tuning is worth testing. It can improve accuracy and remove the need for a long prompt.
     worked: |

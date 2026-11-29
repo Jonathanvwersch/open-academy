@@ -738,7 +738,7 @@ exercises:
     knowledge_point: gauss-small-effects
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, why can adding many small random effects give a roughly Gaussian total, and what independence condition matters?"
+    prompt: "The classical central limit theorem applies to sums of many effects with the same distribution and finite variance. Why can their sum have a roughly Gaussian shape, and what independence assumption applies?"
     rubric:
       - id: point1
         criterion: "Explain that middle totals can be reached more ways than extreme totals, making a bell-like shape."

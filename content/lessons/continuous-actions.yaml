@@ -180,7 +180,7 @@ knowledge_points:
 
       For continuous actions, the log-derivative trick from our policy-gradients lesson still holds, using the area under the density curve in place of a sum over discrete moves. That means REINFORCE with baseline $b$ still needs $\nabla_\theta\ln\pi_\theta(a\mid s)$.
 
-      To find the gradient with respect to the mean $\mu$, differentiate $\ln\pi_\theta(a\mid s)=-\frac{(a-\mu)^2}{2\sigma^2}-\ln\sigma-\frac{1}{2}\ln(2\pi)$ while holding $\sigma$ fixed. The last two terms do not depend on $\mu$, so their derivatives are zero:
+      For the policy gradient, hold the sampled action $a$ fixed and ask how changing the policy would change its log density at that action. To vary the mean $\mu$, also hold $\sigma$ fixed. In $\ln\pi_\theta(a\mid s)=-\frac{(a-\mu)^2}{2\sigma^2}-\ln\sigma-\frac{1}{2}\ln(2\pi)$, only the first term depends on $\mu$.
       $$
       \begin{aligned}
       \frac{\partial\ln\pi_\theta(a\mid s)}{\partial\mu}&=-\frac{1}{2\sigma^2}\cdot 2(a-\mu)\cdot(-1) &&\text{apply the chain rule}\\
@@ -267,7 +267,7 @@ knowledge_points:
     explain: |
       ### Differentiating with respect to the log standard deviation
 
-      We also want the policy to learn how wide to explore. Because $\theta_\sigma$ is the stored parameter that gradient ascent updates, we substitute $\sigma=e^{\theta_\sigma}$ (so $\sigma^{-2}=e^{-2\theta_\sigma}$ and $\ln\sigma=\theta_\sigma$) into the log-density and differentiate with respect to $\theta_\sigma$:
+      We also want the policy to learn how widely to explore. Keep the action $a$ and mean $\mu$ fixed. Since gradient ascent updates the stored parameter $\theta_\sigma$, substitute $\sigma=e^{\theta_\sigma}$ and differentiate the log density with respect to $\theta_\sigma$.
       $$
       \begin{aligned}
       \ln\pi_\theta(a\mid s)&=-\frac{(a-\mu)^2}{2}e^{-2\theta_\sigma}-\theta_\sigma-\frac{1}{2}\ln(2\pi)\\

@@ -116,10 +116,10 @@ knowledge_points:
       Suppose our model predicts city A's prices exactly at these two sizes. Its predictions are 100 and 200 thousand dollars. In B the actual prices are 200 and 300.
 
       1. **Keep the predictions fixed.** Using the model in city B does not train it again, so it still predicts the same price at each size.
-      2. **Find the first error.** The first real B price is higher than the prediction.
-         $$200-100=100$$
-      3. **Find the second error.** The second house has the same price increase.
-         $$300-200=100$$
+      2. **Find the first absolute error.** Take the distance between the prediction and the sale price.
+         $$|100-200|=100$$
+      3. **Find the second absolute error.** The second house has the same price increase.
+         $$|200-300|=100$$
       4. **Average the B errors.** Both houses contribute the same distance.
          $$(100+100)/2=100$$
 

@@ -107,7 +107,7 @@ exercises:
       T: { min: 1000, max: 4000, step: 1000 }
       d: { min: 64, max: 128, step: 64 }
     answer_expr: 2*(4*T*d+4*T^2)/1e6
-    tolerance: { abs: 0.01 }
+    tolerance: { abs: 0.005000000001 }
     common_wrong:
       - {
           answer_expr: 2*(4*T*d+2*T^2)/1e6,
@@ -292,7 +292,7 @@ exercises:
       T: { min: 1000, max: 4000, step: 1000 }
       d: { min: 64, max: 128, step: 64 }
     answer_expr: 8*T*d/1e6
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0.000500000001 }
     common_wrong:
       - {
           answer_expr: 6*T*d/1e6,
@@ -529,7 +529,7 @@ exercises:
         "min(abs((u+a*p+c*q)/(l+a+c) - [l, u, a, c, p, q])) > 0.01",
       ]
     answer_expr: (u+a*p+c*q)/(l+a+c)
-    tolerance: { abs: 0.01 }
+    tolerance: { abs: 0.005000000001 }
     common_wrong:
       - {
           answer_expr: (u/l+(a*p+c*q)/(a+c))/2,
@@ -626,7 +626,7 @@ exercises:
     est_minutes: 3
     prompt: "One query's keys come in two blocks, and each value has one component. Block 1 has two keys with scores 0 and 0 and values 6 and 2. Block 2 has one key with score 2 and value 10. Working block by block, what is the attention output, to two decimal places?"
     answer: 8.7219
-    tolerance: { abs: 0.01 }
+    tolerance: { abs: 0.005000000001 }
     common_wrong:
       - {
           answer: 7,
@@ -795,7 +795,7 @@ exercises:
       m: { min: 0, max: 2 }
       k: { min: 0.5, max: 3, step: 0.5 }
     answer_expr: exp(-k)
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0.000500000001 }
     common_wrong:
       - {
           answer_expr: exp(k),
@@ -809,12 +809,12 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 3
-    prompt: "A kernel computes one query's softmax a block at a time. So far its largest score is 0 and its running sum of $e^{s_j-m}$ is $\\ell={{=l}}$. The next block has two keys, both with score {{=k}}. What is $\\ell$ after this block, measured from the new largest score? Keep at least three decimals in the rescaling factor and give two decimal places."
+    prompt: "A kernel computes one query's softmax a block at a time. So far its largest score is 0 and its running sum of $e^{s_j-m}$ is $\\ell={{=l}}$. The next block has two keys, both with score {{=k}}. What is $\\ell$ after this block, measured from the new largest score? Round only the final answer, to two decimal places."
     params:
       l: { min: 2, max: 6 }
       k: { min: 1, max: 2 }
     answer_expr: l*exp(-k)+2
-    tolerance: { abs: 0.01 }
+    tolerance: { abs: 0.005000000001 }
     common_wrong:
       - {
           answer_expr: l+2,
@@ -910,7 +910,7 @@ exercises:
     est_minutes: 3
     prompt: "A model's last layer gives a score for each of the 128,256 tokens in its vocabulary, and a kernel computes their softmax in two halves. The first half has largest score 3, and the sum of $e^{s-3}$ over its scores is 2.0. The second half has largest score 5, and the sum of $e^{s-5}$ over its scores is 1.5. What is the sum of $e^{s-5}$ over all the scores? Give two decimal places."
     answer: 1.7707
-    tolerance: { abs: 0.01 }
+    tolerance: { abs: 0.005000000001 }
     common_wrong:
       - {
           answer: 3.5,

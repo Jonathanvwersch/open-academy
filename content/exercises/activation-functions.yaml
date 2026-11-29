@@ -518,7 +518,7 @@ exercises:
     params:
       z: { min: -3, max: 3, step: 0.5 }
     constraints: ["z != 0"]
-    tolerance: { abs: 0.005 }
+    tolerance: { abs: 0.000500000001 }
     common_wrong:
       - {
           answer_expr: "1 / (1 + exp(z))",

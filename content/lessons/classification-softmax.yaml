@@ -262,23 +262,22 @@ knowledge_points:
     worked: |
       Let's take one gradient descent step for the dog, with scores 2, 1 and 0 and a learning rate of $\eta=1$, chosen so the change is easy to see. We'll change only the three biases to keep the arithmetic short. Each bias adds straight onto its own score, so updating a bias has the same effect as updating that score directly.
 
-      1. **Find the slopes.** Each slope is the class's probability minus its label, with label $(0,1,0)$.
-         $$0.67-0=0.67,\qquad0.24-1=-0.76,\qquad0.09-0=0.09$$
+      1. **Find the slopes.** Each slope is the class's probability minus its label, with label $(0,1,0)$. Keep the unrounded probabilities for the update.
+         $$\nabla_z L\approx(0.66524,-0.75527,0.09003)$$
 
       2. **Update the biases.** Subtract each class's slope from its bias. The dog's bias goes up and the other two go down. Each score changes by exactly the change to its own bias.
-         $$z_{\text{cat}}=2-0.67=1.33,\qquad z_{\text{dog}}=1+0.76=1.76,\qquad z_{\text{bird}}=0-0.09=-0.09$$
+         $$(z_{\text{cat}},z_{\text{dog}},z_{\text{bird}})\approx(1.33476,1.75527,-0.09003)$$
 
       3. **Recompute the dog's probability.** We raise $e$ to each new score and divide by the new total.
          $$\begin{aligned}
-         (e^{1.33},e^{1.76},e^{-0.09})&\approx(3.78,5.81,0.91) &&\text{raise }e\text{ to the new scores}\\
-         3.78+5.81+0.91&=10.50 &&\text{add the positive results}\\
-         p_{\text{dog}}&\approx\frac{5.81}{10.50}\approx0.553 &&\text{divide by the total}
+         (e^{z_{\text{cat}}},e^{z_{\text{dog}}},e^{z_{\text{bird}}})&\approx(3.79908,5.78502,0.91390) &&\text{raise }e\text{ to the new scores}\\
+         p_{\text{dog}}&\approx\frac{5.78502}{3.79908+5.78502+0.91390}\approx0.55106 &&\text{divide by the total}
          \end{aligned}$$
 
-      4. **Find the new loss.** Minus the natural log of the new probability.
-         $$L=-\ln0.553\approx0.59$$
+      4. **Find the new loss.** Take the negative natural log of the new probability.
+         $$L\approx-\ln0.55106\approx0.60$$
 
-      In one step the loss fell from $1.41$ to $0.59$, and the dog's $5.81$ now beats the cat's $3.78$, so the model would predict dog.
+      In one step the loss fell from about $1.41$ to $0.60$. Dog now has the highest score, so the model would predict dog.
     problems:
       [
         sm-grad-basics,

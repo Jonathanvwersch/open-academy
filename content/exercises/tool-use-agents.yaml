@@ -491,7 +491,7 @@ exercises:
     role: review
     difficulty: 3
     est_minutes: 1
-    prompt: "A user asks which model runs faster on their dataset. A tool returns the parameter counts, and a second tool can measure running time for a model on a named dataset. What should the agent use?"
+    prompt: "A user asks which of two models runs faster on their dataset. One tool returns parameter counts. Another measures running time on that dataset using the same hardware and settings for both models. What should the agent do?"
     options:
       - id: "a"
         text: "Compare the parameter counts of the two models."

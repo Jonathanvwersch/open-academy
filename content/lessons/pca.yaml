@@ -54,7 +54,7 @@ knowledge_points:
 
       2. **Centre each row.** Subtract $(30,40)$ from every row, which gives $(-10,-5)$, $(-2,-11)$, $(0,0)$, $(10,5)$ and $(2,11)$.
 
-      3. **Average the products.** Each entry adds the products over the five rows and divides by $n-1=4$.
+      3. **Divide by one less than the row count.** Each entry adds the products over the five rows and divides by $n-1=4$.
          $$\begin{aligned}
          S_{11}&=\tfrac14\left(100+4+0+100+4\right)=52\\
          S_{22}&=\tfrac14\left(25+121+0+25+121\right)=73\\
@@ -105,10 +105,10 @@ knowledge_points:
       $$\begin{aligned}
       \tfrac{1}{n-1}\textstyle\sum_i z_i^2&=\tfrac{1}{n-1}\textstyle\sum_i\left(u_1c_{i1}+u_2c_{i2}\right)^2 &&\text{definition of } z_i\\
       &=\tfrac{1}{n-1}\textstyle\sum_i\left(u_1^2c_{i1}^2+2u_1u_2c_{i1}c_{i2}+u_2^2c_{i2}^2\right) &&\text{expand the square}\\
-      &=u_1^2S_{11}+2u_1u_2S_{12}+u_2^2S_{22} &&\text{average each term}\\
+      &=u_1^2S_{11}+2u_1u_2S_{12}+u_2^2S_{22} &&\text{recognise sample covariances}\\
       &=u^\top S u &&\text{written as a matrix product}
       \end{aligned}$$
-      With $p$ features, every pair $j,k$ gives a term that averages to $u_ju_kS_{jk}$, and together they again make $u^\top Su$.
+      With $p$ features, every pair $j,k$ contributes $u_ju_kS_{jk}$ after summing over examples and dividing by $n-1$. Together these terms again make $u^\top Su$.
 
       ### The first principal component
 
@@ -182,7 +182,7 @@ knowledge_points:
     tldr: |
       - Keep the first few components and describe each example by its scores on them.
       - To rebuild an example, multiply each kept direction by its score, add these up, and add the mean.
-      - The rebuild's squared error, averaged over examples like a variance, equals the sum of the eigenvalues we dropped.
+      - Add the squared rebuild errors and divide by one less than the number of examples. The result equals the sum of the eigenvalues we dropped.
     explain: |
       ### Keeping the first few directions
 
@@ -198,7 +198,7 @@ knowledge_points:
       $$\hat x_i=\bar x+\sum_{m=1}^{k}z_{im}\,v_m$$
       Here $\hat x_i$, read "x-hat", is the rebuilt version of $x_i$, and $\bar x$ is the vector of feature means.
 
-      How much do we lose? Because $v_1,\dots,v_p$ are perpendicular unit vectors, a centred example splits exactly as $c_i=\sum_{m=1}^{p}z_{im}v_m$, just as $u$ did in the previous step. The rebuild keeps the pieces with $m\le k$, so the error $x_i-\hat x_i$ is the sum of the dropped pieces $z_{im}v_m$ with $m>k$. These are perpendicular with lengths $|z_{im}|$, so by Pythagoras the squared error is $\sum_{m>k}z_{im}^2$. Like a variance, we average squared errors by dividing their sum by $n-1$. Averaging $z_{im}^2$ this way gives the score variance from the previous step, which is $\lambda_m$:
+      How much do we lose? Because $v_1,\dots,v_p$ are perpendicular unit vectors, a centred example splits exactly as $c_i=\sum_{m=1}^{p}z_{im}v_m$, just as $u$ did in the previous step. The rebuild keeps the pieces with $m\le k$, so the error $x_i-\hat x_i$ is the sum of the dropped pieces $z_{im}v_m$ with $m>k$. These are perpendicular with lengths $|z_{im}|$, so by Pythagoras the squared error is $\sum_{m>k}z_{im}^2$. To put that error on the same scale as sample variance, sum over examples and divide by $n-1$. For each dropped component, this gives its score variance $\lambda_m$.
       $$\frac{1}{n-1}\sum_{i=1}^{n}\|x_i-\hat x_i\|^2=\lambda_{k+1}+\dots+\lambda_p$$
       Here $\|\cdot\|$ is the length of a vector.
 
@@ -240,7 +240,7 @@ knowledge_points:
       3. **Measure the error.** The actual row is $(20,35)$, so the difference is $(-4,3)$.
          $$\|x_1-\hat x_1\|^2=(-4)^2+3^2=25$$
 
-      4. **Average over all users.** The other rows give squared errors $25$, $0$, $25$ and $25$ in the same way. As for a variance, divide their sum by $n-1=4$.
+      4. **Combine the errors across users.** The other rows give squared errors $25$, $0$, $25$ and $25$ in the same way. Add all five errors and divide by $n-1=4$, as we do for sample variance.
          $$\frac{25+25+0+25+25}{4}=25=\lambda_2$$
 
       The picture uses centred coordinates, so the drops land at $\hat x_i-\bar x$, such as $(24,32)-(30,40)=(-6,-8)$. Each orange drop joins a point to its rebuild. Every drop has length $5$, so its squared length is the $25$ above, and the drops are all parallel to $v_2$. One number per user keeps the position along $v_1$ and loses only the smaller spread along $v_2$.
@@ -278,7 +278,7 @@ knowledge_points:
     explain: |
       ### Proportion of variance explained
 
-      Keeping $k$ components leaves a rebuild error of $\lambda_{k+1}+\dots+\lambda_p$, and we compare that loss with the **total variance**, the sum of the feature variances $S_{11}+\dots+S_{pp}$. A centred example splits as $c_i=\sum_m z_{im}v_m$ along perpendicular unit vectors, so $\|c_i\|^2=\sum_m z_{im}^2$. Average both sides, dividing by $n-1$. On the left, $\|c_i\|^2=c_{i1}^2+\dots+c_{ip}^2$, which averages to $S_{11}+\dots+S_{pp}$. On the right, each $z_{im}^2$ averages to $\lambda_m$. So
+      Keeping $k$ components leaves a rebuild error of $\lambda_{k+1}+\dots+\lambda_p$, and we compare that loss with the **total variance**, the sum of the feature variances $S_{11}+\dots+S_{pp}$. A centred example splits as $c_i=\sum_m z_{im}v_m$ along perpendicular unit vectors, so $\|c_i\|^2=\sum_m z_{im}^2$. Sum both sides over examples and divide by $n-1$. On the left this gives the sum of the feature variances, since $\|c_i\|^2=c_{i1}^2+\dots+c_{ip}^2$. On the right it gives the sum of the score variances, which are the eigenvalues.
       $$S_{11}+\dots+S_{pp}=\lambda_1+\dots+\lambda_p$$
 
       The **proportion of variance explained** (PVE) by component $m$ is its share of that total:
@@ -330,7 +330,7 @@ knowledge_points:
       2. **Find each PVE.** Divide each eigenvalue by the total.
          $$\text{PVE}_1=\frac{100}{125}=0.8,\qquad \text{PVE}_2=\frac{25}{125}=0.2$$
 
-      3. **Read off the loss.** Keeping one component keeps $80\%$ of the variance. The missing $20\%$ is $\lambda_2=25$ out of $125$, and $25$ is the average squared rebuild error found in the previous step.
+      3. **Read off the loss.** Keeping one component keeps $80\%$ of the variance. The missing $20\%$ is $\lambda_2=25$ out of $125$. That $25$ is the sum of the squared rebuild errors divided by $n-1$, as we found in the previous step.
 
       In plain Python, the same steps are:
 
