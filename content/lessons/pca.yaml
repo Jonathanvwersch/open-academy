@@ -6,7 +6,7 @@ recap:
   - concept: eigen-svd
     text: "An eigenvector of a square matrix $A$ is a nonzero vector $v$ with $Av=\\lambda v$, and $\\lambda$ is its eigenvalue. For any matrix $B$, the matrix $B^\\top B$ is symmetric and always has a full set of perpendicular unit eigenvectors."
   - concept: covariance
-    text: "For a table with $n$ rows, the sample covariance of two columns multiplies their paired deviations from the mean, adds the products and divides by $n-1$. The covariance matrix holds the covariance of every pair of columns, with each column's variance on the diagonal."
+    text: "For $n$ rows, the sample covariance of two columns adds the products of their paired deviations from the mean and divides by $n-1$. The covariance matrix holds every pair's covariance, with each column's variance on the diagonal."
 where_this_fits: |
   ### What is principal component analysis?
 
