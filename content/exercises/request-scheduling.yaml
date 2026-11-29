@@ -56,6 +56,9 @@ exercises:
     prompt: "A model server has {{= total }} KV cache blocks, each holding four tokens. Running requests occupy {{= used }} blocks. A waiting request with a seven-token prompt can start if its prompt fits; assume its blocks are separate from all others. How many blocks will still be free right after allocating its prompt cache?"
     params:
       { "total": { "min": 18, "max": 20, "step": 1 }, "used": { "min": 10, "max": 12, "step": 1 } }
+    constraints:
+      - total - used - 2 != 4
+      - total - used - 2 != 7
     answer_expr: "total - used - 2"
     tolerance: { "abs": 0 }
     common_wrong:
@@ -375,6 +378,9 @@ exercises:
         "c": { "min": 1, "max": 2, "step": 1 },
         "d": { "min": 2, "max": 4, "step": 1 },
       }
+    constraints:
+      - round(100 * (a + c) / (a + b + c + d)) != 40
+      - round(100 * (a + c) / (a + b + c + d)) != 50
     answer_expr: "round(100 * (a + c) / (a + b + c + d))"
     tolerance: { "abs": 0 }
     common_wrong:
