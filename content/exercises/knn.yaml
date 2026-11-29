@@ -348,7 +348,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "Complete the return line of this plain Python k-NN regression function so it returns the mean target of the $k$ nearest training examples."
+    prompt: "Complete the return line of this plain Python k-NN regression function so it returns the mean target of the $k$ nearest training examples. Use `target` (or `y`, or `item[1]`) to read each neighbour's target."
     code: |
       def knn_regress(train, query, k):
           def sq_dist(a, b):
@@ -1170,7 +1170,7 @@ exercises:
     role: review
     difficulty: 2
     est_minutes: 2
-    prompt: "Complete the plain Python function `sq_dist` so it returns the squared Euclidean distance between two equal-length feature tuples `a` and `b`."
+    prompt: "Complete the plain Python function `sq_dist` so it returns the squared Euclidean distance between two equal-length feature tuples `a` and `b`. Use `ai, bi` with `zip(a, b)` (or index `i` with `range(len(a))`)."
     code: |
       def sq_dist(a, b):
           return ____
