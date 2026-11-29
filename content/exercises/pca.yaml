@@ -1151,7 +1151,7 @@ exercises:
         text: Find the 10 original features that matter most for listeners.
         correct: false
         category: misunderstood_definition
-        feedback: Each component mixes all $300$ features, and PCA has no information about listeners. It finds directions of greatest variance.
+        feedback: A component is usually a mix of many features, and PCA has no information about listeners. It finds directions of greatest variance.
       - id: d
         text: Find a curve that passes through every song.
         correct: false
