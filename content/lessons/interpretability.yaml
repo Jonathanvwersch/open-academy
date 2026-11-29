@@ -35,7 +35,7 @@ knowledge_points:
 
       $$h = \sum_j a_j w_j.$$
 
-      Our toy attention-only transformer has no MLP sublayer, one head, no biases, and no normalization. For "Paris is in", we predict at the last token, "in". A destination can attend to itself, so we use "Paris" and "in" as the only sources. Rather than computing the two paths, we choose the weights and write vectors by hand. The diagram pairs each green weight with its blue write vector.
+      Our toy attention-only transformer has no MLP sublayer, one head, no biases, and no normalization. For "Paris is in", we predict at the last token, "in", which can attend to itself. To keep the arithmetic short, we leave "is" out before scoring, so softmax would give positive weights to both allowed sources, "Paris" and "in". We choose their weights and write vectors by hand. The diagram pairs each green weight with its blue write vector.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 172" aria-label="“Paris” has weight 0.75 and write vector (4, 0). “in” has weight 0.25 and write vector (0, −4). Multiply each vector by its weight and then add to get the head output (3, −1).">
