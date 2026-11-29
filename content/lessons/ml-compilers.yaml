@@ -109,7 +109,7 @@ knowledge_points:
     explain: |
       ### Three kernels on one big tensor
 
-      Language models often chain operations that touch every entry in an array. To see what fusing such operations saves, use a short made-up chain on an H100 GPU with bandwidth of 3.35 TB/s.
+      Language models often chain operations that touch every entry in an array. To see what fusing such operations saves, use a short made-up chain on an H100 SXM GPU with bandwidth of 3.35 TB/s.
 
       We'll run a made-up chain, multiply by 2, add 1 and square, on 50 million 16-bit numbers. At 2 bytes per number, the tensor is 100 MB, where 1 MB is $10^6$ bytes. Under our eager model, each of three kernels reads 100 MB from HBM and writes 100 MB back, as on the left. Fused, the chain reads $x$ once and writes $y$ once, keeping in-between values on chip. Assume both versions round in the same order and to the same format, so we're changing only where the intermediate numbers are kept.
 

@@ -10,7 +10,7 @@ where_this_fits: |
 
   A GPU (graphics processing unit) is a chip with thousands of calculators working together and its own memory for model weights.
 
-  We'll check whether the weights fit and how memory speed limits decoding for a chat assistant that runs the 8-billion-parameter model Llama 3 8B on one NVIDIA H100 GPU.
+  We'll check whether the weights fit and how memory speed limits decoding for a chat assistant that runs the 8-billion-parameter model Llama 3 8B on one NVIDIA H100 SXM GPU.
 
   Arithmetic intensity measures floating-point operations per byte moved. The GPU's ops:byte ratio divides its peak operations per second by its memory bandwidth in bytes per second. Below that ratio, reading data takes longer than the arithmetic.
 knowledge_points:
@@ -306,7 +306,7 @@ final: gib-explain-gpu
 summary: |
   - A model's weights take its number of parameters times the bytes per number, $N\times b$: 4 bytes at FP32, 2 at FP16 and BF16, 1 at INT8 and 0.5 at INT4. Llama 3 8B needs 32, 16 and 8 GB at FP32, FP16 and INT8.
   - The weights must fit in the GPU's main memory, HBM (80 GB on an H100), with room left for each conversation's working memory.
-  - The chip's fast SRAM holds only about a tenth of a gigabyte, so the weights stay in HBM, and every number must come from HBM at up to the memory bandwidth (about 3.35 TB/s on an H100).
+  - The chip's fast SRAM holds only about a tenth of a gigabyte, so the weights stay in HBM, and every number must come from HBM at up to the memory bandwidth (about 3.35 TB/s on an H100 SXM).
   - Decoding reads every weight for each token but does only about 2 FLOPs per parameter, so one conversation's speed is at most memory bandwidth divided by weight bytes, about 209 tokens/s for Llama 3 8B at BF16. A batch of $B$ shares each read, so total tokens/s grows about $B$ times until the maths catches up.
 
   **Next:** The next lesson measures each conversation's working memory and adds it to every decode step's memory reads.

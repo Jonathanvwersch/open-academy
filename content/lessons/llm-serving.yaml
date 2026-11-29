@@ -370,7 +370,7 @@ knowledge_points:
 
       Here a layer has 8 experts spread over 4 GPUs, two on each. A token whose router picks experts 3 and 6 is sent to GPU 2 and GPU 3. Those two experts run there, and their outputs are sent back and combined before the next layer. Each GPU stores only a quarter of the expert weights. The cost is moving tokens between GPUs in every expert layer. Also, a GPU whose experts are picked more often gets more work than the others and slows the step for everyone, because the next layer waits until all the chosen experts have finished.
     worked: |
-      Let's compare one GPU, two replicas and tensor parallelism over two GPUs for Llama 3 8B, whose weights take 16 GB, on H100s that read memory at about 3.35 TB/s. Compare both the token gap and the space left for caches.
+      Let's compare one GPU, two replicas and tensor parallelism over two GPUs for Llama 3 8B, whose weights take 16 GB, on H100 SXM GPUs that read memory at about 3.35 TB/s. Compare both the token gap and the space left for caches.
 
       1. **Time one decode step on one GPU.** The step has to read all the weights.
          $$\frac{16\text{ GB}}{3.35\text{ TB/s}}\approx4.8\text{ ms}.$$
