@@ -23,11 +23,7 @@ knowledge_points:
     explain: |
       ### Combine the bell curves
 
-      Let $x$ be a numerical score and $K$ the number of bells. Each bell is called a **component**. For component number $k$, write $w_k$ for its mixture weight and $g_k(x)$ for its Gaussian height at $x$.
-      A **Gaussian mixture model** with $K$ components has density
-      $$p(x)=\sum_{k=1}^{K}w_k g_k(x).$$
-      The weights are nonnegative and sum to one. In one dimension, component $k$ has mean $\mu_k$, positive standard deviation $\sigma_k$, and variance $\sigma_k^2$. Its Gaussian height is
-      $$g_k(x)=\frac{e^{-(x-\mu_k)^2/(2\sigma_k^2)}}{\sigma_k\sqrt{2\pi}}.$$
+      A **Gaussian mixture model** adds Gaussian densities with nonnegative weights that sum to one. Each bell is called a **component**.
 
       We can describe how the scores arise even though the text model itself doesn't pick a bell. Imagine picking a kind of pair, such as two unrelated articles, then drawing its score from that group's bell. When we see only the score, the group it came from is a **hidden variable**.
 
@@ -54,6 +50,13 @@ knowledge_points:
       ```
 
       Each original bell has area one, so its weighted area equals its weight. The areas add to one. A probability is the area over a range of scores. A single exact score has zero width and therefore zero probability.
+
+      ### Write the mixture as a formula
+
+      Let $x$ be a score and $K$ the number of bells. Multiply the height $g_k(x)$ of bell $k$ by its weight $w_k$ and add these terms to get the mixture height $p(x)$.
+      $$p(x)=\sum_{k=1}^{K}w_k g_k(x).$$
+      In one dimension, bell $k$ has mean $\mu_k$, positive standard deviation $\sigma_k$, and variance $\sigma_k^2$. Its Gaussian height is
+      $$g_k(x)=\frac{e^{-(x-\mu_k)^2/(2\sigma_k^2)}}{\sigma_k\sqrt{2\pi}}.$$
     worked: |
       Let's find the mixture height at the midpoint, score $2$.
 
@@ -215,7 +218,7 @@ knowledge_points:
 
       Divide each candidate weighted height by its fixed responsibility. Averaging these ratios by responsibility cancels the division and gives $p(x_i)$. The log of an average is at least the average of the logs. Add these average logs across scores to get a **lower bound** on $\ell$:
       $$\sum_{i=1}^{N}\sum_{k=1}^{K}r_{ik}\ln\frac{w_k g_k(x_i)}{r_{ik}}.$$
-      Before the refit, the E-step formula makes each ratio at $x_i$ equal $p(x_i)$, so the bound equals $\ell$. The bound adds only fixed responsibility terms to the expected log-likelihood. Maximising that likelihood cannot lower the bound. The new score is at least the new bound, so it cannot fall.
+      Before the refit, the E-step formula makes each ratio at $x_i$ equal $p(x_i)$, so the bound equals $\ell$. Split the log of the ratio: the bound is the expected log-likelihood plus the sum of the terms $-r_{ik}\ln r_{ik}$. Those terms stay fixed in the M-step. Maximising the expected log-likelihood cannot lower the bound, so the new score cannot fall.
 
       This assumes exact responsibilities and a refit that maximises the expected log-likelihood within the model. Stop when the gain in one round falls below a small cutoff you choose.
 
@@ -237,6 +240,36 @@ knowledge_points:
          $$\ell_{\rm new}-\ell_{\rm old}\approx -4.188-(-4.634)=0.446.$$
 
       The new bells put more density at the two scores. We can now use those bells to start another E-step.
+
+      Here's the same E-step and M-step in Python. Since the starting bells have the same spread, we can drop their common height factor in the E-step: it cancels when we divide by the total. A list comprehension makes one entry per bell, and `zip` pairs each score with its responsibility.
+
+      ```python
+      scores = [0, 4]
+      centres = [0, 4]
+      weights = [0.5, 0.5]
+      variance = 8 / 1.0986122886681098  # ln(3)
+      e = 2.718281828459045
+
+      responsibilities = []
+      for score in scores:
+          parts = [weight * e ** (-(score - centre) ** 2 / (2 * variance))
+                   for weight, centre in zip(weights, centres)]
+          total = sum(parts)
+          responsibilities.append([part / total for part in parts])
+
+      for k in range(len(centres)):
+          shares = [row[k] for row in responsibilities]
+          count = sum(shares)
+          weight = count / len(scores)
+          centre = sum(share * score for score, share in zip(scores, shares)) / count
+          squared_distances = [share * (score - centre) ** 2
+                               for score, share in zip(scores, shares)]
+          updated_variance = sum(squared_distances) / count
+          print(round(weight, 2), round(centre, 2), round(updated_variance, 2))
+
+      # 0.5 1.0 3.0
+      # 0.5 3.0 3.0
+      ```
     problems:
       [
         gmm-cycle-basics,
