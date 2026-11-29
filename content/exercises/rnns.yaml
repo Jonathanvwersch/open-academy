@@ -74,7 +74,17 @@ exercises:
       h = 0
       for x in [3, -1, 0]:
           h = ____
-    accept: ["max(0, 2 * h + x)", "max(0, (2 * h) + x)", "max(0, h * 2 + x)", "max(0, (h * 2) + x)"]
+    accept:
+      [
+        "max(0, 2 * h + x)",
+        "max(0, (2 * h) + x)",
+        "max(0, h * 2 + x)",
+        "max(0, (h * 2) + x)",
+        "max(0, (2 * h + x))",
+        "max(0, ((2 * h) + x))",
+        "max(0, (h * 2 + x))",
+        "max(0, ((h * 2) + x))",
+      ]
     solution: "The score is `2 * h + x`, where `h` still holds the previous state. ReLU returns the greater of zero and that score."
   - id: rnn-state-vector
     dimension: math
@@ -196,7 +206,8 @@ exercises:
           q = g if states[t] > 0 else 0
           dw += ____
           g = w * q
-    accept: ["q * states[t - 1]", "q * (states[t - 1])"]
+    accept:
+      ["q * states[t - 1]", "q * (states[t - 1])", "(q * states[t - 1])", "(q * (states[t - 1]))"]
     solution: "The current score used the weight to multiply `states[t - 1]`, so that previous state is the local derivative. Multiply it by `q` before adding the contribution to `dw`."
   - id: rnn-backward-read
     dimension: implementation
