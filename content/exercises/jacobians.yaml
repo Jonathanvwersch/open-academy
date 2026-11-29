@@ -188,20 +188,20 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 0.5
-    prompt: "A model computes several predictions and uses them to produce one loss. What does the full Jacobian of that loss with respect to the original inputs contain?"
+    prompt: "A model computes several scores and uses them to produce one loss. What does the full Jacobian of that loss with respect to the original inputs contain?"
     options:
       - id: a
-        text: "One row of loss rates, one entry for each prediction"
+        text: "One row of loss rates, one entry for each score"
         correct: false
-        feedback: "That is the Jacobian of the loss with respect to the predictions."
+        feedback: "That is the Jacobian of the loss with respect to the scores."
       - id: b
         text: "One row of loss rates, one entry for each input"
         correct: true
         feedback: The single loss is the output, and each original input has its own rate.
       - id: c
-        text: "One row of prediction rates for each prediction"
+        text: "One row of score rates for each score"
         correct: false
-        feedback: "That describes the prediction Jacobian. The model has a single loss output."
+        feedback: "That describes the score Jacobian. The model has a single loss output."
     solution: "The full loss Jacobian has one row for the loss and a column for every original input."
   - id: jac-loss-self
     dimension: conceptual
@@ -221,9 +221,9 @@ exercises:
         correct: false
         feedback: "A partial derivative in the first input holds the second input fixed."
       - id: c
-        text: "The two targets change along with the predictions."
+        text: "The two targets change along with the scores."
         correct: false
-        feedback: "The targets stay fixed when we differentiate the prediction gaps."
+        feedback: "The targets stay fixed when we differentiate the gaps between scores and targets."
     solution: "There are two routes from the first input to the loss, one through each score. Each product gives one route's contribution."
   - id: jac-loss-compute
     dimension: math
@@ -251,7 +251,7 @@ exercises:
     prompt: "A model uses scores $s$ and $t$ to compute its loss. At one input, increasing input $x$ alone raises both scores. Through score $s$ the contribution to the loss rate in $x$ is $3$; through score $t$ it is $-5$. What happens to the loss for a small increase in $x$?"
     options:
       - id: a
-        text: "It rises because both predictions rise."
+        text: "It rises because both scores rise."
         correct: false
         feedback: "A score can rise while its contribution makes the loss fall."
       - id: b
@@ -289,9 +289,9 @@ exercises:
         correct: false
         feedback: "Rows correspond to the program's outputs, which are its scores."
       - id: c
-        text: "The diagonal of the Jacobian"
+        text: "The whole Jacobian"
         correct: false
-        feedback: "A diagonal changes both the input and the output index together."
+        feedback: "The whole matrix gives rates for all settings. Only one setting is varying here."
     solution: "The setting identifies one input column. The entries down it give a rate for every score."
   - id: jac-review-point
     dimension: conceptual
@@ -365,14 +365,14 @@ exercises:
     prompt: "In one or two sentences, what kind of entries does a Jacobian hold, and how are they arranged?"
     rubric:
       - id: entries
-        criterion: "State that the entries are first partial derivatives at the same input point."
+        criterion: "State that each entry comes from differentiating an output once with respect to an input, at the same input point."
         weight: 1
         required: true
       - id: layout
         criterion: "State that the Jacobian has one row per output and one column per input."
         weight: 1
         required: true
-    exemplar: "A Jacobian collects first partial derivatives at the same input point. Rows are indexed by outputs and columns by inputs."
+    exemplar: "A Jacobian collects partial derivatives taken once at the same input point. Rows are indexed by outputs and columns by inputs."
   - id: jac-recall-rows-contrast
     dimension: conceptual
     type: mc
@@ -381,7 +381,7 @@ exercises:
     target_seconds: 30
     est_minutes: 0.5
     knowledge_point: jac-collect-rates
-    prompt: "A classifier returns several scores. Which object keeps the input slopes of all those scores together without combining the scores?"
+    prompt: "A model returns several scores. Which object keeps the input slopes of all those scores together without combining the scores?"
     options:
       - id: a
         text: "The gradient of the first score"

@@ -343,6 +343,11 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math]
     prereqs: [{ id: chain-rule }, { id: gradients }, { id: matrices }]
+    encompassings:
+      - { id: chain-rule, weight: 0.15 }
+      - { id: gradients, weight: 0.02 }
+      - { id: matrices, weight: 0.13 }
+      - { id: partial-derivatives, weight: 0.15 }
     objectives:
       - {
           text: "Explain what a Jacobian's rows, columns and entries represent",
