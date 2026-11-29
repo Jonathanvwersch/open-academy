@@ -1,0 +1,218 @@
+concept: kernels
+version: 1
+objective: |
+  **Goal:** use kernels to compute feature dot products, score a new input and rule out an invalid kernel.
+where_this_fits: |
+  ### What is a kernel?
+
+  A kernel is a function that returns the inner product of two inputs after the same transformation has been applied to both. For ordinary vectors, this is the dot product you get by multiplying matching entries and adding.
+
+  Suppose a spam classifier picks up on messages that use the words “free” and “winner” together. A new feature could multiply their word counts, so it grows when both words appear often. If the model tracks many words, listing features for every pair is expensive. A kernel can compare two messages using all those products without building either list.
+knowledge_points:
+  - id: kernels-dot-products
+    title: Compare inputs with new features
+    key_prereqs: [dot-product]
+    tldr: |
+      - Use the same rule to turn each input into a new vector of features.
+      - The kernel gives the dot product of those two vectors.
+      - For some rules, you can get that same dot product without building either new vector.
+    explain: |
+      ### A function of two inputs
+
+      A **feature map** $\psi$ sends each input $x$ to a vector $\psi(x)$. The vector's entries are the new features, and we call the space of these vectors the **feature space**. A **kernel** $k$ takes two inputs $x$ and $z$ and returns the number
+
+      $$k(x,z)=\langle\psi(x),\psi(z)\rangle.$$
+
+      The brackets mean an **inner product**. For finite vectors of real numbers, that's the ordinary dot product. The simplest case is the **linear kernel**, which compares inputs on their original features and gives $k(x,z)=x\cdot z$.
+
+      ### Two ways to compare the same examples
+
+      The **quadratic polynomial kernel** is $k(x,z)=(x\cdot z+r)^2$ for a fixed constant $r\geq0$. A positive $r$ also gives weight to the original features. We'll use $r=0$ to see how squaring gives the pair features from the opening.
+
+      Multiply each word count by itself and by the other count in the message. The counts $x_1$ and $x_2$ give $\psi(x)=(x_1^2,x_1x_2,x_2x_1,x_2^2)$. We keep both orders of the middle pair because both appear in the expansion below.
+
+      The diagram compares messages $x=(1,2)$ and $z=(2,1)$. On top, we dot the four-entry vectors from the feature map. Swapping the counts from $x$ to $z$ swaps which square gives $1$ and which gives $4$. At the bottom, we square the dot product of the original counts.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 144" aria-label="Two routes from the same message vectors. Top: take the dot product of the mapped vectors (1, 2, 2, 4) and (4, 2, 2, 1). Bottom: square the dot product of the original vectors (1, 2) and (2, 1). Both give 16.">
+        <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" fill="#171717">
+          <text x="14" y="25">Dot the mapped vectors</text>
+          <text x="14" y="52">(1, 2, 2, 4) · (4, 2, 2, 1)</text>
+          <path d="M230 47 H324 l-8 -5 M324 47 l-8 5" fill="#3b82f6" fill-opacity="0" stroke="#3b82f6" stroke-width="2"/>
+          <text x="341" y="52">16</text>
+          <path d="M14 70 H386" stroke="#d4d4d4"/>
+          <text x="14" y="97">Square the original dot product</text>
+          <text x="14" y="124">[(1, 2) · (2, 1)]²</text>
+          <path d="M230 119 H324 l-8 -5 M324 119 l-8 5" fill="#3b82f6" fill-opacity="0" stroke="#3b82f6" stroke-width="2"/>
+          <text x="341" y="124">16</text>
+        </g>
+      </svg>
+      ```
+
+      Why do the routes agree? Let $a=x_1z_1$ and $b=x_2z_2$. To square $a+b$, multiply each term of the first factor by each term of the second.
+
+      $$(x\cdot z)^2=(a+b)(a+b)=a^2+ab+ba+b^2.$$
+
+      These are the four products in the mapped dot product. The second entries give $(x_1x_2)(z_1z_2)=(x_1z_1)(x_2z_2)=ab$. The third entries give $ba$.
+
+      ### Skip the feature vectors
+
+      The **kernel trick** is to get the new dot product directly from the original inputs. With $d$ counts, each pairs with all $d$ counts, so the map gives $d^2$ entries. Working with just $d$ entries and one squaring saves multiplications as the number of counts grows.
+
+      Be careful to square the whole sum. Squaring the two original dot-product terms separately gives $2^2+2^2=8$. Both middle terms are missing.
+    worked: |
+      Let's compare the same two message vectors, $x=(1,2)$ and $z=(2,1)$, using both routes.
+
+      1. **Build and compare the feature vectors.** Pair every count with every count within its own message, then take the dot product across messages.
+         $$\psi(x)=(1,2,2,4),\qquad \psi(z)=(4,2,2,1).$$
+         $$\psi(x)\cdot\psi(z)=1\cdot4+2\cdot2+2\cdot2+4\cdot1=16.$$
+
+      2. **Use the shortcut.** Take the original dot product and square the total.
+         $$k(x,z)=(1\cdot2+2\cdot1)^2=4^2=16.$$
+
+      The shortcut gives the same comparison without building either four-entry vector.
+    problems:
+      [
+        kernels-dot-basics,
+        kernels-dot-self,
+        kernels-dot-template,
+        kernels-dot-error,
+        kernels-dot-transfer,
+      ]
+  - id: kernels-nearby-scores
+    title: Score an input using distances
+    key_prereqs: [vectors, dot-product]
+    tldr: |
+      - You can compare two inputs based on how far apart they are.
+      - One number in the comparison formula controls how fast the result drops with distance.
+      - To score a new input, multiply each comparison by a weight, then add the results and a constant.
+    explain: |
+      ### Turn distance into a comparison
+
+      A **Gaussian kernel**, also called a **radial basis function (RBF) kernel**, is
+
+      $$k(x,z)=\exp\!\bigl(-\gamma\|x-z\|^2\bigr).$$
+
+      Here $x$ and $z$ are input vectors and $\|x-z\|^2$ is their squared straight-line distance. Subtract matching entries, square the differences and add them. With a single entry, there's just one squared difference. The function $\exp(t)$ means $e^t$. The parameter $\gamma$ is a positive number we choose. It controls how quickly the value falls from $1$ toward $0$ as the distance grows.
+
+      This formula equals an inner product in a feature space with infinitely many coordinates. Think of multiplying the first matching pair, then the next, and so on. As we add more terms, the total approaches the value given by the distance formula.
+
+      Choose $\gamma=\ln 2$ so we can use powers of $2$. Write $s$ for the distance and use the power rule $e^{ab}=(e^a)^b$.
+
+      $$\exp(-(\ln 2)s^2)=(\exp(\ln 2))^{-s^2}=2^{-s^2}.$$
+
+      Doubling $\gamma$ doubles the exponent. By the same power rule, $e^{2t}=(e^t)^2$, so a comparison between $0$ and $1$ gets smaller. The chart picks distances $0$, $1$ and $\sqrt2$ to give squared distances $0$, $1$ and $2$.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 215" aria-label="Gaussian comparisons at distances zero, one and square root of two. For gamma equal to ln 2 the values are 1, 1/2 and 1/4. For gamma equal to 2 ln 2 they are 1, 1/4 and 1/16. Bars use the same vertical scale.">
+        <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" fill="#171717">
+          <rect x="24" y="14" width="14" height="14" fill="#3b82f6"/>
+          <text x="46" y="27">γ = ln 2</text>
+          <rect x="178" y="14" width="14" height="14" fill="#f59e0b"/>
+          <text x="200" y="27">γ = 2 ln 2</text>
+          <path d="M20 150 H380" stroke="#737373"/>
+          <path d="M62 150 V54 M178 150 V102 M294 150 V126" stroke="#3b82f6" stroke-width="24"/>
+          <path d="M104 150 V54 M220 150 V126 M340 150 V144" stroke="#f59e0b" stroke-width="24"/>
+          <g text-anchor="middle">
+            <text x="62" y="48">1</text><text x="104" y="48">1</text>
+            <text x="178" y="96">1/2</text><text x="220" y="120">1/4</text>
+            <text x="294" y="120">1/4</text><text x="340" y="137">1/16</text>
+            <text x="83" y="173">0</text><text x="199" y="173">1</text><text x="317" y="173">√2</text>
+            <text x="200" y="201">Distance between inputs</text>
+          </g>
+        </g>
+      </svg>
+      ```
+
+      ### Give each comparison a signed weight
+
+      A **support vector machine (SVM)** is a classifier with a **decision boundary** where its score is zero and its prediction changes. Training aims for a large **margin**, the distance from that boundary to either edge of a band around it. It penalises examples inside the band or on the wrong side. We'll encode wanted messages as $+1$ and unwanted ones as $-1$ so the score's sign tells us the predicted class.
+
+      The SVM starts with a linear score on the mapped features. Its feature weights form a vector that SVM training lets us write as a weighted sum of mapped training vectors. The score uses a dot product with that sum. We can take the dot product with each term separately, so each term needs just a kernel comparison with a training vector $z_i$ and its learned weight $a_i$. Then add the learned bias $b$.
+
+      $$f(x)=b+\sum_i a_i\,k(x,z_i).$$
+
+      Examples on the correct side beyond the margin get zero weight. Training vectors with nonzero weights are called **support vectors**. A positive score predicts class $+1$ and a negative score predicts class $-1$.
+    worked: |
+      Let's score messages using one feature, how often the word “free” appears. A new message has count $1$. Suppose training gave us support vectors with counts $0$ and $3$ and weights $1$ and $-1$ respectively. Use $\gamma=\ln 2$ and bias $b=0$.
+
+      1. **Compare the message with both support vectors.** For each comparison, square the distance in the exponent.
+         $$k(1,0)=2^{-(1-0)^2}=\tfrac12,\qquad k(1,3)=2^{-(1-3)^2}=\tfrac1{16}.$$
+
+      2. **Apply the weights and read the sign.** The sign of each learned weight determines whether its comparison raises or lowers the score.
+         $$f(1)=0+1\cdot\tfrac12+(-1)\cdot\tfrac1{16}=\tfrac7{16}.$$
+
+      The score is positive, so the prediction is class $+1$. Both weights have the same size. The nearer example has a larger kernel value, so its term has a bigger effect.
+    problems:
+      [
+        kernels-rbf-basics,
+        kernels-rbf-self,
+        kernels-rbf-template,
+        kernels-rbf-score,
+        kernels-rbf-transfer,
+      ]
+  - id: kernels-validity
+    title: Check a proposed kernel
+    key_prereqs: [matrices, dot-product]
+    tldr: |
+      - Put the comparisons for a set of inputs in a square table.
+      - Swapping a pair must give the same comparison.
+      - The test with a vector of weights must give zero or more for any choice of weights.
+      - A table that fails either check rules out the function.
+    explain: |
+      ### Put every pair in a table
+
+      Suppose a search team designs a comparison for pairs of typed queries. Before using it in an SVM, the team wants to know if it could come from inner products. A **kernel matrix** $G$, also called a **Gram matrix**, puts the comparisons for a list of inputs in one square table. Entry $G_{ij}=k(x_i,x_j)$ compares input $x_i$ in row $i$ with input $x_j$ in column $j$. The diagonal entries compare each input with itself. Swapping inputs leaves their inner product unchanged, so the table is **symmetric**. Each entry matches the one with its row and column swapped.
+
+      ### What the table must satisfy
+
+      A real symmetric matrix $G$ is **positive semidefinite** if $c^\top Gc\geq 0$ for every real column vector $c$ with one weight per input. To compute the test, multiply the matrix by $c$, then take the dot product of $c$ with that result. In the formula, $c^\top$ is the same vector written as a row.
+
+      Why these weights? They pick a combination of the mapped vectors whose squared length we can check. For two mapped vectors $u$ and $v$, put their four dot products in $G$ and use weights $c_1$ and $c_2$.
+
+      $$G=\begin{pmatrix}u\cdot u & u\cdot v\\v\cdot u & v\cdot v\end{pmatrix}.$$
+
+      When we dot $c_1u+c_2v$ with itself, each summand pairs with both summands, giving the same four terms as the matrix test.
+
+      $$\begin{aligned}
+      c^\top Gc &= c_1^2(u\cdot u)+c_1c_2(u\cdot v)\\
+                &\quad{}+c_2c_1(v\cdot u)+c_2^2(v\cdot v)\\
+                &= (c_1u+c_2v)\cdot(c_1u+c_2v)\\
+                &= \|c_1u+c_2v\|^2.
+      \end{aligned}$$
+
+      The same argument works with any number of inputs. A squared length can never be negative.
+
+      This explains why every kernel has to pass both checks on **every finite input list**. The kernel validity theorem gives the converse. If every finite table passes both checks, a single feature map exists for the whole comparison rule. One failing table rules out the function. One passing table only settles the test for that list.
+
+      ### The cost of storing comparisons
+
+      An SVM can store this table to reuse comparisons during training. With $n$ inputs, a full table has $n^2$ entries. At $n=1{,}000$ that means $1{,}000{,}000$ entries. Symmetry lets us reuse each value in reverse order, but the storage cost still grows with the square of the number of inputs.
+    worked: |
+      The search team gives $1$ to identical queries and $2$ to different ones. Try the weights $c=(1,-1)$ for two different queries. That choice takes the difference between the mapped vectors. For a valid kernel, the test would give the squared length of that difference.
+
+      1. **Fill the table and multiply by the weights.** The diagonal compares each query with itself, so both diagonal entries are $1$. The other entries are $2$.
+         $$G=\begin{pmatrix}1&2\\2&1\end{pmatrix},\qquad
+         Gc=\begin{pmatrix}1&2\\2&1\end{pmatrix}\begin{pmatrix}1\\-1\end{pmatrix}
+         =\begin{pmatrix}-1\\1\end{pmatrix}.$$
+
+      2. **Take the final dot product.** Pair each weight with the result for the same row.
+         $$c^\top Gc=1\cdot(-1)+(-1)\cdot 1=-2.$$
+
+      This one negative result rules out the proposed kernel even though the comparison table is symmetric.
+    problems:
+      [
+        kernels-valid-basics,
+        kernels-valid-self,
+        kernels-valid-template,
+        kernels-valid-order,
+        kernels-valid-transfer,
+      ]
+final: kernels-explain
+summary: |
+  - A kernel returns an inner product of mapped inputs, $k(x,z)=\langle\psi(x),\psi(z)\rangle$. The kernel trick computes it directly from the original pair.
+  - The quadratic kernel $(x\cdot z)^2$ compares features built from pairs of input entries without constructing those features.
+  - The Gaussian kernel $\exp(-\gamma\|x-z\|^2)$ gives smaller values as distance grows, and an SVM scores a new input with a signed weighted sum of comparisons plus its bias.
+  - A valid kernel gives a symmetric positive semidefinite matrix on every finite list of inputs.
+
+  **Next:** In k-means clustering, you'll compare inputs to group centres and use the distances to decide which group each input belongs to.

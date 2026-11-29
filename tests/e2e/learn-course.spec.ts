@@ -118,6 +118,12 @@ test('Home shows XP and tasks, starts a session, and Course links to lessons and
     const response = await fetch('/api/learn');
     return response.json();
   });
+  const isoDate = expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/);
+  expect(learn.course).toMatchObject({
+    estimatedFinish: isoDate,
+    estimatedFinishAtGoal: isoDate,
+  });
+
   await expect(
     page.getByText(`${learn.xp.today} / ${learn.xp.goal} XP`, { exact: true }),
   ).toBeVisible();
@@ -131,16 +137,10 @@ test('Home shows XP and tasks, starts a session, and Course links to lessons and
   const progressCourseRow = progressCourse.locator('xpath=../..');
   await expect(progressCourseRow.getByText(/\d+\/\d+/)).toBeVisible();
   const finishStatus = progressCourseRow.locator('span[title]');
-  await expect(finishStatus.locator('[aria-hidden="true"]')).toHaveText(
-    /^(Paused|Done|Soon|[A-Z][a-z]{2} \d{1,2})$/,
-  );
-  await expect(finishStatus).toHaveAttribute(
-    'title',
-    /^(Paused while you focus on .+|Finished|Lessons coming soon|Finishes around .+ at your pace)$/,
-  );
-  await expect(finishStatus.locator('.sr-only')).toHaveText(
-    /^(Paused while you focus on .+|Finished|Lessons coming soon|Finishes around .+ at your pace)$/,
-  );
+  await expect(finishStatus.locator('[aria-hidden="true"]')).toHaveText(/^[A-Z][a-z]{2} \d{1,2}$/);
+  const finishDescription = /^Finishes around .+ at your pace$/;
+  await expect(finishStatus).toHaveAttribute('title', finishDescription);
+  await expect(finishStatus.locator('.sr-only')).toHaveText(finishDescription);
   await expect(page.getByText('Total XP').locator('..')).toContainText('45');
   await expect(page.getByRole('button', { name: 'Start learning' })).toBeEnabled();
   await page.screenshot({ path: `${screenshotDir}/learn-with-xp.png`, fullPage: true });

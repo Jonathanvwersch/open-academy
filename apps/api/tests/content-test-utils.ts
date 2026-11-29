@@ -32,3 +32,17 @@ export function hardPrerequisiteAncestors(content: ContentIndex, conceptId: stri
   visit(conceptId);
   return ancestors;
 }
+
+export function hasAuthoredTopicBlockedByStub(content: ContentIndex, courseId: string): boolean {
+  const course = content.coursesById.get(courseId);
+  if (!course) throw new Error(`Missing course ${courseId}`);
+
+  return course.units
+    .flatMap(({ concepts }) => concepts)
+    .filter((id) => content.conceptsById.get(id)?.status === 'authored')
+    .some((id) =>
+      [...hardPrerequisiteAncestors(content, id)].some(
+        (ancestorId) => content.conceptsById.get(ancestorId)?.status === 'stub',
+      ),
+    );
+}

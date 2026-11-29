@@ -1677,3 +1677,46 @@ terms:
   - \blogit gap\b
   introduced_by:
   - interpretability
+- id: kernel-feature-map
+  label: feature map ψ for a kernel
+  match:
+  - \bfeature map\b\**\s+\$\\psi\b
+  introduced_by:
+  - kernels
+- id: kernel-trick
+  label: kernel trick
+  match:
+  - \bkernel trick\b
+  introduced_by:
+  - kernels
+- id: linear-kernel
+  label: linear kernel
+  match:
+  - \blinear kernels?\b
+  introduced_by:
+  - kernels
+- id: quadratic-polynomial-kernel
+  label: quadratic polynomial kernel
+  match:
+  - \bquadratic (?:polynomial )?kernels?\b
+  introduced_by:
+  - kernels
+- id: gaussian-kernel
+  label: Gaussian or RBF kernel
+  match:
+  - \b(?:Gaussian|RBF) kernels?\b
+  - \bradial basis function \(RBF\) kernels?\b
+  introduced_by:
+  - kernels
+- id: kernel-matrix
+  label: kernel matrix or Gram matrix
+  match:
+  - \b(?:kernel|Gram) matri(?:x|ces)\b
+  introduced_by:
+  - kernels
+- id: positive-semidefinite
+  label: positive semidefinite matrix test
+  match:
+  - \bpositive[ -]semidefinite\b
+  introduced_by:
+  - kernels
