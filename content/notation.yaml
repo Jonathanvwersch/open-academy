@@ -6,6 +6,18 @@ avoid:
     use: 'write "learning rate" or $\eta$'
 terms:
   - {
+      id: bayes-rule,
+      label: "Bayes' rule",
+      match: ['\bbayes[''’]\s+rule\b'],
+      introduced_by: [bayes-rule, naive-bayes],
+    }
+  - {
+      id: posterior-probability,
+      label: "posterior probability",
+      match: ['\bposteriors?\b'],
+      introduced_by: [bayes-rule, naive-bayes],
+    }
+  - {
       id: naive-bayes-classifier,
       label: "Naive Bayes",
       match: ['\bnaive bayes\b'],
