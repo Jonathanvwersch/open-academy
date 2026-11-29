@@ -21,11 +21,15 @@ knowledge_points:
       - Measure how far each example lies from its group's centre.
       - Square those distances and add them to score the groups.
     explain: |
+      ### What goes into the score
+
       Suppose someone proposes a grouping with $k$ nonempty groups, numbered $1$ to $k$. We can score it before learning how to form the groups. Think of each example as a point with one coordinate per measurement. For accounts at $(2,4)$ and $(4,8)$, the mean is $((2+4)/2,(4+8)/2)=(3,6)$: add matching coordinates and divide each sum by the number of points.
 
       Write $x_i$ for point number $i$ and $n$ for the number of points. The list $c$ holds the group assignments, so $c_i$ is the group number for point $i$. The list $\mu$ holds the centres in group-number order. To read $\mu_{c_i}$, look up point $i$'s group in $c$, then use that group number to find its centre in $\mu$. If point $1$ belongs to group $2$, the centre you want is $\mu_2$.
 
       Let $C_j$ be the set of point numbers assigned to group $j$. Write $|C_j|$ for how many numbers it contains, and $i\in C_j$ to say “point number $i$ belongs to that set.”
+
+      ### Add the squared distances
 
       **Euclidean distance** is straight-line distance. K-means aims to minimise the score below, called **distortion** $J$.
 
@@ -93,7 +97,11 @@ knowledge_points:
       - Give each point to its nearest centre.
       - Move each centre to the mean of the points it received.
     explain: |
+      ### Assign each point to a centre
+
       With just a list of starting centres, we first need a grouping. One **iteration**, or round, begins by holding the centres still and giving each point to its nearest centre. Squaring keeps distances in the same order, so the smallest squared distance still picks the nearest centre. If two nearest centres tie, pick the earlier one in the list. That choice makes each point's contribution to distortion as small as possible. When every group gets a point, those contributions give the lowest total for these centres. An empty group has no mean. If that happens, you can discard the attempt and try different starting centres.
+
+      ### Move each centre to its mean
 
       Next, hold the assignments still and replace each centre with its group's mean. Here $\sum_{i\in C_j}$ tells us to add up just the points whose numbers are in group $j$. Divide by the number of points in the group, $|C_j|$.
 
@@ -190,6 +198,8 @@ knowledge_points:
       - Different starting centres can leave you with different groups.
       - Try several sets of starting centres and keep the result with the lowest score.
     explain: |
+      ### Repeat until the groups stay the same
+
       A **run** is one attempt with a particular set of starting centres. Here's the full procedure.
 
       1. This starting method needs at least $k$ distinct locations in the data. Choose $k$ observed points with different locations, for example at random, and use them as centres. Each centre starts on a point, so every group gets a point in the first round.
