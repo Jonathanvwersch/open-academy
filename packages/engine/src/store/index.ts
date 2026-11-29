@@ -64,7 +64,7 @@ export type {
   LessonStore,
   ReviewLogEntry,
 } from './lesson-store.js';
-export type { MemoryLearnerStore } from './memory-store.js';
+export type { MemoryLearnerStore } from './memory-store-state.js';
 export type {
   DiagnosticRun,
   PlacementGrant,
