@@ -276,16 +276,16 @@ knowledge_points:
     explain: |
       ### Proportion of variance explained
 
-      Keeping $k$ components leaves a rebuild error of $\lambda_{k+1}+\dots+\lambda_p$, and we compare that loss with the **total variance**, the sum of the feature variances $S_{11}+\dots+S_{pp}$. A centred example splits as $c_i=\sum_m z_{im}v_m$ along perpendicular unit vectors, so $\|c_i\|^2=\sum_m z_{im}^2$. Average both sides over the examples, dividing by $n-1$. On the left, $\|c_i\|^2=c_{i1}^2+\dots+c_{ip}^2$, which averages to $S_{11}+\dots+S_{pp}$. On the right, each $z_{im}^2$ averages to $\lambda_m$. So
+      Keeping $k$ components leaves a rebuild error of $\lambda_{k+1}+\dots+\lambda_p$, and we compare that loss with the **total variance**, the sum of the feature variances $S_{11}+\dots+S_{pp}$. A centred example splits as $c_i=\sum_m z_{im}v_m$ along perpendicular unit vectors, so $\|c_i\|^2=\sum_m z_{im}^2$. Average both sides, dividing by $n-1$. On the left, $\|c_i\|^2=c_{i1}^2+\dots+c_{ip}^2$, which averages to $S_{11}+\dots+S_{pp}$. On the right, each $z_{im}^2$ averages to $\lambda_m$. So
       $$S_{11}+\dots+S_{pp}=\lambda_1+\dots+\lambda_p$$
 
       The **proportion of variance explained** (PVE) by component $m$ is its share of that total:
       $$\text{PVE}_m=\frac{\lambda_m}{\lambda_1+\dots+\lambda_p}$$
-      If every row is the same, the total is $0$ and PVE is undefined. Otherwise the PVEs of all $p$ components add up to $1$. The cumulative PVE of the first $k$ components is $\text{PVE}_1+\dots+\text{PVE}_k$, and $1$ minus it is the fraction of variance the rebuild loses.
+      If all rows match, the total is $0$ and PVE is undefined. Otherwise the PVEs of all $p$ components add up to $1$. The cumulative PVE of the first $k$ components is $\text{PVE}_1+\dots+\text{PVE}_k$, and $1$ minus it is the fraction of variance the rebuild loses.
 
       ### Choosing $k$
 
-      A **scree plot** shows $\text{PVE}_m$ against the component number $m$. The values fall, as the eigenvalues are sorted. A common rule is to find the elbow, the component where the curve bends and flattens out, and keep the components before it. For example, with PVEs $0.70$, $0.12$, $0.08$, $0.06$ and $0.04$, the big drop is from component 1 to 2 and later drops are small. The elbow is at component 2, so we keep only component 1. Choosing $k$ is a judgement call. When the goal is to plot the data, people keep two components.
+      A **scree plot** shows $\text{PVE}_m$ against the component number $m$. The values fall, as the eigenvalues are sorted. A common rule is to find the elbow, the component where the curve bends and flattens out, and keep the components before it. For example, with PVEs $0.70$, $0.12$, $0.08$, $0.06$ and $0.04$, the big drop is from component 1 to 2 and later drops are small. The elbow is at component 2, so we keep component 1. Choosing $k$ is a judgement call. When the goal is to plot the data, people keep two components.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 280" aria-label="A scree plot of the example PVEs 0.70, 0.12, 0.08, 0.06 and 0.04 for components 1 to 5. The blue curve drops steeply from component 1 to component 2, then flattens. The bend at component 2 is marked with a larger orange dot labelled elbow." font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">
