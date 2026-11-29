@@ -182,7 +182,7 @@ knowledge_points:
 
       A table makes it easy to find the chance of spam among flagged messages. What if we only know the share of spam and how often the filter flags each type? **Bayes' rule** gives the conditional probability of a possible value after an observation. Multiply the starting chance of the value by the chance of observing the result given that value, then divide by the overall chance of the observation.
 
-      Let $X$ be 1 for spam and 0 for legitimate mail, and let $Y$ be 1 for flagged and 0 for unflagged. For a possible type $x$ and an observed flag value $y$, the rule is:
+      Let $X$ be 1 for spam and 0 for legitimate mail, and let $Y$ be 1 for flagged and 0 for unflagged. For a type $x$ with $P(X=x)>0$ and a flag value $y$ with $P(Y=y)>0$, the rule is:
 
       $$P(X=x\mid Y=y)=\frac{P(Y=y\mid X=x)P(X=x)}{P(Y=y)}.$$
 
@@ -237,6 +237,6 @@ summary: |
   - A joint distribution gives the probability $P(X=x,Y=y)$ of each pair of values.
   - A marginal distribution for $Y$ gives $P(Y=y)$ by adding $P(X=x,Y=y)$ across all values of $x$.
   - A conditional distribution for $X$ given $Y=y$ assigns each value $x$ the probability $P(X=x,Y=y)/P(Y=y)$, where $P(Y=y)>0$.
-  - Bayes' rule gives $P(X=x\mid Y=y)=P(Y=y\mid X=x)P(X=x)/P(Y=y)$, using the chance of the observation across all possible types in the denominator.
+  - When the prior $P(X=x)$ and the evidence $P(Y=y)$ are both positive, Bayes' rule gives $P(X=x\mid Y=y)=P(Y=y\mid X=x)P(X=x)/P(Y=y)$.
 
   **Next:** Common distributions describe familiar patterns, such as how many times a model succeeds in a fixed number of trials.
