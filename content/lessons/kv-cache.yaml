@@ -285,7 +285,7 @@ knowledge_points:
 
       ### Limitations
 
-      We must keep prefix entries in memory to reuse them. If we discard them to free memory, a later request must recompute them. Now suppose the new prompt is exactly `[7, 8, 9, 2]`. All four entries match, but keys and values alone do not supply the final next-token scores. Saving those scores as well would allow immediate selection. With only keys and values, we can reuse `[7, 8, 9]` and process token ID 2 again. That rebuilds the fourth entry and recovers the scores, so only three entries are reused in this case.
+      We must keep prefix entries in memory to reuse them. If we discard them to free memory, a later request must recompute them. Now suppose the new prompt is exactly `[7, 8, 9, 2]`. All four token IDs match. A server that reuses only whole cache blocks can reuse only complete matching blocks it still has in memory. Here we can reuse individual entries, but keys and values alone do not supply the final next-token scores. Saving those scores as well would allow immediate selection. With only keys and values, we can reuse `[7, 8, 9]` and process token ID 2 again. That rebuilds the fourth entry and recovers the scores, so only three entries are reused in this case.
     worked: |
       Let's count saved token computations for two requests. Here one token computation means processing one token through the model. Both requests begin with the same 600-token system instructions. Each then has a different 200-token user message, making 800 prompt tokens per request. Assume the model weights and token positions match, and the shared entries are retained.
 

@@ -14,14 +14,14 @@ where_this_fits: |
 
   An ML compiler is a program that takes a model written as ordinary code and turns it into fast programs for the GPU. It can look ahead across the operations it records.
 
-  Why do we need one? PyTorch normally sends operations to run as Python reaches them. Separate GPU programs on large tensors can spend most of their time moving intermediate results through GPU memory. A compiler can merge steps, look for cheaper calculations, and time different versions to find the fastest on one GPU. Examples include XLA, TVM, tinygrad, Luminal and PyTorch's `torch.compile`.
+  Why do we need one? Separate GPU programs on large arrays can spend most of their time moving intermediate results through GPU memory. A compiler can merge steps, look for cheaper calculations, and time different versions to find the fastest one on a given GPU.
 knowledge_points:
   - id: mlc-record-graph
     key_prereqs: [computational-graphs, classification-softmax, fast-attention]
     title: "Turn the model into a graph"
 
     tldr: |
-      - Normal PyTorch sends each operation to run as Python reaches it. Later operations are still unknown.
+      - Eager execution sends each operation to run as the program reaches it.
       - A compiler first records connected operations in a graph.
       - It breaks them into simple pieces, so it can merge them and write fast GPU programs.
     explain: |
@@ -29,15 +29,15 @@ knowledge_points:
 
       A GPU stores tensors in HBM and uses faster on-chip memory during calculations.
 
-      By default PyTorch uses **eager execution**: it sends operations to run as Python reaches them. GPU work may wait in a queue. A **kernel** is a GPU program. An operation can run several kernels or use one prewritten kernel. A transpose can create a view, reinterpreting data without moving it.
+      **Eager execution** dispatches each operation as the program reaches it. The GPU work itself may wait in a queue. A **kernel** is a GPU program. An operation can run several kernels or use one prewritten kernel. A transpose can create a view, reinterpreting data without moving it.
 
-      For the arithmetic examples below, assume each eager primitive, an operation close to what the GPU runs, launches its own kernel and reads and writes its tensor data through HBM. PyTorch applies `y = (x * 2 + 1) ** 2` to each entry of tensor `x` to get tensor `y`. The next kernel reads the written result of `x * 2`. When PyTorch sends that multiplication to run, it hasn't seen `+ 1` yet.
+      In our toy interpreter each primitive, an operation close to what the GPU runs, gets its own kernel and reads and writes through HBM. To apply `y = (x * 2 + 1) ** 2` to each entry of an array, the interpreter sends the multiplication to the GPU before it reaches the addition. The addition reads the stored product back.
 
       ### Recording the graph first
 
       A compiler can record the graph by running the code on stand-in tensors that carry shapes. The graph shows that only `+ 1` uses the result of `x * 2`, so one kernel can do both and keep that result on chip.
 
-      Be careful: a compiler can't see everything. If the code takes a Python `if` based on a number inside a tensor, the compiler can't know which branch comes next. So `torch.compile` runs a graph up to that line, checks the condition in plain Python, then runs a graph for the branch taken, and can't merge across the split.
+      A **graph break** ends a recorded region and hands control back to the interpreter. Our toy compiler can record array arithmetic but cannot record a branch that depends on a computed array value. It ends the graph before the branch, lets the interpreter check the condition, then records the chosen branch separately. Its kernels cannot fuse across that break.
 
       ### Breaking big operations into small ones
 
@@ -222,9 +222,9 @@ knowledge_points:
     explain: |
       ### Rewriting a graph
 
-      **Rewrite rules** replace patterns with equivalent ones. Our toy rules use exact real arithmetic with nonzero divisors. For one attention head with $T$ queries and keys of width $d_k$, score every query against every key. Dividing query entries scales every score by the same divisor. Dividing the $Td_k$ query entries costs less than dividing the $T^2$ scores when $T>d_k$.
+      **Rewrite rules** replace patterns with equivalent ones. In exact arithmetic, dividing each query entry by the same nonzero divisor scales every attention score. Dividing $Td_k$ query entries takes fewer operations than dividing $T^2$ scores when $T>d_k$.
 
-      Here are four rules for that exact-arithmetic model, adapted from the paper behind egg, a rewriting library (Willsey et al., 2021). The letters $x$, $y$ and $z$ stand for expressions:
+      Here are four rules for exact arithmetic, adapted from Willsey et al. (2021). The letters $x$, $y$ and $z$ stand for expressions:
 
       - $x\times2$ can become $x+x$.
       - $(x\times y)\div z$ can become $x\times(y\div z)$.
@@ -276,9 +276,9 @@ knowledge_points:
       </svg>
       ```
 
-      The top node stands for both versions. A node whose inputs come from groups holding $p$ and $q$ versions stands for $p\times q$ versions, so a small e-graph can hold a huge number of them.
+      The top node stands for both versions. For one fixed binary operation with $p$ finite choices on the left and $q$ on the right, independent choices give $p\times q$ ordered pairs. Some pairs can give equivalent results. Cycles, where a group refers back to itself, can represent infinitely many expressions.
 
-      The compiler applies every rule again and again until none adds anything new, which is called **equality saturation**, or until it hits a size or time limit. Then **extraction** uses the cost model to pick the cheapest version in the top group.
+      **Equality saturation** is the fixed point where applying the chosen rules again adds no nodes or equalities. A compiler may stop earlier at a size or time limit. In either case, **extraction** uses the cost model to pick the cheapest version found in the top group.
     worked: |
       Let's run the e-graph on $(a\times2)\div2$ with our made-up costs: 1 for an addition, 2 for a multiplication and 4 for a division.
 

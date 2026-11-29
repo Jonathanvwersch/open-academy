@@ -10,9 +10,9 @@ recap:
 where_this_fits: |
   ### What is quantisation?
 
-  Quantisation means storing a model's numbers with fewer bits, for example as 8-bit whole numbers in place of 16-bit numbers that can have fractional parts. One scale shared by a group turns the whole numbers back into roughly their original values. We can quantise the weights and the activations, the numbers flowing between layers.
+  Quantisation maps a model's numbers to a limited set of representable values, typically stored with fewer bits. For example, we can store 8-bit whole numbers and multiply them by a shared scale to recover approximate weights. We can quantise weights or activations, the numbers flowing between layers.
 
-  Why is it useful? Recall that a model's weights fill its number of parameters times the bytes per number in memory, and decoding reads every weight from GPU memory for each new token. So fewer bytes per weight means a smaller model that also generates faster. The price is a small rounding error in every number, and we have to check that the model's answers survive it.
+  Fewer bytes per weight can save memory and speed up a model that spends most of its time reading weights. Some numbers land exactly on the new grid; others round or clip, and outliers can make the errors large. We check the model's answers to see how much quality changes.
 knowledge_points:
   - id: qz-memory-speed
     key_prereqs: [gpu-inference-basics, arithmetic-intensity]
@@ -20,8 +20,8 @@ knowledge_points:
 
     tldr: |
       - Fewer bits per weight mean fewer bytes to store and read.
-      - Reading fewer bytes makes decoding faster when memory movement sets the pace.
-      - Smaller weights leave room for more requests as well as speeding up each reply.
+      - A weights-only bandwidth calculation gives a ceiling on decode speed.
+      - Smaller weights can leave room for more requests, but actual speed also depends on the other work.
     explain: |
       ### Our running example
 
@@ -58,7 +58,7 @@ knowledge_points:
 
       ### Speed during decode
 
-      Each decode step produces one more token, and to make it the GPU has to read every weight from memory. With one request at a time, the multiplications are quick and the reading is what takes the time, so the time per token is about
+      In our single-request model, each decode step produces one token and reads all weights once. At a fixed effective memory bandwidth, the time to read just the weight values is
 
       $$\text{time per token}\approx\frac{\text{bytes of weights}}{\text{memory bandwidth}}.$$
 
@@ -71,9 +71,9 @@ knowledge_points:
       \end{aligned}
       $$
 
-      Halving the bytes halves this time, so INT8 weights allow about twice as many tokens per second. The smaller model also leaves more of the 80 GB free for the other numbers each request stores while it generates, so the GPU can serve more requests at once.
+      Halving the weight bytes halves this read time and doubles the weights-only throughput ceiling. The actual gain depends on scale reads, traffic for stored keys and values from earlier tokens, conversion work and which kernels the hardware supports. Smaller weights can also leave more room for that stored data.
 
-      Prefill, when the model reads the prompt, doesn't get this speed-up. It does many multiplications for each weight it reads, so its time is set by how fast the GPU does maths. Smaller weights alone don't make that faster. We'll see what does in the third step.
+      Prefill can benefit if weight traffic limits it. If matrix arithmetic limits prefill and the arithmetic is unchanged, saving weight reads alone does little.
     worked: |
       Let's estimate the fastest decode speed for Llama 3 8B on the H100 when its weights are stored as INT4, with one request at a time. We'll ignore everything except reading the weights, so this is a best case.
 
@@ -89,7 +89,7 @@ knowledge_points:
       4. **Turn the time into tokens per second.** One token every $1.19$ ms, which is $0.00119$ s, gives
          $$1/0.00119\approx840\text{ tokens/s}$$
 
-      That's four times the 16-bit figure of about 209 tokens per second, because the weights are a quarter of the size. Real systems reach less than this, because they also read other data and never use the full bandwidth.
+      That's four times the 16-bit ceiling of about 209 tokens per second, because the weights are a quarter of the size. This is an upper bound in the one-full-read model. Other traffic or a lower effective bandwidth can cut the real rate.
     problems:
       - qz-memory-speed-basics
       - qzp-memory-self-explain
@@ -109,7 +109,7 @@ knowledge_points:
     explain: |
       ### The idea
 
-      An 8-bit integer ranges from $-128$ to $127$. **Symmetric** quantisation uses $-127$ to $127$, so a weight and its negative map to integers of the same size.
+      An 8-bit integer ranges from $-128$ to $127$. Our **symmetric INT8 scheme** uses $[-127,127]$ with zero mapped to zero. A weight and its negative map to integer codes of the same magnitude.
 
       We pick one scale $s$ for a group of numbers, such as a whole weight matrix or one row of it. Think of $s$ as the gap between neighbouring stored values. The weight farthest from zero sets the scale, so it lands at $127$ if positive or $-127$ if negative. Then we round. In the diagram, the top line holds the weights $x$ and the bottom line their integers $q$. Dividing by $s=0.01$ sends $-1.27$ to $-127$ and $1.27$ to $127$. Rounding moves each result by at most half a step.
 
@@ -147,7 +147,7 @@ knowledge_points:
 
       If every number in the group is zero, use a positive scale such as $s=1$ and store all zeros. This avoids dividing by zero and gives zeros back exactly.
 
-      For a weight $x$, divide by the scale and round to get the integer $q=\text{round}(x/s)$. At an exact tie, PyTorch rounds to the even integer: $2.5$ becomes $2$, and $3.5$ becomes $4$. Then clamp the result to the range from $-127$ to $127$. This moves any value outside the range to the nearest end. To dequantise, multiply by the scale to recover the approximate weight $\hat x=q\cdot s$. We store the integers plus the scale.
+      In this scheme, divide each weight $x$ by the scale and round to the nearest integer, breaking exact ties toward the even integer: $2.5$ becomes $2$ and $3.5$ becomes $4$. Clamp the integer $q$ to $[-127,127]$ by moving values outside the range to the nearest end. To dequantise, multiply by the scale to recover $\hat x=q\cdot s$. We store the integers plus the scale.
 
       ### How big is the error?
 
@@ -177,18 +177,16 @@ knowledge_points:
       4. **Measure the error.** We take the size of each difference. The largest error is $0.004$, below the limit $s/2=0.005$.
          $$|x-\hat x|=(0,\,0.004,\,0.004,\,0.003)$$
 
-      Here's the same calculation in PyTorch. `torch.tensor` makes a tensor from a list. Dividing or multiplying it by a single number applies that operation to every entry. `x.abs().max()` finds the largest size, `torch.round` rounds each entry, and `torch.clamp` keeps each result inside the range. `.to(torch.int8)` stores the results as 8-bit integers; if a value still has a fractional part, it drops that part. `.float()` changes them back to floating point, `.item()` reads out a Python number, and `.tolist()` makes an ordinary list.
+      Here is the same calculation in Python. `round` uses the nearest integer with ties to even, and `min` and `max` clamp the result. The list shows the integer codes; in packed INT8 storage each would take one byte.
 
       ```python
-      import torch
-
-      x = torch.tensor([1.27, -0.514, 0.006, 0.333])
-      largest = x.abs().max().item()
+      x = [1.27, -0.514, 0.006, 0.333]
+      largest = max(abs(weight) for weight in x)
       s = largest / 127 if largest else 1
-      q = torch.clamp(torch.round(x / s), -127, 127).to(torch.int8)
-      x_hat = q.float() * s
-      print(q.tolist())
-      print(round((x - x_hat).abs().max().item(), 4))
+      q = [max(-127, min(127, round(weight / s))) for weight in x]
+      x_hat = [code * s for code in q]
+      print(q)
+      print(round(max(abs(weight - recovered) for weight, recovered in zip(x, x_hat)), 4))
       ```
 
       It prints:
@@ -211,7 +209,7 @@ knowledge_points:
 
       One large number made the step ten times bigger, and with it the largest possible error for every other weight. The error on $0.333$ grew about ten times, from $0.003$ to $0.033$.
 
-      INT4 works the same way. It holds $-8$ to $7$, and symmetric INT4 uses $-7$ to $7$, so $s=\max|x|/7$. That step is about $127/7\approx18$ times larger than INT8's for the same group, and so is the largest error. This is why INT4 almost always uses a separate scale for each small group, such as 128 weights.
+      INT4 works the same way. It holds $-8$ to $7$, and the analogous symmetric scheme uses $-7$ to $7$, so $s=\max|x|/7$. That step is about $127/7\approx18$ times larger than INT8's for the same group, and so is the largest error. This is why INT4 almost always uses a separate scale for each small group, such as 128 weights.
     problems:
       - qz-int8-scale-basics
       - qzp-int8-self-explain
@@ -226,8 +224,8 @@ knowledge_points:
 
     tldr: |
       - Storing only the weights in a smaller format cuts the bytes read, so decoding gets faster.
-      - The maths still runs at 16 bits, so reading the prompt gets no faster.
-      - On the H100, using 8-bit floating point for both weights and activations can double the maths rate and speed up prompt processing.
+      - Weight-only quantisation can still use the original multiply and sum formats.
+      - With both weights and activations in FP8, supported hardware can multiply faster while adding the products in a wider format.
     explain: |
       ### Two kinds of format
 
@@ -310,17 +308,17 @@ knowledge_points:
       </svg>
       ```
 
-      FP32 has 8 exponent and 23 mantissa bits. FP16 and BF16 (brain floating point) use 2 bytes. BF16 keeps FP32's 8 exponent bits, so it covers the same huge range with coarser steps. FP16 has only 5 exponent bits, so a value above 65,504 overflows and becomes infinity. FP8 uses 1 byte. Its names count the bits: E4M3 has 4 exponent (E) and 3 mantissa (M) bits.
+      FP32 has 8 exponent and 23 mantissa bits. FP16 and BF16 (brain floating point) use 2 bytes. BF16 keeps FP32's 8 exponent bits, so it covers a similar range with coarser steps. FP16 has only 5 exponent bits and its largest finite value is 65,504. With rounding to nearest, 65,505 still rounds to 65,504. FP8 uses 1 byte: E4M3 has 4 exponent and 3 mantissa bits.
 
       Floating point copes with very different sizes inside a group, so FP8 still uses a scale but tolerates a rough one. That suits activations, which change with every prompt. Integers need a careful scale per group, which is easiest for fixed weights.
 
       ### What we quantise
 
-      In **weight-only** quantisation we store the weights in INT8 or INT4 and keep the activations at 16 bits. The GPU reads the small weights, turns them back into 16-bit numbers in on-chip memory right before use, and does 16-bit maths. Decode gets faster because less is read. Prefill doesn't get faster, because its maths is unchanged.
+      **Weight-only quantisation** quantises the weights and leaves activations in their original format. For example, a kernel can read packed INT4 weights and recover 16-bit values on chip before multiplying by 16-bit activations. This saves weight reads without changing the multiply format.
 
-      In **weight-and-activation** quantisation, both inputs of each matrix multiply are 8-bit, for example FP8 or INT8, and the GPU does 8-bit maths. On the H100, FP8 maths runs at about twice the 16-bit rate. One floating-point operation is a FLOP. One TFLOP/s is a trillion FLOPs per second. So prefill can speed up too. So can decode with a large batch, because each weight read is used for every request, giving more maths per byte.
+      **Weight-and-activation quantisation** quantises both inputs to the matrix multiply. The inputs can be 8-bit while the accumulator, which adds the products, or the output uses a wider format. For example, the H100 supports FP8 inputs with FP32 accumulation and has about twice the peak rate for FP8 inputs as for 16-bit inputs. One TFLOP/s is a trillion floating-point operations per second.
 
-      Activation scales are either measured as the model runs, or chosen in advance from calibration data, a small sample of text passed through the model to record typical values. A value bigger than any seen in calibration gets clamped. Activations have more outliers, so this mode is harder.
+      Activation scales can come from values seen as the model runs or from calibration data, a sample of text run through the model in advance. In our integer scheme, a value clips only if its scaled, rounded integer falls outside the allowed range. FP8 conversion behaviour depends on the format and conversion policy.
     worked: |
       The assistant gets a prompt of 1,000 tokens and then writes a reply one token at a time, with one request at a time. Let's compare two common choices on this GPU: INT4 weight-only, which gives the smallest weights, and FP8 weight-and-activation, which gives faster maths. We round the H100 to 1,000 TFLOP/s of 16-bit maths and 2,000 TFLOP/s of FP8 maths.
 
@@ -356,7 +354,7 @@ knowledge_points:
     explain: |
       ### Why we have to measure
 
-      Quantising adds a small rounding error to billions of numbers. The errors add up through the model's 32 layers, and we can't tell from them alone whether the answers changed. So we run the original 16-bit model and the quantised model on the same tests and compare.
+      Quantising can change many numbers. Even when most changes are small, we can't tell from them alone whether the model's answers changed. So we test the original and quantised models on the same examples.
 
       ### Loss on held-out text
 
@@ -364,11 +362,11 @@ knowledge_points:
 
       The text must be held out, meaning it wasn't used to train the model or choose the scales. Otherwise the test is too easy.
 
-      Papers often report perplexity instead of the loss. Perplexity is $e$ raised to the average loss:
+      **Perplexity** is the exponential of mean next-token negative log-likelihood, using natural logs:
 
       $$\text{perplexity}=e^{\text{loss}}.$$
 
-      You can read it as the number of tokens the model is choosing between. For a model that gave every true token probability $1/8$:
+      Equivalently, it is the reciprocal of the geometric mean of the true-token probabilities. It acts like an effective number of choices, and the tokenisation affects it. For a model that gives each true next token probability $1/8$:
 
       $$
       \begin{aligned}
@@ -377,7 +375,7 @@ knowledge_points:
       \end{aligned}
       $$
 
-      It's as if it picked evenly among 8 tokens. Lower is better for both.
+      A uniform distribution over 8 tokens that includes the true token at each position gives exactly this perplexity. Lower is better for both metrics on the same tokenised text.
 
       ### Tests on real tasks
 
@@ -413,9 +411,9 @@ knowledge_points:
       - qzp-quality-luck-template
 final: qz-explain
 summary: |
-  - Quantisation stores numbers with fewer bits. Llama 3 8B's weights take 16 GB at 16 bits, 8 GB at INT8 and 4 GB at INT4, and decode gets faster in proportion because it reads every weight for each token.
-  - For nonzero groups of weights, the INT8 scale is the size of the weight farthest from zero divided by 127. Divide by the scale, round and clamp to store the weights, then multiply by the scale to recover them. For an all-zero group, store zeros with scale 1.
-  - Weight-only quantisation speeds up decode by reading fewer bytes, and weight-and-activation quantisation with FP8 or INT8 also uses faster 8-bit maths, which helps prefill.
+  - Quantisation maps numbers to a limited set of values. Raw weight bytes set a weights-only bandwidth ceiling; actual speed also depends on other traffic and computation.
+  - In our symmetric INT8 scheme, divide the largest absolute weight by 127 to get the scale. Divide, round and clamp to $[-127,127]$ to store each code, then multiply by the scale to recover an approximation. An all-zero group can use scale 1.
+  - Weight-only quantisation changes the weight format. Quantising both weights and activations can speed up supported multiplies while the sum of products uses a wider format.
   - We check quality by comparing the quantised and 16-bit models on held-out loss or perplexity, $e^{\text{loss}}$, and on the real tasks users care about.
 
   **Next:** speculative decoding, which makes decode faster by drafting several tokens cheaply and checking them all in one pass of the big model.

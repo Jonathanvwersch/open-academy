@@ -18,16 +18,16 @@ knowledge_points:
 
     tldr: |
       - A reply takes time to start and then arrives one token at a time.
-      - The gaps between tokens tell us how quickly the reply appears.
-      - The total wait is the first wait plus all the gaps that follow.
+      - When at least two tokens arrive, the average gap tells us how quickly the reply appears.
+      - In a trace that ends at the last token, the total wait is the first wait plus any gaps that follow.
     explain: |
       ### Following one request
 
-      Our example in this course is a chat assistant that runs the Llama 3 8B model. It has about 8 billion parameters, the learned numbers inside it. It runs on one NVIDIA H100 SXM GPU, a chip built for the maths that models do.
+      Our example is a chat assistant running Llama 3 8B, with about 8 billion learned parameters, on one NVIDIA H100 SXM GPU.
 
-      A user sends a message at time 0. Before anything appears, the server has to run the model over the whole prompt and choose the first token. This first run usually takes much longer than each later token. After that, as we saw in the autoregressive language models lesson, each new token needs another run of the model, so the reply arrives one token at a time. Chat apps usually show each token as soon as it's made, which is called **streaming**.
+      A user sends a message at time 0. The model reads the prompt and chooses the first token, then runs again for each later token. Sending the reply as tokens are generated is called **streaming**.
 
-      To measure this, we record a **request trace**, a log of when each event happened. The picture shows a made-up trace for a short reply of 5 tokens. The first token arrives at 250 ms, and the others follow every 20 ms.
+      To measure this, we record a **request trace**, a log of when each event happened. We timestamp individual output tokens as they arrive. An API can send several tokens together in one chunk, so timing chunks can give different results. The picture shows a made-up trace for a 5-token reply: the first token arrives at 250 ms and the others follow every 20 ms.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 215" aria-label="A timeline in milliseconds for one reply of 5 tokens. The request is sent at 0 ms and the tokens arrive at 250, 270, 290, 310 and 330 ms. An orange bracket from 0 to 250 ms marks the time to first token, 250 ms. A blue bracket from 250 to 270 ms marks one inter-token latency, 20 ms. A black bracket below the timeline from 0 to 330 ms marks the end-to-end latency, 330 ms">
@@ -60,21 +60,19 @@ knowledge_points:
 
       ### Three waits we measure
 
-      Latency just means a waiting time. We measure three of them.
-
       **Time to first token (TTFT)** is the time from sending the request until the first output token arrives. Here it's 250 ms, shown by the orange bracket.
 
-      **Inter-token latency (ITL)** is the gap between two consecutive output tokens. Here every gap is 20 ms, shown by the blue bracket. In real traces the gaps vary a little, so we report their average. We take the time from the first token to the last and divide it by the number of gaps.
+      **Inter-token latency (ITL)** is the gap between two consecutive output tokens. For a reply with $N\ge 2$ tokens, average ITL is $(t_N-t_1)/(N-1)$, where $t_1$ and $t_N$ are the first and last arrival times. Here each gap is 20 ms, as the blue bracket shows. A one-token reply has no inter-token gap.
 
-      **End-to-end latency** is the time from sending the request until the last token arrives. A reply of $N$ tokens has its first token and then $N-1$ gaps, so
+      **End-to-end latency** is the time from sending the request to its completion. In this trace the last token marks completion; a server that includes trailing work may finish later. For $N\ge 2$ we have
 
       $$\text{end-to-end latency}=\text{TTFT}+(N-1)\times\text{ITL}.$$
 
-      Be careful to count the gaps. Five tokens have only four gaps between them. The wait before the first token is already counted in the TTFT, so it isn't a gap.
+      Five tokens have four gaps. The wait before the first token is already in the TTFT. For a one-token reply in this trace, completion is at the first token, so end-to-end latency equals TTFT.
 
       ### Tokens per second for one user
 
-      Once the reply starts, how fast does it appear? One token every 20 ms is 50 tokens per second (tokens/s). So a user's **tokens per second** while the reply streams is one divided by the ITL, with the ITL in seconds:
+      The **post-first-token rate** is the number of later tokens divided by the elapsed time from the first to the last token. When that time is positive, the rate is the reciprocal of average ITL in seconds. One token every 20 ms gives 50 tokens per second:
 
       $$\text{tokens/s}=\frac{1}{\text{ITL}}.$$
     worked: |
@@ -293,7 +291,8 @@ knowledge_points:
 final: infm-explain-final
 summary: |
   - Time to first token (TTFT) is the wait from sending a request until the first output token arrives, and inter-token latency (ITL) is the gap between consecutive output tokens.
-  - A reply of $N$ tokens has end-to-end latency $\text{TTFT}+(N-1)\times\text{ITL}$, and while it streams, the user sees $1/\text{ITL}$ tokens per second.
+  - For $N\ge 2$ individually timed tokens, average ITL is the first-to-last elapsed time divided by $N-1$. Its reciprocal gives the post-first-token rate when that elapsed time is positive.
+  - If completion coincides with the last token, end-to-end latency is TTFT plus all the later gaps. A one-token reply has no inter-token interval and ends at TTFT in this trace.
   - With nearest rank, at least 50%, 90% and 99% of requests are at or below p50, p90 and p99 respectively. At most 1% are strictly above p99, and ties can put many requests exactly at it. Percentiles help reveal slow waits that the mean can hide.
   - Batching gives every sequence in a batch its next token in one run, so throughput is $B/\text{ITL}$. Sharing weight reads can improve throughput before saturation, but gains can plateau. Larger batches can lengthen runs and slow each user's stream, as they do on the made-up server.
 

@@ -180,7 +180,7 @@ knowledge_points:
     tldr: |
       - When the big model picks tokens at random, there's no single right token to compare a guess against.
       - So we accept each guess with a chance based on how the two models' probabilities compare.
-      - When a guess is rejected, we pick a replacement so that every token comes out exactly as often as the big model alone would choose it.
+      - After a rejection, the replacement rule makes the next-token probabilities match the big model's at that prefix.
     explain: |
       ### Drawing tokens at random
 
@@ -206,7 +206,7 @@ knowledge_points:
 
       $$\min(1,p(x)/q(x)).$$
 
-      We do this by drawing a random number uniformly between 0 and 1 and accepting if it falls below that threshold. If the draft proposes $x$ more often than the target would, accepting only the fraction $p(x)/q(x)$ reduces its frequency to the target's. Otherwise, we keep every proposal of $x$. Proposed tokens have $q(x)>0$, so the division is defined. Multiplying the proposal and acceptance chances gives
+      Draw a uniform number between 0 and 1 and accept if it falls below the threshold. If $q(x)>p(x)$, only a fraction of proposals survive. Otherwise every proposal of $x$ passes. Since a proposed token has $q(x)>0$, multiplying the proposal and acceptance chances gives
 
       $$q(x)\min(1,p(x)/q(x))=\min(p(x),q(x)).$$
 
@@ -214,15 +214,15 @@ knowledge_points:
 
       $$\alpha=\sum_x\min(p(x),q(x)).$$
 
-      This is the acceptance chance from step 2 of the lesson, approximated as constant there. On rejection, we stop checking and sample a replacement. Each token's **leftover** is its probability still missing after acceptance, $\max(0,p(x)-q(x))$. These leftovers sum to $1-\alpha$ because the target sums to 1 and acceptance supplies $\alpha$. We divide by that sum to turn leftovers into replacement probabilities. Combining both ways of producing $x$ gives
+      This acceptance chance depends on the current prefix. The earlier timing model uses a constant acceptance chance as a simplification. On rejection, we stop checking and sample a replacement. Each token's **leftover** is its target probability still missing after acceptance, $\max(0,p(x)-q(x))$. These leftovers sum to $1-\alpha$ because the target sums to 1 and acceptance supplies $\alpha$. We divide by that sum to turn leftovers into replacement probabilities. Combining both ways of producing $x$ gives
 
       $$\min(p(x),q(x))+(1-\alpha)\frac{\max(0,p(x)-q(x))}{1-\alpha}=p(x).$$
 
-      When $\alpha=1$, rejection never happens, so no replacement is needed. If all $k$ drafts pass, we sample a bonus from the target. Repeating the rule preserves probabilities over complete outputs, as shown by Leviathan et al. (2023) and Chen et al. (2023).
+      When $\alpha=1$, rejection never happens, so no replacement is needed. If all $k$ drafts pass, we sample a bonus from the target. Matching the next-token distribution at every prefix preserves the distribution over complete replies, as shown by Leviathan et al. (2023) and Chen et al. (2023). Two finite samples can still contain different counts.
 
       ### Keeping the target's probabilities
 
-      Greedy checking follows this rule when each model gives its top token probability one, so matches pass and mismatches are replaced. With sampling, a worse draft gives a smaller speed-up and can be slower than plain decoding if most guesses fail. The correction still preserves the target's distribution.
+      Greedy checking is the case where both models put all their probability on their top token. Matches pass and mismatches are replaced. With sampling, frequent rejections can erase the speed-up.
     worked: |
       Let's check the tiny A, B, C vocabulary from the picture, with target $p=(0.6,0.3,0.1)$ and draft $q=(0.3,0.5,0.2)$.
 
@@ -263,15 +263,16 @@ knowledge_points:
     tldr: |
       - A separate draft model needs its own memory and its own time.
       - Guesses can come more cheaply from extra prediction parts added to the big model, or from copying text seen earlier.
-      - The big model checks these guesses the same way, so its output keeps the same probabilities.
+      - Exact verification uses the probabilities that actually produced the guesses.
+      - Medusa also offers a faster acceptance rule that can change the output distribution.
     explain: |
       ### Paying for a separate draft
 
-      Our assistant's small draft needs its own weights in memory and its own sequential passes. Can we make guesses more cheaply? We can reuse the target's work or look through text we already have, then let the target check those guesses too.
+      A separate draft needs its own weights and sequential passes. We can also reuse the target's work or search text we already have.
 
       ### Adding prediction heads
 
-      An **output head** turns a model's final internal vector into token scores. With **Medusa**, the method from Cai et al. (2024), we could add heads to our Llama 3 8B. Picture several heads reading the final internal vector at each computed position, each guessing a different future position. In that same pass, ordinary target predictions check guesses from the previous round while the extra heads propose new ones. New heads start untrained, so they must learn to predict. Training only these heads takes less work than updating the whole model and leaves the original model unchanged.
+      An **output head** turns a model's final internal vector into token scores. **Medusa** (Cai et al., 2024) adds heads that read that vector and guess different future positions. In the same pass, the target checks the previous guesses while the extra heads propose new ones. We can train just the new heads and leave the original model unchanged.
 
       With **EAGLE**, the method from Li et al. (2024), our assistant could instead use a one-layer draft network. It takes the target's internal vectors and token embeddings to predict the final internal vector at the next position, just before the output layer. The target's output head turns that vector into token scores. Feeding the predicted vector back into the draft network with the chosen token's embedding lets it predict another position.
 
@@ -281,7 +282,7 @@ knowledge_points:
 
       Suppose our assistant's prompt contains `return total + tax ;` and its answer ends in `return total`. Lookup proposes `+ tax ;`. Here words and symbols are tokens. If the target wants `+ fee ;`, it keeps `+`, corrects `tax` to `fee`, and discards the draft's semicolon.
 
-      Whatever produces the guesses, checking them with the sampling lesson step's rule preserves the target's distribution. Medusa's paper also offers a faster acceptance rule that gives up this guarantee. Lookup proposes only the copied token, giving it draft probability 1 and acceptance chance $p(x)$.
+      Exact speculative sampling preserves the target distribution when verification and replacement use the probabilities of the actual proposal rule. Medusa's paper also offers a faster acceptance rule without this guarantee. Lookup proposes only the copied token, giving it draft probability 1 and acceptance chance $p(x)$, where $p(x)$ is the target probability of that token at the current prefix.
     worked: |
       Let's follow the code-edit lookup using greedy checking, as in the first lesson step. The prompt contains `return total + tax ;`, and the answer so far ends with `return total`. Treat words and symbols as tokens.
 

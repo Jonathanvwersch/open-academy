@@ -124,7 +124,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A server has 2 slots. Four requests arrive together needing replies of 5, 3, 1 and 1 tokens, served in that order with continuous batching. Their prompts are already processed. How many decode steps finish all four replies?
+    prompt: A server has 2 slots. Four requests arrive together with 5, 3, 1 and 1 tokens left to generate after prefill. The server admits them in that order with continuous batching. How many decode steps finish all four replies?
     answer: 5
     tolerance:
       abs: 0.001
@@ -188,56 +188,56 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A text-to-speech server generates one piece of audio each step for each active request. A request's full reply is an audio clip. Clips have different lengths, requests are waiting, and reading model weights sets the step time. Each slot holds one active request. Which schedule keeps the most slots producing audio with the same number of slots?
+    prompt: A text-to-speech server has two slots. Each generation step takes the same time and produces one audio chunk per active clip. Two clips have 4 and 2 chunks left, and two new clips needing 2 chunks each are ready to start. Which schedule produces the most chunks in the next four steps?
     options:
       - id: a
         text: Replace each finished clip with a waiting clip at the next step.
         correct: true
-        feedback: Refilling immediately avoids idle slots while longer clips finish.
+        feedback: The shorter clip finishes after two steps. A waiting clip fills its slot for steps 3 and 4, so the server produces eight chunks.
       - id: b
         text: Wait until all clips in a batch finish before starting another batch.
         correct: false
-        feedback: Waiting for the longest clip leaves shorter clips' slots idle.
+        feedback: The slot that clears after step 2 stays empty through step 4, so the server produces six chunks.
         category: incorrect_reasoning
       - id: c
-        text: Use only one slot until its clip finishes, even when other slots are free.
+        text: Admit the two new clips together when two slots are free.
         correct: false
-        feedback: One occupied slot wastes the opportunity to generate several chunks per step.
+        feedback: The second slot does not clear until after step 4. Batching the new admissions leaves one slot idle for two steps.
         category: incorrect_reasoning
       - id: d
-        text: Leave a finished clip's slot empty for two steps before admitting another clip.
+        text: Admit one new clip at the next three-step scheduling boundary.
         correct: false
-        feedback: An enforced delay leaves slots idle while requests wait.
+        feedback: The new clip misses step 3 and produces only one chunk in step 4.
         category: incorrect_reasoning
-    solution: Refilling after every step keeps slots generating useful chunks. Different clip lengths otherwise leave slots idle until the longest clip finishes.
+    solution: After step 2, refill the finished clip's slot for steps 3 and 4. Both slots produce a chunk in every step, for eight chunks in total.
   - id: lsv-paging-basics
     dimension: conceptual
     type: mc
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: What does PagedAttention do?
+    prompt: What does PagedAttention read to locate a sequence's cached keys and values?
     options:
       - id: a
-        text: Compresses each token's keys and values into fewer bytes, tracked by a per-token compression table.
+        text: A per-token table of compressed cache entries.
         correct: false
         feedback: Paging changes allocation. Each stored token still has the same keys and values.
         category: incorrect_reasoning
       - id: b
-        text: Reserves one continuous stretch per request for its longest allowed reply, tracked by a start address.
+        text: A start address for one contiguous, maximum-length reservation.
         correct: false
         feedback: A fixed reservation holds memory for tokens that may never exist.
         category: incorrect_reasoning
       - id: c
-        text: Moves each sequence's KV cache to CPU memory between steps, tracked by a transfer queue.
+        text: A queue of cache transfers from CPU memory.
         correct: false
         feedback: Paging allocates GPU-memory blocks. It does not require moving caches to the CPU.
         category: incorrect_reasoning
       - id: d
-        text: Stores each sequence's KV cache in fixed-size blocks anywhere in memory, tracked by a block table.
+        text: A block table listing the sequence's physical cache blocks in token order.
         correct: true
         feedback: The block table lists each sequence's blocks in token order.
-    solution: PagedAttention assigns fixed-size GPU-memory blocks as tokens arrive. A block table lets attention find a sequence's blocks even when they are scattered.
+    solution: The cache manager assigns blocks. PagedAttention follows the block table to read each sequence's cached keys and values in token order.
   - id: lsv-paging-self-explain
     dimension: conceptual
     type: mc
@@ -820,7 +820,7 @@ exercises:
         criterion: Explain that each sequence wastes less than one block.
         weight: 1
         required: false
-    exemplar: Continuous batching replaces finished sequences after every decode step, keeping slots busy while each step still takes about the same time. A decode step reads all the weights whatever the batch size. Every sequence needs KV-cache memory. PagedAttention hands out blocks as needed, avoiding memory held for tokens that do not exist yet, so more sequences fit. Only the last block can be partly empty, wasting less than one block per sequence. If long prompts caused inter-token latency jumps, I would split them into chunks processed over several steps. Another option is to run prefill on separate GPUs and copy each prompt's KV cache to a decode GPU.
+    exemplar: Continuous batching replaces finished sequences after every decode step, keeping slots busy while each step still takes about the same time. A decode step reads all the weights whatever the batch size. Every sequence needs KV-cache memory. The cache manager hands out blocks as needed, avoiding memory held for tokens that do not exist yet, so more sequences fit. Only the last block can be partly empty, wasting less than one block per sequence. If long prompts caused inter-token latency jumps, I would split them into chunks processed over several steps. Another option is to run prefill on separate GPUs and copy each prompt's KV cache to a decode GPU.
     solution: Continuous batching keeps slots busy by replacing finished sequences after each decode step, with about the same step time. Allocating KV-cache blocks as needed leaves room for more sequences. Chunked prefill spreads long prompts over several steps, or separate prefill GPUs copy the KV cache to decode GPUs to keep prompt work out of decode steps.
   - id: lsv-recall-batching-say
     dimension: conceptual
@@ -881,17 +881,17 @@ exercises:
     knowledge_point: lsv-paging
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, why do more requests fit with PagedAttention than when each request reserves room for its longest allowed sequence, and what stays the same for each token?"
+    prompt: "In one or two sentences, why can more requests fit with KV-cache paging than when each request reserves room for its longest allowed sequence, and what stays the same for each token?"
     rubric:
       - id: waste
-        criterion: "Explain that a reservation leaves most of its stretch empty, while paging hands out a new block only when the last one is full, so only the last block is partly empty."
+        criterion: "Explain that a reservation may hold empty slots for future tokens, while paging hands out a new block only when the last one is full, so only the last block is partly empty."
         weight: 1
         required: true
       - id: same
         criterion: "State that each token still takes the same number of cache bytes."
         weight: 1
         required: true
-    exemplar: "A fixed reservation leaves most of its stretch empty, while paging adds a block only when the last one is full, so only that last block has empty room. Each token still takes the same cache bytes."
+    exemplar: "A fixed reservation may hold empty slots for future tokens, while paging adds a block only when the last one is full, so only that last block has empty room. Each token still takes the same cache bytes."
   - id: lsv-recall-paging-contrast
     dimension: conceptual
     type: mc
@@ -938,7 +938,7 @@ exercises:
     knowledge_point: lsv-parallel
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, why does tensor parallelism shorten each decode step when replicas don't, and what cost does it add?"
+    prompt: "In one or two sentences, how can tensor parallelism shorten a weight-read-bound decode step compared with replicas, and what cost does it add?"
     rubric:
       - id: share
         criterion: "Explain that with tensor parallelism each GPU reads only its share of the weights, while each replica still reads all the weights every step."
@@ -1034,7 +1034,7 @@ exercises:
     knowledge_point: lsv-prefill
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A batch step has weight-read time $r$ seconds and arithmetic time $c$ seconds, with both done in parallel. Write its estimated step time in seconds. Use `min(...)` or `max(...)` to select between values."
+    prompt: "A batch step takes $r$ seconds to read weights and $c$ seconds to do arithmetic. Assume both start together and overlap fully, and both must finish before the step ends. Write the estimated step time in seconds."
     answer: "max(r,c)"
     variables: { r: [0.002, 0.02], c: [0.002, 0.04] }
     solution: "The step waits for the slower of reading and arithmetic, so the estimate is $\\max(r,c)$."

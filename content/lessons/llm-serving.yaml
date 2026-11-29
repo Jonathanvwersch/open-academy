@@ -257,7 +257,7 @@ knowledge_points:
       </svg>
       ```
 
-      **PagedAttention** (Kwon et al., 2023) stores each sequence's KV cache in fixed-size **blocks** of a few tokens each. Each sequence has a **block table**, a list of which blocks hold its tokens, in order. A sequence gets a new block only when its last one is full, and its blocks can sit anywhere. The attention step reads the block table to find each block. vLLM, an open-source inference engine from the same paper, is built around PagedAttention and uses continuous batching.
+      **Paging** divides KV storage into fixed-size **blocks** of a few tokens each. A cache manager assigns free blocks as a sequence grows and records them in a **block table** in token order. The blocks can sit anywhere in memory. **PagedAttention** (Kwon et al., 2023) is the attention operation that follows this table to read the keys and values.
 
       If each block holds $S$ tokens, a sequence of $T$ tokens needs
 
@@ -281,7 +281,7 @@ knowledge_points:
       4. **Count the requests that fit with paging.** Now each request takes only 512 slots.
          $$\left\lfloor\frac{488{,}281}{512}\right\rfloor=953\text{ requests}.$$
 
-      Paging lets about four times as many requests share the GPU, so continuous batching has a much bigger batch to work with. As sequences grow they need more blocks. If blocks run out, vLLM pauses some requests and frees their blocks. When there is room again, it rebuilds or reloads their cache and carries on.
+      In this example paging lets about four times as many requests share the GPU. As sequences grow they need more blocks. If blocks run out, the server can pause some requests and release their blocks, then rebuild or reload their cache when there is room.
     problems:
       - lsv-paging-basics
       - lsv-paging-self-explain
@@ -301,9 +301,9 @@ knowledge_points:
     explain: |
       ### When one GPU isn't enough
 
-      So far one H100 has run the whole model. Three things push us onto more GPUs. Users may exceed one GPU's capacity, the model may exceed its memory, or users may need a shorter ITL, since each decode step reads all the weights.
+      A single GPU may run out of capacity for more users, lack memory for the model, or take too long to decode each token.
 
-      The simplest answer to more users is a **replica**, a full copy of the model on each GPU, with incoming requests shared between them. Two replicas give twice the throughput, but each user's ITL stays the same, because each GPU still reads all 16 GB of weights per step.
+      A **replica** is a full copy of the model on a separate GPU. Two replicas can double throughput with enough requests, even routing and no shared bottleneck. At the same batch size each GPU still reads 16 GB per step, so ITL is unchanged in this model.
 
       ### Splitting each matrix
 
@@ -375,7 +375,7 @@ knowledge_points:
       1. **Time one decode step on one GPU.** The step has to read all the weights.
          $$\frac{16\text{ GB}}{3.35\text{ TB/s}}\approx4.8\text{ ms}.$$
 
-      2. **Compare two replicas.** Each GPU still reads 16 GB per step, so each step still takes about 4.8 ms. But there are two batches running side by side, so throughput doubles.
+      2. **Compare two replicas.** Each GPU still reads 16 GB per step, so each step takes about 4.8 ms. With enough requests to keep both batches full and no shared bottleneck, the two batches running side by side double throughput.
          $$2\times\text{(one GPU's throughput)}.$$
 
       3. **Time tensor parallelism over two GPUs.** Each GPU now reads half the weights, 8 GB, every step, plus the time for the swaps.
@@ -412,7 +412,7 @@ knowledge_points:
     explain: |
       ### A long prompt joins the batch
 
-      In the prefill and decode lesson, we saw that prefill handles the whole prompt at once and is limited by maths speed, while decode is limited by reading memory. A step's time is set by whichever takes longer, reading the weights or doing the maths. With continuous batching, a new request's prefill can join the same step as everyone else's decoding. What happens to those other users?
+      Prefill reads the prompt, while decode produces later tokens. In our timing model, reading the weights and doing the maths overlap fully, so the slower of the two sets the step time. With continuous batching, a new request's prefill can join the same step as everyone else's decoding. What happens to those other users?
 
       Ignoring attention scores, each parameter does one multiply and one add per prompt token. These count as two floating-point operations (FLOPs). Floating-point numbers can represent fractions. A TFLOP/s is a trillion floating-point operations per second. The H100 does about 990 TFLOP/s, which we round to 1,000 TFLOP/s. For a 2,000-token prompt to Llama 3 8B:
 
@@ -468,7 +468,7 @@ knowledge_points:
 
       **Chunked prefill** splits a long prompt into pieces and processes one piece per step, alongside the decoding sequences. A 500-token piece takes about 8 ms of maths, so in the picture the same prompt spreads over 4 steps and no gap is longer than about 8 ms. The new user's first token arrives at about the same time as before, because the prompt still needs the same total maths.
 
-      **Disaggregated serving** runs prefill on one set of GPUs and decoding on another. When a prompt's prefill finishes, its KV cache is copied to a decode GPU. Decode GPUs never stall for prompts. The cost is copying the cache, about 0.26 GB for a 2,000-token prompt to Llama 3 8B ($2{,}000\times131{,}072$ bytes). Decoding can't start until the copy arrives.
+      **Disaggregated serving** assigns prefill and decode to separate sets of GPUs. Prefill kernels no longer compete with decode kernels on the same GPU. A new request still waits for prefill, cache transfer and a decode slot. For a 2,000-token Llama 3 8B prompt the transfer is about 0.26 GB ($2{,}000\times131{,}072$ bytes).
 
       ### Choosing a setup for the whole server
 
@@ -512,8 +512,8 @@ knowledge_points:
 final: lsv-explain
 summary: |
   - Decode steps read all the weights whatever the batch size, so batching sequences raises throughput almost for free. Continuous batching refills a slot as soon as its sequence finishes, so no slot sits idle waiting for the longest reply.
-  - The KV cache limits how many sequences fit. PagedAttention stores it in blocks of $S$ tokens, so a sequence of $T$ tokens needs $\lceil T/S\rceil$ blocks. Only the last block is partly empty, so many more requests fit than with fixed reservations.
-  - Replicas raise throughput, tensor parallelism splits each weight matrix so each decode step reads about $1/N$ of the weights, and expert parallelism puts the experts of a mixture-of-experts model on different GPUs.
-  - A long prompt's prefill can stall every decoding user. Chunked prefill spreads it over several steps, and disaggregated serving moves prefill to separate GPUs and copies the KV cache across.
+  - The cache manager assigns blocks of $S$ tokens, so a sequence of $T$ tokens needs $\lceil T/S\rceil$ blocks. PagedAttention uses the block table to read them. Only the last block can be partly empty.
+  - Replicas can raise throughput with enough balanced traffic and independent resources. Tensor parallelism lets each GPU read about $1/N$ of a split weight matrix per step, and expert parallelism puts different experts on different GPUs.
+  - Chunked prefill spreads prompt work over several steps. Disaggregated serving runs prefill on separate GPUs; new requests still wait for the cache to arrive and a decode slot to open.
 
   **Next:** ML compilers looks at how the model's own operations are turned into fast GPU code.

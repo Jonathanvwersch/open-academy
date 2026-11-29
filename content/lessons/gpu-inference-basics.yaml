@@ -3,8 +3,6 @@ version: 1
 objective: |
   **Goal:** estimate how much GPU memory a model's weights need at FP32, FP16 and INT8, and explain why the speed of reading those weights from GPU memory sets the top speed of decoding.
 recap:
-  - concept: pytorch-basics
-    text: "A PyTorch tensor is an array of numbers with a shape and a data type, its `dtype`. Decimal numbers are stored as `torch.float32` unless we ask for another type."
   - concept: arithmetic-intensity
     text: "Arithmetic intensity is FLOPs per byte moved; if it is below the GPU's ops:byte ratio, memory movement rather than arithmetic limits speed."
 where_this_fits: |
@@ -27,7 +25,7 @@ knowledge_points:
     explain: |
       ### Bytes per number
 
-      Every weight in a model, also called a parameter, is a number, and the GPU stores each number in a fixed number of bytes. How many depends on the number format, which is called its **precision**. A byte is 8 bits, so a 16-bit format takes 2 bytes. We write $b$ for the bytes per number.
+      A **number format** specifies how bits represent a number. **Precision** describes how finely it can distinguish nearby values. The format sets how much space each model weight takes: a byte is 8 bits, so a 16-bit format takes 2 bytes. We write $b$ for the bytes per number.
 
       | Format | Bits | Bytes per number $b$ |
       | --- | --- | --- |
@@ -36,11 +34,11 @@ knowledge_points:
       | FP8 and INT8 | 8 | 1 |
       | INT4 | 4 | 0.5 |
 
-      FP (floating-point) formats store decimals. BF16 can hold much larger and much smaller numbers than FP16, but less precisely. INT formats store whole numbers, and INT4 packs two numbers into each byte. A later lesson shows how to store decimal weights this way. In PyTorch, FP32 is the `dtype` `torch.float32`, FP16 is `torch.float16`, BF16 is `torch.bfloat16` and INT8 is `torch.int8`.
+      FP (floating-point) formats can represent fractional values. BF16 and FP16 both use 2 bytes, but BF16 can represent a wider range of magnitudes and has coarser steps near the same value. INT formats represent whole numbers, and INT4 packs two numbers into each byte. A later lesson shows how to use integers to store approximate fractional weights.
 
       ### Memory for the weights
 
-      To find the memory a model's weights take, we multiply the number of parameters by the bytes each one uses:
+      For weights all stored in one format, raw weight storage is the number of parameters times the bytes per weight. This counts only the packed weight values:
 
       $$\text{weight memory}=N\times b,$$
 
@@ -101,17 +99,16 @@ knowledge_points:
 
       All three fit on one H100, and each halving of the bytes per number leaves more room for serving conversations.
 
-      PyTorch can count the bytes for us. Here we make one $4096\times4096$ weight matrix, the size of one of Llama 3 8B's matrices, since its model width, the length of each token's vector, is 4096, at each of the three precisions. `torch.zeros(4096, 4096, dtype=...)` makes a tensor of that shape filled with zeros, `w.element_size()` gives the bytes per number and `w.numel()` counts the numbers in the tensor.
+      We can do the same calculation for one $4096\times4096$ weight matrix by multiplying the row count by the column count, then by the bytes per weight.
 
       ```python
-      import torch
-      for dtype in [torch.float32, torch.bfloat16, torch.int8]:
-          w = torch.zeros(4096, 4096, dtype=dtype)
-          print(dtype, w.element_size(), w.numel() * w.element_size())
+      weights = 4096 * 4096
+      for name, bytes_per_weight in [("FP32", 4), ("BF16", 2), ("INT8", 1)]:
+          print(name, bytes_per_weight, weights * bytes_per_weight)
       # prints three lines:
-      # torch.float32 4 67108864
-      # torch.bfloat16 2 33554432
-      # torch.int8 1 16777216
+      # FP32 4 67108864
+      # BF16 2 33554432
+      # INT8 1 16777216
       ```
 
       The FP32 matrix takes 67,108,864 bytes, about 0.067 GB, and each step down halves it, just as for the whole model.

@@ -427,38 +427,39 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: The indices in `order` are sorted by probability from largest to smallest. Complete the selection of exactly `k` indices for top-k filtering, where $1\le k\le$ the number of tokens.
+    prompt: A top-k filter receives probabilities in token order in `probs`. Complete the key function so `keep` gets the indices of the `k` highest probabilities. Ties keep their original order.
     code: |
-      keep = ____
-    accept: ["order[:k]", "order[0:k]"]
-    solution: The first k sorted indices name the k largest probabilities. Python's slice `order[:k]` takes those entries.
+      order = sorted(range(len(probs)), key=lambda i: ____, reverse=True)
+      keep = order[:k]
+    accept: ["probs[i]", "(probs[i])", "probs.__getitem__(i)"]
+    solution: Use `probs[i]` to sort each index by its probability. Sorting largest first and taking the first `k` indices selects the candidate set.
   - id: pd-topk-new-setting
     dimension: conceptual
     type: mc
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A caption generator samples from a vocabulary of four tokens using top-k with k=4. Its probabilities are 0.97, 0.01, 0.01, 0.01. What does this filter do?
+    prompt: A caption generator assigns tokens A, B, C and D probabilities of 0.84, 0.08, 0.04 and 0.04. It uses top-k with k=3 and breaks ties by token order. Before sampling, which tokens are eligible?
     options:
       - {
           id: a,
-          text: "It leaves every token eligible, including the weak alternatives.",
+          text: "A, B and C",
           correct: true,
-          feedback: "Keeping the whole vocabulary leaves its probabilities unchanged.",
+          feedback: "The filter keeps three tokens. C and D tie for the last spot, and C comes first.",
         }
       - {
           id: b,
-          text: "It keeps only the leading token because its probability is large.",
+          text: "A only",
           correct: false,
           feedback: "Top-k uses a fixed count; the concentration of the distribution does not reduce that count.",
         }
       - {
           id: c,
-          text: "It makes all four tokens equally likely after renormalising.",
+          text: "A, B, C and D",
           correct: false,
-          feedback: "Renormalising preserves relative probabilities; their total is already 1 here.",
+          feedback: "Giving both tied tokens a spot would exceed the fixed count of three.",
         }
-    solution: With k equal to the vocabulary size, every token survives. A fixed count can keep weak alternatives even when the leading token dominates.
+    solution: A and B are the two largest probabilities. The remaining slot goes to C because it comes before D in the tie.
   - id: pd-topp-basics
     dimension: conceptual
     type: mc
@@ -586,27 +587,27 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A dialogue model uses top-p with p=0.8. At one position its four probabilities are 0.85, 0.05, 0.05, 0.05; at another they are 0.25 each. What happens to the number of retained tokens?
+    prompt: A document assistant uses top-p with p=0.75. At one position its probabilities are 0.50, 0.25, 0.20 and 0.05. At the next they are 0.30, 0.25, 0.24 and 0.21. How many tokens survive at each position?
     options:
       - {
           id: a,
-          text: "It keeps one token first and all four later.",
+          text: "Two first and three next.",
           correct: true,
-          feedback: "The first leader reaches 0.8 alone; three equal tokens later reach only 0.75.",
+          feedback: "The first two reach 0.75 exactly; at the next position the first three reach 0.79.",
         }
       - {
           id: b,
-          text: "It keeps four tokens first and one token later.",
+          text: "Three first and three next.",
           correct: false,
-          feedback: "A concentrated distribution needs fewer candidates to reach the same probability threshold.",
+          feedback: "At the first position the first two already reach the threshold. They do not need to exceed it.",
         }
       - {
           id: c,
-          text: "It keeps the same count in both positions.",
+          text: "Two first and two next.",
           correct: false,
           feedback: "Top-p adapts the count to the probability distribution.",
         }
-    solution: The first leading token exceeds 0.8 alone. In the uniform distribution, three tokens reach only 0.75, so all four are needed.
+    solution: First, $0.50+0.25=0.75$, so two suffice. Next, the top two sum to $0.55$ and the top three to $0.79$, so three suffice.
   - id: pd-final
     dimension: conceptual
     type: explain
