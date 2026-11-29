@@ -336,7 +336,7 @@ knowledge_points:
 
       ### A jump with different success rates
 
-      Add a jump from tile 1 to tile 3. A successful jump costs $-1$, and a right move into the exit pays $+10$. Walking stays the same across settings. Here the setting is the jump's chance of working. It works every time in training and half the time in the test. A failed jump ends the game without reaching the exit, with $-10$ as both the reward for that move and the total.
+      Add a jump from tile 1 to tile 3. A successful jump costs $-1$, and a right move into the exit pays $+10$. Walking stays the same across settings. Here the setting is the jump's chance of working. It works every time in training and half the time in the test. A failed jump ends the game without reaching the exit and gives $-10$ for that move.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" aria-label="The four-tile level. Green arrows below the tiles walk from 1 to 2 to 3 to 4, total 8. An orange arc above jumps from tile 1 to tile 3 and is followed by one step right, total 9 in training. A red note says that on the test setting the jump works half the time, and otherwise the jump fails, which ends the episode with minus 10">
@@ -373,7 +373,7 @@ knowledge_points:
       1. **In the training setting.** The jump always works, so jumping then stepping right earns more than walking, which takes three steps.
          $$\begin{aligned}\text{jump: }&-1+10=9\\\text{walk: }&-1-1+10=8\end{aligned}$$
 
-      2. **Jumping in the test setting.** Half the time the jump works and the episode earns $9$. A failed jump ends the episode with $-10$.
+      2. **Jumping in the test setting.** Half the time the jump works and the episode earns $9$. The policy jumps first, so on failure the $-10$ jump reward is the entire return. A different run with a wall bump before a failed jump would still get $-10$ for the jump, but the return would be $-1-10=-11$.
          $$0.5\times9+0.5\times(-10)=-0.5$$
 
       3. **Walking in the test setting.** Moves left and right work the same way as in training.
