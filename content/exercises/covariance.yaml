@@ -644,7 +644,7 @@ exercises:
         weight: 1
         required: true
       - id: point2
-        criterion: "Explain that correlation divides by both standard deviations, so it has no units and lies between -1 and 1."
+        criterion: "Explain that correlation divides by both standard deviations, so it has no units and can be compared across datasets."
         weight: 1
         required: true
       - id: point3
@@ -770,7 +770,7 @@ exercises:
         weight: 1
         required: true
       - id: point2
-        criterion: "State that it lies between -1 and 1, with the ends reached only by an exact straight-line link."
+        criterion: "State that it lies between -1 and 1."
         weight: 1
         required: true
     exemplar: "Correlation is the covariance divided by both standard deviations. It lies between -1 and 1, reaching the ends only when the pairs lie on a straight line."
