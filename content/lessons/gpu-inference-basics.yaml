@@ -81,7 +81,7 @@ knowledge_points:
 
       ### Room for more than the weights
 
-      Fitting the weights is not enough to serve a model. It also needs **working memory** for temporary layer outputs and for each conversation's attention history. It saves keys and values, two lists of numbers per earlier token and attention head, so it can use them again when the next token arrives. A later lesson measures how much memory they use. So a model that only just fits can serve very few conversations.
+      Fitting the weights is not enough to serve a model. It also needs **working memory** for temporary layer outputs and for each conversation's attention history. It saves keys and values, two lists of numbers per earlier token and key-value head in each layer. Several query heads can share the same saved pair. A later lesson measures how much memory they use. So a model that only just fits can serve very few conversations.
     worked: |
       Let's work out how much memory Llama 3 8B's weights take at FP32, FP16 and INT8, and how much of the H100's 80 GB each one leaves.
 
