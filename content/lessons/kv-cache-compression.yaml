@@ -12,7 +12,7 @@ where_this_fits: |
 
   **KV-cache compression** reduces the memory needed for the keys and values a language model keeps during generation. It can reduce how many vectors the model stores per token, how many bits it uses per number, or how many tokens stay in the cache.
 
-  A **long context** is a long sequence of tokens available to the model when it makes a prediction. Think of a text assistant answering questions about a long document. A cache saves it from rebuilding the document's keys and values, but the more tokens it keeps, the more memory it uses. We'll work out how much space we can save and see which keys and values attention can read after each change.
+  A **long context** is a long sequence of tokens available to the model when it makes a prediction. Think of a text assistant answering questions about a long document. A cache saves it from rebuilding the document's keys and values, but each token takes space. Once the cache fills, the assistant needs more memory or a way to use less cache space before it can process another token. We'll compare three ways to save that space.
 knowledge_points:
   - id: kvcc-budget
     key_prereqs: [kv-cache]
@@ -24,11 +24,11 @@ knowledge_points:
     explain: |
       ### The budget for a batch
 
-      A **cache budget** is the number of bytes available for storing keys and values. A program also needs memory for other work, such as holding attention scores while it computes the attention weights.
+      A **cache budget** is the number of bytes available for storing keys and values.
 
       To measure what KV-cache compression saves, first work out the cost of caching one token. Call it $c$ bytes. One vector takes the number of entries times the bytes per entry. Double that to count both the key and the value. Then count one pair for every key-value head in every layer.
 
-      Say a text assistant is serving $B$ independent conversations at once. Each conversation has the same number of cached tokens and its own keys and values. Adding one token to each conversation costs $Bc$ bytes across the batch. In the picture, each blue box is one token's keys and values. The last column shows the extra space the assistant would need.
+      Say a text assistant is serving $B$ independent conversations at once. Each conversation has the same number of cached tokens and its own keys and values. In the picture, each blue box is one token's keys and values. Each column adds one token per conversation at the same cost, $Bc$ bytes. The dashed column shows the next token in each conversation.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 104" aria-label="Two conversations have two cached tokens each. The next column would add one token to each conversation, costing two more tokens of storage.">
@@ -42,22 +42,22 @@ knowledge_points:
 
       ### Round down to a whole token
 
-      Write $M$ for the budget in bytes. Divide it by the cost of that next column. The brackets $\lfloor\ \rfloor$ mean to round down to a whole number, so the result fits even if some bytes are left over.
+      Write $M$ for the budget in bytes. Dividing by $Bc$ tells you how many columns the budget can pay for. Each whole column adds one token to every conversation. The brackets $\lfloor\ \rfloor$ mean to round down to a whole number, so the result fits even if some bytes are left over.
 
       $$\text{Maximum tokens per conversation}=\left\lfloor\frac{M}{Bc}\right\rfloor.$$
 
-      Rounding up would budget for one more token's keys and values in every conversation and exceed the budget. If conversations differ in length, add their token counts and multiply the total by $c$ to find how many bytes they need.
+      Rounding up would budget for one more token's keys and values in every conversation and exceed the budget. For unequal lengths, count the actual tokens. For example, conversations of 4 and 6 tokens need $10c$ bytes together.
     worked: |
       Our text assistant has 2 layers, 4 key-value heads in each layer and 4 entries per vector. It stores each number in 2 bytes. How many tokens per conversation can it keep for 2 independent conversations with a cache budget of 2,560 bytes?
 
-      1. **Count bytes for one token.** Starting from the left, the factors count 2 vectors per head (key and value), 2 layers, 4 heads per layer, 4 entries per vector and 2 bytes per entry.
-         $$c=2\times2\times4\times4\times2=128\text{ bytes}.$$
+      1. **Count bytes for one token.** A vector has 4 entries of 2 bytes each, or 8 bytes. Each head stores two vectors, so it uses 16 bytes. Count 4 heads in each of 2 layers.
+         $$c=16\times4\times2=128\text{ bytes}.$$
       2. **Count one more token in each conversation.** There are 2 conversations growing together.
          $$Bc=2\times128=256\text{ bytes}.$$
       3. **Divide the budget by that cost.** The budget divides evenly.
          $$\left\lfloor\frac{2560}{256}\right\rfloor=10.$$
 
-      Both conversations can keep 10 tokens. In the Python version, `head_size` is the number of entries in one key or value vector. The operator `//` divides and rounds down.
+      Both conversations can keep 10 tokens. In Python, `kv_heads` counts key-value heads per layer, `head_size` counts entries per vector and `entry_bytes` is the bytes per entry. The operator `//` divides and rounds down.
 
       ```python
       def tokens_that_fit(
@@ -90,11 +90,11 @@ knowledge_points:
 
       **Grouped-query attention (GQA)** assigns the query heads to groups, each with one shared key-value head.
 
-      Call the number of query heads $H$ and the number of equal-sized groups $G$. We can assign a shared key-value head in three ways.
+      Call the number of query heads $H$ and the number of equal-sized groups $G$. The choice of $G$ determines how many query heads share a key-value head.
 
       - With $G=H$, each query head has its own keys and values, as in multi-head attention.
       - With one group, all query heads use the same keys and values, as in multi-query attention.
-      - With an intermediate number, as when our assistant puts four query heads in two pairs, each pair reads its own stored keys and values.
+      - With an intermediate number, some query heads share. For example, four query heads can form two pairs, each with its own stored keys and values.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 112" aria-label="Four query heads form two groups. Queries 1 and 2 read key-value head A. Queries 3 and 4 read key-value head B.">
@@ -107,19 +107,19 @@ knowledge_points:
       </g></svg>
       ```
 
-      For each token in each layer, the original cache stores $H$ key-value pairs and the grouped cache stores $G$. With the other settings fixed:
+      For each token in each layer, the original cache stores $H$ key-value pairs and the grouped cache stores $G$. If the other settings stay fixed, the cache size changes in the same proportion as the head count.
 
       $$\frac{\text{grouped cache bytes}}{\text{original cache bytes}}=\frac{G}{H}.$$
 
-      ### Convert a trained model
+      ### Turn separate heads into shared heads
 
-      Ainslie and colleagues reused a trained model to save the work of training from scratch. A **projection** is a linear map that makes a query, key or value from the token's representation. They averaged the weights of the key projections in each group and did the same for the value projections. Averaging preserves information from every head and worked better in their conversion tests than picking one head.
+      In the paper that introduced GQA, Ainslie and colleagues converted an existing model so they could reuse its learned weights. The model needed some extra training instead of a full training run. A **projection** is a linear map that multiplies the token's input vector at that layer by a matrix to make a query, key or value. For each group, the authors averaged matching entries in the key projection matrices to make one shared key matrix. They did the same for values.
 
-      Deleting cached heads would leave some queries with no keys or values to read. The converted model assigns each query to the averaged pair for its group. The authors then resumed training on text so the model could learn to use the new pairs. They called this extra training **uptraining**.
+      Each group's queries now read keys and values made by its two shared projections. Deleting heads from the cache alone would leave some queries without their expected keys and values. The authors resumed training on text so the model could adapt to the shared projections. They called this extra training **uptraining**.
 
-      On the TriviaQA question-answering test, their model with separate heads scored $81.9$ out of $100$. With eight groups, it scored $81.6$. The score measures word overlap with reference answers. Eight groups tell us the number of stored heads per layer. To calculate the fraction of cache used, we also need the model's original head count, as in the example below.
+      The authors tested whether the converted model still answered questions well. On TriviaQA, a test of answers to trivia questions, the separate-head model scored $81.9$ out of $100$. With eight groups, it scored $81.6$. The score measures word overlap with reference answers.
     worked: |
-      Let's return to the assistant with 10 tokens per conversation. It has four query heads, each with its own key-value head, so its cache for two conversations takes 2,560 bytes. Suppose we convert it to two equal groups.
+      Return to the assistant from the budget example. It has four query heads, each with its own key-value head. One token across both conversations uses 256 bytes, so 10 tokens per conversation use $10\times256=2560$ bytes. Suppose we convert it to two equal groups.
 
       1. **Find the fraction of heads we store.** Each of the two groups contributes one stored key-value head.
          $$\frac{G}{H}=\frac{2}{4}=\frac{1}{2}.$$
@@ -146,11 +146,13 @@ knowledge_points:
     explain: |
       ### Store integer codes and scales
 
-      **KV-cache quantisation** maps the entries of cached keys and values to a smaller set of representable numbers. The cache can store a short integer code for each entry. In the scheme from the quantisation lesson, a block of entries shares one scale. To use an entry in attention, multiply its code by the scale to recover an approximate value.
+      **KV-cache quantisation** maps the entries of cached keys and values to a smaller set of representable numbers. The cache can store a small integer for each entry. This integer is the **code** for that entry. In the scheme from the quantisation lesson, a block of entries shares one scale. To use an entry in attention, multiply its code by the scale to recover an approximate value.
 
       Our assistant can keep the same tokens and heads in the cache while changing the format. There are 8 bits per byte, so each entry takes 2 bytes at 16 bits, 1 byte at 8 bits, or half a byte at 4 bits if we pack two codes into each byte. If $N$ entries each take $p$ bits, they take $Np$ bits in total. If those bits fill whole bytes, divide by 8 to find the space for the codes.
 
       $$\text{Code bytes}=\frac{Np}{8}.$$
+
+      If part of the last byte is empty, round up to count that byte too.
 
       The picture shows a block of 16 codes. Two 4-bit codes fit inside each byte, and one separate 2-byte scale serves the whole block.
 
@@ -171,15 +173,15 @@ knowledge_points:
 
       ### Count the scales too
 
-      Scales also take space. Be careful when you see that 4-bit entries are a quarter the size of 16-bit entries. That fraction compares just the bytes for the numbers. Add the bytes for the scales to get the full size in this scheme.
+      A 4-bit code uses a quarter as many bits as a 16-bit entry. To get the full cache size, count the bytes for the codes and then add the bytes for the scales.
 
       ### Check the quality after rounding
 
       Rounding keys can change the attention scores, because queries are compared with those keys. Rounding values can change the result of mixing them, even for the same attention weights. Compare the model with both cache formats on the same examples, including tasks people use it for. A smaller cache saves space, but the effect on the answers has to be measured.
     worked: |
-      At two stored heads, the assistant's cache for two conversations of 10 tokens takes 1,280 bytes at 16 bits. Let's estimate the size if we pack the entries into 4-bit codes and store one 2-byte scale for every block of 16 entries.
+      The grouped assistant from the previous example uses 1,280 bytes for two conversations of 10 tokens each. Its entries are 16 bits wide. Let's estimate the size if we pack the entries into 4-bit codes and store one 2-byte scale for every block of 16 entries.
 
-      1. **Recover the entry count.** Each original entry took 2 bytes.
+      1. **Count the original entries.** Each original entry took 2 bytes.
          $$N=1280/2=640.$$
       2. **Count bytes for the codes.** Each of the 640 entries now takes 4 bits.
          $$640\times4/8=320\text{ bytes}.$$
@@ -188,7 +190,7 @@ knowledge_points:
       4. **Add space for the scales.** Each scale needs 2 bytes alongside the codes.
          $$320+40\times2=400\text{ bytes}.$$
 
-      All 640 entries are still represented. The cache stores them as smaller codes with scales for recovering approximate keys and values.
+      The cache saves $1280-400=880$ bytes. It takes 400 bytes instead of 320 because it also stores the scales. All 640 entries are still represented as codes that recover approximate values when multiplied by their scales.
     problems:
       [
         kvcc-bits-basics,
@@ -212,9 +214,9 @@ knowledge_points:
 
       ### Keep a few early tokens
 
-      An **attention sink** is a token that receives a large share of attention even when its content has little to do with the current prediction. Guangxuan Xiao and colleagues found that the first few tokens often act as sinks. Remove them and even weak matches can get much more weight. That makes their values contribute more than the model learned to expect, and next-token predictions got worse in the authors' tests.
+      An **attention sink** is a token that receives a large share of attention even when its content has little to do with the current prediction. When Guangxuan Xiao and colleagues studied sliding windows, they found that the first few tokens often acted as sinks. Attention weights add up to one, so removing those tokens shifts their share to the tokens that remain. Even weak matches can get more weight, so their value vectors have a larger effect on the attention output. In the authors' tests, next-token predictions got worse.
 
-      **StreamingLLM** keeps the keys and values of a few initial tokens along with those in the recent window. Suppose the assistant keeps its first two tokens and its three most recent ones. The picture shows what happens when it processes token 9. The blue boxes keep the first two tokens. The orange boxes show the recent window, and grey numbers mark tokens already removed.
+      The authors' method, **StreamingLLM**, keeps the keys and values of a few initial tokens along with those in the recent window. Suppose the assistant keeps its first two tokens and its three most recent ones. The picture shows what happens when it processes token 9. The blue boxes keep the first two tokens. The orange boxes show the recent window, and grey numbers mark tokens already removed.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 376 104" aria-label="After token 8, the assistant keeps tokens 1, 2, 6, 7 and 8. Tokens 3 to 5 are already out. After token 9, it keeps 1, 2, 7, 8 and 9. Tokens 3 to 6 are out.">
@@ -230,11 +232,11 @@ knowledge_points:
 
       ### Once the cache is full
 
-      With $S$ initial tokens and up to $W$ recent tokens, this rule keeps at most $S+W$ tokens in the cache. When the history is short, a token can be both an initial token and a recent one. Keep the whole history until it reaches $S+W$ tokens. After that, keep the first $S$ and the last $W$.
+      With $S$ initial tokens and up to $W$ recent tokens, this rule keeps at most $S+W$ tokens in the cache. At token 3 in the two-plus-three example, all three tokens are recent and the first two are also initial tokens. Keep the whole history until it reaches $S+W$ tokens. After that, keep the first $S$ and the last $W$.
 
-      A **token stream** is a sequence of tokens the assistant processes as they arrive. The assistant can keep processing this stream with a fixed budget. The first tokens can continue to take up some attention weight, but attention can only read keys and values still in the cache.
+      The assistant can keep processing new tokens with a fixed cache size, even through a long conversation. If the window has dropped a token from the middle of a long document, attention can no longer read its cached key and value.
     worked: |
-      To see how much the window saves on its own, compare two 16-bit caches for the same conversation. The model still has 2 layers, 2 key-value heads per layer and 4 entries per vector. The conversation has nine tokens, and the bounded cache keeps the first two and the latest three.
+      This time, use one conversation to follow which tokens drop out. To measure the window's savings alone, compare two caches that both use 16-bit entries. The assistant has 2 layers, 2 key-value heads per layer and 4 entries per vector. The conversation has nine tokens, and the bounded cache keeps the first two and the latest three.
 
       1. **List the tokens we keep.** The first two are tokens 1 and 2. When token 9 arrives, it replaces token 6 in the recent window. The most recent three are now 7, 8 and 9.
          $$\text{Retained positions: }[1,2,7,8,9].$$
@@ -243,7 +245,7 @@ knowledge_points:
       3. **Count the total bytes.** Multiply the bytes per token by the five tokens we keep.
          $$5\times64=320\text{ bytes}.$$
 
-      The full nine tokens would take 576 bytes. In Python, `range(1, 10)` gives positions 1 through 9 because the stop value is excluded. The slice `positions[:start]` takes the first `start` positions. With a positive `recent`, `positions[-recent:]` takes the last `recent` positions. At zero, `-recent` is also zero, so the slice would start at the beginning and return the whole list. This example assumes `recent` is positive.
+      Keeping all nine tokens would take $9\times64=576$ bytes. In Python, `range(1, 10)` gives positions 1 through 9 because it excludes the stop value. The slice `positions[:start]` takes the first `start` positions. The slice `positions[-recent:]` takes the last `recent` positions for positive `recent`. At zero it becomes `positions[0:]`, which returns the whole list.
 
       ```python
       def retained(positions, start, recent):
@@ -269,5 +271,7 @@ summary: |
   - Grouped-query attention with $G$ key-value heads and $H$ query heads takes $G/H$ of the cache space of separate heads when the other settings are fixed.
   - Quantising the cache reduces the bits per entry. Include scales in the budget and test how rounding changes the model's answers.
   - Keeping the first $S$ tokens and the most recent $W$ bounds the cache at $S+W$ tokens. Attention can only read the keys and values of the tokens we keep.
+
+  You can combine the methods. First count the tokens you keep, then use the number of shared key-value heads and the storage format to count bytes for those tokens. Include any bytes for scales. Which method saves the most depends on the original settings and how much you change each one.
 
   **Next:** In **Quantisation methods**, you'll compare ways to store model weights at lower precision and limit the effect of rounding.

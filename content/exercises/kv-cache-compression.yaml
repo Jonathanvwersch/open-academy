@@ -6,7 +6,7 @@ exercises:
     role: "basics"
     difficulty: 1
     est_minutes: 1
-    prompt: "A text assistant must keep its independent conversations equally long. Its cache budget stays fixed when it starts serving twice as many conversations. What happens to the maximum length per conversation, before rounding?"
+    prompt: "A text assistant serves independent conversations that are all the same length. Its cache budget stays fixed when it starts serving twice as many conversations. What happens to the maximum length per conversation, before rounding?"
     solution: "Each extra token per conversation costs twice as much across the larger batch, so the budget buys half as many per conversation."
     options:
       - id: "a"
@@ -112,7 +112,7 @@ exercises:
     role: "basics"
     difficulty: 1
     est_minutes: 1
-    prompt: "Which change can group the query heads of a model that was trained with separate key-value heads?"
+    prompt: "A model was trained with separate key-value heads. Which change lets groups of query heads share them?"
     solution: "Grouping changes the projections that make keys and values. Each group needs one shared projection for keys and one for values."
     options:
       - id: "a"
@@ -318,21 +318,21 @@ exercises:
     role: "basics"
     difficulty: 1
     est_minutes: 1
-    prompt: "Which policy keeps entries for possible attention sinks while bounding the cache size on a long stream?"
+    prompt: "Which rule retains possible attention sinks while keeping the cache size bounded as a conversation grows?"
     solution: "Early tokens can attract large attention weights. Keeping a few of them and reserving the rest of the space for recent tokens keeps storage bounded."
     options:
       - id: "a"
         text: "Keep only a fixed number of the latest tokens."
         correct: false
-        feedback: "That rule drops early entries once newer tokens fill the window."
+        feedback: "That rule drops the keys and values for early tokens once newer tokens fill the window."
       - id: "b"
-        text: "Keep a fixed initial prefix and the latest tokens within a window."
+        text: "Keep a fixed number of first tokens and a window of the latest tokens."
         correct: true
-        feedback: "The initial tokens can act as sinks, and the window bounds the space used for recent entries."
+        feedback: "The initial tokens can act as sinks, and the window limits how many recent tokens are cached."
       - id: "c"
-        text: "Keep a fixed window around the middle of the stream."
+        text: "Keep a fixed window around the middle of the conversation."
         correct: false
-        feedback: "The middle window would leave out early entries as the stream grows."
+        feedback: "The middle window would leave out the first tokens as the conversation grows."
   - id: kvcc-window-self
     dimension: "conceptual"
     type: "mc"
@@ -348,7 +348,7 @@ exercises:
       - id: "b"
         text: "Token 6 has the smallest measured attention weight."
         correct: false
-        feedback: "This policy uses token position. It does not rank entries by weight."
+        feedback: "This rule selects tokens by position, regardless of their attention weights."
       - id: "c"
         text: "Token 6 is the last token of the fixed prefix."
         correct: false
@@ -394,19 +394,19 @@ exercises:
     role: "practice"
     difficulty: 2
     est_minutes: 1
-    prompt: "A streaming assistant keeps the first 2 and latest 6 tokens. After processing token 100, it is asked about an instruction at token 40. What can we say about attention to token 40?"
+    prompt: "An assistant keeps the first 2 and latest 6 tokens. After processing token 100, it is asked about an instruction at token 40. What can we say about attention to token 40?"
     solution: "Token 40 belongs to neither retained set, so its cached keys and values cannot be used directly."
     options:
       - id: "a"
-        text: "It can read token 40 directly because the whole stream was processed."
+        text: "It can read token 40 from the cache because it processed the whole conversation."
         correct: false
-        feedback: "Processing a token does not guarantee that its entries stay in the cache."
+        feedback: "Processing a token does not guarantee that its keys and values stay in the cache."
       - id: "b"
         text: "It can read token 40 directly because the first 2 tokens are retained."
         correct: false
-        feedback: "Keeping the first two entries does not retain the entries in the middle."
+        feedback: "Keeping the first two tokens does not keep the keys and values of middle tokens."
       - id: "c"
-        text: "It cannot read token 40's cached entry directly."
+        text: "It cannot read token 40's keys and values from the cache."
         correct: true
   - id: kvcc-window-build
     dimension: "math"
@@ -484,7 +484,7 @@ exercises:
     role: "review"
     difficulty: 2
     est_minutes: 1
-    prompt: "A service keeps the first 2 and latest 4 positions only once the history grows beyond 6 tokens. What integer does this Python implementation print for a request that has processed just three tokens?"
+    prompt: "The function selects which token positions to keep in the cache. What integer does this Python code print?"
     solution: "The list has three entries, so the function returns the original list. Its length is 3."
     code: |
       def retained(positions, start, recent):
@@ -538,7 +538,7 @@ exercises:
     role: "core"
     difficulty: 3
     est_minutes: 3
-    prompt: "Describe what changes in the cache when a model switches to grouped-query attention, uses smaller codes for keys and values, and keeps a window with a few initial entries. For the last change, say what can no longer be read directly."
+    prompt: "What does grouped-query attention change about the stored heads? How does quantisation save space while allowing attention to recover approximate keys and values? How does StreamingLLM's retention rule limit what attention can read from the cache?"
     rubric:
       - id: "point-1"
         criterion: "Explain that query heads in a group share one stored key-value head."
@@ -549,10 +549,10 @@ exercises:
         weight: 1
         required: true
       - id: "point-3"
-        criterion: "Explain that the retention rule keeps initial and recent entries, and attention can no longer directly read removed entries."
+        criterion: "Explain that the retention rule keeps initial and recent tokens, and attention can no longer read the cached keys and values of removed tokens."
         weight: 1
         required: true
-    exemplar: "In grouped-query attention each group of queries uses one stored key-value head. Quantisation uses fewer bits per entry and stores information such as scales to recover approximate keys and values. Keeping a window with a few initial entries caps how many token entries remain. Attention can no longer directly read the removed entries."
+    exemplar: "In grouped-query attention each group of queries uses one stored key-value head. Quantisation uses fewer bits per entry and stores information such as scales to recover approximate keys and values. Keeping a few initial tokens and a recent window caps how many tokens are cached. Attention can no longer read the cached keys and values of removed tokens."
   - id: kvcc-budget-recall-say
     dimension: "conceptual"
     type: "explain"
@@ -598,8 +598,8 @@ exercises:
     role: "recall"
     difficulty: 1
     est_minutes: 0.5
-    prompt: "The budget is $m$ bytes, there are $b$ equal-length independent requests, and one token costs $c$ bytes. The budget divides evenly across requests and there are no bytes left over after filling each request. Write the formula for how many tokens fit per request. Type `*` for multiplication."
-    solution: "One token per request costs $bc$ bytes. Divide the budget by that cost; here the result is already whole."
+    prompt: "The cache budget is $m$ bytes for $b$ independent conversations of equal length, and each token costs $c$ bytes. Write an expression for how many tokens fit per conversation. Assume the division gives a whole number, so no rounding is needed. Type `*` for multiplication."
+    solution: "One token per conversation costs $bc$ bytes across the batch. Divide the budget by that cost to get $m/(bc)$ tokens per conversation."
     answer: "m/(b*c)"
     variables:
       m: [500, 1024]
@@ -734,19 +734,19 @@ exercises:
     role: "recall"
     difficulty: 1
     est_minutes: 0.5
-    prompt: "What distinguishes a recent window with a few initial entries from a window of just recent entries?"
-    solution: "A prefix-plus-window policy reserves some space for the earliest token entries, even once they are too old to appear in the recent window."
+    prompt: "A recent window alone can lose attention sinks as a conversation grows. How does StreamingLLM change what the cache keeps?"
+    solution: "StreamingLLM keeps the keys and values of the first few tokens even once they leave the recent window."
     options:
       - id: "a"
-        text: "It adds new entries only when the conversation ends."
+        text: "It caches new tokens only when the conversation ends."
         correct: false
-        feedback: "Both policies can add an entry as each new token is processed."
+        feedback: "Both methods can cache each new token as it is processed."
       - id: "b"
-        text: "It keeps the highest-scoring middle entries as the conversation grows."
+        text: "It keeps the highest-scoring middle tokens as the conversation grows."
         correct: false
-        feedback: "The policy uses positions for retention, rather than ranking the middle entries by attention score."
+        feedback: "The rule keeps tokens according to their positions in the conversation."
       - id: "c"
-        text: "It reserves some entries for the first tokens as the conversation grows."
+        text: "It reserves cache space for the first tokens as the conversation grows."
         correct: true
     knowledge_point: "kvcc-window"
   - id: kvcc-window-recall-formula
@@ -755,7 +755,7 @@ exercises:
     role: "recall"
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A stream's cache retains the first $s$ tokens and a window of the latest $w$ tokens. The history is long enough that these sets do not overlap. Give the total number of tokens represented in the cache. Type `*` if you need multiplication."
+    prompt: "A conversation's cache retains the first $s$ tokens and a window of the latest $w$ tokens. The history is long enough that these sets do not overlap. Give the total number of tokens represented in the cache. Type `*` if you need multiplication."
     solution: "Add the two set sizes. No retained token belongs to both sets in this case."
     answer: "s+w"
     variables:
