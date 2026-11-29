@@ -157,10 +157,6 @@ export const sourceLineAllowlist = {
     max: 729,
     reason: 'Paper reading state and pagination share one reader view.',
   },
-  'apps/web/src/features/sessions/session-page.tsx': {
-    max: 1129,
-    reason: 'Session activity state and navigation remain coordinated in one route.',
-  },
   'packages/engine/src/cli/index.test.ts': {
     max: 1703,
     reason: 'Large CLI integration tests remain untouched for PR C.',
