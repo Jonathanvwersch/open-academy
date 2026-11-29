@@ -1,0 +1,222 @@
+concept: bandits
+version: 1
+objective: |
+  **Goal:** estimate each arm's average reward, use an exploration bonus to choose the next arm, and implement the choice and update in Python.
+recap:
+  - concept: exploration
+    text: A greedy rule picks the action with the highest estimated reward, so an unlucky first result can keep it from trying a good action again.
+where_this_fits: |
+  ### What is a multi-armed bandit?
+
+  A **multi-armed bandit** is a task in which you repeatedly choose one of several actions and receive a reward from the action you picked. Each action, called an **arm**, has its own chances of paying different rewards. Your goal is to collect as much reward as possible on average over the rounds.
+
+  Suppose a help app has two AI models that can draft replies. The app checks whether the reply it sends includes a next step for the user. **Upper confidence bound** (UCB) is a rule that uses those results to decide which model to try on the next request.
+knowledge_points:
+  - id: bandits-arm-values
+    key_prereqs: [exploration]
+    title: Estimate what each action pays
+    tldr: |
+      - Each action has its own reward distribution, which stays the same across rounds.
+      - Each round gives you a reward for the action you choose.
+      - Estimate an action's reward by averaging the rewards it has given you.
+    explain: |
+      ### One observed reward per round
+
+      To compare arms in a **multi-armed bandit**, start with what each arm can pay. Its **reward distribution** gives the possible rewards and the chance of each one. In a **stationary** bandit, those chances stay the same across rounds, so past rewards can help you estimate what that arm pays on the next round.
+
+      A help app picks model A or model B to write each reply. If the reply includes a suggested next step, the app gives the chosen model a reward of $1$. Otherwise the reward is $0$. Assume each model has a fixed chance of passing.
+
+      ### Use each arm's own rewards
+
+      An arm's **true value**, or true mean reward, is the expected reward for one choice of that arm. To average a list of possible rewards, multiply each reward by its probability and add. Suppose a model passes with probability $0.8$ and fails with probability $0.2$.
+
+      $$1\times0.8+0\times0.2=0.8.$$
+
+      The app has to estimate this value from the results it sees.
+
+      The **sample average** is the sum of an arm's observed rewards divided by the number of times it was chosen. Write $S$ for that arm's total reward so far and $N$ for its number of choices so far. For an arm chosen at least once, its estimate $Q$ is
+
+      $$Q=\frac{S}{N}.$$
+
+      With rewards of $0$ or $1$, $S$ counts the passes and $N$ counts all the replies from that model. Together they make up the arm's record. A **greedy** rule picks the arm with the highest estimate. When an arm has only a few results, one unlucky failure can bring its estimate well below its true value. The estimate stays there until you try the arm again.
+    worked: |
+      The app has tried model A eight times with six passes, and model B twice with one pass. Let's find the two estimates and the greedy choice.
+
+      1. **Average A's rewards.** Six of A's eight replies passed, for a total reward of six.
+         $$Q_{\mathrm{A}}=\frac{6}{8}=0.75.$$
+
+      2. **Average B's rewards.** One of B's two replies passed, for a total reward of one.
+         $$Q_{\mathrm{B}}=\frac{1}{2}=0.50.$$
+
+      3. **Make the greedy choice.** A has the higher sample average.
+         $$0.75>0.50.$$
+
+      A is the greedy choice. If the app keeps choosing A, B's estimate stays at $0.50$ because the app sees no new replies from B.
+    problems:
+      - bandits-observed-reward
+      - bandits-own-denominator
+      - bandits-sample-template
+      - bandits-sample-fixed
+      - bandits-greedy-monitor
+      - bandits-missing-feedback
+  - id: bandits-add-bonus
+    key_prereqs: [exploration]
+    title: Add a bonus to the average
+    tldr: |
+      - Give each arm a score by adding a bonus to its average reward.
+      - At the same round, an arm with fewer tries gets a larger bonus.
+      - Choose the arm with the highest total score.
+    explain: |
+      ### Score each arm
+
+      The **upper confidence bound** rule, or **UCB**, adds an exploration bonus to each estimated reward and chooses the arm with the highest score. A less tested arm gets a larger bonus because its true mean could be higher than the few results suggest. Epsilon-greedy can give any arm another try by picking at random. UCB bases that choice on each arm's record.
+
+      Let $t$ be the upcoming round number, starting at $1$. For each arm, $N$ counts its earlier choices and $Q$ is its sample average. The **natural logarithm** $\ln(t)$ gives the power of $e$ (about $2.72$) that produces $t$. Squaring $e$ gives about $7.39$, so $\ln(7.39)$ is about $2$. Pick a positive constant $c$ to scale the bonus. If the arm has at least one result, its score is
+
+      $$\text{score}=Q+c\sqrt{\frac{\ln(t)}{N}}.$$
+
+      ### See how the bonus changes the choice
+
+      The help app has tried A eight times and B twice, so its next round is $11$. With $c=1$, the bars show the sample average in blue and the bonus in orange. B starts with a shorter blue segment, but its larger bonus puts it ahead.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 148" aria-label="Stacked bars for round 11. Model A has mean 0.75 and bonus about 0.55 for a score of about 1.30. Model B has mean 0.50 and bonus about 1.09 for a score of about 1.59.">
+        <g fill="#171717" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15">
+          <rect x="50" y="15" width="14" height="14" fill="#3b82f6"/><text x="71" y="27">Average</text>
+          <rect x="156" y="15" width="14" height="14" fill="#f59e0b"/><text x="177" y="27">Bonus</text>
+          <text x="19" y="65">A</text><text x="19" y="108">B</text>
+          <rect x="50" y="47" width="120" height="25" fill="#3b82f6"/>
+          <rect x="170" y="47" width="88" height="25" fill="#f59e0b"/>
+          <rect x="50" y="90" width="80" height="25" fill="#3b82f6"/>
+          <rect x="130" y="90" width="174.4" height="25" fill="#f59e0b"/>
+          <g text-anchor="middle">
+            <text x="110" y="65">0.75</text><text x="214" y="65">0.55</text>
+            <text x="90" y="108">0.50</text><text x="217.2" y="108">1.09</text>
+          </g>
+          <text x="265" y="65">1.30</text><text x="311.4" y="108">1.59</text>
+        </g>
+      </svg>
+      ```
+
+      To reduce the influence of the bonus, use a smaller $c$. With $c=0.25$, both bonuses shrink to a quarter of their size, and A wins with about $0.89$ against B's $0.77$.
+
+      ### An arm can become worth another try
+
+      A has four times B's count, so the fraction inside A's square root is a quarter as large. This halves A's bonus. If the app keeps skipping B, the count stays at two and the log grows. By round $21$, B's bonus would rise from about $1.09$ to $1.23$ with $c=1$.
+
+      The score combines the observed average and the bonus to rank the choices. That is how B can score $1.59$ when the largest possible reward is $1$.
+    worked: |
+      The app has six passes from eight tries for A and one pass from two tries for B. The upcoming round is $11$. With $c=1$, the bonus is just the square-root term. Which model gets the next request? Round each final score to two decimal places.
+
+      1. **Score A.** The natural log of round $11$ is about $2.397895$. Use that log and A's choice count of eight to find its bonus.
+         $$0.75+\sqrt{\ln(11)/8}\approx 1.30.$$
+
+      2. **Score B.** Use the same log value with B's choice count of two.
+         $$0.50+\sqrt{\ln(11)/2}\approx 1.59.$$
+
+      3. **Choose the higher score.** B's bonus makes up for its lower average.
+         $$1.59>1.30.$$
+
+      UCB chooses B for the next request, so the app gets another result from the less tested model.
+    problems:
+      - bandits-bonus-input
+      - bandits-why-b-wins
+      - bandits-score-template
+      - bandits-score-fixed
+      - bandits-epsilon-compare
+      - bandits-cache-bonus
+  - id: bandits-run-round
+    key_prereqs: [exploration]
+    title: Choose an arm and update its record
+    tldr: |
+      - Try each arm once before using the score.
+      - Pick an arm and observe its reward.
+      - Add that reward and one choice to the record for that arm.
+    explain: |
+      ### Try each arm once
+
+      To run UCB from the first round, start with a reward total and a choice count of zero for every arm. An untried arm has no sample average, and its exploration bonus would divide by zero. If there are any untried arms, choose one of them first. You can take them in the order they appear in your list.
+
+      ### Record the reward and count
+
+      Once every arm has been tried, pick the arm with the highest score. If scores tie for first place, you can take the first of those arms in your list. Then observe the reward, add it to the chosen arm's reward total, and increase that arm's count by one. The other arms keep their totals and counts.
+
+      You can get the next round number from the same record. One count goes up each round, so the sum of the counts gives the number of completed rounds. The upcoming round is one more than that.
+
+      If a model update makes its replies start failing more often, a long history of passes can keep its sample average high. Giving recent results more weight makes the estimate respond faster.
+
+      ### Follow a stationary round
+
+      The diagram shows how the chosen model's reply updates its record. The next choice uses that updated record.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 177" aria-label="Choose one model, observe its reply reward, and update only that model's total and count. Repeat for the next request.">
+        <g stroke="#737373" stroke-width="1.5" fill="#171717" fill-opacity="0">
+          <rect x="15" y="10" width="238" height="36" rx="5" stroke="#d4d4d4"/>
+          <rect x="15" y="65" width="238" height="36" rx="5" stroke="#d4d4d4"/>
+          <rect x="15" y="120" width="238" height="36" rx="5" stroke="#d4d4d4"/>
+          <path d="M134 46v19m-4-5 4 5 4-5m-4 41v19m-4-5 4 5 4-5M253 138h45V28h-45m5-4-5 4 5 4"/>
+        </g>
+        <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717" text-anchor="middle">
+          <text x="134" y="33">Choose one model</text>
+          <text x="134" y="88">Observe its reward</text>
+          <text x="134" y="143">Update its total and count</text>
+        </g>
+      </svg>
+      ```
+    worked: |
+      Let's continue from the help app's choice of B on round $11$. A has six passes in eight tries, and B has one pass in two tries. B's new reply passes the check.
+
+      1. **Add the new observation to B.** B had one pass in two tries. It now has two passes in three tries.
+         $$Q_{\mathrm{B}}=\frac{1+1}{2+1}=\frac{2}{3}.$$
+
+      2. **Keep A's record.** This reply came from B, so A still has six passes in eight tries.
+         $$Q_{\mathrm{A}}=\frac{6}{8}=0.75.$$
+
+      In Python, we store counts and totals in lists, with model A at index 0 and B at index 1. We pass in the log of round $11$ so the code can focus on choosing and updating. The expression `** 0.5` takes a square root. `best_score` starts as `None`, so the first score becomes the best score seen so far.
+
+      ```python
+      def choose(counts, totals, log_round, c):
+          for arm in range(len(counts)):
+              if counts[arm] == 0:
+                  return arm
+
+          best_arm = 0
+          best_score = None
+          for arm in range(len(counts)):
+              mean = totals[arm] / counts[arm]
+              bonus = c * (log_round / counts[arm]) ** 0.5
+              score = mean + bonus
+              if best_score is None or score > best_score:
+                  best_arm = arm
+                  best_score = score
+          return best_arm
+
+
+      counts = [8, 2]
+      totals = [6, 1]
+      chosen = choose(counts, totals, log_round=2.397895, c=1)
+      reward = 1  # The chosen model's reply passed.
+      totals[chosen] += reward
+      counts[chosen] += 1
+      print(chosen, counts, totals)
+      # 1 [8, 3] [6, 2]
+      ```
+
+      The first printed value, 1, is B's index. B now has three choices and two passes.
+    problems:
+      - bandits-startup-basics
+      - bandits-unchanged-record
+      - bandits-startup-code
+      - bandits-count-failure
+      - bandits-log-code
+      - bandits-stale-data
+      - bandits-router-code
+final: bandits-explain
+summary: |
+  - In a stationary bandit, each arm has a fixed reward distribution. You see one reward from the arm you choose.
+  - An arm chosen $N$ times with total reward $S$ has sample average $Q=S/N$.
+  - After each arm has been tried, choose the largest UCB score $Q+c\sqrt{\ln(t)/N}$, where $t$ is the upcoming round and $c$ controls the bonus.
+  - After a choice, update only that arm's reward total and count.
+
+  **Next:** In model-based reinforcement learning, an agent plans by predicting how an action will change its state and what reward it will receive.
