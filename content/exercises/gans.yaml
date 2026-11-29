@@ -821,7 +821,7 @@ exercises:
     role: recall
     difficulty: 1
     est_minutes: 0.5
-    prompt: "In the GAN minimax game $\\min_G \\max_D V(D,G)$, how do the two networks move $V(D,G)$?"
+    prompt: "In the GAN objective $V(D,G)=\\mathbb{E}_{x\\sim p_{\\text{data}}}[\\ln D(x)]+\\mathbb{E}_{z\\sim p_z}[\\ln(1-D(G(z)))]$, which direction does each network optimize $V(D,G)$?"
     options:
       - id: a
         text: "$D$ maximizes $V(D,G)$ (reducing its classification loss) while $G$ minimizes $V(D,G)$."
@@ -836,7 +836,7 @@ exercises:
         text: "$G$ maximizes $V(D,G)$ to push $D(G(z))$ toward $1$, while $D$ minimizes $V(D,G)$."
         correct: false
         category: recall_failure
-        feedback: "Because the second term is $\\ln(1-D(G(z)))$, pushing $D(G(z))$ toward $1$ makes $V(D,G)$ smaller, not larger—so $G$ minimizes $V$ and $D$ maximizes it."
+        feedback: "Because the second term is $\\ln(1-D(G(z)))$, pushing $D(G(z))$ toward $1$ makes $V(D,G)$ smaller, not larger, so $G$ minimizes $V$ and $D$ maximizes it."
     solution: "Because $V(D,G)$ is negative binary cross-entropy, $D$ maximizes $V$ to classify accurately while $G$ minimizes $V$ so $\\ln(1-D(G(z)))$ becomes more negative."
 
   - id: gan-recall-minimax-formula
