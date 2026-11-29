@@ -2,6 +2,7 @@ import { newReviewCard, scheduleReview } from '@open-academy/engine/internal/mem
 import { implicitRepetition } from '@open-academy/engine/internal/memory/implicit-repetition';
 import { ensureReviewCard } from '@open-academy/engine/internal/memory/mastery-service';
 import type { SchedulerState } from '@open-academy/engine/internal/planner/scheduler';
+import { SimulatedApiFailureError } from '@open-academy/engine/internal/simulator/driver';
 import { directMemoryDriver } from '@open-academy/engine/internal/simulator/memory-driver';
 import {
   lessonRunConceptsAtWithdrawal,
@@ -11,13 +12,15 @@ import {
   p22HasProtectedWithdrawalViolation,
   p23ChangedHistoryIds,
 } from '@open-academy/engine/internal/simulator/placement';
+import type { SimulationProfile } from '@open-academy/engine/internal/simulator/profiles';
+import { renderMarkdownReport } from '@open-academy/engine/internal/simulator/report';
+import type { InvariantId } from '@open-academy/engine/internal/simulator/report-types';
 import {
   attributeActivityLogs,
   auditP11DescendantCard,
   auditP15Trace,
   auditP24Offer,
   compressionPlanEvidence,
-  type InvariantId,
   newActivitiesForReplan,
   p5HasNoWorkWindow,
   p6HasFeasibleOverdueReview,
@@ -37,13 +40,10 @@ import {
   p28ExpectedInitialDue,
   p28Speed,
   planUsageMinutes,
-  renderMarkdownReport,
   requireP17ReviewMinutes,
   retryDecisionEvidence,
   reviewFeasible,
   reviewOverdueDaysForAudit,
-  SimulatedApiFailureError,
-  type SimulationProfile,
   scenarioCourseFilterSkipReason,
   selectedReviewConceptsForAudit,
   simulateLearners,

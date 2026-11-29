@@ -31,7 +31,7 @@ export type InvariantId =
   | 'P28'
   | QuizInvariant;
 
-type QuizInvariant = 'P24' | 'P25' | 'P26' | 'P27';
+export type QuizInvariant = 'P24' | 'P25' | 'P26' | 'P27';
 export type CheckedInvariantId =
   | 'P13'
   | 'P14'

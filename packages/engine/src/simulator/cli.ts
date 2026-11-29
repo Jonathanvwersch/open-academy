@@ -9,7 +9,8 @@ import {
   scriptedScenarioProfiles,
   simulationProfiles,
 } from './profiles.js';
-import { renderMarkdownReport, simulateLearners } from './simulator.js';
+import { renderMarkdownReport } from './report.js';
+import { simulateLearners } from './simulator.js';
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../../../..');
 

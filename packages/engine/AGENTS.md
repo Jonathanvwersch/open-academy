@@ -7,6 +7,7 @@
 - `engine` exposes the request-scoped `createEngine` facade.
 - `quizzes` owns periodic timed mixed quizzes.
 - `simulator` owns learner simulations, audit invariants, and report generation.
+- `simulator/invariants` groups simulation audit invariants by plan and course area.
 - `cli` owns the Academy authoring and memory-simulation commands.
 - Consumers import the six public entries (`@open-academy/engine`, `@open-academy/engine/api`, `@open-academy/engine/node`, `@open-academy/engine/simulator`, `@open-academy/engine/store`, `@open-academy/engine/testing`). Tests may use `@open-academy/engine/internal/<folder>/<module>`; engine source uses relative imports.
 - `HOW-IT-WORKS.md` explains every engine rule in Simplified Technical English and marks which rules come from Math Academy. Update it in the same change as any rule it describes.
