@@ -8,7 +8,7 @@ recap:
 where_this_fits: |
   ### What is the exploration problem?
 
-  An agent faces two ways to choose actions. It can **exploit** by picking the action with the highest estimated average reward, or **explore** by making a choice to learn more. A random choice can still land on the action that looks best. The exploration problem is deciding how often to learn more rather than trust the current estimates.
+  An agent can **exploit** by picking the action with the highest estimated value, or **explore** by making a choice to learn more. Value means expected reward for a single pull and expected return for a sequence of moves. An exploratory choice can still land on the action that looks best.
 
   An agent only learns about the actions it takes. If it always exploits, one unlucky reward can turn it away from a good action. Exploring too often means giving up chances to earn rewards from known choices.
 
