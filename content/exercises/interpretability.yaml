@@ -437,7 +437,7 @@ exercises:
     role: review
     difficulty: 2
     est_minutes: 2
-    prompt: 'After zeroing the only head in a toy model, the logit for "yes" is $3$. The original head output was $(-2,1)$ and the score vector for "yes" is $(3,2)$. What was its original full logit under the same linear readout?'
+    prompt: 'In a toy model, the only head adds its output just before the final linear readout. After zeroing that head, the logit for "yes" is $3$. The original head output was $(-2,1)$ and the score vector for "yes" is $(3,2)$. What was the original full logit for "yes"?'
     answer: -1
     tolerance: { abs: 0.001 }
     solution: "The head contributed $(-2)(3)+1(2)=-4$. Adding that to the logit with the head zeroed gives $3-4=-1$."
