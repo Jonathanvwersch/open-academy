@@ -166,11 +166,11 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: "What does a linear model's forward pass provide?"
+    prompt: "What does a linear model's forward pass produce?"
     options:
       - {
           id: a,
-          text: "A prediction rule using weights and biases that training adjusts.",
+          text: "Predictions computed from each input row using the model's weights and biases.",
           correct: true,
           feedback: "The forward pass computes predictions from the inputs and current parameters.",
         }
@@ -239,7 +239,17 @@ exercises:
           return [____ for row in x]
 
       print(forward([[1.0], [2.0]], 2.0, 1.0))  # [3.0, 5.0]
-    accept: ["w * row[0] + b", "row[0] * w + b", "b + w * row[0]", "b + row[0] * w"]
+    accept:
+      [
+        "w * row[0] + b",
+        "row[0] * w + b",
+        "b + w * row[0]",
+        "b + row[0] * w",
+        "(w * row[0]) + b",
+        "(row[0] * w) + b",
+        "b + (w * row[0])",
+        "b + (row[0] * w)",
+      ]
     solution: "Each row has one feature `row[0]`, so `w * row[0] + b` applies the same linear rule to every row."
   - id: ptb-linear-template
     dimension: implementation
@@ -580,8 +590,12 @@ exercises:
       [
         "grad_w, grad_b = 0.0, 0.0",
         "grad_w, grad_b = 0, 0",
+        "grad_b, grad_w = 0.0, 0.0",
+        "grad_b, grad_w = 0, 0",
         "grad_w = grad_b = 0.0",
         "grad_w = grad_b = 0",
+        "grad_b = grad_w = 0.0",
+        "grad_b = grad_w = 0",
       ]
     solution: "Resetting `grad_w, grad_b = 0.0, 0.0` clears the leftover slopes so this update uses only the current gradients. The new prediction is 2."
   - id: ptb-loop-template

@@ -131,7 +131,7 @@ knowledge_points:
       4. **Go back through the multiply.** The local slope of $wx$ with respect to $w$ is the saved input $x=3$.
          $$\frac{dL}{dw}=4\times3=12$$
 
-      Here are the same steps in plain Python. Each forward pass saves the numbers the backward step needs, and `backward` adds the new slope into `grad_w`. Because the forward record is discarded after each backward pass, we recompute the forward values before running `backward` a second time.
+      Here are the same steps in plain Python. Each forward pass saves the numbers the backward step needs, and the caller adds each returned slope into `grad_w`. Real autodiff engines discard the forward record after each backward pass, so we recompute the forward values before running `backward` a second time.
 
       ```python
       w = 2.0
