@@ -226,7 +226,14 @@ exercises:
           if (count - centre) ** 2 <= (count - other) ** 2:
               group.append(count)
       centre = ____
-    accept: ["sum(group) / len(group)", "(sum(group) / len(group))", "sum(group)/float(len(group))"]
+    accept:
+      [
+        "sum(group) / len(group)",
+        "(sum(group) / len(group))",
+        "(sum(group)) / len(group)",
+        "sum(group) / (len(group))",
+        "sum(group) / float(len(group))",
+      ]
     solution: "Use `sum(group) / len(group)` to average the counts assigned to the first centre. The group contains $3$ and $5$, giving $4$."
   - id: km-runs-choose
     dimension: conceptual
@@ -297,6 +304,8 @@ exercises:
         "new == old",
         "(old == new)",
         "(new == old)",
+        "not old != new",
+        "not new != old",
         "not (old != new)",
         "not (new != old)",
       ]
