@@ -249,9 +249,9 @@ knowledge_points:
     title: "Approximate a surface with a quadratic"
     key_prereqs: [gradients, dot-product, partial-derivatives]
     tldr: |
-      - A surface can bend along each input axis and twist when two inputs move together.
-      - Differentiating every partial derivative a second time gives a grid of second-order partial derivatives (called the Hessian) that captures all of that local bending.
-      - Adding those quadratic terms makes the approximation much closer nearby, but the number of second partials grows as the square of the input count, which is too large for modern models.
+      - A surface can bend along each axis and twist when two inputs move together.
+      - Differentiating every partial derivative again gives a grid of second partials (the Hessian) that captures this local bending.
+      - Quadratic terms improve nearby accuracy, but the number of second partials grows as the square of the input count, making them too costly for large models.
     explain: |
       ### Second partial derivatives and the Hessian
 
