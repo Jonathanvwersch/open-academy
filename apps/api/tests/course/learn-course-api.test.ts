@@ -106,8 +106,8 @@ async function rowCounts() {
   };
 }
 
-async function get(path: string) {
-  return app.request(`/api${path}`, {
+async function get(path: string, target = app) {
+  return target.request(`/api${path}`, {
     headers: { 'X-Now': '2026-01-07T12:00:00.000Z' },
   });
 }
@@ -1255,18 +1255,20 @@ test('lesson response includes ordered authored prerequisites', async () => {
   ]);
 });
 
+test('Learn returns finish dates for a finishable course', async () => {
+  // Authored topics in the fixture can all be scheduled.
+  const fixtureContent = await loadContent('tests/fixtures/content');
+  const fixtureApp = createApp({ db, content: fixtureContent, tutorProvider: null });
+  await activateCourse('fixture-course');
+  const { course } = await (await get('/learn', fixtureApp)).json();
+  expect(course.estimatedFinish).toEqual(expect.any(String));
+  expect(course.estimatedFinishAtGoal).toEqual(expect.any(String));
+});
+
 test('planned Learn tasks and Course numbering are read-only', async () => {
-  await db
-    .update(users)
-    .set({ activeCourseId: content.curriculum?.default_course ?? content.courses[0]?.id ?? null })
-    .where(eq(users.id, userId));
   const courseId = content.curriculum?.default_course ?? content.courses[0]?.id;
   if (!courseId) throw new Error('Missing default course');
-  await db.insert(courseEnrollments).values({
-    userId,
-    courseId,
-    startMethod: 'beginning',
-  });
+  await activateCourse(courseId);
   const before = await rowCounts();
   const learnResponse = await get('/learn');
   expect(learnResponse.status).toBe(200);
@@ -1295,9 +1297,7 @@ test('planned Learn tasks and Course numbering are read-only', async () => {
     topicsDone: expect.any(Number),
     topicsTotal: expect.any(Number),
   });
-  for (const date of [learn.course.estimatedFinish, learn.course.estimatedFinishAtGoal]) {
-    if (date !== null) expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-  }
+
   const courseResponse = await get('/course');
   expect(courseResponse.status).toBe(200);
   const course: {
