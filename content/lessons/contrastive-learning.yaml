@@ -14,9 +14,9 @@ where_this_fits: |
 
   **Self-supervised learning** trains a network on a task whose targets come from the unlabelled data itself. An autoencoder is one example, because its target is its own input.
 
-  **Contrastive learning** is a self-supervised method that trains an encoder so that the vectors of a **positive pair**, two inputs we know belong together, are more similar than the vectors of **negative pairs**, inputs we treat as unrelated.
+  **Contrastive learning** trains an encoder so that the vectors of a **positive pair**, two inputs we know belong together, are more similar than the vectors of **negative pairs**, inputs we treat as unrelated. When the pairs come from unlabelled data, it is self-supervised.
 
-  Labelling takes people time, but unlabelled photos are plentiful. SimCLR, a contrastive method, trained an image encoder on ImageNet's 1.28 million training photos, each labelled with the object it shows, without using the labels. A linear classifier then trained on its vectors labelled 76.5% of test photos correctly, matching ResNet-50, a standard network trained with the labels.
+  Labels are costly, but unlabelled photos are plentiful. SimCLR, a contrastive method, trained an image encoder on ImageNet's 1.28 million training photos, each labelled with its object, without using the labels. A linear classifier then trained on its vectors labelled 76.5% of test photos correctly, matching ResNet-50, a standard network trained on labels.
 
 knowledge_points:
   - id: cl-pairs
