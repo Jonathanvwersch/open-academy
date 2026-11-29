@@ -32,15 +32,16 @@ exercises:
     prompt: In the worked example, a batch of $N=3$ photos gave the anchor A1 four negatives. Why four?
     options:
       - id: a
-        text: The views B1, B2, C1 and C2 come from other photos
+        text: There are $2N=6$ views, and removing the anchor A1 and its positive A2 leaves four
         correct: true
       - id: b
-        text: There are $2N=6$ views, and we remove the anchor and A2, leaving four
-        correct: true
-      - id: c
         text: Each photo gives two negatives, and there are $N-1=2$ photos
         correct: false
         feedback: The count is right but the reason isn't. Each other photo gives two views, and those views are the negatives.
+      - id: c
+        text: There are $2N=6$ views, and removing only the anchor A1 leaves four
+        correct: false
+        feedback: Removing only the anchor leaves five views. A2 is the anchor's positive, so it is removed too.
     solution: The anchor A1 is one of $6$ views. A2 is its positive, so the remaining $6-2=4$ views, B1, B2, C1 and C2, are its negatives.
   - id: clp-negatives-template
     dimension: math
