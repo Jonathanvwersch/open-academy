@@ -612,7 +612,7 @@ exercises:
       a: { min: 2, max: 5 }
       b: { min: 2, max: 5 }
       k: { min: 2, max: 3 }
-    constraints: ["a != b", "b*k != a"]
+    constraints: ["a != b", "b*k != a", "a*k != b"]
     answer_expr: b*k
     tolerance: { abs: 0 }
     common_wrong:
@@ -650,7 +650,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: A square matrix has determinant $-4$. What does this tell us about recovering the original input from its output?
+    prompt: A $2\times2$ matrix has determinant $-4$. What does this tell us about recovering the original input from its output?
     options:
       - id: can-undo
         text: An inverse exists because the determinant is nonzero.
@@ -747,7 +747,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 0.5
-    prompt: A map has determinant $-1$. What happens to a region?
+    prompt: A linear map of the plane has determinant $-1$. What happens to a region in the plane?
     options:
       - id: a
         text: Its area stays the same and its orientation is preserved.

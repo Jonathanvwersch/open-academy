@@ -10,7 +10,7 @@ where_this_fits: |
 
   A symmetric matrix is a square matrix whose entries match across the diagonal from top left to bottom right. To score a vector, multiply it by the matrix. Then take the dot product of the original vector and the result. A real symmetric matrix is positive definite if every nonzero vector scores above zero. It is positive semidefinite if no vector scores below zero.
 
-  We'll build a matrix to measure how changing a text model's weights affects its prediction. The score will be the square of the change in the prediction. Positive definiteness tells us that every nonzero weight change gets noticed by this measure.
+  We'll start by scoring weight changes by how much they affect a text model's prediction. Squaring the prediction change gives a score that can miss changes that cancel each other. Adding the square of each weight change gives a positive definite score that detects every nonzero change.
 knowledge_points:
   - id: pd-score-input
     key_prereqs: [matrices]
@@ -50,11 +50,11 @@ knowledge_points:
          $$B=\begin{bmatrix}1&1\\1&1\end{bmatrix}$$
       3. **Increase both weights.** If both weights increase by $1$, the prediction changes by $2$.
          $$2^2=4$$
-      4. **Increase one and decrease the other.** When the changes cancel, the prediction stays the same.
+      4. **Increase one and decrease the other.** A change of $1$ in one weight and $-1$ in the other leaves the prediction unchanged.
          $$0^2=0$$
 
       The square is never negative, so $B$ is positive semidefinite. The last input scores zero even though the weights changed, so $B$ fails the positive definite test. The prediction on this document can't tell apart the two sets of weights.
-    problems: [pd-form-basics, pd-form-self, pd-form-compute, pd-form-witness, pd-review-symmetry]
+    problems: [pd-form-basics, pd-form-self, pd-review-symmetry, pd-form-compute, pd-form-witness]
   - id: pd-check-eigenvalues
     key_prereqs: [eigen-svd]
     title: Check the signs of eigenvalues
@@ -96,7 +96,7 @@ knowledge_points:
       Ax&=k_1Ae_1+k_2Ae_2\\
         &=k_1m_1e_1+k_2m_2e_2
       \end{aligned}$$
-      In the dot product, shown by $\cdot$, pair each part of $x$ with each part of $Ax$. Pull the two number multipliers outside each dot product.
+      In the dot product, shown by $\cdot$, pair each part of $x$ with each part of $Ax$. A number multiplying a whole vector multiplies every term in its dot product, so you can pull it outside the sum.
       $$\begin{aligned}
       x\cdot(Ax)&=(k_1e_1+k_2e_2)\cdot(k_1m_1e_1+k_2m_2e_2)\\
                 &=(k_1e_1)\cdot(k_1m_1e_1)\\
@@ -113,7 +113,7 @@ knowledge_points:
       The word-count prediction can miss changes that cancel. Suppose we also want to count the size of each adjustment, so every nonzero weight change registers in the score. We can add a square for each adjustment using the identity matrix $I$, with ones on the diagonal and zeros elsewhere.
 
       1. **Read the eigenvalues of $B$.** The two directions form a basis. An input with a nonzero part in both directions can't be an eigenvector of $B$: one part doubles and the other goes to zero, so no single number gives both changes. That leaves only the eigenvalues $2$ and $0$. Both are nonnegative, but the zero rules out positive definiteness.
-      2. **Add one to each diagonal entry.** The identity leaves the two weight changes $u$ and $v$ unchanged. Its score is their dot product with themselves.
+      2. **Add one to each diagonal entry.** The identity leaves the input vector $x=(u,v)$ unchanged. Its score is the dot product of $x$ with itself.
          $$\begin{aligned}
          x^\top Ix&=x^\top x\\
                   &=u^2+v^2
@@ -127,22 +127,22 @@ knowledge_points:
              &=(m_i+1)e_i
          \end{aligned}$$
 
-      The eigenvalues are now $3$ and $1$. Both are positive, so $A$ is positive definite.
+      The eigenvalues are now $3$ and $1$. Both are positive, so $A$ is positive definite. A change can still leave the original prediction unchanged. The added squares ensure that the new score registers that change.
     problems:
       [pd-eigen-basics, pd-eigen-self, pd-eigen-smallest, pd-eigen-classify, pd-eigen-similarity]
   - id: pd-find-factor
     key_prereqs: [matrices]
     title: Write a matrix as a product
     tldr: |
-      - A positive definite matrix is the product of a matrix and its transpose.
-      - The first matrix has zeros above its diagonal and positive numbers along it.
+      - A positive definite matrix is a product of a factor and its transpose.
+      - The factor has zeros above its main diagonal and positive entries on it.
       - You can find its entries by comparing the product with the original matrix.
     explain: |
       ### A matrix times its transpose
 
       A matrix is **lower-triangular** if all its entries above the main diagonal are zero. A **Cholesky factor** of a real symmetric matrix $A$ is a lower-triangular matrix $L$ with positive diagonal entries such that
       $$A=LL^\top$$
-      Every real symmetric positive definite matrix has this factor. The product is called a **Cholesky decomposition**. In the worked example, you'll see how the factor tells you which expressions to square and add to get the score.
+      Every real symmetric positive definite matrix has this factor. The product is its **Cholesky decomposition**. The factor tells you which expressions to square and add.
 
       ### Find the factor's entries
 
@@ -155,15 +155,20 @@ knowledge_points:
       pr&=a_{21}\\
       r^2+s^2&=a_{22}
       \end{aligned}$$
-      Take the positive square root to find $p$. Divide the second equation by $p$ to find $r$. Then subtract $r^2$ and take the positive square root to find $s$.
+      Take $p=\sqrt{a_{11}}$. The input $(1,0)$ scores $a_{11}$, so $p>0$. Set $r=a_{21}/p$. With these two entries, the quadratic form becomes
+      $$\begin{aligned}
+      q(u,v)&=p^2u^2+2pruv+a_{22}v^2\\
+            &=(pu+rv)^2+(a_{22}-r^2)v^2.
+      \end{aligned}$$
+      Try $v=1$ and $u=-r/p$ to cancel the first square. The remaining score $a_{22}-r^2$ must be positive because the input is nonzero. Take its positive square root to find $s$.
 
-      ### Why a zero eigenvalue prevents a factor
+      ### Why a zero eigenvalue rules out this factor
 
-      A zero eigenvalue means $A$ sends an eigenvector to zero. Could $LL^\top$ send any nonzero vector to zero? Start with two entries $u$ and $v$.
+      A zero eigenvalue means $A$ sends an eigenvector to zero. Could $LL^\top$ send a nonzero $x=(u,v)$ to zero?
       $$L^\top x=\begin{bmatrix}pu+rv\\sv\end{bmatrix}$$
       Since $s$ is positive, the bottom entry is zero only if $v=0$. Then the top entry is $pu$, which is zero only if $u=0$. Now call the two entries of $L^\top x$ by the names $y_1$ and $y_2$.
       $$L(L^\top x)=\begin{bmatrix}py_1\\ry_1+sy_2\end{bmatrix}$$
-      This time the top entry can be zero only if $y_1=0$. Then the bottom can be zero only if $y_2=0$. The same row-by-row argument works with more rows. If the product gives zero, its intermediate vector must be zero, which in turn requires the original input to be zero. So a positive semidefinite matrix with a zero eigenvalue has no Cholesky factor with a positive diagonal.
+      The top entry can be zero only if $y_1=0$. Then the bottom can be zero only if $y_2=0$. With more rows, start at the top in $L$ and at the bottom in $L^\top$. Each zero entry then forces the next unknown to be zero because its diagonal coefficient is positive. So $LL^\top$ sends only the zero vector to zero. A matrix with a zero eigenvalue cannot have this factor with a positive diagonal.
     worked: |
       The word-count example gave us a square from a prediction. Here we'll start from a matrix $C=\begin{bmatrix}9&6\\6&5\end{bmatrix}$ and look for the squares in its score. This checks positive definiteness without computing eigenvalues and lets us see what the factor does. Let $u$ and $v$ be the entries of the input vector $x$.
 
@@ -177,6 +182,7 @@ knowledge_points:
       3. **Add the missing square.** The score needs $5v^2$, so add one more $v^2$.
          $$x^\top Cx=(3u+2v)^2+v^2$$
          For the sum to be zero, $v^2$ must be zero. With $v=0$, the first square becomes $(3u)^2$, so $u$ must also be zero. Every other input has a positive score, so $C$ is positive definite.
+
       4. **Find the upper left entry.** We want the positive value whose square gives the upper left entry of $C$.
          $$\begin{aligned}
          p&=\sqrt{9}\\

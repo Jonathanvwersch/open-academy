@@ -252,21 +252,21 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: Eliminating on $2x_1+2x_2=8$ and $x_1+x_2=5$ leaves $0=-2$. What does this mean?
+    prompt: Eliminating the unknowns from $3x_1+3x_2=12$ and $x_1+x_2=5$ gives $0=-3$. What does this tell you about their shared solutions?
     options:
       - id: a
         text: Every pair satisfies both equations.
         correct: false
-        feedback: That would need a true statement after removing unknowns.
+        feedback: Subtracting three times the second equation gives $0=-3$. Even if it gave $0=0$, the remaining equation would still constrain the pair.
       - id: b
-        text: The unique solution is $(0,-2)$.
+        text: The unique solution is $(0,-3)$.
         correct: false
-        feedback: The remaining statement has no unknowns and is false.
+        feedback: The eliminated row says $0=-3$. Its entries cannot be read as values of the unknowns.
       - id: c
         text: No pair satisfies both equations.
         correct: true
         feedback: The false statement rules out every pair.
-    solution: Subtracting twice the second equation gives a contradiction, so no solution exists.
+    solution: Subtracting three times the second equation from the first gives $0=12-15=-3$. This contradiction rules out a shared solution.
   - id: inv-el-three-unknowns
     dimension: math
     type: numeric
@@ -575,7 +575,7 @@ exercises:
     knowledge_point: inv-identity-inverse
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Fill in the missing factor for $A=\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}$ with nonzero determinant: $A^{-1}=\\dfrac{1}{\\underline{\\quad\\quad}}\\begin{bmatrix}d&-b\\\\-c&a\\end{bmatrix}$."
+    prompt: "Fill in the denominator in this formula for the inverse of $A=\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}$ with nonzero determinant. $A^{-1}=\\dfrac{1}{\\underline{\\quad\\quad}}\\begin{bmatrix}d&-b\\\\-c&a\\end{bmatrix}$."
     accept:
       - ad-bc
       - a*d-b*c
@@ -589,7 +589,7 @@ exercises:
       - a d - b c
       - a×d-b×c
       - a\cdot d-b\cdot c
-    regex: ^\s*(?:\(?\s*(?:a\s*\*?\s*d|d\s*\*?\s*a)\s*[-−]\s*(?:b\s*\*?\s*c|c\s*\*?\s*b)\s*\)?|(?:\\?det|determinant)\s*\(?\s*a\s*\)?|\|\s*a\s*\|)\s*$
+    regex: ^\s*(?:(?:(?:(?:a\s*(?:[*×·]|\\(?:cdot|times))?\s*d|d\s*(?:[*×·]|\\(?:cdot|times))?\s*a)|\(\s*(?:a\s*(?:[*×·]|\\(?:cdot|times))?\s*d|d\s*(?:[*×·]|\\(?:cdot|times))?\s*a)\s*\))\s*[-−]\s*(?:(?:b\s*(?:[*×·]|\\(?:cdot|times))?\s*c|c\s*(?:[*×·]|\\(?:cdot|times))?\s*b)|\(\s*(?:b\s*(?:[*×·]|\\(?:cdot|times))?\s*c|c\s*(?:[*×·]|\\(?:cdot|times))?\s*b)\s*\))|\(\s*(?:(?:a\s*(?:[*×·]|\\(?:cdot|times))?\s*d|d\s*(?:[*×·]|\\(?:cdot|times))?\s*a)|\(\s*(?:a\s*(?:[*×·]|\\(?:cdot|times))?\s*d|d\s*(?:[*×·]|\\(?:cdot|times))?\s*a)\s*\))\s*[-−]\s*(?:(?:b\s*(?:[*×·]|\\(?:cdot|times))?\s*c|c\s*(?:[*×·]|\\(?:cdot|times))?\s*b)|\(\s*(?:b\s*(?:[*×·]|\\(?:cdot|times))?\s*c|c\s*(?:[*×·]|\\(?:cdot|times))?\s*b)\s*\))\s*\))|(?:(?:\\?det|determinant)\s*(?:a|\(\s*a\s*\))|(?:the\s+)?determinant\s+of\s+a|\|\s*a\s*\|))\s*$
     solution: Divide by the determinant $ad-bc$ after swapping the diagonal entries and changing the other signs.
   - id: inv-recall-elimination-say
     dimension: conceptual
@@ -646,7 +646,7 @@ exercises:
       - id: a
         text: Subtract the second equation from the first, both sides.
         correct: true
-        feedback: Equal amounts come off both sides, so the prices that fit before still fit. This leaves $x_1=3$.
+        feedback: The new equation is $x_1=3$. Adding the second equation back recovers the first, so the two systems have the same solution.
       - id: b
         text: Subtract 2 from the left side of the first equation.
         correct: false
@@ -654,7 +654,7 @@ exercises:
       - id: c
         text: Swap the 8 and the 5 on the right-hand sides.
         correct: false
-        feedback: That changes the totals of the two orders, so it describes different prices.
+        feedback: The old solution makes the first left-hand side equal to 8. It fails the changed equation with 5 on the right.
     solution: Subtracting one equation from another takes equal amounts from both sides, so the solution stays the same.
   - id: inv-recall-transpose-say
     dimension: conceptual
@@ -714,5 +714,5 @@ exercises:
       - transpose(B) transpose(A)
       - BᵀAᵀ
       - Bᵀ Aᵀ
-    regex: ^\s*(?:b\s*\^\s*\{?\s*\\?(?:t|top)\s*\}?\s*(?:\*|\\cdot)?\s*a\s*\^\s*\{?\s*\\?(?:t|top)\s*\}?|b\s*\.\s*t\s*@\s*a\s*\.\s*t|transpose\s*\(\s*b\s*\)\s*[@*]?\s*transpose\s*\(\s*a\s*\))\s*$
+    regex: ^\s*(?:(?:b\s*(?:\^\s*(?:\\?(?:t|top)|\{\s*\\?(?:t|top)\s*\})|ᵀ|\.\s*t)|transpose\s*\(\s*b\s*\))|\(\s*(?:b\s*(?:\^\s*(?:\\?(?:t|top)|\{\s*\\?(?:t|top)\s*\})|ᵀ|\.\s*t)|transpose\s*\(\s*b\s*\))\s*\))\s*(?:[*×·@]|\\(?:cdot|times))?\s*(?:(?:a\s*(?:\^\s*(?:\\?(?:t|top)|\{\s*\\?(?:t|top)\s*\})|ᵀ|\.\s*t)|transpose\s*\(\s*a\s*\))|\(\s*(?:a\s*(?:\^\s*(?:\\?(?:t|top)|\{\s*\\?(?:t|top)\s*\})|ᵀ|\.\s*t)|transpose\s*\(\s*a\s*\))\s*\))\s*$
     solution: "Transposing a product reverses the order: $(AB)^\\top=B^\\top A^\\top$."
