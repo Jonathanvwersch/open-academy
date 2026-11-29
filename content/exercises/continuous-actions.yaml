@@ -1100,8 +1100,12 @@ exercises:
     prompt: >-
       In one or two sentences, how does the REINFORCE-with-baseline mean update move a Gaussian policy's mean $\mu$ after sampling action $a$?
     rubric:
-      - id: direction-sign
-        criterion: Explain that when $G-b>0$ the update shifts $\mu$ toward the sampled action $a$, and when $G-b<0$ it shifts $\mu$ away from $a$.
+      - id: direction-above
+        criterion: Explain that when $G-b>0$, the update shifts $\mu$ toward the sampled action $a$.
+        weight: 1
+        required: true
+      - id: direction-below
+        criterion: Explain that when $G-b<0$, the update shifts $\mu$ away from the sampled action $a$.
         weight: 1
         required: true
       - id: scaling-variance
