@@ -40,7 +40,16 @@ def layer_checks(candidate):
     x = rng.normal(size=(2, 2, 3, 4))
     kernel = rng.normal(size=(3, 2, 3, 3))
     bias = rng.normal(size=3)
-    _, cache = candidate.conv_forward(x, kernel, bias, record_grads=True)
+    out, cache = candidate.conv_forward(x, kernel, bias, record_grads=True)
+    expected = np.empty((2, 3, 3, 4))
+    for n, f, r, c in np.ndindex(expected.shape):
+        expected[n, f, r, c] = bias[f] + sum(
+            x[n, channel, r + dr, c + dc] * kernel[f, channel, dr + 1, dc + 1]
+            for channel in range(x.shape[1]) for dr in (-1, 0, 1) for dc in (-1, 0, 1)
+            if 0 <= r + dr < x.shape[2] and 0 <= c + dc < x.shape[3]
+        )
+    np.testing.assert_allclose(out, expected, atol=1e-12,
+                               err_msg="Match each input channel and spatial offset to its kernel entry.")
     upstream = rng.normal(size=(2, 3, 3, 4))
     grads = candidate.conv_backward(upstream, cache)
 
