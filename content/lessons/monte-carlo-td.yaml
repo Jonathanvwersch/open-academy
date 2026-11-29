@@ -18,7 +18,7 @@ knowledge_points:
     tldr: |
       - Monte Carlo prediction estimates a state's value by averaging returns seen after visiting it.
       - First-visit counts only the first appearance per episode; every-visit counts all appearances.
-      - Both need no transition model and converge to the true values as episodes grow.
+      - Both estimate a state's value from observed returns. More visits give them more evidence.
       - Because they wait for complete returns, they only work on episodes that end.
     explain: |
       ### Learning values without a model
@@ -98,11 +98,11 @@ knowledge_points:
 
       $$V(s) = \frac{G^{(1)} + G^{(2)} + \dots + G^{(n)}}{n}.$$
 
-      Both methods converge to $V^\pi(s)$ as $n$ grows. In first-visit MC, each return comes from a separate episode, so each average gets closer to the true expected return $V^\pi(s)$ as more episodes accumulate.
+      Both averages approach $V^\pi(s)$ if we run independent episodes with bounded lengths and rewards under the same policy and keep visiting $s$. First-visit MC takes one return per episode. Every-visit MC also uses returns that share part of the same episode.
 
       ### Limitations
 
-      Because we only know $G_t$ once an episode ends, Monte Carlo prediction requires **episodic tasks** that always terminate. Be careful to average full discounted returns $G_t$, which add all future discounted rewards from time $t$ onward. Never average only the single immediate reward $r_{t+1}$ leaving state $s$.
+      This approach uses complete returns, so it needs an **episodic task** with runs that end. When you collect a return $G_t$, add every discounted reward still to come after time $t$. The immediate reward $r_{t+1}$ is only the first term.
     worked: |
       Let's compute the first-visit and every-visit Monte Carlo estimates of $V(B)$ from the two ticket-pipeline episodes, with $\gamma = 0.5$.
 
@@ -314,7 +314,7 @@ knowledge_points:
 
       ### Does bootstrapping converge?
 
-      Learning a guess from another guess sounds risky, yet for any fixed policy $\pi$, tabular TD(0) converges to the true values $V^\pi(s)$. For a small fixed $\alpha$, the average value estimate settles on $V^\pi(s)$, even though individual updates still bounce around slightly. If $\alpha$ shrinks gradually toward $0$ slowly enough across updates — for example, like $1/n$ rather than dropping off so fast that early errors can never be erased — the estimates settle on $V^\pi(s)$ with certainty.
+      In a finite Markov task with bounded rewards and $\gamma<1$, tabular TD(0) can learn the true values from a fixed policy. Keep revisiting each state and take a step size of $1/n$ on that state's $n$th update. As the visit counts grow without limit, the estimates converge to $V^\pi(s)$ with probability one. A fixed step size keeps responding to new rewards, so the estimates can keep fluctuating.
 
       Be careful with the timing of $\delta_t$. Although $\delta_t$ measures the error in $V(s_t)$, you can only compute it at step $t + 1$, after $r_{t+1}$ and $s_{t+1}$ arrive.
     worked: |
@@ -377,20 +377,20 @@ knowledge_points:
     title: "Compare Monte Carlo and TD(0)"
     tldr: |
       - TD(0) updates online on every step and works on continuing tasks; Monte Carlo needs episodes that end.
-      - Monte Carlo targets are unbiased but noisier; TD(0) targets have less noise but carry bias from current estimates.
+      - Monte Carlo uses actual returns, which can vary a lot. TD(0) predicts the later rewards, which can cut noise and introduce bias.
       - On a fixed batch, TD(0) links states using the Markov structure, while Monte Carlo averages each state alone.
     explain: |
       ### Online learning, bias, and noise
 
-      Both Monte Carlo and TD(0) estimate $V^\pi(s)$ without a transition model, so how do you choose between them? Two ideas frame the trade-off. **Continuing tasks** never end, whereas episodic tasks always reach a terminal state. A target is **unbiased** if its expected value equals $V^\pi(s)$, and **biased** if an imperfect estimate pulls it off.
+      Both methods estimate $V^\pi(s)$ without a transition model. In a **continuing task**, the agent keeps acting without an end to the episode. A target is **unbiased** if it equals the true value on average. **Bias** is the difference between the average target and that true value.
 
       | Property | Monte Carlo | TD(0) |
       | --- | --- | --- |
       | When it updates | End of each episode | After every step |
       | Task types | Episodic only | Episodic and continuing |
-      | Target | Unbiased, high noise from many random steps | Biased when $V(s_{t+1}) \neq V^\pi(s_{t+1})$, lower noise from one step |
+      | Target | Complete sampled return | One reward plus a prediction |
 
-      Because TD(0) bootstraps from $V(s_{t+1})$, poor initial guesses slow it down early on. Monte Carlo never uses $V(s_{t+1})$, so its target stays unbiased even with poor initial guesses or non-Markov states.
+      Poor guesses for $V(s_{t+1})$ can pull TD(0) targets away from the true value. Monte Carlo averages returns it actually observed. It can still estimate an average return from a recorded state when that state leaves out some details needed to predict the next step.
 
       ### Batch training on eight short episodes
 
@@ -440,7 +440,7 @@ knowledge_points:
 
       ### Batch updates and sharing information across states
 
-      Batch Monte Carlo sets $V(A) = 0$, the average of the single return seen from $A$. Batch TD(0) sets $V(A) = 0.75$: it uses the Markov property to combine the transition $A \to B$ with all eight episodes that pass through $B$, where $B$ pays $+1$ six times out of eight. In general, batch TD(0) matches the transition probabilities and average rewards seen in the data, then finds the exact values of that estimated model — a solution called the **certainty-equivalence** estimate. Because it shares information from $B$ back to $A$ instead of treating each state in isolation, TD(0) typically learns faster on Markov tasks.
+      Batch Monte Carlo sets $V(A) = 0$, the average of the single return seen from $A$. Batch TD(0) sets $V(A) = 0.75$: it combines the transition $A \to B$ with all eight episodes that pass through $B$, where $B$ pays $+1$ six times out of eight. The Markov property lets us use those outcomes to estimate what happens at $B$ regardless of how we got there. When batch TD(0) converges, it solves for the values under the transition probabilities and average rewards in the batch. This is the **certainty-equivalence** estimate.
     worked: |
       Let's compute the batch Monte Carlo and batch TD(0) estimates on the eight-episode batch with $\gamma = 1$: one episode $A \xrightarrow{0} B \xrightarrow{0} T$, six episodes $B \xrightarrow{+1} T$, and one episode $B \xrightarrow{0} T$.
 
@@ -467,6 +467,6 @@ summary: |
   - **Monte Carlo prediction** estimates $V^\pi(s)$ without a transition model by averaging complete returns $G_t$ from finished episodes (first-visit counts the first appearance of $s$ per episode; every-visit counts all appearances).
   - **Incremental and constant-$\alpha$ Monte Carlo** update $V(s_t) \leftarrow V(s_t) + \alpha(G_t - V(s_t))$ without storing past returns, using $\alpha = 1/N(s_t)$ for exact sample averages or a fixed $0 < \alpha \le 1$ to track changing environments.
   - **TD(0) prediction** bootstraps after a single transition $(s_t, r_{t+1}, s_{t+1})$ using the TD target $r_{t+1} + \gamma V(s_{t+1})$ and TD error $\delta_t = r_{t+1} + \gamma V(s_{t+1}) - V(s_t)$, updating $V(s_t) \leftarrow V(s_t) + \alpha \delta_t$ with $V(\text{terminal}) = 0$.
-  - **Monte Carlo vs TD(0):** Monte Carlo targets are unbiased and do not rely on the Markov property, while TD(0) updates online on every step, works on continuing tasks, has lower target noise, and exploits Markov structure across states.
+  - Monte Carlo averages observed returns for each state. TD(0) uses a prediction to update at each step, even in a continuing task. Replacing later rewards with a prediction can cut noise, but inaccurate predictions can bias the target.
 
   **Next:** In Q-learning, you will extend one-step TD updates from evaluating a fixed policy to learning optimal action values $Q^*(s, a)$ directly from experience.

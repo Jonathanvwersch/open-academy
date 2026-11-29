@@ -76,13 +76,13 @@ knowledge_points:
       </svg>
       ```
 
-      The memoriser gets every training price right but misses each validation price by 40. The line misses the training prices by 10 or 20 and each validation price by 20. Randomly setting aside sales keeps us from choosing unusually easy examples, though these two sales can only illustrate performance on similar houses.
+      The memoriser gets every training price right but misses each validation price by 40. The line misses the training prices by 10 or 20 and each validation price by 20. Choosing sales at random avoids picking easy examples on purpose, though a small validation set can still be unusually easy or hard by chance.
 
       ### Training error and test error
 
       A model's **training error** is its average loss on the examples it fit. Examples are **held out** if we keep them out of that fitting. In this comparison we use the validation sales to choose a model. Its **test error** is the average loss on a separate set that played no part in fitting or choosing it.
 
-      Be careful not to read a tiny training error as a sign of a good model. The memoriser's training error is $0$, yet it's the worse model for new houses.
+      Be careful not to read a tiny training error as a sign of a good model. The memoriser's training error is $0$, yet it does worse on the two houses held out for validation.
 
       ### What a test error can't tell us
 
@@ -334,7 +334,7 @@ knowledge_points:
       2. **Compare with the leaky average over every known size.** The extra 15 comes from the test house's 160 m², so we fill the missing sizes in all three sets with 100, not 115.
          $$\frac{80+100+120+160}{4}=115$$
 
-      3. **Find the test error when 15 of 150 test sales are copies of training sales.** A model fitted closely to its training sales prices the copies with squared error about $0$. Suppose the other 135 have an average squared error of 500.
+      3. **Find the test error when 15 of 150 test sales are copies of training sales.** A model fitted closely to its training sales prices the copies with squared error $0$ in this example. Suppose the other 135 have an average squared error of 500.
          $$\frac{15\times0+135\times500}{150}=\frac{67500}{150}=450$$
 
       The 135 truly unseen sales average 500, the better guide to new houses, but the copies pull the reported error down to 450.

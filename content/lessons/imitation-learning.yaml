@@ -103,7 +103,7 @@ knowledge_points:
 
       ### How mistakes build on each other
 
-      **Compounding errors** occur when earlier choices lead to states where the policy makes further errors. Rule B’s first mistake puts the request in **unchecked**, a state the expert’s actions avoid. Rule B sees **unchecked** once in its first two decisions. The state appears zero times in the training rows. That’s a shift caused by Rule B’s own action.
+      **Compounding errors** occur when earlier choices lead to states where the policy makes further errors. The urgent request starts in a state missing from the training rows. That happens before Rule B acts. The first mistake creates another shift by putting the request in **unchecked**, where the expert’s choices would never lead this request. Rule B then makes another mistake there.
 
       To find the errors the demonstrations miss, compare each action Rule B actually takes with what the expert would do in the same state. Another ordinary demonstration would give us more rows from **new** and **checked**. We need a label for **unchecked** to teach Rule B what to do when it reaches that state.
     worked: |
@@ -139,7 +139,7 @@ knowledge_points:
 
       ### Combine the examples and train again
 
-      Keep the original demonstration rows and add the new expert-labelled rows before fitting the policy again. The next policy may reach different states, so its rollout shows us what the expert should label next. Choose how many rounds to run. At the end, test the fitted policies on fresh requests, ask the expert to label the states they visit, and keep the policy with the lowest action error rate.
+      Keep the original demonstration rows and add the new expert-labelled rows before fitting the policy again. The next policy may reach different states, so its rollout shows us what the expert should label next. When comparing fitted policies on fresh requests, use expert labels to measure action errors in the states each policy visits. Also check whether each policy actually routes the requests.
 
       Our example lets Rule B choose every action during its rollout. DAgger can also give the expert a chance to take over at each decision. Letting the expert act sometimes can help an early policy avoid getting stuck. The expert still supplies all the labels.
 

@@ -254,7 +254,7 @@ knowledge_points:
 
       Multiply the rates on each route. Then add the products to find how fast $f$ changes with $x$.
       $$\begin{aligned}\frac{\partial f}{\partial u}\frac{du}{dx}&=4\times2=8 &&\text{blue route}\\\frac{\partial f}{\partial v}\frac{dv}{dx}&=2\times1=2 &&\text{green route}\\\frac{df}{dx}&=8+2=10 &&\text{add both routes}\end{aligned}$$
-      If $f$ depends on $u$ and $v$, and both depend on $x$, the **multivariable chain rule** is
+      When $f$ is differentiable in $(u,v)$ and both $u$ and $v$ are differentiable in $x$, the **multivariable chain rule** is
 
       $$\frac{df}{dx}=\frac{\partial f}{\partial u}\cdot\frac{du}{dx}+\frac{\partial f}{\partial v}\cdot\frac{dv}{dx}$$
 

@@ -259,7 +259,7 @@ exercises:
     role: "practice"
     difficulty: 3
     est_minutes: 2
-    prompt: "An image-classification pipeline needs fewer output positions without changing filter weights. Which change does that?"
+    prompt: "An image-classification pipeline uses stride one and at least three output positions in each spatial direction. Which change gives it fewer output positions without changing filter weights?"
     options:
       [
         {

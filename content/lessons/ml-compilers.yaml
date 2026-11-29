@@ -158,7 +158,7 @@ knowledge_points:
 
       A compiler can fuse a compatible chain of elementwise operations. It can also fuse an elementwise step into the preceding kernel, such as adding a bias after a matrix multiply. FlashAttention computes attention in blocks and keeps intermediate work on chip, avoiding a full score-matrix write to HBM. Simple fusion rules don't find tricks like that, so people still write some kernels by hand.
 
-      Fusion leaves the FLOP count unchanged. It saves both memory traffic and the time to start kernels. For this large, memory-bound tensor, we estimate the gain from bytes alone.
+      Fusing this chain leaves the FLOP count unchanged. It saves memory traffic and kernel starts. For this large, memory-bound tensor, we estimate the gain from bytes alone.
     worked: |
       Let's estimate what fusing our chain saves on the 100 MB tensor, running on the H100 at 3.35 TB/s.
 
@@ -222,10 +222,10 @@ knowledge_points:
 
       **Rewrite rules** replace pieces of an expression with equivalent calculations. Without rounding, dividing each query entry by a fixed nonzero number scales all its attention scores. For $T$ tokens and key width $d_k$, that is $Td_k$ divisions instead of $T^2$, fewer when $T>d_k$.
 
-      These four rules apply when there is no rounding. The letters $x$, $y$ and $z$ stand for expressions:
+      These rules use exact arithmetic. Here $x$, $y$ and $z$ stand for expressions.
 
       - $x\times2$ can become $x+x$.
-      - $(x\times y)\div z$ can become $x\times(y\div z)$.
+      - $(x\times y)\div z$ can become $x\times(y\div z)$ when $z\ne0$.
       - $x\div x$ can become $1$, for $x$ that isn't $0$.
       - $x\times1$ can become $x$.
 
@@ -364,7 +364,7 @@ knowledge_points:
 
       Our kernel moves 200 MB, so at 3.35 TB/s it can't beat about 60 µs, the red line. Dividing the fastest possible time by the measured time gives the fraction of the best possible speed that the winner reaches.
 
-      A tuning choice only holds for one GPU and one shape. A kernel tuned for one shape, such as a long prompt during prefill, may be slow for another, such as one token at a time during decode. A different GPU needs tuning again too. So compilers save tuning results for reuse.
+      A tuning result comes from tests on one GPU and one shape. A kernel tuned for one shape, such as a long prompt during prefill, may be slow for another, such as one token at a time during decode. Tuning on a different GPU can also find a better choice. So compilers save tuning results for reuse.
 
     worked: |
       Let's pick a tile size for the fused kernel from our made-up timings, then check how close it gets to the fastest possible time on the H100.
@@ -393,7 +393,7 @@ knowledge_points:
       - mlcp-robot-gpu
 final: mlc-explain
 summary: |
-  - An ML compiler records a computational graph, splitting where a Python decision depends on tensor values, then lowers it to primitives: elementwise, reduce and movement. Eager execution sends operations to run as Python reaches them. The graph shows which ones could run together.
+  - An ML compiler records a computational graph and lowers operations to primitives such as elementwise operations, reductions and movement. Our toy compiler ends a recorded region at a Python branch that depends on a computed tensor value. Eager execution sends operations to run as Python reaches them. The graph shows which ones could run together.
   - Kernel fusion can keep intermediate results on chip and avoid starting separate kernels. In our traffic model, $k$ elementwise operations on $S$ bytes move $2kS$ bytes eagerly and $2S$ fused. For our large, memory-bound chain, estimated time falls by the same factor as bytes.
   - An e-graph keeps equivalent versions in groups. Equality saturation applies rewrite rules until nothing new appears, and extraction picks the cheapest by a cost model. Our toy rules assume no rounding. Real rewrites have to account for rounding and overflow.
   - Autotuning times candidate kernels on the real GPU and shape and keeps the fastest. Bytes moved divided by bandwidth gives the fastest time a memory-bound kernel could possibly take.

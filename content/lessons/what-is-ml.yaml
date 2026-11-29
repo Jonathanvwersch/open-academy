@@ -66,9 +66,9 @@ knowledge_points:
 
       ### Learning from known answers
 
-      **Supervised learning** fits a model to examples that pair inputs with known outputs. The known output is the **target**, also called the **label**. Here the input is area and the target is the sale price.
+      **Supervised learning** fits a model to examples that pair inputs with known outputs. Each known output is a **target**. Here the input is area and the target is the sale price. A category target, such as whether a photo shows a cat or a dog, is called a **label**.
 
-      Be careful not to think that the computer just memorises the examples. A list of past sales could only answer for those three houses, but the rule price $=3\times$ area also prices a 70 m² house it has never seen, at £210k. The examples choose the rule, and the rule is what we use.
+      The fitted rule can give a price for an area it never saw. For a 70 m² house, it predicts $3\times70=210$, or £210k. The known sales helped us choose the weight.
 
       ### When no line fits exactly
 
@@ -276,7 +276,7 @@ knowledge_points:
 
       **Unsupervised learning** finds structure in data without known targets. Given news articles without labels, a model might put stories about football together because they use similar words, and put stories about elections in another group.
 
-      **Reinforcement learning** trains a decision-maker, called an **agent**, to maximise its total **reward**, the sum of the scores it receives over time. The **environment** is what the agent acts on, such as a game. Each turn, the agent sees all or part of the current **state**, such as the position of its character, chooses a move and gets a reward. Paying points to unlock a door can be worthwhile if it leads to more points later.
+      **Reinforcement learning** trains a decision-maker, called an **agent**, to choose actions that earn a high score over time. The **environment** is what the agent acts on, such as a game. Each turn, the agent sees all or part of the current **state**, such as its character's position, and chooses a move. It then receives a **reward**, a score for what happens on that turn. Paying points to unlock a door can be worthwhile if it leads to more points later.
 
       A **policy** is the rule the agent uses to choose an action from what it sees. For example, the policy can take the current game board as input and choose the next move as output. **Imitation learning** learns a policy from examples of how to act. One method, called **behavioral cloning**, uses a player's recorded moves as targets and fits the policy with supervised learning.
     worked: |

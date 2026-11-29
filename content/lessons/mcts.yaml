@@ -270,7 +270,7 @@ knowledge_points:
 
       The **search budget** is the time or number of iterations available before the player must make a move in the game. Once the budget runs out, AlphaZero chooses based on how often it tried each move at the root. A high mean value $Q$ can come from a single promising result. The visit counts reflect where the whole search spent its effort, guided by both the average scores and the exploration bonus.
 
-      In **training games**, AlphaZero plays against itself. It samples a move in proportion to its root count, so it can try different moves across games. **Test matches** measure how well it plays without changing the network. It chooses a move with the largest root count, a choice called **greedy**.
+      In **training games**, AlphaZero plays against itself. It can sample from the root visit counts to try different moves across games. One rule gives each move a chance proportional to its count. **Test matches** measure how well it plays with the network held fixed. It chooses a move with the largest root count, a choice called **greedy**.
 
       For each position in a training game, AlphaZero saves the search's move probabilities and the eventual result for the player to move there. These are its **training targets**. It adjusts the network so the predicted probabilities get closer to the search's probabilities and the estimated result gets closer to the actual outcome. The updated network guides future searches.
 
@@ -324,6 +324,6 @@ summary: |
   - Each search iteration starts at the root, follows the tree policy to a leaf, and expands it if there are new moves to add.
   - PUCT follows a move with the largest mean action value plus its bonus, $Q(s,a)+U(s,a)$.
   - AlphaZero uses the network value at a new leaf and backs up each score from the relevant player's viewpoint, updating the count, total and mean on each selected edge.
-  - AlphaZero samples from root counts in training games and plays the most visited move in test matches. It learns from both the search probabilities and the game result.
+  - AlphaZero can sample from root counts during training. In test matches it plays a most visited move. It learns from both the search probabilities and the game result.
 
   **Next:** In Deep Q-learning, you'll see how to train a network to estimate each action's value directly from experience.

@@ -10,17 +10,17 @@ recap:
 where_this_fits: |
   ### What are pruning and distillation?
 
-  Pruning and distillation are two ways to make a trained model smaller so it costs less to run. Pruning removes weights from the model itself. Distillation trains a new, smaller model to copy the outputs of the big one.
+  Pruning and distillation can give you a smaller model to run. Pruning removes part of a model. Distillation trains a smaller model to copy a larger one's outputs.
 
-  Both matter because a model is trained once but run for every request. A model with fewer weights needs less memory and can answer faster. What we try to keep is the big model's accuracy, the fraction of inputs it labels correctly. The same ideas apply to language models, whose weights are read for every output token. Each method has a catch. Removing weights does not always make the model faster, and distillation means training a whole new model.
+  If a service runs a model for many requests, a smaller model can save memory and time on each one. We'd like to preserve its accuracy, the fraction of inputs it labels correctly. Removing weights saves time only if the hardware and software can exploit that change. Distillation takes extra work to train the smaller model.
 knowledge_points:
   - id: prn-magnitude
     key_prereqs: [mlp-forward-pass]
     title: "Remove the weights closest to zero"
     tldr: |
       - Pruning sets chosen weights of a trained model to zero and keeps them there.
-      - A common rule removes the weights closest to zero, because they change each sum the least.
-      - Training the remaining weights again wins back the accuracy that pruning costs.
+      - A common rule starts with the weights closest to zero because they often contribute little to the output.
+      - Training the remaining weights again can recover accuracy.
     explain: |
       ### Removing weights by size
 
@@ -30,7 +30,7 @@ knowledge_points:
 
       $$w_{\text{pruned}}=\begin{cases}w & \text{if } |w|\ge\tau\\ 0 & \text{if } |w|<\tau\end{cases}$$
 
-      The idea is that a weight near zero contributes little to any sum it is in, so removing it changes the output least. Take one neuron of an image classifier, a model that labels pictures, with weights $(0.8,-0.1,0.05,-0.6)$ and threshold $\tau=0.2$. The weights $-0.1$ and $0.05$ are below $0.2$ in size, so they become zero, leaving $(0.8,0,0,-0.6)$. Two of the four weights are zero, so the sparsity is $2/4=50\%$.
+      When inputs have similar sizes, a weight near zero tends to contribute little. Take one neuron of an image classifier with weights $(0.8,-0.1,0.05,-0.6)$ and threshold $\tau=0.2$. The weights $-0.1$ and $0.05$ are below $0.2$ in size, so they become zero, leaving $(0.8,0,0,-0.6)$. Two of the four weights are zero, so the sparsity is $2/4=50\%$.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 230" role="img" aria-label="One neuron with four input weights 0.8, −0.1, 0.05 and −0.6. With threshold 0.2, the two connections with weights −0.1 and 0.05 are pruned and drawn dashed in red; the connections with weights 0.8 and −0.6 are kept and drawn solid in blue.">
@@ -63,7 +63,7 @@ knowledge_points:
 
       In a 2015 paper on pruning, Han et al. work in three stages. First train the network as usual. Then prune every weight below the threshold. Finally train the remaining weights again. The pruned weights count as removed from the network, so retraining updates only the kept weights, which learn to make up for what was removed. They found this retraining critical. Without retraining, the pruned network loses a lot of accuracy. Repeating the prune-and-retrain cycle let them remove more. On AlexNet, the image classifier that won the ImageNet photo-labelling competition, with 61 million weights, this cut the weights to 6.7 million, about 9 times fewer, with no loss of accuracy.
 
-      The pruned weights are still stored as zeros in the layer's weight matrix, though, so the model may not run any faster yet.
+      If we still store the whole weight matrix, its new zeros occupy the same space as the weights they replaced.
     worked: |
       Let's prune a small layer of 2 neurons with 3 inputs each, at threshold $\tau=0.2$, and see how its outputs change for the input $x=(2,1,1)$. Each row of the weight matrix holds one neuron's weights, and the biases are zero.
       $$W=\begin{pmatrix}0.5&-0.05&0.3\\0.02&-0.4&0.1\end{pmatrix}$$
@@ -115,7 +115,7 @@ knowledge_points:
 
       Magnitude pruning leaves zeros wherever small weights happened to be. If the layer is still stored as a full table of numbers, called a **dense** matrix, every entry is read from memory and multiplied, zero or not. At 50% sparsity it costs exactly what it did before.
 
-      A computer stores each number as a fixed count of **bits**, binary digits that are each 0 or 1, and 8 bits make 1 byte. Storing only the nonzero weights means storing their positions too. Suppose a position takes 16 bits, enough to name any of $2^{16}=65{,}536$ places in a long row. Then each kept 16-bit weight takes 32 bits, and at 50% sparsity that averages $0.5\times32=16$ bits per original weight, no saving at all. The multiply also slows, because the processor must read each position before fetching the matching input.
+      A computer stores each number as a fixed count of **bits**. Each bit is 0 or 1, and 8 bits make 1 byte. Storing only the nonzero weights means storing their positions too. If a position takes 16 bits, then each kept 16-bit weight takes 32 bits. At 50% sparsity that averages $0.5\times32=16$ bits per original weight, just as before. Fetching each input by its stored position can also slow the multiply.
 
       ### Removing whole rows
 
@@ -181,7 +181,7 @@ knowledge_points:
 
       ### A fixed pattern in between
 
-      **2:4 sparsity** requires that in every group of 4 consecutive weights along a row, at least 2 are zero. Keeping the 2 largest per group gives 50% sparsity. Each group stores its 2 kept values plus a 2-bit position for each, since 2 bits can name $2^2=4$ places. With 16-bit weights a group takes $2\times16+2\times2=36$ bits instead of $64$. Because every group has the same layout, a chip can use the positions to pick the matching inputs and skip the zeros. NVIDIA's A100 graphics processing unit (GPU), a chip widely used to run large models, multiplies 2:4 matrices up to twice as fast as dense ones at best. On BERT, a widely used language model, MIT's efficient deep learning course (6.5940) reports a measured whole-model speedup of about 1.5 times, below that best case.
+      **2:4 sparsity** requires at least two zeros in every group of four consecutive weights along a row. Keeping the two largest weights by magnitude meets that limit. Each group stores two values and two 2-bit positions. With 16-bit weights, that takes $2\times16+2\times2=36$ bits, down from $64$. The NVIDIA A100 GPU can use these positions to skip the zeros and process eligible matrix products at up to twice its usual arithmetic rate. NVIDIA measured up to a $1.6$-fold speedup on individual BERT-Large matrix products. The rest of the model still takes time. [NVIDIA's benchmark](https://developer.nvidia.com/blog/?p=22602)
     worked: |
       Let's choose which neuron to remove from a layer of 3 neurons with 3 inputs, ranking each row of the weight matrix by the sum of its weights' sizes. The layer's 3 outputs feed a next layer, which therefore reads 3 inputs.
       $$W=\begin{pmatrix}0.5&-0.4&0.3\\0.1&-0.2&0.1\\-0.6&0.2&0.4\end{pmatrix}$$
@@ -327,7 +327,7 @@ knowledge_points:
     tldr: |
       - The student learns from the teacher's soft targets, and usually from the labels too.
       - The loss adds a soft loss against the teacher and a hard loss against the label, with the soft part times the temperature squared.
-      - After training, the student runs alone at temperature 1, so only its own size sets the cost of running it.
+      - After training, the service can run the student on its own.
     explain: |
       ### The distillation loss
 
@@ -343,21 +343,21 @@ knowledge_points:
 
       $$\frac{\partial H}{\partial z_i}=\frac{1}{T}(q_i-p_i)$$
 
-      This is the recap's softmax gradient $p-y$, with the student's $q$ in place of $p$ and the teacher's $p$ in place of the label $y$, times $1/T$ from the chain rule, because the softmax input is $z_i/T$. At high temperature both distributions also move toward equal, and Hinton et al. show that the gaps $q_i-p_i$ then shrink roughly like $1/T$ too. Hinton et al. show the soft gradients therefore shrink in proportion to $1/T^2$, so doubling $T$ cuts them to about a quarter. Multiplying the soft loss by $T^2$ undoes that shrinking. Without it, raising $T$ would quietly give the hard loss more weight than $\alpha$ says.
+      This is the recap's softmax gradient $p-y$, with the student's $q$ in place of $p$ and the teacher's $p$ in place of the label $y$, times $1/T$ from the chain rule, because the softmax input is $z_i/T$. When the temperature is large compared with the logit gaps, both distributions are close to uniform, and the gaps $q_i-p_i$ shrink roughly like $1/T$. Together with the chain-rule factor, this makes the soft gradients shrink roughly like $1/T^2$. Hinton et al. multiply the soft loss by $T^2$ to compensate for that effect.
 
       ### What runs at inference
 
-      The teacher runs only during training. Once trained, the student runs alone at $T=1$, so its own size sets the memory and time per request. On MNIST, a set of handwritten-digit images, Hinton et al.'s teacher made 67 errors on 10,000 test images. A smaller network trained on labels alone made 146, and the same small network distilled at $T=20$ made 74. DistilBERT, a student distilled from the BERT language model, is 40% smaller and 60% faster. It keeps 97% of BERT's language-understanding performance.
+      Once trained, this classifier can answer requests using the student's usual probabilities at $T=1$. On MNIST, a set of handwritten-digit images, Hinton et al.'s teacher made 67 errors on 10,000 test images. A smaller network trained on labels alone made 146. The same small architecture distilled at $T=20$ made 74.
 
-      Distillation does cost more up front, because someone must design the student's layers and train it from scratch.
+      Training a student takes work, even if it starts with pretrained weights. For example, DistilBERT started with every other layer from BERT. It had 40% fewer parameters and retained about 97% of BERT's average score on the authors' language-understanding benchmark. [DistilBERT paper](https://arxiv.org/abs/1910.01108)
     worked: |
       Let's compute the distillation loss for one car image. The teacher's soft targets at $T=2$ are $p=(0.67,0.24,0.09)$ for car, truck and carrot. Partway through training, the student's logits are $(2,2,0)$, the true label is car, and $\alpha=0.9$, since Hinton et al. got their best results with a much lower weight on the hard loss.
 
       1. **Find the student's probabilities at $T=2$.** Dividing by 2 gives $(1,1,0)$, and softmax gives
          $$(e,\ e,\ 1)/(2e+1)\approx(0.42,\,0.42,\,0.16)$$
 
-      2. **Compute the soft loss.** Weight each log by the teacher's probability.
-         $$H=-(0.67\ln0.42+0.24\ln0.42+0.09\ln0.16)\approx0.95$$
+      2. **Compute the soft loss.** The student gives car and truck the same probability, so their terms combine with total teacher weight $0.67+0.24=0.91$.
+         $$H=-0.91\ln\frac{e}{2e+1}-0.09\ln\frac{1}{2e+1}\approx0.95$$
 
       3. **Compute the hard loss at $T=1$.** The car probability is $e^2/(2e^2+1)\approx0.47$.
          $$-\ln0.47\approx0.76$$
@@ -366,11 +366,11 @@ knowledge_points:
          $$L=0.9\times4\times0.95+0.1\times0.76\approx3.50$$
 
       5. **Find the soft gradient for the car logit.** The student gives car less probability than the teacher does.
-         $$\tfrac12(0.42-0.67)\approx-0.12$$
+         $$\tfrac12\left(\frac{e}{2e+1}-0.67\right)\approx-0.12$$
 
          This is the gradient of $H$ alone. Inside $L$ it is multiplied by $\alpha T^2=3.6$, and the hard loss adds $(1-\alpha)(0.47-1)\approx-0.05$, which pulls the same way.
 
-      A step against this gradient raises the car logit. The truck and carrot gradients, $\tfrac12(0.42-0.24)=0.09$ and $\tfrac12(0.16-0.09)\approx0.03$, are positive, so their logits fall.
+      If we adjusted the logits directly, a step against the soft gradient would raise the car logit and lower the truck and carrot logits. In the student network, these gradients go back through the weights that produce the logits.
     problems:
       - prn-student-basics
       - prnp-student-self-explain
@@ -381,9 +381,9 @@ knowledge_points:
       - prnp-student-choose
 final: prn-explain
 summary: |
-  - Pruning sets chosen weights of a trained model to zero for good. Magnitude pruning keeps $w$ when $|w|\ge\tau$, and retraining the remaining weights wins back accuracy. Han et al. cut AlexNet from 61 million to 6.7 million weights this way.
+  - Magnitude pruning keeps a weight $w$ when $|w|\ge\tau$ and removes it otherwise. Retraining the kept weights can recover accuracy. Han et al. cut AlexNet from 61 million to 6.7 million weights this way.
   - Scattered zeros in a dense matrix are still read and multiplied. Structured pruning removes whole rows, leaving a smaller dense matrix, and 2:4 sparsity keeps 2 of every 4 weights in a fixed pattern that some GPUs can skip.
   - Knowledge distillation trains a small student to match a large teacher's soft targets, computed with temperature $q_i=e^{z_i/T}/\sum_j e^{z_j/T}$; a higher $T$ gives softer probabilities with the same order.
-  - The distillation loss is $L=\alpha\,T^2\,H(p,q)+(1-\alpha)(-\ln q_{\text{true}})$. After training the student runs alone at $T=1$, so its own size sets the inference cost.
+  - The distillation loss is $L=\alpha\,T^2\,H(p,q)+(1-\alpha)(-\ln q_{\text{true}})$. After training, the student can make predictions on its own.
 
   **Next:** this is the last topic in the inference unit, so the next step is the unit's project, which builds a small inference engine, a program that runs a trained model to answer requests.

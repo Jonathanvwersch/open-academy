@@ -83,12 +83,12 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: A pretrained layer with weight matrix $W$ is adapted using a separate change $\Delta W$ under LoRA's freezing rule. Which numbers does a gradient-descent update change?
+    prompt: A pretrained layer has a weight matrix $W$ and a LoRA change $\Delta W$ computed from two smaller matrices. Which values does the optimizer update directly?
     options:
       - id: a
-        text: The entries of $\Delta W$ only.
+        text: The entries of the two smaller matrices that determine $\Delta W$.
         correct: true
-        feedback: A frozen matrix is left out of training, so only $\Delta W$ moves.
+        feedback: The optimizer changes the factors. Their product then gives a new $\Delta W$.
       - id: b
         text: The entries of $W$ only.
         correct: false
@@ -99,7 +99,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: That would be ordinary fine-tuning plus an extra matrix. Freezing keeps $W$ fixed.
-    solution: Freezing $W$ leaves it out of training, so gradient descent updates only the entries of $\Delta W$.
+    solution: Freezing $W$ leaves it out of the optimizer's updates. The optimizer updates the two factors, which change $\Delta W$ through their product.
   - id: lorp-output-template
     dimension: math
     type: numeric
@@ -134,7 +134,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: A pretrained model is given LoRA changes, each initialised to zero, while its original weights are frozen. Before the first training update, how do its answers compare with the pretrained model's?
+    prompt: A pretrained model gets LoRA changes that are all initialized to zero. Before the first training update, compare the two models' output scores on the same input in evaluation mode. How do the scores compare?
     options:
       - id: a
         text: They are exactly the same, because $\Delta Wx$ is all zeros.
@@ -610,7 +610,7 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: What does merging a trained LoRA change into its weight matrix do?
+    prompt: An adapter's trained change is $BA$, with scale $1$. What happens to the layer when we merge that change into its weight matrix $W$?
     options:
       - id: a
         text: It adds the change into the frozen matrix once, $W'=W+BA$, giving one matrix of the same shape.

@@ -2,10 +2,15 @@ concept: ensembles
 version: 1
 objective: |
   **Goal:** distinguish how bagging, random forests and boosting build trees, and calculate how they use those trees to make or check a prediction.
+recap:
+  - concept: decision-trees
+    text: A split sends training rows into two groups, and a leaf gives a prediction for every input that reaches it.
+  - concept: bias-variance
+    text: Prediction variance measures how much a model's prediction for the same input changes when we fit it on different training samples.
 where_this_fits: |
   ### What is a tree ensemble?
 
-  A decision tree asks questions about an input to decide what to predict. A tree ensemble combines predictions from several such trees. For instance, if two trees predict a software build will take four and six minutes, averaging gives five minutes.
+  A tree ensemble makes a prediction by combining the answers from several decision trees. If two trees predict a software build will take four and six minutes, averaging their predictions gives five minutes.
 
   Changing one training row can change a tree's first question and make it predict a very different time for the same build. Bagging and random forests average many trees so one tree's jump has less effect. Boosting starts with a simple prediction and adds trees to correct it in stages.
 
@@ -123,7 +128,7 @@ knowledge_points:
 
       $$P(\text{row is out of bag})=(1-1/n)^n.$$
 
-      The chance is about $0.35$ for $n=10$ and $0.37$ for $n=100$. Every row has the same chance of being left out, so with many rows we expect roughly a third to be left out. With very few trees, some rows may have been seen by every tree. Grow enough trees to get a prediction for every row before scoring the whole set.
+      The chance is about $0.35$ for $n=10$ and $0.37$ for $n=100$. With many rows, each tree leaves out roughly a third on average. A row used by every tree has no out-of-bag prediction. When the dataset has more than one row, growing more trees makes this less likely.
     worked: |
       Let's estimate the error of a bagged build-time model. Builds A, B and C took $8$, $6$ and $10$ minutes and changed $2$, $4$ and $8$ files, respectively. In the table, “pred.” means a tree's predicted time in minutes. Trees 1 and 2 both ask if fewer than six files changed. In tree 1, B lands in A's leaf; in tree 2, A lands in B's leaf. Tree 3 saw only copies of B, so its only prediction is $6$ minutes.
 
@@ -224,7 +229,7 @@ knowledge_points:
 
       Start with a prediction of zero for every row. The mean target is another possible starting prediction. Fit each new tree on all the same rows and features, using the residuals as targets for that tree alone. A few splits let it correct groups of builds at once. Bagged trees each learn the original targets independently.
 
-      Write $T(x)$ for the new tree's signed correction on input $x$. The **learning rate** $\lambda$ sets the fraction of each correction to add. It plays the same role as the learning rate $\eta$ in gradient descent. Gradient descent subtracts a gradient because it points uphill. Here the tree predicts the correction directly, so we add it.
+      Write $T(x)$ for the new tree's signed correction on input $x$. The **learning rate** $\lambda$ sets the fraction of the correction to add, greater than zero and at most one here. In gradient descent we subtract the gradient because it points uphill. The tree predicts the correction itself, so we add it.
 
       $$\hat f_{\mathrm{new}}(x)=\hat f(x)+\lambda T(x).$$
 

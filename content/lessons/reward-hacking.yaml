@@ -4,7 +4,7 @@ objective: |
   **Goal:** explain why optimising a proxy reward too hard can lower true quality, and spot the signs of reward hacking in training curves and sample replies.
 recap:
   - concept: rlhf
-    text: 'PPO trains the policy $\pi_\theta$ on $r_\phi(x,y)-\beta\ln\frac{\pi_\theta(y\mid x)}{\pi_{\text{ref}}(y\mid x)}$ for prompt $x$ and reply $y$, where $r_\phi$ is the reward model and $\pi_{\text{ref}}$ a frozen copy of the SFT model. A larger $\beta$ keeps the policy closer to that copy.'
+    text: 'PPO trains the policy $\pi_\theta$ on $r_\phi(x,y)-\beta\ln\frac{\pi_\theta(y\mid x)}{\pi_{\text{ref}}(y\mid x)}$ for prompt $x$ and reply $y$, where $r_\phi$ is the reward model and $\pi_{\text{ref}}$ a frozen copy of the SFT model. A larger $\beta$ makes drift from that copy more costly.'
   - concept: reward-design
     text: "Reward hacking is an agent earning high reward in a way the designer didn't intend. A summarizer paid $+3$ for adding a bullet can keep deleting and restoring a bullet if deletions cost nothing."
 where_this_fits: |

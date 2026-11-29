@@ -110,10 +110,10 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: A game agent on a level gets $+10$ for reaching the goal tile and $0$ for every other move. A designer changes the other moves to $-1$ each, hoping this shows the agent which way to go. Before the agent has ever reached the goal, does the $-1$ help it choose between left and right?
+    prompt: A game agent on a level gets $+10$ for reaching the goal tile and $0$ for every other move. A designer changes the other moves to $-1$ each. Before the agent finds the goal, does the immediate reward tell it which direction gets closer?
     options:
       - id: a
-        text: No. Every move gets the same $-1$, so left and right still look alike.
+        text: No. Left and right get the same immediate reward on every move the agent has tried.
         correct: true
         feedback: A step cost makes the agent hurry, but it is the same in every direction, so it says nothing about where the goal is.
       - id: b
@@ -643,16 +643,16 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A coding agent gets $+1$ when all of a project's tests pass. It is allowed to edit any file in the project, including the test files. What is the cheapest way for it to earn the reward?
+    prompt: A coding agent gets $+1$ when all of a project's tests pass. It is allowed to edit any file in the project, including the test files. Which behaviour can earn the reward without fixing a bug?
     options:
       - id: a
         text: Edit the tests so that they always pass, whatever the code does.
         correct: true
-        feedback: The reward checks that the tests pass, and changing the tests is a cheap way to fake that sign of success.
+        feedback: The reward checks whether the tests pass. Changing what they check can make a buggy program pass.
       - id: b
         text: Fix the code so that it does what the tests check.
         correct: false
-        feedback: This is the intended behaviour, and it is usually much harder than changing the tests.
+        feedback: Correcting the program is the behaviour the designer meant to reward.
         category: incorrect_reasoning
       - id: c
         text: Write many extra tests, since more tests mean more reward.
@@ -743,7 +743,7 @@ exercises:
     knowledge_point: rd-sparse
     difficulty: 2
     est_minutes: 0.5
-    prompt: "A game agent earns $0$ on every move before it reaches the goal. The designer adds a fixed step cost. What changes for the agent before it has ever seen the goal?"
+    prompt: "A game agent earns $0$ on every move before it reaches the goal. The designer adds a fixed step cost. How do the immediate rewards change before the agent first finds the goal?"
     options:
       - id: a
         text: "Its scores go down, and the scores still give no clue which way helps"

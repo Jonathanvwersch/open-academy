@@ -73,7 +73,7 @@ knowledge_points:
 
       $$f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h}$$
 
-      The fraction divides the change in output by the change in input, so it's an average slope. The **limit**, $\lim_{h\to0}$, means "the value this gets closer to as $h$ shrinks to $0$". For the car, $d'(3)=6$.
+      The fraction divides the change in output by the change in input, so it's an average slope. The **limit**, $\lim_{h\to0}$, is the value these slopes approach as $h$ gets closer to $0$ from either side. For the car, $d'(3)=6$.
 
       Be careful not to just put $h=0$ into the fraction, because that gives $0/0$, which has no value. So we watch where the average heads instead.
 
@@ -149,12 +149,12 @@ knowledge_points:
 
       $$(x^n)'=nx^{n-1}$$
 
-      It works for negative and fractional powers too. For example, $x^{-1}$ means $1/x$:
+      The rule works for real exponents at $x>0$. For $x^{-1}=1/x$, it also applies at negative inputs:
       $$\begin{aligned}(x^{-1})'&=-x^{-2} &&\text{apply the power rule}\\&=-1/x^2 &&\text{rewrite the negative power}\end{aligned}$$
 
       ### Numbers in front, sums and constants
 
-      Three more rules let us differentiate any **polynomial**, a sum of powers of $x$ each multiplied by a number, such as $3x^2-4x+5$.
+      Three more rules let us differentiate any **polynomial**, a sum of nonnegative integer powers of $x$ each multiplied by a number, such as $3x^2-4x+5$.
 
       First, a fixed number $c$ multiplying a function multiplies its slope, because every rise gets $c$ times bigger. This is the **constant-multiple rule**, where $cf$ means $c$ times $f$:
 
@@ -301,7 +301,7 @@ knowledge_points:
       | $e^{\ln x}=x$ | $e^{\ln 3}=3$ |
       | $\ln(e^a)=a$ | $\ln(e^2)=2$ |
 
-      A power $a^k$ is $k$ copies of $a$ multiplied together, so its logarithm is a sum of $k$ copies of $\ln a$.
+      For positive integer $k$, multiplying $k$ copies of $a$ makes their logarithms add. The rule holds for all real $k$ when $a>0$, since $a^k=e^{k\ln a}$.
 
       The last rule holds for every real $a$. To change from base two to natural logarithms, start from the definition of $\log_2 x$:
       $$\begin{aligned}x&=2^{\log_2 x} &&\text{definition}\\\ln x&=(\ln2)\log_2 x &&\text{take natural logs}\end{aligned}$$

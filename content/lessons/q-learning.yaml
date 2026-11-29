@@ -12,7 +12,7 @@ where_this_fits: |
 
   A game agent doesn't need to know the odds or rewards in advance. It updates its estimate using the outcome it observes.
 
-  The guarantee of approaching the best values requires infinitely many visits to every state-action pair. For each pair, its update rates must sum without bound, while their squares must have a finite sum.
+  The usual guarantee for this table assumes infinitely many visits to every state-action pair. For each pair, the update rates must sum without bound, while their squares must have a finite sum.
 knowledge_points:
   - id: ql-q-table
     key_prereqs: [value-functions, mdp]
@@ -65,11 +65,11 @@ knowledge_points:
 
       ### Where the values come from
 
-      The first move $a$ pays reward $r$ and lands in state $s'$. Call a possible second move $a'$. The notation $\max_{a'}$ picks the largest value out of the moves available in $s'$.
+      In this game the first move $a$ always pays the same reward $r$ and lands in the same state $s'$. Call a possible second move $a'$. The notation $\max_{a'}$ picks the largest value out of the moves available in $s'$.
 
       $$Q^*(s,a)=r+\gamma\max_{a'}Q^*(s',a').$$
 
-      If the first move reaches the exit, use only $r$. Don't take a maximum there because there are no more moves.
+      If the first move reaches the exit, use only $r$ because there are no more moves. When a first move can have several outcomes, average these targets using their probabilities to get its true value.
     worked: |
       Let's check the picture using the discount $0.9$. Detours cost extra points and push the exit reward further away, giving it less weight. That makes walking straight to the exit the best continuation. Start by the exit and work back.
 

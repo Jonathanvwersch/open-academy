@@ -5,9 +5,9 @@ objective: |
 where_this_fits: |
   ### What is tokenization?
 
-  A language model is a program that writes text, and tokenization is the first thing it does with text. It cuts the text into small pieces called tokens and gives each piece a whole number, its position in a fixed list. Everything the model does after that, it does with these numbers.
+  Tokenization turns text into a list of numbers a language model can use. A tokenizer cuts the text into pieces called tokens and looks each piece up in a fixed list. The number it finds is the token's ID.
 
-  Why does it matter how we cut? A model can only do arithmetic on numbers, so the text must become numbers somehow. Giving every whole word its own number loses any word that wasn't in the list, and giving every letter a number makes the text very long. This lesson builds the method most language models use, byte-pair encoding, which learns pieces bigger than letters and smaller than rare words from example text.
+  The way we split the text changes how many tokens the model has to process. A whole-word list can lose a word it hasn't seen, while using one token per character makes the list of IDs long. Byte-pair encoding learns common pieces from example text, so frequent words can stay whole and unfamiliar words can be built from smaller pieces.
 knowledge_points:
   - id: tok-text-to-ids
     key_prereqs: []
@@ -118,7 +118,7 @@ knowledge_points:
 
       ### Three merges on our sentence
 
-      Start with "the cat sat on the mat". We set the spaces aside and merge only inside words. Real tokenizers keep spaces so they can recover the original text. Here we have $17$ letter tokens from a vocabulary of $9$ letters.
+      Start with "the cat sat on the mat". Our example sets spaces aside and merges only inside words. A tokenizer that preserves spaces can merge one into a token, so the same word may split differently with a space before it. Here we have $17$ letter tokens from a vocabulary of $9$ letters.
 
       The most frequent pair is "a" followed by "t". Its three matches are in cat, sat and mat, so the merge replaces all three.
 
@@ -299,7 +299,7 @@ knowledge_points:
 
       ### How big should the vocabulary be?
 
-      Each merge makes $N$ one bigger and $T$ smaller. For our training sentence:
+      Each merge adds one entry to $N$ and shortens the training text by one token for every pair it joins. For our training sentence:
 
       | Merges | $N$ | $T$ |
       | --- | --- | --- |
@@ -342,7 +342,7 @@ knowledge_points:
 final: tok-explain-bpe
 summary: |
   - Tokenization cuts text into tokens and replaces each with its token id, its position in a fixed vocabulary of $N$ tokens, so a text becomes the list of ids $x_1,\dots,x_T$.
-  - Word tokens give short lists but turn every word outside the vocabulary into one unknown-word id; character tokens can spell anything but make the lists long.
+  - Word tokens give short lists but can lose unfamiliar words. Character tokens can spell any word made from the characters in their vocabulary, and they make the lists longer.
   - Byte-pair encoding starts from single characters and repeatedly adds the most frequent pair of neighbouring tokens in the training text as a new token, so $N$ is the number of starting characters plus the number of merges.
   - To split new text, a tokenizer applies the learned merges in order; more merges give shorter texts but a bigger vocabulary with rarer tokens.
 

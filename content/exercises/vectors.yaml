@@ -788,7 +788,7 @@ exercises:
     knowledge_point: vec-change-move
     difficulty: 1
     est_minutes: 1
-    prompt: In one or two sentences, how does scaling a vector by a number change its components, and what does a negative number do to its direction?
+    prompt: In one or two sentences, how does scaling a nonzero vector by a number change its components, and what does a negative number do to its direction?
     rubric:
       - id: components
         criterion: Explain that scaling multiplies every component by the same number.

@@ -24,7 +24,7 @@ knowledge_points:
     explain: |
       ### Two neurons read the same inputs
 
-      In the activation-functions lesson, a neuron turned a weighted score into an output. Now we want several neurons to read the same measurements, so each can build a different combination of them.
+      In the activation-functions lesson, a neuron turned a weighted score into an output. Here a group of neurons reads the same measurements, so each can build a different combination of them.
 
       Write the two measurements as $x=(x_1,x_2)=(2,1)$. The blue neuron uses weights $(1,1)$ and a bias of $-1$. The orange neuron uses weights $(-1,1)$ and a bias of $0$. Each box shows its score before ReLU and its output after ReLU.
 
@@ -45,7 +45,7 @@ knowledge_points:
 
       ### One row of weights per neuron
 
-      A **layer** is a group of neurons that read the same inputs, each with its own weights and bias. We store one neuron's weights per row of a matrix $W$. For $n$ inputs and $m$ neurons, $W$ has shape $m\times n$, and the bias vector $b$ has $m$ entries.
+      In a **fully connected layer**, every neuron reads all the inputs using its own weights and bias. We store one neuron's weights per row of a matrix $W$. For $n$ inputs and $m$ neurons, $W$ has shape $m\times n$, and the bias vector $b$ has $m$ entries.
 
       Multiplying $W$ by the input vector $x$ takes one dot product per neuron. Adding $b$ gives the score vector $z$. The activation $\phi$ ("phi") then acts on each score separately to give the output vector $h$.
 

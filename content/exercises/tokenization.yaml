@@ -6,10 +6,10 @@ exercises:
     role: diagnostic
     difficulty: 2
     est_minutes: 2
-    prompt: "Why do most modern language models use subword tokenisation (e.g. BPE) instead of one token per whole word?"
+    prompt: Why might a language model use a tokenizer that builds subword tokens from bytes instead of giving each whole word its own token?
     options:
       - id: a
-        text: Any word, even one never seen in training, can be built from a fixed-size vocabulary.
+        text: Unfamiliar words can be built from smaller pieces in the fixed vocabulary.
         correct: true
       - id: b
         text: Every token is a single character, so the vocabulary stays very small.
@@ -20,13 +20,13 @@ exercises:
         text: Texts become shorter than they would be with one token per word.
         correct: false
         category: incorrect_reasoning
-        feedback: Rare words split into several pieces, so texts take at least as many tokens as with whole words. The gain is that every word can be encoded.
+        feedback: A word can take several subword tokens. The benefit is that the tokenizer can preserve the spelling of unfamiliar words.
       - id: d
         text: Words with similar meanings share one token, so the model learns faster.
         correct: false
         category: misunderstood_definition
         feedback: Tokens come from how often character sequences appear in the training text. Meaning plays no part in the split.
-    solution: "Word-level vocabularies explode in size and still fail on unseen words, and character-level sequences are very long. Subword schemes such as BPE start from bytes or characters and merge frequent pairs, so frequent words become single tokens and any other word breaks into known pieces."
+    solution: A whole-word vocabulary can grow large and still miss unfamiliar words. Byte-level BPE keeps every starting byte and adds common groups of bytes, so it can encode an unfamiliar word using pieces it already knows.
   - id: tok-ids-basics
     dimension: conceptual
     type: mc
@@ -340,7 +340,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: A BPE tokenizer starts from ${{=c}}$ single characters and learns ${{=k}}$ merges. How many tokens $N$ are in its vocabulary?
+    prompt: A BPE tokenizer starts from ${{=c}}$ single characters and learns ${{=k}}$ merges. How many tokens $N$ are in its vocabulary if it adds no special tokens?
     params:
       c:
         min: 20
@@ -585,12 +585,12 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A team retrains its BPE tokenizer with many more merges, so the vocabulary grows from $32{,}000$ to $128{,}000$ tokens. Which statement is right?
+    prompt: A team continues BPE training on the same text, adding merges until the vocabulary grows from $32{,}000$ to $128{,}000$ tokens. What changes for the model when it trains on that text?
     options:
       - id: a
-        text: The same texts take fewer tokens, but the model has more tokens to learn, and many are rare.
+        text: The text takes fewer tokens, and the model has a larger vocabulary to learn about.
         correct: true
-        feedback: More merges make longer tokens, so texts shrink, while each extra token gets fewer training examples.
+        feedback: Each added merge joins pairs in the training text and makes one new vocabulary entry.
       - id: b
         text: The same texts take more tokens, because there are more tokens to choose from.
         correct: false
@@ -606,7 +606,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: The ids are labels, but a different vocabulary changes how many tokens a text takes and how many the model must learn.
-    solution: More merges give longer tokens, so texts take fewer tokens. But the model has to learn something about every token in the vocabulary, and the extra tokens are rarer, so each appears in fewer training examples.
+    solution: The added merges replace pairs of existing tokens with one token each time, so the training text uses fewer tokens. The model still needs to learn weights for a larger vocabulary, including entries that may occur only a few times.
   - id: tok-enc-order
     dimension: conceptual
     type: mc
@@ -869,12 +869,12 @@ exercises:
     knowledge_point: tok-bpe-encode
     difficulty: 1
     est_minutes: 0.5
-    prompt: A trained BPE tokenizer meets the word "cats" in one document and again in a second document. How does it split "cats" the second time?
+    prompt: A trained BPE tokenizer splits at spaces and applies its learned merges inside each word. It meets "cats" in two documents. How does it split "cats" the second time?
     options:
       - id: a
         text: Into the same tokens as the first time
         correct: true
-        feedback: Splitting replays the fixed merge list in order, so a word is always split the same way.
+        feedback: Both documents give the tokenizer the same starting letters, and it uses the same merge list.
       - id: b
         text: By the pairs most common in the second document
         correct: false
@@ -883,7 +883,7 @@ exercises:
         text: As one token, added to the vocabulary the first time
         correct: false
         feedback: The vocabulary stays fixed after training. A new word is built from pieces the tokenizer already has.
-    solution: Encoding starts from characters and replays the learned merges in order, so "cats" gets the same tokens every time.
+    solution: The tokenizer applies the same learned merges to the same four letters, so both copies of "cats" get the same tokens.
   - id: tok-recall-encode-contrast2
     dimension: conceptual
     type: mc

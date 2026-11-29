@@ -243,7 +243,7 @@ knowledge_points:
     title: "Train the model on the advantages"
     tldr: |
       - When only the finished answer is scored, every token in an answer gets that answer's advantage.
-      - GRPO puts these advantages into PPO's clipped objective. Each token's term pushes its probability up when the advantage is positive and down when it is negative.
+      - GRPO puts these advantages into PPO's clipped objective. Before clipping makes it flat, each term favours a higher token probability for positive advantage and a lower one for negative advantage.
       - Some models trained to write out their working before answering were trained this way.
     explain: |
       ### One advantage for every token

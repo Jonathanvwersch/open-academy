@@ -652,7 +652,7 @@ exercises:
     knowledge_point: sm-gradient
     difficulty: 1
     est_minutes: 0.5
-    prompt: A softmax classifier with cross-entropy loss takes one gradient descent step on a labelled example. What happens to the class scores?
+    prompt: A softmax classifier takes one gradient descent step on cross-entropy for one labelled example, updating only its class biases. What happens to the class scores?
     options:
       - id: a
         text: The true class's score goes up and every other score goes down.
@@ -666,7 +666,7 @@ exercises:
         text: The true class's score goes down and every other score goes up.
         correct: false
         feedback: This follows the slopes uphill. Gradient descent subtracts the slopes, so the true class's negative slope raises its score.
-    solution: Each slope is $p_k-y_k$, negative for the true class and positive for the others, so subtracting them raises the true class's score and lowers the rest.
+    solution: Each bias adds directly to its own class score, so the bias slope is the score slope $p_k-y_k$. Gradient descent raises the true class's bias and score because its slope is negative, and lowers the rest because their slopes are positive.
   - id: sm-recall-gradient-formula
     dimension: math
     type: expression

@@ -23,7 +23,7 @@ knowledge_points:
     title: Reuse earlier keys and values
 
     tldr: |
-      - Each token only looks back at earlier tokens, so a new token can't change their keys and values.
+      - Each token attends to itself and earlier tokens, so a new token can't change the earlier keys and values.
       - So the model can store those keys and values, called the KV cache, instead of recomputing them.
       - Each new step then processes only the newest token and adds its key and value to the cache.
     explain: |
@@ -74,7 +74,7 @@ knowledge_points:
 
       `exp` is the exponential function used by softmax, and `zip` pairs weights with values for their weighted average. The toy picks whichever token scores higher. We score token 0 with the average and token 1 with 3 minus the average, so the prediction can change as the cache grows.
 
-      The cache is a pair of lists, `(keys, values)`, and `append` adds one entry. Processing prompt tokens in order means future entries have not been added yet, enforcing causal attention. We keep only the last token's scores because they predict the next token after the input. Real prefill processes the prompt in one pass. The toy uses a loop to show which entries it adds. It leaves out the position handling that a full decoder needs.
+      The cache is a pair of lists, `(keys, values)`, and `append` adds one entry. Processing prompt tokens in order enforces causal attention because future entries are absent. We keep only the last token's scores because they predict what comes next. A real implementation can process known prompt tokens together. The toy loops through them to show which entries it adds and leaves out position handling.
 
       ```python
       from math import exp

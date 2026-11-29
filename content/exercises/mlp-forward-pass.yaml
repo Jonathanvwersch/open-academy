@@ -96,7 +96,7 @@ exercises:
           id: d,
           text: "The average of every example's outputs, one value per neuron.",
           correct: false,
-          feedback: "A layer never averages examples together; each example gets its own row.",
+          feedback: "In this batch calculation, the layer produces one output row per example.",
         }
     solution: "In batch form each example is a row, so a row of the output holds that example's value from each neuron in the layer."
   - id: mlp-check-forward
@@ -163,7 +163,7 @@ exercises:
     role: core
     difficulty: 2
     est_minutes: 2
-    prompt: "A layer takes 512 inputs and produces 2,048 outputs, with one bias per output. How many adjustable weights and biases does it have?"
+    prompt: "A fully connected layer has 512 inputs and 2,048 output neurons, each with its own bias. How many adjustable weights and biases does it have in total?"
     answer: 1050624
     tolerance: { abs: 0.5 }
     common_wrong:
@@ -358,10 +358,8 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt:
-      A layer computes scores $h=Wx$ from input column vector $x=(x_1,x_2)$, using weight matrix
-      $W=\begin{pmatrix}1 & 1\\ -1 & 1\end{pmatrix}$. Each row of $W$ holds one neuron's weights.
-      What does the $-1$ in row 2, column 1 mean?
+    prompt: A layer computes scores $z=Wx$ from input column vector $x=(x_1,x_2)$ and weight matrix
+      $W=\begin{pmatrix}1 & 1\\ -1 & 1\end{pmatrix}$. What does the $-1$ in the weight matrix mean?
     options:
       - { id: a, text: "Neuron 2's weight on $x_1$", correct: true }
       - {
@@ -440,7 +438,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: "In what order does a two-layer network's forward pass run?"
+    prompt: "A two-layer network uses an activation in the hidden layer and leaves the output score unchanged. In what order does its forward pass compute the values?"
     options:
       - {
           id: a,
@@ -691,7 +689,7 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: |
-      A two-layer network takes {{=din}} inputs, has a hidden layer of {{=dh}} neurons, and an output layer of {{=dout}} neurons. How many parameters (weights and biases) does it have in total?
+      A network has {{=din}} inputs, {{=dh}} hidden neurons and {{=dout}} output neurons. Both layers are fully connected, and each neuron has its own bias. How many weights and biases does the network have in total?
     hints:
       - "Each layer has $d_\\text{in} \\cdot d_\\text{out}$ weights plus $d_\\text{out}$ biases. Count both layers."
     solution: |
@@ -876,9 +874,9 @@ exercises:
     options:
       - {
           id: a,
-          text: "A single straight boundary cannot separate the two curved, interleaved moons.",
+          text: "The ReLU units let the boundary turn to follow the crescents.",
           correct: true,
-          feedback: "The moons wrap around one another. Hidden ReLU units let the network combine several linear pieces into a curved decision boundary.",
+          feedback: "The crescents wrap around one another. Hidden ReLU units let the network join straight boundary segments at bends.",
         }
       - {
           id: b,

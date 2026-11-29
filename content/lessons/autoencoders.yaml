@@ -10,7 +10,7 @@ recap:
 where_this_fits: |
   ### What is an autoencoder?
 
-  An autoencoder is a neural network that learns to squeeze its input into a short list of numbers and then rebuild the input from that list. The short list is called the **latent vector**, or the input's latent representation. "Latent" means hidden. The latent vector sits inside the network, between the input and its rebuilt copy.
+  An autoencoder is a neural network that learns to rebuild its input from an internal representation called a **latent vector**. This lesson looks at autoencoders that use a shorter vector than the input. The encoder produces that vector, and the decoder uses it to rebuild the input.
 
   Many pixels in an image follow the same pattern. An autoencoder can store a few numbers for that pattern instead of every pixel. A four-pixel stripe image, for example, can fit in a two-number list.
 knowledge_points:
@@ -72,7 +72,7 @@ knowledge_points:
 
       $$\hat x=W_dz+b_d.$$
 
-      The subscript $e$ marks the encoder's weights and bias, and $d$ marks the decoder's. $W_e$ has one row for each of the $k$ latent numbers and one column for each input, so it's $k\times n$. $W_d$ goes the other way, one row per rebuilt number and one column per latent number, so it's $n\times k$. Real autoencoders use several layers per half, with activations such as ReLU, but their layer widths still go from wide to narrow and back.
+      The subscript $e$ marks the encoder's weights and bias, and $d$ marks the decoder's. $W_e$ has one row for each of the $k$ latent numbers and one column for each input, so it's $k\times n$. $W_d$ goes the other way, one row per rebuilt number and one column per latent number, so it's $n\times k$. An autoencoder can also use several layers in each half, with activations such as ReLU.
     worked: |
       Let's run our stripe image $x=(0.8,0.8,0.2,0.2)$ through the network in the picture. We've chosen these weights by hand, with both biases $0$, so we can see how they work. The next step shows how a network measures its copy when it has to find its own weights.
 
@@ -164,11 +164,11 @@ knowledge_points:
 
       where $x_i$ is the $i$-th input number and $\hat x_i$ is its reconstruction. The worked example below adds up $E$ for this image. Training makes the average of $E$ over the training images as small as it can.
 
-      ### Why the middle must be narrow
+      ### What fits through a narrow middle
 
-      What stops the network from simply passing every pixel straight through? Only the narrow middle stops it. Here is what three latent sizes can do for the stripe image $(0.8,0.8,0.2,0.2)$:
+      A narrow middle gives the network fewer places to store pixels, so it needs to capture patterns to rebuild an image. Let's compare three latent sizes for the stripe image $(0.8,0.8,0.2,0.2)$.
 
-      - **1 number:** Store the average of all four pixels. This gives only one brightness to use for both rows.
+      - **1 number:** In this example we store the average of all four pixels, so the decoder uses one brightness for both rows.
 
         1. **Average all pixels.** This is the one latent number.
            $$(0.8+0.8+0.2+0.2)/4=0.5.$$
@@ -177,7 +177,7 @@ knowledge_points:
         3. **Square and add the misses.** All four contribute equally.
            $$E=4\times0.3^2=0.36.$$
       - **2 numbers:** one per row is enough, so every stripe image comes back exactly, with $E=0$.
-      - **4 numbers:** as many as the input, so nothing is narrowed, and $E=0$ for any image at all, because each pixel can pass straight through. Nothing forces the network to find the stripe pattern, and its latent vector is as long as the image.
+      - **4 numbers:** The network has room to store every pixel. It can get $E=0$ by copying them straight through, without learning the stripe pattern.
 
       The **latent size** $k$ is the number of entries in the latent vector. Choose a small enough $k$ to save space and a large enough $k$ to preserve the patterns you need.
     worked: |
@@ -303,7 +303,7 @@ knowledge_points:
     title: "Find images that look alike"
     tldr: |
       - Each latent vector is a point, with one axis per latent number.
-      - Images that look alike get points close together, so the distance between points compares images.
+      - In the stripe example, images with similar row brightnesses give nearby points.
       - The latent numbers have no fixed meaning, and small details the copy doesn't need can be missing.
     explain: |
       ### Every image becomes a point
@@ -408,4 +408,4 @@ summary: |
   - The compression factor (element-count ratio) $n/k$ compares the input and latent lengths, such as $784/32=24.5$ for a digit (actual storage bytes also depend on number format). The parameters, $kn+k$ for the encoder and $nk+n$ for the decoder, are shared by every image.
   - Each latent vector is a point in latent space. Similar images can land near each other, as in the stripe example, but reconstruction training alone does not guarantee that. World models and policies can work with these shorter vectors. The latent numbers have no fixed meaning, and small details can be lost.
 
-  **Next:** The world models lesson trains a network to predict what happens next in latent space, and then trains a policy inside those predictions.
+  **Next:** We'll look at how a network carries information from one input to the next so it can make predictions from a sequence.

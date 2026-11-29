@@ -2,6 +2,9 @@ concept: kernels
 version: 1
 objective: |
   **Goal:** use kernels to compute feature dot products, score a new input and rule out an invalid kernel.
+recap:
+  - concept: svm
+    text: A linear support vector machine adds up weighted feature values and a bias. Its score changes sign across the decision boundary.
 where_this_fits: |
   ### What is a kernel?
 
@@ -101,7 +104,7 @@ knowledge_points:
 
       $$\exp(-(\ln 2)s^2)=(\exp(\ln 2))^{-s^2}=2^{-s^2}.$$
 
-      Doubling $\gamma$ doubles the exponent. By the same power rule, $e^{2t}=(e^t)^2$, so a comparison between $0$ and $1$ gets smaller. The chart picks distances $0$, $1$ and $\sqrt2$ to give squared distances $0$, $1$ and $2$.
+      Doubling $\gamma$ doubles the exponent. By the same power rule, $e^{2t}=(e^t)^2$, so a kernel value strictly between $0$ and $1$ gets smaller. The chart uses distances $0$, $1$ and $\sqrt2$, whose squares are $0$, $1$ and $2$.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 215" aria-label="Gaussian comparisons at distances zero, one and square root of two. For gamma equal to ln 2 the values are 1, 1/2 and 1/4. For gamma equal to 2 ln 2 they are 1, 1/4 and 1/16. Bars use the same vertical scale.">

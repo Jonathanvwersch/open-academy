@@ -1200,13 +1200,13 @@ exercises:
         },
         {
           "id": "r2",
-          "criterion": "Explain that GRPO puts these advantages into the clipped objective and climbs it, so each token's term pushes up tokens of better answers and pushes down tokens of worse ones.",
+          "criterion": "Explain that GRPO puts these advantages into the clipped objective and climbs it, so an active term favours higher token probability for positive advantage and lower probability for negative advantage.",
           "weight": 1,
           "required": true,
         },
       ]
-    exemplar: "Every token gets its answer's advantage. GRPO uses those advantages in PPO's clipped objective and climbs it, so each token's term pushes tokens of better answers up and tokens of worse answers down, combined with the KL term."
-    solution: "Every token gets its answer's advantage. GRPO uses those advantages in PPO's clipped objective and climbs it, so each token's term pushes tokens of better answers up and tokens of worse answers down, combined with the KL term."
+    exemplar: "Every token gets its answer's advantage. GRPO uses those advantages in PPO's clipped objective and climbs it. An active token term favours raising probability for positive advantage and lowering it for negative advantage. The update also accounts for the KL term."
+    solution: "Every token gets its answer's advantage. GRPO uses those advantages in PPO's clipped objective and climbs it. An active token term favours raising probability for positive advantage and lowering it for negative advantage. The update also accounts for the KL term."
   - id: "rlvr4-recall-contrast"
     dimension: "conceptual"
     type: "mc"

@@ -667,7 +667,7 @@ exercises:
     prompt: A travel app uses a journey's distance, the weather (sunny, rainy or snowy) and the time of day to predict how long the journey will take, rounded to the nearest minute. Is this regression or classification?
     options:
       - id: a
-        text: Regression, because the target is an amount of time that can take many values
+        text: Regression, because the target is a measured time and numerical differences between times matter
         correct: true
         feedback: The output is a measured amount, so this is regression, even though the inputs include a category.
       - id: b

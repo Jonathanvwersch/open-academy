@@ -126,9 +126,9 @@ knowledge_points:
 
       An **attention weight** is the share assigned to one source for a particular query. Let $T$ be the number of source tokens. Using the constant $e\approx2.72$, softmax gives
 
-      $$a_{tj}=\frac{e^{s_{tj}}}{\sum_{i=1}^{T}e^{s_{ti}}}=\text{softmax}_j(s_{tj}).$$
+      $$a_{tj}=\frac{e^{s_{tj}}}{\sum_{i=1}^{T}e^{s_{ti}}}.$$
 
-      To find the weight for source $j$, divide its exponential by the total for all sources. The sum uses $i$ to count through those sources, while $j$ keeps pointing to the selected one. The notation $\text{softmax}_j$ means applying softmax across sources for the query at position $t$. Each query gets its own set of weights.
+      To find the weight for source $j$, divide its exponential by the total for all sources. The sum uses $i$ to count through those sources, while $j$ points to the selected one. Each query gets its own set of weights because the scores in the denominator all come from that query.
 
       ### Equal scores and larger gaps
 

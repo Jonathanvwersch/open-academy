@@ -775,11 +775,11 @@ exercises:
     est_minutes: 1
     prompt:
       A chosen house-price model has training error {{=tr}}, validation error {{=v}} used to select it among
-      several models, and test error {{=t}} checked once at the end. By how much does the validation error understate
-      the error to expect on new houses?
+      several models, and test error {{=t}} checked once at the end. By how much is the validation error lower than
+      the final test estimate of error on new houses?
     hints:
       - Use the error measured after model selection as the estimate for new houses.
-    solution: The final test supplies the unseen-house estimate. The understatement is ${{=t}}-{{=v}}={{=t-v}}$.
+    solution: The final test supplies the unseen-house estimate. The validation error is ${{=t}}-{{=v}}={{=t-v}}$ below it.
     answer_expr: t - v
     params:
       tr:
@@ -977,12 +977,12 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "An estate agent tests a price model on 150 sales. Of these, {{=k}} have identical copies in training and have squared error about 0; the other sales have average squared error {{=e}}. What is the average squared error across all 150 test sales? Round to the nearest 0.001 where needed."
+    prompt: "An estate agent tests a price model on 150 sales. Of these, {{=k}} have identical copies in training and have squared error 0; the other sales have average squared error {{=e}}. What is the average squared error across all 150 test sales? Round to the nearest 0.001 where needed."
     hints:
       [
-        "The duplicate cases contribute about 0; multiply the other cases by their average error, then divide by 150.",
+        "The duplicate cases contribute 0. Multiply the number of other cases by their average error, then divide by 150.",
       ]
-    solution: "The {{=k}} duplicate cases contribute about 0, so the total squared error is about (150 − {{=k}}) × {{=e}}. Divide by all 150 test sales to get {{=((150-k)*e/150)}}. Including easy copies lowers the reported error without improving predictions for new houses."
+    solution: "The {{=k}} duplicate cases contribute 0, so the total squared error is (150 − {{=k}}) × {{=e}}. Divide by all 150 test sales to get approximately {{=((150-k)*e/150)}}. Including easy copies lowers the reported error without improving predictions for new houses."
     answer_expr: "((150-k)*e)/150"
     params:
       k: { min: 5, max: 25, step: 5 }
@@ -992,7 +992,7 @@ exercises:
       - {
           answer_expr: "e",
           category: incorrect_reasoning,
-          feedback: "That treats every test sale as having error {{=e}}. The {{=k}} duplicate cases contribute almost zero, lowering the average.",
+          feedback: "That treats every test sale as having error {{=e}}. The {{=k}} duplicate cases contribute zero, lowering the average.",
         }
   - id: ttsp-fixed-error-gap
     dimension: math
@@ -1003,7 +1003,7 @@ exercises:
     prompt:
       A house-price model has training error 12, validation error 18 used to choose among five models, and test
       error 20 checked once at the end. An agent reports 18 as the error to expect on new houses. By how much is that
-      too low?
+      lower than the final test estimate?
     answer: 2
     tolerance:
       abs: 1.0e-06

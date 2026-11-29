@@ -2,6 +2,9 @@ concept: lstm-gru
 version: 1
 objective: |
   **Goal:** Trace a gradient through repeated state updates and compute how leaky units, LSTMs and GRUs carry state forward.
+recap:
+  - concept: rnns
+    text: "A recurrent network uses the current input and previous state at each step. Backpropagation through time multiplies the loss slope by the derivative of each update it crosses."
 where_this_fits: |
   ### What are vanishing gradients, LSTMs and GRUs?
 

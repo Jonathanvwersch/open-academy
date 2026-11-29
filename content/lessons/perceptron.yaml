@@ -10,9 +10,9 @@ recap:
 where_this_fits: |
   ### What is a perceptron?
 
-  A perceptron is the simplest model of a neuron. In the brain, a neuron is a cell that fires or stays quiet depending on the signals it receives, and neural networks are built from many artificial neurons. A perceptron works out a weighted sum of its inputs plus a bias, just as linear regression does, and then turns that number into a yes or a no.
+  A perceptron is a simple artificial neuron that makes a yes-or-no decision. It adds a bias to a weighted sum of its inputs, just as linear regression does. Then it uses the score to decide between yes and no.
 
-  That's useful because so many decisions are yes-or-no questions. Should we go and see a house that's for sale? Linear regression gives us a number but not a decision. A perceptron gives the decision. Seeing which inputs get a yes shows us a simple rule that a single neuron can never follow, which is why networks use many neurons.
+  Should we go and see a house that's for sale? We can use the house's measurements to give it a score, then let a perceptron say yes if the score clears a cutoff. Drawing the inputs that get a yes will show us a rule that takes more than one perceptron to follow.
 knowledge_points:
   - id: perc-score-and-step
     key_prereqs: [dot-product]
@@ -332,7 +332,7 @@ knowledge_points:
 final: perc-explain
 summary: |
   - A perceptron multiplies each input by its weight, adds the results and a bias to get a score, $z=w\cdot x+b$, and the step then gives $1$ (yes) if $z>0$ and $0$ (no) otherwise.
-  - Its decision boundary is the set of inputs that score exactly $0$. With two inputs it's a straight line, perpendicular to $w$, and $w$ points into the yes side. Changing the weights turns the line and changing the bias slides it.
+  - With two inputs and a nonzero weight vector, the decision boundary is the line where the score is $0$. It is perpendicular to $w$, which points into the yes side. Changing the direction of $w$ turns the line, and changing the bias alone slides it.
   - A single perceptron can only follow a rule whose yes and no inputs one straight line can separate. AND and OR work, but XOR, whose yes corners are diagonally opposite, can't be computed by one perceptron.
 
   **Next:** The activation functions lesson replaces the step with smoother functions, which networks of neurons use instead.

@@ -237,7 +237,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: A token has a unique highest finite logit. What happens when a positive temperature is raised from 1 to 2 before softmax?
+    prompt: A model gives several tokens finite logits. One logit is strictly higher than all the others. What happens when the temperature rises from 1 to 2 before softmax?
     options:
       - {
           id: a,

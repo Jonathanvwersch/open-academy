@@ -424,7 +424,7 @@ exercises:
     difficulty: 3
     est_minutes: 1
     tolerance: { abs: 0.000001 }
-    prompt: "A candidate chooses greedily between an outline with estimated action value $5$ and a draft with estimated action value $8$. At the same starting state the one-decision logging policy chose each with probability $0.5$. Three logged outlines earned $2$, $4$ and $6$; one draft earned $10$. What is the candidate's ordinary importance-sampling estimate of average reward?"
+    prompt: "In a one-decision task, a candidate always picks the action with the highest estimated value. It estimates an outline at $6$ and a draft at $8$. At the same state, the logging policy chose each action with probability $0.5$. Three logged outlines earned $2$, $4$ and $6$. One logged draft earned $10$. What is the candidate's ordinary importance-sampling estimate of average reward?"
     solution: "The candidate always chooses the draft because its score is higher. The draft gets weight $2$ and outlines get weight $0$, so the estimate is $20/4=5$."
     answer: 5
   - id: orl-review-new-logs
@@ -506,7 +506,7 @@ exercises:
     difficulty: 2
     est_minutes: 1
     tolerance: { abs: 0.000001 }
-    prompt: "A chatbot builds a target for a logged transition. The list lists choices logged at the next state and the dictionary stores all next-state action values. What does the program print?"
+    prompt: "A chatbot builds a target for a logged transition. Here `seen` holds the actions logged at the next state and `scores` holds the estimated values for all actions there. What does the program print?"
     solution: "The maximum uses the logged handoff and clarify estimates and selects $6$. The target is $3+0.5\\times6=6$."
     code: |
       seen = ["handoff", "clarify"]

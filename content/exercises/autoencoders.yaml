@@ -6,7 +6,7 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: What does the encoder of an autoencoder do?
+    prompt: What does the encoder of an undercomplete autoencoder do?
     options:
       - id: a
         text: It turns the input into a shorter list of numbers, the latent vector
@@ -19,7 +19,7 @@ exercises:
       - id: c
         text: It sorts the input into a category, such as cat or dog
         correct: false
-        feedback: An autoencoder doesn't sort inputs into categories; its encoder produces a short summary of the input.
+        feedback: The encoder produces a short representation that the decoder can use to rebuild the input.
     solution: The encoder turns an input of $n$ numbers into a latent vector of $k$ numbers, with $k$ smaller than $n$. The decoder then rebuilds the input from it.
   - id: aep-encode-self-explain
     lesson_only: true
@@ -69,7 +69,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: An autoencoder for $2\times2$ grayscale images has an encoder with first row $(0.5,0.5,0,0)$ and bias $0$. What is the first latent number $z_1$ for image $x=({{= p/10 }},{{= q/10 }},0.2,0.2)$?
+    prompt: An autoencoder for $2\times2$ grayscale images has encoder weights $(0.5,0.5,0,0)$ and bias $0$ for its first latent coordinate. What is that coordinate for the flattened image $x=({{= p/10+0.01 }},{{= q/10-0.01 }},0.21,0.22)$?
     params:
       p:
         min: 1
@@ -85,7 +85,7 @@ exercises:
       - answer_expr: (p + q) / 10
         category: math_error
         feedback: That adds the two top-row pixels; each weight is $0.5$, so $z_1$ is their average.
-    solution: $z_1=0.5\cdot{{= p/10 }}+0.5\cdot{{= q/10 }}={{= (p+q)/20 }}$, the average of the two top-row pixels.
+    solution: $z_1=0.5\cdot{{= p/10+0.01 }}+0.5\cdot{{= q/10-0.01 }}={{= (p+q)/20 }}$, the average of the two top-row pixels.
   - id: aep-decode-value
     dimension: math
     type: numeric
@@ -317,17 +317,17 @@ exercises:
       reconstruction error $E$. One photo suddenly gets a large $E$. What's the best reading?
     options:
       - id: a
-        text: The photo is unlike the training photos, so something unusual may be present
+        text: The photo might contain something the model learned to reconstruct poorly.
         correct: true
       - id: b
         text: The photo is especially clear, so it has more detail to rebuild
         correct: false
-        feedback: A large error means the network couldn't rebuild the photo well, which happens when it doesn't fit the learned patterns.
+        feedback: Reconstruction error measures the quality of the model's copy. It does not tell us how clearly the photo was taken.
       - id: c
         text: The latent vector must have become longer for that photo
         correct: false
         feedback: The latent length is fixed by the network's layers; it's the same for every photo.
-    solution: The network learned to rebuild photos like its training photos, so a large $E$ flags a photo that doesn't fit those patterns, such as a rare defect or out-of-distribution image.
+    solution: The model had trouble reconstructing this photo. That makes it worth checking for an unusual pattern such as a rare defect.
   - id: ae-sizes-basics
     dimension: conceptual
     type: mc
@@ -558,7 +558,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: Two images have latent vectors $({{= p/10 }},0.1)$ and $({{= p/10 + 3*m/10 }},{{= 0.1 + 4*m/10 }})$. How far apart are they in latent space?
+    prompt: Two images have latent vectors $({{= p/10+0.01 }},0.05)$ and $({{= p/10+0.01+3*m/10 }},{{= 0.05 + 4*m/10 }})$. What is the straight-line distance between the two vectors?
     params:
       p:
         min: 0
@@ -581,7 +581,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 3
-    prompt: A query image has the latent vector $(0.6,0.6)$. Which stored image is closest to it in latent space?
+    prompt: A query image has the latent vector $(0.6,0.6)$. Which stored image has the shortest straight-line distance from that point in latent space?
     options:
       - id: a
         text: Image P, at $(0.7,0.4)$
@@ -700,7 +700,7 @@ exercises:
     role: core
     difficulty: 3
     est_minutes: 5
-    prompt: A vision team wants a short summary of each $64\times64$ RGB image, but nobody has labelled the images. Explain how an autoencoder can learn such a summary from the images alone, compare the input length with a latent vector of $256$ numbers, and say why an undercomplete autoencoder's latent vector has to be shorter than the input.
+    prompt: A vision team wants a short summary of each unlabelled $64\times64$ RGB image. Explain how an autoencoder learns from the images alone. Give the input length and compression factor if the latent vector has $256$ numbers. What makes the short vector useful for learning a summary?
     rubric:
       - id: mechanism
         criterion: Describe the encoder squeezing the image into a latent vector and the decoder rebuilding the image from it.
@@ -727,7 +727,7 @@ exercises:
     knowledge_point: ae-encode-decode
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, what do the encoder and decoder in an autoencoder do?"
+    prompt: "In one or two sentences, what do the encoder and decoder in an undercomplete autoencoder do?"
     rubric:
       - id: point0
         criterion: "Explain that the encoder turns an input of many numbers into a shorter latent vector."

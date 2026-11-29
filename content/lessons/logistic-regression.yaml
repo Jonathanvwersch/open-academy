@@ -8,7 +8,7 @@ recap:
   - concept: gradient-descent
     text: "Gradient descent trains a model by repeating one step: find the slope of the loss for each parameter, multiply it by a small learning rate $\\eta$ and subtract it, so $w_{\\text{new}}=w-\\eta\\times\\text{slope}$."
   - concept: probability-basics
-    text: "A probability is a number from 0 to 1 saying how likely something is, where 0 means impossible and 1 means certain. If something has probability $p$, the chance that it doesn't happen is $1-p$."
+    text: "A probability is a number from 0 to 1 saying how likely something is, with larger values indicating greater likelihood. If something has probability $p$, the chance that it doesn't happen is $1-p$."
 where_this_fits: |
   ### What is logistic regression?
 
@@ -239,7 +239,7 @@ knowledge_points:
 
       ### Three houses that sold
 
-      Suppose the three new houses, with 2, 4 and 6 viewings, all sold. Each has $y=1$, so the loss is $-\ln p$:
+      Suppose the three new houses, with 2, 4 and 6 viewings, all sold. Each has $y=1$, so the loss is $-\ln p$. We calculate it before rounding the probabilities:
 
       - 6 viewings, $p=0.88$: the loss is $0.13$.
       - 4 viewings, $p=0.5$: the loss is $0.69$.
@@ -275,7 +275,7 @@ knowledge_points:
     tldr: |
       - The loss's slope against the score is the probability minus the label.
       - The weight's slope is that times the input, and the bias's slope is the same as the score's.
-      - Gradient descent moves the weight and bias against their slopes, which lowers the loss.
+      - Gradient descent moves the weight and bias against their slopes. A small enough step lowers the loss if the slopes are nonzero.
     explain: |
       ### The slope of the loss against the score
 

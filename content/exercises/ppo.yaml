@@ -413,12 +413,12 @@ exercises:
         text: '$\lambda$ close to $1$, at the cost of more bias from the critic.'
         correct: false
         category: misunderstood_definition
-        feedback: 'Bias from the critic falls as $\lambda$ rises. The cost is variance.'
+        feedback: 'At $\lambda=1$, the later critic values cancel in a complete episode. In this setup, using more of the later rewards adds variance.'
       - id: d
         text: 'It doesn''t matter, because the critic''s errors cancel for every $\lambda$.'
         correct: false
         category: misunderstood_definition
-        feedback: 'They cancel exactly only at $\lambda=1$.'
+        feedback: '$\lambda=1$ cancels the later critic terms for any complete episode. Lower values can still depend on inaccurate critic predictions.'
     solution: 'At $\lambda=1$ the critic''s later guesses cancel and only $V(s_t)$ remains, so $\lambda$ near $1$ leans least on a bad critic. The price is higher variance from the real rewards.'
   - id: ppog-drone
     dimension: conceptual
@@ -832,9 +832,9 @@ exercises:
         text: "Nothing, because the two terms are always equal."
         correct: false
         category: incorrect_reasoning
-        feedback: "They differ whenever the ratio is outside the range."
+        feedback: "For a nonzero advantage, they differ whenever the ratio is outside the range."
       - id: b
-        text: 'For a positive advantage and a ratio above $1+c$, $\max$ keeps $\rho_t\hat A_t$, so the objective goes on rewarding bigger jumps with no limit.'
+        text: 'For a positive advantage and a ratio above $1+c$, $\max$ keeps $\rho_t\hat A_t$, so the sample still rewards further increases.'
         correct: true
         feedback: 'Yes. With $\max$ the cap disappears exactly where it was needed.'
       - id: c
@@ -847,7 +847,7 @@ exercises:
         correct: false
         category: incorrect_reasoning
         feedback: 'Positive advantages are affected too. For $\rho_t>1+c$, $\max$ picks the uncapped term.'
-    solution: 'With $\hat A_t>0$ and $\rho_t>1+c$, $\rho_t\hat A_t$ is larger than $(1+c)\hat A_t$, so $\max$ keeps the uncapped term and the limit on big jumps is gone.'
+    solution: 'With $\hat A_t>0$ and $\rho_t>1+c$, $\rho_t\hat A_t$ is larger than $(1+c)\hat A_t$. Taking the maximum keeps the increasing term past the clipping boundary.'
   - id: ppoc-rlhf
     dimension: conceptual
     type: numeric
@@ -962,7 +962,7 @@ exercises:
     knowledge_point: ppo-gae
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, what does generalized advantage estimation (GAE) add up, and what do $\\lambda=0$ and $\\lambda=1$ give?"
+    prompt: "In one or two sentences, what does generalized advantage estimation (GAE) add up, and what do $\\lambda=0$ and $\\lambda=1$ give in an episode recorded to termination?"
     rubric:
       - id: sum
         criterion: "Explain that GAE adds up the one-step errors from step $t$ on, shrinking each later one by an extra factor $\\gamma\\lambda$."
@@ -983,7 +983,7 @@ exercises:
     knowledge_point: ppo-gae
     difficulty: 2
     est_minutes: 0.5
-    prompt: "Which GAE setting uses the episode's observed return in place of the critic's predictions for all rewards after the first move?"
+    prompt: "An episode was recorded to termination. Which GAE setting gives the observed discounted return from the current state minus the critic's prediction at that state?"
     options:
       - id: a
         text: "$\\lambda=1$"

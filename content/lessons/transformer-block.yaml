@@ -221,13 +221,13 @@ knowledge_points:
     explain: |
       ### Keeping the inputs a steady size
 
-      Each shortcut adds something to a token's vector, so its entries can grow as it passes through blocks. The block applies LayerNorm to each token's vector before feeding it to each sublayer. To standardize the entries by hand, subtract their mean. Square these differences, take their average and take its square root to find the standard deviation. Divide each original difference by that number. With a positive standard deviation, this gives mean $0$ and standard deviation $1$.
+      A token's vector can grow as shortcuts carry it through blocks. Before each sublayer reads it, LayerNorm subtracts the mean of its entries. It averages the squared differences to get the variance, then divides the differences by the square root of that variance. It adds a tiny positive number to the variance first, so the divisor stays positive even if all entries are equal.
 
       LayerNorm then multiplies each standardized entry by its own learned gain and adds its own learned shift. These can change the mean and spread of the result.
 
       ### Where the LayerNorm goes
 
-      In the picture below, on the left, the green LayerNorm boxes sit just before each sublayer, so each sublayer reads a normalized copy of the vector, and its output is added to the vector itself. This layout is called **pre-norm**, and it's what "transformer block" usually means today. Writing $\text{LN}$ for LayerNorm, the block computes
+      In the picture below, on the left, the green LayerNorm boxes sit just before each sublayer, so each sublayer reads a normalized copy of the vector, and its output is added to the vector itself. This layout is called **pre-norm**, and it's the layout we use in this lesson. Writing $\text{LN}$ for LayerNorm, the block computes
 
       $$u_t=x_t+\text{Attn}\big(\text{LN}(x_1),\dots,\text{LN}(x_T)\big)_t$$
 
@@ -293,13 +293,13 @@ knowledge_points:
 
       ### Why pre-norm is used
 
-      In pre-norm, follow the route from $x$ to $y$ along the grey shortcuts and the main line through the plus signs. It passes through only additions. So a slope can travel from the last block to the first along the shortcuts, as in step 1. In post-norm, every LayerNorm sits on that route. Xiong and colleagues showed in 2020 that in post-norm the slopes for the layers near the output are large at the start of training, so big early steps can throw training off, and it needs a learning rate that starts small and rises, while pre-norm doesn't need that. GPT-2, an OpenAI language model from 2019, used pre-norm, and most language models since have too.
+      In pre-norm, follow the grey shortcuts from $x$ to $y$. There are only additions on that path, so slopes can travel backwards along it. In post-norm, every LayerNorm sits on that path. In a [2020 study of these layouts](https://proceedings.mlr.press/v119/xiong20b.html), post-norm had large slopes near the output at the start of training. Starting with a small learning rate helped post-norm in their experiments, and they could skip that warm-up for the pre-norm models they tested.
 
       The shortcuts carry the vectors through the stack without rescaling them. A pre-norm model applies one final LayerNorm after its last block, before turning the vectors into scores for the next token.
 
       Be careful not to add the sublayer's output to the normalized copy. The normalized copy only feeds the sublayer, and the sum uses the original $x$.
     worked: |
-      Let's run the attention half of a pre-norm block for the token $x=(-6,0,2,8)$. Attention reads $\text{LN}(x)$ along with the other tokens' normalized vectors, and we'll skip that part and say its output for this token is $(1,1,-1,-1)$.
+      Let's run the attention half of a pre-norm block for the token $x=(-6,0,2,8)$. We'll leave out the tiny addition to the variance for these calculations. Attention reads $\text{LN}(x)$ along with the other tokens' normalized vectors. Suppose its output for this token is $(1,1,-1,-1)$.
 
       1. **Find the mean.** We add the four numbers and divide by $4$.
          $$\mu=\frac{-6+0+2+8}{4}=1$$
@@ -425,9 +425,9 @@ knowledge_points:
       - tbp-stack-tied-embedding-choice
 final: tb-explain-block
 summary: |
-  - A residual connection adds a sublayer's output to its input, $y=x+f(x)$, so every sublayer returns width $d$ and a slope can pass back through the shortcut with a factor near $1$.
+  - A residual connection adds a sublayer's output to its input, $y=x+f(x)$, so every sublayer returns width $d$ and the shortcut contributes an identity term to the backward pass.
   - A transformer block has two sublayers, each with its own shortcut. Attention lets each token read every token, giving $u_t=x_t+\text{Attn}(x_1,\dots,x_T)_t$. Then an MLP with the same weights at every position processes each token's vector on its own, giving $y_t=u_t+\text{MLP}(u_t)$.
   - In a pre-norm block, LayerNorm rescales only the copy that goes into each sublayer, so $u_t=x_t+\text{Attn}(\text{LN}(x_1),\dots,\text{LN}(x_T))_t$ and $y_t=u_t+\text{MLP}(\text{LN}(u_t))$. The shortcuts carry only additions, so the model adds one final LayerNorm after its last block.
-  - Each block maps $T\times d$ to $T\times d$, so blocks stack, and one block has $12d^2+13d$ parameters: $4d^2$ in attention's weights and $8d^2$ in the MLP's.
+  - Each block maps $T\times d$ to $T\times d$, so blocks stack. In our counting setup, one block has $12d^2+13d$ parameters: $4d^2$ in attention's weights and $8d^2$ in the MLP's.
 
   **Next:** The causal masking lesson stops each token's attention from reading the tokens after it, so a stack of these blocks can learn to predict the next token.

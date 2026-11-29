@@ -134,7 +134,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: For RLHF's goal of a high average reward with a KL penalty, a learner says that if every reply to a prompt has the same reward, the best policy gives every reply the same probability. What is right?
+    prompt: Every possible reply to one prompt has the same reward. The objective subtracts a KL penalty against the reference with $\beta>0$. Which policy maximizes this objective?
     options:
       - id: a
         text: The best policy equals the reference, because every reply gets the same boost.
@@ -166,7 +166,7 @@ exercises:
       A prompt has two replies with rewards $2$ and $1$. The reference policy $\pi_{\text{ref}}$
       gives each probability $0.5$. The policy $\pi$ gives the first reply $0.8$ and the second $0.2$.
       With KL penalty coefficient $\beta=1$, what is $J=\text{average
-      reward}-\beta\,\mathrm{KL}(\pi\Vert\pi_{\text{ref}})$ for this policy, in nats? Give three decimals.
+      reward}-\beta\,\mathrm{KL}(\pi\Vert\pi_{\text{ref}})$ for this policy? Use natural logs for the KL and give three decimal places.
     answer: 1.607
     tolerance:
       abs: 0.002
@@ -759,7 +759,7 @@ exercises:
     knowledge_point: dpo-gradient
     difficulty: 1
     est_minutes: 0.5
-    prompt: When the DPO loss on a preference pair falls, what must have happened?
+    prompt: The DPO loss on one pair falls while the reference and the positive coefficient $\beta$ stay fixed. What must have changed?
     options:
       - id: a
         text: The gap between the chosen and rejected log ratios grew.
@@ -769,7 +769,7 @@ exercises:
         text: The chosen reply became more likely than under the reference.
         correct: false
         category: incorrect_reasoning
-        feedback: Both replies can lose probability, as long as the rejected one loses more.
+        feedback: Both replies can lose probability if the rejected reply's log-probability falls by more.
       - id: c
         text: The rejected reply's probability fell to zero.
         correct: false
@@ -779,7 +779,7 @@ exercises:
         text: The policy moved closer to the reference model.
         correct: false
         category: incorrect_reasoning
-        feedback: A bigger gap usually means the policy moved further from the reference.
+        feedback: The gap concerns one pair. Distance from the reference depends on the full distribution of replies.
     solution: The DPO loss depends only on the gap $z$, so a lower loss means a bigger gap. It says nothing on its own about whether the chosen reply got more likely.
   - id: dpo3-recall-formula
     dimension: math

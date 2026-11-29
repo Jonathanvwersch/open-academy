@@ -214,7 +214,7 @@ knowledge_points:
       \eta&<0.5 &&\text{divide by four}
       \end{aligned}
       $$
-      Both coordinates must get closer to zero, so the smaller bound, $0.5$, controls the whole bowl.
+      Convergence from any starting point requires both multipliers to have magnitude below one, so the smaller bound, $0.5$, applies.
 
       ### Reading the loss curve
 
@@ -251,14 +251,14 @@ knowledge_points:
     title: "Work out which way to move each weight"
 
     tldr: |
-      - A weight changes the loss only through the prediction it helps make.
+      - In this squared-error example, a weight affects the loss through the prediction.
       - With squared error, a weight's slope is twice the error times that weight's input.
       - The bias's slope is just twice the error.
       - The sign of each slope tells us whether its parameter should go up or down.
     explain: |
       ### Where the slopes come from
 
-      A model's loss depends on its weights only through its predictions. So we ask how nudging a weight changes the prediction, and how that changes the loss.
+      Here the loss is squared error, so the weights affect it through the prediction. So we ask how nudging a weight changes the prediction, and how that changes the loss.
 
       ### One model, one example
 
@@ -437,7 +437,7 @@ knowledge_points:
       </svg>
       ```
 
-      For a linear model, moving in any fixed direction in parameter space changes each error linearly. Squaring those errors and adding gives a curve that bends upwards or stays flat. So if all slopes are zero, no direction leads to a lower loss. For losses with several dips, try different starting points and see which run ends lowest.
+      For a linear model trained with squared error, moving in any fixed direction in parameter space changes each error linearly. Squaring those errors and adding gives a curve that bends upwards or stays flat. So if all slopes are zero, no direction leads to a lower loss. For losses with several dips, try different starting points and see which run ends lowest.
     worked: |
       Let's run the second pass of the loop by hand. The model is still $\hat y=wx+b$, with the example $x=2$, $y=7$ and $\eta=0.05$, and the first pass left us with $w=1.8$ and $b=1.4$.
 

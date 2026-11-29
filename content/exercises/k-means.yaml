@@ -178,7 +178,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: "One k-means round assigns saved-filter counts using squared Euclidean distance, then updates two centres. The starting centres are the first and last counts in the list, and ties go to the first centre. What number does the code print?"
+    prompt: "The code assigns saved-filter counts using squared Euclidean distance and updates the first k-means centre. The starting centres are the first and last counts in the list, and ties go to the first centre. What number does it print?"
     code: |
       counts = [2, 6, 10]
       first, second = counts[0], counts[-1]

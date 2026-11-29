@@ -4,9 +4,9 @@ objective: |
   **Goal:** store a model's numbers in 8 or 4 bits, work out how much memory and time that saves, choose which numbers to shrink, and check that the model still gives good answers.
 recap:
   - concept: gpu-inference-basics
-    text: "A model's weights take its parameter count times the bytes per number. Each decode step reads every weight from GPU memory."
+    text: "A model's weight storage is roughly its parameter count times the bytes per number. In a full-read estimate, each decode step loads those bytes from GPU memory."
   - concept: descriptive-statistics
-    text: "A success rate $\\hat p$ measured on $n$ independent attempts has standard error $\\sqrt{\\hat p(1-\\hat p)/n}$, which says how much luck alone typically moves it. About 95% of repeats land within two standard errors."
+    text: "Standard error estimates how much a sample result varies by chance. When the sampling distribution is roughly normal, about 95% of repeated results fall within two standard errors of its mean."
 where_this_fits: |
   ### What is quantisation?
 
@@ -107,7 +107,7 @@ knowledge_points:
       - Dividing each weight by the scale and rounding gives its integer, and multiplying back recovers it to within half a gap.
       - One very large weight widens every gap, so models often use a separate scale for each small group of weights.
     explain: |
-      ### The idea
+      ### Set the distance between codes
 
       An 8-bit integer ranges from $-128$ to $127$. Our **symmetric INT8 scheme** uses $[-127,127]$ with zero mapped to zero. Skipping $-128$ gives matching positive and negative limits, so opposite weights map to opposite stored integers.
 
@@ -151,7 +151,7 @@ knowledge_points:
 
       ### How big is the error?
 
-      Rounding limits the error in integer units. Multiplying back by $s$ scales that error:
+      For inputs that fit the grid, rounding moves a code by at most half an integer. Multiplying back by $s$ scales that error:
 
       $$
       \begin{aligned}
@@ -332,7 +332,7 @@ knowledge_points:
       4. **Time one decode step for each.** Each decode step reads all the weights once. That's 4 GB for INT4 and 8 GB for FP8. For INT4 we again leave out the cost of turning the weights back into 16 bits.
          $$\frac{4\times10^9}{3.35\times10^{12}}\approx1.2\text{ ms},\qquad\frac{8\times10^9}{3.35\times10^{12}}\approx2.4\text{ ms}$$
 
-      FP8 saves 8 ms once per prompt, and INT4 saves about 1.2 ms on every reply token. So INT4 is faster overall once the reply is longer than about $8/1.2\approx7$ tokens, which almost every chat reply is. FP8 would win for long prompts with very short replies, such as sorting documents into a few labels. This compares speed only. The next step checks whether quality survives.
+      FP8 saves 8 ms on prefill, which gives the first reply token. INT4 saves about 1.2 ms on each subsequent decode step. In this estimate, about seven decode steps repay the 8 ms, so INT4 is faster from eight reply tokens onward. FP8 can win for long prompts with short outputs, such as assigning a label to a document.
     problems:
       - qz-formats-basics
       - qzp-formats-self-explain
@@ -356,9 +356,9 @@ knowledge_points:
 
       ### Loss on text outside the training set
 
-      The first test is the language-modelling loss. For each token of some text, the model gives a probability $p$ to the token that really came next, and the cross-entropy loss for that token is $-\ln p$, using the natural log. We average it over every token. A worse model gives the true tokens lower probabilities, so its loss is higher.
+      To measure language-modelling loss, record the probability $p$ that the model assigns to each true next token. Its loss for that token is $-\ln p$, using the natural log. Average the loss across the tokens.
 
-      The text must be held out, meaning it wasn't used to train the model or choose the scales. Otherwise the test is too easy.
+      The text must be held out, meaning it wasn't used to train the model or choose the scales. Reusing data from either step can hide a loss that appears on fresh text.
 
       **Perplexity** is the exponential of the average loss on the true next tokens.
 
@@ -397,7 +397,7 @@ knowledge_points:
          $$\sqrt{\frac{90(1-0.08)^2+50(-1-0.08)^2+360(0-0.08)^2}{499\times500}}\approx0.0234.$$
          That's about 2.34 percentage points. The 8-point drop is about 3.4 standard errors, well past the rough two-standard-error benchmark from the recap. For example, related variations of the same problem would not count as independent trials.
 
-      The loss rose by only $0.08$, but the maths score fell clearly. If the assistant's users ask maths questions, this INT4 model isn't good enough as it is.
+      The loss rose by $0.08$, but the maths accuracy dropped by eight percentage points. If our service can accept at most a two-point drop in maths accuracy, this model misses that target.
     problems:
       - qz-quality-basics
       - qzp-quality-self-explain
@@ -414,4 +414,4 @@ summary: |
   - Weight-only quantisation changes the weight format. Quantising both weights and activations can speed up supported multiplies while the sum of products uses a wider format.
   - We check quality by comparing the quantised and 16-bit models on held-out loss or perplexity, $e^{\text{loss}}$, and on the real tasks users care about.
 
-  **Next:** speculative decoding, which makes decode faster by drafting several tokens cheaply and checking them all in one pass of the big model.
+  **Next:** We'll use fewer bits and fewer stored entries to lower the memory cost of attention's keys and values.

@@ -620,17 +620,17 @@ exercises:
     knowledge_point: ai-weight-reuse
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, why does one decode row multiplied by a square $d\\times d$ weight matrix have an arithmetic intensity near 1, and which ceiling then sets its speed?"
+    prompt: "In one or two sentences, why does multiplying one decode row by a large square weight matrix give an intensity near 1 FLOP per byte if each weight takes 2 bytes and is read once? Which roofline ceiling is lower on a GPU with an ops:byte ratio of about 300?"
     rubric:
       - id: low
-        criterion: "Explain that all $d^2$ weights are read to serve just one row, so the FLOPs and the bytes moved are about equal."
+        criterion: "Explain that each weight costs 2 FLOPs for the one row and takes 2 bytes to read. The weight read dominates the traffic for a large matrix."
         weight: 1
         required: true
       - id: ceiling
         criterion: "State that this intensity is far below the ops:byte ratio of about 300, so memory sets the lower ceiling."
         weight: 1
         required: true
-    exemplar: "All $d^2$ weights are read to serve a single row, so the product does about as many FLOPs as it moves bytes. That intensity is far below about 300, so memory sets its lower ceiling."
+    exemplar: "One row takes 2 FLOPs per weight, and each weight takes 2 bytes to read. The weight read dominates the traffic for a large matrix. That intensity is far below about 300, so memory sets its lower ceiling."
   - id: aip-recall-reuse-contrast
     dimension: conceptual
     type: mc
@@ -638,7 +638,7 @@ exercises:
     knowledge_point: ai-weight-reuse
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Two matrix products use the same square weight matrix and read each weight once. One processes several hundred prompt tokens together. The other decodes one token for a single conversation. Which has higher arithmetic intensity for this weight update?"
+    prompt: "Two matrix products use the same square weight matrix and read each weight once. One processes several hundred prompt tokens together. The other decodes one token for a single conversation. Which has higher arithmetic intensity if each product reads its input and writes its output once in the same format?"
     options:
       - id: a
         text: "The one-token decode product"

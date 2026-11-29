@@ -863,7 +863,7 @@ exercises:
           text: "The output becomes infinite, because u overflows at once.",
           correct: false,
           category: incorrect_reasoning,
-          feedback: "The earlier terms were measured from the old largest score, so their exponentials are at most 1 each. That keeps u a modest sum, so it doesn't overflow at once.",
+          feedback: "The old exponentials are each at most 1. Omitting this rescaling overweights the old terms without making overflow inevitable.",
         }
     solution: Rescaling $\ell$ alone shrinks the earlier keys' share of the total but leaves their part of $u$ full size, so their values count too much.
   - id: fa-max-limit
@@ -872,13 +872,13 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A fused attention kernel gives each block of 128 queries to an SM, and each SM reads every block of keys and values. Counting every read the kernel asks for, how much key and value data does it read?
+    prompt: A fused kernel computes full attention, assigning each block of 128 queries to a separate SM. Each SM requests the key and value blocks it needs independently. How often does the kernel request the keys and values, including reads served from cache?
     options:
       - {
           id: a,
-          text: "All of K and V once for every query block, so many times more than reading them once.",
+          text: "It reads all of K and V once per query block.",
           correct: true,
-          feedback: "That is why a real kernel moves more than the least count of $4Td_h$ numbers.",
+          feedback: "These repeated requests can make HBM traffic exceed the minimum of $4Td_h$ numbers.",
         }
       - {
           id: b,
@@ -899,7 +899,7 @@ exercises:
           text: "All of K and V once, plus the score table written to HBM for each block.",
           correct: false,
           category: misunderstood_definition,
-          feedback: "A fused kernel never writes scores to HBM.",
+          feedback: "This tiled kernel keeps each block of scores on chip.",
         }
     solution: Each query block needs every key and value, so K and V are read once per query block. Bigger query blocks mean fewer passes over K and V, but they need more on-chip memory.
   - id: fa-max-transfer
@@ -939,7 +939,7 @@ exercises:
         }
       - {
           id: fused,
-          criterion: "Explain that a fused kernel keeps the scores on chip, so it only needs to read Q, K and V and write O.",
+          criterion: "Explain that the fused kernel keeps the score and weight blocks on chip, avoiding HBM writes and reads for the two full tables. It may still reread key and value blocks.",
           weight: 1,
           required: true,
         }
@@ -1015,7 +1015,7 @@ exercises:
     knowledge_point: fa-standard-traffic
     difficulty: 1
     est_minutes: 0.5
-    prompt: "For one head of standard attention on a prompt of $T$ tokens, the head width is $d_h$ and each number uses $b$ bytes. Write the total bytes moved across the three kernels. Type `dh` for the head width."
+    prompt: "For one head of standard attention on a prompt of $T$ tokens, the head width is $d_h$ and each number uses $b$ bytes. Assume each of the three kernels reads each input from HBM once and writes its output there once. Write the total bytes moved. Type `dh` for the head width."
     answer: "b*(4*T*dh+4*T^2)"
     variables:
       {

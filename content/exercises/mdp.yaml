@@ -6,24 +6,24 @@ exercises:
     role: diagnostic
     difficulty: 2
     est_minutes: 2
-    prompt: Two game agents play a level with identical states and available actions. For every state and action, both games use the same next-state probabilities and the same rule for assigning rewards on each transition. What could still differ between the two agents?
+    prompt: A designer changes how a game agent plays while keeping the Markov decision process for the level fixed. Which change would do that?
     options:
       - id: a
-        text: The rule each agent uses to choose actions
+        text: Change how the agent chooses an available move.
         correct: true
         feedback: Each agent can choose its actions differently in the same task.
       - id: b
-        text: The chances of each next position after a given move from a given spot
+        text: Change how likely a chosen move is to succeed.
         correct: false
         category: misunderstood_definition
-        feedback: The two games share the same next-state probabilities for every state and action.
+        feedback: The chances of each next state are part of the Markov decision process.
       - id: c
-        text: The reward rule
+        text: Change how many points a successful move earns.
         correct: false
         category: misunderstood_definition
-        feedback: The two games share the same rule for what reward each transition gives.
+        feedback: The reward for a move is part of the Markov decision process.
       - id: d
-        text: The set of actions
+        text: Change which moves are available at each position.
         correct: false
         category: misunderstood_definition
         feedback: The available actions are part of the task the agent acts in.
@@ -157,7 +157,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A four-tile game level ends the episode and awards $+10$ as soon as the character enters the exit at tile 4. A learner thinks the agent can keep choosing right to earn more points. What happens when the character reaches the exit?
+    prompt: In a four-tile game, moving into a wall leaves the character in place and costs a point. Tile 4 is a terminal state, and entering it pays $+10$. What can the agent do after reaching tile 4 in that episode?
     options:
       - id: a
         text: Each right move after arrival is replaced by a left move.
@@ -178,21 +178,21 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: In a game, a sliding cursor passes the same position moving left on one visit and right on another. Its velocity records how fast and in which direction it moves. A brake action reduces its speed by half, then the cursor moves for one time step at that new speed and in the same direction. Which state description accounts for the different positions after braking?
+    prompt: A sliding cursor can pass the same position at different speeds or going in different directions. A brake action halves its speed, then the cursor moves for one time step at the new speed in the same direction. Which state description is enough to predict where it ends up after braking?
     options:
       - id: a
-        text: The current cursor position together with its current velocity.
+        text: The cursor's current position, speed and direction.
         correct: true
-        feedback: The position tells us where the cursor starts, and the velocity tells us how far and in which direction it moves after braking.
+        feedback: The new position depends on the starting point, how much speed remains after braking and the direction of travel.
       - id: b
-        text: The current cursor position together with its target position.
+        text: The cursor's current position, speed and target.
         correct: false
-        feedback: The cursor's target position leaves its current speed and direction unknown.
+        feedback: The target leaves the cursor's current direction unknown.
       - id: c
-        text: The current cursor position together with its most recent reward.
+        text: The cursor's current position, direction and most recent reward.
         correct: false
-        feedback: The most recent reward can be the same even when the cursor is moving in different directions.
-    solution: The current position gives the cursor's starting point. Its current velocity gives the speed and direction that the brake action acts on.
+        feedback: The most recent reward can be the same even when the cursor is moving at different speeds.
+    solution: Start at the cursor's current position, halve its speed and move for one time step in its current direction.
   - id: mdpp-transition-basics
     dimension: conceptual
     type: mc
@@ -302,7 +302,7 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: >-
-      On a slippery four-tile game level, a move fails with probability $0.2$, leaving the character in place. The character starts at the left wall on tile 1. The agent chooses left, so even a successful move is blocked by the wall. What did a learner miss when they wrote $p(1\mid1,\text{left})=0.2$ for this move?
+      On a slippery four-tile game level, the character slips and stays put with probability $0.2$. Without a slip, the move shifts the character one tile unless a wall blocks it. The agent chooses left from tile 1, at the left wall. Why is a learner's estimate of $0.2$ for staying on tile 1 too low?
     options:
       - id: a
         text: They counted only the failed move; the wall also stops a successful move.

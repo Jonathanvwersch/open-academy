@@ -112,7 +112,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "An agent takes an action that gives a reward of ${{=r}}$ and lands in a state whose two actions have best values $Q^*={{=q1}}$ and $Q^*={{=q2}}$. With discount $\\gamma=0.9$, what is $Q^*$ of the action it took?"
+    prompt: "From its current state, an action always gives reward ${{=r}}$ and leads to the same nonterminal state. The two actions there have optimal action values ${{=q1}}$ and ${{=q2}}$. With discount $\\gamma=0.9$, what is the optimal value of the first action?"
     params:
       r:
         min: -2
@@ -489,7 +489,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "An epsilon-greedy agent has {{=k}} actions and $\\varepsilon={{=eps}}$. What is the probability that it takes the action with the biggest value? Give 2 decimal places."
+    prompt: "An epsilon-greedy agent has {{=k}} actions. One has a higher value than all the others. With probability $\\varepsilon={{=eps}}$, it explores by picking uniformly among all actions. Otherwise it picks the highest-valued action. What is the probability that it takes that action? Give two decimal places."
     params:
       k:
         min: 2

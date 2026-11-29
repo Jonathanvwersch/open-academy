@@ -10,11 +10,11 @@ recap:
 where_this_fits: |
   ### What is perplexity?
 
-  To calculate perplexity, multiply the probabilities the language model gave to the actual next tokens. Count how many probabilities went into the product. Perplexity is the positive number that, raised to that count, gives one divided by the product. If the product is zero, perplexity is infinite.
+  Perplexity measures how much probability a language model gives the tokens that really came next. Imagine it gave each of those tokens the same probability, while keeping their combined probability the same. Perplexity is one divided by that per-token probability.
 
-  Think of it as replacing the model's different next-token probabilities with one probability that gives the same product. If two observed tokens have a combined probability of one sixteenth, perplexity is four because four squared is sixteen. A model that gave each token a one-in-four chance would get exactly the same score.
+  If two observed tokens have a combined probability of one sixteenth, giving each a one-in-four chance would produce the same combined probability. The perplexity is four. A model that gives the observed tokens more probability gets a lower score.
 
-  To see how well a model predicts new text, we score **held-out** text. That's text we don't use to train models or decide which model to keep.
+  To see how well a finished model predicts new text, we score a **held-out test set**. We keep this text separate from training and from decisions about which model to keep.
 knowledge_points:
   - id: ppl-score-tokens
     title: Calculate perplexity from next-token probabilities
@@ -129,7 +129,7 @@ knowledge_points:
 
       A **tokenizer** splits text into tokens. We choose which tokens to give as starting text and which tokens to score. The places of those latter tokens in the text are the **scored positions**. On `build passed today`, giving one model `build` and the other `build passed` would make their scores cover different predictions.
 
-      One tokenizer might split the continuation into `passed` and ` today`, another into `pass`, `ed`, ` to` and `day`. Hold the product at $1/16$ just to see what the token count does. Two tokens give PPL four since $4^2=16$; four tokens give PPL two since $2^4=16$. Use the same text, tokenizer and scored positions so a difference reflects the predictions.
+      One tokenizer might split the continuation into ` passed` and ` today`, another into ` pass`, `ed`, ` to` and `day`. Hold the product at $1/16$ to see what the token count does. Two tokens give perplexity four because $4^2=16$. Four tokens give perplexity two because $2^4=16$. Use the same text, tokenizer and scored positions so a difference reflects the predictions.
 
       A lower score means better next-token prediction on those logs, not better performance on every task. For example, explaining a build failure is a different task from suggesting the next token. To compare explanations, use logs with known causes and count how often each model names the right cause.
     worked: |

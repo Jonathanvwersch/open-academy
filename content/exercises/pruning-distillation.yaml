@@ -376,7 +376,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: A teacher model gives the probabilities $(0.87,0.12,0.02)$ for three classes at temperature $T=1$. Its logits are now divided by $T=5$ before the softmax. What happens to the three probabilities?
+    prompt: A teacher model gives three classes probabilities of about $(0.87,0.12,0.02)$ at temperature $T=1$. We divide its logits by $T=5$ before the softmax. What happens to the three probabilities?
     options:
       - id: a
         text: They move closer to equal and keep the same order
@@ -459,10 +459,10 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: A student model has finished training by knowledge distillation from a larger teacher. What runs when the service answers a request?
+    prompt: A student classifier has finished learning from a larger teacher's softened probabilities. Which model does the service need to make a prediction?
     options:
       - id: a
-        text: Only the student, at temperature 1
+        text: The student using its ordinary class probabilities
         correct: true
         feedback: Right. The teacher was only needed during training.
       - id: b
@@ -473,7 +473,7 @@ exercises:
         text: Both models, with their probabilities averaged
         correct: false
         feedback: Running the teacher would keep its full cost. Distillation is meant to replace it.
-    solution: After training, the student runs alone at $T=1$ like any classifier, so its own size sets the inference cost.
+    solution: The student has learned to make predictions on its own. The training service needed the teacher's soft targets, but the serving system can run the student alone.
   - id: prnp-student-self-explain
     lesson_only: true
     dimension: conceptual
@@ -484,7 +484,7 @@ exercises:
     prompt: In the worked example, why is the soft loss multiplied by $T^2=4$ before it is added to the hard loss?
     options:
       - id: a
-        text: Soft-target gradients scale like $1/T^2$, so $T^2$ keeps the soft and hard parts in proportion
+        text: Multiplying by $T^2$ compensates for soft-target gradients shrinking at high temperature
         correct: true
         feedback: Right. Without it, the soft part's gradients would shrink as $T$ grows.
       - id: b
@@ -495,7 +495,7 @@ exercises:
         text: The factor 4 turns the natural log into a log in base 2
         correct: false
         feedback: The factor comes from the temperature, not from a change of log base.
-    solution: Hinton et al. show the soft gradients scale like $1/T^2$. Multiplying the soft loss by $T^2$ keeps its share of the gradient steady when $T$ changes.
+    solution: The soft gradients shrink roughly like $1/T^2$ when temperature is large relative to the logit gaps. The worked example follows the same scaling convention at $T=2$.
   - id: prnp-student-soft-loss
     dimension: implementation
     type: numeric
@@ -551,12 +551,12 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: A team distils a classifier at temperature $T=10$ using the loss $0.9\,H(p,q)+0.1\,(-\ln q_{\text{true}})$, where $H(p,q)$ is the cross-entropy against the teacher's soft targets and $-\ln q_{\text{true}}$ is the hard-label loss at $T=1$. The hard labels dominate training. What explains this?
+    prompt: A team distils a classifier at temperature $T=10$ using the loss $0.9\,H(p,q)+0.1\,(-\ln q_{\text{true}})$, where $H(p,q)$ is the cross-entropy against the teacher's soft targets and $-\ln q_{\text{true}}$ is the hard-label loss at $T=1$. The teacher and student logit gaps are much smaller than $T$. Why can the hard-label gradients dominate despite their smaller loss coefficient?
     options:
       - id: a
-        text: At a temperature this high, soft-target gradients scale roughly like $1/T^2$, so at $T=10$ they are about 100 times smaller without a factor $T^2$
+        text: The soft gradients shrink roughly like $1/T^2$ in this regime, and the soft term lacks the compensating factor
         correct: true
-        feedback: Right. Multiplying the soft loss by $T^2=100$ restores the balance.
+        feedback: Multiplying the soft loss by $T^2=100$ compensates for the approximate high-temperature scaling.
       - id: b
         text: At $T=10$ the teacher's soft targets become one-hot, so they add nothing beyond the labels
         correct: false
@@ -565,7 +565,7 @@ exercises:
         text: Cross-entropy cannot compare two probability distributions, so the soft term gives no gradient
         correct: false
         feedback: Cross-entropy $H(p,q)$ compares two distributions, and its gradient is $(q-p)/T$.
-    solution: Hinton et al. note the soft gradients scale like $1/T^2$. At $T=10$ that is a factor of 100, so the soft loss should be multiplied by $T^2$.
+    solution: The derivative contains a factor $1/T$, and the gap between student and teacher probabilities also shrinks roughly like $1/T$ at high temperature. Multiplying by $T^2$ compensates for both effects.
   - id: prnp-student-deploy
     dimension: implementation
     type: numeric
@@ -706,7 +706,7 @@ exercises:
         text: 2:4 pruning, keeping 2 of every 4 consecutive weights
         correct: false
         feedback: The 2:4 speedup needs matrix units that skip the pattern, which these servers do not have.
-    solution: Structured pruning leaves a smaller dense matrix, which any dense multiply runs faster. The other patterns save time only on hardware that skips zero weights.
+    solution: Removing a neuron leaves smaller dense weight matrices, so they require fewer reads and multiplies. The servers in this example still do the work for every stored zero.
   - id: prnr-transfer-low-t
     dimension: transfer
     type: mc
@@ -921,14 +921,14 @@ exercises:
     prompt: In one or two sentences, what is the distillation loss, and why is its soft part multiplied by $T^2$?
     rubric:
       - id: loss
-        criterion: Explain that it is a weighted average of the cross-entropy against the teacher's soft targets at temperature T and the ordinary cross-entropy with the true labels at temperature 1.
+        criterion: Explain that it is a weighted sum of the temperature-scaled soft loss against the teacher and the hard-label cross-entropy at temperature 1.
         weight: 1
         required: true
       - id: t2
-        criterion: Explain that the soft-target gradients scale like 1/T², so multiplying by T² keeps the soft and hard parts in proportion.
+        criterion: Explain that multiplying by T² compensates for soft-target gradients shrinking roughly like 1/T² when T is large relative to the logit gaps.
         weight: 1
         required: true
-    exemplar: The distillation loss is a weighted average of the cross-entropy against the teacher's soft targets at temperature $T$ and the hard-label cross-entropy at $T=1$. The soft part is multiplied by $T^2$ because its gradients scale like $1/T^2$.
+    exemplar: The distillation loss combines the soft cross-entropy at temperature $T$, scaled by $T^2$, with the hard-label cross-entropy at $T=1$. The scaling compensates for soft gradients shrinking roughly like $1/T^2$ when $T$ is large relative to the logit gaps.
   - id: prnp-recall-student-contrast
     dimension: conceptual
     type: mc
@@ -973,7 +973,7 @@ exercises:
       D:
         - 0
         - 3
-    solution: The loss is $aT^2S+(1-a)D$, a weighted average with the soft part multiplied by $T^2$.
+    solution: The loss is $aT^2S+(1-a)D$, a weighted sum with the soft loss multiplied by $T^2$.
   - id: prn-explain
     dimension: conceptual
     type: explain

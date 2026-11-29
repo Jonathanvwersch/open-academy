@@ -272,7 +272,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: On the last step of an episode, step returns terminated = false and truncated = true. What happened?
+    prompt: In a toy simulator with an external step limit, the last call returns `terminated = false` and `truncated = true`. What happened?
     options:
       - id: a
         text: The time limit cut the episode short before the task ended.
@@ -635,9 +635,9 @@ exercises:
     prompt: "What is a train/test environment gap?"
     options:
       - id: a
-        text: "A policy scores worse on test settings than on the settings it trained on."
+        text: "The test environment uses different task conditions from the training environment."
         correct: true
-        feedback: "A change in level or rules can make a learned policy less effective."
+        feedback: "A difference in the levels or rules is a gap even if the learned policy can handle both settings."
       - id: b
         text: "A policy takes time to load before a test run."
         correct: false
@@ -652,8 +652,8 @@ exercises:
         text: "One simulator runs faster than another simulator."
         correct: false
         category: incorrect_reasoning
-        feedback: "The gap compares policy performance across settings, regardless of simulation speed."
-    solution: "A train/test environment gap is a drop in policy performance when test conditions differ from training conditions."
+        feedback: "The gap concerns changes to the task conditions, such as the jump success rate."
+    solution: "A train/test environment gap is a difference in the conditions the agent trains and is tested under. A performance drop is one possible effect."
   - id: sim-gap-self-explain
     lesson_only: true
     dimension: conceptual
@@ -1045,7 +1045,7 @@ exercises:
     prompt: "In one or two sentences, what is a train/test environment gap, and what does domain randomisation change about training?"
     rubric:
       - id: gap
-        criterion: "Explain that policy performance can drop when test conditions differ from training conditions."
+        criterion: "Explain that the environment gap is a difference between training and test conditions that can affect policy performance."
         weight: 1
         required: true
       - id: randomise
@@ -1055,7 +1055,7 @@ exercises:
       - id: other
         criterion: "Mention another response, such as matching known deployment settings or adapting with extra practice."
         weight: 1
-    exemplar: "A policy can score worse when its test settings differ from its training settings. Domain randomisation samples settings at reset to train for average return across them; when a deployment setting is known, training can match it."
+    exemplar: "A train/test environment gap means the test conditions differ from training. Domain randomisation varies the simulator's settings at reset so the policy trains across a range of conditions."
   - id: sim-recall-to-real-contrast
     dimension: conceptual
     type: mc

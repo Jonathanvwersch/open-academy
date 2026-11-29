@@ -38,7 +38,7 @@ knowledge_points:
       1. **Make the numbers positive.** Raise $e\approx2.72$ to the power of each score. Every result is positive, and the biggest score still gives the biggest result.
       2. **Share out the total.** Divide each result by their total, so the results add up to 1.
 
-      Squaring would also make numbers positive, but it would wrongly rank a score of $-3$ above a score of 2.
+      Squaring would give nonnegative numbers, but it would wrongly rank a score of $-3$ above a score of 2.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" aria-label="Softmax in two moves for a cat, a dog and a bird. Left, the blue scores are 2, 1 and 0. Middle, raising e to the power of each score gives 7.39, 2.72 and 1, which add up to 11.11. Right, dividing each by 11.11 gives the green probabilities 0.67, 0.24 and 0.09, which add up to 1">
@@ -217,7 +217,7 @@ knowledge_points:
     tldr: |
       - We write the label as 1 for the true class and 0 for every other class.
       - The slope of the loss for each class's score is its probability minus that label.
-      - Gradient descent moves each score against its slope, so the true class's score goes up and the others go down.
+      - A gradient descent step on the scores raises the true class's score and lowers the others.
     explain: |
       ### Which way should each score move?
 
@@ -254,13 +254,13 @@ knowledge_points:
       - the cat's score goes down the most, because the cat took the most probability;
       - the bird's score goes down a little.
 
-      Be careful not to think training touches only the true class. Every wrong class is pushed down in proportion to the probability it took, and the slopes always add up to 0, because the probabilities add up to 1 and so does the label.
+      Taking a step directly on the scores pushes every other class down in proportion to its probability. The slopes add up to 0 because the probabilities add up to 1, as do the entries in the one-hot label.
 
       ### From scores to weights
 
       Each class has a vector of weights and one bias. Its score is the dot product of the class weights and the image features, plus the bias. The bias $b_k$ changes the score one for one, so its loss slope is $p_k-y_k$. The weight for feature $x_i$ changes the score $x_i$ times as much, so its loss slope is $(p_k-y_k)x_i$.
     worked: |
-      Let's take one gradient descent step for the dog, with scores 2, 1 and 0 and a learning rate of $\eta=1$, chosen so the change is easy to see. Real training changes the weights too, but to keep the arithmetic short, we'll change only the three biases. Each score still moves in the same direction as in full training. A bias adds straight onto its score, so each score changes by exactly as much as its bias.
+      Let's take one gradient descent step for the dog, with scores 2, 1 and 0 and a learning rate of $\eta=1$, chosen so the change is easy to see. We'll change only the three biases to keep the arithmetic short. Each bias adds straight onto its own score, so updating a bias has the same effect as updating that score directly.
 
       1. **Find the slopes.** Each slope is the class's probability minus its label, with label $(0,1,0)$.
          $$0.67-0=0.67,\qquad0.24-1=-0.76,\qquad0.09-0=0.09$$

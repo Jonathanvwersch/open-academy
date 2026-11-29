@@ -97,10 +97,10 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: "Four bagged trees predict 6, 10, 12 and 20 minutes for one database job, respectively. One training row was used by both of the first two trees. What is the ensemble prediction in minutes?"
+    prompt: "Four bagged trees predict 6, 10, 14 and 18 minutes for the same database job. The first two trees share a training row. What is the ensemble prediction in minutes?"
     answer: 12
     tolerance: { abs: 0 }
-    solution: "Every tree contributes. The mean is $(6+10+12+20)/4=12$ minutes."
+    solution: "Every tree still gets equal weight, even when their training samples overlap. The mean is $(6+10+14+18)/4=12$ minutes."
   - id: ens-bagging-vote
     dimension: transfer
     type: mc
@@ -454,7 +454,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 1
-    prompt: "You want the correction trees in a boosted code-review time model to ask more questions about the input before reaching their leaves. Which change isolates the effect of tree complexity?"
+    prompt: "Each correction tree in a boosted code-review time model can give separate predictions for at most two groups of examples. You want to let each tree fit a third group and test one change at a time. Which setting would you change?"
     options:
       - id: a
         text: "Raise the number of rounds and keep the number of splits fixed."
@@ -471,7 +471,7 @@ exercises:
         text: "Raise the number of splits and lower the learning rate."
         correct: false
         feedback: "Changing both settings makes it harder to separate their effects."
-    solution: "The split count controls each correction tree's complexity. Change only that setting for the comparison."
+    solution: "One split creates two leaves. A second split can divide one of those leaves again, letting the tree fit a third group. Leave the other settings fixed for the comparison."
   - id: ens-boosting-stop
     dimension: transfer
     type: mc
@@ -842,7 +842,7 @@ exercises:
     role: review
     difficulty: 3
     est_minutes: 1
-    prompt: "Almost every tree in a bagged build-failure classifier uses elapsed test time for its first split. The trees tend to make the same mistakes. What change most directly gives other features a chance at each split?"
+    prompt: "Most trees in a bagged build-failure classifier split on elapsed test time first. Which change gives every other feature a chance to be considered in a split where elapsed test time is unavailable?"
     options:
       - id: a
         text: "Fit more bagged trees with all features eligible."
@@ -852,7 +852,7 @@ exercises:
         text: "Draw a small random set of eligible features for every split."
         correct: true
       - id: c
-        text: "Fix the same small set of eligible features for all the trees."
+        text: "Use the same small set, including elapsed test time, at every split."
         correct: false
         feedback: "Giving every tree the same restricted set still gives them all identical candidates at every split."
       - id: d

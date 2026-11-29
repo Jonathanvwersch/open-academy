@@ -312,7 +312,7 @@ knowledge_points:
 
       ### Subtracting a baseline
 
-      The fix is to compare each return with a typical return. A **baseline** $b$ is a number that doesn't depend on the action taken, and we subtract it from the return:
+      Compare each return with a typical return. A **baseline** $b$ is a number we subtract from the return. It can vary by state, but it stays the same across the action choices in that state.
 
       $$\theta_{\text{new}}=\theta+\eta\,(G-b)\,\nabla_\theta\ln\pi_\theta(a).$$
 

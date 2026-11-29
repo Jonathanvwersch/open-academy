@@ -285,7 +285,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: A language model with 8 billion parameters in BF16 is served on one H100 GPU. Where are its weights kept between one pass through the model and the next?
+    prompt: A language model with 8 billion parameters in BF16 is served on one 80 GB H100 SXM GPU. Where are its weights kept between one pass through the model and the next?
     options:
       - id: a
         text: In HBM, the GPU's 80 GB main memory beside the chip.
@@ -440,10 +440,10 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: When a GPU decodes for a single conversation, why is its speed limited by memory bandwidth?
+    prompt: A GPU decodes for a single conversation using a dense model whose weights are much larger than its on-chip cache. Why can memory bandwidth limit its speed?
     options:
       - id: a
-        text: Each token needs every weight read from GPU memory, but only about 2 FLOPs per weight.
+        text: Each token does little arithmetic for the amount of weight data it reads.
         correct: true
         feedback: Reading the weights takes far longer than the little maths done with them, so the reading sets the pace.
       - id: b
@@ -461,7 +461,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: Tokens aren't written to disk. Each pass waits for the weights to be read from HBM.
-    solution: Every decode pass reads all the weights from HBM but does only about 2 FLOPs per weight, so it spends its time waiting for memory.
+    solution: Each decode pass reads most weights from HBM and does about 2 FLOPs per weight. If that read takes longer than the arithmetic, memory bandwidth sets the speed.
   - id: gibp-floor-self-explain
     lesson_only: true
     dimension: conceptual
@@ -489,7 +489,7 @@ exercises:
         text: Reading the weights takes 8 times longer with 8 conversations than with one.
         correct: false
         category: incorrect_reasoning
-        feedback: One read of the weights serves the whole batch, so it takes 4.78 ms whatever the batch size.
+        feedback: In this example, one read of the weights serves all eight conversations, so the read still takes 4.78 ms.
     solution: Reading and computing overlap, so the step takes as long as the slower one. Reading 16 GB takes 4.78 ms and the maths only 0.128 ms.
   - id: gibp-faster-maths
     dimension: conceptual
@@ -520,7 +520,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A GPU has a memory bandwidth of {{= bw }} TB/s, and a language model's weights take {{= g }} GB. Ignoring all memory traffic except the weights, what is the most tokens per second one conversation can decode? Here 1 GB is $10^9$ bytes and 1 TB is $10^{12}$ bytes."
+    prompt: "A GPU has a memory bandwidth of {{= bw }} TB/s, and a language model's weights take {{= g }} GB. With one full weight read per decoded token, what is the weight-read ceiling for one conversation in tokens per second? Here 1 GB is $10^9$ bytes and 1 TB is $10^{12}$ bytes."
     params:
       bw: { min: 1, max: 4, step: 1 }
       g: { min: 2, max: 20, step: 2 }
@@ -542,7 +542,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: Llama 3 8B, with about 8 billion parameters, is stored in INT8 on an H100 SXM GPU with a memory bandwidth of 3.35 TB/s. Ignoring all memory traffic except the weights, what is the most tokens per second one conversation can decode, to the nearest whole number?
+    prompt: Llama 3 8B, with about 8 billion parameters, is stored in INT8 on an H100 SXM GPU with a memory bandwidth of 3.35 TB/s. Assume each decode pass reads every weight once, ignoring scales and other traffic. What is the weight-read ceiling in tokens per second for one conversation, to the nearest whole number?
     answer: 419
     tolerance:
       abs: 3
@@ -560,7 +560,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 3
-    prompt: "Llama 3 8B in BF16, with 16 GB of weights, runs on a GPU with a memory bandwidth of 3.35 TB/s and an ops:byte ratio of about 300 FLOPs per byte. {{= b }} conversations decode together. Ignoring all memory traffic except the weights, what is the most tokens per second the GPU can produce in total, to the nearest whole number?"
+    prompt: "Llama 3 8B in BF16, with 16 GB of weights, runs on a GPU with a memory bandwidth of 3.35 TB/s and an ops:byte ratio of about 300 FLOPs per byte. {{= b }} conversations decode together, sharing one full weight read per step. What is the total weight-read ceiling in tokens per second, to the nearest whole number?"
     params:
       b: { min: 2, max: 32, step: 2 }
     answer_expr: "b * 3350 / 16"
@@ -580,7 +580,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A learner estimates how fast an H100 decodes Llama 3 8B in BF16 for one conversation: $2\\times8\\times10^9$ FLOPs per token at $10^{15}$ FLOP/s takes $0.016$ ms, so about 62,500 tokens per second. What went wrong?"
+    prompt: "On an H100 SXM with 3.35 TB/s of bandwidth, decoding one conversation with Llama 3 8B in BF16 requires one full weight read per token. A learner estimates the rate from the arithmetic alone: $2\\times8\\times10^9$ FLOPs per token at $10^{15}$ FLOP/s takes $0.016$ ms, so about 62,500 tokens per second. What went wrong?"
     options:
       - id: a
         text: They left out reading the 16 GB of weights, which takes about 4.78 ms, so the top speed is about 209.
@@ -646,14 +646,14 @@ exercises:
     role: core
     difficulty: 2
     est_minutes: 5
-    prompt: For a language model served on one GPU, explain how to check whether its weights fit in the GPU's memory at a given precision, and why the GPU's memory bandwidth limits how fast it can decode for one conversation.
+    prompt: A language model runs on one GPU. Explain how to check that its weights fit at a given precision. If each decode pass for one conversation reads the full weights, explain why memory bandwidth can limit its token rate.
     rubric:
       - id: weight-memory
         criterion: Explain that the weights take the number of parameters times the bytes per number, such as 2 bytes at FP16, and compare that with the GPU's memory.
         weight: 1
         required: true
       - id: reads-every-weight
-        criterion: Explain that each decoded token needs every weight read from the GPU's main memory (HBM), with only about 2 FLOPs done per weight.
+        criterion: Explain that a full weight read moves all the weight bytes from the GPU's main memory (HBM), and decoding does only about 2 FLOPs per weight.
         weight: 1
         required: true
       - id: ceiling
@@ -668,8 +668,8 @@ exercises:
         criterion: Mention that fewer bytes per number, or decoding a batch of conversations that share each read, raises the tokens per second.
         weight: 1
         required: false
-    exemplar: "The weights take the number of parameters times the bytes per number, for example 8 billion times 2 bytes, or 16 GB, at FP16. That has to fit in the GPU's memory with room left for layer results and data about earlier tokens in each conversation. When decoding, each new token needs every weight read from HBM, but only about 2 FLOPs are done with each one, so the maths waits on memory. Each token takes at least the weight bytes divided by the bandwidth, so one conversation gets at most bandwidth over weight bytes, about 209 tokens/s for 16 GB at 3.35 TB/s."
-    solution: "The weights take the number of parameters times the bytes per number, which must fit in GPU memory with room to spare. Each decoded token reads every weight from HBM but does only about 2 FLOPs per weight, so a token takes at least weight bytes over bandwidth, and tokens/s is at most bandwidth over weight bytes."
+    exemplar: "Multiply the number of parameters by the bytes per value. Eight billion weights at FP16 take 16 GB. Check that the GPU holds that plus space for layer results and information about earlier tokens. A full read moves all 16 GB from main memory, and each weight supports roughly 2 FLOPs. With bandwidth of 3.35 TB/s, the read takes at least 4.78 ms, giving a ceiling of about 209 tokens per second."
+    solution: "Multiply the parameter count by the bytes per weight and compare the result with GPU memory. A full weight read takes at least the weight bytes divided by bandwidth. Decoding does little arithmetic per byte read, so that read can set the token rate."
   - id: gibp-recall-model-memory-say
     dimension: conceptual
     type: explain
@@ -779,17 +779,17 @@ exercises:
     knowledge_point: gib-decode-bound
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, how does decoding a batch of $B$ conversations change the total tokens per second, and when does that growth stop?"
+    prompt: "In one or two sentences, in the weights-only model with 16-bit weights, how does batching $B$ conversations change total tokens per second while weight reads set the roofline ceiling? What happens once arithmetic sets the ceiling?"
     rubric:
       - id: share
         criterion: "Explain that the conversations share each read of the weights, so the step takes about the same time and makes $B$ tokens."
         weight: 1
         required: true
       - id: limit
-        criterion: "Explain that once $B$ nears the GPU's ops:byte ratio, the maths takes longer than the read, so the step time grows and tokens per second levels off."
+        criterion: "Explain that above the GPU's ops:byte ratio the maths sets the ceiling, so longer steps offset the extra tokens per step."
         weight: 1
         required: true
-    exemplar: "The $B$ conversations share each weight read, so a step takes about as long as before and makes $B$ tokens. Once $B$ nears the ops:byte ratio, the maths becomes slower than the read and tokens per second levels off."
+    exemplar: "The $B$ conversations share each weight read, so a step takes about as long as before and makes $B$ tokens. Above the ops:byte ratio, the maths takes longer than the read. Step time grows with batch size, so the rate levels off in this model."
   - id: gibp-recall-decode-bound-contrast
     dimension: conceptual
     type: mc

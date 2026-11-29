@@ -85,7 +85,7 @@ exercises:
     role: "practice"
     difficulty: 3
     est_minutes: 1
-    prompt: "A search model records two numeric features per document. Document vectors $x=(3,-1)$ and $z=(1,2)$ have both a linear kernel score and a quadratic polynomial kernel score with zero added constant. How much is the sum of the scores when the second entry of $x$ is changed to $1$?"
+    prompt: "A search model compares document vectors $x=(3,-1)$ and $z=(1,2)$. It uses a linear kernel and a quadratic polynomial kernel with zero added constant. If the second entry of $x$ changes to $1$, what is the sum of the two kernel values?"
     answer: 30
     tolerance: { abs: 0.000001 }
     solution: "The changed vector is $(3,1)$, so the original dot product is $3\\cdot1+1\\cdot2=5$. The scores sum to $5+5^2=30$."

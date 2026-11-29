@@ -189,7 +189,7 @@ knowledge_points:
       3. **Find the time to read the weights once.** The weights are far too big to stay on the chip, so they stay in HBM and have to be read through the 3.35 TB/s link.
          $$\frac{16\times10^9\text{ bytes}}{3.35\times10^{12}\text{ bytes/s}}\approx0.00478\text{ s}=4.78\text{ ms}.$$
 
-      So the weights are about 138 times too big for the chip, and every pass through the whole model spends at least about 4.8 ms just reading them, however fast the maths is.
+      The weights are about 138 times too big to keep on the chip. If a pass reads all 16 GB from HBM, that read alone takes at least about 4.8 ms at the stated bandwidth.
     problems:
       - gib-memory-hierarchy-basics
       - gibp-hierarchy-self-explain
@@ -204,15 +204,15 @@ knowledge_points:
     title: "Find the top speed of decoding"
 
     tldr: |
-      - Making each new token means reading every weight from memory again.
+      - When weights are too large to cache, each generation step has to read them from main memory.
       - For one conversation, that reading takes far longer than the arithmetic.
       - Several conversations can share each read, so total tokens per second grows until the arithmetic catches up.
     explain: |
-      ### Decoding reads every weight
+      ### Decoding reads the weights
 
       A chat model writes its reply by **decoding**. Each pass through the model makes one new token, and the next pass needs that token. To find the bottleneck, compare decode's **arithmetic intensity** $I$ with the GPU's **ops:byte ratio**. The H100's ratio is $1{,}000\times10^{12}/(3.35\times10^{12})\approx300$ FLOPs per byte. When $I$ is below that ratio, the operation is memory-bound, so memory sets its speed.
 
-      Each pass multiplies one token's vector by every weight matrix. A matrix with $k$ inputs and $n$ outputs uses about $2kn$ FLOPs per token: one multiply and one add per weight. Almost all parameters sit in these matrices, so one token costs about 2 FLOPs per parameter, and nearly every weight must be read from HBM.
+      A matrix with $k$ inputs and $n$ outputs uses about $2kn$ FLOPs per token. For this estimate, count one full read of the weights and about 2 FLOPs per parameter.
 
       ### Reading time and maths time
 
@@ -275,7 +275,7 @@ knowledge_points:
 
       ### Limits of the decode estimate
 
-      These speeds are upper limits. Each conversation also reads its saved keys and values, and starting each kernel takes a little time, so real systems decode more slowly.
+      These ceilings are for a full weight read at peak rates. An actual pass may reuse some cached weights or read only part of a matrix. It also reads the conversation's saved keys and values and pays the cost of starting kernels, so measure the actual serving rate.
     worked: |
       Let's work out how fast Llama 3 8B at BF16 decodes on an H100 when 8 conversations decode together. We'll count only the weights as memory traffic, and use 3.35 TB/s and 1,000 TFLOP/s.
 
@@ -305,8 +305,8 @@ knowledge_points:
 final: gib-explain-gpu
 summary: |
   - A model's weights take its number of parameters times the bytes per number, $N\times b$: 4 bytes at FP32, 2 at FP16 and BF16, 1 at INT8 and 0.5 at INT4. Llama 3 8B needs 32, 16 and 8 GB at FP32, FP16 and INT8.
-  - The weights must fit in the GPU's main memory, HBM (80 GB on an H100), with room left for each conversation's working memory.
-  - The chip's fast SRAM holds only about a tenth of a gigabyte, so the weights stay in HBM, and every number must come from HBM at up to the memory bandwidth (about 3.35 TB/s on an H100 SXM).
-  - Decoding reads every weight for each token but does only about 2 FLOPs per parameter, so one conversation's speed is at most memory bandwidth divided by weight bytes, about 209 tokens/s for Llama 3 8B at BF16. A batch of $B$ shares each read, so total tokens/s grows about $B$ times until the maths catches up.
+  - In our one-GPU setup, weights fit in the GPU's main memory, HBM (80 GB on the H100 SXM), with room left for each conversation's working memory.
+  - The chip's fast SRAM holds only about a tenth of a gigabyte. Most weights must be read from HBM at up to its memory bandwidth, about 3.35 TB/s on the H100 SXM.
+  - With one full weight read per token and about 2 FLOPs per parameter, memory sets a speed ceiling of about 209 tokens/s for one conversation using Llama 3 8B at BF16. Sharing the read across a batch of $B$ can raise total throughput about $B$ times until the maths takes longer.
 
   **Next:** The next lesson measures each conversation's working memory and adds it to every decode step's memory reads.

@@ -226,7 +226,7 @@ exercises:
     role: "practice"
     difficulty: 2
     est_minutes: 1
-    prompt: "A Python TRPO search loops through these \\`trials\\` in order and returns the first passing fraction: \\`[(1, 0.05, 0.8), (0.5, 0.03, 0.5), (0.25, 0.02, 0.6)]\\`. Each triple gives a fraction of the proposed step, a mean KL in nats, and a surrogate score. The limit is $0.03$ nats and the old score is $0.4$. What fraction does the loop return?"
+    prompt: "A Python TRPO search loops through these `trials` in order and returns the first passing fraction: `[(1, 0.05, 0.8), (0.5, 0.03, 0.5), (0.25, 0.02, 0.6)]`. Each triple gives a fraction of the proposed step, a mean KL in nats, and a surrogate score. The limit is $0.03$ nats and the old score is $0.4$. What fraction does the loop return?"
     answer: 0.5
     tolerance: { abs: 0.000001 }
     solution: "The full step exceeds the limit. The half step is at the limit and improves the score, so the loop returns $0.5$ before reaching the quarter step."
@@ -308,7 +308,7 @@ exercises:
     role: "recall"
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A policy's old and candidate probabilities of one action in a state are $p$ and $q$, both positive. Write that action's contribution to the old-to-candidate KL divergence in nats. Type \\`log(...)\\` for the natural logarithm and \\`*\\` for multiplication."
+    prompt: "A policy's old and candidate probabilities of one action in a state are $p$ and $q$, both positive. Write that action's contribution to the old-to-candidate KL divergence in nats. Type `log(...)` for the natural logarithm and `*` for multiplication."
     knowledge_point: "trpo-kl"
     answer: "p*log(p/q)"
     variables:
@@ -361,7 +361,7 @@ exercises:
     role: "recall"
     difficulty: 1
     est_minutes: 0.5
-    prompt: "The old and candidate probabilities of a sampled action are $p$ and $q$, and its old-policy advantage estimate is $a$. Write the contribution of that visit to the surrogate score before taking the mean. Type \\`*\\` for multiplication."
+    prompt: "The old and candidate probabilities of a sampled action are $p$ and $q$, and its old-policy advantage estimate is $a$. Write the contribution of that visit to the surrogate score before taking the mean. Type `*` for multiplication."
     knowledge_point: "trpo-score"
     answer: "q/p*a"
     variables:
@@ -500,7 +500,7 @@ exercises:
     role: "review"
     difficulty: 2
     est_minutes: 1
-    prompt: "A Python TRPO search has two entries in \\`trials\\`: \\`[(1, 0.06, 0.3), (0.5, 0.02, 0.1)]\\`. Each stores a step fraction, mean KL in nats and surrogate score. The loop returns the first passing fraction or $0$ to keep the old policy. For a limit of $0.03$ nats and an old score of $0.1$, what does the loop return?"
+    prompt: "A Python TRPO search has two entries in `trials`: `[(1, 0.06, 0.3), (0.5, 0.02, 0.1)]`. Each stores a step fraction, mean KL in nats and surrogate score. The loop returns the first passing fraction or $0$ to keep the old policy. For a limit of $0.03$ nats and an old score of $0.1$, what does the loop return?"
     answer: 0
     tolerance: { abs: 0.000001 }
     solution: "The full step is over the KL limit, and the half step ties the old score. Neither passes, so the loop returns zero."

@@ -21,12 +21,12 @@ knowledge_points:
     title: "Predict a class from nearest neighbours"
     tldr: |
       - A k-NN classifier stores the training examples and compares each new input to them by distance.
-      - It finds the k closest training inputs and takes a majority vote of their class labels.
+      - It finds the k closest training inputs and predicts the class with the most votes.
       - Choosing an odd k avoids vote ties when there are two classes.
     explain: |
-      ### Formal definition of the k-NN classifier
+      ### Give each neighbour a vote
 
-      In classification, each training example $(x_i, y_i)$ pairs a feature vector $x_i$ with a category label $y_i$, called its **class**. Given a positive integer $k$, $n$ training examples $(x_1,y_1),\ldots,(x_n,y_n)$, and a new input vector $x_0$ (often called the **query**), the **k-nearest neighbours classifier** finds the **neighbourhood** $N_0$: the collection of the $k$ training examples closest to $x_0$ by Euclidean distance. We write $i \in N_0$ to mean that training example $i$ belongs to that neighbourhood.
+      Each training example $(x_i,y_i)$ pairs a feature vector $x_i$ with its **class** $y_i$. A new input vector $x_0$ is the **query**. With $n$ training examples, choose a whole number $k$ from $1$ to $n$. The **neighbourhood** $N_0$ holds the indices of the $k$ training inputs closest to $x_0$ by Euclidean distance. We write $i\in N_0$ when training example $i$ is one of those neighbours.
 
       For each class $c$, the classifier computes the share of neighbours in $N_0$ carrying label $c$ (the vertical bar $\mid$ means "given"):
 
@@ -108,7 +108,7 @@ knowledge_points:
          $$
 
       2. **Pick the $k=3$ closest neighbours.** Sorting by distance puts $x_1$, $x_2$, and $x_3$ first (curly braces list the members of a set).
-         $$N_0 = \{x_1,\; x_2,\; x_3\}$$
+         $$N_0 = \{1,\; 2,\; 3\}$$
 
       3. **Compute each class share and predict the majority class.** Among the three neighbours, two are routine ($x_2$, $x_3$) and one is urgent ($x_1$).
          $$\text{share}(\text{routine}\mid x_0) = \frac{2}{3}, \qquad \text{share}(\text{urgent}\mid x_0) = \frac{1}{3}$$
@@ -155,7 +155,7 @@ knowledge_points:
       - Unlike linear regression, k-NN assumes no fixed formula and adapts to curved relationships.
       - Because it averages training targets, k-NN regression stays inside their minimum and maximum.
     explain: |
-      ### Formal definition of k-NN regression
+      ### Average the neighbours' targets
 
       In step 1, each training ticket carried a class label. Now suppose each ticket instead carries a numerical target $y_i$, such as its resolution time in minutes. Given a positive integer $k$ and a new query vector $x_0$, **k-NN regression** finds the same neighbourhood $N_0$ of the $k$ closest training inputs to $x_0$ and predicts the mean of their targets (summing over every neighbour $i$ in $N_0$):
 
@@ -165,10 +165,10 @@ knowledge_points:
 
       ### Parametric versus non-parametric models
 
-      Linear regression is a **parametric** model because it assumes one fixed formula ($\hat y = w \cdot x + b$) for every input, described by a small, fixed set of parameters learned from the data. k-NN is **non-parametric** because it assumes no fixed formula across all inputs and instead builds each prediction from nearby training points.
+      Linear regression is **parametric**. For a given set of features, it has the same number of weights and biases no matter how many examples we add. The prediction uses those fitted numbers. k-NN is **non-parametric**. It keeps the training examples and builds each prediction from nearby ones, so the amount of data it keeps grows with the training set.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" aria-label="Two side-by-side plots of the same six points forming a U-shaped curve. On the left, a flat blue linear regression line misses the curve. On the right, an orange k equals 2 nearest-neighbours regression curve bends down and back up to follow the local points.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" aria-label="Two side-by-side plots of the same six points forming a U-shaped curve. On the left, a flat blue linear regression line misses the curve. On the right, an orange k equals 2 nearest-neighbours regression line steps down and back up to follow the local points.">
         <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#171717">
           <text x="170" y="24" text-anchor="middle" font-weight="700">Linear regression (parametric)</text>
           <path d="M50 216 H290 M50 216 V44" stroke="#737373" stroke-width="1.5" fill="#ffffff" fill-opacity="0"/>
@@ -205,7 +205,7 @@ knowledge_points:
       Let's predict the resolution time for ticket $x_0=(3,3)$ using $k=3$ on our five tickets with targets $y_1=42$, $y_2=12$, $y_3=18$, $y_4=30$, and $y_5=58$ minutes.
 
       1. **Identify the $k=3$ nearest neighbours.** Using the same Euclidean distances from step 1 ($1, 2, 3, 4, 5$), the three closest tickets are $x_1$, $x_2$, and $x_3$.
-         $$N_0 = \{x_1,\; x_2,\; x_3\}$$
+         $$N_0 = \{1,\; 2,\; 3\}$$
 
       2. **Collect their targets.** Read the recorded resolution time for each neighbour in $N_0$.
          $$y_1 = 42, \qquad y_2 = 12, \qquad y_3 = 18$$
@@ -249,7 +249,7 @@ knowledge_points:
     title: "Choose k using validation error"
     tldr: |
       - The number of neighbours k is a hyperparameter that controls how smoothly predictions change from one input to nearby inputs.
-      - At k = 1, training error is zero because every training point matches itself, yet validation error can be high.
+      - At k = 1, distinct training inputs predict their own labels, and validation error can still be high.
       - We try several values of k and pick the one with the lowest validation error.
     explain: |
       ### How k shapes the decision boundary
@@ -258,9 +258,9 @@ knowledge_points:
 
       Compare three regimes on the same dataset of $n$ training examples:
 
-      - **Small $k$ (such as $k=1$):** When we score k-NN on the training set itself, each training point $x_i$ sits at distance $0$ from itself, so it is always its own closest neighbour. That gives a training error rate of $0$ whenever no two identical inputs have different labels. Yet the decision boundary bends around single unusual training examples, which often hurts accuracy on new data.
-      - **Moderate $k$:** Averaging or voting across several neighbours smooths out single unusual examples while keeping the overall trend in each region, giving lower validation error.
-      - **Very large $k$ (up to $k=n$):** The neighbourhood grows so wide that local patterns disappear. At $k=n$, every query gets the same prediction: the overall majority class (when one class leads) or the overall mean target.
+      - **Small $k$ (such as $k=1$):** A training example is at distance $0$ from itself. If identical inputs agree on their label, every closest neighbour gives the right answer on the training set. But the decision boundary can bend around unusual examples and hurt accuracy on new data.
+      - **Moderate $k$:** Voting or averaging across several neighbours can smooth out unusual examples and lower validation error.
+      - **Very large $k$ (up to $k=n$):** The neighbourhood grows so wide that local patterns disappear. At $k=n$, every query uses the same set of labels or the same mean target.
 
       ### Choosing k with a validation set
 
@@ -304,7 +304,7 @@ knowledge_points:
       </svg>
       ```
 
-      As $k$ grows, training error climbs from $0\%$, while validation error typically traces a U-shape: high when $k$ is too small, lowest at a moderate $k$, and high again when $k$ is too large. To choose $k$, we score candidate values on the validation set, pick the $k$ with the lowest validation error, and score that chosen model once on the untouched test set.
+      The plot shows one possible pattern. Training error starts at $0\%$, and validation error is lowest at a moderate $k$. Neither curve has to follow that shape. To choose $k$, compare the candidates on the validation set and score the winner once on the untouched test set.
 
       Be careful never to choose $k$ by training error. Training error almost always favours $k=1$, even when $k=1$ performs poorly on new data.
     worked: |
@@ -338,13 +338,13 @@ knowledge_points:
     key_prereqs: [vectors, train-test-split]
     title: "Rescale features and know k-NN limits"
     tldr: |
-      - Features with large numerical ranges dominate Euclidean distance and can distort which neighbours look closest.
-      - Min-max scaling rescales each feature to lie between 0 and 1 using only the training minimum and maximum to avoid data leakage.
-      - k-NN slows down on large datasets and loses accuracy with many features as nearby points spread apart.
+      - Features with large numerical ranges can dominate Euclidean distance and change which neighbours look closest.
+      - Min-max scaling puts each training feature between 0 and 1 using only the training minimum and maximum.
+      - k-NN slows down on large datasets, and noisy features can hide the meaningful distances.
     explain: |
       ### Why feature scale changes who counts as a neighbour
 
-      In the vectors lesson, we saw that Euclidean distance squares each coordinate difference and adds them up. Suppose our support tickets now record **message length in characters** ($1000$ to $5000$) and **error count** ($0$ to $10$). A difference of $1200$ characters adds $1{,}440{,}000$ to the squared distance, while a difference of $6$ errors adds only $36$. Message length swamps error count. Even changing units from single characters to thousands of characters turns that $1200$ difference into $1.2$ (adding $1.44$ instead of $1{,}440{,}000$), which flips which tickets count as closest.
+      Suppose our tickets record **message length in characters** and **error count**. A difference of $1200$ characters adds $1{,}440{,}000$ to the squared distance. A difference of $6$ errors adds only $36$. If we record length in thousands of characters, that term drops to $1.44$, so we can get different neighbours just by changing units.
 
       ### Min-max scaling without data leakage
 
@@ -352,10 +352,10 @@ knowledge_points:
 
       $$x_j' = \frac{x_j - x_{j,\min}}{x_{j,\max} - x_{j,\min}}.$$
 
-      Every training value of feature $j$ now lies in $[0,1]$, so all features contribute on a comparable scale. Just as we learned in the train-test-split lesson, compute $x_{j,\min}$ and $x_{j,\max}$ from the **training set alone** and reuse those exact numbers on validation and test inputs. Scaling the whole dataset before splitting leaks test-set values into the training bounds.
+      Compute the bounds from the **training set alone** and reuse them on validation and test inputs. A held-out value outside the training bounds can scale below $0$ or above $1$. A constant training column has equal bounds, so the formula divides by zero. You can drop that column.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 265" aria-label="Left: unscaled support tickets with message characters on the horizontal axis from 1000 to 5000 and error count on the vertical axis from 0 to 10; among routine ticket A at (1000,0), urgent ticket B at (2200,10), and routine ticket C at (5000,4), query Q at (2200,4) has distance 6 to B, distance 1200 to A, and distance 2800 to C. Right: after min-max scaling both axes to [0,1], query Q at (0.3,0.4) is closest to A at (0,0) with distance 0.5, closer than B at (0.3,1.0) with distance 0.6 and C at (1.0,0.4) with distance 0.7.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 265" aria-label="Left: unscaled support tickets with message characters on the horizontal axis from 1000 to 5000 and error count on the vertical axis from 0 to 10; among routine ticket A at (1000,0), urgent ticket B at (2200,10), and routine ticket C at (5000,4), query Q at (2200,4) has distance 6 to B, about 1200 to A, and 2800 to C. Right: after min-max scaling both axes to [0,1], query Q at (0.3,0.4) is closest to A at (0,0) with distance 0.5, closer than B at (0.3,1.0) with distance 0.6 and C at (1.0,0.4) with distance 0.7.">
         <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#171717">
           <text x="165" y="22" text-anchor="middle" font-weight="700">Unscaled (characters swamp errors)</text>
           <path d="M55 210 H285 M55 210 V45" stroke="#737373" stroke-width="1.5" fill="#ffffff" fill-opacity="0"/>
@@ -394,7 +394,7 @@ knowledge_points:
       Even with scaled features, k-NN has two major limits:
 
       - **Prediction cost:** k-NN stores the entire training set and computes the distance from each new query to all $n$ training points across $d$ features, so prediction time grows with $n \times d$.
-      - **Many features (high dimensions):** Each extra feature adds another squared difference $(q_j - p_j)^2 \ge 0$ to the distance. When many extra features carry random variation unrelated to the target (called **noise**), they push points apart so even the $k$ nearest training points sit far from $x_0$. A simpler parametric model like linear regression can assign irrelevant features weights near $0$, whereas standard k-NN treats every feature equally in the distance sum, so k-NN's accuracy drops sharply as $d$ grows.
+      - **Many features (high dimensions):** Each extra feature adds a squared difference $(q_j-p_j)^2$ to the distance. If many features contain **noise**, random variation unrelated to the target, their differences can outweigh those of the useful features. Standard k-NN gives the features equal weight in the distance sum, so irrelevant features can make its predictions worse.
     worked: |
       Let's compare the nearest neighbour of query ticket $Q=(2200, 4)$ among three training tickets: $A=(1000, 0)$ (routine), $B=(2200, 10)$ (urgent), and $C=(5000, 4)$ (routine), before and after min-max scaling.
 
@@ -438,9 +438,9 @@ knowledge_points:
       - knnp-scaling-new-setting
 final: knn-explain
 summary: |
-  - A **k-nearest neighbours (k-NN)** predictor stores the training set and finds the $k$ training inputs $N_0$ closest to a new query $x_0$ by Euclidean distance $\|x_i - x_0\|_2$.
+  - A **k-nearest neighbours (k-NN)** predictor stores the training set and finds the $k$ training inputs closest to a new query $x_0$ by Euclidean distance $\|x_i-x_0\|_2$. Their indices form the neighbourhood $N_0$.
   - For classification, k-NN predicts the class with the largest share in $N_0$; for regression, it predicts the mean target $\hat y_0 = \frac{1}{k}\sum_{i \in N_0} y_i$.
   - The hyperparameter $k$ controls smoothness: $k=1$ gives $0$ training error when identical inputs share the same label, yet can be jagged on new data, while very large $k$ misses local patterns; choose $k$ by validation error.
-  - Because raw feature ranges distort Euclidean distance, rescale features using training-set statistics only, and remember that k-NN's prediction cost grows with dataset size and its accuracy drops in high dimensions.
+  - Rescale features using training-set statistics so the units do not decide which neighbours are closest. Noisy features can still hide useful distances, and prediction takes longer with more training examples.
 
   **Next:** Decision trees also build non-linear predictions without assuming a straight-line formula, but instead of storing every example they learn a compact tree of feature splits.

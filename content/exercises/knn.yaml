@@ -12,7 +12,7 @@ exercises:
       - id: a
         text: "It finds the $k$ closest training inputs to $x_0$ and predicts the class with the largest share among them."
         correct: true
-        feedback: "k-NN looks up the $k$ nearest training inputs under a distance function and takes a majority vote of their labels."
+        feedback: "The $k$ nearest neighbours get one vote each. The class with the most votes wins."
       - id: b
         text: "It multiplies $x_0$ by learned feature weights and adds a bias fitted during training."
         correct: false
@@ -27,7 +27,7 @@ exercises:
         text: "It always assigns $x_0$ the most frequent class in the entire training dataset."
         correct: false
         category: misunderstood_definition
-        feedback: "That only happens when $k$ equals the full training set size $n$; in general k-NN uses the $k$ nearest neighbours."
+        feedback: "At $k=n$, every training label gets a vote. With fewer neighbours, local votes can favour a different class."
     solution: "A k-NN classifier identifies the $k$ training inputs closest to $x_0$ and predicts the class that appears most often among those $k$ neighbours."
 
   - id: knnp-classify-self-explain
@@ -304,25 +304,25 @@ exercises:
     prompt: "How does a non-parametric method like k-NN regression differ from a parametric method like linear regression?"
     options:
       - id: a
-        text: "Linear regression assumes a fixed global functional form with a small set of learned weights, whereas k-NN makes no global shape assumption and predicts locally from nearby examples."
+        text: "Linear regression keeps a fixed set of fitted coefficients. k-NN makes predictions from stored training examples."
         correct: true
-        feedback: "Parametric models commit to a fixed formula with learned parameters; non-parametric k-NN adapts locally using stored examples."
+        feedback: "Adding more examples leaves the size of the coefficient vector unchanged for linear regression. The data k-NN stores grows."
       - id: b
-        text: "Linear regression has no hyperparameters, whereas k-NN learns its optimal $k$ by gradient descent."
+        text: "Linear regression adds a coefficient for each new example. k-NN keeps only $k$ once it has been chosen."
         correct: false
         category: misunderstood_definition
-        feedback: "k-NN does not learn $k$ by gradient descent; $k$ is a hyperparameter chosen by validation."
+        feedback: "The feature count determines how many coefficients linear regression needs. k-NN still needs the examples after $k$ is chosen."
       - id: c
-        text: "k-NN regression always achieves lower test MSE than linear regression, even when the true relationship is linear."
+        text: "Both fit a single set of coefficients for all predictions. k-NN fits its coefficients using only $k$ examples."
         correct: false
         category: incorrect_reasoning
-        feedback: "When the true relationship is linear, linear regression typically beats k-NN because its assumption matches the truth."
+        feedback: "k-NN chooses a neighbourhood for each query and averages its targets. It doesn't fit coefficients for the whole dataset."
       - id: d
-        text: "k-NN regression can only be used with one input feature, whereas linear regression works with many features."
+        text: "Linear regression fits one set of coefficients. k-NN fits a new set for each query using the closest examples."
         correct: false
         category: misunderstood_definition
-        feedback: "k-NN works with feature vectors in $\\mathbb{R}^d$ for any dimension $d$, though accuracy drops when $d$ is large."
-    solution: "Linear regression is parametric because it assumes a linear formula with learned weights; k-NN is non-parametric because it assumes no global shape and averages local training targets."
+        feedback: "The query determines which targets enter the average. Standard k-NN regression averages those targets directly."
+    solution: "With the same features, linear regression keeps the same number of coefficients as the dataset grows. k-NN keeps the examples and predicts from the targets of the nearest ones."
 
   - id: knnp-regress-extrapolate
     dimension: math
@@ -351,7 +351,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "Complete the return line of this plain Python k-NN regression function so it returns the mean target of the $k$ nearest training examples. Use `target` (or `y`, or `item[1]`) to read each neighbour's target."
+    prompt: "Complete the return line so this Python k-NN function returns the mean target of the $k$ nearest training examples. Assume $k$ is between one and the number of training examples, inclusive. Use `target`, `y` or `item[1]` to read a neighbour's target."
     code: |
       def knn_regress(train, query, k):
           def sq_dist(a, b):
@@ -454,7 +454,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: "$k=1$ can predict on any new point, but its high validation error ($26\\%$) showed it was a worse choice than $k=5$."
-    solution: "A k-NN classifier with $k=1$ gets $0\\%$ training error merely by matching each training point to itself. Hyperparameters like $k$ are chosen by lowest validation error, which was $12\\%$ at $k=5$."
+    solution: "With distinct training inputs, $k=1$ gets $0\\%$ training error by matching each input to itself. The lowest error on held-out validation tickets was $12\\%$ at $k=5$."
 
   - id: knnp-choose-k-error-rate-template
     dimension: math
@@ -490,10 +490,10 @@ exercises:
 
       | $k$ | Training error | Validation error | Test error |
       |---:|---:|---:|---:|
-      | $1$ | $0\\%$ | $24\\%$ | not run |
-      | $3$ | $9\\%$ | $15\\%$ | not run |
-      | $7$ | $14\\%$ | $11\\%$ | $12\\%$ |
-      | $15$ | $22\\%$ | $19\\%$ | not run |
+      | $1$ | $0\%$ | $24\%$ | not run |
+      | $3$ | $9\%$ | $15\%$ | not run |
+      | $7$ | $14\%$ | $11\%$ | $12\%$ |
+      | $15$ | $22\%$ | $19\%$ | not run |
 
       Which value of $k$ should the engineer choose, and what final held-out error should they report?
     options:
@@ -564,7 +564,7 @@ exercises:
         text: "With $2{,}000$ records, $k$ must be at least $100$ for Euclidean distance to be valid."
         correct: false
         category: incorrect_reasoning
-        feedback: "Euclidean distance is valid for any $k \\ge 1$; the mistake is trusting $k=1$'s training error instead of checking validation error."
+        feedback: "Euclidean distance compares two vectors independently of $k$. Validation tells us whether copying one neighbour's label works on new data."
     solution: "Because every distinct training record is at distance $0$ from itself, k-NN with $k=1$ always gets $0\\%$ training error. You must score candidate values of $k$ on a held-out validation set."
 
   - id: knnp-choose-k-new-setting
@@ -573,28 +573,28 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A content-moderation dataset has two overlapping classes with some mislabelled training posts. As you sweep $k$ from $1$ up to $n$ (the full training set size), what pattern do you typically expect for training error and validation error?"
+    prompt: "A k-NN classifier routes posts into two overlapping categories. Some training posts are mislabelled. Its validation error is lower at a moderate $k$ than at $k=1$ or when $k$ is the whole training set size. What could explain these results?"
     options:
       - id: a
-        text: "Training error starts at $0\\%$ at $k=1$ and rises with $k$, while validation error starts high at $k=1$, drops to a minimum at a moderate $k$, and rises again at very large $k$."
+        text: "A single mislabelled neighbour can sway $k=1$. With all the neighbours voting, overall class counts can hide local patterns."
         correct: true
-        feedback: "That matches the classic U-shaped validation curve: small $k$ chases label quirks, moderate $k$ smooths them, and huge $k$ blurs away local structure."
+        feedback: "A moderate neighbourhood can make unusual labels less influential and still use examples near the query."
       - id: b
-        text: "Both training error and validation error decrease steadily as $k$ grows from $1$ to $n$."
+        text: "An intermediate $k$ changes how distances are measured, so it puts more emphasis on the informative features."
         correct: false
         category: incorrect_reasoning
-        feedback: "Training error rises from $0\\%$ as $k$ grows, and validation error rises again once $k$ becomes too large."
+        feedback: "Changing $k$ changes the number of neighbours that vote. It leaves the distance rule unchanged."
       - id: c
-        text: "Training error is U-shaped, while validation error is always lowest at $k=1$."
+        text: "The intermediate model can remove mislabelled examples from the training set before finding its nearest neighbours."
         correct: false
         category: incorrect_reasoning
-        feedback: "With overlapping classes and mislabelled posts, $k=1$ copies those mistakes on nearby queries and gives high validation error."
+        feedback: "The training examples stay the same. More neighbours can give a wrong label less influence in a vote."
       - id: d
-        text: "Validation error stays constant for all $k$ because the training set does not change."
+        text: "$k=1$ uses the overall class counts. The model that uses all neighbours copies just the closest training label."
         correct: false
         category: misunderstood_definition
-        feedback: "Changing $k$ changes the neighbourhood size and decision boundary, which directly changes validation error."
-    solution: "Training error starts at $0\\%$ for $k=1$ and increases with $k$. Validation error is typically U-shaped: high at $k=1$ (sensitive to mislabelled points), lowest at a moderate $k$, and high again when $k$ is too large."
+        feedback: "At $k=1$, only the closest label votes. Using all neighbours counts every training label."
+    solution: "At $k=1$, a single wrong label can decide the prediction. A moderate $k$ can reduce that effect by adding nearby votes. At the largest $k$, votes from the whole dataset can drown out what is near the query."
 
   # --- Step 4: knn-scaling-limits ---
   - id: knn-scaling-limits-basics
@@ -606,14 +606,14 @@ exercises:
     prompt: "Why should you rescale features before running k-NN with Euclidean distance?"
     options:
       - id: a
-        text: "Features with much larger numerical ranges dominate the sum of squared differences, so smaller-range features barely affect who counts as a neighbour."
+        text: "Features with much larger ranges can dominate squared distances, leaving other features little influence over which points are nearest."
         correct: true
         feedback: "Euclidean distance squares raw coordinate differences, so unit choice and numerical range control which neighbours look closest."
       - id: b
         text: "Euclidean distance is mathematically undefined when two features use different units."
         correct: false
         category: misunderstood_definition
-        feedback: "The formula still produces a number, but the large-scale feature swamps the small-scale one."
+        feedback: "We can compute the distance. The units can make one feature's squared difference much larger than another's."
       - id: c
         text: "Rescaling reduces the number of training examples stored by k-NN."
         correct: false
@@ -624,7 +624,7 @@ exercises:
         correct: false
         category: incorrect_reasoning
         feedback: "You still need to choose $k$ with a validation set after scaling."
-    solution: "Because Euclidean distance sums squared coordinate differences, a feature measured in thousands swamps a feature measured in single digits unless both are rescaled to comparable ranges."
+    solution: "Euclidean distance adds the squared coordinate differences. Rescaling gives a feature measured in single digits a chance to influence the result alongside a feature measured in thousands."
 
   - id: knnp-scaling-self-explain
     dimension: conceptual
@@ -718,9 +718,9 @@ exercises:
     prompt: "A k-NN classifier works well using $3$ informative event features. A team appends $50$ extra event columns that are pure random noise, scales all $53$ columns to $[0,1]$, and re-evaluates on the validation set. What is most likely to happen?"
     options:
       - id: a
-        text: "Validation accuracy drops sharply because the $50$ noisy dimensions dominate Euclidean distances and push truly similar points apart."
+        text: "Validation accuracy can drop because differences in the noise columns can outweigh differences in the informative features."
         correct: true
-        feedback: "In high dimensions with irrelevant features, Euclidean distance reflects noise across many coordinates, so neighbourhoods stop being local."
+        feedback: "A large contribution from the noise columns can make examples that are similar on useful features look far apart."
       - id: b
         text: "Validation accuracy stays unchanged because k-NN automatically sets zero weight on irrelevant features."
         correct: false
@@ -730,13 +730,13 @@ exercises:
         text: "Prediction becomes faster because points are spread out in more dimensions."
         correct: false
         category: incorrect_reasoning
-        feedback: "Prediction cost grows with $n \\times d$, so adding $50$ features makes every query slower as well as less accurate."
+        feedback: "Scanning the training set now requires comparing another $50$ coordinates for every distance."
       - id: d
         text: "Min-max scaling removes all noise from the $50$ extra columns."
         correct: false
         category: misunderstood_definition
         feedback: "Min-max scaling puts every column on $[0,1]$, giving each noisy column the same range as an informative column."
-    solution: "Standard Euclidean k-NN treats all scaled features equally. Adding $50$ noisy dimensions inflates distances, ruins local neighbourhoods, and increases prediction cost."
+    solution: "Euclidean distance includes the squared differences from all $53$ features. The noise can alter which examples get to vote, even when those examples are less similar on the three meaningful features."
 
   - id: knnp-scaling-debug
     dimension: implementation
@@ -744,7 +744,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: "This plain Python snippet prepares training and validation features for k-NN, but it has a data-leakage bug. Select the buggy line and the fix."
+    prompt: "This Python code scales training and validation features for k-NN. Assume every training column has a nonzero range. Select the line that causes data leakage and choose a fix."
     code: |
       def minmax_scale_split(train_x, val_x):
           d = len(train_x[0])
@@ -804,10 +804,10 @@ exercises:
     role: core
     difficulty: 2
     est_minutes: 3
-    prompt: "Explain in your own words: (1) how k-NN makes a prediction for classification and for regression, (2) why $k=1$ gives $0$ training error yet we choose $k$ using a validation set, and (3) why features should be rescaled using training-set statistics only."
+    prompt: "Assume the training inputs are all distinct. Explain how k-NN predicts classes and numbers, why we choose $k$ with a validation set even when $k=1$ has no training errors, and why scaling bounds should come from the training set alone."
     rubric:
       - id: predict-rule
-        criterion: "Explain that k-NN finds the $k$ closest training inputs to a query under a distance function, predicting the largest class share (majority vote) for classification and the mean target for regression."
+        criterion: "Explain that k-NN finds the $k$ closest training inputs to a query under a distance function, predicting the most frequent class or averaging numerical targets."
         weight: 1
         required: true
       - id: choose-k
@@ -819,7 +819,7 @@ exercises:
         weight: 1
         required: true
       - id: limits-extra
-        criterion: "Mention that k-NN's prediction cost grows with training set size or that accuracy drops in high dimensions."
+        criterion: "Mention that k-NN's prediction cost grows with training set size or that many irrelevant features can hide meaningful distances."
         weight: 0.5
         required: false
     exemplar: "Given a new input, k-NN finds the $k$ closest training inputs under a distance such as Euclidean distance; it predicts the class with the largest share for classification and the mean of their targets for regression. At $k=1$, every distinct training point is its own nearest neighbour at distance $0$, giving $0$ training error even when the jagged boundary performs poorly on new data, so we select $k$ using the lowest validation error. Because features with larger numerical ranges dominate Euclidean distance, we rescale features (for example with min-max scaling) using minimums and maximums computed from the training set alone so held-out data never leaks into preprocessing."
@@ -839,7 +839,7 @@ exercises:
         weight: 1
         required: true
       - id: majority-share
-        criterion: "Explain that it predicts the class with the largest share (majority vote) among those $k$ neighbours."
+        criterion: "Explain that it predicts the class with the most votes among those $k$ neighbours."
         weight: 1
         required: true
     exemplar: "The k-NN classifier finds the $k$ training inputs closest to $x_0$ under a chosen distance, usually Euclidean distance, and predicts the class with the largest share among those $k$ neighbours."
@@ -904,10 +904,10 @@ exercises:
         weight: 1
         required: true
       - id: non-parametric
-        criterion: "Explain that it is non-parametric because it assumes no fixed global functional form with a small set of learned parameters."
+        criterion: "Explain that k-NN builds predictions from the stored examples without fitting a fixed-size set of parameters."
         weight: 1
         required: true
-    exemplar: "k-NN regression finds the $k$ closest training inputs to $x_0$ and predicts the mean of their numerical targets. It is non-parametric because it assumes no fixed global formula with a small set of learned weights and instead builds predictions locally."
+    exemplar: "For a new input, k-NN regression finds its $k$ nearest training examples and predicts the mean of their targets. It is non-parametric because it keeps the training examples instead of reducing them to a fixed number of fitted coefficients."
 
   - id: knnp-recall-regression-contrast
     dimension: conceptual
@@ -977,7 +977,7 @@ exercises:
     knowledge_point: knn-choose-k
     difficulty: 1
     est_minutes: 0.5
-    prompt: "On a dataset of $n = 200$ training examples, which value of $k$ makes a k-NN regressor predict the exact same number (the overall training mean) for every possible query input?"
+    prompt: "A k-NN regressor has $n=200$ training examples. Which $k$ guarantees it predicts the overall training mean for every query, whatever the training targets are?"
     options:
       - id: a
         text: "$k = n$, the full training set size"
@@ -986,11 +986,11 @@ exercises:
       - id: b
         text: "$k = 1$"
         correct: false
-        feedback: "$k=1$ copies the single closest training point, so predictions vary across inputs."
+        feedback: "$k=1$ copies one target. That target can differ from the overall mean."
       - id: c
         text: "$k = 3$"
         correct: false
-        feedback: "$k=3$ averages three local neighbours, which depends on where the query sits."
+        feedback: "The mean of three neighbours' targets can differ from the mean of all $200$."
     solution: "When $k = n$, every training example is in $N_0$ for every query, so k-NN regression always outputs the overall training mean."
 
   - id: knnp-recall-choose-k-contrast2
@@ -1042,10 +1042,10 @@ exercises:
     knowledge_point: knn-scaling-limits
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Which limitation directly affects k-NN as the number of stored training examples $n$ grows to millions?"
+    prompt: "A k-NN predictor scans all $n$ stored training examples, each with $d$ features, for every query. What happens as $n$ grows to millions?"
     options:
       - id: a
-        text: "Prediction time grows with $n \\times d$ because each query is compared against the stored training set."
+        text: "Computing the distances takes work proportional to $n \\times d$."
         correct: true
         feedback: "k-NN defers its work to prediction time, scanning stored training examples for every new query."
       - id: b
@@ -1056,7 +1056,7 @@ exercises:
         text: "The training error at $k=1$ can no longer reach $0\\%$."
         correct: false
         feedback: "With distinct inputs, $k=1$ still matches every training point to itself regardless of $n$."
-    solution: "Because k-NN stores the training set and measures distances at query time, prediction cost scales with $n \\times d$."
+    solution: "Each distance uses $d$ coordinates. Computing $n$ distances takes work proportional to $n \\times d$."
 
   - id: knnp-recall-scaling-formula
     dimension: math
@@ -1192,7 +1192,7 @@ exercises:
     role: review
     difficulty: 2
     est_minutes: 3
-    prompt: "This plain Python k-NN classifier is supposed to pick the $k$ nearest training examples, but it picks the wrong ones. Select the buggy line and the fix."
+    prompt: "This Python k-NN classifier picks the wrong training examples. Select the buggy line and a fix that works for every valid $k$."
     code: |
       def knn_classify(train, query, k):
           def sq_dist(a, b):

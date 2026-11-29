@@ -16,7 +16,7 @@ knowledge_points:
     title: Judge predictions on new houses
     tldr: |
       - We score the chosen model once on test houses it has never seen.
-      - That score speaks for future houses only if sales are unrelated and the market stays the same.
+      - Independent sales from an unchanged market make the score useful for future houses.
       - These two assumptions together are called i.i.d.
       - Even then, the score is only an estimate of future error, and more test houses make it steadier.
     explain: |
@@ -131,7 +131,7 @@ knowledge_points:
     title: Keep related examples together
     tldr: |
       - If one sale appears twice, one copy can land in training and the other in testing.
-      - The model then just recognises the house, so the score looks better than it should.
+      - The model can recognise the house, making the score look better than it should.
       - Keeping all records of a house in the same group fixes this.
       - For predicting future sales, we also train on earlier sales and test on later ones.
     explain: |

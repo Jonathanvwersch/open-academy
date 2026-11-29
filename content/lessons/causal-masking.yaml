@@ -29,7 +29,7 @@ knowledge_points:
 
       ### The problem with looking ahead
 
-      Plain attention lets every position attend to every position. So "cat" can give weight to "sat", the very word it must guess. A model trained this way learns to copy the next word from its input. When it later writes new text, there's no next word to copy, so its guesses fall apart.
+      Plain attention lets every position attend to every position. So "cat" can give weight to "sat", the very word it must guess. The model can earn a low training loss by copying the answer from later in the input. When the model writes new text, that next word isn't available to copy.
 
       ### Which positions each word may see
 

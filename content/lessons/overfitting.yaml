@@ -17,8 +17,8 @@ knowledge_points:
     tldr: |
       - A model's flexibility is how far its curve can bend to follow the data.
       - Too little flexibility misses the real pattern, which is called underfitting.
-      - Too much makes the curve copy every training price, which fails on new houses and is called overfitting.
-      - We spot this by measuring the average error on validation houses the model never trained on.
+      - A very flexible curve can follow quirks in the training prices and make worse predictions on new houses. This is overfitting.
+      - We check for this by measuring error on validation houses held out of training.
     explain: |
       ### Three shapes for predicting prices
 
@@ -131,9 +131,9 @@ knowledge_points:
     key_prereqs: [train-test-split]
     title: "Compare training and validation errors"
     tldr: |
-      - High training error means the model misses the pattern, which is underfitting.
-      - Low training error with much higher validation error means it copied details, which is overfitting.
-      - The gap is how much higher the validation error is than the training error.
+      - High training error can indicate underfitting.
+      - Low training error with much higher validation error can indicate overfitting.
+      - The gap is validation error minus training error.
       - A good fit needs both errors low, because two high errors can still have a small gap.
     explain: |
       ### Compare mistakes on training and validation houses
@@ -175,7 +175,7 @@ knowledge_points:
 
       ### Measure how much worse validation predictions are
 
-      The **error gap** measures how much worse validation predictions are than training predictions. Calculate both errors the same way so we can compare them fairly.
+      The **error gap** compares validation error with training error. Calculate both errors the same way so we can compare them fairly.
 
       $$\text{gap}=\text{validation error}-\text{training error}$$
 
@@ -217,7 +217,7 @@ knowledge_points:
     title: "Choose when to stop training"
     tldr: |
       - A learning curve shows the training and validation errors after each pass through the training data.
-      - If training error keeps falling while validation error starts rising, the model has begun to overfit.
+      - Falling training error with rising validation error suggests overfitting.
       - So we keep the saved copy with the lowest validation error, and only then score it on the test houses.
     explain: |
       ### Watch predictions change during training
@@ -296,7 +296,7 @@ knowledge_points:
 
       3. **Keep that saved copy.** The last copy's lower training error is not a reason to prefer it. We need the copy that predicts validation houses best.
 
-      We stop at epoch 5 because continuing made validation predictions worse. The test houses we set aside at the start have not been used to make that decision.
+      We keep the epoch 5 checkpoint because later training made validation predictions worse. The test houses we set aside at the start have not been used to make that decision.
     problems:
       [
         ovf-curve-basics,

@@ -536,16 +536,18 @@ exercises:
         min: 10
         max: 18
         step: 2
-    prompt:
-      Saved house models at epochs {{=e-1}}, {{=e}} and {{=e+1}} have validation errors {{=v+3}}, {{=v}} and
-      {{=v+5}}. Their training errors are 8, 5 and 2 respectively, all in thousands of dollars. Which saved epoch
-      should we keep? Give its epoch number.
+    prompt: |
+      Three saved house models have these errors, in thousands of dollars. Which model should we keep? Give its epoch number.
+
+      | Epoch | Training error | Validation error |
+      | --- | --- | --- |
+      | {{=e+mod(e+v,3)-1}} | {{=8-3*mod(e+v,3)}} | {{=mod(e+v,3)==0 ? v+3 : (mod(e+v,3)==1 ? v : v+5)}} |
+      | {{=e+mod(e+v+1,3)-1}} | {{=8-3*mod(e+v+1,3)}} | {{=mod(e+v+1,3)==0 ? v+3 : (mod(e+v+1,3)==1 ? v : v+5)}} |
+      | {{=e+mod(e+v+2,3)-1}} | {{=8-3*mod(e+v+2,3)}} | {{=mod(e+v+2,3)==0 ? v+3 : (mod(e+v+2,3)==1 ? v : v+5)}} |
     answer_expr: e
     tolerance:
       abs: 0.01
-    solution:
-      Keep epoch {{= e }}, whose validation error {{= v }} is the lowest of the three. Falling training errors
-      do not make the last version the best choice.
+    solution: Keep the model from epoch {{=e}}. Its validation error of {{=v}} thousand dollars is the lowest. The table's training errors tell us how well each model fits the data it learned from.
   - id: ovfp-late-gap
     dimension: conceptual
     type: numeric
@@ -777,12 +779,12 @@ exercises:
     knowledge_point: ovf-error-gap
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A model's training error is almost zero, but its validation error is far higher. Which description fits this model?"
+    prompt: "A model has nearly zero training error but much higher validation error on similar houses. Which possibility is consistent with these scores?"
     options:
       - id: a
-        text: "Its predictions would change a lot if it were fitted to a different training sample."
+        text: "Its predictions might change a lot if it were fitted to a different training sample."
         correct: true
-        feedback: "A large gap with near-zero training error means the fitted shape follows the particular training houses."
+        feedback: "A large gap with near-zero training error can be a sign the model follows details specific to the training houses."
       - id: b
         text: "It systematically misses bends in its training data."
         correct: false
@@ -791,7 +793,7 @@ exercises:
         text: "The validation houses must be mislabelled, since the model fits the training houses well."
         correct: false
         feedback: "Mislabelled houses can raise validation error, but a near-zero training error with a large gap is the usual sign the model fits its training sample too closely. Check by refitting on different houses."
-    solution: "The fitted shape follows the particular training houses, so its predictions would change if it were fitted to a different sample."
+    solution: "The gap suggests the model may follow details specific to the training houses. Refitting on a different sample lets you check how sensitive its predictions are."
   - id: ovf-recall-gap-formula
     dimension: math
     type: expression

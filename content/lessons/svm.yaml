@@ -108,7 +108,7 @@ knowledge_points:
 
       Tickets at $(1,1)$ and $(2,2)$ stay in the standard queue. Tickets at $(6,2)$ and $(7,3)$ need escalation. The solid line at four flagged phrases separates them. The dashed lines show the edges two units away. If we moved the boundary to three flagged phrases, $(2,2)$ would leave only one unit of room, so the whole band would have to be narrower.
 
-      The **support vectors** of a hard-margin SVM are the training vectors at the gap's edges. Here the vectors are pairs of ticket counts. Rings mark the two that set the size of the gap.
+      The **support vectors** help determine the gap. In a hard-margin SVM they lie on its edges. Here the rings mark the two tickets that set the size of the gap.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 248" aria-label="Four tickets are plotted by flagged phrases and thread replies. A vertical boundary at four lies midway between dashed margin edges at two and six, where the two ringed support vectors sit.">

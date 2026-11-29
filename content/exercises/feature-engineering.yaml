@@ -360,7 +360,7 @@ exercises:
     difficulty: 2
     est_minutes: 1
     prompt: |-
-      A timing model uses separate features for input word count and output word count. At fixed input length, every extra output word adds more time to the prediction for long inputs than for short inputs. Which additional feature can give a linear model this behavior?
+      A timing model uses separate features for the input word count and the requested output word count. Every extra requested output word should add more time to the prediction for a long input than for a short one. Which additional feature lets a linear model do that?
     solution: |-
       The product of the two counts changes by the input word count whenever output grows by one word.
     type: mc
@@ -387,7 +387,7 @@ exercises:
     difficulty: 3
     est_minutes: 1.5
     prompt: |-
-      A timing model predicts milliseconds for a translation request. Its bias is $1$ millisecond, its weight on the input word count is $2$, and its weight on the product of input and output word counts is $3$. There are no other features. If the output stays at $4$ words, by how many milliseconds does the prediction increase when the input grows from $3$ to $4$ words?
+      A timing model predicts how long it takes to write a reply of a specified length. Its bias is $1$ millisecond. It has weight $2$ on the input word count and weight $3$ on the product of the input and requested reply word counts. There are no other features. If the requested reply stays at $4$ words, by how many milliseconds does the prediction increase when the input grows from $3$ to $4$ words?
     solution: |-
       One extra input word adds $2$ milliseconds from the raw input term. The product grows by $4$, adding $3\times4=12$ milliseconds, so the total increase is $14$ milliseconds.
     type: numeric
@@ -741,7 +741,7 @@ exercises:
     difficulty: 1
     est_minutes: 0.5
     prompt: |-
-      A linear model predicts request time. Its bias $b$ is in milliseconds. Its only feature is the interaction between the number of words in the request $x$ and the number of words in the reply $u$. Its weight on that feature is $w$. Type the prediction in terms of `b`, `w`, `x` and `u`. Use `*` for multiplication.
+      A linear model predicts request time. Its bias $b$ is in milliseconds. Its only feature is the interaction between the input word count $x$ and the requested reply word count $u$. Its weight on that feature is $w$. Type the prediction in terms of `b`, `w`, `x` and `u`. Use `*` for multiplication.
     solution: |-
       Multiply the two counts to get the interaction feature, multiply by its weight and add the bias.
     type: expression

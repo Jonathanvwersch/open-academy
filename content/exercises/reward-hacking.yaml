@@ -710,10 +710,10 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A model that summarises articles of about $500$ words is trained with RLHF. Over training, its reward model score rises from $1$ to $4$, its average summary grows from $60$ to $400$ words, and a stronger judge's rating of held-out summaries falls from $7$ to $5$. What is the most likely explanation?
+    prompt: A model that summarises articles of about $500$ words is trained with RLHF. Over training, its reward model score rises from $1$ to $4$, its average summary grows from $60$ to $400$ words, and a stronger judge's rating of held-out summaries falls from $7$ to $5$. Which hypothesis fits these observations and could be checked by reading the summaries?
     options:
       - id: a
-        text: The reward model overrates long summaries, and the policy has learned to pad them.
+        text: The reward model may overrate long summaries, and the policy may have learned to pad them.
         correct: true
         feedback: The falling ratings and near-article-length summaries make padding a plausible explanation. Read the summaries to check for unnecessary text.
       - id: b

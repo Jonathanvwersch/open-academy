@@ -12,7 +12,7 @@ where_this_fits: |
 
   A language model reads and writes text, and it splits text into small pieces called tokens. An embedding is a list of numbers, a vector, that the model uses to stand for one token. The model keeps one vector for every token it knows, as the rows of a table.
 
-  Why do we need it? A model works by doing arithmetic, but an ID is only a label, so arithmetic on IDs means nothing. An embedding gives each token numbers that the model adjusts as it learns, so tokens used in similar ways tend to get vectors pointing in similar directions.
+  Why do we need it? A token's ID tells the model which piece of text it received. Its embedding gives the model numbers it can adjust as it learns. Tokens used in similar contexts can end up with vectors that point in similar directions.
 knowledge_points:
   - id: emb-lookup-table
     key_prereqs: [tokenization, matrices]
@@ -26,7 +26,7 @@ knowledge_points:
 
       We start from what tokenization gives us, a list of token IDs. Real tokenizers often split words into smaller pieces, but to keep the numbers small we'll use a toy vocabulary where each whole word is one token. Its four words are "cat", "on", "sat" and "the", enough for "the cat sat on". We number them alphabetically, so cat is 1, on is 2, sat is 3 and the is 4.
 
-      The model keeps a table with one row per token, and every row is a vector of 2 numbers. We call this table $E$. To find the vector for cat, we go to the row for its ID, row 1, and read off $(2,1)$, shown in blue.
+      The model keeps a table with one row per token, and every row is a vector of 2 numbers. We call this table $E$. To find the vector for "cat", we look up its ID and read row 1, which is $(2,1)$. That row is blue in the picture.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" aria-label="The embedding table E with one row per token: ID 1 cat (2, 1), ID 2 on (1, 3), ID 3 sat (0, 2), ID 4 the (3, 1). The row for cat, ID 1, is highlighted in blue and an arrow reads it off as the green embedding of cat, (2, 1). E is a 4 by 2 matrix">
@@ -203,7 +203,7 @@ knowledge_points:
 
       ### One vector per token, whatever the context
 
-      As the first step showed, the table gives a token the same vector wherever it appears. So "bank" in "river bank" and in "bank account" gets one vector that has to cover both meanings, and the vector doesn't say where in the sentence the token sits either. Later parts of a language model fix this by computing new vectors from these, which take in the neighbouring tokens and positions. The stored rows of $E$ stay the same.
+      Look up "bank" in "river bank" and "bank account" and you get the same vector. Later layers can use nearby words and their positions to build different vectors for the two uses of "bank". The stored rows of $E$ stay the same.
 
       ### Comparing two embeddings
 

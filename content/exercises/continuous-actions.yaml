@@ -460,7 +460,7 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: >-
-      A cache-sizing controller using a Gaussian policy samples an action $a$ that lands exactly on its current mean $\mu_\theta(s)$, and receives a much higher return than its baseline ($G-b=+50$). How does one REINFORCE-with-baseline step change the mean parameter $\theta_\mu$?
+      A cache-sizing controller uses a Gaussian policy with fixed standard deviation. It samples an action $a$ exactly at the current mean $\mu_\theta(s)$ and sees a return $50$ above baseline. How does a REINFORCE update using just this sample change the mean parameter $\theta_\mu$?
     options:
       - id: a
         text: It does not change $\theta_\mu$ at all, because $a-\mu_\theta(s)=0$ makes $\nabla_{\theta_\mu}\ln\pi_\theta(a\mid s)=0$.
@@ -658,9 +658,9 @@ exercises:
       In a continuous-action policy-gradient implementation, why do practitioners clamp the log standard deviation $\theta_\sigma$ above a minimum value?
     options:
       - id: a
-        text: Letting $\sigma$ approach zero stops exploration and causes the $1/\sigma^2$ factor in the mean gradient to blow up updates.
+        text: With very small $\sigma$, actions cluster near the mean, and the $1/\sigma^2$ factor can make mean updates unstable.
         correct: true
-        feedback: Tiny $\sigma$ both collapses exploration around the current mean and inflates $(a-\mu)/\sigma^2$, making training unstable.
+        feedback: Tiny $\sigma$ concentrates samples near the mean. The gradient $(a-\mu)/\sigma^2$ can still be large.
       - id: b
         text: Clamping $\theta_\sigma$ above a minimum forces all sampled actions to stay inside a bounded interval $[a_{\min},a_{\max}]$.
         correct: false
@@ -677,7 +677,7 @@ exercises:
         category: misunderstood_definition
         feedback: Every Gaussian distribution has a single peak regardless of its standard deviation.
     solution: >-
-      If $\theta_\sigma$ drops too low, $\sigma=e^{\theta_\sigma}$ shrinks toward zero, ending exploration and making the $1/\sigma^2$ factor in the mean gradient huge. Clamping $\theta_\sigma$ prevents both failure modes.
+      As $\sigma=e^{\theta_\sigma}$ shrinks, samples cluster near the mean. A sample one standard deviation away still has a mean-gradient magnitude of $1/\sigma$. A lower clamp keeps the spread from collapsing and limits this source of instability.
 
   - id: ca-step-code-read
     dimension: implementation
@@ -741,9 +741,9 @@ exercises:
       A cloud-routing task has two equally good continuous rate adjustments, $a=-5$ and $a=+5$, while adjustments near $a=0$ cause severe queue timeouts. Why is a single Gaussian policy a poor fit for this task?
     options:
       - id: a
-        text: A Gaussian density has only one peak, so placing density on both $-5$ and $+5$ also puts high density on the bad actions near $0$.
+        text: Giving both good actions high density also gives high density to the actions between them.
         correct: true
-        feedback: Because a Gaussian is unimodal and peaks at its mean, stretching it to cover $-5$ and $+5$ puts its peak right over $0$.
+        feedback: A Gaussian has one peak. Its density between two actions is at least as high as the lower of their two densities.
       - id: b
         text: A Gaussian policy can only sample positive numbers, so it can never choose $a=-5$.
         correct: false
@@ -760,7 +760,7 @@ exercises:
         category: incorrect_reasoning
         feedback: The formula $(a-\mu)/\sigma^2$ works identically for positive and negative actions.
     solution: >-
-      A Gaussian distribution has a single peak at $\mu$. Covering both $a=-5$ and $a=+5$ forces a wide bell centred near $0$, which puts the highest density on the bad actions in the middle.
+      A single Gaussian has one peak. If its density is high near both $-5$ and $+5$, it is also high between them, where the actions cause timeouts.
 
   - id: ca-rev-clipping
     dimension: conceptual
@@ -769,29 +769,29 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: >-
-      A server-scaling controller requires its continuous rate cap to lie in $[0,10]$, so the developer draws $a$ from a Gaussian policy $\pi_\theta(a\mid s)$ and clips $a$ into $[0,10]$ before sending it to the server. What practical issue does naive clipping introduce?
+      A controller samples a rate cap from a Gaussian policy, then clips it to the allowed range $[0,10]$. The developer feeds the clipped value into the original Gaussian to score the executed action. Why can that score be wrong at the endpoints?
     options:
       - id: a
-        text: Values outside $[0,10]$ pile up at the endpoints $0$ and $10$, so the executed action distribution no longer matches the unclipped Gaussian density used in $\ln\pi_\theta$.
+        text: Each endpoint gets the probability from a whole tail of the original distribution.
         correct: true
-        feedback: Clipping alters the effective distribution near the boundary while the raw Gaussian formula ignores that change.
+        feedback: Every raw sample below the lower bound becomes the lower endpoint, and every sample above the upper bound becomes the upper endpoint.
       - id: b
-        text: Clipping makes $\sigma=e^{\theta_\sigma}$ become negative whenever an action hits $0$.
+        text: Each endpoint gets the probability of sampling exactly that same raw value.
         correct: false
         category: math_error
-        feedback: Clipping the sampled action does not change the positivity of $e^{\theta_\sigma}$.
+        feedback: A Gaussian puts zero probability on any exact raw value. Clipping can still give the endpoint positive probability by sending a range of raw samples there.
       - id: c
-        text: Clipping makes the Gaussian log-density equal to zero for every action inside $(0,10)$.
+        text: Each endpoint gets half of the total probability outside the allowed range.
         correct: false
         category: misunderstood_definition
-        feedback: Inside $(0,10)$ the Gaussian log-density retains its usual value; the mismatch occurs at the clipped boundaries.
+        feedback: The tails need not have equal probabilities. Each tail sends all of its samples to its own endpoint.
       - id: d
-        text: Clipping prevents the policy from computing $\mu_\theta(s)$ from the state features.
+        text: Each endpoint gets its old density divided by the probability of landing in range.
         correct: false
         category: incorrect_reasoning
-        feedback: The mean $\mu_\theta(s)$ is computed before sampling and is unaffected by clipping the sampled action.
+        feedback: Dividing by the in-range probability conditions on a raw sample falling in range. Clipping keeps the out-of-range samples and moves them onto the endpoints.
     solution: >-
-      Because a Gaussian assigns nonzero density outside $[0,10]$, clipping maps all out-of-range samples onto the boundaries $0$ and $10$, changing the effective action distribution relative to the unclipped Gaussian density.
+      The probability of executing $0$ comes from raw samples at or below $0$. The probability of executing $10$ comes from raw samples at or above $10$. A density evaluated at a single endpoint does not give the probability of that tail.
 
   - id: ca-rev-sample-num
     dimension: math
@@ -800,7 +800,7 @@ exercises:
     difficulty: 1
     est_minutes: 2
     prompt: >-
-      A Gaussian policy for a batch-size controller has mean $\mu=12$ and log standard deviation $\theta_\sigma=0$. If the standard normal noise draw is $\varepsilon=-2.5$, what continuous action $a$ does the policy sample?
+      A Gaussian policy for adjusting a server's request-rate cap has mean $\mu=12$ and log standard deviation $\theta_\sigma=0$. If the standard normal noise draw is $\varepsilon=-2.5$, what adjustment $a$ does it sample?
     answer: 9.5
     tolerance: { abs: 0.001 }
     common_wrong:
@@ -827,7 +827,7 @@ exercises:
         category: math_error
         feedback: Remember to subtract $\ln(2)\approx0.693$ as well as $\frac{1}{2}\ln(2\pi)\approx0.919$.
     solution: >-
-      Here $a-\mu=4$ and $\sigma^2=4$, so $\ln\pi_\theta(7\mid s)=-\frac{16}{8}-\ln 2-\frac{1}{2}\ln(2\pi)\approx-2-0.693-0.919=-3.61$.
+      Here $a-\mu=4$ and $\sigma^2=4$, so $\ln\pi_\theta(7\mid s)=-\frac{16}{8}-\ln 2-\frac{1}{2}\ln(2\pi)\approx-3.61$.
 
   - id: ca-rev-mean-update-num
     dimension: math
@@ -1200,12 +1200,12 @@ exercises:
     difficulty: 1
     est_minutes: 0.5
     prompt: >-
-      Which failure mode happens when a Gaussian policy's standard deviation $\sigma$ is allowed to shrink toward zero without a lower clamp on $\theta_\sigma$?
+      What can happen when a Gaussian policy's standard deviation $\sigma$ shrinks toward zero without a lower clamp on $\theta_\sigma$?
     options:
       - id: a
-        text: Exploration collapses and the $1/\sigma^2$ factor in the mean gradient causes huge, unstable updates.
+        text: Samples cluster near the mean and the mean updates can grow unstable.
         correct: true
-        feedback: Near-zero $\sigma$ both ends exploration and inflates $(a-\mu)/\sigma^2$, destabilising training.
+        feedback: Near-zero $\sigma$ concentrates samples, but dividing their offsets by $\sigma^2$ can still give large gradients.
       - id: b
         text: Sampled actions spread across the whole real line and repeatedly exceed valid bounds.
         correct: false
@@ -1220,9 +1220,9 @@ exercises:
         text: The independent component log-densities of a diagonal Gaussian stop adding together.
         correct: false
         category: incorrect_reasoning
-        feedback: Independent component log-densities still add; small $\sigma$ causes exploration collapse and gradient blow-up.
+        feedback: Independent component log-densities still add. The shrinking spread affects exploration and can destabilise the mean updates.
     solution: >-
-      Letting $\sigma$ shrink toward zero stops exploration and causes the $1/\sigma^2$ factor in $\frac{a-\mu}{\sigma^2}$ to blow up parameter updates.
+      Samples cluster near the mean. For a sample one standard deviation away, the mean-gradient magnitude $1/\sigma$ grows as $\sigma$ shrinks.
 
   - id: ca-recall-spread-grad-formula
     dimension: math

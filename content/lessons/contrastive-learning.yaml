@@ -16,7 +16,7 @@ where_this_fits: |
 
   **Contrastive learning** trains an encoder so that the vectors of a **positive pair**, two inputs we know belong together, are more similar than the vectors of **negative pairs**, inputs we treat as unrelated. When the pairs come from unlabelled data, it is self-supervised.
 
-  Labels are costly, but unlabelled photos are plentiful. SimCLR, a contrastive method, trained an image encoder on ImageNet's 1.28 million training photos, each labelled with its object, without using the labels. A linear classifier then trained on its vectors labelled 76.5% of test photos correctly, matching ResNet-50, a standard network trained on labels.
+  SimCLR trained an image encoder on ImageNet's 1.28 million photos without labels. The authors froze the encoder and used labels to train a linear classifier on its vectors. With their widest encoder, that classifier reached 76.5% accuracy, close to a standard ResNet-50 trained with labels throughout.
 
 knowledge_points:
   - id: cl-pairs
@@ -97,11 +97,11 @@ knowledge_points:
 
       SimCLR passes each view through an **encoder** $f$, a neural network that turns the view into a **representation** vector $h$, playing the same role as an autoencoder's latent vector. A small extra network $g$, called the **projection head**, turns $h$ into a shorter vector $z=g(h)$, so each view goes view $\to h\to z$. The loss compares $z$ vectors.
 
-      SimCLR judged vectors by training a linear classifier on them and measuring its accuracy. Training with a head gave better $h$ vectors than training without one, by more than 10% accuracy. After training, the head is thrown away and $h$ is kept, because $h$ also beat $z$ by more than 10%. The SimCLR paper suggests a reason. The loss teaches $z$ to ignore what the augmentations change, such as colour, so $z$ loses details that $h$ still keeps.
+      SimCLR judged these vectors by training a linear classifier on them. Using a nonlinear projection head during training improved the accuracy of a classifier using $h$ by more than 10 percentage points. The researchers kept $h$ for later tasks, since it also beat $z$ by more than 10 points. They suggest that the contrastive loss makes $z$ discard details such as colour that $h$ can keep.
 
       ### The similarity score
 
-      For two views with vectors $z_i$ and $z_j$, SimCLR's similarity is their cosine similarity,
+      For two views with nonzero vectors $z_i$ and $z_j$, SimCLR uses their cosine similarity.
       $$\text{sim}(z_i,z_j)=\frac{z_i\cdot z_j}{\|z_i\|\,\|z_j\|}.$$
       Cosine similarity ignores length, so the encoder cannot raise a score just by making vectors longer. It can only raise the score by pointing two vectors the same way. Dividing by both lengths is called normalisation. In SimCLR's tests, leaving it out made $h$ worse.
 
@@ -168,7 +168,7 @@ knowledge_points:
 
       ### What the gradient does
 
-      Write $s_k$ for candidate $k$'s scaled score and $p_k$ for its softmax probability. The slope of the loss with respect to $s_k$ is $p_k-y_k$, where $y_k$ is 1 for the positive and 0 otherwise. For the positive this is $p_j-1$, which is negative, so gradient descent raises its score. For each negative it is $p_k$, which is positive, so its score goes down. Gradient descent then adjusts the shared encoder weights to lower the loss averaged over all anchors, which overall moves anchors towards positives and away from negatives.
+      Write $s_k$ for candidate $k$'s scaled score and $p_k$ for its softmax probability. The loss slope with respect to $s_k$ is $p_k-y_k$, where $y_k$ is 1 for the positive and 0 otherwise. The positive's slope is $p_j-1$, so raising that score reduces the loss. Each negative's slope is $p_k$, so lowering that score also helps. Training adjusts shared weights across all anchors, so individual scores can change together.
 
       ### Temperature again
 
@@ -280,7 +280,7 @@ knowledge_points:
 final: cl-explain-contrastive
 summary: |
   - Self-supervised learning makes its targets from unlabelled data. Contrastive learning trains an encoder so that a positive pair, two inputs known to belong together, scores higher than negative pairs.
-  - SimCLR makes two random views of each of $N$ photos. Each of the $2N$ views has one positive and $2(N-1)$ negatives. Crops need colour changes too, or the network can match views by colour alone.
+  - SimCLR makes two random views of each of $N$ photos. Each of the $2N$ views has one positive and $2(N-1)$ negatives. Adding colour changes makes colour alone a less reliable way to match crops.
   - Views are scored by the cosine similarity of their projection-head outputs, divided by a temperature $\tau$. The NT-Xent loss $-\ln\big(e^{\text{sim}(z_i,z_j)/\tau}/\sum_{k\neq i}e^{\text{sim}(z_i,z_k)/\tau}\big)$ is softmax cross-entropy with the positive as the true class.
   - CLIP pairs images with captions. In a batch of $N$ pairs the $N$ true pairings are positives and the $N^2-N$ others are negatives, and the loss averages cross-entropy over rows and columns. Comparing an image with prompts such as "A photo of a {label}." gives zero-shot classification.
 

@@ -12,7 +12,7 @@ recap:
 where_this_fits: |
   ### What is LLM serving?
 
-  Serving an LLM means running it for many users at the same time. The server takes in their requests, decides which ones the GPU works on at each moment, and streams each reply back token by token.
+  Serving an LLM means running it to answer requests. The server decides which requests the GPU works on at each moment and streams each reply back token by token.
 
   Several replies can share one read of the model's weights. When reading those weights takes longer than the arithmetic, generating a token for several users can take about as long as generating one for a single user. We'll serve Llama 3 8B, an 8-billion-parameter model, on an H100 SXM GPU. We'll batch requests, allocate cache memory in blocks and split work across GPUs to keep replies moving.
 knowledge_points:
@@ -299,13 +299,13 @@ knowledge_points:
     explain: |
       ### When one GPU isn't enough
 
-      One GPU might fit the model but have no room for another user's cache. Even the weights may not fit, or each decode step may take too long.
+      One GPU may run out of room for weights or caches, or decode too slowly.
 
-      A **replica** is a full copy of the model on a separate GPU. Two replicas can double throughput if requests keep both busy and neither is held back by a shared resource such as network capacity. With the same batch size per GPU, each still reads 16 GB per step, so the estimated time between tokens stays the same.
+      A **replica** is a full model copy on a separate GPU. Two replicas can double throughput if both stay busy and shared resources keep up. At the same batch size, each reads 16 GB per step, so the estimated time between tokens stays the same.
 
       ### Splitting each matrix
 
-      **Tensor parallelism** splits each weight matrix across the GPUs, so each GPU stores and reads only its share of the weights. Let's split a tiny multiply $y=Wx$ by rows across 2 GPUs.
+      **Tensor parallelism** splits a calculation across GPUs. For a large matrix product, each GPU can store and read one part of the weight matrix. Let's split a tiny multiply $y=Wx$ by rows across 2 GPUs.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" aria-label="Tensor parallelism on the multiply y = W x with W = [[1, 2], [3, 4]] and x = (1, 1). The vector x is sent to both GPUs. GPU 1 holds row 1 of W, (1, 2), and computes the first entry of y, 1 times 1 plus 2 times 1 equals 3. GPU 2 holds row 2, (3, 4), and computes the second entry, 3 plus 4 equals 7. Orange arrows show the GPUs swapping results so both have y = (3, 7)">
@@ -332,7 +332,7 @@ knowledge_points:
 
       GPU 1 holds the first row of $W$, so it works out the first entry of $y$. GPU 2 holds the second row and works out the second entry. Then they swap results. Both need all of $y$ because each row of the next weight matrix can use every entry of $y$.
 
-      With $N$ GPUs, each reads about $1/N$ of the weights per step, so a decode step takes about
+      If we split the weights evenly over $N$ GPUs and omit the weights they still share, each reads about $1/N$ of the weights per step. The time to read them is about
 
       $$\frac{\text{weight bytes}}{N\times\text{memory bandwidth}}.$$
 
@@ -464,9 +464,9 @@ knowledge_points:
 
       ### Two ways to stop the stall
 
-      **Chunked prefill** splits a long prompt into pieces and processes one piece per step, alongside the decoding sequences. The picture spreads the prompt over four 500-token pieces, each with about 8 ms of prompt arithmetic. The prompt still needs the same total maths. The first token can arrive later if decoding adds work or the server pauses between chunks.
+      **Chunked prefill** splits a long prompt across steps that can also decode other replies. The picture spreads the prompt over four 500-token chunks, each with about 8 ms of prompt arithmetic. Splitting leaves the weight-matrix work unchanged in this estimate. The first token can arrive later if decoding adds work or the server pauses between chunks.
 
-      **Disaggregated serving** assigns prefill and decode to separate sets of GPUs. They no longer compete for time on the same GPU. A new request still waits for prefill, cache transfer and a decode slot. For a 2,000-token Llama 3 8B prompt the transfer is about 0.26 GB ($2{,}000\times131{,}072$ bytes). Over a link between the two GPU sets that carries 50 GB/s, that is about 5.2 ms of transfer time before any extra overhead.
+      **Disaggregated serving** puts prefill and decode on separate GPUs. Prefill can stream the first token, but the decode worker needs the cache before it can make the second. Transferring the cache for a 2,000-token Llama 3 8B prompt means moving about 0.26 GB ($2{,}000\times131{,}072$ bytes). At 50 GB/s the transfer alone takes about 5.2 ms. It can delay the second token, or the first if the server holds it until decode is ready.
 
       ### Choosing a setup for the whole server
 
@@ -477,7 +477,7 @@ knowledge_points:
       - If long prompts cause spikes, try chunks or separate prefill GPUs.
       - If the weights don't fit, use tensor parallelism, or consider expert parallelism if the model has a mixture of experts.
     worked: |
-      Suppose the chat assistant promises every user an ITL of at most 10 ms, and prompts of 2,000 tokens arrive often while 32 users are decoding. Let's find a chunk size for chunked prefill that keeps that promise on one H100.
+      Our chat assistant aims for token gaps of at most 10 ms, and prompts of 2,000 tokens often arrive while 32 users are decoding. Let's choose a prompt chunk size that meets the target in our model of one H100.
 
       1. **Time the whole prompt in one step.** At 2 FLOPs per parameter per token and about 1,000 TFLOP/s, the prompt alone takes
          $$\frac{2\times(8\times10^{9})\times2{,}000}{10^{15}\text{ FLOP/s}}=0.032\text{ s}=32\text{ ms},$$
@@ -497,7 +497,7 @@ knowledge_points:
 
          The 8.5 ms of maths takes longer than the 4.8 ms weight read, so it sets the step time. A 625-token chunk would go over 10 ms once decoding is included.
 
-      Each step takes about 8.5 ms in this model, below the 10 ms target. If prompt chunks slow most decode steps, try separate prefill GPUs to remove that recurring work from the decode GPUs. Check the added cache-transfer time against your service's first-token target.
+      Each step takes about 8.5 ms in this model, below the 10 ms target. Separate prefill GPUs could remove that extra work from the decode GPUs. In a real test, measure which token gaps include the cache transfer.
     problems:
       - lsv-prefill-basics
       - lsv-prefill-self-explain
@@ -509,9 +509,9 @@ knowledge_points:
       - lsv-prefill-code-assistant
 final: lsv-explain
 summary: |
-  - Decode steps read all the weights whatever the batch size, so batching sequences raises throughput almost for free. Continuous batching refills a slot as soon as its sequence finishes, so no slot sits idle waiting for the longest reply.
+  - In a memory-bound step, sharing one weight read across several replies can raise throughput at little cost. Continuous batching can use a slot as soon as a reply finishes if another request is ready and fits.
   - The server assigns blocks of $S$ tokens, so a sequence of $T$ tokens needs $\lceil T/S\rceil$ blocks. PagedAttention uses the block table to read them. Only the last block can be partly empty.
   - Replicas can raise throughput with enough balanced traffic and independent resources. Tensor parallelism lets each GPU read about $1/N$ of a split weight matrix per step, and expert parallelism puts different experts on different GPUs.
-  - Chunked prefill spreads prompt work over several steps. Disaggregated serving runs prefill on separate GPUs; new requests still wait for the cache to arrive and a decode slot to open.
+  - Chunked prefill spreads prompt work over several steps. Disaggregated serving runs prefill on separate GPUs and transfers the cache before producing more tokens.
 
-  **Next:** ML compilers looks at how the model's own operations are turned into fast GPU code.
+  **Next:** The request scheduling lesson decides when a waiting request can start and when a running reply has to pause.

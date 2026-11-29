@@ -16,7 +16,7 @@ knowledge_points:
     key_prereqs: [matrices]
     title: Turn a picture into numbers
     tldr: |
-      - A grayscale image is a grid of numbers, one per pixel, from 0 for black to 255 for white.
+      - An 8-bit grayscale image stores a number at each pixel, from 0 for black to 255 for white.
       - The grid's shape gives its size as rows then columns, so height comes before width.
       - Photo sizes are usually written width first, so mixing the two up scrambles the picture.
     explain: |
@@ -176,7 +176,7 @@ knowledge_points:
 
       On the left of the picture, each pixel keeps its three numbers together. This is **HWC**, short for height, width and channels. In an RGB image that shape is $(H,W,3)$.
 
-      The right-hand order is **CHW**, so its shape is $(3,H,W)$. Some image models use this channel-first layout. Models can also read several images at once, called a **batch**. Add an axis at the front to count those $N$ images. Then NHWC has shape $(N,H,W,3)$ and NCHW has shape $(N,3,H,W)$. A single image still has a batch axis of size $1$.
+      The right-hand order is **CHW**, so its shape is $(3,H,W)$. Some image models use this channel-first layout. Models can also read several images at once, called a **batch**. Add an axis at the front to count those $N$ images. Then NHWC has shape $(N,H,W,3)$ and NCHW has shape $(N,3,H,W)$. If the model expects a batch, give a single image a batch axis of size $1$.
 
       In HWC, height, width and channels have axis numbers 0, 1 and 2. To get CHW, move the last axis to the front and keep the other two in order.
 
@@ -214,7 +214,7 @@ knowledge_points:
     key_prereqs: [matrices]
     title: Rescale pixels for a model
     tldr: |
-      - Pixel values from 0 to 255 are too big for most models, so we first divide them by 255.
+      - If a model expects values from 0 to 1, divide the uint8 values by 255.
       - Many models also centre each colour channel on zero, using that channel's own average and typical spread.
       - Each channel's average has to line up with the right channel, which takes care when the channels come first.
     explain: |
@@ -234,7 +234,7 @@ knowledge_points:
       \text{standard deviation}&=0.2 &&\text{both distances are equal}
       \end{aligned}
       $$
-      Subtracting the mean makes an average value $0$. Dividing by the standard deviation puts typical values between about $-1$ and $1$:
+      Subtracting the mean makes an average value $0$. Dividing by the standard deviation measures how many standard deviations each value is from the mean:
 
       $$x' = \frac{x-m_c}{s_c}.$$
 
@@ -257,7 +257,7 @@ knowledge_points:
 
       Use the same means and standard deviations that were used when the model learned its weights. Recomputing them from a new image would put its values on a different scale.
 
-      Check the scale of the inputs. If the values already lie between 0 and 1, they do not need to be divided by 255.
+      Check how the inputs were prepared. Skip the division when the values have already been rescaled to 0 through 1.
     problems:
       [
         iat-scale-basics,

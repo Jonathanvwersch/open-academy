@@ -247,7 +247,7 @@ knowledge_points:
 
       $$\frac{\partial L}{\partial w}=X^\top G$$
 
-      For several neurons, column $j$ of the score matrix $Z=XW$ contains neuron $j$'s scores, one per example. Write $G_{ij}$ for the loss slope with respect to score $Z_{ij}$. Each entry of $X^\top G$ pairs one input column with one slope column. (If you instead store one neuron per row of $W$ and compute $Z=XW^\top$, the weight-slope matrix is the transpose, $G^\top X$.) For a neuron's bias, add all slopes in just its column of $G$ because every example uses the same bias.
+      For several neurons, suppose $W$ stores each neuron's weights in a column. Column $j$ of the score matrix $Z=XW$ then holds neuron $j$'s scores. Write $G_{ij}$ for the loss slope of score $Z_{ij}$. Each entry of $X^\top G$ pairs an input column with a slope column. With one neuron per row, as in the forward-pass lesson, the scores are $Z=XW^\top$ and the weight slopes are $G^\top X$. For either layout, add the entries in a neuron's column of $G$ to get its bias slope.
 
       ### ReLU on a whole array
 
@@ -281,7 +281,7 @@ knowledge_points:
     tldr: |
       - We can check a loss slope by changing one weight and measuring the loss again.
       - Measuring equally far above and below the weight gives a slope estimate.
-      - If that estimate matches backpropagation's answer, the backward code is right at that point.
+      - Agreement gives us evidence about the slope at the weight we tested.
     explain: |
       ### Measuring a slope directly
 
@@ -334,7 +334,7 @@ knowledge_points:
 
       ### What a check can't do
 
-      Each estimate costs two extra forward passes for one parameter, far too slow for every weight, so we only check a few. A large nudge can span a bend in the loss curve, so the estimate can miss the slope at the weight. With a tiny nudge, computer rounding can hide the difference between the two almost equal losses. Nudges of about $0.01$ usually work better. We avoid nudging a ReLU score across $0$, where its slope jumps. And a passing check only covers the points we tested.
+      Each estimate costs two extra forward passes for one parameter, which adds up in a large network. A large nudge can span a bend and miss the slope at the weight. With a tiny nudge, computer rounding can hide the difference between the two almost equal losses. Try a few nudge sizes to see whether the estimate stays similar. Avoid nudges that take a ReLU score across $0$, where its slope jumps. Agreement only checks the particular weight and setting you measured.
     worked: |
       Let's check the slope $12$ for $L(w)=(2w+1)^2$ at $w=1$, with the nudge $\varepsilon=0.1$.
 
@@ -345,7 +345,7 @@ knowledge_points:
       3. **Divide by the distance between the two weights.** They are two nudges, $0.2$, apart.
          $$\frac{10.24-7.84}{0.2}=\frac{2.4}{0.2}=12$$
 
-      The estimate matches backpropagation's $12$, so we can trust it at $w=1$.
+      The estimate matches backpropagation's $12$ at $w=1$. We would test other weights and settings separately.
     problems:
       [
         bp-checking-basics,
@@ -359,7 +359,7 @@ final: bp-explain
 summary: |
   - Backpropagation begins at the loss and works backward. It finds the slope for each weight and bias, using the slope of a shared calculation wherever it is needed.
   - The forward pass saves values the backward steps need. For example, ReLU passes a slope back only where its saved score was positive.
-  - A shared parameter adds up its contributions, so the weight slopes are $X^\top G$ and the bias slopes are the column sums of $G$.
+  - A shared parameter adds up its contributions. With one neuron per weight column, the weight slopes are $X^\top G$. With one neuron per row, they are $G^\top X$. The bias slopes are the column sums of $G$ in either case.
   - A gradient check compares a few slopes with the central difference $\frac{L(w+\varepsilon)-L(w-\varepsilon)}{2\varepsilon}$.
 
   **Next:** Automatic differentiation shows how software runs this backward sweep for you.

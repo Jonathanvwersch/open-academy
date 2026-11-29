@@ -724,7 +724,7 @@ exercises:
     knowledge_point: kvc-memory
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A server doubles the number of conversations in its batch, each with the same length as before. Which of these doubles?"
+    prompt: "A server doubles the number of independent conversations in its batch, each with the same length as before. The conversations share no cache entries. Which of these doubles?"
     options:
       - id: a
         text: "The cache bytes for each token"
@@ -746,7 +746,7 @@ exercises:
     knowledge_point: kvc-memory
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A batch has $B$ sequences, each with $T$ processed tokens. The model has $L$ layers, $n_{kv}$ key-value heads per layer and head size $d_h$. Each number takes $b$ bytes. Write the batch's KV-cache size in bytes. Type `nkv` and `dh` for the head count and size."
+    prompt: "A batch has $B$ sequences, each with $T$ processed tokens. The model has $L$ layers, $n_{kv}$ key-value heads per layer and head size $d_h$. Each number takes $b$ bytes. The sequences share no cache entries. Write the total bytes for the stored keys and values. Type `nkv` and `dh` for the head count and size."
     answer: "2*L*nkv*dh*b*T*B"
     variables:
       {

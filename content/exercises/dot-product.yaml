@@ -283,7 +283,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: "In the worked example, why is the projection of $a=(7,1)$ onto $b=(6,8)$ exactly 5?"
+    prompt: "In the worked example, why is the signed length of the projection of $a=(7,1)$ onto $b=(6,8)$ exactly 5?"
     solution: "The drop $(4,-3)$ from $(3,4)$ to $a$'s tip meets $b$'s line at a right angle, so $a$'s shadow ends at $(3,4)$, which is $\\sqrt{3^2+4^2}=5$ from the origin."
     options:
       - {
@@ -843,7 +843,7 @@ exercises:
     prompt: In one or two sentences, how does a projection give the dot product, and when is the dot product negative?
     rubric:
       - id: meaning
-        criterion: Explain that the dot product is the signed projection of the first vector onto the second times the second vector’s length.
+        criterion: Explain that the dot product is the signed scalar component of the first vector along the second times the second vector’s length.
         weight: 1
         required: true
       - id: rule
@@ -881,7 +881,7 @@ exercises:
     knowledge_point: dot-arrow-alignment
     difficulty: 1
     est_minutes: 0.5
-    prompt: The signed projection of $a$ onto a nonzero vector $b$ is $s$, and $b$ has length $L$. Write $a\cdot b$.
+    prompt: The signed scalar component of $a$ along a nonzero vector $b$ is $s$, and $b$ has length $L$. Write $a\cdot b$.
     answer: s*L
     variables:
       s:

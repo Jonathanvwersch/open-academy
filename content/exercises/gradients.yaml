@@ -44,7 +44,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 1
-    prompt: "If you know the gradient and choose a unit direction, how do you find the slope in that direction?"
+    prompt: "A function is differentiable at the starting point. How do you use its gradient there to find the slope along a chosen unit direction?"
     options:
       - id: a
         text: "Take the dot product of the gradient and the chosen direction."
@@ -447,7 +447,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "At $P$, $f(P)=4.25$ and $\\nabla f(P)=(3,4)$. For the small step $\\delta=(0.01,0.02)$, estimate the new value of $f$."
+    prompt: "A function $f$ is differentiable at $P$, where $f(P)=4.25$ and $\\nabla f(P)=(3,4)$. For the small step $\\delta=(0.01,0.02)$, estimate the new value of $f$."
     answer: 4.36
     tolerance: { abs: 0.001 }
     hints:
@@ -635,7 +635,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "At $P$, $\\nabla f(P)=(3,4)$. What is the slope for a unit step in the steepest-downhill direction?"
+    prompt: "At $P$, $\\nabla f(P)=(3,4)$. What is the slope at $P$ in the steepest-downhill unit direction?"
     answer: -5
     tolerance: { abs: 0.001 }
     common_wrong:
@@ -651,7 +651,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 3
-    prompt: "At $P$, $f(P)=4.25$ and $\\nabla f(P)=(3,4)$. For the small step $\\delta=-0.02\\nabla f(P)$, estimate the new value of $f$."
+    prompt: "A function $f$ is differentiable at $P$, where $f(P)=4.25$ and $\\nabla f(P)=(3,4)$. For the small step $\\delta=-0.02\\nabla f(P)$, estimate the new value of $f$."
     answer: 3.75
     tolerance: { abs: 0.001 }
     common_wrong:

@@ -14,10 +14,10 @@ exercises:
         correct: true
         feedback: Its score gives the new score a reference point.
       - id: b
-        text: The new model's first version, before any of its settings have been tuned.
+        text: The first set of settings tried for the new model during training.
         correct: false
         category: incorrect_reasoning
-        feedback: An untuned first version is just an earlier version of the new model. A baseline is a separate reference model fitted and scored on the same data.
+        feedback: The initial settings help define a run. A baseline is the model used as a reference for the comparison.
       - id: c
         text: The test error reported after the final version of the model has been chosen.
         correct: false
@@ -880,7 +880,7 @@ exercises:
         category: incorrect_reasoning
         feedback: A small measured rise is still a result that can guide what to examine.
       - id: c
-        text: The model barely relies on the input, so it may be safe to drop.
+        text: The input may add little when the other inputs are available.
         correct: true
         feedback: A rise near zero suggests the part adds little.
       - id: d
@@ -888,7 +888,7 @@ exercises:
         correct: false
         category: incorrect_reasoning
         feedback: The rise is only 1, which gives little evidence of a large contribution.
-    solution: The rise is only 1. A rise near zero suggests the model relies little on the input.
+    solution: The rise is only 1. The models have similar measured error with the other inputs available. Check whether the small difference repeats across runs.
   - id: edp-switch-off-step
     dimension: transfer
     type: mc
@@ -1038,11 +1038,12 @@ exercises:
         category: incorrect_reasoning
         feedback: Seeds do not replace held-out evaluation.
       - id: d
-        text: It fixes the random choices, so the same seed repeats a run and a different seed gives
-          different choices.
+        text:
+          It sets the starting state for making random choices, so the same generator and seed can
+          repeat those choices.
         correct: true
         feedback: The starting number fixes the random choices used in the run.
-    solution: A random seed is a starting number that fixes the run’s random choices. The same seed repeats the run’s random choices, while a different one gives different choices.
+    solution: A random seed is a starting number that fixes the run’s random choices. Reusing the seed with the same random number generator repeats its sequence of choices.
   - id: edp-seeds-self-explain
     dimension: conceptual
     type: mc
@@ -1299,9 +1300,7 @@ exercises:
     knowledge_point: ed-seeds
     rubric:
       - id: r1
-        criterion:
-          Explain that a random seed is a number fixing the run’s random choices so the run can be
-          repeated.
+        criterion: Explain that a random seed is a number that lets a random number generator repeat its choices.
         weight: 1
         required: true
       - id: r2
@@ -1310,12 +1309,14 @@ exercises:
           clearly exceeds both spreads with one model winning all or nearly all seeds.
         weight: 1
         required: true
-    exemplar: A random seed fixes the random choices so a run can be repeated. Use the same several
-      seeds for both models and believe a mean gap only when it clearly exceeds both spreads and one
-      model wins all or nearly all seeds.
-    solution: A random seed fixes the random choices so a run can be repeated. Use the same several
-      seeds for both models and believe a mean gap only when it clearly exceeds both spreads and one
-      model wins all or nearly all seeds.
+    exemplar:
+      A random seed lets the same generator repeat its choices. Compare the models on the same
+      several seeds. A mean gap has stronger support if it exceeds both spreads and one model
+      wins all or nearly all seeds.
+    solution:
+      A random seed lets the same generator repeat its choices. Compare the models on the same
+      several seeds. A mean gap has stronger support if it exceeds both spreads and one model
+      wins all or nearly all seeds.
   - id: edp-recall-seeds-contrast
     dimension: conceptual
     type: mc

@@ -577,7 +577,7 @@ terms:
     introduced_by:
       - evaluation-metrics
   - id: flat-activation-no-update
-    label: Flat activation gives no weight update
+    label: Flat activation passes no loss slope
     match:
       - \bflat activation\b[^.!?\n]{0,100}\b(?:weight|update|loss)\b
       - \bactivation's slope\b[^.!?\n]{0,100}\b(?:loss|update)\b
@@ -1077,6 +1077,7 @@ terms:
       - \bdevelopment data\b
     introduced_by:
       - perplexity
+      - pretraining
   - id: naive-bayes-classifier
     label: Naive Bayes
     match:

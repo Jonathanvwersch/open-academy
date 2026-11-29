@@ -90,7 +90,7 @@ knowledge_points:
       - Both networks play one game built from binary cross-entropy.
       - The discriminator maximizes the game score; the generator minimizes it.
       - For any fixed generator, the optimal discriminator outputs real likelihood divided by real plus generated likelihood.
-      - When the two distributions match everywhere, the optimal discriminator outputs one half everywhere.
+      - When the two distributions match, the optimal discriminator outputs one half on samples from either source.
     explain: |
       ### One shared value function
 
@@ -110,7 +110,7 @@ knowledge_points:
 
       ### The optimal discriminator and the game's equilibrium
 
-      Hold $G$ fixed and view $V(D,G)$ as a sum over all data points $x$ where $a=p_{\text{data}}(x)$ and $b=p_g(x)$ satisfy $a+b>0$ (points where both are zero do not affect $V$). That point contributes $f(d)=a\ln d + b\ln(1-d)$ for $d=D(x)\in[0,1]$. Setting $f'(d)=0$ gives:
+      Hold $G$ fixed. At $x$, the real density $a=p_{\text{data}}(x)$ and generated density $b=p_g(x)$ give the term $f(d)=a\ln d + b\ln(1-d)$, where $d=D(x)$. When both densities are positive, set $f'(d)=0$.
 
       $$
       \begin{aligned}
@@ -120,7 +120,7 @@ knowledge_points:
       \end{aligned}
       $$
 
-      The second derivative is $-a/d^2 - b/(1-d)^2 < 0$, confirming that this is a maximum. So the **optimal discriminator** for a fixed generator $G$ is
+      The second derivative is $-a/d^2 - b/(1-d)^2 < 0$, so this is a maximum. If only real data occurs at $x$, the score is highest at $d=1$. If only generated data occurs there, the score is highest at $d=0$. A sigmoid discriminator can approach these endpoints. This gives the **optimal discriminator** wherever either density is positive.
 
       $$D^*_G(x) = \frac{p_{\text{data}}(x)}{p_{\text{data}}(x) + p_g(x)}.$$
 
@@ -148,7 +148,7 @@ knowledge_points:
       </svg>
       ```
 
-      The **equilibrium** of the game is the point where neither network can improve against the other. Plugging the optimal discriminator $D^*_G$ into $V$ gives $V(D^*_G, G)$, whose unique global minimum occurs when $p_g(x)=p_{\text{data}}(x)$ everywhere. At that point, $D^*_G(x)=\frac{1}{2}$ everywhere data occurs: the discriminator can do no better than guessing at random, and the game value is $V(D^*_G,G)=\ln\frac{1}{2}+\ln\frac{1}{2}=-\ln 4\approx -1.39$.
+      At **equilibrium**, neither network can improve against the other. The generator minimizes $V(D^*_G,G)$ by matching the data distribution. The optimal discriminator then outputs $1/2$ on samples from either source, so $V(D^*_G,G)=\ln\frac{1}{2}+\ln\frac{1}{2}=-\ln 4\approx -1.39$.
     worked: |
       Let's compute the batch estimate $\hat V(D,G)$ on a batch of two real samples and two generated samples, and then check $D^*_G(x)$ across three hypothetical points.
 
@@ -166,7 +166,7 @@ knowledge_points:
       | $0.4$ | $0.4$ | $0.50$ | Both distributions match here |
       | $0.1$ | $0.3$ | $0.25$ | Generated data is three times as dense here |
 
-      Whenever $p_g$ matches $p_{\text{data}}$ everywhere, $D^*_G(x)$ equals $0.5$ and $V(D^*_G, G)$ equals $-\ln 4$.
+      When $p_g$ matches $p_{\text{data}}$, the optimal discriminator outputs $0.5$ on samples from either distribution, and $V(D^*_G, G)$ equals $-\ln 4$.
     problems:
       - gan-minimax-basics
       - gan-minimax-self-explain
@@ -191,7 +191,7 @@ knowledge_points:
       2. **Generator phase ($1$ step).** Keep $\theta_d$ unchanged, draw a fresh batch of $m$ noise inputs, and replace $\theta_g$ by stepping downhill on the generator's term:
          $$\theta_g \leftarrow \theta_g - \eta\,\nabla_{\theta_g}\frac{1}{m}\sum_{i=1}^{m}\ln(1 - D(G(z^{(i)}))).$$
 
-      Taking $k$ discriminator steps per generator step keeps $D$ close to optimal so it gives $G$ accurate gradients. Using $k=1$ is the cheapest choice and works well in practice.
+      Updating the discriminator before each generator step lets it respond to the generator's current outputs. The original experiments used $k=1$, which keeps the cost of each training round low.
 
       ### How gradients reach the generator
 

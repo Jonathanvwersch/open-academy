@@ -203,7 +203,7 @@ knowledge_points:
       1. **Find the loss for each weather class.** The forecast gives sun and cloud $1/4$ each and rain $1/2$, so each kind of day gets one of three losses.
          $$\begin{aligned}\log_2 4&=2 &&\text{sunny day's loss}\\\log_2 4&=2 &&\text{cloudy day's loss}\\\log_2 2&=1 &&\text{rainy day's loss}\end{aligned}$$
 
-      2. **Average across the 100 days.** With actual probabilities $p=(1/2,1/4,1/4)$, 100 typical days consist of 50 sunny, 25 cloudy and 25 rainy days. Add the losses across all 100 days, then divide by 100 (weighting each class by its fraction $1/2$, $1/4$ and $1/4$).
+      2. **Average across the 100 days.** To match $p=(1/2,1/4,1/4)$ exactly in this example, take 50 sunny, 25 cloudy and 25 rainy days. Add the losses across all 100 days, then divide by 100 (weighting each class by its fraction $1/2$, $1/4$ and $1/4$).
          $$\begin{aligned}50\times2+25\times2+25\times1&=175 &&\text{total loss over the days}\\H(p,q)&=175/100=1.75 &&\text{average loss in bits}\end{aligned}$$
 
       This average classification loss is cross-entropy. Its $1.75$ bits exceed the $1.5$ bits of entropy we would get if the app's forecast matched the actual probabilities; next, we'll measure that gap directly.

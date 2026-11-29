@@ -606,7 +606,7 @@ exercises:
     knowledge_point: sgm-count-passes
     difficulty: 1
     est_minutes: 0.5
-    prompt: "You just finished the first epoch of minibatch training. What starting point and example order should you use for the next epoch?"
+    prompt: "You just finished the first epoch of minibatch training on data sorted by target. How can you keep learning while avoiding the same groups and update order in the next epoch?"
     options:
       - id: a
         text: "Start from the initial parameters and shuffle the examples."
