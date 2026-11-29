@@ -1421,6 +1421,7 @@ function packWeekday(
     allReviewDetails.push({
       candidate,
       index: allReviewDetails.length + reviewCandidateDetails.length,
+      replacedByMultistep: false,
       earliestDueAt: undefined,
       currentRetrievability: undefined,
       overdue: false,
