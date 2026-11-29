@@ -16,6 +16,8 @@ python3 labs/verify.py image-classifier
 ```
 
 Setup copies the starter to `work/classifier.py` and preserves existing work.
+If you used the earlier PyTorch starter, move your existing `work/classifier.py`
+to `work/classifier-pytorch.py` before rerunning setup to get the NumPy starter.
 Fill the TODOs in that file and rerun the verifier as you go. After installation
 the lab works offline. Use NumPy arrays, indexing, reductions and matrix products
 to implement the algorithms; leave convolution routines and ML libraries out.
