@@ -674,7 +674,7 @@ exercises:
         }
       - {
           id: b,
-          text: "The trained Q-network evaluates the departure states.",
+          text: "The trained Q-network predicts values at the states where the moves started.",
           correct: false,
           feedback: "This confuses the selected-action prediction with the target's next-state estimate.",
         }
@@ -696,7 +696,7 @@ exercises:
     options:
       - {
           id: a,
-          text: "It has terminated equal to 1, so the future-value term is multiplied by zero.",
+          text: "Its termination flag is true, making the switch zero and removing the future-value term.",
           correct: true,
           feedback: "The factor 1 minus terminated removes the next-state estimate at the exit.",
         }

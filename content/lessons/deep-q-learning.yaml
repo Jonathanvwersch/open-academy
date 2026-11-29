@@ -14,19 +14,19 @@ where_this_fits: |
 
   Deep Q-learning, often called DQN for Deep Q-Network, uses a neural network in place of the table of Q-values. The network reads a state and outputs one Q-value for each action.
 
-  A table needs a row for every state. A video game can show more screens than a table could hold, so a network shares weights across states and can estimate values for new screens. Sharing weights also means a change to one prediction can shift the numbers used to train other predictions. The [2013 DQN preprint](https://arxiv.org/abs/1312.5602) reused moves from memory, and the [2015 Nature paper](https://doi.org/10.1038/nature14236) added a frozen copy of the network for calculating targets. Both help training, without guaranteeing it settles on the correct values.
+  A table needs a row for every state. A video game can show more screens than a table could hold, so a network shares weights across states and can estimate values for new screens. But an update for one screen can shift predictions for others. The [2013 DQN paper](https://arxiv.org/abs/1312.5602) reused moves from memory. The [2015 Nature paper](https://doi.org/10.1038/nature14236) added a separate network to compute the values that guide learning.
 knowledge_points:
   - id: dqn-q-network
     key_prereqs: [q-learning, loss-functions, exploration]
     title: "Replace the table with a network"
     tldr: |
       - A Q-network is a neural network that reads a state and gives a value for each action.
-      - We train it like Q-learning, nudging the value of the move made toward the Q-learning target.
-      - One set of weights makes every value, so training on one tile also changes the values of other tiles.
+      - The reward plus the discounted next value sets the target the prediction moves toward.
+      - The same weights are used on different tiles, so changing a weight can affect predictions elsewhere.
     explain: |
       ### The game level task
 
-      The agent is the program that decides how to move the character. Each run starts on tile 1. The character can move left or right; a wall blocks moves at either edge. Reaching the exit on tile 4 gives $+10$ and ends the task. Every other move gives $-1$.
+      Picture four tiles in a row, numbered 1 to 4. The game piece starts on tile 1. The agent is the program that moves it left or right, with walls at either end. The exit on tile 4 pays $+10$ and ends the run. Other moves give $-1$.
 
       ### A network that outputs Q-values
 
@@ -57,17 +57,17 @@ knowledge_points:
 
       $$Q(s,\text{left})=s+2,\qquad Q(s,\text{right})=s+4.$$
 
-      So the left output has weight $1$ and bias $2$, and the right output has weight $1$ and bias $4$. Real Q-networks have many layers, but they're trained the same way.
+      So the left output has weight $1$ and bias $2$, and the right output has weight $1$ and bias $4$. They're starting guesses: for example, right from tile 3 actually ends the game for $10$, not $7$.
 
       ### Train the network on the one-step target
 
-      A network has no table entry to nudge. Instead we use the one-step Q-learning target, written $y$, and take a gradient step on the squared error
+      A network has no table entry to nudge. Build the **temporal-difference (TD) target** $y$ from the observed reward and the discounted best estimate one move later. Even an imperfect estimate helps pass information back from later tiles; when a move ends the run, the target comes entirely from the observed reward. Train on the squared error:
 
       $$L=\big(Q(s,a)-y\big)^2.$$
 
-      This is supervised learning, except that the label comes from the network's own outputs. During the step we treat $y$ as a fixed number, our best guess at the right answer, and only move $Q(s,a)$ toward it.
+      During the update, treat $y$ as a fixed number. Change the network so that its prediction for the chosen action moves toward $y$.
 
-      Be careful: a step changes the weights, so it changes the values for every tile, even unvisited ones. That's how a network handles new states, and later in this lesson it also causes trouble.
+      Changing shared weights can change predictions for unvisited tiles. In this example an update for right affects the right outputs, not the independent left outputs.
     worked: |
       Let's train our Q-network, $Q(s,\text{left})=s+2$ and $Q(s,\text{right})=s+4$, on one move. The character was on tile 2, moved right, got reward $r=-1$ and landed on tile 3. We use a learning rate of $\eta=0.1$ and a discount factor of $\gamma=0.9$.
 
@@ -80,7 +80,7 @@ knowledge_points:
       3. **Measure the loss.** The prediction is $0.7$ above the target.
          $$L=(6-5.3)^2=0.49.$$
 
-      4. **Find the slopes.** The loss slope with respect to the prediction is twice the prediction error. A small change in the right weight changes the prediction by twice as much because $s=2$. A change in the right bias changes the prediction by the same amount. Multiply these rates to get the loss slopes for the weight and bias. The left parameters do not enter the chosen action's prediction, so they stay the same.
+      4. **Find the slopes.** The loss slope with respect to the prediction is twice the prediction error. A small change in the weight for moving right changes the prediction by twice as much because $s=2$. A change in its bias changes the prediction by the same amount. Multiply these rates to get the loss slopes for the weight and bias. The left parameters do not enter the chosen action's prediction, so they stay the same.
          $$
          \begin{aligned}
          \text{prediction slope}&=2\times0.7=1.4\\
@@ -124,9 +124,9 @@ knowledge_points:
     explain: |
       ### A store of past moves
 
-      **Experience replay** stores records of moves in a **replay buffer**. Each record, or transition, holds the starting state, move, reward, next state, and whether the move ended the game. When the buffer fills, discard the oldest record. A **minibatch** is a group of records drawn at random for one gradient step. Its loss here is the average of their squared errors.
+      **Experience replay** stores records of moves in a **replay buffer**. Each record, or transition, holds the starting state, move, reward, next state, and whether the move ended the game. When the buffer fills, discard the oldest record. A **minibatch** is a group of records drawn at random for one gradient step. Use the average squared error on the sampled records as the loss.
 
-      Training on consecutive moves can overemphasize whichever tiles the character just visited. For example, several updates near the left wall can change the value predicted for tile 3 before the character gets there again. Random replay mixes moves from different times and lets the agent reuse them.
+      Training on consecutive moves can overemphasize whichever tiles the character just visited. For example, training on several costly moves near the left wall can lower predictions everywhere, even near the exit where the next move can earn $+10$. Random replay lets a batch include exit moves alongside wall moves.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" aria-label="Five transitions are stored. Only move 5 terminates at the exit on tile 4. Moves 2 and 5 are drawn at random into the minibatch">
@@ -159,11 +159,11 @@ knowledge_points:
 
       A real buffer holds moves from many runs, or episodes. One record can appear in several minibatches. The 2015 DQN paper kept the last million records and drew minibatches of 32.
 
-      A move from an earlier policy still shows what happened when the agent made that move. The target looks for the highest estimate at the next state now. It doesn't need to know which move the old policy made next.
+      Does a record go stale if the policy changes? The reward and next state still show what happened when that action was taken. Q-learning aims for the best estimate of what to do next, not an estimate of what the old policy did next.
 
       ### When the episode ends
 
-      **Termination** means the task ends, for example by reaching tile 4. The target for that move is just its reward. **Truncation** means the program stops recording moves even though the game could continue. If an outside cap cuts the run off after a move onto tile 2, use tile 2 in the target, not the restart tile. If the game's own rules end the run when the clock hits zero, time left is part of the state and reaching zero is termination.
+      **Termination** means the task ends, as when you reach tile 4. That move's target is just its reward. **Truncation** means you stop gathering moves while the game could still continue. If you record only one turn, the move from tile 1 to tile 2 still uses tile 2 in its target, even though you restart on tile 1. In a different game with a countdown as part of its rules, time left belongs in the state and hitting zero is termination.
 
       $$y=\begin{cases}r&\text{if terminated}\\r+\gamma\max_{a'}Q(s',a')&\text{otherwise.}\end{cases}$$
 
@@ -204,7 +204,7 @@ knowledge_points:
       - dqnr-robot-camera
   - id: dqn-target-network
     key_prereqs: [q-learning, gradient-descent]
-    title: "Use a frozen network copy for targets"
+    title: "Keep the value we train toward steady"
     tldr: |
       - The network computes its own targets, so a training step can move the target too.
       - A target network is a frozen copy used only to compute targets, so they hold still.
@@ -212,7 +212,7 @@ knowledge_points:
     explain: |
       ### The target moves when we train
 
-      Replay deals with similar moves in a row, but one problem is left. In supervised learning the label never changes. In deep Q-learning, the TD target is computed by the same network we are training, so a step that changes the prediction can also change the target.
+      Replay mixes moves but doesn't stop their targets changing. If the same network makes the next-state prediction in the target, training it can change both sides of the comparison.
 
       Our character is in a game level of 4 tiles with reward $-1$ per step and $\gamma=0.9$. The Q-network gives $Q(s,\text{left})=s+2$ and $Q(s,\text{right})=s+4$. The character moves right from tile 2 to tile 3:
       $$
@@ -225,7 +225,7 @@ knowledge_points:
       5.3-4.42&\approx0.88 &&\text{gap after training}
       \end{aligned}
       $$
-      The right output shares weights across tiles. Lowering it at tile 2 also lowers it at tile 3 from $7$ to $6.02$, so the target becomes $-1+0.9(6.02)\approx4.42$. The worked example shows where $6.02$ comes from.
+      Recall the first step's update: the same weights are used on tiles 2 and 3. The right output at tile 3 fell from $7$ to $6.02$, so the target for tile 2 fell to $-1+0.9(6.02)\approx4.42$.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" aria-label="Three rows on a number line from 4 to 6.5. Before the step, the blue prediction is at 6 and the orange target is at 5.3, a gap of 0.7. After the step, with the target from the network being trained, the prediction is at 5.3 and the target has slid to 4.42, a gap of 0.88. After the step, with the target from a frozen copy, the prediction and target are both at 5.3, a gap of 0">
@@ -261,33 +261,21 @@ knowledge_points:
       </svg>
       ```
 
-      We moved toward the target, and the target moved away by even more. Another update would again try to close the gap while changing the prediction at the next tile. Repeated feedback like this can make the values drift or grow without limit. A table keeps separate entries and doesn't change the next tile's prediction when it updates this one.
+      The prediction moved toward its original target, but the target moved by more, so the gap grew. Another update would again change the prediction at the next tile. A table keeps separate entries and doesn't change tile 3's prediction when it updates tile 2.
 
       ### A frozen copy for the targets
 
-      A **target network** is a copy of the Q-network used only to compute targets. Call the Q-network we're training the online network. Let $\theta$ be its weights and biases, and $\theta^-$ be the frozen copy. For a nonterminal move, the target is
+      A **target network** is a copy of the Q-network used only to compute targets. The **online network** is the live version that keeps learning and picking moves. Let $\theta$ be its weights and biases and $\theta^-$ those of the copy. The semicolon in $Q(s',a';\theta^-)$ says to use the copy's weights and biases. For a move that doesn't end the task,
 
       $$y=r+\gamma\max_{a'}Q(s',a';\theta^-).$$
 
-      At regular intervals we copy the Q-network's weights into the target network. Between copies, the target for any given transition stays fixed. Treat the computed target as a constant when taking the gradient. The update changes only the network that made the prediction. The 2015 DQN used a copy interval of $10{,}000$ steps.
+      At regular intervals we copy the trained weights into the target network. Until the next copy, each record keeps the same target. The 2015 DQN copied after every $10{,}000$ steps.
 
       The target network changes only when we copy. A longer copy interval keeps targets steady for longer, but delays incorporating what the online network has learned.
     worked: |
-      Let's do the arithmetic behind the picture. Before the step, the Q-network and its frozen copy are the same: $Q(s,\text{left})=s+2$ and $Q(s,\text{right})=s+4$. The character moves right from tile 2 to tile 3 and gets reward $-1$. We use $\gamma=0.9$ and a learning rate of $\eta=0.1$.
+      Take the first step's training update as given. The online prediction for right from tile 2 is now $5.3$. Compare two ways to calculate the target for that same move to tile 3, which paid $-1$. Use $\gamma=0.9$.
 
-      1. **Take the step.** Find the loss slope, multiply by each parameter's effect on the output, then move against those slopes.
-         $$
-         \begin{aligned}
-         \text{prediction slope}&=2(6-5.3)=1.4\\
-         \text{weight slope}&=1.4\times2=2.8\\
-         \text{bias slope}&=1.4\\
-         w&=1-0.1\times2.8=0.72 &&\text{update the weight}\\
-         b&=4-0.1\times1.4=3.86 &&\text{update the bias}\\
-         Q(2,\text{right})&=0.72\times2+3.86=5.3 &&\text{recompute the prediction}
-         \end{aligned}
-         $$
-
-      2. **Target from the network being trained.** The trained network's right output on tile 3 has dropped to $6.02$. That's still larger than its left output, $5$, so the max uses $6.02$.
+      1. **Target from the network being trained.** The trained network's right output on tile 3 has dropped to $6.02$. That's still larger than its left output, $5$, so the max uses $6.02$.
          $$
          \begin{aligned}
          Q(3,\text{right})&=0.72\times3+3.86=6.02 &&\text{predict the next value}\\
@@ -296,10 +284,10 @@ knowledge_points:
          \end{aligned}
          $$
 
-      3. **Target from the frozen copy.** The copy still gives $Q(3,\text{right})=3+4=7$.
+      2. **Target from the frozen copy.** The copy still gives $Q(3,\text{right})=3+4=7$.
          $$y=-1+0.9\times7=5.3.$$
 
-      4. **Compare the gaps.** With the trained network's target the prediction is still about $0.88$ too high. With the copy's target the gap closes, here exactly to $0$ because of our neat numbers.
+      3. **Compare the gaps.** With the trained network's target the prediction is still about $0.88$ too high. With the copy's target the gap closes, here exactly to $0$ because of our neat numbers.
          $$5.3-4.418=0.882,\qquad 5.3-5.3=0.$$
 
       If the copy interval is $C$ training steps, after $C$ steps we would copy the trained weights into the target network, so the targets catch up all at once and then hold still again.
@@ -322,7 +310,7 @@ knowledge_points:
     explain: |
       ### The DQN loop
 
-      In **DQN**, calculate one target for every record in the minibatch using the frozen network at the next state. Compare those targets with predictions from the online network, which is the only network the gradient step changes. The picture shows where that calculation fits.
+      In DQN, calculate one target for every record in the minibatch. Use the frozen network for the next-state value. Compare the targets with predictions from the online network, the only network the gradient step changes.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" aria-label="DQN loop: act epsilon-greedily with the Q-network; store the transition and termination flag; sample a minibatch; compute frozen targets; update the Q-network; every C steps, copy its weights to the target network">
@@ -358,7 +346,7 @@ knowledge_points:
 
       Pick actions in the game with the online network. The frozen copy is only for targets, so acting with it could ignore improvements made since the last copy.
 
-      In the 2015 paper, learning started after $50{,}000$ random moves had filled the buffer, with one gradient step every $4$ moves. The network read the last four screens, since one screen can't show which way things move. With one design and one set of settings, DQN learned to play 49 games for the Atari 2600 console from the screen and score alone, and it scored at least $75\%$ of a professional human games tester's score on more than half of them.
+      The 2015 study used the same setup to train separate agents for 49 Atari 2600 games. In a game showing a moving ball, one snapshot can't tell you which way it is going. The network used four consecutive screenshots as input. The study began training after $50{,}000$ recorded moves and took a gradient step every $4$ moves.
 
       ### Targets for a whole minibatch
 
@@ -368,23 +356,22 @@ knowledge_points:
 
       An outside time cap leaves the switch at $1$, so the target still includes future value.
 
-      DQN needs a short list of actions. If the agent can move at any angle, use a policy gradient method that learns to choose an angle directly instead of predicting a value for every angle.
+      The network needs an output for every action it compares. If the game lets you move at any angle, you can't list every possible angle. Instead learn a policy that gives directions directly, without calculating and comparing a value for each angle.
 
-      Taking the largest estimate can overstate the value. If two moves worth $5$ have estimates $4$ and $6$, the max uses $6$. **Double DQN** reduces this tendency by using the online network to pick the next action and the frozen network to estimate the value of that choice.
+      Taking a maximum favors overestimates. If two moves are both worth $5$ and their estimates are $4$ and $6$ in either order, the mean estimate is $5$ but the max always uses $6$. **Double DQN** uses the online network to choose the action and the frozen network to value that same choice. If the online network picks right, Double DQN uses the frozen right value even if the frozen network rates left higher.
 
     worked: |
-      Let's compute the targets and the loss for a minibatch of three transitions in our game level of 4 tiles, where reaching tile 4 ends the episode with reward $10$ and every other step gives $-1$, with $\gamma=0.9$. The target network still has the old weights, $Q(s,\text{left})=s+2$ and $Q(s,\text{right})=s+4$. Suppose training has since changed the Q-network to $Q(s,\text{left})=s+2$ and $Q(s,\text{right})=s+3$. These values are picked to keep the arithmetic simple, and they aren't the ones from step 3. The first transition is a move right from tile 1 to tile 2. The second is a move left from tile 2 to tile 1. The third is a move right from tile 3 to tile 4, which ends the episode.
+      Start a fresh minibatch example with $\gamma=0.9$. Give the frozen network outputs $s+2$ for left and $s+4$ for right. To keep the numbers simple, suppose the current network instead gives $s+2$ for left and $s+3$ for right. Use three stored moves: right from tile 1 to 2 for $-1$, left from tile 2 to 1 for $-1$, and right from tile 3 to the exit for $+10$.
 
-      1. **Run the frozen network on the next states.** Each move in the minibatch gives one row below. Take the larger of the left and right outputs for the tile it reached. We'll discard the outputs for tile 4 because the run ended there.
+      1. **Run the frozen network on the next states that have moves.** Take the larger of the left and right outputs on the first two destinations. The third move ends the game, so there's nothing to predict after it.
          $$
          \begin{aligned}
          \max(4,6)&=6 &&\text{next state is tile two}\\
-         \max(3,5)&=5 &&\text{next state is tile one}\\
-         \max(6,8)&=8 &&\text{next state is tile four}
+         \max(3,5)&=5 &&\text{next state is tile one}
          \end{aligned}
          $$
 
-      2. **Build the targets.** The third transition is terminal, so discard its next-state value. Even if we stopped collecting after the second transition because of an external time limit, its target would still include the value of tile 1.
+      2. **Build the targets.** For the first two moves include the discounted next value. For the move that ends the game, keep only its reward.
          $$
          \begin{aligned}
          y_1&=-1+0.9\times6=4.4 &&\text{discount tile two's maximum}\\
@@ -406,7 +393,7 @@ knowledge_points:
          \end{aligned}
          $$
 
-      If we'd taken the first target from the Q-network instead, its tile 2 outputs $(4,5)$ would give $y_1=3.5$, so the two networks really do give different labels.
+      If we'd taken the first target from the Q-network instead, its tile 2 outputs $(4,5)$ would give $y_1=3.5$, so the two networks really do give different labels. If we stopped gathering moves after the second record, its target would stay at $3.5$: the game could still continue from tile 1.
 
       Here are the same calculations in plain Python. Each output uses its own weight and bias. Left is action index $0$ and right is $1$. The first loop computes fixed numeric targets; the second computes the loss for the online network.
 
