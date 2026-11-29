@@ -196,12 +196,12 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 0.5
-    prompt: "A model assigns each review a positive or negative label. The true sentiment is also either positive or negative. How do you build the conditional distribution of the model label given that the true sentiment is negative?"
+    prompt: "A model labels each review positive or negative. Some reviews have truly negative sentiment. How do you build the conditional distribution of the model label given truly negative sentiment?"
     options:
       - id: a
         text: "Find the shares of both model labels among truly negative reviews."
         correct: true
-        feedback: "True negative sentiment determines the group. Both model labels are possible within that group."
+        feedback: "Use only the truly negative reviews. A model label that never appears in that group gets a share of zero."
       - id: b
         text: "Find the shares of both model labels among all reviews."
         correct: false
@@ -378,7 +378,7 @@ exercises:
     role: "core"
     difficulty: 2
     est_minutes: 1
-    prompt: "You know the overall chance a message is spam and the filter's flag rates for spam and legitimate mail. The overall chance of a flag is positive. Explain how to find the joint chance for each message type and a flag, the overall chance of a flag, and then the chance a flagged message is spam."
+    prompt: "Both spam and legitimate mail occur. You know the chance that a message is spam and the flag rate for each type. The overall chance of a flag is positive. How do you find each type's joint chance with a flag, the overall chance of a flag, and the chance that a flagged message is spam?"
     rubric:
       - id: point1
         criterion: "Explain that for each type you multiply its prior probability by its flag rate to get its joint probability with a flag."
@@ -399,7 +399,7 @@ exercises:
     role: "review"
     difficulty: 2
     est_minutes: 1
-    prompt: "Two search models have the same overall chance of an accepted result and face the same mix of short and long queries. Can their chances of an accepted result given a short query differ?"
+    prompt: "Two search models face the same mix of queries, with both short and long queries present. Each model's overall probability of an accepted result is $0.5$. Can their probabilities of an accepted result given a short query differ?"
     options:
       - id: a
         text: "Yes, the same total can be split differently between query lengths."
@@ -502,7 +502,7 @@ exercises:
     est_minutes: 0.5
     prompt: "A dataset has n requests, and k requests came from a phone and timed out. Every request is equally likely to be picked. Using k and n, write the probability the picked request meets both conditions. Type / for division."
     answer: "k/n"
-    variables: { k: [1, 14], n: [20, 100] }
+    variables: { k: { values: [0, 1, 4, 7, 14] }, n: { values: [20, 25, 50, 75, 100] } }
     solution: "Both conditions pick out k requests from n equally likely requests, so the probability is $k/n$."
   - id: bayes-marginal-say
     dimension: "conceptual"
@@ -632,7 +632,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 0.5
-    prompt: "A model flags an abusive comment with probability r. Which name does Bayes' rule give r when you want the chance that a flagged comment is abusive?"
+    prompt: "Given that a comment is abusive, the model flags it with probability r. Which name does Bayes' rule give r when you want the chance that a flagged comment is abusive?"
     options:
       - id: a
         text: "Likelihood"
