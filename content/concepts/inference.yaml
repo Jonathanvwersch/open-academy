@@ -48,14 +48,20 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, math, implementation],
       prereqs: [{ id: quantization }],
+      encompassings: [{ id: quantization, weight: 0.18 }],
       objectives:
         [
           {
             text: "Compare post-training quantisation with quantisation-aware training",
             dimension: conceptual,
           },
+          { text: "Compute group scales and account for their storage cost", dimension: math },
+          {
+            text: "Encode weights with separate scales and identify activation features for higher-precision products",
+            dimension: implementation,
+          },
         ],
-      status: stub,
+      status: authored,
     }
   - {
       id: request-scheduling,
