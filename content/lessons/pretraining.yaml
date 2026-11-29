@@ -292,7 +292,7 @@ knowledge_points:
 
       ### What pretraining produces
 
-      The result is a **base model**, a model that has learned to continue text. Be careful not to expect a base model to answer questions. Given "What is the capital of France?", it may well continue with another quiz question, because on the web a question like that is often followed by more questions.
+      The result is a **base model**, a model that has learned to continue text. Given "What is the capital of France?", it might answer or continue with another quiz question. Both continuations can fit the text patterns it learned in pretraining.
 
       ### Post-training
 
@@ -333,4 +333,4 @@ summary: |
   - Scaling laws fit loss to measurements of compute, model size or token count. Chinchilla used about $20$ training tokens per parameter. The best allocation depends on the training setup and budget.
   - The LLM training pipeline runs data, tokenizer, pretraining and post-training, with evaluation alongside. Pretraining gives a base model that continues text, and post-training turns it into an assistant.
 
-  **Next:** The supervised fine-tuning lesson takes a pretrained base model and trains it on example conversations so that it answers questions and follows instructions.
+  **Next:** Distributed training shows how to spread a large training run across several processors.

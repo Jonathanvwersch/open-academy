@@ -201,11 +201,11 @@ knowledge_points:
 
       ### When to stop merging
 
-      Each merge adds exactly one token, so
+      In our example each merge creates a new vocabulary entry, so
 
-      $$N=\text{starting characters}+\text{merges}.$$
+      $$N=\text{starting tokens}+\text{merges}.$$
 
-      Here $N=9+3=12$. Set a vocabulary size before training the tokenizer. Stop when $N$ reaches it and save the merges in order.
+      Here $N=9+3=12$. Choose a target vocabulary size before training. Stop when $N$ reaches it or when there are no more pairs to merge, then save the merges in order.
 
       GPT-2, an OpenAI language model, starts from all $256$ possible bytes. It learns $50{,}000$ merges and adds a token the model can use to mark where text ends.
       $$
@@ -246,12 +246,12 @@ knowledge_points:
     title: "Split new text with the learned merges"
     tldr: |
       - Once training ends, the vocabulary and merge order stay fixed.
-      - Start with letters and replay the merges in order, joining pairs left to right.
+      - Start with the same units used in training and replay the merges in order.
       - Words never seen in training still get split into smaller pieces, and more merges usually mean fewer tokens per text.
     explain: |
       ### Using the merges on new text
 
-      We have a vocabulary and a fixed list of merges from the example text. To split new text, start from single characters and replay the merges in order. For each merge, scan left to right. When you join two tokens, resume at the next unused token. This gives the same split each time we encode a word.
+      Start new text with the same units used in training: characters in our example or bytes in GPT-2. Replay the learned merges in order. For each merge, scan left to right and continue after the pair you just joined.
 
       Our three merges were a + t, then t + h, then th + e. The picture applies them to two words that weren't in the training text.
 
@@ -295,11 +295,11 @@ knowledge_points:
       </svg>
       ```
 
-      So "that" becomes th and at, and "cats" becomes c, at and s. A word the tokenizer never saw still gets tokens, built from pieces it did see.
+      So "that" becomes th and at, and "cats" becomes c, at and s. A tokenizer can encode a word it never saw by falling back on the starting units in its vocabulary. A byte-level tokenizer that includes all 256 bytes can do this for any word.
 
       ### How big should the vocabulary be?
 
-      Each merge adds one entry to $N$ and shortens the training text by one token for every pair it joins. For our training sentence:
+      A merge adds an entry to $N$ when its resulting piece is new. It shortens the training text by one token for every pair it joins. For our training sentence:
 
       | Merges | $N$ | $T$ |
       | --- | --- | --- |
@@ -343,7 +343,7 @@ final: tok-explain-bpe
 summary: |
   - Tokenization cuts text into tokens and replaces each with its token id, its position in a fixed vocabulary of $N$ tokens, so a text becomes the list of ids $x_1,\dots,x_T$.
   - Word tokens give short lists but can lose unfamiliar words. Character tokens can spell any word made from the characters in their vocabulary, and they make the lists longer.
-  - Byte-pair encoding starts from single characters and repeatedly adds the most frequent pair of neighbouring tokens in the training text as a new token, so $N$ is the number of starting characters plus the number of merges.
-  - To split new text, a tokenizer applies the learned merges in order. More merges reduce the token count in the training text and can do the same in new text. Each merge adds a token to the vocabulary.
+  - Byte-pair encoding starts from small units, such as bytes or characters, and repeatedly joins the most frequent pair of neighbouring tokens. A merge grows the vocabulary when its resulting piece is new.
+  - To split new text, a tokenizer applies the learned merges in order. More merges reduce the token count in the training text and can do the same in new text.
 
   **Next:** The embeddings lesson gives each token id its own list of learned numbers, which is what the model actually computes with.

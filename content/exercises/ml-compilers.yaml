@@ -231,9 +231,9 @@ exercises:
         category: misunderstood_definition
         feedback: Breaking big operations into primitives is lowering. Fusion goes the other way and merges kernels.
       - id: b
-        text: Merging several operations into one kernel so in-between results stay on chip.
+        text: Merging several operations into one kernel that can share intermediate results on chip.
         correct: true
-        feedback: The merged kernel never writes the in-between results to GPU memory.
+        feedback: When intermediate values can stay on chip, fewer bytes move through main GPU memory.
       - id: c
         text: Running two kernels at the same time on two different GPUs.
         correct: false
@@ -244,7 +244,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: That changes the precision. Fusion keeps the numbers the same and moves fewer of them.
-    solution: Kernel fusion merges several operations into one kernel, so the results passed between them stay on chip and never go to GPU memory.
+    solution: Kernel fusion merges several operations into one kernel. This lets intermediate values pass directly between the operations on the chip when there is space for them.
   - id: mlcp-fuse-self-explain
     lesson_only: true
     dimension: conceptual
@@ -360,7 +360,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: One fused kernel applies {{= k }} elementwise operations, each costing one floating-point operation (FLOP) per number, to a tensor stored with {{= b }} bytes per number. Floating-point numbers can represent fractions. It reads each input once and writes each result once, using {{= b }} bytes per number in both tensors. What is its arithmetic intensity, in FLOPs per byte moved?
+    prompt: One fused kernel applies {{= k }} elementwise operations, each costing one floating-point operation (FLOP) per number. It reads each input once and writes each output once, using {{= b }} bytes per number for both. What is its arithmetic intensity in FLOPs per byte moved?
     params:
       k:
         min: 2

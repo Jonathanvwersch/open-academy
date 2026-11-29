@@ -117,7 +117,7 @@ knowledge_points:
 
       Each group's queries now read keys and values made by its two shared projections. Deleting heads from the cache alone would leave some queries without their expected keys and values. The authors resumed training on text so the model could adapt to the shared projections. They called this extra training **uptraining**.
 
-      The authors tested whether the converted model still answered questions well. On TriviaQA, a test of answers to trivia questions, the separate-head model scored $81.9$ out of $100$. With eight groups, it scored $81.6$. The score measures word overlap with reference answers.
+      On TriviaQA questions set aside for evaluation, the authors' separate-head T5-XXL scored $81.9$ out of $100$, and its converted eight-group version scored $81.6$. The metric was token-level F1, which measures how closely the words in each answer match the reference. [GQA paper, Table 1](https://aclanthology.org/2023.emnlp-main.298/)
     worked: |
       Return to the assistant from the budget example. It has four query heads, each with its own key-value head. One token across both conversations uses 256 bytes, so 10 tokens per conversation use $10\times256=2560$ bytes. Suppose we convert it to two equal groups.
 

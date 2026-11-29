@@ -458,7 +458,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A model with {{=n}} billion parameters uses FP8 weight-and-activation quantisation. Its GPU performs about 2,000 trillion FP8 floating-point operations per second. Each of the 2,000 prompt tokens uses every weight. Counting only the calculations that use the weights, how many milliseconds does prefill take?"
+    prompt: "A model with {{=n}} billion parameters uses FP8 weight-and-activation quantisation. Its GPU performs about 2,000 trillion FP8 floating-point operations per second. In a simplified estimate, each of the 2,000 prompt tokens uses every weight in one multiply-add. Counting only those operations, how many milliseconds does prefill take?"
     params:
       n:
         min: 1
@@ -701,12 +701,12 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: After INT8 quantisation, a coding assistant's held-out loss rises from $1.90$ to $1.91$. On a test of 200 coding tasks, the 16-bit model passes 150 and the quantised model passes 120. What should the team conclude?
+    prompt: After INT8 quantisation, a coding assistant's loss on held-out general text rises from $1.90$ to $1.91$. On the same 200 coding tasks, the 16-bit model passes 150 and the quantised model passes 120. What does this comparison show?
     options:
       - id: a
-        text: Coding got clearly worse, from $75\%$ to $60\%$, even though the loss barely moved, so the model needs fixing before it serves coders.
+        text: The coding pass rate fell from $75\%$ to $60\%$. A small change in general-text loss can coexist with a large drop on a specific test.
         correct: true
-        feedback: Coding depends on a small share of tokens in ordinary text, so the average loss hides the drop. Finer scales or 16-bit sensitive layers may help.
+        feedback: The coding test measures a specific skill directly. General-text loss averages over a different set of predictions.
       - id: b
         text: The loss is the most reliable measure, and it barely moved, so the model is ready to ship.
         correct: false
@@ -722,7 +722,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: It can. A skill that few tokens depend on can get worse while the average loss barely changes.
-    solution: The pass rate fell from $150/200=75\%$ to $120/200=60\%$. The loss barely moved because it averages over ordinary text. The team should try finer scales or keep sensitive layers at 16 bits, and test again before serving coders.
+    solution: The pass rate on these tasks fell from $150/200=75\%$ to $120/200=60\%$. The small change in general-text loss misses that 15-point drop.
   - id: qzp-perplexity-ratio-template
     dimension: math
     type: numeric

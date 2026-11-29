@@ -413,4 +413,4 @@ summary: |
   - Every matrix has an SVD, $A=USV^\top$. Read from right to left, $V^\top$ turns the input directions onto the axes, $S$ stretches them, and $U$ turns them onto the output directions. Either turn may include a mirror flip. For our $2\times2$ case, the stretches are $s_1\ge s_2\ge0$, with $Av_1=s_1u_1$ and $Av_2=s_2u_2$. They are the square roots of the eigenvalues of $A^\top A$.
   - Keeping the $k$ biggest pieces, such as $s_1u_1v_1^\top$, gives a best approximation of rank at most $k$. Its maximum output error over unit inputs is the largest discarded singular value, or zero when all nonzero pieces are kept. Storing the pieces saves space when $k(m+n)<mn$.
 
-  **Next:** A language model stores many of its learned numbers in weight matrices. To adapt that model to new examples, LoRA keeps those matrices fixed and learns a separate low-rank change to add to them. The savings come from learning fewer numbers for the change.
+  **Next:** Eigenvalues can describe the shape of a quadratic. LoRA uses low-rank matrices to represent changes to model weights.

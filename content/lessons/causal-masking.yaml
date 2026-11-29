@@ -182,7 +182,7 @@ knowledge_points:
 
       $$a_{tj}=\frac{e^{s_{tj}+m_{tj}}}{\sum_{i=1}^{T}e^{s_{ti}+m_{ti}}}$$
 
-      Each blocked term becomes $e^{-\infty}=0$, so it drops out of the top and the bottom. The allowed weights are the softmax of the allowed scores alone, and they still add up to 1. For "cat" they are $0.27$ and $0.73$, rounded to 2 decimals.
+      Each blocked term becomes $e^{-\infty}=0$, so it drops out of the top and the bottom. The allowed weights depend only on the allowed scores, and they still add up to 1. If you take softmax first and then zero the blocked weights, the remaining weights still depend on the blocked scores through the denominator. For "cat", masking first gives $0.27$ and $0.73$, rounded to 2 decimals.
 
       To get the output $o_t$ for position $t$, multiply each word's value vector $v_j$ by its weight $a_{tj}$ and add. Every weight after position $t$ is zero, so only positions $1$ through $t$ contribute.
 
@@ -239,4 +239,4 @@ summary: |
   - The mask is a $T\times T$ grid with $-\infty$ above the diagonal. Add it to the score grid before taking each row's softmax.
   - With the mask, each output $o_t$ depends only on the first $t$ tokens. One pass scores all guesses that have a next token to use as the target.
 
-  **Next:** The next lesson builds a full language model that writes text one token at a time, each from the ones before, and shows how one masked pass over a sentence gives it many training examples.
+  **Next:** Encoder-decoder models use this mask to hide later output tokens while letting the decoder read the full input.

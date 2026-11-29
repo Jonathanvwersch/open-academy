@@ -334,7 +334,7 @@ exercises:
     hints:
       - "Find the $2$ training inputs closest to $x_0 = 100$."
       - "Average their two targets; k-NN cannot extend the linear trend past the training range."
-    solution: "The $2$ training points closest to $x_0 = 100$ are $(40, 50)$ at distance $60$ and $(30, 40)$ at distance $70$. Averaging their targets gives $(50 + 40)/2 = 45$ ms, showing that k-NN cannot extrapolate past $50$ ms."
+    solution: "The $2$ training points closest to $x_0 = 100$ are $(40, 50)$ at distance $60$ and $(30, 40)$ at distance $70$. Their targets average to $(50 + 40)/2 = 45$ ms. The query is outside the training input range, but its prediction still falls within the range of training runtimes."
     answer: 45
     common_wrong:
       - answer: 110
@@ -383,7 +383,7 @@ exercises:
         text: "k-NN regression extrapolates smoothly to active user counts far above anything seen in the records."
         correct: false
         category: misunderstood_definition
-        feedback: "k-NN averages training targets, so it cannot extrapolate outside the range of recorded loads."
+        feedback: "Even at a user count above the training range, k-NN averages recorded loads. Its prediction stays between the smallest and largest recorded loads."
       - id: c
         text: "k-NN regression predicts in constant time regardless of how many records are stored."
         correct: false
@@ -544,10 +544,10 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A data scientist fits a k-NN classifier with $k=1$ on $2{,}000$ distinct customer-churn records and sees $0\\%$ training error. They conclude that $k=1$ has learned the true pattern perfectly and deploy it without checking validation error. What is wrong with this reasoning?"
+    prompt: "A data scientist fits a k-NN classifier with $k=1$ on $2{,}000$ customer-churn records with distinct input vectors and sees $0\\%$ training error. They conclude that $k=1$ has learned the true pattern perfectly and deploy it without checking validation error. What is wrong with this reasoning?"
     options:
       - id: a
-        text: "With $k=1$ and distinct inputs, every training point is its own nearest neighbour at distance $0$, so training error is guaranteed to be $0\\%$ even on noisy or unpredictable data."
+        text: "Each training point is its own closest neighbour, so $k=1$ can get every training label right even when the labels are noisy."
         correct: true
         feedback: "Zero training error at $k=1$ is automatic whenever inputs are unique and tells you nothing about held-out accuracy."
       - id: b
@@ -565,7 +565,7 @@ exercises:
         correct: false
         category: incorrect_reasoning
         feedback: "Euclidean distance compares two vectors independently of $k$. Validation tells us whether copying one neighbour's label works on new data."
-    solution: "Because every distinct training record is at distance $0$ from itself, k-NN with $k=1$ always gets $0\\%$ training error. You must score candidate values of $k$ on a held-out validation set."
+    solution: "Because every training input is at distance $0$ from itself and at positive distance from every other training input, k-NN with $k=1$ always gets $0\\%$ training error. You must score candidate values of $k$ on a held-out validation set."
 
   - id: knnp-choose-k-new-setting
     dimension: conceptual
@@ -603,7 +603,7 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: "Why should you rescale features before running k-NN with Euclidean distance?"
+    prompt: "Why can rescaling features help when k-NN uses Euclidean distance?"
     options:
       - id: a
         text: "Features with much larger ranges can dominate squared distances, leaving other features little influence over which points are nearest."
@@ -689,7 +689,7 @@ exercises:
     prompt: "An engineer applies min-max scaling to all $10{,}000$ rows of a dataset first, then splits the scaled rows into $7{,}000$ training, $1{,}500$ validation, and $1{,}500$ test rows for k-NN. What is the problem with this pipeline?"
     options:
       - id: a
-        text: "Validation and test values influenced the scaling minimums and maximums, causing data leakage."
+        text: "The team fitted the bounds on all the data, including the held-out splits, causing data leakage."
         correct: true
         feedback: "Split the data first, compute `min` and `max` on the training split only, then apply those bounds to validation and test."
       - id: b
@@ -921,7 +921,7 @@ exercises:
       - id: a
         text: "Its predictions always stay between the smallest and largest training target."
         correct: true
-        feedback: "Because k-NN regression averages training targets, it cannot extrapolate outside their range."
+        feedback: "Averaging the nearest targets keeps the prediction in their range, even when the query is outside the training input range."
       - id: b
         text: "It fits one slope per feature using gradient descent."
         correct: false
@@ -980,7 +980,7 @@ exercises:
     prompt: "A k-NN regressor has $n=200$ training examples. Which $k$ guarantees it predicts the overall training mean for every query, whatever the training targets are?"
     options:
       - id: a
-        text: "$k = n$, the full training set size"
+        text: "$k = 200$"
         correct: true
         feedback: "When $k=n$, every query has all $n$ training points as its neighbourhood."
       - id: b

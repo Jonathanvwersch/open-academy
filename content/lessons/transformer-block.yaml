@@ -78,7 +78,7 @@ knowledge_points:
       - with shortcuts, it's multiplied by $1.1^4\approx1.46$;
       - with shortcuts and a sublayer whose slope is $0$, it's multiplied by exactly $1$.
 
-      So when each sublayer's slope is small, every factor is close to $1$, and the slope reaching the first layers stays usable.
+      A small sublayer slope gives a residual layer a factor close to $1$. Over many layers the product can still shrink or grow, but it changes much more slowly in this example.
 
       Be careful not to read "shortcut" as "the sublayer is skipped". Both paths run on every forward pass, and their results are added.
     worked: |

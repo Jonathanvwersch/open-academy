@@ -7,21 +7,21 @@ exercises:
     difficulty: 3
     est_minutes: 4
     prompt: |
-      A training window is a contiguous chunk of training text used as one input sequence. A character decoder predicts the next character at each position. Its attention code takes softmax over every key, then sets future weights to zero without rescaling the remaining weights. The future weights test passes, but the row-sum test fails. Explain the failure and describe a correction that also preserves causal prediction.
+      A training window is a contiguous chunk of training text used as one input sequence. A character decoder predicts the next character at each position. Its attention code takes softmax over every key, then sets future weights to zero without rescaling the remaining weights. The future weights are zero, but some rows no longer sum to one. Explain which rows fail and how to compute both causal and normalized weights.
     rubric:
       - id: normalization
-        criterion: Explain that removing the future weights takes away part of the row's total, leaving the remaining weights adding up to less than $1$.
+        criterion: Explain that a row with future positions loses some of its weight, so its remaining weights sum to less than $1$.
         weight: 1
         required: true
       - id: correction
-        criterion: Set future scores to $-\infty$ before softmax, keeping the diagonal allowed so the remaining weights add up to $1$.
+        criterion: Describe a method that normalizes using only the allowed scores, such as masking future scores before softmax.
         weight: 2
         required: true
       - id: causality
         criterion: Explain that the corrected output at each position depends only on that token and earlier tokens.
         weight: 1
         required: true
-    exemplar: Before masking, softmax gives future keys a share of the total weight of $1$. Removing their weights leaves the remaining weights adding up to less than $1$. Set future scores to $-\infty$ before softmax and keep the diagonal allowed. The allowed weights then add up to $1$, and each output depends only on its own token and earlier tokens.
+    exemplar: Rows with future keys lose part of their weight when those keys are zeroed, so they sum to less than $1$. The final row has no future keys and still sums to $1$. Set future scores to $-\infty$ before softmax and keep the diagonal allowed. The allowed weights then add up to $1$, and each output depends only on its own token and earlier tokens.
     solution: Add $-\infty$ to future scores before softmax so future weights are $0$ and the allowed weights add up to $1$. Zeroing future weights afterward removes part of the total without sharing it among the allowed positions.
   - id: dx-tf-4
     dimension: conceptual
@@ -449,12 +449,12 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: Position 2 has scores $(0,1,2,0)$ for four positions. Instead of masking the scores, a programmer takes the softmax first, getting about $(0.083,0.225,0.610,0.083)$, and then sets the weights of positions 3 and 4 to 0. What is wrong with the result?
+    prompt: Position 2 has scores $(0,1,2,0)$ for four positions. Instead of masking the scores, a programmer takes the softmax first, getting about $(0.083,0.225,0.610,0.083)$, and then sets the weights of positions 3 and 4 to 0. How do the weights on positions 1 and 2 differ from correct causal attention?
     options:
       - id: a
-        text: The two remaining weights add up to only about 0.31, so the output is shrunk.
+        text: They add up to about $0.31$ and still depend on the blocked scores.
         correct: true
-        feedback: Masking before the softmax gives about 0.27 and 0.73, which add up to 1.
+        feedback: Masking before softmax gives about $0.27$ and $0.73$, which add up to $1$.
       - id: b
         text: Nothing is wrong, because the blocked weights are 0 either way.
         correct: false
@@ -464,13 +464,13 @@ exercises:
         text: Position 2 can still see position 3 through its weight of 0.61.
         correct: false
         category: misunderstood_definition
-        feedback: That weight was set to 0, so position 3 adds nothing. The problem is in the weights that are left.
+        feedback: Position 3 contributes no value directly. Its score still affects the denominator of the remaining weights.
       - id: d
         text: The weights become negative after the blocked ones are removed.
         correct: false
         category: math_error
         feedback: Setting weights to 0 can't make the others negative. They stay as about 0.083 and 0.225.
-    solution: The softmax divided every term by a total that included $e^2$ from position 3. Zeroing afterwards leaves weights of about $0.083$ and $0.225$, which add up to about $0.31$. Masking first gives about $0.27$ and $0.73$, which add up to 1.
+    solution: The first softmax used all four scores in its denominator. Setting the last two weights to zero leaves that denominator unchanged, so the remaining weights still depend on the blocked scores and add up to about $0.31$.
   - id: cm-explain
     dimension: conceptual
     type: explain

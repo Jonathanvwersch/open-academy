@@ -105,7 +105,7 @@ exercises:
     role: check
     difficulty: 2
     est_minutes: 3
-    prompt: "A two-layer network has $W_1 = \\begin{pmatrix}1&0\\\\-1&1\\end{pmatrix}$, $b_1 = (0,-2)$, ReLU, $W_2 = (2, 3)$ and $b_2 = 1$. Compute $\\hat y$ for $x = (1, 4)$."
+    prompt: "The hidden layer has weight matrix $W_1 = \\begin{pmatrix}1&0\\\\-1&1\\end{pmatrix}$, bias vector $b_1 = (0,-2)$ and ReLU. The output layer uses weight row $W_2 = (2, 3)$, bias $b_2 = 1$ and leaves its score unchanged. Compute the prediction $\\hat y$ for input $x = (1, 4)$."
     answer: 6
     tolerance: { abs: 0.001 }
     hints: ["$W_1 x + b_1 = (1, 3) + (0, -2)$."]
@@ -467,10 +467,10 @@ exercises:
     difficulty: 2
     est_minutes: 3
     prompt: |
-      A network has
-      $$W_1 = \begin{pmatrix}{{=a}} & {{=b}}\\ {{=c}} & {{=d}}\end{pmatrix}, \quad b_1 = ({{=p}}, {{=q}}), \quad \text{ReLU}, \quad W_2 = ({{=u}}, {{=v}}), \quad b_2 = {{=r}}$$
+      The hidden layer applies ReLU after using this weight matrix and bias vector:
+      $$W_1 = \begin{pmatrix}{{=a}} & {{=b}}\\ {{=c}} & {{=d}}\end{pmatrix}, \quad b_1 = ({{=p}}, {{=q}}).$$
 
-      Compute $\hat y$ for $x = ({{=x1}}, {{=x2}})$.
+      The output layer uses weight row $W_2 = ({{=u}}, {{=v}})$ and bias $b_2 = {{=r}}$. It leaves its score unchanged. Compute the prediction $\hat y$ for input $x = ({{=x1}}, {{=x2}})$.
     hints:
       - "Find $W_1 x + b_1$ row by row, apply ReLU to each entry, then take $W_2 h + b_2$."
     solution: |

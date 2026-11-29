@@ -235,7 +235,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: An agent uses epsilon-greedy with $\varepsilon={{=eps}}$ and has ${{=k}}$ actions, one with a higher estimate than the others. Its random pick chooses among all ${{=k}}$ actions with equal chance. What is the probability that it takes the action with the best estimate? Give a decimal answer.
+    prompt: An agent uses epsilon-greedy with $\varepsilon={{=eps}}$ and has ${{=k}}$ actions, one with a higher estimate than the others. Its random pick chooses among all ${{=k}}$ actions with equal chance. What is the probability that it takes the action with the best estimate? Round to two decimal places.
     params:
       eps: { min: 0.1, max: 0.4, step: 0.1 }
       k: { min: 2, max: 4 }
@@ -301,7 +301,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 3
-    prompt: A slot machine has two arms. Arm A pays ${{=a}}$ on average and arm B pays ${{=b}}$ on average. An epsilon-greedy agent with $\varepsilon={{=eps}}$ currently has the best estimate for arm B. What reward per pull, on average, can it expect on its next pull?
+    prompt: A slot machine has two arms. Arm A pays ${{=a}}$ on average and arm B pays ${{=b}}$ on average. An epsilon-greedy agent with $\varepsilon={{=eps}}$ currently rates arm B higher. When it explores, it picks either arm with equal probability. What is its expected reward on the next pull?
     params:
       a: { min: 1, max: 3 }
       b: { min: 4, max: 6 }
@@ -446,7 +446,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "Policy A has expected return ${{=r}}$ and average statewise entropy ${{=h}}$ on its collected steps. Policy B has a slightly higher expected return of ${{=r+0.05}}$ and always takes one action per state, so its objective is also ${{=r+0.05}}$. Training adds an entropy bonus with weight $\\beta={{=b}}$. What is A's objective minus B's? A positive answer favors A; a negative answer favors B."
+    prompt: "Policy A has expected return ${{=r}}$ and average statewise entropy ${{=h}}$ on its collected steps. Policy B has a slightly higher expected return of ${{=r+0.05}}$ and always chooses the same action whenever it visits a given state. Training adds an entropy bonus with weight $\\beta={{=b}}$. What is A's objective minus B's? A positive answer favors A; a negative answer favors B."
     params:
       r: { min: 2, max: 8, step: 0.5 }
       h: { min: 0.1, max: 0.6, step: 0.1 }
@@ -492,7 +492,7 @@ exercises:
     difficulty: 3
     est_minutes: 3
     prompt: >-
-      Two policies are compared using expected return plus an entropy bonus weighted by $\beta$, with entropy measured in nats. Policy X has expected return $5.0$ and entropy $0.06$. Policy Y has expected return $4.8$ and entropy $0.69$. What is the smallest bonus weight $\beta$ at which Y's objective is at least as large as X's? Give two decimal places.
+      Two policies are compared using expected return plus an entropy bonus weighted by $\beta$, with entropy measured in nats. Policy X has expected return $5.0$ and entropy $0.06$. Policy Y has expected return $4.8$ and entropy $0.69$. At what bonus weight $\beta$ do the two policies have the same objective? Round to two decimal places.
     answer: 0.32
     tolerance:
       abs: 0.005
@@ -683,7 +683,11 @@ exercises:
     knowledge_point: xpl-epsilon-greedy
     difficulty: 1
     est_minutes: 0.5
-    prompt: "An epsilon-greedy agent has $k$ actions, one with a higher estimate than the rest, and exploration rate $\\varepsilon$. Write the chance of choosing one particular action from the rest. Type `eps` for $\\varepsilon$."
+    prompt: >-
+      An epsilon-greedy agent has $k$ actions, one with a higher estimate than the rest, and
+      exploration rate $\varepsilon$. During exploration, it chooses among all $k$ actions with
+      equal probability. Write the chance of choosing one particular action from the rest.
+      Type `eps` for $\varepsilon$.
     answer: "eps/k"
     variables: { "eps": [0.01, 0.9], "k": { "values": [2, 6, 10] } }
     common_wrong:

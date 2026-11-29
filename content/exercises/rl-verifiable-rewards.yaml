@@ -544,7 +544,7 @@ exercises:
     role: "practice"
     difficulty: 2
     est_minutes: 1
-    prompt: "All six answers in a GRPO group earn reward 0. What does this prompt contribute this round?"
+    prompt: "All six answers in a GRPO group earn reward 0. What update signal does this group supply through its advantages?"
     options:
       [
         {
@@ -1072,14 +1072,14 @@ exercises:
     role: "recall"
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A reply has the line `Answer: 3`, then some checking of the working, then a later line `Answer: 4`. Which line should a final-answer checker use?"
+    prompt: "A model writes `Answer: 3`, checks its arithmetic, then writes `Answer: 4`. A checker compares the answer the model settles on with a reference. Which line should it use?"
     options:
       [
         {
           "id": "a",
           "text": "The last Answer: line.",
           "correct": true,
-          "feedback": "The model writes its final answer last, and a bottom-up search reaches it first.",
+          "feedback": "The model gives its revised answer on the last Answer: line. Searching from the bottom reaches that line first.",
         },
         {
           "id": "b",

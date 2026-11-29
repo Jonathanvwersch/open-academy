@@ -79,7 +79,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: "A prompt has {{=T}} tokens. One attention head stores its table of scores at 16-bit precision. How many MB ($10^6$ bytes) does the table take?"
+    prompt: "A prompt has {{=T}} tokens. One attention head stores a full table of all query-key scores at 16-bit precision. How many MB ($10^6$ bytes) does the table take?"
     params:
       T: { min: 500, max: 4000, step: 500 }
     answer_expr: 2*T^2/1e6
@@ -102,7 +102,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 3
-    prompt: "One attention head runs as three kernels. The first computes the score table $S$ from $Q$ and $K$, the second applies softmax to give the weight table $P$, and the third computes $O=PV$. Each kernel reads its inputs from HBM and writes its output to HBM. For a prompt of {{=T}} tokens, head size $d_h={{=d}}$ and 16-bit numbers, how many MB ($10^6$ bytes) move to and from HBM? Give two decimal places."
+    prompt: "One attention head uses three kernels. The first reads queries $Q$ and keys $K$ to produce the full score table $S$. The second applies softmax to $S$ to produce the attention weight table $P$. The third multiplies $P$ by the value matrix $V$ to produce the output $O$. Each kernel reads its inputs from HBM and writes its output to HBM. For {{=T}} tokens, a head width of {{=d}} and 16-bit entries, how many MB ($10^6$ bytes) move in total? Round to two decimal places."
     params:
       T: { min: 1000, max: 4000, step: 1000 }
       d: { min: 64, max: 128, step: 64 }
@@ -124,7 +124,7 @@ exercises:
           category: incorrect_reasoning,
           feedback: "That leaves out reading Q, K and V and writing O, which add $4Td_h$ numbers.",
         }
-    solution: "Q, K, V and O move once each, $4\\times{{=T}}\\times{{=d}}={{=4*T*d}}$ numbers, and S and P move twice each, $4\\times{{=T}}^2={{=4*T^2}}$ numbers. At 2 bytes each that is ${{=2*(4*T*d+4*T^2)}}$ bytes, or ${{=2*(4*T*d+4*T^2)/1e6}}$ MB."
+    solution: "Q, K, V and O move once each, $4\\times{{=T}}\\times{{=d}}={{=4*T*d}}$ numbers, and S and P move twice each, $4\\times{{=T}}^2={{=4*T^2}}$ numbers. At 2 bytes each that is ${{=2*(4*T*d+4*T^2)}}$ bytes, or about ${{=round(2*(4*T*d+4*T^2)/1e6, 2)}}$ MB."
   - id: fa-std-intensity
     dimension: math
     type: numeric
@@ -218,9 +218,9 @@ exercises:
     options:
       - {
           id: a,
-          text: "It joins several kernels into one, so results in between stay on chip.",
+          text: "It joins several kernels into one, so intermediate results can stay on chip.",
           correct: true,
-          feedback: "The in-between results never visit HBM, which removes their traffic.",
+          feedback: "Keeping an intermediate result on chip avoids writing it to HBM and reading it back.",
         }
       - {
           id: b,
@@ -234,16 +234,16 @@ exercises:
           text: "It stores the results in between at lower precision, to save HBM space.",
           correct: false,
           category: misunderstood_definition,
-          feedback: "Fusion keeps those results on chip, so they never take HBM space at all.",
+          feedback: "Fusion changes how operations are grouped. The combined kernel can use the same precision.",
         }
       - {
           id: d,
           text: "It removes some of the multiplies, so the kernels need fewer FLOPs.",
           correct: false,
           category: incorrect_reasoning,
-          feedback: "The FLOPs stay the same. Fusion saves bytes moved.",
+          feedback: "Putting the same operations in one kernel can save bytes even when the FLOP count stays the same.",
         }
-    solution: Kernel fusion joins several kernels into one, so the results they pass between them stay in on-chip memory and never go to HBM.
+    solution: Kernel fusion runs several operations in one kernel. It can pass intermediate results between them on chip and save trips to HBM.
   - id: fa-fused-self-explain
     lesson_only: true
     dimension: conceptual
@@ -304,7 +304,7 @@ exercises:
           category: math_error,
           feedback: "That counts numbers. At 16-bit each is 2 bytes.",
         }
-    solution: "It must read Q, K and V and write O, each ${{=T}}\\times{{=d}}={{=T*d}}$ numbers. That is ${{=4*T*d}}$ numbers, or ${{=8*T*d}}$ bytes, which is ${{=8*T*d/1e6}}$ MB."
+    solution: "It must read Q, K and V and write O, each ${{=T}}\\times{{=d}}={{=T*d}}$ numbers. That is ${{=4*T*d}}$ numbers, or ${{=8*T*d}}$ bytes, which is about ${{=round(8*T*d/1e6, 3)}}$ MB."
   - id: fa-fused-ratio
     dimension: math
     type: numeric

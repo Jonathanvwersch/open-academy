@@ -22,7 +22,7 @@ knowledge_points:
 
     tldr: |
       - A small, fast draft model guesses the next few tokens.
-      - The big model checks all the guesses in one pass, which costs about the same as making one token.
+      - The big model checks all guesses in one pass. When weight reads set the pace, this can cost about as much as generating one token.
       - We keep guesses up to the first wrong one and add the big model's own next token, so one pass can give several tokens.
     explain: |
       ### Waiting for the next token
@@ -312,7 +312,7 @@ knowledge_points:
 final: sd-explain-final
 summary: |
   - With a separate draft model, a round costs $k$ draft passes and one target pass and gives between 1 and $k+1$ tokens.
-  - With independent acceptance rate $\alpha$ and draft-to-target pass-time ratio $c$, expected tokens are $E=1+\alpha+\cdots+\alpha^k$ and speed-up is $E/(kc+1)$. Long drafts and large batches can reduce the gain.
+  - If the next guess has acceptance probability $\alpha$ whenever all previous guesses pass, expected tokens per round are $E=1+\alpha+\cdots+\alpha^k$. If a draft pass costs $c$ target passes and a check costs one, the speed-up is $E/(kc+1)$.
   - Accepting a proposal $x$ with probability $\min(1,p(x)/q(x))$ and replacing rejections from the leftover probabilities $\max(0,p(x)-q(x))$ scaled to sum to one preserves the target distribution.
   - Guesses can come from a separate model, extra output heads, predicted internal vectors or an earlier matching phrase, and the target checks which guesses to keep, stopping at the first rejection.
 

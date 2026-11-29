@@ -11,7 +11,7 @@ where_this_fits: |
 
   Regularization changes training to reduce overfitting and can improve performance on new examples. A model's **weights** are the numbers it learns to set how strongly each input affects its prediction. A common form adds a **penalty** to the loss that grows with the weights.
 
-  The overfitting lesson fixed overfitting by switching to a less flexible model. Regularization keeps a flexible model and holds its weights back by a chosen amount.
+  In the overfitting lesson we switched to a simpler model. Here we keep the same model and use a penalty to discourage large weights.
 
   Our example has one weight, $\hat y=wx$, and one training example, $x=1$ with target $y=3$. That target is unusually high compared with the broader pattern, so a smaller weight will do better on new examples.
 knowledge_points:
@@ -168,7 +168,7 @@ knowledge_points:
       \end{aligned}
       $$
 
-      This is called **weight decay**. Under plain gradient descent, an L2 penalty is equivalent to multiplying each weight by $1-2\eta\lambda$ and adding the usual data step worked out at the same old weight. With $\eta=0.1$ and $\lambda=0.5$, that number is $0.9$, so every update takes away $10\%$ of the weight on top of the data step. With optimizers that rescale each parameter's step separately (such as Adam), adding L2 to the loss and shrinking weights directly are not identical.
+      Under plain gradient descent, an L2 penalty multiplies the old weight by $1-2\eta\lambda$ before adding the data step computed at that same old weight. If $0<2\eta\lambda<1$, the factor alone shrinks the old weight without changing its sign. That shrinkage is **weight decay**. For $\eta=0.1$ and $\lambda=0.5$, the factor is $0.9$. With adaptive optimizers such as Adam, the two steps can be scaled differently, so adding L2 to the loss can behave differently from direct weight decay.
 
       ### Two updates on our example
 
@@ -283,7 +283,7 @@ knowledge_points:
 
       ### Other ways to regularize
 
-      Penalties aren't the only way to regularize. Training usually starts from small weights, so stopping early, as in the overfitting lesson, also regularizes. It keeps the weights from growing far enough to copy the quirks.
+      Early stopping can keep the model settings from before later training updates fitted quirks of individual examples.
 
       We can also change how numbers pass through a model made of layers of units during training. A **unit** computes one number from its inputs, and a **layer** is a group of units that pass their outputs to the next group. **Dropout** sets each unit's output to $0$ on some randomly chosen training steps.
 
@@ -294,7 +294,7 @@ knowledge_points:
       \text{average output}&=0.5(0)+0.5(6)=3 &&\text{weight each outcome by its probability}
       \end{aligned}
       $$
-      The network can't rely on any one unit, so it spreads what it learns across many. Dropout is switched off when the trained network makes predictions.
+      Any particular unit may be off, so training encourages the network to make useful predictions with different subsets of units. Dropout is switched off when the trained network makes predictions.
     worked: |
       Let's choose $\lambda$ for our example. Say the true pattern is $y=2x$ and our training target differs from that pattern, so a fair validation example is $x=2$, $y=4$. There the prediction is $2w$, and its squared error is $(2w-4)^2$. Real validation examples can differ from a pattern too, but we've kept this one clean. We also try $\lambda=0$, $0.5$, $2$ and $5$ instead of factors of ten, so the numbers stay small.
 
@@ -344,7 +344,7 @@ knowledge_points:
 
       Both names come from ways of measuring the size of a list of weights. The L1 size adds up the $|w_j|$. The L2 size treats the weights as the coordinates of a point and measures its straight-line distance from $0$, whose square is $\sum_j w_j^2$.
 
-      The loss functions recap tells us how the two penalties pull. The L2 penalty's slope $2\lambda w$ is proportional to the weight, so each update takes away the same fraction, $2\eta\lambda$, of whatever weight is left. The L1 penalty's slope is $+\lambda$ for every positive weight and $-\lambda$ for every negative one, so each update moves the weight the same distance, $\eta\lambda$, towards $0$, however small it already is.
+      The L2 penalty's slope $2\lambda w$ is proportional to the weight. With a small enough step, the penalty alone removes a fraction $2\eta\lambda$ of the old weight. The L1 penalty's slope is $+\lambda$ at positive weights and $-\lambda$ at negative weights, so its contribution to each update has the same size, $\eta\lambda$, however small the weight is.
 
       ### Shrinking towards zero, update by update
 

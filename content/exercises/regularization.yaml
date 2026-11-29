@@ -234,7 +234,7 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: What does weight decay do on each gradient-descent step?
+    prompt: With a learning rate small enough to keep the decay factor between 0 and 1, what does weight decay do in a plain gradient-descent step?
     options:
       - id: a
         text: It lowers the learning rate a little on every step.
@@ -543,7 +543,7 @@ exercises:
         correct: false
         feedback: A bias can be large; its role as a shared shift is the reason to leave it out.
       - id: c
-        text: The bias shifts every prediction equally, so it can't make predictions swing.
+        text: The bias shifts every prediction by the same amount. The input weights control how predictions respond to changes in the features.
         correct: true
         feedback: Only the weights make predictions change between examples, so only they need charging.
       - id: d
@@ -574,7 +574,7 @@ exercises:
         correct: false
         feedback: The validation examples only decide when to stop; they never update the weights.
       - id: d
-        text: It stops the weights before they move far enough to copy training quirks.
+        text: It can keep the model settings from before the model starts fitting quirks of the training set.
         correct: true
         feedback: Like a penalty, it keeps the model from fitting its training examples too closely.
     solution: Early stopping keeps the weights from the epoch before they had moved far enough to copy the training examples' quirks, which is the same aim as a penalty.
@@ -591,9 +591,9 @@ exercises:
         correct: false
         feedback: That is weight decay; dropout leaves the weights alone and switches off unit outputs.
       - id: b
-        text: The model can't rely on any one unit, so it spreads what it learns across many.
+        text: It encourages the model to make useful predictions with different subsets of units.
         correct: true
-        feedback: Any unit may vanish on a step, so no single unit can carry a quirk of the training examples on its own.
+        feedback: Any unit may be switched off, so relying heavily on a single unit can lead to a poor prediction.
       - id: c
         text: It throws away half of the training examples on each step.
         correct: false
@@ -602,7 +602,7 @@ exercises:
         text: It stays on when the trained model makes predictions.
         correct: false
         feedback: Dropout is switched off when the trained network makes predictions; it only acts during training.
-    solution: With units switched off at random, the network can't depend on any one of them, so it spreads what it learns across many units instead of letting a few copy the training examples' quirks.
+    solution: Randomly switching off unit outputs exposes the model to different subsets during training. That encourages it to work with the units still available.
   - id: rgp-still-falling
     dimension: transfer
     type: mc
@@ -753,14 +753,14 @@ exercises:
         text: Neither, because a penalty can't tell useful inputs from useless ones.
         correct: false
         feedback: A useful input's weight lowers the data loss enough to pay its penalty, so it survives.
-    solution: L1 moves every weight a fixed distance towards $0$ each step, so weights that don't lower the data loss enough reach exactly $0$, leaving the few inputs that matter.
+    solution: An L1 penalty can make the training loss lowest at exactly $0$ for some weights. A linear model ignores inputs whose weights are zero.
   - id: rgp-l1-best-template
     dimension: math
     type: numeric
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A model $\hat y=wx$ is trained on one example with $x=1$ and $y={{=c}}$, using squared error plus an L1 penalty with $\lambda={{=l}}$. The best weight is positive. What is it?
+    prompt: A model $\hat y=wx$ is trained on one example with $x=1$ and $y={{=c}}$, using squared error plus an L1 penalty with $\lambda={{=l}}$. Which weight minimises the total loss?
     params:
       c: { min: 2, max: 6, step: 1 }
       l: { min: 1, max: 3, step: 1 }
@@ -774,7 +774,7 @@ exercises:
       - answer_expr: c / (1 + l)
         category: misapplied_technique
         feedback: That is the L2 answer; L1's slope for a positive weight is the constant $\lambda$.
-    solution: For a positive weight, the slope of $(w-{{=c}})^2+{{=l}}|w|$ is $2(w-{{=c}})+{{=l}}$. Setting it to zero gives $w={{=c}}-{{=l}}/2={{=c-l/2}}$.
+    solution: For a positive weight, the slope of $(w-{{=c}})^2+{{=l}}|w|$ is $2(w-{{=c}})+{{=l}}$. Setting it to zero gives $w={{=c}}-{{=l}}/2={{=c-l/2}}$. This is positive, so the slope changes from negative to positive there.
   - id: rgp-l1-zero
     dimension: math
     type: numeric
@@ -905,7 +905,7 @@ exercises:
     knowledge_point: rg-weight-decay
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, how does weight decay change each gradient-descent update, and where does a weight settle?"
+    prompt: "With a suitably small learning rate, how does weight decay change each plain gradient-descent update? In one or two sentences, explain that change and what happens when the data step and decay balance."
     rubric:
       - id: point0
         criterion: "Explain that weight decay shrinks each weight by a fixed fraction on every update in addition to the usual data step."

@@ -419,7 +419,7 @@ exercises:
     role: review
     difficulty: 2
     est_minutes: 1
-    prompt: "A cluster's app sessions have download counts $3$ and $9$. To find its within-cluster variation, add the squared straight-line distances from each count to each count, including itself, then divide by the number of sessions. What is the result?"
+    prompt: "A cluster's app sessions have download counts $3$ and $9$. What is its within-cluster variation using the score based on all ordered pairs of sessions?"
     answer: 36
     tolerance: { abs: 0.000001 }
     solution: "The two directions between the sessions each contribute $6^2=36$, and each self-pair contributes zero. Divide $72$ by $2$ to get $36$."

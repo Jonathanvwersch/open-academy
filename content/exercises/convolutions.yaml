@@ -65,7 +65,7 @@ exercises:
     role: "practice"
     difficulty: 2
     est_minutes: 2
-    prompt: "A patch has three identical rows (0,1,1). The filter has three identical rows (−1,0,1), with bias −1. What is the output after ReLU?"
+    prompt: "An image patch has three identical rows $(0,1,1)$. Its filter has three identical rows $(-1,0,1)$ and bias $-1$. Match the weights to the patch entries in the given order. What is the output after ReLU?"
     answer: 2
     solution: "Each row contributes 1, so the score is 3 − 1 = 2. ReLU keeps it."
   - id: conv-slide-template
@@ -75,7 +75,7 @@ exercises:
     role: "practice"
     difficulty: 2
     est_minutes: 2
-    prompt: "A patch has three identical rows (0,0,{{= a }}). Its filter has three identical rows (−1,0,1), and bias {{= b }}. What is the output after ReLU?"
+    prompt: "An image patch has three identical rows $(0,0,{{= a }})$. Its filter has three identical rows $(-1,0,1)$ and bias ${{= b }}$. Match the weights to the patch entries in the given order. What is the output after ReLU?"
     params: { "a": { "min": 0, "max": 3 }, "b": { "min": -3, "max": 2 } }
     answer_expr: "max(0,3*a+b)"
     solution: "The three rows contribute {{= 3*a }} and the bias gives {{= 3*a+b }}. ReLU returns {{= max(0,3*a+b) }}."
@@ -115,7 +115,7 @@ exercises:
     role: "practice"
     difficulty: 3
     est_minutes: 2
-    prompt: "An image classifier slides a filter across an image containing a dark-to-bright vertical boundary. What can the example's filter detect?"
+    prompt: "An image classifier uses a filter that gives a high score to a dark-to-bright vertical edge. Which edges can the same filter detect as it slides across the image?"
     options:
       [
         {
@@ -200,7 +200,7 @@ exercises:
     role: "practice"
     difficulty: 2
     est_minutes: 2
-    prompt: "An image has height {{= h }}. With square filter side {{= k }}, padding {{= p }} and stride {{= s }}, how many output rows fit?"
+    prompt: "An image is {{= h }} pixels high. A convolution uses a square filter {{= k }} pixels wide, {{= p }} rows of padding on each of the top and bottom edges, and a stride of {{= s }} pixels. How many output rows fit?"
     params:
       {
         "h": { "min": 6, "max": 14 },
@@ -289,7 +289,7 @@ exercises:
     role: "practice"
     difficulty: 3
     est_minutes: 2
-    prompt: "An image is {{= h }} rows by {{= w }} columns. With k=3, p=1 and s=2, what is the output width?"
+    prompt: "An image is {{= h }} rows by {{= w }} columns. A convolution uses a $3\\times3$ filter, one pixel of padding on every side and a stride of two pixels. How many columns are in the output?"
     params: { "h": { "min": 8, "max": 12 }, "w": { "min": 13, "max": 19 } }
     answer_expr: "floor((w-1)/2)+1"
     solution: "Use width {{= w }}, not height {{= h }}. There are {{= floor((w-1)/2)+1 }} allowed column starts."
@@ -299,7 +299,7 @@ exercises:
     role: "basics"
     difficulty: 1
     est_minutes: 2
-    prompt: "What does one filter do on an RGB image?"
+    prompt: "A convolution uses filters that each span all three channels of an RGB image. How does one filter combine those channels?"
     options:
       [
         {
@@ -374,7 +374,7 @@ exercises:
     role: "practice"
     difficulty: 2
     est_minutes: 2
-    prompt: "Input CHW shape is (3,{{= h }},{{= h }}). There are {{= f }} filters with k=3, p=1, s=2. How many numbers are in the whole output tensor?"
+    prompt: "An image array has shape (3, {{= h }}, {{= h }}) in channels, height, width order. A convolution uses {{= f }} filters of size 3×3, one pixel of padding on each edge, and a stride of two pixels. How many numbers are in the whole output array?"
     params: { "h": { "min": 8, "max": 16, "step": 2 }, "f": { "min": 2, "max": 6, "step": 2 } }
     answer_expr: "f*(floor((h-1)/2)+1)^2"
     solution: "The output shape is ({{= f }},{{= floor((h-1)/2)+1 }},{{= floor((h-1)/2)+1 }}). Multiplying its three sizes gives {{= f*(floor((h-1)/2)+1)^2 }}."

@@ -150,7 +150,7 @@ knowledge_points:
       The diagram shows how the chosen model's reply updates its record. The next choice uses that updated record.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 177" aria-label="Choose one model, observe its reply reward, and update only that model's total and count. Repeat for the next request.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 177" aria-label="Choose one model, observe its reply reward, and update the total reward and count for the chosen model. Repeat for the next request.">
         <g stroke="#737373" stroke-width="1.5" fill="#171717" fill-opacity="0">
           <rect x="15" y="10" width="238" height="36" rx="5" stroke="#d4d4d4"/>
           <rect x="15" y="65" width="238" height="36" rx="5" stroke="#d4d4d4"/>

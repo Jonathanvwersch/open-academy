@@ -176,4 +176,4 @@ summary: |
   - Response-only loss averages $-\ln p(x_{t+1}\mid x_1,\dots,x_t)$ over response targets, including the first response token, while keeping prompt tokens available as context.
   - Each mask entry selects the loss for predicting its corresponding token, and a training example with no selected targets must be rejected before taking the mean.
 
-  **Next:** LoRA adapts a pretrained model by training a small added set of weights, reducing how many weights need to change.
+  **Next:** Eigenvalues and the SVD show how a matrix can be approximated with fewer entries. That idea helps explain how LoRA fine-tunes a model.

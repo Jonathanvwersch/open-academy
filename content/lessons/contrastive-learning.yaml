@@ -31,7 +31,7 @@ knowledge_points:
 
       A **data augmentation** is a change to an input, such as cropping a photo or shifting its colours. SimCLR makes each **view** by applying a fresh sequence of random changes, such as a crop followed by a colour shift. The two views of the same photo form a **positive pair**. Views from different photos form a **negative pair**.
 
-      Think of a cat photo cropped to its face and the same photo cropped to its tail with paler colours. The pixels are very different, yet both views show the same cat. If an encoder gives them similar vectors, it has likely picked up on what the photo shows.
+      Think of a cat photo cropped to its face and the same photo cropped to its tail with paler colours. Both crops come from the same photo even though the pixels look different. Matching them gives the encoder a reason to learn clues that survive changes in the image.
 
       ### Counting pairs in a batch
 
@@ -56,7 +56,7 @@ knowledge_points:
 
       Be careful about easy clues. Two crops of one photo often share similar colours, so with cropping alone a network can match views by colour and learn little else. Random colour changes make that shortcut less reliable.
 
-      Like an autoencoder, contrastive learning needs no labels, but its task is different. An autoencoder must rebuild every pixel of its input. A contrastive encoder only has to tell which views share a photo, so its vectors can skip details such as exact colours.
+      SimCLR can learn from unlabelled photos, just as an image autoencoder can. The autoencoder tries to reconstruct the input pixels. SimCLR learns to match views of the same photo, so its vectors can skip details such as exact colours.
     worked: |
       A batch holds $N=3$ photos, A, B and C. Let's list the pairs for one view.
 
@@ -154,7 +154,7 @@ knowledge_points:
     tldr: |
       - For each anchor, picking out its positive from the other $2N-1$ views is a classification, with the positive as the right answer.
       - Softmax over the scaled scores gives the positive a probability, and the loss is minus its natural log.
-      - Lowering the loss raises the positive's score and lowers the negatives' scores.
+      - A higher positive score or lower negative scores reduce the loss.
     explain: |
       ### A classification over the batch
 
@@ -180,7 +180,7 @@ knowledge_points:
       | 0.5 | 0.79 | 0.23 |
       | 0.1 | 0.9997 | 0.0003 |
 
-      A smaller $\tau$ makes softmax sharper. Among the negative scores, most of the gradient goes to the **hard negatives** with the highest similarity. Negatives far below the positive get little signal. The SimCLR authors found that $\tau=0.1$ worked best in their tests. With no hard negative, our anchor's loss is near 0.
+      A smaller $\tau$ makes softmax sharper. The **hard negatives** have the highest similarities among the negatives, so each gets a larger loss slope than a less similar negative. The SimCLR authors found that $\tau=0.1$ worked best in their tests. At that temperature in our example, the positive is far enough ahead that its probability is near 1 and the loss is near 0.
 
       The full loss averages $\ell_{i,j}$ over all $2N$ anchors. Every view takes a turn as the anchor, so both $\ell_{i,j}$ and $\ell_{j,i}$ count.
     worked: |
@@ -236,7 +236,7 @@ knowledge_points:
 
       CLIP divides every similarity in the grid by a temperature, then uses cross-entropy twice. Each row asks an image to pick its own caption. Row $i$'s loss is $-\ln$ of the softmax probability of cell $(i,i)$, with softmax over the $N$ scores in row $i$. Each column asks a caption to pick its own image in the same way, with softmax over column $i$. The loss averages the row and column losses, so it is called **symmetric**.
 
-      CLIP does not pick its temperature by hand. It starts the temperature at $0.07$ and updates it by gradient descent along with the weights, capped so scores are never multiplied by more than 100. CLIP's batches held 32,768 pairs, so each image had 32,767 wrong captions to beat.
+      CLIP starts its temperature at $0.07$ and learns it along with the encoder weights. The paper caps the multiplier $1/\tau$ at 100. Each training batch held 32,768 pairs, so each image had 32,767 other captions to beat.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" aria-label="A 3 by 3 grid of cosine similarities. Rows are images I1, I2 and I3; columns are captions T1, T2 and T3. The three diagonal cells, I1 with T1, I2 with T2 and I3 with T3, are green and marked as the true pairs. The six off-diagonal cells are grey negatives.">

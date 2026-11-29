@@ -728,19 +728,19 @@ exercises:
     prompt:
       A rank-1 LoRA change $BA$ has a column $B$ with entries $b_i$ and a row $A$. For an input
       vector $x$, this changes the layer's output by $\Delta Wx=BAx$, and entry $i$ of $BAx$ is $b_i$
-      times the number $Ax$. If both $B$ and $A$ start as all zeros, what happens during training?
+      times the number $Ax$. If both $B$ and $A$ start at zero, what happens under gradient descent?
     options:
       - id: a
-        text: Neither ever moves, because every gradient for $B$ contains $Ax=0$ and every gradient for $A$ is built from the $b_i$, which are all $0$.
+        text: Both factors stay at zero because their gradients are zero.
         correct: true
         feedback: With all gradients zero, gradient descent subtracts nothing, so both stay at zero for ever.
       - id: b
-        text: Both learn normally, because zero is a fine starting point for any weight.
+        text: Both factors update because the loss gradient reaches both.
         correct: false
         category: incorrect_reasoning
         feedback: The gradient for each $b_i$ contains $Ax$, which is zero, and the gradients for $A$ are built from the $b_i$, which are zero.
       - id: c
-        text: Only $A$ learns, because the gradients for $A$ don't depend on $B$.
+        text: Only $A$ updates because its gradient is independent of $B$.
         correct: false
         category: math_error
         feedback: Each gradient for an entry of $A$ adds up terms containing $b_i$, so with $B=0$ it is zero too.

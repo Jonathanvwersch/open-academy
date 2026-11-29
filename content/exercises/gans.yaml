@@ -100,10 +100,10 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A developer builds a GAN for synthetic tabular records by passing real training records directly into the generator $G$ as its input and training $G$ to copy them. What is wrong with this setup?"
+    prompt: "A developer wants an original-style GAN that makes fresh tabular records without a reference input. They pass real records into the generator $G$ and train it to copy them. How should this GAN use the real records instead?"
     options:
       - id: a
-        text: "A GAN generator must map random noise $z\\sim p_z$ to synthetic samples, learning from $D$'s gradients while never reading real records directly."
+        text: "Feed real records to $D$. Have $G$ turn random noise into new records and learn from $D$'s feedback."
         correct: true
         feedback: "Correct: $G$ takes random noise so it can sample new data, and only $D$ inspects the real training records."
       - id: b
@@ -116,7 +116,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: "$D$ operates in the data space on real samples $x$ and generated samples $G(z)$, whereas $G$ maps noise $z$ into that data space."
-    solution: "In a GAN, only the discriminator sees real training data; the generator maps random noise $z\\sim p_z$ to synthetic samples and learns solely from gradients passed back through $D$."
+    solution: "In this GAN, $D$ trains on real and generated records. The generator makes synthetic records from noise and learns by backpropagating through $D$."
 
   - id: gan-two-networks-code-read
     dimension: implementation
@@ -625,9 +625,9 @@ exercises:
     prompt: "Why can updating the generator $G$ many times in a row while holding the discriminator $D$ fixed trigger mode collapse?"
     options:
       - id: a
-        text: "$G$ pushes every noise input $z$ towards whichever single point $x$ currently has the highest $D(x)$, losing diversity."
+        text: "Many noise inputs can start generating similar samples in one region that $D$ scores highly."
         correct: true
-        feedback: "Correct: optimizing $G$ against a fixed $D$ drives all $z$ to the single best-scoring point for that $D$."
+        feedback: "A fixed discriminator rewards high scores for each sample. Many generated samples can earn those scores in the same region."
       - id: b
         text: "Because $D$'s sigmoid outputs become exact ones on every real example, forcing $G$ to copy the entire dataset."
         correct: false
@@ -777,7 +777,7 @@ exercises:
     role: recall
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Which component of a GAN directly reads real training samples during training?"
+    prompt: "In Goodfellow's original GAN, which component reads real training samples as input?"
     options:
       - id: a
         text: "Only the discriminator $D$"

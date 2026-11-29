@@ -197,7 +197,7 @@ knowledge_points:
 
       ### Compare with the H100
 
-      Our dense count includes every matrix entry, even a zero. Here TB means $10^{12}$ bytes and TFLOP/s means $10^{12}$ FLOP/s. For our 16-bit numbers, the H100's dense rate is about 990 TFLOP/s, rounded here to 1,000 TFLOP/s. Its bandwidth is about 3.35 TB/s. The ops:byte ratio rounds to about 300 FLOPs per byte.
+      Our dense count includes every matrix entry, even a zero. Here TB means $10^{12}$ bytes and TFLOP/s means $10^{12}$ FLOP/s. The H100 SXM's dedicated matrix units, called Tensor Cores, reach about 990 TFLOP/s for dense products in the 16-bit FP16 or BF16 formats. We'll round to 1,000 TFLOP/s. With a bandwidth of 3.35 TB/s, that gives about 300 FLOPs per byte. [NVIDIA H100 specifications](https://www.nvidia.com/en-us/data-center/h100/)
 
       Substituting $d=4096$ into the exact formula gives:
 

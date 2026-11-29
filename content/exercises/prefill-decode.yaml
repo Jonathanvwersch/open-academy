@@ -143,27 +143,27 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A code assistant tests two requests separately with its model already in memory. One has a short prompt and a long answer; the other has a long prompt and a short answer. For each request, which model work would you time first to find a way to speed it up?
+    prompt: A code assistant's first request has the same prompt as before, but needs 100 additional output tokens. Its second request keeps the reply length fixed and adds 100 input tokens. The model processes each full prompt in one pass. Which phase needs more passes for the first request, and which phase processes the extra input tokens for the second?
     options:
       - {
           id: a,
-          text: "Prefill for the long answer; decode for the long prompt.",
+          text: "Prefill for the first request and decode for the second.",
           correct: false,
           feedback: "Prefill processes prompt positions; decode extends the answer through later tokens.",
         }
       - {
           id: b,
-          text: "Decode for the long answer; prefill for the long prompt.",
+          text: "Decode for the first request and prefill for the second.",
           correct: true,
-          feedback: "The long answer needs many sequential decode passes and the long prompt adds prefill work.",
+          feedback: "Each extra output token needs another decode pass. Prefill processes the extra prompt positions together in its one pass.",
         }
       - {
           id: c,
-          text: "Prefill for both the long answer and the long prompt.",
+          text: "Prefill for both requests.",
           correct: false,
-          feedback: "Prefill handles the prompt; a long answer adds many later decode passes to inspect.",
+          feedback: "The first prompt has the same length. The additional outputs need successive decode passes.",
         }
-    solution: Many output tokens require many sequential decode passes. A long known prompt adds prefill work before its first output can be chosen.
+    solution: The model needs another decode pass for each additional output token. The longer prompt adds positions to the prefill pass.
   - id: pd-temp-basics
     dimension: conceptual
     type: mc
@@ -292,7 +292,7 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt: |
-      A sampler divides each token's result from `math.exp` by the sum of those results to get its probability. Here `z` is the current token's logit, `largest` is the largest logit across all tokens, and `tau` is the positive temperature. Fill the blank to get the intended temperature-adjusted probabilities while keeping each exponential small enough to store.
+      A sampler divides each token's result from `math.exp` by the sum of those results to get its probability. Here `z` is the current token's logit, `largest` is the largest logit across all tokens, and `tau` is the positive temperature. Fill the blank so the exponential for the largest logit is 1 and the temperature-adjusted probabilities stay the same.
 
       In the blank, use each of the three names once, with one division and one other arithmetic operation. Use parentheses only where Python needs them.
     code: |
@@ -761,7 +761,7 @@ exercises:
     knowledge_point: pd-top-k
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A model's next-token probabilities change from a clear favourite to a nearly even spread. Which setting keeps the same number of candidates in both cases, fewer than the whole vocabulary?"
+    prompt: "A model's next-token probabilities can change at every step. Which setting guarantees that it keeps a fixed number of candidates smaller than the vocabulary?"
     options:
       - id: a
         text: "A fixed top-p threshold"

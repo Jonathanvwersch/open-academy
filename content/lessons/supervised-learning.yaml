@@ -23,7 +23,7 @@ knowledge_points:
     explain: |
       ### A rule for pricing houses
 
-      A **model** is a function that takes an **input** and returns a **prediction**. Its **features** are the values it uses to make that prediction. **Training** means fitting the rule to examples. Each example's **target**, also called the **training label**, is the known answer that the fitted rule should predict.
+      A **model** is a function that takes an **input** and returns a **prediction**. Its **features** are the values it uses to make that prediction. **Training** means fitting the rule to examples. Each example's **target** is the known answer that the fitted rule should predict. When the target is a category, such as an email's spam status, we call it a **training label**.
 
       We have records of five house sales. The feature is size, and the target is sale price, recorded in thousands of pounds. We'll start with one of the sales.
 
@@ -202,7 +202,7 @@ knowledge_points:
       \text{average}&=600\div3=200 &&\text{divide by the house count}
       \end{aligned}
       $$
-      A setting that badly misses even one house gets a large average.
+      With only three houses, even one large miss can drive up the average.
 
       ### Trying different values of b
 

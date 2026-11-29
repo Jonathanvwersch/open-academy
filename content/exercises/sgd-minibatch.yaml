@@ -248,7 +248,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 3
-    prompt: "Ten examples are split into batches of at most four, keeping the short final batch. Its two slopes are $2$ and $6$. Which pair gives the updates per epoch and that final batch's average slope?"
+    prompt: "You split ten training examples into batches of four and keep the short final batch. The examples in that batch have loss slopes $2$ and $6$. How many updates are in the epoch, and what is the final batch's average slope?"
     options:
       - {
           id: a,

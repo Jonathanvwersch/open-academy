@@ -171,7 +171,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: "A model predicting software build time runs two-fold cross-validation. On held-out fold A, the actual times are $4$ and $8$ minutes and the corresponding predictions are $3$ and $11$ minutes. On held-out fold B, the mean squared error is $9$ square minutes. What is the cross-validation mean squared error in square minutes?"
+    prompt: "A model predicting software build time runs two-fold cross-validation with two builds in each fold. On held-out fold A, the actual times are $4$ and $8$ minutes and the corresponding predictions are $3$ and $11$ minutes. On held-out fold B, the mean squared error is $9$ square minutes. What is the cross-validation mean squared error in square minutes?"
     solution: "The misses on A square to $1$ and $9$, so A's mean squared error is $5$. Average the two fold errors to get $(5+9)/2=7$ square minutes."
     answer: 7
     tolerance: { abs: 0 }
@@ -576,7 +576,7 @@ exercises:
     role: review
     difficulty: 2
     est_minutes: 1
-    prompt: "Query IDs are assigned to three folds. The loop visits each fold in turn. Complete the assignment so `validation` contains that round's validation examples. Index `folds` directly with `held_out`."
+    prompt: "Query IDs are assigned to three folds. The loop visits each fold in turn. Complete the assignment so `validation` contains that round's validation examples."
     solution: "`folds[held_out]` selects the group at the index held out in this round."
     code: |
       folds = [[0, 1], [2, 3], [4, 5]]

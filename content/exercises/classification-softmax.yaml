@@ -274,7 +274,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: The true class is dog. If only the cat score rises while dog and bird scores stay fixed, what happens to the loss?
+    prompt: A softmax classifier scores three classes. The true class is dog. If only the cat score rises while dog and bird scores stay fixed, what happens to the cross-entropy loss?
     options:
       - {
           id: a,
@@ -334,7 +334,7 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: What is the loss slope against class k's score for softmax with cross-entropy?
+    prompt: What is the loss slope against class $k$'s score for softmax with natural-log cross-entropy?
     options:
       - {
           id: a,
@@ -390,8 +390,8 @@ exercises:
     difficulty: 1
     est_minutes: 2
     prompt:
-      An image classifier gives cat, dog and bird probabilities (0.67, 0.24, 0.09). The true class is dog. What is the
-      cross-entropy loss slope with respect to the dog score? Give 2 decimal places.
+      A softmax image classifier gives cat, dog and bird probabilities (0.67, 0.24, 0.09). The true class is dog. What is the
+      natural-log cross-entropy loss slope with respect to the dog score? Give two decimal places.
     answer: -0.76
     tolerance:
       abs: 0.005
@@ -407,8 +407,9 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt:
-      The true class is dog and its probability is ${{=k}}/10$. Its bias is {{=b}}. What is this bias after
-      one gradient-descent step with learning rate 0.1? Give 2 decimal places.
+      For one image, a softmax classifier assigns dog a probability of ${{=k}}/10$. The image shows a dog,
+      and the classifier's bias for dog is ${{=b}}$. What is that bias after one gradient-descent step on
+      this example's natural-log cross-entropy loss with learning rate $0.1$? Give two decimal places.
     params:
       k:
         min: 2
@@ -481,7 +482,7 @@ exercises:
     prompt:
       A digit reader uses feature $x=3$. The score for digit 7 is $z_7=w_7x+b_7$, with weight $w_7$
       and bias $b_7$. Its softmax probability for 7 is 0.20, and the true digit is 7. Find the
-      cross-entropy loss slope with respect to $w_7$, to 2 decimal places.
+      natural-log cross-entropy loss slope with respect to $w_7$, to two decimal places.
     answer: -2.4
     tolerance: { abs: 0.005 }
     common_wrong:
@@ -598,7 +599,7 @@ exercises:
     knowledge_point: sm-cross-entropy
     difficulty: 1
     est_minutes: 0.5
-    prompt: An image shows a dog. A model raises its cat score while holding its dog and bird scores fixed. What happens to its cross-entropy loss?
+    prompt: An image shows a dog. A softmax classifier raises its cat score while holding its dog and bird scores fixed. What happens to its cross-entropy loss?
     options:
       - id: a
         text: The loss stays the same.
@@ -620,7 +621,7 @@ exercises:
     knowledge_point: sm-cross-entropy
     difficulty: 1
     est_minutes: 0.5
-    prompt: A classifier gives three classes the scores $z_1$, $z_2$ and $z_3$, and the image shows class 1. Write its multiclass cross-entropy loss. Type `z1`, `z2`, `z3` for the scores, `exp(...)` for the exponential function and `ln(...)` for the natural logarithm.
+    prompt: A softmax classifier gives three classes the scores $z_1$, $z_2$ and $z_3$, and the image shows class 1. Write its multiclass cross-entropy loss. Type `z1`, `z2`, `z3` for the scores, `exp(...)` for the exponential function and `ln(...)` for the natural logarithm.
     answer: -log(exp(z1)/(exp(z1)+exp(z2)+exp(z3)))
     variables:
       z1: [-3, 3]
@@ -634,7 +635,7 @@ exercises:
     knowledge_point: sm-gradient
     difficulty: 1
     est_minutes: 1
-    prompt: In one or two sentences, how is a multiclass label written in one-hot form, and what is the loss slope against each score?
+    prompt: A classifier uses softmax and natural-log cross-entropy. In one or two sentences, say how to write a class label in one-hot form and how to find the loss slope against each score.
     rubric:
       - id: first
         criterion: Explain that the label has 1 for the true class and 0 for every other class.
@@ -674,7 +675,7 @@ exercises:
     knowledge_point: sm-gradient
     difficulty: 1
     est_minutes: 0.5
-    prompt: For softmax with cross-entropy, write the loss slope against one class score using its probability $p$ and one-hot label $y$.
+    prompt: For softmax with natural-log cross-entropy, write the loss slope against one class score using its probability $p$ and one-hot label $y$.
     answer: p-y
     variables: { "p": [0.05, 0.95], "y": { "values": [0, 1] } }
     solution: The score slope is $p-y$.

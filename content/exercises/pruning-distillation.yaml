@@ -716,13 +716,13 @@ exercises:
     prompt: A team distils a large translation model at temperature $T=1$. For most training sentences the teacher gives about $0.99$ to its top next token and tiny values to the rest. What is the likely problem, and the fix?
     options:
       - id: a
-        text: The soft targets are nearly one-hot, so they add little beyond the labels; raise $T$ above 1
+        text: The soft targets barely show how likely the alternatives are, so raise $T$ above 1
         correct: true
         feedback: Right. A higher temperature makes the small probabilities visible to the student.
       - id: b
         text: At $T=1$ the student will run slower when serving; raise $T$ so the student is faster
         correct: false
-        feedback: Temperature does not change how much work a model does. Only its size does.
+        feedback: Raising the temperature during training changes the targets, while the deployed student still runs the same operations.
       - id: c
         text: At $T=1$ the teacher's ranking of the tokens is wrong; lower $T$ to fix the order
         correct: false
@@ -814,7 +814,7 @@ exercises:
     knowledge_point: prn-structure
     difficulty: 1
     est_minutes: 0.5
-    prompt: Which pruning pattern requires at least 2 zeros in every group of 4 consecutive weights?
+    prompt: Which pruning pattern splits a row into groups of 4 weights and requires at least 2 zeros per group?
     options:
       - id: a
         text: 2:4 sparsity
@@ -828,7 +828,7 @@ exercises:
         text: Unstructured magnitude pruning
         correct: false
         feedback: That removes weights wherever they are small, with no fixed pattern.
-    solution: 2:4 sparsity keeps at most 2 of every 4 consecutive weights, giving 50% sparsity in a fixed pattern.
+    solution: At most two weights in each group of four are nonzero, so at least half the weights in these groups are zero.
   - id: prnp-recall-structure-storage
     dimension: conceptual
     type: mc
@@ -836,7 +836,7 @@ exercises:
     knowledge_point: prn-structure
     difficulty: 1
     est_minutes: 0.5
-    prompt: Pruning leaves half of a layer's weights at zero. Which way of storing the layer makes the reads and multiplies smaller without storing any positions?
+    prompt: Structured pruning sets all weights in several rows of a layer's matrix to zero. Which change cuts weight reads and multiplies without storing weight positions?
     options:
       - id: a
         text: Removing whole rows of zeros to leave a smaller dense matrix
@@ -849,8 +849,8 @@ exercises:
       - id: c
         text: Storing each nonzero weight together with its position
         correct: false
-        feedback: That stores positions, and the irregular reads slow the multiply.
-    solution: Only removing whole rows shrinks the dense matrix itself, so the savings need no positions.
+        feedback: That format still needs a position for each stored weight.
+    solution: Removing entire zero rows leaves a smaller dense matrix. The row and column order still gives each weight's position.
   - id: prnp-recall-temperature-say
     dimension: conceptual
     type: explain

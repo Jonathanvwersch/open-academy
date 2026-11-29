@@ -536,18 +536,19 @@ exercises:
         min: 10
         max: 18
         step: 2
+      best: { min: 0, max: 2 }
     prompt: |
       Three saved house models have these errors, in thousands of dollars. Which model should we keep? Give its epoch number.
 
       | Epoch | Training error | Validation error |
       | --- | --- | --- |
-      | {{=e+mod(e+v,3)-1}} | {{=8-3*mod(e+v,3)}} | {{=mod(e+v,3)==0 ? v+3 : (mod(e+v,3)==1 ? v : v+5)}} |
-      | {{=e+mod(e+v+1,3)-1}} | {{=8-3*mod(e+v+1,3)}} | {{=mod(e+v+1,3)==0 ? v+3 : (mod(e+v+1,3)==1 ? v : v+5)}} |
-      | {{=e+mod(e+v+2,3)-1}} | {{=8-3*mod(e+v+2,3)}} | {{=mod(e+v+2,3)==0 ? v+3 : (mod(e+v+2,3)==1 ? v : v+5)}} |
-    answer_expr: e
+      | {{=e}} | 8 | {{=best==0 ? v : v+4}} |
+      | {{=e+1}} | 5 | {{=best==1 ? v : v+2}} |
+      | {{=e+2}} | 2 | {{=best==2 ? v : v+5}} |
+    answer_expr: e+best
     tolerance:
       abs: 0.01
-    solution: Keep the model from epoch {{=e}}. Its validation error of {{=v}} thousand dollars is the lowest. The table's training errors tell us how well each model fits the data it learned from.
+    solution: Keep the model from epoch {{=e+best}}. Its validation error of {{=v}} thousand dollars is the lowest. The table's training errors describe the data used for fitting.
   - id: ovfp-late-gap
     dimension: conceptual
     type: numeric

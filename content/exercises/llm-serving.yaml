@@ -401,7 +401,7 @@ exercises:
     prompt: What is tensor parallelism?
     options:
       - id: a
-        text: Split each weight matrix across GPUs and exchange partial results each layer.
+        text: Split weight matrices across GPUs and exchange the partial results.
         correct: true
         feedback: Each GPU stores and reads its share of each matrix.
       - id: b
@@ -618,7 +618,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: In the worked example, why can at most 625 prompt tokens fit in 10 ms of maths?
+    prompt: In the worked example, why is the total budget 625 tokens before we set aside room for users who are already decoding?
     lesson_only: true
     options:
       - id: a
@@ -640,14 +640,14 @@ exercises:
         correct: false
         feedback: Chunk size counts prompt tokens. It is separate from the number of decoding users.
         category: incorrect_reasoning
-    solution: In 10 ms the GPU performs $10^{13}$ FLOPs. Dividing by $1.6\times10^{10}$ FLOPs per prompt token gives 625 tokens.
+    solution: In 10 ms the GPU can perform $10^{13}$ FLOPs. At $1.6\times10^{10}$ FLOPs per token, 625 tokens fit before we split the budget between prefill and decode.
   - id: lsv-prefill-time-template
     dimension: math
     type: numeric
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A model uses all {{=N}} billion of its parameters for each prompt token. Its GPU performs 1,000 trillion floating-point operations per second. Ignoring attention scores and other overhead, about how many ms does processing a {{=P}}-token prompt take?
+    prompt: A model uses each of its {{=N}} billion weights in one multiply-add per prompt token. Its GPU performs 1,000 trillion floating-point operations per second. Counting only this arithmetic, how many milliseconds does processing a {{=P}}-token prompt take?
     params:
       N:
         min: 1
@@ -722,7 +722,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: Llama 3 8B has 8 billion parameters. A GPU performs 1,000 trillion floating-point operations per second. To keep a prompt-processing step within an inter-token latency target of {{=t}} ms, what is the largest chunk in tokens? Ignore decoding's own maths, attention scores and other overhead.
+    prompt: In a simplified prefill estimate for Llama 3 8B, a token uses each of the 8 billion weights in one multiply-add. The GPU performs 1,000 trillion floating-point operations per second. Counting only the prompt arithmetic, what is the largest chunk it can process in {{=t}} ms, in tokens?
     params:
       t:
         min: 8

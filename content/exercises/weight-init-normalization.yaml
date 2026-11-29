@@ -477,9 +477,10 @@ exercises:
     difficulty: 1
     est_minutes: 1
     prompt: What does LayerNorm do to one example's layer outputs?
-    solution: LayerNorm centres one example's outputs using their mean and rescales them using their
-      standard deviation. Learned gain and shift then let the network choose the size and offset it
-      needs.
+    solution: >-
+      LayerNorm subtracts the mean of one example's outputs and divides by $\sqrt{s^2+\epsilon}$.
+      Here $s$ is their standard deviation and $\epsilon$ is a small positive constant.
+      LayerNorm then applies learned gain and shift.
     options:
       - id: a
         text:
@@ -489,21 +490,20 @@ exercises:
         feedback: That averages across examples, rather than within one example.
         category: incorrect_reasoning
       - id: b
-        text: Subtract their mean, divide by their standard deviation, then apply a learned gain and shift.
+        text: Centre and rescale the outputs within this example, then apply learned gain and shift.
         correct: true
-        feedback:
-          LayerNorm centres one example's outputs using their mean and rescales them using their
-          standard deviation. Learned gain and shift then let the network choose the size and offset
-          it needs.
+        feedback: >-
+          Use the mean and standard deviation of this example's outputs. The small constant inside
+          the square root keeps the denominator positive when all the outputs are equal.
       - id: c
         text: Divide by their mean, subtract their standard deviation, then apply a learned gain and shift.
         correct: false
-        feedback: Subtract the mean first and divide by the standard deviation.
+        feedback: Subtract the mean first, then use the standard deviation to rescale.
         category: incorrect_reasoning
       - id: d
         text: Subtract their mean and divide by the largest output, without any learned gain or shift.
         correct: false
-        feedback: LayerNorm divides by standard deviation and includes learned gain and shift.
+        feedback: LayerNorm uses the standard deviation to rescale and includes learned gain and shift.
         category: incorrect_reasoning
   - id: wip-ln-self-explain
     lesson_only: true
@@ -934,7 +934,12 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: "Explain why activations can shrink or grow with depth, how starting weight size helps, and how LayerNorm transforms one example's layer outputs."
-    solution: "Repeated multiplication makes activations shrink when factors have size below $1$ and grow when their size is above $1$. More randomly weighted inputs require smaller starting weights to keep typical score size steady. LayerNorm subtracts one example's layer-output mean and divides by its standard deviation. It then applies a learned gain and shift so training can choose another size and centre."
+    solution: >-
+      Repeated multiplication makes activations shrink when the factors have magnitude below $1$
+      and grow when they have magnitude above $1$. Using smaller starting weights for neurons with
+      more inputs can keep the typical score size steady. LayerNorm subtracts the mean of one
+      example's layer outputs and divides by $\sqrt{s^2+\epsilon}$, where $s$ is their standard
+      deviation and $\epsilon$ is a small positive constant. It then applies a learned gain and shift.
     rubric:
       - id: depth
         criterion:
@@ -949,14 +954,19 @@ exercises:
         weight: 1
         required: true
       - id: layernorm
-        criterion: Normalize one example's layer outputs by subtracting their mean and dividing by their standard deviation.
+        criterion: Explain that LayerNorm subtracts one example's output mean and rescales using the standard deviation of those same outputs.
         weight: 1
         required: true
       - id: gain-shift
         criterion: Apply a learned gain and shift after normalization so training can choose another size and centre.
         weight: 1
         required: true
-    exemplar: "Repeated multiplication makes activations shrink when factors have size below $1$ and grow when their size is above $1$. More randomly weighted inputs require smaller starting weights to keep typical score size steady. LayerNorm subtracts one example's layer-output mean and divides by its standard deviation. It then applies a learned gain and shift so training can choose another size and centre."
+    exemplar: >-
+      Repeated multiplication makes activations shrink when the factors have magnitude below $1$
+      and grow when they have magnitude above $1$. Smaller starting weights can keep scores at a
+      similar scale when a neuron has more inputs. LayerNorm subtracts the mean of one example's
+      layer outputs and divides by $\sqrt{s^2+\epsilon}$, where $s$ is their standard deviation and
+      $\epsilon$ keeps the denominator positive. It then applies a learned gain and shift.
   - id: wi-recall-depth-say
     dimension: conceptual
     type: explain
@@ -1069,14 +1079,17 @@ exercises:
     prompt: "In one or two sentences, what does LayerNorm do before its learned gain and shift, and which outputs supply the mean and standard deviation?"
     rubric:
       - id: point0
-        criterion: "Explain that LayerNorm subtracts the mean and divides by the standard deviation."
+        criterion: "Explain that LayerNorm subtracts the mean and rescales using the standard deviation."
         weight: 1
         required: true
       - id: point1
         criterion: "Explain that the mean and standard deviation come from one example's outputs across a layer."
         weight: 1
         required: true
-    exemplar: "LayerNorm subtracts the mean and divides by the standard deviation. These values come from one example's outputs across a layer."
+    exemplar: >-
+      LayerNorm subtracts the mean and divides by $\sqrt{s^2+\epsilon}$, where $s$ is the standard
+      deviation and $\epsilon$ is a small positive constant. It computes the mean and standard
+      deviation across the layer's outputs for one example.
   - id: wi-recall-layer-contrast
     dimension: conceptual
     type: mc

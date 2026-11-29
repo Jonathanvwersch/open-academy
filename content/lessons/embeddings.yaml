@@ -1,7 +1,7 @@
 concept: embeddings
 version: 1
 objective: |
-  **Goal:** explain an embedding as a token's row of a learned table, find it by lookup or by multiplying a one-hot vector by the table, and compare two embeddings with the dot product.
+  **Goal:** explain an embedding as a token's row of a learned table, find it by lookup or by multiplying a one-hot vector by the table, and compare the directions of two embeddings with cosine similarity.
 recap:
   - concept: tokenization
     text: "Tokenization splits text into tokens and gives each token in the model's vocabulary, its list of known tokens, an ID number."
@@ -207,9 +207,9 @@ knowledge_points:
 
       ### Comparing two embeddings
 
-      Recall that a dot product multiplies matching entries and adds them. For two vectors of given lengths, the dot product is largest when they point the same way and 0 at right angles. For vectors $a$ and $b$ with lengths $\|a\|$ and $\|b\|$, dividing the dot product by both lengths gives the cosine of the angle between the vectors. It compares directions whatever the lengths:
+      Recall that a dot product multiplies matching entries and adds them. For two vectors of given positive lengths, the dot product is largest when they point the same way and 0 at right angles. For nonzero vectors $a$ and $b$, dividing the dot product by both lengths gives the cosine of the angle between them:
 
-      $$\cos=\frac{a\cdot b}{\|a\|\,\|b\|}.$$
+      $$\text{cosine similarity}=\frac{a\cdot b}{\|a\|\,\|b\|}.$$
 
       Our toy table was never trained, so the picture uses new made-up vectors of the kind training might produce, with $d=2$ and each of length 5. Cat is blue, dog is green and on is orange.
 
@@ -244,7 +244,7 @@ knowledge_points:
          $$\|(3,4)\|=\sqrt{3^2+4^2}=\sqrt{25}=5$$
 
       3. **Divide by the lengths.** Dividing removes the effect of how long the vectors are, leaving only their directions.
-         $$\cos=\frac{24}{5\times5}=0.96$$
+         $$\text{cosine similarity}=\frac{24}{5\times5}=0.96$$
 
       4. **Find the length of on.** We need it to compare directions.
          $$\|(4,-3)\|=\sqrt{4^2+(-3)^2}=5$$
@@ -253,7 +253,7 @@ knowledge_points:
          $$3\times4+4\times(-3)=12-12=0$$
 
       6. **Divide by their lengths.** A zero dot product gives zero cosine similarity.
-         $$\cos=\frac{0}{5\times5}=0$$
+         $$\text{cosine similarity}=\frac{0}{5\times5}=0$$
 
       Cat and dog have cosine similarity $0.96$, close to the largest possible value of 1, while cat and on have $0$. These vectors treat cat and dog as alike, and on as different from cat.
     problems:

@@ -10,7 +10,7 @@ where_this_fits: |
 
   Monte Carlo prediction and TD(0) prediction are model-free methods for estimating a policy's state-value function $V^\pi(s)$ directly from observed sequences of states and rewards, without knowing the environment's transition probabilities.
 
-  In the value functions lesson, Bellman backups needed every transition probability and reward distribution in advance. Real software systems and AI tasks rarely hand you that model. Both methods in this lesson learn values from observed runs instead: Monte Carlo waits for each **episode** (a complete run from start to a terminal state) to finish, while TD(0) updates after every single step.
+  An exact Bellman backup needs the next-state probabilities and expected rewards. When you have only a record of what happened, you can estimate values from those observations. Monte Carlo waits for an **episode**, a run from start to a terminal state, to finish. TD(0) updates after each step.
 knowledge_points:
   - id: mc-td-mc-prediction
     key_prereqs: [value-functions, policies-returns, probability-basics]
@@ -31,7 +31,7 @@ knowledge_points:
 
       Consider an automated support assistant that moves each ticket through three active states, $A$ (triage), $B$ (draft), and $C$ (verify), before reaching the terminal state $T$ (closed), where the episode ends with value $0$. Each transition before closing pays reward $0$, closing from $C$ pays $+12$, and the discount factor is $\gamma = 0.5$. The assistant follows a fixed policy $\pi$ (a fixed rule for drafting and checking tickets), and we do not know the transition probabilities between stages, such as how often a draft has to be rewritten.
 
-      Each time the ticket is in state $s$ counts as a **visit**, including the starting state. In Episode 1 it goes straight through, $A \to B \to C \to T$. In Episode 2 the first draft fails its check and goes back to drafting, $A \to B \to B \to C \to T$. That gives two visits to $B$.
+      Each time the ticket is in state $s$ counts as a **visit**, including the starting state. In Episode 1 it goes straight through, $A \to B \to C \to T$. In Episode 2 it spends an extra step in drafting before moving to verification, $A \to B \to B \to C \to T$. That gives two visits to $B$.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" aria-label="Two episodes in a four-stage ticket pipeline with states A, B, C and terminal state T, discount 0.5, and final reward plus 12. Episode 1 visits A, B, C, T with returns 3, 6, 12, and 0. Episode 2 visits A, B, B again, C, T with returns 1.5, 3 for the first visit to B, 6 for the second visit to B, 12 for C, and 0 for T">
@@ -98,7 +98,7 @@ knowledge_points:
 
       $$V(s) = \frac{G^{(1)} + G^{(2)} + \dots + G^{(n)}}{n}.$$
 
-      Both averages approach $V^\pi(s)$ if we run independent episodes with bounded lengths and rewards under the same policy and keep visiting $s$. First-visit MC takes one return per episode. Every-visit MC also uses returns that share part of the same episode.
+      In a Markov task, both averages approach $V^\pi(s)$ if we run independent episodes with bounded lengths and rewards under the same policy and keep visiting $s$. First-visit MC takes one return per episode. Every-visit MC also uses returns that share part of the same episode.
 
       ### Limitations
 
@@ -213,38 +213,42 @@ knowledge_points:
 
       Be careful with the sign of $G_t - V(s_t)$. When the observed return $G_t$ is smaller than $V(s_t)$, the error is negative, so adding $\alpha(G_t - V(s_t))$ pulls $V(s_t)$ downward. For example, if $V(B) = 6$, $G_t = 4$, and $\alpha = 0.5$, then the error is $4 - 6 = -2$ and $V(B)$ drops to $6 + 0.5(-2) = 5$.
     worked: |
-      Let's update $V(B)$ incrementally on the ticket pipeline after Episode 1 and Episode 2, first with exact sample-average weights $1/N(B)$, then with constant $\alpha = 0.5$.
+      Let's update $V(B)$ from both ticket episodes. In visit order the returns from $B$ were $6$, $3$ and $6$. We'll average all three, then compare with a fixed step size.
 
       1. **Update with $1/N(B)$ on the third visit to $B$.** After the first two visits gave returns $6$ and $3$, we have $N(B) = 2$ and $V(B) = 4.5$. Now the third return $G = 6$ arrives, so $N(B)$ becomes $3$.
          $$V(B) \leftarrow 4.5 + \frac{1}{3}(6 - 4.5) = 4.5 + 0.5 = 5.$$
 
-      2. **Update with constant $\alpha = 0.5$.** Starting from $V(B) = 4$ with a new return $G = 6$, compute the error and scale it by $\alpha$.
-         $$V(B) \leftarrow 4 + 0.5 \times (6 - 4) = 5.$$
+      2. **Update with constant $\alpha = 0.5$.** Start at $0$. The first return of $6$ moves the estimate to $3$, and the return of $3$ leaves it there. The final return of $6$ pulls it up again.
+         $$V(B) \leftarrow 3 + 0.5 \times (6 - 3) = 4.5.$$
 
-      3. **Run the same update in plain Python.** In Python, `reversed(episode)` walks through the list of `(state, reward)` pairs from the last step back to the first, and `counts.get(s, 0)` returns `0` if state `s` has not been seen yet.
+      3. **Run both updates in Python.** Each `(state, reward)` pair gives the reward on leaving that state. `reversed(episode)` visits those pairs from last to first so we can compute the returns. A second loop uses the returns in visit order. That order matters with a fixed step size because the last update has the most influence.
 
       ```python
       def mc_update(values, counts, episode, gamma, alpha=None):
           g = 0.0
+          episode_returns = []
           for state, reward in reversed(episode):
               g = reward + gamma * g
+              episode_returns.append((state, g))
+          for state, g in reversed(episode_returns):
               counts[state] = counts.get(state, 0) + 1
               step = alpha if alpha is not None else 1.0 / counts[state]
               old = values.get(state, 0.0)
               values[state] = old + step * (g - old)
 
-      v_avg = {"B": 4.5}
-      c_avg = {"B": 2}
-      mc_update(v_avg, c_avg, [("B", 0), ("C", 12)], gamma=0.5)
-      print(round(v_avg["B"], 2))
-
-      v_const = {"B": 4.0}
-      c_const = {"B": 1}
-      mc_update(v_const, c_const, [("B", 0), ("C", 12)], gamma=0.5, alpha=0.5)
-      print(round(v_const["B"], 2))
+      episodes = [
+          [("A", 0), ("B", 0), ("C", 12)],
+          [("A", 0), ("B", 0), ("B", 0), ("C", 12)],
+      ]
+      v_avg, c_avg = {}, {}
+      v_const, c_const = {}, {}
+      for episode in episodes:
+          mc_update(v_avg, c_avg, episode, gamma=0.5)
+          mc_update(v_const, c_const, episode, gamma=0.5, alpha=0.5)
+      print(v_avg["B"], v_const["B"])  # 5.0 4.5
       ```
 
-      Running that code prints `5.0` for both checks without storing a list of past returns.
+      The sample mean is $5$. The fixed-step estimate is $4.5$ and still reflects its starting value of $0$. Between episodes, both methods keep just the estimates and counts.
     problems:
       - mctd-inc-basics
       - mctdp-inc-self-explain
@@ -316,7 +320,7 @@ knowledge_points:
 
       In a finite Markov task with bounded rewards and $\gamma<1$, tabular TD(0) can learn the true values from a fixed policy. Keep revisiting each state and take a step size of $1/n$ on that state's $n$th update. As the visit counts grow without limit, the estimates converge to $V^\pi(s)$ with probability one. A fixed step size keeps responding to new rewards, so the estimates can keep fluctuating.
 
-      Be careful with the timing of $\delta_t$. Although $\delta_t$ measures the error in $V(s_t)$, you can only compute it at step $t + 1$, after $r_{t+1}$ and $s_{t+1}$ arrive.
+      Be careful with the timing of $\delta_t$. It compares the target with the estimate for $s_t$, and you can compute it once the new reward $r_{t+1}$ and state $s_{t+1}$ arrive.
     worked: |
       Let's run TD(0) along one ticket episode $A \xrightarrow{0} B \xrightarrow{0} C \xrightarrow{+12} T$, starting from current estimates $V(A) = 1$, $V(B) = 4$, $V(C) = 10$, and $V(T) = 0$, with $\gamma = 0.5$ and $\alpha = 0.5$.
 
@@ -363,7 +367,7 @@ knowledge_points:
       print(values)  # {'A': 1.5, 'B': 4.5, 'C': 11.0}
       ```
 
-      Every state updated immediately on its own transition, before the episode even ended.
+      The agent updates $A$ and $B$ before the episode ends. It updates $C$ as soon as it reaches $T$, and the terminal value $V(T)$ stays at $0$.
     problems:
       - mctd-td0-basics
       - mctdp-td0-self-explain

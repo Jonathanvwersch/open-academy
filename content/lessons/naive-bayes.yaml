@@ -172,7 +172,7 @@ knowledge_points:
 
       ### Multiply by one feature probability at a time
 
-      To score one class with code, start at the prior and multiply by a probability for each word in turn. We'll pair the list of observed ones and zeros with the list of chances of seeing a one in that class. Both lists follow the same word order. Python’s `zip` pairs the first entries, then the second entries and so on.
+      To score one class with code, start at the prior and multiply by a probability for each word in turn. We'll pair the list of observed ones and zeros with the list of chances of seeing a one in that class. Both lists follow the same word order. Python’s `zip` pairs the first entries, then the second entries and so on. For a large set of features, the product can be too tiny for the computer to store. When the factors are positive, adding their logarithms preserves the ranking while keeping the numbers in range.
 
       Use the training batch from the previous step, with four spam emails and six inbox emails. If three spam emails contain “offer” and zero contain “invoice,” the smoothed chances of finding the words are $2/3$ and $1/6$. The diagram shows how the score for $[1,0]$ changes as we use each word.
 

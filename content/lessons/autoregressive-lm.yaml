@@ -318,4 +318,4 @@ summary: |
   - A sentence of $T$ tokens gives $T-1$ training examples: the input is $x_1,\dots,x_{T-1}$ and the targets are the same tokens shifted left by one. With a causal mask and teacher forcing, one run scores them all, and the loss is the average of $-\ln$ of each true next token's probability.
   - To write, the model repeatedly predicts, chooses a token, by greedy decoding or by sampling, and adds it to the input. Its own mistakes become its input, and each new token needs another run.
 
-  **Next:** The pretraining lesson trains models like this on huge amounts of text and looks at how data and compute shape the result.
+  **Next:** The next lesson uses the probabilities of observed next tokens to measure how well a model predicts unseen text.

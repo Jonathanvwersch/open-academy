@@ -144,7 +144,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: The rule is price $=w\times$ area (price in £ thousands, area in m²). With $w=4$, a 60 m² house is predicted at 240, but it sold for 180. How would you change $w$ to reduce the miss on this sale?
+    prompt: The rule is price $=w\times$ area (price in £ thousands, area in m²). With $w=4$, a 60 m² house is predicted at 240, but it sold for 180. In which direction should you move $w$ a little to reduce the miss on this sale?
     options:
       - id: a
         text: Lower $w$, because the prediction is above the sale price
@@ -566,7 +566,7 @@ exercises:
     knowledge_point: ml-what-it-is
     difficulty: 1
     est_minutes: 1
-    prompt: In one or two sentences, what does learning a model from examples mean, and what can the learned rule do with a new example?
+    prompt: In one or two sentences, what does fitting a weighted house-price model to past sales mean, and what can the fitted rule do with a new house?
     rubric:
       - id: weights
         criterion: Explain that learning chooses the model's adjustable weights so its rule fits the examples.

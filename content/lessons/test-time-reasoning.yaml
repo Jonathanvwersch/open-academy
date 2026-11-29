@@ -90,7 +90,7 @@ knowledge_points:
 
       ### Count by final answer
 
-      A small program reads the value after `Answer:`. For these whole-number answers, a full stop at the end is punctuation. We can strip spaces and full stops from either end so `Answer: 12.` and `Answer: 12` both vote for 12. Each reply gives one vote. In a separate tally of nine replies, if four give one answer, three give another, and two give a third, the answer with four votes wins.
+      A small program reads the value after `Answer:`. For these whole-number answers, a full stop at the end is punctuation. We can strip spaces and full stops from either end so `Answer: 12.` and `Answer: 12` both vote for 12. Each reply with an extracted answer gives one vote. In a separate tally of nine replies, if four give one answer, three give another, and two give a third, the answer with four votes wins.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 342 126" aria-label="Three replies end in 12, 15 and 12. The first and third arrows go to 12, giving it two votes. The second arrow goes to 15, giving it one vote.">

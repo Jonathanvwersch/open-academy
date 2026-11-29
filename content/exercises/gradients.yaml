@@ -125,7 +125,7 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: >-
-      A model's error $L$ has gradient $\nabla L=(3,-4)$ with respect to its two weights, in weight order. Which unit direction in that same order gives the largest estimated decrease for the same small step size?
+      A model's loss $L$ is differentiable at its current weights, with gradient $\nabla L=(3,-4)$ in weight order. Which unit direction gives the largest estimated decrease for the same small step size?
     options:
       - { id: a, text: "$(-0.6, 0.8)$", correct: true }
       - {
@@ -419,7 +419,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: "At $P$, $\\nabla f(P)=(3,4)$. Which unit direction gives a predicted slope of zero?"
+    prompt: "A function $f$ is differentiable at $P$, with $\\nabla f(P)=(3,4)$. Which unit direction has zero slope there?"
     options:
       - id: a
         text: "$(0.8,-0.6)$"
@@ -551,7 +551,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 1
-    prompt: "For equal-length unit directions, why is the slope most negative at an angle of $180^\\circ$ to the gradient?"
+    prompt: "At a differentiable point with a nonzero gradient, why is the slope most negative in the unit direction at an angle of $180^\\circ$ to the gradient?"
     options:
       - id: a
         text: "The cosine is $-1$ there, the smallest possible value."
@@ -607,7 +607,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: "At $P$, $\\nabla f(P)=(3,4)$. Which unit direction gives the steepest local decrease?"
+    prompt: "A function $f$ is differentiable at $P$, with $\\nabla f(P)=(3,4)$. Which unit direction gives the steepest local decrease?"
     options:
       - id: a
         text: "$(-0.6,-0.8)$"
@@ -635,7 +635,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "At $P$, $\\nabla f(P)=(3,4)$. What is the slope at $P$ in the steepest-downhill unit direction?"
+    prompt: "A function $f$ is differentiable at $P$, with $\\nabla f(P)=(3,4)$. What is its slope there in the steepest downhill unit direction?"
     answer: -5
     tolerance: { abs: 0.001 }
     common_wrong:
@@ -812,7 +812,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 0.5
-    prompt: "Which operation gives the slope in a chosen unit direction $\\mathbf u$ at $P$?"
+    prompt: "A function $f$ is differentiable at $P$. Which operation gives its slope there in a chosen unit direction $\\mathbf u$?"
     options:
       - id: a
         text: "The function value $f(P)$"
@@ -845,7 +845,7 @@ exercises:
     knowledge_point: grad-steepest-descent
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, at a point with a nonzero gradient, which direction gives the fastest decrease per unit distance, and how do you make it a unit vector?"
+    prompt: "A function is differentiable at a point and has a nonzero gradient there. In one or two sentences, say which direction gives the fastest decrease per unit distance and how to make it a unit vector."
     rubric:
       - id: point1
         criterion: "State that the negative gradient points in the direction of fastest decrease."
@@ -864,7 +864,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 0.5
-    prompt: "For a nonzero gradient, which direction gives zero directional slope?"
+    prompt: "A function is differentiable at a point and has a nonzero gradient there. Which direction has zero slope at that point?"
     options:
       - id: a
         text: "A direction perpendicular to the gradient"
@@ -886,7 +886,7 @@ exercises:
     knowledge_point: grad-steepest-descent
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A nonzero gradient has components $(a,b)$. Write the first component of the steepest downhill unit vector. Type `sqrt(...)` for a square root."
+    prompt: "A function is differentiable at a point and has a nonzero gradient $(a,b)$ there. Write the first component of the steepest downhill unit vector. Type `sqrt(...)` for a square root."
     answer: "-a/sqrt(a^2+b^2)"
     variables: { "a": [1, 5], "b": [1, 5] }
     solution: "Reverse the gradient and divide by its length. The first component is $-a/\\sqrt{a^2+b^2}$."

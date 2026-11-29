@@ -1,7 +1,7 @@
 concept: weight-init-normalization
 version: 1
 objective: |
-  **Goal:** explain why a network's activations and slopes vanish or explode as they pass through many layers, how choosing the size of the starting weights prevents it, and what layer normalization (and batch normalization) does to keep each layer's outputs at a steady size.
+  **Goal:** explain why a network's activations and slopes can vanish or explode, how the scale of the starting weights affects this, and how layer normalization and batch normalization rescale a layer's outputs.
 recap:
   - concept: backpropagation
     text: "Backpropagation passes the loss's slope backwards, multiplying it by each operation's local derivative, so multiplying by a weight $w$ multiplies the slope by $w$. An example is one input to the network, and a batch holds many."

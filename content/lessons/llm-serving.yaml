@@ -143,7 +143,7 @@ knowledge_points:
     title: "Store the KV cache in small blocks"
 
     tldr: |
-      - Reserving cache memory for each request's longest possible reply leaves most of it unused.
+      - Reserving cache memory for the longest possible reply can leave space unused when replies are short.
       - Paging hands out the cache in small blocks as each reply grows.
       - Less memory is wasted, so more requests fit on the GPU at once.
     explain: |
@@ -332,9 +332,9 @@ knowledge_points:
 
       GPU 1 holds the first row of $W$, so it works out the first entry of $y$. GPU 2 holds the second row and works out the second entry. Then they swap results. Both need all of $y$ because each row of the next weight matrix can use every entry of $y$.
 
-      If we split the weights evenly over $N$ GPUs and omit the weights they still share, each reads about $1/N$ of the weights per step. The time to read them is about
+      In our estimate, we split the weights evenly over $N$ GPUs and leave out any weights stored on every GPU. Each GPU reads about $1/N$ of the weights per step, so at peak bandwidth the read takes about
 
-      $$\frac{\text{weight bytes}}{N\times\text{memory bandwidth}}.$$
+      $$\frac{\text{sharded weight bytes}}{N\times\text{memory bandwidth}}.$$
 
       The GPUs exchange partial results in every layer. Include the time for those transfers.
 

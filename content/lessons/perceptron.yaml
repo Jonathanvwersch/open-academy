@@ -179,7 +179,7 @@ knowledge_points:
       - With bias $-3$, every score drops by $2$. On the size axis, solve for the new crossing:
         $$\begin{aligned}2x_1-3&=0 &&\text{set distance and score to zero}\\2x_1&=3 &&\text{add three}\\x_1&=1.5 &&\text{divide by two}\end{aligned}$$
         The crossing was $0.5$, so the line has slid right without turning.
-      - With the weights $(1,-1)$, the line becomes $x_2=x_1-1$. It climbs 1 km per 100 m² instead of 2, so it has turned, and it now meets the size axis at $1$.
+      - Keep the original bias $-1$ and change the weights to $(1,-1)$. The line becomes $x_2=x_1-1$. It now climbs 1 km per 100 m² and meets the size axis at $1$.
     worked: |
       Let's find our perceptron's boundary on the map, and then check which side is the no side.
 

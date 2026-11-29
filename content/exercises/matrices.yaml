@@ -106,10 +106,10 @@ exercises:
         category: misunderstood_definition
         feedback: The three products are added into one dot product, so they do not stay separate.
       - id: c
-        text: Three numbers, one for each column of the matrix.
+        text: Four numbers, counting the three products and their sum.
         correct: false
         category: misunderstood_definition
-        feedback: Each row gives one output. The columns are added together inside that row's dot product.
+        feedback: The three products are intermediate values. Only their sum is returned.
       - id: d
         text: Nine numbers, one for each measurement and weight pair.
         correct: false

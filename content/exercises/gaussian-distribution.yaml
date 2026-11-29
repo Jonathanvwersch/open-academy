@@ -738,17 +738,17 @@ exercises:
     knowledge_point: gauss-small-effects
     difficulty: 1
     est_minutes: 1
-    prompt: "The classical central limit theorem applies to sums of many effects with the same distribution and finite variance. Why can their sum have a roughly Gaussian shape, and what independence assumption applies?"
+    prompt: "The classical central limit theorem applies to sums of many effects with the same distribution and finite variance. What do the possible pairs of two fair dice tell you about middle and extreme totals? What independence assumption does the theorem make about the contributions?"
     rubric:
       - id: point1
-        criterion: "Explain that middle totals can be reached more ways than extreme totals, making a bell-like shape."
+        criterion: "Explain that middle totals of two fair dice are more common because they have more equally likely pairs than extreme totals."
         weight: 1
         required: true
       - id: point2
         criterion: "Explain that the small effects contributing within a reading need to be independent."
         weight: 1
         required: true
-    exemplar: "Middle totals can be reached through more combinations than extremes, so adding many small effects can make a bell-like shape. The effects contributing within a reading need to be independent."
+    exemplar: "Two fair dice have six equally likely pairs that total 7 and just one that totals 2. The theorem assumes that the contributions within a reading are independent."
   - id: gauss-recall-effects-contrast
     dimension: conceptual
     type: mc

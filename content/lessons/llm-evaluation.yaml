@@ -198,4 +198,4 @@ summary: |
   - An LLM judge needs a clear rubric, hidden model identities and both answer orders; map choices back to models, resolve disagreements, and count each prompt once.
   - Swapping order does not remove every bias, so check human-reviewed samples and report prompt coverage, counts, tie rules and unresolved decisions alongside the score.
 
-  **Next:** Put these checks into practice by comparing a fine-tuned assistant with its starting model on fresh requests.
+  **Next:** Prompting shows how to change an assistant’s answers by changing the input it receives.

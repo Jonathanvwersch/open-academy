@@ -382,8 +382,8 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 2
-    prompt: "Two arrows are $a=(3,4)$ and $b=(2,0)$. The signed scalar component of $a$ along the unit direction of $b$ is 3. What is $a\\cdot b$?"
-    solution: "Multiply the signed component by $b$'s length: $3\\times2=6$. Direct multiplication agrees: $3\\times2+4\\times0=6$."
+    prompt: "The signed scalar projection of vector $a$ onto vector $b$ is $3$. The length of $b$ is $2$. What is $a\\cdot b$?"
+    solution: "Multiply the signed component by $b$'s length: $3\\times2=6$."
     tolerance: { abs: 0.000001 }
     answer: 6
 
@@ -748,7 +748,7 @@ exercises:
     role: core
     difficulty: 2
     est_minutes: 4
-    prompt: "Two developers propose updates to the same model's weights, written as vectors. Explain in 2–4 sentences what the dot product of the two update vectors tells you about their directions, why a larger update can raise it even though the directions are no closer, and how cosine similarity fixes that."
+    prompt: "Two developers propose updates to the same model's weights, written as non-zero vectors. Explain in 2–4 sentences what the dot product of the two update vectors tells you about their directions, why a larger update can raise it even though the directions are no closer, and how cosine similarity fixes that."
     rubric:
       - {
           id: r1,

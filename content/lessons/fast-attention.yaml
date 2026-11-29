@@ -12,7 +12,7 @@ recap:
 where_this_fits: |
   ### What is a fast attention kernel?
 
-  A fast attention kernel computes the attention output in a single GPU program. FlashAttention is one example: it works through blocks of keys, keeping only the current scores and running totals in on-chip memory.
+  FlashAttention uses one GPU program that combines several attention calculations. It works through blocks of keys, keeping only the current scores and running totals in on-chip memory. [FlashAttention paper](https://proceedings.neurips.cc/paper/2022/hash/67d57c32e20fd0a7a302cb81d36e40d5-Abstract.html)
 
   A GPU can reach the data in its small on-chip memory faster than it can reach its large main memory, HBM. Full attention on a long prompt gives every pair of tokens a score. Moving all those scores through HBM can take longer than computing them.
 knowledge_points:
@@ -121,13 +121,13 @@ knowledge_points:
     title: "Do all of attention in one kernel"
 
     tldr: |
-      - Doing all of attention in one GPU program keeps the big score tables on the chip.
+      - A fused attention program can keep each small block of scores on the chip and avoid storing the full tables.
       - The chip's fast memory is small, so the program works through the data in small blocks.
       - This saves memory traffic while keeping the same two matrix products.
     explain: |
       ### One kernel for the whole calculation
 
-      In standard attention, the score and weight tables were most of the bytes, and they only went to HBM to pass between kernels. **Kernel fusion** joins several kernels into one, so the results in between stay on chip. A fused attention kernel only reads $Q$, $K$ and $V$ and writes $O$. So the least it can move is
+      In our three-kernel example, the score and weight tables took most of the bytes moved. **Kernel fusion** joins several kernels into one, so intermediate results can stay on chip. If the fused kernel reads $Q$, $K$ and $V$ once each and writes $O$ once, it moves
 
       $$4Td_h \text{ numbers}.$$
 
@@ -148,16 +148,17 @@ knowledge_points:
 
       On-chip memory is small. An H100 has 132 compute units, called streaming multiprocessors or SMs. A kernel splits work among **groups of threads**. A thread is a short sequence of instructions. Each group runs on one SM and can share at most $232{,}448$ bytes of on-chip memory. Our head's $K$ alone is $256{,}000$ bytes, so it doesn't fit.
 
-      The kernel works in blocks of 128 rows. Each group loads one block of queries, then reads blocks of keys and values one at a time. It adds each block's contribution to running totals and throws the scores away. The next step shows how those totals give the final output. The block of scores happens to match the input block sizes here because both the block length and head width are 128:
+      In this example, each group loads a block of 128 queries, then reads blocks of 128 keys and values one at a time. It adds each block's contribution to running totals and discards the scores. Each of the five blocks holds $128\times128$ numbers because the block length equals the head width. We can estimate how much on-chip space it takes to keep the three inputs at 16 bits and the scores and running output at 32 bits.
 
       $$
       \begin{aligned}
-      \text{query block bytes}&=128\times128\times2=32{,}768 &&\text{two bytes per entry}\\
-      \text{total bytes}&\approx5\times32{,}768\approx164{,}000 &&\text{allow for five blocks}
+      \text{16-bit block bytes}&=128\times128\times2=32{,}768\\
+      \text{32-bit block bytes}&=128\times128\times4=65{,}536\\
+      \text{five blocks}&=3\times32{,}768+2\times65{,}536=229{,}376\text{ bytes}
       \end{aligned}
       $$
 
-      The five blocks hold queries, keys, values, scores and output. They fit. The 1,000 query rows fill seven 128-row blocks and part of an eighth. The picture shows only four blocks. Other SMs handle the other blocks and heads.
+      The five blocks fit in this simplified budget with room for each query's softmax sum and largest score. A real kernel also has to account for its storage layout and other temporary data. The 1,000 query rows fill seven 128-row blocks and part of an eighth. The picture shows four of them.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" aria-label="Left, HBM holds Q, K, V and O for one head, each split into four blocks of rows. Right, the on-chip memory of one SM holds query block 1, loaded once, key block 2 and value block 2, brought in one block at a time, the scores for this pair of blocks, and the running output, which is written once to block 1 of O">
@@ -390,7 +391,7 @@ knowledge_points:
 final: fa-explain
 summary: |
   - In our three-kernel traffic model, each intermediate table makes one round trip to HBM. This gives $4Td_h+4T^2$ numbers moved and intensity below $d_h/b$, or $64$ FLOPs per byte at 16-bit with $d_h=128$.
-  - A fused kernel keeps the scores on chip and needs to move as few as $4Td_h$ numbers, which is $1+T/d_h$ times fewer, so its intensity can reach $T/b$.
+  - A fused kernel keeps score blocks on chip. In this traffic model, it moves at least $4Td_h$ numbers, giving an arithmetic intensity of at most $T/b$.
   - Online softmax keeps a running exponential sum $\ell$ and weighted-value sum $u$. Their final ratio $u/\ell$ gives the standard softmax attention result in exact arithmetic. Floating-point results can differ.
   - To stop exponentials overflowing, it subtracts a running largest score $m$ and multiplies $\ell$ and $u$ by $e^{m-m_{\text{new}}}$ whenever that score grows.
 

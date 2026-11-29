@@ -338,7 +338,7 @@ knowledge_points:
 
       ### From the score to the weight and bias
 
-      The score is $z=wx+b$. Raising $w$ by a small amount raises the score by $x$ times that amount, so the slope for the weight is $x$ times the slope for the score. Raising $b$ raises the score by the same amount, so the bias keeps the score slope unchanged:
+      The score is $z=wx+b$. Changing $w$ changes the score by $x$ times as much, so the loss slope for the weight is $x$ times the loss slope for the score. Changing $b$ moves the score by the same amount, so the loss has the same slope with respect to $b$ as to $z$.
 
       $$\frac{\partial L}{\partial w}=(p-y)\,x,\qquad\frac{\partial L}{\partial b}=p-y.$$
 
@@ -386,4 +386,4 @@ summary: |
   - For a binary label, binary cross-entropy is its negative log-likelihood, $L=-[y\ln p+(1-y)\ln(1-p)]$, using natural logarithms. A correct decision can still have a loss.
   - The slope of the loss is $p-y$ for the score and bias, and $(p-y)x_j$ for the weight of input $x_j$. Gradient descent subtracts each slope times the learning rate.
 
-  **Next:** Later lessons join many weighted scores like this one, each passed through a smooth function such as the sigmoid, to build neural networks.
+  **Next:** Information theory explains why taking the negative logarithm of a probability gives us a measure of surprise.

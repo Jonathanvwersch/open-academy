@@ -109,7 +109,7 @@ exercises:
     options:
       - {
           id: a,
-          text: "When validation or test data shapes the weights, or test data shapes the model choice",
+          text: "When the final test set is used to choose which model to keep.",
           correct: true,
           feedback: "Held-out data must not fit the weights, and test data must not help choose; choosing by validation error is allowed.",
         }
@@ -337,7 +337,7 @@ exercises:
     prompt: |
       A delivery company wants to give customers reliable arrival times. Two models predict delivery times in minutes. Their average squared errors are:
 
-      | Model | Training deliveries | Held-out deliveries |
+      | Model | Training deliveries | Validation deliveries |
       |---|---:|---:|
       | A | 40 | 110 |
       | B | 55 | 48 |
@@ -351,10 +351,10 @@ exercises:
           category: incorrect_reasoning,
           feedback: "Training error can reward a model for fitting examples it has already seen; use held-out error to compare performance on new deliveries.",
         }
-      - { id: b, text: "Model B, because its held-out error is lower", correct: true }
+      - { id: b, text: "Model B, because its validation error is lower", correct: true }
       - {
           id: c,
-          text: "Model A, because the two errors should be added",
+          text: "Model B, because the two errors should be added",
           correct: false,
           category: incorrect_reasoning,
           feedback: "Adding training error back in would let examples used for fitting influence the comparison.",
@@ -366,7 +366,7 @@ exercises:
           category: incorrect_reasoning,
           feedback: "Training and held-out errors can differ; compare held-out errors to choose the model for new deliveries.",
         }
-    solution: "Choose Model B because its held-out error is 48, compared with 110 for Model A. These deliveries were not used for training, so the comparison better reflects predictions for new deliveries."
+    solution: "Choose Model B because its validation error is 48, compared with 110 for Model A. These deliveries were not used for training, so the comparison better reflects predictions for new deliveries."
   - id: ttsp-heldout-error
     dimension: math
     type: numeric
@@ -803,7 +803,7 @@ exercises:
     common_wrong:
       - answer_expr: t-tr
         category: misunderstood_definition
-        feedback: The reported estimate was the validation error, so compare the test error with validation error.
+        feedback: You subtracted the training error. Compare the final test error with the validation error used to choose the model.
   - id: ttsp-duplicate-leak
     dimension: conceptual
     type: mc
@@ -1110,7 +1110,7 @@ exercises:
     prompt: "In the worked example, why is B's test error of 480 reported rather than its validation error of 460?"
     options:
       - id: a
-        text: "The 460 helped pick B, so it is likely a lucky low; 480 comes from sales that played no part in any choice."
+        text: "The validation score helped select B and could be optimistic. The test score uses sales that played no part in that choice."
         correct: true
         feedback: "Picking the lowest of several validation scores favours one that wobbled low, so the untouched test score is fairer."
       - id: b
@@ -1139,7 +1139,7 @@ exercises:
     prompt: "In the worked example, why is size and bedrooms chosen even though the model with 14 inputs has the lowest training error, 280?"
     options:
       - id: a
-        text: "No validation sale was used to fit any weights, so the lowest validation error, 460, shows which does best on unseen houses."
+        text: "The size-and-bedrooms model had the lowest error on the validation houses, which were set aside for this comparison."
         correct: true
         feedback: "Validation error compares the settings on houses none of them was fitted to."
       - id: b

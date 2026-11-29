@@ -236,7 +236,7 @@ exercises:
         category: incorrect_reasoning
         feedback: "$-b=(-2,-1)$, but $a-b=(-1,2)$: subtracting adds $-b$ to $a$, not to the origin."
       - id: d
-        text: "It shows that $a-b$ is the move from $a$'s tip to $b$'s tip, read backwards."
+        text: "Starting at $a$'s tip and making the move $a-b$ lands on $b$'s tip."
         correct: false
         category: incorrect_reasoning
         feedback: "The check starts at $b$ and ends at $a$. The move from $a$ to $b$ is $b-a=(1,-2)$."
@@ -500,7 +500,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A cursor is 3 pixels right and 4 pixels up of the canvas origin. Why must it take the square root after adding the squared distances to find how far away the canvas origin is?"
+    prompt: "A cursor is 3 pixels right and 4 pixels up from the canvas origin. When you calculate its straight-line distance from the origin, why do you take the square root after adding the squares?"
     solution: "Pythagoras' theorem gives the square of the straight-line length. For $(3,4)$ the squares add to 25 squared pixels, and the square root gives the length, 5 pixels."
     options:
       - id: a

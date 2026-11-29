@@ -1095,7 +1095,7 @@ exercises:
     knowledge_point: sl-training-loss
     difficulty: 1
     est_minutes: 0.5
-    prompt: 'Let $\theta^\star$ be the setting of the model parameters with the lowest average training loss. Fill in the blank: $\theta^\star=\underline{\quad\quad}\ \frac{1}{n}\sum_{i=1}^{n}L\big(f_\theta(x_i),y_i\big)$.'
+    prompt: 'Let $\theta^\star$ be the setting of the model parameters with the lowest average training loss. There are $n$ training pairs $(x_i,y_i)$, and $L$ scores the prediction $f_\theta(x_i)$ against its target $y_i$. Fill in the blank. $\theta^\star=\underline{\quad\quad}\ \frac{1}{n}\sum_{i=1}^{n}L\big(f_\theta(x_i),y_i\big)$.'
     accept:
       - argmin
       - arg min

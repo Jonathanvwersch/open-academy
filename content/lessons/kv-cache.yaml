@@ -36,7 +36,7 @@ knowledge_points:
       A token's position is its place in the full sequence. When the fourth token is the only new input, we still tell the model it is in position four. Labelling it as position one could change its key. Each blue box holds a prompt token's key and value. The orange box holds the new entry.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 180" aria-label="One layer keeps a key and value for each of prompt tokens 1, 2 and 3 in blue, then appends token 4's key and value in orange. The new query reads all four entries.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 180" aria-label="One layer keeps a key and value for each of prompt tokens 1, 2 and 3 in blue, then appends the key and value for token 4 in orange. The new query reads all four entries.">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" fill="#171717">
       <text x="10" y="26">One layer's keys and values</text>
       <rect x="10" y="42" width="110" height="68" rx="5" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6"/>

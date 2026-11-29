@@ -102,14 +102,14 @@ knowledge_points:
 
     tldr: |
       - Each separate GPU program writes its results to main memory, and the next one reads them back.
-      - Merging a chain of simple operations into one program keeps those results on the chip.
-      - The arithmetic is the same, but far fewer bytes move, so a memory-limited chain runs faster.
+      - Merging a chain into one kernel can keep intermediate results on chip.
+      - When those results stay on chip, the same arithmetic needs fewer bytes from GPU memory.
     explain: |
       ### Three kernels on one big tensor
 
       Language models often chain operations that touch every entry in an array. To see what fusing such operations saves, use a short made-up chain on an H100 SXM GPU with bandwidth of 3.35 TB/s.
 
-      For each of 50 million 16-bit numbers, multiply by 2, add 1, then square. At 2 bytes per number, the tensor is 100 MB, where 1 MB is $10^6$ bytes. Under our eager model, each of three kernels reads 100 MB from HBM and writes 100 MB back, as on the left. Fused, the chain reads $x$ once and writes $y$ once, keeping in-between values on chip. Assume both versions round in the same order and to the same format, so we're changing only where the intermediate numbers are kept.
+      For each of 50 million 16-bit numbers, multiply by 2, add 1, then square. At 2 bytes per number, the tensor is 100 MB, where 1 MB is $10^6$ bytes. Under our eager model, each of three kernels reads 100 MB from HBM and writes 100 MB back, as on the left. The right side shows one kernel doing all three operations. It reads $x$ once and writes $y$ once, keeping intermediate values on chip. Assume both versions use the same rounding and number format.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 335" aria-label="A bar across the top stands for HBM, the GPU memory. Left: eager execution runs three kernels, times 2, plus 1 and square, each with a blue arrow reading 100 MB from HBM and an orange arrow writing 100 MB back, so 600 MB moves in all. Right: one fused kernel does all three operations with one blue read and one orange write, so 200 MB moves and the in-between values stay on chip">
@@ -139,7 +139,7 @@ knowledge_points:
 
       ### What merging saves
 
-      **Kernel fusion** merges several operations into one kernel, so the results passed between them stay on chip and never go to HBM. For a chain of $k$ elementwise operations on a tensor of $S$ bytes, each eager kernel reads and writes $S$ bytes, so
+      **Kernel fusion** merges several operations into one kernel. The fused kernel can keep intermediate values on chip if they fit. In our chain of $k$ elementwise operations on a tensor of $S$ bytes, each eager kernel reads and writes $S$ bytes. If the fused kernel keeps all intermediate values on chip, the totals are
 
       $$\text{eager bytes}=2kS,\qquad\text{fused bytes}=2S.$$
 
@@ -152,7 +152,7 @@ knowledge_points:
       \end{aligned}
       $$
 
-      In the memory-bound vs compute-bound lesson, we saw that anything far below the GPU's ops:byte ratio, about 300 for an H100, is memory-bound. So its time is about bytes moved divided by bandwidth.
+      At just 0.75 FLOPs per byte, this chain does little arithmetic for every read and write. We'll model it as memory-bound and estimate its time from bytes moved divided by bandwidth. The peak rate for matrix products on Tensor Cores would not describe this elementwise calculation.
 
       ### What a compiler can merge
 
@@ -276,7 +276,7 @@ knowledge_points:
 
       The top node stands for both versions. One operation node can stand for many versions. If a two-input operation can use any of $p$ forms for its first input and $q$ for its second, it represents $p\times q$ combinations. A group that refers to itself can stand for infinitely many forms, like $a$, $a\times1$ and $(a\times1)\times1$.
 
-      **Equality saturation** is reached when another round of applying the rules finds no new expressions or merges. A compiler may stop earlier at a size or time limit. In either case, **extraction** uses the cost model to pick the cheapest version found in the group for the whole expression.
+      **Equality saturation** is reached when another round of applying the rules adds no new nodes and merges no groups. A compiler may stop earlier at a size or time limit. In either case, **extraction** uses the cost model to pick the cheapest version found in the group for the whole expression.
     worked: |
       Let's run the e-graph on $(a\times2)\div2$ with our made-up costs: 1 for an addition, 2 for a multiplication and 4 for a division.
 

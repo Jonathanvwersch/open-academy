@@ -26,7 +26,7 @@ knowledge_points:
 
       In the activation-functions lesson, a neuron turned a weighted score into an output. Here a group of neurons reads the same measurements, so each can build a different combination of them.
 
-      Write the two measurements as $x=(x_1,x_2)=(2,1)$. The blue neuron uses weights $(1,1)$ and a bias of $-1$. The orange neuron uses weights $(-1,1)$ and a bias of $0$. Each box shows its score before ReLU and its output after ReLU.
+      Take a house with two bedrooms, one kilometre from the station. We store those two numbers, in that order, as $x=(x_1,x_2)=(2,1)$. The blue neuron uses weights $(1,1)$ and a bias of $-1$. The orange neuron uses weights $(-1,1)$ and a bias of $0$. Each box shows its score before ReLU and its output after ReLU.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" aria-label="Input (2,1) feeds two neurons. Blue uses weights (1,1), bias minus 1, score 2 and ReLU output 2. Orange uses weights (minus 1,1), bias 0, score minus 1 and ReLU output 0.">
@@ -95,7 +95,7 @@ knowledge_points:
     explain: |
       ### The outputs become the next inputs
 
-      The first layer gives two numbers. Feed them to one more neuron, with weights $(3,2)$ and bias $1$. This final layer, called the **output layer**, predicts the price. It leaves the score unchanged so a price can be above $1$.
+      The first layer gives two numbers. Feed them to one more neuron, with weights $(3,2)$ and bias $1$. This final layer, called the **output layer**, uses its score as the predicted price in thousands of pounds.
 
       Read the picture from top to bottom. The first layer turns $(2,1)$ into $(2,0)$ after ReLU. The output neuron reads those new values and produces $7$.
 

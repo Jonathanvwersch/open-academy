@@ -219,7 +219,7 @@ knowledge_points:
          $$p=\sigma(1)\approx0.731.$$
 
       2. **Find the size of the push.** Multiply $1-p$ by $\beta$.
-         $$\beta(1-p)\approx0.5\times0.269\approx0.134.$$
+         $$\beta(1-p)=0.5\big(1-\sigma(1)\big)\approx0.134.$$
 
       3. **Give each reply its slope.** The chosen reply's slope is negative, and the rejected reply's is positive.
          $$\frac{\partial L_{\text{DPO}}}{\partial\ln\pi_\theta(y_w\mid x)}\approx-0.134,\qquad\frac{\partial L_{\text{DPO}}}{\partial\ln\pi_\theta(y_l\mid x)}\approx0.134.$$

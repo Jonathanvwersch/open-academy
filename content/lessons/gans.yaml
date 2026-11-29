@@ -60,7 +60,7 @@ knowledge_points:
 
       ### How the gradient reaches the generator
 
-      Both $G$ and $D$ use layers that backpropagation can differentiate through (including standard activations like ReLU and sigmoid), so gradients from the training loss can travel back through $D$ into $G$'s weights. Notice that $G$ never reads the real training examples directly. Instead, $G$ learns purely from the gradients that flow backwards through $D$.
+      Both $G$ and $D$ use operations that backpropagation can work through, such as ReLU and sigmoid. In this setup, $G$ takes only noise as input. It learns from the discriminator's feedback on its samples, carried back through $D$ to $G$'s weights.
 
       When training $D$, we give it real samples with target label $1$ and generated samples with target label $0$, pushing $D(x)$ towards $1$ on real data and towards $0$ on generated data.
     worked: |
@@ -298,7 +298,7 @@ knowledge_points:
 
       ### Mode collapse and other limitations
 
-      A **mode** is a peak or distinct group in the real data distribution—for instance, real server response times grouped around $x=2$ and $x=8$. **Mode collapse** is a failure in which the generator maps many different noise inputs $z$ to the same output (or a small set of outputs), missing the rest of $p_{\text{data}}$. If $G$ updates too many times while $D$ stays fixed, $G$ can shrink its dependence on $z$ and push every output towards whichever single point $D$ currently rates highest. Once $D$ updates and learns to reject that point, $G$ can jump to a different single point, cycling instead of covering both modes.
+      A **mode** is a peak or distinct group in the real data distribution. For example, server response times might cluster around $x=2$ and $x=8$ milliseconds. In **mode collapse**, the generator maps many different noise inputs $z$ to the same small set of outputs and misses the rest of $p_{\text{data}}$. When $D$ stays fixed, each noise input is rewarded for producing a sample that $D$ scores highly. Many inputs can end up in the same high-scoring region. When $D$ learns to reject those outputs, $G$ can jump to another region and the cycle can repeat.
 
       Two practical limitations follow from this design (Goodfellow et al., 2014). First, $D$ and $G$ must stay synchronized—in particular, $G$ should not take many steps without updating $D$, or mode collapse can occur. Second, a GAN gives no explicit formula for $p_g(x)$: we can draw synthetic samples from $G$, yet we cannot directly compute the exact probability density of a test example $x$.
     worked: |

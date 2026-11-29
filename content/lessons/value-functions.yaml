@@ -327,7 +327,7 @@ knowledge_points:
       V(1)&=-1+0.9\times(-1)=-1.9 &&\text{sweep two: use tile two's old estimate}
       \end{aligned}
       $$
-      Each sweep carries the $+10$ one tile further back. Even picking the largest action score cannot change the estimate by more than the largest error in those scores. So the same discount argument as before shrinks the largest error each sweep. Once the estimates stop changing exactly, they must equal $V^*$; moving right from any starting tile earns those values.
+      Each sweep carries the $+10$ one tile further back. The largest estimated action score can differ from the largest true action score by at most the biggest error among the estimates. The discount shrinks that error on each sweep. Once the estimates stop changing exactly, they equal $V^*$. In this game, moving right from any starting tile earns those values.
 
       Repeating sweeps like this is called **value iteration**.
 
@@ -371,4 +371,4 @@ summary: |
   - The Bellman expectation equation averages $r+\gamma V^\pi(s')$ over actions from the policy and next-state and reward pairs from the task. A Bellman backup uses current estimates in place of the next-state values.
   - The Bellman optimality equation averages $r+\gamma V^*(s')$ over next-state and reward pairs for each action and takes the largest average. Repeating its backups is value iteration.
 
-  **Next:** The Q-learning lesson learns $Q^*$ from the game agent's own experience, without knowing in advance where each move leads.
+  **Next:** We'll use these backups to evaluate and improve a policy when we know the rules of the task.

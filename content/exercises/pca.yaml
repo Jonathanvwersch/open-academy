@@ -8,7 +8,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 1
-    prompt: A data table has one row per example and one column per feature, and its columns have been centred. What is the covariance of two features $j$ and $k$?
+    prompt: A data table has one row per example and one column per feature, and its columns have been centred. What is the sample covariance of features $j$ and $k$?
     options:
       - id: a
         text: The sum of the products of their centred values over all examples, divided by one less than the number of examples.
@@ -578,7 +578,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: A team stores 1000 grayscale images, each as 784 pixel brightness features. They replace the images with PCA scores on 50 components, so that any image can be rebuilt. To do this, they must keep the scores, the 50 component vectors and the feature means. How many numbers must they store in total?
+    prompt: A team stores 1000 grayscale images, each as 784 pixel brightness features. They replace the images with PCA scores on 50 components, so they can approximate each original image later. To do this, they must keep the scores, the 50 component vectors and the feature means. How many numbers must they store in total?
     answer: 89984
     tolerance:
       abs: 0.5

@@ -446,7 +446,7 @@ exercises:
     prompt: In the worked example, why is the weight's slope $-16$ but the bias's slope only $-8$?
     options:
       - id: a
-        text: Raising the weight changes the prediction twice as fast as raising the bias, so its slope is twice as large.
+        text: Raising the weight changes the prediction twice as fast as raising the bias, so its loss slope has twice the magnitude.
         correct: true
         feedback: The error is shared; the input is what scales each slope.
       - id: b
@@ -713,7 +713,7 @@ exercises:
     prompt: Why must the training loop recompute the gradient every pass instead of computing it once?
     options:
       - id: a
-        text: The gradient is the slope at the current parameters, and it changes as they move.
+        text: The gradient gives the slopes at the current parameters, so moving them can change those slopes.
         correct: true
         feedback: In the lesson's example the slopes halve each pass, from $(-16,-8)$ to $(-8,-4)$.
       - id: b
@@ -726,21 +726,21 @@ exercises:
         correct: false
         category: incorrect_reasoning
         feedback: Reusing the first gradient gives predictions $3,5,7,9,11$, running past the target.
-    solution: The slopes depend on the error at the current parameters. As the error shrinks the slopes shrink, so a fresh gradient each pass gives smaller steps near the bottom.
+    solution: Each step uses the slopes at the current parameters. In the worked example, the first update halves the prediction error, which halves both slopes for the next step.
   - id: gdp-stuck-dip
     dimension: conceptual
     type: mc
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A loss curve has two dips. Gradient descent reaches the shallower dip, where the slope is $0$, while a deeper dip lies elsewhere. Why does it stop there, unlike getting to the bottom of our linear model's bowl-shaped squared-error loss?
+    prompt: A loss curve has two dips. Gradient descent reaches the shallower dip, where the slope is $0$, while a deeper dip lies elsewhere. Why does it stop at the shallower dip?
     options:
       - id: a
-        text: Its update is $\eta$ times a zero slope, so it can't move; the bowl's only zero-slope point is its bottom.
+        text: A zero slope produces a zero update at that point.
         correct: true
-        feedback: A zero slope gives a zero step wherever it is, and on the bowl that point is the lowest.
+        feedback: At either dip a zero slope gives a zero step.
       - id: b
-        text: A zero slope means it has reached the lowest point of the curve, just as at the bottom of the bowl.
+        text: A zero slope means it has reached the lowest point on the entire curve.
         correct: false
         category: misunderstood_definition
         feedback: A zero slope only means the curve is flat there; the deeper dip shows this point is not the lowest.
@@ -750,11 +750,11 @@ exercises:
         category: incorrect_reasoning
         feedback: With a zero slope the step is zero for every learning rate, so a larger rate doesn't move it either.
       - id: d
-        text: It compares the two dips and keeps the nearer one; the bowl has only one dip to choose.
+        text: It compares the two dips and keeps the nearer one.
         correct: false
         category: misunderstood_definition
         feedback: Gradient descent never compares dips; it only uses the slope where it currently is.
-    solution: At the shallower dip, the update is $-\eta\times0=0$, so gradient descent stays there even though another dip is lower. Our linear model's squared-error loss is bowl-shaped, so any point where all slopes are zero is already as low as it gets. For a loss with several dips, try a few different starting points and keep the run that ends lowest.
+    solution: At the shallower dip, the update is $-\eta\times0=0$, so gradient descent stays there even though another dip is lower.
   - id: gdp-robot-loop
     dimension: transfer
     type: mc

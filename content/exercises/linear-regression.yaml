@@ -82,7 +82,7 @@ exercises:
         }
       - {
           id: b,
-          text: "A vector of predictions, one for each row of $X$, computed in one matrix operation.",
+          text: "A group of predictions computed together, with one prediction per input.",
           correct: true,
           feedback: "Each row contains one house's features, so multiplying by shared weights gives one prediction per row.",
         }
@@ -478,9 +478,10 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A house has area {{=a}} m² and {{=k}} bedrooms. To include the bias in the dot product,
-      the program stores the house as [{{=a}}, {{=k}}, 1] and uses weights [3, 10, 50]. What is its
-      predicted price in thousands of pounds, without adding a separate bias?
+    prompt: A model predicts house prices in thousands of pounds. It uses weights of 3 per m² and
+      10 per bedroom. A house with area {{=a}} m² and {{=k}} bedrooms gets a prediction of
+      {{=3*a+10*k+b}}. The model includes its bias by giving each house one extra feature with
+      value 1. What is the weight of that feature?
     params:
       a:
         min: 60
@@ -490,16 +491,16 @@ exercises:
         min: 1
         max: 5
         step: 1
-    answer_expr: 3*a+10*k+50
+      b: { min: 35, max: 55, step: 5 }
+    answer_expr: b
     tolerance:
       abs: 0.001
-    solution:
-      The three contributions are {{=3*a}}, {{=10*k}} and 1 × 50. Their sum is {{=3*a+10*k+50}},
-      with the bias supplied by the last feature.
+    solution: The area and bedroom contributions are {{=3*a}} and {{=10*k}}. Subtract both
+      from the prediction to get {{=b}}. The extra feature equals 1, so its weight must be {{=b}}.
     common_wrong:
-      - answer_expr: 3*a+10*k+100
+      - answer_expr: "1"
         category: math_error
-        feedback: The feature that is always 1 already adds 50 through its weight. Adding a separate bias would count it twice.
+        feedback: The feature value is 1. Its weight is the difference between the prediction and the sum of the two other contributions.
   - id: lrp-bias-trick
     dimension: conceptual
     type: mc

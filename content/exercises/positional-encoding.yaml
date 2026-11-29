@@ -349,14 +349,14 @@ exercises:
     params:
       a: { min: 1, max: 3, step: 1 }
       b: { min: 1, max: 3, step: 1 }
-    prompt: 'A toy rotary positional encoding turns query and key pairs counterclockwise by a quarter turn per slot, with zero turn at slot 1. Before rotation, a query at slot 2 is $({{= a }},0)$ and a key at slot 4 is $({{= b }},0)$. What is the dot product of the rotated query and key, before attention divides it by $\sqrt{d_k}$?'
+    prompt: "A toy rotary positional encoding turns query and key pairs counterclockwise by a quarter turn per slot, with zero turn at slot 1. Before rotation, a query at slot 2 is $({{= a }},0)$ and a key at slot 4 is $({{= b }},0)$. What is the dot product of the two rotated vectors?"
     answer_expr: -a*b
     tolerance: { abs: 0.001 }
     common_wrong:
       - answer_expr: a*b
         category: incomplete_explanation
         feedback: That is the dot product without rotation. Rotate both vectors by their slot's turn first.
-    solution: 'The query turns one quarter turn to $(0,{{= a }})$, and the key turns three quarter turns to $(0,-{{= b }})$. Their dot product is $0\times0+{{= a }}\times(-{{= b }})={{= -a*b }}$. Only the two-slot gap matters: a half turn between them points them in opposite directions.'
+    solution: 'The query turns one quarter turn to $(0,{{= a }})$, and the key turns three quarter turns to $(0,-{{= b }})$. The gap puts them half a turn apart, so they point in opposite directions. Their lengths determine the magnitude of the dot product, $0\times0+{{= a }}\times(-{{= b }})={{= -a*b }}$.'
   - id: pe-rotary-shift
     dimension: conceptual
     type: mc

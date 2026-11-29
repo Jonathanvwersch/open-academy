@@ -88,13 +88,13 @@ knowledge_points:
       Let's work out what each head gives "sat", using the queries, keys and values above. We keep every digit while calculating and show 3 decimals along the way, then round the outputs to 2 decimals at the end.
 
       1. **Score head 1's query against every key.** Dotting $q^{(1)}_3=(1,1)$ with the keys $(1,-1)$, $(1,1)$ and $(-1,1)$ of "the", "cat" and "sat" gives $0$, $2$ and $0$. We divide each by $\sqrt{d_k}=\sqrt2\approx1.414$. Here $s^{(1)}_{3j}$ is head 1's score of token 3's query against token $j$'s key.
-         $$s^{(1)}_{31}=0,\qquad s^{(1)}_{32}=\frac{2}{\sqrt2}=1.414,\qquad s^{(1)}_{33}=0$$
+         $$s^{(1)}_{31}=0,\qquad s^{(1)}_{32}=\frac{2}{\sqrt2}\approx1.414,\qquad s^{(1)}_{33}=0$$
 
-      2. **Turn head 1's scores into weights.** Softmax raises the number $e\approx2.718$ to each score, giving $e^0=1$, $e^{1.414}=4.113$ and $e^0=1$, and divides each by their total, $6.113$.
-         $$a^{(1)}_{31}=a^{(1)}_{33}=\frac{1}{6.113}=0.164,\qquad a^{(1)}_{32}=\frac{4.113}{6.113}=0.673$$
+      2. **Turn head 1's scores into weights.** The two zero scores give exponentials of $1$. The middle score gives $e^{\sqrt2}\approx4.113$. Softmax divides each exponential by the sum of all three.
+         $$a^{(1)}_{31}=a^{(1)}_{33}=\frac{1}{2+e^{\sqrt2}}\approx0.164,\qquad a^{(1)}_{32}=\frac{e^{\sqrt2}}{2+e^{\sqrt2}}\approx0.673$$
 
       3. **Average head 1's values.** Each value is scaled by its weight and the results are added.
-         $$o^{(1)}_3=0.164\,(1,0)+0.673\,(0,2)+0.164\,(1,0)=(0.33,\,1.35)$$
+         $$o^{(1)}_3=\frac{(1,0)+e^{\sqrt2}(0,2)+(1,0)}{2+e^{\sqrt2}}\approx(0.33,\,1.35)$$
 
       4. **Compare head 2's query with its keys.** Dot $(2,0)$ with the keys for "the", "cat" and "sat".
          $$(q^{(2)}_3\cdot k^{(2)}_1,\ q^{(2)}_3\cdot k^{(2)}_2,\ q^{(2)}_3\cdot k^{(2)}_3)=(0,0,2)$$
@@ -106,7 +106,7 @@ knowledge_points:
          $$(a^{(2)}_{31},a^{(2)}_{32},a^{(2)}_{33})\approx(0.164,0.164,0.673)$$
 
       7. **Average head 2's values.** Use its weights to mix its values.
-         $$o^{(2)}_3=0.164\,(0,1)+0.164\,(1,0)+0.673\,(3,1)=(2.18,\,0.84)$$
+         $$o^{(2)}_3=\frac{(0,1)+(1,0)+e^{\sqrt2}(3,1)}{2+e^{\sqrt2}}\approx(2.18,\,0.84)$$
 
       So "sat" now has two outputs of width 2. Head 1's $(0.33,1.35)$ is pulled toward the value of "cat", $(0,2)$, and head 2's $(2.18,0.84)$ is pulled toward the value of "sat" itself, $(3,1)$. Head 1 mixed the value of "cat", the word that did the sitting, into the output for "sat", and head 2 kept mostly the value of "sat" itself.
     problems:
@@ -342,4 +342,4 @@ summary: |
   - The head outputs are concatenated back to width $d$ and multiplied by a $d\times d$ output matrix: $o_t=\operatorname{concat}(o^{(1)}_t,\dots,o^{(h)}_t)\,W_O$, so each output entry can use every head.
   - Starting from $T$ vectors of width $d$, each head computes queries, keys and values of shape $T\times d_k$ and attention weights of shape $T\times T$. The layer returns $T$ vectors of width $d$. In this equal-width setup, the four projection matrices hold $4d^2$ weights for any allowed number of heads.
 
-  **Next:** The positional representations lesson shows why attention can't tell the order of the tokens on its own, and how models add position to the embeddings.
+  **Next:** The next lesson adds information about token order to embeddings or to attention itself.

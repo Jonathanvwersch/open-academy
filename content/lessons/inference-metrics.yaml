@@ -10,14 +10,14 @@ where_this_fits: |
 
   Inference means running a trained model to answer requests. Inference metrics are the numbers that say how fast it does that. They tell us how long a user waits before the reply starts, how quickly the rest appears, and how many tokens the server writes per second for all its users together.
 
-  A reply can feel slow because it takes long to start or because it then trickles in. The first wait includes processing the user's input. After that, each gap includes choosing one new token. Serving more users at once can raise the total number of tokens sent per second while slowing each reply, so we measure both.
+  A reply can feel slow because it takes a while to start or because the words trickle in. The first wait includes processing the user's input. The gaps that follow include generating and delivering more output. Serving more users at once can raise the total number of tokens sent per second while slowing each reply, so we measure both.
 knowledge_points:
   - id: infm-one-request
     key_prereqs: []
     title: "Measure the wait for one reply"
 
     tldr: |
-      - A reply takes time to start and then arrives one token at a time.
+      - A streaming reply takes time to start. Later tokens can arrive individually or in groups.
       - When at least two tokens arrive, the average gap tells us how quickly the reply appears.
       - If the request finishes with the last token, the total wait is the first wait plus any gaps that follow.
     explain: |
@@ -218,7 +218,7 @@ knowledge_points:
       | 64 | 40 ms | 25 | 1,600 |
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" aria-label="Two bar charts over batch sizes 1, 8, 32 and 64. Left, green bars of throughput: 100, 640, 1600 and 1600 tokens per second. Right, blue bars of each user's tokens per second: 100, 80, 50 and 25">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" aria-label="Two bar charts over batch sizes 1, 8, 32 and 64. Left, green bars of throughput: 100, 640, 1600 and 1600 tokens per second. Right, blue bars of the rate per user at each batch size, 100, 80, 50 and 25 tokens per second.">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <text x="40" y="30" fill="#10b981">throughput (tokens/s)</text>
       <text x="340" y="30" fill="#3b82f6">each user's tokens/s</text>
@@ -296,4 +296,4 @@ summary: |
   - With nearest rank, at least 50%, 90% and 99% of requests are at or below p50, p90 and p99 respectively. At most 1% are strictly above p99, and ties can put many requests exactly at it. Percentiles help reveal slow waits that the mean can hide.
   - Batching gives every sequence in a batch its next token in one run, so throughput is $B/\text{ITL}$. Sharing weight reads can improve throughput until it plateaus. Larger batches can lengthen runs and slow each user's stream, as they do on the made-up server.
 
-  **Next:** The prefill and decode lesson splits a request into its two phases, reading the prompt and writing tokens one at a time, and shows which one sets the TTFT and which sets the ITL.
+  **Next:** See how processing the prompt affects the first-token wait and how generating the reply affects the gaps between later tokens.

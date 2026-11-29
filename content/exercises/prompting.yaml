@@ -356,21 +356,21 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: "A few-shot prompt asks a language model whether each statement is true, and the answer is chosen by scoring two label words. Which pair of label words is the better choice?"
+    prompt: "A few-shot prompt asks a language model whether each statement is true and scores two candidate labels. Which labels name the two categories in ordinary English without a separate code?"
     options:
       - id: a
         text: "`True` and `False`, because their meanings fit the task."
         correct: true
-        feedback: Labels with meaning are words the model has met in text, so they relate to the task.
+        feedback: These words name the two categories directly.
       - id: b
         text: "`0` and `1`, because numbers are shorter than words."
         correct: false
-        feedback: Shortness doesn't help. Arbitrary codes carry no meaning that fits the task.
+        feedback: The digits encode the categories by convention. They do not name them.
       - id: c
         text: "`A` and `B`, because single letters are easy to compare."
         correct: false
-        feedback: Single letters are arbitrary codes here and carry no meaning that fits the task.
-    solution: Label words with meaning, such as `True` and `False`, connect to text the model has seen. The GPT-3 paper used such names instead of 0 and 1.
+        feedback: The letters would need a key to explain which category each represents.
+    solution: The words `True` and `False` name the categories directly. The label format alone does not determine which prompt performs best.
   - id: pr-score-product-template
     dimension: implementation
     type: numeric
@@ -926,7 +926,7 @@ exercises:
     knowledge_point: pr-score-options
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, how do you use a language model's probabilities to choose between known candidate answers, and why do longer answers need a correction?"
+    prompt: "In one or two sentences, how do you use a language model's probabilities to choose between known candidate answers, and how can you account for different lengths?"
     rubric:
       - id: definition
         criterion: Explain that each answer is scored by the probability of its tokens after the prompt, the product of next-token probabilities, and the highest is chosen.
@@ -936,7 +936,7 @@ exercises:
         criterion: Explain that each extra token multiplies by a number at most one, so the average log probability per token is compared instead.
         weight: 1
         required: true
-    exemplar: "Score each answer by the product of its tokens' next-token probabilities after the prompt and pick the highest. Each extra token multiplies by a number at most one, so we compare the average log probability per token to avoid penalising long answers."
+    exemplar: "Score each answer by the product of its tokens' next-token probabilities after the prompt and pick the highest. Each extra token multiplies by a number at most one, so we compare the average log probability per token to compare candidates per token."
   - id: pr-recall-score-contrast
     dimension: conceptual
     type: mc
@@ -944,7 +944,7 @@ exercises:
     knowledge_point: pr-score-options
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Which score compares candidate answers of different lengths without penalising the longer ones?"
+    prompt: "Which score compares the typical token probability instead of multiplying probabilities across the whole candidate answer?"
     options:
       - id: a
         text: The average natural log probability per token

@@ -604,7 +604,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A team wants the training split expected to give the lowest loss for a fixed amount of processor work, following the Chinchilla rule of thumb. Its model has ${{= a }}$ billion parameters. How many billion training tokens should it budget?"
+    prompt: "A team plans to train a model with ${{= a }}$ billion parameters. Using the approximate tokens-per-parameter ratio of the Chinchilla model as a planning estimate, how many billion training tokens should the team budget?"
     params:
       a:
         min: 1
@@ -1069,7 +1069,7 @@ exercises:
     knowledge_point: "pt-training-compute"
     difficulty: 2
     est_minutes: 0.5
-    prompt: "Write the approximate training compute in FLOPs for $P$ parameters and $D$ training tokens."
+    prompt: "For a dense language model with $P$ parameters and $D$ training tokens, write the estimate of the forward and backward FLOPs from the main weight operations."
     answer: "6*P*D"
     variables:
       { "P": { "values": [1000, 100000, 1000000] }, "D": { "values": [10000, 1000000, 10000000] } }

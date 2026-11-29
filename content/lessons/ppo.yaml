@@ -15,7 +15,7 @@ where_this_fits: |
 knowledge_points:
   - id: ppo-advantage
     key_prereqs: [value-functions, policy-gradients]
-    title: "Score each action by how much better it did than usual"
+    title: "Compare a choice with the usual return"
     tldr: |
       - A critic is a second model that predicts the return from each state.
       - An action's advantage compares its expected return with the usual return from the same state.

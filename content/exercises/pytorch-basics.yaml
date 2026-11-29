@@ -67,7 +67,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: "Fill the blank with the Python built-in type used here to store numbers with fractional parts."
+    prompt: "Which built-in Python type converts these integers into values that can store fractional parts? Fill the blank with the type name."
     code: |
       raw = [1, 2]
       x = [[____(v)] for v in raw]
@@ -262,11 +262,11 @@ exercises:
         min: 1
         max: 4
       w:
+        min: 2
+        max: 4
+      b:
         min: 1
         max: 3
-      b:
-        min: 0
-        max: 2
     prompt:
       A one-input linear model has weight {{= w }}, bias {{= b }} and input {{= x }}. What output
       does the forward pass produce?
@@ -413,13 +413,14 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: "Fill the blank to compute the mean squared error between `preds` and `targets`."
+    prompt: "Fill the blank to compute the mean squared error for any nonempty list of predictions and its matching targets."
     code: |
-      preds = [1.0, 3.0]
-      targets = [3.0, 3.0]
-      loss = sum((p - y) ** 2 for p, y in zip(preds, targets)) / ____
-      print(loss)  # 2.0
-    accept: ["len(targets)", "len(preds)", "2", "2.0"]
+      def mse(preds, targets):
+          return sum((p - y) ** 2 for p, y in zip(preds, targets)) / ____
+
+      print(mse([1.0, 3.0], [3.0, 3.0]))  # 2.0
+      print(mse([1.0], [3.0]))  # 4.0
+    accept: ["len(targets)", "len(preds)"]
     solution: |
       Mean squared error averages the squared differences by dividing by the number of examples (`len(targets)`).
 

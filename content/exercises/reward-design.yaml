@@ -90,7 +90,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A game character starts on tile 1 of a level with ${{=n}}$ tiles, numbered 1 to ${{=n}}$ from left to right. Each move, it goes left or right at random with equal chance, and moving into a wall leaves it where it is. The only reward is for reaching tile ${{=n}}$. The chance that it earns that reward in the fewest moves possible is 1 in how many?
+    prompt: A game character starts on tile 1 of a level with ${{=n}}$ tiles numbered from left to right. On each move it independently chooses left or right with equal chance and moves one tile in that direction. A wall leaves it in place. The chance of reaching tile ${{=n}}$ in the fewest possible moves is 1 in how many?
     params:
       n:
         min: 3

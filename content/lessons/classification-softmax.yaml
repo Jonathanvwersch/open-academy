@@ -295,4 +295,4 @@ summary: |
   - The gradient of this loss with respect to the scores is $p-y$. Each one-hot label entry $y_k$ is 1 for the true class and 0 otherwise. A downhill step on the scores raises the true class's score and lowers the others.
   - With two classes, the probability of either class is the sigmoid of its score minus the other score, and the loss is binary cross-entropy.
 
-  **Next:** Later lessons use softmax wherever a model picks one option from many, such as a text model choosing the next word from all the words it knows.
+  **Next:** Evaluation metrics compare the labels a classifier predicts with the labels in its test data.
