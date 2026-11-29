@@ -8,9 +8,9 @@ recap:
 where_this_fits: |
   ### What is a projection?
 
-  A projection finds the point on a line or a plane that is closest to the tip of a given vector. The move from that point back to the original tip meets the line or plane at right angles.
+  A projection finds the point on a line or plane closest to a vector's tip. If the tip is already there, it is its own projection. Otherwise the difference is perpendicular to the line or plane.
 
-  In machine learning, we can train a model by choosing predictions that miss the observed values by as little as possible. For a prediction line, subtract each predicted height from the observed height, square each difference and add the squares. **Least squares** chooses the line with the smallest total. Stack the heights into vectors, one entry per observation, and the closest prediction vector tells us which line to use.
+  To fit a prediction line to data, subtract each prediction from its observed value, square each difference and add the squares. **Least squares** looks for the line with the smallest total. Stack the observed values into a vector and find the closest vector of predictions. Sometimes more than one line gives those same predictions.
 
   We'll also use right angles to spot matrices we can undo just by swapping rows and columns.
 knowledge_points:
@@ -176,7 +176,7 @@ knowledge_points:
       z&=0 &&\text{use the identity}
       \end{aligned}
       $$
-      So $Q$ never sends different inputs to the same output. As in the determinants lesson, for a square matrix that means the inverse exists. Multiply both sides by $Q^{-1}$ on the right so it sits next to $Q$:
+      So $Q$ never sends different inputs to the same output. As in the determinants lesson, for a square matrix that means the inverse exists. In $Q^\top Q=I$, multiply both sides on the right by $Q^{-1}$.
       $$
       \begin{aligned}
       Q^\top(QQ^{-1})&=IQ^{-1} &&\text{multiply on the right and group}\\
@@ -256,19 +256,19 @@ knowledge_points:
 
       **Least squares** picks predictions that give the smallest sum of squared errors. Each error is the measured value minus the prediction for that measurement.
 
-      Suppose a program measures how long a server takes to answer requests. It records delays of $1$, $3$ and $2$ milliseconds at times $t=-1$, $0$ and $1$, with $t=0$ the middle time. We want to predict the delay with $y=c+mt$, where $c$ is the height at $t=0$ and $m$ is the slope, the change in height per unit of time.
+      A server records delays of $1$, $3$ and $2$ milliseconds at times $t=-1$, $0$ and $1$. Predict the delay with $y=c+mt$, where $c$ is the prediction at $t=0$ and $m$ is the slope.
 
-      In the matrix $A$ below, each row gives one prediction. The first column is all ones because each prediction includes one copy of $c$. The second column gives the time that multiplies $m$.
+      Call the matrix below $A$. Its first column copies $c$ and its second multiplies $m$ by the time.
 
-      $$\begin{bmatrix}1&-1\\1&0\\1&1\end{bmatrix}\begin{bmatrix}c\\m\end{bmatrix}=\begin{bmatrix}1\\3\\2\end{bmatrix}.$$
+      $$\begin{bmatrix}1&-1\\1&0\\1&1\end{bmatrix}\begin{bmatrix}c\\m\end{bmatrix}=\begin{bmatrix}c-m\\c\\c+m\end{bmatrix}.$$
 
-      The coefficients $x=(c,m)$ specify the line, and $b$ holds the measured delays. No line hits all three readings, so $Ax=b$ has no exact solution. We'll check that in the example.
+      The coefficients $x=(c,m)$ specify the line, and $b=(1,3,2)$ holds the measured delays. A line that hit all three readings would satisfy $Ax=b$. We'll check in the example that no such line exists.
 
       ### The closest point instead
 
-      Each point in prediction space has three coordinates, one predicted delay per time. Changing $c$ moves it along the first column of $A$. Changing $m$ moves it along the second. These two directions sweep out a plane. Project $b$ onto that plane to get the closest predictions $A\hat x$, where $\hat x$ ("x hat") holds the fitted $c$ and $m$. The error vector $e=b-A\hat x$ runs from the projection to $b$.
+      For a line with $c=2$ and $m=1$, the three predictions are $(1,2,3)$. In **prediction space**, that whole triple is one point, with one coordinate per time. Changing $c$ moves it along the first column of $A$. Changing $m$ moves it along the second. These two directions sweep out a plane. Project $b$ onto that plane to get the closest predictions $A\hat x$, where $\hat x$ ("x hat") holds the fitted $c$ and $m$. The error vector $e=b-A\hat x$ runs from the projection to $b$.
 
-      Draw a line through $A\hat x$ along either column direction. The closest point on this line to $b$ must still be $A\hat x$: the whole line lies in the plane. In step 1 the closest point on a line was where the perpendicular met it. The same geometry applies here, so $e$ meets both column directions at a right angle.
+      In prediction space, draw a line through $A\hat x$ along either column direction. The closest point on this line to $b$ must still be $A\hat x$: the whole line lies in the plane. In step 1 the closest point on a line was where the perpendicular met it. The same geometry applies here, so $e$ meets both column directions at a right angle.
 
       Each entry of $A^\top e$ dots the error with a column of $A$. Set these dot products to zero:
       $$
@@ -278,7 +278,7 @@ knowledge_points:
       A^\top A\hat x&=A^\top b &&\text{move one term across}
       \end{aligned}
       $$
-      These are the **normal equations**. Here normal means perpendicular to every column of $A$.
+      These are the **normal equations**. The name comes from the error being normal, or perpendicular, to each column of $A$.
 
       ### What the closest point makes smallest
 
@@ -377,7 +377,7 @@ knowledge_points:
 
       Picture a triangle in prediction space with corners at $b$, the fitted prediction $A\hat x$, and any other prediction in the plane. The side from $A\hat x$ to the other prediction lies in the plane. It's a combination of the two columns, so its dot product with $e$ is zero. The right angle is therefore at $A\hat x$. The side within the plane adds a positive squared length to the squared error, just as the stretch from $q$ to $p$ did in step 1. So only one prediction vector is closest.
 
-      Does that vector tell us which line to use? It does when the columns of $A$ are independent, meaning the rank equals the number of columns. Then only one combination of the columns gives those predictions. To see how that can fail, keep the same server delays of $1$, $3$ and $2$ milliseconds but suppose the three requests all arrived at $t=1$. Each line now predicts the same delay for all three requests. Can the data still tell us the slope?
+      Does that vector tell us which line to use? It does when the columns of $A$ are independent, meaning the rank equals the number of columns. Then only one combination of the columns gives those predictions. To see how that can fail, keep the same server delays of $1$, $3$ and $2$ milliseconds but suppose the three requests all arrived at $t=1$. For a given line, all three predictions now use the same delay. Can the data still tell us the slope?
 
       1. **Write the new matrix.** Each row is $(1,1)$ because the line predicts $c+m$ at $t=1$. Both columns are the same, so there is just one independent column.
          $$A=\begin{bmatrix}1&1\\1&1\\1&1\end{bmatrix}$$
@@ -402,9 +402,9 @@ knowledge_points:
       - orthp-repeated-time-lines
 final: orth-explain
 summary: |
-  - Two vectors are orthogonal when their dot product is zero. The projection of $x$ onto the line through $u$ is $p=\frac{u^\top x}{u^\top u}u$, the closest point on that line to $x$, and the leftover $x-p$ is orthogonal to $u$.
+  - Two vectors are orthogonal when their dot product is zero. The projection of $x$ onto the line through a nonzero vector $u$ is $p=\frac{u^\top x}{u^\top u}u$, the closest point on that line to $x$, and the leftover $x-p$ is orthogonal to $u$.
   - Vectors are orthonormal when each has length 1 and every pair is orthogonal. A square matrix $Q$ with orthonormal columns is an orthogonal matrix, so $Q^\top Q=I$ and $Q^{-1}=Q^\top$.
-  - When $Ax=b$ has no solution, least squares finds the closest $A\hat x$ to $b$. The error $b-A\hat x$ is orthogonal to every column of $A$, which gives the normal equations $A^\top A\hat x=A^\top b$, and $\hat x$ makes the sum of squared errors as small as possible.
+  - Least squares finds the closest $A\hat x$ to $b$. If an exact fit exists, this prediction is $b$ itself. The error $b-A\hat x$ is orthogonal to every column of $A$, which gives the normal equations $A^\top A\hat x=A^\top b$, and $\hat x$ makes the sum of squared errors as small as possible.
   - The best line is unique when the rank of $A$ equals the number of columns. If all requests arrive at the same time, any line that predicts their mean delay at that time gives the same sum of squared errors.
 
   **Next:** The eigenvalues and SVD lesson looks for the directions a matrix only stretches, and describes any matrix using two orthogonal matrices and a stretch.

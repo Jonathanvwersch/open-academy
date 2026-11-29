@@ -310,8 +310,8 @@ exercises:
       - id: d
         text: "$T_2(x)$ misses the constant term $7$ because derivatives of constants are zero."
         correct: false
-        feedback: "The $k = 0$ term of $T_2(x)$ is $f(x_0)$, which preserves the constant offset."
-    solution: "For any polynomial of degree at most $2$, $f^{(k)}(x) = 0$ for all $k \\ge 3$, so $T_2(x) = f(x)$ everywhere."
+        feedback: "The constant term in powers of $x-x_0$ is $f(x_0)$, which preserves the value at the expansion point."
+    solution: "A polynomial of degree at most $2$ is fully determined by its value and its first two derivatives at $x_0$. Since $T_2$ matches all three, it equals $f$ everywhere."
 
   - id: ta-quadratic-1d-compute-fixed
     dimension: math
@@ -321,8 +321,11 @@ exercises:
     est_minutes: 2
     prompt: "Build the second-order Taylor polynomial of $f(x) = x^3$ at $x_0 = 2$ and use it to estimate $f(2.1)$."
     answer: 9.26
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0.0005 }
     common_wrong:
+      - answer: 9.261
+        category: misapplied_technique
+        feedback: "That is the exact cubic value. Evaluate the second-order Taylor polynomial instead."
       - answer: 9.32
         category: math_error
         feedback: "Include the factor $\\frac{1}{2}$ on the quadratic term: $\\frac{1}{2}(12)(0.1)^2 = 0.06$, rather than $0.12$."
@@ -714,7 +717,7 @@ exercises:
       - id: d
         text: "Whenever $f''(3)$ is positive."
         correct: false
-        feedback: "Positive curvature means $f$ bends upward above its tangent line, creating nonzero error for $x \\neq 3$."
+        feedback: "A positive second derivative at $3$ makes the function rise above its tangent sufficiently close to $3$. It does not guarantee exactness everywhere."
     solution: "A degree-$1$ Taylor polynomial equals $f(x)$ everywhere if and only if $f$ is itself a linear or constant function."
 
   - id: ta-rev-conceptual-2
@@ -723,12 +726,12 @@ exercises:
     role: review
     difficulty: 3
     est_minutes: 2
-    prompt: "At a point $(x_0, y_0)$, a smooth loss surface $f(x, y)$ has gradient $\\nabla f(x_0, y_0) = (0, 0)$. What does the first-order Taylor approximation $T_1(x, y)$ predict for small moves away from $(x_0, y_0)$, and what do you need to tell whether the surface bends upward or downward there?"
+    prompt: "At a point $(x_0, y_0)$, a smooth loss surface $f(x, y)$ has gradient $\\nabla f(x_0, y_0) = (0, 0)$. What does the first-order Taylor approximation $T_1(x, y)$ predict for small moves away from $(x_0, y_0)$, and which derivatives measure its second-order bending there?"
     options:
       - id: a
         text: "$T_1(x, y)$ predicts a constant height $f(x_0, y_0)$ in every direction, so you need the second-order partial derivatives (the Hessian) to see how the surface bends."
         correct: true
-        feedback: "When $\\nabla f = (0, 0)$, the linear term vanishes, so the quadratic curvature terms (when nonzero) determine the local shape."
+        feedback: "When $\\nabla f = (0, 0)$, the linear term vanishes, so the quadratic terms describe second-order bending. Higher-order terms can matter where the quadratic term vanishes."
       - id: b
         text: "$T_1(x, y)$ predicts the height drops in every direction, so no higher derivatives are needed."
         correct: false
@@ -772,8 +775,11 @@ exercises:
     est_minutes: 3
     prompt: "A differentiable loss function $L(w_1, w_2) = w_1^2 + 4w_1 w_2 + w_2^3$ is expanded at $(1, 1)$. Use the second-order Taylor approximation to estimate $L(1.1, 1.1)$."
     answer: 7.38
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0.0005 }
     common_wrong:
+      - answer: 7.381
+        category: misapplied_technique
+        feedback: "That is the exact loss. The question asks for the value of the second-order Taylor polynomial."
       - answer: 7.3
         category: misapplied_technique
         feedback: "That is $T_1(1.1, 1.1)$; add the quadratic terms from the second partial derivatives."
@@ -794,7 +800,7 @@ exercises:
     role: core
     difficulty: 2
     est_minutes: 3
-    prompt: "In a few sentences, explain (1) how a first-order Taylor approximation represents a multivariable function near $\\mathbf{x}_0$, (2) what the second-order Taylor approximation adds and why it is more accurate nearby, and (3) why computing exact second-order approximations is impractical for very large models."
+    prompt: "In a few sentences, explain (1) how a first-order Taylor approximation represents a multivariable function near $\\mathbf{x}_0$, (2) what the second-order Taylor approximation adds and what it matches at the expansion point, and (3) why computing exact second-order approximations is impractical for very large models."
     rubric:
       - id: linear
         criterion: "Explain that the first-order approximation uses $f(\\mathbf{x}_0)$ and the gradient dot product $\\nabla f(\\mathbf{x}_0)\\cdot(\\mathbf{x} - \\mathbf{x}_0)$ to replace the surface near $\\mathbf{x}_0$ with a flat tangent plane."
@@ -809,10 +815,10 @@ exercises:
         weight: 1
         required: true
       - id: local
-        criterion: "Mention that both approximations are local and lose accuracy far from the expansion point $\\mathbf{x}_0$."
+        criterion: "Mention that both approximations are designed for inputs close to the expansion point $\\mathbf{x}_0$."
         weight: 0.5
         required: false
-    exemplar: "Near $\\mathbf{x}_0$, the first-order Taylor approximation $T_1(\\mathbf{x}) = f(\\mathbf{x}_0) + \\nabla f(\\mathbf{x}_0)\\cdot(\\mathbf{x} - \\mathbf{x}_0)$ replaces a smooth surface with its flat tangent plane, matching the value and slope at $\\mathbf{x}_0$. The second-order approximation adds $\\frac{1}{2}\\sum_i \\sum_j \\frac{\\partial^2 f}{\\partial x_i \\partial x_j}(\\mathbf{x}_0)\\delta_i\\delta_j$ using the Hessian of second-order partial derivatives, which captures local curvature so the approximation bends with the surface and stays accurate over a wider neighbourhood. However, for $n$ parameters there are $n^2$ second-order partial derivatives, which is far too large to compute or store directly in models with millions of parameters."
+    exemplar: "Near $\\mathbf{x}_0$, the first-order Taylor approximation $T_1(\\mathbf{x}) = f(\\mathbf{x}_0) + \\nabla f(\\mathbf{x}_0)\\cdot(\\mathbf{x} - \\mathbf{x}_0)$ replaces a smooth surface with its flat tangent plane, matching the value and slope at $\\mathbf{x}_0$. The second-order approximation adds $\\frac{1}{2}\\sum_i \\sum_j \\frac{\\partial^2 f}{\\partial x_i \\partial x_j}(\\mathbf{x}_0)\\delta_i\\delta_j$ using the Hessian of second-order partial derivatives, which makes the approximation match the second derivatives at the expansion point. However, for $n$ parameters there are $n^2$ second-order partial derivatives, which is far too large to compute or store directly in models with millions of parameters."
 
   # ============================================================================
   # Recall questions (3 per step: Say it yourself, Contrast, Formula)

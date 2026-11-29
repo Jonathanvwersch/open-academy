@@ -1,7 +1,7 @@
 concept: taylor-approximation
 version: 2
 objective: |
-  **Goal:** build first-order (linear) and second-order (quadratic) Taylor approximations for one-variable and multivariable functions near a point, and explain how local curvature improves accuracy and where local approximations break down.
+  **Goal:** build first-order (linear) and second-order (quadratic) Taylor approximations for one-variable and multivariable functions near a point, and explain what local curvature adds and where the approximations can break down.
 recap:
   - concept: derivatives
     text: "The derivative $f'(x_0)$ is the instantaneous rate of change (local slope) of $f(x)$ at $x_0$."
@@ -10,11 +10,9 @@ recap:
 where_this_fits: |
   ### What is a Taylor approximation?
 
-  A **Taylor approximation** replaces a complicated smooth function near a chosen point with a simple polynomial built from its value and derivatives there.
+  A **Taylor approximation** replaces a complicated smooth function near a chosen point with a polynomial built from its value and derivatives there, such as a line or a quadratic.
 
-  In machine learning, a model's **loss function** depends on adjustable **parameters** and can mix exponentials, logarithms and high powers. Near a point, a linear approximation shows the downhill direction. If the point has zero slope, a quadratic approximation can show whether the curve bends up into a valley or down from a peak.
-
-  **Next:** local linear and quadratic models let us tell whether a zero-gradient point is a valley or a peak and understand how training chooses updates.
+  A model's **loss function** can mix exponentials, logarithms and high powers of its adjustable **parameters**. A linear approximation shows the initial change in each direction. A quadratic approximation also describes how the slope changes as you move.
 knowledge_points:
   - id: ta-linear-1d
     title: "Approximate a curve with a line"
@@ -73,7 +71,7 @@ knowledge_points:
 
       ### Where linear approximation breaks down
 
-      Linearization works only **locally**, meaning close to $x_0$, because it assumes the slope stays constant at $f'(x_0)$. Whenever $f$ bends sharply or you move far from $x_0$, the true curve pulls away from the tangent line. Remember to use the step $(x - x_0)$ rather than $x$ itself whenever $x_0 \neq 0$.
+      Linearization is a **local** approximation, built for inputs close to $x_0$. It uses the slope at $x_0$ everywhere, so bending can make the estimate poor farther away. A straight line matches its tangent everywhere. Remember to use the step $(x - x_0)$ rather than $x$ itself whenever $x_0 \neq 0$.
     worked: |
       Estimate $\ln(1.2)$ using the first-order Taylor approximation of $f(x) = \ln x$ at $x_0 = 1$.
 
@@ -102,17 +100,17 @@ knowledge_points:
     tldr: |
       - A straight line misses how a curve bends, because it ignores how the slope itself is changing.
       - Taking the derivative a second time measures that local bending.
-      - Adding a squared term scaled by half the second derivative gives a quadratic that hugs the curve over a wider neighbourhood.
+      - Adding a squared term scaled by half the second derivative gives a quadratic that matches how the slope changes at the expansion point.
     explain: |
       ### Adding curvature with the second derivative
 
-      A curve bends because its slope changes. Differentiating $f'(x)$ a second time gives the **second derivative** $f''(x)$, which measures how fast the slope is changing (the curve's local **curvature**). For a function $f$ whose second derivative exists at $x_0$ (a **twice-differentiable** function), the **second-order Taylor polynomial** is
+      A curve bends because its slope changes. Differentiating the first derivative $f'(x)$ gives the **second derivative** $f''(x)$, which measures how fast the slope changes. When the second derivative exists at $x_0$, the **second-order Taylor polynomial** is
 
       $$T_2(x) = f(x_0) + f'(x_0)(x - x_0) + \frac{1}{2}f''(x_0)(x - x_0)^2.$$
 
       Why is $\frac{1}{2}$ in front of $f''(x_0)$? Differentiate the quadratic term twice: the first derivative of $(x - x_0)^2$ is $2(x - x_0)$, and the second derivative is $2$. Multiplying by $\frac{1}{2}$ cancels that $2$ so that $T_2''(x_0) = f''(x_0)$, matching the value, slope and curvature of $f$ at $x_0$.
 
-      If $f$ is already quadratic, its value and first two derivatives at $x_0$ determine it completely. For other functions, higher terms match higher derivatives when they exist. Multiply $(x-x_0)^3$ by the third derivative at $x_0$ and divide by $3!=6$. The fourth term uses the fourth derivative and $4!=24$.
+      If $f$ is already quadratic, its value and first two derivatives at $x_0$ determine it completely. Higher terms match higher derivatives when they exist. For example, the coefficient of $(x-x_0)^3$ is the third derivative at $x_0$ divided by $3\times2\times1$.
 
       ### Comparing linear and quadratic on $e^x$
 
@@ -183,7 +181,7 @@ knowledge_points:
     explain: |
       ### The tangent plane at a point
 
-      Suppose $f$ is a differentiable function that takes a vector $\mathbf{x} = (x_1, \dots, x_n)$ of $n$ inputs in $\mathbb{R}^n$ and returns a single number (written $f:\mathbb{R}^n \to \mathbb{R}$). At an expansion point $\mathbf{x}_0$, the **first-order Taylor approximation** (or **linearization**) of $f$ is the linear function
+      Suppose $f$ is a differentiable function that takes a vector $\mathbf{x} = (x_1, \dots, x_n)$ of $n$ inputs in $\mathbb{R}^n$ and returns a single number (written $f:\mathbb{R}^n \to \mathbb{R}$). At an expansion point $\mathbf{x}_0$, the **first-order Taylor approximation** (or **linearization**) of $f$ is the function
 
       $$T_1(\mathbf{x}) = f(\mathbf{x}_0) + \nabla f(\mathbf{x}_0)\cdot(\mathbf{x} - \mathbf{x}_0).$$
 
@@ -191,11 +189,11 @@ knowledge_points:
 
       $$T_1(\mathbf{x}) = f(\mathbf{x}_0) + \sum_{i=1}^{n} \frac{\partial f}{\partial x_i}(\mathbf{x}_0)\,\delta_i.$$
 
-      Notice how this generalises the one-variable line by replacing $f'(x_0)(x - x_0)$ with $\nabla f(\mathbf{x}_0)\cdot(\mathbf{x} - \mathbf{x}_0)$. For two inputs $(x, y)$, the graph of $T_1(x, y)$ is a flat **tangent plane** resting against the surface at $(x_0, y_0, f(x_0, y_0))$.
+      Notice how this generalises the one-variable line by replacing $f'(x_0)(x - x_0)$ with $\nabla f(\mathbf{x}_0)\cdot(\mathbf{x} - \mathbf{x}_0)$. For two inputs $(x, y)$, the graph of $T_1(x, y)$ is a **tangent plane** matching the height and slopes at $(x_0, y_0, f(x_0, y_0))$.
 
-      ### Equal-height slices of $f$ and $T_1$
+      ### Compare where the surfaces have the same height
 
-      To draw a 3D surface and its tangent plane on a flat page, we plot a **contour**, the curve of all $(x, y)$ points where a surface has the same height. Consider $f(x, y) = x^2 + 2xy + y^3$ around $(1, 2)$. Plugging in $(1, 2)$ gives $f(1, 2) = 1 + 4 + 8 = 13$, and the partial derivatives $\partial f/\partial x = 2x + 2y$ and $\partial f/\partial y = 2x + 3y^2$ give $\nabla f(1, 2) = (6, 14)$. Setting $T_1(x, y) = 13 + 6(x - 1) + 14(y - 2) = 13$ gives the linear equation $6(x - 1) + 14(y - 2) = 0$, a straight line tangent to the curved contour $f = 13$ at $(1, 2)$. Along that line, $\nabla f(1, 2)\cdot\boldsymbol{\delta} = 0$, so the gradient has zero projection along the line and points uphill at a right angle to it, as shown below.
+      A **contour** joins input points where a surface has the same height. Compare $f(x,y)=x^2+2xy+y^3$ with its tangent plane near $(1,2)$. Both have height $13$ there, and both have gradient $(6,14)$ there. So take height $13$ for both contours. Along either contour, the height stays fixed, making its tangent direction perpendicular to that same gradient. The plane has height $13+6(x-1)+14(y-2)$. Setting this to $13$ gives the straight line $6(x-1)+14(y-2)=0$. It meets the curved $f=13$ contour at $(1,2)$ with the same tangent direction.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 350" aria-label="Contour plot in the (x, y) plane around (1, 2) with equal x and y axis scales. The black curve is the contour where f(x, y) equals 13. The straight blue line is the matching contour of the linear approximation T1(x, y) equals 13, tangent to the black curve at (1, 2). A blue arrow shows the gradient direction (6, 14) pointing uphill perpendicular to the tangent line.">
@@ -229,8 +227,12 @@ knowledge_points:
       1. **Find the height.** Evaluate $f$ at $(1, 2)$:
          $$f(1, 2) = 1^2 + 2(1)(2) + 2^3 = 1 + 4 + 8 = 13.$$
       2. **Find the gradient.** Compute both partial derivatives and evaluate at $(1, 2)$:
-         $$\frac{\partial f}{\partial x} = 2x + 2y = 6 \text{ at } (1, 2), \qquad \frac{\partial f}{\partial y} = 2x + 3y^2 = 14 \text{ at } (1, 2).$$
+         $$\begin{aligned}
+         \frac{\partial f}{\partial x}(1,2)&=2(1)+2(2)=6\\
+         \frac{\partial f}{\partial y}(1,2)&=2(1)+3(2)^2=14
+         \end{aligned}$$
          So $\nabla f(1, 2) = (6, 14)$.
+
       3. **Build the tangent plane.** Combine the height and gradient dot product with $\delta_x = x - 1$ and $\delta_y = y - 2$:
          $$T_1(x, y) = 13 + 6(x - 1) + 14(y - 2).$$
       4. **Evaluate at the target.** Plug in $(1.1, 1.9)$, where $\boldsymbol{\delta} = (0.1, -0.1)$:
@@ -251,7 +253,7 @@ knowledge_points:
     tldr: |
       - A surface can bend along each axis and twist when two inputs move together.
       - Differentiating every partial derivative again gives a grid of second partials (the Hessian) that captures this local bending.
-      - Quadratic terms improve nearby accuracy, but the number of second partials grows as the square of the input count, making them too costly for large models.
+      - Quadratic terms match more derivatives at the expansion point. Building the full grid is costly for large models.
     explain: |
       ### Second partial derivatives and the Hessian
 
@@ -260,7 +262,7 @@ knowledge_points:
       - $\frac{\partial^2 f}{\partial x^2}$ differentiates twice in $x$, and $\frac{\partial^2 f}{\partial y^2}$ differentiates twice in $y$;
       - $\frac{\partial^2 f}{\partial y\,\partial x} = \frac{\partial}{\partial y}\!\left(\frac{\partial f}{\partial x}\right)$ differentiates in $x$ then $y$, and $\frac{\partial^2 f}{\partial x\,\partial y} = \frac{\partial}{\partial x}\!\left(\frac{\partial f}{\partial y}\right)$ differentiates in $y$ then $x$.
 
-      The last two are called **mixed partial derivatives**. Whenever the second partial derivatives exist and vary smoothly without jumps, the order of differentiation does not matter: $\frac{\partial^2 f}{\partial x\,\partial y} = \frac{\partial^2 f}{\partial y\,\partial x}$.
+      The last two are called **mixed partial derivatives**. If the second partial derivatives are continuous near the expansion point, the order of differentiation does not matter: $\frac{\partial^2 f}{\partial x\,\partial y} = \frac{\partial^2 f}{\partial y\,\partial x}$.
 
       The $n \times n$ grid of all $n^2$ second-order partial derivatives at a point is called the **Hessian**. Its unmixed entries measure bending along each input axis, and its mixed entries measure how moving along one axis changes the slope along another.
 
@@ -304,15 +306,20 @@ knowledge_points:
     worked: |
       Build the second-order Taylor approximation of $f(x, y) = x^2 + 2xy + y^3$ at $(1, 2)$ and estimate $f(1.1, 1.9)$.
 
-      1. **Reuse the height and gradient.** From Step 3, $f(1, 2) = 13$, $\frac{\partial f}{\partial x} = 2x + 2y = 6$ at $(1, 2)$ and $\frac{\partial f}{\partial y} = 2x + 3y^2 = 14$ at $(1, 2)$.
+      1. **Reuse the height and gradient.** The previous example gave $f(1,2)=13$ and $\nabla f(1,2)=(6,14)$.
       2. **Find the second partials.** Differentiate those first partials again and evaluate at $(1, 2)$:
-         $$\frac{\partial^2 f}{\partial x^2} = \frac{\partial}{\partial x}(2x + 2y) = 2, \qquad \frac{\partial^2 f}{\partial x\,\partial y} = \frac{\partial}{\partial x}(2x + 3y^2) = 2, \qquad \frac{\partial^2 f}{\partial y^2} = \frac{\partial}{\partial y}(2x + 3y^2) = 6y = 12 \text{ at } (1, 2).$$
+         $$\begin{aligned}
+         \frac{\partial^2 f}{\partial x^2}(1,2)&=2\\
+         \frac{\partial^2 f}{\partial x\,\partial y}(1,2)&=2\\
+         \frac{\partial^2 f}{\partial y^2}(1,2)&=6(2)=12
+         \end{aligned}$$
       3. **Build the quadratic.** Substitute into the two-variable $T_2$ formula with $\delta_x = x - 1$ and $\delta_y = y - 2$ and simplify the $\frac{1}{2}$ factors:
          $$T_2(x, y) = 13 + 6\delta_x + 14\delta_y + \delta_x^2 + 2\delta_x\delta_y + 6\delta_y^2.$$
       4. **Evaluate at the target.** Plug in $(1.1, 1.9)$, where $\delta_x = 0.1$ and $\delta_y = -0.1$:
          $$T_2(1.1, 1.9) = 13 + 0.6 - 1.4 + 0.01 - 0.02 + 0.06 = 12.25.$$
 
       The exact value is $f(1.1, 1.9) = 12.249$. Adding the quadratic terms cuts the error from $0.049$ down to $0.001$: because $x^2 + 2xy$ is quadratic, $T_2$ matches it exactly, and expanding $y^3 = (2 + \delta_y)^3 = 8 + 12\delta_y + 6\delta_y^2 + \delta_y^3$ leaves only the cubic term $\delta_y^3 = (-0.1)^3 = -0.001$.
+      A quadratic can also give a larger error than the first-order estimate at a nearby point. For $f(x,y)=x^2+y^3$ at the origin, $T_1=0$ and $T_2=x^2$. At $(0.001,-0.01)$, the two terms of $f$ cancel, so $T_1$ is exact and $T_2$ is positive.
     problems:
       - ta-quadratic-multivar-basics
       - ta-quadratic-multivar-self-explain
@@ -324,7 +331,7 @@ knowledge_points:
 final: ta-explain
 summary: |
   - A **first-order Taylor approximation** replaces a smooth function near a point with its tangent line $T_1(x) = f(x_0) + f'(x_0)(x - x_0)$ in 1D, or its tangent plane $T_1(\mathbf{x}) = f(\mathbf{x}_0) + \nabla f(\mathbf{x}_0)\cdot(\mathbf{x} - \mathbf{x}_0)$ in $n$ variables.
-  - A **second-order Taylor approximation** adds local curvature using second derivatives ($\frac{1}{2}f''(x_0)(x - x_0)^2$ in 1D, and $\frac{1}{2}\sum_{i,j}\frac{\partial^2 f}{\partial x_i\,\partial x_j}(\mathbf{x}_0)\,\delta_i\delta_j$ in $n$ variables), matching the surface more closely near $\mathbf{x}_0$.
-  - Taylor approximations are **local** (accuracy degrades far from $\mathbf{x}_0$), and full second-order approximations require $n^2$ second partial derivatives, which becomes prohibitive for models with millions of parameters.
+  - A **second-order Taylor approximation** adds local curvature using second derivatives ($\frac{1}{2}f''(x_0)(x - x_0)^2$ in 1D, and $\frac{1}{2}\sum_{i,j}\frac{\partial^2 f}{\partial x_i\,\partial x_j}(\mathbf{x}_0)\,\delta_i\delta_j$ in $n$ variables), matching the second derivatives at $\mathbf{x}_0$.
+  - Taylor approximations are **local**. More terms match more derivatives at the expansion point, but the error can be larger at a particular input. A full Hessian has $n^2$ entries, which is costly to build or store for models with millions of parameters.
 
   **Next:** The convexity and constrained optimisation lesson uses these local linear and quadratic models to tell when a valley is the lowest point on a surface and how to optimise under constraints.

@@ -1,7 +1,7 @@
 concept: convex-optimization
 version: 1
 objective: |
-  **Goal:** recognise convex functions, use the fact that a zero slope on a convex function is its lowest point, and find a constrained minimum with Lagrange multipliers, for both equality and inequality constraints.
+  **Goal:** recognise convex functions, use a zero gradient to identify a global minimum of a differentiable convex function, and use Lagrange multipliers with equality and inequality constraints.
 recap:
   - concept: taylor-approximation
     text: A first-order Taylor expansion approximates a smooth function near $x_0$ by its tangent line $f(x_0) + f'(x_0)(x - x_0)$, and a second-order expansion adds the curvature term $\frac{1}{2}f''(x_0)(x - x_0)^2$.
@@ -10,7 +10,7 @@ recap:
 where_this_fits: |-
   ### What is convex optimisation?
 
-  Convex optimisation is finding the lowest value of a bowl-shaped function, sometimes while the inputs must obey rules called constraints.
+  Convex optimisation seeks the lowest value of a convex function over an allowed set of inputs that includes the segment between any two of its points. A bowl is one example: between any two points on its graph, the straight line stays on or above the graph.
 
   Training a model means making its loss as small as possible. A flat point on a general loss can be a peak or a dip. On a differentiable convex loss, a flat point is a global minimum. Constraints, such as weights that must sum to $1$, can put the best allowed point on a slope. Lagrange multipliers give us equations for finding candidates there.
 knowledge_points:
@@ -18,17 +18,17 @@ knowledge_points:
     key_prereqs: [derivatives]
     title: Spot a bowl-shaped function
     tldr: |
-      - Draw a straight line between any two points on a graph.
-      - If every such line sits on or above the graph, the function is convex.
-      - For one input, a second derivative that is never negative proves it.
+      - Draw a line segment between any two points on a graph.
+      - A convex function is defined at the inputs along every segment and stays at or below each segment.
+      - On an interval, a second derivative that is never negative proves convexity.
     explain: |-
       ### Lines between two points
 
-      We want to tell from a formula that a function has no dip other than its lowest point. Picture the graph of $f(x)=x^2$ and pick two points on it. The straight line joining them is called a **chord**. On $x^2$, every chord lies above the curve between its ends. A curve with two dips fails this, because a chord from one dip to the other passes under the bump in the middle.
+      Picture the graph of $f(x)=x^2$ and pick two points on it. The line segment joining them is called a **chord**. On $x^2$, every chord lies on or above the curve. If two dips have a bump between them above their connecting chord, that chord fails the test.
 
       ### The definition
 
-      A function $f$ is **convex** if, for any two inputs $x$ and $y$ and any number $\theta$ (theta) with $0\le\theta\le1$,
+      A function $f$ is **convex** if every input between any two of its inputs is also in its domain, and for every pair $x,y$ and every $\theta$ (theta) with $0\le\theta\le1$,
 
       $$f(\theta x+(1-\theta)y)\le\theta f(x)+(1-\theta)f(y).$$
 
@@ -42,7 +42,7 @@ knowledge_points:
 
       ### A test using the second derivative
 
-      The **second derivative** $f''(x)$, the derivative of $f'(x)$, measures how fast the slope changes. For one input, if $f''(x)\ge0$ for every $x$, the slope never decreases, so the curve bends upwards and stays under its chords, and $f$ is convex. If $f''$ is negative somewhere, the curve bends downwards there and a short chord dips below it, so $f$ is not convex. For $x^2$ and for a shifted square such as $(x-4)^2$, the second derivative is $2$, so both are convex.
+      The **second derivative** $f''(x)$, the derivative of $f'(x)$, measures how fast the slope changes. If $f''$ exists throughout an open interval and is nonnegative, the slope never decreases there. The function stays under its chords and is convex. A negative second derivative at an interior point rules out convexity. For $x^2$ and $(x-4)^2$, the second derivative is $2$ everywhere, so both are convex.
 
       A straight line such as $3w+1$ is convex because its chords lie on it. Adding convex terms with nonnegative coefficients still gives a convex function, because their chord inequalities add up. For example, a model with weight $w$ might have error $(w-4)^2$, which is smallest at $w=4$. Adding a **penalty** $w^2$, an extra term that grows as the weight moves farther from zero, still gives a convex loss.
     worked: |-
@@ -76,7 +76,7 @@ knowledge_points:
     key_prereqs: [derivatives, gradients]
     title: Find the lowest point of a bowl
     tldr: |
-      - On a convex function, every tangent, the line that just touches the graph, lies below the graph.
+      - On a differentiable convex function, each tangent lies on or below the graph.
       - Where the tangent is flat, nothing on the graph can be lower.
       - So on a convex function, zero slope means the lowest value anywhere.
     explain: |-
@@ -102,7 +102,7 @@ knowledge_points:
 
       $$f(\mathbf y)\ge f(\mathbf x)\quad\text{for all }\mathbf y.$$
 
-      So $\mathbf x$ is a **global minimum**, because no input gives a lower value. If you find a zero slope on a differentiable convex function, you have found a global minimum. One may not exist. For example, $f(x)=x$ is convex and keeps falling as you move left. A **local minimum** is a point with no lower value nearby. If another point had a lower value, the chord to it would drop immediately, putting lower values nearby. So any local minimum is global.
+      So $\mathbf x$ is a **global minimum**, because no input gives a lower value. A convex function can have no minimum, as with $f(x)=x$ on the real line. It can also have several, as with $f(x)=0$ everywhere. A **local minimum** is a point with no lower value nearby. If another point had a lower value, the chord to it would drop immediately. The graph lies on or below that chord, so nearby inputs would have lower values too. So any local minimum is global.
 
       ### Without convexity
 
@@ -110,7 +110,7 @@ knowledge_points:
     worked: |-
       Let's fit a model with one weight $w$. Its squared error $(w-4)^2$ is smallest at $w=4$, and a penalty $w^2$ pulls the weight towards $0$. The loss is the sum, $L(w)=w^2+(w-4)^2$.
 
-      1. **Check that the loss is convex.** Each term is a square, which is convex, and a sum of convex functions is convex. The second derivative agrees.
+      1. **Check that the loss is convex.** Each term is the square of a linear or shifted linear expression, which is convex, and a sum of convex functions is convex. The second derivative agrees.
          $$L'(w)=2(w-4)+2w=4w-8,\qquad L''(w)=4\ge0$$
 
       2. **Solve for zero slope.** Set the derivative to zero and solve.
@@ -151,11 +151,11 @@ knowledge_points:
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" aria-label="Grey rings join points of equal height of f(x, y) = x squared plus y squared, at heights 1, 2 and 4, centred on (0, 0). The black line x + y = 2 touches the height-2 ring at (1, 1). There the blue gradient of f, (2, 2), is at right angles to the line. The grey gradient of h, (1, 1), drawn at (2, 0), points the same way."><defs><marker id="m3b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3b82f6"/></marker><marker id="m3g" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#737373"/></marker></defs><g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717"><path d="M60 279 H412 M156 375 V23" stroke="#737373"/><circle cx="156" cy="279" r="80" fill="#171717" fill-opacity="0" stroke="#d4d4d4" stroke-width="1.5"/><circle cx="156" cy="279" r="113.1" fill="#171717" fill-opacity="0" stroke="#d4d4d4" stroke-width="1.5"/><circle cx="156" cy="279" r="160" fill="#171717" fill-opacity="0" stroke="#d4d4d4" stroke-width="1.5"/><path d="M60 23 L412 375" stroke="#171717" stroke-width="2.5"/><path d="M236 199 L300 135" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#m3b)"/><path d="M316 279 L348 247" stroke="#737373" stroke-width="2.5" marker-end="url(#m3g)"/><text x="356" y="252" fill="#737373">∇h = (1, 1)</text><text x="450" y="60">line: x + y = 2</text><circle cx="236" cy="199" r="4.5" fill="#171717"/><circle cx="156" cy="279" r="4.5" fill="#737373"/><text x="250" y="204">(1, 1)</text><text x="308" y="135" fill="#3b82f6">∇f = (2, 2)</text><text x="81" y="301" fill="#737373">(0, 0)</text><text x="450" y="90" fill="#737373">rings: x² + y² = 1, 2, 4</text><text x="417" y="284">x</text><text x="162" y="35">y</text></g></svg>
       ```
 
-      Along the ring, $f$ doesn't change. In the unit direction $\mathbf u$ tangent to the ring, the slope $\nabla f\cdot\mathbf u$ is $0$. At the point shown, $\nabla f$ is nonzero, so it points at right angles to the ring. The line touches the ring there, so the gradient is perpendicular to the line as well. The constraint $h$ is constant along the line, so its gradient $(1,1)$ is perpendicular to it too. The picture draws $\nabla h$ at $(2,0)$. Both gradients point along the same line, so a **Lagrange multiplier** $\lambda$ (lambda) gives
+      Along the ring, $f$ doesn't change. In its unit tangent direction $\mathbf u$, the slope $\nabla f\cdot\mathbf u$ is $0$. The line touches the ring, so $\nabla f(1,1)$ is perpendicular to the line. The constraint gradient is $(1,1)$ everywhere, even though we draw it at $(2,0)$. At $(1,1)$, both gradients have the same direction, so a **Lagrange multiplier** $\lambda$ (lambda) gives
 
       $$\nabla f+\lambda\nabla h=\mathbf 0.$$
 
-      At a constrained minimum on a smooth curve $h=0$ with nonzero $\nabla h$, the same condition holds. Here $\nabla f$ is nonzero. If the constraint contains an unconstrained minimum where $\nabla f=0$, then $\lambda=0$ satisfies the equation.
+      On a smooth curve $h=0$, the constraint stays constant, so $\nabla h$ is perpendicular to the curve. At a minimum along the curve, $\nabla f$ is perpendicular too. If $\nabla h\ne\mathbf 0$, the gradient equation holds. Here $\nabla f$ is nonzero. If the constraint contains an unconstrained minimum where $\nabla f=0$, then $\lambda=0$ satisfies the equation.
 
       ### The Lagrangian
 
@@ -210,19 +210,19 @@ knowledge_points:
       ### Inside or on the edge
 
       - **Inactive:** at a minimum with $g<0$, there is room to move locally in every direction. Thus $\nabla f=\mathbf 0$ and we use $\lambda=0$.
-      - **Active:** on the edge, $g=0$. Where $\nabla g\neq\mathbf 0$, $\nabla f+\lambda\nabla g=\mathbf 0$ with $\lambda\ge0$.
+      - **Active:** on the edge, $g=0$. The best point on the edge is also a minimum under $g=0$. Where $\nabla g\ne\mathbf 0$, the equality argument gives $\nabla f+\lambda\nabla g=\mathbf 0$. The inequality also requires $\lambda\ge0$.
 
-      Both cases are covered by $\lambda g(\mathbf x)=0$, because inactive has $\lambda=0$ and active has $g=0$. This is called **complementary slackness**. The slack $-g$ is the room left under the bound, and it and $\lambda$ can't both be nonzero. The four conditions $g\le0$, $\lambda\ge0$, $\lambda g=0$ and $\nabla f+\lambda\nabla g=\mathbf 0$ are the **KKT conditions** (Karush, Kuhn and Tucker).
+      **Complementary slackness** is $\lambda g(\mathbf x)=0$. The slack $-g$ measures room under the bound. When that room is positive, $\lambda=0$. The four conditions $g\le0$, $\lambda\ge0$, $\lambda g=0$ and $\nabla f+\lambda\nabla g=\mathbf 0$ are the **KKT conditions** (Karush, Kuhn and Tucker).
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" aria-label="The green shaded side of the line x + y = 2 is the allowed region x + y at least 2; (0, 0) is outside it. Grey rings are levels 1, 2 and 4 of f(x, y) = x squared plus y squared. At (1, 1) the blue gradient of f, (2, 2), points into the allowed region and the grey gradient of g, (-1, -1), points out of it, the opposite way."><defs><marker id="m4b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3b82f6"/></marker><marker id="m4g" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#737373"/></marker></defs><g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717"><path d="M60 23 L412 375 L412 23 Z" fill="#10b981" fill-opacity="0.12"/><path d="M60 279 H412 M156 375 V23" stroke="#737373"/><circle cx="156" cy="279" r="80" fill="#171717" fill-opacity="0" stroke="#d4d4d4" stroke-width="1.5"/><circle cx="156" cy="279" r="113.1" fill="#171717" fill-opacity="0" stroke="#d4d4d4" stroke-width="1.5"/><circle cx="156" cy="279" r="160" fill="#171717" fill-opacity="0" stroke="#d4d4d4" stroke-width="1.5"/><path d="M60 23 L412 375" stroke="#171717" stroke-width="2.5"/><path d="M236 199 L300 135" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#m4b)"/><path d="M236 199 L204 231" stroke="#737373" stroke-width="2.5" marker-end="url(#m4g)"/><text x="174" y="253" fill="#737373">∇g = (-1, -1)</text><text x="450" y="60" fill="#10b981">allowed: x + y ≥ 2</text><circle cx="236" cy="199" r="4.5" fill="#171717"/><circle cx="156" cy="279" r="4.5" fill="#737373"/><text x="250" y="204">(1, 1)</text><text x="308" y="135" fill="#3b82f6">∇f = (2, 2)</text><text x="81" y="301" fill="#737373">(0, 0)</text><text x="450" y="90" fill="#737373">rings: x² + y² = 1, 2, 4</text><text x="417" y="284">x</text><text x="162" y="35">y</text></g></svg>
       ```
 
-      The sign of $\lambda$ has a meaning. With $\lambda>0$, $\nabla f=-\lambda\nabla g$, so $\nabla f$ points opposite to $\nabla g$. The gradient $\nabla g$ points where $g$ rises, out of the allowed region, so $\nabla f$ points into it. Stepping inside makes $f$ bigger so the bound is what stops $f$ going lower.
+      With $\lambda>0$ and a nonzero $\nabla g$, the two gradients point in opposite directions. The gradient $\nabla g$ points towards increasing $g$, so a small step in the opposite direction moves into the allowed region and raises $f$.
 
       Be careful with a negative multiplier on an edge. It means $f$ falls into the allowed region, so that point isn't the minimum.
 
-      ### When the answer is guaranteed
+      ### When a candidate is a global minimum
 
       A set of points is **convex** if the straight line between any two of its points stays in the set, so the set has no dents or holes. When $g$ is convex, the allowed points $g(\mathbf x)\le0$ form a convex set, because the chord inequality keeps $g\le0$ between two allowed points. An equality constraint that isn't linear can make the allowed points non-convex. Requiring $x^2+y^2=1$ allows only a circle, and the line from $(1,0)$ to $(-1,0)$ leaves them. A linear one allows a straight line or flat plane, which is convex. If $f$ and $g$ are convex and any equality constraint is linear, the problem is a **convex optimisation problem**, and any point meeting the KKT conditions is a global minimum. Each equality constraint must also hold, $h(\mathbf x)=0$, and adds its own $\lambda\nabla h$ term to the gradient condition.
     worked: |-
@@ -252,9 +252,9 @@ knowledge_points:
       - co-norm-budget
 final: co-explain
 summary: |-
-  - A function is convex when every chord lies on or above its graph: $f(\theta x+(1-\theta)y)\le\theta f(x)+(1-\theta)f(y)$ for $0\le\theta\le1$. For one input, $f''(x)\ge0$ everywhere shows it.
-  - On a differentiable convex function, every tangent lies below the graph, $f(\mathbf y)\ge f(\mathbf x)+\nabla f(\mathbf x)\cdot(\mathbf y-\mathbf x)$, so a point with zero gradient is a global minimum.
+  - A function is convex if its domain contains every segment between its inputs and every chord lies on or above its graph. On an open interval, $f''(x)\ge0$ throughout the interval shows convexity.
+  - On a differentiable convex function, each tangent lies on or below the graph, $f(\mathbf y)\ge f(\mathbf x)+\nabla f(\mathbf x)\cdot(\mathbf y-\mathbf x)$, so a point with zero gradient is a global minimum.
   - For a smooth equality constraint $h(\mathbf x)=0$ with nonzero $\nabla h$ at the minimum, the Lagrangian $L=f+\lambda h$ satisfies $\nabla f+\lambda\nabla h=\mathbf 0$. The multiplier $\lambda$ can have either sign or be zero.
   - For $g(\mathbf x)\le0$, the KKT conditions add $\lambda\ge0$ and $\lambda g(\mathbf x)=0$. For a convex problem, a point meeting them is a global minimum.
 
-  **Next:** The support vector machine lesson uses these conditions to train a model.
+  **Next:** The support vector machine lesson sets up a constrained minimisation to find a separating line with a wide margin.
