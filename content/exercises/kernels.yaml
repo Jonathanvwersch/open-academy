@@ -478,8 +478,8 @@ exercises:
     difficulty: 1
     est_minutes: 0.5
     prompt: "For a kernel matrix $G$ and real column of weights $c$, fill the blank in the positive semidefinite test $\\underline{\\hspace{2em}}\\geq 0$. Use ^T for transpose."
-    accept: ["c^TGc", "c^T*G*c", "c^T G c", "cᵀGc"]
-    regex: '^\(?c(?:\^\{?[tT]\}?|ᵀ)\)?\s*\*?\s*[gG]\s*\*?\s*[cC]$'
+    accept: ["c^TGc", "c^T*G*c", "c^T G c", "cᵀGc", "c^T (Gc)", "(c^T G)c"]
+    regex: '^\s*(?:(?:c(?:\^(?:T|\{T\})|ᵀ)|\(\s*c(?:\^(?:T|\{T\})|ᵀ)\s*\))\s*\*?\s*(?:G\s*\*?\s*c|\(\s*G\s*\*?\s*c\s*\))|\(\s*c(?:\^(?:T|\{T\})|ᵀ)\s*\*?\s*G\s*\)\s*\*?\s*c)\s*$'
     solution: "The weighted test is $c^\\top Gc$. It takes the dot product of the column of weights with the matrix-vector product $Gc$."
   - id: kernels-explain
     dimension: "conceptual"
