@@ -531,11 +531,11 @@ exercises:
               for x, eh, zi in zip(x_t, eps_hat, z)
           ]
 
-      out = reverse_step([1.16], [0.8], 0.36, 0.36, [0.5], is_final=True)
+      out = reverse_step([1.28], [0.8], 0.36, 0.64, [0.5], is_final=True)
       print(round(out[0], 2))
     answer: 1.0
     tolerance: { abs: 0.001 }
-    solution: With `beta_t = 0.36` and `alpha_bar_t = 0.36`, `noise_scale = 0.45` and `inv_sqrt_alpha = 1.25`. Since `is_final=True`, `sigma_t = 0.0`, so `1.25 * (1.16 - 0.45 * 0.8) = 1.25 * 0.8 = 1.0`.
+    solution: With `beta_t = 0.36` and `alpha_bar_t = 0.64` (matching $t = 1$), `noise_scale = 0.36 / 0.6 = 0.6` and `inv_sqrt_alpha = 1.25`. Since `is_final=True`, `sigma_t = 0.0`, so `1.25 * (1.28 - 0.6 * 0.8) = 1.25 * 0.8 = 1.0`.
 
   - id: diff-reverse-limitation
     dimension: conceptual
