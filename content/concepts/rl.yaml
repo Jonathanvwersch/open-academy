@@ -273,9 +273,24 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, math, implementation],
       prereqs: [{ id: monte-carlo-td }, { id: q-learning }],
+      confused_with: [q-learning],
+      encompassings: [{ id: q-learning, weight: 0.20 }, { id: probability-basics, weight: 0.02 }],
       objectives:
-        [{ text: "Compute a SARSA update and identify its next-action target", dimension: math }],
-      status: stub,
+        [
+          {
+            text: "Distinguish the policies that SARSA and Q-learning learn about",
+            dimension: conceptual,
+          },
+          {
+            text: "Compute SARSA updates for continuing and terminal transitions",
+            dimension: math,
+          },
+          {
+            text: "Trace a SARSA loop that carries the selected action into the next step",
+            dimension: implementation,
+          },
+        ],
+      status: authored,
     }
   - {
       id: actor-critic,

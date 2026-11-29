@@ -1,0 +1,635 @@
+concept: sarsa
+exercises:
+  - id: "sarsa-target-basics"
+    dimension: "conceptual"
+    type: "mc"
+    role: "basics"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "A SARSA agent earns a reward and reaches a state where the request continues. Which action value supplies the future part of the target?"
+    options:
+      - id: "a"
+        text: "The value of the action just taken."
+        correct: false
+        feedback: "The value of the action just taken is the estimate being updated."
+      - id: "b"
+        text: "The largest action value in the new state."
+        correct: false
+        feedback: "Taking the largest value is the Q-learning rule. SARSA uses the next choice."
+      - id: "c"
+        text: "The value of the action chosen in the new state."
+        correct: true
+        feedback: "SARSA uses the next choice made by the policy it follows."
+    solution: "Discount the value of the action chosen in the new state and add it to the observed reward."
+  - id: "sarsa-target-self-explain"
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In the draft routing agent's worked example, why does Lite's value enter the target?"
+    lesson_only: true
+    options:
+      - id: "a"
+        text: "Lite was chosen for the next move."
+        correct: true
+        feedback: "The target uses the action the routing agent will take in review."
+      - id: "b"
+        text: "Lite was used to earn the current reward."
+        correct: false
+        feedback: "Sending the draft earned the current reward. Lite was chosen afterward."
+      - id: "c"
+        text: "Lite has the largest value in review."
+        correct: false
+        feedback: "Pro has the highest value in review. SARSA uses Lite because the routing agent chose it."
+    solution: "Lite supplies the value of continuing because the routing agent chose it in review."
+  - id: "sarsa-target-terminal"
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "A SARSA text classifier has a table value of $2$ for submitting a prediction. Submitting earns $8$ points and ends the episode. What is the new table value for submitting with learning rate $0.5$ and discount factor $0.9$?"
+    answer: 5
+    tolerance: { abs: 0.0001 }
+    solution: "The target is the final reward, $8$. The new value is $2+0.5(8-2)=5$."
+  - id: "sarsa-target-template"
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A SARSA agent sends a query to a ranking stage, earns ${{=r}}$ points, and the episode continues. The old value for sending is ${{=q}}$. At the ranking stage it chooses the compact ranker (value ${{=v}}$); the large ranker has value $12$. What is the updated value for sending with learning rate $0.25$ and discount factor $0.5$?"
+    params:
+      r: { min: 1, max: 2, step: 1 }
+      q: { min: 0, max: 1, step: 1 }
+      v: { min: 6, max: 8, step: 2 }
+    constraints: ["q + 0.25 * (r + 0.5 * v - q) != r"]
+    answer_expr: "q + 0.25 * (r + 0.5 * v - q)"
+    tolerance: { "abs": 0.0001 }
+    common_wrong:
+      - answer_expr: "q + 0.25 * (r + 0.5 * 12 - q)"
+        category: "incorrect_reasoning"
+        feedback: "A maximum over next actions is the Q-learning rule. SARSA uses the compact ranker because it was chosen."
+    solution: "The target uses the chosen ranker's value, so it is ${{=r+0.5*v}}$. Closing a quarter of the gap from ${{=q}}$ gives ${{=q+0.25*(r+0.5*v-q)}}$."
+  - id: "sarsa-target-wrong-entry"
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A SARSA classifier skips an uncertain prediction, earns a reward, and reaches the next record. It chooses to label that record. An engineer uses the value for labeling the new record to form the target, then moves that same value toward the target. What change makes the update correct?"
+    options:
+      - id: "a"
+        text: "Read the value for labeling the old record."
+        correct: false
+        feedback: "Labeling the new record is the next action and belongs in the target."
+      - id: "b"
+        text: "Change the value for skipping the old record."
+        correct: true
+        feedback: "Skipping the old record earned the reward, so that entry moves toward the target."
+      - id: "c"
+        text: "Change the value for skipping the new record."
+        correct: false
+        feedback: "The update goes to the pair that produced the reward in the old state."
+    solution: "Use the chosen action in the new state to form the target and move the old state's skipped-action value toward it."
+  - id: "sarsa-target-finishing"
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A SARSA query agent opens a record, gaining $2$ points; the episode continues. In the new state it chooses Submit, valued at $-4$, over Check, valued at $8$. Taking Submit will end the episode on the next move. Opening is currently valued at $3$. With learning rate $0.5$ and discount factor $0.5$, what is the new value of opening?"
+    answer: 1.5
+    tolerance: { abs: 0.0001 }
+    solution: "Opening keeps the episode running, so its target includes Submit's current value and is $2+0.5(-4)=0$. The updated value is $3+0.5(0-3)=1.5$."
+  - id: "sarsa-policy-basics"
+    dimension: "conceptual"
+    type: "mc"
+    role: "basics"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "A routing agent chooses actions with epsilon-greedy in both a SARSA run and a Q-learning run. Which update aims to estimate returns under the routing agent's epsilon-greedy choices?"
+    options:
+      - id: "a"
+        text: "Both, since both runs get data from exploratory choices."
+        correct: false
+        feedback: "The data can come from the same rule while the updates learn about different rules."
+      - id: "b"
+        text: "Q-learning, since it compares the available choices."
+        correct: false
+        feedback: "Taking the largest value corresponds to greedy continuation."
+      - id: "c"
+        text: "SARSA, since it uses the next choice from that rule."
+        correct: true
+        feedback: "The action rule generates choices and supplies the next action in the target."
+    solution: "SARSA uses the next action sampled by epsilon-greedy, so its target reflects the behavior policy."
+  - id: "sarsa-policy-self-explain"
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In the review example, why can the Q-learning target stay at $6$ on a visit when the routing agent picks Lite?"
+    lesson_only: true
+    options:
+      - id: "a"
+        text: "It weights the next values by their chances."
+        correct: false
+        feedback: "Weighting by the review chances gives the average SARSA target in this example."
+      - id: "b"
+        text: "It uses the largest value in the review state."
+        correct: true
+        feedback: "Pro still has the highest review value when Lite is chosen."
+      - id: "c"
+        text: "It uses the value of the action that earned the reward."
+        correct: false
+        feedback: "Sending the draft is the action being updated. The future term comes from review."
+    solution: "Q-learning uses the largest next-state estimate, which is still Pro's value of $6$."
+  - id: "sarsa-policy-agreement"
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "A SARSA agent and a Q-learning agent have identical tables, receive the same reward, and reach the same continuing state with the same positive discount factor. What guarantees they form the same target?"
+    options:
+      - id: "a"
+        text: "Both agents have the same chance of exploring."
+        correct: false
+        feedback: "Equal exploration rates leave open which action SARSA chose."
+      - id: "b"
+        text: "SARSA chooses an action with the largest next-state value."
+        correct: true
+        feedback: "The sampled value then equals the maximum used by Q-learning."
+      - id: "c"
+        text: "The old entry already matches SARSA's target."
+        correct: false
+        feedback: "This makes the SARSA update zero and leaves the Q-learning target unspecified."
+    solution: "The reward and discount already match, so the targets match when the next action chosen by SARSA has the maximum value."
+  - id: "sarsa-policy-gap-template"
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A text-editing agent makes a move for $1$ point and the episode continues. In the new state the only actions are Accept and Revise, with table values ${{=hi}}$ and ${{=lo}}$, respectively. The agent chooses Revise. Both methods use the same table and discount factor $0.5$. What is the Q-learning target minus the SARSA target for that move?"
+    params:
+      hi: { min: 10, max: 14, step: 2 }
+      lo: { min: 2, max: 4, step: 2 }
+    constraints: ["0.5 * (hi - lo) != lo"]
+    answer_expr: "0.5 * (hi - lo)"
+    tolerance: { "abs": 0.0001 }
+    common_wrong:
+      - answer_expr: "hi - lo"
+        category: "incorrect_reasoning"
+        feedback: "The reward is shared. The next-state part of each target is scaled by the discount factor."
+    solution: "The Q-learning target is ${{=1+0.5*hi}}$ and the SARSA target is ${{=1+0.5*lo}}$. Their difference is ${{=0.5*(hi-lo)}}$."
+  - id: "sarsa-policy-ranking"
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 3
+    est_minutes: 1
+    prompt: "A summarizer can Finish now for $5$ points or send a draft for review for $0$ points. Review finishes the request for $8$ points with the best model and $-8$ with the other. In review, the agent explores uniformly among the two models with probability $0.5$ and chooses the better model otherwise. The discount factor is $1$. Which first action gives more expected return with that rule, and which gives more if review always uses the best model?"
+    options:
+      - id: "a"
+        text: "Send with exploration; finish with greedy review."
+        correct: false
+        feedback: "Sending benefits when review always selects the better model. Exploration includes a costly outcome."
+      - id: "b"
+        text: "Send with exploration; send with greedy review."
+        correct: false
+        feedback: "With exploration the costly model is chosen one quarter of the time. This pulls the average from sending below $5$."
+      - id: "c"
+        text: "Finish with exploration; send with greedy review."
+        correct: true
+        feedback: "The respective returns from sending are $4$ and $8$, on opposite sides of $5$."
+    solution: "Exploratory review gives an expected return of $0.75(8)+0.25(-8)=4$ from sending; greedy review gives $8$. Compare each to the immediate $5$ from finishing."
+  - id: "sarsa-policy-transfer"
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A model-routing agent sends a prompt to a second stage and earns $2$ points. The episode continues there; three actions have table values $12$, $6$, and $0$. The policy chooses uniformly among all three with probability $0.6$ and chooses the highest-value action otherwise. With discount factor $0.5$ and those table values held fixed, what is the average SARSA target for sending the prompt?"
+    answer: 6.2
+    tolerance: { abs: 0.0001 }
+    solution: "The average continuation value is $0.4(12)+0.6(12+6+0)/3=8.4$. The average target is $2+0.5(8.4)=6.2$."
+  - id: "sarsa-loop-basics"
+    dimension: "conceptual"
+    type: "mc"
+    role: "basics"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "A SARSA agent has taken a move and the episode continues. When does it choose the action whose value it will use in the update?"
+    options:
+      - id: "a"
+        text: "After observing the new state and before the update."
+        correct: true
+        feedback: "The new state tells it which actions it can choose for that update."
+      - id: "b"
+        text: "Before taking the move that reveals the new state."
+        correct: false
+        feedback: "The next choice depends on the state that the move reaches."
+      - id: "c"
+        text: "After updating the table for the move it just took."
+        correct: false
+        feedback: "The update needs the next choice's value, so the agent chooses first."
+    solution: "After observing the new state, choose an action there and use its value in the target."
+  - id: "sarsa-loop-self-explain"
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In the editing trace, why does the routing agent still carry Edit after its value falls below Finish's?"
+    lesson_only: true
+    options:
+      - id: "a"
+        text: "A move that returns to Draft has to be repeated."
+        correct: false
+        feedback: "The same state offers a choice of actions. Returning to it does not force a repeat."
+      - id: "b"
+        text: "The routing agent uses the choice it saved for the target."
+        correct: true
+        feedback: "Edit had already been selected before the table changed."
+      - id: "c"
+        text: "A greedy choice favors the smaller value after an update."
+        correct: false
+        feedback: "A fresh greedy choice would pick Finish because its value is now larger."
+    solution: "Edit was picked using the old table, and the update already used that choice."
+  - id: "sarsa-loop-carry"
+    dimension: "implementation"
+    type: "mc"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A SARSA moderation agent arrives at Review. Its policy picks Escalate there, and the update for the previous move uses Escalate's value. After the update, what should the loop do?"
+    options:
+      - id: "a"
+        text: "Choose again with the policy in Review."
+        correct: false
+        feedback: "A new draw could produce a different action from the one used in the target."
+      - id: "b"
+        text: "Take Escalate in Review on the next pass."
+        correct: true
+        feedback: "Save the chosen action and use it when Review becomes the current state."
+      - id: "c"
+        text: "Repeat the previous move from the previous state."
+        correct: false
+        feedback: "The previous state and action identify the entry just updated. The next pass starts in Review."
+    solution: "Set the current state to Review and the current action to the saved choice, Escalate."
+  - id: "sarsa-loop-terminal-code"
+    dimension: "implementation"
+    type: "code_read"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 2
+    prompt: "In this SARSA table, Submit just earned $9$ points and ended the episode. What number does the code print for Submit's value?"
+    code: |
+      Q = {("review", "submit"): 1}
+      s, a, reward = "review", "submit", 9
+      done = True
+      if done:
+          target = reward
+          Q[(s, a)] += 0.25 * (target - Q[(s, a)])
+      print(Q[(s, a)])
+    answer: 3
+    tolerance: { abs: 0.0001 }
+    solution: "The terminal branch uses the reward of $9$. The update closes one quarter of the gap of $8$, giving $3$."
+  - id: "sarsa-loop-template"
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A SARSA text editor takes Revise in Draft, earns $({{=r}})$ points, and stays in Draft with the episode still running. Before the update, Revise has value ${{=q}}$ and Finish has value $2$. The policy chooses greedily. With discount factor $0.5$ and learning rate $0.5$, what is the updated value of Revise?"
+    params:
+      r: { min: -4, max: -2, step: 2 }
+      q: { min: 8, max: 12, step: 2 }
+    answer_expr: "q + 0.5 * (r + 0.5 * q - q)"
+    tolerance: { "abs": 0.0001 }
+    common_wrong:
+      - answer_expr: "q + 0.5 * (r + 0.5 * 2 - q)"
+        category: "incorrect_reasoning"
+        feedback: "Choose the next action before updating. Revise has the greater value at that point."
+    solution: "Revise wins the greedy comparison before the update. Its old value supplies the future part of the target, so the new value is ${{=q+0.5*(r+0.5*q-q)}}$."
+  - id: "sarsa-loop-transfer"
+    dimension: "implementation"
+    type: "code_read"
+    role: "practice"
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A SARSA scheduling agent executes Fast, but the job remains queued. This code traces the update and prepares the next pass. What action name does it print?"
+    code: |
+      Q = {("queued", "Fast"): 6, ("queued", "Batch"): 5}
+      s, a = "queued", "Fast"
+      next_state, reward = "queued", -3
+      next_action = max(("Fast", "Batch"), key=lambda b: Q[(next_state, b)])
+      target = reward + 0.5 * Q[(next_state, next_action)]
+      Q[(s, a)] += 0.5 * (target - Q[(s, a)])
+      s, a = next_state, next_action
+      print(a)
+    accept: ["Fast"]
+    solution: "Fast is worth $6$ when the loop chooses it. The update lowers its value to $3$, but the loop carries the saved choice."
+  - id: "sarsa-review-greedy"
+    dimension: "conceptual"
+    type: "mc"
+    role: "review"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "Both SARSA and Q-learning learn from a text editor that always chooses greedily. On one move they start with the same table, receive the same reward and discount, and reach a state with two actions tied for the largest value. The episode continues. How do the targets compare?"
+    options:
+      - id: "a"
+        text: "They match even if the agents break the tie differently."
+        correct: true
+        feedback: "Both tied actions have the same value, and it equals the maximum."
+      - id: "b"
+        text: "They match only if the agents break the tie the same way."
+        correct: false
+        feedback: "The target uses the value of the action, which is shared by both tied actions."
+      - id: "c"
+        text: "The Q-learning target is larger because it uses both tied entries."
+        correct: false
+        feedback: "The maximum gives one value even when two actions attain it."
+    solution: "SARSA picks a highest-value action and Q-learning uses that highest value. Breaking the tie differently leaves the number unchanged."
+  - id: "sarsa-review-zero-discount"
+    dimension: "conceptual"
+    type: "mc"
+    role: "review"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A SARSA routing agent and a Q-learning routing agent observe the same reward and continuing state. One would use a low-valued model next. Both use a discount factor of $0$. What do their targets have in common?"
+    options:
+      - id: "a"
+        text: "Both include the value of the low-valued model."
+        correct: false
+        feedback: "A zero discount removes every future term from the target."
+      - id: "b"
+        text: "Both use the largest next-state value as the entire target."
+        correct: false
+        feedback: "The immediate reward is still counted in full at discount zero."
+      - id: "c"
+        text: "Both targets equal the reward they just observed."
+        correct: true
+        feedback: "The two continuation values each get multiplied by zero."
+    solution: "At discount zero only the immediate reward remains, for both methods."
+  - id: "sarsa-review-update"
+    dimension: "math"
+    type: "numeric"
+    role: "review"
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A SARSA prompt agent chooses Search, earns $-1$ point, and moves to a continuing state where it chooses Answer (table value $4$). The old value for Search is $-2$. With discount factor $0.5$ and learning rate $0.5$, what is the new value for Search?"
+    answer: -0.5
+    tolerance: { abs: 0.0001 }
+    solution: "The target is $-1+0.5(4)=1$. Moving halfway from $-2$ to $1$ gives $-0.5$."
+  - id: "sarsa-review-compared-target"
+    dimension: "math"
+    type: "numeric"
+    role: "review"
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A reranking agent earns $3$ points and enters a continuing state with action values $2$, $5$, and $8$. It chooses the action with value $5$. With both methods using discount factor $0.5$, how much larger is the Q-learning target than the SARSA target on this move?"
+    answer: 1.5
+    tolerance: { abs: 0.0001 }
+    solution: "The Q-learning target is $3+0.5(8)=7$. The SARSA target is $3+0.5(5)=5.5$, so the gap is $1.5$."
+  - id: "sarsa-review-terminal-loop"
+    dimension: "implementation"
+    type: "mc"
+    role: "review"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A SARSA scoring service receives a reward and a flag that says the episode ended. The table only stores actions for states where a job is still running. Which branch handles this outcome correctly?"
+    options:
+      - id: "a"
+        text: "Update the visited entry with the reward as target, then exit."
+        correct: true
+        feedback: "The final action earns the observed reward and has no future action value."
+      - id: "b"
+        text: "Exit before updating the table for the final move."
+        correct: false
+        feedback: "This loses the reward that the visited action earned."
+      - id: "c"
+        text: "Pick a next action, update the visited entry, then exit."
+        correct: false
+        feedback: "The final state has no action to choose, so the reward is the whole target."
+    solution: "Use a reward-only target to update the action that ended the episode, then stop."
+  - id: "sarsa-review-table-key"
+    dimension: "implementation"
+    type: "code_read"
+    role: "review"
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A SARSA agent sends a draft for checking and its policy chooses Review in the new state. The code prints the value for sending the draft. What number does it print?"
+    code: |
+      Q = {("draft", "send"): 4, ("check", "review"): 8}
+      s, a = "draft", "send"
+      next_state, next_action = "check", "review"
+      target = 2 + 0.5 * Q[(next_state, next_action)]
+      Q[(s, a)] += 0.5 * (target - Q[(s, a)])
+      print(Q[("draft", "send")])
+    answer: 5
+    tolerance: { abs: 0.0001 }
+    solution: "Reading the Review entry gives target $2+0.5(8)=6$. The Send entry moves halfway from $4$ to $6$, giving $5$."
+  - id: "sarsa-recall-target-say"
+    dimension: "conceptual"
+    type: "explain"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, how does SARSA build its target after a move when the episode continues? Say where the next action comes from."
+    knowledge_point: "sarsa-next-action"
+    rubric:
+      - id: "target"
+        criterion: "Include the observed reward plus the discounted value of the chosen next action."
+        weight: 1
+        required: true
+      - id: "choice"
+        criterion: "Say that the next action is the one the agent chooses to take in the new state."
+        weight: 1
+        required: true
+    exemplar: "The target adds the observed reward to the discounted table value of the action the agent chooses to take in the new state."
+    solution: "The target adds the observed reward to the discounted table value of the action the agent chooses to take in the new state."
+  - id: "sarsa-recall-target-contrast"
+    dimension: "conceptual"
+    type: "mc"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A SARSA classifier has just made the prediction that ends an episode. Which quantity is its target for that move?"
+    knowledge_point: "sarsa-next-action"
+    options:
+      - id: "a"
+        text: "The current table value for making the prediction."
+        correct: false
+        feedback: "This is the estimate that moves toward the target."
+      - id: "b"
+        text: "The reward received for that prediction."
+        correct: true
+        feedback: "The episode ends, so no future value is added."
+      - id: "c"
+        text: "The largest table value from before the prediction."
+        correct: false
+        feedback: "Q-learning takes a maximum in the next state only if the episode continues."
+    solution: "A terminal move has no next action, so the target is the reward alone."
+  - id: "sarsa-recall-target-formula"
+    dimension: "math"
+    type: "expression"
+    role: "recall"
+    difficulty: 2
+    est_minutes: 0.5
+    prompt: "A SARSA agent has old value $q$ for the move it takes. It receives reward $r$, and the episode continues. The value of the action it chooses next is $v$. Using learning rate $e$ and discount factor $g$, give the updated value of the action just taken. Type `*` for multiplication."
+    knowledge_point: "sarsa-next-action"
+    answer: "q + e*(r + g*v - q)"
+    variables: { "q": [-5, 5], "r": [-3, 9], "v": [-6, 8], "e": [0.05, 0.95], "g": [0.1, 0.95] }
+    solution: "Add a fraction $e$ of the gap from $q$ to the target $r+gv$. The answer is $q+e(r+gv-q)$."
+  - id: "sarsa-recall-policy-say"
+    dimension: "conceptual"
+    type: "explain"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "What is on-policy control? In one or two sentences, say what makes SARSA an example."
+    knowledge_point: "sarsa-policy-targets"
+    rubric:
+      - id: "same-policy"
+        criterion: "Explain that on-policy control learns values for the same rule it follows to choose actions."
+        weight: 1
+        required: true
+      - id: "sampled-action"
+        criterion: "Say that SARSA uses the chosen next action in its target."
+        weight: 1
+        required: true
+    exemplar: "On-policy control learns values for the rule that actually chooses the agent's actions. SARSA uses the next action chosen by that rule in its target."
+    solution: "On-policy control learns values for the rule that actually chooses the agent's actions. SARSA uses the next action chosen by that rule in its target."
+  - id: "sarsa-recall-policy-contrast"
+    dimension: "conceptual"
+    type: "mc"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A Q-learning routing agent explores under epsilon-greedy. Which rule supplies the continuation values its updates aim to learn?"
+    knowledge_point: "sarsa-policy-targets"
+    options:
+      - id: "a"
+        text: "Pick with epsilon-greedy at later steps."
+        correct: false
+        feedback: "That is the behavior policy, which generates the data."
+      - id: "b"
+        text: "Pick uniformly among all actions at later steps."
+        correct: false
+        feedback: "Uniform draws are one branch of epsilon-greedy and do not specify the Q-learning target."
+      - id: "c"
+        text: "Pick a highest-value action at later steps."
+        correct: true
+        feedback: "The maximum in the target expresses greedy continuation."
+    solution: "Q-learning's target uses the maximum continuation value, which corresponds to a greedy target policy."
+  - id: "sarsa-recall-policy-roles"
+    dimension: "conceptual"
+    type: "mc"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A text agent collects experience by sampling actions and learns values for always picking the highest-valued action. What name describes the rule for collecting the experience?"
+    knowledge_point: "sarsa-policy-targets"
+    options:
+      - id: "a"
+        text: "The target policy."
+        correct: false
+        feedback: "The target policy is the rule whose action values the agent aims to estimate."
+      - id: "b"
+        text: "The behavior policy."
+        correct: true
+        feedback: "The behavior policy supplies the action choices that produce the data."
+      - id: "c"
+        text: "The greedy policy."
+        correct: false
+        feedback: "Greedy describes the rule being evaluated. How the data are collected is a separate question."
+    solution: "The behavior policy is the rule the agent uses to choose actions while generating experience."
+  - id: "sarsa-recall-loop-say"
+    dimension: "conceptual"
+    type: "explain"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "For a SARSA move that leaves the episode running, when do you choose the next action relative to the update, and what do you do with that choice on the next pass?"
+    knowledge_point: "sarsa-carry-action"
+    rubric:
+      - id: "choose"
+        criterion: "Choose the next action in the new state before updating the old state and action."
+        weight: 1
+        required: true
+      - id: "carry"
+        criterion: "Use that same choice as the current action on the next pass."
+        weight: 1
+        required: true
+    exemplar: "Choose the next action in the new state before updating the old entry. Carry that action forward as the one you take on the next pass."
+    solution: "Choose the next action in the new state before updating the old entry. Carry that action forward as the one you take on the next pass."
+  - id: "sarsa-recall-loop-contrast"
+    dimension: "conceptual"
+    type: "mc"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A SARSA implementation receives a reward from a move that finishes a request. Which order should the end of the loop follow?"
+    knowledge_point: "sarsa-carry-action"
+    options:
+      - id: "a"
+        text: "Update the visited entry, then stop the episode."
+        correct: true
+        feedback: "The final reward updates the visited entry before the loop exits."
+      - id: "b"
+        text: "Stop the episode and leave the last entry unchanged."
+        correct: false
+        feedback: "This would skip the only update using the final reward."
+      - id: "c"
+        text: "Choose one more action, then update the visited entry."
+        correct: false
+        feedback: "There is no next action when the request ends."
+    solution: "The final reward is the whole target, so use it to update the visited entry and then stop."
+  - id: "sarsa-recall-loop-redraw"
+    dimension: "conceptual"
+    type: "mc"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Why can choosing the next action again after a SARSA update break the link between the update and the next move, even if the policy is greedy?"
+    knowledge_point: "sarsa-carry-action"
+    options:
+      - id: "a"
+        text: "The next state changes whenever its table is updated."
+        correct: false
+        feedback: "Updating an estimate changes a table entry. The transition has already supplied the next state."
+      - id: "b"
+        text: "Greedy selection uses the reward from the new state."
+        correct: false
+        feedback: "Greedy selection compares action values in the new state."
+      - id: "c"
+        text: "The update can change which action has the highest value."
+        correct: true
+        feedback: "In a move returning to the same state, the updated entry can change the greedy choice there."
+    solution: "The previous target used the choice made with the old table. A new greedy choice can pick another action if the update changed the ordering."
+  - id: "sarsa-final-explain"
+    dimension: "conceptual"
+    type: "explain"
+    role: "core"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "An agent explores with epsilon-greedy, and an episode continues after a move. Explain how SARSA chooses the value to add after discounting, how Q-learning chooses it, and which action a SARSA loop takes on the next pass."
+    rubric:
+      - id: "sarsa"
+        criterion: "Use the table value of the next action chosen by the behavior policy for SARSA."
+        weight: 1
+        required: true
+      - id: "q-learning"
+        criterion: "Use the highest table value in the new state for Q-learning."
+        weight: 1
+        required: true
+      - id: "carry"
+        criterion: "Use the same action selected for the SARSA target as the next action."
+        weight: 1
+        required: true
+    exemplar: "SARSA discounts the value of the action chosen by the epsilon-greedy policy in the new state and adds it to the reward. Q-learning discounts the largest table value in the new state and adds it to the reward. The SARSA loop takes the chosen action on the next pass."
+    solution: "SARSA discounts the value of the action chosen by the epsilon-greedy policy in the new state and adds it to the reward. Q-learning discounts the largest table value in the new state and adds it to the reward. The SARSA loop takes the chosen action on the next pass."

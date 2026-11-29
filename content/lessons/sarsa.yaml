@@ -1,0 +1,185 @@
+concept: sarsa
+version: 1
+objective: |
+  **Goal:** compute a SARSA update, explain how it accounts for the actions the agent will take, and carry those actions through a training loop.
+recap:
+  - concept: monte-carlo-td
+    text: "Monte Carlo prediction uses the full return after an episode. TD(0) updates after one transition, using the observed reward plus the discounted estimate of the next state's value."
+  - concept: q-learning
+    text: "Q-learning moves one action value toward a target: the observed reward plus the discounted largest action value in the next state. The target is just the reward if the episode ends."
+where_this_fits: |
+  ### What is SARSA?
+
+  SARSA is a reinforcement learning algorithm that updates the value of an action using the reward it earns and the estimated value of the action the agent chooses next. This lets an agent learn how good its decisions are under the rule it actually uses to choose actions, including occasional exploration.
+
+  Say an agent routes requests between language models. A route that works well when every later choice is greedy can perform poorly if the agent still sometimes tries a costly model. SARSA and Q-learning use different targets, so they can judge that route differently even when both see the same request and reward.
+knowledge_points:
+  - id: sarsa-next-action
+    key_prereqs: [q-learning]
+    title: Use the action chosen next
+    tldr: |
+      - SARSA uses the reward and the estimated value of the action chosen next to build a target.
+      - The update moves the current action's value partway toward that target.
+      - When the episode ends, the reward is the whole target.
+    explain: |
+      ### The next action sets the target
+
+      In Q-learning, we used a **target**, a number to move an estimate toward after seeing a reward. **SARSA** is an action-value update rule whose target is the observed reward plus the discounted table value of the action the agent chooses to take next.
+
+      Let $s$ be the current state, $a$ the action taken there, $r$ the reward it earns, $s'$ the next state and $a'$ the action chosen there. These five pieces give SARSA its name: state, action, reward, state, action. The action-value table $Q$ holds an estimated return for each state and action. If the episode continues, the target $y$ is
+
+      $$y=r+\gamma Q(s',a'),$$
+
+      where $\gamma$ is the discount factor.
+
+      ### Change one entry
+
+      The difference $y-Q(s,a)$ is the **temporal-difference error**, the gap between the target and our old estimate. With learning rate $\eta$, the fraction of that gap we close, the update is
+
+      $$Q(s,a)\leftarrow Q(s,a)+\eta\big(y-Q(s,a)\big).$$
+
+      The arrow means “replace with.” We look up the value of the next choice and change the entry for the action that earned the reward.
+
+      A request routing agent starts in a state called Draft. It can Edit the draft and stay there, Finish the request, or Send the draft to a second state called Review. In Review it chooses one of two language models, Lite or Pro, to finish the request.
+
+      Say Send earns $1$ point and the agent chooses Lite, worth $2$. With $\gamma=0.5$, the target for Send is $2$. If the agent takes Finish instead and earns $1$ point, its target is just $1$. An episode that ends has no next action, so its future value is zero.
+    worked: |
+      Let's update the value of sending a draft to review. Its old value is $4$. Sending earns $1$ point and the request continues in review, where the routing agent chooses Lite (value $2$). Pro is also available (value $6$). The discount is $\gamma=0.5$ and the learning rate is $\eta=0.5$.
+
+      1. **Build the target.** Lite is the chosen next action, so its value goes after the reward.
+         $$y=1+0.5\times2=2.$$
+      2. **Find the gap.** Subtract the old estimate to see how far away the target is.
+         $$y-Q(\text{draft},\text{send})=2-4=-2.$$
+      3. **Update the draft entry.** Move it halfway toward $2$.
+         $$Q(\text{draft},\text{send})\leftarrow4+0.5\times(-2)=3.$$
+
+      The estimate for sending falls from $4$ to $3$. The estimates for Lite and Pro in review stay where they were.
+    problems:
+      - sarsa-target-basics
+      - sarsa-target-self-explain
+      - sarsa-target-terminal
+      - sarsa-target-template
+      - sarsa-target-wrong-entry
+      - sarsa-target-finishing
+  - id: sarsa-policy-targets
+    key_prereqs: [q-learning, probability-basics]
+    title: Compare what each method learns
+    tldr: |
+      - The behavior policy is the rule that chooses actions.
+      - An on-policy method learns the values of following that same rule.
+      - An off-policy method can explore while learning values for acting greedily, which means choosing a highest-value action.
+    explain: |
+      ### The rule you follow and the rule you score
+
+      **Control** means learning how to choose actions. The **behavior policy** chooses the actions the agent takes. The **target policy** is the rule whose action values the update aims to learn. In **on-policy control**, these are the same rule. In **off-policy control**, the method can learn values for a different rule from the one generating the experience.
+
+      With epsilon-greedy, the agent picks uniformly from the available actions with probability $\varepsilon$ and picks a highest-value action otherwise. SARSA uses that next choice in its target. Q-learning uses the largest next-state value, so it learns about greedy choices while the agent explores.
+
+      ### When exploration changes the value of a route
+
+      In this version of the routing example, we'll use new rewards and a different discount. Compare Finish for $4$ points with Send for $0$. Review has two models: Pro earns $6$ points and Lite earns $-6$. Both end the request, so with $\gamma=1$ the return from Send equals the review reward. Suppose the table already holds those values. Pro is the greedy choice because its value is higher. With $\varepsilon=0.5$, half the choices go straight to Pro, and the other half are split evenly between Pro and Lite.
+
+      | Model | Value | Chance |
+      | --- | ---: | ---: |
+      | Pro | $6$ | $0.75$ |
+      | Lite | $-6$ | $0.25$ |
+
+      SARSA uses one of these values per visit. We can weight the targets by their chances to see what SARSA learns over many visits. Whenever SARSA chooses Pro, both updates use the same target.
+
+      ### When finishing is worth more
+
+      With exploration, Finish gives $4$ points and Send averages $3$, as we'll calculate below. If Review always chooses Pro, Send gives $6$ and beats Finish.
+
+      In Sutton and Barto's cliff-walking game, exploratory moves near the edge can incur a large penalty, so SARSA learns a safer path under ongoing epsilon-greedy exploration. If exploration gradually goes to zero, every state and action pair keeps being visited, and the learning rate decreases appropriately, both methods converge to an optimal policy (Example 6.6, with the conditions in Sections 6.4–6.5).
+    worked: |
+      Let's compare the targets for sending this draft to review with reward $0$ and discount $1$. Pro is worth $6$, Lite is worth $-6$, and the routing agent explores uniformly with probability $0.5$; otherwise it chooses Pro.
+
+      1. **Find Lite's chance.** Lite is picked on half of the exploratory choices.
+         $$P(\text{Lite})=0.5\times0.5=0.25.$$
+      2. **Average the SARSA targets.** The targets are $6$ and $-6$, so weight each by the chance the routing agent uses that model.
+         $$0.75\times6+0.25\times(-6)=3.$$
+      3. **Find the Q-learning target.** The largest review value is the greedy continuation.
+         $$0+1\times6=6.$$
+
+      Finishing now gives $4$. With these targets, ongoing exploration favors finishing now on average, while the greedy continuation favors sending to review.
+    problems:
+      - sarsa-policy-basics
+      - sarsa-policy-self-explain
+      - sarsa-policy-agreement
+      - sarsa-policy-gap-template
+      - sarsa-policy-ranking
+      - sarsa-policy-transfer
+  - id: sarsa-carry-action
+    key_prereqs: [q-learning]
+    title: Save the action for next time
+    tldr: |
+      - Choose a first action at the start of the episode.
+      - After each move that leaves the episode running, choose the next action and use it to update the table.
+      - Carry that choice into the next move, and stop after updating the move that ends the episode.
+    explain: |
+      ### Choose, update, then use the choice
+
+      A SARSA training loop starts by choosing the first action from the behavior policy. After taking that action it sees a reward and the next state. If the episode continues, it uses the behavior policy to choose an action in the new state, updates the old state and action, then carries the new state and the chosen action into the next pass through the loop. If the episode ends, it updates the old entry with a reward-only target and stops.
+
+      ### A request that comes back for editing
+
+      Suppose the routing agent takes Edit and stays in Draft, earning a reward of $-2$. Its table values for Edit, Finish, and Send are $4$, $3$, and $1$, so a greedy choice picks Edit again. With discount and learning rate both $0.5$, the update makes Edit worth $2$. Finish is now worth more, but we already chose Edit as the next action.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 214" aria-label="Three steps in order: after Edit returns to Draft, choose Edit while its value is 4; update the old Draft Edit entry to 2; carry the chosen Edit into the next pass">
+      <defs><marker id="sarsa-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#737373"/></marker></defs>
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle" fill="#171717">
+      <rect x="23" y="8" width="314" height="46" rx="6" fill="#f59e0b" fill-opacity="0" stroke="#f59e0b" stroke-width="2"/>
+      <text x="180" y="37">Choose Edit while its value is 4</text>
+      <path d="M180 56 V80" stroke="#737373" stroke-width="2" marker-end="url(#sarsa-flow)"/>
+      <rect x="23" y="84" width="314" height="46" rx="6" fill="#d4d4d4" fill-opacity="0" stroke="#d4d4d4" stroke-width="2"/>
+      <text x="180" y="113">Update the Draft, Edit value to 2</text>
+      <path d="M180 132 V156" stroke="#737373" stroke-width="2" marker-end="url(#sarsa-flow)"/>
+      <rect x="23" y="160" width="314" height="46" rx="6" fill="#f59e0b" fill-opacity="0" stroke="#f59e0b" stroke-width="2"/>
+      <text x="180" y="189">Use the chosen Edit on the next pass</text>
+      </g>
+      </svg>
+      ```
+
+      Be careful if you're about to choose another action after the update. The target used the saved action's value, so take that action next. A fresh choice after the update could pick Finish instead.
+    worked: |
+      Let's trace that moment in the routing agent. Edit takes us back to Draft with reward $-2$. Before the update, Edit is worth $4$, Finish is worth $3$, and Send is worth $1$. We use greedy choices for this trace, with $\gamma=0.5$ and $\eta=0.5$.
+
+      1. **Save the next action.** Edit has the larger value before we change the table, so the continuing target uses Edit.
+         $$y=-2+0.5\times4=0.$$
+      2. **Update the visited pair.** The visited action was also Edit in draft, so its entry moves halfway toward $0$.
+         $$Q(\text{draft},\text{edit})\leftarrow4+0.5\times(0-4)=2.$$
+      3. **Carry Edit forward.** The next action is the one we saved before updating. Finish would now win a fresh greedy choice because $3$ is greater than $2$.
+
+      Here's that part of the loop in Python. The table is a dictionary whose keys are pairs of a state and an action. Calling `max` with a `key` function chooses the action whose entry is largest. The line with two names on the left sets the new state and action together.
+
+      ```python
+      Q = {("draft", "edit"): 4, ("draft", "finish"): 3, ("draft", "send"): 1}
+      s, a = "draft", "edit"
+      r, next_state = -2, "draft"
+      gamma, eta = 0.5, 0.5
+      actions = ("edit", "finish", "send")
+      next_action = max(actions, key=lambda action: Q[(next_state, action)])
+      target = r + gamma * Q[(next_state, next_action)]
+      Q[(s, a)] += eta * (target - Q[(s, a)])
+      s, a = next_state, next_action
+      print(a, Q[("draft", "edit")])
+      # edit 2.0
+      ```
+
+      The trace leaves us ready to take Edit again, with its updated table value of $2$.
+    problems:
+      - sarsa-loop-basics
+      - sarsa-loop-self-explain
+      - sarsa-loop-carry
+      - sarsa-loop-terminal-code
+      - sarsa-loop-template
+      - sarsa-loop-transfer
+final: sarsa-final-explain
+summary: |
+  - SARSA uses the reward $r$ and the table value of the next action actually chosen to form $y=r+\gamma Q(s',a')$ when the episode continues.
+  - It moves the visited entry toward that target with $Q(s,a)\leftarrow Q(s,a)+\eta(y-Q(s,a))$, and when the episode ends the target is just $r$.
+  - SARSA learns about the policy it follows, while Q-learning uses the largest next-state value to learn about greedy choices even with exploratory behavior.
+  - A SARSA loop chooses the next action before the update and carries that same action into the following step.
+
+  **Next:** The exploration lesson compares rules for deciding when to try actions whose values are still uncertain.
