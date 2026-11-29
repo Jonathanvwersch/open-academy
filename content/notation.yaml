@@ -306,7 +306,25 @@ terms:
       id: estimated-advantage,
       label: "estimated advantage $\\hat A$",
       match: ['\\hat\s*A'],
-      introduced_by: [ppo],
+      introduced_by: [ppo, trust-regions],
+    }
+  - {
+      id: surrogate-objective,
+      label: "surrogate objective",
+      match: ['\bsurrogate objective\b'],
+      introduced_by: [ppo, trust-regions],
+    }
+  - {
+      id: trpo-trust-region,
+      label: "trust region policy optimization",
+      match: ['\btrust[- ]region\b', '\bTRPO\b'],
+      introduced_by: [trust-regions],
+    }
+  - {
+      id: backtracking-line-search,
+      label: "backtracking line search",
+      match: ['\bbacktracking line search\b'],
+      introduced_by: [trust-regions],
     }
   - {
       id: policy-probability,
