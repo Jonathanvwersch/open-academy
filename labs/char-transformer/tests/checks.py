@@ -37,6 +37,16 @@ def reference_log_loss(logits, targets):
     return (normalizer - selected).mean()
 
 
+def reference_attention_weights(q, k):
+    time, width = q.shape[-2:]
+    weights = np.zeros((*q.shape[:-1], time), dtype=q.dtype)
+    for t in range(time):
+        scores = np.sum(q[..., t:t + 1, :] * k[..., :t + 1, :], axis=-1) / math.sqrt(width)
+        numerators = np.exp(scores)
+        weights[..., t, :t + 1] = numerators / numerators.sum(axis=-1, keepdims=True)
+    return weights
+
+
 def run_checks(m):
     checks, metrics = [], {}
 
@@ -57,11 +67,7 @@ def run_checks(m):
         q, k, v = [rng.normal(size=(2, 3, 5, 4)) for _ in range(3)]
         out, weights = m.attention(q, k, v)
         assert out.shape == (2, 3, 5, 4) and weights.shape == (2, 3, 5, 5)
-        expected = np.zeros_like(weights)
-        for t in range(5):
-            scores = np.sum(q[:, :, t:t + 1] * k[:, :, :t + 1], axis=-1) / 2
-            numerators = np.exp(scores)
-            expected[:, :, t, :t + 1] = numerators / numerators.sum(axis=-1, keepdims=True)
+        expected = reference_attention_weights(q, k)
         assert_allclose(weights, expected)
         assert_allclose(out, expected @ v)
 
@@ -141,8 +147,18 @@ def run_checks(m):
         expected = np.maximum(0, hidden) @ params["down_weight"] + params["down_bias"]
         assert_allclose(m.mlp(x, params)[0], expected)
 
+        params["out_bias"][:] = [0.1, -0.3, 0.2, 0.4]
         n1, _ = m.layer_norm(x, params["norm1_scale"], params["norm1_bias"])
-        first = x + m.multi_head(n1, params, model.heads)[0]
+        qkv = n1 @ params["qkv_weight"] + params["qkv_bias"]
+        batch, time, width = x.shape
+        heads = model.heads
+        q, k, v = (part.reshape(batch, time, heads, width // heads).transpose(0, 2, 1, 3)
+                   for part in np.split(qkv, 3, axis=-1))
+        mixed = reference_attention_weights(q, k) @ v
+        joined = mixed.transpose(0, 2, 1, 3).reshape(x.shape)
+        projected = joined @ params["out_weight"] + params["out_bias"]
+        assert_allclose(m.multi_head(n1, params, heads)[0], projected, err_msg="Apply the output projection.")
+        first = x + projected
         n2, _ = m.layer_norm(first, params["norm2_scale"], params["norm2_bias"])
         expected = first + m.mlp(n2, params)[0]
         actual, cache = m.block_forward(x, params, model.heads)
