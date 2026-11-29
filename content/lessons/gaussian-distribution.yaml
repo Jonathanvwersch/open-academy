@@ -217,7 +217,7 @@ knowledge_points:
       </svg>
       ```
 
-      With five dice there are six choices per die, or $6^5=7776$ equally likely results. The resulting bars have a rounder outline. The next picture adds a Gaussian with the same mean and variance as the totals, so we can see how well its curve follows the bars. We'll calculate those numbers in the worked example.
+      The totals for five dice give the bars a rounder outline. The blue Gaussian matches their centre and spread. We'll calculate those two settings and check the match in the worked example.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 280" aria-label="The grey bars show the exact probabilities for totals of five fair independent dice. Each bar spans the interval from half a unit below its total to half a unit above. The blue Gaussian with the same mean and variance roughly follows the bar tops.">
@@ -235,13 +235,13 @@ knowledge_points:
 
       ### Limitations
 
-      A busy server can slow several stages at once, breaking their independence. Compare the predicted chances with real readings, especially out in the tails. Frequent delays near 150 ms would be a warning for our model.
+      A busy server can slow several stages at once, breaking their independence. Check the model's shape against real response times.
 
-      A success count adds ones for successes and zeros for failures. A Gaussian can approximate this count across many independent trials with the same success chance, if we expect plenty of successes and failures. A bell can predict impossible values, such as negative counts.
+      A success count adds ones for successes and zeros for failures. For independent trials with the same success chance, a rule of thumb is to expect at least 10 successes and 10 failures before using a Gaussian. A bell can assign probability to impossible counts, including negative ones. To estimate the chance of exactly 17 successes, use the area from 16.5 to 17.5, just like the bar for a dice total of 17.
     worked: |
-      Let's find the chances for two dice, then see how a Gaussian can approximate the totals for five.
+      With two dice, we can list the pairs and see why middle totals occur more often. With five dice, we'll see how close a bell comes to the exact chances.
 
-      1. **Count pairs.** The six pairs for 7 are $(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)$; only $(1,1)$ gives 2. Divide each count by all equally likely pairs.
+      1. **Count pairs.** The six pairs for 7 are $(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)$; only $(1,1)$ gives 2. Divide each count by 36, the total number of equally likely pairs.
          $$\begin{aligned}6\times6&=36 &&\text{all ordered pairs}\\P(\text{sum is }7)&=6/36=1/6 &&\text{six qualifying pairs}\\P(\text{sum is }2)&=1/36 &&\text{one qualifying pair}\end{aligned}$$
 
       2. **Find one die's mean.** We average its six equally likely faces.
@@ -250,14 +250,14 @@ knowledge_points:
       3. **Find one die's variance.** We average squared distances from 3.5, just as in step 1 of the lesson.
          $$\text{variance}=\frac{2.5^2+1.5^2+0.5^2+0.5^2+1.5^2+2.5^2}{6}=\frac{35}{12}$$
 
-      4. **Add five independent dice.** Means add, and for independent effects variances add too.
+      4. **Find the total's centre and spread.** The mean of the total is the sum of the means. Squaring the total's deviation gives the squared deviations of the individual dice and products of deviations from pairs of dice. Each product averages to zero: for any result of the first die, the second die still has an average deviation of zero. So only the individual variances remain when we average.
          $$\begin{aligned}\mu&=5\times3.5=17.5 &&\text{add five means}\\\text{variance}&=5\times\frac{35}{12}=\frac{175}{12} &&\text{add five independent variances}\end{aligned}$$
 
-      The blue curve uses this mean and variance. Each five-dice bar is centred on a whole-number total and is one unit wide. For example, the bar for 17 runs from 16.5 to 17.5, and only 17 is a possible total there. The area of that bar gives the exact chance of rolling 17. The area under the Gaussian over the same interval gives an estimate of that chance.
+      These two numbers pick out one Gaussian: the mean sets the centre and the square root of variance sets the width. Compare bar areas with blue curve areas over the same intervals. The bar for 17 spans 16.5 to 17.5. Of the $6^5=7776$ equally likely results, 780 give 17, so its bar area is about 10.0%. The blue curve gives about 10.3% across that interval.
 
-      Now consider readings from 149 to 151 ms in our response-time model. Even the closest endpoint, 149 ms, is $(149-100)/2=24.5$ standard deviations from the mean. The density formula gives a height there below $10^{-130}$ per ms and the curve only gets lower across the interval. The area is less than the 2 ms width times that height. If we often saw readings in that interval, we'd need a model that allows more probability far from the mean.
+      For response times, draw a histogram of observed readings and compare the fractions in its intervals with the Gaussian areas. Check whether the peak is in the right place, whether equal distances on both sides have similar chances, and whether large delays occur more often than predicted. From 149 to 151 ms, even the closest endpoint is $(149-100)/2=24.5$ standard deviations above the mean. The height there is below $10^{-130}$ per ms and the curve falls across the interval. Its area is less than the 2 ms width times that height. Frequent genuine delays in this interval would call for a model with more probability far from the mean.
 
-      For a count, imagine 100 independent requests with a 99% success chance. We'd expect 99 successes and one failure, so the count of successes piles up near its upper limit of 100. A symmetric bell would miss that lopsided shape.
+      For a count, imagine 100 independent requests with a 99% success chance. Before observing anything, we expect $100\times0.99=99$ successes and $100\times0.01=1$ failure. The count piles up near its upper limit of 100. Even with many trials and many expected successes, the small expected number of failures makes the bell a poor fit.
     problems:
       - gauss-sums-basics
       - gauss-sums-why
@@ -269,7 +269,7 @@ final: gauss-explain
 summary: |
   - The mean $\mu$ gives the centre, variance averages squared distances, and $\sigma=\sqrt{\text{variance}}$ gives spread in the original units.
   - A Gaussian has total area 1. Interval areas give probabilities, with about 68%, 95% and 99.7% within one, two and three standard deviations.
-  - Its density is $f(x)=\frac{1}{\sigma\sqrt{2\pi}}e^{-(x-\mu)^2/(2\sigma^2)}$, where $z=(x-\mu)/\sigma$ counts standard deviations from the centre. Greater spread makes the bell wider and lower.
-  - Independent small effects can give Gaussian-like totals, but counts and frequent large errors may need other distributions.
+  - The density at $x$ is $f(x)=\frac{1}{\sigma\sqrt{2\pi}}e^{-z^2/2}$, where $z=(x-\mu)/\sigma$ is the signed distance from the centre in standard deviations. Greater spread makes the bell wider and lower.
+  - Adding many independent small effects can give a bell-shaped total. Check whether the Gaussian captures the observed shape, including the frequency of large delays.
 
-  **Next:** Maximum likelihood uses density heights to choose the mean and standard deviation best fitting our readings.
+  **Next:** Maximum likelihood means choosing the model settings that make the observed data most likely. For independent response times, we'll try different means and spreads and multiply the density heights at the same observed readings. A larger product means that the model puts more probability in narrow intervals around those readings taken together.
