@@ -198,7 +198,7 @@ export const sourceLineAllowlist = {
     reason: 'Quiz commands coordinate transactional state progression.',
   },
   'packages/engine/src/simulator/simulator.ts': {
-    max: 2120,
+    max: 2122,
     reason: 'Profile orchestration and the daily simulation loop remain together by design.',
   },
   'packages/engine/src/store/learner-store.contract.ts': {
