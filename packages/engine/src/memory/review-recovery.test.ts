@@ -3,13 +3,11 @@ import { Rating, State } from 'ts-fsrs';
 import { expect, test } from 'vitest';
 import { loadContentFromDirectory } from '../course/load.js';
 import type { ContentIndex } from '../course/types.js';
-import {
-  buildReviewActivityForConcept,
-  mixReviewActivities,
-  type SchedulerState,
-} from '../planner/scheduler.js';
+import { buildReviewActivityForConcept } from '../planner/review-candidates.js';
+import { mixReviewActivities } from '../planner/review-compression.js';
 import { updateSessionProgress } from '../planner/session-progress.js';
 import { recoverReviewActivities } from '../planner/session-state.js';
+import type { SchedulerState } from '../planner/types.js';
 import { activityRow, sessionRow } from '../store/learner-store.contract.js';
 import { memoryStore } from '../store/memory-store.js';
 import { prepareExerciseAttempt, recordExerciseAttempt } from './exercise-attempts.js';
