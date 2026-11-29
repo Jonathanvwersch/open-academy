@@ -340,8 +340,11 @@ exercises:
     accept:
       - "old + alpha * (g - old)"
       - "old + (g - old) * alpha"
+      - "old - alpha * (old - g)"
+      - "old - (old - g) * alpha"
       - "(1 - alpha) * old + alpha * g"
       - "alpha * g + (1 - alpha) * old"
+      - "alpha * (g - old) + old"
     solution: "Constant-$\\alpha$ Monte Carlo moves `old` by `alpha` times the error `g - old`, written `old + alpha * (g - old)`."
 
   # ── Step 3: mc-td-td0-update ─────────────────────────────────────────────
@@ -907,6 +910,10 @@ exercises:
       - "reward + gamma * next_v - old"
       - "reward + next_v * gamma - old"
       - "(reward + gamma * next_v) - old"
+      - "reward - old + gamma * next_v"
+      - "reward - old + next_v * gamma"
+      - "gamma * next_v + reward - old"
+      - "next_v * gamma + reward - old"
     solution: "The TD error is the TD target minus the current estimate: `reward + gamma * next_v - old`."
 
   - id: mctdr-impl-td0-trace
