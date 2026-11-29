@@ -107,6 +107,19 @@ export function LessonRunner({
   const contextProblem = state?.pendingProblem ?? lastStepAnswer;
   const currentStepIndex = state?.points.findIndex((point) => point.id === currentStepId) ?? -1;
 
+  useEffect(() => {
+    if (previousProblemId.current && visibleProblemId !== previousProblemId.current) {
+      const cardTop = problemCardRef.current?.getBoundingClientRect().top;
+      const navHeight =
+        document.querySelector('nav[aria-label="Main navigation"]')?.getBoundingClientRect()
+          .height ?? 0;
+      if (cardTop !== undefined && cardTop < navHeight) {
+        window.scrollBy({ top: cardTop - navHeight, behavior: 'auto' });
+      }
+    }
+    previousProblemId.current = visibleProblemId;
+  }, [visibleProblemId]);
+
   const {
     viewingPointId,
     setViewingPointId,
@@ -163,19 +176,6 @@ export function LessonRunner({
     currentQuizItem,
     finalAnswered,
   });
-
-  useEffect(() => {
-    if (previousProblemId.current && visibleProblemId !== previousProblemId.current) {
-      const cardTop = problemCardRef.current?.getBoundingClientRect().top;
-      const navHeight =
-        document.querySelector('nav[aria-label="Main navigation"]')?.getBoundingClientRect()
-          .height ?? 0;
-      if (cardTop !== undefined && cardTop < navHeight) {
-        window.scrollBy({ top: cardTop - navHeight, behavior: 'auto' });
-      }
-    }
-    previousProblemId.current = visibleProblemId;
-  }, [visibleProblemId]);
 
   const {
     busy,
