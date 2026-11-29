@@ -8,7 +8,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 1
-    prompt: "What does it mean for a function $f$ of one input to be convex?"
+    prompt: "A function $f$ of one input is defined on an interval. What does it mean for $f$ to be convex there?"
     options:
       - id: a
         text: "Every straight line joining two points on its graph lies on or above the graph between them."
@@ -211,7 +211,7 @@ exercises:
         text: "$\\mathbf x$ could be a top or a bottom, so you must compare nearby values."
         correct: false
         category: incorrect_reasoning
-        feedback: "A convex function's tangents lie below its graph, so a flat point cannot be a top."
+        feedback: "A horizontal tangent to a convex function lies on or below the entire graph, so there is no lower value."
       - id: d
         text: "Nothing, until you also check that the second derivative is positive at $\\mathbf x$."
         correct: false
@@ -668,7 +668,7 @@ exercises:
         "Check whether $(3,4)$ obeys the limit.",
         "On the edge, $\\nabla f+\\lambda\\nabla g=\\mathbf 0$ gives each $w_i$ as its target divided by $1+\\lambda$.",
       ]
-    solution: "$(3,4)$ has $3^2+4^2=25>1$, so the limit is active. Setting $\\nabla f+\\lambda\\nabla g=\\mathbf 0$, which is $2(\\mathbf w-(3,4))+2\\lambda\\mathbf w=\\mathbf 0$, gives $\\mathbf w=(3,4)/(1+\\lambda)$; the edge needs $5/(1+\\lambda)=1$, so $\\lambda=4$ and $\\mathbf w=(0.6,0.8)$."
+    solution: "$(3,4)$ has $3^2+4^2=25>1$, so the limit is active. Setting $\\nabla f+\\lambda\\nabla g=\\mathbf 0$, which is $2(\\mathbf w-(3,4))+2\\lambda\\mathbf w=\\mathbf 0$, gives $\\mathbf w=(3,4)/(1+\\lambda)$; with $\\lambda\\ge0$, the edge needs $5/(1+\\lambda)=1$, so $\\lambda=4$ and $\\mathbf w=(0.6,0.8)$."
   # Recall
   - id: co-recall-convex-say
     dimension: conceptual
@@ -700,7 +700,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 0.5
-    prompt: "Which word describes a function whose chords, the straight lines between two points on its graph, all lie on or below the graph?"
+    prompt: "Which word describes a function whose chords, the straight lines between two points on its graph, all lie on or below the graph, with at least one lying strictly below it at an interior point?"
     options:
       - id: a
         text: "Concave"
@@ -710,7 +710,7 @@ exercises:
         text: "Convex"
         correct: false
         category: recall_failure
-        feedback: "A convex function's chords lie on or above the graph."
+        feedback: "A convex function's chords lie on or above the graph, so none can lie strictly below it."
       - id: c
         text: "Constrained"
         correct: false
@@ -799,7 +799,7 @@ exercises:
     knowledge_point: co-equality-constraint
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, give the Lagrangian for minimising $f$ subject to $h(\\mathbf x)=0$. If $\\nabla h$ is nonzero at the minimum, what condition do the gradients meet there?"
+    prompt: "In one or two sentences, give the Lagrangian using the convention that adds the multiplier term to $f$. The constraint is $h(\\mathbf x)=0$. If $\\nabla h$ is nonzero at the minimum, what condition do the gradients meet there?"
     rubric:
       - id: point1
         criterion: "State that the Lagrangian is $f$ plus a multiplier $\\lambda$ times $h$: $L=f+\\lambda h$."
@@ -813,7 +813,7 @@ exercises:
         criterion: "Mention that for an equality constraint $\\lambda$ can be positive or negative."
         weight: 1
         required: false
-    exemplar: "The Lagrangian is $L=f+\\lambda h$. At the minimum with $\\nabla h\\ne\\mathbf 0$, stationarity gives $\\nabla f+\\lambda\\nabla h=\\mathbf 0$, so $\\nabla f=-\\lambda\\nabla h$."
+    exemplar: "The Lagrangian is $L=f+\\lambda h$. At the minimum with $\\nabla h\\ne\\mathbf 0$, the gradient equation is $\\nabla f+\\lambda\\nabla h=\\mathbf 0$, so $\\nabla f=-\\lambda\\nabla h$."
   - id: co-recall-lagrange-contrast
     dimension: conceptual
     type: mc
@@ -851,7 +851,7 @@ exercises:
     knowledge_point: co-equality-constraint
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Write the Lagrangian for minimising $x^2+y^2$ subject to $x+y=2$, using the constraint function $h(x,y)=x+y-2$. Use `lam` for the multiplier $\\lambda$, `^` for powers and `*` for multiplication."
+    prompt: "Write the Lagrangian for minimising $x^2+y^2$ subject to $x+y=2$, using the constraint function $h(x,y)=x+y-2$. Add the multiplier term to the objective. Use `lam` for the multiplier $\\lambda$, `^` for powers and `*` for multiplication."
     answer: "x^2+y^2+lam*(x+y-2)"
     variables: { x: [-3, 3], y: [-3, 3], lam: [-3, 3] }
     solution: "With $h(x,y)=x+y-2$, the Lagrangian is $x^2+y^2+\\lambda(x+y-2)$."
@@ -862,7 +862,7 @@ exercises:
     knowledge_point: co-inequality-constraint
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, when minimising $f$ subject to $g(\\mathbf x)\\le0$, what are the two possible cases for the answer, and what is the multiplier $\\lambda$ in each?"
+    prompt: "In one or two sentences, suppose a differentiable loss $f$ is minimised under one differentiable constraint $g(\\mathbf x)\\le0$. If the solution is on the boundary, assume $\\nabla g\\ne\\mathbf 0$ there. What conditions on $g$ and $\\lambda$ describe the two cases?"
     rubric:
       - id: point1
         criterion: "Explain the inactive case: the answer is inside the limit, $g<0$, and $\\lambda=0$."
@@ -914,7 +914,7 @@ exercises:
     knowledge_point: co-inequality-constraint
     difficulty: 1
     est_minutes: 0.5
-    prompt: "To minimise $f$ subject to $g\\le0$, write the Lagrangian using `f`, `g` and `lam` for the multiplier $\\lambda$, with `*` for multiplication."
+    prompt: "To minimise $f$ subject to $g\\le0$, write the Lagrangian with a nonnegative multiplier using `f`, `g` and `lam` for the multiplier $\\lambda$, with `*` for multiplication."
     answer: "f+lam*g"
     variables: { f: [-5, 5], g: [-5, 5], lam: [0, 3] }
     solution: "The Lagrangian is $f+\\lambda g$ with $\\lambda\\ge0$."
@@ -940,7 +940,7 @@ exercises:
         text: "Training again is worth it, because zero gradient could also be a top of the loss."
         correct: false
         category: incorrect_reasoning
-        feedback: "A convex function's tangents lie below it, so a flat point can't be a top."
+        feedback: "A horizontal tangent to a convex function lies on or below the entire graph, so there is no lower value."
       - id: d
         text: "First check the second derivative at those weights to see whether it is a minimum."
         correct: false
@@ -953,12 +953,12 @@ exercises:
     role: review
     difficulty: 2
     est_minutes: 2
-    prompt: "A convex loss of two weights $w_1$ and $w_2$ is minimised under one extra rule. Which rule stops this from being a convex optimisation problem?"
+    prompt: "A convex loss is defined for all real weights $w_1$ and $w_2$. Which rule makes the set of allowed weights nonconvex?"
     options:
       - id: a
         text: "$w_1^2+w_2^2=1$"
         correct: true
-        feedback: "An equality constraint must be linear; this one gives a circle, and the line from $(1,0)$ to $(-1,0)$ leaves it."
+        feedback: "This constraint gives a circle. The segment from $(1,0)$ to $(-1,0)$ leaves it."
       - id: b
         text: "$w_1^2+w_2^2\\le1$"
         correct: false
@@ -974,7 +974,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: "$-w_1$ is linear, so it is convex, and the limit $w_1\\ge0$ is allowed."
-    solution: "A convex problem needs convex inequality functions and linear equality constraints. $w_1^2+w_2^2=1$ is not linear, and the circle it describes is not a convex set."
+    solution: "The allowed points form a circle. The segment between opposite points on the circle leaves it, so the feasible set is not convex."
   - id: co-review-line-value
     dimension: math
     type: numeric
