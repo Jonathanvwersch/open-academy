@@ -1,0 +1,313 @@
+concept: change-of-basis
+version: 1
+objective: |
+  **Goal:** recognise when a list of vectors forms a basis, find a vector's coordinates in a basis, convert coordinates between bases using a basis matrix and its inverse, and rewrite a transformation matrix in another basis with $P^{-1}AP$.
+recap:
+  - concept: rank-span
+    text: "Vectors are linearly independent when none is a combination of the others, and their span is every vector they can build. Multiplying a matrix by a vector combines its columns, and a full-rank square matrix has an inverse."
+where_this_fits: |
+  ### What is a basis?
+
+  A basis of $\mathbb{R}^n$ is an ordered list of linearly independent vectors that span all of $\mathbb{R}^n$. Because those vectors span $\mathbb{R}^n$ with no redundancy, every vector can be written as a linear combination of them in exactly one way, and those combination amounts are its coordinates in that basis.
+
+  Why switch away from the usual horizontal and vertical axes? Some matrices (linear maps) that mix coordinates in the standard axes can scale each coordinate separately in a better basis (you will learn how to find such a basis in the eigenvalues lesson). Changing basis keeps the exact same vectors and linear maps while writing them in the coordinate system where calculations are simplest.
+knowledge_points:
+  - id: cob-basis-coordinates
+    key_prereqs: [rank-span, vectors, determinants]
+    title: "Pick directions that reach every vector"
+    tldr: |
+      - A basis is an ordered list of independent vectors that span the whole space.
+      - Every basis of a space has the same count of vectors, called its dimension.
+      - Every vector has exactly one list of combination amounts in a given basis, called its coordinates.
+    explain: |
+      ### What makes a list of vectors a basis
+
+      In the rank and span lesson, we checked whether vectors are linearly independent and what they span. Putting those two conditions together defines a **basis**. An ordered list of vectors $b_1,\dots,b_n$ is a basis of $\mathbb{R}^n$ when it is linearly independent and spans all of $\mathbb{R}^n$.
+
+      In $\mathbb{R}^2$, the **standard basis** is $e_1=(1,0)$ and $e_2=(0,1)$. In $\mathbb{R}^n$, the standard basis is $e_1,\dots,e_n$, where $e_j$ has a $1$ in entry $j$ and $0$s everywhere else.
+
+      Every basis of $\mathbb{R}^n$ has the same number of vectors, $n$, which is the **dimension** of $\mathbb{R}^n$ (fewer than $n$ vectors cannot span $\mathbb{R}^n$, and more than $n$ vectors in $\mathbb{R}^n$ are always linearly dependent). In $\mathbb{R}^2$, any two nonzero vectors where neither is a multiple of the other form a basis.
+
+      ### Unique coordinates in a basis
+
+      Because a basis $B=(b_1,\dots,b_n)$ spans $\mathbb{R}^n$, every vector $x$ can be written as a linear combination of $b_1,\dots,b_n$. Because the basis vectors are linearly independent, those combination amounts are unique:
+
+      $$x=\alpha_1 b_1+\alpha_2 b_2+\dots+\alpha_n b_n.$$
+
+      The numbers $\alpha_1,\dots,\alpha_n$ are the **coordinates** of $x$ with respect to $B$. Writing them as a column gives the **coordinate vector** $[x]_B$. (In inline text we write column vectors compactly as tuples like $[x]_B=(\alpha_1,\dots,\alpha_n)$, and as columns in matrix equations.)
+
+      Suppose a model scores a document on two features, giving $x=(4,2)$ in the standard basis. Instead of tracking the two raw scores, we can use $b_1=(1,1)$ along equal scores and $b_2=(1,-1)$ along their contrast. In the picture, three copies of the blue arrow $b_1$ (the average $(4+2)/2=3$) followed by one copy of the green arrow $b_2$ (half the difference $(4-2)/2=1$) land on the exact tip of the orange arrow $x=(4,2)$, so $[x]_B=(3,1)$.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" aria-label="A 2D coordinate grid with origin at (0, 0). Grey arrows show the standard basis e1 = (1, 0) and e2 = (0, 1). A blue arrow b1 = (1, 1) is repeated three times from (0, 0) to (3, 3), and a green arrow b2 = (1, -1) goes from (3, 3) to (4, 2). A dashed green arrow also shows b2 from the origin to (1, -1). The orange arrow x = (4, 2) goes straight from the origin to (4, 2), matching 3b1 + 1b2.">
+      <defs>
+      <marker id="cob1-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#737373"/></marker>
+      <marker id="cob1-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3b82f6"/></marker>
+      <marker id="cob1-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#10b981"/></marker>
+      <marker id="cob1-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#f59e0b"/></marker>
+      </defs>
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
+      <path d="M70 390 V40 M130 390 V40 M190 390 V40 M250 390 V40 M310 390 V40 M370 390 V40 M430 390 V40 M70 390 H430 M70 340 H430 M70 280 H430 M70 220 H430 M70 160 H430 M70 100 H430 M70 40 H430" stroke="#d4d4d4" stroke-width="1" fill="#ffffff" fill-opacity="0"/>
+      <path d="M70 280 H430 M130 390 V40" stroke="#737373" stroke-width="1.5"/>
+      <path d="M130 280 L190 280" stroke="#737373" stroke-width="2.5" marker-end="url(#cob1-grey)"/>
+      <path d="M130 280 L130 220" stroke="#737373" stroke-width="2.5" marker-end="url(#cob1-grey)"/>
+      <path d="M130 280 L190 340" stroke="#10b981" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#cob1-green)"/>
+      <path d="M130 280 L190 220" stroke="#3b82f6" stroke-width="3.5" marker-end="url(#cob1-blue)"/>
+      <path d="M190 220 L250 160" stroke="#3b82f6" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#cob1-blue)"/>
+      <path d="M250 160 L310 100" stroke="#3b82f6" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#cob1-blue)"/>
+      <path d="M310 100 L370 160" stroke="#10b981" stroke-width="3.5" marker-end="url(#cob1-green)"/>
+      <path d="M130 280 L370 160" stroke="#f59e0b" stroke-width="3.5" marker-end="url(#cob1-amber)"/>
+      <circle cx="130" cy="280" r="4" fill="#171717"/>
+      <circle cx="310" cy="100" r="4" fill="#171717"/>
+      <circle cx="370" cy="160" r="4.5" fill="#171717"/>
+      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="112" y="302" fill="#737373">0</text>
+      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="186" y="302" fill="#737373">1</text>
+      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="246" y="302" fill="#737373">2</text>
+      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="306" y="302" fill="#737373">3</text>
+      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="366" y="302" fill="#737373">4</text>
+      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="102" y="345" fill="#737373">−1</text>
+      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="110" y="225" fill="#737373">1</text>
+      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="110" y="165" fill="#737373">2</text>
+      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="110" y="105" fill="#737373">3</text>
+      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="196" y="272" fill="#737373">e₁</text>
+      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="136" y="214" fill="#737373">e₂</text>
+      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="150" y="206" fill="#3b82f6">b₁ = (1, 1)</text>
+      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="200" y="362" fill="#10b981">b₂ = (1, −1)</text>
+      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="205" y="90" fill="#3b82f6">3b₁ = (3, 3)</text>
+      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="352" y="118" fill="#10b981">+ 1b₂</text>
+      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="382" y="180" fill="#f59e0b">x = (4, 2)</text>
+      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="382" y="202" fill="#f59e0b">[x]<tspan dy="3" font-size="10">B</tspan><tspan dy="-3"> = (3, 1)</tspan></text>
+      </g>
+      </svg>
+      ```
+
+      Be careful about the order of the basis vectors. If we swap the list to $B'=(b_2,b_1)$, the exact same vector $x=(4,2)$ has coordinates $[x]_{B'}=(1,3)$. The vector itself stays fixed; only its coordinate list changes.
+    worked: |
+      Let's verify that $b_1=(1,1)$ and $b_2=(1,-1)$ form a basis $B=(b_1,b_2)$ of $\mathbb{R}^2$, and check the coordinates of $x=(4,2)$ in $B$.
+
+      1. **Check independence and span with a matrix.** Place $b_1$ and $b_2$ as the columns of a $2\times 2$ matrix and compute its determinant.
+         $$\det\begin{bmatrix}1&1\\1&-1\end{bmatrix}=1\times(-1)-1\times 1=-2\neq 0$$
+
+      2. **Conclude that $B$ is a basis.** Because the determinant is nonzero, this $2\times 2$ matrix $M$ is invertible, so for every target vector $v$ in $\mathbb{R}^2$ the equation $M\alpha=v$ has the unique solution $\alpha=M^{-1}v$. That means the two columns are linearly independent and span $\mathbb{R}^2$.
+
+      3. **Write $x=\alpha_1 b_1+\alpha_2 b_2$ component by component.** Match the first and second entries of $x=(4,2)$.
+         $$
+         \begin{aligned}
+         \alpha_1+\alpha_2&=4 &&\text{match the first component}\\
+         \alpha_1-\alpha_2&=2 &&\text{match the second component}
+         \end{aligned}
+         $$
+
+      4. **Solve for $\alpha_1$ and $\alpha_2$.** Add the two equations to eliminate $\alpha_2$, then substitute back into the first equation.
+         $$
+         \begin{aligned}
+         2\alpha_1&=6 &&\text{add the two equations}\\
+         \alpha_1&=3 &&\text{divide by }2\\
+         \alpha_2&=4-3=1 &&\text{solve from }\alpha_1+\alpha_2=4
+         \end{aligned}
+         $$
+
+      5. **Check by rebuilding $x$.** Combine $3$ copies of $b_1$ and $1$ copy of $b_2$.
+         $$3(1,1)+1(1,-1)=(3,3)+(1,-1)=(4,2)$$
+
+      So $x=(4,2)$ has the unique coordinate vector $[x]_B=(3,1)$ in the ordered basis $B$.
+    problems:
+      - cob-basis-basics
+      - cobp-basis-self-explain
+      - cobp-rebuild-template
+      - cobp-is-basis-2d
+      - cobp-find-coord-template
+      - cobp-order-swap
+      - cobp-subspace-dim
+      - cobp-feature-basis
+  - id: cob-coordinate-conversion
+    key_prereqs: [inverses-linear-systems, matrices, rank-span]
+    title: "Convert coordinates between two bases"
+    tldr: |
+      - Putting a basis's vectors as the columns of a matrix builds the change-of-basis matrix.
+      - Multiplying by that matrix turns basis coordinates into standard coordinates.
+      - Multiplying by its inverse turns standard coordinates into basis coordinates.
+      - Chaining both moves converts directly between any two bases.
+    explain: |
+      ### From basis coordinates to standard coordinates
+
+      In step 1, we solved two equations by hand to find $[x]_B=(3,1)$ for $x=(4,2)$. For many vectors, or in higher dimensions, matrix multiplication does this in one step.
+
+      Given an ordered basis $B=(b_1,\dots,b_n)$ of $\mathbb{R}^n$, form its **basis matrix** $P_B$ whose $j$th column is the basis vector $b_j$ written in standard coordinates:
+
+      $$P_B=\begin{bmatrix}b_1 & b_2 & \cdots & b_n\end{bmatrix}.$$
+
+      Because multiplying a matrix by a vector combines its columns, multiplying $P_B$ by $[x]_B=(\alpha_1,\dots,\alpha_n)$ produces $\alpha_1 b_1+\dots+\alpha_n b_n$, which is $x$ in standard coordinates:
+
+      $$x = P_B\,[x]_B.$$
+
+      ### From standard coordinates to basis coordinates
+
+      Because the columns of $P_B$ form a basis of $\mathbb{R}^n$, $P_B$ is a square, full-rank matrix, so its inverse $P_B^{-1}$ always exists. Multiplying both sides of $x=P_B[x]_B$ on the left by $P_B^{-1}$ converts standard coordinates into $B$-coordinates:
+
+      $$[x]_B = P_B^{-1} x.$$
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 210" aria-label="A conversion diagram between two boxes. The left blue box holds B-coordinates [x]_B = (3, 1). The right orange box holds standard coordinates x = (4, 2). A top blue arrow from left to right is labelled multiply by P_B. A bottom green arrow from right to left is labelled multiply by P_B inverse.">
+      <defs>
+      <marker id="cob2-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3b82f6"/></marker>
+      <marker id="cob2-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#10b981"/></marker>
+      </defs>
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
+      <rect x="40" y="65" width="180" height="80" rx="8" fill="#3b82f6" fill-opacity="0.12" stroke="#3b82f6" stroke-width="2"/>
+      <text x="130" y="96" text-anchor="middle" fill="#3b82f6" font-weight="600">B-coordinates</text>
+      <text x="130" y="122" text-anchor="middle">[x]<tspan dy="3" font-size="10">B</tspan><tspan dy="-3"> = (3, 1)</tspan></text>
+      <rect x="420" y="65" width="180" height="80" rx="8" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-width="2"/>
+      <text x="510" y="96" text-anchor="middle" fill="#f59e0b" font-weight="600">Standard coordinates</text>
+      <text x="510" y="122" text-anchor="middle">x = (4, 2)</text>
+      <path d="M225 85 Q320 40 412 85" fill="#ffffff" fill-opacity="0" stroke="#3b82f6" stroke-width="3" marker-end="url(#cob2-blue)"/>
+      <text x="320" y="45" text-anchor="middle" fill="#3b82f6">multiply by P<tspan dy="3" font-size="10">B</tspan></text>
+      <path d="M415 125 Q320 170 228 125" fill="#ffffff" fill-opacity="0" stroke="#10b981" stroke-width="3" marker-end="url(#cob2-green)"/>
+      <text x="320" y="178" text-anchor="middle" fill="#10b981">multiply by P<tspan dy="3" font-size="10">B</tspan><tspan dy="-7" font-size="10">−1</tspan></text>
+      </g>
+      </svg>
+      ```
+
+      ### Between two non-standard bases
+
+      What if we have two bases $B$ and $C$ of $\mathbb{R}^n$, with basis matrices $P_B$ and $P_C$, and want $[x]_C$ directly from $[x]_B$? Pass through the standard basis in two moves:
+
+      1. Convert from $B$ to standard coordinates:
+         $$x = P_B\,[x]_B.$$
+      2. Convert from standard coordinates to $C$:
+         $$[x]_C = P_C^{-1} x = P_C^{-1} P_B\,[x]_B.$$
+
+      The combined matrix $P_C^{-1}P_B$ maps $B$-coordinates straight to $C$-coordinates. Multiplying any matrix by the standard basis vector $e_j$ picks out its $j$th column, so $P_B e_j = b_j$ and $(P_C^{-1}P_B)e_j = P_C^{-1}(P_B e_j) = P_C^{-1}b_j = [b_j]_C$; thus the $j$th column of $P_C^{-1}P_B$ is $[b_j]_C$.
+
+      Be careful not to flip $P_B$ and $P_B^{-1}$. Because $b_1 = 1b_1 + 0b_2$, its $B$-coordinates are $[b_1]_B=(1,0)$, and multiplying $P_B$ by $(1,0)$ returns column 1, which is $b_1$ in standard coordinates. So $P_B$ goes from $B$-coordinates to standard coordinates, and $P_B^{-1}$ goes back.
+    worked: |
+      Let's use $B=((1,1),(1,-1))$ and a second basis $C=((1,0),(1,1))$ to convert $x=(4,2)$ into $B$-coordinates, convert a vector $y$ given by its $B$-coordinates $[y]_B=(2,-1)$ into standard coordinates, and then convert $[y]_B$ into $C$-coordinates.
+
+      1. **Build $P_B$ and invert it.** Place $b_1$ and $b_2$ in the columns of $P_B$, then use the $2\times 2$ inverse formula with $\det(P_B)=-2$.
+         $$P_B=\begin{bmatrix}1&1\\1&-1\end{bmatrix},\qquad P_B^{-1}=\frac{1}{-2}\begin{bmatrix}-1&-1\\-1&1\end{bmatrix}=\frac{1}{2}\begin{bmatrix}1&1\\1&-1\end{bmatrix}$$
+
+      2. **Convert $x=(4,2)$ to $B$-coordinates.** Multiply $x$ on the left by $P_B^{-1}$.
+         $$[x]_B=P_B^{-1}\begin{bmatrix}4\\2\end{bmatrix}=\frac{1}{2}\begin{bmatrix}4+2\\4-2\end{bmatrix}=\begin{bmatrix}3\\1\end{bmatrix}$$
+
+      3. **Convert $[y]_B=(2,-1)$ to standard coordinates.** Multiply $[y]_B$ on the left by $P_B$.
+         $$y=P_B\begin{bmatrix}2\\-1\end{bmatrix}=\begin{bmatrix}1&1\\1&-1\end{bmatrix}\begin{bmatrix}2\\-1\end{bmatrix}=\begin{bmatrix}1\\3\end{bmatrix}$$
+
+      4. **Build $P_C^{-1}$ and convert $y$ to $C$-coordinates.** Here $P_C=\begin{bmatrix}1&1\\0&1\end{bmatrix}$ has $\det(P_C)=1\times 1-1\times 0=1$, so the $2\times 2$ inverse formula gives $P_C^{-1}=\frac{1}{1}\begin{bmatrix}1&-1\\0&1\end{bmatrix}=\begin{bmatrix}1&-1\\0&1\end{bmatrix}$.
+         $$[y]_C=P_C^{-1}y=\begin{bmatrix}1&-1\\0&1\end{bmatrix}\begin{bmatrix}1\\3\end{bmatrix}=\begin{bmatrix}-2\\3\end{bmatrix}$$
+
+      5. **Confirm with the combined matrix $P_C^{-1}P_B$.** Multiplying directly gives $P_C^{-1}P_B=\begin{bmatrix}1&-1\\0&1\end{bmatrix}\begin{bmatrix}1&1\\1&-1\end{bmatrix}=\begin{bmatrix}0&2\\1&-1\end{bmatrix}$, whose first column $(0,1)$ is $[b_1]_C$ (since $0(1,0)+1(1,1)=(1,1)=b_1$), and $\begin{bmatrix}0&2\\1&-1\end{bmatrix}\begin{bmatrix}2\\-1\end{bmatrix}=\begin{bmatrix}-2\\3\end{bmatrix}$.
+
+      Check: $-2(1,0)+3(1,1)=(1,3)=y$. Both $[y]_B=(2,-1)$ and $[y]_C=(-2,3)$ describe the same vector $y=(1,3)$ in two different bases.
+    problems:
+      - cob-convert-basics
+      - cobp-convert-self-explain
+      - cobp-to-std-template
+      - cobp-to-basis-template
+      - cobp-direction-mistake
+      - cobp-between-two-bases
+      - cobp-column-meaning
+      - cobp-embedding-recalibration
+  - id: cob-matrix-basis-change
+    key_prereqs: [matrices, inverses-linear-systems]
+    title: "Rewrite a matrix in another basis"
+    tldr: |
+      - A linear transformation has different matrices in different bases.
+      - To apply a standard-basis matrix in a new basis, convert to standard coordinates, apply the matrix, and convert back.
+      - That three-step product gives the new matrix, and a good basis can make it diagonal (zero off the main diagonal).
+    explain: |
+      ### One transformation, two matrices
+
+      In step 2, we converted vector coordinates between bases. Now suppose an $n\times n$ matrix $A$ applies a linear map (also called a **linear transformation**) to vectors in standard coordinates. We want the matrix $\tilde A$ that represents the same linear transformation in a new ordered basis $B=(b_1,\dots,b_n)$ with basis matrix $P=P_B=[b_1\;\cdots\;b_n]$ — meaning $\tilde A$ sends any input's $B$-coordinates $[x]_B$ directly to the output's $B$-coordinates $[Ax]_B$, so $\tilde A[x]_B=[Ax]_B$.
+
+      That matrix is
+
+      $$\tilde A = P^{-1} A P.$$
+
+      Two square matrices $A$ and $\tilde A$ related by $\tilde A=P^{-1}AP$ for an invertible matrix $P$ are called **similar**. Similar matrices describe the same underlying linear map viewed through two coordinate systems.
+
+      ### Follow a vector around the loop
+
+      Read $P^{-1}AP[x]_B$ from right to left to see why it gives $[Ax]_B$:
+
+      1. Convert the input from $B$-coordinates to standard coordinates:
+         $$x = P\,[x]_B.$$
+      2. Apply the linear map $A$ in standard coordinates:
+         $$Ax = A P\,[x]_B.$$
+      3. Convert the output back from standard coordinates to $B$-coordinates:
+         $$[Ax]_B = P^{-1} A P\,[x]_B.$$
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" aria-label="A two-path loop diagram from [x]_B = (3, 1) at top left to [Ax]_B = (9, 1) at top right. The direct orange top arrow multiplies by A-tilde = P inverse A P. Going around the bottom, a blue arrow down multiplies by P to reach standard input x = (4, 2), a grey arrow right multiplies by A to reach standard output Ax = (10, 8), and a green arrow up multiplies by P inverse to reach [Ax]_B = (9, 1).">
+      <defs>
+      <marker id="cob3-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#f59e0b"/></marker>
+      <marker id="cob3-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3b82f6"/></marker>
+      <marker id="cob3-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#737373"/></marker>
+      <marker id="cob3-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#10b981"/></marker>
+      </defs>
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
+      <rect x="45" y="30" width="175" height="62" rx="8" fill="#3b82f6" fill-opacity="0.12" stroke="#3b82f6" stroke-width="2"/>
+      <text x="132" y="56" text-anchor="middle" fill="#3b82f6" font-weight="600">Input in basis B</text>
+      <text x="132" y="78" text-anchor="middle">[x]<tspan dy="3" font-size="10">B</tspan><tspan dy="-3"> = (3, 1)</tspan></text>
+      <rect x="420" y="30" width="175" height="62" rx="8" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-width="2"/>
+      <text x="507" y="56" text-anchor="middle" fill="#f59e0b" font-weight="600">Output in basis B</text>
+      <text x="507" y="78" text-anchor="middle">[Ax]<tspan dy="3" font-size="10">B</tspan><tspan dy="-3"> = (9, 1)</tspan></text>
+      <rect x="45" y="180" width="175" height="62" rx="8" fill="#737373" fill-opacity="0.1" stroke="#737373" stroke-width="2"/>
+      <text x="132" y="206" text-anchor="middle" fill="#737373" font-weight="600">Standard input</text>
+      <text x="132" y="228" text-anchor="middle">x = (4, 2)</text>
+      <rect x="420" y="180" width="175" height="62" rx="8" fill="#737373" fill-opacity="0.1" stroke="#737373" stroke-width="2"/>
+      <text x="507" y="206" text-anchor="middle" fill="#737373" font-weight="600">Standard output</text>
+      <text x="507" y="228" text-anchor="middle">Ax = (10, 8)</text>
+      <path d="M225 61 H412" stroke="#f59e0b" stroke-width="3" marker-end="url(#cob3-amber)"/>
+      <text x="318" y="46" text-anchor="middle" fill="#f59e0b" font-weight="600">multiply by Ã = P⁻¹AP</text>
+      <text x="318" y="80" text-anchor="middle" fill="#737373" font-size="11">(right to left: P, then A, then P⁻¹)</text>
+      <path d="M132 95 V172" stroke="#3b82f6" stroke-width="3" marker-end="url(#cob3-blue)"/>
+      <text x="144" y="140" fill="#3b82f6">multiply by P</text>
+      <path d="M225 211 H412" stroke="#737373" stroke-width="3" marker-end="url(#cob3-grey)"/>
+      <text x="318" y="200" text-anchor="middle" fill="#737373">multiply by A</text>
+      <path d="M507 177 V100" stroke="#10b981" stroke-width="3" marker-end="url(#cob3-green)"/>
+      <text x="519" y="140" fill="#10b981">multiply by P⁻¹</text>
+      </g>
+      </svg>
+      ```
+
+      ### Why a better basis simplifies work
+
+      Look at $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$. In standard coordinates, $A$ mixes the two entries of $x=(4,2)$ to give $(10,8)$. On the basis vectors $b_1=(1,1)$ and $b_2=(1,-1)$, however, $A$ only scales each direction: $Ab_1=(3,3)=3b_1$ and $Ab_2=(1,-1)=1b_2$. Because $A$ scales $b_1$ by $3$ and $b_2$ by $1$ without mixing them, the worked example below gives the diagonal matrix
+
+      $$\tilde A = \begin{bmatrix}3&0\\0&1\end{bmatrix}.$$
+
+      Every off-diagonal entry is zero — a **diagonal** matrix — so each application of $\tilde A$ multiplies the first $B$-coordinate by $3$ and keeps the second unchanged (applying $\tilde A$ twice multiplies the first coordinate by $3\times 3=9$).
+
+      If inputs use a basis $B$ (with basis matrix $S$) and outputs use a different basis $C$ (with basis matrix $T$), the same three-step loop gives $[Ax]_C = T^{-1}(A(S[x]_B)) = (T^{-1}AS)[x]_B$, so $\tilde A = T^{-1} A S$. When both use the same basis $P$, this reduces to $\tilde A = P^{-1} A P$.
+
+      Be careful about which side holds $P^{-1}$. Converting from standard matrix $A$ to $B$-basis matrix $\tilde A$ uses $\tilde A=P^{-1}AP$. To go the reverse way, multiply on the left by $P$ and on the right by $P^{-1}$: $P\tilde A P^{-1} = P(P^{-1}AP)P^{-1} = (PP^{-1})A(PP^{-1}) = A$.
+    worked: |
+      Let's rewrite $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ in the basis $B=((1,1),(1,-1))$, and verify both routes on $x=(4,2)$.
+
+      1. **Write $P$ and $P^{-1}$.** From step 2, the basis matrix and its inverse are:
+         $$P=\begin{bmatrix}1&1\\1&-1\end{bmatrix},\qquad P^{-1}=\frac{1}{2}\begin{bmatrix}1&1\\1&-1\end{bmatrix}$$
+
+      2. **Multiply $AP$.** Because the columns of $P$ are $b_1$ and $b_2$, the columns of $AP$ are $Ab_1=(3,3)$ and $Ab_2=(1,-1)$.
+         $$AP=\begin{bmatrix}2&1\\1&2\end{bmatrix}\begin{bmatrix}1&1\\1&-1\end{bmatrix}=\begin{bmatrix}3&1\\3&-1\end{bmatrix}$$
+
+      3. **Multiply on the left by $P^{-1}$.** This converts the two output columns $Ab_1$ and $Ab_2$ into $B$-coordinates.
+         $$\tilde A=P^{-1}(AP)=\frac{1}{2}\begin{bmatrix}1&1\\1&-1\end{bmatrix}\begin{bmatrix}3&1\\3&-1\end{bmatrix}=\frac{1}{2}\begin{bmatrix}6&0\\0&2\end{bmatrix}=\begin{bmatrix}3&0\\0&1\end{bmatrix}$$
+
+      4. **Check both paths on $x=(4,2)$.** We know $[x]_B=(3,1)$. Direct multiplication in basis $B$ gives $\tilde A[x]_B=(3\times 3,\,1\times 1)=(9,1)$. Around the bottom, $Ax=(10,8)$ and $P^{-1}(10,8)=\frac{1}{2}(18,2)=(9,1)$.
+
+      Both routes give $[Ax]_B=(9,1)$, and in basis $B$ the matrix is diagonal.
+    problems:
+      - cob-matrix-basics
+      - cobp-matrix-self-explain
+      - cobp-similarity-diag-template
+      - cobp-reverse-formula
+      - cobp-wrong-order-mistake
+      - cobp-two-basis-transform
+      - cobp-repeated-step-ai
+final: cob-explain-summary
+summary: |
+  - A **basis** of $\mathbb{R}^n$ is an ordered list of $n$ linearly independent vectors that span $\mathbb{R}^n$. Every vector $x$ has a unique coordinate vector $[x]_B=(\alpha_1,\dots,\alpha_n)$ satisfying $x=\alpha_1 b_1+\dots+\alpha_n b_n$.
+  - Stacking the basis vectors as the columns of $P_B=[b_1\;\cdots\;b_n]$ converts $B$-coordinates to standard coordinates via $x=P_B[x]_B$, and $P_B^{-1}$ converts back via $[x]_B=P_B^{-1}x$. Between two bases $B$ and $C$, $[x]_C=P_C^{-1}P_B[x]_B$.
+  - A linear transformation with standard matrix $A$ has matrix $\tilde A=P^{-1}AP$ in basis $B$ with basis matrix $P=P_B$ (and $T^{-1}AS$ when input and output use different basis matrices $S$ and $T$). Matrices related by $P^{-1}AP$ are **similar**, and for some transformations a well-chosen basis turns a matrix with mixed coordinates into a diagonal one.
+
+  **Next:** The orthogonality and projections lesson introduces bases whose vectors meet at right angles and have length $1$, where inverting the basis matrix reduces to taking its transpose.

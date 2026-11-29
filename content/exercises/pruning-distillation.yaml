@@ -1,0 +1,1001 @@
+concept: pruning-distillation
+exercises:
+  - id: prn-mag-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: In magnitude pruning of a trained neural network with a threshold $\tau>0$, which weights are set to zero?
+    options:
+      - id: a
+        text: Each weight whose absolute value is below $\tau$
+        correct: true
+        feedback: Right. Magnitude pruning ranks weights by size, so the ones closest to zero go.
+      - id: b
+        text: Each weight that is negative, whatever its size
+        correct: false
+        feedback: The sign does not matter. A weight of $-0.9$ is large and changes the sum a lot, so it is kept.
+      - id: c
+        text: Each weight whose absolute value is above $\tau$
+        correct: false
+        feedback: That removes the largest weights, which change the output the most. Magnitude pruning removes the smallest.
+    solution: Magnitude pruning keeps $w$ when $|w|\ge\tau$ and sets it to zero otherwise, because a weight near zero changes any sum it is in the least.
+  - id: prnp-mag-self-explain
+    lesson_only: true
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: In the worked example, the layer is pruned at $\tau=0.2$. Why do $-0.05$, $0.02$ and $0.1$ become zero while $-0.4$ is kept?
+    options:
+      - id: a
+        text: Their absolute values are below $0.2$, and $|-0.4|=0.4$ is not
+        correct: true
+        feedback: Right. The rule compares each weight's size with the threshold.
+      - id: b
+        text: They are smaller than $0.2$ as signed numbers, and $-0.4$ is not
+        correct: false
+        feedback: As a signed number $-0.4$ is also smaller than $0.2$. The rule uses absolute values.
+      - id: c
+        text: Their products with the input $x=(2,1,1)$ are the smallest
+        correct: false
+        feedback: The rule looks only at the weights. It does not use any particular input.
+    solution: Magnitude pruning compares $|w|$ with $\tau$. The sizes $0.05$, $0.02$ and $0.1$ are below $0.2$, while $0.4$ is above it.
+  - id: prnp-mag-sparsity-template
+    dimension: implementation
+    type: numeric
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: A layer of an image classifier has {{=n}} weights. After magnitude pruning, {{=k}} of them are still nonzero. What is the layer's sparsity as a percentage? Give it to 1 decimal place.
+    params:
+      n:
+        min: 500
+        max: 2000
+        step: 500
+      k:
+        min: 100
+        max: 400
+        step: 100
+    answer_expr: (n - k) / n * 100
+    tolerance:
+      abs: 0.05
+    common_wrong:
+      - answer_expr: k / n * 100
+        category: misunderstood_definition
+        feedback: That is the percentage of weights kept. Sparsity is the percentage that are zero.
+    solution: The layer has {{=n}} − {{=k}} zero weights, so the sparsity is {{= (n - k) / n * 100 }}%.
+  - id: prnp-mag-threshold-read
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: This Python code prunes a list of weights from a text classifier. What does it print?
+    code: |
+      weights = [0.3, -0.02, -0.5, 0.15, 0.08, -0.25]
+      pruned = [w if abs(w) >= 0.2 else 0.0 for w in weights]
+      print(pruned.count(0.0))
+    answer: 3
+    tolerance: { abs: 0.000001 }
+    solution: The sizes $0.02$, $0.15$ and $0.08$ are below $0.2$, so those three weights become 0.0. The weights $-0.5$ and $-0.25$ are large in size and are kept.
+  - id: prnp-mag-output-change
+    dimension: implementation
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: A neuron in a text classifier has weights $w=(0.6,-0.05,-0.3,0.1)$ and bias $0$, and it receives the input $x=(1,4,2,3)$. Magnitude pruning with threshold $\tau=0.15$ sets every weight whose absolute value is below $\tau$ to zero. By how much does the neuron's weighted sum change? Give the new sum minus the old sum.
+    answer: -0.1
+    tolerance:
+      abs: 0.001
+    common_wrong:
+      - answer: 0.1
+        category: math_error
+        feedback: That is the old sum minus the new sum. The question asks for new minus old.
+      - answer: 0.5
+        category: misunderstood_definition
+        feedback: That also prunes $-0.3$, as if negative weights were small. Its size is $0.3$, above the threshold, so it stays.
+    solution: The old sum is $0.6-0.2-0.6+0.3=0.1$. Pruning zeroes $-0.05$ and $0.1$, so the new sum is $0.6-0.6=0$, a change of $-0.1$.
+  - id: prnp-mag-retrain
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: A team prunes 80% of an image classifier's weights by magnitude, and its test accuracy drops sharply. Following the train, prune, retrain method of Han et al., what should they do next?
+    options:
+      - id: a
+        text: Train the remaining weights again while the pruned weights stay at zero
+        correct: true
+        feedback: Right. Retraining lets the kept weights make up for the removed ones.
+      - id: b
+        text: Put the pruned weights back and train the whole model again
+        correct: false
+        feedback: That returns the full model, so nothing has been removed and nothing is saved.
+      - id: c
+        text: Reset the kept weights to random values and train them from scratch
+        correct: false
+        feedback: That throws away what the kept weights learned. The method retrains starting from the trained values.
+    solution: Han et al. train, prune, then retrain the remaining weights with the pruned ones held at zero. They found the retraining step critical for keeping accuracy.
+  - id: prnp-mag-language-model
+    dimension: transfer
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: A layer of a language model has the weights $(0.9,-0.02,0.4,-0.7,0.01,-0.15)$. The team wants magnitude pruning to zero exactly 3 of the 6 weights, a sparsity of 50%. Pruning zeroes every weight $w$ with $|w|<\tau$. Which threshold $\tau$ does this?
+    options:
+      - id: a
+        text: $\tau=0.1$
+        correct: false
+        feedback: Only $0.01$ and $0.02$ are below $0.1$ in size, so 2 weights are zeroed.
+      - id: b
+        text: $\tau=0.3$
+        correct: true
+        feedback: Right. The sizes $0.01$, $0.02$ and $0.15$ are below $0.3$, and $0.4$, $0.7$ and $0.9$ are not.
+      - id: c
+        text: $\tau=0.5$
+        correct: false
+        feedback: The weight $0.4$ is also below $0.5$, so 4 weights are zeroed.
+    solution: Sorted by size the weights are $0.01$, $0.02$, $0.15$, $0.4$, $0.7$ and $0.9$. Any threshold above $0.15$ and at most $0.4$ zeroes exactly three, and $0.3$ is the only option in that range.
+  - id: prn-struct-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: A weight matrix is stored densely, as a full table with every entry. Pruning sets half its entries to zero, scattered with no pattern, and the matrix stays dense. What happens to the work of multiplying it by an input vector?
+    options:
+      - id: a
+        text: It stays the same, because every entry is still read and multiplied
+        correct: true
+        feedback: Right. A dense multiply does not skip zeros, so scattered zeros save nothing.
+      - id: b
+        text: It halves, because half of the entries are now zero
+        correct: false
+        feedback: The zeros are still stored in the table, so they are still read and multiplied.
+      - id: c
+        text: It grows, because each entry must first be checked for zero
+        correct: false
+        feedback: A dense multiply does no such check. It treats a zero like any other number.
+    solution: In a dense matrix every entry is read from memory and multiplied, zero or not. A layer with 50% unstructured sparsity stored densely costs what it did before.
+  - id: prnp-struct-self-explain
+    lesson_only: true
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: In the worked example, why are the rows ranked by $\sum_j|w_j|$, the sum of absolute values, instead of the plain sum of their weights?
+    options:
+      - id: a
+        text: Absolute values stop positive and negative weights cancelling, so a row of large weights cannot look small
+        correct: true
+        feedback: Right. Row 3, $(-0.6,0.2,0.4)$, has a plain sum of $0$ but holds large weights.
+      - id: b
+        text: Absolute values make each row's total fit into 16 bits of storage
+        correct: false
+        feedback: The ranking has nothing to do with storage. It measures how large a row's weights are.
+      - id: c
+        text: Absolute values are needed so that the next layer's column can be deleted
+        correct: false
+        feedback: The next layer's column goes whichever rule picked the row. The ranking only decides which row that is.
+    solution: A plain sum lets $-0.6$ cancel $0.2+0.4$, so row 3 would look empty. Summing sizes measures how much the row's weights can change the outputs.
+  - id: prnp-struct-dense-zeros
+    dimension: implementation
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: A layer stores 16-bit weights. After unstructured pruning to 50% sparsity, it is saved in a format that keeps only the nonzero weights, each together with a 16-bit number giving its position. On average, how many bits does this format use per weight of the original layer?
+    answer: 16
+    tolerance:
+      abs: 0.001
+    common_wrong:
+      - answer: 8
+        category: misunderstood_definition
+        feedback: That counts only the 16-bit values of the kept half. Each kept weight also stores a 16-bit position.
+      - answer: 32
+        category: math_error
+        feedback: That is the cost of one kept weight with its position. Only half of the original weights are kept.
+    solution: Each kept weight takes $16+16=32$ bits, and half the weights are kept, so the average is $0.5\times32=16$ bits per original weight, the same as dense storage.
+  - id: prnp-struct-row-sizes
+    dimension: implementation
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A layer of a text classifier has 3 neurons. Row $i$ of its weight matrix holds neuron $i$'s weights: row 1 is $(0.3,-0.5,0.1)$, row 2 is $(-0.2,0.1,0.1)$ and row 3 is $(0.4,0.4,-0.6)$. Structured pruning removes the neuron whose row has the smallest sum of absolute weight values. Which neuron is removed? Answer 1, 2 or 3."
+    answer: 2
+    tolerance:
+      abs: 0.001
+    common_wrong:
+      - answer: 1
+        category: misunderstood_definition
+        feedback: Row 1 has the smallest plain sum, $-0.1$, because its negative weight cancels the others. Rank by the sum of sizes.
+    solution: The sums of sizes are $0.9$, $0.4$ and $1.4$, so neuron 2 has the smallest and is removed.
+  - id: prnp-struct-24-valid
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: A layer's weights are split into groups of 4 consecutive values. Which row of 8 weights follows 2:4 sparsity?
+    options:
+      - id: a
+        text: $(0.3,0,0,-0.2,0,0.5,0.1,0)$
+        correct: true
+        feedback: Right. Each group of 4 has exactly 2 zeros.
+      - id: b
+        text: $(0.3,0.1,-0.2,0,0,0,0,0.4)$
+        correct: false
+        feedback: Half of the 8 weights are zero, but the first group has only 1 zero. Every group needs at least 2.
+      - id: c
+        text: $(0,0.2,0,0,0.4,-0.1,0.3,0)$
+        correct: false
+        feedback: The first group is fine with 3 zeros, but the second group has only 1.
+    solution: 2:4 sparsity needs at least 2 zeros in every group of 4 consecutive weights. Only the first row has 2 zeros in both $(0.3,0,0,-0.2)$ and $(0,0.5,0.1,0)$.
+  - id: prnp-struct-24-bits-template
+    dimension: implementation
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A layer of a language model has {{=g}} groups of 4 consecutive 16-bit weights, pruned to 2:4 sparsity. It is stored in a 2:4 format: each group keeps its 2 nonzero values plus a 2-bit position for each of them. How many bits does the layer take in this format?"
+    params:
+      g:
+        min: 1000
+        max: 5000
+        step: 1000
+    answer_expr: g * 36
+    tolerance:
+      abs: 0.5
+    common_wrong:
+      - answer_expr: g * 32
+        category: math_error
+        feedback: That counts only the two 16-bit values. Each group also stores two 2-bit positions.
+      - answer_expr: g * 64
+        category: misunderstood_definition
+        feedback: That is the dense size, all 4 weights at 16 bits. The 2:4 format keeps only 2 values per group.
+    solution: Each group takes $2\times16+2\times2=36$ bits, so {{=g}} groups take {{= g * 36 }} bits.
+  - id: prnp-struct-latency
+    dimension: implementation
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: A chat model's 16-bit weights take 16 GB, and its GPU reads memory at 2,000 GB per second. With one request at a time, assume producing each new output token is limited by reading all the weights once. Structured pruning removes 25% of the weights and leaves smaller dense matrices. What is the new estimated inter-token latency (ITL) in milliseconds?
+    answer: 6
+    tolerance:
+      abs: 0.01
+    common_wrong:
+      - answer: 8
+        category: misunderstood_definition
+        feedback: That is the ITL before pruning. Structured pruning leaves smaller dense matrices, so fewer bytes are read.
+      - answer: 2
+        category: math_error
+        feedback: That is the time to read the removed quarter. The model still reads the remaining 12 GB each step.
+    solution: The weights shrink to $16\times0.75=12$ GB, and $12/2000=0.006$ s, so the ITL is about 6 ms, down from 8 ms.
+  - id: prnp-struct-transfer
+    dimension: transfer
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: A recommendation service runs a ranking model on GPUs whose matrix units, the parts of the chip that do matrix multiplies, skip zero weights only when they follow a 2:4 pattern. Timing measurements show the model's time goes to matrix multiplies. Each option prunes the model to 50% sparsity. Which is most likely to run faster than the original?
+    options:
+      - id: a
+        text: Pruning to 2:4 sparsity, with 2 of every 4 consecutive weights zero
+        correct: true
+        feedback: Right. The fixed pattern is the one these matrix units can skip.
+      - id: b
+        text: Unstructured magnitude pruning, keeping the dense matrix format
+        correct: false
+        feedback: Dense matrices are read and multiplied in full, so the scattered zeros save no time.
+      - id: c
+        text: Unstructured pruning, storing each kept weight with its position
+        correct: false
+        feedback: The positions cost extra bits and make reads irregular, which slows the multiply.
+    solution: The 2:4 pattern is fixed, so hardware built for it can skip the zeros. Scattered zeros are either multiplied anyway or need positions and irregular reads.
+  - id: prn-temp-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: In knowledge distillation, what are soft targets?
+    options:
+      - id: a
+        text: The probabilities a large trained teacher model gives, used as targets for training a smaller student
+        correct: true
+        feedback: Right. They carry the teacher's probabilities for every class.
+      - id: b
+        text: The one-hot true labels of the training examples, used as targets for training a smaller student
+        correct: false
+        feedback: Those are the hard targets. Soft targets come from the teacher's probabilities.
+      - id: c
+        text: The probabilities the small student model gives at temperature 1, used as targets for the teacher
+        correct: false
+        feedback: "Training goes the other way: the student learns to match the teacher."
+    solution: Soft targets are the teacher's output probabilities used as training targets for the student. Their small values for wrong classes show which classes the teacher finds alike.
+  - id: prnp-temp-self-explain
+    lesson_only: true
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: In the worked example, why does dividing the logits $(4,2,0)$ by $T=2$ give the carrot a larger probability?
+    options:
+      - id: a
+        text: It halves every gap between the logits, so the probabilities move closer to equal
+        correct: true
+        feedback: Right. Smaller gaps between logits mean probabilities closer together.
+      - id: b
+        text: It changes the order of the logits, so carrot moves up the ranking
+        correct: false
+        feedback: "Dividing by a positive number keeps the order: $(2,1,0)$ is still car, truck, carrot."
+      - id: c
+        text: It adds 2 to the carrot's logit while leaving the other logits alone
+        correct: false
+        feedback: Every logit is divided by the same $T$. The carrot's logit stays $0$.
+    solution: Only the differences between logits matter to softmax. Dividing by $T=2$ halves them, so the probabilities spread out from $(0.87,0.12,0.02)$ to $(0.67,0.24,0.09)$.
+  - id: prnp-temp-two-class-template
+    dimension: implementation
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: A teacher model gives the logits $z_1={{=a}}$ and $z_2=0$ for two classes. Find its probability for class 1 at temperature $T={{=T}}$. Give it to 2 decimal places.
+    params:
+      a:
+        min: 2
+        max: 6
+        step: 2
+      T:
+        min: 2
+        max: 4
+        step: 1
+    answer_expr: exp(a / T) / (exp(a / T) + 1)
+    tolerance:
+      abs: 0.006
+    common_wrong:
+      - answer_expr: exp(a) / (exp(a) + 1)
+        category: misunderstood_definition
+        feedback: That is the probability at $T=1$. Divide each logit by $T$ before the softmax.
+      - answer_expr: exp(a * T) / (exp(a * T) + 1)
+        category: math_error
+        feedback: That multiplies the logits by $T$, which sharpens the probabilities. Divide by $T$ instead.
+    solution: Divide by $T$ to get logits ${{= a / T }}$ and $0$. The probability is $e^{ {{= a / T }} }/(e^{ {{= a / T }} }+1)\approx{{= round(exp(a / T) / (exp(a / T) + 1), 2) }}$.
+  - id: prnp-temp-raise
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: A teacher model gives the probabilities $(0.87,0.12,0.02)$ for three classes at temperature $T=1$. Its logits are now divided by $T=5$ before the softmax. What happens to the three probabilities?
+    options:
+      - id: a
+        text: They move closer to equal and keep the same order
+        correct: true
+        feedback: Right. A higher temperature shrinks the gaps between logits but keeps their order.
+      - id: b
+        text: The largest grows and the two smaller ones shrink
+        correct: false
+        feedback: That sharpens the distribution, which happens for $T$ below 1.
+      - id: c
+        text: They stay the same, because softmax depends only on differences between logits
+        correct: false
+        feedback: Dividing by $T$ shrinks those differences, so the probabilities do change.
+    solution: Dividing every logit by $5$ shrinks the gaps between them, so the probabilities spread out toward equal. The order is unchanged because $T$ is positive.
+  - id: prnp-temp-mistake
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: A learner wants soft targets at temperature $T=2$ from a teacher's logits $(4,2,0)$. They multiply each logit by 2, getting $(8,4,0)$, then apply softmax. What went wrong?
+    options:
+      - id: a
+        text: The logits should be divided by $T$, and multiplying sharpens the probabilities instead
+        correct: true
+        feedback: Right. $(8,4,0)$ has bigger gaps, so car gets even more of the probability.
+      - id: b
+        text: Nothing, because both give the same probabilities when only differences matter
+        correct: false
+        feedback: Multiplying by 2 doubles the differences, so the probabilities change.
+      - id: c
+        text: The probabilities should be divided by $T$ after applying the softmax
+        correct: false
+        feedback: Then they would no longer add up to 1. The temperature divides the logits before the softmax.
+    solution: "Temperature divides the logits: $(4,2,0)/2=(2,1,0)$. Multiplying makes the gaps bigger and the distribution sharper, the opposite of what soft targets need."
+  - id: prnp-temp-code-read
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: This Python code computes a teacher model's probability for the first of two classes at two temperatures. What does it print?
+    code: |
+      e = 2.718281828459045
+      logits = [2, 0]
+      probs = []
+      for T in [1, 2]:
+          exps = [e ** (z / T) for z in logits]
+          probs.append(round(exps[0] / sum(exps), 2))
+      print(probs)
+    accept:
+      - "[0.88, 0.73]"
+      - "[0.88,0.73]"
+      - 0.88, 0.73
+    solution: At $T=1$ the probability is $e^2/(e^2+1)\approx0.88$. At $T=2$ the logits become $(1,0)$ and it is $e/(e+1)\approx0.73$, softer.
+  - id: prnp-temp-next-token
+    dimension: transfer
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: A large language model is the teacher for a small one. For a prompt ending in 'The cat sat on the', the teacher's logits for three candidate next tokens 'mat', 'sofa' and 'moon' are $(5,4,0)$. At $T=2$ its soft targets are about $(0.59,0.36,0.05)$. Compared with these, what do soft targets at $T=100$ tell the student?
+    options:
+      - id: a
+        text: The three tokens get almost equal probability, so the targets barely show that 'sofa' fits better than 'moon'
+        correct: true
+        feedback: Right. At $T=100$ the logits become $(0.05,0.04,0)$, giving about $(0.34,0.34,0.32)$.
+      - id: b
+        text: "'moon' becomes the most likely token, because a high temperature reverses the order of the logits"
+        correct: false
+        feedback: Dividing by a positive temperature keeps the order, so 'mat' stays most likely.
+      - id: c
+        text: The same probabilities as at $T=2$, because temperature only rescales the logits and leaves the softmax alone
+        correct: false
+        feedback: Rescaling the logits changes the gaps between them, so the probabilities change.
+    solution: At $T=100$ the logits shrink to $(0.05,0.04,0)$ and the probabilities are about $(0.34,0.34,0.32)$. They are nearly equal, so the ratios that tell the student which tokens are alike almost vanish.
+  - id: prn-student-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: A student model has finished training by knowledge distillation from a larger teacher. What runs when the service answers a request?
+    options:
+      - id: a
+        text: Only the student, at temperature 1
+        correct: true
+        feedback: Right. The teacher was only needed during training.
+      - id: b
+        text: The teacher first, then the student at the training temperature
+        correct: false
+        feedback: The teacher's soft targets are only needed for training. Serving uses the student alone.
+      - id: c
+        text: Both models, with their probabilities averaged
+        correct: false
+        feedback: Running the teacher would keep its full cost. Distillation is meant to replace it.
+    solution: After training, the student runs alone at $T=1$ like any classifier, so its own size sets the inference cost.
+  - id: prnp-student-self-explain
+    lesson_only: true
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: In the worked example, why is the soft loss multiplied by $T^2=4$ before it is added to the hard loss?
+    options:
+      - id: a
+        text: Soft-target gradients scale like $1/T^2$, so $T^2$ keeps the soft and hard parts in proportion
+        correct: true
+        feedback: Right. Without it, the soft part's gradients would shrink as $T$ grows.
+      - id: b
+        text: The student's probabilities were found at $T=2$ and must be squared to return to $T=1$
+        correct: false
+        feedback: Squaring probabilities does not change their temperature. The factor scales the loss.
+      - id: c
+        text: The factor 4 turns the natural log into a log in base 2
+        correct: false
+        feedback: The factor comes from the temperature, not from a change of log base.
+    solution: Hinton et al. show the soft gradients scale like $1/T^2$. Multiplying the soft loss by $T^2$ keeps its share of the gradient steady when $T$ changes.
+  - id: prnp-student-soft-loss
+    dimension: implementation
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: A teacher model's soft targets for two classes are $p=(0.8,0.2)$, and a student's probabilities at the same temperature are $q=(0.6,0.4)$. Compute the soft distillation loss, the cross-entropy of the student's probabilities against the teacher's, using natural logs. Give it to 2 decimal places.
+    answer: 0.592
+    tolerance:
+      abs: 0.006
+    common_wrong:
+      - answer: 0.778
+        category: misunderstood_definition
+        feedback: That swaps the roles, weighting the logs of $p$ by $q$. The teacher's probabilities weight the logs of the student's.
+      - answer: 0.511
+        category: misunderstood_definition
+        feedback: That is $-\ln0.6$, the loss for a one-hot label. Soft targets weight both classes.
+    solution: $H(p,q)=-(0.8\ln0.6+0.2\ln0.4)\approx0.41+0.18=0.59$.
+  - id: prnp-student-gradient-template
+    dimension: implementation
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: A spam classifier is being distilled at temperature $T={{=T}}$. The teacher's soft target for the class 'spam' is $p={{=p}}$, and the student's probability for 'spam' at the same temperature is $q={{=q}}$. Find the gradient of the soft cross-entropy loss with respect to the student's logit for 'spam', to 3 decimal places.
+    params:
+      T:
+        min: 2
+        max: 5
+        step: 1
+      p:
+        min: 0.5
+        max: 0.9
+        step: 0.1
+      q:
+        min: 0.1
+        max: 0.4
+        step: 0.1
+    answer_expr: (q - p) / T
+    tolerance:
+      abs: 0.0006
+    common_wrong:
+      - answer_expr: q - p
+        category: math_error
+        feedback: That is the gradient without the temperature. Logits are divided by $T$, so the gradient is too.
+      - answer_expr: (p - q) / T
+        category: math_error
+        feedback: The subtraction is the student's probability minus the teacher's.
+    solution: The gradient is $(q-p)/T=({{=q}}-{{=p}})/{{=T}}\approx{{= round((q - p) / T, 3) }}$, negative, so a step against it raises the student's spam logit.
+  - id: prnp-student-t-squared
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: A team distils a classifier at temperature $T=10$ using the loss $0.9\,H(p,q)+0.1\,(-\ln q_{\text{true}})$, where $H(p,q)$ is the cross-entropy against the teacher's soft targets and $-\ln q_{\text{true}}$ is the hard-label loss at $T=1$. The hard labels dominate training. What explains this?
+    options:
+      - id: a
+        text: At a temperature this high, soft-target gradients scale roughly like $1/T^2$, so at $T=10$ they are about 100 times smaller without a factor $T^2$
+        correct: true
+        feedback: Right. Multiplying the soft loss by $T^2=100$ restores the balance.
+      - id: b
+        text: At $T=10$ the teacher's soft targets become one-hot, so they add nothing beyond the labels
+        correct: false
+        feedback: A higher temperature makes the targets softer, closer to equal, not one-hot.
+      - id: c
+        text: Cross-entropy cannot compare two probability distributions, so the soft term gives no gradient
+        correct: false
+        feedback: Cross-entropy $H(p,q)$ compares two distributions, and its gradient is $(q-p)/T$.
+    solution: Hinton et al. note the soft gradients scale like $1/T^2$. At $T=10$ that is a factor of 100, so the soft loss should be multiplied by $T^2$.
+  - id: prnp-student-deploy
+    dimension: implementation
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: A teacher language model with 8 billion 16-bit weights is distilled into a student with 2 billion 16-bit weights, and only the student is served. With one request at a time, producing each new output token is limited by reading all the served model's weights once, at 2,000 GB per second, where 1 GB is $10^9$ bytes. What is the estimated inter-token latency (ITL) in milliseconds?
+    answer: 2
+    tolerance:
+      abs: 0.01
+    common_wrong:
+      - answer: 8
+        category: misunderstood_definition
+        feedback: That is the teacher's ITL. After distillation only the student runs.
+      - answer: 10
+        category: misunderstood_definition
+        feedback: That reads both models. The teacher only runs during training.
+      - answer: 1
+        category: math_error
+        feedback: That uses 1 byte per weight. A 16-bit weight is 2 bytes.
+    solution: The student's weights take $2\times10^9\times2=4$ GB, and $4/2000=0.002$ s, so the ITL is about 2 ms.
+  - id: prnp-student-choose
+    dimension: transfer
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: A team serves a large sentiment classifier and wants a model with fewer layers that is cheaper to run. They have plenty of reviews without labels. Which approach fits?
+    options:
+      - id: a
+        text: Train the fewer-layer model to match the large model's soft targets on those reviews
+        correct: true
+        feedback: Right. Distillation trains a new, smaller architecture, and the soft loss needs only the teacher's outputs.
+      - id: b
+        text: Prune the large model's smallest weights by magnitude and keep its dense matrices
+        correct: false
+        feedback: Pruning keeps the same layers, and scattered zeros in dense matrices save no time.
+      - id: c
+        text: Divide the large model's logits by a temperature above 1 when serving requests
+        correct: false
+        feedback: Temperature changes the probabilities, but the large model still does all its work.
+    solution: Distillation trains a separate student with an architecture chosen in advance. The soft loss compares it with the teacher's probabilities, so unlabelled reviews can serve as training inputs.
+  - id: prnr-prune-vs-distill
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: An ML team compares two ways to shrink a trained classifier for serving. Which description of them is correct?
+    options:
+      - id: a
+        text: Pruning sets some of the trained model's weights to zero, and distillation trains a separate smaller model to match its probabilities
+        correct: true
+        feedback: Right. Pruning edits the model you have, and distillation trains a new one.
+      - id: b
+        text: Pruning trains a separate smaller model to match its probabilities, and distillation sets some of the trained model's weights to zero
+        correct: false
+        feedback: The two are swapped.
+      - id: c
+        text: Pruning and distillation both lower the softmax temperature of the trained model when it serves requests
+        correct: false
+        feedback: Neither works by changing the serving temperature. Distillation uses temperature only during training.
+    solution: Pruning removes weights from the trained model itself. Distillation trains a student model to match the teacher's soft targets.
+  - id: prnr-retrain-zero
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: A team uses train, prune, retrain on an image classifier. During the retraining stage, what happens to the weights that were pruned?
+    options:
+      - id: a
+        text: They stay at zero while the other weights are trained
+        correct: true
+        feedback: Right. Pruned weights are removed for good, and the rest adapt.
+      - id: b
+        text: They are trained again along with the other weights
+        correct: false
+        feedback: Then they could grow back and the model would no longer be sparse.
+      - id: c
+        text: They are given new random values and trained again
+        correct: false
+        feedback: Pruned weights are held at zero, so the model keeps its sparsity.
+    solution: Pruning sets weights to zero and keeps them there. Retraining adjusts only the remaining weights to recover accuracy.
+  - id: prnr-prune-count
+    dimension: implementation
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: A layer of a speech-recognition model has the 8 weights $(0.3,-0.05,0.02,-0.4,0.09,0.6,-0.08,0.01)$. Magnitude pruning sets every weight whose absolute value is below $0.1$ to zero. What is the layer's sparsity as a percentage?
+    answer: 62.5
+    tolerance:
+      abs: 0.01
+    common_wrong:
+      - answer: 37.5
+        category: misunderstood_definition
+        feedback: That is the percentage of weights kept. Sparsity is the percentage that are zero.
+      - answer: 50
+        category: misunderstood_definition
+        feedback: That leaves $-0.08$ in. Its size, $0.08$, is below $0.1$, so it is zeroed too.
+    solution: Five weights, $-0.05$, $0.02$, $0.09$, $-0.08$ and $0.01$, are below $0.1$ in size, so the sparsity is $5/8=62.5\%$.
+  - id: prnr-soft-target
+    dimension: implementation
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: A teacher image classifier gives the logits $(2,0,0)$ for three classes. What is its probability for the first class at temperature $T=2$? Give it to 2 decimal places.
+    answer: 0.576
+    tolerance:
+      abs: 0.006
+    common_wrong:
+      - answer: 0.787
+        category: misunderstood_definition
+        feedback: That is the probability at $T=1$. Divide the logits by $T$ first.
+      - answer: 0.333
+        category: math_error
+        feedback: Dividing by $T$ shrinks the gaps but does not remove them, so the first class still leads.
+    solution: Dividing by 2 gives $(1,0,0)$, so the probability is $e/(e+2)\approx2.718/4.718\approx0.58$.
+  - id: prnr-transfer-no-sparse
+    dimension: transfer
+    type: mc
+    role: review
+    difficulty: 3
+    est_minutes: 2
+    prompt: A content-moderation model must answer faster, and its servers multiply every stored weight, including zeros, whatever pattern the zeros form. Which kind of pruning can make it faster there?
+    options:
+      - id: a
+        text: Removing whole neurons, so each layer becomes a smaller dense matrix
+        correct: true
+        feedback: Right. Smaller dense matrices mean fewer reads and multiplies with ordinary dense code.
+      - id: b
+        text: Unstructured magnitude pruning, keeping the layers as dense matrices
+        correct: false
+        feedback: The zeros are still read and multiplied, so the time stays the same.
+      - id: c
+        text: 2:4 pruning, keeping 2 of every 4 consecutive weights
+        correct: false
+        feedback: The 2:4 speedup needs matrix units that skip the pattern, which these servers do not have.
+    solution: Structured pruning leaves a smaller dense matrix, which any dense multiply runs faster. The other patterns save time only on hardware that skips zero weights.
+  - id: prnr-transfer-low-t
+    dimension: transfer
+    type: mc
+    role: review
+    difficulty: 3
+    est_minutes: 2
+    prompt: A team distils a large translation model at temperature $T=1$. For most training sentences the teacher gives about $0.99$ to its top next token and tiny values to the rest. What is the likely problem, and the fix?
+    options:
+      - id: a
+        text: The soft targets are nearly one-hot, so they add little beyond the labels; raise $T$ above 1
+        correct: true
+        feedback: Right. A higher temperature makes the small probabilities visible to the student.
+      - id: b
+        text: At $T=1$ the student will run slower when serving; raise $T$ so the student is faster
+        correct: false
+        feedback: Temperature does not change how much work a model does. Only its size does.
+      - id: c
+        text: At $T=1$ the teacher's ranking of the tokens is wrong; lower $T$ to fix the order
+        correct: false
+        feedback: Dividing the logits by any positive temperature keeps their order.
+    solution: With $0.99$ on the top token, the soft targets carry almost only the answer. Raising $T$ softens them so the student can learn which other tokens the teacher finds plausible.
+  - id: prnp-recall-magnitude-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: prn-magnitude
+    difficulty: 1
+    est_minutes: 1
+    prompt: In one or two sentences, what does magnitude pruning do to a trained model's weights, and what is the model's sparsity afterwards?
+    rubric:
+      - id: zero
+        criterion: Explain that it sets every weight whose absolute value is below a chosen threshold to zero, and keeps it at zero.
+        weight: 1
+        required: true
+      - id: sparsity
+        criterion: Explain that sparsity is the fraction of the model's weights that are zero.
+        weight: 1
+        required: true
+    exemplar: Magnitude pruning sets every weight whose absolute value is below a threshold to zero and keeps it there. The sparsity is the fraction of weights that are zero.
+  - id: prnp-recall-magnitude-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: prn-magnitude
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: Which method shrinks a trained model by setting individual weights to zero when their absolute value is below a threshold?
+    options:
+      - id: a
+        text: Magnitude pruning
+        correct: true
+        feedback: Right. It removes individual weights by size.
+      - id: b
+        text: Structured pruning of rows
+        correct: false
+        feedback: That removes whole rows of a weight matrix, one neuron at a time.
+      - id: c
+        text: Knowledge distillation
+        correct: false
+        feedback: That trains a separate smaller model to match a larger model's probabilities.
+    solution: Magnitude pruning keeps $w$ when $|w|\ge\tau$ and sets it to zero otherwise.
+  - id: prnp-recall-magnitude-formula
+    dimension: conceptual
+    type: text
+    role: recall
+    knowledge_point: prn-magnitude
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: Fill in the blank. Magnitude pruning with threshold $\tau>0$ keeps a weight $w$ when ____, and sets it to zero otherwise. Type the condition in symbols, writing `tau` for $\tau$ and `>=` for at least.
+    accept:
+      - "|w| >= tau"
+      - "|w|>=tau"
+      - abs(w) >= tau
+      - abs(w)>=tau
+      - "|w| ≥ τ"
+      - "|w|≥τ"
+      - "|w| >= τ"
+      - "|w|>=τ"
+      - tau <= |w|
+      - tau<=|w|
+    regex: ^\s*(\|\s*w\s*\||abs\(\s*w\s*\))\s*(>=|≥)\s*(tau|τ)\s*$
+    solution: A weight is kept when its size is at least the threshold, $|w|\ge\tau$.
+  - id: prnp-recall-structure-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: prn-structure
+    difficulty: 1
+    est_minutes: 1
+    prompt: In one or two sentences, how does structured pruning differ from unstructured pruning, and why can structured pruning speed up a model directly?
+    rubric:
+      - id: groups
+        criterion: Explain that unstructured pruning removes individual weights anywhere, while structured pruning removes whole groups of weights such as rows.
+        weight: 1
+        required: true
+      - id: speed
+        criterion: Explain that removing whole rows leaves a smaller dense matrix, so the saved reads and multiplies are real.
+        weight: 1
+        required: true
+    exemplar: Unstructured pruning removes single weights anywhere, while structured pruning removes whole groups such as rows. Removing rows leaves a smaller dense matrix, so fewer numbers are read and multiplied.
+  - id: prnp-recall-structure-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: prn-structure
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: Which pruning pattern requires at least 2 zeros in every group of 4 consecutive weights?
+    options:
+      - id: a
+        text: 2:4 sparsity
+        correct: true
+        feedback: Right. It fixes the pattern so matching hardware can skip the zeros.
+      - id: b
+        text: Structured pruning of rows
+        correct: false
+        feedback: That removes whole rows. It sets no rule about groups of 4.
+      - id: c
+        text: Unstructured magnitude pruning
+        correct: false
+        feedback: That removes weights wherever they are small, with no fixed pattern.
+    solution: 2:4 sparsity keeps at most 2 of every 4 consecutive weights, giving 50% sparsity in a fixed pattern.
+  - id: prnp-recall-structure-storage
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: prn-structure
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: Pruning leaves half of a layer's weights at zero. Which way of storing the layer makes the reads and multiplies smaller without storing any positions?
+    options:
+      - id: a
+        text: Removing whole rows of zeros to leave a smaller dense matrix
+        correct: true
+        feedback: Right. A smaller dense matrix needs no positions.
+      - id: b
+        text: Keeping all the zeros in the original dense matrix
+        correct: false
+        feedback: Every entry, zero or not, is still read and multiplied.
+      - id: c
+        text: Storing each nonzero weight together with its position
+        correct: false
+        feedback: That stores positions, and the irregular reads slow the multiply.
+    solution: Only removing whole rows shrinks the dense matrix itself, so the savings need no positions.
+  - id: prnp-recall-temperature-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: prn-temperature
+    difficulty: 1
+    est_minutes: 1
+    prompt: In one or two sentences, what is knowledge distillation, and what are soft targets?
+    rubric:
+      - id: distill
+        criterion: Explain that it trains a smaller student model to match the output probabilities of a larger trained teacher model.
+        weight: 1
+        required: true
+      - id: soft
+        criterion: Explain that soft targets are the teacher's probabilities used as the training targets.
+        weight: 1
+        required: true
+    exemplar: Knowledge distillation trains a small student model to match the output probabilities of a large trained teacher. The teacher's probabilities used as training targets are the soft targets.
+  - id: prnp-recall-temperature-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: prn-temperature
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: In knowledge distillation, what are the hard targets?
+    options:
+      - id: a
+        text: The one-hot true labels of the training examples
+        correct: true
+        feedback: Right. Hard targets give all the probability to the true class.
+      - id: b
+        text: The teacher's probabilities with the logits divided by a temperature
+        correct: false
+        feedback: Those are soft targets.
+      - id: c
+        text: The student's probabilities at temperature 1
+        correct: false
+        feedback: Those are the student's outputs, which are compared with the targets.
+    solution: Hard targets are the one-hot labels. Soft targets are the teacher's probabilities.
+  - id: prnp-recall-temperature-formula
+    dimension: conceptual
+    type: expression
+    role: recall
+    knowledge_point: prn-temperature
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: A model gives the logits $a$ and $b$ for two classes. Write its probability for the first class at temperature $T$. Use `exp(...)` for powers of $e$ and `/` for division.
+    answer: exp(a/T)/(exp(a/T)+exp(b/T))
+    variables:
+      a:
+        - -3
+        - 3
+      b:
+        - -3
+        - 3
+      T:
+        - 0.5
+        - 5
+    solution: "Divide each logit by $T$, then apply softmax: $e^{a/T}/(e^{a/T}+e^{b/T})$."
+  - id: prnp-recall-student-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: prn-student
+    difficulty: 1
+    est_minutes: 1
+    prompt: In one or two sentences, what is the distillation loss, and why is its soft part multiplied by $T^2$?
+    rubric:
+      - id: loss
+        criterion: Explain that it is a weighted average of the cross-entropy against the teacher's soft targets at temperature T and the ordinary cross-entropy with the true labels at temperature 1.
+        weight: 1
+        required: true
+      - id: t2
+        criterion: Explain that the soft-target gradients scale like 1/T², so multiplying by T² keeps the soft and hard parts in proportion.
+        weight: 1
+        required: true
+    exemplar: The distillation loss is a weighted average of the cross-entropy against the teacher's soft targets at temperature $T$ and the hard-label cross-entropy at $T=1$. The soft part is multiplied by $T^2$ because its gradients scale like $1/T^2$.
+  - id: prnp-recall-student-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: prn-student
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: In knowledge distillation, which loss term compares the student's probabilities with the teacher's soft targets?
+    options:
+      - id: a
+        text: The cross-entropy $H(p,q)$ at the training temperature $T$
+        correct: true
+        feedback: Right. This is the soft loss.
+      - id: b
+        text: The cross-entropy $-\ln q_{\text{true}}$ at temperature 1
+        correct: false
+        feedback: That is the hard loss, which uses the true label.
+      - id: c
+        text: The sum of the weights' sizes in each row
+        correct: false
+        feedback: That ranks rows for structured pruning. It is not a training loss.
+    solution: The soft loss is $H(p,q)=-\sum_i p_i\ln q_i$ at temperature $T$. The hard loss uses the true label at $T=1$.
+  - id: prnp-recall-student-formula
+    dimension: conceptual
+    type: expression
+    role: recall
+    knowledge_point: prn-student
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: A student is distilled at temperature $T$ with weight $a$ on the soft part. Its soft loss is $S$ and its hard-label loss is $D$. Write the total distillation loss. Type `*` for multiplication and `^` for powers.
+    answer: a*T^2*S+(1-a)*D
+    variables:
+      a:
+        - 0
+        - 1
+      T:
+        - 1
+        - 10
+      S:
+        - 0
+        - 3
+      D:
+        - 0
+        - 3
+    solution: The loss is $aT^2S+(1-a)D$, a weighted average with the soft part multiplied by $T^2$.
+  - id: prn-explain
+    dimension: conceptual
+    type: explain
+    role: core
+    difficulty: 3
+    est_minutes: 5
+    prompt: You must cut the inference cost of a large image classifier. Explain how magnitude pruning with retraining works, why pruning it to 50% scattered zeros may not make it faster, and how distillation uses a temperature to train a smaller student.
+    rubric:
+      - id: prune
+        criterion: Explain that magnitude pruning sets weights whose absolute value is below a threshold to zero, then retrains the remaining weights while the pruned ones stay at zero.
+        weight: 1
+        required: true
+      - id: speed
+        criterion: Explain that scattered zeros in a dense matrix are still stored, read and multiplied, so the memory read and the work per request do not drop.
+        weight: 1
+        required: true
+      - id: distill
+        criterion: Explain that the student is trained to match the teacher's probabilities computed with the logits divided by a temperature above 1, which softens them.
+        weight: 1
+        required: true
+      - id: deploy
+        criterion: Mention that after training only the student runs, at temperature 1.
+        weight: 1
+        required: false
+    exemplar: "Magnitude pruning zeroes every weight whose absolute value is below a threshold, then retrains the remaining weights with the pruned ones held at zero to recover accuracy. If the zeros are scattered and the matrices stay dense, every entry is still read and multiplied, so nothing gets faster. Removing whole rows leaves smaller dense matrices, and a 2:4 pattern lets matching hardware skip the zeros. Distillation trains a smaller student to match the teacher's soft targets: the teacher's logits are divided by a temperature above 1 before the softmax, which spreads the probabilities out so the student sees which wrong classes are close. After training, only the student runs, at temperature 1."

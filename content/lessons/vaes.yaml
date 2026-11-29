@@ -1,0 +1,279 @@
+concept: vaes
+version: 1
+objective: |
+  **Goal:** explain how a variational autoencoder reconstructs and generates data, and compute its training score and Gaussian latent samples.
+recap:
+  - concept: autoencoders
+    text: An encoder maps an input to a latent code, a shorter representation that a decoder uses to rebuild the input.
+  - concept: maximum-likelihood
+    text: Maximum likelihood chooses the model settings that make the observed data most likely. The same settings give the highest log-likelihood.
+  - concept: information-theory
+    text: KL divergence measures how one probability distribution differs from another. It is never negative and is zero when the distributions match.
+  - concept: gaussian-distribution
+    text: A Gaussian's mean sets the centre of its bell, and its standard deviation sets the spread. The variance is the square of the standard deviation.
+where_this_fits: |
+  ### What is a variational autoencoder?
+
+  A **variational autoencoder**, or **VAE**, is a probabilistic model that generates data from hidden codes. Its encoder learns to approximate the model's distribution of codes given an observed input. For example, it can describe the possible codes for an image with a bell curve. **Variational** refers to fitting that approximation by optimising a training score.
+
+  An ordinary autoencoder learns to copy an input through a code. A VAE also has a starting distribution of codes. Drawing from it lets the VAE generate an example without an input image.
+knowledge_points:
+  - id: vae-probabilistic-model
+    key_prereqs: [autoencoders, probability-basics]
+    title: Find codes and generate images
+    tldr: |
+      - The encoder takes an image and gives a distribution over possible codes.
+      - The decoder takes a code and gives a distribution over possible images.
+      - To generate an image from scratch, draw a code from a distribution chosen in advance. Then draw an image using the chances the decoder gives for that code.
+    explain: |
+      ### Which codes could explain an image?
+
+      The encoder describes how likely different codes are for an image. The decoder describes how likely different images are for a code. Call the observed image $x$ and a possible **latent code** $z$. The code is latent, or hidden, because the training data contain only the images.
+
+      We write $p$ for the prior, decoder and true posterior below, and $q$ for the encoder. A **discrete** variable has separate possible values, each with its own probability. A continuous variable has a density, the height of its probability curve. A bar means “given,” so $p(x\mid z)$ describes images given a code.
+
+      - The **prior** $p(z)$ is the model's distribution of codes before seeing an input.
+      - The **decoder** specifies $p(x\mid z)$, the model's distribution of images for a given code.
+      - The **true posterior** $p(z\mid x)$ describes which codes could explain the observed image under the model. For discrete images, imagine keeping model draws that produce $x$ and looking at their codes. It can be hard to calculate this distribution, so the encoder gives an **approximate posterior** $q(z\mid x)$ directly from the image.
+
+      ### Two ways to reach the decoder
+
+      A toy model generates two tiny icons, a dot and a stripe. Its prior gives codes $a$ and $b$ equal chances. For a stripe, imagine the encoder estimates a $2/3$ chance of $b$ and $1/3$ of $a$. Draw from that estimate for reconstruction or from the prior for generation. If you draw $b$, the decoder gives a $3/4$ chance of a stripe and a $1/4$ chance of a dot. A reconstruction draw can still give a dot. In training we'll score the original stripe using the decoder's $3/4$.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 179" aria-label="For reconstruction, an input image goes to the encoder and a code is drawn. For generation, a code is drawn from the prior. Both routes send the drawn code to the decoder, which gives the probabilities used to draw an image.">
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
+      <rect x="8" y="32" width="134" height="43" rx="5" fill-opacity="0" stroke="#3b82f6" />
+      <rect x="8" y="119" width="134" height="38" rx="5" fill-opacity="0" stroke="#10b981" />
+      <rect x="166" y="58" width="83" height="43" rx="5" fill-opacity="0" stroke="#d4d4d4" />
+      <rect x="272" y="58" width="100" height="43" rx="5" fill-opacity="0" stroke="#d4d4d4" />
+      <path d="M142 53 H153 V70 H165 M159 65 L165 70 L159 75" fill-opacity="0" stroke="#3b82f6" />
+      <path d="M142 138 H153 V89 H165 M159 84 L165 89 L159 94" fill-opacity="0" stroke="#10b981" />
+      <path d="M249 80 H271 M265 75 L271 80 L265 85 M322 101 V130 M317 124 L322 130 L327 124" fill-opacity="0" stroke="#737373" />
+      <text x="75" y="22" text-anchor="middle">Reconstruction</text>
+      <text x="75" y="50" text-anchor="middle">Input image</text>
+      <text x="75" y="67" text-anchor="middle">through encoder</text>
+      <text x="75" y="109" text-anchor="middle">Generation</text>
+      <text x="75" y="143" text-anchor="middle">Prior</text>
+      <text x="207.5" y="85" text-anchor="middle">Draw code</text>
+      <text x="322" y="85" text-anchor="middle">Decoder</text>
+      <text x="322" y="151" text-anchor="middle">Draw image</text>
+      <text x="322" y="168" text-anchor="middle">using its chances</text>
+      </g>
+      </svg>
+      ```
+
+      The **marginal likelihood** $p(x)$ is the overall likelihood of an image when the code comes from the prior. It tells us how well the generation process explains an image we observed. For each code, multiply its prior probability by the decoder's chance of a stripe for that code, then add the contributions.
+    worked: |
+      Let's find the chance of a stripe when we draw from the prior and then the decoder. Codes $a$ and $b$ are equally likely under the prior. The decoder gives a stripe probability $1/4$ with $a$ and $3/4$ with $b$.
+
+      1. **Find the chance of code $a$ and a stripe.** Multiply the chance of drawing $a$ by the chance of drawing a stripe given $a$.
+         $$\frac12\cdot\frac14=\frac18$$
+      2. **Find the chance of code $b$ and a stripe.** The two codes are equally likely under the prior. The decoder produces stripes more often with $b$.
+         $$\frac12\cdot\frac34=\frac38$$
+      3. **Add the two routes.** Either code can give us a stripe.
+         $$p(\text{stripe})=\frac18+\frac38=\frac12$$
+      4. **Find the chance of code $b$ given a stripe.** Restrict attention to stripe draws. Divide the chance of draws that were both $b$ and a stripe by the total chance of draws that were stripes.
+         $$p(b\mid\text{stripe})=\frac{3/8}{1/2}=\frac34$$
+
+      The encoder's estimate of $2/3$ is close to the true posterior of $3/4$ for $b$. We could check it by adding two contributions. For a continuous code, finding the overall stripe chance means averaging decoder chances along the whole code number line, weighted by the prior density. That can be hard to calculate. The next step introduces a score that lets us train the encoder without calculating the true posterior first.
+    problems:
+      [
+        vaes-distributions,
+        vaes-worked-routes,
+        vaes-icon-likelihood,
+        vaes-icon-template,
+        vaes-generate-icons,
+        vaes-rebuild-glyph,
+        vaes-new-audio,
+      ]
+  - id: vae-training-bound
+    key_prereqs: [maximum-likelihood, information-theory]
+    title: Score how well the VAE explains an image
+    tldr: |
+      - Use the encoder to draw codes for an image. Ask the decoder to score the observed image for each code.
+      - The encoder pays a penalty for moving its distribution away from the prior.
+      - The resulting score can reach the model's log-likelihood for the input or fall below it.
+    explain: |
+      ### Score the observed image
+
+      The **evidence lower bound**, or **ELBO**, is a training score at or below $\ln p(x)$. Here **evidence** means the marginal likelihood $p(x)$. We can estimate the ELBO using encoder draws even when $p(x)$ is hard to compute. Raising the ELBO raises the floor on $\ln p(x)$, and the gap can change.
+
+      To get the **reconstruction term**, keep the image fixed and average its decoder log scores over encoder codes. For the stripe, this gives $\tfrac13\ln(1/4)+\tfrac23\ln(3/4)$.
+
+      The **KL term** penalises a difference between the encoder and prior. It discourages relying on codes that generation would rarely use.
+
+      Write the ELBO as $\mathcal L(x)$. Here $\mathbb E$ denotes an average and $z\sim q(z\mid x)$ says $z$ is drawn from the encoder's distribution.
+
+      $$\mathcal L(x)=\mathbb E_{z\sim q(z\mid x)}[\ln p(x\mid z)]-\mathrm{KL}(q(z\mid x)\Vert p(z))$$
+
+      KL averages the log of a ratio. The distribution before the double bar supplies the numerator and the weights. The distribution after it supplies the denominator. Use probabilities for discrete codes and densities for continuous codes. Both terms use natural logs.
+
+      ### What makes it a bound?
+
+      Let's find the gap $\ln p(x)-\mathcal L(x)$ by comparing the encoder with the true posterior.
+
+      1. Use the stripe calculation in symbols. The true posterior is $p(z)p(x\mid z)/p(x)$. Take logs.
+         $$\ln p(z\mid x)=\ln p(z)+\ln p(x\mid z)-\ln p(x)$$
+      2. Before averaging for the KL, expand its log ratio.
+         $$\begin{aligned}
+         \ln q(z\mid x)-\ln p(z\mid x)
+           &=\ln q(z\mid x)-\ln p(z)\\
+           &\quad-\ln p(x\mid z)+\ln p(x).
+         \end{aligned}$$
+      3. Average over encoder draws. The first two logs become KL to the prior. The third becomes minus the reconstruction term. Together they give $-\mathcal L(x)$. The last term stays $\ln p(x)$ because the image is fixed. Rearranging gives
+         $$\ln p(x)=\mathcal L(x)+\mathrm{KL}(q(z\mid x)\Vert p(z\mid x))$$
+
+      This KL is nonnegative. When the encoder matches the true posterior, the KL is zero and the bound reaches $\ln p(x)$.
+    worked: |
+      Imagine two trained versions of a VAE with a continuous code. Both versions score the same stripe. Suppose version A gets an average decoder log score of $-2$ and a KL penalty of $3$. Version B gets a score of $-3$ and a penalty of $1$.
+
+      1. **Score setting A.** Start with its decoder score and subtract the penalty for moving its encoder distribution away from the prior.
+         $$\mathcal L_A=-2-3=-5$$
+      2. **Score setting B.** Apply the same rule to the other setting.
+         $$\mathcal L_B=-3-1=-4$$
+
+      Training favours the higher score, so B wins. A's better reconstruction score did not make up for its larger penalty.
+    problems:
+      [
+        vaes-bound-meaning,
+        vaes-worked-setting,
+        vaes-elbo-template,
+        vaes-bound-gap,
+        vaes-bound-kl-order,
+        vaes-rank-scores,
+      ]
+  - id: vae-sample-a-code
+    key_prereqs: [gaussian-distribution]
+    title: Draw a code from a bell curve
+    tldr: |
+      - The encoder can give a bell-shaped distribution by choosing a centre and spread.
+      - To sample a code, draw a number from a fixed bell curve. Scale the number by the encoder's spread and add the encoder's centre.
+      - We can reuse the same random number to see how changing the encoder changes the sampled code.
+    explain: |
+      ### Stretch and shift a Gaussian draw
+
+      Imagine an icon decoder that gives a chance of a stripe for every value on a number line. The encoder describes its code distribution with mean $\mu$ and positive standard deviation $\sigma$. We write $\mathcal N(\mu,\sigma^2)$ for this Gaussian. Choosing an explicit formula for the draw lets us see how the sampled code changes when the mean or spread changes.
+
+      **Reparameterization** means expressing a sample as a function of the numbers that specify its distribution and a random draw from a fixed distribution. For a Gaussian code, draw a number $\epsilon$ (epsilon) from the **standard Gaussian** $\mathcal N(0,1)$, whose mean is zero and standard deviation is one. We call this number noise because it supplies the randomness. Then compute the code $z$.
+
+      $$z=\mu+\sigma\epsilon$$
+
+      Scaling by $\sigma$ changes the spread to $\sigma$, and adding $\mu$ moves the centre to $\mu$. If the encoder says $\mu=2$ and $\sigma=3$, a noise draw of $-1$ lands one standard deviation below $2$. A draw of $1$ lands one standard deviation above it.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 177" aria-label="The noise number line marks minus one, zero and one. The code number line marks minus one, two and five, with more room between marks. Scaling by three and shifting by two sends minus one to minus one, zero to two and one to five.">
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
+      <text x="8" y="21">Noise</text>
+      <text x="8" y="126">Code</text>
+      <path d="M57 43 H334 M57 128 H334" fill-opacity="0" stroke="#737373" />
+      <path d="M167 33 V53 M195 33 V53 M223 33 V53 M111 118 V138 M195 118 V138 M279 118 V138" fill-opacity="0" stroke="#737373" />
+      <path d="M167 69 L114 110 M116 102 L114 110 L122 109 M195 69 V110 M190 103 L195 110 L200 103 M223 69 L276 110 M268 109 L276 110 L274 102" fill-opacity="0" stroke="#3b82f6" />
+      <g text-anchor="middle">
+      <text x="167" y="27">−1</text><text x="195" y="27">0</text><text x="223" y="27">1</text>
+      <text x="111" y="158">−1</text><text x="195" y="158">2</text><text x="279" y="158">5</text>
+      </g>
+      </g>
+      </svg>
+      ```
+
+      ### Change the encoder and reuse the noise
+
+      Keep $\epsilon$ fixed and increase the encoder's mean by $0.1$. The code increases by $0.1$. If the decoder's score improves as the code increases, that points toward raising the encoder's mean to improve reconstruction. In training, the KL penalty also affects the update.
+
+      To estimate the average reconstruction term, we want several codes from the same encoder distribution. Draw $\epsilon$ independently for each code, then average the decoder log scores for those codes.
+
+      ### When one bell is too simple
+
+      Suppose the decoder often makes stripes for codes near $-2$ or $2$ and seldom for codes in between. If the prior assigns enough probability near both regions, the true posterior can have two peaks. A single Gaussian has one peak.
+    worked: |
+      The icon encoder gives a mean of $2$ and a standard deviation of $3$. Suppose the standard Gaussian draw gives about $-1$. Use that rounded value to work out one code.
+
+      1. **Scale the draw.** Multiply by the encoder's standard deviation to get the distance and direction from the mean.
+         $$3\cdot(-1)=-3$$
+      2. **Shift to the encoder's centre.** Add the mean to place that step on the code number line.
+         $$z=2+(-3)=-1$$
+
+      The Python function takes the mean, standard deviation and an already sampled noise value in that order. We supply the draw so we can repeat the calculation with a different mean or spread.
+
+      ```python
+      def latent_code(mean, std, noise):
+          return mean + std * noise
+
+      print(latent_code(2, 3, -1))
+      # -1
+      ```
+    problems:
+      [
+        vaes-noise-source,
+        vaes-worked-scale,
+        vaes-sample-template,
+        vaes-sample-code,
+        vaes-sample-complete,
+        vaes-sample-paired,
+      ]
+  - id: vae-gaussian-penalty
+    key_prereqs: [gaussian-distribution, information-theory]
+    title: Compute the penalty for a Gaussian code
+    tldr: |
+      - A standard Gaussian prior gives us a fixed centre and spread to compare against.
+      - Moving the encoder's centre or changing its spread adds a penalty.
+      - To turn the ELBO into a loss to minimise, reverse its sign.
+    explain: |
+      ### Compare two Gaussian bells
+
+      The ELBO compares the encoder's distribution with the prior. Choose a standard Gaussian prior for one continuous code. For generation, a draw from this prior is itself a code. For reconstruction, the standard Gaussian supplies the noise that we scale and shift. The **Gaussian KL penalty** $K$ averages the log ratio of encoder and prior densities. For a Gaussian encoder with mean $\mu$ and variance $v=\sigma^2$, we can use this formula.
+
+      $$K=\tfrac12(\mu^2+v-1-\ln v)$$
+
+      At variance $v=1$, both $v-1$ and $\ln v$ are zero. A mean of $0$ then gives zero penalty, and moving the mean to $2$ gives a penalty of $2$. If the mean stays at zero but the variance moves away from one, the penalty rises because the distributions now differ in spread.
+
+      For a code with several coordinates, imagine drawing each number separately. If the encoder and prior both draw the coordinates independently, each density for the whole code is a product of coordinate densities. Taking the log of the density ratio gives a sum of log ratios. Averaging each term gives that coordinate's KL penalty, so add them to get the total.
+
+      ### Write a loss to minimise
+
+      A loss is a score we want to make smaller. Flip the sign of the ELBO so that raising the ELBO lowers the loss. If $R$ is the average decoder log-likelihood and $K$ is the KL penalty, the **negative ELBO** is the loss $K-R$. We can use an estimate of $R$ from sampled codes. The Gaussian formula gives $K$ without sampling.
+
+      ### When a code stops carrying information
+
+      If every image gives the same distribution for a coordinate, seeing a value from it gives you no clue which image the encoder saw. If that distribution matches the prior, the penalty is zero. Training can favour a more informative distribution when the reconstruction gain outweighs the extra penalty.
+    worked: |
+      To estimate the loss for a stripe image, suppose its encoder gives a mean of $-2$ and variance $1$. With one noise draw of $1$, the code is $-2+1\cdot1=-1$. Suppose the decoder gives the observed stripe a log score of $-3$ at that code. We use that one score to estimate the average over all codes.
+
+      1. **Work out the KL penalty.** With variance $1$, the penalty comes entirely from the shifted mean.
+         $$K=\tfrac12((-2)^2+1-1-\ln 1)=2$$
+      2. **Estimate the loss.** Subtract the sampled reconstruction log score from the penalty.
+         $$2-(-3)=5$$
+
+      In this estimate, $2$ comes from the exact KL and $3$ comes from subtracting the sampled score of $-3$. A different draw can change that score.
+
+      An encoder can output the log of the variance and exponentiate it to get a positive variance. Here we already know both values, $0$ and $1$, so the Python example takes both as inputs. In Python, `mean ** 2` squares the mean.
+
+      ```python
+      def gaussian_kl(mean, variance, log_var):
+          return (mean ** 2 + variance - 1 - log_var) / 2
+
+      def vae_loss(reconstruction_log_score, kl):
+          return kl - reconstruction_log_score
+
+      kl = gaussian_kl(-2, 1, 0)
+      print(vae_loss(-3, kl))
+      # 5.0
+      ```
+    problems:
+      [
+        vaes-kl-match,
+        vaes-worked-loss,
+        vaes-kl-template,
+        vaes-kl-code,
+        vaes-loss-code,
+        vaes-kl-unused,
+      ]
+final: vaes-final
+summary: |
+  - A VAE learns an encoder distribution over codes for a given input. To generate a new example, draw a code from the prior and then draw data from the decoder.
+  - The ELBO is the average reconstruction log-likelihood minus the KL penalty to the prior. Its gap to the exact log-likelihood is the KL divergence to the true posterior.
+  - For a Gaussian encoder, draw standard Gaussian noise $\epsilon$ and compute $z=\mu+\sigma\epsilon$ so the sampled code depends on the encoder's mean and spread through arithmetic.
+  - For one Gaussian code with a standard Gaussian prior, the penalty is $\tfrac12(\mu^2+v-1-\ln v)$, where $v$ is the encoder's variance. Add this penalty to the negative reconstruction score to get the loss.
+
+  **Next:** Generative adversarial networks train an image generator using feedback from a second network that tries to distinguish generated examples from real ones.

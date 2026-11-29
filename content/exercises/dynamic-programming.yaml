@@ -1,0 +1,587 @@
+concept: dynamic-programming
+exercises:
+  - id: dp-evaluate-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: What is the result of evaluating a fixed policy in a known decision process?
+    options:
+      - id: a
+        text: The expected discounted return from each state under that policy.
+        correct: true
+        feedback: The policy stays fixed while we compute its state values.
+      - id: b
+        text: The greatest expected discounted return achievable from each state.
+        correct: false
+        feedback: That describes what the best policy could achieve. The given policy may do worse.
+      - id: c
+        text: The expected reward on the next step from each state.
+        correct: false
+        feedback: Evaluation also counts rewards on later steps, with discounting.
+    solution: Policy evaluation estimates the whole return from each state while following the given policy.
+  - id: dp-evaluate-worked
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: Why does the Draft update in the classifier example leave out the value of Checked?
+    lesson_only: true
+    options:
+      - id: a
+        text: The current policy publishes the draft and goes straight to Done.
+        correct: true
+      - id: b
+        text: Checked starts at zero and therefore cannot affect any sweep.
+        correct: false
+        feedback: An initial estimate of zero can change. The policy's choice determines whether that entry is used.
+      - id: c
+        text: Evaluation uses only immediate rewards, without reading any next-state values.
+        correct: false
+        feedback: Evaluation reads the values of the next states the policy can reach. Here Done stays at zero.
+    solution: Publishing is the only action taken at Draft under this policy, so only its outcome is used.
+  - id: dp-evaluate-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 1
+    est_minutes: 2
+    prompt: A data pipeline's policy always queues a report for review, earning ${{=r}}$ points and moving it to the Review state. The previous sweep estimates Review at ${{=v}}$ points. The discount factor is $0.5$. What is the updated value estimate, in points, at the state where the report is queued?
+    params:
+      r: { min: 1, max: 3, step: 1 }
+      v: { min: 10, max: 16, step: 2 }
+    answer_expr: r + 0.5*v
+    tolerance: { abs: 0.001 }
+    solution: 'Queueing is the policy''s action, so the new estimate is ${{=r}}+0.5\times{{=v}}={{=r+0.5*v}}$ points.'
+  - id: dp-evaluate-stop
+    dimension: implementation
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: A policy evaluator stops when the largest absolute change in a sweep is less than $0.1$. In the latest sweep, validation changed from $4$ to $3.8$ points and scoring changed from $3$ to $3.05$ points. These are the only states it updates. What should the evaluator do?
+    options:
+      - id: a
+        text: Run another sweep because the validation estimate changed too much.
+        correct: true
+      - id: b
+        text: Stop because the scoring estimate changed by less than the threshold.
+        correct: false
+        feedback: The test looks at the largest change, so a small change at scoring is insufficient.
+      - id: c
+        text: Stop because the validation estimate decreased in the latest sweep.
+        correct: false
+        feedback: A decrease counts by its size, just like an increase.
+    solution: Validation changed by $0.2$, which is larger than the threshold.
+  - id: dp-evaluate-random
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: At the start of a document-processing task, a fixed policy takes the fast path with probability $0.25$, earning $3$ points and finishing. With probability $0.75$, it sends the document to Review for $1$ point. Review's estimate from the previous sweep is $8$ points. With discount factor $0.5$, what is the new estimate for the start state, in points?
+    answer: 4.5
+    tolerance: { abs: 0.001 }
+    solution: 'The two action scores are $3$ and $1+0.5\times8=5$. The policy gives their average as $0.25\times3+0.75\times5=4.5$ points.'
+  - id: dp-evaluate-snapshot
+    dimension: implementation
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: A two-table policy evaluator currently creates a fresh output dictionary each sweep. A teammate assigns the output variable to the old dictionary so both names refer to the same dictionary. The loop writes each update as soon as it computes it. How does this affect the sweep?
+    options:
+      - id: a
+        text: A state can use another state's estimate already updated in this sweep.
+        correct: true
+      - id: b
+        text: A state can only use estimates from the previous sweep as before.
+        correct: false
+        feedback: A write through either name changes the one shared dictionary the loop reads.
+      - id: c
+        text: A state must wait until every successor has been updated in this sweep.
+        correct: false
+        feedback: The loop still runs in order. It may read a mix of old and new estimates.
+    solution: Writing into the same dictionary that the loop reads lets later backups use this sweep's earlier updates.
+  - id: dp-improve-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: Which action scores does greedy policy improvement compare after evaluating a fixed policy?
+    options:
+      - id: a
+        text: The expected return from taking each action once and then following the old policy.
+        correct: true
+        feedback: Improvement uses the evaluated policy for the part after the first action.
+      - id: b
+        text: The expected return from taking each action once and then following the new policy.
+        correct: false
+        feedback: The new policy is what this comparison is being used to choose.
+      - id: c
+        text: The next reward from each first action by itself.
+        correct: false
+        feedback: Immediate reward leaves out discounted future value.
+    solution: The scores use the true value table of the evaluated policy for what happens after the first action.
+  - id: dp-improve-worked
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: Why do we use $6$ for Checked when scoring the classifier's check action, even though the old policy never checks a draft?
+    lesson_only: true
+    options:
+      - id: a
+        text: We can start in Checked and follow the old policy from that state.
+        correct: true
+      - id: b
+        text: We are scoring check under a fully evaluated new policy.
+        correct: false
+        feedback: The calculation uses the old policy after the first move. The new policy is chosen from these scores.
+      - id: c
+        text: We receive the Checked publishing reward on the same step as the check.
+        correct: false
+        feedback: The check pays zero. The publishing reward is one step later and gets discounted.
+    solution: The test tries check once and then follows the old policy, which publishes when started in Checked.
+  - id: dp-improve-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 1
+    est_minutes: 2
+    prompt: A data triage agent's current policy ends a ticket for $2$ points. It could instead request a second opinion for ${{=c}}$ points and move to Opinion Ready, worth ${{=v}}$ points under the current policy. The discount factor is $0.5$. By how many points does the one-step score of requesting a second opinion exceed the score of ending the ticket?
+    params:
+      c: { min: 1, max: 3, step: 1 }
+      v: { min: 14, max: 22, step: 2 }
+    answer_expr: c + 0.5*v - 2
+    tolerance: { abs: 0.001 }
+    solution: 'The second opinion scores ${{=c}}+0.5\times{{=v}}={{=c+0.5*v}}$ points. The ticket-ending action scores $2$, so the gap is ${{=c+0.5*v-2}}$ points.'
+  - id: dp-improve-tie
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: An exact policy-iteration run is improving a deterministic policy for a search service. At the Ready state, its current action Use Cache and the action Run Search are tied for the highest score. Which action should it record at Ready to avoid switching repeatedly between tied choices?
+    options:
+      - id: a
+        text: Keep Use Cache because it is already an action with the highest score.
+        correct: true
+      - id: b
+        text: Switch to Run Search because an alternative has matched the current action.
+        correct: false
+        feedback: Matching the current action gives no reason to switch, and switching on ties can keep the loop running.
+      - id: c
+        text: Mix both actions equally because a deterministic choice would break the tie.
+        correct: false
+        feedback: Either top action is greedy. Keeping the current one preserves the deterministic rule and avoids needless switches.
+    solution: Use Cache is already greedy in Ready, so leave it in place.
+  - id: dp-improve-branch
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: A classifier's old policy accepts an input for $3$ points and ends the task. An alternative action tries another model. It pays $0$ points and, with equal probability, moves to Confident or Unclear. Under the old policy the values of these states are $12$ and $4$ points, respectively. With a discount factor of $0.5$, by how many points does the better action's one-step score exceed the old action's score?
+    answer: 1
+    tolerance: { abs: 0.001 }
+    solution: 'Trying another model scores $0.5\times(0.5\times12+0.5\times4)=4$ points. Acceptance scores $3$, so the gap is $1$ point.'
+  - id: dp-improve-repeat
+    dimension: implementation
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: A policy-iteration program evaluates its deterministic policy exactly. It then changes the choice at one state and immediately returns the old value table as the new policy's value function. What should the program do after that change?
+    options:
+      - id: a
+        text: Evaluate the new policy, then test for further greedy changes.
+        correct: true
+      - id: b
+        text: Return the old table; it already values the newly chosen actions.
+        correct: false
+        feedback: The old table reports returns when following the old choices at every step.
+      - id: c
+        text: Repeat improvement with the old table until an action changes again.
+        correct: false
+        feedback: The next improvement needs values consistent with the changed policy.
+    solution: A greedy switch can change the return at any state that can reach the changed choice, so evaluate again.
+  - id: dp-maximize-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: What distinguishes a value-iteration backup from a backup that evaluates a fixed policy?
+    options:
+      - id: a
+        text: It stores the largest action score from the current value estimates.
+        correct: true
+        feedback: The backup compares all available actions and uses the best score.
+      - id: b
+        text: It stores the average score of the actions under the current policy.
+        correct: false
+        feedback: A policy-weighted average evaluates that policy. Value iteration compares the action scores.
+      - id: c
+        text: It stores the largest immediate reward available from the state.
+        correct: false
+        feedback: An action score also includes the discounted value after the move.
+    solution: Value iteration compares expected action scores and stores the maximum at each backup.
+  - id: dp-maximize-worked
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: Why does publishing score highest at Draft on the first value-iteration sweep, while checking scores highest on the second?
+    lesson_only: true
+    options:
+      - id: a
+        text: The second sweep can use the first sweep's estimate for Checked.
+        correct: true
+      - id: b
+        text: The second sweep changes the immediate reward for checking.
+        correct: false
+        feedback: The model's reward for that action stays at zero. The value estimate for what follows changes.
+      - id: c
+        text: The second sweep no longer needs to discount the value of Checked.
+        correct: false
+        feedback: The reward after checking is still one step away, so the same discount factor applies.
+    solution: Checked starts at zero, then gets $6$ on the first sweep. The next sweep can use half of that value to score checking.
+  - id: dp-maximize-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: An AI service can search a small index for ${{=b}}$ points and reach Local Ready, estimated at $12$ points, or search a large index for ${{=r}}$ points and reach Full Context, estimated at ${{=v}}$ points. Both estimates come from the last sweep. The discount factor is $0.5$. What is the updated estimate in points for the choice state after one value-iteration backup?
+    params:
+      b: { min: 2, max: 3, step: 1 }
+      r: { min: 1, max: 2, step: 1 }
+      v: { min: 10, max: 18, step: 4 }
+    constraints:
+      - b + 6 != r + 0.5*v
+    answer_expr: max(b + 6, r + 0.5*v)
+    tolerance: { abs: 0.001 }
+    solution: The small index scores ${{=b+6}}$ and the large index scores ${{=r+0.5*v}}$. The larger score is ${{=max(b+6,r+0.5*v)}}$ points.
+  - id: dp-maximize-code
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 1
+    est_minutes: 2
+    prompt: A value-iteration sweep for a search system computes the score of ending now or moving to a state with cached results. What number does this code print?
+    code: |
+      old = {"cache": 4, "done": 0}
+      finish = 3 + 0.5 * old["done"]
+      reuse = 2 + 0.5 * old["cache"]
+      new = {"cache": 8, "query": max(finish, reuse)}
+      print(new["query"])
+    answer: 4
+    tolerance: { abs: 0.001 }
+    solution: 'The backup compares $3$ for finishing with $2+0.5\times4=4$ for reusing. It reads the old cache estimate, so it prints $4$.'
+  - id: dp-maximize-outcomes
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: A prediction service can return a cached answer for $1$ point and move to Review, whose current estimate is $6$ points. Or it can call a model and finish, earning $10$ points with probability $0.25$ and $0$ otherwise. With a discount factor of $0.5$, what estimate in points does one value-iteration backup assign to the choice state?
+    answer: 4
+    tolerance: { abs: 0.001 }
+    solution: 'The model call averages $0.25\times10+0.75\times0=2.5$ points. The cached answer scores $1+0.5\times6=4$ points, which is higher.'
+  - id: dp-maximize-readout
+    dimension: implementation
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    prompt: A value-iteration program finishes its last sweep for a text classifier. It has a final state-value table but no saved action choices. How should it construct a deterministic greedy policy?
+    options:
+      - id: a
+        text: Score each available action with the final table and record a highest-scoring action per state.
+        correct: true
+      - id: b
+        text: Look up each state's final value and record the action with the largest immediate reward.
+        correct: false
+        feedback: Immediate reward omits the part of an action's score that comes after the move.
+      - id: c
+        text: Score each action using the initial table and record a highest-scoring action per state.
+        correct: false
+        feedback: Initial estimates may miss the later rewards reflected in the final table.
+    solution: The maximum value alone doesn't name an action. Rescore the available actions with the final table to find an action that attains the maximum.
+  - id: dp-review-model
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: An AI planner knows the available actions at each state and has logs from past runs. Which missing input prevents it from forming exact dynamic-programming backups?
+    options:
+      - id: a
+        text: The expected immediate reward and the probabilities of the next states for each state and action.
+        correct: true
+      - id: b
+        text: The final optimal action for each state from a previously solved run.
+        correct: false
+        feedback: Finding these choices is an output of the algorithm.
+      - id: c
+        text: The expected discounted return of the current policy from every state.
+        correct: false
+        feedback: A backup can start from guesses and improve them.
+    solution: The backup adds the expected immediate reward to the discounted average of the next-state values. The reward distribution itself is not needed if its mean is known.
+  - id: dp-review-policy-values
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: A moderation service changes the action it takes on uncertain cases but keeps its environment model unchanged. Why reevaluate the policy?
+    options:
+      - id: a
+        text: The new choices can change the sequence of rewards the service will collect.
+        correct: true
+      - id: b
+        text: Each policy change resets all terminal values to the first reward earned.
+        correct: false
+        feedback: Terminal values stay at zero because no further rewards follow.
+      - id: c
+        text: Policy changes make the reward of each existing transition increase.
+        correct: false
+        feedback: The model can stay unchanged. The policy changes which transitions occur.
+    solution: A value function describes expected return under a particular policy, so a new policy needs its own evaluation.
+  - id: dp-review-loop
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: A recommendation policy always retries from the same state, earning $2$ points on each retry. Its current value estimate for the state is $4$ points. With a discount factor of $0.25$, what is its new estimate in points after one policy-evaluation sweep?
+    answer: 3
+    tolerance: { abs: 0.001 }
+    solution: 'Retrying returns to the same state, so the sweep uses its old estimate: $2+0.25\times4=3$ points.'
+  - id: dp-review-run
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 3
+    est_minutes: 3
+    prompt: An inference service can serve a cached result for $7$ points and finish, or run a model for a reward of $-1$ point and move to Ready. The previous sweep's estimate at Ready is $18$ points. With a discount factor of $0.5$, what is the new value-iteration estimate in points for the choice state?
+    answer: 8
+    tolerance: { abs: 0.001 }
+    solution: 'Running the model scores $-1+0.5\times18=8$ points, which exceeds the $7$ from the cached result.'
+  - id: dp-review-terminal
+    dimension: implementation
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: A value-iteration loop creates an empty output dictionary for each sweep, fills it from nonterminal states only, and then replaces its old dictionary. The next sweep fails when an action leads to a terminal state. What should it change?
+    options:
+      - id: a
+        text: Seed each new dictionary with the terminal state's value of zero.
+        correct: true
+      - id: b
+        text: Copy the previous state's estimate into the terminal state on each visit.
+        correct: false
+        feedback: Once the task ends there are no further rewards, regardless of the state it came from.
+      - id: c
+        text: Assign the terminal state the final reward paid on reaching it.
+        correct: false
+        feedback: The reward on that transition is already counted by the action score.
+    solution: Every sweep needs to be able to look up the terminal state's value of zero.
+  - id: dp-review-stop
+    dimension: implementation
+    type: mc
+    role: review
+    difficulty: 3
+    est_minutes: 3
+    prompt: A two-table value-iteration loop writes all new estimates correctly. It then assigns the old table variable to the new table and measures the largest absolute difference between estimates for the same state. It stops after the first sweep. What should it change?
+    options:
+      - id: a
+        text: Measure the difference before replacing the old table variable.
+        correct: true
+      - id: b
+        text: Raise the stopping threshold before comparing the two tables.
+        correct: false
+        feedback: A larger threshold still treats a difference of zero as small enough to stop.
+      - id: c
+        text: Count the entries changed in the new table after the assignment.
+        correct: false
+        feedback: After assignment both names refer to the same table, so neither difference nor count can recover the old entries.
+    solution: The comparison needs the previous estimates. Replacing that reference early makes both sides identical.
+  - id: dp-explain-iterations
+    dimension: conceptual
+    type: explain
+    role: core
+    difficulty: 2
+    est_minutes: 3
+    prompt: In a known decision process, explain what policy evaluation computes and what it holds fixed, how policy improvement chooses actions, and how value iteration updates a state estimate.
+    rubric:
+      - id: fixed
+        criterion: Explain that policy evaluation keeps the current policy fixed while computing its state values.
+        weight: 1
+        required: true
+      - id: choose
+        criterion: Explain that policy improvement changes the policy to choose highest-scoring actions using the evaluated values.
+        weight: 1
+        required: true
+      - id: backup
+        criterion: Explain that value iteration updates a state estimate to the largest action score computed from the current estimates.
+        weight: 1
+        required: true
+    exemplar: Policy evaluation keeps the policy fixed and computes its state values. Policy improvement uses those values to choose a highest-scoring action in each state. Value iteration uses the current estimates to score every action and stores the largest score as the new state estimate.
+  - id: dp-evaluate-recall-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: In one or two sentences, what does iterative policy evaluation estimate and what stays fixed while it does so?
+    knowledge_point: dp-evaluate
+    rubric:
+      - id: value
+        criterion: Explain that the estimates approach the expected return from each state under the policy.
+        weight: 1
+        required: true
+      - id: fixed
+        criterion: Explain that the action rule remains fixed throughout the backups.
+        weight: 1
+        required: true
+    exemplar: It estimates the expected return from each state under the current policy. That policy's action rule stays fixed while we repeat the backups.
+  - id: dp-evaluate-recall-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: A planner must predict how well a deployed policy will do from every starting state before anyone changes its decisions. What should it compute?
+    knowledge_point: dp-evaluate
+    options:
+      - id: a
+        text: The state value function of the deployed policy.
+        correct: true
+      - id: b
+        text: The highest expected return possible from each starting state.
+        correct: false
+        feedback: That predicts what the best policy can achieve, even if the deployed one makes different choices.
+      - id: c
+        text: The highest-scoring action in each state under the current values.
+        correct: false
+        feedback: That would propose a change to the decisions rather than predict the deployed policy's returns.
+    solution: The deployed policy specifies the decisions, so its own state value function answers the prediction question.
+  - id: dp-evaluate-recall-formula
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A fixed policy never takes any action other than one that pays reward $r$ and moves to a state with old estimate $v$. Write the new estimate for the starting state using discount factor $g$. Type `*` for multiplication."
+    knowledge_point: dp-evaluate
+    answer: r + g*v
+    variables: { r: [-4, 6], v: [-4, 12], g: [0.1, 0.9] }
+    solution: This policy has one possible outcome here, so the updated estimate is $r+gv$.
+  - id: dp-improve-recall-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: In one or two sentences, how does greedy policy improvement score a candidate first action, and which action does it choose?
+    knowledge_point: dp-improve
+    rubric:
+      - id: first
+        criterion: Explain that the score is the expected return after trying the action once and following the old policy thereafter.
+        weight: 1
+        required: true
+      - id: best
+        criterion: Explain that the new policy picks a highest-scoring action in each state.
+        weight: 1
+        required: true
+    exemplar: Score each action by taking it once and following the old policy from then on. Pick a highest-scoring action in each state.
+  - id: dp-improve-recall-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: You have the exact value table for a deterministic policy. Which condition shows that another full pass of policy iteration can stop?
+    knowledge_point: dp-improve
+    options:
+      - id: a
+        text: The chosen action is already among the highest-scoring actions in every state.
+        correct: true
+      - id: b
+        text: The most common starting state already has a highest-scoring action.
+        correct: false
+        feedback: An action change may still be needed at another state.
+      - id: c
+        text: The immediate reward is unchanged for the actions taken by the policy.
+        correct: false
+        feedback: The model keeps the rewards fixed. The comparison uses discounted future values too.
+    solution: When every chosen action is greedy under the policy's own values, no action changes and exact policy iteration can stop.
+  - id: dp-improve-recall-formula
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Two candidate actions have single outcomes. Action A pays reward $a$ and lands in a state with value $u$ under the old policy. Action B pays reward $b$ and lands in a state with value $v$ under that same policy. With discount factor $g$, write the one-step score of B minus the score of A. Type `*` for multiplication."
+    knowledge_point: dp-improve
+    answer: (b + g*v) - (a + g*u)
+    variables: { a: [-3, 6], b: [-3, 6], u: [0, 12], v: [0, 12], g: [0.1, 0.9] }
+    solution: "Score each action with its own reward and discounted next-state value, then subtract A's score: $(b+gv)-(a+gu)$."
+  - id: dp-maximize-recall-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: In one or two sentences, which action score does value iteration store when it updates a state, and how do we get a policy from the final table?
+    knowledge_point: dp-maximize
+    rubric:
+      - id: store
+        criterion: Explain that the backup stores the highest action score computed from the current estimates.
+        weight: 1
+        required: true
+      - id: choose
+        criterion: Explain that the returned policy chooses a highest-scoring action in each state using the final table.
+        weight: 1
+        required: true
+    exemplar: Each backup stores the highest action score from the current estimates. To return a policy, use the final estimates to score the actions again and choose a highest-scoring one in each state.
+  - id: dp-maximize-recall-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: A planner starts with state value estimates and wants to improve them toward the optimal values without first finding the exact values of any fixed policy. Which update does it need?
+    knowledge_point: dp-maximize
+    options:
+      - id: a
+        text: A backup that takes the highest score across actions on every update.
+        correct: true
+      - id: b
+        text: A backup that averages actions according to the starting policy on every update.
+        correct: false
+        feedback: That backup predicts returns for the starting policy.
+      - id: c
+        text: A greedy action selection pass that leaves the value table unchanged.
+        correct: false
+        feedback: A choice pass produces a policy from the current table. It doesn't improve the estimates.
+    solution: The Bellman optimality backup updates the table directly by taking the best action score.
+  - id: dp-maximize-recall-formula
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Action A has one outcome with reward $a$ and next-state estimate $u$. Action B has one outcome with reward $b$ and next-state estimate $v$. Write the updated estimate from one value-iteration backup with discount factor $g$. Use `max(...)` and `*` for multiplication."
+    knowledge_point: dp-maximize
+    answer: max(a + g*u, b + g*v)
+    variables: { a: [-3, 6], b: [-3, 6], u: [0, 12], v: [0, 12], g: [0.1, 0.9] }
+    solution: 'Calculate both scores from the old estimates and store the larger: $\max(a+gu,b+gv)$.'
