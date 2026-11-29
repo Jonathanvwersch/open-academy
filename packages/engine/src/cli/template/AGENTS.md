@@ -9,6 +9,7 @@ This folder is an Open Academy course pack: one subject, its topic graph, lesson
 - `sources/` holds the learner's own material (notes, papers, chapters). `sources/index.yaml` lists it; the files themselves are not committed.
 
 Rules:
+
 - Never change an existing `id`. Learner progress is keyed on it.
 - With `curriculum.subjects`, every course must set `subject` to a listed subject ID.
 - Plan the graph before writing lessons: `.agents/skills/plan-course/SKILL.md`.

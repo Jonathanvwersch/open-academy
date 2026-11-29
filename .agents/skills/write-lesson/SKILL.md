@@ -110,6 +110,7 @@ An opening. Before:
 A model has to combine many measurements into one number. In the vectors lesson, $\mathbf a=(2,1)$ and $\mathbf b=(3,4)$ were arrows. Here $\mathbf a\cdot\mathbf b=2\times3+1\times4=10$. We'll build it in three steps:
 
 After:
+
 ### What is the dot product?
 
 The dot product is a way of multiplying two vectors that gives a single number. You multiply the matching entries and add the results up.
@@ -161,6 +162,7 @@ Be careful not to read a big value as a big slope. The slope says how fast the o
 ## 4. Diagrams
 
 Every step whose idea is spatial (directions, slopes, surfaces, arrows, splits, processes) has a diagram where its simplest case is walked through. Write it as a fenced `svg` block (rules in `docs/CONTENT_FORMAT.md`):
+
 - `viewBox` at most 640 wide; an `aria-label` that states what the diagram shows;
 - show only what the text talks about, labelled in the diagram itself; no decoration;
 - text at least 13px, `font-family="ui-sans-serif, system-ui, sans-serif"`;
