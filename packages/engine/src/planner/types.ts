@@ -140,3 +140,23 @@ export interface ReviewSelectionExplanation {
   budget: number;
   plannedActivityCount: number;
 }
+
+export type ReviewSelectionTrace = {
+  results: Map<string, ReviewSelectionResult>;
+  coveringConceptIds: Map<string, string>;
+  exerciseIds: Map<string, string[]>;
+  selectedExerciseIds: Map<string, string[]>;
+  candidateMinutes: Map<string, number>;
+  selectionOrder: string[];
+  metrics: Map<
+    string,
+    Pick<
+      ReviewSelectionExplanation,
+      'reviewMinutes' | 'reviewCap' | 'usedMinutes' | 'budget' | 'plannedActivityCount'
+    >
+  >;
+  finalMetrics?: Pick<
+    ReviewSelectionExplanation,
+    'reviewMinutes' | 'reviewCap' | 'usedMinutes' | 'budget' | 'plannedActivityCount'
+  >;
+};
