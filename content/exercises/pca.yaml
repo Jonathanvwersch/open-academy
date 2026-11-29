@@ -432,7 +432,7 @@ exercises:
     prompt: In the worked example, the first user is rebuilt as $(30,40)+(-10)(0.6,0.8)=(24,32)$. Why is the mean $(30,40)$ added back?
     options:
       - id: a
-        text: The score and the component describe the centred data, so adding the mean moves the rebuild back to the original zero point.
+        text: The score and the component describe the centred data, so adding the mean undoes the centring and puts the rebuild among the original rows.
         correct: true
         feedback: Centring subtracted $(30,40)$, so the rebuild has to put it back to land near $(20,35)$.
       - id: b
