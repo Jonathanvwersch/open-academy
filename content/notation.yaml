@@ -814,6 +814,7 @@ terms:
       match: ['\bpipeline[- ]bubbles?\b'],
       introduced_by: [distributed-training],
     }
+  - { id: gpipe, label: "GPipe", match: ['\bGPipe\b'], introduced_by: [distributed-training] }
   - { id: sycophancy, label: "sycophancy", match: ["sycophan"], introduced_by: [reward-hacking] }
   - {
       id: reward-model-ensemble,
