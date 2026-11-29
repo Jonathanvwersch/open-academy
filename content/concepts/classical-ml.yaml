@@ -291,14 +291,24 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, implementation]
     prereqs: [{ id: supervised-learning }, { id: information-theory }]
+    encompassings:
+      [{ id: supervised-learning, weight: 0.05 }, { id: information-theory, weight: 0.05 }]
     objectives:
       [
         {
-          text: "Choose an information-based split and trace a tree prediction",
+          text: "Trace a binary decision tree and explain how its leaves predict categories or numbers.",
+          dimension: conceptual,
+        },
+        {
+          text: "Compute information gain and choose a split from labelled examples.",
+          dimension: implementation,
+        },
+        {
+          text: "Compare trees of different sizes using predictions on separate labelled data.",
           dimension: implementation,
         },
       ]
-    status: stub
+    status: authored
   - id: ensembles
     title: Bagging, random forests and boosting
     description: Combining models to improve accuracy and control variance.
