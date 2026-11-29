@@ -134,11 +134,11 @@ exercises:
     prompt: "For which tree is a training row out of bag?"
     options:
       - id: a
-        text: "A tree that drew the row less often than the other trees did."
+        text: "A tree that drew the row at least twice."
         correct: false
         feedback: "Any copy of the row in training makes it in bag."
       - id: b
-        text: "A tree that drew the row exactly once."
+        text: "A tree that drew the row once and predicted it correctly."
         correct: false
         feedback: "A single copy is enough for the tree to have trained on the row."
       - id: c
@@ -146,7 +146,7 @@ exercises:
         correct: true
         feedback: "None of the draws used that row, so the tree can predict it out of bag."
       - id: d
-        text: "A tree that drew the row but predicted it incorrectly."
+        text: "A tree that drew the row once and predicted it incorrectly."
         correct: false
         feedback: "Eligibility depends on the training sample, regardless of the prediction."
     solution: "The row is out of bag for every tree whose bootstrap sample omitted it."
