@@ -1,0 +1,248 @@
+concept: feature-engineering
+version: 3
+objective: "**Goal:** Build numeric inputs by putting columns on comparable scales, giving each category its own column and adding powers or products."
+recap:
+  - concept: linear-regression
+    text: "Linear regression multiplies each input by its own weight, adds the results and adds a constant called the bias."
+  - concept: gradient-descent
+    text: "With squared error, a weight's slope on one training example is twice the prediction error times that weight's input. Gradient descent subtracts the learning rate times that slope from the weight."
+where_this_fits: |
+  ### What is feature engineering?
+
+  **Feature engineering** builds model inputs, called **features**, from the **raw data** we start with. A help desk uses a program to draft replies. Our target is the program's drafting time in milliseconds, so we can warn customers about a wait. A **request** is the message asking for a reply. The raw data includes that text and earlier messages. In the training table, each **row** represents one request and each **column** holds one kind of information, such as word count or language. We'll scale counts so one column's large numbers don't dominate weight updates, turn language names into numbers, and square a count so a linear model can predict a curve.
+knowledge_points:
+  - id: fe-standardize
+    key_prereqs: [gradient-descent]
+    title: "Put numbers on comparable scales"
+    tldr: |
+      - Find the average and spread of one column.
+      - Subtract the average, then divide by the spread.
+      - Reuse the training values for later requests.
+    explain: |
+      ### Measure from the average
+
+      A **numerical feature** holds numbers that measure an amount, such as word count. We'll handle language names in Step 2. To **standardize a numerical feature**, subtract the mean (average) of its training column from each value and divide by that column's standard deviation. The **standard deviation** measures how spread out the values are. Start with the difference between each value and the mean. The **population standard deviation** is the square root of the average of those squared differences. We use all $n$ training rows, so we divide the sum of squares by $n$ before taking the square root.
+
+      For a raw value $x$, mean $m$ and positive standard deviation $s$, the standardized value $z$ is
+
+      $$z=\frac{x-m}{s}.$$
+
+      Now zero marks the mean. A value of $1$ sits one standard deviation above it, and a value of $-1$ sits one below it. On the training rows, the new column has mean $0$ and standard deviation $1$.
+
+      ### Why the scale matters in training
+
+      Standardization is a feature engineering choice that changes the scale of the inputs before training.
+
+      Suppose one request contains $100$ words and follows $1$ earlier message. Use both counts as inputs. With squared error, a weight's slope on this request is twice the prediction error times its input. If the error is $1$, the earlier-message weight has slope $2\times1\times1=2$, and the word-count weight has slope $2\times1\times100=200$. Gradient descent multiplies both slopes by the same learning rate. A rate that avoids overshooting for the larger slope can give slow progress for the smaller one. Scaling the counts brings weight updates onto more comparable scales.
+
+      ### Use the same scale for new requests
+
+      Keep each column's training mean and standard deviation so new requests land on the scale the model learned from.
+
+      ### What if every value is the same?
+
+      A constant training column has standard deviation zero, so we can't standardize it by dividing. Its fixed value times its weight contributes the same amount to every training prediction. Add that amount to the bias and you can drop the column without changing those predictions.
+    worked: |
+      Let's standardize a new request of $40$ words using the two training requests of $10$ and $30$ words.
+
+      1. **Find the mean.** Subtracting it will center the new scale at zero.
+
+         $$m=(10+30)/2=20.$$
+
+      2. **Find the spread.** Average the squared differences from the mean and take the square root.
+
+         $$s=\sqrt{\frac{(10-20)^2+(30-20)^2}{2}}=10.$$
+
+      3. **Place the new request.** Measure its distance from the training mean in units of the training standard deviation.
+
+         $$z=(40-20)/10=2.$$
+
+      The two training counts are each $10$ words from the mean. Dividing those differences by $s=10$ gives the standardized values $-1$ and $1$, as the number lines show. Their mean is $(-1+1)/2=0$ and their standard deviation is $\sqrt{(1+1)/2}=1$.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 142" aria-label="Two number lines align raw word counts 10, 20 and 30 with standardized values minus 1, 0 and 1. The requests at 10 and 30 are one standard deviation from the mean of 20.">
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" text-anchor="middle" fill="#171717">
+      <text x="165" y="17">Word count</text>
+      <text x="165" y="98">Standardized word count</text>
+      <path d="M45 45H285 M45 119H285" stroke="#737373"/>
+      <path d="M70 52V107 M165 52V63 M260 52V107" stroke="#d4d4d4" stroke-dasharray="3 3"/>
+      <circle cx="70" cy="45" r="4" fill="#3b82f6"/><circle cx="260" cy="45" r="4" fill="#3b82f6"/>
+      <circle cx="70" cy="119" r="4" fill="#3b82f6"/><circle cx="260" cy="119" r="4" fill="#3b82f6"/>
+      <path d="M165 40V50 M165 114V124" stroke="#737373"/>
+      <text x="70" y="38">10</text><text x="165" y="38">20</text><text x="260" y="38">30</text>
+      <text x="70" y="139">−1</text><text x="165" y="139">0</text><text x="260" y="139">1</text>
+      </g>
+      </svg>
+      ```
+
+      The new request is two standard deviations above the training mean. Here's the same calculation in Python.
+
+      - Use `sum(counts)` to add the counts and `len(counts)` to count the entries.
+      - The list comprehension calculates `(x - mean)**2` for each count and collects the results in `squares`.
+      - The operator `**` raises to a power, so `**0.5` takes the square root to get `s`.
+
+      ```python
+      counts = [10, 30]
+      n = len(counts)
+      mean = sum(counts) / n
+      squares = [(x - mean)**2
+                 for x in counts]
+      s = (sum(squares) / n)**0.5
+      print((40 - mean) / s)
+      # 2.0
+      ```
+    problems:
+      - fe-scale-basics
+      - fe-scale-explain-example
+      - fe-scale-new-count
+      - fe-scale-read-python
+      - fe-scale-batch-trap
+      - fe-scale-weight-update
+  - id: fe-one-hot
+    key_prereqs: [linear-regression]
+    title: "Turn categories into 0/1 columns"
+    tldr: |
+      - Give each category, such as French, its own column.
+      - Write one for the matching category and zero for the others.
+      - With a bias, one category can serve as the starting point for comparison.
+    explain: |
+      ### One column per category
+
+      A **categorical feature** is a column whose values are group names, such as “English,” “French” and “Spanish.” Each group name is a **category**. **One-hot encoding** uses a column for each category in a fixed set. In one request's row, put a $1$ in its language's column and a $0$ in the others. Read across that row to get the list of inputs for the request.
+
+      Imagine our reply-writing program accepts these three languages. Each new request has one language. Here's the full encoding with the columns in a fixed order. Read each row across to find the one column that switches on.
+
+      | Language | English | French | Spanish |
+      | --- | ---: | ---: | ---: |
+      | English | 1 | 0 | 0 |
+      | French | 0 | 1 | 0 |
+      | Spanish | 0 | 0 | 1 |
+
+      In linear regression, a $1$ lets the matching weight contribute to the prediction. The other language weights are multiplied by zero. Suppose we put English, French and Spanish in one column as $1$, $2$ and $3$. Going from English to French or from French to Spanish would add the same amount to the prediction because the number increases by $1$ and multiplies the same weight each time. Separate columns let the model learn different effects for those two changes.
+
+      ### Compare reply times with English
+
+      Suppose we want to know how much longer or shorter a reply takes in French than in English. With all language columns, subtract the English weight from the French weight. The individual weights can shift without changing that difference. For example, add $1$ to the bias and subtract $1$ from every language weight. In every row the bias gains $1$ and the active weight loses $1$, so predictions stay the same.
+
+      To read differences directly from the weights, leave out the English column. English is now the **reference category**. In a language-only model, an English request has zeros in all remaining columns, so its prediction is the bias. Each remaining weight tells you how much the prediction changes from English.
+    worked: |
+      Let's predict the time for a French request, then drop the English column and keep the same predictions. The model uses only language, with a bias of $10$ milliseconds and weights of $2$, $4$ and $8$ milliseconds for English, French and Spanish.
+
+      1. **Turn on the French column.** Its entry is one and the other entries are zero.
+
+         $$\text{French}\ \longrightarrow\ (0,1,0).$$
+
+      2. **Add the contributions.** Multiply each weight by its entry and add the bias.
+
+         $$10+2\times0+4\times1+8\times0=14\text{ ms}.$$
+
+      3. **Use English as the reference.** With all three columns, English gets the bias plus the English weight. After we drop the English column and its weight, only the bias contributes for English. Set it to the original English prediction to keep that prediction unchanged.
+
+         $$10+2=12\text{ ms}.$$
+
+      4. **Find the new French weight.** Subtract the new bias from the original French prediction.
+
+         $$14-12=2\text{ ms}.$$
+
+      The original Spanish prediction was $10+8=18$ milliseconds, so its new weight is $18-12=6$ milliseconds. With just the French and Spanish columns, a French request still turns on the French column and gets $12+2=14$ milliseconds.
+
+      In the full encoding below, `==` returns `True` if two names match and `False` if they differ. The function `int` changes `True` to one and `False` to zero. The list comprehension repeats this check and conversion for each category and collects the results.
+
+      ```python
+      groups = ["English", "French", "Spanish"]
+      language = "French"
+      entries = [int(name == language)
+                 for name in groups]
+      print(entries)
+      # [0, 1, 0]
+      ```
+    problems:
+      - fe-label-basics
+      - fe-label-explain-example
+      - fe-label-read-python
+      - fe-label-code-trap
+      - fe-label-predict
+      - fe-label-change-reference
+  - id: fe-polynomial
+    key_prereqs: [linear-regression]
+    title: "Add squares and products of inputs"
+    tldr: |
+      - Add the square of a number so the prediction can bend.
+      - Add the product of two numbers so one can change the effect of the other.
+      - The model still multiplies each new feature by its own weight.
+    explain: |
+      ### Use a square to make a curve
+
+      **Polynomial features** are powers and products of numerical inputs used as model inputs. Let $x$ be the request's word count and $u$ the count of earlier messages in the same conversation. A feature's **degree** counts the inputs that are multiplied, including repeats. The count $x$ has degree one. Both $x^2=x\times x$ and $xu=x\times u$ have degree two because each multiplies two inputs.
+
+      For a given request, the feature values are fixed. Doubling one weight doubles just its contribution. That's what we mean by **linear in the weights**. The prediction can curve as the word count changes, and we can still use linear regression to fit the weights.
+
+      Start with word count $x$ alone. The blue line predicts $2x$ milliseconds and the orange curve predicts $x^2$ milliseconds. They start the comparison at the same prediction of $4$ milliseconds for two words. The line adds $2$ milliseconds for every extra word. The curve adds $3$ milliseconds from one to two words and $5$ from two to three.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 206" aria-label="A graph of predicted milliseconds versus word count. The straight line 2 times the count gives 2, 4 and 6 at counts 1, 2 and 3. The curve count squared gives 1, 4 and 9 at the same counts.">
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717">
+      <text x="12" y="18">Predicted ms</text>
+      <path d="M40 35V163H274" stroke="#737373" fill-opacity="0"/>
+      <path d="M40 115H220 M40 55H220" stroke="#d4d4d4" stroke-dasharray="3 3"/>
+      <path d="M40 163L220 91" stroke="#3b82f6" stroke-width="2"/>
+      <path d="M40 163Q130 163 220 55" stroke="#f59e0b" stroke-width="2" fill-opacity="0"/>
+      <circle cx="100" cy="151" r="3" fill="#f59e0b"/><circle cx="160" cy="115" r="3" fill="#f59e0b"/><circle cx="220" cy="55" r="3" fill="#f59e0b"/>
+      <text x="229" y="60" fill="#171717">x²</text><text x="229" y="96" fill="#171717">2x</text>
+      <g text-anchor="end"><text x="33" y="60">9</text><text x="33" y="120">4</text><text x="33" y="168">0</text></g>
+      <g text-anchor="middle"><text x="100" y="181">1</text><text x="160" y="181">2</text><text x="220" y="181">3</text><text x="157" y="201">Word count</text></g>
+      </g>
+      </svg>
+      ```
+
+      ### Let one input change the effect of another
+
+      An **interaction term** is a feature that multiplies two inputs so the effect of one can depend on the other. Each extra word adds $u$ to the product $xu$. With a weight of $1$, the product adds $2$ milliseconds per extra word when there are two earlier messages and $3$ milliseconds per extra word when there are three.
+
+      ### Limitations
+
+      Powers can make predictions grow quickly outside the range seen in training. Start with a few new features. Compare predicted and measured reply times for new requests, including longer ones than the model trained on. Large gaps on those longer requests are a sign that good predictions on short requests haven't carried over.
+    worked: |
+      Let's predict the time of a request with $x=3$ words and $u=2$ earlier messages. We'll leave out the plain counts to isolate what the square and product contribute. The model has a bias of $1$ millisecond, a weight of $2$ on the square and a weight of $1$ on the product.
+
+      1. **Build the square.** Multiply the word count by itself.
+
+         $$x^2=3^2=9.$$
+
+      2. **Build the product.** Multiply the word count by the number of earlier messages. With two earlier messages, one extra word adds two to the product.
+
+         $$xu=3\times2=6.$$
+
+      3. **Find the prediction.** Multiply each new feature by its weight and add the bias.
+
+         $$1+2\times9+1\times6=25\text{ ms}.$$
+
+      Keep the earlier-message count at two and try two and four words as well.
+
+      - For two words, $1+2\times4+1\times4=13$ milliseconds.
+      - For four words, $1+2\times16+1\times8=41$ milliseconds.
+
+      The product adds $2$ milliseconds per extra word in both jumps. The square adds $10$ from two to three words and $14$ from three to four, so it makes the prediction curve. Here's the calculation for three words in Python, where `*` multiplies two values.
+
+      ```python
+      words = 3
+      messages = 2
+      square = words ** 2
+      product = words * messages
+      print(1 + 2 * square + product)
+      # 25
+      ```
+    problems:
+      - fe-poly-basics
+      - fe-poly-explain-example
+      - fe-poly-predict
+      - fe-poly-read-python
+      - fe-poly-interaction-trap
+      - fe-poly-effect
+final: fe-explain-transformations
+summary: |
+  - Standardize a numerical value $x$ by computing $(x-m)/s$, using its column's training mean $m$ and positive training standard deviation $s$.
+  - With full one-hot encoding, the entry for the matching category is $1$ and the other entries are $0$.
+  - Powers such as $x^2$ let a linear model make curved predictions from raw inputs, and products such as $xu$ let one input change the effect of another.
+
+  **Next:** Separate examples for training from examples you save to check the model's predictions.
