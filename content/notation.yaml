@@ -7,6 +7,12 @@ avoid:
 terms:
   - { id: dyna-q, label: "Dyna-Q", match: ['\bDyna-Q\b'], introduced_by: [model-based-rl] }
   - {
+      id: rl-environment-model,
+      label: "environment model in reinforcement learning",
+      match: ['\benvironment models?\b'],
+      introduced_by: [model-based-rl],
+    }
+  - {
       id: rl-outcome-models,
       label: "sample and distribution models in reinforcement learning",
       match: ['\b(?:sample|distribution) models?\b'],

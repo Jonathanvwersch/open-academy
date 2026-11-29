@@ -6,7 +6,7 @@ exercises:
     dimension: conceptual
     difficulty: 1
     est_minutes: 1
-    prompt: "A scheduler can process or defer a request. Given the current state and the action the scheduler picked, what does an environment model predict?"
+    prompt: "An answer agent can search for passages before it sends an answer. Given the agent's current state and its choice to search, what does an environment model predict?"
     options:
       - {
           id: a,
@@ -149,7 +149,7 @@ exercises:
     dimension: conceptual
     difficulty: 1
     est_minutes: 1
-    prompt: "In the cache example, why can serving a request once improve the value of building during the planning update?"
+    prompt: "In the cache example, why can sending an answer once improve the value of building during the planning update?"
     lesson_only: true
     options:
       - {
@@ -197,7 +197,7 @@ exercises:
     dimension: implementation
     difficulty: 2
     est_minutes: 2
-    prompt: "A validation agent just chose publish in checked, earned reward $8$ and ended its episode. Its direct update is already done. What number should the Dyna-Q planning update leave in `q[draw]` for the draw shown? The learning rate and discount factor are both $0.5$."
+    prompt: "A validation agent just chose publish in checked, earned reward $8$ and ended its episode. Its direct update is already done. What number should the Dyna-Q planning update leave in `q[draw]` for the draw shown? Here `q` stores action values, `draw` is the pair picked for planning, and publish is the only action in checked. The learning rate and discount factor are both $0.5$."
     code: |
       model = {("draft", "check"): ("checked", 0),
                ("checked", "publish"): ("done", 8)}
@@ -222,17 +222,17 @@ exercises:
     dimension: conceptual
     difficulty: 1
     est_minutes: 1
-    prompt: "A serving agent's model still predicts a high reward for a route whose real reward has fallen. The route ends the episode. What do repeated Dyna-Q planning updates for the route do before another real try?"
+    prompt: "An answer agent can send a reply and end the episode in one action. Its model still predicts a high reward for this action, but the real reward has fallen. What do repeated Dyna-Q planning updates for sending a reply do before another real try?"
     options:
       - {
           id: "a",
           text: "Move the value toward the new reward in the environment.",
           correct: false,
-          feedback: "The model has no observation of the new reward yet. Every simulated draw still supplies the old reward.",
+          feedback: "The model has no observation of the new reward yet. Every planning draw for this action still supplies the old reward.",
         }
       - {
           id: "b",
-          text: "Move the model reward toward the route's current Q-value.",
+          text: "Move the model reward toward the reply action's current Q-value.",
           correct: false,
           feedback: "Planning changes Q-values. Model learning changes predictions from real observations.",
         }
@@ -249,21 +249,25 @@ exercises:
     dimension: conceptual
     difficulty: 1
     est_minutes: 1
-    prompt: "Why does the planning update after serving for real use $8$ in the stale-cache example?"
+    prompt: "After the model was refreshed in the worked example, why was the new planning target exactly $8$?"
     lesson_only: true
     options:
-      - { id: "a", text: "The real outcome replaced the old reward in the model.", correct: true }
+      - {
+          id: "a",
+          text: "The predicted reward is $8$, and serving ends the episode.",
+          correct: true,
+        }
       - {
           id: "b",
-          text: "The direct update set the current Q-value to the new reward.",
+          text: "The direct update put $8$ in the Q-table, and planning reads it back.",
           correct: false,
           feedback: "The learning rate moved the value only part of the way. Planning reads the stored reward as the target here.",
         }
       - {
           id: "c",
-          text: "The planning draw took another serving action in the environment.",
+          text: "The model predicts $8$ of future value after serving ends the episode.",
           correct: false,
-          feedback: "Planning queries the model. The new reward came from the earlier real action.",
+          feedback: "An episode that has ended offers no future action value. The $8$ is the immediate predicted reward.",
         }
     solution: "The real observation refreshed the model. The planning draw uses that stored reward because the predicted outcome ends the episode."
   - id: dyna-stale-trace
@@ -565,12 +569,12 @@ exercises:
     dimension: conceptual
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A change makes one action less costly, but the agent never takes it in the service. What is the model's main reason for continuing to predict the old cost for that action?"
+    prompt: "A change increases the reward for one action, but the agent never takes it in the service. Why does the model still predict the old reward for that action?"
     knowledge_point: dyna-wrong-model
     options:
       - {
           id: "a",
-          text: "The action's value has not yet converged.",
+          text: "The action's value has not stopped changing.",
           correct: false,
           feedback: "Even a stable Q-value cannot correct the model; planning takes the model's prediction as input.",
         }
