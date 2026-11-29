@@ -379,14 +379,29 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, math, implementation],
       prereqs: [{ id: model-based-rl }, { id: bandits }],
+      encompassings:
+        [
+          { id: mdp, weight: 0.04 },
+          { id: exploration, weight: 0.03 },
+          { id: value-functions, weight: 0 },
+          { id: policies-returns, weight: 0.04 },
+        ],
       objectives:
         [
           {
-            text: "Explain how tree selection balances estimated value and exploration",
+            text: "Explain how selection, expansion, evaluation and backup guide later searches",
             dimension: conceptual,
           },
+          {
+            text: "Calculate a PUCT score, a backed-up action value or a move probability from visit counts",
+            dimension: math,
+          },
+          {
+            text: "Trace Python code that follows a game tree, scores its edges or updates its statistics",
+            dimension: implementation,
+          },
         ],
-      status: stub,
+      status: authored,
     }
   - {
       id: imitation-learning,

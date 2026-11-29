@@ -1764,3 +1764,9 @@ terms:
   - \bhinge loss(?:es)?\b
   introduced_by:
   - svm
+- id: puct
+  label: PUCT
+  match:
+  - \bPUCT\b
+  introduced_by:
+  - mcts

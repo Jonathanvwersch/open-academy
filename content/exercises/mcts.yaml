@@ -1,0 +1,754 @@
+concept: mcts
+exercises:
+  - id: "mcts-tree-basics"
+    type: "mc"
+    dimension: "conceptual"
+    role: "basics"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In a board-game search tree, what does an edge represent?"
+    solution: "An edge represents a legal move from one game state to another."
+    options:
+      - id: "a"
+        text: "A position the game might reach."
+        correct: false
+        feedback: "A position is a node."
+      - id: "b"
+        text: "A legal move between positions."
+        correct: true
+        feedback: "An edge links two positions by a move."
+      - id: "c"
+        text: "A rule for choosing between moves."
+        correct: false
+        feedback: "That is the tree policy."
+  - id: "mcts-tree-worked"
+    type: "mc"
+    dimension: "conceptual"
+    role: "practice"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "Why does the next iteration in the worked example start at Start again?"
+    solution: "Start is still the current position in the real game."
+    options:
+      - id: "a"
+        text: "The real game has not made a move yet."
+        correct: true
+        feedback: "The search follows the Bridge edge in the tree while Ada stays at Start on the board."
+      - id: "b"
+        text: "Bridge has no legal replies yet."
+        correct: false
+        feedback: "Wait and Raise are both legal at Bridge, and expansion added them to the tree."
+      - id: "c"
+        text: "The tree drops Bridge after each iteration."
+        correct: false
+        feedback: "The tree keeps the new choices for later iterations."
+    lesson_only: true
+  - id: "mcts-tree-leaf"
+    type: "mc"
+    dimension: "conceptual"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A search reaches a position with no outgoing edges in its current tree, but the game rules allow two moves there. How should it classify the position?"
+    solution: "The position is a leaf in the current tree and can be expanded because the game continues."
+    options:
+      - id: "a"
+        text: "It already has edges because the rules allow moves."
+        correct: false
+        feedback: "The game rules give possible moves. Expansion still has to add their edges."
+      - id: "b"
+        text: "It is a terminal position because its edge list is empty."
+        correct: false
+        feedback: "Check the game rules to decide whether play has ended."
+      - id: "c"
+        text: "It is a leaf that the search can expand."
+        correct: true
+        feedback: "Expansion can add edges for its legal moves."
+  - id: "mcts-tree-trace"
+    type: "code_read"
+    dimension: "implementation"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 2
+    prompt: "In this game model each pair contains a position and a move. What position does the simulated path reach? Type its name."
+    solution: "The first lookup reaches Hall and the second reaches Exit."
+    code: |
+      next_position = {
+          ("Start", "left"): "Hall",
+          ("Start", "right"): "Garden",
+          ("Hall", "open"): "Exit",
+      }
+      position = "Start"
+      for move in ["left", "open"]:
+          position = next_position[(position, move)]
+      print(position)
+    accept: ["Exit"]
+  - id: "mcts-tree-terminal"
+    type: "mc"
+    dimension: "conceptual"
+    role: "practice"
+    difficulty: 3
+    est_minutes: 2
+    prompt: "In a digital card game, the tree policy chooses Trade from the root. The rules say Trade leads to a game-ending draw, even though the game usually lets players trade more cards. What should expansion do at the reached position?"
+    solution: "The game rules mark the reached state terminal, so there are no legal moves to add there."
+    options:
+      - id: "a"
+        text: "Add a Trade edge because that move reached the position."
+        correct: false
+        feedback: "A move is legal at a specific state; reaching a draw ends play."
+      - id: "b"
+        text: "Leave the position with no outgoing edges."
+        correct: true
+        feedback: "Expansion stops when the rules say the game is over."
+      - id: "c"
+        text: "Add the root's edges at the new position."
+        correct: false
+        feedback: "The next moves would have to be legal in the reached state."
+  - id: "mcts-score-basics"
+    type: "mc"
+    dimension: "conceptual"
+    role: "basics"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "A search has tried a move several times. Which quantity records the average of the scores from those visits?"
+    solution: "The mean action value is the total score divided by the visit count."
+    options:
+      - id: "a"
+        text: "The move's prior probability."
+        correct: false
+        feedback: "The prior is the network's starting probability for the move."
+      - id: "b"
+        text: "The move's exploration bonus."
+        correct: false
+        feedback: "The bonus uses priors and counts to guide exploration."
+      - id: "c"
+        text: "The move's mean action value."
+        correct: true
+        feedback: "The mean averages the scores from visits through that move."
+  - id: "mcts-score-worked"
+    type: "mc"
+    dimension: "conceptual"
+    role: "practice"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In the worked example, why does Tunnel get a larger exploration bonus than Bridge?"
+    solution: "Both moves have the same prior, and Tunnel's smaller visit count makes its denominator smaller."
+    options:
+      - id: "a"
+        text: "It has the smaller visit count."
+        correct: true
+        feedback: "With equal priors, the smaller count gives the larger bonus."
+      - id: "b"
+        text: "It has the lower mean value."
+        correct: false
+        feedback: "The mean is added to the bonus after the bonus is calculated."
+      - id: "c"
+        text: "It has the larger prior probability."
+        correct: false
+        feedback: "Both moves have the same prior in this example."
+    lesson_only: true
+  - id: "mcts-score-bonus"
+    type: "numeric"
+    dimension: "math"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A game position has a total of $16$ visits across its outgoing edges. One edge has visit count ${{= n }}$ and prior probability ${{= p }}$. With PUCT exploration constant $1$, what is this edge's exploration bonus? Give a decimal to three places and round only at the end."
+    solution: "Multiply the prior by the square root of the total count, then divide by one plus the edge count. The bonus is ${{= p * 4 / (1 + n) }}$ before rounding."
+    answer_expr: "p * 4 / (1 + n)"
+    params: { "n": { "min": 1, "max": 4 }, "p": { "min": 0.25, "max": 0.75, "step": 0.25 } }
+    constraints: ["n != 3", "4 * p != 1 + n"]
+    tolerance: { "abs": 0.000501 }
+  - id: "mcts-score-code"
+    type: "code_read"
+    dimension: "implementation"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 2
+    prompt: "This Python function computes a PUCT selection score from a move's mean, prior, visits, total visits at the state and exploration constant. What number does it print?"
+    solution: "The bonus is one quarter, which adds to the mean of one half."
+    code: |
+      def score(mean, prior, visits, total_visits, exploration):
+          return mean + exploration * prior * total_visits ** 0.5 / (1 + visits)
+
+      print(score(0.5, 0.5, 3, 4, 1))
+    answer: 0.75
+    tolerance: { "abs": 0.000001 }
+  - id: "mcts-score-choice"
+    type: "numeric"
+    dimension: "math"
+    role: "practice"
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A word-game search has two legal moves. Swap has mean value $0.5$, prior $0.25$, and count $1$. Keep has mean value $0.125$, prior $0.75$, and count $3$. The means use the current player's viewpoint and the PUCT exploration constant is $2$. What is the larger selection score? Give an exact decimal."
+    solution: "The bonuses are $0.5$ for Swap and $0.75$ for Keep. The scores are $1$ and $0.875$, so the larger score is $1$."
+    answer: 1
+    tolerance: { "abs": 0.000001 }
+  - id: "mcts-score-no-visits"
+    type: "mc"
+    dimension: "conceptual"
+    role: "practice"
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A new game position has two legal moves with different network priors. Both edges have zero visits and zero mean value. With the PUCT exploration constant set to one, what can the search say about their scores?"
+    solution: "The total over all outgoing edge counts is zero, so both exploration bonuses and both scores are zero."
+    options:
+      - id: "a"
+        text: "The move with the higher prior scores higher."
+        correct: false
+        feedback: "The square root of the total is zero, so the prior is multiplied by zero."
+      - id: "b"
+        text: "The moves tie at a score of zero."
+        correct: true
+        feedback: "Zero total visits give a zero bonus, and both initial means are zero."
+      - id: "c"
+        text: "The scores are undefined until a move is tried."
+        correct: false
+        feedback: "The denominator is one plus the edge count, so it is one here."
+  - id: "mcts-backup-basics"
+    type: "mc"
+    dimension: "conceptual"
+    role: "basics"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "When AlphaZero first expands a nonterminal leaf, what supplies the score to back up?"
+    solution: "AlphaZero uses the network's estimate of the game result from the viewpoint of the player to move at the leaf."
+    options:
+      - id: "a"
+        text: "The value output of the network at the leaf."
+        correct: true
+        feedback: "This estimates the game result from the leaf player's viewpoint."
+      - id: "b"
+        text: "The most likely move according to the network."
+        correct: false
+        feedback: "The move probabilities supply priors for new edges."
+      - id: "c"
+        text: "The average of the new outgoing edges' stored means."
+        correct: false
+        feedback: "The new edges start with mean values of zero."
+  - id: "mcts-backup-worked"
+    type: "mc"
+    dimension: "conceptual"
+    role: "practice"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In the worked example, why is the score for Block negative?"
+    solution: "Block was Ben's move, and the positive leaf value was measured from Ada's viewpoint."
+    options:
+      - id: "a"
+        text: "Block had no visits before this iteration."
+        correct: false
+        feedback: "The count determines how the score is averaged."
+      - id: "b"
+        text: "Ben made Block and the value favors Ada."
+        correct: true
+        feedback: "In a zero-sum game, a positive score for Ada is a negative score for Ben."
+      - id: "c"
+        text: "The search subtracts the score when first expanding a leaf."
+        correct: false
+        feedback: "The sign depends on whose viewpoint each edge uses."
+    lesson_only: true
+  - id: "mcts-backup-mean"
+    type: "numeric"
+    dimension: "math"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 2
+    prompt: "In a two-player game, an edge has visit count ${{= n }}$ and total action value ${{= w }}$ from the mover's viewpoint. One more search takes the edge and returns a score of ${{= x }}$, already from the same mover's viewpoint. What is the updated mean action value? Give a decimal to three places and round only at the end."
+    solution: "Add the new score to the old total and divide by the increased count. The updated mean is ${{= (w + x) / (n + 1) }}$ before rounding."
+    answer_expr: "(w + x) / (n + 1)"
+    params:
+      {
+        "n": { "min": 2, "max": 5 },
+        "w": { "min": 0, "max": 1, "step": 0.25 },
+        "x": { "min": 0.25, "max": 0.75, "step": 0.25 },
+      }
+    constraints: ["w != n * x", "x != n * w"]
+    tolerance: { "abs": 0.000501 }
+  - id: "mcts-backup-code"
+    type: "code_read"
+    dimension: "implementation"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 2
+    prompt: "The score passed to this backup is already from the mover's viewpoint. What updated mean does the code print? Give an exact decimal."
+    solution: "The new total is one, and the new count is four."
+    code: |
+      def backup_mean(visits, total, score):
+          visits += 1
+          total += score
+          return total / visits
+
+      print(backup_mean(3, 1.5, -0.5))
+    answer: 0.25
+    tolerance: { "abs": 0.000001 }
+  - id: "mcts-backup-sign"
+    type: "numeric"
+    dimension: "math"
+    role: "practice"
+    difficulty: 3
+    est_minutes: 2
+    prompt: "In an alternating, two-player zero-sum video game, Cyan takes an edge into a leaf where Gold is to move. The network value at the nonterminal leaf is $0.5$ from Gold's viewpoint. Cyan's edge previously had count $3$ and total action value $1$ from Cyan's viewpoint. What is its updated mean? Give an exact decimal."
+    solution: "The backed-up score is $-0.5$ for Cyan, so the new total is $0.5$ and the new count is $4$. The mean is $0.125$."
+    answer: 0.125
+    tolerance: { "abs": 0.000001 }
+  - id: "mcts-backup-terminal"
+    type: "mc"
+    dimension: "conceptual"
+    role: "practice"
+    difficulty: 3
+    est_minutes: 2
+    prompt: "In a two-player zero-sum maze game, a simulated move wins immediately for the player who made it. A network evaluated the preceding position as slightly unfavorable for that player. What score should the backup add to the total on the winning edge if each edge stores values from its mover's viewpoint?"
+    solution: "The winner gets the actual terminal score of $1$."
+    options:
+      - id: "a"
+        text: "The network's score at the preceding position."
+        correct: false
+        feedback: "The reached position already gives the actual game outcome."
+      - id: "b"
+        text: "The score for a loss."
+        correct: false
+        feedback: "The edge stores values from the viewpoint of the player who won."
+      - id: "c"
+        text: "The score for a win."
+        correct: true
+        feedback: "The outcome at the reached leaf is a win for the mover."
+  - id: "mcts-play-basics"
+    type: "mc"
+    dimension: "conceptual"
+    role: "basics"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "AlphaZero is playing a test match with its learned network held fixed. What does it use to choose the move it plays when the search ends?"
+    solution: "In test matches, AlphaZero chooses a move with the largest root visit count."
+    options:
+      - id: "a"
+        text: "The largest visit count among the root moves."
+        correct: true
+        feedback: "In a test match, AlphaZero picks a most-visited root move."
+      - id: "b"
+        text: "The largest exploration bonus among the root moves."
+        correct: false
+        feedback: "The bonus helps choose edges inside the search."
+      - id: "c"
+        text: "The largest network prior among the root moves."
+        correct: false
+        feedback: "The prior helps guide the search before visits accumulate."
+  - id: "mcts-play-worked"
+    type: "mc"
+    dimension: "conceptual"
+    role: "practice"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "Why does Bridge's chance rise in the worked example when the temperature falls from one to one half?"
+    solution: "Squaring the counts increases Bridge's weight relative to Tunnel's."
+    options:
+      - id: "a"
+        text: "The lower temperature adds visits to Bridge's count."
+        correct: false
+        feedback: "The counts stay fixed; the temperature changes how the counts are used."
+      - id: "b"
+        text: "The larger count gains weight relative to the smaller count."
+        correct: true
+        feedback: "Squaring the counts of three and two gives nine and four, so Bridge takes a bigger share."
+      - id: "c"
+        text: "The smaller count is dropped from the probability calculation."
+        correct: false
+        feedback: "Tunnel's squared count is four and still contributes."
+    lesson_only: true
+  - id: "mcts-play-share"
+    type: "numeric"
+    dimension: "math"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 2
+    prompt: "AlphaZero is playing against itself to collect training examples. The root has two legal moves. Hold has ${{= h }}$ visits and Sprint has ${{= s }}$ visits. What is the probability it plays Sprint? Give a decimal to three places and round only at the end."
+    solution: "Divide Sprint's count by the total root count. Its probability is ${{= s / (h + s) }}$ before rounding."
+    answer_expr: "s / (h + s)"
+    params: { "h": { "min": 4, "max": 7 }, "s": { "min": 1, "max": 3 } }
+    tolerance: { "abs": 0.000501 }
+  - id: "mcts-play-code"
+    type: "code_read"
+    dimension: "implementation"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 2
+    prompt: "This code converts the root counts of two moves into move probabilities at temperature one half. What probability does it print for the second move? Give an exact decimal."
+    solution: "The weights are one and nine, so the second move gets nine tenths of the total."
+    code: |
+      counts = [1, 3]
+      temperature = 0.5
+      weights = [count ** (1 / temperature) for count in counts]
+      print(weights[1] / sum(weights))
+    answer: 0.9
+    tolerance: { "abs": 0.000001 }
+  - id: "mcts-play-temperature"
+    type: "numeric"
+    dimension: "math"
+    role: "practice"
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A strategy game has three legal moves with root counts $4$, $2$ and $0$. The program uses the AlphaGo Zero count-based rule with temperature $\\tau=0.5$. What is the probability of playing the move with two visits? Give an exact decimal."
+    solution: "Square all three counts and divide the target move's weight by their sum. Its share is $4/20=0.2$."
+    answer: 0.2
+    tolerance: { "abs": 0.000001 }
+  - id: "mcts-play-greedy"
+    type: "mc"
+    dimension: "conceptual"
+    role: "practice"
+    difficulty: 3
+    est_minutes: 2
+    prompt: "In a chess test match, AlphaZero plays with its learned network held fixed. Its search ends with most root visits for a pawn move, highest mean action value for a knight move, and highest network prior for a king move. Which move does it play?"
+    solution: "In a test match, AlphaZero uses the largest root visit count, which belongs to the pawn move."
+    options:
+      - id: "a"
+        text: "The knight move, with the highest mean value."
+        correct: false
+        feedback: "The mean action value is used in scoring edges during search."
+      - id: "b"
+        text: "The king move, with the highest prior."
+        correct: false
+        feedback: "The network prior helps guide search before edges have visits."
+      - id: "c"
+        text: "The pawn move, with the most visits."
+        correct: true
+        feedback: "In a test match, AlphaZero plays a move with the largest root visit count."
+
+  - id: "mcts-explain-search"
+    type: "explain"
+    dimension: "conceptual"
+    role: "core"
+    difficulty: 3
+    est_minutes: 2
+    prompt: "In a few sentences, explain how AlphaZero chooses an edge during search, how it records the leaf score along the path, and how it picks the move to play in a test match with its network held fixed."
+    solution: "During search it follows an edge with the highest sum of mean action value and exploration bonus. It backs up the leaf score from the viewpoint of the mover at each selected edge and updates that edge's count, total and mean. In a test match it plays a move with the largest root visit count."
+    exemplar: "During search it follows an edge with the highest sum of mean action value and exploration bonus. It backs up the leaf score from the viewpoint of the mover at each selected edge and updates that edge's count, total and mean. In a test match it plays a move with the largest root visit count."
+    rubric:
+      - id: "selection"
+        criterion: "State that edge selection maximizes the mean value plus an exploration bonus."
+        required: true
+        weight: 1
+      - id: "backup"
+        criterion: "Explain that the backup updates the selected edges' counts, totals and means using the score from each mover's viewpoint."
+        required: true
+        weight: 1
+      - id: "decision"
+        criterion: "State that AlphaZero plays a move with the largest root visit count in a test match."
+        required: true
+        weight: 1
+  - id: "mcts-review-unvisited-leaf"
+    type: "mc"
+    dimension: "conceptual"
+    role: "review"
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A game-search tree contains the position reached by Draw Card, but no possible replies are stored below it. The game model reports that play continues and allows two replies. When the tree first expands this position, what changes?"
+    solution: "Expansion adds legal replies at the reached position so the tree policy can follow them on future iterations."
+    options:
+      - id: "a"
+        text: "The reached position gains outgoing edges for legal replies."
+        correct: true
+        feedback: "Expansion extends the possible paths through that position."
+      - id: "b"
+        text: "The current real-game position becomes the reached position."
+        correct: false
+        feedback: "The search applies moves to a copy of the state."
+      - id: "c"
+        text: "The search replaces the root's edges with the legal replies."
+        correct: false
+        feedback: "The replies are edges from the reached position."
+  - id: "mcts-review-score-or-count"
+    type: "mc"
+    dimension: "conceptual"
+    role: "review"
+    difficulty: 2
+    est_minutes: 2
+    prompt: "In the middle of a tree search, one move has a lower average evaluation and a larger exploration bonus than a second move. What comparison tells the PUCT rule which edge to follow?"
+    solution: "Compare the sum of mean action value and exploration bonus for each move."
+    options:
+      - id: "a"
+        text: "Compare their mean action values alone."
+        correct: false
+        feedback: "That ignores the extra preference for exploring."
+      - id: "b"
+        text: "Compare their sums of mean value and bonus."
+        correct: true
+        feedback: "Both terms contribute to the selection score."
+      - id: "c"
+        text: "Compare their visit counts alone."
+        correct: false
+        feedback: "Visit counts affect the bonus and can decide the final played move."
+  - id: "mcts-review-bonus"
+    type: "numeric"
+    dimension: "math"
+    role: "review"
+    difficulty: 2
+    est_minutes: 2
+    prompt: "In a game tree, the total visits across all edges at a position is $9$. A legal move has count $2$ and prior probability $0.4$. The PUCT exploration constant is $2$. What is the bonus for that move? Give an exact decimal."
+    solution: "Multiply $2$ by the prior and the square root of $9$, then divide by $3$. The bonus is $0.8$."
+    answer: 0.8
+    tolerance: { "abs": 0.000001 }
+  - id: "mcts-review-share"
+    type: "numeric"
+    dimension: "math"
+    role: "review"
+    difficulty: 2
+    est_minutes: 2
+    prompt: "In a board-game search, three legal moves finish with root counts of $2$, $5$ and $3$. If the program samples in proportion to visits, what is the probability of playing the first move? Give an exact decimal."
+    solution: "The counts sum to $10$, so the first move gets probability $2/10$."
+    answer: 0.2
+    tolerance: { "abs": 0.000001 }
+  - id: "mcts-review-terminal-code"
+    type: "code_read"
+    dimension: "implementation"
+    role: "review"
+    difficulty: 2
+    est_minutes: 2
+    prompt: "This code reports whether the simulator has reached a terminal state by testing for an empty legal-move list. What does it print? Type the word printed."
+    solution: "The game model has no legal moves at Won, so the terminal test selects the first branch."
+    code: |
+      legal_moves = {"Start": ["attack"], "Won": []}
+      next_position = {("Start", "attack"): "Won"}
+      leaf = next_position[("Start", "attack")]
+      if len(legal_moves[leaf]) == 0:
+          print("terminal")
+      else:
+          print("expand")
+    accept: ["terminal"]
+  - id: "mcts-review-prior-code"
+    type: "code_read"
+    dimension: "implementation"
+    role: "review"
+    difficulty: 3
+    est_minutes: 2
+    prompt: "An AI game program uses the following PUCT scores at a node with two moves. What move does it print? Type the move's name."
+    solution: "The common square-root factor is three. Left's total score is $0.75$, and Right's is $0.6125$, so Left is chosen."
+    code: |
+      def score(mean, prior, visits, total_visits, exploration):
+          return mean + exploration * prior * total_visits ** 0.5 / (1 + visits)
+
+      scores = {
+          "Left": score(0.5, 0.5, 5, 9, 1),
+          "Right": score(0.3125, 0.5, 4, 9, 1),
+      }
+      print(max(scores, key=scores.get))
+    accept: ["Left"]
+  - id: "mcts-recall-tree-say"
+    type: "explain"
+    dimension: "conceptual"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, what does selection do in MCTS? Say where it begins and how it reaches its stopping point."
+    solution: "Selection begins at the root. It follows edges chosen by the tree policy until it reaches a leaf."
+    exemplar: "Selection begins at the root. It follows edges chosen by the tree policy until it reaches a leaf."
+    rubric:
+      - id: "start"
+        criterion: "State that selection begins at the root."
+        required: true
+        weight: 1
+      - id: "path"
+        criterion: "State that the tree policy chooses edges until selection reaches a leaf."
+        required: true
+        weight: 1
+    knowledge_point: "mcts-grow-tree"
+  - id: "mcts-recall-tree-expand"
+    type: "mc"
+    dimension: "conceptual"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which operation gives a nonterminal leaf new outgoing edges?"
+    solution: "Expansion adds edges for legal actions at the reached position."
+    options:
+      - id: "a"
+        text: "Selection."
+        correct: false
+        feedback: "Selection follows edges already in the tree."
+      - id: "b"
+        text: "Evaluation."
+        correct: false
+        feedback: "Evaluation assigns a score to the reached leaf."
+      - id: "c"
+        text: "Expansion."
+        correct: true
+        feedback: "Expansion adds edges for legal moves."
+    knowledge_point: "mcts-grow-tree"
+  - id: "mcts-recall-tree-model"
+    type: "mc"
+    dimension: "conceptual"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which part of game search determines the position that follows a particular legal move from a given position?"
+    solution: "The game model gives the next position for a given position and move."
+    options:
+      - id: "a"
+        text: "The game model."
+        correct: true
+        feedback: "It implements the game's state transitions."
+      - id: "b"
+        text: "The tree policy."
+        correct: false
+        feedback: "The tree policy chooses a move; the model tells what follows."
+      - id: "c"
+        text: "The leaf evaluation."
+        correct: false
+        feedback: "The evaluation scores a position once it is reached."
+    knowledge_point: "mcts-grow-tree"
+  - id: "mcts-recall-score-say"
+    type: "explain"
+    dimension: "conceptual"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, what two quantities make up a PUCT selection score, and how are they combined?"
+    solution: "The score adds the mean action value and the exploration bonus."
+    exemplar: "The score adds the mean action value and the exploration bonus."
+    rubric:
+      - id: "value"
+        criterion: "Name the mean action value as one term of the score."
+        required: true
+        weight: 1
+      - id: "bonus"
+        criterion: "State that the exploration bonus is added to the mean action value."
+        required: true
+        weight: 1
+    knowledge_point: "mcts-score-edges"
+  - id: "mcts-recall-score-prior"
+    type: "mc"
+    dimension: "conceptual"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which stored edge quantity comes from AlphaZero's network before the edge has any visits?"
+    solution: "The prior probability is the network's initial move probability."
+    options:
+      - id: "a"
+        text: "Mean action value."
+        correct: false
+        feedback: "This averages results backed up through the edge once there are visits."
+      - id: "b"
+        text: "Prior probability."
+        correct: true
+        feedback: "The network supplies the prior before search results accumulate."
+      - id: "c"
+        text: "Total action value."
+        correct: false
+        feedback: "This sums evaluations backed up through the edge."
+    knowledge_point: "mcts-score-edges"
+  - id: "mcts-recall-score-formula"
+    type: "expression"
+    dimension: "math"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "In PUCT, let $q$ be the mean action value, $p$ the prior probability, $n$ the edge's visit count, $t$ the total visits to all outgoing edges, and $c$ the exploration constant. Type the selection score in terms of $q$, $p$, $n$, $t$ and $c$. Use `*` for multiplication and `sqrt(...)` for square root."
+    solution: "The score is `q + c*p*sqrt(t)/(1+n)`."
+    knowledge_point: "mcts-score-edges"
+    answer: "q + c*p*sqrt(t)/(1+n)"
+    variables: { "q": [-1, 1], "p": [0.1, 0.9], "n": [0, 5], "t": [6, 16], "c": [0.1, 2] }
+  - id: "mcts-recall-backup-say"
+    type: "explain"
+    dimension: "conceptual"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, what does backup do in MCTS? Say which edges it changes and what statistics it updates."
+    solution: "Backup changes the edges selected on the path to the leaf. It adds a visit and the backed-up score to each edge's count and total, then recomputes its mean."
+    exemplar: "Backup changes the edges selected on the path to the leaf. It adds a visit and the backed-up score to each edge's count and total, then recomputes its mean."
+    rubric:
+      - id: "path"
+        criterion: "State that backup updates the edges on the selected path."
+        required: true
+        weight: 1
+      - id: "statistics"
+        criterion: "State that backup increments the count, adds the score to the total and recomputes the mean."
+        required: true
+        weight: 1
+    knowledge_point: "mcts-back-up"
+  - id: "mcts-recall-backup-evaluate"
+    type: "mc"
+    dimension: "conceptual"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "In AlphaZero's search, a move had a high prior, the network's initial probability for it. The first trial through that move ends in a loss for the player who made it. How does backup record the loss for that move?"
+    solution: "Backup lowers the move's mean value from zero to minus one because this is its first visit and the mover lost. The prior stays the same."
+    options:
+      - id: "a"
+        text: "It lowers the move's prior and leaves its mean value unchanged."
+        correct: false
+        feedback: "Expansion sets the prior from the network's move probabilities. Backup adds the loss to the move's recorded results."
+      - id: "b"
+        text: "It lowers the move's mean value and leaves its prior unchanged."
+        correct: true
+        feedback: "The mean summarizes trial results from the viewpoint of the player who made the move."
+      - id: "c"
+        text: "It lowers the move's exploration bonus and leaves its mean value unchanged."
+        correct: false
+        feedback: "Selection computes the exploration bonus from the prior and visit counts. Backup records the loss in the mean."
+    knowledge_point: "mcts-back-up"
+  - id: "mcts-recall-backup-formula"
+    type: "expression"
+    dimension: "math"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "An edge has old visit count $n$ and old total action value $w$. A new iteration takes it and returns a score $x$ already from the mover's viewpoint. Type the new mean action value using $n$, $w$ and $x$. Use `*` for any multiplication."
+    solution: "The new mean is `(w + x)/(n + 1)`."
+    knowledge_point: "mcts-back-up"
+    answer: "(w + x)/(n + 1)"
+    variables: { "n": [1, 8], "w": [-1, 1], "x": [-1, 1] }
+  - id: "mcts-recall-play-say"
+    type: "explain"
+    dimension: "conceptual"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "How does AlphaZero use root visit counts to choose a move when playing against itself to collect training examples? How does it choose in a test match with its learned network held fixed?"
+    solution: "In training games it samples moves in proportion to the root visit counts. In test matches it chooses a move with the largest root count."
+    exemplar: "In training games it samples moves in proportion to the root visit counts. In test matches it chooses a move with the largest root count."
+    rubric:
+      - id: "training"
+        criterion: "State that AlphaZero samples moves in proportion to root visit counts in training games."
+        required: true
+        weight: 1
+      - id: "evaluation"
+        criterion: "State that AlphaZero chooses a move with the largest root visit count in test matches."
+        required: true
+        weight: 1
+    knowledge_point: "mcts-play-move"
+  - id: "mcts-recall-play-temperature"
+    type: "mc"
+    dimension: "conceptual"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A game search has two legal moves with different positive visit counts. With those counts fixed, what does lowering the positive temperature do to the AlphaGo Zero move chances?"
+    solution: "A lower temperature gives the most visited move a larger share of probability."
+    options:
+      - id: "a"
+        text: "It gives the most visited move a greater share."
+        correct: true
+        feedback: "Lower temperature increases the ratio of a larger powered count to a smaller positive one."
+      - id: "b"
+        text: "It brings the probabilities closer to equal shares."
+        correct: false
+        feedback: "A higher temperature brings the weights of visited moves closer together."
+      - id: "c"
+        text: "It brings the probabilities closer to the network priors."
+        correct: false
+        feedback: "Temperature acts on the counts; the prior is a separate network input to search."
+    knowledge_point: "mcts-play-move"
+  - id: "mcts-recall-play-formula"
+    type: "expression"
+    dimension: "math"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Two legal moves have positive root visit counts $n$ and $m$. In the AlphaGo Zero rule, the temperature is $t>0$. Type the probability of playing the move with count $n$ using $n$, $m$ and $t$. Use `^` for powers and `*` for multiplication."
+    solution: "The probability is `n^(1/t)/(n^(1/t) + m^(1/t))`."
+    knowledge_point: "mcts-play-move"
+    answer: "n^(1/t)/(n^(1/t) + m^(1/t))"
+    variables: { "n": [2, 9], "m": [1, 8], "t": [0.5, 2] }
