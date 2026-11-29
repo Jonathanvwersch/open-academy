@@ -7,6 +7,8 @@ recap:
     text: "Q-learning estimates $Q(s,a)$ as the return after taking action $a$ in state $s$ and acting as well as possible. It moves the estimate toward reward $r_{t+1}$ plus the discounted best next-state value."
   - concept: exploration
     text: "Epsilon-greedy picks an action at random with probability $\\varepsilon$ and otherwise picks the action with the highest Q-value."
+  - concept: pytorch-basics
+    text: "A linear layer gives each output its own weights and bias. A training step measures a loss, computes its gradient and updates the parameters."
 where_this_fits: |
   ### What is deep Q-learning?
 
@@ -15,7 +17,7 @@ where_this_fits: |
   A table needs a row for every state. A video game can show more screens than a table could hold, so a network shares weights across states and can estimate values for new screens. Shared weights can also make training unstable. The [2013 DQN preprint](https://arxiv.org/abs/1312.5602) used experience replay, and the [2015 Nature paper](https://doi.org/10.1038/nature14236) added a separate target network. Both are stabilisers in canonical DQN; they do not guarantee convergence.
 knowledge_points:
   - id: dqn-q-network
-    key_prereqs: [q-learning, exploration]
+    key_prereqs: [q-learning, loss-functions, exploration]
     title: "Replace the table with a network"
     tldr: |
       - A Q-network is a neural network that reads a state and gives a value for each action.
@@ -113,7 +115,7 @@ knowledge_points:
       - dqnq-unseen-state
       - dqnq-all-actions
   - id: dqn-replay
-    key_prereqs: [q-learning]
+    key_prereqs: [q-learning, loss-functions]
     title: "Train on a store of past moves"
     tldr: |
       - Moves in a row look alike, so training on each move as it happens can undo what earlier moves taught.
@@ -201,7 +203,7 @@ knowledge_points:
       - dqnr-old-moves
       - dqnr-robot-camera
   - id: dqn-target-network
-    key_prereqs: [q-learning]
+    key_prereqs: [q-learning, gradient-descent]
     title: "Use a frozen network copy for targets"
     tldr: |
       - The network computes its own targets, so a training step can move the target too.
@@ -311,7 +313,7 @@ knowledge_points:
       - dqnt-copy-rarely
       - dqnt-drone-values
   - id: dqn-training-loop
-    key_prereqs: [q-learning, exploration]
+    key_prereqs: [q-learning, pytorch-basics, exploration]
     title: "Put the whole training loop together"
     tldr: |
       - Each pass of the DQN loop picks a move, stores it and trains on a random handful of stored moves.

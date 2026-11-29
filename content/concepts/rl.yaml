@@ -86,8 +86,15 @@ concepts:
       est_minutes: 30,
       goal_weight: 2,
       dimensions: [conceptual, implementation],
-      prereqs: [{ id: q-learning }, { id: exploration }],
-      encompassings: [{ id: q-learning, weight: 0.18 }, { id: exploration, weight: 0.01 }],
+      prereqs: [{ id: q-learning }, { id: exploration }, { id: pytorch-basics }],
+      encompassings:
+        [
+          { id: q-learning, weight: 0.18 },
+          { id: exploration, weight: 0.01 },
+          { id: pytorch-basics, weight: 0.05 },
+          { id: gradient-descent, weight: 0.04 },
+          { id: loss-functions, weight: 0.03 },
+        ],
       objectives:
         [
           {
