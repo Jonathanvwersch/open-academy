@@ -1,0 +1,1102 @@
+concept: taylor-approximation
+exercises:
+  # ============================================================================
+  # Step 1: ta-linear-1d — Approximate a curve with a line
+  # ============================================================================
+  - id: ta-linear-1d-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 1
+    prompt: "At an expansion point $x_0$, which two quantities of a differentiable function $f$ does its first-order Taylor polynomial $T_1(x)$ match?"
+    options:
+      - id: a
+        text: "Its value $f(x_0)$ and its first derivative $f'(x_0)$."
+        correct: true
+        feedback: "Matching $f(x_0)$ and $f'(x_0)$ gives the tangent line at $x_0$."
+      - id: b
+        text: "Its value $f(x_0)$ and its average slope across a wide interval."
+        correct: false
+        feedback: "A first-order Taylor approximation uses the instantaneous slope $f'(x_0)$ at $x_0$, rather than an average slope over a wide interval."
+      - id: c
+        text: "Its value at $x_0$ and its value at $x = 0$."
+        correct: false
+        feedback: "That describes a straight line joining two separate points on the graph, whereas $T_1$ uses only local information at $x_0$."
+      - id: d
+        text: "Its first derivative $f'(x_0)$ and its smallest value anywhere on the graph."
+        correct: false
+        feedback: "A local Taylor approximation uses only the value and derivative at $x_0$, rather than the smallest value across the whole graph."
+    solution: "The first-order Taylor polynomial $T_1(x) = f(x_0) + f'(x_0)(x - x_0)$ satisfies $T_1(x_0) = f(x_0)$ and $T_1'(x_0) = f'(x_0)$."
+
+  - id: ta-linear-1d-self-explain
+    dimension: conceptual
+    type: mc
+    role: practice
+    lesson_only: true
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In the worked example for $f(x) = \\ln x$ at $x_0 = 1$, why does step 3 multiply $f'(1)$ by $(x - 1)$ instead of by $x$?"
+    options:
+      - id: a
+        text: "Because the approximation is centred at $x_0 = 1$, so the displacement from the expansion point is $x - 1$."
+        correct: true
+        feedback: "Using $x - 1$ makes the linear term vanish at $x = 1$, so $T_1(1) = f(1) = 0$."
+      - id: b
+        text: "Because $\\ln x$ is undefined at $x = 1$, so we have to shift the input."
+        correct: false
+        feedback: "The natural logarithm is defined at $x = 1$, where $\\ln(1) = 0$."
+      - id: c
+        text: "Because subtracting $1$ reduces the slope from $1$ to $0$."
+        correct: false
+        feedback: "The slope of $T_1(x) = x - 1$ is still $1$; subtracting $1$ shifts the line so it passes through $(1, 0)$."
+      - id: d
+        text: "Because the derivative of $\\ln x$ is $x - 1$."
+        correct: false
+        feedback: "The derivative of $\\ln x$ is $1/x$, which equals $1$ at $x = 1$."
+    solution: "Centring the approximation at $x_0 = 1$ means measuring how far $x$ moves from $1$, which is $x - 1$."
+
+  - id: ta-linear-1d-eval
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 2
+    params:
+      f0: { min: 2, max: 8, step: 1 }
+      s: { min: 2, max: 6, step: 1 }
+      x0: { min: 1, max: 4, step: 1 }
+      dx: { min: 1, max: 3, step: 1 }
+    constraints: ["s != f0"]
+    prompt: "A differentiable function $f(x)$ satisfies $f({{= x0 }}) = {{= f0 }}$ and $f'({{= x0 }}) = {{= s }}$. Use the first-order Taylor approximation at $x_0 = {{= x0 }}$ to estimate $f({{= x0 + dx * 0.1 }})$."
+    answer_expr: "f0 + s * dx * 0.1"
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer_expr: "f0 + s * (x0 + dx * 0.1)"
+        category: misapplied_technique
+        feedback: "Multiply the slope by the displacement $x - x_0$, rather than by $x$."
+      - answer_expr: "s * dx * 0.1"
+        category: math_error
+        feedback: "Remember to add the starting value $f(x_0)$ to the estimated change."
+    hints:
+      - "Find the displacement $x - x_0$ first."
+      - "Use $T_1(x) = f(x_0) + f'(x_0)(x - x_0)$."
+    solution: "The displacement is ${{= dx * 0.1 }}$, so $T_1({{= x0 + dx * 0.1 }}) = {{= f0 }} + {{= s }}({{= dx * 0.1 }}) = {{= round((f0 + s * dx * 0.1) * 100) / 100 }}$."
+
+  - id: ta-linear-1d-compute-ln
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    params:
+      a: { min: 2, max: 5, step: 1 }
+      dx: { min: 1, max: 4, step: 1 }
+    prompt: "Use the first-order Taylor approximation of $f(x) = {{= a }}e^x$ at $x_0 = 0$ to estimate $f({{= dx * 0.1 }})$."
+    answer_expr: "a * (1 + dx * 0.1)"
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer_expr: "a + dx * 0.1"
+        category: math_error
+        feedback: "The derivative is $f'(x) = {{= a }}e^x$, so $f'(0) = {{= a }}$ rather than $1$."
+      - answer_expr: "a * dx * 0.1"
+        category: math_error
+        feedback: "Remember to include the constant term $f(0) = {{= a }}$."
+    hints:
+      - "Compute both $f(0)$ and $f'(0)$ for $f(x) = {{= a }}e^x$."
+      - "Substitute into $T_1(x) = f(0) + f'(0)x$."
+    solution: "Since $f(0) = {{= a }}$ and $f'(0) = {{= a }}$, we get $T_1(x) = {{= a }} + {{= a }}x$, so $T_1({{= dx * 0.1 }}) = {{= round(a * (1 + dx * 0.1) * 100) / 100 }}$."
+
+  - id: ta-linear-1d-mistake
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "To estimate $f(2.1)$ for $f(x) = x^3$ using a first-order Taylor approximation at $x_0 = 2$, a learner computes $f(2) = 8$ and $f'(2) = 12$, then writes $T_1(2.1) = 8 + 12(2.1) = 33.2$. What went wrong?"
+    options:
+      - id: a
+        text: "They multiplied $f'(2)$ by $x = 2.1$ instead of by the displacement $x - x_0 = 0.1$."
+        correct: true
+        feedback: "Using $x - 2 = 0.1$ gives $8 + 12(0.1) = 9.2$, close to $2.1^3 = 9.261$."
+      - id: b
+        text: "They computed the derivative $f'(2)$ incorrectly for $x^3$."
+        correct: false
+        feedback: "The derivative of $x^3$ is $3x^2$, which is $3(4) = 12$ at $x = 2$."
+      - id: c
+        text: "They forgot to divide the linear term by $2$."
+        correct: false
+        feedback: "The factor of $1/2$ belongs on the second-order term, while the first-order term has coefficient $1$."
+      - id: d
+        text: "They should have evaluated $f'$ at $2.1$ instead of at $2$."
+        correct: false
+        feedback: "A Taylor approximation centred at $x_0 = 2$ evaluates all derivatives at $2$."
+    solution: "The linear term is $f'(x_0)(x - x_0) = 12(2.1 - 2) = 1.2$, giving $T_1(2.1) = 9.2$."
+
+  - id: ta-linear-1d-power
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "Build the first-order Taylor approximation of $f(x) = x^3$ at $x_0 = 2$ and use it to estimate $f(2.1)$."
+    answer: 9.2
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: 33.2
+        category: misapplied_technique
+        feedback: "Use the displacement $2.1 - 2 = 0.1$ rather than $2.1$."
+      - answer: 9.261
+        category: misunderstood_definition
+        feedback: "That is the exact value $2.1^3$; the question asks for the first-order Taylor estimate."
+    hints:
+      - "Compute $f(2)$ and $f'(2)$ using $(x^3)' = 3x^2$."
+      - "Evaluate $T_1(2.1) = f(2) + f'(2)(2.1 - 2)$."
+    solution: "Here $f(2) = 8$ and $f'(2) = 3(2)^2 = 12$, so $T_1(2.1) = 8 + 12(0.1) = 9.2$."
+
+  - id: ta-linear-1d-loss-transfer
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: "A data pipeline monitors a penalty function $L(w) = 2w^2 + 3\\ln w$ for a positive parameter $w$. Use the first-order Taylor approximation at $w_0 = 1$ to estimate $L(1.1)$."
+    answer: 2.7
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: 2.4
+        category: math_error
+        feedback: "Include both terms in the derivative: $L'(w) = 4w + 3/w$, so $L'(1) = 7$."
+      - answer: 9.7
+        category: misapplied_technique
+        feedback: "Multiply $L'(1) = 7$ by the displacement $1.1 - 1 = 0.1$, rather than by $1.1$."
+    hints:
+      - "Find $L(1)$ using $\\ln(1) = 0$."
+      - "Differentiate term by term: $L'(w) = 4w + 3/w$."
+    solution: "At $w_0 = 1$, $L(1) = 2 + 0 = 2$ and $L'(1) = 4(1) + 3/1 = 7$. Thus $T_1(1.1) = 2 + 7(0.1) = 2.7$."
+
+  # ============================================================================
+  # Step 2: ta-quadratic-1d — Approximate a curve with a quadratic
+  # ============================================================================
+  - id: ta-quadratic-1d-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 1
+    prompt: "What extra information about a function $f$ at $x_0$ does the second-order Taylor polynomial $T_2(x)$ capture that $T_1(x)$ ignores?"
+    options:
+      - id: a
+        text: "The second derivative $f''(x_0)$, which measures how fast the slope is changing at $x_0$."
+        correct: true
+        feedback: "Matching $f''(x_0)$ lets $T_2$ bend at the same rate as $f$ at $x_0$."
+      - id: b
+        text: "The function's value at a second point $x_1$ far from $x_0$."
+        correct: false
+        feedback: "Taylor polynomials use derivatives at the single expansion point $x_0$."
+      - id: c
+        text: "The average slope of $f$ over the entire real line."
+        correct: false
+        feedback: "Both $T_1$ and $T_2$ are local approximations built from derivatives at $x_0$."
+      - id: d
+        text: "The value of $f(0)$ regardless of where $x_0$ is located."
+        correct: false
+        feedback: "All derivatives in $T_2$ are evaluated at $x_0$, rather than always at $0$."
+    solution: "$T_2(x)$ adds the term $\\frac{1}{2}f''(x_0)(x - x_0)^2$, matching the function's local curvature $f''(x_0)$."
+
+  - id: ta-quadratic-1d-self-explain
+    dimension: conceptual
+    type: mc
+    role: practice
+    lesson_only: true
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In the worked example for $f(x) = \\ln x$ at $x_0 = 1$, why did adding the second-order term lower the estimate of $\\ln(1.2)$ from $0.2$ to $0.18$?"
+    options:
+      - id: a
+        text: "Because $f''(1) = -1$ is negative, so the curve bends downward below its tangent line."
+        correct: true
+        feedback: "Negative curvature makes $\\frac{1}{2}f''(1)(0.2)^2 = -0.02$, pulling the estimate down toward the true curve."
+      - id: b
+        text: "Because the displacement $x - 1 = 0.2$ is negative."
+        correct: false
+        feedback: "Here $x - 1 = 0.2$ is positive, and $(0.2)^2 = 0.04$ is always positive."
+      - id: c
+        text: "Because second-order Taylor terms are always subtracted from first-order estimates."
+        correct: false
+        feedback: "The sign of the quadratic term matches the sign of $f''(x_0)$; for $e^x$, $f''(0) = 1$ adds to $T_1$."
+      - id: d
+        text: "Because the first derivative $f'(1)$ became smaller in the quadratic formula."
+        correct: false
+        feedback: "The linear term $f'(1)(x - 1) = 0.2$ stays unchanged when going from $T_1$ to $T_2$."
+    solution: "Since $f''(1) = -1 < 0$, the quadratic correction $\\frac{1}{2}(-1)(0.2)^2 = -0.02$ bends the approximation downward."
+
+  - id: ta-quadratic-1d-half-factor
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 1
+    prompt: "Why does the quadratic term in $T_2(x) = f(x_0) + f'(x_0)(x - x_0) + \\frac{1}{2}f''(x_0)(x - x_0)^2$ include the factor $\\frac{1}{2}$?"
+    options:
+      - id: a
+        text: "Differentiating $(x - x_0)^2$ twice produces a factor of $2$, so $\\frac{1}{2}$ cancels it and gives $T_2''(x_0) = f''(x_0)$."
+        correct: true
+        feedback: "Since $((x - x_0)^2)'' = 2$, the factor $1/2$ makes the second derivative of $T_2$ equal $f''(x_0)$."
+      - id: b
+        text: "It averages the linear approximation and the true function value."
+        correct: false
+        feedback: "The factor $1/2 = 1/2!$ comes from differentiating $(x - x_0)^2$ twice."
+      - id: c
+        text: "It ensures the quadratic term is always smaller than the linear term."
+        correct: false
+        feedback: "For large $|x - x_0|$, the quadratic term can be much larger than the linear term."
+      - id: d
+        text: "It converts the second derivative from a slope into a length."
+        correct: false
+        feedback: "The factor $1/2$ is dimensionless and cancels the factor $2$ from differentiating twice."
+    solution: "Because differentiating $(x - x_0)^2$ twice yields $2$, multiplying by $\\frac{1}{2}$ ensures $T_2''(x_0) = f''(x_0)$."
+
+  - id: ta-quadratic-1d-eval-tpl
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    params:
+      f0: { min: 1, max: 5, step: 1 }
+      d1: { min: 2, max: 6, step: 1 }
+      d2: { min: 2, max: 8, step: 2 }
+      dx: { min: 1, max: 3, step: 1 }
+    prompt: "A twice-differentiable function $f(x)$ satisfies $f(2) = {{= f0 }}$, $f'(2) = {{= d1 }}$ and $f''(2) = {{= d2 }}$. Use the second-order Taylor polynomial at $x_0 = 2$ to estimate $f({{= 2 + dx * 0.1 }})$."
+    answer_expr: "f0 + d1 * dx * 0.1 + 0.5 * d2 * (dx * 0.1)^2"
+    tolerance: { abs: 0.0005 }
+    common_wrong:
+      - answer_expr: "f0 + d1 * dx * 0.1 + d2 * (dx * 0.1)^2"
+        category: math_error
+        feedback: "Remember to multiply the second-derivative term by $1/2$."
+      - answer_expr: "f0 + d1 * dx * 0.1"
+        category: misapplied_technique
+        feedback: "That is the first-order estimate $T_1$; add $\\frac{1}{2}f''(2)(x - 2)^2$ for $T_2$."
+    hints:
+      - "Here $x - x_0 = {{= dx * 0.1 }}$."
+      - "Compute $f(2) + f'(2)(x - 2) + \\frac{1}{2}f''(2)(x - 2)^2$."
+    solution: "With $x - 2 = {{= dx * 0.1 }}$, $T_2({{= 2 + dx * 0.1 }}) = {{= f0 }} + {{= d1 }}({{= dx * 0.1 }}) + \\frac{1}{2}({{= d2 }})({{= dx * 0.1 }})^2 = {{= round((f0 + d1 * dx * 0.1 + 0.5 * d2 * (dx * 0.1)^2) * 1000) / 1000 }}$."
+
+  - id: ta-quadratic-1d-poly-exact
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "Suppose $f(x) = 3x^2 - 4x + 7$. How does its second-order Taylor polynomial $T_2(x)$ at $x_0 = 5$ compare with $f(x)$?"
+    options:
+      - id: a
+        text: "$T_2(x)$ equals $f(x)$ for every $x$, because all third and higher derivatives of a degree-$2$ polynomial are zero."
+        correct: true
+        feedback: "Any polynomial of degree at most $n$ is reproduced exactly by its degree-$n$ Taylor polynomial."
+      - id: b
+        text: "$T_2(x)$ matches $f(x)$ only near $x = 5$ and drifts away for large $x$."
+        correct: false
+        feedback: "Because $f$ is already quadratic, there are no higher-order terms left out of $T_2$."
+      - id: c
+        text: "$T_2(x)$ is exact only when the expansion point is $x_0 = 0$."
+        correct: false
+        feedback: "Expanding a quadratic around any $x_0$ simply rewrites the same quadratic in powers of $(x - x_0)$."
+      - id: d
+        text: "$T_2(x)$ misses the constant term $7$ because derivatives of constants are zero."
+        correct: false
+        feedback: "The $k = 0$ term of $T_2(x)$ is $f(x_0)$, which preserves the constant offset."
+    solution: "For any polynomial of degree at most $2$, $f^{(k)}(x) = 0$ for all $k \\ge 3$, so $T_2(x) = f(x)$ everywhere."
+
+  - id: ta-quadratic-1d-compute-fixed
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "Build the second-order Taylor polynomial of $f(x) = x^3$ at $x_0 = 2$ and use it to estimate $f(2.1)$."
+    answer: 9.26
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: 9.32
+        category: math_error
+        feedback: "Include the factor $\\frac{1}{2}$ on the quadratic term: $\\frac{1}{2}(12)(0.1)^2 = 0.06$, rather than $0.12$."
+      - answer: 9.2
+        category: misapplied_technique
+        feedback: "That is $T_1(2.1)$; add the quadratic term $\\frac{1}{2}f''(2)(0.1)^2 = 0.06$."
+    hints:
+      - "Find $f(2)$, $f'(2)$ and $f''(2)$ from $f'(x) = 3x^2$ and $f''(x) = 6x$."
+      - "Evaluate $T_2(2.1) = 8 + 12(0.1) + \\frac{1}{2}(12)(0.1)^2$."
+    solution: "At $x_0 = 2$, $f(2) = 8$, $f'(2) = 12$ and $f''(2) = 12$, so $T_2(2.1) = 8 + 1.2 + 0.06 = 9.26$ (compared with exact $9.261$)."
+
+  - id: ta-quadratic-1d-new-setting
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: "A scoring function for a positive threshold $t$ is $s(t) = 4t + 2\\ln t$. Use the second-order Taylor polynomial at $t_0 = 1$ to estimate $s(1.2)$."
+    answer: 5.16
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: 5.2
+        category: misapplied_technique
+        feedback: "That is the first-order estimate $T_1(1.2)$; include $\\frac{1}{2}s''(1)(0.2)^2 = -0.04$."
+      - answer: 5.12
+        category: math_error
+        feedback: "Multiply $s''(1)(0.2)^2$ by $\\frac{1}{2}$: $\\frac{1}{2}(-2)(0.04) = -0.04$."
+    hints:
+      - "Compute $s(1) = 4$, $s'(t) = 4 + 2/t$ and $s''(t) = -2/t^2$."
+      - "Evaluate $T_2(1.2) = s(1) + s'(1)(0.2) + \\frac{1}{2}s''(1)(0.2)^2$."
+    solution: "At $t_0 = 1$, $s(1) = 4$, $s'(1) = 6$ and $s''(1) = -2$. Thus $T_2(1.2) = 4 + 6(0.2) + \\frac{1}{2}(-2)(0.2)^2 = 4 + 1.2 - 0.04 = 5.16$."
+
+  # ============================================================================
+  # Step 3: ta-linear-multivar — Approximate a surface with a plane
+  # ============================================================================
+  - id: ta-linear-multivar-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 1
+    prompt: "For a differentiable function $f:\\mathbb{R}^n \\to \\mathbb{R}$ at $\\mathbf{x}_0$, how does the first-order Taylor approximation $T_1(\\mathbf{x})$ combine the gradient $\\nabla f(\\mathbf{x}_0)$ with the displacement $\\boldsymbol{\\delta} = \\mathbf{x} - \\mathbf{x}_0$?"
+    options:
+      - id: a
+        text: "It adds their dot product $\\nabla f(\\mathbf{x}_0) \\cdot \\boldsymbol{\\delta}$ to $f(\\mathbf{x}_0)$."
+        correct: true
+        feedback: "The dot product weights each coordinate change by its partial derivative and adds the contributions."
+      - id: b
+        text: "It adds the lengths $\\|\\nabla f(\\mathbf{x}_0)\\|$ and $\\|\\boldsymbol{\\delta}\\|$ to $f(\\mathbf{x}_0)$."
+        correct: false
+        feedback: "Lengths ignore direction, so they cannot tell whether a step moves uphill or downhill."
+      - id: c
+        text: "It adds the vector $\\nabla f(\\mathbf{x}_0)$ directly to the scalar $f(\\mathbf{x}_0)$."
+        correct: false
+        feedback: "A vector and a scalar cannot be added; the dot product produces the scalar change."
+      - id: d
+        text: "It multiplies $f(\\mathbf{x}_0)$ by the dot product $\\nabla f(\\mathbf{x}_0) \\cdot \\boldsymbol{\\delta}$."
+        correct: false
+        feedback: "The linear term is added to $f(\\mathbf{x}_0)$ so that $T_1(\\mathbf{x}_0) = f(\\mathbf{x}_0)$ when $\\boldsymbol{\\delta} = \\mathbf{0}$."
+    solution: "The multivariable linearization is $T_1(\\mathbf{x}) = f(\\mathbf{x}_0) + \\nabla f(\\mathbf{x}_0) \\cdot (\\mathbf{x} - \\mathbf{x}_0)$."
+
+  - id: ta-linear-multivar-self-explain
+    dimension: conceptual
+    type: mc
+    role: practice
+    lesson_only: true
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In the worked example for $f(x, y) = x^2 + 2xy + y^3$ at $(1, 2)$, why did moving to $(1.1, 1.9)$ decrease $T_1$ from $13$ to $12.2$ even though both partial derivatives at $(1, 2)$ are positive?"
+    options:
+      - id: a
+        text: "Because $y$ decreased by $0.1$ along a steeper slope ($14$) than the $0.1$ increase in $x$ (slope $6$), giving a net change of $-0.8$."
+        correct: true
+        feedback: "The dot product $6(0.1) + 14(-0.1) = 0.6 - 1.4 = -0.8$ is negative overall."
+      - id: b
+        text: "Because the displacement vector $(0.1, -0.1)$ has negative length."
+        correct: false
+        feedback: "Vector lengths are always non-negative; it is the negative $y$ displacement that makes the $y$ term negative."
+      - id: c
+        text: "Because $T_1$ always underestimates a function with positive partial derivatives."
+        correct: false
+        feedback: "Whether $T_1$ rises or falls depends on the sign of $\\nabla f \\cdot \\boldsymbol{\\delta}$."
+      - id: d
+        text: "Because the constant term $f(1, 2) = 13$ is subtracted when $y$ decreases."
+        correct: false
+        feedback: "The constant term $13$ stays positive; the drop comes from $14(-0.1) = -1.4$."
+    solution: "The dot product $\\nabla f(1, 2) \\cdot (0.1, -0.1) = 6(0.1) + 14(-0.1) = -0.8$ lowers the estimate from $13$ to $12.2$."
+
+  - id: ta-linear-multivar-tpl
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 2
+    params:
+      f0: { min: 4, max: 10, step: 1 }
+      gx: { min: 2, max: 6, step: 1 }
+      gy: { min: 1, max: 5, step: 1 }
+      dx: { min: 1, max: 3, step: 1 }
+      dy: { min: 1, max: 3, step: 1 }
+    constraints: ["gx != gy"]
+    prompt: "At $\\mathbf{x}_0 = (1, 2)$, a differentiable function $f(x, y)$ has value $f(1, 2) = {{= f0 }}$ and gradient $\\nabla f(1, 2) = ({{= gx }}, {{= gy }})$. Use the first-order Taylor approximation at $(1, 2)$ to estimate $f({{= 1 + dx * 0.1 }}, {{= 2 - dy * 0.1 }})$."
+    answer_expr: "f0 + gx * dx * 0.1 - gy * dy * 0.1"
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer_expr: "f0 + gx * dx * 0.1 + gy * dy * 0.1"
+        category: math_error
+        feedback: "Check the sign of $\\delta_y$: moving from $2$ to ${{= 2 - dy * 0.1 }}$ gives $\\delta_y = -{{= dy * 0.1 }}$."
+      - answer_expr: "gx * dx * 0.1 - gy * dy * 0.1"
+        category: math_error
+        feedback: "Remember to add the starting value $f(1, 2) = {{= f0 }}$."
+    hints:
+      - "Find $\\boldsymbol{\\delta} = ({{= 1 + dx * 0.1 }} - 1, {{= 2 - dy * 0.1 }} - 2)$."
+      - "Compute $f(1, 2) + \\nabla f(1, 2) \\cdot \\boldsymbol{\\delta}$."
+    solution: "With $\\boldsymbol{\\delta} = ({{= dx * 0.1 }}, -{{= dy * 0.1 }})$, $T_1 = {{= f0 }} + {{= gx }}({{= dx * 0.1 }}) + {{= gy }}(-{{= dy * 0.1 }}) = {{= round((f0 + gx * dx * 0.1 - gy * dy * 0.1) * 100) / 100 }}$."
+
+  - id: ta-linear-multivar-surface
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    prompt: "Build the first-order Taylor approximation of $f(x, y) = 2x^2 + xy + y^2$ at $(1, 2)$ and use it to estimate $f(1.1, 2.2)$."
+    answer: 9.6
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: 1.6
+        category: math_error
+        feedback: "Remember to add the starting value $f(1, 2) = 8$ to the linear change $0.6 + 1.0 = 1.6$."
+      - answer: 9.7
+        category: math_error
+        feedback: "Check $\\partial f/\\partial y = x + 2y$, which is $1 + 4 = 5$ at $(1, 2)$."
+    hints:
+      - "Evaluate $f(1, 2)$ and compute $\\partial f/\\partial x = 4x + y$ and $\\partial f/\\partial y = x + 2y$."
+      - "Take the dot product of $\\nabla f(1, 2)$ with $(0.1, 0.2)$ and add $f(1, 2)$."
+    solution: "At $(1, 2)$, $f(1, 2) = 8$, $\\partial f/\\partial x = 6$ and $\\partial f/\\partial y = 5$, so $T_1(1.1, 2.2) = 8 + 6(0.1) + 5(0.2) = 9.6$."
+
+  - id: ta-linear-multivar-mistake
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "At $\\mathbf{x}_0 = (3, 1)$, a function satisfies $f(3, 1) = 10$ and $\\nabla f(3, 1) = (4, -2)$. To estimate $f(3.1, 0.8)$, a learner computes $10 + 4(0.1) + (-2)(0.2) = 10$. What went wrong?"
+    options:
+      - id: a
+        text: "They used $+0.2$ instead of $-0.2$ for the $y$ displacement $0.8 - 1$."
+        correct: true
+        feedback: "With $\\delta_y = -0.2$, the $y$ term is $(-2)(-0.2) = +0.4$, giving $10 + 0.4 + 0.4 = 10.8$."
+      - id: b
+        text: "They forgot to divide the dot product by the length of the gradient."
+        correct: false
+        feedback: "The linear approximation uses $\\nabla f(\\mathbf{x}_0) \\cdot \\boldsymbol{\\delta}$ directly without dividing by $\\|\\nabla f\\|$."
+      - id: c
+        text: "They should have multiplied $4$ by $3.1$ and $-2$ by $0.8$."
+        correct: false
+        feedback: "Linearization multiplies each partial derivative by its displacement $x_i - x_{0,i}$, rather than by $x_i$."
+      - id: d
+        text: "They used the wrong sign on the $x$ displacement $3.1 - 3$."
+        correct: false
+        feedback: "The $x$ displacement $3.1 - 3 = +0.1$ is correct."
+    solution: "The displacement vector is $(3.1 - 3, 0.8 - 1) = (0.1, -0.2)$, so $T_1(3.1, 0.8) = 10 + 4(0.1) + (-2)(-0.2) = 10.8$."
+
+  - id: ta-linear-multivar-three-vars
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: "A three-parameter model error is $E(w_1, w_2, w_3) = w_1^2 + 2w_1 w_2 + w_3^2$. Use the first-order Taylor approximation at $(1, 2, 3)$ to estimate $E(1.1, 1.9, 3.05)$."
+    answer: 14.7
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: 0.7
+        category: math_error
+        feedback: "Remember to add the starting value $E(1, 2, 3) = 1 + 4 + 9 = 14$."
+      - answer: 15.1
+        category: math_error
+        feedback: "Check the sign of $\\delta_2 = 1.9 - 2 = -0.1$: the second term is $2(-0.1) = -0.2$."
+    hints:
+      - "Compute $E(1, 2, 3)$ and the three partial derivatives $\\partial E/\\partial w_1 = 2w_1 + 2w_2$, $\\partial E/\\partial w_2 = 2w_1$, $\\partial E/\\partial w_3 = 2w_3$."
+      - "Take the dot product of $\\nabla E(1, 2, 3) = (6, 2, 6)$ with $(0.1, -0.1, 0.05)$."
+    solution: "At $(1, 2, 3)$, $E = 14$ and $\\nabla E = (6, 2, 6)$. With $\\boldsymbol{\\delta} = (0.1, -0.1, 0.05)$, $T_1 = 14 + 6(0.1) + 2(-0.1) + 6(0.05) = 14 + 0.6 - 0.2 + 0.3 = 14.7$."
+
+  # ============================================================================
+  # Step 4: ta-quadratic-multivar — Approximate a surface with a quadratic
+  # ============================================================================
+  - id: ta-quadratic-multivar-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 1
+    prompt: "What is the Hessian of a twice-differentiable function $f:\\mathbb{R}^n \\to \\mathbb{R}$ at a point $\\mathbf{x}_0$?"
+    options:
+      - id: a
+        text: "The collection of all $n^2$ second-order partial derivatives of $f$ at $\\mathbf{x}_0$, describing local curvature."
+        correct: true
+        feedback: "Each entry $\\frac{\\partial^2 f}{\\partial x_i \\partial x_j}(\\mathbf{x}_0)$ records how one slope changes as another input moves."
+      - id: b
+        text: "The vector of $n$ first-order partial derivatives of $f$ at $\\mathbf{x}_0$."
+        correct: false
+        feedback: "That is the gradient $\\nabla f(\\mathbf{x}_0)$; the Hessian collects second-order partial derivatives."
+      - id: c
+        text: "The single number obtained by adding all second-order partial derivatives."
+        correct: false
+        feedback: "Keeping each second partial separate tells us how curvature varies across different directions."
+      - id: d
+        text: "The displacement vector $\\mathbf{x} - \\mathbf{x}_0$ from the expansion point."
+        correct: false
+        feedback: "The displacement $\\boldsymbol{\\delta}$ is the step; the Hessian holds the function's second-order partial derivatives."
+    solution: "The Hessian collects all $n^2$ second-order partial derivatives at $\\mathbf{x}_0$ and captures the surface's local curvature in every direction."
+
+  - id: ta-quadratic-multivar-self-explain
+    dimension: conceptual
+    type: mc
+    role: practice
+    lesson_only: true
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In the worked example for $f(x, y) = x^2 + 2xy + y^3$ at $(1, 2)$, why does the cross term $2\\delta_x\\delta_y$ in step 3 have no factor of $\\frac{1}{2}$ in front of $\\frac{\\partial^2 f}{\\partial x\\,\\partial y} = 2$?"
+    options:
+      - id: a
+        text: "Both mixed partials $\\frac{\\partial^2 f}{\\partial x\\,\\partial y}$ and $\\frac{\\partial^2 f}{\\partial y\\,\\partial x}$ equal $2$, so their two cross terms add to $2\\cdot 2\\delta_x\\delta_y$ and the $\\frac{1}{2}$ cancels the $2$."
+        correct: true
+        feedback: "The double sum includes $(x, y)$ and $(y, x)$ separately, and multiplying their sum by $1/2$ leaves one copy of the mixed partial."
+      - id: b
+        text: "The factor $\\frac{1}{2}$ applies only to derivatives with respect to $y$."
+        correct: false
+        feedback: "The factor $1/2$ multiplies the entire double sum, including both $\\delta_x^2$ and $\\delta_y^2$."
+      - id: c
+        text: "Mixed partial derivatives are always double the unmixed second partial derivatives like $\\frac{\\partial^2 f}{\\partial x^2}$."
+        correct: false
+        feedback: "The mixed partial can be any value, including zero; the factor $2$ comes from counting both $(x, y)$ and $(y, x)$."
+      - id: d
+        text: "Because $\\delta_x = 0.1$ and $\\delta_y = -0.1$ have opposite signs."
+        correct: false
+        feedback: "The cancellation of $2$ and $1/2$ holds for any displacement $(\\delta_x, \\delta_y)$."
+    solution: "Because $\\frac{\\partial^2 f}{\\partial x\\,\\partial y} = \\frac{\\partial^2 f}{\\partial y\\,\\partial x}$, the double sum has two identical cross terms, and $\\frac{1}{2} \\cdot 2 = 1$."
+
+  - id: ta-quadratic-multivar-mixed-factor
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "For a smooth function $f(x, y)$ whose second partial derivatives exist and vary without jumps, how are $\\frac{\\partial^2 f}{\\partial x\\,\\partial y}$ and $\\frac{\\partial^2 f}{\\partial y\\,\\partial x}$ related?"
+    options:
+      - id: a
+        text: "They are equal, so differentiating in $x$ then $y$ gives the same result as $y$ then $x$."
+        correct: true
+        feedback: "When the second partial derivatives vary smoothly without jumps, the order of partial differentiation does not matter."
+      - id: b
+        text: "They always have opposite signs, so they cancel out in $T_2(x, y)$."
+        correct: false
+        feedback: "They are equal, so their two terms add together rather than cancelling."
+      - id: c
+        text: "They are equal only when $x$ and $y$ appear in separate terms with no product $xy$."
+        correct: false
+        feedback: "When there is no interaction both are zero, and when there is an interaction (such as $x^2 y$) both still match ($2x$)."
+      - id: d
+        text: "One is always twice the other."
+        correct: false
+        feedback: "The two mixed partials are identical; the factor of $2$ appears only when you add both terms in the double sum."
+    solution: "For any smooth function whose second partial derivatives vary without jumps, $\\frac{\\partial^2 f}{\\partial x\\,\\partial y} = \\frac{\\partial^2 f}{\\partial y\\,\\partial x}$."
+
+  - id: ta-quadratic-multivar-tpl
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    params:
+      fxx: { min: 2, max: 6, step: 2 }
+      fxy: { min: 1, max: 3, step: 1 }
+      fyy: { min: 2, max: 6, step: 2 }
+      dx: { min: 1, max: 2, step: 1 }
+      dy: { min: 1, max: 2, step: 1 }
+    constraints: ["fxx != fyy"]
+    prompt: "At a point $(x_0, y_0)$ where $f(x_0, y_0) = 5$ and $\\nabla f(x_0, y_0) = (0, 0)$, a smooth function has second partials $\\frac{\\partial^2 f}{\\partial x^2} = {{= fxx }}$, $\\frac{\\partial^2 f}{\\partial x\\,\\partial y} = {{= fxy }}$ and $\\frac{\\partial^2 f}{\\partial y^2} = {{= fyy }}$. Use the second-order Taylor approximation to estimate $f(x_0 + {{= dx * 0.1 }}, y_0 + {{= dy * 0.1 }})$."
+    answer_expr: "5 + 0.5 * fxx * (dx * 0.1)^2 + fxy * (dx * 0.1) * (dy * 0.1) + 0.5 * fyy * (dy * 0.1)^2"
+    tolerance: { abs: 0.0005 }
+    common_wrong:
+      - answer_expr: "5 + 0.5 * fxx * (dx * 0.1)^2 + 0.5 * fxy * (dx * 0.1) * (dy * 0.1) + 0.5 * fyy * (dy * 0.1)^2"
+        category: math_error
+        feedback: "The mixed partial appears twice in the double sum (for $xy$ and $yx$), so $\\frac{1}{2} \\cdot 2 = 1$ on the cross term."
+      - answer_expr: "5 + fxx * (dx * 0.1)^2 + 2 * fxy * (dx * 0.1) * (dy * 0.1) + fyy * (dy * 0.1)^2"
+        category: math_error
+        feedback: "Remember the overall factor of $\\frac{1}{2}$ in front of the quadratic double sum."
+    hints:
+      - "Because $\\nabla f(x_0, y_0) = (0, 0)$, the linear term is $0$."
+      - "Evaluate $5 + \\frac{1}{2}\\frac{\\partial^2 f}{\\partial x^2}\\delta_x^2 + \\frac{\\partial^2 f}{\\partial x\\,\\partial y}\\delta_x\\delta_y + \\frac{1}{2}\\frac{\\partial^2 f}{\\partial y^2}\\delta_y^2$."
+    solution: "With $\\delta_x = {{= dx * 0.1 }}$ and $\\delta_y = {{= dy * 0.1 }}$, $T_2 = 5 + \\frac{1}{2}({{= fxx }})({{= dx * 0.1 }})^2 + {{= fxy }}({{= dx * 0.1 }})({{= dy * 0.1 }}) + \\frac{1}{2}({{= fyy }})({{= dy * 0.1 }})^2 = {{= round((5 + 0.5 * fxx * (dx * 0.1)^2 + fxy * (dx * 0.1) * (dy * 0.1) + 0.5 * fyy * (dy * 0.1)^2) * 1000) / 1000 }}$."
+
+  - id: ta-quadratic-multivar-compute
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    prompt: "Build the second-order Taylor approximation of $f(x, y) = x^3 + 3xy + 2y^2$ at $(1, 1)$ and use it to estimate $f(1.1, 0.9)$."
+    answer: 5.92
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: 5.9
+        category: misapplied_technique
+        feedback: "That is $T_1(1.1, 0.9)$; add the quadratic curvature terms."
+      - answer: 5.98
+        category: math_error
+        feedback: "Check the cross term: $\\frac{\\partial^2 f}{\\partial x\\,\\partial y} = 3$ times $(0.1)(-0.1)$ gives $-0.03$, rather than $+0.03$."
+    hints:
+      - "Find $f(1, 1) = 6$, $\\nabla f(1, 1) = (6, 7)$, and second partials $\\frac{\\partial^2 f}{\\partial x^2} = 6$, $\\frac{\\partial^2 f}{\\partial x\\,\\partial y} = 3$, $\\frac{\\partial^2 f}{\\partial y^2} = 4$ at $(1, 1)$."
+      - "Compute $6 + 6(0.1) + 7(-0.1) + \\frac{1}{2}(6)(0.01) + 3(0.1)(-0.1) + \\frac{1}{2}(4)(0.01)$."
+    solution: "At $(1, 1)$, $f = 6$, $\\nabla f = (6, 7)$, $\\frac{\\partial^2 f}{\\partial x^2} = 6$, $\\frac{\\partial^2 f}{\\partial x\\,\\partial y} = 3$, and $\\frac{\\partial^2 f}{\\partial y^2} = 4$. With $\\boldsymbol{\\delta} = (0.1, -0.1)$, $T_2 = 6 + 0.6 - 0.7 + 0.03 - 0.03 + 0.02 = 5.92$."
+
+  - id: ta-quadratic-multivar-scaling
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: "Why do large machine-learning models with $n = 10^6$ parameters rarely compute and store all second-order partial derivatives directly?"
+    options:
+      - id: a
+        text: "There are $n^2 = 10^{12}$ second-order partial derivatives, which is far too large to compute and store directly."
+        correct: true
+        feedback: "The number of second partials grows as $n^2$, making exact full-Hessian storage impractical at million-parameter scale."
+      - id: b
+        text: "Second-order partial derivatives do not exist when $n$ is larger than $2$."
+        correct: false
+        feedback: "Second partials exist in any number of dimensions; the issue is the $n^2$ computational and memory cost."
+      - id: c
+        text: "Quadratic approximations become less accurate than linear approximations when $n$ is large."
+        correct: false
+        feedback: "Second-order approximations still capture curvature; they are avoided mainly because of the $n^2$ cost."
+      - id: d
+        text: "Mixed partial derivatives fail to be equal once a model has more than $100$ parameters."
+        correct: false
+        feedback: "Symmetry of mixed partials holds for smooth functions in any dimension."
+    solution: "A function of $n$ parameters has $n^2$ second-order partial derivatives, so $n = 10^6$ requires $10^{12}$ entries."
+
+  - id: ta-quadratic-multivar-new-setting
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: "A two-parameter software-latency model is $L(a, b) = e^a + 2ab + b^2$. Use its second-order Taylor approximation at $(0, 1)$ to estimate $L(0.2, 1.1)$."
+    answer: 2.87
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: 2.8
+        category: misapplied_technique
+        feedback: "That is the first-order estimate $T_1(0.2, 1.1)$; add the quadratic terms."
+      - answer: 2.85
+        category: math_error
+        feedback: "Check the cross term: $\\frac{\\partial^2 L}{\\partial a\\,\\partial b} = 2$, so $2(0.2)(0.1) = 0.04$ (without $\\frac{1}{2}$)."
+    hints:
+      - "Compute $L(0, 1) = 2$, $\\partial L/\\partial a = e^a + 2b$, $\\partial L/\\partial b = 2a + 2b$."
+      - "Find the second partials at $(0, 1)$: $\\frac{\\partial^2 L}{\\partial a^2} = 1$, $\\frac{\\partial^2 L}{\\partial a\\,\\partial b} = 2$, $\\frac{\\partial^2 L}{\\partial b^2} = 2$, and use $\\delta_a = 0.2$, $\\delta_b = 0.1$."
+    solution: "At $(0, 1)$, $L = 2$, $\\nabla L = (3, 2)$, $\\frac{\\partial^2 L}{\\partial a^2} = 1$, $\\frac{\\partial^2 L}{\\partial a\\,\\partial b} = 2$, $\\frac{\\partial^2 L}{\\partial b^2} = 2$. Thus $T_2(0.2, 1.1) = 2 + 3(0.2) + 2(0.1) + \\frac{1}{2}(1)(0.04) + 2(0.2)(0.1) + \\frac{1}{2}(2)(0.01) = 2 + 0.6 + 0.2 + 0.02 + 0.04 + 0.01 = 2.87$."
+
+  # ============================================================================
+  # Standalone review questions (role: review, non-template, >= 2 per dimension)
+  # ============================================================================
+  - id: ta-rev-conceptual-1
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: "Suppose a smooth function $f(x)$ is approximated by its first-order Taylor polynomial $T_1(x)$ around $x_0 = 3$. When is the approximation error $|f(x) - T_1(x)|$ guaranteed to be zero everywhere?"
+    options:
+      - id: a
+        text: "When $f(x)$ is already a polynomial of degree at most $1$ (a constant or straight line)."
+        correct: true
+        feedback: "When $f$ has degree at most $1$, all second and higher derivatives vanish, so $T_1(x) = f(x)$ everywhere."
+      - id: b
+        text: "Whenever $f'(3) = 0$."
+        correct: false
+        feedback: "A zero first derivative only makes $T_1$ horizontal; a curved function like $(x - 3)^2$ still bends away from it."
+      - id: c
+        text: "Whenever $f(3) = 0$."
+        correct: false
+        feedback: "Passing through $(3, 0)$ does not stop the function from curving away from its tangent line."
+      - id: d
+        text: "Whenever $f''(3)$ is positive."
+        correct: false
+        feedback: "Positive curvature means $f$ bends upward above its tangent line, creating nonzero error for $x \\neq 3$."
+    solution: "A degree-$1$ Taylor polynomial equals $f(x)$ everywhere if and only if $f$ is itself a linear or constant function."
+
+  - id: ta-rev-conceptual-2
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 3
+    est_minutes: 2
+    prompt: "At a point $(x_0, y_0)$, a smooth loss surface $f(x, y)$ has gradient $\\nabla f(x_0, y_0) = (0, 0)$. What does the first-order Taylor approximation $T_1(x, y)$ predict for small moves away from $(x_0, y_0)$, and what do you need to tell whether the surface bends upward or downward there?"
+    options:
+      - id: a
+        text: "$T_1(x, y)$ predicts a constant height $f(x_0, y_0)$ in every direction, so you need the second-order partial derivatives (the Hessian) to see how the surface bends."
+        correct: true
+        feedback: "When $\\nabla f = (0, 0)$, the linear term vanishes and the quadratic curvature terms determine local shape."
+      - id: b
+        text: "$T_1(x, y)$ predicts the height drops in every direction, so no higher derivatives are needed."
+        correct: false
+        feedback: "With $\\nabla f = (0, 0)$, $\\nabla f \\cdot \\boldsymbol{\\delta} = 0$, so $T_1$ predicts zero change."
+      - id: c
+        text: "$T_1(x, y)$ is undefined when the gradient is zero, so you must move to another expansion point."
+        correct: false
+        feedback: "$T_1$ is still defined and equals the flat horizontal plane $f(x_0, y_0)$."
+      - id: d
+        text: "$T_1(x, y)$ predicts a minimum automatically, because a zero gradient always means upward curvature."
+        correct: false
+        feedback: "A zero gradient can occur at a minimum, a maximum, or a flat point that rises in some directions and falls in others; second partials distinguish them."
+    solution: "When $\\nabla f(x_0, y_0) = (0, 0)$, $T_1(x, y) = f(x_0, y_0)$ is flat, so the second-order Taylor terms are needed to capture local bending."
+
+  - id: ta-rev-math-1
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: "Use the second-order Taylor polynomial of $f(x) = e^x$ at $x_0 = 0$ to estimate $e^{-0.2}$."
+    answer: 0.82
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: 0.8
+        category: misapplied_technique
+        feedback: "That is the first-order estimate $1 - 0.2$; add $\\frac{1}{2}(-0.2)^2 = 0.02$."
+      - answer: 0.78
+        category: math_error
+        feedback: "The square $(-0.2)^2 = +0.04$ is positive, so the quadratic term adds $+0.02$."
+    hints:
+      - "At $x_0 = 0$, $T_2(x) = 1 + x + \\frac{1}{2}x^2$."
+      - "Substitute $x = -0.2$, remembering that $(-0.2)^2 = 0.04$."
+    solution: "$T_2(-0.2) = 1 + (-0.2) + \\frac{1}{2}(-0.2)^2 = 1 - 0.2 + 0.02 = 0.82$."
+
+  - id: ta-rev-math-2
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 3
+    est_minutes: 3
+    prompt: "A differentiable loss function $L(w_1, w_2) = w_1^2 + 4w_1 w_2 + w_2^3$ is expanded at $(1, 1)$. Use the second-order Taylor approximation to estimate $L(1.1, 1.1)$."
+    answer: 7.38
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: 7.3
+        category: misapplied_technique
+        feedback: "That is $T_1(1.1, 1.1)$; add the quadratic terms from the second partial derivatives."
+      - answer: 7.46
+        category: math_error
+        feedback: "Remember the $\\frac{1}{2}$ factor on the quadratic double sum."
+    hints:
+      - "At $(1, 1)$, $L = 6$, $\\nabla L = (6, 7)$, $\\frac{\\partial^2 L}{\\partial w_1^2} = 2$, $\\frac{\\partial^2 L}{\\partial w_1\\,\\partial w_2} = 4$, $\\frac{\\partial^2 L}{\\partial w_2^2} = 6$."
+      - "With $\\delta_1 = 0.1$ and $\\delta_2 = 0.1$, compute $6 + 0.6 + 0.7 + \\frac{1}{2}(2)(0.01) + 4(0.01) + \\frac{1}{2}(6)(0.01)$."
+    solution: "At $(1, 1)$, $L = 6$, $\\nabla L = (6, 7)$, $\\frac{\\partial^2 L}{\\partial w_1^2} = 2$, $\\frac{\\partial^2 L}{\\partial w_1\\,\\partial w_2} = 4$, and $\\frac{\\partial^2 L}{\\partial w_2^2} = 6$. Thus $T_2(1.1, 1.1) = 6 + 0.6 + 0.7 + 0.01 + 0.04 + 0.03 = 7.38$."
+
+  # ============================================================================
+  # Final explain question (lesson self-check)
+  # ============================================================================
+  - id: ta-explain
+    dimension: conceptual
+    type: explain
+    role: core
+    difficulty: 2
+    est_minutes: 3
+    prompt: "In a few sentences, explain (1) how a first-order Taylor approximation represents a multivariable function near $\\mathbf{x}_0$, (2) what the second-order Taylor approximation adds and why it is more accurate nearby, and (3) why computing exact second-order approximations is impractical for very large models."
+    rubric:
+      - id: linear
+        criterion: "Explain that the first-order approximation uses $f(\\mathbf{x}_0)$ and the gradient dot product $\\nabla f(\\mathbf{x}_0)\\cdot(\\mathbf{x} - \\mathbf{x}_0)$ to replace the surface near $\\mathbf{x}_0$ with a flat tangent plane."
+        weight: 1
+        required: true
+      - id: quadratic
+        criterion: "Explain that the second-order approximation adds quadratic displacement terms weighted by half the second-order partial derivatives (the Hessian), capturing local curvature so the approximation follows how the surface bends."
+        weight: 1
+        required: true
+      - id: scaling
+        criterion: "Explain that a function of $n$ parameters has $n^2$ second-order partial derivatives, which is far too large to compute or store directly when $n$ is in the millions."
+        weight: 1
+        required: true
+      - id: local
+        criterion: "Mention that both approximations are local and lose accuracy far from the expansion point $\\mathbf{x}_0$."
+        weight: 0.5
+        required: false
+    exemplar: "Near $\\mathbf{x}_0$, the first-order Taylor approximation $T_1(\\mathbf{x}) = f(\\mathbf{x}_0) + \\nabla f(\\mathbf{x}_0)\\cdot(\\mathbf{x} - \\mathbf{x}_0)$ replaces a smooth surface with its flat tangent plane, matching the value and slope at $\\mathbf{x}_0$. The second-order approximation adds $\\frac{1}{2}\\sum_i \\sum_j \\frac{\\partial^2 f}{\\partial x_i \\partial x_j}(\\mathbf{x}_0)\\delta_i\\delta_j$ using the Hessian of second-order partial derivatives, which captures local curvature so the approximation bends with the surface and stays accurate over a wider neighbourhood. However, for $n$ parameters there are $n^2$ second-order partial derivatives, which is far too large to compute or store directly in models with millions of parameters."
+
+  # ============================================================================
+  # Recall questions (3 per step: Say it yourself, Contrast, Formula)
+  # ============================================================================
+  # --- Step 1: ta-linear-1d ---
+  - id: ta-recall-linear-1d-say
+    knowledge_point: ta-linear-1d
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, what is the first-order Taylor polynomial of a differentiable function $f(x)$ at an expansion point $x_0$, and when is it accurate?"
+    rubric:
+      - id: def
+        criterion: "State that it is the degree-1 polynomial (tangent line) matching the function's value $f(x_0)$ and slope $f'(x_0)$ at $x_0$."
+        weight: 1
+        required: true
+      - id: local
+        criterion: "State that it is accurate locally for inputs close to $x_0$ and loses accuracy as $|x - x_0|$ grows and the curve bends away."
+        weight: 1
+        required: true
+    exemplar: "The first-order Taylor polynomial at $x_0$ is the straight tangent line $T_1(x) = f(x_0) + f'(x_0)(x - x_0)$ that matches the function's value and slope at $x_0$. It is accurate for inputs close to $x_0$, and its error grows as $|x - x_0|$ increases and the curve bends away."
+
+  - id: ta-recall-linear-1d-contrast
+    knowledge_point: ta-linear-1d
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    prompt: "Which of these approximates a smooth one-variable curve near $x_0$ using a straight line that matches its value and slope at $x_0$?"
+    options:
+      - id: a
+        text: "The first-order Taylor polynomial $T_1(x)$."
+        correct: true
+        feedback: "$T_1(x) = f(x_0) + f'(x_0)(x - x_0)$ is the tangent-line approximation at $x_0$."
+      - id: b
+        text: "The second-order Taylor polynomial $T_2(x)$."
+        correct: false
+        feedback: "$T_2(x)$ adds a squared curvature term, so its graph is a parabola rather than a straight line."
+      - id: c
+        text: "The derivative $f'(x_0)$ alone."
+        correct: false
+        feedback: "$f'(x_0)$ is a single slope number rather than a function approximating $f(x)$."
+      - id: d
+        text: "The gradient $\\nabla f(\\mathbf{x}_0)$."
+        correct: false
+        feedback: "The gradient is the vector of partial derivatives for a multivariable function."
+    solution: "The first-order Taylor polynomial $T_1(x)$ is the linear (tangent-line) approximation at $x_0$."
+
+  - id: ta-recall-linear-1d-formula
+    knowledge_point: ta-linear-1d
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Write the first-order Taylor polynomial $T_1(x)$ of a function with value `f0` and first derivative `d1` at expansion point `x0`. Type `*` for multiplication."
+    answer: "f0 + d1 * (x - x0)"
+    variables:
+      f0: [-5, 5]
+      d1: [-5, 5]
+      x: [-5, 5]
+      x0: [-5, 5]
+    common_wrong:
+      - answer: "f0 + d1 * x"
+        category: misapplied_technique
+        feedback: "Multiply `d1` by the displacement `(x - x0)` rather than by `x` alone."
+      - answer: "d1 * (x - x0)"
+        category: math_error
+        feedback: "Include the starting value `f0` so $T_1(x_0) = f(x_0)$."
+    solution: "$T_1(x) = f_0 + d_1(x - x_0)$."
+
+  # --- Step 2: ta-quadratic-1d ---
+  - id: ta-recall-quadratic-1d-say
+    knowledge_point: ta-quadratic-1d
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, what is the second-order Taylor polynomial $T_2(x)$ at $x_0$, and what role does $f''(x_0)$ play?"
+    rubric:
+      - id: def
+        criterion: "State that $T_2(x)$ is the degree-2 polynomial matching $f(x_0)$, $f'(x_0)$, and $f''(x_0)$ at $x_0$ (with a factor of $1/2$ on the quadratic term)."
+        weight: 1
+        required: true
+      - id: curvature
+        criterion: "State that $f''(x_0)$ measures how fast the slope changes (local curvature), letting the quadratic bend with the curve."
+        weight: 1
+        required: true
+    exemplar: "The second-order Taylor polynomial $T_2(x) = f(x_0) + f'(x_0)(x - x_0) + \\frac{1}{2}f''(x_0)(x - x_0)^2$ is the quadratic that matches the function's value, slope, and second derivative at $x_0$. The second derivative $f''(x_0)$ captures local curvature (how fast the slope changes), allowing $T_2$ to bend with the curve."
+
+  - id: ta-recall-quadratic-1d-contrast
+    knowledge_point: ta-quadratic-1d
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    prompt: "Which quantity measures how fast a one-variable function's slope changes at $x_0$ and sets the squared term in $T_2(x)$?"
+    options:
+      - id: a
+        text: "The second derivative $f''(x_0)$."
+        correct: true
+        feedback: "$f''(x_0)$ is the derivative of $f'(x)$ at $x_0$ and enters $T_2$ as $\\frac{1}{2}f''(x_0)(x - x_0)^2$."
+      - id: b
+        text: "The first derivative $f'(x_0)$."
+        correct: false
+        feedback: "$f'(x_0)$ is the slope itself and sets the linear term $(x - x_0)$."
+      - id: c
+        text: "The displacement $x - x_0$."
+        correct: false
+        feedback: "$x - x_0$ is how far $x$ moves from the expansion point."
+      - id: d
+        text: "The function value $f(x_0)$."
+        correct: false
+        feedback: "$f(x_0)$ sets the constant term of the Taylor polynomial."
+    solution: "The second derivative $f''(x_0)$ measures the rate of change of the slope and scales the quadratic term by $\\frac{1}{2}f''(x_0)$."
+
+  - id: ta-recall-quadratic-1d-formula
+    knowledge_point: ta-quadratic-1d
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Write the second-order Taylor polynomial $T_2(x)$ of a function with value `f0`, first derivative `d1`, and second derivative `d2` at expansion point `x0`. Type `*` for multiplication and `^` for powers."
+    answer: "f0 + d1 * (x - x0) + 0.5 * d2 * (x - x0)^2"
+    variables:
+      f0: [-5, 5]
+      d1: [-5, 5]
+      d2: [-5, 5]
+      x: [-5, 5]
+      x0: [-5, 5]
+    common_wrong:
+      - answer: "f0 + d1 * (x - x0) + d2 * (x - x0)^2"
+        category: math_error
+        feedback: "Include the factor `1/2` (or `0.5`) on the second-order term."
+      - answer: "f0 + d1 * (x - x0)"
+        category: recall_failure
+        feedback: "Add the quadratic term `0.5 * d2 * (x - x0)^2`."
+    solution: "$T_2(x) = f_0 + d_1(x - x_0) + \\frac{1}{2}d_2(x - x_0)^2$."
+
+  # --- Step 3: ta-linear-multivar ---
+  - id: ta-recall-linear-multivar-say
+    knowledge_point: ta-linear-multivar
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, what is the first-order Taylor approximation of a multivariable function $f:\\mathbb{R}^n \\to \\mathbb{R}$ at $\\mathbf{x}_0$, and what does it look like geometrically for two inputs?"
+    rubric:
+      - id: formula
+        criterion: "State that it adds the dot product of the gradient $\\nabla f(\\mathbf{x}_0)$ and the displacement vector $\\mathbf{x} - \\mathbf{x}_0$ to the starting value $f(\\mathbf{x}_0)$."
+        weight: 1
+        required: true
+      - id: plane
+        criterion: "State that for two inputs it replaces the curved surface near $\\mathbf{x}_0$ with a flat tangent plane."
+        weight: 1
+        required: true
+    exemplar: "The multivariable first-order Taylor approximation is $T_1(\\mathbf{x}) = f(\\mathbf{x}_0) + \\nabla f(\\mathbf{x}_0)\\cdot(\\mathbf{x} - \\mathbf{x}_0)$, adding the dot product of the gradient and displacement to the starting value. For two inputs, it approximates the curved surface near $\\mathbf{x}_0$ with its flat tangent plane."
+
+  - id: ta-recall-linear-multivar-contrast
+    knowledge_point: ta-linear-multivar
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    prompt: "Which expression approximates the new value $f(\\mathbf{x}_0 + \\boldsymbol{\\delta})$ of a multivariable function using its flat tangent plane at $\\mathbf{x}_0$?"
+    options:
+      - id: a
+        text: "$f(\\mathbf{x}_0) + \\nabla f(\\mathbf{x}_0) \\cdot \\boldsymbol{\\delta}$."
+        correct: true
+        feedback: "Adding the starting value and the gradient-displacement dot product gives the first-order Taylor approximation."
+      - id: b
+        text: "$\\nabla f(\\mathbf{x}_0) \\cdot \\boldsymbol{\\delta}$ alone."
+        correct: false
+        feedback: "That estimates only the change $\\Delta f$, leaving out the starting value $f(\\mathbf{x}_0)$."
+      - id: c
+        text: "$\\nabla f(\\mathbf{x}_0) \\cdot \\mathbf{u}$ for a length-$1$ direction vector $\\mathbf{u}$."
+        correct: false
+        feedback: "That gives the slope per unit distance in direction $\\mathbf{u}$, rather than the approximated function value."
+      - id: d
+        text: "$f(\\mathbf{x}_0) + \\|\\nabla f(\\mathbf{x}_0)\\|\\,\\|\\boldsymbol{\\delta}\\|$."
+        correct: false
+        feedback: "Multiplying lengths ignores the angle between the gradient and the step $\\boldsymbol{\\delta}$."
+    solution: "The multivariable first-order Taylor approximation is $T_1(\\mathbf{x}_0 + \\boldsymbol{\\delta}) = f(\\mathbf{x}_0) + \\nabla f(\\mathbf{x}_0) \\cdot \\boldsymbol{\\delta}$."
+
+  - id: ta-recall-linear-multivar-formula
+    knowledge_point: ta-linear-multivar
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "For a two-variable function at $(x_0, y_0)$ with value `f0`, partial derivatives `gx` and `gy`, and displacements `dx` and `dy`, write the first-order Taylor approximation $T_1$. Type `*` for multiplication."
+    answer: "f0 + gx * dx + gy * dy"
+    variables:
+      f0: [-5, 5]
+      gx: [-5, 5]
+      gy: [-5, 5]
+      dx: [-2, 2]
+      dy: [-2, 2]
+    common_wrong:
+      - answer: "gx * dx + gy * dy"
+        category: math_error
+        feedback: "Include the starting value `f0`."
+    solution: "$T_1 = f_0 + g_x\\,\\delta_x + g_y\\,\\delta_y$."
+
+  # --- Step 4: ta-quadratic-multivar ---
+  - id: ta-recall-quadratic-multivar-say
+    knowledge_point: ta-quadratic-multivar
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, what is the Hessian of a multivariable function, and how does it enter the second-order Taylor approximation?"
+    rubric:
+      - id: hessian
+        criterion: "State that the Hessian is the collection of all second-order partial derivatives at a point, describing local curvature."
+        weight: 1
+        required: true
+      - id: quad-term
+        criterion: "State that it weights all products of displacement pairs $\\delta_i \\delta_j$ in a double sum multiplied by $\\frac{1}{2}$."
+        weight: 1
+        required: true
+    exemplar: "The Hessian is the collection of all $n^2$ second-order partial derivatives of a function at a point, capturing its local curvature in every direction. It enters the second-order Taylor approximation through $\\frac{1}{2}\\sum_i \\sum_j \\frac{\\partial^2 f}{\\partial x_i \\partial x_j}(\\mathbf{x}_0)\\delta_i\\delta_j$, weighting every pair of coordinate displacements."
+
+  - id: ta-recall-quadratic-multivar-contrast
+    knowledge_point: ta-quadratic-multivar
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    prompt: "For a smooth function $f(x, y)$ of two inputs, which object holds all four second-order partial derivatives at a point?"
+    options:
+      - id: a
+        text: "The Hessian of $f$."
+        correct: true
+        feedback: "The Hessian collects $\\partial^2 f/\\partial x^2$, $\\partial^2 f/\\partial x\\partial y$, $\\partial^2 f/\\partial y\\partial x$, and $\\partial^2 f/\\partial y^2$."
+      - id: b
+        text: "The gradient $\\nabla f$."
+        correct: false
+        feedback: "The gradient holds only the two first-order partial derivatives."
+      - id: c
+        text: "The directional derivative $D_{\\mathbf{u}} f$."
+        correct: false
+        feedback: "The directional derivative is a single scalar slope along one unit direction."
+      - id: d
+        text: "The first-order Taylor polynomial $T_1(x, y)$."
+        correct: false
+        feedback: "$T_1(x, y)$ uses only the value and first-order partial derivatives."
+    solution: "The Hessian collects all second-order partial derivatives at a point."
+
+  - id: ta-recall-quadratic-multivar-formula
+    knowledge_point: ta-quadratic-multivar
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 2
+    est_minutes: 0.5
+    prompt: "For a twice continuously differentiable function $f(x, y)$ with second partials `hxx`, `hxy`, and `hyy` at $(x_0, y_0)$ and displacements `dx` and `dy`, write only the second-order (quadratic) term added to $T_1$ to form $T_2$. Type `*` for multiplication and `^` for powers."
+    answer: "0.5 * hxx * dx^2 + hxy * dx * dy + 0.5 * hyy * dy^2"
+    variables:
+      hxx: [-5, 5]
+      hxy: [-5, 5]
+      hyy: [-5, 5]
+      dx: [-2, 2]
+      dy: [-2, 2]
+    common_wrong:
+      - answer: "0.5 * hxx * dx^2 + 0.5 * hxy * dx * dy + 0.5 * hyy * dy^2"
+        category: math_error
+        feedback: "Both mixed partials contribute to the cross term, so $2 \\times \\frac{1}{2} = 1$ on `hxy * dx * dy`."
+      - answer: "hxx * dx^2 + 2 * hxy * dx * dy + hyy * dy^2"
+        category: math_error
+        feedback: "Remember to multiply the whole quadratic double sum by `1/2`."
+    solution: "The quadratic term is $\\frac{1}{2}h_{xx}\\delta_x^2 + h_{xy}\\delta_x\\delta_y + \\frac{1}{2}h_{yy}\\delta_y^2$."
