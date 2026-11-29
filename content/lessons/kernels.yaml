@@ -13,9 +13,9 @@ knowledge_points:
     title: Compare inputs with new features
     key_prereqs: [dot-product]
     tldr: |
-      - A feature map turns each input into a new vector.
-      - A kernel returns the dot product of those new vectors.
-      - The kernel trick gets that same result directly from the original pair.
+      - Use the same rule to turn each input into a new vector of features.
+      - The kernel gives the dot product of those two vectors.
+      - For some rules, you can get that same dot product without building either new vector.
     explain: |
       ### A function of two inputs
 
@@ -83,9 +83,9 @@ knowledge_points:
     title: Score an input using distances
     key_prereqs: [vectors, dot-product]
     tldr: |
-      - The Gaussian kernel compares two inputs using their distance.
-      - Increasing the kernel's setting makes the comparison drop faster with distance.
-      - A classifier combines these comparisons with signed weights to score a new input.
+      - You can compare two inputs based on how far apart they are.
+      - One number in the comparison formula controls how fast the result drops with distance.
+      - To score a new input, multiply each comparison by a weight, then add the results and a constant.
     explain: |
       ### Turn distance into a comparison
 
