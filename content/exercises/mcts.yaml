@@ -673,21 +673,21 @@ exercises:
     role: "recall"
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Which operation provides the result that backup will use at a newly expanded nonterminal leaf in AlphaZero?"
-    solution: "A network evaluation estimates the game outcome for the player to move at the leaf."
+    prompt: "AlphaZero expands a leaf with two legal moves. Its network assigns the first move a higher probability than the second. Where does that difference enter the search?"
+    solution: "Expansion gives the first new edge a larger prior than the second. The network estimates the result separately."
     options:
       - id: "a"
-        text: "Playing out the game with a simple rule."
+        text: "The first new edge starts with a larger visit count."
         correct: false
-        feedback: "That produces the result in basic MCTS."
+        feedback: "Neither new edge has been followed yet, so both counts start at zero."
       - id: "b"
-        text: "Reading the current player's root visit count."
-        correct: false
-        feedback: "Counts record search activity and help choose the real move."
-      - id: "c"
-        text: "Estimating the leaf's value with the network."
+        text: "The first new edge starts with a larger prior probability."
         correct: true
-        feedback: "AlphaZero uses the network estimate for a new nonterminal leaf."
+        feedback: "Future trials use those priors when computing the bonus for each move."
+      - id: "c"
+        text: "The first new edge starts with a larger mean action value."
+        correct: false
+        feedback: "Both new edges start with mean zero. The network's separate result estimate is backed up along the path already taken."
     knowledge_point: "mcts-back-up"
   - id: "mcts-recall-backup-formula"
     type: "expression"
