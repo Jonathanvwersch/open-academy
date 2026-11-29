@@ -310,4 +310,4 @@ summary: |
   - Stacking the basis vectors as the columns of $P_B=[b_1\;\cdots\;b_n]$ converts $B$-coordinates to standard coordinates via $x=P_B[x]_B$, and $P_B^{-1}$ converts back via $[x]_B=P_B^{-1}x$. Between two bases $B$ and $C$, $[x]_C=P_C^{-1}P_B[x]_B$.
   - A linear transformation with standard matrix $A$ has matrix $\tilde A=P^{-1}AP$ in basis $B$ with basis matrix $P=P_B$ (and $T^{-1}AS$ when input and output use different basis matrices $S$ and $T$). Matrices related by $P^{-1}AP$ are **similar**, and for some transformations a well-chosen basis turns a matrix with mixed coordinates into a diagonal one.
 
-  **Next:** The orthogonality and projections lesson introduces bases whose vectors meet at right angles, where inverting the basis matrix reduces to taking its transpose.
+  **Next:** The orthogonality and projections lesson introduces bases whose vectors meet at right angles and have length $1$, where inverting the basis matrix reduces to taking its transpose.
