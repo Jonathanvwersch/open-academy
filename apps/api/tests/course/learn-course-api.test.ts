@@ -1294,10 +1294,10 @@ test('planned Learn tasks and Course numbering are read-only', async () => {
     percentComplete: expect.any(Number),
     topicsDone: expect.any(Number),
     topicsTotal: expect.any(Number),
-    estimatedFinish: expect.any(String),
-    estimatedFinishAtGoal: expect.any(String),
   });
-
+  for (const date of [learn.course.estimatedFinish, learn.course.estimatedFinishAtGoal]) {
+    if (date !== null) expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  }
   const courseResponse = await get('/course');
   expect(courseResponse.status).toBe(200);
   const course: {
