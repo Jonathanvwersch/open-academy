@@ -49,6 +49,8 @@ knowledge_points:
       </svg>
       ```
 
+      ### Write the state update
+
       One common form of the update is:
 
       $$
@@ -122,6 +124,8 @@ knowledge_points:
         </g>
       </svg>
       ```
+
+      ### Compute slopes and weight contributions
 
       Let $g_t$ be the arriving loss slope for $h_t$. Let $q_t$ be the loss slope for the score $a_t$. ReLU passes the slope through at a positive score and blocks it at a negative score. We also choose zero slope at a score of zero. Then:
 
