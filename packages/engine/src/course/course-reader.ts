@@ -15,6 +15,7 @@ export type CourseReadInput = {
   now: () => Date;
   settings?: Settings | null;
   enableFsrsFuzz?: boolean;
+  reopenCompletedCourses?: (content: ContentIndex) => Promise<void>;
 };
 
 export class CourseReader {
@@ -86,20 +87,24 @@ export class CourseReader {
     });
   }
 
-  async completePayloadCourses(payload: ReturnType<typeof buildCoursePayload>, now: Date) {
+  async completePayloadCourses(
+    payload: ReturnType<typeof buildCoursePayload>,
+    now: Date,
+  ): Promise<Set<string>> {
     const completedCourseIds = payload.courses
       .filter((course) => course.topicsTotal > 0 && course.topicsDone === course.topicsTotal)
       .map((course) => course.id);
     const incompleteCourseIds = payload.courses
       .filter((course) => course.topicsTotal > 0 && course.topicsDone < course.topicsTotal)
       .map((course) => course.id);
-    if (completedCourseIds.length === 0 && incompleteCourseIds.length === 0) return;
+    if (completedCourseIds.length === 0 && incompleteCourseIds.length === 0) return new Set();
     const enrollments = await this.enrollments();
     const reopenCourseIds = incompleteCourseIds.filter((courseId) =>
       enrollments.some(
         (enrollment) => enrollment.courseId === courseId && enrollment.status === 'completed',
       ),
     );
+    const reopenedCourseIds = new Set(reopenCourseIds);
     const courseIds = completedCourseIds.filter(
       (courseId) =>
         !enrollments.some(
@@ -118,8 +123,9 @@ export class CourseReader {
     if (courseIds.length > 0) {
       await this.store.writeEnrollments(this.input.userId, { kind: 'complete', courseIds, now });
     }
-    if (reopenCourseIds.length === 0 && courseIds.length === 0) return;
+    if (reopenCourseIds.length === 0 && courseIds.length === 0) return reopenedCourseIds;
     this.enrollmentPromise = undefined;
     this.studyCourseIdsPromise = undefined;
+    return reopenedCourseIds;
   }
 }

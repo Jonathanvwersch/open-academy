@@ -26,7 +26,7 @@ export async function getCourseCatalog(
   const snapshot = await loadCourseSnapshot(reader, true);
   const activeCourseId = snapshot.studyCourseIds[0] ?? snapshot.activeCourseId;
   const { payload } = snapshot.buildPayload(activeCourseId);
-  await reader.completePayloadCourses(payload, now);
+  const reopenedCourseIds = await reader.completePayloadCourses(payload, now);
   const enrollmentByCourse = new Map(snapshot.enrollments.map((row) => [row.courseId, row]));
   const completedIds = new Set(
     payload.courses
@@ -51,7 +51,11 @@ export async function getCourseCatalog(
     const progress = payload.courses.find((item) => item.id === courseId);
     if (!course || !progress) continue;
     const enrollment = enrollmentByCourse.get(courseId);
-    const status = completedIds.has(courseId) ? 'completed' : (enrollment?.status ?? 'not_started');
+    const status = reopenedCourseIds.has(courseId)
+      ? 'active'
+      : completedIds.has(courseId)
+        ? 'completed'
+        : (enrollment?.status ?? 'not_started');
     const startState = buildCourseStartState({
       content: index,
       activeCourseId: courseId,
@@ -100,7 +104,7 @@ export async function getCourseDetail(
   const snapshot = await loadCourseSnapshot(reader, true);
   const now = input.now();
   const { payload } = snapshot.buildPayload(courseId);
-  await reader.completePayloadCourses(payload, now);
+  const reopenedCourseIds = await reader.completePayloadCourses(payload, now);
   const completedIds = new Set(
     payload.courses
       .filter((course) => course.topicsTotal > 0 && course.topicsDone === course.topicsTotal)
@@ -112,9 +116,11 @@ export async function getCourseDetail(
       (course) =>
         [
           course.id,
-          completedIds.has(course.id)
-            ? 'completed'
-            : (enrollmentByCourse.get(course.id)?.status ?? 'not_started'),
+          reopenedCourseIds.has(course.id)
+            ? 'active'
+            : completedIds.has(course.id)
+              ? 'completed'
+              : (enrollmentByCourse.get(course.id)?.status ?? 'not_started'),
         ] as const,
     ),
   );

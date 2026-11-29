@@ -44,6 +44,7 @@ function addLocalDays(localDate: string, days: number): string {
 
 export async function getLearnHome(store: CourseStore, input: CourseReadInput) {
   const { userId, content: index, timeZone } = input;
+  await input.reopenCompletedCourses?.(index);
   const now = input.now();
   const reader = new CourseReader(store, input);
   const recentLearnCutoff = new Date(now.getTime() - 7 * 86_400_000);

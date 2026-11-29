@@ -372,6 +372,8 @@ async function courseInput(request: EngineRequest) {
     settings: (await request.repo.settings()) ?? null,
     now: request.now,
     enableFsrsFuzz: request.fsrsFuzz,
+    reopenCompletedCourses: (index: EngineRequest['content']) =>
+      request.repo.reopenCompletedCoursesWithIncompleteTopics(index),
   };
 }
 
