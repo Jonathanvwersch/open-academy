@@ -4,33 +4,37 @@ objective: "Trace one tree search iteration and use the root visit counts to cho
 where_this_fits: |
   ### What is Monte Carlo tree search?
 
-  Monte Carlo tree search (MCTS) plans a move by building a tree of possible continuations. Planning means using the rules to try moves before committing to one. “Monte Carlo” refers to averaging results from paths the search tries. Classic MCTS can finish those paths with random moves.
+  Monte Carlo tree search (MCTS) plans a move by building a tree of possible continuations. Planning means using the rules to try moves before committing to one. “Monte Carlo” refers to averaging results from paths the search tries. A basic search can score a path by playing random moves from its last position to the game's end.
 
-  AlphaZero learns by playing games against itself. Its neural network is a function that assigns each legal move a probability before search and estimates who will win. AlphaZero uses that estimate in place of random endings, but looking ahead can catch a reply the initial guess missed. We use formulas from its predecessor, AlphaGo Zero, which was built for the board game Go.
+  AlphaZero learns by playing games against itself. At a new position, its neural network gives a probability for each legal move and estimates the game result. Search uses that estimate in place of playing to the end. It still looks ahead: a promising move may lead to a reply that changes the estimate. We use formulas from its predecessor, AlphaGo Zero, which was built for the board game Go.
 knowledge_points:
   - id: mcts-grow-tree
     title: Grow a tree of moves
     key_prereqs: [mdp]
     tldr: |
       - The tree starts at the current game position.
-      - Each trial starts there and follows moves to the edge of the tree.
+      - Each simulated trial starts there and follows moves until it reaches a position with no moves stored in the tree.
       - At a new position, the search can add legal moves for later visits.
     explain: |
       ### Follow a path from the root
 
-      A **search tree** records possible paths from the current position. Each **node** represents a position, or **state**, including whose turn it is. Each **edge** represents a legal move from one state to another. The **root** represents the position on the board before any trial move. A **leaf** has no outgoing edges in the tree yet.
+      A **search tree** records possible paths from the current position. Each **node** represents a position, or **state**, including whose turn it is. Each **edge** represents a legal move from one state to another. The **root** represents the current position in the real game. A **leaf** has no outgoing edges in the tree yet.
 
       ### The river game
 
-      Ada starts on one bank and wins by reaching the other. The route rules say which moves give Ben a win and which end in a draw. From Start, Ada can take Bridge above the water or Tunnel below it.
+      Ada starts on one bank and wins by reaching the other. Ben is her opponent. From Start, Ada can take Bridge above the water or Tunnel below it.
 
-      At Bridge, Ben can Wait or Raise the bridge to win. After Wait, Ada can Advance or Retreat. If she advances, Ben can Yield and let her cross, or Lift the far end to win. At Tunnel, Ben can Block the tunnel or Pass and let Ada cross. Block leads to Gate, where Ada can Push or Retreat. If she pushes, Ben can Lock the gate and end in a draw or Miss the lever and let her cross. Retreat on either route gives Ben the win.
+      At Bridge, Ben can Wait or Raise the bridge to win. After Wait, Ada can Advance or Retreat. If she advances, Ben can Yield and let her cross, or Lift the far end to win.
 
-      A **model** tells the program where a trial move leads. The MDP lesson allowed several possible next states. This game is **deterministic**: each position and move always lead to the same next position.
+      At Tunnel, Ben can Block the tunnel or Pass and let Ada cross. Block leads to Gate, where Ada can Push or Retreat. Push brings Ben to the lever. He can Lock the gate for a draw or Miss the lever and let her cross. If Ada retreats after Wait or at Gate, Ben wins.
+
+      A **model** tells the program where a simulated move leads. This game is **deterministic**: from a given position, the same move always leads to the same next position.
 
       ### Try a path and extend the tree
 
-      An **iteration** is one trial and its update. **Selection** follows edges from the root to a leaf. The **tree policy** chooses which edge to follow and can favor a move the search has rarely tried. **Expansion** adds legal edges. AlphaGo Zero adds them all at once, so every legal move is available to selection on the next visit. At a **terminal** state the game is over, so there are none to add. The search then estimates who will win, or uses the known result, and records it along the path. Step 3 shows how.
+      One search **iteration** runs a simulated trial and records its result. During **selection**, a rule called the **tree policy** picks edges from the root to a leaf. It can favor a move the search has rarely tried.
+
+      At the leaf, **expansion** adds legal edges if play can continue. AlphaGo Zero adds every legal move. A **terminal** state ends the game and has no legal moves. Once the search has reached the leaf and added any new edges, it estimates who will win or uses the already known result. It records that score along the selected path. Step 3 shows how.
 
       Here selection follows the orange Bridge edge. Expansion adds Ben's two replies.
 
@@ -51,11 +55,11 @@ knowledge_points:
       </svg>
       ```
     worked: |
-      Before counting trials, the search asks the network about Start and adds its two legal moves to the tree. Neither edge has been visited. Throughout this example, when moves tie we pick the first one listed. At Start that's Bridge.
+      Before the first iteration, the search adds Start's two legal moves to the tree and saves the network's initial probabilities for them. Neither edge has been visited. Throughout this example, when moves tie for the same selection score (explained in Step 2), we pick the first one listed. At Start that's Bridge.
 
       1. **Follow Bridge.** The model takes us from Ada at Start to Ben at Bridge. Selection stops because there are no edges there yet.
       2. **Add Wait and Raise.** Expansion copies these legal replies from the model into the tree. A later iteration can follow either edge.
-      3. **Finish the trial and return to Start.** The search estimates the result at Ben at Bridge and records it on the Bridge edge. That completes iteration one. The next trial still starts at Ada at Start because Ada has yet to play on the board.
+      3. **Record the first trial's result.** The search estimates the result at Ben at Bridge and records it on the Bridge edge. That completes iteration one. The next trial still starts at Ada at Start because she has yet to make a move in the real game.
 
       In Python, the model lists legal moves, while the tree lists edges the search can follow. Initially the tree has only the edges from Start. The `.get` call gives an empty dictionary if the leaf is missing. After expansion, the tree has a copy of the leaf's moves, so the last line can list them.
 
@@ -89,11 +93,11 @@ knowledge_points:
     explain: |
       ### Keep a record for each move
 
-      A **result score** measures how well the game turns out for one player. A win is $1$, a loss is $-1$, and in games with draws a draw is $0$. Before the game ends, the network estimates the result on the same scale. If a score is good for Ada, it is equally bad for Ben. Step 3 shows how to express the score for the player who made each move.
+      A **result score** rates the game outcome for one player: $1$ for a win, $-1$ for a loss and $0$ for a draw. The network estimates the result on the same scale. If a score is good for Ada, it is equally bad for Ben. Step 3 shows how each move records its player's score.
 
-      At state $s$, the edge for action $a$ stores four numbers:
+      For a position $s$ and a legal move (action) $a$, the edge stores four numbers:
 
-      - The **visit count** $N(s,a)$ counts iterations that took the edge.
+      - The **visit count** $N(s,a)$ counts one visit per iteration that follows the edge.
       - The **total action value** $W(s,a)$ adds up the scores for those visits.
       - The **mean action value** $Q(s,a)$ is the average of those scores.
       - The **prior probability** $P(s,a)$ is the probability the network assigns to playing $a$ at $s$ before the search tries that move. That's why it's called a prior.
@@ -118,7 +122,7 @@ knowledge_points:
 
       The positive setting $c_{\mathrm{puct}}$ controls how much the bonus counts. Using the square root lets the bonus for an overlooked move grow as other moves get visits, more gradually than if we used the full count. Adding $1$ avoids dividing by zero on an unvisited move.
 
-      The tree policy follows a move with the largest $Q(s,a)+U(s,a)$. At a fresh node $Q$ and $U$ are zero for every move, so the moves tie.
+      The selection score is $Q(s,a)+U(s,a)$. The tree policy follows a move with the largest score. At a fresh node all means are zero. The total count $T(s)$ is also zero, so every bonus is zero and the moves tie.
     worked: |
       Let's choose a move from Start on trial five with $c_{\mathrm{puct}}=1$. Suppose the network gave both root moves a prior of $0.5$ and favored Wait over Raise with priors of $0.9$ and $0.1$. Here is what the first four trials recorded from Ada's viewpoint:
 
@@ -194,7 +198,7 @@ knowledge_points:
       2. Add the score: $W_{\mathrm{new}}=W_{\mathrm{old}}+x$.
       3. Recompute the mean: $Q_{\mathrm{new}}=W_{\mathrm{new}}/N_{\mathrm{new}}$.
 
-      On trial five, Ada takes Tunnel again. Its first visit added Ben's replies, Block and Pass. Neither has been tried, so Ben's first listed move, Block, takes us to Gate. A positive score for Ada at Gate becomes negative on Ben's Block and positive again on Ada's Tunnel. Expansion adds Push and Retreat at Gate, but the trial used neither edge, so both counts stay zero.
+      In iteration five, the trial follows Ada's Tunnel again. The first trial through Tunnel added Ben's replies, Block and Pass. Neither has been tried, so Ben's first listed move, Block, takes us to Gate. Expansion adds Push and Retreat at Gate. Selection used neither edge, so both visit counts stay at zero. A positive score for Ada at Gate becomes negative on Ben's Block and positive again on Ada's Tunnel.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 265" width="320" role="img" aria-label="From Ada at Start, Bridge goes to Ben at Bridge and Tunnel to Ben at Tunnel. Block leads from Tunnel to Ada at Gate; Pass gives Ada the win. At Gate, Push leads to Ben at the lever and Retreat gives Ben the win. Blue arrows send a negative score up through Block and a positive score up through Tunnel." font-family="ui-sans-serif, system-ui, sans-serif" font-size="15">
@@ -288,13 +292,13 @@ knowledge_points:
          \pi(\mathrm{Bridge}\mid s)=\frac{3}{3+2}=\frac{3}{5}.
          $$
 
-      2. **Square the counts at temperature one half.** The reciprocal of one half is two, so Bridge gets its share of the sum of the squared counts.
+      2. **Use squared counts at $\tau=0.5$.** The reciprocal of $0.5$ is $2$, so Bridge gets its share of the sum of the squared counts.
 
          $$
          \pi(\mathrm{Bridge}\mid s)=\frac{3^2}{3^2+2^2}=\frac{9}{13}.
          $$
 
-      At temperature $0.1$ Bridge would have about $98\%$ of the chance. A greedy choice gives it the entire chance because it has the most visits. So Ada plays Bridge in a test match and Ben searches again with Bridge as the root. If he finds and plays Raise, he wins. Ada's short search had never tried that reply.
+      At temperature $0.1$ the exponent is $10$, so Bridge's probability is $3^{10}/(3^{10}+2^{10})$, about $98\%$. In a test match, Ada plays Bridge because it has the most visits. Ben starts a new search at the resulting state, Ben at Bridge. If he finds and plays Raise, he wins. Ada's five iterations never tried Raise. A larger search budget gives her search a chance to explore that reply and use the loss to revise Bridge's value.
 
       In Python, `**` raises a number to a power. The expression in square brackets makes a list with one weight per count, and `sum` adds the weights. `round` keeps the printed probability to at most three decimal places.
 
