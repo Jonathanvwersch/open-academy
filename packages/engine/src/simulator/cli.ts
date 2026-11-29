@@ -5,12 +5,11 @@ import { loadContentFromDirectory } from '../course/load.js';
 import type { SimulatorDriverFactory } from './driver.js';
 import { directMemoryDriver } from './memory-driver.js';
 import {
-  renderMarkdownReport,
   type SimulationProfile,
   scriptedScenarioProfiles,
-  simulateLearners,
   simulationProfiles,
-} from './simulator.js';
+} from './profiles.js';
+import { renderMarkdownReport, simulateLearners } from './simulator.js';
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../../../..');
 

@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from 'vitest';
 import { runSimulateCli } from './cli.js';
-import { scriptedScenarioProfiles } from './simulator.js';
+import { scriptedScenarioProfiles } from './profiles.js';
 
 const contentDir = fileURLToPath(new URL('../../../../tests/fixtures/content', import.meta.url));
 
