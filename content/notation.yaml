@@ -19,7 +19,7 @@ terms:
         [
           '\bsample models?\b',
           '\b(?:a|the|its|this|that) (?:\*\*)?distribution model\b',
-          '\b(?:these|those|both|two|several|many) distribution models\b',
+          '\bdistribution models\b(?!\s+(?:a|an|the|one|this|that|these|those|its|their|each|every)\b)',
         ],
       introduced_by: [model-based-rl],
     }
