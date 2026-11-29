@@ -88,14 +88,16 @@ def dropout_scaling(model):
                         dense_bias=np.zeros(1, dtype=np.float32))
     model.params["dense"][0, 0] = 1
     model.dropout_rng = np.random.default_rng(814)
-    x = np.ones((64, 1, 12, 12), dtype=np.float32)
+    x = np.ones((512, 1, 12, 12), dtype=np.float32)
     eval_logits, _ = model.forward(x, training=False, record_grads=False)
-    np.testing.assert_array_equal(eval_logits, np.ones((64, 1)))
+    np.testing.assert_array_equal(eval_logits, np.ones((len(x), 1)))
     logits, _ = model.forward(x, training=True, record_grads=False)
     retained = logits != 0
     assert retained.any() and not retained.all(), "Drop some activations and retain others."
     np.testing.assert_allclose(logits[retained], eval_logits[retained] / (1 - model.dropout),
                                err_msg="Scale retained activations by 1 / (1 - dropout).")
+    np.testing.assert_allclose(retained.mean(), 1 - model.dropout, atol=0.10, rtol=0,
+                               err_msg="Retain approximately 1 - dropout of the activations.")
 
 
 def network_gradients(candidate, model):
