@@ -187,7 +187,7 @@ knowledge_points:
 
       ### Update the edges we followed
 
-      A **backup** updates the edges selection followed. Like a Bellman backup, it sends information from later positions to earlier ones. Start with the score for the player to move at the leaf. The move into the leaf belongs to the other player. In this **zero-sum** game, a score of $0.5$ for one player is $-0.5$ for the other, so we flip the sign. The players alternate, so we flip it again for each edge back. Use the resulting score $x$ for each edge's update:
+      A **backup** updates the edges selection followed. Like a Bellman backup, it sends information from later positions to earlier ones. If play can continue at the leaf, $v$ is for the player about to move, so change its sign for the player who just moved. If the game has ended, score the outcome directly for the player who just moved: $1$ for their win, $0$ for a draw and $-1$ for their loss. That is the score for the edge into the leaf. This game is **zero-sum**: a score of $0.5$ for one player is $-0.5$ for the other. Because the players alternate, flip the sign for each earlier edge. Use the resulting score $x$ for each edge's update:
 
       1. Count the extra visit: $N_{\mathrm{new}}=N_{\mathrm{old}}+1$.
       2. Add the score: $W_{\mathrm{new}}=W_{\mathrm{old}}+x$.
