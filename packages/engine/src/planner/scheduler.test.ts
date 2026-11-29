@@ -271,6 +271,51 @@ it('trims a due review to dimensions not tested by a selected multistep', () => 
   );
 });
 
+it('ranks a trimmed review by the urgency of its remaining card', () => {
+  const content = parseCourses(fixtureFiles, { validate: true });
+  const multistep = content.multisteps[0];
+  expect(multistep).toBeDefined();
+  if (!multistep) throw new Error('Fixture multistep was not indexed');
+  const topics = [...new Set(multistep.parts.map(({ concept }) => concept))];
+  const baseState = multistepState(content, topics);
+  const now = new Date('2026-01-01T12:00:00.000Z');
+  const nowIso = now.toISOString();
+  const derivativesMathCard = baseState.cards.find(({ conceptId }) => conceptId === 'derivatives');
+  if (!derivativesMathCard) throw new Error('No due derivatives card');
+  const state = {
+    ...baseState,
+    cards: [
+      ...baseState.cards.map((card) =>
+        card.conceptId === 'derivatives'
+          ? {
+              ...card,
+              dueAt: '2025-12-20T12:00:00.000Z',
+              retrievability: 0.01,
+            }
+          : card,
+      ),
+      {
+        ...derivativesMathCard,
+        dimension: 'conceptual' as const,
+        dueAt: nowIso,
+        retrievability: 0.99,
+      },
+      {
+        ...derivativesMathCard,
+        conceptId: 'linear-models',
+        dueAt: nowIso,
+        retrievability: 0.2,
+      },
+    ],
+  };
+  const plan = planSession(state, content, now, 300);
+  const review = plan.activities.find((activity) => activity.kind === 'review');
+  const topicOrder = review?.reason.topicIds ?? [];
+
+  expect(plan.activities.some((activity) => activity.kind === 'multistep')).toBe(true);
+  expect(topicOrder.indexOf('linear-models')).toBeLessThan(topicOrder.indexOf('derivatives'));
+});
+
 it('preserves a not-due remediation review and skips an overlapping multistep', () => {
   const content = parseCourses(fixtureFiles, { validate: true });
   const multistep = content.multisteps[0];

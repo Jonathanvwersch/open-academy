@@ -1185,7 +1185,7 @@ function packWeekday(
               adjustedMinutes: Math.ceil(entry.candidate.adjustedMinutes * keptRatio),
             };
       const dimensions = new Set(
-        candidate.activity.exerciseIds.flatMap((exerciseId) => {
+        exerciseIds.flatMap((exerciseId) => {
           const dimension = content.exercisesById.get(exerciseId)?.dimension;
           return dimension ? [dimension] : [];
         }),
@@ -1204,14 +1204,47 @@ function packWeekday(
         includedCards.length > 0
           ? Math.min(...includedCards.map((card) => card.retrievability ?? 0.9))
           : undefined;
+      const candidateForRanking =
+        candidate === entry.candidate
+          ? candidate
+          : (() => {
+              const originalDimensions = new Set(
+                originalExerciseIds.flatMap((exerciseId) => {
+                  const dimension = content.exercisesById.get(exerciseId)?.dimension;
+                  return dimension ? [dimension] : [];
+                }),
+              );
+              const originalCards = state.cards.filter(
+                (card) =>
+                  card.conceptId === candidate.activity.conceptId &&
+                  originalDimensions.has(card.dimension) &&
+                  isDueToday(card.dueAt, now, timezone),
+              );
+              const terms = {
+                ...candidate.activity.reason.terms,
+                review:
+                  candidate.activity.reason.terms.review -
+                  reviewCardPriority(originalCards, now) +
+                  reviewCardPriority(includedCards, now),
+                cost: -candidate.adjustedMinutes / 10,
+              };
+              return {
+                ...candidate,
+                activity: {
+                  ...candidate.activity,
+                  reason: { ...candidate.activity.reason, terms },
+                },
+                score: scoreTerms(terms, candidate.adjustedMinutes),
+              };
+            })();
       return [
         {
           ...entry,
-          candidate,
+          candidate: candidateForRanking,
           earliestDueAt,
           currentRetrievability,
           overdue:
-            entry.candidate.remediation === true ||
+            candidateForRanking.remediation === true ||
             (earliestDueAt !== undefined &&
               localDateKey(new Date(earliestDueAt), timezone) <= shiftLocalDateKey(localToday, -2)),
         },
@@ -2353,13 +2386,7 @@ function buildReviewCandidateForConcept(
   }
   const exercises = [...selectedRecallExercises, ...problemExercises];
   const terms = noTerms();
-  terms.review = Math.max(
-    ...includedCards.map((card) => {
-      const dueAt = Date.parse(card.dueAt);
-      const overdueDays = Math.min(10, Math.max(0, (now.getTime() - dueAt) / 86_400_000));
-      return (1 - (card.retrievability ?? 0.9)) * 3 + Math.min(2, overdueDays * 0.2);
-    }),
-  );
+  terms.review = reviewCardPriority(includedCards, now);
   const plannedNewConceptNeedsPrerequisite = candidates.some((candidate) => {
     const plannedConceptId = candidate.activity.conceptId;
     if (candidate.activity.kind !== 'learn' || !plannedConceptId) return false;
@@ -2402,6 +2429,17 @@ function buildReviewCandidateForConcept(
   }).format(new Date(earliestDueAt));
   candidate.activity.reason.summary = `Due since ${dueDate} · ~${Math.round(lowestRetrievability * 100)}% recall.`;
   return candidate;
+}
+
+function reviewCardPriority(cards: SchedulerState['cards'], now: Date): number {
+  return Math.max(
+    0,
+    ...cards.map((card) => {
+      const dueAt = Date.parse(card.dueAt);
+      const overdueDays = Math.min(10, Math.max(0, (now.getTime() - dueAt) / 86_400_000));
+      return (1 - (card.retrievability ?? 0.9)) * 3 + Math.min(2, overdueDays * 0.2);
+    }),
+  );
 }
 
 function collectDueReviewCards(
