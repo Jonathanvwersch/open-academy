@@ -450,7 +450,7 @@ exercises:
     role: core
     difficulty: 2
     est_minutes: 2
-    prompt: "Describe how a recurrent neural network updates its state. Then explain how backpropagation through time finds the loss slope for a shared state weight."
+    prompt: "Describe how a recurrent neural network updates its state. Then explain how backpropagation through time finds the loss slope for a shared state weight and why the loss slope reaching an earlier state can become very small or very large."
     rubric:
       - {
           id: forward,
@@ -470,7 +470,13 @@ exercises:
           weight: 1,
           required: true,
         }
-    exemplar: "Each update uses the previous state and the current input with the same weights and bias. Backpropagation through time works backward through the unrolled sequence and adds the contributions from all uses of the shared weight."
+      - {
+          id: distance,
+          criterion: "Explain that a backward path multiplies the slope by one local derivative per link, so many factors with magnitudes below one can shrink the slope and many with magnitudes above one can grow it.",
+          weight: 1,
+          required: true,
+        }
+    exemplar: "Each update uses the previous state and the current input with the same weights and bias. Backpropagation through time works backward through the unrolled sequence and adds the contributions from all uses of the shared weight. On the way to an earlier state, each link multiplies the slope by its local derivative. If those factors all have magnitude one half, each link halves the slope. If they all have magnitude two, each link doubles it."
   - id: rnn-recall-state-say
     dimension: conceptual
     type: explain
