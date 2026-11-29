@@ -1326,3 +1326,27 @@ terms:
   - \bfeature importance\b
   introduced_by:
   - ensembles
+- id: bias-variance-tradeoff
+  label: bias–variance trade-off
+  match:
+  - \bbias[–-]variance trade-?off\b
+  introduced_by:
+  - bias-variance
+- id: observation-noise
+  label: observation noise
+  match:
+  - \bobservation noise\b
+  introduced_by:
+  - bias-variance
+- id: irreducible-error
+  label: irreducible error
+  match:
+  - \birreducible error\b
+  introduced_by:
+  - bias-variance
+- id: expected-test-mse
+  label: expected test MSE
+  match:
+  - \bexpected test (?:MSE|mean squared error)\b
+  introduced_by:
+  - bias-variance

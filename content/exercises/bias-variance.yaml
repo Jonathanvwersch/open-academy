@@ -1,0 +1,547 @@
+concept: bias-variance
+exercises:
+  - id: bv-centre-and-target
+    type: mc
+    dimension: conceptual
+    role: basics
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "At one fixed input, we train a model the same way on each of several fresh batches of examples. Which pair of quantities do you subtract to find its bias?"
+    options:
+      - {
+          id: a,
+          text: "Mean prediction minus true average target.",
+          correct: true,
+          feedback: "Bias compares the average across fits with the average target at the same input.",
+        }
+      - {
+          id: b,
+          text: "One fitted prediction minus its test target.",
+          correct: false,
+          feedback: "That is a single prediction error. Bias compares two averages.",
+        }
+      - {
+          id: c,
+          text: "Mean prediction minus one fitted prediction.",
+          correct: false,
+          feedback: "That compares a fit with the centre of the fits, which helps describe prediction spread.",
+        }
+    solution: "First average the predictions across training sets at this input, then subtract the true average target at that input."
+  - id: bv-why-prediction-centre
+    type: mc
+    dimension: conceptual
+    role: practice
+    difficulty: 1
+    est_minutes: 0.5
+    lesson_only: true
+    prompt: "Why did we measure distances from 8 milliseconds when finding prediction variance in the worked example?"
+    options:
+      - { id: a, text: "Eight is the centre of the predictions across fits.", correct: true }
+      - {
+          id: b,
+          text: "Eight is the true average load time at that size.",
+          correct: false,
+          feedback: "The true average load time is 10 milliseconds. We use it to find bias.",
+        }
+      - {
+          id: c,
+          text: "Eight is the test load time after adding noise.",
+          correct: false,
+          feedback: "Noise affects the test target. Prediction variance uses the fitted predictions alone.",
+        }
+    solution: "The predictions are 6 and 10 milliseconds with equal chances, so their mean is 8 milliseconds. Prediction variance measures spread around that mean."
+  - id: bv-repeated-fit-template
+    type: numeric
+    dimension: math
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "For one fixed input, retraining a download-time model gives equally likely predictions of {{= 50 - d }} and {{= 50 + d }} seconds. The true average time is {{= 50 + b }} seconds. The fresh test noise is independent of training, has mean zero and has variance {{=n}} squared seconds. Find the expected test MSE in squared seconds."
+    params: { d: { min: 2, max: 3 }, b: { min: 3, max: 4 }, n: { min: 5, max: 6 } }
+    answer_expr: "d^2 + b^2 + n"
+    tolerance: { abs: 0 }
+    common_wrong:
+      - {
+          answer_expr: "d^2 + b^2",
+          category: incorrect_reasoning,
+          feedback: "Add the fresh test noise variance as well.",
+        }
+      - {
+          answer_expr: "b^2 + n",
+          category: incorrect_reasoning,
+          feedback: "Include the prediction variance from refitting.",
+        }
+    solution: "The predictions average 50 seconds, so the squared bias is {{= b^2 }} and the average squared distance from 50 is {{= d^2 }}. Adding the noise variance of {{=n}} gives {{= d^2 + b^2 + n }} squared seconds."
+  - id: bv-same-average
+    type: numeric
+    dimension: math
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "At one input, method A's fitted predictions are equally likely to be 12 or 18 milliseconds. Method B always predicts 15 milliseconds. Both predict the same target with fresh zero-mean noise independent of training. How many squared milliseconds higher is A's expected test MSE than B's?"
+    answer: 9
+    tolerance: { abs: 0 }
+    solution: "Both means are 15 milliseconds, so both squared bias and noise variance are the same. Method A has prediction variance 9 because both distances from 15 are 3 milliseconds, and B has zero prediction variance."
+  - id: bv-noise-floor
+    type: mc
+    dimension: conceptual
+    role: practice
+    difficulty: 2
+    est_minutes: 0.5
+    prompt: "A model always predicts the true average response time at one fixed input. A fresh target adds independent zero-mean noise with positive variance. What equals its expected test MSE?"
+    options:
+      - { id: a, text: "The variance of the fresh noise.", correct: true }
+      - {
+          id: b,
+          text: "The variance of the fitted predictions.",
+          correct: false,
+          feedback: "The same prediction every time gives zero prediction variance. The fresh target can still vary.",
+        }
+      - {
+          id: c,
+          text: "The square of the mean noise.",
+          correct: false,
+          feedback: "The noise has mean zero, but its squared values have a positive average.",
+        }
+    solution: "The prediction has zero bias and zero variance, so the expected squared error is the variance of the fresh noise."
+  - id: bv-api-forecast
+    type: numeric
+    dimension: transfer
+    role: practice
+    difficulty: 3
+    est_minutes: 1
+    prompt: "For files of one fixed size, a download-time model predicts 7 milliseconds on half the fits and 11 milliseconds on the other half. Its expected test MSE is 10 squared milliseconds and its fresh test noise has mean zero and is independent of training. The true average is 8 milliseconds. Find the noise variance in squared milliseconds."
+    answer: 5
+    tolerance: { abs: 0 }
+    solution: "The mean prediction is 9, giving squared bias 1 and prediction variance 4. Subtract these from 10 to leave 5 squared milliseconds of noise variance."
+  - id: bv-flexibility-effect
+    type: mc
+    dimension: conceptual
+    role: basics
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A fitted curve can bend more freely than a fitted line. What is the usual trade-off as we switch to the more flexible fit?"
+    options:
+      - {
+          id: a,
+          text: "Lower squared bias and higher prediction variance.",
+          correct: true,
+          feedback: "The curve can follow the true pattern more closely and react more to the choice of training data.",
+        }
+      - {
+          id: b,
+          text: "Higher squared bias and lower prediction variance.",
+          correct: false,
+          feedback: "That describes the usual move toward a less flexible model.",
+        }
+      - {
+          id: c,
+          text: "Lower squared bias and lower prediction variance.",
+          correct: false,
+          feedback: "The curve may get closer on average while reacting more to whichever data were used to fit it.",
+        }
+    solution: "Extra flexibility often captures the true pattern better on average and makes the fitted predictions more sensitive to the training set."
+  - id: bv-why-smooth-curve
+    type: mc
+    dimension: conceptual
+    role: practice
+    difficulty: 1
+    est_minutes: 0.5
+    lesson_only: true
+    prompt: "Why did the smooth load-time curve have lower expected test MSE than the straight line in the worked example?"
+    options:
+      - {
+          id: a,
+          text: "It cut squared bias by more than it raised prediction variance.",
+          correct: true,
+        }
+      - {
+          id: b,
+          text: "It cut prediction variance by more than it raised squared bias.",
+          correct: false,
+          feedback: "The smooth curve raised prediction variance from 1 to 4.",
+        }
+      - {
+          id: c,
+          text: "It cut noise variance by more than it raised prediction variance.",
+          correct: false,
+          feedback: "All models faced the same noise variance at this page size.",
+        }
+    solution: "Squared bias fell by 5, prediction variance rose by 3, and noise variance stayed fixed. The total fell by 2 squared milliseconds."
+  - id: bv-new-variance-template
+    type: numeric
+    dimension: math
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "Two models predict the same numerical score at one fixed input, with fresh zero-mean test noise independent of training. The simpler model has prediction variance {{=v}} squared points. The more flexible model lowers squared bias by {{=b}} squared points and lowers expected test MSE by {{=r}} squared points. What is the more flexible model's prediction variance in squared points?"
+    params: { v: { min: 5, max: 6 }, b: { min: 9, max: 10 }, r: { min: 1, max: 2 } }
+    answer_expr: "v + b - r"
+    tolerance: { abs: 0 }
+    common_wrong:
+      - {
+          answer_expr: "v + b + r",
+          category: math_error,
+          feedback: "The total error falls, so the variance increase is smaller than the squared-bias decrease.",
+        }
+      - {
+          answer_expr: "b - r",
+          category: incorrect_reasoning,
+          feedback: "This is the increase in prediction variance. Add it to the simpler model's variance.",
+        }
+    solution: "Noise variance is fixed, so prediction variance rises by {{=b}} minus {{=r}}. Adding that increase to {{=v}} gives {{= v + b - r }} squared points."
+  - id: bv-validation-choice
+    type: mc
+    dimension: transfer
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |
+      Three download-time forecasts have different flexibility. They were fitted to the same examples. On each of two validation downloads, subtract the actual time from the prediction to get the error. The errors are in seconds. Which forecast would you choose to minimise validation mean squared error?
+
+      | Forecast | Training MSE (squared seconds) | Validation errors (seconds) |
+      | --- | ---: | --- |
+      | Straight line | 16 | $-1$, $6$ |
+      | Smooth curve | 9 | $4$, $4$ |
+      | Sharply bending curve | 4 | $-6$, $2$ |
+    options:
+      - {
+          id: line,
+          text: "The straight line.",
+          correct: false,
+          feedback: "Its small error on one download comes with a much larger squared error on the other.",
+        }
+      - { id: smooth, text: "The smooth curve.", correct: true }
+      - {
+          id: sharp,
+          text: "The sharply bending curve.",
+          correct: false,
+          feedback: "It has the smallest training score, but its validation squared errors average 20.",
+        }
+    solution: "The validation mean squared errors for the line, smooth curve and sharply bending curve are 18.5, 16 and 20 squared seconds. Choose the smooth curve because its validation mean squared error is lowest."
+  - id: bv-noise-change
+    type: mc
+    dimension: transfer
+    role: practice
+    difficulty: 2
+    est_minutes: 0.5
+    prompt: "Two models predict the time a browser takes to display a page of a fixed size. The test noise has mean zero and is independent of training for both methods. A new timer reduces the test noise variance while leaving the true average and all fitted predictions unchanged. How does the difference between their expected test MSEs change?"
+    options:
+      - { id: a, text: "It stays the same because both errors fall equally.", correct: true }
+      - {
+          id: b,
+          text: "It shrinks because the noisier model improves more.",
+          correct: false,
+          feedback: "Both methods see the same decrease in test noise variance. Their prediction variances are unchanged.",
+        }
+      - {
+          id: c,
+          text: "It grows because the steadier model improves more.",
+          correct: false,
+          feedback: "The same decrease in test noise variance applies even to predictions that change less across fits.",
+        }
+    solution: "The noise term falls by the same amount for both fits. Squared bias and prediction variance are unchanged, so the gap stays the same."
+  - id: bv-flexibility-reversal
+    type: numeric
+    dimension: transfer
+    role: practice
+    difficulty: 3
+    est_minutes: 1
+    prompt: "At one file size, a more flexible download-time model cuts squared bias by 6 squared milliseconds and raises prediction variance by 4 squared milliseconds. At a second file size, it cuts squared bias by 6 and raises prediction variance by 9, also in squared milliseconds. At both sizes the forecasts share fresh zero-mean test noise independent of training. By how many squared milliseconds is the change in expected test MSE at the second size greater than at the first size? Treat a reduction as a negative change."
+    answer: 5
+    tolerance: { abs: 0 }
+    solution: "At the first size the change is $4-6=-2$. At the second it is $9-6=3$, so the second change is $3-(-2)=5$ squared milliseconds greater."
+  - id: bv-review-spread-and-shift
+    type: mc
+    dimension: conceptual
+    role: review
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Every fit of a download-time model at one file size gives exactly the same prediction, which is below the true average. Which description fits?"
+    options:
+      - { id: a, text: "Negative bias and zero prediction variance.", correct: true }
+      - {
+          id: b,
+          text: "Positive bias and zero prediction variance.",
+          correct: false,
+          feedback: "The prediction minus the true average is negative when the prediction is too low.",
+        }
+      - {
+          id: c,
+          text: "Zero bias and positive prediction variance.",
+          correct: false,
+          feedback: "The prediction never varies across fits, and it consistently misses the true average.",
+        }
+    solution: "All predictions agree, so their variance is zero. Their shared value is below the true average, giving negative bias."
+  - id: bv-review-vanishing-benefit
+    type: mc
+    dimension: conceptual
+    role: review
+    difficulty: 2
+    est_minutes: 0.5
+    prompt: "A download-time model at one fixed input already has zero bias. Making its fit more flexible increases prediction variance. Both versions predict the same target with fresh, independent, zero-mean noise. What happens to expected test MSE?"
+    options:
+      - { id: a, text: "It rises because the extra variance adds error.", correct: true }
+      - {
+          id: b,
+          text: "It falls because more flexibility lowers squared bias.",
+          correct: false,
+          feedback: "Squared bias is already at its minimum of zero.",
+        }
+      - {
+          id: c,
+          text: "It stays fixed because the target noise is unchanged.",
+          correct: false,
+          feedback: "Noise variance is fixed, but increased prediction variance can still raise error.",
+        }
+    solution: "Squared bias cannot fall below zero. With more prediction variance and the same noise variance, the total rises."
+  - id: bv-review-signed-bias
+    type: numeric
+    dimension: math
+    role: review
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "At one fixed input, a model fitted on fresh training sets predicts an upload time of 10, 12 or 17 seconds, each equally often in the long run. The true average is 15 seconds. Find the bias in seconds, keeping its sign."
+    answer: -2
+    tolerance: { abs: 0 }
+    solution: "The prediction mean is 13 seconds. Subtract the true average of 15 seconds to get $-2$ seconds."
+  - id: bv-review-exact-average
+    type: numeric
+    dimension: math
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A webpage load-time model at one fixed page size has bias of 3 milliseconds and prediction variance of 2 squared milliseconds. Fresh test noise independent of training has mean zero and variance 4 squared milliseconds. How many squared milliseconds of expected test MSE would remain if we removed just the bias?"
+    answer: 6
+    tolerance: { abs: 0 }
+    solution: "Removing the bias removes its squared contribution. The prediction variance and noise variance still add to 6 squared milliseconds."
+  - id: bv-review-variance-from-error
+    type: numeric
+    dimension: math
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: "At one input, a model predicting how long a search takes has expected test MSE of 14 squared seconds. Its mean prediction is 2 seconds too low. Fresh test noise independent of training has mean zero and variance 3 squared seconds. What is the model's prediction variance in squared seconds?"
+    answer: 7
+    tolerance: { abs: 0 }
+    solution: "The bias is $-2$ seconds, so squared bias is $4$ squared seconds. Subtract squared bias and noise variance from the total to get $14-4-3=7$ squared seconds."
+  - id: bv-review-equal-error
+    type: numeric
+    dimension: math
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: "At one page size, a simpler load-time forecast has squared bias 16 and prediction variance 2, both in squared milliseconds. The more flexible forecast has squared bias 4 squared milliseconds. Both face the same fresh zero-mean test noise independent of training. What prediction variance, in squared milliseconds, would give the more flexible forecast the same expected test MSE?"
+    answer: 14
+    tolerance: { abs: 0 }
+    solution: "The more flexible forecast has 12 fewer squared milliseconds of squared bias. Its prediction variance can rise by 12, to 14, while the total stays fixed."
+  - id: bv-review-early-choice
+    type: mc
+    dimension: transfer
+    role: review
+    difficulty: 2
+    est_minutes: 0.5
+    prompt: "For a model that predicts how long a coding assistant takes to suggest a completion, increasing flexibility lowers training mean squared error from 12 to 6 squared milliseconds and raises validation mean squared error from 15 to 23 squared milliseconds. We select a model for new coding tasks using these held-out examples. What should we choose?"
+    options:
+      - {
+          id: a,
+          text: "The less flexible fit because its validation error is lower.",
+          correct: true,
+        }
+      - {
+          id: b,
+          text: "The more flexible fit because its training error is lower.",
+          correct: false,
+          feedback: "Training error is measured on examples used for fitting. Validation error measures misses on held-out examples.",
+        }
+      - {
+          id: c,
+          text: "The more flexible fit because its error gap is larger.",
+          correct: false,
+          feedback: "Its larger validation error makes it worse on these held-out examples.",
+        }
+    solution: "Use validation error to select a model for new coding tasks. It is 15 for the less flexible fit and 23 for the more flexible fit."
+  - id: bv-review-ranking
+    type: mc
+    dimension: transfer
+    role: review
+    difficulty: 3
+    est_minutes: 1
+    prompt: "At one page size, a simpler model for predicting load time has squared bias 9 and prediction variance 1. A more flexible forecast has squared bias 1 and prediction variance 12. Both predict the same target on fresh pages. Test noise has mean zero and is independent of training. All terms are in squared milliseconds. Which fit has lower expected test MSE, and why?"
+    options:
+      - {
+          id: a,
+          text: "The simpler fit, because the variance increase exceeds the squared-bias reduction.",
+          correct: true,
+        }
+      - {
+          id: b,
+          text: "The more flexible fit, because the squared-bias reduction exceeds the variance increase.",
+          correct: false,
+          feedback: "Squared bias falls by 8, while prediction variance rises by 11.",
+        }
+      - {
+          id: c,
+          text: "They tie, because the two fits share the same noise variance.",
+          correct: false,
+          feedback: "Shared noise cancels in the comparison. Compare the other two terms together.",
+        }
+    solution: "Leaving out the noise variance that both models share, the simpler fit contributes 10 and the more flexible fit contributes 13 squared milliseconds. The simpler fit has lower expected test MSE."
+  - id: bv-recall-error-definition
+    type: explain
+    dimension: conceptual
+    role: recall
+    knowledge_point: bv-error-parts
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, define prediction variance at one fixed input. Say what varies and what centre you measure from."
+    rubric:
+      - {
+          id: refit,
+          criterion: "Say that the predictions come from fitting on fresh training sets at the same input.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: spread,
+          criterion: "Define it as the average squared distance from the mean prediction.",
+          weight: 1,
+          required: true,
+        }
+    exemplar: "At the fixed input, the predictions vary when we fit on fresh training sets. Prediction variance is the average squared distance of those predictions from their mean."
+    solution: "Prediction variance averages squared distances from the mean prediction across fresh fits at one fixed input."
+  - id: bv-recall-error-contrast
+    type: mc
+    dimension: conceptual
+    role: recall
+    knowledge_point: bv-error-parts
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which quantity measures the remaining expected squared miss at one input when the prediction is always the true average target?"
+    options:
+      - { id: a, text: "Irreducible error.", correct: true }
+      - {
+          id: b,
+          text: "Squared bias.",
+          correct: false,
+          feedback: "Squared bias measures the squared distance between the mean prediction and the true average.",
+        }
+      - {
+          id: c,
+          text: "Prediction variance.",
+          correct: false,
+          feedback: "Prediction variance measures spread across fits. A fixed prediction has no spread.",
+        }
+    solution: "Irreducible error comes from the variation of the fresh target around its true average."
+  - id: bv-recall-error-formula
+    type: expression
+    dimension: math
+    role: recall
+    knowledge_point: bv-error-parts
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "At a fixed input, the fitted prediction has bias $b$ and prediction variance $v$. Fresh test noise has mean zero, is independent of training and has variance $n$. Type the expected test MSE in terms of these letters. Type ^ for a power and * for multiplication."
+    variables: { b: [-5, 5], v: [1, 5], n: [1, 5] }
+    answer: "v + b^2 + n"
+    solution: "Add prediction variance $v$, squared bias $b^2$, and fresh test noise variance $n$."
+  - id: bv-recall-flexibility-definition
+    type: explain
+    dimension: conceptual
+    role: recall
+    knowledge_point: bv-flexibility-choice
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, explain how increasing model flexibility typically changes squared bias and prediction variance."
+    rubric:
+      - {
+          id: bias,
+          criterion: "Say that more flexibility often lowers squared bias.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: variance,
+          criterion: "Say that more flexibility often increases prediction variance.",
+          weight: 1,
+          required: true,
+        }
+    exemplar: "A more flexible model can follow a real bend and often reduces squared bias. It can also follow quirks of its training data, which often raises prediction variance."
+    solution: "More flexibility often lowers squared bias and increases prediction variance."
+  - id: bv-recall-flexibility-contrast
+    type: mc
+    dimension: conceptual
+    role: recall
+    knowledge_point: bv-flexibility-choice
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which score do you use to select among already-fitted forecasts with different flexibility when the test set is reserved for the final evaluation?"
+    options:
+      - { id: a, text: "Mean squared error on the validation set.", correct: true }
+      - {
+          id: b,
+          text: "Mean squared error on the training set.",
+          correct: false,
+          feedback: "The training set has already influenced each fit. Its error can reward following training quirks.",
+        }
+      - {
+          id: c,
+          text: "The gap between training and validation mean squared errors.",
+          correct: false,
+          feedback: "The gap can flag overfitting, but even two large errors can have a small gap.",
+        }
+    solution: "Choose the fit with the lowest validation mean squared error. It measures the models on data held out during fitting."
+  - id: bv-recall-flexibility-direction
+    type: mc
+    dimension: conceptual
+    role: recall
+    knowledge_point: bv-flexibility-choice
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Increasing flexibility lowers squared bias and raises prediction variance at a fixed input. Both forecasts face the same fresh zero-mean noise independent of training. When does the expected test MSE rise?"
+    options:
+      - {
+          id: a,
+          text: "When the rise in variance outweighs the fall in squared bias.",
+          correct: true,
+        }
+      - {
+          id: b,
+          text: "When the fall in squared bias outweighs the rise in variance.",
+          correct: false,
+          feedback: "A larger fall than rise lowers the sum.",
+        }
+      - {
+          id: c,
+          text: "When the rise in variance exactly offsets the fall in squared bias.",
+          correct: false,
+          feedback: "When the two changes cancel, the sum stays the same.",
+        }
+    solution: "With the same noise variance, error rises when the increase in prediction variance is larger than the decrease in squared bias."
+  - id: bv-explain-trade-off
+    type: explain
+    dimension: conceptual
+    role: core
+    difficulty: 2
+    est_minutes: 2
+    prompt: "Two models predict page load time at one fixed page size. Test noise averages to zero and is independent of the training data. The more flexible model has lower squared bias. Explain why it could still have a higher expected test MSE and how noise variance compares for the two models. Describe how you'd choose a model in practice, including which data and score you'd use and which score you'd prefer."
+    rubric:
+      - {
+          id: trade,
+          criterion: "Explain that prediction variance can rise more than squared bias falls.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: noise,
+          criterion: "Say that both methods face the same noise variance at this input.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: held-out,
+          criterion: "Choose the fit with lower mean squared error on the held-out validation set.",
+          weight: 1,
+          required: true,
+        }
+    exemplar: "The fitted predictions may vary more from one training set to another. If prediction variance rises more than squared bias falls, the expected test MSE rises because noise variance is the same for both fits. I would choose the fit with lower mean squared error on held-out validation examples."
+    solution: "A rise in prediction variance can outweigh the drop in squared bias while noise variance stays fixed. Use the lowest mean squared error on validation examples to choose a fit."
