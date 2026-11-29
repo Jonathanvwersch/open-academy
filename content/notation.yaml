@@ -755,3 +755,51 @@ terms:
       match: ['\bstronger[- ]judge\b'],
       introduced_by: [reward-hacking],
     }
+  - {
+      id: variational-autoencoder,
+      label: "variational autoencoder (VAE)",
+      match: ['\bvariational auto[- ]?encoders?\b', '\bVAEs?\b'],
+      introduced_by: [vaes],
+    }
+  - {
+      id: vae-posterior,
+      label: "true and approximate posteriors",
+      match: ['\b(?:true|approximate) posteriors?\b'],
+      introduced_by: [vaes],
+    }
+  - {
+      id: marginal-likelihood,
+      label: "marginal likelihood",
+      match: ['\bmarginal likelihood\b'],
+      introduced_by: [vaes],
+    }
+  - {
+      id: elbo,
+      label: "evidence lower bound (ELBO)",
+      match: ['\bELBO\b', '\bevidence lower bound\b'],
+      introduced_by: [vaes],
+    }
+  - {
+      id: expectation-notation,
+      label: "expectation notation",
+      match: ['\\mathbb\s*\{?E'],
+      introduced_by: [vaes],
+    }
+  - {
+      id: gaussian-notation,
+      label: "Gaussian mean and variance notation",
+      match: ['\\mathcal\s*\{?N'],
+      introduced_by: [vaes],
+    }
+  - {
+      id: gaussian-reparameterization,
+      label: "Gaussian reparameterization",
+      match: ['\breparamet(?:er|r)i[sz]'],
+      introduced_by: [vaes],
+    }
+  - {
+      id: gaussian-kl,
+      label: "Gaussian KL penalty",
+      match: ['\bGaussian KL\b'],
+      introduced_by: [vaes],
+    }
