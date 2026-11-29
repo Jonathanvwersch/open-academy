@@ -1040,17 +1040,17 @@ exercises:
     role: recall
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Which update gives every episode seen so far equal weight without storing a list of past returns?"
+    prompt: "Which update gives every observed return seen so far equal weight without storing a list of past returns?"
     options:
       - id: a
         text: Incremental Monte Carlo with step size $1/N(s_t)$
         correct: true
-        feedback: "Using step size $1/N(s_t)$ matches the exact sample average of all $N(s_t)$ returns."
+        feedback: "Using step size $1/N(s_t)$ matches the exact sample average of all $N(s_t)$ observed returns."
       - id: b
         text: Constant-$\alpha$ Monte Carlo with fixed $\alpha = 0.2$
         correct: false
         category: misunderstood_definition
-        feedback: "A fixed $\\alpha$ gives more weight to recent episodes than to older ones."
+        feedback: "A fixed $\\alpha$ gives more weight to recent returns than to older ones."
       - id: c
         text: TD(0) with fixed $\alpha = 0.2$
         correct: false
