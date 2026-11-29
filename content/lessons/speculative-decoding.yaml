@@ -106,7 +106,7 @@ knowledge_points:
     explain: |
       ### How many guesses survive?
 
-      A draft-and-check **round** produces at least one token, even if its first guess fails. Across many rounds and texts, $\alpha$ (alpha) measures how often a draft guess passes. For this estimate, assume that chance stays constant and acceptances are independent.
+      One **round** of drafting and checking produces at least one token, even if its first guess fails. For this timing model, let $\alpha$ (alpha) be the chance that a guess passes. We assume the same chance at every position, even after earlier guesses have passed.
 
       We start with two guesses as the smallest case showing an intermediate rejection. Rejecting the first gives one token, with chance $1-\alpha$. Accepting one then rejecting gives two, with chance $\alpha(1-\alpha)$. Accepting both gives three, including the bonus, with chance $\alpha^2$.
 
@@ -145,7 +145,7 @@ knowledge_points:
 
       ### Limitations
 
-      Servers batch users' requests into one pass. For $B=64$, ordinary decoding processes one position per user, or 64 positions. Checking $k=4$ drafts processes $64\times5=320$. Above roughly 300 FLOPs per byte, maths takes longer than reading weights, making checking cost more than an ordinary batched pass. Real acceptance also varies with text, so gains need measurement.
+      A server can put $B$ users' requests in one pass. At $B=64$, ordinary decode processes 64 positions. Checking four guesses per user processes $64\times5=320$. In our one-weight-read model, that's 320 FLOPs per byte, above the GPU's balance point of about 300. Checking then takes longer than ordinary decode. Measure on real requests, since the chance of accepting also varies with text.
     worked: |
       Let's estimate the average time per output token for our assistant with $\alpha=0.8$, $k=4$ and $c=0.1$.
 
@@ -184,7 +184,7 @@ knowledge_points:
     explain: |
       ### Drawing tokens at random
 
-      When our assistant samples, there is no single token the target "wants". So we need an acceptance rule that keeps each token's chance of coming out equal to the target's probability. Keeping all those chances preserves its **output distribution**.
+      When our assistant samples, the target assigns each possible next token a probability. Those probabilities make up its **next-token distribution**. We want drafting to save time without changing those chances, or the assistant could give different kinds of replies.
 
       Write $p(x)$ for the target's probability of token $x$, and $q(x)$ for the draft's, given the same text. Temperature controls how concentrated the probabilities are before sampling, and we use the resulting probabilities here. Green shows the overlap (the smaller bar), which will be each token's chance of being both drafted and accepted.
 
@@ -200,9 +200,9 @@ knowledge_points:
       </g></svg>
       ```
 
-      ### Accepting and filling the leftover
+      ### Accepting a guess or drawing a replacement
 
-      We want accepted proposals to supply no more than each token's target probability. After drawing $x$ from $q$, we therefore accept it with probability
+      Accepted guesses should supply as much of $p(x)$ as possible without exceeding it. If the draft proposes $x$ more often than the target does, keep the fraction $p(x)/q(x)$ of those proposals. Otherwise keep them all. So after drawing $x$ from $q$, the acceptance threshold is
 
       $$\min(1,p(x)/q(x)).$$
 
@@ -218,7 +218,7 @@ knowledge_points:
 
       $$\min(p(x),q(x))+(1-\alpha)\frac{\max(0,p(x)-q(x))}{1-\alpha}=p(x).$$
 
-      When $\alpha=1$, rejection never happens, so no replacement is needed. If all $k$ drafts pass, we sample a bonus from the target. Matching the next-token distribution at every prefix preserves the distribution over complete replies, as shown by Leviathan et al. (2023) and Chen et al. (2023). Two finite samples can still contain different counts.
+      If $\alpha=1$, we never need a replacement. If all $k$ guesses pass, we draw a bonus from the target. The chance of a complete reply is the product of its successive token chances. Matching each chance at its prefix preserves that product, though two runs can still give different replies.
 
       ### Keeping the target's probabilities
 
@@ -236,7 +236,7 @@ knowledge_points:
          1-\alpha&=1-0.7=0.3 &&\text{find the rejection probability}
          \end{aligned}$$
 
-      3. **Choose a replacement when a guess fails.** We take positive target-minus-draft differences because they show where accepted drafts fell short. Only A has any leftover, so normalising makes A certain on rejection.
+      3. **Choose a replacement when a guess fails.** Take the positive target-minus-draft differences to see where acceptance fell short. Only A has any leftover. Divide by the total leftover, 0.3, so A has probability 1 given that we rejected.
          $$(\max(0,0.6-0.3),\max(0,0.3-0.5),\max(0,0.1-0.2))=(0.3,0,0).$$
 
       4. **Add the two ways a token can appear.** Rejection happens with probability 0.3 and always supplies A, so we add that probability to what acceptance already supplied.
@@ -309,7 +309,7 @@ knowledge_points:
       ]
 final: sd-explain-final
 summary: |
-  - A speculative-decoding round gives between 1 and $k+1$ tokens for the cost of $k$ draft passes and one target pass.
+  - With a separate draft model, a round costs $k$ draft passes and one target pass and gives between 1 and $k+1$ tokens.
   - With independent acceptance rate $\alpha$ and draft-to-target pass-time ratio $c$, expected tokens are $E=1+\alpha+\cdots+\alpha^k$ and speed-up is $E/(kc+1)$. Long drafts and large batches can reduce the gain.
   - Accepting a proposal $x$ with probability $\min(1,p(x)/q(x))$ and replacing rejections from normalised $\max(0,p-q)$ preserves the target distribution.
   - Guesses can come from a separate model, extra output heads, predicted internal vectors or an earlier matching phrase, and the target still checks every guess.

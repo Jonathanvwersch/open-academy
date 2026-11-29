@@ -29,13 +29,13 @@ knowledge_points:
 
       A GPU stores tensors in HBM and uses faster on-chip memory during calculations.
 
-      **Eager execution** dispatches each operation as the program reaches it. The GPU work itself may wait in a queue. A **kernel** is a GPU program. An operation can run several kernels or use one prewritten kernel. A transpose can create a view, reinterpreting data without moving it.
+      In **eager execution**, the program sends off each operation as soon as it reaches it. The GPU may run that work later. A **kernel** is a program that runs on the GPU, and an operation can call one or several kernels. Some operations need no kernel: a transpose can change how we index the same stored data.
 
       In our toy interpreter each primitive, an operation close to what the GPU runs, gets its own kernel and reads and writes through HBM. To apply `y = (x * 2 + 1) ** 2` to each entry of an array, the interpreter sends the multiplication to the GPU before it reaches the addition. The addition reads the stored product back.
 
       ### Recording the graph first
 
-      A compiler can record the graph by running the code on stand-in tensors that carry shapes. The graph shows that only `+ 1` uses the result of `x * 2`, so one kernel can do both and keep that result on chip.
+      A compiler can record the graph by running the code on stand-ins that tell it each array's shape without holding its values. The graph shows that only `+ 1` uses the result of `x * 2`, so one kernel can do both and keep that result on chip.
 
       A **graph break** ends a recorded region and hands control back to the interpreter. Our toy compiler can record array arithmetic but cannot record a branch that depends on a computed array value. It ends the graph before the branch, lets the interpreter check the condition, then records the chosen branch separately. Its kernels cannot fuse across that break.
 
@@ -231,7 +231,7 @@ knowledge_points:
       - $x\div x$ can become $1$, for $x$ that isn't $0$.
       - $x\times1$ can become $x$.
 
-      To compare versions, the compiler uses a **cost model**, an estimate of what each operation costs. Real ones estimate time. Ours is made up: an addition costs 1, a multiplication 2 and a division 4, while numbers and variables cost nothing.
+      A **cost model** estimates how expensive each version is to run. A real compiler might estimate seconds. Here we use points: addition costs 1, multiplication 2 and division 4. Reading the numbers and variables costs nothing in this example.
 
       ### Getting stuck after one choice
 

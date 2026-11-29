@@ -25,7 +25,7 @@ knowledge_points:
     explain: |
       ### Our running example
 
-      Throughout this lesson we follow a chat assistant that serves Llama 3 8B on one NVIDIA H100 SXM GPU. SXM is the version built into the server board, which has faster memory than the plug-in card. The model has about 8 billion parameters in 32 layers. The GPU has 80 gigabytes (GB) of memory, which it can read at about 3.35 terabytes per second (TB/s). A GB is $10^9$ bytes and a TB is $10^{12}$ bytes.
+      Our chat assistant runs Llama 3 8B, a model with about 8 billion parameters in 32 layers, on an NVIDIA H100 SXM server GPU. The GPU has 80 gigabytes (GB) of memory and peak memory bandwidth of about 3.35 terabytes per second (TB/s). A GB is $10^9$ bytes and a TB is $10^{12}$ bytes.
 
       ### Memory at each precision
 
@@ -71,7 +71,7 @@ knowledge_points:
       \end{aligned}
       $$
 
-      Halving the weight bytes halves this read time and doubles the weights-only throughput ceiling. The actual gain depends on scale reads, traffic for stored keys and values from earlier tokens, conversion work and which kernels the hardware supports. Smaller weights can also leave more room for that stored data.
+      Halving the weight bytes halves this read time and doubles the ceiling based on weight reads alone. The server also reads saved attention data for earlier tokens and may need to read scales or convert weight codes before multiplying. Those costs, and the GPU programs available, affect the actual gain.
 
       Prefill can benefit if weight traffic limits it. If matrix arithmetic limits prefill and the arithmetic is unchanged, saving weight reads alone does little.
     worked: |
@@ -362,11 +362,11 @@ knowledge_points:
 
       The text must be held out, meaning it wasn't used to train the model or choose the scales. Otherwise the test is too easy.
 
-      **Perplexity** is the exponential of mean next-token negative log-likelihood, using natural logs:
+      **Perplexity** is the exponential of the average loss on the true next tokens. Each token's loss is the negative natural log of the probability the model gave it.
 
       $$\text{perplexity}=e^{\text{loss}}.$$
 
-      Equivalently, it is the reciprocal of the geometric mean of the true-token probabilities. It acts like an effective number of choices, and the tokenisation affects it. For a model that gives each true next token probability $1/8$:
+      You can think of this as an effective number of equally likely choices. The tokenisation affects that number. Suppose the model always gives the true next token probability $1/8$.
 
       $$
       \begin{aligned}
@@ -375,7 +375,7 @@ knowledge_points:
       \end{aligned}
       $$
 
-      A uniform distribution over 8 tokens that includes the true token at each position gives exactly this perplexity. Lower is better for both metrics on the same tokenised text.
+      Uniform guesses over eight tokens give this perplexity if they include the true token. On the same tokenised text, lower is better.
 
       ### Tests on real tasks
 

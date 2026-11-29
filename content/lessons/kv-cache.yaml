@@ -14,9 +14,9 @@ where_this_fits: |
 
   A KV cache stores earlier tokens' attention keys and values so a language model can reuse them while generating text. Without one, a simple generation loop would process the whole growing history again for each prediction, delaying the reply.
 
-  Prefill processes the prompt together, then decode processes one new token at a time. The saved entries occupy GPU memory alongside model weights. Each stored cache number takes 2 bytes at 16-bit precision.
+  Prefill fills the cache while processing the prompt. Decode adds an entry as it processes each new token. Each key and value is a list of numbers. If we store those numbers in 16 bits each, they take two bytes each in GPU memory.
 
-  We'll follow a chat assistant using Llama 3 8B, a language model with about 8 billion parameters, on one NVIDIA H100 SXM, the server version of the GPU. Its weights take about 16 GB within the GPU's 80 GB. We'll update, count and reuse its cache.
+  We'll follow a chat assistant running Llama 3 8B on an NVIDIA H100 server GPU. The weights take about 16 GB of the GPU's 80 GB, so we need to work out how much space remains for the cache.
 knowledge_points:
   - id: kvc-reuse
     key_prereqs: [prefill-decode, attention, causal-masking]
@@ -27,13 +27,13 @@ knowledge_points:
       - So the model can store those keys and values, called the KV cache, instead of recomputing them.
       - Each new step then processes only the newest token and adds its key and value to the cache.
     explain: |
-      ### Reuse three stored tokens
+      ### Reuse keys and values for the prompt
 
       Our chat assistant has processed a three-token prompt. Its last output predicts a fourth token. When we pass that prediction into the model to get another prediction, what can we keep from the prompt?
 
       In **causal attention**, each token attends only to itself and earlier tokens. Its hidden representation is the list of numbers carried for that token between layers. Each layer computes keys and values from its input representation. Appending a token cannot change the earlier representations, so their keys and values stay the same under fixed model weights.
 
-      A token's position is its place in the full sequence. The fourth token keeps position four even when passed alone. Models can use position information when computing keys, so restarting at one could change its key. Each blue box below contains a stored key and value for one prompt token. The orange box holds the fourth token's new entry.
+      A token's position is its place in the full sequence. When the fourth token is the only new input, we still tell the model it is in position four. Labelling it as position one could change its key. Each blue box holds a prompt token's key and value. The orange box holds the new entry.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 180" aria-label="One layer keeps a key and value for each of prompt tokens 1, 2 and 3 in blue, then appends token 4's key and value in orange. The new query reads all four entries.">
@@ -196,7 +196,7 @@ knowledge_points:
 
       Picture one token's storage as a pair of vectors in each key-value head, repeated in every layer. A key has $d_h$ numbers, where $d_h$ is the head size. Its value has another $d_h$ numbers. Each number takes $b$ bytes.
 
-      The **KV-cache size** is their total storage in bytes, across all layers and stored heads. With $L$ layers and $n_{kv}$ key-value heads per layer,
+      The **KV-cache size** is the total bytes for the stored keys and values across all layers and key-value heads. With $L$ layers and $n_{kv}$ key-value heads per layer,
 
       $$\text{bytes per token}=2\times L\times n_{kv}\times d_h\times b.$$
 
@@ -231,7 +231,7 @@ knowledge_points:
 
       $$
       \begin{aligned}
-      \text{processed tokens}&=500\times1000=500{,}000 &&\text{count every conversation's entries}\\
+      \text{processed tokens}&=500\times1000=500{,}000 &&\text{count tokens}\\
       \text{cache GB}&=\frac{131{,}072\times500{,}000}{10^9}\approx65.54 &&\text{multiply by bytes per token}\\
       \text{remaining GB}&=80-16=64 &&\text{leave room for the weights}
       \end{aligned}
@@ -281,7 +281,7 @@ knowledge_points:
 
       $$\text{new prefill tokens}=\text{prompt tokens}-\text{reused prefix tokens}.$$
 
-      In our four-token example, three tokens reuse cache entries. The fourth still scores their keys and mixes their values, so it can take more than one quarter of the time for a full prefill.
+      In our four-token example, three tokens reuse cache entries. The fourth still scores their keys and mixes their values. Processing one quarter of the prompt tokens therefore need not take one quarter of the original time.
 
       ### Limitations
 

@@ -27,9 +27,9 @@ knowledge_points:
     explain: |
       ### Attention as three kernels
 
-      Llama 3 8B runs on an H100 SXM, the server version of the GPU. For a prompt of $T=1{,}000$ tokens, follow one of the model's 32 parallel attention heads that make queries. Each query, key and value vector has width $d_h=128$, called $d_k$ in the recap. The query matrix $Q$, key matrix $K$ and value matrix $V$ each have $T$ rows and $d_h$ columns.
+      Follow one query head of the language model Llama 3 8B on an H100 server GPU. The prompt has $T=1{,}000$ tokens. The query, key and value matrices $Q$, $K$ and $V$ each have $T$ rows and $d_h=128$ columns.
 
-      A **kernel** is a program that the GPU runs across many compute units. A kernel's private temporary storage ends with that execution. Kernels can pass results through shared global memory, and on-chip caches can serve some of those reads. In this example we count a full HBM write and read for each intermediate table.
+      A **kernel** is a program that the GPU runs across many compute units. One kernel can't read another kernel's private working data. It can read shared results from the GPU's main memory, HBM, or from a copy kept in a faster on-chip cache. To make the traffic easy to count, we assume the cache supplies none of these results. Each intermediate table takes a full HBM write and read.
 
       Standard attention here uses three kernels. The first finds the score table $S$, with $s_{tj}$ in row $t$, column $j$. The second applies softmax to each row of $S$ to give the weight table $P$, which holds the weights $a_{tj}$. The third multiplies $P$ by $V$ to give the outputs $O$, one row per token.
 
@@ -104,7 +104,7 @@ knowledge_points:
          $$I=\frac{5.12\times10^{8}}{9.024\times10^{6}}\approx56.7.$$
          That's about $56.7$ FLOPs per byte. It's below $64$ because at this $T$ the $4Td_h$ inputs and outputs still add about 11% of the bytes.
 
-      6. **Compare the two times.** To keep it simple, we time this head as if it had the whole GPU to itself. Llama 3 8B lets groups of four query heads share one set of keys and values (grouped-query attention, 8 key-value heads), but we count each query head with its own copy of $K$ and $V$. Then the other heads do the same work, so the ratio of the two times holds for the whole layer. Sharing $K$ and $V$ would change it only a little, because they are a small share of the bytes. A microsecond is $10^{-6}$ seconds. Moving the bytes at $3.35$ TB/s takes about $2.69$ microseconds, while the maths at $1{,}000$ TFLOP/s takes $0.512$ microseconds.
+      6. **Compare the two times.** Give this one head the GPU's full peak rates to see which ceiling is lower. A microsecond is $10^{-6}$ seconds. Moving the bytes at $3.35$ TB/s takes about $2.69$ microseconds, while the maths at $1{,}000$ TFLOP/s takes $0.512$ microseconds. These are limits from the one-head model. They don't predict whole-layer timing.
          $$\frac{9.024\times10^{6}}{3.35\times10^{12}}\approx2.69\times10^{-6}\text{ s}.$$
 
       So moving the data takes about five times as long as the maths, which is what an intensity of $56.7$, well below $300$, predicts.
@@ -142,7 +142,7 @@ knowledge_points:
       \end{aligned}
       $$
 
-      The saving grows with the prompt.
+      The longer the prompt, the more memory traffic the fused kernel can avoid.
 
       ### Working in blocks
 
@@ -152,12 +152,12 @@ knowledge_points:
 
       $$
       \begin{aligned}
-      \text{query block bytes}&=128\times128\times2=32{,}768 &&\text{count rows, columns and bytes per number}\\
+      \text{query block bytes}&=128\times128\times2=32{,}768 &&\text{two bytes per entry}\\
       \text{total bytes}&\approx5\times32{,}768\approx164{,}000 &&\text{allow space for five blocks}
       \end{aligned}
       $$
 
-      This fits. With $T=1{,}000$ there are 8 query blocks, the last with only 104 rows, and the picture draws four. Other SMs work on the other blocks and heads at once.
+      This fits. Our prompt needs eight query blocks, though the picture shows only four. Other SMs handle the other blocks and heads.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" aria-label="Left, HBM holds Q, K, V and O for one head, each split into four blocks of rows. Right, the on-chip memory of one SM holds query block 1, loaded once, key block 2 and value block 2, brought in one block at a time, the scores for this pair of blocks, and the running output, which is written once to block 1 of O">
@@ -239,7 +239,7 @@ knowledge_points:
 
       The top and the bottom are both plain sums, and a sum can be added up a few terms at a time. So the kernel keeps two running totals for each query. One is $\ell$, the sum of $e^{s_j}$ over the keys seen so far. The other is $u$, the sum of $e^{s_j}v_j$. Like a value, $u$ is a vector of $d_h$ numbers, and dividing it by $\ell$ divides each of them. Each new block adds its own terms to both. After the last block, the output is $u/\ell$. This way of computing softmax is called **online softmax**, because it updates its totals as each block arrives. The kernel never stores the weights $P$; it builds the output directly.
 
-      Online softmax evaluates the same dense attention expression in real arithmetic. On a computer, rounding depends on the number format, the scores and how we combine the blocks. Directly exponentiating a large score can also overflow. The next step shows how FlashAttention avoids that source of overflow.
+      Without rounding, online softmax gives the same output as processing all the keys together. Computers round intermediate results, so the two versions can differ. Another problem is that a large score can produce an exponential too big to store. The next step shows how FlashAttention avoids that problem.
 
       ### Four keys in two blocks
 
@@ -313,7 +313,7 @@ knowledge_points:
     explain: |
       ### Big scores break the exponential
 
-      **Overflow** occurs when a result exceeds the finite range of its number format under the rounding rule in use. For example, the largest finite FP16 value is $65{,}504$. With rounding to nearest, $e^{11}\approx59{,}874$ can round to a finite FP16 value, but $e^{12}\approx162{,}755$ rounds to infinity. A large score can therefore break unshifted softmax.
+      **Overflow** occurs when a result is too large in magnitude to round to a finite number in the chosen format. For example, in 16-bit floating point (FP16), the largest finite value is $65{,}504$. With rounding to nearest, $e^{11}\approx59{,}874$ rounds to a finite value, but $e^{12}\approx162{,}755$ rounds to infinity. Computing softmax directly on large scores can therefore fail.
 
       Subtracting the same number $c$ from every score leaves each weight unchanged. Here $k$ runs over all keys:
 

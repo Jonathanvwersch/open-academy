@@ -38,7 +38,7 @@ knowledge_points:
 
       ### Memory for the weights
 
-      For weights all stored in one format, raw weight storage is the number of parameters times the bytes per weight. This counts only the packed weight values:
+      If all weights use the same format, the space for the numbers themselves is the parameter count times the bytes per weight. This leaves out other data the model needs while it runs.
 
       $$\text{weight memory}=N\times b,$$
 
@@ -99,11 +99,12 @@ knowledge_points:
 
       All three fit on one H100, and each halving of the bytes per number leaves more room for serving conversations.
 
-      We can do the same calculation for one $4096\times4096$ weight matrix by multiplying the row count by the column count, then by the bytes per weight.
+      Try the same calculation on a weight matrix with 4,096 rows and columns. Multiply the row count by the column count, then by the bytes per weight.
 
       ```python
       weights = 4096 * 4096
-      for name, bytes_per_weight in [("FP32", 4), ("BF16", 2), ("INT8", 1)]:
+      formats = [("FP32", 4), ("BF16", 2), ("INT8", 1)]
+      for name, bytes_per_weight in formats:
           print(name, bytes_per_weight, weights * bytes_per_weight)
       # prints three lines:
       # FP32 4 67108864
@@ -225,7 +226,7 @@ knowledge_points:
       \end{aligned}
       $$
 
-      The GPU reads the next weights while doing maths on earlier ones, so a pass takes as long as the reading. Its intensity is far below 300.
+      Assume reads and computation overlap fully, so the slower part sets the step time. Decode's 1 FLOP per byte is far below the GPU's balance point of about 300.
 
       One token every 4.78 ms is about 209 tokens/s. So the top decode speed for one conversation is
 
@@ -239,13 +240,13 @@ knowledge_points:
 
       $$
       \begin{aligned}
-      \text{batch FLOPs}&=B\times1.6\times10^{10} &&\text{repeat the maths for each conversation}\\
+      \text{batch FLOPs}&=B\times1.6\times10^{10} &&\text{scale by batch size}\\
       \text{maths time}&=B\times0.016\text{ ms} &&\text{scale the single-token time}\\
       I&=\frac{B\times1.6\times10^{10}}{1.6\times10^{10}}=B\text{ FLOPs per byte} &&\text{share one weight read}
       \end{aligned}
       $$
 
-      Until $B$ nears the ops:byte ratio of 300, the step takes about the same time and total tokens/s grows $B$ times. Past that, the maths is slower, the step time grows with $B$, and tokens/s levels off.
+      As $B$ increases, the intensity increases with it. Until it reaches about 300 FLOPs per byte, the step takes about the same time and the server makes $B$ times as many tokens per second. Past that, arithmetic takes longer and the total rate levels off.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" aria-label="Bars drawn to scale for one decode step of Llama 3 8B at BF16 on an H100. For batch sizes 1, 100 and 300, the blue bar for reading the weights is always 4.78 ms long. The orange bar for the maths is 0.016 ms at batch 1, almost invisible, 1.6 ms at batch 100 and 4.8 ms at batch 300, where it just passes the reading">
@@ -287,7 +288,7 @@ knowledge_points:
       3. **Take the slower of the two.** The GPU reads and computes at the same time, so the step lasts as long as the reading.
          $$\max(4.78,\ 0.128)=4.78\text{ ms}.$$
 
-      4. **Count the tokens per second.** Each 4.78 ms step makes one token for each of the 8 conversations. That's 8 times the single-conversation speed of 209.375 tokens/s, which we rounded to 209.
+      4. **Count the tokens per second.** Each step makes a token for each of the 8 conversations. Multiply the step rate by 8, using the unrounded read time.
          $$\frac{8\times3.35\times10^{12}}{16\times10^9}=1675\text{ tokens/s}.$$
 
       Each conversation still gets about 209 tokens/s, the same as decoding alone, but the GPU now makes 8 times as many tokens in total, because the maths is still far quicker than the reading.

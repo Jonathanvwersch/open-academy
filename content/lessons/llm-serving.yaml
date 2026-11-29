@@ -12,9 +12,9 @@ recap:
 where_this_fits: |
   ### What is LLM serving?
 
-  Serving an LLM means running it for many users at the same time. The server takes in their requests, decides which ones the GPU works on at each moment, and streams each reply back token by token. The program that does this is called an inference engine.
+  Serving an LLM means running it for many users at the same time. The server takes in their requests, decides which ones the GPU works on at each moment, and streams each reply back token by token.
 
-  Generating one token each for several users can take about as long as generating one token for a single user. We'll serve Llama 3 8B, a model with 8 billion parameters, on an NVIDIA H100 SXM GPU, a module that plugs into a server board. We'll keep it busy, spread work across GPUs and stop long prompts slowing replies.
+  Several replies can share one read of the model's weights. When reading those weights dominates the step, generating a token for several users can take about as long as generating one for a single user. We'll use Llama 3 8B on an H100 server GPU to see how a server keeps the GPU busy and limits the delays caused by long prompts.
 knowledge_points:
   - id: lsv-batching
     key_prereqs: [inference-metrics, gpu-inference-basics]
@@ -25,7 +25,7 @@ knowledge_points:
       - When finished replies leave empty slots, those steps waste part of that read.
       - Continuous batching fills each free slot with a new request right away, so the server makes more tokens per second.
     explain: |
-      ### One decode step serves the whole batch
+      ### Generate tokens for several replies together
 
       Inter-token latency (ITL) is the gap between reply tokens. **Throughput** is the server's total tokens per second.
 
@@ -112,7 +112,7 @@ knowledge_points:
 
       $$\text{throughput}=\frac{\text{tokens made}}{\text{steps}\times\text{time per step}}.$$
 
-      Both schedules make 12 tokens.
+      Both schedules make 12 tokens, but continuous batching makes them in fewer steps.
 
       Each step still takes about 5 ms. Filling idle slots raises throughput without shortening the step.
     worked: |
@@ -418,9 +418,9 @@ knowledge_points:
 
       $$
       \begin{aligned}
-      \text{prompt FLOPs}&=2\times8\times10^9\times2000=3.2\times10^{13} &&\text{count work for every prompt token}\\
+      \text{prompt FLOPs}&=2\times8\times10^9\times2000=3.2\times10^{13} &&\text{count work}\\
       \text{maths time}&=\frac{3.2\times10^{13}}{1000\times10^{12}}\text{ s}=32\text{ ms} &&\text{divide by compute rate}\\
-      \text{step time}&\approx\max(32,5)=32\text{ ms} &&\text{take the slower of maths and reading}
+      \text{step time}&\approx\max(32,5)=32\text{ ms} &&\text{take the slower time}
       \end{aligned}
       $$
 
@@ -468,7 +468,7 @@ knowledge_points:
 
       **Chunked prefill** splits a long prompt into pieces and processes one piece per step, alongside the decoding sequences. A 500-token piece takes about 8 ms of maths, so in the picture the same prompt spreads over 4 steps and no gap is longer than about 8 ms. The new user's first token arrives at about the same time as before, because the prompt still needs the same total maths.
 
-      **Disaggregated serving** assigns prefill and decode to separate sets of GPUs. Prefill kernels no longer compete with decode kernels on the same GPU. A new request still waits for prefill, cache transfer and a decode slot. For a 2,000-token Llama 3 8B prompt the transfer is about 0.26 GB ($2{,}000\times131{,}072$ bytes).
+      **Disaggregated serving** assigns prefill and decode to separate sets of GPUs. They no longer compete for time on the same GPU. A new request still waits for prefill, cache transfer and a decode slot. For a 2,000-token Llama 3 8B prompt the transfer is about 0.26 GB ($2{,}000\times131{,}072$ bytes). The time depends on how fast the GPUs can transfer data.
 
       ### Choosing a setup for the whole server
 
@@ -485,21 +485,21 @@ knowledge_points:
          $$\frac{2\times(8\times10^{9})\times2{,}000}{10^{15}\text{ FLOP/s}}=0.032\text{ s}=32\text{ ms},$$
          which breaks the 10 ms promise.
 
-      2. **Find the largest chunk whose maths fits in 10 ms.** Each prompt token costs $1.6\times10^{10}$ FLOPs, so in 10 ms the GPU can process
+      2. **Find the total token budget.** Each token costs $1.6\times10^{10}$ FLOPs in this model. In 10 ms the GPU can process
          $$\frac{10^{15}\times0.010}{1.6\times10^{10}}=625\text{ tokens}.$$
 
-      3. **Leave room for the decoding users.** Each decoding token also costs about $1.6\times10^{10}$ FLOPs. Include their work before choosing a chunk size:
+      3. **Leave room for the decoding users.** They use 32 of the 625 tokens, so at most 593 prompt tokens fit with them. Try 500 to split the 2,000-token prompt evenly.
          $$\begin{aligned}
          \text{decode FLOPs}&=32\times1.6\times10^{10} &&\text{count the current users' tokens}\\
          \text{decode maths time}&=\frac{32\times1.6\times10^{10}}{10^{15}}\text{ s}\approx0.5\text{ ms} &&\text{divide by compute rate}\\
-         \text{chunk maths time}&=\frac{500\times1.6\times10^{10}}{10^{15}}\text{ s}=8\text{ ms} &&\text{choose a smaller chunk of five hundred tokens}\\
+         \text{chunk maths time}&=\frac{500\times1.6\times10^{10}}{10^{15}}\text{ s}=8\text{ ms} &&\text{use 500 tokens}\\
          \text{combined time}&\approx8+0.5=8.5\text{ ms} &&\text{add decoding and prompt work}\\
          \text{chunks}&=2000/500=4 &&\text{divide the full prompt into pieces}
          \end{aligned}$$
 
          A 625-token chunk would go over 10 ms once decoding is included.
 
-      Each of these steps takes about 8.5 ms, which keeps the 10 ms promise. If long prompts arrived so often that most steps carried a chunk, separate prefill GPUs would be the next thing to try.
+      Each step takes about 8.5 ms in this model, below the 10 ms target. If prompt chunks slow most decode steps, try separate prefill GPUs to remove that recurring work from the decode GPUs. Check whether the added cache transfer still meets the first-token target.
     problems:
       - lsv-prefill-basics
       - lsv-prefill-self-explain
