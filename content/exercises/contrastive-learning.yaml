@@ -1010,11 +1010,11 @@ exercises:
     prompt: A team has a million unlabelled product photos and wants an image encoder that gives similar products similar vectors. Explain how a SimCLR-style contrastive method could train it without labels. Say how positive and negative pairs are formed in a batch of $N$ photos, what the loss rewards, and why the views need colour changes as well as crops.
     rubric:
       - id: pairs
-        criterion: Explain that two random augmentations of each photo form a positive pair and that views of the other photos are negatives, giving each view $2(N-1)$ negatives.
+        criterion: Explain that two random augmentations of each photo form a positive pair and that views of the other photos are negatives, so each view has one positive and the rest of the batch as negatives.
         weight: 1
         required: true
       - id: loss
-        criterion: Explain that the loss is softmax cross-entropy over cosine similarities divided by a temperature, with the positive as the true class, so it rewards the positive scoring higher than the negatives.
+        criterion: Explain that the loss rewards each view's positive scoring higher than its negatives, for example as softmax cross-entropy over temperature-scaled cosine similarities with the positive as the true class.
         weight: 1
         required: true
       - id: no-labels
