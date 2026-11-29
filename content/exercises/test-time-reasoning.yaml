@@ -439,26 +439,14 @@ exercises:
     solution: "Four attempts reserve 180 tokens. A fifth raises the reservation to 225, which exceeds 190."
   - id: ttr-review-budget-allocation
     dimension: transfer
-    type: mc
+    type: numeric
     role: review
     difficulty: 3
     est_minutes: 1
     prompt: |
-      A service answering data questions can generate at most 120 tokens per question. It can make one 120-token attempt with a 70% chance of a correct reply, or two 60-token attempts with a 50% chance each. Both short attempts run, and their outcomes are independent, so the chance that both fail is the product of their individual failure chances. The service always returns a correct reply if any attempt produces one. Which plan has the higher chance of returning a correct reply, and what is that chance?
-    options:
-      - {
-          id: a,
-          text: "One long attempt, 70%.",
-          correct: false,
-          feedback: "The long attempt succeeds 70% of the time. Compare that with the chance that at least one short attempt succeeds.",
-        }
-      - { id: b, text: "Two short attempts, 75%.", correct: true }
-      - {
-          id: c,
-          text: "Two short attempts, 100%.",
-          correct: false,
-          feedback: "Adding the individual success chances counts success on both attempts twice. Use the chance that both fail.",
-        }
+      A service answering data questions can generate at most 120 tokens per question. It can make one 120-token attempt with a 70% chance of a correct reply, or two 60-token attempts with a 50% chance each. Both short attempts run, and their outcomes are independent, so the chance that both fail is the product of their individual failure chances. The service always returns a correct reply if any attempt produces one. What is the chance of returning a correct reply under the better plan? Enter the whole-number percentage without the percent sign.
+    answer: 75
+    tolerance: { abs: 0 }
     solution: "Both plans fit the 120-token limit. The chance that both short attempts fail is $0.5 \\times 0.5 = 0.25$. The chance at least one succeeds is $1 - 0.25 = 0.75$, above the long attempt's 70%."
   - id: ttr-review-checker-empty
     dimension: transfer
