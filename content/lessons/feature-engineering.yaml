@@ -9,7 +9,7 @@ recap:
 where_this_fits: |
   ### What is feature engineering?
 
-  **Feature engineering** is the process of constructing model inputs from raw data. Each input is called a **feature**. Imagine a program that writes replies. A **request** is the message you send to get a reply. To predict how long the reply will take, record the requests you train on in a table. Each **row** holds one request. Each **column** holds the same piece of information across requests, such as the word count or the language. We'll put counts on comparable scales, turn language names into numbers the model can use, and add a squared count so a linear model can predict a curve.
+  **Feature engineering** is the process of constructing model inputs from raw data. Each input is a **feature**. A help desk uses a program to draft replies to customer messages. Predicting reply time lets it warn customers if they may have to wait. A **request** is the message that asks for a reply. The **raw data** is the information you start with, such as the request text and earlier messages in the same conversation. Record each training request in one **row** of a table. Each **column** holds the same kind of information across requests, such as word count or language. We'll scale numbers, turn language names into numbers, and add a squared count so a linear model can predict a curve.
 knowledge_points:
   - id: fe-standardize
     key_prereqs: [gradient-descent]
@@ -21,7 +21,7 @@ knowledge_points:
     explain: |
       ### Measure from the average
 
-      To **standardize a numerical feature**, subtract the mean (average) of its training column from each value and divide by that column's standard deviation. The **standard deviation** measures how spread out the values are. Square each difference from the mean and add the squares. Divide the sum by $n$, the number of rows, then take the square root. This is the **population standard deviation**. Here we describe the whole training column. If we were using a subset to estimate the spread of a larger group, we could use a different divisor.
+      A **numerical feature** holds numbers that measure an amount, such as word count. A language name describes a group instead, as we'll see in the next step. To **standardize a numerical feature**, subtract the mean (average) of its training column from each value and divide by that column's standard deviation. The **standard deviation** measures how spread out the values are. Square each difference from the mean and add the squares. Divide the sum by $n$, the number of rows, then take the square root. We call this the **population standard deviation** because we're describing the whole training column.
 
       For a raw value $x$, mean $m$ and positive standard deviation $s$, the standardized value $z$ is
 
@@ -31,9 +31,9 @@ knowledge_points:
 
       ### Why the scale matters in training
 
-      With squared error, features with very different sizes can give their weights very different slopes. Gradient descent uses one learning rate to turn those slopes into steps. A rate small enough to avoid stepping past the minimum for a steep slope can make progress slow for a gentle slope. Putting the inputs on comparable scales is one way feature engineering helps reduce differences caused by their original units.
+      With squared error on one request, a weight's slope is twice the prediction error times its input. If the error is $1$, an input of $1$ gives a slope of $2\times1\times1=2$, while an input of $100$ gives $2\times1\times100=200$. Gradient descent multiplies both slopes by the same learning rate. A rate that avoids overshooting for the larger slope can give slow progress for the smaller one. Putting inputs on comparable scales helps prevent large differences in weight updates caused by the units we measure in. That's one reason to use feature engineering.
 
-      Say our two training requests have word counts of $10$ and $30$. The number lines show where those counts sit before and after scaling. The old midpoint is $20$. Each request sits $10$ words away from it.
+      Say our two training requests have word counts of $10$ and $30$. Their mean is $(10+30)/2=20$ words, so each count is $10$ words from the mean. The number lines show where both counts sit before and after scaling.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 142" aria-label="Two number lines align raw word counts 10, 20 and 30 with standardized values minus 1, 0 and 1. The requests at 10 and 30 are one standard deviation from the mean of 20.">
@@ -53,7 +53,7 @@ knowledge_points:
 
       ### Use the same scale for new requests
 
-      Keep each column's training mean and standard deviation so new requests land on the scale the model learned from. A constant training column has standard deviation zero, and we can't divide by zero. You can drop that column and let the bias of a linear model supply its constant contribution.
+      Keep each column's training mean and standard deviation so new requests land on the scale the model learned from. A constant training column has standard deviation zero, and we can't divide by zero. In a linear model, multiplying that same value by its weight adds the same amount to every training prediction. Add that amount to the bias and you can drop the column without changing those predictions.
     worked: |
       Let's standardize a new request of $40$ words using the two training requests of $10$ and $30$ words.
 
@@ -69,7 +69,7 @@ knowledge_points:
 
          $$z=(40-20)/10=2.$$
 
-      The new request is two standard deviations above the training mean. In Python, `**` raises a value to a power. Use a power of `0.5` to take the square root.
+      The new request is two standard deviations above the training mean. In Python, `len(counts)` counts the entries. The call `sum(counts)` adds them up. The list comprehension `[expression for x in counts]` evaluates the expression once per entry and collects the results in a new list. The operator `**` raises a value to a power, so `**0.5` takes a square root.
 
       ```python
       counts = [10, 30]
@@ -89,15 +89,15 @@ knowledge_points:
       - fe-scale-weight-update
   - id: fe-one-hot
     key_prereqs: [linear-regression]
-    title: "Give each group a column"
+    title: "Turn categories into 0/1 columns"
     tldr: |
-      - Give each group name its own column.
-      - Write one for the matching group and zero for the others.
-      - If the model has a bias, we can leave out one group column.
+      - Give each category, such as French, its own column.
+      - Write one for the matching category and zero for the others.
+      - With a bias, one category can serve as the starting point for comparison.
     explain: |
-      ### One column per group
+      ### One column per category
 
-      A **categorical feature** is a column whose values are group names, such as “English,” “French” and “Spanish.” Each group name is a **category**. **One-hot encoding** turns a category from a fixed set into a list of numbers with one position per category. The observed category gets a $1$ and every other position gets a $0$.
+      A **categorical feature** is a column whose values are group names, such as “English,” “French” and “Spanish.” Each group name is a **category**. **One-hot encoding** turns a category from a fixed set into a list of numbers with one position per category. Put a $1$ at the position for the request's language and a $0$ in every other position.
 
       Imagine our reply-writing program accepts these three languages. Each new request has one language. Here's the full encoding with the columns in a fixed order. Read each row across to find the one column that switches on.
 
@@ -107,13 +107,13 @@ knowledge_points:
       | French | 0 | 1 | 0 |
       | Spanish | 0 | 0 | 1 |
 
-      In linear regression, a $1$ lets the matching weight contribute to the prediction. The other language weights are multiplied by zero. Suppose we put English, French and Spanish in one column as $1$, $2$ and $3$. Each move to the next number adds the same weight to the prediction. Separate columns let the model learn a different contribution for each language.
+      In linear regression, a $1$ lets the matching weight contribute to the prediction. The other language weights are multiplied by zero. Suppose we put English, French and Spanish in one column as $1$, $2$ and $3$. Going from English to French would have to change the prediction by the same amount as going from French to Spanish, even if the reply times differ by unequal amounts. Separate columns let the model learn a different contribution for each language.
 
-      ### Leave out one group column
+      ### Compare with one chosen category
 
-      With a bias and a column for every language, we can add $1$ to the bias and subtract $1$ from every language weight. Each prediction uses exactly one language weight, so it gains $1$ from the bias and loses $1$ from that weight. The predictions stay the same. That means the predictions alone can't tell us how much belongs in the bias and how much belongs in each language weight.
+      We may want the weights to tell us how reply time changes from one chosen language. With a column for every language, we can't read those differences from the individual weights directly. To see why, add $1$ to the bias and subtract $1$ from every language weight. Each prediction gains $1$ from the bias and loses $1$ from its one active weight. The predictions stay the same even though every weight changed.
 
-      If you want the weights to describe differences from a chosen group, leave out that group's column. That group is the **reference category**. It has zero in the remaining group columns, so the bias supplies its starting prediction. Holding the other inputs fixed, each remaining weight tells you how much the prediction changes from the reference category.
+      To make each weight a difference, leave out the chosen language's column. That language is the **reference category**. It has zero in the remaining language columns, so only the bias and any other inputs contribute to its prediction. Holding the other inputs fixed, each language weight now tells you how much the prediction changes from the reference category.
     worked: |
       Predict the time for a French request using only its language. Take a bias of $10$ milliseconds and language weights of $2$, $4$ and $8$ milliseconds in English, French, Spanish order.
 
@@ -125,21 +125,23 @@ knowledge_points:
 
          $$10+2\times0+4\times1+8\times0=14\text{ ms}.$$
 
-      3. **Use English as the reference.** The old English prediction becomes the new bias.
+      3. **Use English as the reference.** With all three columns, English gets the bias plus the English weight. Drop the English column and its weight, then set the new bias to that prediction.
 
          $$10+2=12\text{ ms}.$$
 
-      4. **Find the new French weight.** Measure the French prediction from that new bias.
+      4. **Find the new French weight.** Subtract the new bias from the original French prediction.
 
          $$14-12=2\text{ ms}.$$
 
-      The same calculation gives a Spanish weight of $18-12=6$ milliseconds. The remaining columns are French and Spanish. A French request turns on just the French column, so the shorter encoding still predicts $12+2=14$ milliseconds. For the full encoding in Python, `int(group == language)` turns a match into one and a mismatch into zero.
+      The original Spanish prediction was $10+8=18$ milliseconds, so its new weight is $18-12=6$ milliseconds. The remaining columns are French and Spanish. A French request turns on just the French column, so the shorter encoding still predicts $12+2=14$ milliseconds.
+
+      In the full encoding below, `==` checks whether two names match. The function `int` converts a match to one and a mismatch to zero. The list comprehension repeats this check and conversion for each category and collects the results.
 
       ```python
       groups = ["English", "French", "Spanish"]
       language = "French"
-      entries = [int(group == language)
-                 for group in groups]
+      entries = [int(name == language)
+                 for name in groups]
       print(entries)
       # [0, 1, 0]
       ```
@@ -160,9 +162,11 @@ knowledge_points:
     explain: |
       ### Use a square to make a curve
 
-      **Polynomial features** are powers and products of numerical inputs used as model inputs. Let $x$ be the request's word count and $u$ the number of earlier messages in the conversation. A feature's **degree** counts how many input factors multiply together. The square $x^2$ has degree two because it multiplies $x$ by itself. The features through degree two are $x$, $u$, $x^2$, $xu$ and $u^2$. A separate bias supplies the constant. Linear regression still adds the weighted features and bias.
+      **Polynomial features** are powers and products of numerical inputs used as model inputs. Let $x$ be the request's word count and $u$ the count of earlier messages in the same conversation. A feature's **degree** counts how many input factors multiply together. The square $x^2$ has degree two because it multiplies $x$ by itself. We get $x$ and $u$ from one factor and $x^2$, $xu$ and $u^2$ from two factors. The bias gives the prediction a fixed starting amount.
 
-      Start with word count alone. In the graph, the blue line predicts $2x$ milliseconds and the orange curve predicts $x^2$ milliseconds. We chose the line so both models predict $4$ milliseconds at two words. The line adds $2$ milliseconds for every extra word. On the curve, going from one to two words adds $3$ milliseconds, while going from two to three adds $5$. One extra word can make a bigger difference when the message is already longer.
+      For a given request, each weight multiplies a fixed feature value. We add those contributions and the bias without squaring any weight or multiplying weights together. The model is still linear in its weights even when its prediction curves as the word count changes.
+
+      Start with word count alone. In the graph, the blue line predicts $2x$ milliseconds and the orange curve predicts $x^2$ milliseconds. Both give $4$ milliseconds at two words. Making them agree at that point makes it easier to see how differently they change on either side. The line adds $2$ milliseconds for every extra word. The curve adds $3$ milliseconds from one to two words and $5$ from two to three.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 206" aria-label="A graph of predicted milliseconds versus word count. The straight line 2 times the count gives 2, 4 and 6 at counts 1, 2 and 3. The curve count squared gives 1, 4 and 9 at the same counts.">
@@ -182,15 +186,15 @@ knowledge_points:
 
       ### Let one input change the effect of another
 
-      An **interaction term** is a feature that multiplies two inputs so the effect of one can depend on the other. If $x$ counts words and $u$ counts previous messages, then raising $x$ by one word raises $xu$ by $u$. The higher the message count, the bigger that change.
+      An **interaction term** is a feature that multiplies two inputs so the effect of one can depend on the other. Each extra word adds $u$ to the product $xu$. If the product has a weight of $1$, that part of the prediction increases by $2$ milliseconds when there are two earlier messages and by $3$ when there are three.
 
       ### Limitations
 
-      Powers can make predictions grow quickly outside the range seen in training. In the graph, the square keeps rising more sharply than the line as word count grows. Try a small set of terms first and check predictions on examples the model hasn't trained on.
+      Powers can make predictions grow quickly outside the range seen in training. Try a small set of terms first. Compare predicted and measured reply times for new requests, including longer ones than the model trained on. Large gaps on those longer requests are a sign that good predictions on short requests haven't carried over.
     worked: |
-      Let's predict the time of a request with $x=3$ words and $u=2$ previous messages. To see what the new terms do, we'll use only the word count squared and the product of the two counts. The model has a bias of $1$ millisecond, a weight of $2$ on the square and a weight of $1$ on the product.
+      Let's predict the time of a request with $x=3$ words and $u=2$ earlier messages. To see what the new terms do, we'll use only the word count squared and the product of the two counts. The model has a bias of $1$ millisecond, a weight of $2$ on the square and a weight of $1$ on the product.
 
-      1. **Build the square.** Multiply the word count by itself to give the model a term that can bend the prediction.
+      1. **Build the square.** Multiply the word count by itself.
 
          $$x^2=3^2=9.$$
 
@@ -202,7 +206,7 @@ knowledge_points:
 
          $$1+2\times9+1\times6=25\text{ ms}.$$
 
-      The two new features each contribute their own piece to the prediction. Here's the same calculation in Python, where `*` multiplies two values.
+      Keep the earlier-message count at two and try word counts of $2$, $3$ and $4$. The predictions are $13$, $25$ and $41$ milliseconds. One extra word first adds $12$ milliseconds, then $16$. Those changing increases show the curve. Here's the calculation for three words in Python, where `*` multiplies two values.
 
       ```python
       words = 3

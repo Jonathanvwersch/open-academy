@@ -343,7 +343,7 @@ exercises:
     difficulty: 2
     est_minutes: 1
     prompt: |-
-      This code makes a prediction in milliseconds for a text request with four words and three previous messages. What number should it print?
+      This code predicts reply time in milliseconds for a request with four words and three earlier messages. What number should it print?
     solution: |-
       The square is $16$ and the product is $12$, so the prediction is $5+16+12=33$ milliseconds.
     type: "code_read"
@@ -613,10 +613,10 @@ exercises:
     prompt: |-
       In one or two sentences, how does full one-hot encoding choose positions for possible categories, and what values does it put in those positions for one example?
     solution: |-
-      Use one fixed position per category. Put a one at the observed category's position and zeros everywhere else.
+      Use one fixed position per category. Put a one at the position for the example's category and zeros everywhere else.
     type: explain
     exemplar: |-
-      Give each possible category its own fixed position. For one example, put a one in the position for the observed category and zeros in the rest.
+      Give each possible category its own fixed position. Put a one in the position for the example's category and zeros in the rest.
     rubric:
       - id: positions
         criterion: |-
@@ -625,7 +625,7 @@ exercises:
         required: true
       - id: entries
         criterion: |-
-          State that the observed category gets a one and the other categories get zeros.
+          State that the example's category gets a one and the other categories get zeros.
         weight: 1
         required: true
   - id: fe-label-recall-contrast
@@ -637,7 +637,7 @@ exercises:
     prompt: |-
       A program receives files, each containing either text, an image or sound. Which transformation lets a linear model learn a separate time contribution for each kind of file without giving the groups a numerical order?
     solution: |-
-      One-hot columns select the weight of the observed group, so different groups can have separate contributions.
+      One-hot columns select the weight for the matching category, so different categories can have separate contributions.
     type: mc
     options:
       - id: a
@@ -715,7 +715,7 @@ exercises:
     difficulty: 1
     est_minutes: 0.5
     prompt: |-
-      A prediction should change more for one extra input word when the request has many previous messages. Which transformation gives a linear model a feature that can do this?
+      A prediction should change more for one extra word in a request when there are many earlier messages in the same conversation. Which transformation gives a linear model a feature that can do this?
     solution: |-
       The product of word count and message count changes by more per word when there are more messages.
     type: mc
