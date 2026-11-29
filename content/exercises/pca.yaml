@@ -40,7 +40,7 @@ exercises:
     prompt: In the worked example, the covariance entry for Saturday and Sunday listening came out as $S_{12}=36$. Why does that positive value mean the two features move together?
     options:
       - id: a
-        text: Every nonzero product of centred values is positive, so each user sits on the same side of both means.
+        text: Each user is above both means, below both, or at both, so no product is negative.
         correct: true
         feedback: The products $50$, $22$, $50$ and $22$ are all positive, so both features sit on the same side of their means for each user.
       - id: b
@@ -432,16 +432,16 @@ exercises:
     prompt: In the worked example, the first user is rebuilt as $(30,40)+(-10)(0.6,0.8)=(24,32)$. Why is the mean $(30,40)$ added back?
     options:
       - id: a
-        text: The score and the component describe the centred data, so adding the mean undoes the centring and puts the rebuild among the original rows.
+        text: The score and component describe centred data, so adding the mean undoes the centring.
         correct: true
         feedback: Centring subtracted $(30,40)$, so the rebuild has to put it back to land near $(20,35)$.
       - id: b
-        text: Adding the mean rescales the component so that it has length $1$.
+        text: Adding the mean rescales the component $(0.6,0.8)$ so that it has length $1$ again.
         correct: false
         category: misunderstood_definition
         feedback: The component $(0.6,0.8)$ already has length $1$. The mean is added to undo centring.
       - id: c
-        text: The mean is the second principal component.
+        text: The mean $(30,40)$ is the second principal component of the data.
         correct: false
         category: misunderstood_definition
         feedback: The second component is the unit vector $(-0.8,0.6)$. The mean is the origin the components are measured from.
