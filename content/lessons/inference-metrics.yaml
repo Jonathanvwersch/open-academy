@@ -64,7 +64,9 @@ knowledge_points:
 
       **End-to-end latency** is the time from sending the request to its completion. Here the last token marks completion. If the server signals that the request is done separately, that signal can arrive later. For $N\ge 2$ in this trace,
 
-      $$\text{end-to-end latency}=\text{TTFT}+(N-1)\times\text{average ITL}.$
+      $$
+      \text{end-to-end latency}=\text{TTFT}+(N-1)\times\text{average ITL}.
+      $$
 
       Five tokens have four gaps between them. TTFT measures the wait before any of those gaps. If a one-token reply completes when that token arrives, end-to-end latency equals TTFT.
 
