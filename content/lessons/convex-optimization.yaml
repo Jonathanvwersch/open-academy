@@ -210,7 +210,7 @@ knowledge_points:
       ### Inside or on the edge
 
       - **Inactive:** the lowest point of $f$ already satisfies $g<0$. The bound plays no part, so $\lambda=0$ and $\nabla f=\mathbf 0$.
-      - **Active:** the best point is on the edge, $g=0$. Then $\nabla f+\lambda\nabla g=\mathbf 0$ with $\lambda\ge0$.
+      - **Active:** on the edge, $g=0$. Where $\nabla g\neq\mathbf 0$, $\nabla f+\lambda\nabla g=\mathbf 0$ with $\lambda\ge0$.
 
       Both cases are covered by $\lambda g(\mathbf x)=0$, because inactive has $\lambda=0$ and active has $g=0$. This is called **complementary slackness**. The slack $-g$ is the room left under the bound, and it and $\lambda$ can't both be nonzero. The four conditions $g\le0$, $\lambda\ge0$, $\lambda g=0$ and $\nabla f+\lambda\nabla g=\mathbf 0$ are the **KKT conditions** (Karush, Kuhn and Tucker).
 
