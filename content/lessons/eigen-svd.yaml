@@ -4,32 +4,36 @@ objective: |
   **Goal:** find the eigenvalues and eigenvectors of a $2\times2$ matrix, explain the SVD as rotate, stretch, rotate, and use its biggest stretches to approximate a matrix with fewer numbers.
 recap:
   - concept: matrices
-    text: "A matrix times a vector dots each row with the vector. The transpose $A^\\top$ swaps rows and columns. A vector's squared length is its dot product with itself; perpendicular vectors have dot product $0$."
+    text: "To multiply a matrix by a vector, take the dot product of each row with the vector. Each dot product gives one entry of the output."
   - concept: orthogonality-projections
-    text: "Column vectors use $x^\\top y$ for dot products; $(AB)^\\top=B^\\top A^\\top$. Orthonormal columns make square $Q$ an orthogonal matrix with $Q^\\top Q=I$; diagonal matrices have zeros outside the main diagonal; products regroup as $(AB)x=A(Bx)$ and distribute as $A(x+y)=Ax+Ay$."
+    text: "A square matrix with perpendicular unit columns is orthogonal. It preserves lengths and angles, and its transpose undoes what it does."
 where_this_fits: |
-  ### What are eigenvectors and the SVD?
+  ### What is a matrix doing to a vector?
 
-  An eigenvector of a square matrix is a nonzero vector whose output stays on the same line through the origin. Its eigenvalue is the multiplier that takes that vector to its output. The singular value decomposition, or SVD, instead works for any matrix and can use different input and output directions.
+  An eigenvector of a square matrix is a nonzero vector whose output stays on its line through the origin. The multiplier that takes the vector to its output is its eigenvalue.
 
-  The SVD tells us which input directions produce the biggest changes in the output. On a large matrix, we can store just the directions with the biggest stretches instead of storing every entry. We'll measure how close it is by how much the outputs change. This helps compress matrices and makes updating trained language models cheaper.
+  The singular value decomposition, or SVD, writes a matrix as three factors that reproduce its output for every input. In two dimensions, the first lines up chosen input directions with the axes. The next stretches along those axes, and the last points the results along their output directions. The stretches tell us which unit inputs produce the longest outputs. Keeping just the biggest stretches can save storage; we measure the largest output gap over unit inputs. A similar idea helps adapt language models, whose learned numbers are stored in matrices.
 knowledge_points:
   - id: eig-stretch-directions
     key_prereqs: [matrices, vectors]
     title: "Find directions a matrix only stretches"
 
     tldr: |
-      - A matrix turns each vector into a new vector, which usually points a different way.
-      - Some directions don't turn, and the matrix only stretches them.
-      - Those directions are the eigenvectors, and how much each one stretches is its eigenvalue.
+      - An eigenvector is a nonzero vector whose output lies on the same line.
+      - Its eigenvalue is the multiplier that gives that output.
+      - A negative multiplier reverses the vector, and zero sends it to the origin.
     explain: |
-      ### What a matrix does to arrows
+      ### Eigenvectors and eigenvalues
 
-      In the matrices lesson, we multiplied a matrix by a vector to get a new vector. If we draw both as arrows from the origin, the matrix moves each input arrow to an output arrow. Usually the output points somewhere new. But for some inputs it points along the same line as the input, and this step finds those special directions.
+      A square matrix has as many rows as columns, so its input and output vectors have the same number of entries. An **eigenvector** of a square matrix $A$ is a nonzero vector $v$ whose output is a multiple of $v$. The multiplier is its **eigenvalue**, written $\lambda$ (the Greek letter lambda):
+      $$Av=\lambda v$$
+      A positive multiplier keeps the vector pointing the same way, a negative one reverses it, and zero sends it to the origin. All three outputs lie on the input's line through the origin. We exclude the zero vector because $A0=\lambda 0$ holds for every $\lambda$, so it tells us nothing about the matrix's stretch.
+
+      ### Which outputs stay on their line?
 
       Let's take
       $$A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$$
-      and try three inputs. In the picture, grey arrows are inputs and blue arrows are what $A$ makes of them. The input $(1,1)$ comes out as $(3,3)$, on the same dashed line and three times as long. The input $(1,-1)$ comes out as $(1,-1)$, unchanged. The input $(1,0)$ comes out as $(2,1)$, which has turned off its line.
+      and look at the three inputs in the picture. The grey arrows are the inputs, and the blue arrows are their outputs. The two dashed lines show where the outputs of eigenvectors must land. The blue arrow for $(1,0)$ leaves its input line, the horizontal axis.
 
       ```svg academy-visual=eigen-directions
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="140 40 400 310" aria-label="Three grey input arrows and the blue arrows the matrix with rows (2, 1) and (1, 2) turns them into. The input (1, 1) becomes (3, 3) on the same dashed line, three times as long. The input (1, minus 1) stays (1, minus 1). The input (1, 0) becomes (2, 1), which points in a new direction">
@@ -54,32 +58,21 @@ knowledge_points:
       </svg>
       ```
 
-      ### Eigenvectors and eigenvalues
+      Every nonzero vector on an eigenvector's line is also an eigenvector with the same eigenvalue: scaling the input scales its output by the same amount. For instance, $(2,2)$ and $(-5,-5)$ point opposite ways along the line of $(1,1)$, and $A$ triples both.
 
-      An **eigenvector** of a square matrix $A$ (one with as many rows as columns, so outputs have as many entries as inputs) is a vector $v$, other than the zero vector, that $A$ only stretches. Its **eigenvalue** is the stretch factor, a number written $\lambda$ (the Greek letter lambda):
-      $$Av=\lambda v$$
-      On the left is what the matrix does to $v$, and on the right is $v$ scaled by one number. A positive value keeps its direction, a negative one reverses it, and zero squashes it to the origin.
-
-      - For $(1,1)$ above, $\lambda=3$, so the arrow triples in length.
-      - For $(1,-1)$, $\lambda=1$, so the arrow stays exactly where it is.
-      - A negative $\lambda$ flips the arrow round. The matrix $P=\begin{bmatrix}0&1\\1&0\end{bmatrix}$ swaps the two entries of its input, so it sends $(1,-1)$ to $(-1,1)$, which means $(1,-1)$ has $\lambda=-1$ for $P$.
-
-      Along an eigenvector, a whole matrix acts like multiplying by a single number, which is why these directions are the easiest way to read what a matrix does.
-
-      Be careful not to think an eigenvector is one particular arrow. Any nonzero multiple of it, such as $(2,2)$ or $(-5,-5)$ for $(1,1)$, is stretched by the same $\lambda$, so an eigenvector really names a whole direction.
+      To see a negative eigenvalue, try the matrix $P=\begin{bmatrix}0&1\\1&0\end{bmatrix}$, which swaps the two entries of its input. It sends $(1,-1)$ to $(-1,1)$, so $(1,-1)$ has eigenvalue $-1$ for $P$.
     worked: |
-      Let's check which of three inputs are eigenvectors of $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$, by multiplying each one and comparing the output with the input.
+      Let's use multiplication to check the three inputs in the picture for $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$.
 
-      1. **Multiply $(1,1)$.** Each output entry is a row of $A$ dotted with the input.
+      1. **Multiply $(1,1)$.** Take the dot product of each row of $A$ with the input.
          $$A\begin{bmatrix}1\\1\end{bmatrix}=\begin{bmatrix}2+1\\1+2\end{bmatrix}=\begin{bmatrix}3\\3\end{bmatrix}=3\begin{bmatrix}1\\1\end{bmatrix}$$
 
       2. **Multiply $(1,-1)$.** The output equals the input, which is a stretch by $1$.
          $$A\begin{bmatrix}1\\-1\end{bmatrix}=\begin{bmatrix}2-1\\1-2\end{bmatrix}=\begin{bmatrix}1\\-1\end{bmatrix}=1\begin{bmatrix}1\\-1\end{bmatrix}$$
 
-      3. **Multiply $(1,0)$.** If $(2,1)$ were $\lambda(1,0)$, its second entry would be $\lambda\times0=0$, but it is $1$.
+      3. **Multiply $(1,0)$.** Work out the output before comparing entries.
          $$A\begin{bmatrix}1\\0\end{bmatrix}=\begin{bmatrix}2\\1\end{bmatrix}$$
-
-      So $(1,1)$ is an eigenvector with eigenvalue $3$, $(1,-1)$ is an eigenvector with eigenvalue $1$, and $(1,0)$ is not an eigenvector.
+         The second entry is $1$. Every multiple of $(1,0)$ has second entry $0$, so $(1,0)$ fails the eigenvector test.
     problems:
       - eig-stretch-directions-basics
       - eigp-stretch-self-explain
@@ -90,95 +83,75 @@ knowledge_points:
       - eigp-check-pair
   - id: eig-find-eigenvalues
     key_prereqs: [determinants, inverses-linear-systems, matrices]
-    title: "Find how much each direction stretches"
+    title: "Find eigenvalues of a two-by-two matrix"
 
     tldr: |
-      - Guessing directions only works for easy matrices, so we solve for them instead.
-      - Asking for a vector that is only stretched gives one equation for the stretch amount.
-      - Solving it gives the eigenvalues, and putting each one back in gives its direction.
+      - For a two-by-two matrix, one equation gives the possible multipliers.
+      - Its solutions are the eigenvalues.
+      - Put each eigenvalue into the two row equations to find the vectors it scales.
     explain: |
       ### From guessing to solving
 
-      We found special directions by trying arrows. Now we'll solve for the stretch factors, then their directions.
+      We checked candidate vectors by multiplying. For a two-by-two matrix, we can find the eigenvalues first and then use them to find eigenvectors.
 
-      Write $A=\begin{bmatrix}a&b\\c&d\end{bmatrix}$ and $v=(x,y)$. Move $\lambda x$ and $\lambda y$ to the left in $Av=\lambda v$:
+      Write $A=\begin{bmatrix}a&b\\c&d\end{bmatrix}$ and $v=(x,y)$. Compare the two entries in $Av=\lambda v$, then subtract the right side from both sides:
       $$
       \begin{aligned}
-      (a-\lambda)x+by&=0 &&\text{first row}\\
-      cx+(d-\lambda)y&=0 &&\text{second row}
+      ax+by&=\lambda x &&\text{first entry}\\
+      (a-\lambda)x+by&=0 &&\text{subtract }\lambda x\\
+      cx+dy&=\lambda y &&\text{second entry}\\
+      cx+(d-\lambda)y&=0 &&\text{subtract }\lambda y
       \end{aligned}
       $$
 
       ### The equation for the eigenvalues
 
-      Multiply the first row by $(d-\lambda)$ and the second by $b$, then subtract to remove $y$:
+      The two rows say that the matrix with rows $(a-\lambda,b)$ and $(c,d-\lambda)$ sends $v$ to zero. It already sends the zero vector to zero. A nonzero determinant gives each output a unique input, so we need determinant zero. With determinant zero, two different inputs share an output. Their difference is a nonzero input, and its output is the difference of those equal outputs: zero.
       $$
       \begin{aligned}
-      (d-\lambda)((a-\lambda)x+by)-b(cx+(d-\lambda)y)&=0 &&\text{subtract}\\
-      ((a-\lambda)(d-\lambda)-bc)x&=0 &&\text{collect }x
-      \end{aligned}
-      $$
-      Multiplying the first row by $c$ and subtracting $(a-\lambda)$ times the second removes $x$:
-      $$
-      \begin{aligned}
-      c((a-\lambda)x+by)-(a-\lambda)(cx+(d-\lambda)y)&=0 &&\text{subtract}\\
-      (bc-(a-\lambda)(d-\lambda))y&=0 &&\text{collect }y
-      \end{aligned}
-      $$
-      Let $q=(a-\lambda)(d-\lambda)-bc$. The two results give $qx=0$ and $-qy=0$, so:
-      $$
-      \begin{aligned}
-      qx&=0 &&\text{from removing }y\\
-      -qy&=0 &&\text{from removing }x\\
-      qy&=0 &&\text{multiply by }-1
-      \end{aligned}
-      $$
-      Since $x$ and $y$ can't both be zero, $q$ must be zero. We'll use without proof that $q=0$ also guarantees a nonzero solution of both row equations. Expanding $q$ gives:
-      $$
-      \begin{aligned}
-      q&=(a-\lambda)(d-\lambda)-bc &&\text{definition}\\
+      0&=(a-\lambda)(d-\lambda)-bc &&\text{set the determinant to zero}\\
       &=ad-(a+d)\lambda+\lambda^2-bc &&\text{multiply out}\\
       &=\lambda^2-(a+d)\lambda+(ad-bc) &&\text{group terms}
       \end{aligned}
       $$
 
-      Call its solutions $\lambda_1$ and $\lambda_2$. Factoring and expanding gives:
+      This equation in $\lambda$ alone is quadratic: its highest power is two. The quadratic formula gives its solutions, also called roots. Calculate once with $+$ and once with $-$:
+      $$\lambda=\frac{(a+d)\pm\sqrt{(a+d)^2-4(ad-bc)}}{2}.$$
+      The expression under the square root is the **discriminant**. A positive discriminant gives two distinct roots; zero gives one repeated root. A negative discriminant gives no real roots. This lesson uses real numbers, so in that case there are no eigenvectors with real entries.
+
+      When there are real roots $\lambda_1$ and $\lambda_2$, possibly equal, we can also find them by sum and product. Expand the factored quadratic:
       $$
       \begin{aligned}
-      (\lambda-\lambda_1)(\lambda-\lambda_2)&=0 &&\text{the two roots}\\
+      (\lambda-\lambda_1)(\lambda-\lambda_2)&=0 &&\text{factor using the roots}\\
       \lambda^2-(\lambda_1+\lambda_2)\lambda+\lambda_1\lambda_2&=0 &&\text{multiply out}
       \end{aligned}
       $$
-      Matching coefficients shows their sum and product:
+      Both expansions give the same quadratic. The numbers multiplying $\lambda$ must agree, as must the constant terms:
       $$
       \begin{aligned}
       \lambda_1+\lambda_2&=a+d &&\text{sum}\\
       \lambda_1\lambda_2&=ad-bc &&\text{product}
       \end{aligned}
       $$
-      Try two numbers with that sum and product. Otherwise, the quadratic formula gives them directly; $\pm$ means calculate once with $+$ and once with $-$:
-      $$\lambda=\frac{(a+d)\pm\sqrt{(a+d)^2-4(ad-bc)}}{2}.$$
-      A negative number under the square root means no real eigenvalues, which here we call no eigenvalues.
-
       ### Three matrices side by side
 
-      - For $\begin{bmatrix}2&1\\1&2\end{bmatrix}$:
+      - Our earlier matrix $\begin{bmatrix}2&1\\1&2\end{bmatrix}$ gives the familiar pair:
         $$
         \begin{aligned}
         a+d&=2+2=4 &&\text{sum}\\
         ad-bc&=2\times2-1\times1=3 &&\text{product}\\
-        \{\lambda_1,\lambda_2\}&=\{3,1\} &&\text{sum }4\text{, product }3
+        \lambda_1&=3,\quad\lambda_2=1 &&\text{sum }4\text{, product }3
         \end{aligned}
         $$
-      - For $\begin{bmatrix}3&0\\0&-1\end{bmatrix}$:
+      - The diagonal matrix $\begin{bmatrix}3&0\\0&-1\end{bmatrix}$ scales the axes separately:
         $$
         \begin{aligned}
         a+d&=3+(-1)=2 &&\text{sum}\\
         ad-bc&=3\times(-1)-0=-3 &&\text{product}\\
-        \{\lambda_1,\lambda_2\}&=\{3,-1\} &&\text{sum }2\text{, product }-3
+        \lambda_1&=3,\quad\lambda_2=-1 &&\text{sum }2\text{, product }-3
         \end{aligned}
         $$
-      - The matrix $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ sends $(1,0)$ to $(0,1)$ and $(0,1)$ to $(-1,0)$, a quarter turn. Its eigenvalues would have:
+      - The matrix $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ sends $(x,y)$ to $(-y,x)$, a quarter turn for every vector. Check the discriminant:
         $$
         \begin{aligned}
         a+d&=0 &&\text{sum}\\
@@ -188,30 +161,32 @@ knowledge_points:
         $$
         A negative discriminant means it has no real eigenvalues.
 
-      Be careful: diagonal entries give eigenvalues only when $b$ or $c$ is zero, because then $q=(a-\lambda)(d-\lambda)$. Check both row equations for each direction. For the diagonal example at $\lambda=3$, the rows become:
+      Be careful when reading eigenvalues off the diagonal. That works when $bc=0$, because the determinant reduces to $(a-\lambda)(d-\lambda)$.
+
+      Plug a root into both row equations to find its eigenvectors. For the diagonal example at $\lambda=3$, we get:
       $$
       \begin{aligned}
       0x+0y&=0 &&\text{first row}\\
       -4y&=0 &&\text{second row}
       \end{aligned}
       $$
-      The first is true for every input, so use the second.
+      The first row allows any $x,y$. The second forces $y=0$, so choose any nonzero $x$, such as $1$, to get $(1,0)$.
     worked: |
-      Let's find the eigenvalues and eigenvectors of $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ from the equation, and check that we get the directions we found by trying arrows.
+      Let's find the eigenvalues and eigenvectors of $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ from the equation and check that they agree with the picture.
 
       1. **Write the equation.** Here $a+d=4$ and $ad-bc=2\times2-1\times1=3$.
          $$\lambda^2-4\lambda+3=0$$
 
-      2. **Find two numbers with sum $4$ and product $3$.** They are $3$ and $1$.
+      2. **Find two numbers with sum $4$ and product $3$.** The only positive integer pair with product $3$ is $3$ and $1$, and its sum is $4$.
          $$(\lambda-3)(\lambda-1)=0,\qquad\lambda=3\text{ or }\lambda=1$$
 
       3. **Find the eigenvector for $\lambda=3$.** Substituting into both rows gives the same line, $y=x$.
          $$\begin{aligned}(2-3)x+y&=0\\x+(2-3)y&=0\end{aligned}$$
 
-      4. **Find the eigenvector for $\lambda=1$.** The same equation with $\lambda=1$ gives the other direction.
-         $$(2-1)x+y=0,\qquad y=-x$$
+      4. **Find the eigenvector for $\lambda=1$.** This time both rows give $y=-x$.
+         $$\begin{aligned}(2-1)x+y&=0\\x+(2-1)y&=0\end{aligned}$$
 
-      Choosing $x=1$ gives $(1,1)$ with eigenvalue $3$ and $(1,-1)$ with eigenvalue $1$, the two directions $A$ only stretches.
+      Here both lines allow any nonzero $x$; taking $x=1$ gives $(1,1)$ and $(1,-1)$. If the equations force $x=0$, choose a nonzero $y$ instead.
     problems:
       - eig-find-eigenvalues-basics
       - eigp-solve-self-explain
@@ -226,21 +201,22 @@ knowledge_points:
     title: "Split any matrix into turn, stretch, turn"
 
     tldr: |
-      - Some matrices turn every direction, so they have no eigenvectors.
-      - But every matrix can be done in three moves: turn, stretch along the axes, turn again.
-      - That's the SVD, and its stretch amounts are called singular values.
+      - The SVD splits any matrix into three moves.
+      - Line up the input directions with the axes, stretch along the axes, then point the results in the output directions.
+      - The lengths produced from unit vectors in those chosen directions are the singular values.
     explain: |
-      ### A matrix with no stretch-only direction
+      ### Three moves for any matrix
 
-      Some matrices have no real eigenvectors. Take
+      The **singular value decomposition** (SVD) writes any matrix as three factors that reproduce its action: line up chosen input directions with the input axes, scale along the axes, then turn to the output directions. Each turn may include a mirror flip.
+
+      This works even when the matrix has no real eigenvectors. Take
       $$B=\begin{bmatrix}4&-3\\6&8\end{bmatrix}.$$
-      Its eigenvalue equation has a negative number under the square root:
+      The sum $a+d$ is $4+8=12$, and the determinant $ad-bc$ is $32-(-18)=50$. Its discriminant is negative:
       $$12^2-4\times50=-56.$$
-      So no real arrow is only stretched by $B$. A different description, the **singular value decomposition** or SVD, works for every matrix, even nonsquare ones. It splits a matrix into a turn, a stretch along the axes and another turn. We'll work through the two-dimensional case.
 
       ### Turn, stretch, turn
 
-      The tips of all length-$1$ arrows make a circle. $B$ turns it into an ellipse, an oval with a longest and shortest direction. Follow two perpendicular input arrows, $v_1=(0.6,0.8)$ and $v_2=(-0.8,0.6)$, through the picture. A turn lines them up with the axes. A stretch makes the green arrow $10$ long and the orange one $5$ long. Another turn points them along $u_1=(0,1)$ and $u_2=(-1,0)$.
+      The unit input arrows trace a circle. Their outputs trace an ellipse, an oval. The green input $v_1=(0.6,0.8)$ and orange input $v_2=(-0.8,0.6)$ give the farthest and nearest outputs from the center: $(0,10)$ and $(-5,0)$. The stretches give those lengths. The last turn aims the arrows along unit vectors $u_1=(0,1)$ and $u_2=(-1,0)$. We'll find the inputs below.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 515" aria-label="Four panels, read across the top row then the bottom row. One: a circle of radius 1 with a green arrow v1 = (0.6, 0.8) and an orange arrow v2 = (minus 0.8, 0.6). Two: after the first turn, the green arrow lies along the x-axis and the orange along the y-axis. Three: after the stretch, an ellipse with the green arrow 10 long along x and the orange 5 long along y. Four: after the second turn, the green arrow points up, 10 long, and the orange points left, 5 long. The last two panels use a smaller scale">
@@ -277,47 +253,46 @@ knowledge_points:
 
       ### The singular value decomposition
 
-      The SVD factors an $m$-row, $n$-column matrix into two square orthogonal matrices and one $m$-by-$n$ diagonal matrix:
+      For an $m$-row, $n$-column matrix $A$, the three factors are:
       $$A=USV^\top$$
-      $V$ has $n$ perpendicular unit input directions as columns, so $V^\top$ dots the input with them. $U$ has $m$ perpendicular unit output directions as columns. Each orthogonal factor can turn or reflect, and $S$ changes dimension when $m\ne n$. The diagonal entries of $S$ are the **singular values**, ordered from largest to smallest and nonnegative. Here $e_i$ and $f_i$ are the $i$th unit vectors on the input and output axes. For a direction $v_i$ with a matching output axis:
+      $V$ and $U$ are square orthogonal matrices whose columns are the unit input directions $v_i$ and unit output directions $u_i$, respectively. Read from right to left:
+
+      1. $V^\top$ puts the dot product with $v_i$ into input coordinate $i$.
+      2. $S$ has the same shape as $A$. Its only possibly nonzero entries are at matching row and column indices. Each such entry $s_i$ scales coordinate $i$. Extra inputs are dropped; extra outputs are filled with zeros.
+      3. $U$ points output coordinate $i$ along $u_i$, so $Av_i=s_i u_i$ for each matched pair.
+
+      The entries $s_i$ are the **singular values**, the nonnegative stretches in descending order.
+
+      ### Where the directions come from
+
+      To find perpendicular inputs with perpendicular outputs, rewrite the outputs' dot product:
       $$
       \begin{aligned}
-      V^\top v_i&=e_i &&\text{turn onto axis }i\\
-      Se_i&=s_i f_i &&\text{stretch by }s_i\\
-      U(s_i f_i)&=s_i u_i &&\text{turn to }u_i
+      (Av_i)^\top(Av_j)&=v_i^\top(A^\top A)v_j &&\text{transpose and regroup}\\
+      &=\lambda_j(v_i^\top v_j) &&\text{if }A^\top A v_j=\lambda_j v_j
       \end{aligned}
       $$
-      Thus $Av_i=s_i u_i$.
+      The symmetric matrix $A^\top A$ always has a full set of perpendicular unit eigenvectors; we'll use that fact without proof. Outputs of different chosen inputs have dot product zero. When $i=j$, the dot product gives the squared output length $\lambda_i$, so $s_i=\sqrt{\lambda_i}$.
 
-      For our $2\times2$ example, choose length-$1$ eigenvectors of $B^\top B$ as input directions. We'll use without proof that perpendicular choices always exist. Let $s_i^2$ be the eigenvalue for $v_i$. The squared output length is a self-dot product:
-      $$
-      \begin{aligned}
-      \|Bv_i\|^2&=(Bv_i)^\top(Bv_i) &&\text{self-dot product}\\
-      &=v_i^\top B^\top Bv_i &&\text{transpose the product}\\
-      &=v_i^\top(s_i^2v_i) &&\text{eigenvector equation}\\
-      &=s_i^2 &&\text{since }\|v_i\|=1
-      \end{aligned}
-      $$
-      So the eigenvalues of $B^\top B$ are squared stretches. The singular values are their square roots.
-      For a positive $s_i$, divide $Bv_i$ by $s_i$ to find $u_i$. If $s_i=0$, we cannot divide by it. Complete the output basis with mutually perpendicular unit vectors perpendicular to those already found.
-
-      Be careful not to treat singular values as eigenvalues. $B$ has no real eigenvalues, yet its singular values are $10$ and $5$. Singular values are lengths, so they're never negative.
+      For $s_i>0$, divide $Av_i$ by $s_i$ to get $u_i$. Fill unused output directions with unit vectors at right angles to all the others. Their coordinates are zero after $S$, so those choices leave the output unchanged.
     worked: |
       Let's find the three moves for $B=\begin{bmatrix}4&-3\\6&8\end{bmatrix}$ with the eigenvalue method, then follow $v_1$ through them.
 
-      1. **Multiply $B^\top$ by $B$.** The input directions are eigenvectors of $B^\top B$, so we build it first. Each entry is a row of $B^\top$ dotted with a column of $B$.
+      1. **Multiply $B^\top$ by $B$.** Take the dot product of each row of $B^\top$ with each column of $B$.
          $$B^\top B=\begin{bmatrix}4&6\\-3&8\end{bmatrix}\begin{bmatrix}4&-3\\6&8\end{bmatrix}=\begin{bmatrix}52&36\\36&73\end{bmatrix}$$
 
-      2. **Find its eigenvalues.** They add up to $52+73=125$ and multiply to $52\times73-36\times36=2500$, so they're $100$ and $25$. The singular values are their square roots.
-         $$s_1=\sqrt{100}=10,\qquad s_2=\sqrt{25}=5$$
+      2. **Find its eigenvalues.** Put the sum $52+73=125$ and product $52\times73-36\times36=2500$ into the quadratic formula.
+         $$\lambda=\frac{125\pm\sqrt{125^2-4\times2500}}2=\frac{125\pm75}2$$
+         This gives $100$ and $25$, so the singular values are $\sqrt{100}=10$ and $\sqrt{25}=5$.
 
       3. **Find the first input direction.** Putting $\lambda=100$ into the first row's equation gives $y=\tfrac43x$, and $(3,4)$ is on that line. Its length is $\sqrt{3^2+4^2}=5$, so divide both entries by $5$.
          $$(52-100)x+36y=0,\qquad v_1=(0.6,0.8)$$
 
-      4. **Find the other input direction.** For $\lambda=25$, divide the first row's equation by $9$ and the second by $12$. Both give $3x+4y=0$. Choose $(-4,3)$, whose length is again $5$, and divide by $5$. Its dot product with $v_1$ is $0$, so it's perpendicular.
-         $$3(-0.8)+4(0.6)=0,\qquad v_2=(-0.8,0.6)$$
+      4. **Find the other input direction.** Put $\lambda=25$ into the two row equations.
+         $$\begin{aligned}27x+36y&=0 &&\text{divide by }9\\36x+48y&=0 &&\text{divide by }12\end{aligned}$$
+         Both simplify to $3x+4y=0$. Choose $(-4,3)$ and divide by its length $5$ to get $v_2=(-0.8,0.6)$. The dot product with $v_1$ is $0.6(-0.8)+0.8(0.6)=0$.
 
-      5. **Find the first output direction.** Since $Bv_1=s_1u_1$, multiply and divide by the singular value.
+      5. **Find the first output direction.** Multiply $B$ by $v_1$, then divide the resulting vector by $s_1$ to make it unit length.
          $$u_1=\tfrac{1}{10}Bv_1=\tfrac{1}{10}(0,10)=(0,1)$$
 
       6. **Find the other output direction.** Do the same for the second input and its stretch.
@@ -334,7 +309,7 @@ knowledge_points:
 
       That's $Bv_1$. The same moves take $v_2$ to $(0,1)$, then $(0,5)$, then $(-5,0)=Bv_2$.
 
-      Every input is a sum of multiples of these perpendicular directions. For example, dotting $(1,0)$ with $v_1$ and $v_2$ gives $0.6$ and $-0.8$, and those coefficients rebuild the input:
+      Two perpendicular unit vectors in the plane are independent and span the plane, so every input is a sum of multiples of them. The dot products give the two coefficients: taking the dot product with either unit vector cancels the other term. For example, the coefficients of $(1,0)$ are $0.6$ and $-0.8$:
       $$0.6v_1-0.8v_2=0.6(0.6,0.8)-0.8(-0.8,0.6)=(1,0).$$
       Matrix multiplication distributes over the sum, so checking both directions checks every input.
     problems:
@@ -350,63 +325,36 @@ knowledge_points:
     title: "Approximate a matrix with fewer numbers"
 
     tldr: |
-      - The SVD lets us write a matrix as a sum of pieces, one per stretch.
-      - Big stretches matter most, so we keep the biggest pieces and drop the rest.
-      - The copy needs far fewer numbers, and its error is at most the biggest stretch we dropped.
+      - The SVD writes a matrix as a sum of pieces, one per stretch.
+      - Keeping just the biggest stretches can save space.
+      - On unit inputs, the largest output error equals the biggest stretch we dropped.
     explain: |
-      ### A matrix as a sum of pieces
+      ### Keep just the biggest stretches
 
-      What changes if we keep only the largest stretch?
+      A **low-rank approximation** is a copy that keeps only a few independent output directions. Each SVD piece $s_iu_iv_i^\top$ takes the input's coordinate along $v_i$ and scales $u_i$ by it times $s_i$. Adding these pieces puts the stretched coordinates of $USV^\top$ back together.
 
-      We split the matrix into one piece per singular value. A column $u_1$ times a row $v_1^\top$ is a $2\times2$ matrix. For an input $x$, the first piece acts in two moves:
-      $$
-      \begin{aligned}
-      s_1u_1v_1^\top x&=s_1u_1(v_1^\top x) &&\text{dot the input with }v_1\\
-      &=(v_1^\top x)(s_1u_1) &&\text{scale }s_1u_1\text{ by that number}
-      \end{aligned}
-      $$
-      It sends the two perpendicular unit directions to:
-      $$
-      \begin{aligned}
-      s_1u_1v_1^\top v_1&=s_1u_1 &&v_1^\top v_1=1\\
-      s_1u_1v_1^\top v_2&=0 &&v_1^\top v_2=0
-      \end{aligned}
-      $$
-      The second piece handles $v_2$, so together the pieces handle every input:
+      For a two-by-two matrix, each column-times-row piece is two-by-two. The first sends $v_1$ to $s_1u_1$ and $v_2$ to zero; the second sends $v_2$ to $s_2u_2$ and $v_1$ to zero.
       $$A=s_1u_1v_1^\top+s_2u_2v_2^\top.$$
 
-      Subtracting matrices means subtracting matching entries. Since the rank-1 copy keeps only the first piece, $A-A_1=s_2u_2v_2^\top$ is the piece it leaves out.
+      Matrix columns span all possible outputs. Each nonzero stretch adds one perpendicular direction to that same span, so counting nonzero stretches gives the rank. Keeping the $k$ largest pieces gives $A_k$, of rank at most $k$. Keeping just the first gives $A_1$; its nonzero columns are multiples of $u_1$.
 
-      ### Low-rank approximation
+      ### Measure what the copy leaves out
 
-      Each nonzero singular value contributes one independent output direction. The number of those directions is the matrix's **rank**. Keeping the biggest $k$ pieces gives a **low-rank approximation** $A_k$ of rank at most $k$. We compare inputs of length $1$ because longer inputs can magnify the error. The maximum error on those inputs is the largest discarded singular value, or zero if we kept all the nonzero ones. For the rank-1 copy $A_1=s_1u_1v_1^\top$, write a length-$1$ input as $x=c_1v_1+c_2v_2$. The coordinates and their lengths are:
+      Compare outputs on the same unit input so input length cannot inflate the error. For $x=c_1v_1+c_2v_2$, the perpendicular components form the legs of a triangle with hypotenuse $1$, so $|c_2|\le1$. Subtracting the copy's output cancels the first piece:
       $$
       \begin{aligned}
-      c_1&=v_1^\top x &&\text{coordinate along }v_1\\
-      c_2&=v_2^\top x &&\text{coordinate along }v_2\\
-      1=\|x\|^2&=c_1^2+c_2^2 &&\text{Pythagoras}\\
-      |c_2|&\le1 &&\text{each side is at most the hypotenuse}
+      Ax-A_1x&=s_2c_2u_2 &&\text{output difference}\\
+      \|Ax-A_1x\|&=s_2|c_2| &&\text{length of that difference}
       \end{aligned}
       $$
-      Dropping the second piece leaves this error:
-      $$
-      \begin{aligned}
-      (A-A_1)x&=s_2u_2v_2^\top x &&\text{omitted second piece}\\
-      &=s_2c_2u_2 &&\text{use }c_2=v_2^\top x\\
-      \|(A-A_1)x\|&=s_2|c_2| &&\text{unit output direction }u_2\\
-      &\le s_2 &&\text{since }|c_2|\le1
-      \end{aligned}
-      $$
-      We'll use without proof that no rank-$k$ matrix has a smaller worst-case error.
+      The error reaches $s_2$ at $x=v_2$, where the copy loses the whole output. With several stretches dropped, the squared error adds the squares of the perpendicular omitted components. Each is scaled by at most the biggest discarded stretch, and the squared input coordinates sum to $1$. The unit input in that discarded direction reaches the bound. Keeping every nonzero piece gives zero error.
 
-      For $B$, the first piece is the rank-1 copy $B_1=10\,u_1v_1^\top$. The picture compares both matrices on the same length-1 inputs: $B$ makes the grey ellipse, while $B_1$ makes the green line. For $v_2$, their outputs are $(-5,0)$ and $(0,0)$, separated by the red gap of length $5=s_2$. Hold the directions and first stretch fixed, and change the second stretch:
+      When a nonzero piece is dropped, no rank-$k$ matrix can improve this maximum. It sends the first $k+1$ input directions to dependent outputs, so some unit combination of those inputs maps to zero. The original's output for that combination has length at least $s_{k+1}$.
 
-      - With $s_2=5$, as in $B$, it's off by up to $5$.
-      - With $s_2=0.5$, it's off by at most $0.5$.
-      - With $s_2=0$, the copy is exact.
+      The picture compares unit inputs under $B$ (grey ellipse) and $B_1$ (green segment). The red gap at $v_2$ is $5$.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="160 10 360 300" aria-label="The grey ellipse of all outputs of B, reaching 10 up and down and 5 left and right of the origin. The rank-1 copy B1 squashes every output onto the green vertical line from (0, minus 10) to (0, 10). For the input v2, B gives (minus 5, 0) on the ellipse while B1 gives (0, 0); the red gap between them is 5">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="160 10 360 300" aria-label="Outputs for unit inputs. B traces the grey ellipse, reaching 10 up and down and 5 left and right of the origin. B1 traces the green segment from (0, minus 10) to (0, 10). For v2, B gives (minus 5, 0) and B1 gives (0, 0); the red gap is 5">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" fill="#171717">
       <path d="M200 160 H440 M320 300 V20" stroke="#d4d4d4"/>
       <ellipse cx="320" cy="160" rx="60" ry="120" fill="#ffffff" fill-opacity="0" stroke="#737373" stroke-width="2"/>
@@ -425,19 +373,9 @@ knowledge_points:
       </svg>
       ```
 
-      ### Why fewer numbers
+      ### When storing the pieces saves space
 
-      Absorb each singular value into its column. A rank-$k$ copy stores $k$ columns with $m$
-      entries and $k$ rows with $n$ entries:
-      $$
-      \begin{aligned}
-      \text{entries}&=km+kn &&\text{count both factors}\\
-      &=k(m+n) &&\text{factor out }k
-      \end{aligned}
-      $$
-      A $1000\times1000$ matrix's rank-8 copy uses:
-      $$8(1000+1000)=16{,}000.$$
-      That's fewer than a million entries. LoRA, introduced next, uses factors like these to learn changes to a language model's weight matrices.
+      Store the scaled column $s_i u_i$ and the row $v_i^\top$ for each kept piece. That takes $k(m+n)$ entries versus $mn$. The two-by-two example saves nothing; rank $8$ in a $1000\times1000$ matrix takes $16{,}000$ entries instead of a million.
     worked: |
       Let's build the rank-1 copy of $B=\begin{bmatrix}4&-3\\6&8\end{bmatrix}$ from its first stretch $s_1=10$ and directions $u_1=(0,1)$ and $v_1=(0.6,0.8)$. We'll compare its outputs with $B$'s.
 
@@ -457,6 +395,8 @@ knowledge_points:
          $$B_1v_2=\begin{bmatrix}0\\6\times(-0.8)+8\times0.6\end{bmatrix}=\begin{bmatrix}0\\0\end{bmatrix}$$
 
       So the rank-1 copy is exact along $v_1$ and off by $5=s_2$ along $v_2$, the largest error any length-1 input can have.
+
+      Now imagine another original matrix with the same directions and first stretch, but with $s_2=0.5$. The copy stays the same, and its maximum output error against this new original is $0.5$. With $s_2=0$, the same copy matches the original exactly.
     problems:
       - eig-low-rank-basics
       - eigp-low-rank-self-explain
@@ -468,9 +408,9 @@ knowledge_points:
       - eigp-image-compress
 final: eig-explain-svd
 summary: |
-  - An eigenvector of a square matrix $A$ is a direction that $A$ only stretches, so $Av=\lambda v$, and its eigenvalue $\lambda$ is the stretch factor. Any nonzero multiple of an eigenvector is also one.
-  - For $A=\begin{bmatrix}a&b\\c&d\end{bmatrix}$, the eigenvalues solve $\lambda^2-(a+d)\lambda+(ad-bc)=0$, so they add up to $a+d$ and multiply to $ad-bc$. Putting each one into both $(a-\lambda)x+by=0$ and $cx+(d-\lambda)y=0$ gives its eigenvector; a row that reduces to $0=0$ gives no restriction.
+  - An eigenvector $v$ of a square matrix $A$ is nonzero and satisfies $Av=\lambda v$. Its eigenvalue $\lambda$ is the signed multiplier, and every nonzero vector on the same line shares it.
+  - For a two-by-two matrix with rows $(a,b)$ and $(c,d)$, solve $\lambda^2-(a+d)\lambda+(ad-bc)=0$. Plug each real solution into both row equations and choose a nonzero vector that satisfies both. A row that reduces to $0=0$ is true for every vector.
   - Every matrix has an SVD, $A=USV^\top$. Read from right to left, $V^\top$ turns the input directions onto the axes, $S$ stretches them, and $U$ turns them onto the output directions. Either turn may include a mirror flip. For our $2\times2$ case, the stretches are $s_1\ge s_2\ge0$, with $Av_1=s_1u_1$ and $Av_2=s_2u_2$. They are the square roots of the eigenvalues of $A^\top A$.
-  - Keeping the $k$ biggest pieces, such as $s_1u_1v_1^\top$, gives a best approximation of rank at most $k$. Its maximum error over length-1 inputs is the largest discarded singular value, or zero when all nonzero pieces are kept. A rank-$k$ matrix with $m$ rows and $n$ columns needs only $k(m+n)$ numbers.
+  - Keeping the $k$ biggest pieces, such as $s_1u_1v_1^\top$, gives a best approximation of rank at most $k$. Its maximum output error over unit inputs is the largest discarded singular value, or zero when all nonzero pieces are kept. Storing the pieces saves space when $k(m+n)<mn$.
 
-  **Next:** LoRA updates a trained language model by learning a low-rank change to its weight matrices, which store its learned numbers. The existing weights stay fixed, so only the much smaller change is learned from new examples.
+  **Next:** A language model stores many of its learned numbers in weight matrices. To adapt that model to new examples, LoRA keeps those matrices fixed and learns a separate low-rank change to add to them. The savings come from learning fewer numbers for the change.
