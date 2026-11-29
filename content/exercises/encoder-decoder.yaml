@@ -377,7 +377,7 @@ exercises:
     role: "practice"
     difficulty: 3
     est_minutes: 1
-    prompt: "A summarizer's T5-style encoder reads a 5-token document. A programmer applies the decoder's causal mask to the cross-attention grid as well. At decoder position 2, which positions does this added mask block directly?"
+    prompt: "A summarizer's T5-style encoder reads a 5-token document. A programmer builds a separate mask sized to the cross-attention grid, using the same causal masking rule as decoder self-attention. At decoder position 2, which positions does this added mask block directly?"
     solution: "Cross-attention keys come from the document, so the added mask directly blocks document positions 3 through 5 from decoder position 2."
     options:
       - id: "a"
