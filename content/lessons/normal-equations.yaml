@@ -170,7 +170,16 @@ knowledge_points:
 
       Suppose we copy the request-size column. Adding $1$ to one copy's weight and subtracting $1$ from the other's leaves each prediction unchanged. Drop one copy and give the other the sum of the two weights to keep the fit.
 
-      A square matrix is invertible exactly when it sends only the zero vector to zero. If $Xd=0$, multiplying that zero vector by $X^\top$ gives $X^\top Xd=0$. To see why the reverse holds, start from $X^\top Xd=0$ and multiply by $d^\top$ on the left. Transposing a product reverses the order, so the resulting zero is $(Xd)^\top(Xd)$. Every square in this sum must be zero, giving $Xd=0$. Thus $X^\top X$ has an inverse exactly when every nonzero parameter change affects a prediction.
+      A square matrix is invertible exactly when it sends only the zero vector to zero. If $Xd=0$, multiplying that zero vector by $X^\top$ gives $X^\top Xd=0$. To see why the reverse holds, suppose $X^\top Xd=0$. Multiply by $d^\top$ on the left, then use the fact that transposing a product reverses the order.
+
+      $$
+      \begin{aligned}
+      0 &= d^\top X^\top Xd \\
+        &= (Xd)^\top(Xd).
+      \end{aligned}
+      $$
+
+      This dot product is the sum of the squares of the entries in $Xd$. Every square must be zero, so $Xd=0$. Thus $X^\top X$ has an inverse exactly when every nonzero parameter change affects a prediction.
     worked: |
       Let's fit the latency model for input values $-1$, $0$ and $1$ and measured latencies $1$, $5$ and $3$ milliseconds. Use $\theta_*=(b_*,w_*)$ for the fitted bias and weight, in that order.
 
