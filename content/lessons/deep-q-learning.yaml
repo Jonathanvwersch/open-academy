@@ -14,7 +14,7 @@ where_this_fits: |
 
   Deep Q-learning, often called DQN for Deep Q-Network, uses a neural network in place of the table of Q-values. The network reads a state and outputs one Q-value for each action.
 
-  A table needs a row for every state. A video game can show more screens than a table could hold, so a network shares weights across states and can estimate values for new screens. But an update for one screen can shift predictions for others. The [2013 DQN paper](https://arxiv.org/abs/1312.5602) reused moves from memory. The [2015 Nature paper](https://doi.org/10.1038/nature14236) added a separate network to compute the values that guide learning.
+  A table needs a row for every state. A video game can show more screens than a table could hold, so a network shares weights across states and can estimate values for new screens. But an update for one screen can shift predictions for others. The [2013 DQN paper](https://arxiv.org/abs/1312.5602) trained on small batches of stored moves. The [2015 Nature paper](https://doi.org/10.1038/nature14236) added a frozen network copy to calculate the target for each move in a batch.
 knowledge_points:
   - id: dqn-q-network
     key_prereqs: [q-learning, loss-functions, exploration]
@@ -305,7 +305,7 @@ knowledge_points:
     title: "Put the whole training loop together"
     tldr: |
       - Each pass of the DQN loop picks a move, stores it and trains on a random handful of stored moves.
-      - The frozen copy gives the targets, and the network being trained gives the predictions.
+      - For each move in the minibatch, use the frozen network for the next-state value in its target. The network being trained gives the predictions.
       - This loop learned dozens of Atari games from the screen, but it needs a short list of actions and lots of practice.
     explain: |
       ### The DQN loop

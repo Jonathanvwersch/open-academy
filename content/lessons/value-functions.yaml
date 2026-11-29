@@ -10,7 +10,7 @@ where_this_fits: |
 
   A **state-value function** gives the expected return from each state under a policy. An **action-value function** gives the expected return from each state and first action, with the policy choosing the actions after that.
 
-  A valuable game move might cost a point now and lead to a larger reward at the exit. A value turns those future rewards into one number the agent can use to compare choices. In a game with many possible runs, listing every run can be impractical. The Bellman equations give us a way to calculate the values one step at a time.
+  A valuable game move might cost a point now and lead to a larger reward at the exit. The Bellman equations let us calculate values one step at a time without listing every possible run. For each action, average over its possible next states and rewards before comparing it with other actions.
 knowledge_points:
   - id: vf-state-value
     key_prereqs: [policies-returns, probability-basics, mdp]
@@ -290,7 +290,7 @@ knowledge_points:
     title: "Find the highest expected return from each tile"
     tldr: |
       - A state's optimal value is the highest expected return a policy can get from there.
-      - First average the reward plus discounted next value for each move. Then pick the largest of those averages.
+      - For each action, average the reward plus discounted next value over its possible outcomes. Then compare actions and pick the largest average.
       - Repeating this spreads the exit's reward back one tile at a time in our level.
     explain: |
       ### Compare the expected returns

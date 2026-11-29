@@ -10,7 +10,9 @@ where_this_fits: |
 
   An agent faces two ways to choose actions. It can **exploit** by picking the action with the highest estimated average reward, or **explore** by making a choice to learn more. A random choice can still land on the action that looks best. The exploration problem is deciding how often to learn more rather than trust the current estimates.
 
-  It matters because an agent only learns about the actions it takes. If it always exploits, one unlucky reward can turn it away from a good action for ever. Exploring too often means giving up chances to earn more reward from actions already known to work well.
+  An agent only learns about the actions it takes. If it always exploits, one unlucky reward can turn it away from a good action. Exploring too often means giving up chances to earn rewards from known choices.
+
+  Or reward uncertainty in the policy's choices, measured by entropy. Calculate entropy in each visited state, then average the scores, counting repeat visits.
 
 knowledge_points:
   - id: xpl-greedy-trap
@@ -153,7 +155,7 @@ knowledge_points:
     tldr: |
       - If training changes the probabilities of choices, a lucky early action can become too likely.
       - Entropy measures how spread out the action probabilities are in one state.
-      - Average the entropy across visits and add a share of it to the score the agent trains on.
+      - Average the policy's entropy over visited states, counting each repeat visit again. Add a share of this average to the training score.
     explain: |
       ### Learning the chances of actions
 

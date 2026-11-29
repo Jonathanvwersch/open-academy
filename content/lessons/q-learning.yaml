@@ -10,7 +10,9 @@ where_this_fits: |
 
   **Q-learning** uses each move's outcome to revise the estimated return for that move. It adds the reward just earned to the best estimate for a move from the new state multiplied by the discount. The sum is the **target**, the number the old estimate moves toward. In tabular Q-learning, these estimates sit in a table.
 
-  A game agent can use this update without knowing the odds of different outcomes or the rewards in advance. It sees where a move takes the character and what reward it earns, then uses those results to improve its estimate.
+  A game agent doesn't need to know the odds or rewards in advance. It updates its estimate using the outcome it observes.
+
+  The guarantee of approaching the best values requires infinitely many visits to every state-action pair. For each pair, its update rates must sum without bound, while their squares must have a finite sum.
 knowledge_points:
   - id: ql-q-table
     key_prereqs: [value-functions, mdp]
@@ -285,7 +287,7 @@ knowledge_points:
     title: "Put the training loop together"
     tldr: |
       - Q-learning repeats three things: pick a move, see what happens, and update that move's value.
-      - To approach the best values, keep trying every state and move, with learning rates that shrink at the right speed.
+      - The convergence guarantee requires infinitely many visits to every state-action pair. For each pair, the update rates must sum without bound, while their squares must have a finite sum.
       - With many states, a table has too many separate entries to learn efficiently.
     explain: |
       ### The whole algorithm
