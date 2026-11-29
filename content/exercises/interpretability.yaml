@@ -100,6 +100,16 @@ exercises:
     answer: 5
     tolerance: { abs: 0.001 }
     solution: "The second components contribute $0.5(4)$, $0.25(0)$, and $0.25(12)$. Their sum is $5$."
+  - id: interp-write-recover-weight
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 4
+    est_minutes: 3
+    prompt: "A head mixes three source write vectors, $(4,0)$, $(-4,4)$, and $(0,-4)$. Its output is $(1,0)$. What attention weight did it give to the second source?"
+    answer: 0.25
+    tolerance: { abs: 0.001 }
+    solution: "The second coordinate is zero, so the second and third weights are equal. The first coordinate is $1$, so the first weight exceeds the second by $0.25$. The three weights sum to $1$, making the second weight $(1-0.25)/3=0.25$."
   - id: interp-score-basics
     dimension: conceptual
     type: mc
@@ -200,6 +210,16 @@ exercises:
     answer: 1
     tolerance: { abs: 0.001 }
     solution: "The final vector is $(3,-2)$. The comma logit is $-3$ and the bracket logit is $-4$, so the difference is $1$."
+  - id: interp-score-compare-direct
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: 'A classifier scores the labels "news" and "sports" with score vectors $(1,2)$ and $(2,-1)$, respectively. Just before the linear readout, one head adds $(3,-2)$ to the token vector. What is the head''s direct contribution to the "news" logit minus its direct contribution to the "sports" logit?'
+    answer: -9
+    tolerance: { abs: 0.001 }
+    solution: "The head contributes $3-4=-1$ to news and $6+2=8$ to sports. The difference is $-1-8=-9$."
   - id: interp-test-basics
     dimension: conceptual
     type: mc
@@ -302,6 +322,16 @@ exercises:
     answer: 5
     tolerance: { abs: 0.001 }
     solution: "With the head zeroed, the final vector is $(3,1)$. The target and rival scores are $7$ and $2$, for a gap of $5$."
+  - id: interp-test-recover-rival
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: "In a model that predicts the next token in code, the target and rival logits are $7$ and $4$. After zeroing one head, the target logit is $6$ and the target-minus-rival gap is $5$ lower than it was originally. What is the rival logit after zeroing?"
+    answer: 8
+    tolerance: { abs: 0.001 }
+    solution: "The original gap is $3$, so the new gap is $3-5=-2$. The rival then scores $2$ more than the target, giving $8$."
   - id: interp-review-weights
     dimension: conceptual
     type: mc
@@ -391,6 +421,26 @@ exercises:
     answer: 4
     tolerance: { abs: 0.001 }
     solution: "The original gap is $3$ and the ablated gap is $-1$. The drop is $3-(-1)=4$."
+  - id: interp-review-missing-component
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A head that reads a search query gives two source tokens weights $0.25$ and $0.75$, in that order. The first source write vector has first component $-6$, and the head output has first component $3$. What is the first component of the second source write vector?"
+    answer: 6
+    tolerance: { abs: 0.001 }
+    solution: "The first source contributes $-1.5$ to the first component, leaving $4.5$ for the second source. Dividing by its weight gives $4.5/0.75=6$."
+  - id: interp-review-original-logit
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: 'After zeroing the only head in a toy model, the logit for "yes" is $3$. The original head output was $(-2,1)$ and the score vector for "yes" is $(3,2)$. What was its original full logit under the same linear readout?'
+    answer: -1
+    tolerance: { abs: 0.001 }
+    solution: "The head contributed $(-2)(3)+1(2)=-4$. Adding that to the logit with the head zeroed gives $3-4=-1$."
   - id: interp-recall-write-say
     dimension: conceptual
     type: explain

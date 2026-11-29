@@ -75,6 +75,7 @@ knowledge_points:
       - interp-write-template
       - interp-write-reverse
       - interp-write-transfer
+      - interp-write-recover-weight
   - id: interp-read-score
     key_prereqs: [transformer-block]
     title: Trace a candidate's score
@@ -140,6 +141,7 @@ knowledge_points:
       - interp-score-template
       - interp-score-zero
       - interp-score-transfer
+      - interp-score-compare-direct
   - id: interp-test-head
     key_prereqs: [transformer-block]
     title: Test what a head changes
@@ -220,6 +222,7 @@ knowledge_points:
       - interp-test-template
       - interp-test-rise
       - interp-test-transfer
+      - interp-test-recover-rival
 final: interp-final
 summary: |
   - A head's output is the sum of source write vectors scaled by their attention weights: $h=\sum_j a_j w_j$.
