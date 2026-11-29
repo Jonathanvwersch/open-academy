@@ -243,8 +243,8 @@ terms:
     }
   - {
       id: sim-to-real-gap,
-      label: "sim-to-real gap",
-      match: ["sim-to-real gap"],
+      label: "train/test environment gap",
+      match: ["train/test environment gap"],
       introduced_by: [simulation-for-rl],
     }
   - {
