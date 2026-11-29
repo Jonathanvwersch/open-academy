@@ -1103,10 +1103,10 @@ exercises:
         weight: 1
         required: true
       - id: terminal
-        criterion: "Explain that the next-state value is discounted and included unless the move reached a true terminal state. An external timeout still includes future value."
+        criterion: "Explain that the target leaves out the next-state value when the move reaches a true terminal state."
         weight: 1
         required: true
-    exemplar: "DQN adds the target network's largest next-action value, discounted, to the reward. The reward stands alone at a true terminal; an external timeout still uses the value of the last observed state."
+    exemplar: "DQN takes the largest action value the target network predicts for the next state. It leaves that value out of the target when the move reaches a true terminal state."
   - id: dqn-recall-training-loop-contrast
     dimension: conceptual
     type: mc
