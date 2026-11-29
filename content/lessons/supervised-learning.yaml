@@ -278,7 +278,25 @@ knowledge_points:
       4. **Average Setting B's squared errors.** The big miss on house 1 dominates.
          $$\frac{70^2+10^2+10^2}{3}=\frac{4900+100+100}{3}=1700$$
 
-      Since $200<1700$, Setting A wins this comparison, even though Setting B was closer on house 2. Trying a few settings can't prove which is best. Here we can check using the fact that the errors sum to zero and so do the errors multiplied by their house sizes: $80(10)+100(-20)+120(10)=0$. If we change the weight by $u$ and the bias by $v$, each error $e$ changes to $e+ux+v$. In its square, the mixed part $2e(ux+v)$ adds to zero across the houses by those two facts. The remaining addition is a sum of squares, so the average can't fall below 200 and $\theta^\star=(3,50)$. Gradient descent, a later topic, uses the slope of the loss to improve settings without trying them by hand.
+      Setting A wins, $200<1700$, even though B was closer on house 2. To see why no setting beats A, change its weight by $u$ and its bias by $v$. An error $r$ at area $x$ becomes $r+ux+v$. Look at the part of the squared error that mixes the old error with the change:
+
+      $$
+      \begin{aligned}
+      (r+ux+v)^2 &= r^2+2r(ux+v)+(ux+v)^2 &&\text{square the sum}\\
+      2r(ux+v) &= 2u(rx)+2vr &&\text{distribute the product}
+      \end{aligned}
+      $$
+
+      The mixed parts cancel across the houses: the errors sum to zero, and so do the size-weighted errors.
+
+      $$
+      \begin{aligned}
+      10-20+10 &= 0 &&\text{add the errors}\\
+      80(10)+100(-20)+120(10) &= 0 &&\text{add the errors times areas}
+      \end{aligned}
+      $$
+
+      Only the squares $(ux+v)^2$ are added to the old loss. The average can't fall below 200, so $\theta^\star=(3,50)$. Later we'll use gradient descent to improve settings without trying them by hand.
     problems:
       - sl-training-loss-basics
       - slp-why-every-house

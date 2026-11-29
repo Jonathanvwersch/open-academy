@@ -189,7 +189,20 @@ knowledge_points:
       $$
       Together, these give $0<\eta<1$.
 
-      The same limit holds if the bottom moves. For $L(w)=(w-3)^2=w^2-6w+9$, the slope is $2w-6=2(w-3)$. After an update, the signed distance from the bottom becomes $w-\eta\,2(w-3)-3=(1-2\eta)(w-3)$, so the same multiplier applies.
+      Find the slope of a shifted square with its bottom at $w=3$ to see whether the limit changes.
+
+      $$
+      \begin{aligned}
+      L(w)&=(w-3)^2 \\
+          &=w^2-6w+9 &&\text{expand}\\
+      L'(w)&=2w-6 &&\text{differentiate}\\
+           &=2(w-3) &&\text{factor}\\
+      w_{\text{new}}-3&=w-\eta\,2(w-3)-3 &&\text{substitute the update}\\
+                      &=(1-2\eta)(w-3) &&\text{factor the signed distance}
+      \end{aligned}
+      $$
+
+      The multiplier is unchanged, so the same limit applies.
 
       A steeper curve can need a lower learning rate. At the same positive coordinate, the slope $4y$ from $2y^2$ is twice the slope of the squared curve:
       $$

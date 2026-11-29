@@ -225,7 +225,26 @@ knowledge_points:
 
       $$\frac{\partial L}{\partial z_k}=p_k-y_k$$
 
-      The curly $\partial$ asks for the slope against $z_k$ with the other scores held still. To see where it comes from, write the loss as $\ln T-z_{\text{true}}$, where $T=\sum_j e^{z_j}$. The slope of $\ln T$ is the slope of $T$ divided by $T$, which gives $e^{z_k}/T=p_k$. The slope of $z_{\text{true}}$ is 1 if $k$ is the true class and 0 otherwise. That's $y_k$. We move the score downhill by subtracting its slope times the learning rate $\eta$.
+      The curly $\partial$ asks for the slope against $z_k$ with the other scores held still. Let $T=\sum_j e^{z_j}$ be the softmax denominator.
+
+      $$
+      \begin{aligned}
+      L &= -\ln\left(e^{z_{\text{true}}}/T\right) &&\text{insert the true class probability}\\
+        &= \ln T-z_{\text{true}} &&\text{expand the log}
+      \end{aligned}
+      $$
+
+      Only $e^{z_k}$ in $T$ changes with $z_k$. The slope of $z_{\text{true}}$ is 1 for the true class and 0 otherwise, which is $y_k$.
+
+      $$
+      \begin{aligned}
+      \frac{\partial L}{\partial z_k} &= \frac{1}{T}\frac{\partial T}{\partial z_k}-y_k &&\text{differentiate the loss}\\
+        &= \frac{e^{z_k}}{T}-y_k &&\text{insert the slope of }T\\
+        &= p_k-y_k &&\text{recognise softmax}
+      \end{aligned}
+      $$
+
+      To update a score, subtract this slope times the learning rate $\eta$.
 
       ### Every score moves
 

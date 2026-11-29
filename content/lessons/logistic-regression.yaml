@@ -310,7 +310,27 @@ knowledge_points:
 
       At score $0$, where $p=0.5$, the orange line shows a slope of $-0.5$. Raising the score to $0.1$ lowers the loss from $0.69$ to $0.64$. At score $2$, where $p=0.88$, the slope is $-0.12$.
 
-      Differentiating $1/(1+e^{-z})$ gives $e^{-z}/(1+e^{-z})^2=p(1-p)$. For label 1, the slope of $-\ln p$ with respect to $p$ is $-1/p$. Multiply the two rates to get $p-1$. For label 0, the slope of $-\ln(1-p)$ with respect to $p$ is $1/(1-p)$, so multiplying gives $p$. Both cases give
+      First find how the probability changes with the score.
+
+      $$
+      \begin{aligned}
+      \frac{dp}{dz} &= \frac{e^{-z}}{(1+e^{-z})^2} &&\text{differentiate the sigmoid}\\
+                    &= p(1-p) &&\text{recognise the two probability factors}
+      \end{aligned}
+      $$
+
+      Then multiply by the slope of the loss with respect to $p$. For label 1 the loss is $-\ln p$; for label 0 it is $-\ln(1-p)$.
+
+      $$
+      \begin{aligned}
+      \left.\frac{\partial L}{\partial z}\right|_{y=1} &= \frac{-1}{p}\,p(1-p) &&\text{multiply the slopes for label 1}\\
+                   &=p-1 &&\text{cancel }p\\
+      \left.\frac{\partial L}{\partial z}\right|_{y=0} &= \frac{1}{1-p}\,p(1-p) &&\text{multiply the slopes for label 0}\\
+                   &=p &&\text{cancel }1-p
+      \end{aligned}
+      $$
+
+      Both cases give
 
       $$\frac{\partial L}{\partial z}=p-y.$$
 
