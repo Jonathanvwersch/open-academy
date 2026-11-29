@@ -7,9 +7,9 @@ recap:
 where_this_fits: |
   ### What is a language-model agent?
 
-  A language-model agent is a system that uses a language model to decide what to do based on the task and the results it has seen so far. The application is the program around the model. It offers **tools**, or functions the model can ask it to run. A tool can look up information the model needs or do a calculation the model needs to answer a question.
+  A language-model agent is a system that uses a language model to choose actions based on its task and the results it has seen. The application is the program around the model. It offers **tools**, or functions the model can ask it to run, such as a search or a calculation.
 
-  Suppose someone asks which release of a software library added a feature. A software library is a collection of reusable code, and a release is one of its published versions. That release could be too recent to appear in the model's training data. The model can search the current documentation for a page about the feature, then ask the application to open it.
+  Suppose someone asks which release added a feature to a software library, a collection of reusable code. That release, or published version, could be newer than the model's training data. The model can ask the application to search the current documentation and open the page it finds.
 knowledge_points:
   - id: tool-use-choose-call
     title: Choose a tool and its inputs
