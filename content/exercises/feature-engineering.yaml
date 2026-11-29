@@ -507,24 +507,24 @@ exercises:
     difficulty: 3
     est_minutes: 1.5
     prompt: |-
-      A model predicts how long a program takes to answer a question. It was trained on short questions and fits them closely after adding their squared word counts. Which check directly tests whether the square leads to large errors on much longer questions?
+      Two linear models predict how long a program takes to answer a question. Both use word count and were fitted the same way on the same short questions. One also uses squared word count. Which check tests whether adding the square makes predictions worse on much longer questions?
     solution: |-
-      Compare predictions with measured times on new long questions. That is where the square can change the predictions most.
+      Compare both models' errors against measured times on the same new long questions. Larger errors for the model with the square show that adding it hurt predictions on those questions.
     type: mc
     options:
       - id: a
         text: |-
-          Compare errors on the same short questions after another training run.
+          Compare both models' errors on the original short training questions.
         correct: false
         feedback: |-
           This measures fit on short training questions and leaves longer questions untested.
       - id: b
         text: |-
-          Compare predictions with measured times for new questions longer than those in training.
+          Compare both models' errors on the same new questions that are longer than those in training.
         correct: true
       - id: c
         text: |-
-          Compare predictions with measured times for new questions of the same length as those in training.
+          Compare both models' errors on the same new questions of the lengths seen in training.
         correct: false
         feedback: |-
           New questions of familiar lengths don't test predictions outside the training range.
