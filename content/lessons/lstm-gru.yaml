@@ -250,7 +250,7 @@ knowledge_points:
 
       ### When to store separately
 
-      Be careful about assuming a small reset gate wipes the state. It acts on the lower route to the candidate. The upper route still carries the old state, and an update gate near one keeps the new state close to it.
+      Be careful about assuming a small reset gate wipes the state. For fixed weights, it scales down the old state's term in the score going into $\tanh$. A large recurrent weight can still make that term matter. The upper route still carries the old state, and an update gate near one keeps the new state close to it.
 
       A GRU is a simpler choice when one blended state is enough. An LSTM gives you separate control of what stays in memory and what the rest of the network sees.
     worked: |
