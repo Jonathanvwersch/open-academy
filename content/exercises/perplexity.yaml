@@ -192,7 +192,7 @@ exercises:
           text: The new logs let us report a score on data that didn't influence the choice.,
           correct: true,
         }
-    solution: The development log was used to choose B, so we use separate test logs for a final evaluation.
+    solution: We chose B using the full development set. Separate test logs let us evaluate B on data that did not influence that choice.
   - id: ppl-eval-tokenizer
     dimension: conceptual
     type: mc
