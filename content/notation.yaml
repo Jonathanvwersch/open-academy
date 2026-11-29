@@ -1192,3 +1192,48 @@ terms:
   - \bUCB\b
   introduced_by:
   - bandits
+- id: imitation-learning
+  label: Imitation learning
+  match:
+  - \bimitation learning\b
+  introduced_by:
+  - what-is-ml
+  - imitation-learning
+- id: behaviour-cloning
+  label: Behaviour cloning
+  match:
+  - \bbehaviou?r(?:al)?[ -]cloning\b
+  introduced_by:
+  - what-is-ml
+  - imitation-learning
+- id: state-distribution-shift
+  label: State distribution shift
+  match:
+  - \bstate distribution(?:al)? shift\b
+  introduced_by:
+  - imitation-learning
+- id: compounding-errors
+  label: Compounding errors
+  match:
+  - \bcompounding errors?\b
+  introduced_by:
+  - imitation-learning
+- id: action-error-rate
+  label: Action error rate
+  match:
+  - \baction error rate\b
+  introduced_by:
+  - imitation-learning
+- id: policy-rollout
+  label: Policy rollout
+  match:
+  - \brollouts?\b
+  introduced_by:
+  - imitation-learning
+- id: dagger
+  label: DAgger
+  match:
+  - \bdagger\b
+  - \bdataset aggregation\b
+  introduced_by:
+  - imitation-learning
