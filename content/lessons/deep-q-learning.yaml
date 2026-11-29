@@ -26,7 +26,7 @@ knowledge_points:
     explain: |
       ### The game level task
 
-      On our four-tile game level, the agent starts the character on tile 1. The character can move left or right; a wall blocks moves at either edge. Reaching the exit on tile 4 gives $+10$ and ends the task. Every other move gives $-1$.
+      The agent is the program that decides how to move the character. Each run starts on tile 1. The character can move left or right; a wall blocks moves at either edge. Reaching the exit on tile 4 gives $+10$ and ends the task. Every other move gives $-1$.
 
       ### A network that outputs Q-values
 
@@ -124,7 +124,7 @@ knowledge_points:
     explain: |
       ### A store of past moves
 
-      **Experience replay** stores recent transitions in a **replay buffer** and samples random minibatches for training. For target calculation each transition needs $(s,a,r,s',\text{terminated})$: the state, action, reward, next state and a flag indicating a true terminal state. The buffer can be a list of transition records; when full, discard the oldest. A **minibatch** is the group of sampled transitions used for one gradient step. Its loss here is the average of their squared errors.
+      **Experience replay** stores records of moves in a **replay buffer**. Each record, or transition, holds the starting state, move, reward, next state, and whether the move ended the game. When the buffer fills, discard the oldest record. A **minibatch** is a group of records drawn at random for one gradient step. Its loss here is the average of their squared errors.
 
       Training on consecutive moves can overemphasize whichever tiles the character just visited. For example, several updates near the left wall can change the value predicted for tile 3 before the character gets there again. Random replay mixes moves from different times and lets the agent reuse them.
 
@@ -157,18 +157,18 @@ knowledge_points:
       </svg>
       ```
 
-      A real buffer holds moves from many episodes, so a random minibatch mixes moves from many places and times, and each transition can be used in many updates. The 2015 paper on DQN (deep Q-network), the method this lesson builds, kept the last million transitions and drew minibatches of 32.
+      A real buffer holds moves from many runs, or episodes. One record can appear in several minibatches. The 2015 DQN paper kept the last million records and drew minibatches of 32.
 
-      Replay can reuse moves collected under earlier policies because the target uses the best estimated next action regardless of what the agent chose next.
+      A move from an earlier policy still shows what happened when the agent made that move. The target looks for the highest estimate at the next state now. It doesn't need to know which move the old policy made next.
 
       ### When the episode ends
 
-      **Termination** means the task reaches a true terminal state, such as the exit on tile 4. The target for that move is just its reward. **Truncation** means collection stops for an external reason, such as a training time limit. A separate `truncated` flag can tell the collection loop to reset. On a timeout that leaves the character on tile 2, include future value using tile 2, the last state before reset. A deadline that is part of the task itself can be a true termination; then remaining time belongs in the state.
+      **Termination** means the task ends, for example by reaching tile 4. The target for that move is just its reward. **Truncation** means the program stops recording moves even though the game could continue. If an outside cap cuts the run off after a move onto tile 2, use tile 2 in the target, not the restart tile. If the game's own rules end the run when the clock hits zero, time left is part of the state and reaching zero is termination.
 
       $$y=\begin{cases}r&\text{if terminated}\\r+\gamma\max_{a'}Q(s',a')&\text{otherwise.}\end{cases}$$
 
     worked: |
-      In the picture, the number after each # just labels the transition. Transitions #1 and #3 are the same move made twice, because the character stepped back to tile 1 in between. Let's compute the loss for the minibatch, transitions 2 and 5, with $\gamma=0.9$. We use the Q-network from step 1 of this lesson at its starting values, $Q(s,\text{left})=s+2$ and $Q(s,\text{right})=s+4$, before any training.
+      Let's compute the minibatch loss for the two records selected in the picture: moving left from tile 2 and moving right into the exit. Use $\gamma=0.9$ and the original predictions $Q(s,\text{left})=s+2$ and $Q(s,\text{right})=s+4$.
 
       1. **Prediction for transition 2.** The character moved left on tile 2, so we use the left output.
          $$Q(2,\text{left})=2+2=4.$$
@@ -225,7 +225,7 @@ knowledge_points:
       5.3-4.42&\approx0.88 &&\text{gap after training}
       \end{aligned}
       $$
-      The first two picture rows show the growing gap; the third shows the fix we'll meet next. The worked example gives the weight updates.
+      The right output shares weights across tiles. Lowering it at tile 2 also lowers it at tile 3 from $7$ to $6.02$, so the target becomes $-1+0.9(6.02)\approx4.42$. The worked example shows where $6.02$ comes from.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" aria-label="Three rows on a number line from 4 to 6.5. Before the step, the blue prediction is at 6 and the orange target is at 5.3, a gap of 0.7. After the step, with the target from the network being trained, the prediction is at 5.3 and the target has slid to 4.42, a gap of 0.88. After the step, with the target from a frozen copy, the prediction and target are both at 5.3, a gap of 0">
@@ -261,7 +261,7 @@ knowledge_points:
       </svg>
       ```
 
-      We moved toward the target, and the target moved away by even more. Over many steps this can feed on itself, so the values drift or grow without limit, which is called **diverging**. A table doesn't have this problem, because updating one entry leaves the others alone.
+      We moved toward the target, and the target moved away by even more. Another update would again try to close the gap while changing the prediction at the next tile. Repeated feedback like this can make the values drift or grow without limit. A table keeps separate entries and doesn't change the next tile's prediction when it updates this one.
 
       ### A frozen copy for the targets
 
@@ -322,7 +322,7 @@ knowledge_points:
     explain: |
       ### The DQN loop
 
-      We now have all the pieces of **DQN**, the method DeepMind first showed in 2013 and refined in its 2015 Nature paper by Mnih and colleagues. Each pass of its loop does six things, as the picture shows.
+      In **DQN**, calculate one target for every record in the minibatch using the frozen network at the next state. Compare those targets with predictions from the online network, which is the only network the gradient step changes. The picture shows where that calculation fits.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" aria-label="DQN loop: act epsilon-greedily with the Q-network; store the transition and termination flag; sample a minibatch; compute frozen targets; update the Q-network; every C steps, copy its weights to the target network">
@@ -356,26 +356,24 @@ knowledge_points:
       </svg>
       ```
 
-      Be careful to pick actions with the Q-network, which has the newest values.
+      Pick actions in the game with the online network. The frozen copy is only for targets, so acting with it could ignore improvements made since the last copy.
 
       In the 2015 paper, learning started after $50{,}000$ random moves had filled the buffer, with one gradient step every $4$ moves. The network read the last four screens, since one screen can't show which way things move. With one design and one set of settings, DQN learned to play 49 games for the Atari 2600 console from the screen and score alone, and it scored at least $75\%$ of a professional human games tester's score on more than half of them.
 
-      ### Limitations
-
-      DQN needs a short action list. Choosing any cursor speed in an interval gives infinitely many actions, so another method such as policy gradients is a better fit. The maximum can also overestimate value: if two actions are truly worth $5$ but the estimates are $4$ and $6$, the max picks $6$. Double DQN reduces this bias by selecting the next action with the online network and evaluating it with the target network.
-
       ### Targets for a whole minibatch
 
-      For each transition, start with the reward. If the move reaches a true terminal state, stop there. Otherwise, add the discounted maximum target-network output at the next state. With `terminated` equal to $1$ for a true terminal and $0$ otherwise, the mask is:
+      For each transition, start with the reward. The factor $(1-\text{terminated})$ is a switch: it is zero when the game ends and one otherwise. Multiply the next-state term by that switch. When the game can continue, use the largest output from the frozen network.
 
       $$y=r+\gamma\,(1-\text{terminated})\max_{a'}Q(s',a';\theta^-).$$
 
-      The mask is $1$ on an external timeout, so the target still includes future value.
+      An outside time cap leaves the switch at $1$, so the target still includes future value.
+
+      DQN needs a short list of actions. If a game lets you move in any direction at any angle, there is no short list of outputs. Also, picking the largest estimate can overstate the value: two moves worth $5$ might have estimates $4$ and $6$, so the max uses $6$.
 
     worked: |
       Let's compute the targets and the loss for a minibatch of three transitions in our game level of 4 tiles, where reaching tile 4 ends the episode with reward $10$ and every other step gives $-1$, with $\gamma=0.9$. The target network still has the old weights, $Q(s,\text{left})=s+2$ and $Q(s,\text{right})=s+4$. Suppose training has since changed the Q-network to $Q(s,\text{left})=s+2$ and $Q(s,\text{right})=s+3$. These values are picked to keep the arithmetic simple, and they aren't the ones from step 3. The first transition is a move right from tile 1 to tile 2. The second is a move left from tile 2 to tile 1. The third is a move right from tile 3 to tile 4, which ends the episode.
 
-      1. **Run the target network on the next states.** Take the largest output in each row. The numbers for tile 4 mean nothing, since the episode ended there, and the next step throws them away.
+      1. **Run the frozen network on the next states.** Each move in the minibatch gives one row below. Take the larger of the left and right outputs for the tile it reached. We'll discard the outputs for tile 4 because the run ended there.
          $$
          \begin{aligned}
          \max(4,6)&=6 &&\text{next state is tile two}\\
