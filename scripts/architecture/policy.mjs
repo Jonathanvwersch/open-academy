@@ -173,10 +173,6 @@ export const sourceLineAllowlist = {
     max: 762,
     reason: 'Learn-home request orchestration shares request-scoped scheduler state.',
   },
-  'packages/engine/src/course/validate.ts': {
-    max: 1455,
-    reason: 'Cross-file validation passes share the parsed content graph and issue collector.',
-  },
   'packages/engine/src/cli/index.ts': {
     max: 1171,
     reason: 'CLI commands share pack resolution, parsed arguments, and file-edit transactions.',
