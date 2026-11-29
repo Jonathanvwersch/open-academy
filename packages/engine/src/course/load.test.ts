@@ -82,6 +82,28 @@ it('allows a part prompt to refer to a table in multistep context', async () => 
   expect(() => parseCourses(files)).not.toThrow();
 });
 
+it('rejects a table reference when shared context only mentions a table', async () => {
+  const files = await readPackFiles(resolve('tests/fixtures/content'));
+  const path = 'multisteps/fixture-gradient-path.yaml';
+  const multistep = parse(files[path] ?? '') as FixtureMultistepDocument;
+  const firstPart = multistep.parts[0];
+  if (!firstPart) throw new Error('Fixture multistep has no parts');
+  multistep.context = 'The table describes derivative values for the current model.';
+  firstPart.exercise.prompt =
+    'What is the derivative of $L$ with respect to $w_1$ at $w_1=2$, as shown in the table?';
+  files[path] = stringify(multistep);
+
+  const invalid = await captureValidationError(() => parseCourses(files));
+  expect(invalid.issues).toContainEqual(
+    expect.objectContaining({
+      file: path,
+      id: 'fixture-multistep-derivative',
+      message:
+        'exercise prompt references lesson-only context; set lesson_only: true or make it stand alone',
+    }),
+  );
+});
+
 it('validates multistep parts against the outline and exercise rules', async () => {
   const files = await readPackFiles(resolve('tests/fixtures/content'));
   const invalidMultistep = await readFile(resolve('tests/fixtures/multistep-invalid.yaml'), 'utf8');

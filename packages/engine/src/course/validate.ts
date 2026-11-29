@@ -24,6 +24,32 @@ const LESSON_CONTEXT_PROMPT =
   /worked example|\bthe worked\b|\bin steps? \d|\bsteps? \d\b|\bthis step\b|\bin the picture\b|\bin the table\b|\bthe lesson'?s?\b|\bin the lesson\b|taught in the lesson|the car example|\bthe [\w-]+ (?:example|picture|argument|calculation)\b|\bthe example's\b/i;
 const SHARED_CONTEXT_REFERENCE =
   /\b(?:in|from|according to|using) the (table|picture|example|argument|calculation)\b/gi;
+function sharedContextContainsReference(context: string, item: string): boolean {
+  if (item === 'table') {
+    const lines = context.split(/\r?\n/);
+    return lines.some((line, index) => {
+      const header = lines[index - 1]?.trim();
+      const separator = line.trim();
+      if (!header || !separator || !header.includes('|') || !separator.includes('|')) {
+        return false;
+      }
+      const cells = (row: string) => row.replace(/^\|/, '').replace(/\|$/, '').split('|');
+      const headerCells = cells(header);
+      const separatorCells = cells(separator);
+      return (
+        headerCells.length === separatorCells.length &&
+        headerCells.every((cell) => cell.trim().length > 0) &&
+        separatorCells.every((cell) => /^:?-{3,}:?$/.test(cell.trim()))
+      );
+    });
+  }
+  if (item === 'picture') {
+    return (
+      /<svg\b/i.test(context) || /!\[[^\]\r\n]*\]\s*(?:\([^)\r\n]*\)|\[[^\]\r\n]+\])/.test(context)
+    );
+  }
+  return new RegExp(`\\b${item}\\b`, 'i').test(context);
+}
 const MATH_PROSE_KEYS = new Set([
   'criterion',
   'exemplar',
@@ -345,7 +371,7 @@ function validateExerciseRules(
     sharedContext === undefined
       ? exercise.prompt
       : exercise.prompt.replace(SHARED_CONTEXT_REFERENCE, (reference, item: string) =>
-          new RegExp(`\\b${item}\\b`, 'i').test(sharedContext) ? '' : reference,
+          sharedContextContainsReference(sharedContext, item) ? '' : reference,
         );
   if (
     exercise.role !== 'diagnostic' &&
