@@ -51,9 +51,9 @@ knowledge_points:
 
       For each use of $w$, multiply the arriving loss slope by the update's slope with respect to $w$, then add the contributions. The **parameter gradient** $\mathbf g$ collects one such loss slope for each weight or bias. As in backpropagation, training subtracts a small multiple of these slopes from the parameters. A tiny arriving slope makes it hard to learn from an early word. A very large one can send a weight past a lower-loss value.
 
-      A gradient's **norm** is its length, found by taking the square root of the sum of squared entries. Write that length as $\|\mathbf g\|$. **Gradient norm clipping** rescales the gradient to a positive cap $C$ when its length exceeds $C$:
+      A gradient's **norm** is its length, found by taking the square root of the sum of squared entries. Write that length as $\|\mathbf g\|$. **Gradient norm clipping** limits that length to a positive cap $C$.
 
-      $$\mathbf g_{\text{clipped}}=\frac{C}{\|\mathbf g\|}\mathbf g.$$
+      $$\mathbf g_{\text{clipped}}=\begin{cases}\mathbf g & \text{if }\|\mathbf g\|\le C\\ \dfrac{C}{\|\mathbf g\|}\mathbf g & \text{if }\|\mathbf g\|>C.\end{cases}$$
 
       The direction stays the same, and gradients at or below the cap are unchanged. To help shrinking slopes, we'll build a path with slopes nearer one.
     worked: |
