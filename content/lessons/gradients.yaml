@@ -155,8 +155,8 @@ knowledge_points:
     title: Choose the steepest way downhill
     tldr: |
       - We compare directions using moves of equal length.
-      - The slope is largest along the gradient and smallest in the opposite direction.
-      - When the gradient is zero, the starting slope is zero in every direction.
+      - At a differentiable point with a nonzero gradient, the slope is largest along the gradient and smallest in the opposite direction.
+      - At a differentiable point with zero gradient, the starting slope is zero in every direction.
       - When the gradient is nonzero, heading opposite to it gives the steepest way down from here.
     explain: |-
       ### Compare walks of equal length
@@ -187,7 +187,7 @@ knowledge_points:
 
       ### What if every starting slope is zero?
 
-      If the gradient is the zero vector, its dot product with any direction is zero. Every direction then starts with slope zero.
+      At a differentiable point, the slope is the dot product of the gradient and the unit direction. If the gradient is zero, every starting slope is zero.
 
       An **interior point** is somewhere you can take a short step in any direction. If the function is differentiable there and its gradient is nonzero, you can step downhill to a lower value. That rules out a minimum, which has no lower value nearby. An uphill step rules out a maximum for the same reason. So at a differentiable interior minimum or maximum, the gradient is zero.
 
@@ -225,7 +225,7 @@ knowledge_points:
 final: grad-explain
 summary: |-
   - At a point $P$, the gradient $\nabla f(P)$ collects one partial derivative per input, in input order.
-  - The slope in a unit direction $\mathbf u$ is $\nabla f(P)\cdot\mathbf u$. For a small input change $\delta$ from $P$, the output change is approximately $\nabla f(P)\cdot\delta$.
-  - When the gradient is nonzero, it points steepest uphill and its negative points steepest downhill. When the gradient is zero, the starting slope is zero in every direction.
+  - If $f$ is differentiable at $P$, the slope in a unit direction $\mathbf u$ is $\nabla f(P)\cdot\mathbf u$. For a small input change $\delta$ from $P$, the output change is approximately $\nabla f(P)\cdot\delta$.
+  - At a differentiable point, a nonzero gradient points steepest uphill and its negative points steepest downhill. A zero gradient gives zero starting slope in every direction.
 
   **Next:** Gradient descent uses the same downhill steps to train a model. We treat the model's loss as the height and its parameters as the inputs to adjust.
