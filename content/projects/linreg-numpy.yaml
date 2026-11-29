@@ -4,7 +4,7 @@ status: authored
 est_hours: 4
 objective: "Implement linear regression trained by batch gradient descent using only NumPy, verify your gradients numerically, evaluate on held-out data, and visualise how the loss and parameters evolve."
 background: |
-  You have seen linear regression, mean squared error and gradient descent as separate ideas this week. This lab puts them together into the smallest complete training system: a model, a loss, a gradient, an optimiser loop, a held-out evaluation and a diagnostic plot. Every later project (neural networks, transformers, robot policies) has exactly these parts, only bigger.
+  You have seen linear regression, mean squared error and gradient descent as separate ideas this week. This lab puts them together into the smallest complete training system: a model, a loss, a gradient, an optimiser loop, a held-out evaluation and a diagnostic plot. Later projects use these same building blocks to train neural networks, transformers and reinforcement learning agents.
 
   You will work in your own editor. The app only shows instructions and records results; your code never runs on the Academy server.
 

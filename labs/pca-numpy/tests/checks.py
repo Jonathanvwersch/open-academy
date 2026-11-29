@@ -35,18 +35,36 @@ def run_checks(model, make_images):
 
     def eigen():
         actual, directions = model.eigen_pca(C)
+        assert degenerate_eigenpairs(), "Check a spectrum with repeated and zero eigenvalues."
         return (np.allclose(actual, values) and np.allclose(directions.T @ directions, np.eye(3))
                 and np.allclose(C @ directions, directions * actual)
                 and np.allclose(np.abs(np.sum(directions * V, axis=0)), 1))
+
+    def degenerate_eigenpairs():
+        repeated = np.full((3, 3), -1.) + 3 * np.eye(3)
+        spectrum, basis = model.eigen_pca(repeated)
+        return (np.allclose(spectrum, [3, 3, 0])
+                and np.allclose(basis.T @ basis, np.eye(3))
+                and np.allclose(repeated @ basis, basis * spectrum))
 
     def svd():
         actual, directions = model.svd_pca(Xc)
         agreement = model.direction_agreement(V, directions)
         flipped = model.direction_agreement(V, -V)
         rotated = model.direction_agreement(np.eye(3), np.eye(3)[:, ::-1])
+        assert wide_svd(), "Return min(n, d) orthonormal columns and scale squared singular values by 1 / (n - 1)."
         return (np.allclose(actual, values) and np.allclose(agreement, 1)
                 and np.allclose(np.abs(np.sum(V * directions, axis=0)), 1)
                 and np.allclose(flipped, 1) and np.allclose(rotated, [0, 1, 0]))
+
+    def wide_svd():
+        wide = np.array([[1., 0., -1., 2.], [-1., 0., 1., -2.], [0., 0., 0., 0.]])
+        spectrum, basis = model.svd_pca(wide)
+        sample_covariance = wide.T @ wide / (len(wide) - 1)
+        return (spectrum.shape == (3,) and basis.shape == (4, 3)
+                and np.allclose(spectrum, [6, 0, 0])
+                and np.allclose(basis.T @ basis, np.eye(3))
+                and np.allclose(sample_covariance @ basis, basis * spectrum))
 
     def projection():
         correct = all(np.allclose(model.project(Xc, V, k), Xc @ V[:, :k]) for k in (0, 1, 3))

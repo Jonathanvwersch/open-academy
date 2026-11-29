@@ -1,6 +1,6 @@
 # Fitting a Gaussian
 
-In this project, we fit a bell curve to noisy readings from a distance sensor. The sensor is aimed at a wall 100 cm away, its noise has standard deviation 2 cm, and it reports whole centimetres. A seeded generator makes 400 readings: 200 for training and 200 held out to test the fit.
+In this project, we fit a bell curve to noisy height predictions in a synthetic vision benchmark. The true height is 100 cm. Predictions have Gaussian noise with standard deviation 2 cm and are rounded to whole centimetres. A seeded generator makes 400 readings: 200 for training and 200 held out to test the fit.
 
 ## Setup
 

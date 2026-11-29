@@ -6,7 +6,7 @@ objective: "Implement REINFORCE and PPO in NumPy, then compare their returns and
 background: |
   A policy-gradient agent learns by increasing the probability of actions that lead to better returns. In this project, we will build that update and compare it with PPO in a small simulation.
 
-  Our provided gridworld has five rows and five columns. Each reset draws a seeded start from the 24 non-goal cells. The bottom-right cell is the goal. Reaching it gives reward $r_{t+1}=1$. Every other transition gives $-0.02$. An episode ends at the goal or after 50 actions. We will represent each state $s$ with a one-hot feature vector and sample actions $a$ from the policy $\pi_\theta(a\mid s)$.
+  The agent plays a gridworld game with five rows and five columns. Each reset draws a seeded start from the 24 non-goal cells. The bottom-right cell is the goal. Reaching it gives reward $r_{t+1}=1$. Every other transition gives $-0.02$. An episode ends at the goal or after 50 actions. We will represent each state $s$ with a one-hot feature vector and sample actions $a$ from the policy $\pi_\theta(a\mid s)$.
 
   We will estimate the advantage $\hat A_t$ by subtracting a fitted state-value baseline from the sampled return $G_t$. The value $V^\pi(s)$ averages returns from a state. The value $Q^\pi(s,a)$ averages returns after choosing an action there. Their difference tells us how much better that action is than the policy's usual choice.
 
@@ -103,4 +103,4 @@ reflection:
 follow_up:
   - "Compare five training seeds and record the lowest evaluation return for each method."
   - "Change the number of PPO epochs while keeping the collected batch and old probabilities fixed. Compare return and ratio movement."
-  - "Add seeded action slips to the environment and measure how both policies perform under those changed dynamics."
+  - "Use a seeded random generator to occasionally replace a chosen action with a random action. Measure how both policies perform under these new game rules."

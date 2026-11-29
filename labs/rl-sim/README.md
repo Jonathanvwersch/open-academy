@@ -1,6 +1,6 @@
 # RL policy in simulation
 
-We will train two policies to cross a small grid. All computation uses NumPy on a CPU.
+We will train two policies to play a small gridworld game. All computation uses NumPy on a CPU.
 After installing NumPy, the lab works offline.
 
 ## Setup
@@ -111,5 +111,5 @@ The reference implements all seven functions. The starter raises TODO errors.
 The buggy fixture removes PPO clipping. The objective and ratio checks explain
 why that changes the update. Each failed run exits nonzero and still writes JSON.
 Load errors report every public test ID as failed.
-These small fixed tasks demonstrate policy gradients. Broader control tasks need
-separate environments and evaluation.
+This gridworld benchmark demonstrates policy gradients. Other games need their
+own environments and evaluation.

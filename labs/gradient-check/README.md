@@ -36,7 +36,7 @@ The work directory is ignored by Git.
      Raise `ValueError` for an unknown name.
 4. Implement `relative_error(analytic, numeric)` as
    `norm(analytic - numeric) / max(1e-12, norm(analytic) + norm(numeric))`.
-   Use `np.linalg.norm` to measure vector length.
+   Compute each vector length as `np.sqrt(np.sum(x * x))`.
    Zero vectors and empty vectors have error zero.
    Implement `check_gradient(f, grad, point, eps=1e-5)` to return this scalar error.
    Correct gradients must give error below 1e-5 at the public points.
