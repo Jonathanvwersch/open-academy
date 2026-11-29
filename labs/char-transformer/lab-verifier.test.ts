@@ -52,6 +52,11 @@ for (const variant of ['solution', 'starter', 'buggy'] as const) {
         const mask = result.tests.find((check) => check.id === 'test_causal_mask');
         expect(mask?.passed).toBe(false);
         expect(mask?.message).toContain('Future weights must be exactly zero');
+        const block = result.tests.find((check) => check.id === 'test_block_residuals');
+        expect(block?.passed).toBe(false);
+        expect(block?.message).toContain(
+          'Multi-head output differs from the causal attention reference',
+        );
         expect(result.tests.find((check) => check.id === 'test_decoder_shapes')?.passed).toBe(
           false,
         );

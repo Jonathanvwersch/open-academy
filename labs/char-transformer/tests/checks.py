@@ -157,7 +157,8 @@ def run_checks(m):
         mixed = reference_attention_weights(q, k) @ v
         joined = mixed.transpose(0, 2, 1, 3).reshape(x.shape)
         projected = joined @ params["out_weight"] + params["out_bias"]
-        assert_allclose(m.multi_head(n1, params, heads)[0], projected, err_msg="Apply the output projection.")
+        assert_allclose(m.multi_head(n1, params, heads)[0], projected,
+                        err_msg="Multi-head output differs from the causal attention reference.")
         first = x + projected
         n2, _ = m.layer_norm(first, params["norm2_scale"], params["norm2_bias"])
         expected = first + m.mlp(n2, params)[0]
