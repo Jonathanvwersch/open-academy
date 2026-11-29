@@ -728,6 +728,7 @@ terms:
   - \btest text is held out\b
   introduced_by:
   - pretraining
+  - perplexity
 - id: success-rate-se
   label: Standard error of a success rate
   match:
@@ -1054,3 +1055,17 @@ terms:
   - \bReAct (?:method|pattern|agent|loop)\b
   introduced_by:
   - tool-use-agents
+- id: perplexity
+  label: Perplexity (PPL)
+  match:
+  - \bperplexity\b|\bPPL\b
+  introduced_by:
+  - perplexity
+  - quantization
+- id: development-set
+  label: Development set
+  match:
+  - \bdevelopment[- ]sets?\b
+  - \bdevelopment data\b
+  introduced_by:
+  - perplexity
