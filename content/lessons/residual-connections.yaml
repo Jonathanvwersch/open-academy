@@ -60,7 +60,7 @@ knowledge_points:
 
       A block can take several features as a vector. The sum adds values in matching positions, so both results need the same number of values. If the layers take two features and return one, the shortcut also needs to turn two values into one.
 
-      A **projection shortcut** uses a learned matrix $P$ to change the size of the input. Write the input $x$ as a column vector. The shortcut supplies $Px$, with one value for each row of $P$. The sum is $y=Px+F(x)$.
+      A **projection shortcut** multiplies the input column vector $x$ by a learned matrix $P$. It supplies $Px$, so the sum is $y=Px+F(x)$. The usual reason to use it is to match the layers' output size. Choose one row of $P$ per output value. He and his coauthors also tried projections when sizes already matched and found only a small gain on ImageNet.
 
       ### Where ReLU goes
 
@@ -80,7 +80,7 @@ knowledge_points:
 
          $$y=\begin{bmatrix}5\end{bmatrix}+\begin{bmatrix}2\end{bmatrix}=\begin{bmatrix}7\end{bmatrix}.$$
 
-      The identity shortcut supplies both features. The projection shortcut combines them into one.
+      Here the identity shortcut supplies both features. The chosen projection combines them into one.
 
       In Python, list positions start at zero, so `x[0]` is the first feature and `x[1]` is the second.
 
@@ -195,7 +195,7 @@ knowledge_points:
 final: residual-explain
 summary: |
   - An identity shortcut copies the input, so the sum $y=x+F(x)$ uses the layers' output as a correction.
-  - When the two paths have different output sizes, use a matrix $P$ to make the shortcut fit. The sum is $y=Px+F(x)$.
+  - A projection shortcut supplies $Px$ using a learned matrix $P$, so the sum is $y=Px+F(x)$. It can match the layers' output size when the sizes differ.
   - For a single-number input and an identity shortcut, a loss slope $g$ at the sum gives $dL/dx=g+gF'(x)$. This backward formula is for the identity case. A projection shortcut changes what its path sends back.
 
   **Next:** We'll look at another way a network preserves information about its input. An autoencoder reconstructs its input from features, which can be fewer than the original input values.
