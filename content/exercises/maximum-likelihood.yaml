@@ -469,7 +469,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 2
-    prompt: When is training a model to minimise the mean squared error the same as maximum likelihood?
+    prompt: When do higher likelihood and lower mean squared error rank all candidate models in the same order, regardless of their predictions on the same observations?
     options:
       - id: a
         text: When errors are independent, zero-mean Gaussian draws with one fixed spread.
@@ -480,12 +480,12 @@ exercises:
         correct: false
         feedback: Other kinds of noise, such as coin-like outcomes, give a different loss.
       - id: c
-        text: When every prediction matches its reading exactly, so every error vanishes.
+        text: When one model predicts every reading exactly, so all its errors vanish.
         correct: false
-        feedback: The link holds for every set of predictions, not only perfect ones.
+        feedback: A perfect fit can win by both measures without those measures agreeing on the order of the other models.
     solution:
-      With independent, zero-mean Gaussian errors of common fixed spread, the log-likelihood falls as the sum of
-      squared errors grows, so the lowest MSE gives the highest likelihood.
+      With independent, zero-mean Gaussian errors of common fixed spread, the log-likelihood falls by a fixed
+      amount per unit of MSE on the same data. The rankings agree, including ties.
   - id: mle-mse-why
     lesson_only: true
     dimension: conceptual
