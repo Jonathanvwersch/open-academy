@@ -978,28 +978,28 @@ exercises:
     role: recall
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Which method estimates $V^\\pi(s)$ without a transition model by averaging complete returns from finished episodes?"
+    prompt: "When state $s$ appears twice inside the same episode, which Monte Carlo variant includes only the return after the first occurrence of $s$ in that episode?"
     options:
       - id: a
-        text: Monte Carlo prediction
+        text: First-visit Monte Carlo
         correct: true
-        feedback: "Monte Carlo prediction averages complete observed returns $G_t$ across finished episodes."
+        feedback: "First-visit Monte Carlo averages only the return following the first appearance of $s$ in each episode."
       - id: b
+        text: Every-visit Monte Carlo
+        correct: false
+        category: misunderstood_definition
+        feedback: "Every-visit Monte Carlo includes the returns following all occurrences of $s$ inside the episode."
+      - id: c
         text: TD(0) prediction
         correct: false
         category: misunderstood_definition
-        feedback: "TD(0) updates after a single step using $r_{t+1} + \\gamma V(s_{t+1})$ instead of waiting for complete returns."
-      - id: c
-        text: Bellman expectation backup
-        correct: false
-        category: misunderstood_definition
-        feedback: "A Bellman backup computes expectations using a known transition model rather than averaging sampled episodes."
+        feedback: "TD(0) updates after every single transition using $r_{t+1} + \\gamma V(s_{t+1})$ rather than averaging episode returns."
       - id: d
-        text: Action-value $Q^\pi(s, a)$
+        text: Constant-$\alpha$ Monte Carlo
         correct: false
         category: misunderstood_definition
-        feedback: "$Q^\\pi(s, a)$ is a value function for state-action pairs, not a prediction algorithm."
-    solution: "Monte Carlo prediction estimates $V^\\pi(s)$ without a model by averaging complete returns from finished episodes."
+        feedback: "Constant-$\\alpha$ chooses the step size $\\alpha$; it can be used with either first-visit or every-visit updates."
+    solution: "First-visit Monte Carlo keeps only the return following the first appearance of $s$ in each episode, whereas every-visit Monte Carlo includes every appearance."
 
   - id: mctd-rec-mc-cloze
     knowledge_point: mc-td-mc-prediction
