@@ -116,7 +116,7 @@ knowledge_points:
     key_prereqs: [gaussian-distribution, probability-basics]
     title: Jump directly to any step t
     tldr: |
-      - Multiplying each step's signal-retention factor gives the total signal kept up to any step.
+      - Multiplying each step's signal-retention factor gives the share of signal variance kept up to any step.
       - Substituting forward steps yields one direct jump from clean data to any noise level.
       - Training can sample any step in one calculation using a single Gaussian noise draw.
       - At large steps, retained signal shrinks near zero and the result is almost pure noise.
