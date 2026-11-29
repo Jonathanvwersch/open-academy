@@ -420,7 +420,7 @@ exercises:
     role: core
     difficulty: 2
     est_minutes: 3
-    prompt: In a known decision process, what does policy evaluation keep fixed, what does policy improvement change, and how does value iteration update a state estimate?
+    prompt: In a known decision process, explain what policy evaluation computes and what it holds fixed, how policy improvement chooses actions, and how value iteration updates a state estimate.
     rubric:
       - id: fixed
         criterion: Explain that policy evaluation keeps the current policy fixed while computing its state values.
