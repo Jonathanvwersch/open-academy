@@ -590,7 +590,7 @@ exercises:
           correct: false,
           feedback: "Both policies reach unfinished. Its frequency changed.",
         }
-    solution: The expert makes one in four decisions in **unfinished**. The learner makes three in four decisions there. A change in that share is a distribution shift even when both policies visit the same kinds of states.
+    solution: The expert makes one in four decisions in **unfinished**, and the learner makes three in four there. That share can change even when both policies visit the same kinds of states.
 
   - id: il-review-static-step
     dimension: transfer
