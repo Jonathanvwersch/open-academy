@@ -724,6 +724,96 @@ terms:
       match: ["over-?optimi[sz]"],
       introduced_by: [reward-hacking],
     }
+  - {
+      id: training-model-state,
+      label: "Training model state",
+      match: ['\bmodel[- ]state\b'],
+      introduced_by: [distributed-training],
+    }
+  - {
+      id: optimizer-state,
+      label: "Optimizer state",
+      match: ['\boptimizer[- ]states?\b'],
+      introduced_by: [distributed-training],
+    }
+  - {
+      id: mixed-precision,
+      label: "Mixed precision",
+      match: ['\bmixed[- ]precision\b'],
+      introduced_by: [distributed-training],
+    }
+  - {
+      id: master-weight,
+      label: "Master weights in mixed-precision training",
+      match: ['\bmaster[- ](?:weights?|copy|copies)\b'],
+      introduced_by: [distributed-training],
+    }
+  - {
+      id: data-parallelism,
+      label: "Data parallelism",
+      match: ['\bdata[- ]parallel(?:ism)?\b'],
+      introduced_by: [distributed-training],
+    }
+  - {
+      id: all-reduce,
+      label: "All-reduce",
+      match: ['\ball[- ]reduces?\b'],
+      introduced_by: [distributed-training],
+    }
+  - {
+      id: reduce-scatter,
+      label: "Reduce-scatter",
+      match: ['\breduce[- ]scatters?\b'],
+      introduced_by: [distributed-training],
+    }
+  - {
+      id: all-gather,
+      label: "All-gather",
+      match: ['\ball[- ]gathers?\b'],
+      introduced_by: [distributed-training],
+    }
+  - {
+      id: zero-stages,
+      label: "ZeRO stages",
+      match: ['\bzeRO(?:[- ]DP| stages?)\b'],
+      introduced_by: [distributed-training],
+    }
+  - {
+      id: fully-sharded-data-parallelism,
+      label: "Fully sharded data parallelism",
+      match: ['\b(?:fully sharded data parallel(?:ism)?|FSDP)\b'],
+      introduced_by: [distributed-training],
+    }
+  - {
+      id: model-parallelism,
+      label: "Model parallelism",
+      match: ['\bmodel[- ]parallelism\b'],
+      introduced_by: [distributed-training],
+    }
+  - {
+      id: tensor-parallelism,
+      label: "Tensor parallelism",
+      match: ['\btensor[- ]parallelism\b'],
+      introduced_by: [distributed-training, llm-serving],
+    }
+  - {
+      id: pipeline-parallelism,
+      label: "Pipeline parallelism",
+      match: ['\bpipeline[- ]parallelism\b'],
+      introduced_by: [distributed-training],
+    }
+  - {
+      id: microbatch,
+      label: "Microbatches",
+      match: ['\bmicro[- ]?batch(?:es|ing)?\b'],
+      introduced_by: [distributed-training],
+    }
+  - {
+      id: pipeline-bubble,
+      label: "Pipeline bubble",
+      match: ['\bpipeline[- ]bubbles?\b'],
+      introduced_by: [distributed-training],
+    }
   - { id: sycophancy, label: "sycophancy", match: ["sycophan"], introduced_by: [reward-hacking] }
   - {
       id: reward-model-ensemble,

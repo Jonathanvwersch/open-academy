@@ -247,16 +247,24 @@ concepts:
       difficulty: 4,
       est_minutes: 35,
       goal_weight: 2,
-      dimensions: [conceptual, implementation],
+      dimensions: [conceptual, math, implementation],
       prereqs: [{ id: pretraining }, { id: momentum-adam }],
       objectives:
         [
           {
-            text: "Compare data, tensor and pipeline parallelism by what each partitions",
+            text: "Compare replicated data parallelism, ZeRO, tensor parallelism and pipeline parallelism by what each splits and exchanges",
             dimension: conceptual,
           },
+          {
+            text: "Calculate model-state bytes per worker and the idle fraction of a balanced pipeline",
+            dimension: math,
+          },
+          {
+            text: "Trace plain Python estimates for training memory, averaged gradients and pipeline time",
+            dimension: implementation,
+          },
         ],
-      status: stub,
+      status: authored,
     }
   - {
       id: prompting,

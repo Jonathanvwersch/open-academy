@@ -1,0 +1,286 @@
+concept: distributed-training
+version: 1
+objective: |
+  **Goal:** estimate training-state memory and explain how splitting examples, stored values or model computations changes what each worker stores, computes and sends.
+recap:
+  - concept: pretraining
+    text: For a dense language model, multiplying the number of parameters and training tokens by six gives a rough count of the arithmetic operations in training.
+  - concept: momentum-adam
+    text: Adam updates each parameter using two running averages, one of its gradients and one of its squared gradients. It saves both averages for the next update.
+where_this_fits: |
+  ### What is distributed training?
+
+  Distributed training is training one model by dividing the work of each update among multiple workers, the processes that run the training computation. Each worker needs room for the values it uses and a way to exchange values with the others.
+
+  Suppose a language model's training job is too large for one worker. We can give several workers different text to train on, divide the values they store or assign them different parts of the model to compute. The choice depends on what is too large and which values the workers can afford to exchange.
+knowledge_points:
+  - id: dt-memory
+    key_prereqs: [pretraining, momentum-adam]
+    title: Count what training stores
+    tldr: |
+      - Training stores weights, their gradients and any extra values used to update them.
+      - To count the bytes, find what training keeps for one weight and multiply by the number of weights.
+      - Leave room for values saved from the forward pass and for temporary work.
+    explain: |
+      ### What stays in memory
+
+      **Model state** is the model's parameters, their gradients and the optimizer state. The **optimizer** is the algorithm that updates the parameters. Its state is the extra information it keeps for those updates. Adam keeps a running average of gradients and a running average of squared gradients for each parameter.
+
+      A **byte** is a unit of storage. In 32-bit floating point (FP32), a format for storing numbers, each number takes four bytes. If the parameters, gradients and both Adam averages are all FP32, that gives four stored numbers per parameter, or sixteen bytes.
+
+      ### Count the bytes per parameter
+
+      **Mixed precision** means using more than one numerical format. In the mixed-precision Adam setup we'll use, training represents its working parameters and gradients in 16-bit floating point (FP16) at two bytes each. The optimizer state includes a full-precision **master copy**, which Adam updates in FP32 before rounding it to get the working parameter. Both Adam averages are FP32 too.
+
+      Let $N$ be the number of parameters, $b$ the model-state bytes per parameter, and $S$ the model-state bytes. Each parameter contributes the same number of bytes.
+
+      $$S=N b.$$
+
+      ### What this estimate leaves out
+
+      **Activations** are intermediate values produced by layers in the forward pass. Training can save them for backpropagation, which computes gradients in reverse layer order. Their size depends on the data and the model. A model-state estimate excludes these values and temporary storage, so a job can still run out of memory even if its model state fits.
+    worked: |
+      Let's count the model-state bytes for a text model with 2 million parameters using the mixed-precision Adam setup above.
+
+      1. **Count one parameter's bytes.** Add the working parameter, gradient, master copy and both averages.
+
+         $$b=2+2+4+4+4=16.$$
+
+      2. **Count all the parameters.** The same storage is needed for each of the 2 million parameters.
+
+         $$S=2{,}000{,}000\times16=32{,}000{,}000.$$
+
+      The job needs 32 million bytes for model state alone. Activations and temporary values need room of their own.
+
+      In Python, underscores make a long integer easier to read. This code counts the model-state bytes:
+
+      ```python
+      parameter_count = 2_000_000
+      bytes_per_parameter = 2 + 2 + 4 + 4 + 4
+      print(parameter_count * bytes_per_parameter)
+      # 32000000
+      ```
+    problems:
+      [
+        dt-memory-basics,
+        dt-memory-example,
+        dt-memory-template,
+        dt-memory-code,
+        dt-memory-missing,
+        dt-memory-budget,
+      ]
+  - id: dt-data
+    key_prereqs: [pretraining]
+    title: Split the batch across workers
+    tldr: |
+      - Each worker starts with the same model and sees a different part of the batch.
+      - Workers combine their gradients before updating the model.
+      - Each worker does less of the batch's computation and still stores a full copy of the model.
+    explain: |
+      ### A copy for each worker
+
+      **Data parallelism** assigns different parts of a batch, the examples used for one update, to different workers running the same model. In ordinary replicated data parallelism, each worker keeps a complete copy of the model and its optimizer state. All copies start from the same values.
+
+      Each worker computes the gradient of the mean loss for its own examples. When the parts have equal numbers of loss terms, the gradient of the full batch's mean loss is the mean of those local gradients. Add the gradients entry by entry and divide by the number of workers. With the same initial state and the same averaged gradient, all workers apply the same update.
+
+      ### How workers share the result
+
+      A **collective** is a communication operation that a group of workers performs together. An **all-reduce** combines values at matching positions, for example by summing, and gives every worker the entire combined result. It can run in two parts. A **reduce-scatter** combines matching positions and gives each worker a different slice of the result. An **all-gather** collects the slices in order and gives every worker the full result. Together, reduce-scatter followed by all-gather gives the same result as an all-reduce.
+
+      The diagram follows two workers training our text model. It shows just two entries of their gradients. Reduce-scatter leaves one summed entry on each worker. All-gather gives both workers the two sums; each can then divide by two.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 147" aria-label="Worker A starts with gradient entries 2 and 6 and worker B with 4 and 2. Reduce-scatter leaves the first sum, 6, on A and the second sum, 8, on B. All-gather puts both sums, 6 and 8, on each worker.">
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" fill="#171717">
+      <text x="228" y="25" text-anchor="middle">Worker A</text><text x="332" y="25" text-anchor="middle">Worker B</text>
+      <path d="M8 36 H376 M8 72 H376 M8 108 H376" stroke="#d4d4d4"/>
+      <text x="8" y="61">Local gradient</text><text x="228" y="61" text-anchor="middle">[2, 6]</text><text x="332" y="61" text-anchor="middle">[4, 2]</text>
+      <text x="8" y="97">After reduce-scatter</text><text x="228" y="97" text-anchor="middle">[6, ·]</text><text x="332" y="97" text-anchor="middle">[·, 8]</text>
+      <text x="8" y="133">After all-gather</text><text x="228" y="133" text-anchor="middle">[6, 8]</text><text x="332" y="133" text-anchor="middle">[6, 8]</text>
+      </g></svg>
+      ```
+
+      ### When a copy is too large
+
+      Splitting examples can reduce each worker's computation for a fixed batch. The workers still spend time exchanging gradients, and adding workers leaves the amount of model state on each worker unchanged. If that state is too large, we can divide the stored values among the workers.
+    worked: |
+      Let's find the two entries of the full-batch gradient when worker A gets $[2,6]$ and worker B gets $[4,2]$. Their local losses average the same number of terms.
+
+      1. **Sum matching entries.** Each position represents a different parameter, so it has its own sum.
+
+         $$[2+4,\ 6+2]=[6,8].$$
+
+      2. **Divide by the number of workers.** Their batches count equally toward the full loss.
+
+         $$[6/2,\ 8/2]=[3,4].$$
+
+      Both copies use $[3,4]$ for these entries when they update.
+
+      In Python, `zip` pairs entries at matching positions, and a list comprehension puts the results in a new list:
+
+      ```python
+      first = [2, 6]
+      second = [4, 2]
+      pairs = zip(first, second)
+      means = [(a + b) / 2
+               for a, b in pairs]
+      print(means)
+      # [3.0, 4.0]
+      ```
+    problems:
+      [
+        dt-data-basics,
+        dt-data-example,
+        dt-data-template,
+        dt-data-code,
+        dt-data-reduce,
+        dt-data-work,
+      ]
+  - id: dt-shard
+    key_prereqs: [pretraining, momentum-adam]
+    title: Share storage across workers
+    tldr: |
+      - Each worker can keep a different piece of the values used in training.
+      - First split the optimizer's saved values, then the gradients, then the weights themselves.
+      - Splitting the weights saves stored copies and requires gathering weights when a layer needs them.
+    explain: |
+      ### What each worker keeps
+
+      **Sharding** partitions stored values into pieces called **shards**, each held by a different worker. **ZeRO** applies this idea to data-parallel model state. The workers still train on different examples. They share responsibility for storing and updating parameters.
+
+      - **Stage 1** shards optimizer state. Each worker keeps the full parameters and gradients.
+      - **Stage 2** also shards gradients. Each worker keeps the full parameters.
+      - **Stage 3** also shards parameters. Each worker keeps just its own shards between uses.
+
+      Let $p$ be the number of workers and $S$ the unsharded model-state bytes. With equal shards in stage 3, the model-state bytes each worker keeps between uses are:
+
+      $$\frac{S}{p}.$$
+
+      ### When a worker needs a full layer
+
+      **Fully sharded data parallelism (FSDP)** is the stage-3 approach: each worker stores a shard of parameters, gradients and optimizer state. Before computing a layer, a worker needs its full working weights. An all-gather temporarily assembles them from the shards. When the weights are released after the forward pass, an all-gather assembles them again for backpropagation. A reduce-scatter sends the combined gradients back to the workers as shards. Each worker updates its own parameter shard using its own optimizer state.
+
+      The picture shows what two workers store for one layer, first between uses and then while computing it. A and B stand for the two pieces of its working weights.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 376 127" aria-label="Before the layer, worker 1 holds weight shard A and worker 2 holds weight shard B. After all-gather, both workers temporarily hold A and B.">
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" fill="#171717">
+      <text x="226" y="24" text-anchor="middle">Worker 1</text><text x="320" y="24" text-anchor="middle">Worker 2</text>
+      <path d="M8 37 H368 M8 78 H368" stroke="#d4d4d4"/>
+      <text x="8" y="63">Between uses</text><text x="226" y="63" text-anchor="middle">[A, ·]</text><text x="320" y="63" text-anchor="middle">[·, B]</text>
+      <text x="8" y="104">After all-gather</text><text x="226" y="104" text-anchor="middle">[A, B]</text><text x="320" y="104" text-anchor="middle">[A, B]</text>
+      </g></svg>
+      ```
+
+      ### What still takes space
+
+      Those temporary full layers and the activations still need memory. Use the sharded figure to estimate the stored state, and budget separately for the most memory the worker needs at any moment. Gathering weights also adds communication.
+    worked: |
+      Our 2-million-parameter text model has 32 million bytes of model state. Let's compare ZeRO stages 2 and 3 with two equal shards. We'll count stored model state between uses.
+
+      1. **Keep a full copy of the weights in stage 2.** Each worker keeps 4 million bytes of FP16 weights; it keeps half of the remaining 28 million bytes.
+
+         $$4+28/2=18.$$
+
+      2. **Split all of the state in stage 3.** Each worker keeps only its own half.
+
+         $$32/2=16.$$
+
+      Stage 3 saves 2 million more stored bytes per worker. It must bring the working weights together each time they are needed.
+
+      The Python calculation keeps the terms separate. Here `//` gives an integer quotient, and the byte counts divide evenly:
+
+      ```python
+      weights = 4_000_000
+      other_state = 28_000_000
+      workers = 2
+      other_shard = other_state // workers
+      total = weights + other_state
+      print(weights + other_shard)
+      print(total // workers)
+      # 18000000
+      # 16000000
+      ```
+    problems:
+      [
+        dt-shard-basics,
+        dt-shard-example,
+        dt-shard-template,
+        dt-shard-code,
+        dt-shard-peak,
+        dt-shard-adam,
+      ]
+  - id: dt-model
+    key_prereqs: [pretraining]
+    title: Split the model's computation
+    tldr: |
+      - Workers can compute different pieces of the same layer.
+      - They can also compute different groups of layers and pass results between them.
+      - Passing smaller batches through those groups lets workers overlap their work.
+    explain: |
+      ### Two ways to divide the work
+
+      **Model parallelism** assigns different pieces of a model's computation to different workers. **Tensor parallelism** divides the computation inside a layer. For example, workers can keep different columns of a weight matrix and multiply the same input by their own columns. Each computes a different piece of the output. If the next computation needs the whole output on every worker, an all-gather puts those pieces together. Exchanging the pieces can take time at every split layer.
+
+      **Pipeline parallelism** assigns successive groups of whole layers, called **stages**, to different workers. A **microbatch** is a smaller group of examples inside a batch. The first stage can work on the next microbatch while the second stage uses the activations from the first. Backpropagation sends gradients back across stage boundaries. All the microbatches in one batch contribute to a single update.
+
+      ### The time spent waiting
+
+      The picture shows a forward pass with two stages and three microbatches, A, B and C. Each stage takes one time slot per microbatch and starts whenever its inputs are ready. Stage 2 waits in slot 1, and stage 1 waits in slot 4.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 124" aria-label="A four-slot timeline for two stages. Stage 1 runs A, B, C, then waits. Stage 2 waits, then runs A, B, C. During slots 2 and 3, both stages work.">
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717" text-anchor="middle">
+      <text x="121" y="24">Slot 1</text><text x="187" y="24">Slot 2</text><text x="253" y="24">Slot 3</text><text x="319" y="24">Slot 4</text>
+      <path d="M8 38 H356 M8 78 H356" stroke="#d4d4d4"/>
+      <text x="43" y="64">Stage 1</text><text x="121" y="64">A</text><text x="187" y="64">B</text><text x="253" y="64">C</text><text x="319" y="64" fill="#737373">Wait</text>
+      <text x="43" y="104">Stage 2</text><text x="121" y="104" fill="#737373">Wait</text><text x="187" y="104">A</text><text x="253" y="104">B</text><text x="319" y="104">C</text>
+      </g></svg>
+      ```
+
+      This idle time is the **pipeline bubble**. If there are $p$ stages, each doing one microbatch per slot, the first microbatch takes $p$ slots to reach the end. Each of the other $m-1$ microbatches finishes one slot later, where $m$ is the total number of microbatches. Each stage works in $m$ of those slots and waits in $p-1$, so its idle fraction is:
+
+      $$\frac{p-1}{m+p-1}.$$
+
+      This also describes a schedule that runs all forward microbatches and then reverses the flow for backpropagation, if the stages take equal time within each pass and we ignore communication time. More microbatches reduce the idle fraction in this model; uneven stages or slow transfers can add idle time in practice.
+    worked: |
+      Let's split our text model into two consecutive groups of layers and compare one and three microbatches.
+
+      1. **Run one microbatch.** Only one stage can work at a time, so each stage waits for one of the two slots.
+
+         $$\frac{2-1}{1+2-1}=\frac12.$$
+
+      2. **Run three microbatches.** Each stage still waits for just one slot, and both stages work in the middle two slots.
+
+         $$\frac{2-1}{3+2-1}=\frac14.$$
+
+      With three microbatches, each stage spends a smaller fraction of its time waiting.
+
+      In Python, the loop prints the idle fraction for each of the two microbatch counts:
+
+      ```python
+      stages = 2
+      for microbatches in [1, 3]:
+          idle = stages - 1
+          slots = microbatches + idle
+          print(idle / slots)
+      # 0.5
+      # 0.25
+      ```
+    problems:
+      [
+        dt-model-basics,
+        dt-model-example,
+        dt-model-template,
+        dt-model-code,
+        dt-model-width,
+        dt-model-work,
+      ]
+final: dt-explain-choice
+summary: |
+  - For $N$ parameters at $b$ model-state bytes per parameter, the state takes $S=N b$ bytes before activations and temporary storage.
+  - Replicated data parallelism splits the batch across full model copies. An all-reduce gives every worker the combined gradients it needs for the same update.
+  - ZeRO stages split the optimizer state, gradients and parameters in turn. Stage 3 gathers working weights when a layer needs them.
+  - Tensor parallelism splits computation within a layer; pipeline parallelism splits consecutive layers. With equal stage times and no transfer time, the pipeline's idle fraction is $(p-1)/(m+p-1)$ for $p$ stages and $m$ microbatches.
+
+  **Next:** Supervised fine-tuning uses examples of desired replies to adapt the pretrained text model.
