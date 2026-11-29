@@ -519,7 +519,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 3
-    prompt: Requests arrive at an inference endpoint at a constant rate of $\lambda={{= lam}}$ requests per minute, so the waiting time $T$ (in minutes) until the next request follows an exponential($\lambda$) distribution. What is the probability $P(T \le {{= t}})$ that the next request arrives within ${{= t}}$ minutes? Give your answer to three decimal places and round only at the end.
+    prompt: Requests arrive independently at an inference endpoint at a constant average rate of $\lambda={{= lam}}$ requests per minute, so the waiting time $T$ (in minutes) until the next request follows an exponential($\lambda$) distribution. What is the probability $P(T \le {{= t}})$ that the next request arrives within ${{= t}}$ minutes? Give your answer to three decimal places and round only at the end.
     params:
       lam:
         min: 1
