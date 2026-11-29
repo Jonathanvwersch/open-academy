@@ -7,8 +7,8 @@ _spec.loader.exec_module(_reference)
 
 
 def attention(q, k, v):
-    scores = q @ k.transpose(-2, -1) / q.shape[-1] ** 0.5
-    weights = scores.softmax(dim=-1)
+    scores = q @ k.swapaxes(-1, -2) / q.shape[-1] ** 0.5
+    weights = _reference.softmax(scores)
     return weights @ v, weights
 
 

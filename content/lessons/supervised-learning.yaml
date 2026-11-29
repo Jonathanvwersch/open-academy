@@ -4,26 +4,28 @@ objective: |
   **Goal:** for any prediction problem, name its inputs, target, model and parameters, score predictions with squared error and average loss, and explain why training picks the parameters with the smallest average loss and then checks the model on examples it didn't learn from.
 recap:
   - concept: what-is-ml
-    text: "Machine learning gets a computer to do a task by choosing a rule, called a model, to fit examples, instead of having a person write the rule. Learning means choosing the values of the model's adjustable numbers."
+    text: "Machine learning uses data or experience to improve performance on a task. One way to learn is to fit a model's adjustable numbers to examples."
 where_this_fits: |
   ### What is supervised learning?
 
-  Supervised learning is learning a rule from examples whose correct answers are already known. Each example pairs what we know, such as a house's size, with the answer we want, such as the price it sold for, and the computer adjusts its rule until its guesses come as close to those answers as it can.
+  Supervised learning fits a model to examples that pair inputs with known targets. The model learns to predict the target from the input. For example, we can use past sales that pair house sizes with sale prices to learn a rule for predicting prices.
 
-  Why do we need to spell this out? "Make the predictions close to the real prices" is something a person understands, but a computer can't act on it. It has to be told exactly what goes in, what should come out, which numbers it may change, and how to score a guess. This lesson builds that exact setup, and every model in the course is trained inside it.
+  Why do we need to spell this out? To turn "make the predictions close to the real prices" into a task a computer can do, we need to say what goes in, what should come out, which numbers it may change, and how to score a prediction.
 knowledge_points:
   - id: sl-inputs-targets
     key_prereqs: []
     title: "Name the inputs, target and model"
 
     tldr: |
-      - The input is what we know, like a house's size, and the target is the answer we want, like its price.
+      - An input contains the features the model uses, like a house's size. The target is the known outcome for that example, like its sale price.
       - A model is a rule that turns the input into a guess, called a prediction.
       - The rule's adjustable numbers are called parameters, and learning means choosing them well.
     explain: |
       ### A rule for pricing houses
 
-      Let's start with a problem we'll keep for the whole lesson. We have records of past house sales, each with a size and the price it sold for, and we want a rule that prices a house for sale now. Prices are in thousands of pounds.
+      A **model** is a function that takes an **input** and returns a **prediction**. Its **features** are the values it uses to make that prediction. **Training** means fitting the rule to examples. Each example's **target**, also called the **training label**, is the known answer that the fitted rule should predict.
+
+      We have records of five house sales. The feature is size, and the target is sale price, recorded in thousands of pounds. We'll start with one of the sales.
 
       Here's one rule we could try: multiply the size in square metres by 3, then add 50. Take a 100 m² house that sold for 370, meaning £370,000:
       $$
@@ -66,7 +68,7 @@ knowledge_points:
 
       ### The parts, in general
 
-      **Supervised learning** fits a rule to a **dataset** of examples, each a pair $(x,y)$. The **input** $x$ is what we know when we make a prediction, here the size. The **target** $y$ is the answer we want, known for every example in the dataset, here the sale price. The **model**, written $f_\theta$, is the rule that turns an input into a prediction $\hat y$ ("y-hat"). Here $\theta$ ("theta") stands for its adjustable numbers, called its **parameters**. Our model is
+      **Supervised learning** fits a model to a **dataset** of input-target pairs $(x,y)$. The model takes input $x$ and predicts $\hat y$ ("y-hat"), which we can compare with target $y$. We write the model as $f_\theta$, where $\theta$ ("theta") stands for its adjustable numbers, called **parameters**. Our model is
 
       $$\hat y=w\times\text{size}+b,$$
 
@@ -95,7 +97,7 @@ knowledge_points:
       - slp-input-target
   - id: sl-measuring-error
     key_prereqs: []
-    title: "Score one prediction"
+    title: "Measure how far a prediction misses"
 
     tldr: |
       - The error is the prediction minus the target, so it says how far a guess missed and in which direction.
@@ -104,9 +106,9 @@ knowledge_points:
     explain: |
       ### How wrong is one guess?
 
-      Setting A ($w=3$, $b=50$) priced the 100 m² house at 350 when it sold for 370. To improve, the computer needs "how wrong" as one number that it can try to make smaller. Which number should that be?
+      A **loss function** maps a prediction and its target to a number called the **loss**. It scores how poorly the prediction matches the target, so smaller is better. Setting A ($w=3$, $b=50$) predicted 350 for a house that sold for 370. How should we score that miss?
 
-      The obvious first try is the **error**, the prediction minus the target. Add two past sales: an 80 m² house that sold for 280, and a 120 m² house that sold for 400. Number the houses by size, 80, 100 and 120 m², and work out Setting A's errors:
+      The obvious first try is the **error**, the prediction minus the target. Add two past sales: an 80 m² house that sold for 280, and a 120 m² house that sold for 400. We'll list the houses from smallest to largest and work out Setting A's errors in that order.
       $$
       \begin{aligned}
       (\hat y_1,\hat y_2,\hat y_3)&=(3\times80+50,\ 3\times100+50,\ 3\times120+50) &&\text{use Setting A}\\
@@ -115,11 +117,11 @@ knowledge_points:
       10-20+10&=0 &&\text{add the signed errors}
       \end{aligned}
       $$
-      The total looks perfect because the high misses cancel the low one.
+      The errors add to zero because the high guesses cancel the low one.
 
       ### Squaring each error
 
-      Squaring fixes this, because the square of a negative number is positive. The curve shows each possible error squared. Errors of $+10$ and $-10$ both score 100, and the error of $-20$ scores 400.
+      Squaring fixes this, because the square of a negative number is positive. Errors of $+10$ and $-10$ both score 100, and the error of $-20$ scores 400. The open dot at $-10$ shows an error we didn't observe, so we can compare it with $+10$.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" aria-label="The curve squared error equals error squared, for errors from minus 25 to 25, with points at error plus 10 scoring 100 and error minus 20 scoring 400, and a hollow point at minus 10 also scoring 100">
@@ -145,15 +147,15 @@ knowledge_points:
       </svg>
       ```
 
-      Squaring also makes big misses count much more. Doubling a miss from 10 to 20 multiplies its score by four, from 100 to 400. That's usually what we want, because one big mistake tends to hurt more than two small ones.
+      Squaring gives large misses extra weight. Doubling a miss from 10 to 20 multiplies its score by four, from 100 to 400. This suits tasks where one large miss matters more than two smaller ones, such as estimates used to set a budget.
 
-      A **loss** is a rule that gives a prediction a score, and the worse the prediction, the bigger the score. The **squared error** is the loss
+      The **squared error** is the loss
 
       $$L(\hat y,y)=(\hat y-y)^2,$$
 
       where $L$ stands for the loss, $\hat y$ for the prediction and $y$ for the target. Another loss is the **absolute error**, the miss with its sign dropped. It also stops misses cancelling, but a miss twice as big scores only twice as much.
 
-      Be careful not to read a signed total of zero as a perfect model. Large misses can balance too.
+      Be careful when the errors add to zero. High and low guesses can cancel even when every guess is wrong.
     worked: |
       Let's score Setting A ($w=3$, $b=50$) on our three past sales.
 
@@ -204,7 +206,7 @@ knowledge_points:
 
       ### Trying different values of b
 
-      Hold $w$ at 3 and try other values of $b$. Each dot shows the average squared error for one setting. With $b=40$, every prediction drops by 10:
+      Keep $w$ at 3 for this comparison so we can see what changing only $b$ does. Each dot shows the average squared error for one setting. With $b=40$, every prediction drops by 10:
       $$
       \begin{aligned}
       (10-10,\ -20-10,\ 10-10)&=(0,-30,0) &&\text{lower each error}\\
@@ -244,7 +246,7 @@ knowledge_points:
 
       ### The training formula
 
-      Let's write the average as a formula. Number the houses 1, 2 and 3, and call house $i$'s input $x_i$ and its target $y_i$. The model predicts $f_\theta(x_i)$ for it, so its loss is $L\big(f_\theta(x_i),y_i\big)$, which we'll shorten to $L_i$. For our three houses, the average is $\frac13(L_1+L_2+L_3)$.
+      Number the houses 1, 2 and 3. The little index $i$ says which house we're talking about: $x_i$ is its input and $y_i$ is its target. Call its loss $L_i$. To get it, compare the prediction $f_\theta(x_i)$ with $y_i$. The average for three houses is $\frac13(L_1+L_2+L_3)$.
 
       A dataset with $n$ examples would need $n$ terms, so we use $\sum_{i=1}^{n}$, which means "add up what follows for $i=1,2,\ldots,n$". The **average loss** is
 
@@ -276,7 +278,25 @@ knowledge_points:
       4. **Average Setting B's squared errors.** The big miss on house 1 dominates.
          $$\frac{70^2+10^2+10^2}{3}=\frac{4900+100+100}{3}=1700$$
 
-      Since $200<1700$, training prefers Setting A, even though Setting B was closer on house 2. Trying a few settings can't prove which is best, but a calculation beyond this lesson shows that no choice of $w$ and $b$ beats 200 here, so $\theta^\star=(3,50)$. Real models have too many parameters to check by hand, and gradient descent, a method later in Week 1, searches for the best setting automatically.
+      Setting A wins, $200<1700$, even though B was closer on house 2. To see why no setting beats A, change its weight by $u$ and its bias by $v$. An error $r$ at area $x$ becomes $r+ux+v$. Look at the part of the squared error that mixes the old error with the change:
+
+      $$
+      \begin{aligned}
+      (r+ux+v)^2 &= r^2+2r(ux+v)+(ux+v)^2 &&\text{square the sum}\\
+      2r(ux+v) &= 2u(rx)+2vr &&\text{distribute the product}
+      \end{aligned}
+      $$
+
+      The mixed parts cancel across the houses: the errors sum to zero, and so do the size-weighted errors.
+
+      $$
+      \begin{aligned}
+      10-20+10 &= 0 &&\text{add the errors}\\
+      80(10)+100(-20)+120(10) &= 0 &&\text{add the errors times areas}
+      \end{aligned}
+      $$
+
+      Only the squares $(ux+v)^2$ are added to the old loss. The average can't fall below 200, so $\theta^\star=(3,50)$. Later we'll use gradient descent to improve settings without trying them by hand.
     problems:
       - sl-training-loss-basics
       - slp-why-every-house
@@ -287,18 +307,17 @@ knowledge_points:
       - slp-recover-loss
   - id: sl-new-data-targets
     key_prereqs: []
-    title: "Test on new houses, and target types"
+    title: "Test predictions on new houses"
 
     tldr: |
-      - A model is only useful if it works on examples it never learned from.
-      - So we keep some examples back from training and score the model on those.
-      - When the answer is a category, like yes or no, we can't subtract answers, so we need a different loss.
+      - We reserve some examples to check how well a trained model predicts on new data.
+      - Regression predicts a numerical quantity. Classification predicts a category, such as yes or no.
     explain: |
       ### Scoring houses the model hasn't seen
 
-      Training made the average loss small on our past sales. But the point is to price houses that haven't sold yet, so how do we check that?
+      **Held-out data** consists of examples we set aside before fitting the model. We use them to check how well the resulting rule predicts on new houses.
 
-      We keep some sales back. The three sales we've used so far are the ones we judged $w$ and $b$ on, so we call them the **training** sales. Two more, a 90 m² house that sold for 330 and a 110 m² house that sold for 360, play no part in choosing $w$ and $b$, so we only score Setting A on them. Its average squared error is 200 on the training sales and 250 on the held-back sales. The second number is the fair guide, because those houses are new to the model, just like a house for sale today.
+      We used three training sales to choose $w$ and $b$. We held out the other two: a 90 m² house that sold for 330 and a 110 m² house that sold for 360. Setting A's average squared error is 200 on the training sales and 250 on the held-out sales. If those held-out sales are similar to future sales, their score gives a better guide to performance on new houses.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" aria-label="Five past sales split into three training sales, used to choose w and b with average squared error 200, and two held-back sales, only scored, with average squared error 250">
@@ -324,17 +343,17 @@ knowledge_points:
       </svg>
       ```
 
-      Be careful not to take a small training loss as proof that a model works. The parameters were chosen to make the training loss small, so it flatters the model. Only sales the model never learned from show how it does on new houses.
+      Be careful not to take a small training loss as proof that a model works. The parameters were chosen to make the training loss small. To check predictions for new houses, we score examples that played no part in fitting the model.
 
       ### Numbers or categories
 
-      So far our target has been a number, a price. But sometimes the answer we want is a category, such as whether a house sold above its asking price, the price its seller asked for. **Regression** predicts a number. **Classification** predicts a **category**, a label from a fixed list.
+      **Regression** predicts a numerical quantity, such as a sale price. **Classification** predicts a category. For instance, the asking price is the amount the seller lists the house for. We could predict whether the house will sell for more than that amount.
 
-      The inputs, such as the size, can stay the same, but the model must now output a label, yes or no. Squared error can't score a label, because we can't subtract "no" from "yes". So classification needs a different loss, which later lessons introduce.
+      The inputs, such as size, can stay the same. For classification, we'll use a loss suited to category predictions. For example, we could score a predicted "yes" or "no" by checking whether it matches the target.
     worked: |
-      Let's check Setting A ($w=3$, $b=50$) on the two held-back sales.
+      Let's check Setting A ($w=3$, $b=50$) on the two held-out sales.
 
-      1. **Predict the held-back houses.** They are 90 m² and 110 m², sold for 330 and 360.
+      1. **Predict the prices of the held-out houses.** They are 90 m² and 110 m², sold for 330 and 360.
          $$3\times90+50=320,\qquad 3\times110+50=380$$
 
       2. **Find their errors.** We subtract each sale price from its prediction.
@@ -360,9 +379,9 @@ knowledge_points:
       - slp-low-training-loss
 final: sl-explain-setup
 summary: |
-  - A supervised problem has inputs $x$, a target $y$ known for every example, and a model $f_\theta$ that predicts $\hat y$. Training changes only its parameters $\theta$, such as a weight and a bias.
-  - A loss scores one prediction. Squared error, $(\hat y-y)^2$, stops misses that are too high and too low from cancelling, and counts big misses much more.
+  - Supervised learning fits a model $f_\theta$ to examples with inputs $x$ and known targets $y$. The model maps $x$ to a prediction $\hat y$.
+  - A loss function scores how poorly a prediction matches its target. Squared error, $(\hat y-y)^2$, prevents positive and negative misses from cancelling and gives larger misses more weight.
   - Training picks the parameters with the smallest average loss on the training examples, $\theta^\star=\arg\min_\theta\frac1n\sum_{i=1}^{n}L\big(f_\theta(x_i),y_i\big)$.
-  - Regression predicts numbers and classification predicts categories, and a model is judged on examples it didn't learn from.
+  - Regression predicts numerical quantities and classification predicts categories. We use held-out examples to estimate how well the model predicts on new data.
 
   **Next:** The vectors lesson shows how to hold a house's several measurements, such as size and bedrooms, in one ordered list.

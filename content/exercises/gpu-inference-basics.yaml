@@ -207,7 +207,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: A delivery robot's computer has 8 GB of memory, where 1 GB is $10^9$ bytes, and its other software already uses 3 GB. It must run a language model in FP16, and the weights may use all the memory that's left. What is the largest number of parameters the model can have, in billions?
+    prompt: A laptop running a local autocomplete model has 8 GB of memory, where 1 GB is $10^9$ bytes, and its other software already uses 3 GB. The autocomplete model stores its weights in FP16 and may use all the memory that's left. What is the largest number of parameters the model can have, in billions?
     answer: 2.5
     tolerance:
       abs: 0.01
@@ -366,7 +366,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: GPU A has 80 GB of memory with a bandwidth of 2 TB/s. GPU B has 48 GB with a bandwidth of 4 TB/s. A model's weights take 16 GB, so they fit on both. On which GPU is one read of all the weights faster, and how long does it take at least?
+    prompt: GPU A has 80 GB of memory with a bandwidth of 2 TB/s. GPU B has 48 GB with a bandwidth of 4 TB/s. A model's weights take 16 GB, so they fit on both. Assume one full read from GPU memory at the stated peak bandwidth and ignore all other work. Which GPU and time describe the faster ideal read?
     options:
       - id: a
         text: GPU B, in 4 ms.
@@ -497,7 +497,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A new GPU can do twice as many FLOP/s as an old one and has the same memory bandwidth. Roughly what happens to the top decode speed for a single conversation with a 16-bit model?
+    prompt: A new GPU can do twice as many FLOP/s as an old one and has the same memory bandwidth. For single-request decode, assume a full read of the 16-bit weights already dominates each step and ignore other traffic. What happens to the weights-only speed ceiling?
     options:
       - id: a
         text: It stays about the same, because reading the weights still takes as long.
@@ -628,7 +628,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: A robot's onboard computer has a memory bandwidth of 200 GB/s. It runs a language model with 1 billion parameters in FP16 to talk to people. Ignoring all memory traffic except the weights, what is the most tokens per second it can generate for one conversation?
+    prompt: A local GPU with 200 GB/s of memory bandwidth runs a chat model with 1 billion FP16 parameters. For one chat session, each output token requires one full read of the weights. Ignoring other traffic and compute, what is the maximum rate in tokens per second?
     answer: 100
     tolerance:
       abs: 0.5

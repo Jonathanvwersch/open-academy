@@ -1,18 +1,18 @@
 concept: fast-attention
 version: 1
 objective: |
-  **Goal:** count the bytes standard attention and a fused attention kernel move to and from GPU memory, and explain how FlashAttention's block-by-block softmax gives exactly the same output.
+  **Goal:** count the bytes standard attention and a fused attention kernel move to and from GPU memory, and explain why FlashAttention's block-by-block softmax computes the same expression in exact arithmetic.
 recap:
   - concept: attention
     text: "Attention scores query $t$ against key $j$ with $s_{tj}=q_t\\cdot k_j/\\sqrt{d_k}$, where $d_k$ is the key width, turns each query's scores into softmax weights $a_{tj}$, and outputs the weighted sum of the values, $o_t=\\sum_j a_{tj}v_j$."
   - concept: arithmetic-intensity
-    text: "Arithmetic intensity counts floating-point operations (FLOPs) per byte moved. Floating-point numbers can represent fractions. Comparing this ratio with the GPU's ops:byte ratio predicts its bottleneck."
+    text: "Arithmetic intensity counts floating-point operations (FLOPs) per byte moved. Comparing this ratio with the GPU's ops:byte ratio predicts its bottleneck."
   - concept: gpu-inference-basics
     text: "An H100 has high-bandwidth memory for weights and smaller, faster on-chip memory for calculations; moving data between them has a speed limit."
 where_this_fits: |
   ### What is a fast attention kernel?
 
-  A fast attention kernel is a GPU program that computes all of attention in one go. It keeps the scores it's working on in the GPU's small on-chip memory, so the full table of scores never goes to main memory. FlashAttention (Dao et al., 2022) is the best-known one.
+  A fast attention kernel computes the attention output in a single GPU program. FlashAttention is one example: it works through blocks of keys, keeping only the current scores and running totals in on-chip memory.
 
   As GPUs for inference showed, a GPU keeps its data in a large main memory, HBM, which is slower to reach than its small on-chip memory. And as Memory-bound vs compute-bound showed, an operation doing fewer FLOPs per byte moved than the GPU's ops:byte ratio spends its time waiting on memory. Attention on a long prompt makes a score for every pair of tokens, and moving those scores through HBM makes it slow.
 knowledge_points:
@@ -21,15 +21,17 @@ knowledge_points:
     title: "Count the bytes attention moves"
 
     tldr: |
-      - Standard attention runs as three separate GPU programs that pass big tables of scores through main memory.
+      - In this example, three programs running on the GPU pass tables of scores and weights through main memory.
       - A longer prompt makes both the arithmetic and those tables grow at the same rate.
       - So the arithmetic per byte stays low, and moving data sets the speed.
     explain: |
       ### Attention as three kernels
 
-      Llama 3 8B runs on an H100 SXM, the server version of the GPU. For a prompt of $T=1{,}000$ tokens, follow one of the model's 32 parallel attention heads that make queries. Each query, key and value vector has width $d_h=128$, called $d_k$ in the recap. The query matrix $Q$, key matrix $K$ and value matrix $V$ each have $T$ rows and $d_h$ columns.
+      Follow one query head of the language model Llama 3 8B on an H100 SXM, the GPU variant whose bandwidth we use. The prompt has $T=1{,}000$ tokens. The query, key and value matrices $Q$, $K$ and $V$ each have $T$ rows and the same width, $d_h=128$. So the key width $d_k$ in the score formula is $d_h$ here.
 
-      A **kernel** is one program that the GPU runs on many compute units at once, each working on part of the data. A kernel's on-chip memory is cleared when it finishes, so its result is written to HBM, and the next kernel reads it back from there. The usual way, which the FlashAttention paper calls standard attention, uses three kernels. The first finds the score table $S$, with $s_{tj}$ in row $t$, column $j$. The second applies softmax to each row of $S$ to give the weight table $P$, which holds the weights $a_{tj}$. The third multiplies $P$ by $V$ to give the outputs $O$, one row per token.
+      A **kernel** is a program the GPU runs across many compute units. Kernels share results in GPU memory. A recent write can still have an on-chip copy, called a cache entry. Reading that copy is a **cache hit**. Assume no hits, so each table is written to and read from main memory (HBM) in full.
+
+      Standard attention here uses three kernels. The first finds the score table $S$, with $s_{tj}$ in row $t$, column $j$. The second applies softmax to each row of $S$ to give the weight table $P$, which holds the weights $a_{tj}$. The third multiplies $P$ by $V$ to give the outputs $O$, one row per token.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 282" aria-label="Standard attention for one head with 1,000 tokens and head size 128 at 16-bit. Kernel 1 reads Q and K, 0.512 MB, and writes S, 2 MB. Kernel 2 reads S, 2 MB, and writes P, 2 MB. Kernel 3 reads P, 2 MB, and V, 0.256 MB, and writes O, 0.256 MB. The total is 9.024 MB, of which 8 MB is S and P. Sizes are in MB, where 1 MB is 1,000,000 bytes">
@@ -69,7 +71,7 @@ knowledge_points:
 
       ### Longer prompts stay memory-bound
 
-      Finding $S$ multiplies $Q$ by $K$ turned on its side, a $(T\times d_h)$ matrix times a $(d_h\times T)$ one. Each of the $T^2$ scores has $d_h$ terms. Count a multiply and an add per term, about $2d_h$ operations per score. The product $PV$ has $Td_h$ outputs with $T$ terms each, so costs about the same. We ignore softmax here. When $T$ is much bigger than $d_h$, the tables dominate the bytes:
+      To find $S$, take each query's dot product with each key. For $T^2$ dot products with $d_h$ terms each, counting a multiply and add per term gives about $2T^2d_h$ FLOPs. The product $PV$ has $Td_h$ outputs with $T$ terms each, so costs about the same. We omit the smaller softmax cost here. When $T$ is much bigger than $d_h$, the tables dominate the bytes:
 
       $$
       \begin{aligned}
@@ -80,7 +82,7 @@ knowledge_points:
       \end{aligned}
       $$
 
-      FLOPs and bytes both grow like $T^2$. Their ratio levels off near $64$, below the H100 SXM's ops:byte ratio of about $300$ FLOPs per byte. Longer prompts stay memory-bound.
+      FLOPs and bytes both grow like $T^2$. Their ratio approaches $64$ FLOPs per byte, below the H100's ops:byte ratio of about $300$ ($1{,}000$ TFLOP/s at 16-bit precision divided by $3.35$ TB/s). With this three-kernel traffic estimate, longer prompts stay memory-bound.
     worked: |
       Let's count the traffic of standard attention for our head, with $T=1{,}000$ tokens, $d_h=128$ and $b=2$ bytes per number. A TB is $10^{12}$ bytes, and a TFLOP is $10^{12}$ floating-point operations. We'll use the H100's figures rounded to $1{,}000$ TFLOP/s and $3.35$ TB/s.
 
@@ -102,7 +104,7 @@ knowledge_points:
          $$I=\frac{5.12\times10^{8}}{9.024\times10^{6}}\approx56.7.$$
          That's about $56.7$ FLOPs per byte. It's below $64$ because at this $T$ the $4Td_h$ inputs and outputs still add about 11% of the bytes.
 
-      6. **Compare the two times.** To keep it simple, we time this head as if it had the whole GPU to itself. Llama 3 8B lets groups of four query heads share one set of keys and values (grouped-query attention, 8 key-value heads), but we count each query head with its own copy of $K$ and $V$. Then the other heads do the same work, so the ratio of the two times holds for the whole layer. Sharing $K$ and $V$ would change it only a little, because they are a small share of the bytes. A microsecond is $10^{-6}$ seconds. Moving the bytes at $3.35$ TB/s takes about $2.69$ microseconds, while the maths at $1{,}000$ TFLOP/s takes $0.512$ microseconds.
+      6. **Compare the two times.** Use the GPU's peak rates for this head to compare its shortest possible compute and read times. A microsecond is $10^{-6}$ seconds. Moving the bytes at $3.35$ TB/s takes about $2.69$ microseconds, while the maths at $1{,}000$ TFLOP/s takes $0.512$ microseconds. This comparison is for one head alone, so it does not predict the time for a whole layer.
          $$\frac{9.024\times10^{6}}{3.35\times10^{12}}\approx2.69\times10^{-6}\text{ s}.$$
 
       So moving the data takes about five times as long as the maths, which is what an intensity of $56.7$, well below $300$, predicts.
@@ -140,22 +142,22 @@ knowledge_points:
       \end{aligned}
       $$
 
-      The saving grows with the prompt.
+      The longer the prompt, the more memory traffic the fused kernel can avoid.
 
       ### Working in blocks
 
-      But on-chip memory is small. An H100 SXM has 132 compute units, called streaming multiprocessors or SMs, and each has $233{,}472$ bytes of its own on-chip shared memory. A kernel splits its work among many **threads**, small sequences of instructions that each do one part. The GPU runs the threads in groups. Each group runs on one SM, and its threads share data through that SM's shared memory. One group can use at most $232{,}448$ bytes of it. Our head's $K$ alone is $256{,}000$ bytes, so it doesn't fit.
+      On-chip memory is small. An H100 has 132 compute units, called streaming multiprocessors or SMs. A kernel splits work among **groups of threads**. A thread is a short sequence of instructions. Each group runs on one SM and can share at most $232{,}448$ bytes of on-chip memory. Our head's $K$ alone is $256{,}000$ bytes, so it doesn't fit.
 
-      So the kernel works in blocks of, say, 128 rows. It gives each block of queries to one group of threads, whose SM loads that block once. Then the SM brings in $K$ and $V$ one block at a time, computes the scores between its queries and that key block, uses the scores to update a running output, then throws the scores away. The next step shows how that update works. After the last key block, it writes its rows of $O$. The key and value blocks, the running output and the $128\times128$ table of scores for the current blocks are each about the size of a query block:
+      The kernel works in blocks of 128 rows. Each group loads one block of queries, then reads blocks of keys and values one at a time. It adds each block's contribution to running totals and throws the scores away. The next step shows how those totals give the final output. The block of scores happens to match the input block sizes here because both the block length and head width are 128:
 
       $$
       \begin{aligned}
-      \text{query block bytes}&=128\times128\times2=32{,}768 &&\text{count rows, columns and bytes per number}\\
-      \text{total bytes}&\approx5\times32{,}768\approx164{,}000 &&\text{allow space for five blocks}
+      \text{query block bytes}&=128\times128\times2=32{,}768 &&\text{two bytes per entry}\\
+      \text{total bytes}&\approx5\times32{,}768\approx164{,}000 &&\text{allow for five blocks}
       \end{aligned}
       $$
 
-      This fits. With $T=1{,}000$ there are 8 query blocks, the last with only 104 rows, and the picture draws four. Other SMs work on the other blocks and heads at once.
+      The five blocks hold queries, keys, values, scores and output. They fit. The 1,000 query rows fill seven 128-row blocks and part of an eighth. The picture shows only four blocks. Other SMs handle the other blocks and heads.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" aria-label="Left, HBM holds Q, K, V and O for one head, each split into four blocks of rows. Right, the on-chip memory of one SM holds query block 1, loaded once, key block 2 and value block 2, brought in one block at a time, the scores for this pair of blocks, and the running output, which is written once to block 1 of O">
@@ -222,12 +224,12 @@ knowledge_points:
 
     tldr: |
       - Softmax divides by a total over every key, which isn't known until the last block.
-      - So we keep two running totals, one for the weights and one for the weighted values.
-      - Dividing one total by the other at the end gives exactly the same output as doing all the keys at once.
+      - So we keep two running totals, one for the exponentials of the scores and one for the values multiplied by those exponentials.
+      - With exact arithmetic, dividing the totals gives the same result as doing all the keys at once.
     explain: |
-      ### The total that comes last
+      ### Why softmax needs a total across blocks
 
-      Let's follow one query, so we can drop the subscript $t$ and write its scores as $s_j$ and the keys' values as $v_j$. Softmax gives key $j$ the weight $e^{s_j}/\ell$, where $\ell$ is the total of the exponentials of all $T$ scores. But an SM working through key blocks has only seen some of the keys. How can it weigh their values before it knows the total?
+      Let's follow one query, so we can drop the subscript $t$ and write its scores as $s_j$ and the value vectors at the same positions as $v_j$. Softmax gives key $j$ the weight $e^{s_j}/\ell$, where $\ell$ is the total of the exponentials of all $T$ scores. But an SM working through key blocks has only seen some of the keys. How can it weigh their values before it knows the total?
 
       ### Divide once at the end
 
@@ -235,9 +237,9 @@ knowledge_points:
 
       $$o=\frac{\sum_{j=1}^{T}e^{s_j}v_j}{\sum_{j=1}^{T}e^{s_j}}.$$
 
-      The top and the bottom are both plain sums, and a sum can be added up a few terms at a time. So the kernel keeps two running totals for each query. One is $\ell$, the sum of $e^{s_j}$ over the keys seen so far. The other is $u$, the sum of $e^{s_j}v_j$. Like a value, $u$ is a vector of $d_h$ numbers, and dividing it by $\ell$ divides each of them. Each new block adds its own terms to both. After the last block, the output is $u/\ell$. This way of computing softmax is called **online softmax**, because it updates its totals as each block arrives. The kernel never stores the weights $P$; it builds the output directly.
+      Both sums can be added a block at a time, so the kernel keeps two totals per query. One is $\ell$, the sum of $e^{s_j}$ over the keys seen so far. The other is $u$, the sum of $e^{s_j}v_j$. The vector $u$ has $d_h$ entries; divide each by $\ell$. Each new block adds its own terms to both. After the last block, the output is $u/\ell$. This is **online softmax**: it updates its totals as each block arrives. The kernel builds the output directly without storing the weight table $P$.
 
-      It's exact: the maths is the same as softmax on the whole row, with the additions done in a different order. Computers round each sum slightly, so only the last digits can differ. FlashAttention computes exact attention this way.
+      Without rounding, online softmax gives the same output as processing all the keys together. Computers round intermediate results. Adding the terms in different orders can change which sums get rounded. Another problem is that a large score can produce an exponential too big to store. The next step shows how FlashAttention avoids that problem.
 
       ### Four keys in two blocks
 
@@ -311,9 +313,9 @@ knowledge_points:
     explain: |
       ### Big scores break the exponential
 
-      Online softmax adds up $e^{s_j}$, and exponentials grow very fast. A number too big for its format turns into infinity, which is called **overflow**. In FP16, a common 16-bit format, the largest number is $65{,}504$. $e^{11}\approx59{,}874$ fits, but $e^{12}\approx162{,}755$ doesn't, so a score of $12$ would ruin the output.
+      Under the default round-to-nearest mode, **overflow** occurs when a result is too large in magnitude to round to a finite number in the chosen format. For example, in 16-bit floating point (FP16), the largest finite value is $65{,}504$. The value $e^{11}\approx59{,}874$ rounds to a finite value, but $e^{12}\approx162{,}755$ rounds to infinity. Computing softmax directly on large scores can therefore fail.
 
-      Subtracting the same number $c$ from every score leaves each weight unchanged. Here $k$ runs over all keys:
+      Subtracting the same number $c$ from every score leaves each weight unchanged. We use $j$ for the key being weighted and $k$ to sum over all keys.
 
       $$
       \begin{aligned}
@@ -344,11 +346,19 @@ knowledge_points:
 
       The sums run over the keys in the new block. Rescaling shrinks both old totals by the same factor, so it doesn't change their ratio. FlashAttention does this for each query row.
 
-      ### Limitations of fast attention kernels
+      ### How blocking changes the traffic
 
-      A fused kernel must move at least $4Td_h$ numbers. A real kernel reads every block of $K$ and $V$ again for each block of queries, so it reads more. The FlashAttention paper shows that the extra traffic of a blocked kernel shrinks as the on-chip memory grows, because bigger blocks mean fewer passes over the data. But the $T\times T$ tables still never go to HBM. So the earlier $1.024$ MB and intensity of $500$ are best cases.
+      With no cache hits, our eight query blocks read all of $K$ and $V$ eight times.
 
-      Fusion doesn't cut any FLOPs either. The matrix multiplies still cost $4T^2d_h$ FLOPs, and the extra softmax work is small, so doubling a long prompt still makes attention about four times slower. PyTorch's `scaled_dot_product_attention`, in `torch.nn.functional`, picks a kernel itself. On GPUs that support it, that can be a FlashAttention kernel.
+      $$\begin{aligned}
+      Q\text{ read and }O\text{ write}&=0.512\text{ MB} \\
+      K,V\text{ reads}&=8\times0.512=4.096\text{ MB} \\
+      \text{total}&=0.512+4.096=4.608\text{ MB}.
+      \end{aligned}$$
+
+      Bigger query blocks can reduce rereads if they still fit on chip. The kernel also avoids writing the full score and weight tables to HBM.
+
+      The matrix multiplies still cost $4T^2d_h$ FLOPs in this model. At fixed head width, doubling the prompt quadruples that work. Actual time depends on memory traffic, the hardware and how well the kernel uses it. For finite scores, subtracting the running maximum keeps every exponential at most one. Even when each exponential fits, a sum of many terms may still overflow in its accumulator.
     worked: |
       Let's run the four keys again, with scores $0$, $0$, $1$ and $1$ and values $1$, $3$, $2$ and $4$, this time keeping a running largest score $m$.
 
@@ -379,9 +389,9 @@ knowledge_points:
       - fa-max-transfer
 final: fa-explain
 summary: |
-  - Standard attention runs as three kernels that pass the $T\times T$ score and weight tables through HBM, so it moves $4Td_h+4T^2$ numbers and its arithmetic intensity stays below $d_h/b$, which is $64$ FLOPs per byte at 16-bit with $d_h=128$.
+  - In our three-kernel traffic model, each intermediate table makes one round trip to HBM. This gives $4Td_h+4T^2$ numbers moved and intensity below $d_h/b$, or $64$ FLOPs per byte at 16-bit with $d_h=128$.
   - A fused kernel keeps the scores on chip and needs to move as few as $4Td_h$ numbers, which is $1+T/d_h$ times fewer, so its intensity can reach $T/b$.
-  - It works on blocks of queries and keys, keeping a running sum $\ell$ of exponentials and a running sum $u$ of exponential-weighted values, and outputs $u/\ell$ after the last block, which is exactly softmax attention.
+  - Online softmax keeps a running exponential sum $\ell$ and weighted-value sum $u$. Their final ratio $u/\ell$ gives the standard softmax attention result in exact arithmetic. Floating-point results can differ.
   - To stop exponentials overflowing, it subtracts a running largest score $m$ and multiplies $\ell$ and $u$ by $e^{m-m_{\text{new}}}$ whenever that score grows.
 
   **Next:** The quantisation lesson stores numbers in fewer bytes each, which cuts memory traffic for the model's learned parameters as well.

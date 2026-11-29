@@ -3,18 +3,16 @@ version: 1
 objective: |
   **Goal:** estimate how much GPU memory a model's weights need at FP32, FP16 and INT8, and explain why the speed of reading those weights from GPU memory sets the top speed of decoding.
 recap:
-  - concept: pytorch-basics
-    text: "A PyTorch tensor is an array of numbers with a shape and a data type, its `dtype`. Decimal numbers are stored as `torch.float32` unless we ask for another type."
   - concept: arithmetic-intensity
     text: "Arithmetic intensity is FLOPs per byte moved; if it is below the GPU's ops:byte ratio, memory movement rather than arithmetic limits speed."
 where_this_fits: |
   ### What does a GPU do during inference?
 
-  A GPU (graphics processing unit) is a chip with thousands of calculators working together and its own memory for model weights.
+  A GPU (graphics processing unit) is a chip with many arithmetic units working in parallel and its own memory for model weights.
 
-  We'll check whether the weights fit and how memory speed limits decoding for a chat assistant that serves Llama 3 8B, a language model anyone can download, on one NVIDIA H100 SXM GPU, the version that mounts directly on the server's board.
+  We'll check whether the weights fit and how memory speed limits decoding for a chat assistant that runs the 8-billion-parameter model Llama 3 8B on one NVIDIA H100 SXM GPU. That tells us whether one GPU is enough and how quickly it can serve a reply.
 
-  In the lesson on arithmetic intensity, we learned that an operation's arithmetic intensity $I$ is the FLOPs it does per byte it moves to or from GPU memory. When $I$ is below the GPU's ops:byte ratio (peak FLOP/s ÷ memory bandwidth, about 300 for an H100), the operation is memory-bound.
+  Once a model fits, its arithmetic intensity tells us how much maths it does for each byte moved. The GPU's ops:byte ratio divides its peak operations per second by the number of bytes it can read per second. Below that ratio, reading data takes longer than the arithmetic.
 knowledge_points:
   - id: gib-model-memory
     key_prereqs: [arithmetic-intensity]
@@ -27,7 +25,7 @@ knowledge_points:
     explain: |
       ### Bytes per number
 
-      Every weight in a model, also called a parameter, is a number, and the GPU stores each number in a fixed number of bytes. How many depends on the number format, which is called its **precision**. A byte is 8 bits, so a 16-bit format takes 2 bytes. We write $b$ for the bytes per number.
+      A **number format** specifies how bits represent a number. **Precision** describes how finely it can distinguish nearby values. The format sets how much space each model weight takes: a byte is 8 bits, so a 16-bit format takes 2 bytes. We write $b$ for the bytes per number.
 
       | Format | Bits | Bytes per number $b$ |
       | --- | --- | --- |
@@ -36,17 +34,17 @@ knowledge_points:
       | FP8 and INT8 | 8 | 1 |
       | INT4 | 4 | 0.5 |
 
-      FP (floating-point) formats store decimals. BF16 can hold much larger and much smaller numbers than FP16, but less precisely. INT formats store whole numbers, and INT4 packs two numbers into each byte. A later lesson shows how to store decimal weights this way. In PyTorch, FP32 is the `dtype` `torch.float32`, FP16 is `torch.float16`, BF16 is `torch.bfloat16` and INT8 is `torch.int8`.
+      FP (floating-point) formats can represent fractions. BF16 and FP16 both use 2 bytes. BF16 covers a wider range, but can store fewer distinct values between 1 and 2. INT formats store whole numbers. INT4 stores two 4-bit integers in each byte. In quantization, a stored integer times a shared scale can approximate a fractional weight.
 
       ### Memory for the weights
 
-      To find the memory a model's weights take, we multiply the number of parameters by the bytes each one uses:
+      If all weights use the same format, the space for the numbers themselves is the parameter count times the bytes per weight. This leaves out temporary outputs and each conversation's saved attention data.
 
       $$\text{weight memory}=N\times b,$$
 
       where $N$ is the number of parameters. We'll write GB for $10^9$ bytes throughout.
 
-      Our running example is a chat assistant serving Llama 3 8B, which has about 8 billion parameters, on one H100 SXM GPU, which has 80 GB of memory. The bars show its weights at three precisions. They also show Llama 3 70B, a bigger model with about 70 billion parameters, at BF16 and INT8. The red line marks 80 GB.
+      Our H100 has 80 GB of memory. The bars show Llama 3 8B's weight memory in three formats. They also show a bigger model with about 70 billion parameters at BF16 and INT8. The red line marks 80 GB.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" aria-label="Bar chart of weight memory against the H100's 80 GB, drawn as a red dashed line. An 8-billion-parameter model takes 32 GB at FP32, 16 GB at BF16 and 8 GB at INT8, all green because they fit. A 70-billion-parameter model takes 140 GB at BF16, a red bar that passes the line, and 70 GB at INT8, a green bar just inside it">
@@ -73,7 +71,7 @@ knowledge_points:
       </svg>
       ```
 
-      - All three sizes of the 8B model are under 80 GB, so it fits at each.
+      - The 8B model's weights fit in 80 GB in all three formats.
       - For the 70-billion-parameter model, compare its weights with the H100's capacity:
         $$\begin{aligned}
         \text{BF16 memory}&=70\times10^9\times2\text{ bytes}=140\text{ GB} &&\text{too large for one H100}\\
@@ -83,7 +81,7 @@ knowledge_points:
 
       ### Room for more than the weights
 
-      Fitting the weights is not enough to serve a model. The GPU also needs memory for each layer's results while it works. Each conversation keeps numbers about its earlier tokens in GPU memory for later steps. These numbers grow as the conversation gets longer. A later lesson measures how much memory they use. So a model that only just fits can serve very few conversations.
+      Fitting the weights is not enough to serve a model. It also needs **working memory** for temporary layer outputs and for each conversation's attention history. The model saves keys and values, two lists of numbers per earlier token and key-value head in each layer. Several query heads can share the same saved pair. The next token reads those earlier pairs to attend to the conversation. The more memory the weights occupy, the less is left for conversation history.
     worked: |
       Let's work out how much memory Llama 3 8B's weights take at FP32, FP16 and INT8, and how much of the H100's 80 GB each one leaves.
 
@@ -101,17 +99,17 @@ knowledge_points:
 
       All three fit on one H100, and each halving of the bytes per number leaves more room for serving conversations.
 
-      PyTorch can count the bytes for us. Here we make one $4096\times4096$ weight matrix, the size of one of Llama 3 8B's matrices, since its model width, the length of each token's vector, is 4096, at each of the three precisions. `torch.zeros(4096, 4096, dtype=...)` makes a tensor of that shape filled with zeros, `w.element_size()` gives the bytes per number and `w.numel()` counts the numbers in the tensor.
+      The same formula can account for individual weight matrices. Try it on an example with 4,096 rows and columns. Multiply the row count by the column count, then by the bytes per weight.
 
       ```python
-      import torch
-      for dtype in [torch.float32, torch.bfloat16, torch.int8]:
-          w = torch.zeros(4096, 4096, dtype=dtype)
-          print(dtype, w.element_size(), w.numel() * w.element_size())
+      weights = 4096 * 4096
+      formats = [("FP32", 4), ("BF16", 2), ("INT8", 1)]
+      for name, bytes_per_weight in formats:
+          print(name, bytes_per_weight, weights * bytes_per_weight)
       # prints three lines:
-      # torch.float32 4 67108864
-      # torch.bfloat16 2 33554432
-      # torch.int8 1 16777216
+      # FP32 4 67108864
+      # BF16 2 33554432
+      # INT8 1 16777216
       ```
 
       The FP32 matrix takes 67,108,864 bytes, about 0.067 GB, and each step down halves it, just as for the whole model.
@@ -138,7 +136,7 @@ knowledge_points:
 
       Llama 3 8B's weights fit in the H100's 80 GB. But where is that memory, and how do the weights reach the parts that do the maths?
 
-      The H100's chip is made of 132 **streaming multiprocessors** (SMs). Each SM is a small processor with its own calculators, including Tensor Cores, which are built to do matrix multiplies fast. Together the SMs can do about 990 trillion 16-bit floating-point operations (FLOPs) per second. FLOPs is a count and FLOP/s a rate. A trillion is $10^{12}$, written T, so that's about 990 TFLOP/s, which we'll round to 1,000 TFLOP/s. Each operation the model runs, such as one matrix multiply, runs on the GPU as a small program called a **kernel**.
+      The H100's chip is made of 132 **streaming multiprocessors** (SMs). Each SM has general arithmetic units and Tensor Cores that specialize in matrix multiplication. Together the SMs can do about 990 trillion 16-bit floating-point operations (FLOPs) per second. A trillion is $10^{12}$, written T, so that's about 990 TFLOP/s, which we'll round to 1,000 TFLOP/s. A **kernel** is a program the GPU runs, for example to multiply two matrices. It can split that work across many SMs.
 
       ### Three levels of memory
 
@@ -168,7 +166,7 @@ knowledge_points:
       </svg>
       ```
 
-      **HBM** (high-bandwidth memory) is the GPU's main memory, 80 GB of chips beside the main chip. The weights live here. The **L2 cache** is 50 MB ($50\times10^6$ bytes) of memory on the chip itself, shared by all the SMs, which keeps copies of recent data. Inside each SM is about 0.5 MB of faster memory still. The SM's registers hold the numbers being worked on. Its L1 cache and its shared memory hold data the SM is about to use. Here "shared" means shared by the calculators inside that one SM. All of this memory on the chip, the L2 cache plus every SM's memory, is called **SRAM**. It's much faster than HBM, but all of it together holds only about a tenth of a gigabyte.
+      **HBM** (high-bandwidth memory) is the GPU's main memory. The weights live in these 80 GB of chips beside the processor. The on-chip **L2 cache** keeps 50 MB of recent data that all SMs can read. Inside each SM are registers for the numbers in use, an L1 cache that keeps copies automatically, and shared memory that a kernel manages explicitly. On-chip memory uses **SRAM** (static random-access memory). It is faster than HBM but holds only about a tenth of a gigabyte across the whole chip.
 
       ### Memory bandwidth
 
@@ -176,7 +174,7 @@ knowledge_points:
 
       $$\text{time}=\frac{\text{bytes moved}}{\text{memory bandwidth}}.$$
 
-      Fewer bytes from HBM means less time. So a kernel runs fastest when it reads each number from HBM once, keeps it in SRAM, and reuses it from there as many times as it can.
+      A kernel can load a block of weights into SRAM and multiply it by several token vectors. This reads the block from HBM once instead of once per token vector.
 
       Be careful not to mix up memory size and bandwidth. The 80 GB says how much fits, and the 3.35 TB/s says how fast it can be read.
     worked: |
@@ -212,9 +210,9 @@ knowledge_points:
     explain: |
       ### Decoding reads every weight
 
-      A chat model writes its reply by **decoding**. Each pass through the model makes one new token, and the next pass needs that token. An operation's **arithmetic intensity** $I$ is the FLOPs it does for each byte it moves to or from GPU memory. A GPU's **ops:byte ratio**, read "ops per byte", is its peak FLOP/s divided by its memory bandwidth. For the H100 it's $1{,}000\times10^{12}/(3.35\times10^{12})\approx300$ FLOPs per byte. When $I$ is below that ratio, the operation is memory-bound, so memory sets its speed.
+      A chat model writes its reply by **decoding**. Each pass through the model makes one new token, and the next pass needs that token. To find the bottleneck, compare decode's **arithmetic intensity** $I$ with the GPU's **ops:byte ratio**. The H100's ratio is $1{,}000\times10^{12}/(3.35\times10^{12})\approx300$ FLOPs per byte. When $I$ is below that ratio, the operation is memory-bound, so memory sets its speed.
 
-      Each pass multiplies one token's vector by every weight matrix. A $(1\times k)$ vector times a $(k\times n)$ matrix costs $2kn$ FLOPs, a multiply and an add per weight. Almost all parameters sit in these matrices, so one token costs about 2 FLOPs per parameter, and nearly every weight must be read from HBM.
+      Each pass multiplies one token's vector by every weight matrix. A matrix with $k$ inputs and $n$ outputs uses about $2kn$ FLOPs per token: one multiply and one add per weight. Almost all parameters sit in these matrices, so one token costs about 2 FLOPs per parameter, and nearly every weight must be read from HBM.
 
       ### Reading time and maths time
 
@@ -224,17 +222,17 @@ knowledge_points:
       \begin{aligned}
       \text{FLOPs}&=2\times8\times10^9=1.6\times10^{10} &&\text{count two operations per parameter}\\
       \text{maths time}&=\frac{1.6\times10^{10}}{1000\times10^{12}}\text{ s}=0.016\text{ ms} &&\text{divide by peak compute rate}\\
-      I&=\frac{1.6\times10^{10}}{1.6\times10^{10}}=1\text{ FLOP per byte} &&\text{divide work by weight bytes}
+      I&=\frac{1.6\times10^{10}\ \text{FLOPs}}{1.6\times10^{10}\ \text{bytes}}=1\text{ FLOP per byte}
       \end{aligned}
       $$
 
-      The GPU reads the next weights while doing maths on earlier ones, so a pass takes as long as the reading. Its intensity is far below 300.
+      The GPU can compute on one block of weights while the next block loads. Assume full overlap, so the slower part sets the step time. Decode's 1 FLOP per byte is far below the GPU's ops:byte ratio of about 300.
 
       One token every 4.78 ms is about 209 tokens/s. So the top decode speed for one conversation is
 
       $$\text{tokens/s}\le\frac{\text{memory bandwidth}}{\text{weight bytes}}=\frac{3.35\times10^{12}}{16\times10^9}\approx209.$$
 
-      To raise it, we need more memory bandwidth or fewer bytes of weights. At INT8 the ceiling doubles to about 419 tokens/s.
+      To raise it, we need more memory bandwidth or fewer bytes of weights. At INT8 the ceiling doubles to about 419 tokens/s, but rounding the weights to fewer values can affect model quality.
 
       ### Sharing one read across a batch
 
@@ -242,13 +240,13 @@ knowledge_points:
 
       $$
       \begin{aligned}
-      \text{batch FLOPs}&=B\times1.6\times10^{10} &&\text{repeat the maths for each conversation}\\
+      \text{batch FLOPs}&=B\times1.6\times10^{10} &&\text{scale by batch size}\\
       \text{maths time}&=B\times0.016\text{ ms} &&\text{scale the single-token time}\\
       I&=\frac{B\times1.6\times10^{10}}{1.6\times10^{10}}=B\text{ FLOPs per byte} &&\text{share one weight read}
       \end{aligned}
       $$
 
-      Until $B$ nears the ops:byte ratio of 300, the step takes about the same time and total tokens/s grows $B$ times. Past that, the maths is slower, the step time grows with $B$, and tokens/s levels off.
+      As $B$ increases, the intensity increases with it. Until it reaches about 300 FLOPs per byte, the step takes about the same time and the server makes $B$ times as many tokens per second. Past that, arithmetic takes longer and the total rate levels off.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" aria-label="Bars drawn to scale for one decode step of Llama 3 8B at BF16 on an H100. For batch sizes 1, 100 and 300, the blue bar for reading the weights is always 4.78 ms long. The orange bar for the maths is 0.016 ms at batch 1, almost invisible, 1.6 ms at batch 100 and 4.8 ms at batch 300, where it just passes the reading">
@@ -275,9 +273,9 @@ knowledge_points:
       </svg>
       ```
 
-      ### Limitations
+      ### Limits of the decode estimate
 
-      These speeds are upper limits. Each conversation also reads its stored data about earlier tokens, and starting each kernel takes a little time, so real systems decode more slowly.
+      These speeds are upper limits. Each conversation also reads its saved keys and values, and starting each kernel takes a little time, so real systems decode more slowly.
     worked: |
       Let's work out how fast Llama 3 8B at BF16 decodes on an H100 when 8 conversations decode together. We'll count only the weights as memory traffic, and use 3.35 TB/s and 1,000 TFLOP/s.
 
@@ -290,7 +288,7 @@ knowledge_points:
       3. **Take the slower of the two.** The GPU reads and computes at the same time, so the step lasts as long as the reading.
          $$\max(4.78,\ 0.128)=4.78\text{ ms}.$$
 
-      4. **Count the tokens per second.** Each 4.78 ms step makes one token for each of the 8 conversations. That's 8 times the single-conversation speed of 209.375 tokens/s, which we rounded to 209.
+      4. **Count the tokens per second.** Each step makes a token for each of the 8 conversations. Multiply the step rate by 8, using the unrounded read time.
          $$\frac{8\times3.35\times10^{12}}{16\times10^9}=1675\text{ tokens/s}.$$
 
       Each conversation still gets about 209 tokens/s, the same as decoding alone, but the GPU now makes 8 times as many tokens in total, because the maths is still far quicker than the reading.
@@ -308,7 +306,7 @@ final: gib-explain-gpu
 summary: |
   - A model's weights take its number of parameters times the bytes per number, $N\times b$: 4 bytes at FP32, 2 at FP16 and BF16, 1 at INT8 and 0.5 at INT4. Llama 3 8B needs 32, 16 and 8 GB at FP32, FP16 and INT8.
   - The weights must fit in the GPU's main memory, HBM (80 GB on an H100), with room left for each conversation's working memory.
-  - The chip's fast SRAM holds only about a tenth of a gigabyte, so the weights stay in HBM, and every number must come from HBM at up to the memory bandwidth (about 3.35 TB/s on an H100).
+  - The chip's fast SRAM holds only about a tenth of a gigabyte, so the weights stay in HBM, and every number must come from HBM at up to the memory bandwidth (about 3.35 TB/s on an H100 SXM).
   - Decoding reads every weight for each token but does only about 2 FLOPs per parameter, so one conversation's speed is at most memory bandwidth divided by weight bytes, about 209 tokens/s for Llama 3 8B at BF16. A batch of $B$ shares each read, so total tokens/s grows about $B$ times until the maths catches up.
 
   **Next:** The next lesson measures each conversation's working memory and adds it to every decode step's memory reads.

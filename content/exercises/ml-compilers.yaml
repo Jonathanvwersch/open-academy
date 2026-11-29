@@ -63,7 +63,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: "In `y = x * 2 + 1`, `x` is a large input tensor and `y` is the result. Assume eager PyTorch runs two kernels, writing the result of `x * 2` to HBM. Combining the kernels would preserve arithmetic order and rounding. Why doesn't eager execution merge them?"
+    prompt: "In `y = x * 2 + 1`, `x` is a large input array and `y` is the result. An eager interpreter dispatches one kernel per primitive and writes the result of `x * 2` to HBM. Combining the kernels would preserve arithmetic order and rounding. Why doesn't this interpreter merge them?"
     options:
       - id: a
         text: When it runs `x * 2`, it hasn't yet seen the `+ 1` that uses the result.
@@ -139,7 +139,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A model compiled with `torch.compile` using its default settings chooses between two branches at the line `if h.mean() > 0:`. Here `h` is a tensor computed earlier in the model, and `h.mean()` returns the average of its entries. What does the compiler do at that line?"
+    prompt: "A toy compiler records array arithmetic but cannot record branches based on computed values. A model averages the entries of array `h`, then uses a Python `if` to check whether that average is positive. What happens at the `if`?"
     options:
       - id: a
         text: It splits the model into separate graphs there, since the branch depends on a value it can't know ahead of time.
@@ -160,7 +160,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: The `if` is a Python decision about which code runs. It chooses a branch using the tensor's mean.
-    solution: The branch depends on the value of `h.mean()`, which isn't known until the model runs. So `torch.compile` splits the model into separate graphs at that line, and it can't fuse across the split.
+    solution: The mean depends on the data, so the toy compiler ends the graph before the branch. Python checks the condition and runs the chosen branch separately.
   - id: mlcp-what-graph-shows
     dimension: conceptual
     type: mc
@@ -407,21 +407,21 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: A robot prepares each camera image with three elementwise steps on every number, run one kernel at a time on its GPU. The image tensor holds 24 million numbers in FP32, at 4 bytes each, and each step reads and writes the whole tensor. How many MB per image would fusing the three steps into one kernel save? Use 1 MB = $10^6$ bytes.
+    prompt: A model normalises each batch of text embeddings in three elementwise passes, each run as a separate GPU kernel. The batch tensor holds 24 million numbers in FP32, at 4 bytes each, and each step reads and writes the whole tensor. How many MB per batch would fusing the three steps into one kernel save? Use 1 MB = $10^6$ bytes.
     answer: 384
     tolerance:
       abs: 0.5
     common_wrong:
       - answer: 576
         category: incorrect_reasoning
-        feedback: That's everything the eager version moves. The fused kernel still reads the image and writes the result, 192 MB.
+        feedback: That's everything the eager version moves. The fused kernel still reads the embeddings and writes the result, 192 MB.
       - answer: 192
         category: math_error
         feedback: That's one read and one write of a 96 MB tensor. Fusion removes two in-between tensors, each written and read.
       - answer: 96
         category: math_error
         feedback: That's the size of one tensor. Count the reads and writes that fusion removes.
-    solution: The tensor is 24 million × 4 bytes = 96 MB. Eager moves $3\times2\times96=576$ MB and fused moves $2\times96=192$ MB, so fusion saves $384$ MB per image.
+    solution: The tensor is 24 million × 4 bytes = 96 MB. Eager moves $3\times2\times96=576$ MB and fused moves $2\times96=192$ MB, so fusion saves $384$ MB per batch.
   - id: mlc-egraph-basics
     dimension: conceptual
     type: mc
@@ -586,7 +586,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: When does equality saturation stop applying rewrite rules?
+    prompt: An e-graph search can stop early at a size or time limit. How can you tell it has actually reached equality saturation for its chosen rules?
     options:
       - id: a
         text: As soon as it finds a version cheaper than the one it started with.
@@ -599,15 +599,15 @@ exercises:
         category: misunderstood_definition
         feedback: Rules are applied again and again, because one rule's additions can let another rule match.
       - id: c
-        text: When no rule adds anything new, or when it hits a size or time limit.
+        text: When applying the chosen rules again adds no nodes or equalities.
         correct: true
-        feedback: At that point the e-graph holds every version the rules can reach, or as many as the limits allow.
+        feedback: A limit can stop the search before that fixed point.
       - id: d
         text: When every group in the e-graph holds only one version.
         correct: false
         category: misunderstood_definition
         feedback: Groups only grow during saturation, because rules add versions and never delete them.
-    solution: Equality saturation applies every rule again and again until none adds anything new, or until a size or time limit stops it. Then extraction picks the cheapest version.
+    solution: Saturation means the chosen rules can no longer add any nodes or equalities. A size or time limit can end the search earlier, with extraction limited to what the search found.
   - id: mlcp-attention-scale-template
     dimension: implementation
     type: numeric
@@ -818,7 +818,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A team compiles and autotunes a vision model's kernels on an H100, then deploys the model on a robot with a small GPU that has less on-chip memory and fewer compute units. What should they do with the tuning?
+    prompt: A team compiles and autotunes an embedding model's kernels on an H100, then deploys it on a smaller inference GPU that has less on-chip memory and fewer compute units. What should they do with the tuning?
     options:
       - id: a
         text: Reuse the H100 results, since a kernel tuned once is fastest on every GPU.
@@ -836,10 +836,10 @@ exercises:
         category: incorrect_reasoning
         feedback: Less on-chip memory, if anything, limits how big a tile can be. The way to know is to measure.
       - id: d
-        text: Autotune again on the robot's GPU, since the best choices depend on the GPU.
+        text: Autotune again on the smaller GPU, since the best choices depend on the GPU.
         correct: true
-        feedback: The robot's GPU has different SRAM and compute units, so its best tile sizes need measuring there.
-    solution: The best tile sizes depend on the GPU's on-chip memory and compute units, so the team should autotune again on the robot's GPU and save those results for it.
+        feedback: The smaller GPU has different SRAM and compute units, so its best tile sizes need measuring there.
+    solution: The best tile sizes depend on the GPU's on-chip memory and compute units, so the team should autotune again on the smaller GPU and save those results for it.
   - id: mlc-explain
     dimension: conceptual
     type: explain
@@ -894,7 +894,7 @@ exercises:
     knowledge_point: mlc-record-graph
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A model uses a Python `if` whose condition depends on a number inside a tensor. What does `torch.compile` do at that point?"
+    prompt: "A toy compiler records array arithmetic but leaves branches on computed values to Python. A filter chooses between two transforms based on the largest entry of an array. How is the transform chosen and run?"
     options:
       - id: a
         text: "Continue one graph through the branch with stand-in tensor shapes."
@@ -1029,10 +1029,10 @@ exercises:
     knowledge_point: mlc-egraph
     difficulty: 1
     est_minutes: 0.5
-    prompt: "In an e-graph, a node takes one input from a group with $p$ versions and one input from a group with $q$ versions. Write the number of versions this node represents."
+    prompt: "One fixed binary operator in an e-graph has $p$ listed choices for its left input and $q$ listed choices for its right input. Each list is finite and the choices are independent. How many ordered input pairs can it use? Type `*` for multiplication."
     answer: "p*q"
     variables: { "p": { "values": [2, 10, 20] }, "q": { "values": [2, 10, 20] } }
-    solution: "Each of the $p$ versions of the first input can pair with each of the $q$ versions of the second, giving $pq$ versions."
+    solution: "Each of the $p$ left choices pairs with each of the $q$ right choices, giving $pq$ ordered pairs. Different pairs can give equivalent results."
   - id: mlcp-recall-autotune-say
     dimension: conceptual
     type: explain

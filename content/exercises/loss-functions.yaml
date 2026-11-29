@@ -12,7 +12,7 @@ exercises:
           id: a,
           text: "A signed prediction-minus-target difference that lets errors in opposite directions cancel.",
           correct: false,
-          feedback: "Signed errors can cancel, so they are not a non-negative loss.",
+          feedback: "Adding signed errors can hide mistakes when high and low guesses cancel.",
         }
       - {
           id: b,
@@ -28,11 +28,11 @@ exercises:
         }
       - {
           id: d,
-          text: "A non-negative score that grows as a model's predictions move farther from their targets.",
+          text: "A score that measures how poorly a model's predictions match the targets.",
           correct: true,
-          feedback: "A prediction farther from its target receives a larger non-negative error score.",
+          feedback: "A loss compares predictions with targets, and training tries to make the score small.",
         }
-    solution: "A loss is a non-negative score for how far a model's prediction is from the true price."
+    solution: "A loss scores how poorly predictions match their targets. In this lesson, absolute error and squared error measure misses for numerical predictions."
   - id: loss-large-errors-basics
     dimension: conceptual
     type: mc
@@ -105,7 +105,7 @@ exercises:
     role: check
     difficulty: 1
     est_minutes: 2
-    prompt: "Predictions $(1, 3, 5)$, targets $(2, 3, 3)$. Compute the MSE."
+    prompt: "Predictions $(1, 3, 5)$, targets $(2, 3, 3)$. Compute the MSE to two decimal places."
     answer: 1.6667
     tolerance: { abs: 0.005 }
     common_wrong:
@@ -120,7 +120,7 @@ exercises:
           feedback: "That is the MAE. MSE squares the errors.",
         }
     hints: ["Errors are $(-1, 0, 2)$."]
-    solution: "$(1 + 0 + 4)/3 \\approx 1.667$."
+    solution: "$(1 + 0 + 4)/3 = 5/3 \\approx 1.67$."
   - id: dx-ml-2
     dimension: math
     type: numeric
@@ -165,12 +165,12 @@ exercises:
     role: core
     difficulty: 2
     est_minutes: 2
-    prompt: Your training labels contain a few wildly wrong values (sensor glitches). You fit a linear model with MSE and the fit is pulled noticeably toward those points. What is the best explanation and the simplest fix?
+    prompt: A data import put a few wildly wrong values into your training labels. You fit a linear model with MSE and the fit is pulled noticeably toward those points. What is the best explanation and the simplest fix?
     options:
       - id: a
         text: Squaring makes the few huge errors dominate the loss; use MAE or clean the labels
         correct: true
-        feedback: Each squared error grows with the square of the miss, so a handful of glitches can outweigh many good points.
+        feedback: A handful of bad labels can outweigh many accurate ones because MSE squares each miss.
       - id: b
         text: MSE gives every error the same weight; use a loss that squares them instead
         correct: false
@@ -180,12 +180,12 @@ exercises:
         text: The model stopped too early; run more training steps so the fit moves back
         correct: false
         category: incorrect_reasoning
-        feedback: More steps take MSE closer to its own minimum, which is the fit pulled towards the glitches.
+        feedback: Even at the smallest MSE, the fit can still be pulled towards the bad labels.
       - id: d
         text: The model is too simple; add features so it can fit the wrong labels as well
         correct: false
         category: incorrect_reasoning
-        feedback: Fitting the glitches makes predictions worse on real data; the problem is how much the loss rewards fitting them.
+        feedback: Fitting bad labels can reduce accuracy on clean data. Squaring gives large errors on those labels more influence.
     solution: MSE squares each error, so a few huge errors dominate the loss and its slope, and the fit moves towards them. MAE grows only in proportion to the miss, so it is pulled much less; cleaning the bad labels also fixes it.
   - id: loss-review-grad
     dimension: math
@@ -203,32 +203,28 @@ exercises:
     role: transfer
     difficulty: 3
     est_minutes: 3
-    prompt: "A delivery robot's travel times on one route are usually 10 min, with a few 60-minute trips caused by blocked doors. You must predict one number for that route. Which loss gives the typical value, and which is pulled toward the rare long trips?"
+    prompt: "Most runs of a data job take 10 minutes, but a few take 60 minutes after a retry. You must predict one constant runtime. Which losses put the best prediction at 10 minutes or above it?"
     options:
-      - {
-          id: a,
-          text: "MAE gives the middle value, about 10; MSE gives the average, pulled toward 60",
-          correct: true,
-        }
+      - { id: a, text: "MAE gives 10 minutes; MSE gives more than 10 minutes.", correct: true }
       - {
           id: b,
-          text: "MSE gives the median; MAE gives the mean",
+          text: "MSE gives 10 minutes; MAE gives more than 10 minutes.",
           correct: false,
           category: misunderstood_definition,
-          feedback: "A rare 60-minute trip changes the squared penalty more than the absolute penalty. Ask which single value minimizes each total penalty.",
+          feedback: "MSE chooses the mean, which is affected by the 60-minute runs. MAE chooses the median, which stays at 10.",
         }
       - {
           id: c,
-          text: "Both give the same constant",
+          text: "MAE gives 10 minutes; MSE also gives 10 minutes.",
           correct: false,
           category: incorrect_reasoning,
-          feedback: "They can differ because a squared penalty gives a long trip more influence than an absolute penalty. Compare how each loss weighs large misses.",
+          feedback: "Only MAE picks 10 minutes. MSE chooses the mean, and the 60-minute runs raise it above 10.",
         }
     hints:
       [
         "Which single number minimises the total squared misses? Which minimises the total absolute misses?",
       ]
-    solution: "MSE is minimized by the average, which rises when the rare 60-minute trips are included. MAE is minimized by the middle value, which stays near 10 because most trips take 10 minutes."
+    solution: "The mean minimises MSE and is above 10 minutes because of the longer runs. The median minimises MAE and is 10 minutes because most runs take that long."
   - id: lossp-why-not-count
     dimension: conceptual
     type: mc
@@ -514,7 +510,7 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt:
-      A robot distance sensor has a few incorrectly recorded targets far from all other values.
+      A model predicts file download times. A logging bug gave a few examples targets far from their actual times.
       Why might MAE be useful while you investigate?
     options:
       - id: a
@@ -531,8 +527,8 @@ exercises:
         category: incorrect_reasoning
         feedback: Squaring is MSE; MAE uses absolute distance and a constant-magnitude slope.
     solution:
-      MAE limits how much the slope grows with an extreme error, but the incorrect labels still
-      provide misleading targets.
+      Under MAE, a large miss and a small nonzero miss have the same slope magnitude. Bad labels
+      still count in the loss and need checking.
   - id: lossp-why-median
     dimension: conceptual
     type: mc
@@ -662,17 +658,17 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A robot takes 10, 10 and 60 minutes on three recorded trips on one route. You must predict one constant time for the route. Which loss's best constant ignores how long the long trip was, and what is that constant?
+    prompt: Three runs of a data job take 10, 10 and 60 minutes. You must predict one constant runtime. For which loss would the best constant stay the same if the longest run took even longer, and what is that constant?
     options:
       - id: a
         text: MAE, at 10 minutes
         correct: true
-        feedback: MAE's best constant is the median, 10, which stays at 10 however long the third trip is.
+        feedback: MAE's best constant is the median, 10, which stays at 10 as the longest run gets longer.
       - id: b
         text: MSE, at 10 minutes
         correct: false
         category: misapplied_technique
-        feedback: MSE's best constant is the mean, $(10+10+60)/3\approx26.67$, which rises with the long trip.
+        feedback: MSE's best constant is the mean, $(10+10+60)/3\approx26.67$, which rises with the longest run.
       - id: c
         text: MAE, at about 26.67 minutes
         correct: false
@@ -682,8 +678,8 @@ exercises:
         text: MSE, at 35 minutes
         correct: false
         category: math_error
-        feedback: 35 is halfway between the shortest and longest trips, which neither loss chooses.
-    solution: MAE is minimised by the median, 10 minutes, and it stays at 10 if the long trip gets longer. MSE is minimised by the mean, $(10+10+60)/3\approx26.67$, which the long trip pulls upward.
+        feedback: 35 is halfway between the shortest and longest runs. Neither loss yields that prediction here.
+    solution: The median, 10 minutes, minimises MAE and stays at 10 if the longest run takes even longer. The mean, $(10+10+60)/3\approx26.67$, minimises MSE and rises as the longest run increases.
   - id: lossp-measure-self-explain
     lesson_only: true
     dimension: conceptual
@@ -794,7 +790,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A model predicts how far a robot arm should move. One miss of $2$ cm can knock a part over, but two misses of $1$ cm are harmless. Which loss matches this, and why?"
+    prompt: "A model predicts runtimes for scheduling data jobs. One miss of $2$ minutes can disrupt the schedule, while two misses of $1$ minute are manageable. Which loss gives more weight to the single large miss, and why?"
     options:
       - id: a
         text: "MSE, because one miss of $2$ costs $4$, more than the $1+1=2$ of two misses of $1$."
@@ -822,22 +818,22 @@ exercises:
     role: core
     difficulty: 2
     est_minutes: 4
-    prompt: "A house-price model makes many small errors and a few very large ones. Explain how MSE is computed, how MAE is computed, and how you would choose between them based on the importance of large misses."
+    prompt: "For a house-price model, describe how to calculate MSE and MAE from its prediction errors. Which loss would you choose if a single large miss should count more than several small misses of the same total size? Explain why."
     rubric:
       - id: r1
-        criterion: Compute MSE by averaging squared prediction errors.
+        criterion: Explain that MSE squares each prediction error before averaging.
         weight: 1
         required: true
       - id: mae
-        criterion: Compute MAE by averaging absolute prediction errors.
+        criterion: Explain that MAE takes the absolute value of each prediction error before averaging.
         weight: 1
         required: true
       - id: choice
-        criterion: Justify choosing MSE or MAE using how heavily large errors should count.
+        criterion: Choose MSE and explain that squaring makes the large miss count more.
         weight: 1
         required: true
-    exemplar: "MSE averages squared prediction errors. MAE averages absolute prediction errors. I would choose MSE when large misses deserve a much bigger penalty, or MAE when typical absolute distance matters more."
-    solution: "MSE averages squared prediction errors. MAE averages absolute prediction errors. I would choose MSE when large misses deserve a much bigger penalty, or MAE when typical absolute distance matters more."
+    exemplar: "For MSE, square each prediction error and average the squares. For MAE, take each error's absolute value and average those values. I would choose MSE because squaring makes a single large miss cost more than smaller misses of the same total size."
+    solution: "MSE averages the squared errors and MAE averages the absolute errors. Choose MSE: it penalises a large miss more than smaller misses of the same total size."
   - id: lossp-recall-measure-say
     dimension: conceptual
     type: explain
@@ -848,14 +844,14 @@ exercises:
     prompt: In one or two sentences, how are MAE and MSE calculated from prediction errors?
     rubric:
       - id: first
-        criterion: Explain that MAE averages the absolute values of prediction errors.
+        criterion: Explain that MAE takes each prediction error's absolute value before averaging.
         weight: 1
         required: true
       - id: second
-        criterion: Explain that MSE averages the squared prediction errors.
+        criterion: Explain that MSE squares each prediction error before averaging.
         weight: 1
         required: true
-    exemplar: MAE averages each error's absolute value. MSE averages each error squared.
+    exemplar: MAE averages the absolute values of the prediction errors, and MSE averages their squares. Both are zero exactly when every prediction matches its target.
   - id: lossp-recall-measure-contrast
     dimension: conceptual
     type: mc

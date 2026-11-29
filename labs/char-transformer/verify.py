@@ -2,6 +2,7 @@ import argparse
 from datetime import datetime, timezone
 import importlib.util
 import json
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -19,6 +20,8 @@ def main():
     parser.add_argument("--implementation", type=Path, default=ROOT / "work" / "model.py")
     parser.add_argument("--output", type=Path, default=ROOT / "work" / "results.json")
     args = parser.parse_args()
+    os.environ.update(OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1", VECLIB_MAXIMUM_THREADS="1",
+                      BLIS_NUM_THREADS="1")
     suite = load(ROOT / "tests" / "checks.py", "char_checks")
     try:
         candidate = load(args.implementation.resolve(), "char_candidate")

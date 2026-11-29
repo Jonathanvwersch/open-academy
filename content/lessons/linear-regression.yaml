@@ -4,7 +4,7 @@ objective: |
   **Goal:** predict a number with a linear regression model, which multiplies each feature by its weight, adds the results and adds a bias; say what each weight and the bias mean; and compute predictions for many examples at once with $Xw+b\mathbf 1$.
 recap:
   - concept: supervised-learning
-    text: "A supervised model takes an example's inputs and predicts its target, such as a price. We write the prediction as $\\hat y$ and the target as $y$, and training adjusts the model's parameters until $\\hat y$ is close to $y$."
+    text: "A supervised model takes an example's inputs and predicts its target, such as a price. We write the prediction as $\\hat y$ and the target as $y$. Training fits parameters to reduce loss on examples with known targets."
   - concept: dot-product
     text: "The dot product multiplies the matching entries of two vectors and adds the products into one number, so $(3,10)\\cdot(100,2)=3\\times100+10\\times2=320$."
   - concept: matrices
@@ -12,11 +12,11 @@ recap:
 where_this_fits: |
   ### What is linear regression?
 
-  Linear regression is a model that predicts a number from a few measurements. Predicting a number is what "regression" means. It multiplies each measurement by its own weight, adds the results, and then adds one fixed number called the bias.
+  A linear regression model predicts a numerical quantity as a weighted sum of its features plus a constant. Each feature contributes its value times its weight. The constant, called the bias, shifts every prediction by the same amount.
 
-  It's often the first model people try, because it's fast and every number in it has a meaning you can read off, such as how much each extra square metre adds to a house's price.
+  It's often the first model people try, because it's fast and you can see how each input affects the prediction. For instance, a weight can tell you how much each extra square metre adds to a house's predicted price when its other features stay fixed.
 
-  A model can give a prediction for every row of a matrix in one calculation. We'll see what the weights and the fixed amount called the bias mean, then predict several house prices together.
+  We can put each house's measurements in a row of a matrix and predict all the sale prices together.
 knowledge_points:
   - id: lr-add-contributions
     key_prereqs: [dot-product]
@@ -31,7 +31,7 @@ knowledge_points:
 
       Let's start with one house. We know its area, $100$ m², and its number of bedrooms, $2$. We want one predicted sale price, measured in thousands of pounds.
 
-      Our rule has three given numbers. Each square metre adds $3$ thousand pounds, each bedroom adds $10$ thousand, and we always add $50$ thousand. Build the price one piece at a time:
+      Use a rule with weights and bias already chosen so we can concentrate on prediction. Each square metre adds $3$ thousand pounds, each bedroom adds $10$ thousand and the bias adds $50$ thousand once. Let's add up the contributions.
       $$
       \begin{aligned}
       3\times100&=300 &&\text{area contribution}\\
@@ -40,7 +40,7 @@ knowledge_points:
       320+50&=370 &&\text{add the fixed amount once}
       \end{aligned}
       $$
-      The picture lays these blue, orange and green pieces end to end.
+      The diagram colours the area contribution blue, the bedroom contribution orange and the bias green.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" aria-label="A bar for the house with area 100 square metres and 2 bedrooms, built from three pieces laid end to end: the blue area piece, 3 times 100 equals 300; the orange bedrooms piece, 10 times 2 equals 20; and the green bias piece, 50. Together they make the predicted price, 370 thousand pounds">
@@ -62,22 +62,24 @@ knowledge_points:
 
       ### The model in symbols
 
-      A **linear regression model** predicts a number by multiplying each feature by its own weight, adding the results, and adding a bias. The **features** are the measurements of one example, collected in a vector $x$; here $x=(100,2)$. Each feature has a **weight**, collected in a vector $w$ in the same order, so $w=(3,10)$. The **bias** $b$ is a single number, here $50$. The area and bedroom pieces together are exactly a dot product, so the whole model is
+      A **linear regression model** predicts a numerical quantity as a dot product plus a constant:
 
       $$\hat y=w\cdot x+b.$$
 
-      Later lessons show how training finds the weights and the bias from data.
+      The **prediction** $\hat y$ is what the model returns for the input vector $x$, also called the feature vector. Each **weight** multiplies its feature. The vector $w$ lists the weights in the same order as the features. The **bias** $b$ is the constant added once to their dot product.
+
+      For our house, $x=(100,2)$, $w=(3,10)$ and $b=50$. In supervised learning we saw how to compare settings by their loss. Later, we'll work out how a computer can find a better setting.
 
       ### Why the bias is there
 
-      Without the bias, every price would have to be built from the feature pieces alone, starting from $0$. With a base price added, the weights only have to say how much each feature adds on top. The bias lets the model shift every prediction by the same amount. Here's what it does to our house:
+      Without the bias, the prediction would be just the sum of the feature contributions. The bias lets us shift every prediction by the same amount.
 
       - With no bias, the prediction is just $w\cdot x=320$.
       - With the bias added once, it's $320+50=370$.
 
-      Adding it once per piece instead would give $320+50+50=420$, which is wrong. The bias belongs to the whole prediction, so the bar has only one green piece.
+      The diagram has one green piece because the bias belongs to the whole prediction. If we added $50$ to each of the two contributions, we'd count the bias twice and get $320+50+50=420$.
     worked: |
-      Let's predict the price of a second house, with area $90$ m² and $4$ bedrooms, using the same weights $w=(3,10)$ and bias $b=50$.
+      Let's use the same weights $w=(3,10)$ and bias $b=50$ for another house, with area $90$ m² and $4$ bedrooms.
 
       1. **Write the house as a feature vector.** The dot product pairs entries by position, so the features go in the same order as the weights, area first.
          $$x=(90,4)$$
@@ -100,19 +102,19 @@ knowledge_points:
       - lrp-new-task
   - id: lr-interpret-weights
     key_prereqs: [dot-product]
-    title: "Read the weights and the bias"
+    title: "Explain what the weights and bias do"
 
     tldr: |
-      - A weight is how much the prediction changes when its measurement goes up by one and the others stay the same.
+      - A weight gives the prediction change per extra unit of its feature, holding the other features fixed.
       - The bias is the prediction when every measurement is zero.
       - A weight's size depends on its measurement's units, so size alone can't show importance.
-      - Every unit adds the same amount, so the price changes in a straight line.
+      - At a fixed bedroom count, each extra square metre adds the same amount to the predicted price.
     explain: |
       ### Changing one feature at a time
 
       What does each number in our model say? The way to find out is to change one feature and watch the prediction.
 
-      The picture plots predicted price against area. Fix the bedroom count to see how each line comes from the model:
+      The plot has one line for homes with two bedrooms and another for homes with three. Write down the two predictions as functions of area.
       $$
       \begin{aligned}
       \hat y&=3\times\text{area}+10\times2+50 &&\text{keep two bedrooms}\\
@@ -169,24 +171,24 @@ knowledge_points:
 
       ### What each number means
 
-      A **weight** is how much the prediction changes when its feature rises by one unit and every other feature stays the same. Raising a feature by $k$ units changes the prediction by its weight times $k$. So area adds $3$ thousand pounds per m², and each bedroom adds $10$ thousand pounds.
+      A **weight** multiplies its feature. Raising that feature by one adds one more copy of its weight, while all the other contributions stay the same. Raising it by $k$ adds $k$ copies. That's why an extra square metre adds $3$ thousand pounds and an extra bedroom adds $10$ thousand pounds.
 
-      The **bias** is the prediction when every feature is $0$. No real house has no area, so think of it as the starting amount the feature pieces build on.
+      The **bias** adds the same amount to every prediction. It equals the prediction when all features are zero. A house with zero area isn't a sale we can expect to see, so here the bias is best understood as the starting amount for the calculation.
 
       ### Comparing weights
 
-      It's tempting to read the bigger weight as the more important feature, but a weight's size depends on its feature's units. Here are the same predictions written two ways:
+      Before comparing two weights, check the units. Changing the area unit changes the weight without changing the prediction.
 
       - With area in m², our house has area $100$, and a weight of $3$ gives $300$.
       - With area in hundreds of m², it has area $1$, so the weight must be $300$ to give the same $300$.
 
-      To compare features, compare how far realistic changes move the prediction. Here $10$ more m² adds $30$ and one more bedroom adds $10$, so in this model a modest change in area matters more than a bedroom.
+      For a concrete comparison, imagine two changes a buyer might consider: $10$ more m² or one more bedroom. The first adds $30$ and the second $10$. Those are results for these particular changes, not a ranking of the features in general.
 
       ### Limitations
 
       Because each feature adds a fixed amount per unit, plotting the price against one feature, with the others fixed, always gives a straight line. It can't say that the $200$th square metre is worth less than the $50$th, because every square metre adds exactly $3$, whatever the house's size.
     worked: |
-      Let's start from our house, area $100$ m² and $2$ bedrooms, predicted at $370$ thousand pounds, and change one feature at a time.
+      What if both measurements change? Start at $100$ m² and $2$ bedrooms, with a prediction of $370$ thousand pounds.
 
       1. **Add one bedroom and keep the area at $100$ m².** We put the new bedroom count into the model.
          $$\hat y=3\times100+10\times3+50=380$$
@@ -223,7 +225,7 @@ knowledge_points:
     explain: |
       ### Many houses in one matrix
 
-      So far we've priced one house at a time. But a dataset can hold hundreds of houses, and training compares the prediction with the target for every one of them, so we need all their predictions, with the same weights and bias. How do we get them all in one calculation?
+      A **batch prediction** predicts for several examples in one operation. Training needs all those predictions so it can compare each with its target.
 
       Place one house in each row of a matrix $X$. Give each row the area then the bedroom count, in the same order as the weights. Our first house has area $100$ and $2$ bedrooms. Its prediction takes the dot product of row 1 with the weights, then adds the bias.
       $$
@@ -233,7 +235,7 @@ knowledge_points:
       \hat y&=320+50=370 &&\text{add the bias}
       \end{aligned}
       $$
-      Our second house has area $80$ and $3$ bedrooms, and our third has area $120$ and $1$ bedroom. Doing the same calculation gives $320$ and $420$.
+      The second row in this batch represents a house with area $80$ and $3$ bedrooms. The third is a house with area $120$ and $1$ bedroom. The same calculation gives $320$ and $420$.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" aria-label="The matrix X has one house per row: (100, 2), (80, 3) and (120, 1), with columns area and bedrooms. It is multiplied by the weights w = (3, 10), and the green bias 50 is added, giving one predicted price per row: 370, 320 and 420. The first row and its price are outlined in black, with the sum 3 times 100 plus 10 times 2 plus 50 beside it">
@@ -280,17 +282,17 @@ knowledge_points:
 
       ### One formula for all the houses
 
-      Predicting for many examples in one operation is called a **batch prediction**. With $n$ examples and $d$ features each, $X$ has $n$ rows and $d$ columns, and $w$ has $d$ entries. Write $\mathbf 1$ for a column of $n$ ones, one per prediction.
+      For $n$ examples with $d$ features each, the matrix $X$ has $n$ rows and $d$ columns, and the weight vector $w$ has $d$ entries. The bold $\mathbf 1$ denotes a vector with $n$ entries, all equal to one, written as a column.
 
       $$\hat y=Xw+b\mathbf 1.$$
 
-      Here $\hat y$ lists the predictions in row order. Multiplying the column of ones by $b$ gives one copy of the bias for each prediction.
+      For one house, $\hat y$ was a single prediction. Here it is the vector of all predictions in row order. Multiplying $\mathbf 1$ by $b$ gives one copy of the bias per row.
 
       ### Storing the bias as a weight
 
-      Another way to store the bias is to give each house one extra input whose value is always $1$. The weight on that new input is $b$. The new pair contributes $1\times b$ to the same dot product as the other inputs.
+      We can fold the bias into the dot product so prediction needs no separate addition. Append a feature of value $1$ to each row and give that feature weight $b$. Its contribution is always $1\times b$, so it adds the same bias for every row.
     worked: |
-      Let's price three houses at once, $(100,2)$, $(80,3)$ and $(120,1)$, with the weights $w=(3,10)$ and bias $b=50$.
+      We'll use the three rows $(100,2)$, $(80,3)$ and $(120,1)$ to check that adding the bias after the dot product and including it as a weight give the same result.
 
       1. **Check that the shapes fit.** Each row of $X$ is paired with $w$, so the number of columns must match the number of weights, and there will be one prediction per row.
          Here $X$ has three rows and two columns. Its two columns match the two weights, so the result has three entries.
@@ -301,10 +303,10 @@ knowledge_points:
       3. **Add the bias to every entry.** Each entry is a different house's prediction, so each one needs the same bias $50$ added.
          $$\hat y=(320+50,\ 270+50,\ 370+50)=(370,\ 320,\ 420)$$
 
-      4. **Check the column-of-ones version on row 1.** With a $1$ appended and $b$ as the last weight, the bias comes out of the dot product.
+      4. **Try the extra-feature method on row 1.** Append $1$ to the input and use $b$ as the last weight.
          $$(100,2,1)\cdot(3,10,50)=300+20+50=370$$
 
-      Both versions give the same three prices, $370$, $320$ and $420$ thousand pounds.
+      The first row gives $370$ with either method. In rows 2 and 3, the extra feature still contributes $50$, so those predictions remain $320$ and $420$ thousand pounds.
     problems:
       - lr-batch-predictions-basics
       - lrp-batch-self-explain
@@ -319,4 +321,4 @@ summary: |
   - Because each feature adds a fixed amount per unit, the model's predictions change in straight lines.
   - For many examples, we put one per row of $X$, and $Xw+b\mathbf 1$ gives one prediction per row. A column of $1$s with $b$ as its weight can carry the bias instead.
 
-  **Next:** In Loss Functions, we'll turn the differences between predictions and true prices into one score. Later we'll adjust the weights and bias to lower that score.
+  **Next:** In Loss Functions, we'll compare squared error with another way to score misses and see why the choice can change which prediction is best.
