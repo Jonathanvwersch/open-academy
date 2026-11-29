@@ -1265,3 +1265,27 @@ terms:
   - \btorch\.no_grad\(\s*\)
   introduced_by:
   - pytorch-basics
+- id: gradient-norm-clipping
+  label: gradient norm clipping
+  match:
+  - \bgradient norm clipping\b
+  introduced_by:
+  - lstm-gru
+- id: leaky-unit
+  label: leaky unit
+  match:
+  - \bleaky units?\b
+  introduced_by:
+  - lstm-gru
+- id: lstm-cell
+  label: long short-term memory (LSTM)
+  match:
+  - \b(?:LSTMs?|long short[- ]term memory)\b
+  introduced_by:
+  - lstm-gru
+- id: gru
+  label: gated recurrent unit (GRU)
+  match:
+  - \b(?:GRUs?|gated recurrent units?)\b
+  introduced_by:
+  - lstm-gru
