@@ -1529,3 +1529,23 @@ terms:
   - \bGPipe\b
   introduced_by:
   - distributed-training
+- id: magnitude-pruning
+  label: magnitude pruning
+  match:
+  - magnitude pruning
+  - magnitude-pruned
+  introduced_by:
+  - pruning-distillation
+- id: two-four-sparsity
+  label: 2:4 sparsity
+  match:
+  - \b2:4\b
+  introduced_by:
+  - pruning-distillation
+- id: knowledge-distillation
+  label: knowledge distillation and soft targets
+  match:
+  - distil
+  - soft targets?\b
+  introduced_by:
+  - pruning-distillation
