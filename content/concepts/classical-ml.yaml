@@ -217,13 +217,19 @@ concepts:
     dimensions: [conceptual, implementation, transfer]
     prereqs: [{ id: linear-regression }, { id: gradient-descent }]
     objectives:
-      [
-        {
-          text: "Choose and apply scaling, encoding or polynomial features for a task",
+      - {
+          text: "Explain what scaling, one-hot encoding and polynomial features change",
+          dimension: conceptual,
+        }
+      - {
+          text: "Compute standardized values, encode categories and build powers and products",
           dimension: implementation,
-        },
-      ]
-    status: stub
+        }
+      - {
+          text: "Choose a feature transformation for the behavior a model needs",
+          dimension: transfer,
+        }
+    status: authored
   - id: naive-bayes
     title: Naive Bayes
     description: Classifying with Bayes' rule and a conditional-independence assumption.

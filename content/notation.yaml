@@ -6,6 +6,30 @@ avoid:
     use: 'write "learning rate" or $\eta$'
 terms:
   - {
+      id: feature-engineering,
+      label: "Feature engineering",
+      match: ['\bfeature engineering\b'],
+      introduced_by: [feature-engineering],
+    }
+  - {
+      id: standardizing-feature-columns,
+      label: "Standardizing a numerical feature",
+      match: ['\bstandardi[sz](?:e|ing)\s+(?:a\s+)?numerical feature\b'],
+      introduced_by: [feature-engineering],
+    }
+  - {
+      id: one-hot-encoding,
+      label: "One-hot encoding and reference categories",
+      match: ['\bone-hot encod(?:e|ing)\b', '\breference categor(?:y|ies)\b'],
+      introduced_by: [feature-engineering],
+    }
+  - {
+      id: polynomial-features,
+      label: "Polynomial features and interaction terms",
+      match: ['\bpolynomial features?\b', '\binteraction terms?\b'],
+      introduced_by: [feature-engineering],
+    }
+  - {
       id: python-random-seed,
       label: "Python's random.seed",
       match: ['\brandom\.seed\('],

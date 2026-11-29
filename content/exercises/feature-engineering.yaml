@@ -1,0 +1,791 @@
+concept: feature-engineering
+exercises:
+  - id: fe-scale-basics
+    dimension: conceptual
+    role: basics
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |-
+      What does a standardized request length measure?
+    solution: |-
+      The sign gives the side of the training mean and the magnitude gives the number of training standard deviations from it.
+    type: mc
+    options:
+      - id: a
+        text: |-
+          How many training means the raw length exceeds.
+        correct: false
+        feedback: |-
+          The mean sets the center. The standard deviation sets the size of a step on the new scale.
+      - id: b
+        text: |-
+          How far the length lies from the training mean in training standard deviations.
+        correct: true
+        feedback: Its sign marks the side of the training mean, and its magnitude counts standard deviations.
+      - id: c
+        text: |-
+          How far the length lies from zero in training standard deviations.
+        correct: false
+        feedback: |-
+          Standardization moves the center to the training mean before dividing.
+  - id: fe-scale-explain-example
+    dimension: conceptual
+    role: practice
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |-
+      In the worked example with two training requests, why do we divide by the standard deviation after subtracting the mean?
+    solution: |-
+      Dividing says how many training standard deviations fit into the difference from the mean.
+    type: mc
+    lesson_only: true
+    options:
+      - id: a
+        text: |-
+          To express the difference as a share of the training mean.
+        correct: false
+        feedback: |-
+          That would require dividing by the mean. The standard deviation measures spread.
+      - id: b
+        text: |-
+          To set the center of the training column at zero.
+        correct: false
+        feedback: |-
+          Subtracting the mean sets the center. Division sets the scale.
+      - id: c
+        text: |-
+          To express the difference in units of training spread.
+        correct: true
+  - id: fe-scale-new-count
+    dimension: implementation
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |-
+      A request contains ${{=x}}$ words. The training word counts have mean ${{=m}}$ words and standard deviation $4$ words, computed by dividing the sum of squared differences by the number of training rows before taking the square root. What is the request's standardized word count?
+    solution: |-
+      Subtract the training mean from the request length and divide by the training standard deviation: $({{=x}}-{{=m}})/4={{= (x-m)/4}}$.
+    type: numeric
+    params:
+      x:
+        min: 50
+        max: 62
+        step: 4
+      m:
+        min: 18
+        max: 26
+        step: 4
+    answer_expr: "(x - m) / 4"
+    tolerance:
+      abs: 0
+  - id: fe-scale-read-python
+    dimension: implementation
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |-
+      The function uses a training word-count mean of $28$ and a training standard deviation of $6$ (divisor is the training row count). What standardized value should the call print?
+    solution: |-
+      The call gives $(16-28)/6=-2$.
+    type: "code_read"
+    code: |-
+      def standardize(words, mean, spread):
+          return (words - mean) / spread
+
+      print(standardize(16, 28, 6))
+    answer: -2
+    tolerance:
+      abs: 0
+  - id: fe-scale-batch-trap
+    dimension: transfer
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |-
+      An inbox model already uses standardized message lengths. A new batch has longer messages on average than the training batch. Which scaling choice keeps the inputs on the scale the model learned? Use the row-count convention for every standard deviation.
+    solution: |-
+      Reuse both numbers from training, so the same length always maps to the same feature value.
+    type: mc
+    options:
+      - id: a
+        text: |-
+          Subtract the training mean and divide by the training standard deviation.
+        correct: true
+      - id: b
+        text: |-
+          Subtract the new batch mean and divide by the training standard deviation.
+        correct: false
+        feedback: |-
+          The new mean moves the point represented by zero.
+      - id: c
+        text: |-
+          Subtract the training mean and divide by the new batch standard deviation.
+        correct: false
+        feedback: |-
+          The new spread changes the size of a step on the input scale.
+  - id: fe-scale-weight-update
+    dimension: transfer
+    role: practice
+    difficulty: 3
+    est_minutes: 1.5
+    prompt: |-
+      A timing model uses standardized word count as a feature. A training request has $50$ words; the training mean is $30$ words and the training standard deviation is $10$ words (divisor is the training row count). The prediction minus the target is $1$ millisecond. With squared error, a learning rate of $0.1$, and a current word-count weight of $2$, what is that weight after one gradient descent update on this request?
+    solution: |-
+      The standardized input is $(50-30)/10=2$, so the squared-error slope is $2\times1\times2=4$. Subtract $0.1\times4$ from $2$ to get $1.6$.
+    type: numeric
+    answer: 1.6
+    tolerance:
+      abs: 0
+  - id: fe-label-basics
+    dimension: conceptual
+    role: basics
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |-
+      How does full one-hot encoding represent a software plan when each account has exactly one plan from a fixed list?
+    solution: |-
+      The account turns on the one column for its plan. The other plan columns are zero.
+    type: mc
+    options:
+      - id: a
+        text: |-
+          Give each plan its own column and switch on every column up to the selected plan.
+        correct: false
+        feedback: |-
+          Switching on all earlier columns implies that the plans are ordered.
+      - id: b
+        text: |-
+          Give each plan its own column and switch on the selected plan's column.
+        correct: true
+        feedback: The selected plan's entry is one and the other entries are zero.
+      - id: c
+        text: |-
+          Give all plans one shared column and write the selected plan's number in it.
+        correct: false
+        feedback: |-
+          A single numbered column gives the plans numerical spacing.
+  - id: fe-label-explain-example
+    dimension: conceptual
+    role: practice
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |-
+      Why does the worked example's prediction for a French request use the French weight as its only language contribution?
+    solution: |-
+      The French entry is one; the rest are zero, so the other language weights contribute zero.
+    type: mc
+    lesson_only: true
+    options:
+      - id: a
+        text: |-
+          The bias already includes the weights for the other languages.
+        correct: false
+        feedback: |-
+          The bias is a separate number added to every prediction.
+      - id: b
+        text: |-
+          The French weight is the closest to the average language weight.
+        correct: false
+        feedback: |-
+          The model multiplies by the encoding entries without comparing weights.
+      - id: c
+        text: |-
+          The encoding turns on only the column for French.
+        correct: true
+  - id: fe-label-read-python
+    dimension: implementation
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |-
+      This code builds full one-hot features for an API request method. What list should it print? Give the three entries in brackets, separated by commas.
+    solution: |-
+      The first label matches and the other two differ, so the entries are $1$, $0$ and $0$.
+    type: "code_read"
+    code: |-
+      labels = ["GET", "POST", "PATCH"]
+      method = "GET"
+      print([1 if method == label else 0 for label in labels])
+    accept:
+      - "[1, 0, 0]"
+      - "[1,0,0]"
+      - "[1, 0,0]"
+      - "[1,0, 0]"
+  - id: fe-label-code-trap
+    dimension: conceptual
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |-
+      A linear timing model uses one numerical feature for request origin: web gets $1$, API gets $2$ and batch gets $3$. For a fixed weight and with all other inputs held fixed, what restriction does this place on the predictions?
+    solution: |-
+      The codes rise by one at each change of origin, so multiplying the codes by a single fixed weight gives the same change each time.
+    type: mc
+    options:
+      - id: a
+        text: |-
+          The change from web to API equals the change from API to batch.
+        correct: true
+      - id: b
+        text: |-
+          The prediction for API equals the sum of the predictions for web and batch.
+        correct: false
+        feedback: |-
+          The API code is halfway between the other codes, which makes its prediction their average.
+      - id: c
+        text: |-
+          The prediction for web equals the bias even if the origin weight changes.
+        correct: false
+        feedback: |-
+          The web code is one, so web's prediction still includes the origin weight.
+  - id: fe-label-predict
+    dimension: implementation
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |-
+      A language-only linear model predicts request time in milliseconds. It uses full one-hot columns in the order Dutch, Polish, Swedish, with weights $3$, $2$ and $7$ milliseconds in that order and a bias of $12$ milliseconds. What does it predict in milliseconds for Swedish?
+    solution: |-
+      Only the Swedish column is one, giving $12+7=19$ milliseconds.
+    type: numeric
+    answer: 19
+    tolerance:
+      abs: 0
+  - id: fe-label-change-reference
+    dimension: transfer
+    role: practice
+    difficulty: 3
+    est_minutes: 1.5
+    prompt: |-
+      A language-only linear model predicts request time from full one-hot columns. Its bias is $9$ milliseconds and its English, Dutch and Polish weights are $5$, $2$ and $8$ milliseconds, respectively. You drop Dutch as the reference category and adjust the bias and weights to keep all three predictions unchanged. What is the new Polish weight in milliseconds?
+    solution: |-
+      The original predictions for Dutch and Polish are $9+2=11$ and $9+8=17$ milliseconds. The new Polish weight is the difference from the Dutch prediction: $17-11=6$ milliseconds.
+    type: numeric
+    answer: 6
+    tolerance:
+      abs: 0
+  - id: fe-poly-basics
+    dimension: conceptual
+    role: basics
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |-
+      Which new feature gives a linear timing model a way to curve as the token count varies and all other raw inputs stay fixed?
+    solution: |-
+      The square can change by different amounts for the same increase in count. A constant or a scaled copy of the count cannot do that.
+    type: mc
+    options:
+      - id: a
+        text: |-
+          A constant added to the token count.
+        correct: false
+        feedback: |-
+          Adding a constant moves the feature by the same amount for each request.
+      - id: b
+        text: |-
+          The token count multiplied by a fixed number.
+        correct: false
+        feedback: |-
+          Multiplying by a fixed number leaves a constant change per additional token.
+      - id: c
+        text: |-
+          The token count multiplied by itself.
+        correct: true
+        feedback: A squared count can change by a different amount for each extra token.
+  - id: fe-poly-explain-example
+    dimension: conceptual
+    role: practice
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |-
+      In the worked example, why can the word-by-message term make the effect of adding one word depend on the number of earlier messages?
+    solution: |-
+      Adding one word adds one more copy of the message count to the product, so the increase depends on that count.
+    type: mc
+    lesson_only: true
+    options:
+      - id: a
+        text: |-
+          The product increases by the message count for each added word.
+        correct: true
+      - id: b
+        text: |-
+          The product increases by a fixed amount for each added word.
+        correct: false
+        feedback: |-
+          The amount equals the message count, which can vary between requests.
+      - id: c
+        text: |-
+          The product increases by the old word count for each added word.
+        correct: false
+        feedback: |-
+          The old word count matters if you add a message. Here you are adding a word.
+  - id: fe-poly-predict
+    dimension: implementation
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |-
+      A model predicts autocomplete time. Its only feature is the square of the number of characters the user has typed. The feature weight is $2$ and the bias is $3$ milliseconds. What time in milliseconds does the linear model predict when the user has typed ${{=x}}$ characters?
+    solution: |-
+      Square the character count, multiply by the feature weight and add the bias: $2\times{{=x}}^2+3={{= 2*x^2+3}}$ milliseconds.
+    type: numeric
+    params:
+      x:
+        min: 2
+        max: 5
+    answer_expr: "2 * x^2 + 3"
+    tolerance:
+      abs: 0
+  - id: fe-poly-read-python
+    dimension: implementation
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |-
+      This code makes a prediction in milliseconds for a text request with four words and three previous messages. What number should it print?
+    solution: |-
+      The square is $16$ and the product is $12$, so the prediction is $5+16+12=33$ milliseconds.
+    type: "code_read"
+    code: |-
+      words = 4
+      messages = 3
+      square = words ** 2
+      product = words * messages
+      print(5 + square + product)
+    answer: 33
+    tolerance:
+      abs: 0
+  - id: fe-poly-interaction-trap
+    dimension: transfer
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |-
+      A timing model uses separate features for input token count and output token count. At fixed input length, every extra output token adds more time to the prediction for long inputs than for short inputs. Which additional feature can give a linear model this behavior?
+    solution: |-
+      The product of the two counts changes by the input token count whenever output grows by one token.
+    type: mc
+    options:
+      - id: a
+        text: |-
+          The square of the input token count.
+        correct: false
+        feedback: |-
+          At fixed input length, this feature stays unchanged as output grows.
+      - id: b
+        text: |-
+          The product of the input token count and the output token count.
+        correct: true
+      - id: c
+        text: |-
+          The sum of the input token count and the output token count.
+        correct: false
+        feedback: |-
+          This feature grows by the same amount per extra output token at every input length.
+  - id: fe-poly-effect
+    dimension: transfer
+    role: practice
+    difficulty: 3
+    est_minutes: 1.5
+    prompt: |-
+      A timing model predicts milliseconds for a translation request. Its bias is $1$ millisecond, its weight on the input token count is $2$, and its weight on the product of input and output token counts is $3$. There are no other features. If the output stays at $4$ tokens, by how many milliseconds does the prediction increase when the input grows from $3$ to $4$ tokens?
+    solution: |-
+      One extra input token adds $2$ milliseconds from the raw input term. The product grows by $4$, adding $3\times4=12$ milliseconds, so the total increase is $14$ milliseconds.
+    type: numeric
+    answer: 14
+    tolerance:
+      abs: 0
+  - id: fe-scale-meaning-review
+    dimension: conceptual
+    role: review
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |-
+      The standardized count of tokens in a request is $-2$, based on the mean and standard deviation of the training counts (divisor is the training row count). Where is the raw token count relative to the training mean?
+    solution: |-
+      The negative sign puts the raw value below the mean. Its magnitude gives the number of standard deviations.
+    type: mc
+    options:
+      - id: a
+        text: |-
+          Two standard deviations above the mean.
+        correct: false
+        feedback: |-
+          A positive standardized value would put the count above the mean.
+      - id: b
+        text: |-
+          Two tokens below the mean.
+        correct: false
+        feedback: |-
+          A standardized value measures in standard deviations. The raw difference in tokens depends on the column's spread.
+      - id: c
+        text: |-
+          Two standard deviations below the mean.
+        correct: true
+  - id: fe-label-bias-review
+    dimension: conceptual
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: |-
+      A linear model's only inputs are full one-hot columns for browser type, and it has a bias. Why can it drop one browser column and still reproduce its predictions for every browser in the encoding?
+    solution: |-
+      Make the removed browser's original prediction the bias, and keep each remaining weight as a difference from that new bias.
+    type: mc
+    options:
+      - id: a
+        text: |-
+          The dropped browser's prediction is already equal to the old bias.
+        correct: false
+        feedback: |-
+          Before dropping the column, the dropped browser also has its own weight in the model.
+      - id: b
+        text: |-
+          The bias can take over the prediction for the dropped browser.
+        correct: true
+      - id: c
+        text: |-
+          The remaining browser columns always have an entry of one.
+        correct: false
+        feedback: |-
+          They all have zero for the dropped browser.
+  - id: fe-scale-rows-review
+    dimension: implementation
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: |-
+      A document model learns from word counts of $60$ and $100$ words. These are the entire training column, so use the training row count as the divisor for the standard deviation. What standardized feature value does a new document of $90$ words get?
+    solution: |-
+      The mean is $80$ words and both squared distances from it are $400$, giving a spread of $20$ words. The standardized count is $(90-80)/20=0.5$.
+    type: numeric
+    answer: 0.5
+    tolerance:
+      abs: 0
+  - id: fe-poly-square-review
+    dimension: implementation
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: |-
+      A download-time model has a bias of $5$ milliseconds, a weight of $2$ on the download size in megabytes, and a weight of $4$ on the square of that size. There are no other features. What is the predicted time in milliseconds for a download of $3$ megabytes?
+    solution: |-
+      Use the size and the square as separate inputs. Multiply by their weights and add the bias: $5+2\times3+4\times9=47$ milliseconds.
+    type: numeric
+    answer: 47
+    tolerance:
+      abs: 0
+  - id: fe-scale-constant-review
+    dimension: transfer
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: |-
+      For every training request a model saw exactly $3$ search results, so the result-count feature is constant during training. What could you do with this column before standardizing the other numerical columns of a linear model with a bias?
+    solution: |-
+      The constant column has zero spread and contributes the same amount to every training prediction. The bias can supply that contribution.
+    type: mc
+    options:
+      - id: a
+        text: |-
+          Drop the column and let the bias absorb its constant contribution.
+        correct: true
+      - id: b
+        text: |-
+          Subtract the mean and divide by the usual training spread.
+        correct: false
+        feedback: |-
+          This column's training spread is zero, so that division is undefined.
+      - id: c
+        text: |-
+          Divide every entry by the number of training rows to give the column a spread.
+        correct: false
+        feedback: |-
+          Dividing equal values by the same number keeps them equal.
+  - id: fe-poly-range-review
+    dimension: transfer
+    role: review
+    difficulty: 3
+    est_minutes: 1.5
+    prompt: |-
+      A search latency model was trained on short queries. After adding a squared query-length feature, it fits the training queries closely. Which check directly tests whether the square leads to large errors when the model is used on much longer queries?
+    solution: |-
+      Compare predictions with observed times on new long queries, the setting where the square can change the behavior most.
+    type: mc
+    options:
+      - id: a
+        text: |-
+          Compare errors on the same short queries after another training run.
+        correct: false
+        feedback: |-
+          This measures fit on short training queries, so it leaves the long-query behavior untested.
+      - id: b
+        text: |-
+          Compare predictions with measured times for new queries longer than those in training.
+        correct: true
+      - id: c
+        text: |-
+          Compare predictions with measured times for new queries of the same length as the training queries.
+        correct: false
+        feedback: |-
+          New queries of familiar lengths don't test how predictions behave outside the training range.
+  - id: fe-scale-recall-definition
+    dimension: conceptual
+    role: recall
+    knowledge_point: fe-standardize
+    difficulty: 1
+    est_minutes: 1
+    prompt: |-
+      In one or two sentences, what two operations standardize a numerical feature, and which data provide the two numbers used?
+    solution: |-
+      Subtract the column's training mean and divide by the column's positive training standard deviation.
+    type: explain
+    exemplar: |-
+      For each value, subtract the mean of that column's training values. Divide the difference by the positive standard deviation from that same training column.
+    rubric:
+      - id: center
+        criterion: |-
+          Say to subtract the mean of the column's training values.
+        weight: 1
+        required: true
+      - id: scale
+        criterion: |-
+          Say to divide the difference by the positive standard deviation of those values.
+        weight: 1
+        required: true
+  - id: fe-scale-recall-contrast
+    dimension: conceptual
+    role: recall
+    knowledge_point: fe-standardize
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |-
+      Which feature transformation lets a model read zero as the training average and measure other values in training units of spread?
+    solution: |-
+      Standardization subtracts the training mean and divides by the training standard deviation.
+    type: mc
+    options:
+      - id: a
+        text: |-
+          Adding a squared feature.
+        correct: false
+        feedback: |-
+          A square allows a curved prediction. It does not set a center or spread.
+      - id: b
+        text: |-
+          Adding one column per label.
+        correct: false
+        feedback: |-
+          One-hot encoding represents categories with separate positions.
+      - id: c
+        text: |-
+          Standardizing a feature.
+        correct: true
+  - id: fe-scale-recall-formula
+    dimension: math
+    role: recall
+    knowledge_point: fe-standardize
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |-
+      A request has raw word count $x$. Its training column has mean $m$ and positive standard deviation $s$, found using the number of training rows as the divisor. Type the expression for the standardized count using `x`, `m`, `s` and ordinary arithmetic symbols.
+    solution: |-
+      Subtract $m$ from $x$ before dividing by $s$.
+    type: expression
+    answer: "(x - m) / s"
+    variables:
+      x:
+        - 0
+        - 100
+      m:
+        - 1
+        - 100
+      s:
+        - 1
+        - 20
+  - id: fe-label-recall-definition
+    dimension: conceptual
+    role: recall
+    knowledge_point: fe-one-hot
+    difficulty: 1
+    est_minutes: 1
+    prompt: |-
+      In one or two sentences, how does full one-hot encoding choose positions for possible labels, and what values does it put in those positions for one example?
+    solution: |-
+      Use one fixed position per label. Put a one at the observed label's position and zeros everywhere else.
+    type: explain
+    exemplar: |-
+      Give each possible label its own fixed position. For one example, put a one in the position for the observed label and zeros in the rest.
+    rubric:
+      - id: positions
+        criterion: |-
+          State that each possible label gets one fixed position.
+        weight: 1
+        required: true
+      - id: entries
+        criterion: |-
+          State that the observed label gets a one and the other labels get zeros.
+        weight: 1
+        required: true
+  - id: fe-label-recall-contrast
+    dimension: conceptual
+    role: recall
+    knowledge_point: fe-one-hot
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |-
+      API requests are labeled by file format, with one format per request. Which transformation lets a linear model learn a separate time contribution for each format without assigning a numerical order to the formats?
+    solution: |-
+      One-hot columns select the weight of the observed format, so different formats can have separate contributions.
+    type: mc
+    options:
+      - id: a
+        text: |-
+          Give each format its own one-hot column.
+        correct: true
+      - id: b
+        text: |-
+          Give formats consecutive numbers and standardize that column.
+        correct: false
+        feedback: |-
+          This rescales the numbers but preserves their order and equal spacing.
+      - id: c
+        text: |-
+          Give formats consecutive numbers and add a square of that column.
+        correct: false
+        feedback: |-
+          The format contributions would still depend on their assigned numbers.
+  - id: fe-label-recall-encoding
+    dimension: conceptual
+    role: recall
+    knowledge_point: fe-one-hot
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |-
+      A linear model uses full one-hot columns and a bias. In one row the JSON-format entry is one and the XML-format entry is zero. What is the role of the JSON-format weight for this row?
+    solution: |-
+      One-hot inputs select a category contribution. The JSON weight is multiplied by one and the XML weight by zero.
+    type: mc
+    options:
+      - id: a
+        text: |-
+          It replaces the bias for this row.
+        correct: false
+        feedback: |-
+          The bias is still included once in every prediction.
+      - id: b
+        text: |-
+          It adds a format-specific contribution to the prediction.
+        correct: true
+      - id: c
+        text: |-
+          It sets the size of one standard deviation for this row.
+        correct: false
+        feedback: |-
+          A standard deviation defines the scale for a standardized numerical feature.
+  - id: fe-poly-recall-definition
+    dimension: conceptual
+    role: recall
+    knowledge_point: fe-polynomial
+    difficulty: 1
+    est_minutes: 1
+    prompt: |-
+      In one or two sentences, how are polynomial features constructed from numerical inputs, and how does linear regression combine those features?
+    solution: |-
+      Build powers and products of the numerical inputs. The regression sums the weighted features and adds its bias.
+    type: explain
+    exemplar: |-
+      Polynomial features are powers and products of numerical inputs. Linear regression multiplies each feature by its own weight, sums the results and adds the bias.
+    rubric:
+      - id: products
+        criterion: |-
+          State that polynomial features are powers and products of the numerical inputs.
+        weight: 1
+        required: true
+      - id: prediction
+        criterion: |-
+          State that the prediction is the sum of the weighted features plus the bias.
+        weight: 1
+        required: true
+  - id: fe-poly-recall-contrast
+    dimension: conceptual
+    role: recall
+    knowledge_point: fe-polynomial
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |-
+      A prediction should change more for one extra input token when the request has many previous messages. Which transformation gives a linear model a feature that can do this?
+    solution: |-
+      The product of token count and message count changes by more per token when there are more messages.
+    type: mc
+    options:
+      - id: a
+        text: |-
+          Standardize the token count using its training mean and spread.
+        correct: false
+        feedback: |-
+          This makes each additional token change the feature by the same amount at every message count.
+      - id: b
+        text: |-
+          Add a squared token count as a separate feature.
+        correct: false
+        feedback: |-
+          The square can change the effect of a token with the existing token count; the message count is absent.
+      - id: c
+        text: |-
+          Add an interaction term using both counts.
+        correct: true
+  - id: fe-poly-recall-formula
+    dimension: math
+    role: recall
+    knowledge_point: fe-polynomial
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |-
+      A linear latency model has a bias $b$ in milliseconds and one feature: the interaction between the number of input tokens $x$ and the number of output tokens $u$. Its weight on that feature is $w$. Type the prediction in terms of `b`, `w`, `x` and `u`. Use `*` for multiplication.
+    solution: |-
+      Multiply the two counts to get the interaction feature, multiply by its weight and add the bias.
+    type: expression
+    answer: "b + w * x * u"
+    variables:
+      b:
+        - -8
+        - 8
+      w:
+        - -4
+        - 4
+      x:
+        - 0
+        - 10
+      u:
+        - 0
+        - 10
+  - id: fe-explain-transformations
+    dimension: conceptual
+    role: core
+    difficulty: 2
+    est_minutes: 1
+    prompt: |-
+      You're designing features for a text model's request-time predictor. In a few sentences, say how you would standardize word count, how you would represent the language of each request using full one-hot encoding, and how you would let a linear model make a curved prediction as word count changes.
+    solution: |-
+      Use the training word-count mean and standard deviation to standardize counts. Give each language one column. Add a squared word-count feature for a curve.
+    type: explain
+    exemplar: |-
+      Subtract the training word-count mean and divide by the positive training standard deviation. Give each language its own column and enter one for the request's language and zero for the others. Add the square of the word count as a separate weighted feature so the prediction can curve.
+    rubric:
+      - id: standardize
+        criterion: |-
+          Say to subtract the training mean and divide by the positive training standard deviation.
+        weight: 1
+        required: true
+      - id: encode
+        criterion: |-
+          Say to give each language one column, with one for the matching language and zeros for the others.
+        weight: 1
+        required: true
+      - id: curve
+        criterion: |-
+          Say to add a squared word-count feature so the prediction can curve.
+        weight: 1
+        required: true
