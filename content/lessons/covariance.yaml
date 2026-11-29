@@ -1,0 +1,290 @@
+concept: covariance
+version: 1
+objective: |
+  **Goal:** calculate the covariance of two random variables or two columns of data, rescale it into a correlation, and read the variances and covariances in a covariance matrix.
+recap:
+  - concept: descriptive-statistics
+    text: "A deviation is an observation minus the sample mean. Sample variance adds the squared deviations and divides by one less than the number of observations. Its square root is the standard deviation."
+  - concept: matrices
+    text: "In the product $AB$, the entry in row $i$ and column $j$ is the dot product of row $i$ of $A$ with column $j$ of $B$. The transpose $A^\\top$ swaps the rows and columns of $A$."
+where_this_fits: |
+  ### What is covariance?
+
+  Covariance is a number that measures how two random quantities vary together. It is positive when one tends to be above its average at the same times as the other, and negative when one tends to be above its average while the other is below.
+
+  Variance describes how one quantity spreads out, but a model usually works with many quantities at once. To predict one quantity from another, or to spot two columns of a dataset that carry the same information, we also need to know which quantities rise and fall together. Covariance gives that link for one pair, correlation puts it on a scale from $-1$ to $1$, and the covariance matrix holds every pair at once.
+knowledge_points:
+  - id: cov-together
+    key_prereqs: [probability-basics]
+    title: Measure how two quantities vary together
+    tldr: |
+      - For each outcome, measure how far each quantity is above or below its average, as a positive or negative number.
+      - Multiply the two deviations. The product is positive when both are on the same side of their averages.
+      - Covariance is the average of that product, weighted by the chances.
+    explain: |
+      ### Two times for one question
+
+      In probability, a random variable assigns a number to each possible outcome, so it is a function from outcomes to numbers. Suppose an AI assistant answers a question in two stages. It first searches a set of documents for useful text, then writes its reply. Each outcome is one question being answered. The random variable $X$ gives the search time and $Y$ the writing time, both in seconds. The table gives the chance of each pair of values.
+
+      | $X$ (s) | $Y$ (s) | Chance |
+      |---|---|---|
+      | $1$ | $2$ | $0.4$ |
+      | $3$ | $4$ | $0.4$ |
+      | $3$ | $2$ | $0.1$ |
+      | $1$ | $4$ | $0.1$ |
+
+      Each quantity has an expected value, the average of its values weighted by their chances, written $E[X]$ for $X$. Here $E[X]=2$ and $E[Y]=3$. In the picture, the green lines cross at those averages. Each label gives an outcome, its chance and its product of deviations. A blue outcome is above both averages or below both, and a red outcome is above one and below the other.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" aria-label="Four outcomes plotted with search time across and writing time up. Green lines cross at the averages, 2 seconds and 3 seconds. The blue outcomes (1, 2) and (3, 4) each have chance 0.4 and product of deviations plus 1. The red outcomes (3, 2) and (1, 4) each have chance 0.1 and product minus 1.">
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717">
+      <path d="M100 270 H520 M100 270 V20" stroke="#737373"/>
+      <path d="M300 30 V270 M100 120 H520" stroke="#10b981" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="306" y="110" fill="#10b981">E[X] = 2</text><text x="440" y="112" fill="#10b981">E[Y] = 3</text>
+      <circle cx="200" cy="170" r="8" fill="#3b82f6"/><circle cx="400" cy="70" r="8" fill="#3b82f6"/>
+      <circle cx="400" cy="170" r="8" fill="#ef4444"/><circle cx="200" cy="70" r="8" fill="#ef4444"/>
+      <text x="200" y="198" text-anchor="middle" fill="#3b82f6">(1, 2): 0.4, +1</text><text x="400" y="52" text-anchor="middle" fill="#3b82f6">(3, 4): 0.4, +1</text>
+      <text x="400" y="198" text-anchor="middle" fill="#ef4444">(3, 2): 0.1, −1</text><text x="200" y="52" text-anchor="middle" fill="#ef4444">(1, 4): 0.1, −1</text>
+      <text x="200" y="292" text-anchor="middle">1</text><text x="400" y="292" text-anchor="middle">3</text>
+      <text x="88" y="175" text-anchor="end">2</text><text x="88" y="75" text-anchor="end">4</text>
+      <text x="310" y="314" text-anchor="middle">search time X (seconds)</text>
+      <text x="40" y="145" text-anchor="middle" transform="rotate(-90 40 145)">writing time Y (s)</text>
+      </g></svg>
+      ```
+
+      ### The definition
+
+      The **covariance** of two random variables $X$ and $Y$ is the expected value of the product of their deviations from their own expected values. Here a deviation is a value minus its expected value. For data, we used the sample mean instead.
+
+      $$\operatorname{Cov}[X,Y]=E\big[(X-E[X])(Y-E[Y])\big]$$
+
+      For each outcome, we multiply how far $X$ is from $E[X]$ by how far $Y$ is from $E[Y]$, then weight that product by the outcome's chance. Here the blue outcomes are far more likely, so the covariance is positive. Slow searches tend to come with slow replies.
+
+      The covariance of $X$ with itself is the expected squared deviation, which is the **variance** $\operatorname{Var}[X]$. The sample variance from descriptive statistics estimates this number from data.
+
+      Two facts about expected values give a shortcut. The expected value of a sum is the sum of the expected values, and a constant, such as the fixed number $E[Y]$, can move outside an expected value. Multiplying out the brackets and using both facts leaves the expected product minus the product of the expected values. Here $E[XY]$ weights each outcome's product $XY$ by its chance.
+
+      $$\operatorname{Cov}[X,Y]=E[XY]-E[X]\,E[Y]$$
+    worked: |
+      Let's find $\operatorname{Cov}[X,Y]$ for the search time $X$ and writing time $Y$ from the table.
+
+      1. **Find the expected values.** Each one weights the values by their chances.
+         $$\begin{aligned}E[X]&=1(0.4)+3(0.4)+3(0.1)+1(0.1)=2 &&\text{search time}\\E[Y]&=2(0.4)+4(0.4)+2(0.1)+4(0.1)=3 &&\text{writing time}\end{aligned}$$
+
+      2. **Multiply the deviations for each outcome.** Every value is one second from its average, so each product is $+1$ or $-1$.
+         $$\begin{aligned}(1-2)(2-3)&=+1 &&\text{chance }0.4\\(3-2)(4-3)&=+1 &&\text{chance }0.4\\(3-2)(2-3)&=-1 &&\text{chance }0.1\\(1-2)(4-3)&=-1 &&\text{chance }0.1\end{aligned}$$
+
+      3. **Weight the products by their chances.** Adding the weighted products gives the expected value of the product.
+         $$\operatorname{Cov}[X,Y]=0.4+0.4-0.1-0.1=0.6\text{ s}^2$$
+         The unit is seconds squared, because each product multiplies seconds by seconds.
+
+      4. **Check with the shortcut.** First find $E[XY]$ by weighting the products of the values, $1\times2=2$, $3\times4=12$, $3\times2=6$ and $1\times4=4$, by their chances.
+         $$\begin{aligned}E[XY]&=2(0.4)+12(0.4)+6(0.1)+4(0.1)=6.6 &&\text{expected product}\\6.6-2\times3&=0.6 &&\text{subtract }E[X]\,E[Y]\end{aligned}$$
+
+      The covariance is $0.6$ seconds squared. It is positive because slow searches and slow replies usually happen together.
+    problems:
+      [
+        cov-together-basics,
+        cov-together-why,
+        cov-together-sign,
+        cov-together-template,
+        cov-together-shortcut-template,
+        cov-together-negative,
+        cov-together-self,
+        cov-together-cache,
+      ]
+  - id: cov-sample
+    key_prereqs: [descriptive-statistics]
+    title: Find the covariance of a sample
+    tldr: |
+      - With data, we only have a sample of paired observations.
+      - Subtract the sample mean of the $x$ values and of the $y$ values, multiply the paired deviations and add the products.
+      - Dividing by one less than the number of pairs gives the sample covariance, just as for sample variance.
+    explain: |
+      ### Three logged answers
+
+      In practice we rarely know the chances in a table, so we work from a record of past results. Suppose the assistant records three answers, each as a pair of times in seconds. Lowercase $x$ and $y$ stand for the recorded search and writing times.
+
+      $$(2,1),\quad(4,5),\quad(6,3)$$
+
+      The sample means, written $\bar x$ and $\bar y$, are $4$ and $3$. In the picture, the green lines cross at the point of means. The answer at $(2,1)$ is below both means, so its deviations, $-2$ and $-2$, multiply to $+4$. That product is the area of the blue rectangle. When two deviations have opposite signs, their product is negative and counts against the total. The other two answers each sit on one of the green lines, so one of their deviations is zero and their products are $0$.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" aria-label="Three logged answers plotted with search time across and writing time up: (2, 1), (4, 5) and (6, 3). Green lines cross at the sample means, 4 and 3. A blue rectangle joins (2, 1) to the crossing point, with sides 2 and 2 and area 4. The other two points lie on the green lines, so their products are 0.">
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717">
+      <path d="M80 260 H560 M80 260 V20" stroke="#737373"/>
+      <rect x="200" y="140" width="120" height="80" fill="#3b82f6" fill-opacity="0.2" stroke="#3b82f6"/>
+      <path d="M320 30 V260 M80 140 H560" stroke="#10b981" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="326" y="40" fill="#10b981">mean of x = 4</text><text x="450" y="132" fill="#10b981">mean of y = 3</text>
+      <circle cx="200" cy="220" r="7"/><circle cx="320" cy="60" r="7"/><circle cx="440" cy="140" r="7"/>
+      <text x="228" y="190" fill="#3b82f6">(−2)(−2) = 4</text>
+      <text x="190" y="244" text-anchor="end">(2, 1)</text><text x="332" y="65">(4, 5): 0</text><text x="446" y="165">(6, 3): 0</text>
+      <text x="320" y="290" text-anchor="middle">search time x (seconds)</text>
+      </g></svg>
+      ```
+
+      ### The sample covariance
+
+      Write the $n$ pairs as $(x_1,y_1)$ through $(x_n,y_n)$. The **sample covariance** $s_{xy}$ adds the products of paired deviations and divides by $n-1$.
+
+      $$s_{xy}=\frac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar x)(y_i-\bar y)$$
+
+      This is the sample version of the covariance definition, and it divides by $n-1$ just as sample variance does. With $y$ replaced by $x$, the formula is the sample variance of the $x$ values, written $s_x^2$. Some books divide by $n$ instead, which gives almost the same answer for large samples.
+
+      Be careful to keep each pair together, for example when sorting or filtering a table. Covariance multiplies the deviations of the same answer. If we sort the $y$ values on their own, every pair changes and so does the covariance.
+    worked: |
+      Let's find the sample covariance of the three logged answers $(2,1)$, $(4,5)$ and $(6,3)$.
+
+      1. **Find the sample means.** The $x$ values and the $y$ values are averaged separately.
+         $$\bar x=\frac{2+4+6}{3}=4,\qquad\bar y=\frac{1+5+3}{3}=3$$
+
+      2. **Find the paired deviations.** Subtract the means from each answer's two times.
+         $$\begin{aligned}(2-4,\;1-3)&=(-2,-2) &&\text{first answer}\\(4-4,\;5-3)&=(0,2) &&\text{second answer}\\(6-4,\;3-3)&=(2,0) &&\text{third answer}\end{aligned}$$
+
+      3. **Multiply each pair and add.** Only the first answer is away from both means.
+         $$(-2)(-2)+(0)(2)+(2)(0)=4$$
+
+      4. **Divide by one less than the count.** There are three pairs, so we divide by two.
+         $$s_{xy}=\frac{4}{3-1}=2\text{ s}^2$$
+
+      The sample covariance is $2$ seconds squared. It is positive because the only nonzero product comes from an answer below both means.
+    problems:
+      [
+        cov-sample-basics,
+        cov-sample-why,
+        cov-sample-template,
+        cov-sample-divisor,
+        cov-sample-sorted,
+        cov-sample-negative,
+        cov-sample-tokens,
+      ]
+  - id: cov-correlation
+    key_prereqs: [descriptive-statistics]
+    title: Rescale covariance to a score from −1 to 1
+    tldr: |
+      - Covariance changes when we change units, so its size alone is hard to read.
+      - Dividing by both standard deviations gives the correlation, a number from minus one to one.
+      - Correlation only measures how close the pairs are to a straight line, so zero correlation can still hide a link.
+    explain: |
+      ### Covariance depends on units
+
+      The three logged answers were $(2,1)$, $(4,5)$ and $(6,3)$ seconds, with sample covariance $2\text{ s}^2$. If we record the writing time in milliseconds, every $y$ deviation is $1000$ times larger, so the covariance becomes $2000$, now in seconds times milliseconds. The link between the two times hasn't changed, only the units. So a covariance of $2000$ doesn't tell us whether the link is strong.
+
+      ### The correlation
+
+      The standard deviation of a random variable is the square root of its variance, as for data. The **correlation** of two random variables is their covariance divided by both standard deviations.
+
+      $$\operatorname{corr}[X,Y]=\frac{\operatorname{Cov}[X,Y]}{\sqrt{\operatorname{Var}[X]\,\operatorname{Var}[Y]}}$$
+
+      For data, the **sample correlation** $r$ uses the sample versions, $r=s_{xy}/(s_x s_y)$, where $s_x$ and $s_y$ are the sample standard deviations. Dividing by the standard deviations cancels the units, so changing seconds to milliseconds leaves $r$ unchanged. A correlation always lies between $-1$ and $1$, a standard result we'll use without proof. It equals $1$ or $-1$ exactly when the pairs lie on a straight line, rising for $1$ and falling for $-1$. The worked example below shows that the three logged answers have $r=0.5$, a moderate upward link.
+
+      ### Zero covariance can hide a link
+
+      Two random variables are **independent** when $P(X=a\text{ and }Y=b)=P(X=a)\,P(Y=b)$ for every pair of values $a$ and $b$. A standard result is that independence makes $E[XY]=E[X]\,E[Y]$, so independent variables always have covariance $0$. The reverse can fail. Let $X$ be $-1$, $0$ or $1$, each with chance $\tfrac13$, and let $Y=X^2$.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 290" aria-label="Three equally likely outcomes of X and Y equals X squared: (−1, 1), (0, 0) and (1, 1). The green line marks E[Y] = 2/3. The products of deviations are minus 1/3, 0 and plus 1/3, which cancel to a covariance of 0, although Y is fixed once X is known.">
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717">
+      <path d="M120 250 H480 M300 260 V30" stroke="#737373"/>
+      <path d="M120 156.7 H480" stroke="#10b981" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="486" y="161" fill="#10b981">E[Y] = 2/3</text>
+      <circle cx="210" cy="110" r="7" fill="#ef4444"/><circle cx="300" cy="250" r="7"/><circle cx="390" cy="110" r="7" fill="#3b82f6"/>
+      <text x="210" y="95" text-anchor="middle" fill="#ef4444">(−1, 1): −1/3</text><text x="390" y="95" text-anchor="middle" fill="#3b82f6">(1, 1): +1/3</text>
+      <text x="312" y="242">(0, 0): 0</text>
+      <text x="300" y="280" text-anchor="middle">X</text>
+      </g></svg>
+      ```
+
+      Here $E[X]=0$ and $E[Y]=\tfrac23$. The products of deviations in the picture, $(-1)(1-\tfrac23)=-\tfrac13$, $(0)(0-\tfrac23)=0$ and $(1)(1-\tfrac23)=\tfrac13$, each have chance $\tfrac13$ and cancel, so the covariance is $0$. Yet once we know $X$, we know $Y$ exactly. Covariance and correlation only measure how closely the pairs follow a straight line, and this link is a curve. Be careful not to read a correlation near zero as "no relationship". Plotting the data shows whether a curve is hiding behind it.
+    worked: |
+      Let's find the sample correlation of the logged answers $(2,1)$, $(4,5)$ and $(6,3)$, whose sample covariance is $s_{xy}=2$.
+
+      1. **Find each sample variance.** The deviations are $-2$, $0$ and $2$ for $x$ and $-2$, $2$ and $0$ for $y$.
+         $$s_x^2=\frac{4+0+4}{2}=4,\qquad s_y^2=\frac{4+4+0}{2}=4$$
+
+      2. **Take the square roots.** The standard deviations are in seconds, like the data.
+         $$s_x=2,\qquad s_y=2$$
+
+      3. **Divide the covariance by both.** The seconds squared cancel.
+         $$r=\frac{2}{2\times2}=0.5$$
+
+      4. **Change the units.** In milliseconds, $s_{xy}=2000$ and $s_y=2000$, so the factor of $1000$ cancels.
+         $$r=\frac{2000}{2\times2000}=0.5$$
+
+      The correlation is $0.5$ in any units, a moderate link. Slower searches tend to go with slower replies, though the pairs don't all lie on one straight line.
+    problems:
+      [
+        cov-correlation-basics,
+        cov-correlation-why,
+        cov-correlation-template,
+        cov-correlation-units,
+        cov-correlation-curve,
+        cov-correlation-line,
+        cov-correlation-features,
+      ]
+  - id: cov-matrix
+    key_prereqs: [matrices]
+    title: Collect covariances in a matrix
+    tldr: |
+      - With several quantities, there is a covariance for every pair.
+      - The covariance matrix puts each variable's variance where its own row and column meet, and the covariances everywhere else.
+      - Swapping a pair doesn't change its covariance, so the matrix equals its transpose. For two quantities, adding up all four entries gives the variance of their total.
+    explain: |
+      ### Every pair at once
+
+      In machine learning, each example in a dataset is usually described by many numbers, called features, and every pair of them has a covariance. For $D$ random variables $X_1,\dots,X_D$, the **covariance matrix** is the $D\times D$ matrix whose entry in row $i$ and column $j$, called entry $(i,j)$, is $\operatorname{Cov}[X_i,X_j]$.
+
+      - The diagonal entries, where $i=j$, are the variances $\operatorname{Var}[X_i]$, because a variable's covariance with itself is its variance.
+      - The other entries, called off-diagonal entries, are the covariances between different variables.
+      - Covariance doesn't depend on the order of the pair, so the entry in row $i$, column $j$ equals the entry in row $j$, column $i$. The matrix is **symmetric**, equal to its own transpose.
+
+      For our logged search and writing times, the sample variances were $4$ and the sample covariance was $2$, so the sample covariance matrix is
+      $$S=\begin{bmatrix}4&2\\2&4\end{bmatrix}.$$
+
+      ### One product for the whole matrix
+
+      Put the deviations in a matrix $C$, one row per observation and one column per variable. Then each entry of $C^\top C$ is a column of $C$ dotted with a column of $C$, which is a sum of products of paired deviations. So one matrix product gives every variance and covariance at once.
+
+      $$S=\frac{1}{n-1}C^\top C$$
+
+      ### The spread of a total
+
+      The total time of an answer is $X+Y$, and how much it varies is what a user waiting for a reply notices. The expected value of a sum is the sum of the expected values, so the deviation of the total is $a+b$, with $a=X-E[X]$ and $b=Y-E[Y]$. Squaring gives $a^2+b^2+2ab$. Taking the expected value of each term gives $\operatorname{Var}[X]$, $\operatorname{Var}[Y]$ and twice $\operatorname{Cov}[X,Y]$, which together are the four entries of the covariance matrix.
+
+      $$\operatorname{Var}[X+Y]=\operatorname{Var}[X]+\operatorname{Var}[Y]+2\operatorname{Cov}[X,Y]$$
+
+      The covariance appears twice, once from each off-diagonal entry. With a positive covariance, a slow search tends to come with a slow reply, so the total spreads out more than the two variances suggest. The same rule holds for sample variances and covariances, so for the logged times it gives $4+4+2\times2=12$.
+    worked: |
+      Let's build the sample covariance matrix of the logged answers with one matrix product.
+
+      1. **Write the deviations as a matrix.** Each row is one answer and each column is one time, using the deviations from the sample means $4$ and $3$.
+         $$C=\begin{bmatrix}-2&-2\\0&2\\2&0\end{bmatrix}$$
+
+      2. **Multiply by the transpose.** Row $i$ of $C^\top$ is column $i$ of $C$, so each entry is a dot product of two columns.
+         $$C^\top C=\begin{bmatrix}-2&0&2\\-2&2&0\end{bmatrix}\begin{bmatrix}-2&-2\\0&2\\2&0\end{bmatrix}=\begin{bmatrix}8&4\\4&8\end{bmatrix}$$
+
+      3. **Divide by one less than the count.** There are three answers, so we divide by two.
+         $$S=\frac12\begin{bmatrix}8&4\\4&8\end{bmatrix}=\begin{bmatrix}4&2\\2&4\end{bmatrix}$$
+
+      4. **Check the variance of the total.** The logged pairs $(2,1)$, $(4,5)$ and $(6,3)$ give totals of $3$, $9$ and $9$ seconds, with mean $7$ and deviations $-4$, $2$ and $2$.
+         $$\frac{16+4+4}{2}=12=4+4+2\times2$$
+
+      The diagonal holds the two variances, the off-diagonal entries hold the covariance twice, and together they give the spread of the total time.
+    problems:
+      [
+        cov-matrix-basics,
+        cov-matrix-why,
+        cov-matrix-entry-template,
+        cov-matrix-read,
+        cov-matrix-symmetric,
+        cov-matrix-total-template,
+        cov-matrix-total-sd,
+      ]
+final: cov-explain
+summary: |
+  - The covariance of two random variables is the expected product of their deviations, $\operatorname{Cov}[X,Y]=E[(X-E[X])(Y-E[Y])]=E[XY]-E[X]E[Y]$. It is positive when they tend to be above or below their averages together.
+  - The sample covariance of $n$ paired observations is $s_{xy}=\frac{1}{n-1}\sum_{i}(x_i-\bar x)(y_i-\bar y)$, keeping each pair together.
+  - Correlation divides covariance by both standard deviations, giving a unit-free number from $-1$ to $1$. Independent variables have zero covariance, but zero covariance doesn't mean independence.
+  - The covariance matrix holds variances on its diagonal and covariances elsewhere, is symmetric, and gives $\operatorname{Var}[X+Y]=\operatorname{Var}[X]+\operatorname{Var}[Y]+2\operatorname{Cov}[X,Y]$.
+
+  **Next:** Principal component analysis uses the covariance matrix to find the directions in which data spreads out most.

@@ -1,0 +1,620 @@
+concept: decision-trees
+exercises:
+  - id: dt-follow-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: What determines which leaf a new input reaches in a binary decision tree?
+    options:
+      - id: all
+        text: Its answers to every test in the tree.
+        correct: false
+        feedback: A test in a branch the input never enters plays no part in routing it.
+      - id: path
+        text: Its answers to the tests along its path.
+        correct: true
+        feedback: Those answers direct it from the root to one leaf.
+      - id: size
+        text: The training example counts at the leaves.
+        correct: false
+        feedback: Training counts help determine leaf predictions. The split tests determine the path.
+    solution: Start at the root and follow one branch at each test you reach. The first leaf on that path makes the prediction.
+  - id: dt-follow-worked
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: In the worked bug-report example, why did the report with three failed jobs go left at the second test?
+    lesson_only: true
+    options:
+      - id: first
+        text: Its count exceeded the root threshold.
+        correct: false
+        feedback: That gets the report to the second test. The second test has its own threshold.
+      - id: equal
+        text: Its count equalled the second threshold.
+        correct: true
+      - id: label
+        text: Its branch predicted the Urgent label.
+        correct: false
+        feedback: The tests decide the path before the model reads the prediction at the leaf.
+    solution: The second split sends counts of three or less left. Three equals that threshold.
+  - id: dt-follow-python
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: A tree uses the number of login attempts and whether a device is new to choose a review queue. Which queue does this call return?
+    code: |
+      def queue(attempts, new_device):
+          if attempts <= 2:
+              return "standard"
+          if new_device:
+              return "manual"
+          return "priority"
+
+      queue(2, True)
+    accept:
+      - standard
+      - '"standard"'
+      - "'standard'"
+    solution: Two attempts satisfies the first test, so the function returns standard. That ends the prediction before the device test.
+  - id: dt-follow-mean-template
+    dimension: implementation
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: A squared-error regression tree predicts build time in minutes. Its only split sends requests with up to three changed modules left. The training requests with two, three and five changed modules took ${{= a}}$, ${{= b}}$ and $20$ minutes, respectively. What time in minutes does the tree predict for a request with three changed modules?
+    params:
+      a:
+        min: 4
+        max: 8
+        step: 2
+      b:
+        min: 12
+        max: 16
+        step: 2
+    answer_expr: (a + b) / 2
+    tolerance: { abs: 0.000001 }
+    solution: Three modules sends the request left, along with the training requests with two and three changed modules. The leaf predicts their mean, $({{= a}} + {{= b}})/2 = {{= (a + b) / 2}}$ minutes.
+  - id: dt-follow-triage-label
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 1
+    prompt: A tree uses the number of retries to route a failed request. Requests with at most two retries go left, where the training labels are six Network, one Quota and zero Server. On the right, they are zero Network, two Quota and one Server. What does the tree predict for a new request with three retries?
+    options:
+      - id: network
+        text: Network
+        correct: false
+        feedback: Network is most frequent across the training set as a whole. Count only the labels at the right leaf.
+      - id: quota
+        text: Quota
+        correct: true
+      - id: server
+        text: Server
+        correct: false
+        feedback: One Server request reached the right leaf. Quota reached it twice.
+    solution: Three retries sends the request right. Quota has the highest count among the training requests in that leaf.
+  - id: dt-follow-mean
+    dimension: implementation
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 1
+    prompt: |
+      A squared-error regression tree predicts a query's duration in seconds. Queries with at most four joins go left. Only those on the right take a second test, going left at that test if they return at most 100 rows. A new query has five joins, returns 100 rows and takes 10 seconds. What is the squared error of the tree’s prediction on this query, in seconds squared?
+
+      | Joins | Returned rows | Duration (seconds) |
+      | ---: | ---: | ---: |
+      | 2 | 90 | 4 |
+      | 5 | 70 | 6 |
+      | 6 | 100 | 10 |
+      | 6 | 120 | 16 |
+    answer: 4
+    tolerance: { abs: 0.000001 }
+    solution: The new query goes right and then left, reaching the leaf with the training durations of $6$ and $10$ seconds. Their mean is $8$ seconds, so the squared error is $(10-8)^2=4$ seconds squared.
+  - id: dt-split-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: Two candidate splits are scored at the same node. What makes one split's information gain larger?
+    options:
+      - id: low
+        text: A lower weighted entropy in its resulting groups.
+        correct: true
+        feedback: With the same starting entropy, a lower ending entropy gives a larger drop.
+      - id: start
+        text: A lower entropy in its original group.
+        correct: false
+        feedback: Both candidates start from the same node and therefore the same original entropy.
+      - id: size
+        text: A smaller difference between its resulting group sizes.
+        correct: false
+        feedback: You also need to know how mixed the labels are in each group.
+    solution: Information gain is the original entropy minus the weighted entropy after the split. Since the original entropy is fixed, less remaining entropy means greater gain.
+  - id: dt-split-worked
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: In the worked example, why does the group of six reports get weight three quarters when scoring the split at three failed jobs?
+    lesson_only: true
+    options:
+      - id: local
+        text: Six of the eight reports go into that group.
+        correct: true
+      - id: routine
+        text: Six of the eight reports carry the Routine label.
+        correct: false
+        feedback: That is the overall Routine count. The weight depends on how many reports of either label reach the group.
+      - id: urgent
+        text: Two of the eight reports carry the Urgent label.
+        correct: false
+        feedback: The overall Urgent count does not set the weight. Count all reports that enter the group.
+    solution: The split sends six of the eight reports left, so that side contributes six eighths of the weighted average.
+  - id: dt-split-entropy-template
+    dimension: implementation
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: A ticket classifier tests whether an account is new. One group has {{= a}} tickets, all labelled Billing. The other group has {{= b}} Billing tickets and {{= b}} Support tickets. What entropy in bits remains after the split? Round to two decimal places.
+    params:
+      a:
+        min: 2
+        max: 6
+        step: 2
+      b:
+        min: 2
+        max: 4
+        step: 2
+    answer_expr: round(2 * b / (a + 2 * b), 2)
+    tolerance: { abs: 0.000001 }
+    solution: The Billing-only group has entropy $0$ and the evenly mixed group has entropy $1$ bit. Weighting by the group sizes gives ${{= 2 * b}}/({{= a}} + {{= 2 * b}})$ bits, or ${{= round(2 * b / (a + 2 * b), 2)}}$ bits to two decimal places.
+  - id: dt-split-gain
+    dimension: implementation
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: A message classifier has four Spam and four Legitimate messages at a node. A candidate split gives a group of four with entropy $0.81$ bits and another group of four with entropy $0.81$ bits. What is the information gain in bits? Use the entropies as given and answer to two decimal places.
+    answer: 0.19
+    tolerance: { abs: 0.000001 }
+    solution: The original labels are evenly split, so the node starts at $1$ bit. Both resulting groups have the same entropy, so $0.81$ bits remain and the gain is $0.19$ bits.
+  - id: dt-split-weight-slip
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: A split sends ten training messages left and two right. A learner adds the entropies of the two groups and divides by two. Which change gives the remaining entropy?
+    options:
+      - id: right
+        text: Give the right entropy five times the weight of the left entropy.
+        correct: false
+        feedback: Only two messages go right, so that group's entropy should count less.
+      - id: left
+        text: Give the left entropy five times the weight of the right entropy.
+        correct: true
+      - id: equal
+        text: Keep equal weights and add the entropy of the original group.
+        correct: false
+        feedback: Remaining entropy uses the two new groups, weighted by their shares of the messages.
+    solution: The left group has five times as many messages as the right, so its entropy receives five times as much weight.
+  - id: dt-split-choose-feature
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 1
+    prompt: |
+      A model sorts support tickets into Billing or Login. It can split on whether the ticket mentions an invoice or whether the account is new. Which test gives greater information gain, if either?
+
+      | Mentions invoice | Account is new | Label | Tickets |
+      | --- | --- | --- | ---: |
+      | Yes | Yes | Billing | 2 |
+      | Yes | No | Billing | 2 |
+      | No | Yes | Login | 2 |
+      | No | No | Login | 2 |
+    options:
+      - id: invoice
+        text: The test for whether the ticket mentions an invoice.
+        correct: true
+      - id: account
+        text: The test for whether the account is new.
+        correct: false
+        feedback: Each group has two Billing and two Login tickets, leaving both groups evenly mixed.
+      - id: tie
+        text: Both tests give the same information gain.
+        correct: false
+        feedback: The group sizes match across tests, but the label mixes differ.
+    solution: The invoice test separates the labels completely, so both groups have entropy zero. Each group from the account test has the labels in equal proportions, leaving one bit of entropy.
+  - id: dt-grow-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: A group of training examples has just been split in two. What can the training procedure do next if its stopping rules allow further splits?
+    options:
+      - id: same
+        text: Repeat the same split in both groups.
+        correct: false
+        feedback: The same split cannot divide either group again because the groups are already separated by that test.
+      - id: both
+        text: Search for a split in the two groups pooled together.
+        correct: false
+        feedback: Pooling the groups would discard the separation the tree just made.
+      - id: each
+        text: Search for a split in each group separately.
+        correct: true
+        feedback: Each group keeps only the examples that the previous test sent to it.
+    solution: Each new search uses the training examples in its own group, so the tests it finds can differ between groups.
+  - id: dt-grow-worked
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: In the worked bug-report example, why did we select the tree with just one split?
+    lesson_only: true
+    options:
+      - id: validation
+        text: It made fewer mistakes on the validation reports.
+        correct: true
+      - id: train
+        text: It made fewer mistakes on the training reports.
+        correct: false
+        feedback: The larger tree got every training report right. We compared the counts on separate reports.
+      - id: rule
+        text: It tied on validation and used fewer tests.
+        correct: false
+        feedback: The error counts differed. The smaller tree missed one report, and the larger tree missed two.
+    solution: The smaller tree missed just the Urgent report. The larger tree missed two Routine reports, so its validation error was higher.
+  - id: dt-grow-stop
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: This code follows one path as a tree grows, counting the splits on that path. What split count does it print?
+    code: |
+      def may_split(depth, max_depth):
+          return depth < max_depth
+
+      depth = 0
+      splits = 0
+      while may_split(depth, 3):
+          depth += 1
+          splits += 1
+      print(splits)
+    answer: 3
+    tolerance: { abs: 0.000001 }
+    solution: The function permits splits at depths zero, one and two. At depth three it returns false, so the path has at most three splits.
+  - id: dt-grow-local
+    dimension: implementation
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: A tree sorts log entries into Error or Warning. A root split sends six Error entries left and sends two Error and two Warning entries right. Within the right group a candidate split separates the two labels completely. What information gain, in bits, does that candidate give at the right node?
+    answer: 1
+    tolerance: { abs: 0.000001 }
+    solution: Only the four entries on the right enter this calculation. Their entropy is $1$ bit, and separating the labels leaves $0$ bits, so the gain is $1$ bit.
+  - id: dt-grow-prune
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 1
+    prompt: In a request classifier, the part of a tree below a test has three leaves. One leaf has five Cache training labels, and each of the other two has three Database training labels. We prune the entire part of the tree starting at that test. What does its replacement predict?
+    options:
+      - id: cache
+        text: Cache for all requests reaching the replacement.
+        correct: false
+        feedback: Cache has the largest single leaf. After pruning, combine the counts from all three leaves.
+      - id: database
+        text: Database for all requests reaching the replacement.
+        correct: true
+      - id: paths
+        text: Cache or Database based on the old paths.
+        correct: false
+        feedback: A new leaf replaces the test and everything below it and gives one prediction.
+    solution: The new leaf pools the training labels from that part of the tree. Six Database labels beat five Cache labels, so the leaf predicts Database.
+  - id: dt-grow-validation
+    dimension: implementation
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 1
+    prompt: |
+      Two trees predict whether incoming messages should go to Billing or Support. Tree A missed two training messages, and tree B missed none. The table shows their predictions on four separate validation messages. What fraction of the validation messages does the better tree get wrong? Give a number between zero and one.
+
+      | True label | Tree A | Tree B |
+      | --- | --- | --- |
+      | Billing | Billing | Support |
+      | Support | Support | Support |
+      | Billing | Billing | Billing |
+      | Support | Billing | Billing |
+    answer: 0.25
+    tolerance: { abs: 0.000001 }
+    solution: Tree A misses one validation message and tree B misses two, so tree A is better on these data. It gets one of four wrong, giving $0.25$.
+  - id: dt-review-regression
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: A decision tree predicts how long a request will take in milliseconds. It uses squared error. What value should it store at each leaf?
+    options:
+      - id: local
+        text: The mean time among training requests reaching that leaf.
+        correct: true
+      - id: whole
+        text: The mean time among all requests used to train the tree.
+        correct: false
+        feedback: The overall mean ignores the feature tests. Each leaf learns from its own training requests.
+      - id: mode
+        text: The most frequent time among training requests reaching that leaf.
+        correct: false
+        feedback: Picking the most frequent label is the classification rule. Squared-error regression uses a mean.
+    solution: Response time is a numerical target, so this is regression. The prediction is the mean target from the training requests in that leaf.
+  - id: dt-review-equal-gain
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: Two splits of the same training node give the same weighted entropy. The first gives groups of two and six examples. The second gives groups of four and four. Which has the greater information gain?
+    options:
+      - id: first
+        text: The first split gives greater gain.
+        correct: false
+        feedback: The first split's unequal group sizes have already been accounted for in its weighted entropy.
+      - id: second
+        text: The second split gives greater gain.
+        correct: false
+        feedback: Equal group sizes do not improve the score by themselves. The two candidates have equal weighted entropy.
+      - id: equal
+        text: Both splits give equal gain.
+        correct: true
+    solution: The start and end entropies are the same for both candidates, so subtracting the end from the start gives the same gain.
+  - id: dt-review-boundary
+    dimension: implementation
+    type: code_read
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: A tree predicts a processing time in seconds from file count and record count. What time in seconds does this call return?
+    code: |
+      def predict(files, records):
+          if files <= 4:
+              if records <= 10:
+                  return 2
+              return 5
+          return 9
+
+      predict(4, 11)
+    answer: 5
+    tolerance: { abs: 0.000001 }
+    solution: Four files enters the first branch because equality passes the test. Eleven records fails the inner test, so the prediction is five seconds.
+  - id: dt-review-remaining-entropy
+    dimension: implementation
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: A split puts six Bug reports and six Feature requests on the left. The right group has only four Feature requests. What is the remaining entropy in bits?
+    answer: 0.75
+    tolerance: { abs: 0.000001 }
+    solution: The left group is evenly divided between two labels and the right group has only one label. The left contributes $12/16$ times $1$ bit and the right contributes zero, giving $0.75$ bits.
+  - id: dt-explain-whole-tree
+    dimension: conceptual
+    type: explain
+    role: core
+    difficulty: 2
+    est_minutes: 1
+    prompt: For a classification tree trained using entropy, explain how the tree chooses a split at a node, how it predicts a new example's label, and why you might pick a smaller tree.
+    rubric:
+      - id: score
+        criterion: Explain that the chosen split gives the largest information gain by lowering the size-weighted entropy the most.
+        weight: 1
+        required: true
+      - id: predict
+        criterion: Describe following the tests to a leaf and predicting its most frequent training label.
+        weight: 1
+        required: true
+      - id: size
+        criterion: Explain that a smaller tree can make fewer mistakes on new data when extra tests fit patterns that only hold in training.
+        weight: 1
+        required: true
+    exemplar: At a node, we choose the split that reduces entropy the most, giving each resulting group weight according to its size. For a new example, we follow the tests from the root to a leaf and predict that leaf's most frequent training label. Extra tests can fit patterns that only hold in the training examples, so a smaller tree can make fewer mistakes on validation data.
+  - id: dt-recall-follow-explain
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: In a sentence or two, explain how a classification tree gets a label for a new input. Say how the input reaches a leaf and how that leaf's label was chosen.
+    knowledge_point: dt-follow-tests
+    rubric:
+      - id: route
+        criterion: Say to start at the root and follow the branches indicated by the tests until reaching a leaf.
+        weight: 1
+        required: true
+      - id: leaf
+        criterion: Say that the leaf predicts the most frequent training label among the examples that reached it.
+        weight: 1
+        required: true
+    exemplar: Start at the root and take the branch indicated by each test until you reach a leaf. The leaf predicts the most frequent training label of the examples that reached it.
+  - id: dt-recall-follow-leaf
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: Which part of a decision tree gives an output without testing another feature?
+    knowledge_point: dt-follow-tests
+    options:
+      - id: split
+        text: A split that routes an input to one of two groups.
+        correct: false
+        feedback: A split applies a feature test and passes the input to another node.
+      - id: leaf
+        text: A leaf that ends the input's path.
+        correct: true
+      - id: branch
+        text: A branch that leads away from a test.
+        correct: false
+        feedback: A branch leads to the next node. The prediction comes when that node is a leaf.
+    solution: A leaf stores the prediction and ends the path.
+  - id: dt-recall-follow-output
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: What changes if a tree keeps the same feature tests but switches from predicting a class label to predicting a number under squared error?
+    knowledge_point: dt-follow-tests
+    options:
+      - id: training
+        text: Each test starts comparing a training target with its threshold.
+        correct: false
+        feedback: The tests are fixed and still take their inputs from the features.
+      - id: value
+        text: Each leaf starts returning the mean of its training targets.
+        correct: true
+      - id: threshold
+        text: Each leaf starts returning the threshold of its last test.
+        correct: false
+        feedback: A threshold belongs to a test. A squared-error regression leaf stores a mean of training targets.
+    solution: The same tests lead to the same leaf. For squared-error regression that leaf stores the mean training target.
+  - id: dt-recall-split-explain
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: In a sentence or two, define information gain for a split. Say what two quantities it compares and how the second one uses both resulting groups.
+    knowledge_point: dt-score-split
+    rubric:
+      - id: difference
+        criterion: State that information gain is the entropy before the split minus the entropy remaining after it.
+        weight: 1
+        required: true
+      - id: average
+        criterion: State that remaining entropy averages the group entropies using their fractions of the examples as weights.
+        weight: 1
+        required: true
+    exemplar: Information gain is the node's original entropy minus the remaining entropy after the split. The remaining entropy is the average of the two group entropies weighted by the fraction of examples each group gets.
+  - id: dt-recall-split-scale
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: Which quantity measures how much uncertainty about the training labels a split removed?
+    knowledge_point: dt-score-split
+    options:
+      - id: before
+        text: The original group's entropy.
+        correct: false
+        feedback: That measures uncertainty before any examples are split.
+      - id: after
+        text: The resulting groups' weighted entropy.
+        correct: false
+        feedback: That measures the uncertainty still present after splitting.
+      - id: gain
+        text: The split's information gain.
+        correct: true
+    solution: The information gain is the uncertainty before the split minus what remains after it.
+  - id: dt-recall-split-formula
+    dimension: implementation
+    type: expression
+    role: recall
+    difficulty: 2
+    est_minutes: 0.5
+    prompt: A split sends a fraction $w$ of the training examples left and the rest right. The left and right label entropies are $l$ and $r$ bits, respectively. Type the remaining entropy in bits in terms of $w$, $l$ and $r$. Type * for multiplication.
+    knowledge_point: dt-score-split
+    variables:
+      w:
+        - 0.1
+        - 0.9
+      l:
+        - 0
+        - 1
+      r:
+        - 0
+        - 1
+    answer: w*l+(1-w)*r
+    solution: The left entropy receives weight $w$, and the right entropy receives the remaining weight $1-w$. Adding the two contributions gives $wl+(1-w)r$.
+  - id: dt-recall-grow-explain
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: In a sentence or two, explain how recursive binary splitting grows a tree. Say what it does at one node and which examples it then uses to consider further splits.
+    knowledge_point: dt-grow-tree
+    rubric:
+      - id: split
+        criterion: State that the best split at the node divides the examples into two groups.
+        weight: 1
+        required: true
+      - id: repeat
+        criterion: State that the split search is repeated in each group using only the examples that reached it.
+        weight: 1
+        required: true
+    exemplar: The procedure picks the best split at the current node and divides its examples into two groups. It repeats the split search inside each group using the examples that reached that group.
+  - id: dt-recall-grow-pruning
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: Which change is pruning a decision tree?
+    knowledge_point: dt-grow-tree
+    options:
+      - id: replace
+        text: Replacing an existing test and all nodes below it with one leaf.
+        correct: true
+      - id: stop
+        text: Leaving a node as a leaf when it reaches the depth limit during training.
+        correct: false
+        feedback: That is a stopping rule. Pruning removes a part of a tree that has already grown.
+      - id: follow
+        text: Sending a new input down one branch when the tree makes a prediction.
+        correct: false
+        feedback: Prediction follows the tree as it is. Pruning changes its structure.
+    solution: Pruning removes part of a grown tree, ending its former paths at a new leaf.
+  - id: dt-recall-grow-greedy
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: What makes the split search at a node greedy when growing a decision tree?
+    knowledge_point: dt-grow-tree
+    options:
+      - id: whole
+        text: It compares the full trees that would follow each choice.
+        correct: false
+        feedback: Comparing complete trees would require looking ahead beyond the current split.
+      - id: local
+        text: It picks the best split at that node using its current examples.
+        correct: true
+      - id: more
+        text: It picks the split that lets the tree add the most tests later.
+        correct: false
+        feedback: A greedy split uses the score at the current node. It does not consider the number of future tests.
+    solution: The search makes the locally best choice using the data at that node, then repeats farther down the tree.

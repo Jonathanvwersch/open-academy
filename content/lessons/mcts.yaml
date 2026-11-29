@@ -1,6 +1,9 @@
 concept: mcts
 version: 3
 objective: "Trace one tree search iteration and use the root visit counts to choose a move."
+recap:
+  - concept: bandits
+    text: "Upper confidence bound (UCB) adds an exploration bonus to each action's estimated value. The bonus can make a less tested action worth trying."
 where_this_fits: |
   ### What is Monte Carlo tree search?
 

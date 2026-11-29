@@ -34,28 +34,28 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: "In the worked example, both moves from cell 2 earn reward $-1$. Why does moving right get a positive advantage while moving left gets a negative one?"
+    prompt: "In the worked example, both moves from tile 2 earn reward $-1$. Why does moving right get a positive advantage while moving left gets a negative one?"
     options:
       - id: a
-        text: 'Moving right lands in cell 3, worth $9$, and $-1+0.9\times9=7.1$ beats $V(2)=7$. Moving left lands in cell 1, worth $5$, and $-1+0.9\times5=3.5$ falls short.'
+        text: 'Moving right lands on tile 3, worth $9$, and $-1+0.9\times9=7.1$ beats $V(2)=7$. Moving left lands on tile 1, worth $5$, and $-1+0.9\times5=3.5$ falls short.'
         correct: true
-        feedback: "Right. The rewards match, so the difference comes from the value of the cell each move lands in."
+        feedback: "Right. The rewards match, so the difference comes from the value of the tile each move lands in."
       - id: b
         text: Moving right earns a bigger reward because it is closer to the goal.
         correct: false
         category: incorrect_reasoning
-        feedback: "Both moves earn $-1$. Only the step into cell 4 earns $+10$."
+        feedback: "Both moves earn $-1$. Only the step into tile 4 earns $+10$."
       - id: c
         text: The critic gives a positive value to right moves and a negative value to left moves.
         correct: false
         category: misunderstood_definition
-        feedback: "The critic values cells, and the values of cells 1 to 3 are all positive. The sign comes from comparing $-1+0.9V(s_{t+1})$ with $V(2)=7$."
+        feedback: "The critic values tiles, and the values of tiles 1 to 3 are all positive. The sign comes from comparing $-1+0.9V(s_{t+1})$ with $V(2)=7$."
       - id: d
-        text: Moving left from cell 2 bumps into the wall, so the robot loses a turn.
+        text: Moving left from tile 2 bumps into the wall, so the character loses a turn.
         correct: false
         category: incorrect_reasoning
-        feedback: "The wall is to the left of cell 1. From cell 2, moving left reaches cell 1."
-    solution: 'Both moves earn $-1$. Right gives $-1+0.9\times9-7=0.1$ and left gives $-1+0.9\times5-7=-3.5$. The cell each move lands in makes the difference.'
+        feedback: "The wall is to the left of tile 1. From tile 2, moving left reaches tile 1."
+    solution: 'Both moves earn $-1$. Right gives $-1+0.9\times9-7=0.1$ and left gives $-1+0.9\times5-7=-3.5$. The tile each move lands in makes the difference.'
   - id: ppoa-sign-meaning
     dimension: conceptual
     type: mc
@@ -92,7 +92,7 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: >-
-      A robot in a 4-cell corridor gets reward $-1$ for each step that doesn't reach the goal. The critic's state values are $V(2)=6$ and $V(3)=8$. The discount factor is $\gamma=0.9$. The robot moves left from cell 3 to cell 2 and the episode continues; the goal is cell 4. What is the one-step advantage estimate for this move?
+      A game agent on a four-tile level gets reward $-1$ for each step that doesn't reach the goal. The critic's state values are $V(2)=6$ and $V(3)=8$. The discount factor is $\gamma=0.9$. The character moves left from tile 3 to tile 2 and the episode continues; the goal is tile 4. What is the one-step advantage estimate for this move?
     answer: -3.6
     tolerance: { abs: 0.001 }
     common_wrong:
@@ -104,7 +104,7 @@ exercises:
         feedback: "Include the reward of $-1$ for the step."
       - answer: 0.2
         category: misapplied_technique
-        feedback: "The robot left cell 3 and landed in cell 2, so subtract $V(3)$ and discount $V(2)$."
+        feedback: "The character left tile 3 and landed on tile 2, so subtract $V(3)$ and discount $V(2)$."
     solution: '$\delta=r+\gamma V(s_{t+1})-V(s_t)=-1+0.9\times6-8=-1+5.4-8=-3.6$.'
   - id: ppoa-td-template
     dimension: conceptual
@@ -112,7 +112,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: 'A robot moves one cell along a corridor and receives reward $-1$. The critic values the cell it left at {{=a}} and the cell it entered at {{=b}}, and $\gamma=0.9$. What is the one-step advantage estimate for the move?'
+    prompt: 'A game character moves one tile along a level and receives reward $-1$. The critic values the tile it left at {{=a}} and the tile it entered at {{=b}}, and $\gamma=0.9$. What is the one-step advantage estimate for the move?'
     params:
       a: { min: 3, max: 6 }
       b: { min: 4, max: 9 }
@@ -121,13 +121,13 @@ exercises:
     common_wrong:
       - answer_expr: -1 + b - a
         category: math_error
-        feedback: 'Multiply the value of the new cell by $\gamma=0.9$.'
+        feedback: 'Multiply the value of the new tile by $\gamma=0.9$.'
       - answer_expr: 0.9 * b - a
         category: math_error
         feedback: "Add the reward of $-1$ for the step."
       - answer_expr: a - (-1 + 0.9 * b)
         category: misapplied_technique
-        feedback: "That has the sign flipped. Start from the one-step target and subtract the value of the cell it left."
+        feedback: "That has the sign flipped. Start from the one-step target and subtract the value of the tile it left."
     solution: '$\delta=-1+0.9\times{{=b}}-{{=a}}={{=round(-1+0.9*b-a,2)}}$.'
   - id: ppoa-reward-not-advantage
     dimension: conceptual
@@ -135,28 +135,28 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: 'In a corridor where every move earns $-1$ except the one that reaches the goal, a learner says: "Every move that earns $-1$ has a negative advantage, so a policy gradient update should make all of them less likely." What is wrong with this?'
+    prompt: 'On a game level where every move earns $-1$ except the one that reaches the goal, a learner says: "Every move that earns $-1$ has a negative advantage, so a policy gradient update should make all of them less likely." What is wrong with this?'
     options:
       - id: a
         text: "Nothing. A negative reward always means a negative advantage."
         correct: false
         category: incorrect_reasoning
-        feedback: "The advantage also counts where the move leads. A $-1$ move into a cell worth a lot can beat the usual return."
+        feedback: "The advantage also counts where the move leads. A $-1$ move into a tile worth a lot can beat the usual return."
       - id: b
         text: "The advantage compares the move with the usual return from that state, so a $-1$ move that leads somewhere better can have a positive advantage."
         correct: true
-        feedback: 'Yes. With $V(2)=7$ and $V(3)=9$, moving right from cell 2 scores $-1+0.9\times9-7=0.1$.'
+        feedback: 'Yes. With $V(2)=7$ and $V(3)=9$, moving right from tile 2 scores $-1+0.9\times9-7=0.1$.'
       - id: c
         text: "The advantage ignores rewards and only compares critic values."
         correct: false
         category: misunderstood_definition
         feedback: 'The one-step estimate $r_{t+1}+\gamma V(s_{t+1})-V(s_t)$ includes the reward.'
       - id: d
-        text: "Moves with negative reward should become more likely, so that the robot explores."
+        text: "Moves with negative reward should become more likely, so that the character explores."
         correct: false
         category: incorrect_reasoning
         feedback: "The update follows the advantage. Moves worse than usual become less likely, whatever their reward."
-    solution: "The advantage measures better or worse than usual. Moving right from cell 2 earns $-1$ but lands in a more valuable cell, so with $V(2)=7$ and $V(3)=9$ its estimate is $+0.1$."
+    solution: "The advantage measures better or worse than usual. Moving right from tile 2 earns $-1$ but lands in a more valuable tile, so with $V(2)=7$ and $V(3)=9$ its estimate is $+0.1$."
   - id: ppoa-wall-bump
     dimension: conceptual
     type: numeric
@@ -164,45 +164,45 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: >-
-      A robot in cell 1 moves left into a wall, stays in cell 1 and gets reward $-1$ without ending the episode. A critic values cell 1 at $5$, and the discount factor is $\gamma=0.9$. What is the one-step advantage estimate for this move?
+      A game character on tile 1 moves left into a wall, stays on tile 1 and gets reward $-1$ without ending the episode. A critic values tile 1 at $5$, and the discount factor is $\gamma=0.9$. What is the one-step advantage estimate for this move?
     answer: -1.5
     tolerance: { abs: 0.001 }
     common_wrong:
       - answer: -1
         category: math_error
-        feedback: 'Discount the value of the cell it ends in: $0.9\times5=4.5$.'
+        feedback: 'Discount the value of the tile it ends in: $0.9\times5=4.5$.'
       - answer: -6
         category: misunderstood_definition
-        feedback: "The episode goes on, so the robot still has the value of cell 1 ahead of it."
-    solution: 'The robot ends where it started. $\delta=-1+0.9\times5-5=-1+4.5-5=-1.5$.'
+        feedback: "The episode goes on, so the character still has the value of tile 1 ahead of it."
+    solution: 'The character ends where it started. $\delta=-1+0.9\times5-5=-1+4.5-5=-1.5$.'
   - id: ppoa-why-baseline
     dimension: conceptual
     type: mc
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: 'A robot almost always reaches its goal, so nearly every return $G_t$ it sees is positive. Why do policy gradient methods like PPO scale updates by an advantage estimate $\hat A_t$ instead of the raw return $G_t$?'
+    prompt: "A game agent usually reaches the exit, so most sampled returns are positive. It subtracts a well-chosen baseline depending only on the state before weighting each action log-probability gradient. What can this change about the gradient estimate?"
     options:
       - id: a
-        text: "With raw returns, almost every action gets pushed up, by amounts that vary a lot. Subtracting the usual value means worse-than-usual actions get pushed down, which makes updates less noisy."
+        text: "It can reduce variance while leaving the expected gradient unchanged."
         correct: true
-        feedback: "Yes. The baseline keeps the same direction on average and cuts the noise."
+        feedback: "The same baseline is subtracted for every action in the state. Its gradient contribution averages to zero."
       - id: b
-        text: "Raw returns give updates that point the wrong way on average."
+        text: "It reduces bias by correcting the expected gradient of raw returns."
         correct: false
         category: incorrect_reasoning
-        feedback: "Updates with raw returns point the right way on average. The problem is how much they vary from sample to sample."
+        feedback: "A valid raw-return policy-gradient estimator already targets the right mean."
       - id: c
-        text: "The advantage removes the need to choose a learning rate."
+        text: "It reduces variance by making each sampled gradient identical."
         correct: false
         category: misunderstood_definition
-        feedback: 'The update still multiplies by the learning rate $\eta$.'
+        feedback: "A baseline can reduce noise, but sampled actions and returns can still vary."
       - id: d
-        text: "Raw returns are always negative, so they can only lower probabilities."
+        text: "It shifts the expected gradient without changing its variance."
         correct: false
         category: incorrect_reasoning
-        feedback: "Here the returns are mostly positive. That is exactly why raw returns push almost every action up."
-    solution: "If returns are nearly all positive, raw-return updates raise almost every action and differ only in size, which is noisy. Subtracting $V(s_t)$ centres the scores, so actions better than usual go up and worse ones go down."
+        feedback: "An action-independent baseline preserves the expected gradient. A well-chosen one can reduce variance."
+    solution: "At a fixed state the baseline's contribution averages to zero. A baseline near the usual return can reduce variance while preserving the mean gradient."
   - id: ppoa-robot-arm
     dimension: conceptual
     type: mc
@@ -210,19 +210,19 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt: >-
-      A robot arm earns reward $1$ when a grasp succeeds and $0$ on every other step. The discount factor is $\gamma=1$. One action gives reward $0$ before the grasp happens, and the critic's state value rises from $0.4$ to $0.7$. With a nonzero log-probability gradient, what is the action's one-step advantage estimate and what happens to its probability if you take a small policy-gradient step using only this sample?
+      A coding agent earns reward $1$ when its solution passes the tests and $0$ on every other step. The discount factor is $\gamma=1$. One action gives reward $0$ before the tests pass, and the critic's state value rises from $0.4$ to $0.7$. With a nonzero log-probability gradient, what is the action's one-step advantage estimate and what happens to its probability if you take a small policy-gradient step using only this sample?
     options:
       - id: a
         text: "It is $0.3$, so the action becomes more likely even though it earned nothing yet."
         correct: true
-        feedback: 'Yes. $0+1\times0.7-0.4=0.3$: the arm moved somewhere better than usual.'
+        feedback: 'Yes. $0+1\times0.7-0.4=0.3$: the change led to a better state.'
       - id: b
         text: "It is $0$, because the reward was $0$."
         correct: false
         category: misunderstood_definition
         feedback: "The estimate also adds the value of the new state and subtracts the value of the old one."
       - id: c
-        text: "It is negative, because the grasp has not succeeded."
+        text: "It is negative, because the tests have not passed."
         correct: false
         category: incorrect_reasoning
         feedback: "The critic now expects more return than before, so the move did better than usual."
@@ -230,7 +230,7 @@ exercises:
         text: "It is $0.7$, the value of the new state."
         correct: false
         category: math_error
-        feedback: "Subtract the value of the state the arm started in, $0.4$."
+        feedback: "Subtract the value of the state the agent started in, $0.4$."
     solution: '$\delta=r+\gamma V(s_{t+1})-V(s_t)=0+1\times0.7-0.4=0.3$. It is positive, so the update makes this action more likely.'
 
   # Step 2: GAE
@@ -369,28 +369,28 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: >-
-      A learner says: "Setting the decay parameter $\lambda=1$ in GAE always gives the best advantage estimates, because it uses real rewards instead of the critic's guesses." Assume the critic's value for the starting state is exact, but its predictions for later states can introduce bias. Full sampled returns fluctuate more than the bootstrapped estimates in this task. What is the best reply?
+      Compare two GAE estimates for the first action of a complete on-policy episode. The starting state's critic value is exact, but later value predictions can introduce bias. Full sampled returns vary more than bootstrapped estimates in this task. What happens when you use $\lambda=1$ rather than a smaller value?
     options:
       - id: a
-        text: "They're right: real rewards are always better than estimates."
+        text: "It removes later-state bias and keeps the variance the same."
         correct: false
         category: incorrect_reasoning
-        feedback: "Real rewards avoid the critic's errors, but they carry the luck of every later move."
+        feedback: "The full sampled returns fluctuate more in this task."
       - id: b
-        text: '$\lambda=1$ removes the critic''s bias but adds the noise of every later move, so the estimates vary more and we need more episodes. Values in between often work better.'
+        text: "It removes later-state bias but increases variance in this task."
         correct: true
-        feedback: 'Yes. $\lambda$ trades bias against variance.'
+        feedback: "The later value estimates cancel, and more variability comes from the sampled rewards."
       - id: c
-        text: '$\lambda=1$ ignores the rewards and uses only the critic''s values.'
+        text: "It keeps later-state bias but reduces variance in this task."
         correct: false
         category: misunderstood_definition
-        feedback: 'That is closer to $\lambda=0$, which trusts the critic after one step. $\lambda=1$ gives $G_t-V(s_t)$.'
+        feedback: "No later critic value remains when the full return is used."
       - id: d
-        text: '$\lambda=1$ makes the estimate lean more heavily on the critic''s guesses.'
+        text: "It removes later-state bias and reduces variance in this task."
         correct: false
         category: misunderstood_definition
-        feedback: 'With $\lambda=1$ the critic''s later guesses cancel. Only $V(s_t)$ is left.'
-    solution: 'With $\lambda=1$ the estimate is $G_t-V(s_t)$. It has no bias from the critic''s later guesses, but it depends on every later move, so it is noisy. Smaller $\lambda$ trades some bias for less variance.'
+        feedback: "Avoiding later critic errors reduces bias here. The sampled returns still fluctuate more."
+    solution: 'At $\lambda=1$, the estimate is $G_t-V(s_t)$. The exact starting value leaves no critic bias in this example, but full returns give higher variance here.'
   - id: ppog-noisy-critic
     dimension: conceptual
     type: mc
@@ -427,7 +427,7 @@ exercises:
     difficulty: 3
     est_minutes: 3
     prompt: >-
-      A drone's flight lasts three steps, with rewards $0$, $0$ and then $5$ when it lands. The discount factor is $\gamma=0.9$, and a critic values the starting state at $3$. Using GAE with decay parameter $\lambda=1$, what is the advantage estimate for the first action?
+      A game run lasts three steps, with rewards $0$, $0$ and then $5$ when it reaches the exit. The discount factor is $\gamma=0.9$, and a critic values the starting state at $3$. Using GAE with decay parameter $\lambda=1$, what is the advantage estimate for the first action?
     answer: 1.05
     tolerance: { abs: 0.001 }
     common_wrong:
@@ -476,7 +476,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: "In the worked example, lowering the probability of moving left in cell 2 from $0.5$ to $0.1$ raises the term from $-2.8$ at $0.4$ to $-0.7$. Why does the surrogate prefer the lower probability?"
+    prompt: "In the worked example, lowering the probability of moving left on tile 2 from $0.5$ to $0.1$ raises the term from $-2.8$ at $0.4$ to $-0.7$. Why does the surrogate prefer the lower probability?"
     options:
       - id: a
         text: 'The advantage is negative, so a smaller ratio makes the product $\rho\hat A$ closer to $0$, which is larger.'
@@ -657,7 +657,7 @@ exercises:
     difficulty: 1
     est_minutes: 1
     prompt: >-
-      PPO has a clip width $c$ for the ratio of current to collection probability of a sampled action. What does clipping do to the sample's contribution when the action probability changes beyond the range $1-c$ to $1+c$ times its collection probability?
+      Compare the action's current probability with its probability under the old policy that gathered the batch. What does clipping do to this record's contribution when their ratio goes outside $1-c$ to $1+c$, where $c$ is the clip width?
     options:
       - id: a
         text: "It forces every action probability to lie between $1-c$ and $1+c$."
@@ -773,7 +773,7 @@ exercises:
       - id: a
         text: "It rises until it is about $1.2$ times its old value, $0.36$. Then that sample's term goes flat and stops pushing."
         correct: true
-        feedback: "Yes. Clipping caps how much one lucky estimate can move the policy."
+        feedback: "Yes. This sample stops rewarding further increases; a step can still overshoot."
       - id: b
         text: "It keeps rising on every pass, by an amount set by the advantage of $8$."
         correct: false
@@ -921,7 +921,7 @@ exercises:
     knowledge_point: ppo-advantage
     difficulty: 2
     est_minutes: 0.5
-    prompt: "After a robot moves, PPO gives the move a one-step advantage estimate of $0.1$. What does the estimate compare?"
+    prompt: "After a game character moves, PPO gives the move a one-step advantage estimate of $0.1$. What does the estimate compare?"
     options:
       - id: a
         text: "The move's estimated return with the critic's value before the move"
@@ -973,7 +973,7 @@ exercises:
         weight: 1
         required: true
       - id: trade
-        criterion: Mention that values of $\lambda$ in between give a little bias and a little variance.
+        criterion: Mention that intermediate values can reduce variance at the cost of some bootstrapping bias.
         weight: 1
     exemplar: "GAE adds the one-step errors $\\delta_t,\\delta_{t+1},\\dots$, each later one shrunk by another factor of $\\gamma\\lambda$. With $\\lambda=0$ it is just $\\delta_t$, and with $\\lambda=1$ it becomes $G_t-V(s_t)$."
   - id: ppo-recall-gae-contrast

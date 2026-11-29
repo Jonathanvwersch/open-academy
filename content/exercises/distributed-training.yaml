@@ -1,0 +1,807 @@
+concept: distributed-training
+exercises:
+  - id: dt-memory-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: Which values count toward the model state of an Adam training job?
+    options:
+      - id: a
+        text: Parameters, gradients and the values Adam saves for updates.
+        correct: true
+        feedback: Model state includes parameters, their gradients and optimizer state. Layer outputs saved for backpropagation count toward activation memory.
+      - id: b
+        text: Parameters, layer outputs and the values Adam saves for updates.
+        correct: false
+        feedback: Layer outputs are activations. Gradients count as model state.
+      - id: c
+        text: Gradients, layer outputs and the values Adam saves for updates.
+        correct: false
+        feedback: Parameters count as model state. Layer outputs are activations.
+    solution: Model state includes parameters, their gradients and optimizer state. Layer outputs saved for backpropagation count toward activation memory.
+  - id: dt-memory-example
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: Why does the worked example count an FP32 master weight as well as the FP16 working weight?
+    lesson_only: true
+    options:
+      - id: a
+        text: The FP32 copy holds layer outputs for backpropagation.
+        correct: false
+        feedback: Activations are stored separately.
+      - id: b
+        text: Adam updates the FP32 copy and rounds it to get the FP16 parameter.
+        correct: true
+        feedback: Adam updates the master weight in FP32 and then rounds its value to get the working weight.
+      - id: c
+        text: The FP32 copy holds the most recent gradient for Adam to use.
+        correct: false
+        feedback: A gradient is a separate FP16 value in this example.
+    solution: Adam updates the master weight in FP32 and then rounds its value to get the working weight.
+  - id: dt-memory-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: A text model has ${{= k }}$ million parameters. In this mixed-precision Adam job, FP16 working weights and gradients take 2 bytes each. FP32 master weights and Adam averages take 4 bytes each. How many million bytes of model state does the job use?
+    params:
+      k:
+        min: 2
+        max: 9
+        step: 1
+    answer_expr: 16*k
+    common_wrong:
+      - answer_expr: 12*k
+        category: incorrect_reasoning
+        feedback: Count the two FP32 averages separately.
+    tolerance:
+      abs: 0.000001
+    solution: Add the bytes for two FP16 values and three FP32 values per parameter. Then multiply 16 by the parameter count in millions.
+  - id: dt-memory-code
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: This estimator is meant to count model-state bytes for an all-FP32 Adam job. Each FP32 value takes 4 bytes, and there is no separate master copy. What signed byte correction makes the estimate accurate? Give a positive number for bytes to add or a negative number for bytes to remove.
+    code: |-
+      parameters = 30
+      estimated = parameters * (4 + 4 + 4)
+      print(estimated)
+    answer: 120
+    tolerance:
+      abs: 0.000001
+    solution: The estimator counts three values per parameter. The job needs a weight, a gradient and two Adam averages, so add 30 times 4 bytes.
+  - id: dt-memory-missing
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: A training job runs out of memory during backpropagation even though its full model state fits. What should the team count to investigate the gap?
+    options:
+      - id: a
+        text: Training tokens processed over the entire run.
+        correct: false
+        feedback: Total training tokens help estimate total computation. Count values live in memory at the point where the job fails.
+      - id: b
+        text: Optimizer updates completed since training started.
+        correct: false
+        feedback: Adam saves its running averages without keeping a copy for each update.
+      - id: c
+        text: Saved layer outputs and temporary values held at the same time.
+        correct: true
+        feedback: Saved activations and temporary values can use up the remaining memory even if the model state fits.
+    solution: Saved activations and temporary values can use up the remaining memory even if the model state fits.
+  - id: dt-memory-budget
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: A test run budgets 48 million bytes for model state alone. It uses Adam with 4-byte FP32 weights, gradients and optimizer averages, with no separate master weights. For a dense language model at the largest size allowed by that budget, estimate the forward and backward work on 2,000 training tokens in billions of floating-point operations (billions of FLOPs).
+    answer: 36
+    tolerance:
+      abs: 0.000001
+    solution: Four FP32 values per parameter let 48 million bytes hold 3 million parameters. Six operations per parameter per token gives roughly 36 billion FLOPs.
+  - id: dt-data-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: What does replicated data parallelism divide among workers?
+    options:
+      - id: a
+        text: Columns from inside each weight matrix.
+        correct: false
+        feedback: A replicated worker uses all the columns of each weight matrix.
+      - id: b
+        text: Consecutive groups of model layers.
+        correct: false
+        feedback: A replicated worker runs all the model's layers on its examples.
+      - id: c
+        text: Examples from the training batch.
+        correct: true
+        feedback: Each worker processes a different part of the batch with a complete copy of the model.
+    solution: Each worker processes a different part of the batch with a complete copy of the model.
+  - id: dt-data-example
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: Why do the two workers' local gradients contribute equally to the final gradient in the worked example?
+    lesson_only: true
+    options:
+      - id: a
+        text: Each worker scores the same number of tokens.
+        correct: true
+        feedback: The two local means cover equally many loss terms, so the full mean is the average of those two means. The gradients combine in the same way.
+      - id: b
+        text: Each worker produces a gradient with the same number of entries.
+        correct: false
+        feedback: Matching entries lets us add the vectors. Vector length doesn't tell us how much each local mean contributes.
+      - id: c
+        text: Each worker receives the same number of entries in reduce-scatter.
+        correct: false
+        feedback: How the result is split during the collective doesn't change how much each local mean contributes.
+    solution: The two local means cover equally many loss terms, so the full mean is the average of those two means. The gradients combine in the same way.
+  - id: dt-data-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: Two workers train full copies of a language model and have the same number of loss terms. For one parameter, their local gradients are ${{= a }}$ and ${{= b }}$. What full-batch gradient should both workers use for this parameter?
+    params:
+      a:
+        min: 2
+        max: 6
+        step: 2
+      b:
+        min: 10
+        max: 14
+        step: 2
+    answer_expr: (a+b)/2
+    common_wrong:
+      - answer_expr: a+b
+        category: incorrect_reasoning
+        feedback: The sum needs to be divided by the number of equally sized parts.
+    tolerance:
+      abs: 0.000001
+    solution: Take the mean of the local gradients because both workers cover the same number of loss terms.
+  - id: dt-data-code
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: Two workers have the same number of loss terms. Their local gradient lists are named first and second. The code is meant to find the full-batch gradient in the same order. What should it print after the calculation is fixed?
+    code: |-
+      first = [8, 2]
+      second = [4, 6]
+      combined = [first[0] + second[0], first[1] + second[1]]
+      print(combined[1])
+    answer: 4
+    tolerance:
+      abs: 0.000001
+    solution: Average the gradients at matching positions. The second pair is 2 and 6, which average to 4.
+  - id: dt-data-reduce
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: Two workers start with full gradient vectors for the same parameters. After one collective, one worker holds the left half of their entrywise sum and the other holds the right half. Which operation ran?
+    options:
+      - id: a
+        text: All-gather.
+        correct: false
+        feedback: All-gather joins pieces of a vector and gives the result to both workers.
+      - id: b
+        text: Reduce-scatter.
+        correct: true
+        feedback: Reduce-scatter combines the values at matching positions and hands out different pieces of the result.
+      - id: c
+        text: All-reduce.
+        correct: false
+        feedback: All-reduce gives both workers the complete sum.
+    solution: Reduce-scatter combines the values at matching positions and hands out different pieces of the result.
+  - id: dt-data-work
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: A dense 3-million-parameter language model processes 2,000 training tokens in one batch. Four replicated data-parallel workers receive equal numbers of tokens. Estimate the forward and backward work of one worker in billions of floating-point operations (billions of FLOPs). Ignore communication and the optimizer update.
+    answer: 9
+    tolerance:
+      abs: 0.000001
+    solution: A worker processes 500 tokens with all 3 million parameters. At roughly six operations per parameter per token, that is 9 billion FLOPs.
+  - id: dt-shard-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: Which kind of model state does ZeRO shard in stage 1?
+    options:
+      - id: a
+        text: Working parameters.
+        correct: false
+        feedback: Working parameters stay replicated until stage 3.
+      - id: b
+        text: Parameter gradients.
+        correct: false
+        feedback: Gradient storage becomes sharded in stage 2.
+      - id: c
+        text: Optimizer state.
+        correct: true
+        feedback: ZeRO stage 1 divides the optimizer state and keeps the working parameters and gradients in full.
+    solution: ZeRO stage 1 divides the optimizer state and keeps the working parameters and gradients in full.
+  - id: dt-shard-example
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: Why is the worked example's stored model state larger in stage 2 than in stage 3?
+    lesson_only: true
+    options:
+      - id: a
+        text: Stage 2 keeps every working weight on each worker.
+        correct: true
+        feedback: Between layer computations, stage 2 keeps all working weights on each worker. Stage 3 keeps one shard per worker.
+      - id: b
+        text: Stage 2 keeps every optimizer average on each worker.
+        correct: false
+        feedback: Stage 2 already shards optimizer state.
+      - id: c
+        text: Stage 2 keeps every gradient on each worker.
+        correct: false
+        feedback: Stage 2 already shards gradients.
+    solution: Between layer computations, stage 2 keeps all working weights on each worker. Stage 3 keeps one shard per worker.
+  - id: dt-shard-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: A text-model job has ${{= s }}$ million bytes of unsharded model state. It uses ZeRO stage 3 on ${{= k }}$ workers with equal shards. How many million bytes of model state does each worker store when no full layer has been assembled? Exclude activations.
+    params:
+      s:
+        min: 72
+        max: 120
+        step: 24
+      k:
+        min: 2
+        max: 4
+        step: 1
+    answer_expr: s/k
+    common_wrong:
+      - answer_expr: s
+        category: incorrect_reasoning
+        feedback: This counts the full state as if no part were sharded.
+    tolerance:
+      abs: 0.000001
+    solution: Stage 3 splits all model state. Divide the unsharded size by the number of workers.
+  - id: dt-shard-code
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: This estimator is meant to report stored model-state bytes per worker in ZeRO stage 2, excluding temporary copies. Its inputs are full-model byte counts, and all shards are equal. What number should it print after the calculation is fixed?
+    code: |-
+      weights = 20
+      gradients = 20
+      optimizer_state = 80
+      workers = 4
+      print((weights + gradients + optimizer_state) // workers)
+    answer: 45
+    tolerance:
+      abs: 0.000001
+    solution: Keep all 20 bytes of working weights on each worker. Divide the 100 bytes of gradients and optimizer state among four workers to get another 25 bytes per worker.
+  - id: dt-shard-peak
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: A fully sharded data-parallel job fits between layers but runs out of memory while preparing a large layer's forward computation. What should the team allow room for on each worker?
+    options:
+      - id: a
+        text: A gathered copy of that layer's optimizer state.
+        correct: false
+        feedback: The optimizer state supports shard-local updates. It isn't gathered for the forward computation.
+      - id: b
+        text: A temporary copy of that layer's complete working weights.
+        correct: true
+        feedback: The worker temporarily assembles the layer's full working parameters, even though it ordinarily stores one shard.
+      - id: c
+        text: A gathered copy of all workers' local training examples.
+        correct: false
+        feedback: A worker computes the layer on its own examples. The weights are brought together for that computation.
+    solution: The worker temporarily assembles the layer's full working parameters, even though it ordinarily stores one shard.
+  - id: dt-shard-adam
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: A model with 2 million parameters uses ZeRO stage 1 on four workers with equal shards. All state uses 4-byte FP32 values without separate master weights. The team changes from plain gradient descent with no saved averages to Adam. How many additional million bytes of model state does each worker keep between layer computations?
+    answer: 4
+    tolerance:
+      abs: 0.000001
+    solution: Adam adds two 4-byte averages per parameter, so it adds 16 million bytes for the whole model. Stage 1 shards them evenly, adding 4 million bytes on each worker.
+  - id: dt-model-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: What distinguishes tensor parallelism from pipeline parallelism?
+    options:
+      - id: a
+        text: Tensor parallelism divides batches; pipeline parallelism divides tokens.
+        correct: false
+        feedback: Dividing examples across copies is data parallelism. Pipeline parallelism assigns stages of layers.
+      - id: b
+        text: Tensor parallelism divides work within layers; pipeline parallelism divides groups of layers.
+        correct: true
+        feedback: Tensor parallelism divides a layer's computation. Pipeline stages each compute a consecutive group of whole layers.
+      - id: c
+        text: Tensor parallelism divides groups of layers; pipeline parallelism divides work within layers.
+        correct: false
+        feedback: This reverses the assignments of the two methods.
+    solution: Tensor parallelism divides a layer's computation. Pipeline stages each compute a consecutive group of whole layers.
+  - id: dt-model-example
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: In the three-microbatch worked example, what lets both stages work during slot 2?
+    lesson_only: true
+    options:
+      - id: a
+        text: Stage 2 has the output it needs for A, leaving stage 1 free to start B.
+        correct: true
+        feedback: Stage 2 can process A as soon as stage 1 sends its output. Stage 1 can then start B.
+      - id: b
+        text: Both stages have the inputs they need for B, so they can start B together.
+        correct: false
+        feedback: Stage 2 must wait for the output of B from stage 1.
+      - id: c
+        text: Both stages have the inputs they need for A, so they can finish A together.
+        correct: false
+        feedback: Stage 1 already finished its part of A in slot 1.
+    solution: Stage 2 can process A as soon as stage 1 sends its output. Stage 1 can then start B.
+  - id: dt-model-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: A forward pipeline has ${{= p }}$ stages and ${{= m }}$ microbatches. Each stage takes one slot per microbatch and starts as soon as its input is ready. Transfers take no time. What percentage of the schedule does each stage spend idle? Round to two decimal places and omit the percent sign.
+    params:
+      p:
+        min: 2
+        max: 4
+        step: 1
+      m:
+        min: 5
+        max: 8
+        step: 1
+    answer_expr: round(100*(p-1)/(m+p-1),2)
+    common_wrong:
+      - answer_expr: round(100*(p-1)/m,2)
+        category: incorrect_reasoning
+        feedback: The total time includes idle slots too.
+    tolerance:
+      abs: 0.000001
+    solution: A stage waits for one fewer slot than the number of stages. Divide by the busy plus idle slots, then convert to a percentage.
+  - id: dt-model-code
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: A forward pipeline runs five microbatches through three stages. Each stage takes one slot per microbatch, starts as soon as it can and spends no time on transfers. The script should print the percentage of total slots a stage spends idle, rounded to two decimal places. What number should it print after the calculation is fixed?
+    code: |-
+      stages = 3
+      microbatches = 5
+      idle_slots = stages - 1
+      slots = microbatches
+      print(round(100 * idle_slots / slots, 2))
+    answer: 28.57
+    tolerance:
+      abs: 0.000001
+    solution: A stage is idle for 2 slots and busy for 5. Divide 2 by 7 and convert to a percentage.
+  - id: dt-model-width
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: Two workers keep different columns of a language model's output weight matrix. They get the same input and compute different output scores. Each worker now needs all the scores. Which collective should they use?
+    options:
+      - id: a
+        text: Reduce-scatter, which keeps the result split across workers.
+        correct: false
+        feedback: The two slices of scores need to end up together on each worker.
+      - id: b
+        text: All-reduce with a sum, which combines entries at matching positions.
+        correct: false
+        feedback: The two slices correspond to different columns; their entries aren't contributions to the same scores.
+      - id: c
+        text: All-gather, which joins the two distinct score slices.
+        correct: true
+        feedback: Each worker already has the scores for its own columns. All-gather gives both workers the complete scores in order.
+    solution: Each worker already has the scores for its own columns. All-gather gives both workers the complete scores in order.
+  - id: dt-model-work
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: A dense 2-million-parameter language model uses a pipeline of three stages. Each equal-size microbatch takes about 12 billion floating-point operations for the forward and backward work summed across all stages. The whole batch has 4,000 training tokens. The schedule runs all forward work before all backward work. Assume equal stage times within each pass, no transfer time and no deliberate delays. What percentage of the time in the schedule is one stage idle? Round to two decimal places and omit the percent sign.
+    answer: 33.33
+    tolerance:
+      abs: 0.000001
+    solution: The estimate gives 12 million operations per token, so each microbatch has 1,000 tokens and there are four microbatches. The idle fraction is 2 out of 6, or about 33.33 percent.
+  - id: dt-review-memory-fit
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: A language model uses 2-byte working weights and gradients and 4-byte master weights and Adam averages. A colleague changes every value to 4 bytes and removes the master weights. What happens to the storage needed for model state at the same parameter count?
+    options:
+      - id: a
+        text: It grows because eight added bytes exceed four removed bytes.
+        correct: false
+        feedback: Working weights and gradients use two additional bytes each, for four additional bytes altogether.
+      - id: b
+        text: It stays the same because four added bytes balance four removed bytes.
+        correct: true
+        feedback: Four 4-byte values take as much space as two 2-byte values and three 4-byte values.
+      - id: c
+        text: It shrinks because two added bytes are fewer than four removed bytes.
+        correct: false
+        feedback: Both the working weight and its gradient increase by two bytes, so the total increase is four bytes.
+    solution: Four 4-byte values take as much space as two 2-byte values and three 4-byte values.
+  - id: dt-review-placement
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 3
+    est_minutes: 1
+    prompt: A training run divides its layers into two pipeline stages. One stage is slow because a single wide layer dominates its computation. Which change splits computation within that layer while keeping the stage boundaries and the training data assignment the same?
+    options:
+      - id: a
+        text: Add tensor parallelism within the slow stage.
+        correct: true
+        feedback: Tensor parallelism splits computation within the wide layer. The layer stays in the same pipeline stage.
+      - id: b
+        text: Add replicated data-parallel copies of the slow stage.
+        correct: false
+        feedback: Each copy would compute the full layer on different examples.
+      - id: c
+        text: Fully shard the slow stage's parameter storage.
+        correct: false
+        feedback: A fully sharded worker pieces together the layer before computing it on its own examples.
+    solution: Tensor parallelism splits computation within the wide layer. The layer stays in the same pipeline stage.
+  - id: dt-review-stage-one
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: An 8-million-parameter language model uses ZeRO stage 1 with four workers and equal shards. Working weights and gradients need 2 bytes per value. Adam keeps a master weight and two running averages per parameter at 4 bytes per value. What is the stored model state per worker in million bytes between layer computations?
+    answer: 56
+    tolerance:
+      abs: 0.000001
+    solution: Working weights and gradients take 32 million bytes. A quarter of the 96 million optimizer-state bytes adds 24 million more per worker.
+  - id: dt-review-pipeline-parts
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: In a forward pipeline, each stage works for one slot per microbatch, starts as soon as inputs arrive and spends no time on transfers. Each stage works on six microbatches and is idle for one quarter of the total schedule. How many stages are there?
+    answer: 3
+    tolerance:
+      abs: 0.000001
+    solution: Six busy slots are three quarters of the schedule, so there are eight slots total and two idle slots. The stage count is one more than the idle count.
+  - id: dt-review-adam-storage
+    dimension: implementation
+    type: code_read
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: A mixed-precision Adam budget uses FP16 working weights and gradients at 2 bytes each and FP32 master weights and Adam averages at 4 bytes each. What is the signed increase in printed bytes when the formula is corrected? A positive number means the correct count is larger.
+    code: |-
+      parameters = 12
+      bytes_per_parameter = 2 + 2 + 4 + 4
+      print(parameters * bytes_per_parameter)
+    answer: 48
+    tolerance:
+      abs: 0.000001
+    solution: The formula leaves out one 4-byte Adam average. Include four more bytes for each of the 12 parameters.
+  - id: dt-review-pipeline-code
+    dimension: implementation
+    type: code_read
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: A pipeline runs one forward microbatch per stage per slot, starts as soon as it can and takes no time for transfers. The script is meant to print the number of slots until the last microbatch finishes all stages. What number should the corrected script print?
+    code: |-
+      stages = 4
+      microbatches = 3
+      print(microbatches + stages)
+    answer: 6
+    tolerance:
+      abs: 0.000001
+    solution: The first microbatch takes four slots to finish. Each of the remaining two finishes one slot later, for six slots.
+  - id: dt-explain-choice
+    dimension: conceptual
+    type: explain
+    role: core
+    difficulty: 3
+    est_minutes: 2
+    prompt: One worker takes too long to process a language model's batch. Later the model grows until its state no longer fits in one worker's memory. Explain how replicated data parallelism splits the work and combines gradients, why adding workers with full copies leaves the memory problem, and how fully sharded data parallelism stores and uses working weights.
+    rubric:
+      - id: part-1
+        criterion: Describe giving different examples to workers with full models and combining gradients before updating.
+        weight: 1
+        required: true
+      - id: part-2
+        criterion: State that every worker still stores the full model state.
+        weight: 1
+        required: true
+      - id: part-3
+        criterion: Describe keeping working weights in shards and gathering the full layer when it needs to run.
+        weight: 1
+        required: true
+    exemplar: Replicated data parallelism gives each worker different examples and a full model. The workers combine gradients before updating to keep their models in sync. Each worker still stores the full model state. Fully sharded data parallelism stores working weights in shards and temporarily gathers the full layer when it needs to run.
+    solution: Replicated data parallelism gives each worker different examples and a full model. The workers combine gradients before updating to keep their models in sync. Each worker still stores the full model state. Fully sharded data parallelism stores working weights in shards and temporarily gathers the full layer when it needs to run.
+  - id: dt-memory-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: What is model state in training, and what two averages does Adam save for each parameter?
+    knowledge_point: dt-memory
+    rubric:
+      - id: part-1
+        criterion: Name parameters, gradients and optimizer state as the three parts of model state.
+        weight: 1
+        required: true
+      - id: part-2
+        criterion: Name the running averages of gradients and of squared gradients.
+        weight: 1
+        required: true
+    exemplar: Model state includes parameters, gradients and optimizer state. Adam keeps a running average of the gradients and a running average of the squared gradients for each parameter.
+    solution: Model state includes parameters, gradients and optimizer state. Adam keeps a running average of the gradients and a running average of the squared gradients for each parameter.
+  - id: dt-memory-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: Which value can be saved for backpropagation and counts toward activation memory?
+    knowledge_point: dt-memory
+    options:
+      - id: a
+        text: A running average of squared gradients.
+        correct: false
+        feedback: Adam saves this in optimizer state.
+      - id: b
+        text: The gradient backpropagation computes for a weight.
+        correct: false
+        feedback: A weight gradient belongs to model state.
+      - id: c
+        text: An intermediate layer output from the forward pass.
+        correct: true
+        feedback: Activations are intermediate layer outputs. Backpropagation can use those saved from the forward pass.
+    solution: Activations are intermediate layer outputs. Backpropagation can use those saved from the forward pass.
+  - id: dt-memory-formula
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: Let $N$ be the number of parameters and $b$ the model-state bytes per parameter. Give the expression for total model-state bytes. Type * for multiplication.
+    knowledge_point: dt-memory
+    answer: N*b
+    variables:
+      N:
+        - 3
+        - 100
+      b:
+        - 4
+        - 24
+    solution: Multiply the number of parameters by the bytes of state kept per parameter.
+  - id: dt-data-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: In replicated data parallelism, what does each worker run and how are local gradients combined when each worker has the same number of loss terms?
+    knowledge_point: dt-data
+    rubric:
+      - id: part-1
+        criterion: Say that each worker runs the full model on its own part of the batch.
+        weight: 1
+        required: true
+      - id: part-2
+        criterion: Say that local gradients are averaged entry by entry before the update.
+        weight: 1
+        required: true
+    exemplar: Every worker runs a full copy of the model on its own part of the batch. With equally many loss terms, the workers average their gradients entry by entry before the update.
+    solution: Every worker runs a full copy of the model on its own part of the batch. With equally many loss terms, the workers average their gradients entry by entry before the update.
+  - id: dt-data-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: Each worker holds a different portion of a gradient vector that has already been summed. Which collective gives every worker the complete vector?
+    knowledge_point: dt-data
+    options:
+      - id: a
+        text: Reduce-scatter.
+        correct: false
+        feedback: Reduce-scatter sums and keeps the result divided across workers.
+      - id: b
+        text: All-gather.
+        correct: true
+        feedback: All-gather collects the slices in order and gives the full result to each worker.
+      - id: c
+        text: All-reduce with a sum.
+        correct: false
+        feedback: An all-reduce with addition sums matching entries. These workers already have the sums for different positions.
+    solution: All-gather collects the slices in order and gives the full result to each worker.
+  - id: dt-data-formula
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: Two data-parallel workers have the same number of loss terms. For one parameter, let $a$ and $b$ be their local gradients. Give the expression for the full-batch gradient for that parameter. Type * for multiplication if needed.
+    knowledge_point: dt-data
+    answer: (a+b)/2
+    variables:
+      a:
+        - -8
+        - 9
+      b:
+        - -10
+        - 12
+    solution: The partitions count equally, so take the mean of the two gradients.
+  - id: dt-shard-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: In fully sharded data parallelism, which model-state values stay sharded between layer computations, and what happens to a layer's working weights when a worker needs to run it?
+    knowledge_point: dt-shard
+    rubric:
+      - id: part-1
+        criterion: Name working weights, gradients and optimizer state as the values stored in shards.
+        weight: 1
+        required: true
+      - id: part-2
+        criterion: Say that an all-gather temporarily collects the layer's full working weights.
+        weight: 1
+        required: true
+    exemplar: Working weights, gradients and optimizer state stay sharded between layer computations. An all-gather collects the full working weights when the worker needs to run the layer.
+    solution: Working weights, gradients and optimizer state stay sharded between layer computations. An all-gather collects the full working weights when the worker needs to run the layer.
+  - id: dt-shard-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: A data-parallel worker updates only its own parameter shard. Which operation gives it the sum of local gradients for just that shard?
+    knowledge_point: dt-shard
+    options:
+      - id: a
+        text: A sum reduce-scatter of gradients.
+        correct: true
+        feedback: Reduce-scatter adds the local gradients at matching positions and gives each worker its own portion of the result.
+      - id: b
+        text: An all-gather of gradient slices.
+        correct: false
+        feedback: This joins pieces and gives every worker the full result, without summing contributions.
+      - id: c
+        text: A sum all-reduce of gradients.
+        correct: false
+        feedback: It would combine gradients, but it gives each worker the whole vector.
+    solution: Reduce-scatter adds the local gradients at matching positions and gives each worker its own portion of the result.
+  - id: dt-shard-formula
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: A job has $S$ bytes of unsharded model state. ZeRO stage 3 splits it evenly among $k$ workers. Give the expression for the model-state bytes stored per worker when no full layer has been assembled. Type * for multiplication if needed.
+    knowledge_point: dt-shard
+    answer: S/k
+    variables:
+      S:
+        - 40
+        - 160
+      k:
+        - 2
+        - 8
+    solution: Stage 3 divides all the stored model state, so each worker keeps one share.
+  - id: dt-model-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: What is pipeline parallelism and how do microbatches let two stages run at the same time?
+    knowledge_point: dt-model
+    rubric:
+      - id: part-1
+        criterion: Say that successive groups of whole layers are assigned to different workers.
+        weight: 1
+        required: true
+      - id: part-2
+        criterion: Say that one stage can process the next microbatch while the next stage processes the previous one's output.
+        weight: 1
+        required: true
+    exemplar: Pipeline parallelism assigns successive groups of whole layers to different workers. Once a stage sends a microbatch's output to the next stage, it can start the next microbatch.
+    solution: Pipeline parallelism assigns successive groups of whole layers to different workers. Once a stage sends a microbatch's output to the next stage, it can start the next microbatch.
+  - id: dt-model-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: Two workers use the same inputs to one layer, but each computes a different set of output columns. Which kind of parallelism explains that split?
+    knowledge_point: dt-model
+    options:
+      - id: a
+        text: Replicated data parallelism.
+        correct: false
+        feedback: Each copy would instead use different examples and compute all the output columns for its examples.
+      - id: b
+        text: Pipeline parallelism.
+        correct: false
+        feedback: Pipeline stages divide work by groups of whole layers.
+      - id: c
+        text: Tensor parallelism.
+        correct: true
+        feedback: Workers split computation within the layer. Each worker computes output for its own columns.
+    solution: Workers split computation within the layer. Each worker computes output for its own columns.
+  - id: dt-model-formula
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: A forward pipeline has $p$ stages and $m$ microbatches. Each stage takes one slot per microbatch and starts as soon as its input is ready. Transfers take no time. Give the fraction of the total slots that one stage spends idle. Type * for multiplication if needed.
+    knowledge_point: dt-model
+    answer: (p-1)/(m+p-1)
+    variables:
+      p:
+        - 1
+        - 8
+      m:
+        - 1
+        - 16
+    solution: One stage is busy for as many slots as there are microbatches and idle for one fewer slot than there are stages. Divide the idle slots by the total.

@@ -1,0 +1,1029 @@
+concept: contrastive-learning
+exercises:
+  # cl-pairs
+  - id: cl-pairs-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: In SimCLR-style contrastive learning on unlabelled photos, what counts as a positive pair?
+    options:
+      - id: a
+        text: Two randomly augmented views of the same photo
+        correct: true
+        feedback: Both views come from one photo, so we know they belong together without any label.
+      - id: b
+        text: Two different photos that a person has labelled with the same class
+        correct: false
+        feedback: That needs labels. Contrastive learning on unlabelled photos only knows which views came from the same photo.
+      - id: c
+        text: A photo and the reconstruction an autoencoder makes of it
+        correct: false
+        feedback: That is an autoencoder's input and output. A positive pair is two augmented views of one photo.
+    solution: Each photo is changed in two random ways, such as a crop and a colour shift. The two views of the same photo form a positive pair, and views of different photos form negative pairs.
+  - id: clp-pairs-self-explain
+    lesson_only: true
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 2
+    prompt: In the worked example, a batch of $N=3$ photos gave the anchor A1 four negatives. Why four?
+    options:
+      - id: a
+        text: There are $2N=6$ views, and removing the anchor A1 and its positive A2 leaves four
+        correct: true
+      - id: b
+        text: Each photo gives two negatives, and there are $N-1=2$ photos
+        correct: false
+        feedback: The count is right but the reason isn't. Each other photo gives two views, and those views are the negatives.
+      - id: c
+        text: There are $2N=6$ views, and removing only the anchor A1 leaves four
+        correct: false
+        feedback: Removing only the anchor leaves five views. A2 is the anchor's positive, so it is removed too.
+    solution: The anchor A1 is one of $6$ views. A2 is its positive, so the remaining $6-2=4$ views, B1, B2, C1 and C2, are its negatives.
+  - id: clp-negatives-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: A contrastive method takes a batch of $N={{= N }}$ unlabelled photos and makes two random views of each. For one view, the other view of the same photo is its positive, and every view from a different photo is a negative. How many negatives does that one view have?
+    params:
+      N:
+        min: 3
+        max: 64
+        step: 1
+    answer_expr: 2 * (N - 1)
+    tolerance: { abs: 0.0001 }
+    common_wrong:
+      - answer_expr: 2 * N - 1
+        category: misunderstood_definition
+        feedback: That counts every other view, including the positive. The other view of the same photo is the positive, so remove it.
+      - answer_expr: N - 1
+        category: misunderstood_definition
+        feedback: That counts other photos. Each other photo gives two views, and both are negatives.
+    solution: There are $2N={{= 2*N }}$ views. Removing the view itself and its positive leaves $2(N-1)={{= 2*(N-1) }}$ negatives.
+  - id: clp-self-supervised
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: Self-supervised learning trains on a task whose targets come from unlabelled data itself. Which of these training tasks is self-supervised?
+    options:
+      - id: a
+        text: Given two random crops of photos, predict whether they came from the same photo
+        correct: true
+        feedback: We know which crops came from which photo, so the target comes from the data.
+      - id: b
+        text: Predict the breed of each dog photo, using breed names typed in by volunteers
+        correct: false
+        feedback: The breed names are labels added by people, so this is supervised learning.
+      - id: c
+        text: Predict whether each email is spam, using a spam flag that users clicked
+        correct: false
+        feedback: The users' spam flags are labels added by people, so this is supervised learning.
+    solution: Matching crops to their photo uses only the photos, because we made the crops ourselves and know where each came from. The other tasks rely on labels that people added.
+  - id: clp-big-batch
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: A SimCLR-style method trains on batches of $1000$ unlabelled photos and makes two random views of each. For one view, its positive is the other view of the same photo and its negatives are all views of the other photos. How many negatives does one view have?
+    answer: 1998
+    tolerance: { abs: 0.5 }
+    common_wrong:
+      - answer: 1999
+        category: misunderstood_definition
+        feedback: That counts every other view, including the positive. Remove the other view of the same photo.
+      - answer: 999
+        category: misunderstood_definition
+        feedback: That counts other photos. Each of them gives two views, and both are negatives.
+      - answer: 2000
+        category: misunderstood_definition
+        feedback: That is the number of views in the batch. Remove the view itself and its positive.
+    solution: The batch has $2\times1000=2000$ views. Removing the view itself and its positive leaves $2(1000-1)=1998$ negatives.
+  - id: clp-colour-shortcut
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: A team trains a contrastive image encoder whose only augmentation is random cropping. Two crops of the same photo form a positive pair. The loss falls quickly, but the encoder's vectors turn out to be poor for recognising objects. What is the most likely reason?
+    options:
+      - id: a
+        text: Crops of one photo usually share its colours, so the encoder can match views by colour alone
+        correct: true
+        feedback: The SimCLR authors found this shortcut and fixed it by adding random colour changes to the crops.
+      - id: b
+        text: Cropping removes the labels the loss needs
+        correct: false
+        feedback: The loss uses no labels. It only needs to know which crops came from the same photo.
+      - id: c
+        text: The batch has too many negatives, so the loss cannot fall
+        correct: false
+        feedback: The loss did fall quickly. The problem is what the encoder used to make it fall.
+    solution: If both views keep the photo's colours, the encoder can pair them by comparing colours, which says little about the objects in the photo. Adding random colour changes removes that clue, so the encoder has to use shapes and content instead.
+  - id: clp-autoencoder-target
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: An autoencoder and a SimCLR-style contrastive encoder are each trained on the same unlabelled photos. What does each one's training target come from?
+    options:
+      - id: a
+        text: The autoencoder's target is the photo itself, rebuilt pixel by pixel. The contrastive encoder's target is knowing which views came from the same photo.
+        correct: true
+        feedback: Both targets come from the photos, so neither method needs labels.
+      - id: b
+        text: Both use class labels, but the contrastive encoder uses fewer of them
+        correct: false
+        feedback: Neither method uses class labels. Both make their targets from the photos.
+      - id: c
+        text: Both rebuild the photo pixel by pixel; the contrastive encoder also compares views
+        correct: false
+        feedback: A contrastive encoder has no decoder and never rebuilds pixels. It only scores how alike views are.
+    solution: An autoencoder is trained to make its reconstruction match its input, so every pixel counts. A contrastive encoder only has to give the two views of one photo more similar vectors than views of other photos. Both targets come from the unlabelled photos.
+  - id: clp-partner-code
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: A batch stores two views of each photo next to each other, so views 0 and 1 come from photo A, views 2 and 3 from photo B, and so on. What does this Python code print?
+    code: |
+      views = ["A1", "A2", "B1", "B2", "C1", "C2"]
+
+      def partner(i):
+          if i % 2 == 0:
+              return i + 1
+          return i - 1
+
+      print(views[partner(3)])
+    accept: ["B1"]
+    solution: "Index 3 is odd, so `partner(3)` returns $3-1=2$, and `views[2]` is B1. It is the other view of photo B, so it is the positive for view B2."
+  - id: clp-audio-pairs
+    dimension: transfer
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: A music app has thousands of unlabelled song recordings and wants an encoder whose vectors are close for clips of the same song. It plans to train it contrastively on batches of recordings. Which choice of pairs fits?
+    options:
+      - id: a
+        text: Two random 3-second clips from the same recording are a positive pair; clips from other recordings in the batch are negatives
+        correct: true
+        feedback: Both clips come from one recording, so we know they belong together without a label.
+      - id: b
+        text: Two clips with the same genre tag are a positive pair; clips with different tags are negatives
+        correct: false
+        feedback: The recordings are unlabelled, so there are no genre tags to use.
+      - id: c
+        text: A clip and a copy of the same clip are a positive pair; clips from other recordings are negatives
+        correct: false
+        feedback: Identical copies give the encoder nothing to learn, because it can match them exactly. The two views should differ.
+    solution: Cutting two different clips from one recording works like two crops of one photo. The pair comes from the data itself, and the clips differ enough that the encoder has to recognise the song.
+  # cl-similarity
+  - id: cl-similarity-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: SimCLR scores two projection vectors $z_i$ and $z_j$ by their cosine similarity, $\dfrac{z_i\cdot z_j}{\|z_i\|\,\|z_j\|}$, rather than by their raw dot product $z_i\cdot z_j$. What does this choice prevent?
+    options:
+      - id: a
+        text: Raising a score just by making the vectors longer
+        correct: true
+        feedback: Cosine similarity ignores length, so only the direction of the vectors can raise it.
+      - id: b
+        text: Scores below zero
+        correct: false
+        feedback: Cosine similarity can be negative, down to $-1$ for opposite vectors.
+      - id: c
+        text: Comparing vectors that have different numbers of entries
+        correct: false
+        feedback: Both the dot product and cosine similarity need vectors of the same length in entries.
+    solution: Dividing by both lengths removes the effect of length. The encoder can only raise a score by pointing the two vectors more nearly the same way.
+  - id: cls-sim-self-explain
+    lesson_only: true
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 2
+    prompt: In the worked example, why was $\text{sim}(z_1,z_2)=0.8$ for $z_1=(2,0)$ and $z_2=(4,3)$?
+    options:
+      - id: a
+        text: The dot product is $8$, and the lengths $2$ and $5$ multiply to $10$
+        correct: true
+      - id: b
+        text: The dot product is $8$, divided by the temperature $10$
+        correct: false
+        feedback: The temperature was $0.5$. The $10$ is the product of the two lengths.
+      - id: c
+        text: "$4/5$ is the first entry of $z_2$ divided by its length"
+        correct: false
+        feedback: That happens to give $0.8$ here only because $z_1$ points along the first axis. Cosine similarity divides the dot product by both lengths.
+    solution: $z_1\cdot z_2=2\cdot4+0\cdot3=8$, $\|z_1\|=2$ and $\|z_2\|=5$, so $\text{sim}=8/10=0.8$.
+  - id: cls-scaled-score
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: Two projection vectors have cosine similarity $0.6$. A contrastive loss divides each cosine similarity by a temperature $\tau=0.2$ to get a scaled score. What is the scaled score?
+    answer: 3
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: 0.12
+        category: math_error
+        feedback: That multiplies by the temperature. The scaled score divides by it.
+    solution: $0.6/0.2=3$.
+  - id: cls-cosine-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: Find the cosine similarity of $u=({{= p }},{{= q }})$ and $v=({{= r }},{{= s }})$. Give your answer to 2 decimal places, rounding only at the end.
+    params:
+      p:
+        min: 1
+        max: 5
+        step: 1
+      q:
+        min: 1
+        max: 3
+        step: 1
+      r:
+        min: 1
+        max: 5
+        step: 1
+      s:
+        min: 1
+        max: 5
+        step: 1
+    answer_expr: (p * r + q * s) / (sqrt(p * p + q * q) * sqrt(r * r + s * s))
+    tolerance: { abs: 0.01 }
+    common_wrong:
+      - answer_expr: p * r + q * s
+        category: misapplied_technique
+        feedback: That is the dot product. Divide it by both lengths to get the cosine similarity.
+    solution: "$u\\cdot v={{= p*r+q*s }}$, $\\|u\\|=\\sqrt{ {{= p*p+q*q }} }$ and $\\|v\\|=\\sqrt{ {{= r*r+s*s }} }$, so the cosine similarity is ${{= p*r+q*s }}/(\\sqrt{ {{= p*p+q*q }} }\\sqrt{ {{= r*r+s*s }} })\\approx{{= round((p*r+q*s)/(sqrt(p*p+q*q)*sqrt(r*r+s*s))*100)/100 }}$."
+  - id: cls-longer-vector
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: An encoder outputs $z_i=(1,2)$ and $z_j=(2,1)$. A change to the encoder makes it output $2z_i=(2,4)$ instead, with $z_j$ unchanged. What happens to the dot product $z_i\cdot z_j$ and to the cosine similarity of the two vectors?
+    options:
+      - id: a
+        text: The dot product doubles from $4$ to $8$; the cosine similarity stays $0.8$
+        correct: true
+        feedback: Doubling a vector doubles the dot product and its length together, so their ratio is unchanged.
+      - id: b
+        text: Both double
+        correct: false
+        feedback: The cosine similarity also divides by the length of $z_i$, which doubles too, so it stays the same.
+      - id: c
+        text: Both stay the same
+        correct: false
+        feedback: The dot product is $2\cdot2+4\cdot1=8$, double the original $1\cdot2+2\cdot1=4$.
+    solution: The dot product goes from $4$ to $8$. The lengths go from $\sqrt5\cdot\sqrt5=5$ to $\sqrt{20}\cdot\sqrt5=10$, so the cosine similarity is $4/5=8/10=0.8$ both times. This is why a contrastive loss built on cosine similarity cannot be lowered just by making vectors longer.
+  - id: cls-temperature-gap
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: An anchor view has cosine similarity $0.9$ with its positive and $0.5$ with a negative. A contrastive loss divides each cosine similarity by a temperature $\tau=0.1$. By how much does the positive's scaled score exceed the negative's?
+    answer: 4
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: 0.4
+        category: misapplied_technique
+        feedback: That is the gap before scaling. Divide each similarity by $\tau=0.1$ first.
+      - answer: 0.04
+        category: math_error
+        feedback: That multiplies by $\tau$. The scaled score divides by it.
+    solution: The scaled scores are $0.9/0.1=9$ and $0.5/0.1=5$, so the gap is $4$, ten times the unscaled gap of $0.4$.
+  - id: cls-cosine-code
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: What does this Python code print?
+    code: |
+      import math
+
+      def cosine(u, v):
+          dot = sum(a * b for a, b in zip(u, v))
+          len_u = math.sqrt(sum(a * a for a in u))
+          len_v = math.sqrt(sum(b * b for b in v))
+          return dot / (len_u * len_v)
+
+      print(round(cosine([1, 2], [2, 1]), 2))
+    accept: ["0.8", "0.80"]
+    solution: "The dot product is $1\\cdot2+2\\cdot1=4$ and both lengths are $\\sqrt5$, so the cosine similarity is $4/5=0.8$."
+  - id: cls-search-transfer
+    dimension: transfer
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: A document search tool turns a query and each document into vectors and returns the document whose vector has the highest cosine similarity with the query. The query vector is $q=(1,0)$. Document A has vector $(10,10)$, document B has $(3,1)$ and document C has $(0,5)$. Which document does the tool return?
+    options:
+      - id: a
+        text: Document B
+        correct: true
+        feedback: Its cosine similarity is $3/\sqrt{10}\approx0.95$, the highest of the three.
+      - id: b
+        text: Document A
+        correct: false
+        feedback: A has the largest dot product, $10$, because its vector is long. Its cosine similarity is only $10/\sqrt{200}\approx0.71$.
+      - id: c
+        text: Document C
+        correct: false
+        feedback: C is perpendicular to the query, so its cosine similarity is $0$.
+    solution: The cosine similarities are $10/(1\cdot\sqrt{200})\approx0.71$ for A, $3/(1\cdot\sqrt{10})\approx0.95$ for B and $0$ for C, so the tool returns B.
+  # cl-loss
+  - id: cl-loss-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: The NT-Xent contrastive loss for one anchor view applies softmax to the anchor's scaled similarity scores with every other view in the batch and takes minus the natural log of one of the probabilities. Which probability?
+    options:
+      - id: a
+        text: The probability of the anchor's positive
+        correct: true
+        feedback: The positive plays the part of the true class.
+      - id: b
+        text: The probability of the anchor's closest negative
+        correct: false
+        feedback: Training wants negatives to get little probability, so the loss uses the positive's probability.
+      - id: c
+        text: The probability of the anchor itself
+        correct: false
+        feedback: The anchor is left out of the softmax. The candidates are all the other views.
+    solution: The loss is softmax cross-entropy with the positive as the true class, so it is $-\ln p$ where $p$ is the positive's probability. It is small when the positive gets most of the probability.
+  - id: clo-loss-self-explain
+    lesson_only: true
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 2
+    prompt: In this step, the anchor $z_1$ was left out of the denominator of its own loss. Why?
+    options:
+      - id: a
+        text: Its similarity with itself is always 1, so the positive could at best tie with it
+        correct: true
+      - id: b
+        text: Its similarity with itself is always 0, so it would add nothing
+        correct: false
+        feedback: A vector points the same way as itself, so its cosine similarity with itself is $1$.
+      - id: c
+        text: The anchor is a negative, and negatives are left out
+        correct: false
+        feedback: All negatives appear in the denominator. Only the anchor itself is left out.
+    solution: The cosine similarity of a vector with itself is $1$, the largest possible value. Keeping it would always take a large share of the probability, however well the encoder learns.
+  - id: clo-loss-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    prompt: An anchor view has cosine similarity ${{= p/10 }}$ with its positive and cosine similarities ${{= q/10 }}$ and $0$ with its two negatives. The loss is $-\ln$ of the positive's softmax probability, computed over the three similarities each divided by a temperature $\tau=0.5$. Use a calculator to find the loss, to 2 decimal places, rounding only at the end.
+    params:
+      p:
+        min: 6
+        max: 9
+        step: 1
+      q:
+        min: -5
+        max: 1
+        step: 1
+    answer_expr: -log(exp(2 * p / 10) / (exp(2 * p / 10) + exp(2 * q / 10) + 1))
+    tolerance: { abs: 0.01 }
+    common_wrong:
+      - answer_expr: -log(exp(p / 10) / (exp(p / 10) + exp(q / 10) + 1))
+        category: misapplied_technique
+        feedback: That skips the temperature. Divide each similarity by $\tau=0.5$ before taking exponentials.
+      - answer_expr: exp(2 * p / 10) / (exp(2 * p / 10) + exp(2 * q / 10) + 1)
+        category: misapplied_technique
+        feedback: That is the positive's probability. The loss is minus its natural log.
+    solution: "The scaled scores are ${{= 2*p/10 }}$, ${{= 2*q/10 }}$ and $0$. The positive's probability is $e^{ {{= 2*p/10 }} }/(e^{ {{= 2*p/10 }} }+e^{ {{= 2*q/10 }} }+1)$, and minus its natural log is about ${{= round(-log(exp(2*p/10)/(exp(2*p/10)+exp(2*q/10)+1))*100)/100 }}$."
+  - id: clo-equal-negatives
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    prompt: An anchor view has cosine similarity $0.6$ with its positive and $0$ with each of its two negatives. Its contrastive loss is $-\ln$ of the positive's softmax probability over the three similarities, each divided by the temperature $\tau=0.3$. Use a calculator to find the loss, to 2 decimal places.
+    answer: 0.2395
+    tolerance: { abs: 0.006 }
+    common_wrong:
+      - answer: 0.7408
+        category: misapplied_technique
+        feedback: That skips the temperature. Divide each similarity by $\tau=0.3$ first.
+      - answer: 1.6222
+        category: misapplied_technique
+        feedback: That also puts the anchor's similarity with itself, $1/0.3$, in the denominator. Only the positive and the negatives belong there.
+    solution: The scaled scores are $0.6/0.3=2$, $0$ and $0$. The positive's probability is $e^2/(e^2+1+1)\approx7.389/9.389\approx0.787$, so the loss is $-\ln0.787\approx0.24$.
+  - id: clo-gradient
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: For one anchor view, softmax over its scaled similarity scores gives its positive probability $0.7$ and its two negatives probabilities $0.2$ and $0.1$. The loss is $-\ln$ of the positive's probability. What is the gradient of this loss with respect to the positive's scaled score?
+    answer: -0.3
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: 0.3
+        category: math_error
+        feedback: The gradient is $p-1$ for the true class, which is negative, so gradient descent raises the positive's score.
+      - answer: 0.7
+        category: misapplied_technique
+        feedback: That is the gradient form for a wrong class, $p_k$. The positive is the true class, so subtract 1.
+    solution: For softmax cross-entropy the gradient with respect to a score is $p_k-y_k$. The positive is the true class, so it is $0.7-1=-0.3$. A step of gradient descent therefore raises the positive's score.
+  - id: clo-temperature-effect
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: An anchor's cosine similarity with its positive is higher than with every negative. A contrastive loss divides the similarities by a temperature $\tau$, applies softmax, and takes $-\ln$ of the positive's probability. What happens if $\tau$ is lowered from $1$ to $0.1$?
+    options:
+      - id: a
+        text: The positive's probability rises and the loss falls
+        correct: true
+        feedback: Dividing by a smaller $\tau$ stretches the gaps, and softmax gives the highest score more of the probability.
+      - id: b
+        text: Nothing changes, because the order of the scores stays the same
+        correct: false
+        feedback: The order stays the same, but the gaps grow, and softmax depends on the gaps.
+      - id: c
+        text: The positive's probability falls, because all the scores get larger
+        correct: false
+        feedback: Softmax depends on the gaps between scores. The positive's lead grows, so its probability rises.
+    solution: Dividing by $0.1$ multiplies every gap by ten. Softmax then gives the highest score, the positive, a larger share, so $-\ln p$ falls.
+  - id: clo-loss-code
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    prompt: What does this Python code print? In Python, `math.log` is the natural log, $\ln$.
+    code: |
+      import math
+
+      def nt_xent(pos, negs, tau):
+          scores = [pos / tau] + [s / tau for s in negs]
+          total = sum(math.exp(s) for s in scores)
+          return -math.log(math.exp(pos / tau) / total)
+
+      print(round(nt_xent(0.5, [0.5, 0.0], 0.5), 2))
+    accept: ["0.86"]
+    solution: "The scaled scores are $1$, $1$ and $0$. The positive's probability is $e/(2e+1)\\approx2.718/6.437\\approx0.422$, and $-\\ln0.422\\approx0.86$."
+  - id: clo-self-in-denominator
+    dimension: implementation
+    type: debug
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: "`z` is a list of projection vectors for every view in a batch, `i` is an anchor's index, `j` is its positive's index, `tau` is the temperature and `cosine(u, v)` returns their cosine similarity. The function should return the NT-Xent loss for anchor `i`. `math.log` is the natural log, $\\ln$. It runs, but the loss never drops below about 0.69, however good the vectors are. Which line is wrong?"
+    code: |
+      def loss_for_anchor(z, i, j, tau):
+          total = 0.0
+          for k in range(len(z)):
+              total += math.exp(cosine(z[i], z[k]) / tau)
+          top = math.exp(cosine(z[i], z[j]) / tau)
+          return -math.log(top / total)
+    buggy_line: 4
+    fix_options:
+      - id: a
+        text: "Only add to `total` when `k != i`"
+        correct: true
+        feedback: The anchor's similarity with itself is always 1, so including it adds a term the positive can at best tie.
+      - id: b
+        text: "Only add to `total` when `k != j`"
+        correct: false
+        feedback: The positive belongs in the denominator, because softmax divides by the sum over every candidate.
+      - id: c
+        text: "Change `/ tau` to `* tau` inside the loop"
+        correct: false
+        feedback: The temperature divides every score, in the denominator as well as the top.
+    solution: "Line 4 adds $e^{1/\\tau}$ for `k == i`, the anchor's similarity with itself. The positive's similarity is at most 1, so its term can never outweigh this one and the loss stays above $\\ln2\\approx0.69$. Skipping `k == i` fixes it."
+  - id: clo-sentence-pairs
+    dimension: transfer
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: A team trains a sentence encoder contrastively. Each batch holds $4$ sentences, and each sentence is rewritten in two different ways, giving $8$ rewrites. Two rewrites of the same sentence are a positive pair, and rewrites of different sentences are negatives. For one anchor rewrite, the cosine similarity with its positive is $0.5$ and with every other rewrite is $0$. The loss is $-\ln$ of the positive's softmax probability over the other rewrites' similarities, each divided by $\tau=0.5$. Use a calculator to find the loss, to 2 decimal places.
+    answer: 1.1654
+    tolerance: { abs: 0.006 }
+    common_wrong:
+      - answer: 1.2740
+        category: misapplied_technique
+        feedback: That uses seven negatives. The anchor has one positive and $2(4-1)=6$ negatives.
+      - answer: 1.7793
+        category: misapplied_technique
+        feedback: That puts the anchor's similarity with itself in the denominator. Leave the anchor out.
+      - answer: 1.5345
+        category: misapplied_technique
+        feedback: That skips the temperature. Divide each similarity by $\tau=0.5$ first.
+    solution: The anchor has $8-2=6$ negatives. The scaled scores are $1$ for the positive and $0$ for each negative, so the positive's probability is $e/(e+6)\approx2.718/8.718\approx0.312$ and the loss is $-\ln0.312\approx1.17$.
+  # cl-clip
+  - id: cl-clip-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: CLIP trains an image encoder and a text encoder on batches of images paired with their captions. What is it trained to do?
+    options:
+      - id: a
+        text: Give each image's vector a high cosine similarity with its own caption's vector and low similarity with the other captions in the batch
+        correct: true
+        feedback: The true pairings are the positives and every other image–caption pairing in the batch is a negative.
+      - id: b
+        text: Generate a caption for each image, one word at a time
+        correct: false
+        feedback: CLIP never writes captions. It scores how well each caption matches each image.
+      - id: c
+        text: Rebuild each image from its caption
+        correct: false
+        feedback: CLIP has no decoder. It compares image and caption vectors.
+    solution: CLIP compares every image with every caption in the batch. The loss pushes each image's vector towards its own caption's vector and away from the rest.
+  - id: clc-clip-self-explain
+    lesson_only: true
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 2
+    prompt: In the worked example, why did dividing by $\tau=0.05$ give the dog prompt a probability of about $0.87$, when its similarity $0.30$ was only $0.10$ above the cat prompt's?
+    options:
+      - id: a
+        text: Dividing by $0.05$ turned the gap of $0.10$ into a gap of $2$, and softmax depends on the gaps
+        correct: true
+      - id: b
+        text: Dividing by $0.05$ made the cat and car scores negative
+        correct: false
+        feedback: The scaled scores were $6$, $4$ and $2$, all positive. What matters is that the gaps grew.
+      - id: c
+        text: The dog prompt is more common in CLIP's training data
+        correct: false
+        feedback: The calculation used only the three similarities and the temperature.
+    solution: The scaled scores $6$, $4$ and $2$ are two apart, so the dog's term $e^6$ is about $7.4$ times the cat's term $e^4$ and takes most of the sum.
+  - id: clc-pairings-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: A CLIP-style model compares every image with every caption in a batch of $N={{= N }}$ image–caption pairs. Each image's own caption is a positive, and every other image–caption pairing is a negative. How many negative pairings are in the batch?
+    params:
+      N:
+        min: 3
+        max: 20
+        step: 1
+    answer_expr: N * N - N
+    tolerance: { abs: 0.0001 }
+    common_wrong:
+      - answer_expr: N * N
+        category: misunderstood_definition
+        feedback: That counts every pairing, including the $N$ true ones. Subtract them.
+      - answer_expr: N - 1
+        category: misunderstood_definition
+        feedback: That is the number of negatives for one image. Count them for every image.
+    solution: There are $N\times N={{= N*N }}$ pairings, and $N={{= N }}$ of them are true pairs, so $N^2-N={{= N*N-N }}$ are negatives.
+  - id: clc-zero-shot-pick
+    dimension: transfer
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: An online shop wants to tag product photos as "shoe", "bag" or "hat". It has a trained CLIP-style model with an image encoder and a text encoder, but no labelled product photos. Which procedure fits?
+    options:
+      - id: a
+        text: Encode "A photo of a shoe.", "A photo of a bag." and "A photo of a hat.", then give each photo the label whose text vector has the highest cosine similarity with its image vector
+        correct: true
+        feedback: This is zero-shot classification, which needs no labelled examples.
+      - id: b
+        text: Train a softmax classifier on the image vectors with the three labels
+        correct: false
+        feedback: Training a classifier needs labelled photos, which the shop does not have.
+      - id: c
+        text: Give each photo the label of the product photo whose image vector is closest to it
+        correct: false
+        feedback: None of the other photos have labels, so there is nothing to copy.
+    solution: CLIP puts images and text in the same space, so each label can be written as a sentence and compared with the photo directly. The closest sentence gives the tag.
+  - id: clc-zero-shot-prob
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    prompt: A CLIP-style model compares one image with three prompts and gets cosine similarities $0.25$ for "A photo of a dog.", $0.20$ for "A photo of a cat." and $0.15$ for "A photo of a car.". It divides the similarities by a temperature $\tau=0.05$ and applies softmax. Use a calculator to find the dog prompt's probability, to 2 decimal places.
+    answer: 0.6652
+    tolerance: { abs: 0.006 }
+    common_wrong:
+      - answer: 0.3501
+        category: misapplied_technique
+        feedback: That applies softmax to the raw similarities. Divide them by $\tau=0.05$ first.
+      - answer: 0.4167
+        category: misapplied_technique
+        feedback: That divides $0.25$ by the sum of the similarities. Softmax uses exponentials of the scaled scores.
+    solution: The scaled scores are $5$, $4$ and $3$. The dog's probability is $e^5/(e^5+e^4+e^3)\approx148.4/(148.4+54.6+20.1)\approx0.67$.
+  - id: clc-symmetric
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: CLIP computes an $N\times N$ grid of scaled similarities, with row $i$ for image $i$ and column $j$ for caption $j$. Its loss averages a cross-entropy over each row and a cross-entropy over each column. What does the column part ask for?
+    options:
+      - id: a
+        text: Each caption must pick out its own image from the $N$ images
+        correct: true
+        feedback: The row part asks each image to find its caption, and the column part asks each caption to find its image.
+      - id: b
+        text: Each image must pick out its own caption from the $N$ captions
+        correct: false
+        feedback: That is the row part. Each row holds one image's similarities with all captions.
+      - id: c
+        text: Each caption must be different from the other captions in its own words
+        correct: false
+        feedback: The loss compares captions with images, never captions with each other.
+    solution: A column holds one caption's similarities with every image. Softmax down the column, with the true image as the right answer, asks the caption to pick its own image. Averaging both parts makes the loss symmetric.
+  - id: clc-row-loss
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 4
+    prompt: A CLIP-style batch has two images, $I_1$ and $I_2$, and their captions, $T_1$ and $T_2$. The cosine similarities are $I_1$–$T_1$ $0.9$, $I_1$–$T_2$ $0.2$, $I_2$–$T_1$ $0.4$ and $I_2$–$T_2$ $0.8$. The temperature is $\tau=0.5$. Find the text-to-image loss for caption $T_1$, which is $-\ln$ of the softmax probability that $T_1$ gives its own image among the two images. Give it to 2 decimal places.
+    answer: 0.3133
+    tolerance: { abs: 0.006 }
+    common_wrong:
+      - answer: 0.2204
+        category: misapplied_technique
+        feedback: That is the image-to-text loss for $I_1$, which compares $I_1$ with both captions. For $T_1$, compare it with both images.
+      - answer: 0.4741
+        category: misapplied_technique
+        feedback: That skips the temperature. Divide each similarity by $\tau=0.5$ first.
+    solution: $T_1$'s scaled scores are $0.9/0.5=1.8$ with $I_1$ and $0.4/0.5=0.8$ with $I_2$. Its probability for $I_1$ is $e^{1.8}/(e^{1.8}+e^{0.8})=1/(1+e^{-1})\approx0.731$, so the loss is $-\ln0.731\approx0.31$.
+  - id: clc-diagonal-code
+    dimension: implementation
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "In a CLIP-style batch, `probs[i][k]` is the softmax probability that image `i` picks caption `k`, and caption `i` is image `i`'s true caption. `math.log` is the natural log, $\\ln$. Which line adds image `i`'s cross-entropy to `loss`?"
+    options:
+      - id: a
+        text: "`loss += -math.log(probs[i][i])`"
+        correct: true
+        feedback: The true caption for image `i` has index `i`, so its probability sits on the diagonal.
+      - id: b
+        text: "`loss += -math.log(probs[i][0])`"
+        correct: false
+        feedback: That always uses caption 0, which is only the true caption for image 0.
+      - id: c
+        text: "`loss += -math.log(max(probs[i]))`"
+        correct: false
+        feedback: That uses whichever caption the model likes most, even when it is wrong, so the loss would ignore mistakes.
+    solution: Cross-entropy takes minus the log of the true class's probability. Image `i`'s true caption has index `i`, so the term is `-math.log(probs[i][i])`.
+  - id: clc-ambiguous-label
+    dimension: transfer
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: A pet-photo app uses a CLIP-style model for zero-shot classification of dog breeds with prompts "A photo of a {label}.". It does badly on the breed "boxer", often matching photos of people boxing. Which change is most likely to help?
+    options:
+      - id: a
+        text: Change the prompts to "A photo of a {label}, a type of pet."
+        correct: true
+        feedback: The extra words tell the text encoder which meaning of "boxer" is intended.
+      - id: b
+        text: Lower the temperature
+        correct: false
+        feedback: The temperature changes how sharp the probabilities are but not which prompt scores highest.
+      - id: c
+        text: Remove the words "A photo of a" and use the label alone
+        correct: false
+        feedback: The label alone is just as ambiguous, and it loses the hint that the text describes a photo.
+    solution: The word "boxer" has two meanings, and the prompt does not say which. Adding context such as "a type of pet", as the CLIP authors did for a pets dataset, points the text vector at the dog breed.
+  # review
+  - id: cl-review-negatives-list
+    dimension: implementation
+    type: code_read
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: A batch stores two views of each photo next to each other, so views 0 and 1 come from the first photo, views 2 and 3 from the second, and so on. What does this Python code print?
+    code: |
+      views = ["A1", "A2", "B1", "B2", "C1", "C2", "D1", "D2"]
+      i = 4
+      j = 5
+      negatives = [v for k, v in enumerate(views) if k != i and k != j]
+      print(len(negatives))
+    accept: ["6"]
+    solution: "Views 4 and 5 are C1 and C2, the anchor and its positive. The other $8-2=6$ views are negatives, matching $2(N-1)$ with $N=4$ photos."
+  - id: cl-review-retrieval
+    dimension: transfer
+    type: mc
+    role: review
+    difficulty: 3
+    est_minutes: 2
+    prompt: A recipe site has 50,000 dish photos, each with the recipe title the cook wrote. It wants users to type a description and find matching photos, and it plans to train an image encoder and a text encoder contrastively on batches of $N$ photo–title pairs. In one batch, what should a photo's negatives be?
+    options:
+      - id: a
+        text: The titles of the other $N-1$ photos in the batch
+        correct: true
+        feedback: This is the CLIP setup, where every pairing other than the true one acts as a negative.
+      - id: b
+        text: Random crops of the same photo
+        correct: false
+        feedback: Crops of the same photo show the same dish, so they would be positives in a SimCLR-style setup, not negatives.
+      - id: c
+        text: Titles that a person has marked as describing a different dish
+        correct: false
+        feedback: The batch already supplies negatives without anyone marking them. The other titles in the batch play that part.
+    solution: Each photo's own title is its positive, and the other titles in the batch are its negatives. Each title likewise treats the other photos as negatives, so the loss works in both directions.
+  # recall
+  - id: clr-pairs-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: cl-pairs
+    difficulty: 1
+    est_minutes: 1
+    prompt: In one or two sentences, how does a SimCLR-style method make positive and negative pairs from unlabelled photos?
+    rubric:
+      - id: point0
+        criterion: Explain that two random augmentations of the same photo form a positive pair.
+        weight: 1
+        required: true
+      - id: point1
+        criterion: Explain that views of different photos in the batch form negative pairs.
+        weight: 1
+        required: true
+    exemplar: It changes each photo in two random ways, and the two views of the same photo form a positive pair. Views of different photos in the batch form negative pairs.
+    solution: Two random views of one photo are a positive pair; views of different photos are negatives. No labels are needed.
+  - id: clr-pairs-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: cl-pairs
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: A batch holds two random views of each of three photos, giving views A1, A2, B1, B2, C1 and C2. Which pair is a positive pair?
+    options:
+      - id: a
+        text: B1 and B2
+        correct: true
+        feedback: Both are views of photo B.
+      - id: b
+        text: A1 and B1
+        correct: false
+        feedback: They come from different photos, so they form a negative pair.
+      - id: c
+        text: C1 and C1
+        correct: false
+        feedback: A view paired with itself is not used. The positive is the other view of the same photo.
+    solution: B1 and B2 are two views of the same photo, so they are a positive pair.
+  - id: clr-pairs-formula
+    dimension: math
+    type: expression
+    role: recall
+    knowledge_point: cl-pairs
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: A batch has $N$ photos with two random views each. Write the number of negatives for one view in terms of $N$. Type `N` for $N$.
+    answer: 2*(N-1)
+    variables:
+      N:
+        - 2
+        - 100
+    solution: There are $2N$ views. Removing the view and its positive leaves $2N-2=2(N-1)$.
+  - id: clr-sim-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: cl-similarity
+    difficulty: 1
+    est_minutes: 1
+    prompt: In one or two sentences, how does SimCLR score how alike two views are?
+    rubric:
+      - id: point0
+        criterion: Explain that it takes the cosine similarity of the two views' projection vectors.
+        weight: 1
+        required: true
+      - id: point1
+        criterion: Explain that it divides the similarity by a temperature.
+        weight: 1
+        required: true
+    exemplar: It takes the cosine similarity of the two views' projection vectors and divides it by a temperature $\tau$.
+    solution: The score is $\text{sim}(z_i,z_j)/\tau$, the cosine similarity of the projection vectors divided by the temperature.
+  - id: clr-sim-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: cl-similarity
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: SimCLR passes each view through an encoder $f$ to get $h$, and then through a projection head $g$ to get $z=g(h)$. Which vector does it use for later tasks after training?
+    options:
+      - id: a
+        text: The encoder output $h$
+        correct: true
+        feedback: The projection head is thrown away after training, because $h$ worked better for later tasks.
+      - id: b
+        text: The projection output $z$
+        correct: false
+        feedback: The loss compares $z$ vectors during training, but SimCLR keeps $h$ afterwards.
+      - id: c
+        text: The scaled score $\text{sim}(z_i,z_j)/\tau$
+        correct: false
+        feedback: That is a number comparing two views, not a representation of one input.
+    solution: The loss uses $z$, but SimCLR discards the projection head after training and uses $h$.
+  - id: clr-sim-formula
+    dimension: math
+    type: expression
+    role: recall
+    knowledge_point: cl-similarity
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: Two projection vectors have dot product $d$ and lengths $m$ and $n$. Write their scaled score for temperature $t$. Type `d`, `m`, `n` and `t`.
+    answer: d/(m*n*t)
+    variables:
+      d:
+        - -5
+        - 5
+      m:
+        - 1
+        - 5
+      n:
+        - 1
+        - 5
+      t:
+        - 0.1
+        - 2
+    solution: The cosine similarity is $d/(mn)$, and dividing by the temperature gives $d/(mnt)$.
+  - id: clr-loss-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: cl-loss
+    difficulty: 1
+    est_minutes: 1
+    prompt: In one or two sentences, what is the NT-Xent loss for one anchor view?
+    rubric:
+      - id: point0
+        criterion: Explain that it applies softmax to the anchor's scaled scores with every other view in the batch.
+        weight: 1
+        required: true
+      - id: point1
+        criterion: Explain that the loss is minus the natural log of the positive's probability.
+        weight: 1
+        required: true
+    exemplar: It applies softmax to the anchor's scaled scores with every other view in the batch, and the loss is minus the natural log of the positive's probability.
+    solution: It is softmax cross-entropy over the other views, with the positive as the true class.
+  - id: clr-loss-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: cl-loss
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: The NT-Xent loss for an anchor view divides the positive's exponentiated scaled score by a sum. Which views does that sum include?
+    options:
+      - id: a
+        text: Every view in the batch except the anchor
+        correct: true
+        feedback: That is the positive and all the negatives.
+      - id: b
+        text: Only the negatives
+        correct: false
+        feedback: The positive is in the sum too, so its probability is at most 1.
+      - id: c
+        text: Every view in the batch, including the anchor
+        correct: false
+        feedback: The anchor's similarity with itself is left out, because it is always 1.
+    solution: The sum runs over $k\neq i$, which is the positive and every negative.
+  - id: clr-loss-formula
+    dimension: math
+    type: expression
+    role: recall
+    knowledge_point: cl-loss
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: An anchor has scaled score $a$ with its positive and scaled scores $b$ and $c$ with its two negatives. Write its contrastive loss. Type `a`, `b`, `c`, `exp(...)` for the exponential and `log(...)` for the natural log.
+    answer: -log(exp(a)/(exp(a)+exp(b)+exp(c)))
+    variables:
+      a:
+        - -3
+        - 3
+      b:
+        - -3
+        - 3
+      c:
+        - -3
+        - 3
+    solution: The loss is minus the natural log of the positive's softmax probability, $-\ln\big(e^a/(e^a+e^b+e^c)\big)$.
+  - id: clr-clip-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: cl-clip
+    difficulty: 1
+    est_minutes: 1
+    prompt: In one or two sentences, how does a trained CLIP model classify an image without labelled examples?
+    rubric:
+      - id: point0
+        criterion: Explain that each class name is written into a text prompt and encoded by the text encoder.
+        weight: 1
+        required: true
+      - id: point1
+        criterion: Explain that the predicted class is the one whose text vector has the highest cosine similarity with the image's vector.
+        weight: 1
+        required: true
+    exemplar: It writes each class name into a prompt such as "A photo of a {label}." and encodes it. The predicted class is the one whose text vector has the highest cosine similarity with the image's vector.
+    solution: Zero-shot classification compares the image's vector with the vectors of one prompt per class and picks the closest.
+  - id: clr-clip-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: cl-clip
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: In CLIP's $N\times N$ grid of similarities, row $i$ is image $i$ and column $j$ is caption $j$. Which cells are the positives?
+    options:
+      - id: a
+        text: The diagonal cells, where row $i$ meets column $i$
+        correct: true
+        feedback: Image $i$ and caption $i$ come from the same pair.
+      - id: b
+        text: The first row
+        correct: false
+        feedback: The first row compares image 1 with every caption, and only one of those is its own.
+      - id: c
+        text: Every cell with a similarity above $0.5$
+        correct: false
+        feedback: Positives are fixed by which image and caption came together, not by their current scores.
+    solution: The $N$ true pairs sit on the diagonal, and the $N^2-N$ other cells are negatives.
+  - id: clr-clip-formula
+    dimension: math
+    type: expression
+    role: recall
+    knowledge_point: cl-clip
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: A CLIP batch has $N$ image–caption pairs. Write the number of negative image–caption pairings in terms of $N$. Type `N` for $N$.
+    answer: N^2-N
+    variables:
+      N:
+        - 2
+        - 100
+    solution: There are $N^2$ pairings and $N$ of them are true pairs, leaving $N^2-N$.
+  # final
+  - id: cl-explain-contrastive
+    dimension: conceptual
+    type: explain
+    role: core
+    difficulty: 3
+    est_minutes: 5
+    prompt: A team has a million unlabelled product photos and wants an image encoder that gives similar products similar vectors. Explain how a SimCLR-style contrastive method could train it without labels. Say how positive and negative pairs are formed in a batch of $N$ photos, what the loss rewards, and why the views need colour changes as well as crops.
+    rubric:
+      - id: pairs
+        criterion: Explain that two random augmentations of each photo form a positive pair and that views of the other photos are negatives, and that each view's negatives are the views of the other photos in the batch.
+        weight: 1
+        required: true
+      - id: loss
+        criterion: Explain that the loss rewards each view's positive scoring higher than its negatives, for example as softmax cross-entropy over temperature-scaled cosine similarities with the positive as the true class.
+        weight: 1
+        required: true
+      - id: no-labels
+        criterion: Explain that the pairs come from the photos themselves, so no labels are needed.
+        weight: 0.5
+        required: true
+      - id: colour
+        criterion: Explain that crops of one photo share its colours, so without colour changes the encoder could match views by colour alone and learn little about the products.
+        weight: 1
+        required: true
+    exemplar: Each photo in a batch of $N$ is changed in two random ways, such as a crop and a colour shift, and the two views form a positive pair. The other $2(N-1)$ views come from other photos and are negatives. For each view, the loss applies softmax to its cosine similarities with the other views, each divided by a temperature, and takes minus the log of the positive's probability, so it rewards the positive scoring higher than every negative. The pairs come from the photos themselves, so no labels are needed. Crops of one photo share its colours, so without colour changes the encoder could pair views by colour alone and learn little about the products.
+    solution: Contrastive training needs only to know which views came from the same photo. The loss pulls those views together and pushes other photos' views away, and colour changes stop the encoder from taking a colour shortcut.

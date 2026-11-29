@@ -1,0 +1,798 @@
+concept: bandits
+exercises:
+  - id: bandits-observed-reward
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: |-
+      A help app chooses one of three models to write a reply. What feedback does the app receive in a multi-armed bandit?
+    options:
+      - id: "a"
+        text: "A reward for the model it chose."
+        correct: true
+        feedback: "The choice produces one observed reward."
+      - id: "b"
+        text: "A reward for every available model."
+        correct: false
+        category: misunderstood_definition
+        feedback: "The app sends one reply, so the other models provide no reward on that round."
+      - id: "c"
+        text: "The chosen model's true mean reward."
+        correct: false
+        category: misunderstood_definition
+        feedback: "You see one reward for that reply. The true mean is the average over many choices."
+    solution: |-
+      A bandit receives one observed reward for the selected model. Its true mean reward must be estimated from observations.
+  - id: bandits-own-denominator
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: |-
+      In the worked example, why does model B's estimate use two choices in the denominator?
+    lesson_only: true
+    options:
+      - id: "a"
+        text: "Two requests used B, so there are two B rewards to average."
+        correct: true
+        feedback: "Both outcomes for B count, including the failure."
+      - id: "b"
+        text: "Two models were available, so the total is divided between them."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The number of available models is separate from the number of B observations."
+      - id: "c"
+        text: "The scoring check can give B two distinct reward values."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Each estimate uses its own count, independently of how many results the other arm has."
+    solution: |-
+      The app sent B's reply twice and received two rewards for B. Both rewards count in B's average.
+  - id: bandits-sample-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: |-
+      An app routes six queries to model A and eight to model B. Model A gets ${{=a}}$ passes and B gets ${{=b}}$ passes. A pass pays $1$ and a failure pays $0$. What is B's estimated reward per choice?
+    params:
+      a: { min: 2, max: 5 }
+      b: { min: 2, max: 7 }
+    constraints: ["abs(b/8 - (a+b)/14) > 0.001"]
+    answer_expr: "b / 8"
+    tolerance: { "abs": 0.0001 }
+    common_wrong:
+      - answer_expr: "b / 14"
+        category: math_error
+        feedback: "The six queries handled by A belong to A's record. B's average uses its own eight choices."
+      - answer_expr: "(a + b) / 14"
+        category: math_error
+        feedback: "That pools both models. B's estimate is based on B's results."
+    solution: |-
+      Model B earned ${{=b}}$ points in eight choices, so its sample average is ${{=b}}/8={{=b/8}}$.
+  - id: bandits-sample-fixed
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |-
+      An app records (model, reward) pairs after sending replies from two models. The record is $(A,2)$, $(B,4)$, $(B,0)$, $(A,4)$, $(B,5)$ and $(A,0)$. What is model B's estimated reward per choice?
+    answer: 3
+    tolerance: { abs: 0.000001 }
+    solution: |-
+      Model B earned $4+0+5=9$ across three choices. Its sample average is $9/3=3$.
+  - id: bandits-greedy-monitor
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |-
+      A code assistant chooses which model to test. Model A has observed rewards $1$, $1$ and $0$. Model B has earned $1$ on its only try. The assistant chooses greedily on the next run. Which estimate can it update with the new result?
+    options:
+      - id: "a"
+        text: "It can revise B's estimate using B's new reward."
+        correct: true
+        feedback: "B supplies one new outcome. A's estimate stays at two thirds."
+      - id: "b"
+        text: "It can revise A's estimate using A's new reward."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "A's estimate is two thirds, so the greedy choice is B."
+      - id: "c"
+        text: "It can revise both estimates using one new reward."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Only the selected arm supplies a reward."
+    solution: |-
+      The current sample averages are two thirds for A and one for B, so the greedy rule chooses B. Only B supplies a new reward.
+  - id: bandits-missing-feedback
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 1
+    prompt: |-
+      A caching service tracks successes for two strategies. Strategy A has six successes in ten uses, and B has zero successes in one use. The service now tries A for twenty more requests and never uses B. What explains why B might still be the better strategy?
+    options:
+      - id: "a"
+        text: "B has a sparse record, and the new requests provide no evidence about it."
+        correct: true
+        feedback: "B has only one outcome, so a single failure can make a good strategy look poor."
+      - id: "b"
+        text: "B can claim some of A's successes, since both strategies serve the same app."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "A's results are observations of A only."
+      - id: "c"
+        text: "B gains information from each request, since its choice count rises with time."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "An arm's choice count rises only when the app chooses that arm."
+    solution: |-
+      A greedy choice can leave a promising arm's estimate stuck after an unlucky result. These extra requests sample A, so B still has only its single failure.
+  - id: bandits-bonus-input
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: |-
+      Two tried arms have the same estimated reward on the same round. The first was chosen more often. Which arm has the higher UCB score with a positive bonus constant?
+    options:
+      - id: "a"
+        text: "The less frequently chosen arm."
+        correct: true
+        feedback: "Its smaller count gives it a larger bonus."
+      - id: "b"
+        text: "The more frequently chosen arm."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The count is in the denominator of the bonus."
+      - id: "c"
+        text: "Both arms share the higher score."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Equal means still leave room for different bonuses."
+    solution: |-
+      With the same mean and round number, the arm with fewer choices receives a larger bonus and wins.
+  - id: bandits-why-b-wins
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: |-
+      In the worked example for round 11, why does UCB pick model B even though its sample average is lower?
+    lesson_only: true
+    options:
+      - id: "a"
+        text: "Its smaller choice count gives it a bonus large enough to overtake A."
+        correct: true
+        feedback: "The larger bonus more than makes up for the gap in the averages."
+      - id: "b"
+        text: "Its lower sample average is treated as a higher estimated reward."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The sample average is added as it is. The extra score comes from the bonus."
+      - id: "c"
+        text: "Its score uses a later round number than A's score does."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Both arms are scored on the same upcoming round."
+    solution: |-
+      B was chosen less often, so its exploration bonus exceeds A's by more than the gap between their averages.
+  - id: bandits-score-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |-
+      An app has two arms. On an upcoming round whose natural log is about ${{=l}}$, one arm has been chosen ${{=n}}$ times and earned ${{=s}}$ reward points. Its bonus constant is $c={{=c}}$. Using the supplied log value, find that arm's UCB score to the nearest hundredth.
+    params:
+      l: { "min": 3, "max": 4 }
+      n: { "min": 8, "max": 12, "step": 2 }
+      s: { "min": 2, "max": 4 }
+      c: { "min": 1, "max": 2 }
+    constraints: ["abs(round(s/n+c*sqrt(l/n),2)-c)>0.011", "abs(round(s/n+c*sqrt(l/n),2)-s)>0.011"]
+    answer_expr: "round(s/n + c*sqrt(l/n), 2)"
+    tolerance: { "abs": 0.001 }
+    common_wrong:
+      - answer_expr: "round(s/n,2)"
+        category: math_error
+        feedback: "That is the greedy estimate. Add the exploration bonus."
+      - answer_expr: "round(s/n+c*l/n,2)"
+        category: math_error
+        feedback: "Take the square root of the log-to-count ratio before multiplying by the bonus constant."
+    solution: |-
+      Divide ${{=s}}$ by ${{=n}}$ for the sample average. Add ${{=c}}$ times the square root of ${{=l}}/{{=n}}$ to get about ${{=round(s/n+c*sqrt(l/n),2)}}$.
+  - id: bandits-score-fixed
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |-
+      A query app has run model A four times with one pass and model B four times with two passes. A pass pays $1$ and a failure pays $0$. The next round is $9$, with natural log about $2.20$, and the bonus constant is $c=1$. What is model A's UCB score to the nearest hundredth, using that log value?
+    answer: 0.99
+    tolerance: { "abs": 0.001 }
+    solution: |-
+      Model A's mean is $1/4=0.25$. Its score is $0.25+\sqrt{2.20/4}$, which rounds to $0.99$.
+  - id: bandits-epsilon-compare
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |-
+      An app has three models with estimated rewards $0.60$, $0.50$ and $0.20$. All three have been tried the same number of times. What changes for the model with the lowest estimate if the app switches from epsilon-greedy, which sometimes picks a model at random, to UCB?
+    options:
+      - id: "a"
+        text: "It loses its chance of being selected on that round."
+        correct: true
+        feedback: "Equal counts give all three models the same bonus, preserving their ranking."
+      - id: "b"
+        text: "It becomes the next choice because it has the lowest estimate."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The bonus depends on counts and the round, so the lowest estimate receives no extra advantage here."
+      - id: "c"
+        text: "It still has a chance because UCB sometimes picks a model at random."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "UCB uses the highest score even when it gives all three models the same bonus."
+    solution: |-
+      Epsilon-greedy's random pick can land on the model with the lowest estimate. With equal counts, UCB adds the same bonus to each estimate, and the highest estimate wins.
+  - id: bandits-cache-bonus
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 1
+    prompt: |-
+      A cache chooses between two policies. Policy A has ten hits in sixteen uses, while B has one hit in eight uses. A hit pays $1$ and a miss pays $0$. The upcoming round's natural log is about $3.22$ and the UCB bonus constant is $c=2$. To the nearest hundredth, by how much does A's UCB score exceed B's? Use the supplied log value and round only the final difference.
+    answer: 0.13
+    tolerance: { "abs": 0.001 }
+    solution: |-
+      Compute $0.625+2\sqrt{3.22/16}$ for A and $0.125+2\sqrt{3.22/8}$ for B. Subtracting B's score from A's gives about $0.13$.
+  - id: bandits-startup-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: |-
+      A help app starts with three reply models and has yet to check any replies. Which rule can it follow to start UCB?
+    options:
+      - id: "a"
+        text: "Try each model once before comparing their scores."
+        correct: true
+        feedback: "Every count becomes positive before the app computes the bonuses."
+      - id: "b"
+        text: "Try the first model repeatedly until its score settles."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The other models would still have zero counts."
+      - id: "c"
+        text: "Compare the three scores using their zero counts."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Zero counts would cause division by zero."
+    solution: |-
+      The app gives untried models priority. Once every model has an observation, it can calculate all three scores.
+  - id: bandits-unchanged-record
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: |-
+      In the worked example, why is A's estimated reward still the same after B passes the check?
+    lesson_only: true
+    options:
+      - id: "a"
+        text: "The observed reward and the extra choice both belong to B."
+        correct: true
+        feedback: "A keeps its original total and count."
+      - id: "b"
+        text: "The observed reward belongs to B but the extra choice belongs to both models."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The round advances for everyone, but only B was chosen."
+      - id: "c"
+        text: "A is already the greedy choice, so its record has stopped changing."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "A's record will change when the app sends another reply from A."
+    solution: |-
+      The app sent B's reply. This adds one reward point and one choice to B's record and leaves A's record unchanged.
+  - id: bandits-startup-code
+    dimension: implementation
+    type: code_complete
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: |-
+      The list `counts` holds a nonnegative integer choice count for each model. Complete the condition so the Python function returns the first untried model's index.
+    code: |
+      def first_untried(counts):
+          for arm in range(len(counts)):
+              if ____:
+                  return arm
+          return None
+    accept:
+      [
+        "counts[arm] == 0",
+        "0 == counts[arm]",
+        "not counts[arm]",
+        "counts[arm] <= 0",
+        "0 >= counts[arm]",
+        "counts[arm] < 1",
+        "1 > counts[arm]",
+        "counts[arm] == 0.0",
+        "(counts[arm] == 0)",
+      ]
+    solution: |-
+      An untried model has count zero, so the condition checks the count of the model at index arm.
+  - id: bandits-count-failure
+    dimension: implementation
+    type: debug
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |-
+      A reply app gives $0$ for a failed check. The Python function below should record the chosen model even when that happens. Select the incorrect line and the replacement.
+    code: |
+      def record(counts, totals, chosen, reward):
+          totals[chosen] += reward
+          counts[chosen] += reward
+    buggy_line: 3
+    fix_options:
+      - id: "a"
+        text: "`counts[chosen] += 1`"
+        correct: true
+        feedback: "A choice adds one observation regardless of reward."
+      - id: "b"
+        text: "`counts[chosen] = reward`"
+        correct: false
+        feedback: "That overwrites all previous choices and makes a failure look like zero choices."
+      - id: "c"
+        text: "`counts[chosen] += totals[chosen]`"
+        correct: false
+        feedback: "The running reward total is not the number of new choices."
+    solution: |-
+      Every choice increases the count by one. A failure adds zero reward points and still adds one observation.
+  - id: bandits-log-code
+    dimension: implementation
+    type: code_complete
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |-
+      Complete this Python function's call to `natural_log`, a function supplied by the caller. `counts` holds the number of times each arm has already been chosen. Return the log value that a UCB scorer should use for the next choice.
+    code: |
+      def log_for_choice(counts, natural_log):
+          return natural_log(____)
+    accept:
+      [
+        "sum(counts) + 1",
+        "1 + sum(counts)",
+        "sum(counts, 1)",
+        "sum(counts, start=1)",
+        "(sum(counts) + 1)",
+      ]
+    solution: |-
+      Summing the counts gives the completed rounds. The log uses the upcoming round, so add one.
+  - id: bandits-stale-data
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 1
+    prompt: |-
+      A help app has a long record of passes for one reply model. After an update to the model, several replies in a row fail the check. Its sample average barely moves. What change would let its estimated reward react faster?
+    options:
+      - id: "a"
+        text: "Give the latest checks more weight when estimating the model's reward."
+        correct: true
+        feedback: "Recent failures then have more influence on its estimated reward."
+      - id: "b"
+        text: "Increase the UCB bonus while keeping the same sample average."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The bonus may change a choice, but it will not change how the old rewards are weighted."
+      - id: "c"
+        text: "Wait longer before using the current round number in the score."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The sample average still gives old and new outcomes equal weight."
+    solution: |-
+      A long history can hide recent failures because each observation has equal weight. Giving recent results more weight makes the estimate more responsive.
+  - id: bandits-router-code
+    dimension: implementation
+    type: code_complete
+    role: practice
+    difficulty: 3
+    est_minutes: 1
+    prompt: |-
+      A model evaluator wants to compare a UCB choice with a greedy choice for two models. The Python lists `means` and `bonuses` hold their estimated rewards and exploration bonuses. Complete the greedy choice with one call to `winner`, which returns the index of the highest score.
+    code: |
+      def winner(scores):
+          if scores[1] > scores[0]:
+              return 1
+          return 0
+
+      def compare(means, bonuses):
+          greedy = ____
+          ucb = winner([means[0] + bonuses[0], means[1] + bonuses[1]])
+          return greedy, ucb
+    accept:
+      [
+        "winner(means)",
+        "winner([means[0], means[1]])",
+        "winner((means[0], means[1]))",
+        "winner(means[:])",
+        "winner(list(means))",
+        "winner(tuple(means))",
+        "winner(means.copy())",
+      ]
+    solution: |-
+      A greedy choice compares the estimated rewards directly, so call winner with means. A UCB choice adds the bonus before comparing scores.
+  - id: bandits-estimate-review
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: |-
+      A help app scores the reply it sends. Model A scores one point every time, and model B sometimes scores two points. Which figures tell you which model has the greater true value?
+    options:
+      - id: "a"
+        text: "The expected score per reply for each model."
+        correct: true
+        feedback: "The comparison uses each model's long-run average reward."
+      - id: "b"
+        text: "The highest possible score for each model."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "A large reward can occur too rarely to make an arm better on average."
+      - id: "c"
+        text: "The total points each has earned so far."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "One model can earn more total points simply because it was chosen more often."
+    solution: |-
+      True value is expected reward per choice. A rare reward of two points can still produce a lower true value than a steady reward of one.
+  - id: bandits-bonus-later-review
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: |-
+      An app keeps sending traffic to model A. Model B has been tried before, and while it waits for another request its observed rewards stay unchanged. What happens to B's UCB bonus?
+    options:
+      - id: "a"
+        text: "It grows as the upcoming round number rises."
+        correct: true
+        feedback: "The log in the numerator rises while B's count is fixed."
+      - id: "b"
+        text: "It falls as the number of A's observations rises."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The denominator is B's own number of choices."
+      - id: "c"
+        text: "It stays fixed as long as B's average stays fixed."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The bonus changes with the round even when the mean is unchanged."
+    solution: |-
+      Waiting increases the round number while B's choice count stays the same. That increases B's bonus.
+  - id: bandits-weighted-greedy-review
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 3
+    est_minutes: 1
+    prompt: |-
+      An evaluator can try either of two models on each round. A earns $1$ with probability $0.5$ and otherwise earns $0$. B earns $2$ with probability $0.4$ and otherwise earns $0$. By how much does the better model's expected reward per choice exceed the other's?
+    answer: 0.3
+    tolerance: { abs: 0.000001 }
+    solution: |-
+      A's expected reward is $1\times0.5=0.5$ and B's is $2\times0.4=0.8$. The difference is $0.8-0.5=0.3$.
+  - id: bandits-bonus-gap-review
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: |-
+      A scoring service gives two models equal estimated rewards. One model has eight choices and the other has two choices. The upcoming round's natural log is about $2.40$, and the bonus constant is $c=0.5$. By how much does the higher UCB score exceed the lower one? Use the supplied log value and round only the final difference to the nearest hundredth.
+    answer: 0.27
+    tolerance: { "abs": 0.001 }
+    solution: |-
+      The means cancel. Subtract $0.5\sqrt{2.40/8}$ from $0.5\sqrt{2.40/2}$ to get about $0.27$.
+  - id: bandits-log-count-review
+    dimension: implementation
+    type: debug
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: |-
+      Both models in a reply app have been tried. `log_round` and `c` have the right values. Find the wrong line in this function for scoring one arm and select its replacement.
+    code: |
+      def score_arm(arm, counts, totals, log_round, c):
+          mean = totals[arm] / counts[arm]
+          bonus = c * (log_round / sum(counts)) ** 0.5
+          return mean + bonus
+    buggy_line: 3
+    fix_options:
+      - id: "a"
+        text: "`bonus = c * (log_round / counts[arm]) ** 0.5`"
+        correct: true
+        feedback: "The numerator is shared, and the denominator is specific to the arm."
+      - id: "b"
+        text: "`bonus = c * (log_round / totals[arm]) ** 0.5`"
+        correct: false
+        feedback: "Reward points and number of choices are different quantities."
+      - id: "c"
+        text: "`bonus = c * (counts[arm] / log_round) ** 0.5`"
+        correct: false
+        feedback: "That puts the count in the numerator, which rewards arms for having more observations."
+    solution: |-
+      The bonus uses the choice count for the scored arm. Using all counts would erase the bonus advantage for an arm tried fewer times.
+  - id: bandits-pick-tie-review
+    dimension: implementation
+    type: code_complete
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: |-
+      An app breaks UCB score ties by keeping the earliest model in its list. Use a single comparison of `score` and `best_score` to update the chosen arm only when its score improves.
+    code: |
+      def winner(scores):
+          best_arm = 0
+          best_score = scores[0]
+          for arm in range(1, len(scores)):
+              score = scores[arm]
+              if ____:
+                  best_arm = arm
+                  best_score = score
+          return best_arm
+    accept:
+      ["score > best_score", "best_score < score", "(score > best_score)", "(best_score < score)"]
+    solution: |-
+      Use a strict greater-than comparison. A tie then leaves the earlier chosen index in place.
+  - id: bandits-explain
+    dimension: conceptual
+    type: explain
+    role: core
+    difficulty: 2
+    est_minutes: 1
+    prompt: |-
+      A help app chooses among reply models and gets one score on each request. Explain what it averages for each model, why UCB might try a model with a lower average, and what the app records after that model replies.
+    rubric:
+      - id: "a"
+        criterion: "Explain that each model's estimate averages only its own observed rewards."
+        weight: 1
+        required: true
+      - id: "b"
+        criterion: "Explain that a model with fewer choices can receive a larger bonus that makes its UCB score highest."
+        weight: 1
+        required: true
+      - id: "c"
+        criterion: "Explain that the app adds the reward and one choice to the selected model's record."
+        weight: 1
+        required: true
+    exemplar: |-
+      The app averages observed rewards separately for each model. A model with a lower average can still have the highest UCB score if it has fewer choices and receives a large enough bonus. After the reply, the app adds the new reward and one choice to that model's record and leaves the others alone.
+    solution: |-
+      The app averages observed rewards separately for each model. A model with a lower average can still have the highest UCB score if it has fewer choices and receives a large enough bonus. After the reply, the app adds the new reward and one choice to that model's record and leaves the others alone.
+  - id: bandits-sample-recall
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 2
+    est_minutes: 1
+    prompt: |-
+      In a stationary bandit, what stays fixed for each arm, and what reward do you see on a round?
+    knowledge_point: bandits-arm-values
+    rubric:
+      - id: "a"
+        criterion: "Say that the reward distribution for each arm stays fixed across rounds."
+        weight: 1
+        required: true
+      - id: "b"
+        criterion: "Say that you observe a reward only from the arm you chose."
+        weight: 1
+        required: true
+    exemplar: |-
+      Each arm has a reward distribution that stays the same from round to round. On a given round I see one reward from the arm I choose.
+    solution: |-
+      Each arm has a reward distribution that stays the same from round to round. On a given round I see one reward from the arm I choose.
+  - id: bandits-true-value-recall
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |-
+      What does the true value of an arm in a stationary bandit mean?
+    knowledge_point: bandits-arm-values
+    options:
+      - id: "a"
+        text: "Its expected reward when it is chosen."
+        correct: true
+        feedback: "The true value is the average under the arm's reward distribution."
+      - id: "b"
+        text: "The average of its rewards already observed."
+        correct: false
+        category: misunderstood_definition
+        feedback: "That sample average is an estimate of the true value."
+      - id: "c"
+        text: "The expected sum of rewards from every arm."
+        correct: false
+        category: misunderstood_definition
+        feedback: "The value belongs to the single arm and measures reward per choice."
+    solution: |-
+      The true value is the arm's expected reward per choice. A sample average estimates that value.
+  - id: bandits-sample-formula-recall
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |-
+      An arm earned total reward $s$ over $n$ choices, with $n$ positive. Write its sample-average reward using `s` and `n`. Type `*` if you use multiplication.
+    knowledge_point: bandits-arm-values
+    answer: "s/n"
+    variables:
+      s: [0, 30]
+      n: [1, 20]
+    solution: |-
+      The sample average divides the arm's total observed reward by its own number of choices.
+  - id: bandits-score-recall
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 2
+    est_minutes: 1
+    prompt: |-
+      In one or two sentences, how is a tried arm's UCB score built, and how does UCB use that score to choose?
+    knowledge_point: bandits-add-bonus
+    rubric:
+      - id: "a"
+        criterion: "Say that the score adds an exploration bonus to an arm's estimated reward."
+        weight: 1
+        required: true
+      - id: "b"
+        criterion: "Say that UCB chooses the arm with the highest score."
+        weight: 1
+        required: true
+    exemplar: |-
+      Add an exploration bonus to each tried arm's estimated reward. Once all arms have been tried, choose the arm whose combined score is highest.
+    solution: |-
+      Add an exploration bonus to each tried arm's estimated reward. Once all arms have been tried, choose the arm whose combined score is highest.
+  - id: bandits-bonus-recall
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |-
+      When scoring different arms by UCB on the same round, which input to the exploration bonus can differ across arms?
+    knowledge_point: bandits-add-bonus
+    options:
+      - id: "a"
+        text: "How often each arm has been selected."
+        correct: true
+        feedback: "The denominator counts selections of the specific arm."
+      - id: "b"
+        text: "What number the upcoming round has."
+        correct: false
+        category: misunderstood_definition
+        feedback: "All scores in one decision use the same upcoming round."
+      - id: "c"
+        text: "What exploration constant the policy uses."
+        correct: false
+        category: misunderstood_definition
+        feedback: "The single constant sets the bonus scale for all the arms."
+    solution: |-
+      The bonus uses the upcoming round and the exploration constant for all arms, but each arm has its own choice count.
+  - id: bandits-score-formula-recall
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |-
+      A tried arm has estimated reward $q$ and prior choice count $n$. The upcoming round number is $t$ and the bonus constant is $c$. Write its UCB score using `q`, `n`, `t` and `c`. Type `log(...)` for the natural log, `sqrt(...)` for square root and `*` for multiplication.
+    knowledge_point: bandits-add-bonus
+    answer: "q+c*sqrt(log(t)/n)"
+    variables:
+      q: [0, 1]
+      n: [1, 7]
+      t: [8, 30]
+      c: [0.1, 2]
+    solution: |-
+      Add the sample average to the constant times the square root of the ratio of the round's natural log to the arm's choice count.
+  - id: bandits-update-recall
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 2
+    est_minutes: 1
+    prompt: |-
+      After UCB chooses an arm, how do you update that arm's reward total and choice count?
+    knowledge_point: bandits-run-round
+    rubric:
+      - id: "a"
+        criterion: "Say to add the observed reward to the chosen arm's reward total."
+        weight: 1
+        required: true
+      - id: "b"
+        criterion: "Say to increase the chosen arm's count by one."
+        weight: 1
+        required: true
+    exemplar: |-
+      Add this round's reward to the chosen arm's reward total. Increase that arm's count by one, including when its reward is zero.
+    solution: |-
+      Add this round's reward to the chosen arm's reward total. Increase that arm's count by one, including when its reward is zero.
+  - id: bandits-update-recall-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |-
+      An app tries model C for the first time and observes a failure that pays $0$. Which record change should occur?
+    knowledge_point: bandits-run-round
+    options:
+      - id: "a"
+        text: "C's count increases and its reward total stays at zero."
+        correct: true
+        feedback: "The first choice counts even though it did not earn a point."
+      - id: "b"
+        text: "Both C's count and C's reward total stay at zero."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The zero reward affects the total, and the choice still counts."
+      - id: "c"
+        text: "C's count and reward total both increase by one."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "One choice was made, but the reward observed was zero."
+    solution: |-
+      Record one more choice for C. A failure adds no reward points.
+  - id: bandits-startup-recall-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |-
+      All but one arm have already been tried. Why does UCB choose the remaining arm before comparing the usual scores?
+    knowledge_point: bandits-run-round
+    options:
+      - id: "a"
+        text: "Its count is zero, so the usual score cannot be computed."
+        correct: true
+        feedback: "Trying it gives a positive count for both the mean and the bonus."
+      - id: "b"
+        text: "Its reward total is zero, so its score would also be zero."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The bonus depends on the count, and it cannot be computed at a zero count."
+      - id: "c"
+        text: "Its first reward is always larger than the other arms' means."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Its first reward could be high or low because its reward distribution is unknown."
+    solution: |-
+      The scoring formula needs a positive choice count. A first try supplies the observation needed to compute the score.

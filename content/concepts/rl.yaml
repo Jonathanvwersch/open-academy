@@ -81,7 +81,7 @@ concepts:
   - {
       id: deep-q-learning,
       title: Deep Q-learning,
-      description: "Replacing the Q-table with a neural network: experience replay, target networks and why naive function approximation diverges (DQN, 2015).",
+      description: "Replacing the Q-table with a neural network: experience replay, target networks and the risk of divergence (DQN, 2015).",
       difficulty: 4,
       est_minutes: 30,
       goal_weight: 2,
@@ -98,7 +98,7 @@ concepts:
       objectives:
         [
           {
-            text: "Explain why experience replay and a target network stabilise deep Q-learning",
+            text: "Explain how experience replay and a target network help stabilise DQN",
             dimension: conceptual,
           },
           {
@@ -157,7 +157,7 @@ concepts:
   - {
       id: simulation-for-rl,
       title: Simulation environments,
-      description: "Gym-style environments, resets, episodes, vectorised envs, sim-to-real gap.",
+      description: "Game simulators, environment interaction, vectorised rollouts, and train/test environment gaps.",
       difficulty: 2,
       est_minutes: 20,
       goal_weight: 2,
@@ -189,9 +189,17 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, math, implementation],
       prereqs: [{ id: exploration }],
+      encompassings: [{ id: exploration, weight: 0.14 }],
       objectives:
-        [{ text: "Choose an action using an upper-confidence-bound score", dimension: math }],
-      status: stub,
+        [
+          { text: "Identify which rewards a stationary bandit reveals", dimension: conceptual },
+          { text: "Calculate an arm's sample average and UCB score", dimension: math },
+          {
+            text: "Implement UCB selection and update the chosen arm's record",
+            dimension: implementation,
+          },
+        ],
+      status: authored,
     }
   - {
       id: dynamic-programming,
@@ -202,9 +210,23 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, math, implementation],
       prereqs: [{ id: value-functions }],
+      encompassings: [{ id: value-functions, weight: 0.18 }],
       objectives:
-        [{ text: "Perform a value-iteration or policy-iteration update", dimension: math }],
-      status: stub,
+        [
+          {
+            text: "Distinguish fixed-policy evaluation, policy iteration and value iteration",
+            dimension: conceptual,
+          },
+          {
+            text: "Compute a fixed-policy backup, a greedy improvement or an optimality backup",
+            dimension: math,
+          },
+          {
+            text: "Trace and diagnose a two-table value-iteration loop and extract a greedy policy",
+            dimension: implementation,
+          },
+        ],
+      status: authored,
     }
   - {
       id: monte-carlo-td,
@@ -215,9 +237,32 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, math, implementation],
       prereqs: [{ id: value-functions }],
+      encompassings:
+        [
+          { id: value-functions, weight: 0.14 },
+          { id: policies-returns, weight: 0.1 },
+          { id: probability-basics, weight: 0.04 },
+        ],
       objectives:
-        [{ text: "Compare a Monte Carlo return update with a TD(0) update", dimension: math }],
-      status: stub,
+        [
+          {
+            text: "Estimate state values from complete episodes using first-visit, every-visit, and incremental Monte Carlo updates",
+            dimension: math,
+          },
+          {
+            text: "Compute a one-step TD(0) target, TD error, and value update from a single transition",
+            dimension: math,
+          },
+          {
+            text: "Compare Monte Carlo and TD(0) prediction on online updates, bootstrapping, bias, and episodic versus continuing tasks",
+            dimension: conceptual,
+          },
+          {
+            text: "Implement tabular Monte Carlo and TD(0) value updates in plain Python",
+            dimension: implementation,
+          },
+        ],
+      status: authored,
     }
   - {
       id: sarsa,
@@ -337,14 +382,24 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, implementation, transfer],
       prereqs: [{ id: supervised-learning }, { id: policies-returns }],
+      encompassings:
+        [{ id: supervised-learning, weight: 0.11 }, { id: policies-returns, weight: 0.07 }],
       objectives:
         [
           {
-            text: "Compare behaviour cloning with DAgger's iterative data collection",
+            text: "Explain how cloning fits a policy to expert actions and how early mistakes can change the states it visits",
             dimension: conceptual,
           },
+          {
+            text: "Build an aggregate training dataset from previously labelled rows and expert actions for newly visited states",
+            dimension: implementation,
+          },
+          {
+            text: "Choose a data collection or evaluation strategy when a learned policy visits states missing from demonstrations",
+            dimension: transfer,
+          },
         ],
-      status: stub,
+      status: authored,
     }
   - {
       id: offline-rl,

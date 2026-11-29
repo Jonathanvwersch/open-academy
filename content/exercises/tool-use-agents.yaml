@@ -1,0 +1,733 @@
+concept: tool-use-agents
+exercises:
+  - id: tua-call-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: "What does a tool call tell the application?"
+    options:
+      - id: "a"
+        text: "Which function ran and what it returned."
+        correct: false
+        feedback: "A returned value belongs to the result after execution."
+      - id: "b"
+        text: "Which function to run and what inputs to pass."
+        correct: true
+        feedback: "The application uses the function name and the supplied inputs to run the call."
+      - id: "c"
+        text: "Which final answer to show and what sources it used."
+        correct: false
+        feedback: "A final answer is sent to the user. A call requests a function."
+    solution: "The model names the function it wants the application to run and supplies the inputs for that run."
+  - id: tua-call-self-explain
+    dimension: conceptual
+    type: mc
+    role: practice
+    lesson_only: true
+    difficulty: 1
+    est_minutes: 1
+    prompt: 'Why does the worked example start with `find_page("vector caching")`?'
+    options:
+      - id: "a"
+        text: "The feature phrase can locate a page to read."
+        correct: true
+      - id: "b"
+        text: "The feature phrase gives the exact page to open."
+        correct: false
+        feedback: "We have a feature name. The search is how we can find an actual page name."
+      - id: "c"
+        text: "The feature phrase identifies the release to report."
+        correct: false
+        feedback: "A feature name gives us a query. We still need the documentation to identify the release."
+    solution: "The request gives a feature name. `find_page` takes a phrase and can supply the exact page name needed by `read_page`."
+  - id: tua-call-argument
+    dimension: implementation
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: "An app offers `lookup_model(model_name)` and `list_models(task_name)`. The model has already identified the model name `Pine` and needs its record for the task `translation`. Which call asks for that record?"
+    options:
+      - id: "a"
+        text: '`list_models("Pine")`'
+        correct: false
+        feedback: "`list_models` takes a task name and lists models for that task."
+      - id: "b"
+        text: '`lookup_model("translation")`'
+        correct: false
+        feedback: "The argument should name the model whose record we want."
+      - id: "c"
+        text: '`lookup_model("Pine")`'
+        correct: true
+    solution: "`lookup_model` takes the name of the model whose record is needed, so its argument is `Pine`."
+  - id: tua-call-sft-example
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "You are preparing supervised fine-tuning examples for an assistant. For the request “Find the guide about batching,” the desired first model response is a search using `find_page(phrase)`. Which response belongs with that request in the training pair?"
+    options:
+      - id: "a"
+        text: 'The text `find_page("batching")`.'
+        correct: true
+      - id: "b"
+        text: "The text `Batching guide` returned by the search."
+        correct: false
+        feedback: "The tool supplies the returned page name. The example needs the model's first response."
+      - id: "c"
+        text: "The text `Find the guide about batching` copied from the request."
+        correct: false
+        feedback: "That text is already the prompt. The paired response should show the action to take."
+    solution: 'The response in a supervised fine-tuning pair shows what the model should produce. Here the desired response is the call `find_page("batching")`.'
+  - id: tua-call-prompt-example
+    dimension: implementation
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "You can include one example in the current prompt. The tools are `find_page(phrase)` and `read_page(page_name)`, which needs an exact page name. Which example teaches the model what to do when the request gives only a topic?"
+    options:
+      - id: "a"
+        text: 'For “Find a page about backups,” show `read_page("backups")`.'
+        correct: false
+        feedback: "The example treats a topic as a known page name."
+      - id: "b"
+        text: "For “Find a page about backups,” show “Backup guide.”"
+        correct: false
+        feedback: "The example skips the call and jumps to a possible result."
+      - id: "c"
+        text: 'For “Find a page about backups,” show `find_page("backups")`.'
+        correct: true
+    solution: "The example should pair a request that names only a topic with a call that searches for a page about it."
+  - id: tua-call-wrong-tool
+    dimension: transfer
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: 'A documentation app offers `find_page(phrase)` to locate pages and `read_page(page_name)` to get a named page''s text. Asked what the known page “Cache guide” says about invalidation, the model proposes `find_page("invalidation")`. Which correction gets the requested text directly?'
+    options:
+      - id: "a"
+        text: 'Call `find_page("Cache guide")`.'
+        correct: false
+        feedback: "Finding the page name again does not return the page's text."
+      - id: "b"
+        text: 'Call `read_page("Cache guide")`.'
+        correct: true
+      - id: "c"
+        text: 'Call `read_page("invalidation")`.'
+        correct: false
+        feedback: "The input to `read_page` is the exact page name. Invalidation is a topic within that page."
+    solution: "Read the page whose exact name the user supplied. The page contents can then answer the question about invalidation."
+  - id: tua-call-transfer
+    dimension: transfer
+    type: text
+    role: practice
+    difficulty: 3
+    est_minutes: 1
+    prompt: 'A dataset browser offers `find_table(topic)` to find a table name and `read_fields(table_name)` to list a named table''s columns. An analyst needs the columns for a table named `training_runs`. Write the call that gets the columns in the form `tool_name("argument")`.'
+    accept: ['read_fields("training_runs")', "read_fields('training_runs')"]
+    regex: "^\\s*read_fields\\s*\\(\\s*(?:\"training_runs\"|'training_runs')\\s*,?\\s*\\)\\s*$"
+    solution: 'Use `read_fields("training_runs")` because the table name is already known and the requested information is its columns.'
+  - id: tua-result-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: 'A user asks an app to find a page about backups. The model requests `find_page("backups")` and the search returns the page name `Backup guide`. Which entry records the observation?'
+    options:
+      - id: "a"
+        text: "The instruction to find a page about backups."
+        correct: false
+        feedback: "That is the user's request, which came before the call."
+      - id: "b"
+        text: 'The text `find_page("backups")` emitted by the model.'
+        correct: false
+        feedback: "That is the call asking the application to run a search."
+      - id: "c"
+        text: "The page name `Backup guide` returned by the function."
+        correct: true
+        feedback: "The lookup ran and supplied that page name as its result."
+    solution: "The observation is the result returned by the executed function, here the page name."
+  - id: tua-result-self-explain
+    dimension: conceptual
+    type: mc
+    role: practice
+    lesson_only: true
+    difficulty: 1
+    est_minutes: 1
+    prompt: "Why does the worked example add the search result as a separate entry in `history`?"
+    options:
+      - id: "a"
+        text: "The model can see the page name as information from the tool."
+        correct: true
+      - id: "b"
+        text: "The model can rerun the same search to recreate the call."
+        correct: false
+        feedback: "The search has already executed. Recording its result makes that result available to the model."
+      - id: "c"
+        text: "The model can treat the original call as a final answer."
+        correct: false
+        feedback: "The original call asks for a search. The page name is new information for the next turn."
+    solution: "The next model turn can use the page name because the application supplies it as a tool observation in the history."
+  - id: tua-result-log
+    dimension: implementation
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: 'An app has logged the user request and the model''s call `find_page("quantization")`. The application ran it and got `Precision guide`. Which entry should it add before giving the history to the model again?'
+    options:
+      - id: "a"
+        text: '`("call", "Precision guide")`'
+        correct: false
+        feedback: "The returned page name is a result. A call records an action the model asked for."
+      - id: "b"
+        text: '`("observation", "Precision guide")`'
+        correct: true
+      - id: "c"
+        text: '`("observation", ''find_page("quantization")'')`'
+        correct: false
+        feedback: "That expression records the requested search. The observation should contain what the search returned."
+    solution: "The application appends the returned value with the observation label so it is available to the model on the next turn."
+  - id: tua-result-python
+    dimension: implementation
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |
+      An application uses the Python code below. Which entry should its next model input contain after this code runs?
+
+      ```python
+      pages = {"tokens": "Tokenizer guide", "limits": "Usage guide"}
+      def find_page(phrase):
+          return pages.get(phrase)
+
+      result = find_page("limits")
+      ```
+    options:
+      - id: "a"
+        text: '`("observation", "Usage guide")`'
+        correct: true
+      - id: "b"
+        text: '`("observation", "limits")`'
+        correct: false
+        feedback: "`limits` is the requested phrase. The dictionary lookup returns its matching value."
+      - id: "c"
+        text: '`("observation", "Tokenizer guide")`'
+        correct: false
+        feedback: "That value is stored under `tokens`. This call passed `limits`."
+    solution: "The argument `limits` selects the value `Usage guide`. The application passes the value back as the observation."
+  - id: tua-result-no-match
+    dimension: transfer
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: 'An agent answering “Does this library support packed inputs?” gets `None` from `find_page("packed inputs")`, which looks for an exact phrase. What can the agent conclude from this result alone?'
+    options:
+      - id: "a"
+        text: "The library probably removed packed input support."
+        correct: false
+        feedback: "A missing page match gives no release history for the feature."
+      - id: "b"
+        text: "The user must have asked for the wrong feature."
+        correct: false
+        feedback: "A failed match can result from differences in wording."
+      - id: "c"
+        text: "This call found no page for the supplied phrase."
+        correct: true
+    solution: "The exact-phrase lookup returned no matching page. A different phrase or page could still provide evidence about the feature."
+  - id: tua-result-prompt
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: 'A supervised fine-tuning pair has a prompt that ends immediately before the model''s next output. In the history so far, the previous call was `find_page("tokens")` and it returned `Tokenizer guide`. The desired next model output is `read_page("Tokenizer guide")`. Where does the returned page name, labeled as a tool observation, belong in the pair?'
+    options:
+      - id: "a"
+        text: "In the prompt history before the demonstrated response."
+        correct: true
+      - id: "b"
+        text: "In the desired response before the next model call."
+        correct: false
+        feedback: "That would train the model to produce the observation. The tool has already supplied it."
+      - id: "c"
+        text: "After the response as the result of reading the page."
+        correct: false
+        feedback: "The returned name comes from the preceding search. The read call has yet to run."
+    solution: "The observation is already available when the model produces the next call. Include it in the prompt history and use the next call as the demonstrated response."
+  - id: tua-result-transfer
+    dimension: transfer
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 1
+    prompt: 'A dataset assistant requests `read_fields("samples")`. The tool returns two column names, `text` and `label`, but on the next turn the model sees just the user request and its earlier call. Which change would let it answer a question about the columns?'
+    options:
+      - id: "a"
+        text: "Put `text, label` in the tool description for every dataset."
+        correct: false
+        feedback: "The fields belong to the result for this table and this call."
+      - id: "b"
+        text: "Add `text, label` as the latest observation in the history."
+        correct: true
+      - id: "c"
+        text: 'Repeat `read_fields("samples")` in the next model input.'
+        correct: false
+        feedback: "Repeating the call still leaves out the value the tool returned."
+    solution: "Include the tool's returned fields as an observation in the next model input. The call by itself supplies only the table name."
+  - id: tua-plan-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: "What does ReAct add to a sequence of tool calls and observations?"
+    options:
+      - id: "a"
+        text: "Written reasoning to plan and adjust the next action."
+        correct: true
+        feedback: "The model can use an observation in its reasoning about the next action."
+      - id: "b"
+        text: "Additional tool results predicted from the call arguments."
+        correct: false
+        feedback: "The application obtains tool results by running the calls."
+      - id: "c"
+        text: "A fixed list of calls selected before any result arrives."
+        correct: false
+        feedback: "ReAct can use an observation to change the call it makes next."
+    solution: "ReAct adds written reasoning to the history so the model can plan calls and revise its plan using the observations."
+  - id: tua-plan-self-explain
+    dimension: conceptual
+    type: mc
+    role: practice
+    lesson_only: true
+    difficulty: 1
+    est_minutes: 1
+    prompt: 'Why does the worked example call `read_page("Cache guide")` after the search?'
+    options:
+      - id: "a"
+        text: "The search already returned the release and the read repeats it."
+        correct: false
+        feedback: "The search returned a page name. The release is in the page text."
+      - id: "b"
+        text: "The user's question gave the exact page name for the call."
+        correct: false
+        feedback: "The user named the feature. The tool found the page name."
+      - id: "c"
+        text: "The search returned a page name whose text may contain the release."
+        correct: true
+    solution: "The search returns the exact page name. Reading it can provide the release evidence that the name alone does not supply."
+  - id: tua-plan-next-call
+    dimension: implementation
+    type: text
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: 'An agent can call `find_page(phrase)` to get a page name or `read_page(page_name)` to get the page''s text. The user asks which release added sharding. The only observation so far is `Distribution notes` from `find_page("sharding")`. Write the next call to look up the release in the form `tool_name("argument")`.'
+    accept: ['read_page("Distribution notes")', "read_page('Distribution notes')"]
+    regex: "^\\s*read_page\\s*\\(\\s*(?:\"Distribution notes\"|'Distribution notes')\\s*,?\\s*\\)\\s*$"
+    solution: 'Call `read_page("Distribution notes")`. The earlier result supplies the page name, and the page text can support the answer.'
+  - id: tua-plan-no-evidence
+    dimension: transfer
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A user asks whether a software library accepts audio as input. The observed page describes text input and says nothing about audio. There are no more relevant pages available. What should the agent report?"
+    options:
+      - id: "a"
+        text: "Audio is unsupported because only text was mentioned."
+        correct: false
+        feedback: "The available page does not establish what other inputs the API supports."
+      - id: "b"
+        text: "Audio support could not be verified from the available documentation."
+        correct: true
+      - id: "c"
+        text: "Audio is supported because the page contains no explicit restriction."
+        correct: false
+        feedback: "A missing restriction is insufficient evidence of support."
+    solution: "The page describes text input and leaves audio support unresolved. Report what the available evidence can support."
+  - id: tua-plan-grounding
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "An agent is asked when a model registry added tags. Its observation reads “Release 4 added tags. Release 5 added search by tag.” Which final response answers the user's question from this evidence?"
+    options:
+      - id: "a"
+        text: "Tags were added in release 4."
+        correct: true
+      - id: "b"
+        text: "Tags were added in release 5."
+        correct: false
+        feedback: "Release 5 added search by tag. Tags themselves were already present."
+      - id: "c"
+        text: "The release that added tags remains unknown."
+        correct: false
+        feedback: "The observation identifies release 4 explicitly."
+    solution: "The first sentence supplies the release that introduced tags. Searching by tag is a later feature."
+  - id: tua-plan-retry
+    dimension: implementation
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "You are building a supervised fine-tuning example to teach a model to retry a search. Its input history includes a failed search for `passwordless login` and an observation that the docs call the feature `passkeys`. No exact page name is known. Which desired response should you pair with that history? `find_page` takes a phrase and `read_page` takes an exact page name."
+    options:
+      - id: "a"
+        text: '`read_page("passkeys")`'
+        correct: false
+        feedback: "We know the feature's alternate name. We still need a page title."
+      - id: "b"
+        text: "A guessed page name such as `Security guide`."
+        correct: false
+        feedback: "The tool can supply the page name after it runs. The training pair should teach the model to request the new search."
+      - id: "c"
+        text: '`find_page("passkeys")`'
+        correct: true
+    solution: "Demonstrate a new search using the term the documentation uses. The desired response shows what the model should produce, so use the call and leave the page name for the tool to supply."
+  - id: tua-plan-transfer
+    dimension: transfer
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 1
+    prompt: "A model is asked which dataset contains duplicate rows. It has read dataset descriptions for `training` and `validation`, but neither mentions duplicate rows. The app also offers `count_duplicates(dataset_name)`. Which plan produces evidence for the question?"
+    options:
+      - id: "a"
+        text: "Read the training description again, then use it for both datasets."
+        correct: false
+        feedback: "A description that omits duplicates gives no count, especially for a different dataset."
+      - id: "b"
+        text: "Get the duplicate counts for both datasets and use those results."
+        correct: true
+      - id: "c"
+        text: "Get the training duplicate count and infer the validation count from it."
+        correct: false
+        feedback: "The other dataset needs its own measurement."
+    solution: "The descriptions leave the duplicate counts open. Use the tool that measures duplicates on each of the two datasets."
+  - id: tua-review-call-versus-answer
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: 'A user asks which versions of the Pine model are available. The model can request `list_versions(model_name)` to get the available versions. It emits `list_versions("Pine")` and answers immediately. Which piece of evidence is still missing?'
+    options:
+      - id: "a"
+        text: "The versions returned by running the function."
+        correct: true
+      - id: "b"
+        text: "The tool name used in the model's request."
+        correct: false
+        feedback: "The function name already appears in the call."
+      - id: "c"
+        text: "The identity of the model named in the request."
+        correct: false
+        feedback: "The requested model name, `Pine`, is already supplied."
+    solution: "The value returned by executing `list_versions` can support claims about the available versions."
+  - id: tua-review-reasoning-line
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A ReAct history contains “The notes mention two releases. I need the entry for 4.” Which role does this new line play?"
+    options:
+      - id: "a"
+        text: "A returned observation that supplies the missing entry."
+        correct: false
+        feedback: "The text identifies the entry to retrieve, and does not contain the entry."
+      - id: "b"
+        text: "A tool call asking the application to retrieve release 4."
+        correct: false
+        feedback: "It describes a plan and gives no function to execute."
+      - id: "c"
+        text: "A thought that can guide the model's next call."
+        correct: true
+    solution: "The model is using existing information to plan what to get next. It has yet to issue the requested action."
+  - id: tua-review-read-doc
+    dimension: implementation
+    type: text
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: 'A documentation app offers `find_page(phrase)` and `read_page(page_name)`. The model needs the default batch size and has just received the exact page name `Training settings` from a search. Write the call that gets the page text in the form `tool_name("argument")`.'
+    accept: ['read_page("Training settings")', "read_page('Training settings')"]
+    regex: "^\\s*read_page\\s*\\(\\s*(?:\"Training settings\"|'Training settings')\\s*,?\\s*\\)\\s*$"
+    solution: 'Call `read_page("Training settings")`. The search supplied the page name that the reader needs.'
+  - id: tua-review-log-miss
+    dimension: implementation
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: "An application runs the requested exact-phrase search and gets `None`. Which entry should it append so the model can respond to that result?"
+    options:
+      - id: "a"
+        text: '`("call", None)`.'
+        correct: false
+        feedback: "The call records the requested action. `None` here came from running it."
+      - id: "b"
+        text: '`("observation", None)`.'
+        correct: true
+      - id: "c"
+        text: '`("user", None)`.'
+        correct: false
+        feedback: "The value came from the lookup function. The user did not supply it."
+    solution: "Pass back `None` as an observation so the model knows the search ran and produced no match."
+  - id: tua-review-registry-evidence
+    dimension: transfer
+    type: mc
+    role: review
+    difficulty: 3
+    est_minutes: 1
+    prompt: "A user asks which model runs faster on their dataset. A tool returns the parameter counts, and a second tool can measure running time for a model on a named dataset. What should the agent use?"
+    options:
+      - id: "a"
+        text: "Compare the parameter counts of the two models."
+        correct: false
+        feedback: "Parameter counts give model sizes. The request asks for measured running times."
+      - id: "b"
+        text: "Measure running time for the smaller model on the dataset."
+        correct: false
+        feedback: "One measurement leaves the other model's running time unknown."
+      - id: "c"
+        text: "Measure running time for both models on the dataset."
+        correct: true
+    solution: "The question asks about running time on a particular dataset. Measure running time for each model on that dataset and compare the observations."
+  - id: tua-review-confused-claim
+    dimension: transfer
+    type: mc
+    role: review
+    difficulty: 3
+    est_minutes: 1
+    prompt: "A report tool says “The summarizer supports English. An update adds Spanish support next month.” A user asks which languages it supports today. Which answer is supported?"
+    options:
+      - id: "a"
+        text: "English."
+        correct: true
+      - id: "b"
+        text: "English and Spanish."
+        correct: false
+        feedback: "The observation places Spanish support in the future."
+      - id: "c"
+        text: "Spanish."
+        correct: false
+        feedback: "The observation identifies English as already supported."
+    solution: "The first statement describes current support. The second describes a planned change, so only English is supported by the observation for today."
+  - id: tua-explain-loop
+    dimension: conceptual
+    type: explain
+    role: core
+    lesson_only: true
+    difficulty: 3
+    est_minutes: 3
+    prompt: "Explain how an agent turns a model's request for a tool into information the model can use. In ReAct, how does the model use that information to decide what to do next?"
+    rubric:
+      - id: "call"
+        criterion: "Explain that the model names the tool and supplies its arguments."
+        weight: 1
+        required: true
+      - id: "return"
+        criterion: "Explain that the application runs the call and gives the result back as an observation in the model's history."
+        weight: 1
+        required: true
+      - id: "next"
+        criterion: "Explain that ReAct uses the observation to guide written reasoning about another call or a supported answer."
+        weight: 1
+        required: true
+    exemplar: "The model proposes a tool name and arguments. The application runs that function and puts the result in the history as an observation. In ReAct, the model can reason from that observation to choose another call or answer when it has evidence for the claim."
+    solution: "The model proposes a tool name and arguments. The application runs that function and puts the result in the history as an observation. In ReAct, the model can reason from that observation to choose another call or answer when it has evidence for the claim."
+  - id: tua-recall-call-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: tool-use-choose-call
+    difficulty: 1
+    est_minutes: 1
+    prompt: "What information does a model's tool call supply, and what does the application do with it?"
+    rubric:
+      - id: "request"
+        criterion: "Explain that the call names a function and supplies its arguments."
+        weight: 1
+        required: true
+      - id: "execution"
+        criterion: "Explain that the application uses the name and arguments to run the function."
+        weight: 1
+        required: true
+    exemplar: "The call names a function and gives its arguments. The application uses those details to run the requested function."
+    solution: "The call names a function and gives its arguments. The application uses those details to run the requested function."
+  - id: tua-recall-call-versus-result
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: tool-use-choose-call
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: 'A model generates `lookup_run("trial A")`, but the application has yet to execute anything. What does the generated item represent?'
+    options:
+      - id: "a"
+        text: "A tool result for the trial."
+        correct: false
+        feedback: "The application has yet to obtain a result."
+      - id: "b"
+        text: "A tool call for the trial."
+        correct: true
+      - id: "c"
+        text: "A final answer about the trial."
+        correct: false
+        feedback: "The item requests a lookup. It gives no conclusion to the user."
+    solution: "It names the function and the input the application should use."
+  - id: tua-recall-call-versus-training
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: tool-use-choose-call
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: 'An example in the prompt shows that “Find the guide about batching” should produce `find_page("batching")`. What does adding the example do for the current request?'
+    options:
+      - id: "a"
+        text: "It supplies an example format without updating model weights."
+        correct: true
+      - id: "b"
+        text: "It fine-tunes model weights on the example response."
+        correct: false
+        feedback: "Fine-tuning requires a training step. This example was added to the current input."
+      - id: "c"
+        text: "It runs the example function and returns its answer."
+        correct: false
+        feedback: "A prompt can show the format. Execution requires the application to run a requested call."
+    solution: "The example gives the model context about the expected output. It leaves weights unchanged and the application still has to run any actual call."
+  - id: tua-recall-result-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: tool-use-return-result
+    difficulty: 1
+    est_minutes: 1
+    prompt: "What is a tool observation, and how does it reach the model on its next turn?"
+    rubric:
+      - id: "result"
+        criterion: "Explain that the observation is the result of running the tool call."
+        weight: 1
+        required: true
+      - id: "input"
+        criterion: "Explain that the application gives the observation back as part of the history."
+        weight: 1
+        required: true
+    exemplar: "A tool observation is the result the tool returned after running the call. The application includes that observation in the history the model receives on its next turn."
+    solution: "A tool observation is the result the tool returned after running the call. The application includes that observation in the history the model receives on its next turn."
+  - id: tua-recall-result-versus-plan
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: tool-use-return-result
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "An agent records three entries about a lookup. Which entry came from the executed tool?"
+    options:
+      - id: "a"
+        text: "“I'll find the page on batching.”"
+        correct: false
+        feedback: "That is the model's plan for finding information."
+      - id: "b"
+        text: '`find_page("batching")`.'
+        correct: false
+        feedback: "That is the model's request to run a function."
+      - id: "c"
+        text: "“Batching guide,” returned by the lookup."
+        correct: true
+    solution: "The returned page name came from the tool. The model generated the plan and the call."
+  - id: tua-recall-result-versus-knowledge
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: tool-use-return-result
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "An exact-phrase search for `model checkpoints` returns no page. What information has the model gained?"
+    options:
+      - id: "a"
+        text: "The feature was absent from all releases."
+        correct: false
+        feedback: "The tool did not return any evidence about the release history."
+      - id: "b"
+        text: "The lookup found no page for that phrase."
+        correct: true
+      - id: "c"
+        text: "The feature is documented under another phrase."
+        correct: false
+        feedback: "Another phrase might work. This result does not establish that it will."
+    solution: "The observation tells the model only that this particular search found no matching page."
+  - id: tua-recall-plan-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: tool-use-plan-next
+    difficulty: 1
+    est_minutes: 1
+    prompt: "What two kinds of model output does ReAct interleave, and how can a tool result affect what the model does next?"
+    rubric:
+      - id: "mix"
+        criterion: "Explain that ReAct interleaves written reasoning with actions."
+        weight: 1
+        required: true
+      - id: "guidance"
+        criterion: "Explain that the tool's observation can guide the model to another call or a supported answer."
+        weight: 1
+        required: true
+    exemplar: "ReAct interleaves written reasoning with actions. After receiving an observation, the model can use it to choose a new call or answer when the evidence is sufficient."
+    solution: "ReAct interleaves written reasoning with actions. After receiving an observation, the model can use it to choose a new call or answer when the evidence is sufficient."
+  - id: tua-recall-plan-versus-script
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: tool-use-plan-next
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A documentation agent chooses its first lookup before seeing any tool result. Which later behavior shows the ReAct pattern?"
+    options:
+      - id: "a"
+        text: "It reasons from a returned page name to decide which page to read."
+        correct: true
+      - id: "b"
+        text: "It reasons through a fixed set of calls before running the first one."
+        correct: false
+        feedback: "That plan is fixed in advance, so it has not used any observations."
+      - id: "c"
+        text: "It reasons from the question alone and answers before looking anything up."
+        correct: false
+        feedback: "That behavior gives no example of combining reasoning with tool observations."
+    solution: "ReAct adds written reasoning that can use returned evidence to change the plan."
+  - id: tua-recall-plan-versus-observation
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: tool-use-plan-next
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "In ReAct, the model has just written “I should search for the new release.” What has this line done?"
+    options:
+      - id: "a"
+        text: "It has asked the application to run a named tool."
+        correct: false
+        feedback: "The line states an intention and supplies no tool request."
+      - id: "b"
+        text: "It has added a thought that can guide the next call."
+        correct: true
+      - id: "c"
+        text: "It has added an observation from the search tool."
+        correct: false
+        feedback: "An observation arrives after an executed call. This line came from the model."
+    solution: "The thought updates the model's history and can guide a later call. It has produced no new tool result."
