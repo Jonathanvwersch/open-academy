@@ -189,15 +189,15 @@ exercises:
     prompt: "A RAG assistant retrieves the passage “The audit report is on the Reports page” for the question “Where is the audit report?” Which input lets the generator answer that question from this passage?"
     options:
       - id: "a"
-        text: "“Where is the audit report? Use the passage: The audit report is on the Reports page.”"
+        text: "Ask where to find the audit report and include the retrieved sentence about its location."
         correct: true
         feedback: "The model receives the user's question and the actual text that can support the answer."
       - id: "b"
-        text: "“Where is the audit report? Use the passage: Its ID in the search collection is Audit.”"
+        text: "Ask where to find the audit report and include the search result's identifier."
         correct: false
         feedback: "A passage ID names a document but doesn't give the model the sentence it needs."
       - id: "c"
-        text: "“When is the audit report ready? Use the passage: The audit report is on the Reports page.”"
+        text: "Ask when the audit report will be ready and include the retrieved sentence about its location."
         correct: false
         feedback: "This sends the evidence but replaces the user's question with a different one."
     solution: "Preserve the user's question and include the retrieved text so the model has the evidence in its input."
@@ -377,9 +377,9 @@ exercises:
         correct: true
         feedback: "Search can bring the guide's text into a prompt without changing the language model."
       - id: "b"
-        text: "Update the language model's weights while leaving the search collection alone."
+        text: "Store the guide's passage vectors but link them to the text of the previous guide."
         correct: false
-        feedback: "This changes the model itself. The question asks how to supply the guide while keeping the model fixed."
+        feedback: "The retriever would rank the new guide's vectors but return text from the previous guide."
       - id: "c"
         text: "Add the guide title to the question while leaving its text out of the system."
         correct: false
@@ -413,7 +413,7 @@ exercises:
     role: "review"
     difficulty: 2
     est_minutes: 1.5
-    prompt: "A dense retriever changes from returning only its first-ranked passage to returning its first two. The query, collection and scoring rule stay fixed. What changes for this query?"
+    prompt: "A dense retriever changes its top-$k$ setting from $k=1$ to $k=2$. The query, collection and scoring rule stay fixed. What changes for this query?"
     options:
       - id: "a"
         text: "The first passage is kept and the second-ranked passage is added."
@@ -494,20 +494,20 @@ exercises:
     role: "review"
     difficulty: 3
     est_minutes: 2
-    prompt: "An assistant gets asked how long data exports last. The highest-ranked help passage explains where to create exports; the second-ranked states the retention time. The generator currently gets only the highest-ranked passage. Which search change would put the retention information in its prompt while keeping the ranking fixed?"
+    prompt: "A support assistant is asked how long current data exports last. In rank order, search finds a passage on creating exports, a passage on when current exports expire, and a passage on when older exports expired. It currently returns only the first passage. Which change would supply the missing evidence without changing the ranking?"
     options:
       - id: "a"
-        text: "Return both of the two highest-ranked passages to the prompt builder."
+        text: "Return the first- and second-ranked passages."
         correct: true
         feedback: "The second result contains the missing evidence and will now be available to the generator."
       - id: "b"
-        text: "Keep returning the highest-ranked passage and ask the model to cite it."
+        text: "Return the first- and third-ranked passages."
         correct: false
-        feedback: "Citing the available text cannot supply a fact it never states."
+        feedback: "The third passage covers older exports. The second passage has the information about current exports."
       - id: "c"
-        text: "Keep returning one passage but include its retrieval score in the prompt."
+        text: "Return the third-ranked passage on its own."
         correct: false
-        feedback: "The score says where the selected passage ranks, not how long the export lasts."
+        feedback: "This would replace the first passage with information about older exports, leaving out the passage about current exports."
     solution: "Return the top two passages so that the retention statement is included alongside the highest-ranked result."
   - id: "rag-review-assembly"
     dimension: "transfer"
