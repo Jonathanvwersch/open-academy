@@ -26,14 +26,6 @@ knowledge_points:
       - Put all the slopes for one output in the same row.
       - Each column then shows how all the outputs respond to one input.
     explain: |-
-      ### One row for each output
-
-      Let $g$ take an input vector $\mathbf{x}$ with $n$ entries and return an output vector with $m$ entries. Write $g_i$ for its $i$th output and $x_j$ for the $j$th input. We write $J_g(\mathbf{x})$ for the Jacobian at $\mathbf{x}$ and use the subscript $ij$ to pick its entry in row $i$, column $j$.
-
-      $$[J_g(\mathbf{x})]_{ij}=\frac{\partial g_i}{\partial x_j}\quad\text{evaluated at }\mathbf{x}.$$
-
-      Each entry comes from differentiating an output once. Each row is the gradient of one output written across the page. Each column tells you how all the outputs start to change when you vary one input and hold the rest fixed. This gives $m$ rows and $n$ columns.
-
       ### Two inputs to three features
 
       For the program's feature stage $g$, the bold $\mathbf{x}=(x,y)$ means the whole input. Plain $x$ is the earlier reading time, and $y$ is the earlier quiz time. The three features are $u=x+y$, $v=x^2$ and $w=2y$. The diagram shows their rates before we plug in a specific input. The third feature only uses $y$, so its rate in the $x$ column is zero.
@@ -51,6 +43,14 @@ knowledge_points:
         </g>
       </svg>
       ```
+
+      ### One row for each output
+
+      In general, let $g$ take an input vector $\mathbf{x}$ with $n$ entries and return an output vector with $m$ entries. Write $g_i$ for its $i$th output and $x_j$ for the $j$th input. We write $J_g(\mathbf{x})$ for the Jacobian at $\mathbf{x}$ and use the subscript $ij$ to pick its entry in row $i$, column $j$.
+
+      $$[J_g(\mathbf{x})]_{ij}=\frac{\partial g_i}{\partial x_j}\quad\text{evaluated at }\mathbf{x}.$$
+
+      Each entry comes from differentiating an output once. Each row is the gradient of one output written across the page. Each column tells you how all the outputs start to change when you vary one input and hold the rest fixed. This gives $m$ rows and $n$ columns.
     worked: |-
       Let's build the Jacobian for the three features at input $(x,y)=(1,2)$.
 
@@ -76,21 +76,11 @@ knowledge_points:
       - Find the later stage's rates at the values the earlier stage produced.
       - Put the later stage's matrix on the left and multiply to get the rates for the whole chain.
     explain: |-
-      ### Which matrix goes on the left?
-
-      The **matrix chain rule** combines the rates of stages that are differentiable at their inputs. As with gradients, at such a point the slopes together give a good first estimate of each output's change for small input changes.
-
-      Let $f$ be the score stage. The combined function $f\circ g$ means run $g$ first and feed its features into $f$. To find the rate for one final score and one original input, we need the score's row from $J_f$ and the input's column from $J_g$. Matrix multiplication takes rows from the left matrix and columns from the right matrix, so $J_f$ goes on the left.
-
-      $$J_{f\circ g}(\mathbf{x})=J_f(g(\mathbf{x}))\,J_g(\mathbf{x}).$$
-
-      Measure the slopes of $g$ at the original input $\mathbf{x}$. Measure the slopes of $f$ at the features $g(\mathbf{x})$ because those are the numbers $f$ receives.
-
       ### Each feature gives one route
 
-      The program uses $s=uv$ to estimate reading time and $t=v+w$ to estimate quiz time. In the picture, follow $x$ to $s$ through each feature. The dashed route gives zero because $w$ does not depend on $x$ and $s$ does not depend on $w$.
+      Now follow changes from the features to the scores. Call this score stage $f$ and its Jacobian $J_f$. The program uses $s=uv$ to estimate reading time and $t=v+w$ to estimate quiz time. In the picture, follow $x$ to $s$ through each feature. The dashed route gives zero because $w$ does not depend on $x$ and $s$ does not depend on $w$.
 
-      For the route through $u$, the $x$ column of $J_g$ gives the rate from $x$ to $u$, and the $s$ row of $J_f$ gives the rate from $u$ to $s$. Multiply those two rates and add the products for all routes. Even if both Jacobians are square with the same size, swapping them would put feature rows where we need score rows.
+      For the route through $u$, the $x$ column of $J_g$ gives the rate from $x$ to $u$, and the $s$ row of $J_f$ gives the rate from $u$ to $s$. Multiply those two rates and add the products for all routes.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 180" aria-label="To find the rate from input x to score s, take the dot product of the s row of J sub f and the x column of J sub g. The routes through u and v are blue. The route through w gives zero and is dashed." font-family="ui-sans-serif, system-ui, sans-serif" font-size="16">
@@ -106,6 +96,16 @@ knowledge_points:
         </g>
       </svg>
       ```
+
+      ### Which matrix goes on the left?
+
+      The **matrix chain rule** combines the rates of stages that are differentiable at their inputs. As with gradients, at such a point the slopes together give a good first estimate of each output's change for small input changes.
+
+      The combined function $f\circ g$ means run $g$ first and feed its features into $f$. Matrix multiplication takes rows from the left matrix and columns from the right matrix, so $J_f$ goes on the left. Even if both Jacobians are square with the same size, swapping them would put feature rows where we need score rows.
+
+      $$J_{f\circ g}(\mathbf{x})=J_f(g(\mathbf{x}))\,J_g(\mathbf{x}).$$
+
+      Measure the slopes of $g$ at the original input $\mathbf{x}$. Measure the slopes of $f$ at the features $g(\mathbf{x})$ because those are the numbers $f$ receives.
     worked: |-
       Let's find how the two scores respond to the original inputs at $(1,2)$. The feature Jacobian has rows $(1,1)$ for $u$, $(2,0)$ for $v$ and $(0,2)$ for $w$ at this input.
 
@@ -131,17 +131,11 @@ knowledge_points:
     explain: |-
       ### One loss for two scores
 
-      A **squared-error loss** adds the squares of the gaps between the scores and their targets. Let $a$ be the learner's actual reading time and $b$ their actual quiz time. Keep both fixed when we calculate the loss $L$ for scores $s,t$.
-
-      $$L(s,t)=(s-a)^2+(t-b)^2.$$
-
-      When $s$ changes on its own, the second gap stays fixed. The first gap $s-a$ changes at rate $1$, and squaring it has a slope of twice the gap. Multiply those rates to get $2(s-a)$. Applying the same steps to $t$ gives $2(t-b)$. The loss has one output, so both entries go in the same Jacobian row. They are the two entries of the gradient with respect to the scores.
-
-      $$J_L(s,t)=\begin{pmatrix}2(s-a)&2(t-b)\end{pmatrix}.$$
+      A **squared-error loss** adds the squares of the gaps between the scores and their targets. Here $L$ is the loss for our reading and quiz scores $s,t$.
 
       ### Bring the two routes together
 
-      Both scores depend on the original inputs $x,y$. The diagram follows $x$ through each score to the loss. The $x$ column of the score Jacobian supplies the first slope on each route, and the loss row supplies the second. Multiply the two slopes on each route, then add the results. Use the $y$ column to do the same for $y$.
+      Both scores depend on the original inputs $x,y$. The diagram follows $x$ through each score to the loss. The $x$ column of the score Jacobian supplies the first slope on each route, and the single row of the loss Jacobian $J_L$ supplies the second. Multiply the two slopes on each route, then add the results. Use the $y$ column to do the same for $y$.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 163" aria-label="Two routes run from x to the loss L, one through s and one through t. The x column of the score Jacobian supplies the first slope on each route. The row of the loss Jacobian J sub L supplies the second slope on each route." font-family="ui-sans-serif, system-ui, sans-serif" font-size="16">
@@ -158,6 +152,16 @@ knowledge_points:
       ```
 
       These rates tell us how sensitive the loss is to a small change in each of the program's inputs.
+
+      ### Find the loss row
+
+      Let $a$ be the learner's actual reading time and $b$ their actual quiz time. Keep both fixed when we calculate the loss for scores $s,t$.
+
+      $$L(s,t)=(s-a)^2+(t-b)^2.$$
+
+      When $s$ changes on its own, the second gap stays fixed. The first gap $s-a$ changes at rate $1$, and squaring it has a slope of twice the gap. Multiply those rates to get $2(s-a)$. Applying the same steps to $t$ gives $2(t-b)$. The loss has one output, so both entries go in the same Jacobian row. They are the two entries of the gradient with respect to the scores.
+
+      $$J_L(s,t)=\begin{pmatrix}2(s-a)&2(t-b)\end{pmatrix}.$$
     worked: |-
       Let's measure the loss rates at input $(1,2)$ with targets $(a,b)=(2,7)$. From the previous calculation, the features are $(u,v,w)=(3,1,4)$, and the score Jacobian has rows $(7,1)$ for $s$ and $(2,2)$ for $t$.
 
