@@ -128,7 +128,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 1
-    prompt: "A dataset browser offers `find_table(topic)` to find a table name and `read_fields(table_name)` to list a named table's columns. An analyst needs the columns for a table named `training_runs`. Type one Python call that requests the columns. Put the argument in quotes."
+    prompt: 'A dataset browser offers `find_table(topic)` to find a table name and `read_fields(table_name)` to list a named table''s columns. An analyst needs the columns for a table named `training_runs`. Write the call that gets the columns in the form `tool_name("argument")`.'
     accept: ['read_fields("training_runs")', "read_fields('training_runs')"]
     regex: "^\\s*read_fields\\s*\\(\\s*(?:\"training_runs\"|'training_runs')\\s*,?\\s*\\)\\s*$"
     solution: 'Use `read_fields("training_runs")` because the table name is already known and the requested information is its columns.'
@@ -331,7 +331,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: 'An agent can call `find_page(phrase)` to get a page name or `read_page(page_name)` to get the page''s text. The user asks which release added sharding. The only observation so far is `Distribution notes` from `find_page("sharding")`. Type the next Python call that can retrieve the release claim. Use quotes around the argument.'
+    prompt: 'An agent can call `find_page(phrase)` to get a page name or `read_page(page_name)` to get the page''s text. The user asks which release added sharding. The only observation so far is `Distribution notes` from `find_page("sharding")`. Write the next call to look up the release in the form `tool_name("argument")`.'
     accept: ['read_page("Distribution notes")', "read_page('Distribution notes')"]
     regex: "^\\s*read_page\\s*\\(\\s*(?:\"Distribution notes\"|'Distribution notes')\\s*,?\\s*\\)\\s*$"
     solution: 'Call `read_page("Distribution notes")`. The earlier result supplies the page name, and the page text can support the answer.'
@@ -461,7 +461,7 @@ exercises:
     role: review
     difficulty: 2
     est_minutes: 1
-    prompt: "A documentation app offers `find_page(phrase)` and `read_page(page_name)`. The model needs the default batch size and has just received the exact page name `Training settings` from a search. Type the next Python call that gets the documentation text. Use quotes around the argument."
+    prompt: 'A documentation app offers `find_page(phrase)` and `read_page(page_name)`. The model needs the default batch size and has just received the exact page name `Training settings` from a search. Write the call that gets the page text in the form `tool_name("argument")`.'
     accept: ['read_page("Training settings")', "read_page('Training settings')"]
     regex: "^\\s*read_page\\s*\\(\\s*(?:\"Training settings\"|'Training settings')\\s*,?\\s*\\)\\s*$"
     solution: 'Call `read_page("Training settings")`. The search supplied the page name that the reader needs.'
