@@ -8,9 +8,10 @@ recap:
     text:
       A batch gradient is a noisy estimate, so even a correct update can raise full-data loss. Judge
       progress using whole-dataset loss after each epoch.
-  - concept: generalization
-    text: A model generalizes when it works on unseen data from the same distribution. A gap between
-      training and test performance shows overfitting.
+  - concept: overfitting
+    text:
+      Low training error with much higher or rising validation error suggests overfitting. A flexible
+      model can follow its training examples so closely that it copies them.
   - concept: pytorch-basics
     text: "In each training iteration, reset gradient accumulators to zero, run the forward pass, compute the loss, compute fresh gradients, and update parameters. For evaluation, switch to evaluation mode (`training=False`) and skip gradient tracking separately."
   - concept: regularization
