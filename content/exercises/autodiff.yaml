@@ -6,7 +6,7 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 2
-    prompt: While a forward calculation that depends on a tracked weight runs, what does PyTorch record?
+    prompt: While a forward calculation that depends on a tracked weight runs, what does an eager reverse-mode automatic differentiation engine record?
     options:
       - id: a
         text: The operations, their connections and values needed for derivatives.
@@ -87,7 +87,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: Only $w$ has `requires_grad=True` in $z=wx$, with fixed $x=3$. Which statement is right?
+    prompt: Only $w$ is tracked for gradients in $z=wx$, with fixed $x=3$. Which statement is right?
     options:
       - id: a
         text: $z$ is tracked, and the fixed value $x$ can still be saved.
@@ -143,7 +143,8 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A robot records $a=2q$, $b=a+q$, $r=b^2$, where the joint angle $q$ requests a gradient.
+    prompt:
+      A scoring model records $a=2q$, $b=a+q$, $r=b^2$, where the weight $q$ is tracked for gradients.
       Which connections must the record preserve?
     options:
       - id: a
@@ -161,7 +162,7 @@ exercises:
       - id: d
         text: Only the square, because it produces the final result $r$.
         correct: false
-        feedback: The square alone does not describe how the joint angle reaches its input.
+        feedback: The square alone does not describe how the weight $q$ reaches its input.
     solution: The record must retain every dependency that produced $r$. Here $q$ affects $b$ both
       directly and through $a$.
   - id: ad-reverse-basics
@@ -170,26 +171,26 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 2
-    prompt: What does `loss.backward()` do when `loss` is a recorded tensor holding one number?
+    prompt: What does a reverse-mode backward pass do starting from a recorded scalar loss?
     options:
       - id: a
-        text: It works back through the record and adds each leaf's slope to its `.grad`.
+        text: It works back through the record to compute each leaf's loss slope (accumulating into its stored gradient in eager engines).
         correct: true
-        feedback: The backward pass calculates loss slopes and accumulates the requested leaf gradients.
+        feedback: The backward pass multiplies local slopes in reverse order to compute each leaf's loss slope without changing the weights.
       - id: b
-        text: It applies weight updates directly and then clears every leaf `.grad`.
+        text: It applies weight updates directly and then clears every leaf's stored gradient.
         correct: false
         feedback: Weight updates and clearing gradients are separate operations.
       - id: c
-        text: It reruns predictions at slightly shifted weights to estimate `.grad`.
+        text: It reruns predictions at slightly shifted weights to estimate each stored gradient.
         correct: false
         feedback: That describes finite differences, not automatic differentiation through the record.
       - id: d
-        text: It runs the forward model again and stores predictions in `.grad`.
+        text: It runs the forward model again and stores predictions in each leaf's gradient slot.
         correct: false
         feedback: Gradients are derivatives, not predictions.
     solution: The backward pass multiplies local slopes in reverse order and adds each leaf's slope
-      to its `.grad`, without changing the weights.
+      to its stored gradient, without changing the weights.
   - id: ad-reverse-why-multiply
     lesson_only: true
     dimension: conceptual
@@ -249,27 +250,28 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A leaf weight starts at $2$ with no gradient. Its backward pass calculates a gradient of
+    prompt:
+      A leaf weight starts at $2$ with no stored gradient. Its backward pass calculates a gradient of
       $12$. Before any update, what is stored?
     options:
       - id: a
-        text: The weight is still two, and its `.grad` contains twelve.
+        text: The weight is still two, and its stored gradient contains twelve.
         correct: true
         feedback: Backward computes the slope but leaves the weight unchanged.
       - id: b
-        text: The weight is now minus ten, and its `.grad` contains twelve.
+        text: The weight is now minus ten, and its stored gradient contains twelve.
         correct: false
         feedback: Subtracting the gradient would be a separate update, not part of backward.
       - id: c
-        text: The weight is now twelve, and its `.grad` still contains two.
+        text: The weight is now twelve, and its stored gradient still contains two.
         correct: false
         feedback: The weight and gradient have separate storage and meanings.
       - id: d
-        text: The weight is still two, and its `.grad` is automatically cleared.
+        text: The weight is still two, and its stored gradient is automatically cleared.
         correct: false
         feedback: The gradient remains stored until you clear or replace it.
     solution:
-      Backward stores the calculated slope in `.grad`. A separate update is needed to change the
+      Backward stores the calculated slope in the leaf's gradient slot. A separate update is needed to change the
       weight.
   - id: ad-reverse-accumulate
     dimension: implementation
@@ -277,8 +279,9 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A leaf's `.grad` already holds {{=old}}. A fresh forward record gives another gradient
-      contribution of {{=new}}. After calling backward on that record without clearing `.grad`, what
+    prompt:
+      In an eager autodiff engine that accumulates gradients by default, a leaf's stored gradient already holds {{=old}}. A fresh forward record gives another gradient
+      contribution of {{=new}}. After running the backward pass on that record without clearing the stored gradient, what
       does it hold?
     params:
       old:
@@ -290,9 +293,9 @@ exercises:
     answer_expr: old+new
     tolerance: { abs: 0 }
     hints:
-      - "Backward adds to `.grad`; it does not replace it."
+      - "The backward pass adds to the stored gradient rather than replacing it."
     solution:
-      PyTorch adds the new contribution to the existing gradient. Without clearing, the stored
+      The engine adds the new contribution to the existing gradient. Without clearing, the stored
       result is ${{=old}}+{{=new}}$.
   - id: ad-reverse-robot
     dimension: implementation
@@ -300,8 +303,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt:
-      A robot's joint angle $q={{=q}}$ affects $a=2q$, $b=a+q$ and $L=b^2$. What gradient does one
+    prompt: A model's weight $q={{=q}}$ affects $a=2q$, $b=a+q$ and $L=b^2$. What gradient does one
       backward pass store for $q$, starting with no stored gradient?
     params:
       q:
@@ -375,7 +377,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: "A drone's planner takes four adjustable inputs: its position east, north and up, and its heading angle. It returns two outputs: the distance to a landing pad and the battery the flight will use. How many ordinary forward-mode derivative passes find every input-output derivative?"
+    prompt: "A search-ranking model takes four adjustable weights and returns two outputs: predicted click-through rate and predicted response latency. How many ordinary forward-mode derivative passes find every input-output derivative?"
     answer: 4
     tolerance: { abs: 0 }
     common_wrong:
@@ -399,7 +401,7 @@ exercises:
         }
     hints:
       - "Each forward pass follows one chosen input."
-    solution: "Forward mode chooses one input per pass and carries that input's effects to all outputs. The planner has 4 inputs, so it needs 4 passes."
+    solution: "Forward mode chooses one input per pass and carries that input's effects to all outputs. The model has 4 adjustable weights, so it needs 4 passes."
   - id: ad-modes-same-slopes
     dimension: conceptual
     type: mc
@@ -454,24 +456,23 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt:
-      A robot calculation takes one joint angle and returns three position coordinates. You need
-      all three coordinate slopes with respect to that angle. Which ordinary pass plan shares the
+    prompt: >-
+      A pricing model takes one adjustable discount parameter and returns three outputs — predicted demand, revenue, and profit margin. You need
+      all three output slopes with respect to that parameter. Which ordinary pass plan shares the
       most work?
     options:
       - id: a
-        text: One forward derivative pass, carrying the angle's effect to all coordinates.
+        text: One forward derivative pass, carrying the parameter's effect to all three outputs.
         correct: true
         feedback: One input means one forward pass; reverse mode needs one recording pass plus three backward passes.
       - id: b
-        text: Three forward derivative passes, choosing one coordinate in each pass.
+        text: Three forward derivative passes, choosing one output in each pass.
         correct: false
-        feedback: Forward passes choose input directions, not output coordinates.
+        feedback: Forward passes choose input directions, not outputs.
       - id: c
-        text: One reverse derivative pass, treating three coordinates as one scalar.
+        text: One reverse derivative pass, treating three outputs as one scalar.
         correct: false
-        feedback:
-          Combining coordinates gives a combined sensitivity, not all three separate coordinate
+        feedback: Combining outputs gives a combined sensitivity, not all three separate output
           slopes.
       - id: d
         text: One recording pass plus three backward passes, fewer than forward mode.
@@ -485,7 +486,7 @@ exercises:
     role: core
     difficulty: 2
     est_minutes: 4
-    prompt: "A friend writes a model's forward calculation and calls `loss.backward()`. Explain what the forward run records, how backward finds the loss slopes, and whether the call changes the weights."
+    prompt: "A friend writes a model's forward calculation and runs a reverse-mode backward pass from the scalar loss. Explain what the forward run records, how the backward pass finds the loss slopes, and whether it changes the weights."
     rubric:
       - id: record
         criterion:
@@ -500,10 +501,10 @@ exercises:
         weight: 1
         required: true
       - id: weights
-        criterion: Say that `loss.backward()` leaves the weights unchanged.
+        criterion: Say that the backward pass leaves the weights unchanged.
         weight: 1
         required: true
-    exemplar: "The forward run records the executed operations, their connections and the values needed by derivative rules. Backward starts at the loss, multiplies local derivatives along each path and adds contributions where paths meet. The call computes slopes and leaves the weights unchanged."
+    exemplar: "The forward run records the executed operations, their connections and the values needed by derivative rules. The backward pass starts at the loss, multiplies local derivatives along each path and adds contributions where paths meet. It computes slopes and leaves the weights unchanged."
   - id: ad-recall-record-say
     dimension: conceptual
     type: explain
@@ -511,17 +512,17 @@ exercises:
     knowledge_point: ad-recording
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, what does PyTorch record as a tracked calculation runs, and why does it save some of the numbers from that run?"
+    prompt: "In one or two sentences, what does an eager reverse-mode automatic differentiation engine record as a tracked calculation runs, and why does it save some of the numbers from that run?"
     rubric:
       - id: graph
-        criterion: "Explain that PyTorch records the operations that ran and which values went into and came out of them."
+        criterion: "Explain that the engine records the operations that ran and which values went into and came out of them."
         weight: 1
         required: true
       - id: save
         criterion: "Explain that it keeps the numbers the operations' local slope rules will need later."
         weight: 1
         required: true
-    exemplar: "PyTorch records each operation that ran and the values it connects. It keeps the numbers that each operation needs to work out its local slope later."
+    exemplar: "The engine records each operation that ran and the values it connects. It keeps the numbers that each operation needs to work out its local slope later."
   - id: ad-recall-record-contrast
     dimension: conceptual
     type: mc
@@ -529,12 +530,12 @@ exercises:
     knowledge_point: ad-recording
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A tracked PyTorch calculation uses an `if` to choose between two different operations. Which operations from those two choices are in the record for one run?"
+    prompt: "A tracked calculation in an eager autodiff engine uses an `if` to choose between two different operations. Which operations from those two choices are in the record for one run?"
     options:
       - id: a
         text: "Both choices, with their own saved values."
         correct: false
-        feedback: "PyTorch builds its record while Python runs. The unused choice never produces values to save."
+        feedback: "An eager engine builds its record while the code runs. The unused choice never produces values to save."
       - id: b
         text: "Only the choice that actually ran."
         correct: true
@@ -543,7 +544,7 @@ exercises:
         text: "Only the choice that would run if the input changed."
         correct: false
         feedback: "The record describes the current run. A later run with different inputs can make a different record."
-    solution: "PyTorch records the operations it executes, so a choice that was skipped stays out of that run's graph."
+    solution: "An eager engine records the operations it executes, so a choice that was skipped stays out of that run's graph."
   - id: ad-recall-record-contrast2
     dimension: conceptual
     type: mc
@@ -551,7 +552,7 @@ exercises:
     knowledge_point: ad-recording
     difficulty: 1
     est_minutes: 0.5
-    prompt: "PyTorch multiplies a tracked weight $w$ by a fixed number $x$ that needs no slope of its own. Which number from this multiply is needed to find its local slope for $w$?"
+    prompt: "An automatic differentiation engine multiplies a tracked weight $w$ by a fixed number $x$ that needs no slope of its own. Which number from this multiply is needed to find its local slope for $w$?"
     options:
       - id: a
         text: "The weight $w$."
@@ -565,7 +566,7 @@ exercises:
         text: "The fixed number $x$."
         correct: true
         feedback: "The local slope for $w$ is $x$, so its value matters even when we need no slope for $x$ itself."
-    solution: "The rate for $w$ in $wx$ is $x$, so PyTorch needs the fixed number to work out that rate."
+    solution: "The rate for $w$ in $wx$ is $x$, so the engine needs the fixed number to work out that rate."
   - id: ad-recall-reverse-say
     dimension: conceptual
     type: explain
@@ -591,21 +592,21 @@ exercises:
     knowledge_point: ad-reverse
     difficulty: 1
     est_minutes: 0.5
-    prompt: "In PyTorch, `w.grad` already holds a slope. You recompute the loss and call `loss.backward()` again without clearing it. What happens to `w.grad`?"
+    prompt: "In an autodiff engine that accumulates gradients into each leaf's gradient slot, $w$'s stored gradient already holds a slope. You recompute the loss and run the backward pass again without clearing it. What happens to $w$'s stored gradient?"
     options:
       - id: a
         text: "It is replaced by the new slope."
         correct: false
-        feedback: "To keep only the fresh slope, first clear the slot. Backward adds to what is there."
+        feedback: "To keep only the fresh slope, first clear the slot. The backward pass adds to what is there."
       - id: b
         text: "It is cleared after the new slope is used."
         correct: false
-        feedback: "Backward leaves the accumulated slope available. Clearing the slot is a separate action."
+        feedback: "The backward pass leaves the accumulated slope available. Clearing the slot is a separate action."
       - id: c
         text: "It becomes the old slope plus the new slope."
         correct: true
         feedback: "The new slope is added to the old value, so a negative slope can lower the total."
-    solution: "Each call adds the newly calculated slope to the value already in `.grad`."
+    solution: "Each backward pass adds the newly calculated slope to the value already stored."
   - id: ad-recall-reverse-formula
     dimension: math
     type: expression
@@ -642,7 +643,7 @@ exercises:
     knowledge_point: ad-modes
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A robot has one motor speed setting and four outputs that depend on it. You need the slope of each output with respect to the speed. How do the pass counts of the two modes compare?"
+    prompt: "A recommendation model has one adjustable weight and four metric outputs that depend on it. You need the slope of each output with respect to that weight. How do the pass counts of the two modes compare?"
     options:
       - id: a
         text: "Forward mode takes fewer passes."
@@ -696,20 +697,20 @@ exercises:
     role: review
     difficulty: 2
     est_minutes: 2
-    prompt: "A PyTorch program computes the squared-error loss `loss = (2 * w - 1) ** 2` from a weight `w`. It calls `loss.backward()` and clears the gradient stored in the weight's `.grad`. It now needs another backward pass without changing the weight or the loss formula. What should it do first?"
+    prompt: "An eager reverse-mode autodiff engine releases its forward record after each backward pass. A program computes `loss = (2 * w - 1) ** 2` from a tracked weight `w`, runs the backward pass, and clears `w`'s stored gradient. It now needs another backward pass without changing `w` or the loss formula. What should it do first?"
     options:
       - id: a
-        text: "Call `loss.backward()` again on the old loss."
+        text: "Run the backward pass again on the old loss."
         correct: false
-        feedback: "The first backward call releases the squared operation's saved input. Clearing `.grad` does not restore it."
+        feedback: "The first backward pass released the squared operation's saved input. Clearing the stored gradient does not restore it."
       - id: b
-        text: "Read the old loss with `loss.item()`."
+        text: "Read the old loss number again."
         correct: false
-        feedback: "Reading its number does not record any operations for backward."
+        feedback: "Reading its number does not record any operations for the backward pass."
       - id: c
         text: "Recompute `loss` from the unchanged weight."
         correct: true
-    solution: "Recompute `loss` to record the value that was squared. PyTorch needs that value for the backward pass and releases it after the first call."
+    solution: "Recompute `loss` to record the value that was squared. The engine needs that saved value for the backward pass and released it after the first pass."
 
   - id: ad-mode-count-with-recording
     dimension: implementation

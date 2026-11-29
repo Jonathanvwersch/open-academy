@@ -66,7 +66,7 @@ knowledge_points:
 
       ### The two halves as formulas
 
-      An **autoencoder** is a network made of an encoder, which turns an input of $n$ numbers into a latent vector of $k$ numbers, with $k<n$, and a decoder, which turns it back into $n$ numbers. Let's give each half one layer with no activation $\phi$, so each outputs its weighted sums plus biases directly, which keeps the arithmetic simple:
+      An **autoencoder** is a network made of an encoder, which maps an input of $n$ numbers into a latent vector of $k$ numbers, and a decoder, which maps that latent vector back into $n$ numbers. When $k<n$, it is called an **undercomplete autoencoder**, because the narrower middle prevents simply copying every input straight through. (Other variants can use $k\ge n$ by adding extra training constraints, though this lesson focuses on $k<n$.) Let's give each half one layer with no activation $\phi$, so each outputs its weighted sums plus biases directly, which keeps the arithmetic simple:
 
       $$z=W_ex+b_e$$
 
@@ -195,7 +195,7 @@ knowledge_points:
       4. **Square and add.** Squaring stops the two misses cancelling.
          $$E=(-0.2)^2+0.2^2+0^2+0^2=0.08$$
 
-      The stripe image had $E=0$, so this larger error says the uneven image doesn't fit the pattern our weights capture. A robot can use the same signal to notice that a camera frame looks unusual, for example to slow down when something unexpected is in view.
+      The stripe image had $E=0$, so this larger error says the uneven image doesn't fit the pattern our weights capture. An anomaly-detection system can use the same signal to flag an unusual image that does not match its training distribution.
     problems:
       - ae-reconstruction-basics
       - aep-recon-self-explain
@@ -232,13 +232,13 @@ knowledge_points:
       </svg>
       ```
 
-      To compare the input with the latent vector, we divide the input size $n$ by the latent size $k$. The **compression factor** is
+      To compare the input with the latent vector, we divide the input length $n$ by the latent length $k$. The **compression factor** (element-count ratio) is
 
       $$\frac{n}{k},$$
 
-      which says how many input numbers there are for each latent number. For our stripe images it's $4/2=2$, and the worked example finds it for the digits.
+      which says how many input numbers there are for each latent number. Actual storage in bytes also depends on how many bytes each number uses, such as floating-point latent values versus 1-byte `uint8` pixels. For our stripe images it's $4/2=2$, and the worked example finds it for the digits.
 
-      A colour image has red, green and blue channels. For a robot's $64\times64$ frame, try a latent size of $256$:
+      A colour image has red, green and blue channels. For a $64\times64$ RGB image, try a latent size of $256$:
       $$
       \begin{aligned}
       n&=64\times64\times3=12{,}288 &&\text{count all channel values}\\
@@ -355,9 +355,9 @@ knowledge_points:
 
       Each latent number is one row's brightness. If it rises by $0.1$, both pixels in that row get $0.1$ brighter. So nearby latent points give similar stripe images here. With another autoencoder, decode two nearby points and compare the images to see what that distance means.
 
-      ### How robots use latent vectors
+      ### How agents use latent vectors
 
-      A **world model** predicts what a robot will see after it acts. Given the latent vector of the current frame and the action, as a few numbers such as how far to turn, it outputs the next frame's latent vector: $256$ numbers instead of $12{,}288$. A **policy**, the network that picks actions, can read the same vector.
+      A **world model** predicts what an agent will observe after it acts. Given the latent vector of the current observation and the action, it outputs the next observation's latent vector: $256$ numbers instead of $12{,}288$. A **policy**, the network that picks actions, can read the same vector.
 
       ### What the latent vector doesn't tell us
 
@@ -378,7 +378,7 @@ knowledge_points:
       $$
       Training rewards good copies, so it may find either representation, or many others.
 
-      The latent vector also keeps only what helps the copy. Say a camera frame shows a small screw. It covers few pixels, so dropping it from the copy barely raises $E$. The network may spend no latent numbers on it, so frames with and without it get almost the same point, even if the robot needed it.
+      The latent vector also keeps only what helps the copy. Say a scanned document shows a tiny mark or icon. It covers few pixels, so dropping it from the copy barely raises $E$. The network may spend no latent numbers on it, so images with and without it get almost the same point, even if a downstream classifier needed it.
     worked: |
       Let's measure how far apart the three images in the picture are in latent space.
 
@@ -403,9 +403,9 @@ knowledge_points:
       - aep-sum-difference
 final: ae-explain-latent
 summary: |
-  - An autoencoder has an encoder that squeezes an input of $n$ numbers into a latent vector of $k$ numbers, with $k<n$, $z=W_ex+b_e$, and a decoder that rebuilds it, $\hat x=W_dz+b_d$.
-  - It is trained to copy its own input, so it needs no labels. Training makes the reconstruction error $E=\sum_i(\hat x_i-x_i)^2$ small, and the narrow middle forces the latent vector to keep the patterns that matter.
-  - The compression factor $n/k$ compares the input and latent lengths, such as $784/32=24.5$ for a digit. The parameters, $kn+k$ for the encoder and $nk+n$ for the decoder, are shared by every image.
+  - An autoencoder has an encoder that maps an input of $n$ numbers into a latent vector of $k$ numbers, $z=W_ex+b_e$, and a decoder that rebuilds it, $\hat x=W_dz+b_d$; an undercomplete autoencoder uses $k<n$.
+  - It is trained to copy its own input, so it needs no labels. Training makes the reconstruction error $E=\sum_i(\hat x_i-x_i)^2$ small, and the narrow middle in an undercomplete autoencoder forces the latent vector to keep the patterns that matter.
+  - The compression factor (element-count ratio) $n/k$ compares the input and latent lengths, such as $784/32=24.5$ for a digit (actual storage bytes also depend on number format). The parameters, $kn+k$ for the encoder and $nk+n$ for the decoder, are shared by every image.
   - Each latent vector is a point in latent space. Similar images can land near each other, as in the stripe example, but reconstruction training alone does not guarantee that. World models and policies can work with these shorter vectors. The latent numbers have no fixed meaning, and small details can be lost.
 
   **Next:** The world models lesson trains a network to predict what happens next in latent space, and then trains a policy inside those predictions.

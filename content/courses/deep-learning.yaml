@@ -1,10 +1,10 @@
 id: deep-learning
 title: Deep Learning
-description: "Neural networks from single neurons to convolutional networks and autoencoders: backpropagation, PyTorch, and how to train deep models well."
+description: "Neural networks from single neurons to convolutional networks and autoencoders: backpropagation, training loops from scratch, and how to train deep models well."
 subject: ai
 units:
   - title: Neural networks
-    intro: A straight-line model can't capture every pattern. You'll build a neural network from neurons and layers, and learn backpropagation, the method that trains every modern network.
+    intro: A straight-line model can't capture every pattern. You'll build a neural network from neurons and layers, and learn backpropagation, the algorithm that computes gradients across every modern network.
     project: nn-from-scratch
     papers:
       - baydin-autodiff-survey

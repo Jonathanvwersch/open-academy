@@ -197,7 +197,7 @@ exercises:
     difficulty: 3
     est_minutes: 3
     prompt:
-      A 20-layer network controls a robot arm. Training barely changes the first layers' weights,
+      A 20-layer network classifies documents. Training barely changes the first layers' weights,
       whose slopes are about a millionth of the last layer's slopes. Which explanation fits?
     solution:
       Repeated factors below 1 shrink the slopes on the way back, so the early weights barely
@@ -443,8 +443,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt:
-      A robot camera network has a ReLU layer whose neurons each have 256 inputs. Approximately
+    prompt: An image classifier has a ReLU layer whose neurons each have 256 inputs. Approximately
       what starting weight typical size does He initialization give?
     solution: He initialization gives $\sqrt{2/256}\approx0.0884$. The factor 2 compensates for ReLU
       removing the negative half.
@@ -677,11 +676,10 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt:
-      A robot's sensor readings for one observation all read 50 higher one day. What happens after
-      LayerNorm over those readings, with gain 1 and shift 0? Assume nonzero standard deviation.
+    prompt: A model's input features for one document all shift up by 50. What happens after
+      LayerNorm over those features, with gain 1 and shift 0? Assume nonzero standard deviation.
     solution:
-      The mean rises by 50 along with every reading, so centred readings stay the same. Their
+      The mean rises by 50 along with every feature, so centred features stay the same. Their
       standard deviation also stays the same, giving unchanged normalized outputs.
     options:
       - id: a
@@ -901,7 +899,7 @@ exercises:
     difficulty: 3
     est_minutes: 3
     prompt:
-      A robot's control network runs on one reading at a time. Which normalization works the same
+      A language model runs on one example at a time during serving. Which normalization works the same
       as in training without saved averages?
     solution: LayerNorm needs only the current example, so its calculation works the same during
       training and afterwards. BatchNorm instead needs batch statistics during training and saved

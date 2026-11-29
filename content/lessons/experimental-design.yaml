@@ -289,7 +289,7 @@ knowledge_points:
 
       Removing age raises the mean by 5, below both models' spreads, and improves the score on seed 2. Removing bedrooms raises the mean by 35, above both models' spreads, and worsens every seed.
 
-      For a rough, cautious check, calculate each model's spread separately. Call a gap clear under this check only when it exceeds both spreads and one model wins on all or nearly all seeds. This can miss small, consistent gains. If unclear, try more seeds or report no clear difference.
+      This spread check is a rough rule of thumb, not a formal probability test. Calculate each model's spread separately, and treat a gap as clear only when it exceeds both spreads and one model wins on all or nearly all seeds. This rule can miss small, consistent gains; when results are close, run more seeds, check the per-seed differences, or report no clear difference.
 
       Be careful not to report the best seed. The luckiest of several runs makes a model look better than a typical run of it would be.
     worked: |

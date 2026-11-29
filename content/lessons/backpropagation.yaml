@@ -65,7 +65,7 @@ knowledge_points:
 
       ### What backpropagation does
 
-      **Backpropagation** finds the loss's partial derivative for every parameter by moving back from the loss through the graph one operation at a time. At each one, it multiplies the arriving slope by the local derivative and passes the result on to the operations before it. Here $w$ and $b$ affect the loss only through $\hat y$, so in the picture the blue arrows give the prediction its slope $6$ once, and then $w$ and $b$ each multiply that $6$ by their own local derivative. The list of all the slopes is called the **gradient** of the loss.
+      **Backpropagation** is the algorithm that computes the partial derivative of a single-number loss with respect to every parameter. It applies the chain rule in reverse through the computational graph: at each operation, it multiplies the arriving slope by the local derivative and passes the result on to the operations before it. Here $w$ and $b$ affect the loss only through $\hat y$, so in the picture the blue arrows give the prediction its slope $6$ once, and then $w$ and $b$ each multiply that $6$ by their own local derivative. The list of all the slopes is called the **gradient** of the loss.
 
       Be careful not to think of going backwards as undoing the prediction. It doesn't recover the inputs or change $w$ and $b$; it only passes slopes back.
     worked: |
@@ -247,7 +247,7 @@ knowledge_points:
 
       $$\frac{\partial L}{\partial w}=X^\top G$$
 
-      For several neurons, column $j$ of the score matrix $Z=XW$ contains neuron $j$'s scores, one per example. Write $G_{ij}$ for the loss slope with respect to score $Z_{ij}$. Each entry of $X^\top G$ pairs one input column with one slope column. For a neuron's bias, add all slopes in just its column of $G$ because every example uses the same bias.
+      For several neurons, column $j$ of the score matrix $Z=XW$ contains neuron $j$'s scores, one per example. Write $G_{ij}$ for the loss slope with respect to score $Z_{ij}$. Each entry of $X^\top G$ pairs one input column with one slope column. (If you instead store one neuron per row of $W$ and compute $Z=XW^\top$, the weight-slope matrix is the transpose, $G^\top X$.) For a neuron's bias, add all slopes in just its column of $G$ because every example uses the same bias.
 
       ### ReLU on a whole array
 

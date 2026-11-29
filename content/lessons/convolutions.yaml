@@ -94,6 +94,8 @@ knowledge_points:
 
       $$y_{i,j}=\sum_{u=0}^{k-1}\sum_{v=0}^{k-1}w_{u,v}x_{i+u,j+v}+b.$$
 
+      Formally, this sliding weighted sum is **2D cross-correlation**. Mathematical convolution flips the filter horizontally and vertically before sliding, but deep-learning layers still call this operation convolution because learned filter weights can take on the flipped values directly.
+
       The patch starts at pixel $(i,j)$. In the patch, $u$ counts how far down and $v$ how far right. The matching pixel in the image is $(i+u,j+v)$. Start counting each position at zero.
 
       The inner sum adds weighted pixels across one row, and the outer sum adds those row totals. We can apply ReLU afterwards to keep positive scores and replace negative ones with zero.

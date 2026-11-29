@@ -1,16 +1,16 @@
 concept: autodiff
 version: 3
 objective: |
-  **Goal:** explain what `loss.backward()` does: software records the forward calculation as it runs, then applies the chain rule backward through that record to find every weight's loss slope, and going backward is what makes this cheap for many weights and one loss.
+  **Goal:** explain how automatic differentiation works: software decomposes a program into elementary operations with known local derivatives, applies the chain rule in forward or reverse mode, and uses reverse mode when many weights feed one loss.
 recap:
   - concept: backpropagation
     text: "We find every weight's loss slope by starting at the loss and working backward through the calculation, multiplying by each operation's local slope. Where a value feeds two operations, their slopes add."
 where_this_fits: |
   ### What is automatic differentiation?
 
-  Automatic differentiation is a way for software to work out derivatives for you. You write only the ordinary calculation, from inputs to loss, and the software records each operation as it runs. Then it uses that record to find every slope.
+  **Automatic differentiation** computes exact derivatives of a function written as a program. It breaks the calculation into basic operations (such as addition, multiplication, and powers) whose local derivatives are known, and applies the chain rule. You write only the forward calculation, from inputs to loss, and the software computes every slope for you.
 
-  Why do we need it? In the backpropagation lesson, we found loss slopes by hand, writing out a backward step for every operation. That works for a small network, but real models have millions of weights, and they change every time we try a new idea. Rewriting the backward steps each time would be slow and full of mistakes. In PyTorch, a Python library for machine learning, one line, `loss.backward()`, does all of that work, and this lesson explains what happens inside it.
+  Why do we need it? In the backpropagation lesson, we wrote out backward steps by hand. Real models have millions of weights and change often. Rewriting backward steps by hand each time would be slow and error-prone. An automatic differentiation engine handles that bookkeeping automatically, and this lesson explains how it works.
 knowledge_points:
   - id: ad-recording
     key_prereqs: [computational-graphs]
@@ -42,15 +42,15 @@ knowledge_points:
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 190" aria-label="The forward record. w equals 2 is multiplied by the input x equals 3 to give z equals 6, the target 4 is subtracted to give e equals 2, and squaring gives the loss L equals 4. The multiply saves x equals 3 and the square saves e equals 2"><defs><marker id="ad1f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#737373"/></marker></defs><g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717"><path d="M116.0 70.0 L190.0 70.0" stroke="#737373" stroke-width="2" marker-end="url(#ad1f)"/><text x="153" y="40" fill="#737373" text-anchor="middle">× 3</text><path d="M282.0 70.0 L356.0 70.0" stroke="#737373" stroke-width="2" marker-end="url(#ad1f)"/><text x="319" y="40" fill="#737373" text-anchor="middle">− 4</text><path d="M448.0 70.0 L522.0 70.0" stroke="#737373" stroke-width="2" marker-end="url(#ad1f)"/><text x="485" y="40" fill="#737373" text-anchor="middle">square</text><rect x="28" y="50" width="84" height="40" rx="6" fill="#ffffff" stroke="#737373" stroke-width="1.5"/><text x="70" y="75" text-anchor="middle">w = 2</text><rect x="194" y="50" width="84" height="40" rx="6" fill="#ffffff" stroke="#737373" stroke-width="1.5"/><text x="236" y="75" text-anchor="middle">z = 6</text><rect x="360" y="50" width="84" height="40" rx="6" fill="#ffffff" stroke="#737373" stroke-width="1.5"/><text x="402" y="75" text-anchor="middle">e = 2</text><rect x="526" y="50" width="84" height="40" rx="6" fill="#ffffff" stroke="#737373" stroke-width="1.5"/><text x="568" y="75" text-anchor="middle">L = 4</text><text x="153" y="120" fill="#737373" text-anchor="middle">saves x = 3</text><text x="485" y="120" fill="#737373" text-anchor="middle">saves e = 2</text><text x="20" y="175" fill="#737373" text-anchor="start">forward: each operation runs left to right and is added to the record</text></g></svg>
       ```
 
-      This record is called a **computation graph**: the values a calculation produced, joined by the operations that produced them. Each operation knows its **local slope**, the slope of its output with respect to its input. The multiply saves $x=3$, because the slope of $wx$ with respect to $w$ is $x$. The square saves $e=2$, because the slope of $e^2$ is $2e$. PyTorch, a machine learning library, comes with the local slope rule for every operation it offers, such as multiplying or squaring, so it knows which numbers each rule will need.
+      This record is called a **computation graph** (or tape): the values a calculation produced, joined by the operations that produced them. Each elementary operation knows its **local slope**, the derivative of its output with respect to its input. The multiply saves $x=3$, because the slope of $wx$ with respect to $w$ is $x$. The square saves $e=2$, because the slope of $e^2$ is $2e$. An automatic differentiation engine ships with the local slope rule for every elementary operation it supports, such as multiplying or squaring, so it knows which numbers each rule will need.
 
-      ### Telling PyTorch what to track
+      ### Choosing what to track
 
-      PyTorch stores numbers in objects called **tensors**, and a tensor can hold one number or a whole array. When we create $w$ with `requires_grad=True`, we're asking for its slope later. So PyTorch records every operation whose result depends on $w$, which here means $z$, $e$ and $L$. The fixed numbers $x$ and $y$ don't need slopes of their own, but the multiply still saves the value of $x$, because its local slope needs it.
+      When we mark $w$ as **tracked** for gradients, the engine records every operation whose result depends on $w$, which here means $z$, $e$ and $L$. The fixed numbers $x$ and $y$ don't need slopes of their own, so we leave them untracked, yet the multiply still saves the value of $x$ because its local slope with respect to $w$ needs $x$.
 
-      Be careful not to think that PyTorch reads your code and writes out a derivative formula. It records only the operations that ran. If code chooses between two calculations, for example with an `if` that checks a value, the record holds only the one that ran.
+      Be careful not to think that automatic differentiation reads your source code and writes out an algebraic derivative formula. It records only the operations that actually ran. If code chooses between two calculations, for example with an `if` that checks a value, that run's record holds only the branch that executed.
     worked: |
-      Let's follow the record as PyTorch builds it for $w=2$, $x=3$ and $y=4$, with only $w$ marked `requires_grad=True`.
+      Let's follow the record as an autodiff engine builds it for $w=2$, $x=3$ and $y=4$, with only $w$ tracked for gradients.
 
       1. **Multiply by the input.** The result depends on $w$, so the multiply is recorded, and it saves $x=3$ for its slope later.
          $$z=wx=2\times3=6$$
@@ -77,7 +77,7 @@ knowledge_points:
     tldr: |
       - The backward pass starts at the loss and visits recorded operations in reverse order.
       - It multiplies local slopes along each path and adds contributions where paths meet.
-      - PyTorch stores the resulting weight slopes and leaves the weights unchanged.
+      - The backward pass stores each tracked input's slope and leaves the parameter values unchanged.
     explain: |
       ### Walking the record backward
 
@@ -109,15 +109,15 @@ knowledge_points:
 
       This agrees with the power rule.
 
-      ### What loss.backward() does
+      ### What a reverse-mode backward pass does
 
-      This method is called **reverse-mode automatic differentiation**. It finds the slopes of one output, such as the loss, with respect to everything that output depends on, by visiting the recorded operations in reverse order, multiplying local slopes along each path and adding where paths meet.
+      **Reverse-mode automatic differentiation** computes the derivatives of one scalar output, such as the loss, with respect to every tracked input by traversing the recorded computation graph in reverse order, multiplying local derivatives along each path and summing where paths meet.
 
-      In PyTorch, `loss.backward()` runs it, where `loss` is a tensor holding one number. A tensor you created yourself, rather than one calculated from other tensors, is called a **leaf**, and each leaf with `requires_grad=True` gets its slope stored in `.grad`. In code, `w.grad` means the `.grad` slot attached to the tensor $w$. The name is short for gradient, the usual word for a set of loss slopes. After the call, `w.grad` holds $12$.
+      An input you created directly, rather than one calculated from other tracked values, is called a **leaf**. In a typical eager autodiff engine, each tracked leaf has a stored gradient slot (often named `grad`) that holds the accumulated derivative of the loss with respect to that leaf. After the backward pass on our example, $w$'s stored gradient holds $12$.
 
-      Be careful not to think `loss.backward()` changes the weights. It only works out slopes, so $w$ is still $2$ afterwards. Using the slopes to change the weights is a separate step, which the next lesson adds. Also, each call adds its slope to what's already in `.grad` rather than replacing it. That's handy for adding up slopes from several examples, but it means you must clear `.grad` before working out a fresh slope.
+      Be careful not to think the backward pass changes the weights. It only computes slopes, so $w$ is still $2$ afterwards. Using those slopes to update the weights is a separate step, which the next lesson adds. Also, automatic differentiation engines commonly **accumulate** into each leaf's stored gradient by default—adding each backward pass's slope to whatever is already stored—and release the forward record afterward to save memory. Accumulating is handy when summing gradients across several small batches, but it means you must reset stored gradients to $0$ before computing a fresh gradient.
     worked: |
-      Let's find $dL/dw$ for $L=(wx-y)^2$ at $w=2$, $x=3$ and $y=4$ by walking the record backward, and then check it in PyTorch.
+      Let's find $dL/dw$ for $L=(wx-y)^2$ at $w=2$, $x=3$ and $y=4$ by walking the record backward, and trace how a small plain-Python routine stores and resets the gradient.
 
       1. **Start at the loss.** Any value has slope $1$ with respect to itself.
          $$\frac{dL}{dL}=1$$
@@ -131,23 +131,37 @@ knowledge_points:
       4. **Go back through the multiply.** The local slope of $wx$ with respect to $w$ is the saved input $x=3$.
          $$\frac{dL}{dw}=4\times3=12$$
 
-      Here are the same numbers in PyTorch. The line `torch.tensor(2.0, requires_grad=True)` makes a tensor holding $2$ and asks for its slope. In Python, `**` means "to the power of". At the end, `.item()` turns a one-number tensor into an ordinary Python number. We calculate `loss` again before the second backward call, because PyTorch throws the record away after each backward pass to save memory. The slope survives in the weight's `.grad` slot.
+      Here are the same steps in plain Python. Each forward pass saves the numbers the backward step needs, and the caller adds each returned slope into `grad_w`. Real autodiff engines discard the forward record after each backward pass, so we recompute the forward values before running `backward` a second time.
 
       ```python
-      import torch
-      w = torch.tensor(2.0, requires_grad=True)
-      loss = (w * 3 - 4) ** 2
-      loss.backward()
-      print(w.grad.item())            # first call
-      loss = (w * 3 - 4) ** 2
-      loss.backward()
-      print(w.grad.item())            # second call, not cleared
-      w.grad.zero_()
-      print(w.grad.item(), w.item())  # after clearing
-      # prints 12.0, then 24.0, then 0.0 2.0
+      w = 2.0
+      grad_w = 0.0
+
+      def forward(w, x=3.0, y=4.0):
+          z = w * x
+          e = z - y
+          loss = e ** 2
+          return loss, (x, e)          # saved values for backward
+
+      def backward(saved):
+          x, e = saved
+          dL_de = 2.0 * e              # local slope of square
+          dL_dz = dL_de * 1.0          # local slope of subtraction
+          return dL_dz * x             # local slope of multiply
+
+      loss, saved = forward(w)
+      grad_w += backward(saved)
+      print(grad_w)                    # 12.0 (first pass)
+
+      loss, saved = forward(w)
+      grad_w += backward(saved)
+      print(grad_w)                    # 24.0 (second pass, not cleared)
+
+      grad_w = 0.0
+      print(grad_w, w)                 # 0.0 2.0 (after clearing; w unchanged)
       ```
 
-      The first call stores $12$, which matches the hand calculation. The second adds another $12$ to make $24$, because we didn't clear `.grad`, and `w.grad.zero_()` resets it to $0$. The weight stays at $2$ the whole time.
+      The first pass stores $12$, matching the hand calculation. The second adds another $12$ to make $24$ because `grad_w` was not cleared, and resetting `grad_w = 0.0` clears it. The weight `w` stays at $2.0$ the whole time.
     problems:
       [
         ad-reverse-basics,
@@ -200,7 +214,7 @@ knowledge_points:
       | $1{,}000{,}000$ | $1$ | $1{,}000{,}000$ | $1+1=2$ |
       | $1$ | $3$ | $1$ | $1+3=4$ |
 
-      Training, with many weights and one loss, is the middle row, so `loss.backward()` goes backward. The last row fits a robot arm with one joint, whose angle sets the hand's three position coordinates. To see how the hand moves as the joint turns, we need three slopes, and one forward pass gives them all.
+      Training, with many weights and one loss, is the middle row, so neural-network training uses reverse mode. The last row fits a pricing model with one adjustable discount parameter that sets three outputs: predicted demand, revenue, and profit margin. To see how all three outputs change with that single parameter, one forward-mode pass gives all three slopes at once.
 
       Be careful not to think the directions give different slopes. Both apply the same chain rule at the same values. They differ in pass counts and the memory reverse mode uses for its record.
     worked: |
@@ -227,9 +241,9 @@ knowledge_points:
       ]
 final: ad-explain
 summary: |
-  - Automatic differentiation lets you write only the forward calculation. For `loss.backward()`, which uses reverse mode, the software records each operation, the values it joins and any number its local slope will need, following only the code that actually ran.
-  - `loss.backward()` walks that record in reverse, starting from slope $1$ at the loss, multiplying local slopes and adding where a value was used twice. For $L=(wx-y)^2$ at $w=2$, $x=3$ and $y=4$, it gives $dL/dw=12$.
-  - Each leaf's slope is added to its `.grad`, so clear `.grad` before a fresh calculation. The call never changes the weights.
+  - Automatic differentiation computes exact derivatives of a program by breaking it into elementary operations with known local derivatives and applying the chain rule. In eager reverse mode, the software records each executed operation, the values it joins, and any number its local slope will need.
+  - A reverse-mode backward pass walks that record in reverse, starting from slope $1$ at the loss, multiplying local slopes and adding where a value was used twice. For $L=(wx-y)^2$ at $w=2$, $x=3$ and $y=4$, it gives $dL/dw=12$.
+  - When a leaf's stored gradient accumulates across backward passes, clear it before a fresh calculation. The backward pass never changes the weights.
   - Forward mode needs one pass per input, and reverse mode needs one recording pass plus one backward pass per output, so with many weights and one loss, reverse mode is far cheaper.
 
-  **Next:** The PyTorch fundamentals lesson uses `loss.backward()` in code that trains a model, finding the slopes and then using them to change the weights, over and over.
+  **Next:** The training loops from scratch lesson puts parameters, forward pass, loss, gradients, and updates together in plain Python.

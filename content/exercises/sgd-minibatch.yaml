@@ -137,8 +137,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt:
-      A robot's prediction model has two adjustable weights, currently $(2,3)$. At these weights, a
+    prompt: A regression model has two adjustable weights, currently $(2,3)$. At these weights, a
       minibatch of two examples gives gradients $(4,-2)$ and $(0,6)$, listing slopes in the same weight
       order. With learning rate $\eta=0.1$, what are the weights after one minibatch update?
     options:
@@ -295,7 +294,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A robot's training examples are sorted from low to high targets. Every epoch uses the same neighbouring groups. Why shuffle the examples before each epoch?"
+    prompt: "A latency model's training examples are sorted from low to high targets. Every epoch uses the same neighbouring groups. Why shuffle the examples before each epoch?"
     options:
       - {
           id: a,
@@ -472,7 +471,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: "A robot's model fits batches of size 8 or 32 in memory. Size 8 takes less time per update, while size 32 has steadier gradients. How should you compare which trains faster overall?"
+    prompt: "A text-classification model fits batches of size 8 or 32 in memory. Size 8 takes less time per update, while size 32 has steadier gradients. How should you compare which trains faster overall?"
     options:
       - {
           id: a,

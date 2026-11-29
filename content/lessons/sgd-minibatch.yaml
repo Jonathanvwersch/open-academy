@@ -22,7 +22,7 @@ knowledge_points:
     explain: |
       ### Choosing the examples for one update
 
-      Imagine a robot rolling between nearby shelves. Each trip record tells us how long it actually took. Our deliberately simple model predicts one adjustable time $w$ for every trip. Four trips took $1,3,5,7$ seconds; these known answers are the **targets**. Start at $w=3$ seconds.
+      Imagine a web service handling API requests. Each request log tells us how long it actually took. Our deliberately simple model predicts one adjustable response time $w$ for every request. Four requests took $1,3,5,7$ seconds; these known answers are the **targets**. Start at $w=3$ seconds.
 
       Squared error $(w-y)^2$ has slope $2(w-y)$ for target $y$. With one parameter, this slope is the **gradient**. At $w=3$:
 
@@ -81,7 +81,7 @@ knowledge_points:
 
       You may also see “SGD” used for minibatches. The stated batch size tells you whether one or several examples supply each update.
     worked: |
-      Let's update our trip-time model from $w=3$, using targets $1$ and $3$ together and learning rate $\eta=0.1$.
+      Let's update our response-time model from $w=3$, using targets $1$ and $3$ together and learning rate $\eta=0.1$.
 
       1. **Find both slopes.** We use the same starting prediction for both examples because this is one batch update.
          $$g_1=2(3-1)=4,\qquad g_2=2(3-3)=0.$$
@@ -155,7 +155,7 @@ knowledge_points:
 
       We chose the order by hand to make our first epoch easy to follow. Repeating these sorted groups keeps pushing toward one part of the data at a time. Our low-target pair first pulled $w$ down, although the full-data gradient at $3$ calls for moving up.
 
-      To avoid repeating such groupings, **shuffle** the examples into a new random order before each epoch, then split them into batches. An order of $1,7,3,5$ instead mixes low and high targets within each pair. Shuffling changes the groups and their update order; it does not guarantee a better update. Each trip keeps its recorded duration.
+      To avoid repeating such groupings, **shuffle** the examples into a new random order before each epoch, then split them into batches. An order of $1,7,3,5$ instead mixes low and high targets within each pair. Shuffling changes the groups and their update order; it does not guarantee a better update. Each request keeps its recorded duration.
     worked: |
       Let's finish the epoch that began with targets $1,3$, using the remaining targets $5,7$. Our first update left $w=2.8$, and we keep $\eta=0.1$.
 

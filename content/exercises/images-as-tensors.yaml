@@ -126,7 +126,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A robot's depth camera stores one distance number per pixel, with 12 rows and 20 columns. Without an explicit channel axis, what shape does it have?
+    prompt: A thermal imaging dataset stores one temperature number per pixel, with 12 rows and 20 columns. Without an explicit channel axis, what shape does it have?
     options:
       - id: a
         text: (12, 20)
@@ -138,7 +138,7 @@ exercises:
       - id: c
         text: (12, 20, 3)
         correct: false
-        feedback: One distance per pixel does not require three colour channels.
+        feedback: One temperature per pixel does not require three colour channels.
     solution: One measurement per pixel fits a matrix, with height 12 and width 20.
   - id: iat-layout-basics
     dimension: conceptual
@@ -252,7 +252,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A robot stores {{= n }} RGB images in NCHW, each height {{= h }} and width {{= w }}. How many scalar values are in the batch?
+    prompt: An image classifier loads {{= n }} RGB images in NCHW, each height {{= h }} and width {{= w }}. How many scalar values are in the batch?
     params:
       n:
         min: 2
@@ -400,7 +400,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A robot camera channel rescales to {{= q/5 }}. The model expects mean 0.4 and standard deviation 0.2. What value should be fed for that channel?
+    prompt: An image channel rescales to {{= q/5 }}. The model expects mean 0.4 and standard deviation 0.2. What value should be fed for that channel?
     params:
       q:
         min: 0
