@@ -187,6 +187,7 @@ exercises:
     est_minutes: 1.5
     prompt: "A mail model uses only the spam and inbox classes. The spam prior is $0.2$. The chance of seeing “deal” given spam is ${{= a}}/10$, and given inbox mail it is ${{= b}}/10$. After seeing “deal,” what probability does the model assign to spam? Round to three decimal places."
     params: { "a": { "min": 5, "max": 8 }, "b": { "min": 1, "max": 3 } }
+    constraints: ["a + 4 * b != 10"]
     answer_expr: "round(a / (a + 4 * b), 3)"
     tolerance: { abs: 0.000001 }
     common_wrong:
