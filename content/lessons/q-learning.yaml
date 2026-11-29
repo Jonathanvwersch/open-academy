@@ -321,7 +321,7 @@ knowledge_points:
     worked: |
       Here's what the learning-rate rules mean on a real table. Keep a separate count for each entry, and use $1/n$ on that entry's $n$th update. The rate sum grows forever: grouping denominators 2–3, 4–7, 8–15 and so on adds at least $1/2$ in every group. In the same groups, the squared rates add at most $1/2$, $1/4$, $1/8$ and so on, so their sum is finite.
 
-      Return to episode 3. Suppose the character goes right from tile 2 as well. Tile 3's best estimate is still $7.5$, so the target is $-1+0.9\times7.5=5.75$. At rate $0.5$, the tile 2 estimate moves halfway from $1.5$ to $5.75$: $1.5+0.5(5.75-1.5)=3.625$. It still falls short of the best value, $8$.
+      Return to episode 3 of the four-tile example, which uses a fixed rate of $0.5$ on every update. Suppose the character goes right from tile 2 as well. Tile 3's best estimate is still $7.5$, so the target is $-1+0.9\times7.5=5.75$. The tile 2 estimate moves halfway from $1.5$ to $5.75$: $1.5+0.5(5.75-1.5)=3.625$. It still falls short of the best value, $8$.
 
       The Python example instead runs a new experiment with epsilon-greedy choices from the start. We use a fixed rate of $0.5$ to see whether its guesses get close to our known answers in this deterministic game. Its squares don't have a finite sum, so it doesn't meet the general guarantee. We chose 500 episodes as an example, not as a test for when to stop. If you don't know the answers, check whether the greedy policy scores well in separate evaluation episodes.
 
