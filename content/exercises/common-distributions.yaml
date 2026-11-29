@@ -48,9 +48,9 @@ exercises:
         correct: false
         feedback: You subtract the sum of all known category probabilities from 1, not the difference between two categories.
       - id: c
-        text: The three category probabilities must be averaged to $1/3$, so the third value balances the first two.
+        text: The categories must be equally likely, so we split the leftover probability among all three.
         correct: false
-        feedback: Category probabilities can be unequal; their sum must be 1, not their average.
+        feedback: The categories can have different probabilities. Only the general category is missing, so it gets the whole remainder.
     solution: In a categorical distribution, the $m$ categories are mutually exclusive and exhaustive, so $p_1+p_2+\dots+p_m=1$.
 
   - id: cd-bern-var-template
@@ -272,7 +272,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: An engineer models the number of failed jobs out of $20$ as $\text{Bin}(20,0.05)$. All $20$ jobs query the same database at the same time. The database is down $5\%$ of the time, and an outage makes all the jobs fail together. What is wrong with using the binomial model here?
+    prompt: An engineer models the number of failed jobs out of $20$ as $\text{Binom}(20,0.05)$. All $20$ jobs query the same database at the same time. The database is down $5\%$ of the time, and an outage makes all the jobs fail together. What is wrong with using the binomial model here?
     options:
       - id: a
         text: The $20$ trials are dependent because a shared database outage fails all of them together.
@@ -447,25 +447,25 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 1
-    prompt: For a Poisson random variable $X$ with rate parameter $\lambda>0$, what are its mean $E[X]$ and variance $\text{Var}(X)$?
+    prompt: The count $X$ follows $\text{Pois}(m)$ for $m>0$. What are its mean $E[X]$ and variance $\text{Var}(X)$?
     options:
       - id: a
-        text: Both $E[X]$ and $\text{Var}(X)$ equal $\lambda$.
+        text: Both $E[X]$ and $\text{Var}(X)$ equal $m$.
         correct: true
-        feedback: A defining property of $\text{Pois}(\lambda)$ is that its mean and variance both equal $\lambda$.
+        feedback: A defining property of $\text{Pois}(m)$ is that its mean and variance both equal $m$.
       - id: b
-        text: $E[X]=1/\lambda$ and $\text{Var}(X)=1/\lambda^2$.
+        text: $E[X]=1/m$ and $\text{Var}(X)=1/m^2$.
         correct: false
-        feedback: Those are the mean and variance of an $\text{Exp}(\lambda)$ waiting time.
+        feedback: Those are the mean and variance of an $\text{Exp}(m)$ waiting time.
       - id: c
-        text: $E[X]=\lambda$ and $\text{Var}(X)=\lambda^2$.
+        text: $E[X]=m$ and $\text{Var}(X)=m^2$.
         correct: false
-        feedback: The variance of a $\text{Pois}(\lambda)$ variable is $\lambda$, so its standard deviation is $\sqrt{\lambda}$.
+        feedback: The variance of a $\text{Pois}(m)$ variable is $m$, so its standard deviation is $\sqrt{m}$.
       - id: d
-        text: $E[X]=\lambda$ and $\text{Var}(X)=\lambda(1-\lambda)$.
+        text: $E[X]=m$ and $\text{Var}(X)=m(1-m)$.
         correct: false
-        feedback: The $p(1-p)$ formula is for a $\text{Bern}(p)$ variable with $p\in[0,1]$, whereas $\lambda$ can be any positive number.
-    solution: A $\text{Pois}(\lambda)$ distribution has $E[X]=\lambda$ and $\text{Var}(X)=\lambda$.
+        feedback: The $p(1-p)$ formula is for a $\text{Bern}(p)$ variable with $p\in[0,1]$, whereas $m$ can be any positive number.
+    solution: A $\text{Pois}(m)$ distribution has $E[X]=m$ and $\text{Var}(X)=m$.
 
   - id: cd-pois-why
     lesson_only: true
@@ -520,7 +520,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 3
-    prompt: Requests arrive independently at an inference endpoint at a constant average rate of $\lambda={{= lam}}$ requests per minute, so the waiting time $T$ (in minutes) until the next request follows an exponential($\lambda$) distribution. What is the probability $P(T \le {{= t}})$ that the next request arrives within ${{= t}}$ minutes? Give your answer to three decimal places and round only at the end.
+    prompt: Requests arrive at an inference endpoint as a Poisson process at $\lambda={{= lam}}$ requests per minute. What is the probability that the next request arrives within ${{= t}}$ minutes? Give your answer to three decimal places and round only at the end.
     params:
       lam:
         min: 1
@@ -536,7 +536,7 @@ exercises:
       - answer_expr: "exp(-lam * t)"
         category: math_error
         feedback: '$e^{-\lambda t}$ is $P(T>t)$, the chance of waiting longer than $t$. Subtract it from $1$ for $P(T\le t)$.'
-    solution: For $T\sim\text{Exp}(\lambda)$, $P(T\le t)=1-e^{-\lambda t}=1-e^{-{{= lam*t}}}\approx {{= round(1 - exp(-lam*t), 3)}}$.
+    solution: The wait $T$ until the next arrival in this Poisson process follows $\text{Exp}(\lambda)$. Its probability of being at most $t$ minutes is $P(T\le t)=1-e^{-\lambda t}=1-e^{-{{= lam*t}}}\approx {{= round(1 - exp(-lam*t), 3)}}$.
 
   - id: cd-exp-memoryless
     dimension: math
@@ -562,12 +562,12 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: You want to model the number of user sign-ups arriving at a web service during one quiet hour when sign-ups occur independently at an average rate of $12$ per hour, with no fixed upper limit on the count. Which distribution fits best?
+    prompt: User sign-ups arrive one at a time at a steady rate of $12$ per hour. Counts in nonoverlapping windows are independent, and equal-length windows have the same count distribution. Which distribution models the count in one hour?
     options:
       - id: a
-        text: Poisson with $\lambda=12$, because it models unbounded counts of independent steady-rate arrivals in a fixed window.
+        text: Poisson with $\lambda=12$, because the expected count in the hour is $12$.
         correct: true
-        feedback: Poisson($\lambda$) models counts in a fixed interval when arrivals are independent at constant rate $\lambda$.
+        feedback: The arrival assumptions describe a Poisson process. The parameter for the count is the rate multiplied by the window length.
       - id: b
         text: Exponential with $\lambda=12$, because it models the number of arrivals per hour.
         correct: false
@@ -580,7 +580,7 @@ exercises:
         text: Continuous uniform on $[0, 12]$, because sign-ups arrive evenly across the hour.
         correct: false
         feedback: A count of sign-ups is a discrete integer that can exceed $12$, whereas continuous uniform takes real values in $[0,12]$.
-    solution: Counting independent arrivals in a fixed time window at a steady average rate $\lambda=12$ with no fixed trial cap is the defining setting of $\text{Pois}(12)$.
+    solution: The assumptions describe a Poisson process. In one hour its expected count is $12$, so the count follows $\text{Pois}(12)$.
 
   # =========================================================================
   # Recall questions (3 per step: say, contrast, formula)
@@ -765,17 +765,17 @@ exercises:
     knowledge_point: cd-poisson-exponential
     difficulty: 1
     est_minutes: 1
-    prompt: In one or two sentences, how are the Poisson($\lambda$) and exponential($\lambda$) distributions connected, and what does the memoryless property of the exponential distribution mean?
+    prompt: For a Poisson process with rate $\lambda$ per minute, describe the count in one minute and the wait until the next arrival. What does it mean for the wait to be memoryless?
     rubric:
       - id: pois-exp-link
-        criterion: State that Poisson($\lambda$) counts independent arrivals per unit time at rate $\lambda$, while exponential($\lambda$) models the continuous waiting time until the next arrival.
+        criterion: State that the count in one minute follows Poisson($\lambda$) and the wait in minutes follows exponential($\lambda$).
         weight: 1
         required: true
       - id: mem-def
-        criterion: State that memorylessness means time already spent waiting does not change the distribution (or expected value) of the remaining wait.
+        criterion: State that memorylessness means time already spent waiting leaves the whole distribution of the remaining wait unchanged.
         weight: 1
         required: true
-    exemplar: For independent arrivals at steady rate $\lambda$, Poisson($\lambda$) models the count of arrivals in a unit interval and exponential($\lambda$) models the continuous waiting time until the next arrival. Memorylessness means that having already waited for some time leaves the distribution of the remaining wait unchanged.
+    exemplar: In this Poisson process, the count in one minute follows Poisson($\lambda$), and the wait in minutes follows exponential($\lambda$). Memorylessness means that having already waited for some time leaves the distribution of the remaining wait unchanged.
 
   - id: cd-recall-pois-contrast
     dimension: conceptual
@@ -785,7 +785,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 0.5
-    prompt: Events arrive independently at a steady rate $\lambda$ per minute. Which distribution models the continuous time until the next event, and what is its mean?
+    prompt: Events arrive as a Poisson process at rate $\lambda$ per minute. Which distribution models the continuous time until the next event, and what is its mean?
     options:
       - id: a
         text: Exponential($\lambda$), with mean $1/\lambda$ minutes.
@@ -812,10 +812,10 @@ exercises:
     knowledge_point: cd-poisson-exponential
     difficulty: 1
     est_minutes: 0.5
-    prompt: Write the probability $P(T \le t)$ that an exponential waiting time $T$ with rate $r$ is at most $t$ (for $r>0$ and $t>0$). Use `exp(...)` and `*` for multiplication.
+    prompt: Write the probability $P(T \le t)$ that an exponential waiting time $T$ with rate $r$ is at most $t$, for $r>0$ and $t>0$. Type `exp(z)` for $e^z$ and `*` for multiplication.
     answer: "1 - exp(-r*t)"
     variables: { "r": [0.2, 4], "t": [0.2, 4] }
-    solution: For $T\sim\text{Exp}(r)$, $P(T>t)=e^{-rt}$, so $P(T\le t)=1-e^{-rt}$.
+    solution: The exponential wait has $P(T>t)=e^{-rt}$, so $P(T\le t)=1-e^{-rt}$.
 
   # =========================================================================
   # Standalone review questions (role: review, outside lesson)
@@ -852,7 +852,7 @@ exercises:
     prompt: Support requests arrive at a help desk as a Poisson process at rate $1.5$ requests per minute. What is the probability of receiving exactly $0$ requests during a $2$-minute window? Give your answer to three decimal places and round only at the end.
     answer: 0.049787
     tolerance: { abs: 0.0005 }
-    solution: Over $2$ minutes the rate is $\lambda t = 1.5\times 2 = 3$, so $P(N_2=0)=e^{-3}\approx 0.0498$, which rounds to $0.050$.
+    solution: The expected count in $2$ minutes is $1.5\times 2 = 3$. For a $\text{Pois}(3)$ count, the chance of zero arrivals is $e^{-3}\approx 0.0498$, which rounds to $0.050$.
 
   - id: cd-review-exp-var
     dimension: math
@@ -872,7 +872,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 1
-    prompt: An image classifier assigns one photo to exactly one of $10$ mutually exclusive object classes, outputting a probability for each class. Which distribution models the predicted class of that single photo?
+    prompt: An image classifier gives probabilities for $10$ mutually exclusive classes and draws one class using those probabilities. Which distribution describes that draw?
     options:
       - id: a
         text: Categorical distribution over $10$ classes.
@@ -923,7 +923,7 @@ exercises:
     role: core
     difficulty: 2
     est_minutes: 3
-    prompt: Explain when to choose Bernoulli, categorical or binomial, how continuous and discrete uniform distributions differ, and how Poisson and exponential distributions describe the same arrival process.
+    prompt: Explain when to choose Bernoulli, categorical or binomial and how continuous and discrete uniform distributions differ. For a Poisson process of rate $\lambda$, name the distributions and their parameters for the count over time $t$ and the wait until the next arrival. Give the mean wait.
     rubric:
       - id: discrete-trials
         criterion: Explain that Bernoulli models one binary (0/1) trial, categorical models one choice among $k$ mutually exclusive classes, and binomial counts successes across $n$ independent Bernoulli($p$) trials.
@@ -934,11 +934,11 @@ exercises:
         weight: 1
         required: true
       - id: pois-exp-duality
-        criterion: Explain that for independent steady-rate arrivals at rate $\lambda$ per unit time, Poisson counts arrivals in a fixed window (mean $\lambda$ per unit time, or $\lambda t$ over a window of length $t$) while exponential models the continuous waiting time until the next arrival (mean $1/\lambda$).
+        criterion: Explain that in a Poisson process with rate $\lambda$, the count in a window of length $t$ follows Poisson($\lambda t$), and the wait until the next arrival follows exponential($\lambda$) with mean $1/\lambda$.
         weight: 1
         required: true
       - id: memoryless-extra
         criterion: Note that the exponential waiting time is memoryless, so time already waited does not change the remaining wait distribution.
         weight: 0.5
         required: false
-    exemplar: Use Bernoulli for one yes-or-no trial with success probability $p$, categorical for one draw among $k$ mutually exclusive classes whose probabilities sum to $1$, and binomial for the total number of successes in $n$ independent Bernoulli($p$) trials. A discrete uniform distribution gives equal probability $1/m$ to each of $m$ values, whereas a continuous uniform distribution on $[a,b]$ has constant density $1/(b-a)$ so probabilities are areas over sub-intervals and any single exact value has probability $0$. For independent arrivals at a steady rate $\lambda$ per unit time, Poisson models the discrete count in a fixed interval (with mean and variance $\lambda$ per unit time, or $\lambda t$ over a window of length $t$), and exponential($\lambda$) models the continuous waiting time until the next arrival (with mean $1/\lambda$ and the memoryless property).
+    exemplar: Use Bernoulli for one yes-or-no trial with success probability $p$, categorical for one draw among $k$ mutually exclusive classes whose probabilities sum to $1$, and binomial for the total number of successes in $n$ independent Bernoulli($p$) trials. A discrete uniform distribution gives equal probability $1/m$ to each of $m$ values, whereas a continuous uniform distribution on $[a,b]$ has constant density $1/(b-a)$ so probabilities are areas over sub-intervals and any single exact value has probability $0$. In a Poisson process at rate $\lambda$, the count over time $t$ follows Poisson($\lambda t$), with mean and variance $\lambda t$. The wait until the next arrival follows exponential($\lambda$), with mean $1/\lambda$ and the memoryless property.

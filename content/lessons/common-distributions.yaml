@@ -9,21 +9,21 @@ recap:
 where_this_fits: |
   ### What are common probability distributions?
 
-  A probability distribution is a rule that assigns probabilities to the possible values of a random variable. Named families such as Bernoulli, categorical, binomial, uniform, Poisson and exponential are reusable templates for recurring random processes.
+  A probability distribution tells us how likely the outcomes of a random variable are. It can give the chance of a single outcome, such as exactly two arrivals, or of a range, such as a wait between one and two minutes. Named families give us reusable models for these patterns.
 
-  Instead of building a probability table from scratch for every new problem, you match the process to a family and read off its formula, mean and variance directly. In machine learning and data systems, these six families model binary decisions, multi-class predictions, batch success counts, flat ranges, request arrivals and waiting times.
+  Instead of building a probability table from scratch, you match the process to a family and use its formulas. For numerical outcomes, those formulas can also give a mean and variance. These families model binary decisions, class predictions, batch success counts, flat ranges, request arrivals and waiting times.
 knowledge_points:
   - id: cd-bernoulli-categorical
     key_prereqs: [probability-basics, descriptive-statistics]
-    title: Model single discrete choices
+    title: Model one choice
     tldr: |
       - A Bernoulli variable records one yes-or-no trial as 1 for success and 0 for failure.
       - Its mean is the success probability p and its theoretical variance is p(1-p).
-      - A categorical variable extends this to one choice among m mutually exclusive, exhaustive classes.
+      - A categorical variable records one choice from a list that covers all possible categories.
     explain: |
       ### One yes-or-no trial
 
-      For a discrete random variable $X$, the function that maps each possible value $x$ to its probability $P(X=x)$ is called its **probability mass function**, or **PMF**. Unlike sample variance on data (which divides by $n-1$), the theoretical **variance** $\text{Var}(X)$ of a random variable is the probability-weighted average of $(X-E[X])^2$.
+      A random variable is **discrete** when its possible values can be listed one by one. Its **probability mass function**, or **PMF**, gives the chance $P(X=x)$ of each value $x$. The **variance** $\text{Var}(X)$ is the probability-weighted average of the squared distance $(X-E[X])^2$ from the mean.
 
       A **Bernoulli distribution** with parameter $p$ (where $0\le p\le 1$), written $\text{Bern}(p)$, is the distribution of a random variable $X$ taking only two values: $1$ (success) with probability $p$ and $0$ (failure) with probability $1-p$. In compact form (where $\in$ means "is in"):
 
@@ -35,7 +35,7 @@ knowledge_points:
 
       A **categorical distribution** with parameters $(p_1,p_2,\dots,p_m)$ is a discrete distribution over $m$ **mutually exclusive and exhaustive** outcomes (meaning only one occurs on each draw and they cover every possibility), where each $p_i\ge 0$ and $p_1+p_2+\dots+p_m=1$. On a single draw, outcome $i$ occurs with probability $p_i$.
 
-      For example, a support-ticket classifier (a model that predicts a label) assigns one ticket to billing, technical or general with probabilities $(0.5,0.3,0.2)$. Bernoulli is the $m=2$ special case of categorical, with $p_1=p$ and $p_2=1-p$.
+      A support-ticket classifier might give billing, technical and general probabilities $(0.5,0.3,0.2)$. The category names can stand for numbers that label them. With two categories labelled $1$ and $0$ and probabilities $p$ and $1-p$, we get a Bernoulli distribution.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 250" aria-label="Two side-by-side probability bar charts. Left: Bernoulli with p equals 0.7, showing probability 0.3 at 0 and 0.7 at 1. Right: Categorical with probabilities 0.5 for billing, 0.3 for technical, and 0.2 for general.">
@@ -65,11 +65,11 @@ knowledge_points:
       </svg>
       ```
 
-      In machine learning, a binary classifier outputs the parameter $p$ of $\text{Bern}(p)$, and a multi-class classifier outputs the vector $(p_1,\dots,p_m)$ of a categorical distribution.
+      A binary classifier can output a success probability $p$ for $\text{Bern}(p)$. A classifier with several classes can output the list of probabilities $(p_1,\dots,p_m)$ for a categorical distribution.
     worked: |
       Let's compute the mean and variance of a spam flag $X$ modelled as $\text{Bern}(0.7)$, and check a three-category ticket classifier.
 
-      1. **Check the Bernoulli probabilities.** Plugging $x=1$ and $x=0$ into $p^x(1-p)^{1-x}$ confirms the two outcomes add to 1.
+      1. **Check the Bernoulli probabilities.** Substitute $x=1$ and $x=0$ into $p^x(1-p)^{1-x}$. Their probabilities add to $1$.
          $$P(X=1)=0.7^1\times 0.3^0=0.7$$
          $$P(X=0)=0.7^0\times 0.3^1=0.3$$
 
@@ -79,7 +79,7 @@ knowledge_points:
       3. **Compute the Bernoulli variance.** Multiply $p$ by $1-p$ to measure the spread of the 0/1 flag.
          $$\text{Var}(X)=0.7\times(1-0.7)=0.7\times 0.3=0.21$$
 
-      4. **Find a missing categorical probability.** Suppose the ticket classifier assigns $p_1=0.5$ to billing and $p_2=0.3$ to technical. Because the three mutually exclusive and exhaustive probabilities must sum to 1, subtract from 1 to get the general category.
+      4. **Find a missing categorical probability.** The ticket classifier gives billing $0.5$ and technical $0.3$. The three categories cover all outcomes without overlap, so their probabilities add to $1$.
          $$p_3=1-(0.5+0.3)=0.2$$
 
       So the spam flag averages $0.7$ per post with variance $0.21$, and the ticket classifier gives a $0.2$ chance to the general category.
@@ -143,7 +143,7 @@ knowledge_points:
 
       $$E[X]=np,\qquad \text{Var}(X)=np(1-p).$$
 
-      Before applying $\text{Binom}(n,p)$, check that the trials are independent and share the same $p$. If a shared database outage makes all 10 requests in a batch fail together, the trials are dependent and the binomial formula severely underestimates the chance of 10 failures.
+      Before applying $\text{Binom}(n,p)$, check that the trials are independent and share the same $p$. Suppose all ten requests fail during an outage and all succeed otherwise. If an outage has probability $0.05$, so does ten failures. An independent model with the same individual failure probability would give $0.05^{10}$.
     worked: |
       Let's find the probability that exactly $2$ out of $4$ independent posts are flagged when each post has probability $p=0.5$, and then compute the mean and variance of the count $X$.
 
@@ -181,9 +181,9 @@ knowledge_points:
 
       ### Equal density across a continuous interval
 
-      A **continuous random variable** can take any real value in an interval $[a,b]$ (all numbers from $a$ to $b$ inclusive, with $a<b$), so we cannot list its values in a table. Instead, its **probability density function**, or **PDF**, is a nonnegative function $f(x)$ whose area over any interval gives the probability of landing in that interval, with total area $1$.
+      A waiting time can vary continuously, so a table cannot list every possible value. For the continuous models in this lesson, a **probability density function**, or **PDF**, is a nonnegative function $f(x)$. The area under it over an interval gives the probability of landing in that interval. The total area is $1$.
 
-      A **continuous uniform distribution** on $[a,b]$, written $\text{Unif}(a,b)$, is a continuous distribution with constant density across $[a,b]$ and zero outside it:
+      A **continuous uniform distribution** on $[a,b]$, with $a<b$, has constant density between $a$ and $b$ and zero density outside. We write it as $\text{Unif}(a,b)$.
 
       $$f(x)=\frac{1}{b-a}\quad\text{for }a\le x\le b$$
       $$f(x)=0\quad\text{otherwise.}$$
@@ -237,7 +237,7 @@ knowledge_points:
       4. **Compute the variance.** Square the interval width and divide by $12$.
          $$\text{Var}(X)=\frac{(6-2)^2}{12}=\frac{16}{12}=\frac{4}{3}\approx 1.33\text{ seconds}^2$$
 
-      Half of all retry delays fall between 3 and 5 seconds, centred at 4 seconds with variance $4/3$ seconds squared.
+      A retry delay has a $0.5$ chance of falling between $3$ and $5$ seconds. The distribution has mean $4$ seconds and variance $4/3$ seconds squared.
     problems:
       - cd-unif-basics
       - cd-unif-why
@@ -249,22 +249,24 @@ knowledge_points:
     key_prereqs: [probability-basics]
     title: Model arrival counts and waiting times
     tldr: |
-      - A Poisson distribution counts independent events arriving at a constant average rate lambda in a fixed interval.
-      - Its mean and variance both equal lambda.
-      - An exponential distribution models the continuous waiting time until the next arrival in that same process, with mean 1/lambda.
-      - Waiting time is memoryless: time already spent waiting does not change the distribution of the remaining wait.
+      - A Poisson process has single arrivals at a steady rate and independent counts in nonoverlapping windows.
+      - Each window's count has a Poisson distribution with equal mean and variance.
+      - Waiting times are exponential, with mean one over the arrival rate.
+      - Time already waited leaves the remaining wait distribution unchanged.
     explain: |
       ### Counting arrivals in a fixed window
 
-      A **Poisson distribution** with rate parameter $\lambda>0$, written $\text{Pois}(\lambda)$, is a discrete distribution over counts $k=0,1,2,\dots$ with PMF:
+      In a **Poisson process**, arrivals occur one at a time, counts in nonoverlapping windows are independent, and windows of equal length have the same count distribution. At a positive rate of $\lambda$ arrivals per minute, a window of $t$ minutes has expected count $m=\lambda t$.
 
-      $$P(X=k)=\frac{e^{-\lambda}\lambda^k}{k!}\quad\text{for }k=0,1,2,\dots$$
+      The count $X$ follows a **Poisson distribution** $\text{Pois}(m)$ with mean and variance both equal to $m$. For $m>0$ its PMF is
 
-      Here $e\approx 2.718$ is a fixed mathematical constant (compute $e^{-x}$ with a calculator). In the PMF, $e^{-\lambda}$ keeps the total probability equal to $1$, while $\lambda^k/k!$ peaks near $k\approx\lambda$ and shrinks quickly for large $k$. Use $\text{Pois}(\lambda)$ when independent events arrive at a steady average rate $\lambda$ per window with no fixed trial count $n$, such as API requests per minute. Standard derivations give $E[X]=\lambda$ and $\text{Var}(X)=\lambda$. At rate $\lambda$ per minute, the count in $t$ minutes follows $\text{Pois}(\lambda t)$.
+      $$P(X=k)=\frac{e^{-m}m^k}{k!}\quad\text{for }k=0,1,2,\dots$$
+
+      Here $e\approx 2.718$. When $m=0$, the count is always zero. At two arrivals per minute, the mean count for one minute is two and the mean count for three minutes is six.
 
       ### Waiting time until the next arrival
 
-      An **exponential distribution** with rate parameter $\lambda>0$, written $\text{Exp}(\lambda)$, is a continuous distribution on $t\ge 0$ with PDF $f(t)=\lambda e^{-\lambda t}$ (and $0$ for $t<0$). The area under $f$ from $0$ up to time $t$ gives the probability of an arrival within $t$ minutes:
+      In the same Poisson process, let $T$ be the wait in minutes until the next arrival. It follows an **exponential distribution** $\text{Exp}(\lambda)$ with density $f(t)=\lambda e^{-\lambda t}$ for $t\ge 0$, and zero density for $t<0$. The area from $0$ to $t$ gives the probability of an arrival within $t$ minutes.
 
       $$P(T\le t)=1-e^{-\lambda t},\qquad P(T>t)=e^{-\lambda t}\quad\text{for }t\ge 0.$$
 
@@ -314,18 +316,18 @@ knowledge_points:
 
       ### Memorylessness and limitations
 
-      Using the conditional probability formula $P(A\mid B)=P(A\text{ and }B)/P(B)$ (read "probability of $A$ given $B$") and noting that waiting more than $s+t$ automatically includes waiting more than $s$ (so "$T>s+t$ and $T>s$" is just "$T>s+t$"), $\text{Exp}(\lambda)$ is **memoryless**: for any $s,t>0$,
+      Suppose $s$ minutes pass without an arrival, so $T>s$. Waiting more than $t>0$ additional minutes means $T>s+t$. This already implies $T>s$. Conditional probability shows that the remaining wait has the distribution of a fresh wait, a property called **memorylessness**.
 
       $$P(T>s+t\mid T>s)=\frac{P(T>s+t)}{P(T>s)}=\frac{e^{-\lambda(s+t)}}{e^{-\lambda s}}=e^{-\lambda t}=P(T>t).$$
 
-      Having already waited $s$ minutes gives no extra push toward the next arrival; the remaining wait still has mean $1/\lambda$. Keep rate $\lambda$ (arrivals per minute) separate from mean wait $1/\lambda$ (minutes per arrival), and remember that traffic bursts or scheduled cron jobs break the steady, independent arrival assumption.
+      The remaining wait still has mean $1/\lambda$ minutes. Check how events arrive before using the model. If every arrival delivers a pair of items, the item count is always even. A Poisson distribution with positive mean gives an odd count a positive chance.
     worked: |
       Suppose requests arrive at an API server as a Poisson process with rate $\lambda=2$ requests per minute. Let $X$ be the count in 1 minute and $T$ be the waiting time until the next request.
 
-      1. **Find the chance of zero requests in 1 minute.** Plug $k=0$ and $\lambda=2$ into the Poisson PMF.
+      1. **Find the chance of zero requests in 1 minute.** Use $k=0$ and the expected count $m=2$.
          $$P(X=0)=\frac{e^{-2}\cdot 2^0}{0!}=e^{-2}\approx 0.135$$
 
-      2. **Find the chance of exactly 2 requests in 1 minute.** Plug $k=2$ and $\lambda=2$ into the Poisson PMF.
+      2. **Find the chance of exactly 2 requests in 1 minute.** Keep $m=2$ and use $k=2$.
          $$P(X=2)=\frac{e^{-2}\cdot 2^2}{2!}=\frac{4e^{-2}}{2}=2e^{-2}\approx 0.271$$
 
       3. **Find the mean waiting time.** Take the reciprocal of the rate $\lambda=2$ requests per minute.
@@ -347,6 +349,6 @@ summary: |
   - A $\text{Bern}(p)$ variable models one $0/1$ trial with mean $p$ and variance $p(1-p)$; a categorical distribution extends this to $m$ mutually exclusive and exhaustive outcomes with probabilities summing to $1$.
   - A $\text{Binom}(n,p)$ variable counts successes in $n$ independent $\text{Bern}(p)$ trials, with PMF $P(X=k)=\binom{n}{k}p^k(1-p)^{n-k}$, mean $np$ and variance $np(1-p)$.
   - A discrete uniform variable gives $1/m$ to each of $m$ outcomes, while $\text{Unif}(a,b)$ has constant PDF $f(x)=1/(b-a)$ on $[a,b]$, mean $(a+b)/2$ and variance $(b-a)^2/12$.
-  - A $\text{Pois}(\lambda)$ variable counts independent steady-rate arrivals with PMF $e^{-\lambda}\lambda^k/k!$ and mean and variance $\lambda$; the waiting time between arrivals is $\text{Exp}(\lambda)$ with $P(T>t)=e^{-\lambda t}$, mean $1/\lambda$, variance $1/\lambda^2$ and the memoryless property.
+  - A Poisson process with rate $\lambda>0$ gives a $\text{Pois}(\lambda t)$ count over a window of length $t$, with mean and variance $\lambda t$. The wait until the next arrival follows $\text{Exp}(\lambda)$ with $P(T>t)=e^{-\lambda t}$ for $t\ge 0$, mean $1/\lambda$, variance $1/\lambda^2$ and the memoryless property.
 
   **Next:** In the covariance lesson, we move from one random variable at a time to pairs and vectors of random variables, measuring how two quantities vary together.
