@@ -616,7 +616,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A story generator receives a 5-token prompt and continues it until prompt and continuation total 12 tokens. Count one next-token forward computation per emitted token, including the computation on the prompt that predicts the first new token. How many next-token forward computations are needed?"
+    prompt: "A story generator receives a 5-token prompt. It samples tokens autoregressively until the prompt and continuation total 12 tokens, then stops without a separate end token. Starting with the computation on the prompt, how many next-token forward computations does it need?"
     answer: 7
     tolerance:
       abs: 0.5
