@@ -272,9 +272,21 @@ terms:
       introduced_by: [offline-rl],
     }
   - {
+      id: distribution-shift,
+      label: "Distribution shift",
+      match: ['\bdistribution shifts?\b'],
+      introduced_by: [offline-rl],
+    }
+  - {
       id: offline-policy-constraint,
       label: "Policy constraint",
       match: ['\bpolicy constraints?\b'],
+      introduced_by: [offline-rl],
+    }
+  - {
+      id: behaviour-cloning,
+      label: "Behaviour cloning",
+      match: ['\bbehaviou?r cloning\b'],
       introduced_by: [offline-rl],
     }
   - {
