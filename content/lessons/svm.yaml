@@ -8,16 +8,16 @@ recap:
 where_this_fits: |
   ### What is a support vector machine?
 
-  A **support vector machine** (SVM) is a classifier that learns a decision boundary by aiming for a wide gap between two classes. We call the boundary linear if it divides a two-feature plot with a straight line. The predicted class changes across that line.
+  A **support vector machine** (SVM) is a classifier trained to leave a wide gap between two classes, with a decision boundary in the middle. A linear SVM uses a straight line when there are two features, one on each axis. The predicted class changes across that line.
 
-  Both logistic regression and a linear SVM can use a straight line. The SVM's training rule explicitly rewards a line with more room around it, so an example farther from the line can change more before its prediction flips. If the two classes overlap in the plot, the SVM can still train by counting examples that fall inside the gap toward its loss.
+  Like logistic regression at a probability cutoff of 0.5, a linear SVM can use a score of zero as its boundary. The SVM rewards a boundary with room around it, so feature values can change a little without flipping the prediction. When classes overlap, the training loss measures how much each point falls short of its class's edge. This includes points in the gap and points on the wrong side.
 knowledge_points:
   - id: svm-score-distance
     key_prereqs: [logistic-regression, vectors]
     title: Find the distance to the boundary
     tldr: |
       - The decision boundary is where the model's score is zero.
-      - Multiplying the score by the true label tells us whether the input is on the correct side.
+      - With labels −1 and +1, multiplying the score by the true label tells us which side the input is on.
       - Divide that product by the length of the weight vector to get a distance that is positive on the correct side and negative on the wrong side.
     explain: |
       ### Which class does the score predict?
@@ -26,29 +26,29 @@ knowledge_points:
 
       $$z(\mathbf x)=\mathbf w\cdot\mathbf x+b.$$
 
-      Here $\mathbf x$ is the input vector, $\mathbf w$ holds the weights, and $b$ is the bias. The **decision boundary** is where the score is zero. We predict $-1$ for a negative score and $+1$ otherwise.
+      Here $\mathbf x$ is the input vector, $\mathbf w$ holds the weights, and $b$ is the bias. The **decision boundary** is where the score is zero. We name the classes $-1$ and $+1$ and predict using the score's sign. At zero, we pick $+1$ to break the tie.
 
       ### From scores to distances
 
-      The **functional margin** uses the score function. Multiply its output by the true label $y$, which is $+1$ or $-1$. If the label and score agree in sign, the product is positive.
+      The **functional margin** of a labeled example is its score times its true label $y$. It is positive when the label and score agree in sign.
 
       $$m=y\,z(\mathbf x).$$
 
       For example, label $-1$ and score $-2$ give $(-1)\times(-2)=2$. A negative margin means the point is on the wrong side. A margin of zero puts it on the boundary.
 
-      The **geometric margin** is the shortest distance to the boundary, given the sign of the functional margin. This path is at right angles to the boundary. All-zero weights give a constant score with no separating line. With a nonzero weight vector,
+      The **geometric margin** is the shortest distance to the boundary, with a minus sign if the example is on the wrong side. The shortest path is perpendicular to the boundary, meaning it meets the line at a right angle. All-zero weights give the same prediction everywhere. With a nonzero weight vector of length $\|\mathbf w\|$,
 
       $$d=\frac{m}{\|\mathbf w\|}.$$
 
-      A move along the boundary leaves the score unchanged, so its dot product with the weights is zero. Its projection onto the weight vector is zero, so the two directions meet at right angles. The shortest path follows the weights or their reverse. One unit along the weights has dot product $\|\mathbf w\|\times1$, so dividing by $\|\mathbf w\|$ converts score units to distance.
+      Subtract the scores at two inputs. The bias cancels, so the change is the dot product of $\mathbf w$ with the move between inputs. Along the line, the score change and hence the move's projection onto $\mathbf w$ are zero. So the weight vector points perpendicular to the line. A one-unit move in that direction raises the score by $\|\mathbf w\|\times1$, which is why we divide by the weight length to recover the distance.
 
-      We can double the weights and bias without moving the line. The functional margin and weight length both double, leaving their ratio unchanged. We'll use this freedom to compare lines in the next step.
+      Doubling the weights and bias doubles the functional margin and weight length. Their ratio and the line stay fixed.
 
-      ### A line for support tickets
+      ### Classify requests for help
 
       A support ticket is a request for help. Let $x_1$ count phrases flagged for review, such as “account locked,” and let $x_2$ count replies. Label $+1$ means the ticket needs a specialist, so we escalate it. Label $-1$ means it stays in the standard queue.
 
-      With weights $(2,0)$ and bias $-8$, four flagged phrases give score zero. The reply count has weight zero, so it makes no difference to the score. The diagram marks the shortest path for a ticket with seven flagged phrases and two replies.
+      Take weights $(2,0)$ and bias $-8$ as an example. Four flagged phrases give score zero, and replies have weight zero. The diagram marks the shortest path for a ticket with seven flagged phrases and two replies.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 215" aria-label="A ticket that needs escalation has seven flagged phrases and two replies. Moving horizontally to four flagged phrases reaches the vertical decision boundary.">
@@ -102,9 +102,9 @@ knowledge_points:
     explain: |
       ### Which line leaves more room?
 
-      A **hard-margin SVM** chooses the separating boundary with the largest **margin**, the perpendicular distance to the nearest training example. “Hard” means that every example must be strictly on its correct side. We measure the gap with a band centered on the line so its width reflects the room available on both sides. The nearest point sets how far from the line we can place each edge of that band.
+      A **hard-margin SVM** chooses the separating boundary with the largest **margin**. The margin of a boundary is the smallest geometric margin among its training examples. “Hard” means every example must be strictly on its correct side. To measure room on both sides, take the smaller distance even if one side has more room. Draw both edges at that distance, so the whole gap is twice as wide.
 
-      Tickets at $(1,1)$ and $(2,2)$ stay in the standard queue. Tickets at $(6,2)$ and $(7,3)$ need escalation. The solid line at four flagged phrases separates them. The dashed lines show the edges two units away. If we moved the boundary to three flagged phrases, $(2,2)$ would leave only one unit of room, so the whole band would have to be narrower.
+      Now use a training set of four tickets. Those at $(1,1)$ and $(2,2)$ stay in the standard queue, and those at $(6,2)$ and $(7,3)$ need escalation. The solid line at four flagged phrases separates them. The dashed lines show the edges two units away. At three flagged phrases, the line could leave only one unit of room beside $(2,2)$, so the gap would be narrower.
 
       The **support vectors** of a hard-margin SVM are the training vectors at the gap's edges. Here the vectors are pairs of ticket counts. Rings mark the two that set the size of the gap.
 
@@ -140,19 +140,19 @@ knowledge_points:
 
       ### A rule for choosing weights
 
-      The same line can have many score scales because we can multiply both the weights and bias by the same positive number. To compare weight lengths fairly, we fix the scale so the nearest ticket has functional margin $1$. Thus $m_i\ge1$ for each training ticket $i$, where $m_i$ is its functional margin.
+      For a fixed line, we divide every functional margin by the same weight length to get geometric margins. The closest ticket therefore has the smallest functional margin. Divide the weights and bias by that positive margin to make it $1$. The line stays in place, and $m_i\ge1$, where $m_i$ is the functional margin of ticket $i$.
 
-      That nearest ticket's distance is $1/\|\mathbf w\|$. At this distance on either side, the score differs from zero by exactly $1$, so the edges have scores $+1$ and $-1$. Shorter weights give a wider gap at this scale. Squaring the length and multiplying by one half keep the same order. The requirement $m_i\ge1$ is a **constraint** every candidate must meet.
+      Now every candidate line has nearest distance $1/\|\mathbf w\|$, so comparing weight lengths is enough. At the edges the scores are $+1$ and $-1$. Squaring and halving the length give a sum of squares with a simple derivative, while the shortest weight vector still gives the widest gap. The requirement $m_i\ge1$ is a **constraint** on the weights and bias.
 
       $$\text{Minimize } \tfrac12\|\mathbf w\|^2 \quad \text{with } m_i\ge1\text{ for all }i.$$
 
       ### When no line separates the classes
 
-      Two tickets can have identical features and opposite labels. Their scores must match, so no boundary can put them strictly on opposite sides. The hard-margin requirements cannot both hold. We can handle this case by charging for violations, which is the next step.
+      Two tickets can have identical features and opposite labels. Their scores match, so no boundary can put them strictly on opposite sides. At least one ticket fails the hard-margin requirement. The next step charges for such violations.
     worked: |
       Let's find the hard-margin boundary for the four tickets in the diagram.
 
-      1. **Find a limit on the margin.** Join $(2,2)$ and $(6,2)$ with a horizontal segment. It is four units long because the reply counts match. The line must cross this segment to put the tickets on opposite sides. Wherever it crosses, the two distances along the segment add to four, so the smaller is at most two. The shortest path from that ticket to the line can only be as long or shorter.
+      1. **Show that the margin is at most two.** Look at the two ringed tickets, $(2,2)$ and $(6,2)$. Any separator must cross the four-unit segment between them. At least one ticket is within two units of that crossing along the segment. Its perpendicular path to the line is at most that long, even if the line tilts.
 
          $$\frac{6-2}{2}=2.$$
 
@@ -160,7 +160,7 @@ knowledge_points:
 
          $$x_1=\frac{2+6}{2}=4.$$
 
-      3. **Give the nearest tickets functional margin one.** A phrase weight of $1/2$ changes the score by one over two units. We give replies weight zero because the line is vertical, and set the bias to $-2$ so four phrases score zero. Then six phrases score $+1$ and two score $-1$.
+      3. **Give the nearest tickets functional margin one.** We want the score to rise by one when the phrase count increases by two, so its weight is $1/2$. Give replies weight zero because the line is vertical. Set the bias to $-2$ so four phrases score zero. Then six phrases score $+1$ and two score $-1$.
 
          $$z(\mathbf x)=\frac{x_1-4}{2}.$$
 
@@ -178,12 +178,12 @@ knowledge_points:
     tldr: |
       - Overlapping classes can make perfect separation impossible.
       - An example can be on the correct side and still sit inside the gap.
-      - Training can allow this by charging for how far each example falls short of its class's edge.
+      - Training can allow this by charging for a shortfall in the example's margin score.
       - That cost lets the model trade a wider gap against smaller penalties.
     explain: |
       ### A price for falling short
 
-      The **hinge loss** for a training example measures how much its functional margin $m$ falls below $1$. Once $m$ reaches $1$ or more, the loss is zero.
+      The **hinge loss** for a training example measures how much its functional margin $m$ falls below $1$. We still use $1$ for the class's edge, but now treat it as a target. A point that reaches or passes the target has zero loss.
 
       $$L=\max(0,1-m).$$
 
@@ -218,7 +218,7 @@ knowledge_points:
 
       $$J=\tfrac12\|\mathbf w\|^2+C\sum_i L_i.$$
 
-      With a nonzero weight vector, each edge is $1/\|\mathbf w\|$ from the boundary, so shorter weights leave a wider gap. A larger $C$ makes shortfalls more costly relative to the weight term. We can try different settings of $C$ and compare their predictions on data held out from training.
+      The bias affects hinge loss through each ticket's score. With a nonzero weight vector, each edge is $1/\|\mathbf w\|$ from the boundary, so shorter weights leave a wider gap. A larger $C$ makes shortfalls more costly relative to the weight term. We can try several settings and compare how many predictions they get right on held-out data.
 
     worked: |
       Add a ticket that should stay in the standard queue, with six flagged phrases and two replies. It has the same features as a ticket for escalation. Let's use the previous score rule $z(\mathbf x)=(x_1-4)/2$ for both tickets.
@@ -235,16 +235,18 @@ knowledge_points:
 
          $$L_{\text{standard}}=\max(0,1-(-1)\times1)=2.$$
 
-      4. **Compare with a wider gap.** The first rule has weight $1/2$, so its weight cost is $\tfrac12(1/2)^2=1/8$. The four original tickets reach or pass their edges, so total hinge loss is $2$. Try $z(\mathbf x)=(x_1-5)/4$ instead. The weight falls to $1/4$, with cost $1/32$. The five hinge losses, in the order $(1,1)$, $(2,2)$, the two escalation tickets, and the new ticket, add up to
+      4. **Compare with a wider gap.** The first rule has weight $1/2$, so its weight cost is $\tfrac12(1/2)^2=1/8$. Only the new ticket pays hinge loss, giving a total of $2$. Try $z(\mathbf x)=(x_1-5)/4$. This puts the boundary at five flagged phrases, with edges at one and nine. The weight cost drops to $1/32$. On the ticket with two phrases and label $-1$, the score is $-3/4$ and the loss is $1/4$. In phrase-count order for the original four tickets, followed by the new one, the losses sum to
 
          $$0+\tfrac14+\tfrac34+\tfrac12+\tfrac54=\tfrac{11}{4}.$$
+
+      Here is the total training cost for each rule at two values of $C$.
 
       | Setting | First rule | Wider rule |
       | --- | --- | --- |
       | $C=1/16$ | $1/4$ | $13/64$ |
       | $C=1/4$ | $5/8$ | $23/32$ |
 
-      For example, the first total in the table is $1/8+(1/16)\times2=1/4$. At that value of $C$, the wider rule wins because of its smaller weight cost. At $C=1/4$, the first rule wins because its hinge loss is smaller.
+      The first total is $1/8+(1/16)\times2=1/4$. At that value of $C$, the wider rule costs less because of its smaller weight cost. At $C=1/4$, the first rule costs less because its hinge loss is smaller. The comparison shows how $C$ changes which rule training prefers.
     problems:
       - svm-soft-basics
       - svm-soft-self
@@ -258,4 +260,4 @@ summary: |
   - A hard-margin SVM maximizes the smallest distance to the training examples while separating the classes. In the ticket example, the support vectors sit at the edges of the gap.
   - A soft-margin SVM minimizes $\tfrac12\|\mathbf w\|^2+C\sum_i L_i$, where each $L_i=\max(0,1-m_i)$ charges for a shortfall below $1$.
 
-  **Next:** In Kernels, we'll see how changing the features can turn a straight boundary into a curved one in the original inputs.
+  **Next:** In the Kernels lesson, we'll see how an SVM can learn a curved boundary.
