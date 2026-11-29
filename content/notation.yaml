@@ -700,6 +700,12 @@ terms:
       introduced_by: [bias-variance],
     }
   - {
+      id: observation-noise,
+      label: "observation noise",
+      match: ['\bobservation noise\b'],
+      introduced_by: [bias-variance],
+    }
+  - {
       id: irreducible-error,
       label: "irreducible error",
       match: ['\birreducible error\b'],
