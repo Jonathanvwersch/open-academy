@@ -19,7 +19,7 @@ knowledge_points:
     tldr: |
       - A base model only continues text, so we write the task as the start of a text.
       - We stop that text exactly where the answer should begin.
-      - We call a prompt with an instruction but no solved examples a zero-shot prompt. Reading it never changes the model's weights.
+      - We call a prompt that describes the task in words but gives no solved examples a zero-shot prompt. Reading it never changes the model's weights.
     explain: |
       ### Turning a task into text
 
@@ -50,11 +50,11 @@ knowledge_points:
 
       ### Prompts and zero-shot prompting
 
-      A **prompt** is the text given to a language model as the start of its input, which the model then extends by autoregressive generation. **Prompting** means specifying a task through the prompt alone, so that the continuation is the answer. A **zero-shot prompt** gives a plain-English instruction describing the task and the new input, with no solved examples.
+      A **prompt** is the text given to a language model as the start of its input, which the model then extends by autoregressive generation. **Prompting** means specifying a task through the prompt alone, so that the continuation is the answer. A **zero-shot prompt** describes the task in words, with an instruction or a cue, followed by the new input, with no solved examples, called shots.
 
-      Stanford's CS224N course shows an early case. GPT-2, the smaller OpenAI model released before GPT-3, was asked for a summary by giving it a news article followed by "TL;DR:", which stands for "too long, didn't read" and often comes before a short summary in text on the web.
+      Stanford's CS224N course on language models shows an early zero-shot cue. GPT-2, an earlier, smaller OpenAI model, was given a news article followed by "TL;DR:". This cue, short for "too long, didn't read", often comes before a summary on the web, so the model continued with one.
 
-      Be careful not to think the instruction trains the model. Reading a prompt only runs the model forward to predict tokens. Nothing is compared with a target and no weight is updated, so once the prompt is gone the model is exactly as it was.
+      The instruction does not train the model. Reading a prompt only runs the model forward to predict tokens. Nothing is compared with a target and no weight is updated, so once the prompt is gone the model is exactly as it was.
 
       ### Limitations
 
@@ -68,7 +68,7 @@ knowledge_points:
       2. **Add the input and stop where the answer begins.** We put the review on the next line and end with a label slot, so the next token the model predicts is the label.
          We write `Review: The film was a delight.` on the next line and `Sentiment:` on the line after it.
 
-      3. **Read the continuation with greedy decoding.** Suppose the model's next-token probabilities after this prompt are $0.6$ for "positive", $0.3$ for "negative" and $0.05$ for "The", and every other token in the vocabulary shares the remaining $0.05$. Greedy decoding takes the most probable token.
+      3. **Read the continuation with greedy decoding.** Suppose the model's next-token probabilities after this prompt are $0.6$ for "positive", $0.3$ for "negative" and $0.05$ for "The", the likeliest other token, and every other token in the vocabulary shares the remaining $0.05$. Greedy decoding writes the token whose probability is highest.
          $$\max(0.6,\ 0.3,\ 0.05)=0.6\ \Rightarrow\ \text{positive}$$
 
       The model has labelled the review without any training on this task. To label another review, we change only the middle line and run the model again with the same weights.
@@ -119,13 +119,13 @@ knowledge_points:
       </svg>
       ```
 
-      Each labelled review, in blue, is a **demonstration**: one solved example of the task, made of an input, here a review, followed by its correct output, here its label. A **few-shot prompt** contains $K$ demonstrations and then one more input whose output the model must supply, often after an instruction. With $K=1$ it is a **one-shot** prompt, and $K=0$ gives the zero-shot prompt from the last step.
+      Each labelled review, in blue, is a **demonstration**: one solved example of the task, made of an input, here a review, followed by its correct output, here its label. A **few-shot prompt** contains $K$ demonstrations and then one more input whose output the model must supply, often after an instruction. With $K=1$ it is a **one-shot** prompt, with $K=2$ two-shot, and $K=0$ gives the zero-shot prompt from the last step.
 
       ### Learning from the prompt
 
-      When a model does a task by following the instruction or demonstrations in its input, we call it **in-context learning**. It happens while the model reads the prompt, during the forward pass. CS224N uses this name "to stress that no gradient updates are performed". **Fine-tuning** instead trains a pretrained model further on labelled examples, which updates the weights. The GPT-3 paper notes it typically uses thousands to hundreds of thousands of them.
+      When a model does a task by following the instruction or demonstrations in its input, we call it **in-context learning**. It happens while the model reads the prompt, during the forward pass. CS224N uses this name "to stress that no gradient updates are performed". **Fine-tuning** instead trains a pretrained model further on labelled examples, which updates the weights. The GPT-3 paper notes fine-tuning typically uses thousands to hundreds of thousands of them.
 
-      The demonstrations fix the format too. Both demonstrations end with one lowercase word, so a single lowercase word is the natural continuation of the new example.
+      The demonstrations set the format too. Both demonstrations end with one lowercase word, so a single lowercase word is the natural continuation of the new example.
 
       Be careful not to think the model remembers the demonstrations afterwards. The next prompt needs them again.
 
@@ -148,7 +148,7 @@ knowledge_points:
       3. **Check our two-shot prompt.** With $K=2$ the total is comfortably inside the window.
          $$10+2\times12+10+1=45\le64$$
 
-      So this model could take one more demonstration but not two. The Python code below builds the two-shot prompt as a string. A string in quotes beginning with `f`, such as `f"Review: {review}"`, puts the value of `review` where the braces are. `examples` is a list of pairs, and `for review, label in examples:` takes the two parts of each pair in turn. `lines.append(...)` adds a string to the end of the list `lines`. `\n` starts a new line, and `"\n".join(lines)` joins the strings in `lines` with a new line between each pair.
+      So this model could take one more demonstration but not two. The Python code below builds the two-shot prompt as a string. A string in quotes beginning with `f`, such as `f"Review: {review}"`, puts the value of `review` where the braces are. `examples` is a list of pairs, and `for review, label in examples:` takes the two parts of each pair in turn. `lines.append(...)` adds a string to the end of the list `lines`. `\n` starts a new line, and `"\n".join(lines)` joins the strings in `lines`, putting a new line between neighbouring strings.
 
       ```python
       instruction = "Decide whether each review is positive or negative."
@@ -200,7 +200,7 @@ knowledge_points:
 
       ### Longer answers score lower
 
-      Every factor is at most $1$, so each extra token can only shrink the product, and the comparison leans towards short answers. To remove this bias, the GPT-3 paper compared the probability per token for most tasks. We measure it as the **per-token score** $s$, the average of the tokens' natural logarithms. Since $\ln(ab)=\ln a+\ln b$, the logarithm turns the product into a sum, and dividing by $m$ makes it a per-token average:
+      Every factor is at most $1$, so each extra token can only shrink the product, and the comparison leans towards short answers. To remove this bias, the GPT-3 paper normalised the probability by the number of tokens on most tasks. We use the **per-token score** $s$, the average natural logarithm of the tokens' probabilities. Since $\ln(ab)=\ln a+\ln b$, the logarithm turns the product into a sum, and dividing by $m$ makes it a per-token average:
 
       $$s=\frac{1}{m}\sum_{j=1}^{m}\ln p(y_j\mid x,y_1,\dots,y_{j-1}).$$
 
@@ -232,7 +232,7 @@ knowledge_points:
 
       The per-token score chooses "not great", which suits this review, while the raw product would have chosen "great" just because it's shorter.
 
-      In the code below, the dictionary `options` maps each answer to its list of token probabilities, and `.items()` gives each answer with its list. `sum(log(p) for p in probs)` adds the natural logarithm of every probability in the list, and `len(probs)` counts the tokens. `None` is Python's value for "nothing yet", so the first answer always becomes the best so far, and the loop then keeps the answer with the highest score. `:.2f` prints a number rounded to two decimal places.
+      In the code below, the dictionary `options`, a Python lookup table from keys to values, maps each answer to its list of token probabilities, and `.items()` gives each answer with its list. `sum(log(p) for p in probs)` adds the natural logarithm of every probability in the list, and `len(probs)` counts the tokens. `None` is Python's value for "nothing yet", so the first answer always becomes the best so far, and the loop then keeps the answer with the highest score. `:.2f` prints a number rounded to two decimal places.
 
       ```python
       from math import log
@@ -281,11 +281,11 @@ knowledge_points:
 
       ### What to do about it
 
-      We test a prompt the way we test a model. We keep some labelled examples out of the prompt and measure accuracy on them, since they play the part of held-out test text. A few wordings and orders can be compared this way.
+      We test a prompt the way we test a model. We keep some labelled examples out of the prompt and measure accuracy on them, since they play the part of held-out test text. We can compare a few wordings and orders this way. Choosing the best one on these examples makes its score a little optimistic, so check the chosen prompt again on fresh labelled examples.
 
-      A **benchmark** is a published test set used to compare models, and public benchmarks need care. The GPT-3 paper checked for contamination, meaning test questions that also appeared in the pretraining text. A model that has seen the answers can score higher than its real ability.
+      A **benchmark** is a published test set used to compare models, and public benchmarks carry an extra risk. The GPT-3 paper checked for contamination, meaning test questions that also appeared in the pretraining text. A model that has seen the answers can score higher than its real ability.
 
-      When we have many labelled examples and many predictions to make, fine-tuning on the examples is usually the better choice, since it usually scores higher and each prediction no longer needs the long prompt.
+      When we have many labelled examples and many predictions to make, fine-tuning on the examples is usually the better choice, since it tends to score higher and each prediction no longer needs the long prompt.
     worked: |
       Let's compare two orders of the same $10$ demonstrations in our review prompt, using $20$ labelled reviews kept out of the prompt, and then count the reading cost. We run the model with each order on the $20$ reviews and count the correct labels. Order A gets $15$ right and order B gets $12$.
 
@@ -298,7 +298,7 @@ knowledge_points:
       3. **Count the prompt tokens read.** The prompt, demonstrations included, is $500$ tokens, and every one of $1000$ new reviews needs a prediction, so the prompt is read $1000$ times. The model does work for every token it reads, so we measure the cost in tokens read.
          $$1000\times500=500{,}000$$
 
-      Changing only the order moved accuracy from $60\%$ to $75\%$, a difference of $15$ percentage points. The cost of the prompt also grows with every prediction. Both are reasons to measure a prompt before relying on it.
+      Changing only the order moved accuracy from $60\%$ to $75\%$, a difference of $15$ percentage points, or $15$ more correct labels per $100$. The cost of the prompt also grows with every prediction. Both are reasons to measure a prompt before relying on it.
     problems:
       - pr-limits-basics
       - pr-limits-self-explain
@@ -310,7 +310,7 @@ knowledge_points:
       - pr-limits-choose
 final: pr-explain-prompt
 summary: |
-  - A prompt is the start of a language model's input. Prompting specifies a task in that text so that the continuation is the answer, and a zero-shot prompt does it with an instruction and no solved examples.
+  - A prompt is the start of a language model's input. Prompting specifies a task in that text so that the continuation is the answer, and a zero-shot prompt does it with an instruction or cue and no solved examples.
   - A few-shot prompt places $K$ demonstrations, each an input and its correct output, before the new input. They show the task and the answer format, and the model uses them in context during the forward pass with no weight updates, within the limit $I+Kd+q+a\le n_{\text{ctx}}$.
   - To choose among known answers, compute each answer's probability as the product of its tokens' next-token probabilities. Because that favours short answers, compare the per-token score $s=\frac{1}{m}\sum_{j}\ln p(y_j\mid x,y_1,\dots,y_{j-1})$ instead.
   - Prompt results can change with wording and example order, the prompt is re-read for every prediction, and prompting usually performs worse than fine-tuning, so measure prompts on held-out labelled examples and watch for benchmark contamination.
