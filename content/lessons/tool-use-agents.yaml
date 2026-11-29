@@ -1,0 +1,200 @@
+concept: tool-use-agents
+version: 1
+objective: "**Goal:** Trace how a language model chooses a tool call, how the application returns its result, and how ReAct uses that result to choose another call or answer."
+recap:
+  - concept: sft
+    text: "Supervised fine-tuning changes a pretrained model’s weights using example requests paired with desired responses, so it can learn to produce responses in the demonstrated format."
+where_this_fits: |
+  ### What is a language-model agent?
+
+  A language-model agent is a system that uses a language model to choose actions based on its task and the results it has seen. The application is the program around the model. It offers **tools**, or functions the model can ask it to run, such as a search or a calculation.
+
+  Suppose someone asks which release added a feature to a software library, a collection of reusable code. That release, or published version, could be newer than the model's training data. The model can ask the application to search the current documentation and open the page it finds.
+knowledge_points:
+  - id: tool-use-choose-call
+    title: Choose a tool and its inputs
+    key_prereqs: [sft]
+    tldr: |
+      - A tool is a function the application makes available to the model.
+      - The model can ask the application to run a tool by naming it and giving its inputs.
+      - Pick the tool and inputs that will get the information the request needs.
+    explain: |
+      ### Name the function and its inputs
+
+      A **tool call** is a request from the model for the application to run a named function, or tool, with specified inputs. Those inputs are the call's **arguments**. The request tells the application which job to do and what information to use.
+
+      Suppose our application answers questions about a library's documentation. It offers `find_page`, which looks for an exact phrase and returns a page name, and `read_page`, which takes a page name and returns that page's text. We'll ask about vector caching, a feature that saves vectors so they can be reused. We write `find_page("vector caching")` as shorthand for the request. The name before the parentheses selects the tool. The quotes mark the text to search for. The application can have the model output these details in a format with one labeled entry for the name and another for the argument.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 186" aria-label="The user asks which release added vector caching. The model proposes a call and passes it to the application. The application runs the named tool with the supplied phrase.">
+        <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" text-anchor="middle" fill="#171717">
+          <rect x="10" y="5" width="300" height="35" rx="5" fill="#d4d4d4"/>
+          <text x="160" y="28">Which release added vector caching?</text>
+          <path d="M160 43 V61 M155 55 L160 61 L165 55 M160 114 V132 M155 126 L160 132 L165 126" fill="#737373" stroke="#737373" stroke-width="2"/>
+          <rect x="10" y="64" width="300" height="47" rx="5" fill="#f59e0b"/>
+          <text x="160" y="83">Model proposes a call</text>
+          <text x="160" y="102">find_page("vector caching")</text>
+          <rect x="10" y="135" width="300" height="38" rx="5" fill="#d4d4d4"/>
+          <text x="160" y="159">Application runs the function</text>
+        </g>
+      </svg>
+      ```
+
+      ### Give the model tool descriptions
+
+      A **prompt** is the input we give the model when we ask it to produce an output. It can include descriptions such as “find_page takes a phrase and returns a page name” and an example of when to use each tool. The model can use these to choose between searching by topic and reading a page by name.
+
+      An example in the prompt can pair “Find a page about vector caching” with `find_page("vector caching")` to guide the current request. The same pair can be used in supervised fine-tuning to teach the format during training. There the call is the desired model response, and training adjusts the weights to make responses like it more likely.
+    worked: |
+      Let's choose a first call for “Which release added vector caching?” We have a feature name and haven't been given a page name.
+
+      1. **Identify the information we need.** The answer should come from the documentation. First we need to locate a page about the feature.
+      2. **Match that job to a tool.** Use `find_page` because it accepts a phrase. We'll use `read_page` once we have an exact page name.
+      3. **Supply the phrase.** The feature name gives the tool something specific to search for. The call is `find_page("vector caching")`.
+
+      The model has selected the search tool and the phrase to search for. The application can now run the search.
+    problems:
+      - tua-call-basics
+      - tua-call-self-explain
+      - tua-call-argument
+      - tua-call-sft-example
+      - tua-call-prompt-example
+      - tua-call-wrong-tool
+      - tua-call-transfer
+  - id: tool-use-return-result
+    title: Use the tool result
+    key_prereqs: [sft]
+    tldr: |
+      - The application runs the function and gives its result back to the model.
+      - The result becomes part of the input the next time the application asks the model what to do.
+      - A lookup that finds no match still returns a result, and we still need evidence for an answer.
+    explain: |
+      ### Give the result back to the model
+
+      An **observation from a tool** is the result the application returns to the model after running a tool call. For example, our search for “vector caching” could return the page name “Cache guide”. The model can then use that page name as an argument to `read_page`.
+
+      The **history** is the list of entries so far, such as the user's request, the model's call and the observation. As with the speaker labels in supervised fine-tuning, the application marks where each message came from. In our example the “call” label marks the model's request to search, and the “observation” label marks the page name returned by the search. The model receives both before it chooses what to do next.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 182" aria-label="The model sends a call for vector caching to the application. The application runs find_page and sends the observation Cache guide back to the model.">
+        <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#171717">
+          <rect x="5" y="8" width="310" height="33" rx="5" fill="#d4d4d4"/>
+          <text x="160" y="29">Model</text>
+          <path d="M21 43 V134 M17 129 L21 134 L25 129" fill="#f59e0b" stroke="#f59e0b" stroke-width="3"/>
+          <text x="32" y="63" text-anchor="start">Call</text>
+          <text x="32" y="81" text-anchor="start">find_page("vector caching")</text>
+          <path d="M299 134 V43 M295 48 L299 43 L303 48" fill="#10b981" stroke="#10b981" stroke-width="3"/>
+          <text x="288" y="102" text-anchor="end">Observation</text>
+          <text x="288" y="120" text-anchor="end">Cache guide</text>
+          <rect x="5" y="137" width="310" height="33" rx="5" fill="#d4d4d4"/>
+          <text x="160" y="158">Application runs find_page</text>
+        </g>
+      </svg>
+      ```
+
+      ### Keep track of what the lookup found
+
+      The worked example below uses a dictionary, a Python table that pairs each search phrase with a page name. A successful search returns a page name. A missing phrase returns Python's `None` value to indicate that there's no match.
+
+      Be careful when a search returns no match. The wording may have been a poor fit for the search. With that observation, the model can try a new phrase or say it couldn't verify the answer.
+    worked: |
+      Let's follow the application side of one search. We'll use an invented documentation collection with one entry.
+
+      1. **Set up the search.** The dictionary pairs “vector caching” with “Cache guide”. Calling `pages.get(phrase)` returns the page name for that phrase, or `None` if the phrase is missing.
+      2. **Run the requested call.** The code uses a sample dictionary `call` with the tool name and phrase already filled in. In the app these entries come from the model output. The application checks the tool name, then passes the phrase to the matching function.
+      3. **Record what came back.** The application adds the new observation to the history after the earlier messages. In the code, parentheses group each entry's label and value.
+
+      The final entry is `("observation", "Cache guide")`. The model can now ask to read that page, whose name came from the search.
+
+      To teach this next action during supervised fine-tuning, use the history as the example input and `read_page("Cache guide")` as the desired response. That response shows the model how to use the page name it received.
+
+      Run the full example to see the observation. The `[-1]` index selects the last entry in the history.
+
+      ```python
+      pages = {"vector caching": "Cache guide"}
+
+      def find_page(phrase):
+          return pages.get(phrase)
+
+      call = {"tool": "find_page", "phrase": "vector caching"}
+      if call["tool"] == "find_page":
+          result = find_page(call["phrase"])
+
+      history = [
+          ("user", "Which release added vector caching?"),
+          ("call", call),
+      ]
+      history.append(("observation", result))
+      print(history[-1])
+      # ('observation', 'Cache guide')
+      ```
+    problems:
+      - tua-result-basics
+      - tua-result-self-explain
+      - tua-result-log
+      - tua-result-python
+      - tua-result-no-match
+      - tua-result-prompt
+      - tua-result-transfer
+  - id: tool-use-plan-next
+    title: Decide what to do next
+    key_prereqs: [sft]
+    tldr: |
+      - ReAct is a method that mixes short written plans with tool calls and their results.
+      - After a result arrives, the model can keep its plan or change the next call.
+      - Answer when the evidence supports the answer, and report when it is still missing.
+    explain: |
+      ### Use a result to choose the next call
+
+      **ReAct** is a method in which a language model mixes written reasoning with actions such as tool calls. Its name joins the start of “reasoning” and “acting”. It uses the observations from tool calls to decide what to do next. A **thought** is text the model generates to reason about what it knows or what it should do. It stays in the history. A thought by itself runs no tool and gets no fresh observation.
+
+      A simple ReAct pattern is to write a thought, issue a call, and read the observation. The model can use what came back to decide which call to make next. If the observation contains evidence for the answer, the model can respond to the user. The worked example puts a thought before every call. In tasks that take many calls, ReAct can let the model write thoughts only when it needs to work something out.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 243" aria-label="A thought about what information is missing leads to a call. The application runs it and returns an observation. The observation can lead back to another thought or support a final answer.">
+        <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#171717">
+          <rect x="55" y="7" width="255" height="34" rx="5" fill="#d4d4d4"/>
+          <text x="182" y="29">Thought about what is missing</text>
+          <rect x="55" y="59" width="255" height="34" rx="5" fill="#f59e0b"/>
+          <text x="182" y="81">Call to get information</text>
+          <text x="193" y="122" text-anchor="start" font-size="13">Application runs it</text>
+          <rect x="55" y="142" width="255" height="34" rx="5" fill="#10b981"/>
+          <text x="182" y="164">Observation from the tool</text>
+          <rect x="55" y="200" width="255" height="34" rx="5" fill="#d4d4d4"/>
+          <text x="182" y="222">Final answer if supported</text>
+          <path d="M182 43 V57 M178 52 L182 57 L186 52 M182 95 V140 M178 135 L182 140 L186 135 M182 178 V197 M178 192 L182 197 L186 192 M54 159 H21 M21 159 V24 M21 24 H52 M47 20 L52 24 L47 28" fill="#737373" stroke="#737373" stroke-width="2"/>
+        </g>
+      </svg>
+      ```
+
+      ### Change course when a search misses
+
+      If the search returns “Cache guide”, the model can plan to read that page. Now imagine the lookup uses “cache” in place of “vector caching” in its dictionary. The first search returns `None`. The model can think, “Maybe the guide uses the shorter name,” and try `find_page("cache")`.
+
+      ### Stop when you have evidence
+
+      Finding a page name tells the model which page to read. To name a release, the model needs page text that says which release added the feature. Even with that text, a model could mix up the release that added the feature with one that improved it. The model should use the part of the observation that supports its answer.
+    worked: |
+      Let's trace a successful ReAct run for “Which release added vector caching?” The tool outputs and release identifier are invented.
+
+      1. **Find a page.** The model thinks, “I need a page about the feature,” and requests `find_page("vector caching")`. The application returns “Cache guide”.
+      2. **Use the page name.** The model now thinks, “The guide may say when the feature arrived,” and requests `read_page("Cache guide")`. The application returns “Release 2 added vector caching. Release 3 made it faster.”
+      3. **Answer the question asked.** The model has evidence about when the feature appeared, so it stops calling tools and answers “Release 2.”
+
+      The first observation supplied the argument for the second call. The second observation supplied the evidence for the answer.
+    problems:
+      - tua-plan-basics
+      - tua-plan-self-explain
+      - tua-plan-next-call
+      - tua-plan-no-evidence
+      - tua-plan-grounding
+      - tua-plan-retry
+      - tua-plan-transfer
+final: tua-explain-loop
+summary: |
+  - A tool call names a function and supplies its arguments so the application can run it.
+  - The result becomes an observation when the application gives it back to the model as part of the history.
+  - ReAct mixes written reasoning with actions and uses observations to decide what to do next.
+  - A final answer needs evidence for the specific claim the user asked about.
+
+  **Next:** Test-time reasoning looks at ways to spend more computation while working out an answer.

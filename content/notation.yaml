@@ -1033,3 +1033,24 @@ terms:
   - '\btruncated backpropagation(?: through time)?\b'
   introduced_by:
   - rnns
+- id: language-model-tool-call
+  label: language-model tool call
+  match:
+  - \btool calls?\b
+  introduced_by:
+  - tool-use-agents
+- id: language-model-tool-observation
+  label: observation from a tool
+  match:
+  - \bobservations? from (?:a|the) tool\b
+  - \btool observations?\b
+  introduced_by:
+  - tool-use-agents
+- id: react-agent-method
+  label: ReAct (reasoning and acting)
+  match:
+  - \*\*ReAct\*\*
+  - \b(?:with|in|use[sd]?|using) ReAct\b
+  - \bReAct (?:method|pattern|agent|loop)\b
+  introduced_by:
+  - tool-use-agents
