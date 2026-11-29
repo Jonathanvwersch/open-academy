@@ -53,7 +53,7 @@ knowledge_points:
 
       We number turns $t=0,1,2,\dots$. The small label at the lower right of a letter, called a **subscript**, records the time. At time $t$ the agent sees state $s_t$ and chooses $a_t$. This produces the next state $s_{t+1}$ and the reward $r_{t+1}$, both of which arrive after the move.
 
-      $$(s_t,a_t)\longrightarrow(r_{t+1},s_{t+1}).$$
+      $$(s_t,a_t)\longrightarrow(s_{t+1},r_{t+1}).$$
 
       ### What do we need to predict the next move's outcome?
 
@@ -66,7 +66,7 @@ knowledge_points:
       1. **Record the starting point and choice.** The state is the current tile, and the agent chooses which way to move the character.
          $$s_t=3,\qquad a_t=\text{right}.$$
 
-      2. **Predict the outcome.** Whether the last move came straight from tile 2 or followed some wall bumps, the next tile is 4 and the episode ends with the same exit reward.
+      2. **Predict the outcome.** A right move from tile 3 reaches tile 4 and earns the exit reward, even if the character bumped into a wall earlier in the run.
          $$s_{t+1}=4,\qquad r_{t+1}=10.$$
 
       3. **Check a wall move.** For a separate step, take $s_t=1$ and $a_t=\text{left}$. The wall leaves the character on tile 1, and the move still costs one point.
@@ -195,7 +195,7 @@ knowledge_points:
       - With $\gamma=0.9$, later rewards have smaller weights.
       - With $\gamma=1$, every reward has weight $1$.
 
-      Discounting changes how we score sequences of moves, not what the game pays. Between two sequences with the same penalty at different times, it counts the later penalty less.
+      Discounting changes how we score sequences of moves, not what the game pays. With $\gamma=0.9$, the same penalty counts less when it arrives later.
 
       ### The complete task description
 

@@ -65,7 +65,7 @@ knowledge_points:
 
       Each expert maps width $d$ back to width $d$, so these vectors can be added. Different tokens can choose different experts, and training shapes each expert's role.
 
-      The router runs only the $k$ selected experts, even if the other experts have positive probabilities. When we renormalize a single expert's weight, $p_i/p_i=1$. While the choice stays fixed, the prediction loss has no slope through that mixing weight. The load-balancing loss in step 3 can still train the router through the original probabilities. Switch Transformers is a model with a different rule for selecting one expert. It multiplies the selected expert's output by its original $p_i$, so the prediction loss can train the router through that weight.
+      The router runs only the $k$ selected experts, even if the other experts have positive probabilities. When we renormalize a single expert's weight, $p_i/p_i=1$. While the choice stays fixed, the mixing weight stays at 1, so no gradient flows through it back to the router. The load-balancing loss in step 3 can still train the router through the original probabilities. Switch Transformers is a model with a different rule for selecting one expert. It multiplies the selected expert's output by its original $p_i$, so the prediction loss can train the router through that weight.
     worked: |
       Let's route the “cat” vector $x=(1,0)$ to two of four experts. We made up the router's rows for this example; training learns them in practice. We give the expert outputs $F_1(x)=(2,0)$ and $F_2(x)=(0,4)$ so we can focus on routing.
 
@@ -190,14 +190,13 @@ knowledge_points:
 
       The router's learned parameters $W_R$ can change $P_i$ through the scores and softmax. Shifting probability from a busy expert to a less-used one lowers the penalty. Training can move their scores far enough that later tokens choose a different expert.
 
-      The penalty uses probabilities before selection. An expert's output mixing weight stays zero while it remains unchosen, so that mixing weight gives no gradient.
+      The penalty uses probabilities before selection. An unchosen expert's output mixing weight stays zero, so no gradient flows through that weight back to the router.
 
-      With top-1 routing, perfect balance gives each expert $f_i=1/n$. The mean probabilities need not be equal, but if they are, each $P_i=1/n$. The factor $n$ makes this example's penalty 1 regardless of the number of experts:
+      With top-1 routing, perfect balance gives each expert $f_i=1/n$. The mean probabilities always sum to 1, so the penalty is 1 whenever the assignments are balanced, even if the mean probabilities differ:
       $$
       \begin{aligned}
-      f_iP_i&=\frac1n\frac1n=\frac1{n^2} &&\text{multiply the uniform fractions}\\
-      \sum_{i=1}^n f_iP_i&=n\frac1{n^2} &&\text{add the identical products}\\
-      L_{\text{aux}}&=n\times n\times\frac1{n^2}=1 &&\text{apply the outer factor}
+      L_{\text{aux}}&=n\sum_{i=1}^n\frac1n P_i &&\text{use equal assignment fractions}\\
+      &=\sum_{i=1}^n P_i=1 &&\text{the mean probabilities sum to one}
       \end{aligned}
       $$
 
@@ -222,7 +221,7 @@ knowledge_points:
       5. **Add the collapsed penalty.** Keep the same prediction loss and $\alpha$ so only the routing penalty changes.
          $$L_{\text{collapsed}}=2+0.05\times1.8=2.09.$$
 
-      This collapsed router's penalty is bigger than the perfectly balanced value of 1. With the same prediction loss, training prefers the balanced case.
+      Of these two routers, the balanced one has lower total loss because its penalty is smaller.
     problems:
       [
         moe-balance-basics,

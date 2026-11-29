@@ -21,7 +21,7 @@ knowledge_points:
     title: "Add a layer's output to its input"
     tldr: |
       - Learning sends slopes backwards through every layer, and multiplying many small slopes makes them shrink toward zero.
-      - A shortcut adds each layer's input straight to its output.
+      - A shortcut adds each inner layer's input to its output.
       - When the layer's own slope is small, this shortcut helps slopes travel back through the model.
     explain: |
       ### A shortcut around each part
@@ -221,7 +221,7 @@ knowledge_points:
     explain: |
       ### Keeping the inputs a steady size
 
-      A token's vector can grow as shortcuts carry it through blocks. Before each sublayer reads it, LayerNorm subtracts the mean of its entries. It averages the squared differences to get the variance, then divides the differences by the square root of that variance. It adds a tiny positive number to the variance first, so the divisor stays positive even if all entries are equal.
+      A token's vector can grow as shortcuts carry it through blocks. LayerNorm first subtracts the mean of the vector's entries. It averages the squared differences to get the variance, then divides the differences by the square root of that variance. It adds a tiny positive number to the variance first, so the divisor stays positive even if all entries are equal.
 
       LayerNorm then multiplies each standardized entry by its own learned gain and adds its own learned shift. These can change the mean and spread of the result.
 
@@ -299,7 +299,7 @@ knowledge_points:
 
       Be careful not to add the sublayer's output to the normalized copy. The normalized copy only feeds the sublayer, and the sum uses the original $x$.
     worked: |
-      Let's run the attention half of a pre-norm block for the token $x=(-6,0,2,8)$. We'll leave out the tiny addition to the variance for these calculations. Attention reads $\text{LN}(x)$ along with the other tokens' normalized vectors. Suppose its output for this token is $(1,1,-1,-1)$.
+      Let's run the attention half of a pre-norm block for the token $x=(-6,0,2,8)$. Use gains of 1 and shifts of 0, and leave out the tiny addition to the variance. Attention reads $\text{LN}(x)$ along with the other tokens' normalized vectors. Suppose its output for this token is $(1,1,-1,-1)$.
 
       1. **Find the mean.** We add the four numbers and divide by $4$.
          $$\mu=\frac{-6+0+2+8}{4}=1$$
@@ -330,7 +330,7 @@ knowledge_points:
     tldr: |
       - Every block keeps the number of tokens and the width of their vectors unchanged.
       - This lets us stack blocks, each with its own learned numbers.
-      - Counting those numbers shows that the small neural networks hold most of each block's weights.
+      - In our example, the MLP holds most of the block's weights.
     explain: |
       ### Same shape in, same shape out
 

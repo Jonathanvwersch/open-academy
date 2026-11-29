@@ -124,7 +124,7 @@ knowledge_points:
       The green curve is the sigmoid. Read scores along the bottom and probabilities up the side. The dashed line marks a decision cutoff at $0.5$, which we'll use after computing the probabilities. The new houses have the same viewing counts as some of the earlier houses:
 
       - 2 viewings: score $-2$, probability $0.12$, so a sale is unlikely.
-      - 4 viewings: score $0$, probability $0.5$, so the model can't tell.
+      - 4 viewings: score $0$, probability $0.5$, so both outcomes are equally likely under the model.
       - 6 viewings: score $2$, probability $0.88$, so a sale is likely.
 
       ```svg
@@ -166,7 +166,6 @@ knowledge_points:
       1. **Work out $e^{-z}$.** The sigmoid needs $e$ raised to minus the score.
          $$e^{-2}\approx0.135.$$
 
-         For comparison, a different score, $-\ln4$, makes this first step exact: the inverse rule gives $e^{-z}=e^{\ln4}=4$. Return to $z=2$ for the house with 6 viewings.
 
       2. **Put it into the sigmoid.** Dividing 1 by $1+e^{-z}$ gives a number between 0 and 1.
          $$p=\frac{1}{1+0.135}\approx0.88.$$
@@ -201,7 +200,7 @@ knowledge_points:
       The natural logarithm $\ln$ is zero at 1 and falls without limit as its input shrinks towards 0. The minus sign gives confident mistakes a large loss. The picture compares that penalty with squared error, which cannot exceed 1 for probabilities.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" aria-label="Loss against the probability given to the true label, from 0 to 1. The red curve, minus ln of that probability, is 0 at probability 1 and climbs steeply as the probability falls towards 0, with losses of 0.13 at 0.88, 0.69 at 0.5 and 2.13 at 0.12. The grey dashed curve, squared error, is never more than 1">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" aria-label="Loss against the probability given to the true label, from 0 to 1. The red curve, minus ln of that probability, is 0 at probability 1 and climbs steeply as the probability falls towards 0. The rounded probability and loss pairs are 0.88 and 0.13, 0.50 and 0.69, and 0.12 and 2.13. The grey dashed curve, squared error, is never more than 1">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <path d="M80 300 H560 M80 300 V48.0" stroke="#d4d4d4"/>
       <path d="M89.6 65.28 L92 78.67 L94.4 89.61 L96.8 98.86 L99.2 106.87 L101.6 113.93 L104 120.26 L106.4 125.97 L108.8 131.2 L111.2 136 L113.6 140.44 L116 144.58 L118.4 148.46 L120.8 152.09 L123.2 155.52 L125.6 158.77 L128 161.84 L130.4 164.77 L132.8 167.56 L135.2 170.23 L137.6 172.78 L140 175.23 L142.4 177.59 L144.8 179.85 L147.2 182.03 L149.6 184.14 L152 186.17 L154.4 188.14 L156.8 190.05 L159.2 191.89 L161.6 193.68 L164 195.42 L166.4 197.11 L168.8 198.76 L171.2 200.36 L173.6 201.91 L176 203.43 L178.4 204.92 L180.8 206.36 L183.2 207.77 L185.6 209.15 L188 210.5 L190.4 211.82 L192.8 213.11 L195.2 214.37 L197.6 215.61 L200 216.82 L202.4 218.01 L204.8 219.18 L207.2 220.32 L209.6 221.44 L212 222.54 L214.4 223.62 L216.8 224.68 L219.2 225.73 L221.6 226.75 L224 227.76 L226.4 228.75 L228.8 229.73 L231.2 230.69 L233.6 231.63 L236 232.56 L238.4 233.48 L240.8 234.38 L243.2 235.27 L245.6 236.15 L248 237.01 L250.4 237.86 L252.8 238.7 L255.2 239.53 L257.6 240.34 L260 241.15 L262.4 241.94 L264.8 242.73 L267.2 243.5 L269.6 244.27 L272 245.02 L274.4 245.77 L276.8 246.5 L279.2 247.23 L281.6 247.95 L284 248.66 L286.4 249.36 L288.8 250.06 L291.2 250.74 L293.6 251.42 L296 252.09 L298.4 252.75 L300.8 253.41 L303.2 254.06 L305.6 254.7 L308 255.33 L310.4 255.96 L312.8 256.58 L315.2 257.2 L317.6 257.81 L320 258.41 L322.4 259.01 L324.8 259.6 L327.2 260.18 L329.6 260.76 L332 261.34 L334.4 261.91 L336.8 262.47 L339.2 263.03 L341.6 263.58 L344 264.13 L346.4 264.67 L348.8 265.21 L351.2 265.74 L353.6 266.27 L356 266.8 L358.4 267.32 L360.8 267.83 L363.2 268.34 L365.6 268.85 L368 269.35 L370.4 269.85 L372.8 270.34 L375.2 270.83 L377.6 271.32 L380 271.8 L382.4 272.28 L384.8 272.75 L387.2 273.22 L389.6 273.69 L392 274.15 L394.4 274.61 L396.8 275.07 L399.2 275.52 L401.6 275.97 L404 276.42 L406.4 276.86 L408.8 277.3 L411.2 277.74 L413.6 278.17 L416 278.6 L418.4 279.03 L420.8 279.45 L423.2 279.87 L425.6 280.29 L428 280.7 L430.4 281.12 L432.8 281.53 L435.2 281.93 L437.6 282.34 L440 282.74 L442.4 283.14 L444.8 283.53 L447.2 283.93 L449.6 284.32 L452 284.71 L454.4 285.09 L456.8 285.48 L459.2 285.86 L461.6 286.24 L464 286.61 L466.4 286.99 L468.8 287.36 L471.2 287.73 L473.6 288.09 L476 288.46 L478.4 288.82 L480.8 289.18 L483.2 289.54 L485.6 289.89 L488 290.25 L490.4 290.6 L492.8 290.95 L495.2 291.3 L497.6 291.64 L500 291.99 L502.4 292.33 L504.8 292.67 L507.2 293.01 L509.6 293.34 L512 293.68 L514.4 294.01 L516.8 294.34 L519.2 294.67 L521.6 295 L524 295.32 L526.4 295.65 L528.8 295.97 L531.2 296.29 L533.6 296.61 L536 296.92 L538.4 297.24 L540.8 297.55 L543.2 297.86 L545.6 298.17 L548 298.48 L550.4 298.79 L552.8 299.09 L555.2 299.4 L557.6 299.7 L560 300" stroke="#ef4444" stroke-width="3" fill="#ffffff" fill-opacity="0"/>
@@ -211,7 +210,7 @@ knowledge_points:
       <circle cx="320.0" cy="258.41" r="5" fill="#171717"/>
       <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="330" y="242.41">0.5: loss 0.69</text>
       <circle cx="137.22" cy="172.38" r="5" fill="#171717"/>
-      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="149.22" y="172.38">0.12: loss 2.13</text>
+      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="149.22" y="172.38">p ≈ 0.12, loss ≈ 2.13</text>
       <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="70" y="305" fill="#737373" text-anchor="end">0</text>
       <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="70" y="245" fill="#737373" text-anchor="end">1</text>
       <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="70" y="185" fill="#737373" text-anchor="end">2</text>
@@ -241,25 +240,25 @@ knowledge_points:
 
       Suppose the three new houses, with 2, 4 and 6 viewings, all sold. Each has $y=1$, so the loss is $-\ln p$. We calculate it before rounding the probabilities:
 
-      - 6 viewings, $p=0.88$: the loss is $0.13$.
-      - 4 viewings, $p=0.5$: the loss is $0.69$.
-      - 2 viewings, $p=0.12$: the loss is $2.13$, because the model was confident and wrong.
+      - 6 viewings, $p\approx0.88$: the loss is about $0.13$.
+      - 4 viewings, $p=0.5$: the loss is about $0.69$.
+      - 2 viewings, $p\approx0.12$: the loss is about $2.13$, because the model was confident and wrong.
 
-      Be careful: a correct decision doesn't mean zero loss. The house with 6 viewings was predicted correctly, but it still has a loss of $0.13$, because the model gave it $0.88$ rather than 1.
+      A correct decision can still have a positive loss. The model predicted the house with 6 viewings would sell, with a probability of about $0.88$. That gives a loss of about $0.13$.
 
       ### Why not squared error?
 
       The grey curve shows squared error $(p-y)^2$, which can't exceed 1 for a probability. A sold house given $p=0.01$ costs $0.98$, compared with $0.25$ at $p=0.5$. Cross-entropy charges $4.61$ and keeps climbing. Logs also turn a product into a sum: for independent examples, adding the log losses is equivalent to taking minus the log of the model's probability for all the observed labels together.
     worked: |
-      Let's work out the loss for the new house with 2 viewings, which sold, so $y=1$. The sigmoid gave it $p=\sigma(-2)\approx0.119$.
+      Let's work out the loss for the new house with 2 viewings, which sold, so $y=1$. Its score is $-2$, giving $p=\sigma(-2)=1/(1+e^2)\approx0.119$. The other label has probability $1-p\approx0.881$.
 
       1. **Put the label into the loss.** With $y=1$, the term with $1-y$ is multiplied by 0.
-         $$L=-\left[1\times\ln0.119+0\times\ln0.881\right]=-\ln0.119.$$
+         $$L=-\ln p=-\ln\left(\frac{1}{1+e^2}\right).$$
 
       2. **Take the natural log.** A small probability has a large negative log, and the minus sign makes it positive.
-         $$L\approx-(-2.13)=2.13.$$
+         $$L=\ln(1+e^2)\approx2.13.$$
 
-      The loss is $2.13$, much bigger than the $0.13$ for the house with 6 viewings, because the model gave so little probability to the sale.
+      The loss is about $2.13$, much bigger than the $0.13$ for the house with 6 viewings, because the model gave so little probability to the sale.
     problems:
       - lr-bce-basics
       - lr-bce-reason
@@ -310,16 +309,17 @@ knowledge_points:
 
       At score $0$, where $p=0.5$, the orange line shows a slope of $-0.5$. Raising the score from $0$ to $0.1$ lowers the loss from $0.69$ to $0.64$. At score $2$, where $p=0.88$, the slope is $-0.12$. Both slopes are $p-1$, the probability minus the label.
 
-      First find how the probability changes with the score.
+      Follow the change from score to probability to loss. A small change is scaled by each slope in turn, so multiply the slopes. First find the probability slope.
 
       $$
       \begin{aligned}
       \frac{dp}{dz} &= \frac{e^{-z}}{(1+e^{-z})^2} &&\text{differentiate the sigmoid}\\
-                    &= p(1-p) &&\text{recognise the two probability factors}
+                    &= \frac{1}{1+e^{-z}}\left(1-\frac{1}{1+e^{-z}}\right) &&\text{split off one denominator}\\
+                    &= p(1-p) &&\text{use the sigmoid for }p
       \end{aligned}
       $$
 
-      Then multiply by the slope of the loss with respect to $p$. For label 1 the loss is $-\ln p$; for label 0 it is $-\ln(1-p)$.
+      Then multiply by the slope of the loss with respect to $p$. The bar marks which label we're using. Label 1 gives loss $-\ln p$ and label 0 gives $-\ln(1-p)$.
 
       $$
       \begin{aligned}
@@ -352,22 +352,22 @@ knowledge_points:
 
       Be careful with an input of $0$. The weight slope is then $0$, so the weight doesn't move, but the bias still does.
     worked: |
-      Let's take one gradient descent step for the new house with 2 viewings, which sold, so $x=2$ and $y=1$, starting from $w=1$ and $b=-4$ with a learning rate of $\eta=0.5$. Its score is $-2$ and its probability is $0.12$.
+      Let's take one gradient descent step for the new house with 2 viewings, which sold, so $x=2$ and $y=1$, starting from $w=1$ and $b=-4$ with a learning rate of $\eta=0.5$. Its score is $-2$ and its probability is about $0.12$. We show the intermediate values rounded to two decimal places.
 
       1. **Find the score slope.** The score slope is the probability minus the label.
-         $$p-y=0.12-1=-0.88.$$
+         $$p-y\approx0.12-1=-0.88.$$
 
       2. **Find the weight and bias slopes.** For the weight, we multiply the score slope by the input, 2; the bias slope is the score slope itself.
-         $$\frac{\partial L}{\partial w}=-0.88\times2=-1.76,\qquad\frac{\partial L}{\partial b}=-0.88.$$
+         $$\frac{\partial L}{\partial w}\approx-0.88\times2=-1.76,\qquad\frac{\partial L}{\partial b}\approx-0.88.$$
 
       3. **Subtract the scaled slopes.** Both slopes are negative, so subtracting them raises both parameters.
-         $$w=1-0.5\times(-1.76)=1.88,\qquad b=-4-0.5\times(-0.88)=-3.56.$$
+         $$w\approx1-0.5\times(-1.76)=1.88,\qquad b\approx-4-0.5\times(-0.88)=-3.56.$$
 
       4. **Check the new prediction.** Recompute the score, probability and loss using the updated parameters.
          $$\begin{aligned}
-         z&=1.88\times2-3.56=0.2 &&\text{compute the new score}\\
-         p&=\sigma(0.2)\approx0.55 &&\text{apply the sigmoid}\\
-         L&=-\ln0.55\approx0.60 &&\text{score the observed sale}
+         z&\approx1.88\times2-3.56=0.20 &&\text{compute the new score}\\
+         p&=\sigma(z)\approx0.55 &&\text{apply the sigmoid}\\
+         L&=-\ln p\approx0.60 &&\text{score the observed sale}
          \end{aligned}$$
 
       The loss fell from $2.13$ to $0.60$ in one step. In training we average each parameter's slopes over all the houses, take one step and repeat.

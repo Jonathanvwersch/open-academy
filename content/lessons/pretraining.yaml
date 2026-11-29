@@ -113,7 +113,7 @@ knowledge_points:
 
       A **floating-point format** represents a number using a significand (the digits that give its precision) and an exponent (the power of a fixed base that scales it). For example, in base 10, $1.25\times10^2$ represents the whole number $125$. A **FLOP** counts one floating-point operation. We count a multiplication and an addition as two operations, even if the hardware performs them together.
 
-      Almost every parameter is a matrix weight. As in the matrices lesson, using each weight multiplies it by one number and adds the product to a total. Backpropagation uses the chain rule to find slopes working backwards. At each weight, one multiply-and-add finds its own loss slope and another passes a slope to the preceding layer, so earlier weights can get their slopes too. Count this work per parameter per token:
+      Almost every parameter is a matrix weight. As in the matrices lesson, using each weight multiplies it by one number and adds the product to a total. Backpropagation uses the chain rule to find slopes working backwards. At each weight, one multiply-and-add contributes to its loss slope and another passes a slope contribution to the preceding layer, so earlier weights can get their slopes too. Count this work per parameter per token:
       $$
       \begin{aligned}
       \text{forward FLOPs}&=1+1=2 &&\text{multiply, then add}\\
@@ -269,7 +269,7 @@ knowledge_points:
       So far we've looked at pretraining itself. It is one stage of a longer pipeline that ends with an assistant, so let's follow a model through the whole pipeline, from left to right in the picture.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" aria-label="The LLM training pipeline from left to right: text data, then a tokenizer, then pretraining, which gives a base model that continues text, then post-training, which gives an assistant. A bar underneath pretraining and post-training, labelled evaluate on unseen tests, shows the model being tested throughout both">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" aria-label="The LLM training pipeline from left to right: text data, then a tokenizer, then pretraining, which gives a base model that continues text, then post-training, which gives an assistant. A bar underneath pretraining and post-training shows evaluation on development data during both stages">
       <defs><marker id="pt3-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#737373"/></marker></defs>
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <rect x="10.0" y="30" width="120" height="54" rx="8" fill="#ffffff" stroke="#737373" stroke-width="2"/><text x="70.0" y="62" text-anchor="middle">Text data</text>
@@ -283,7 +283,7 @@ knowledge_points:
       <text x="570.0" y="64" text-anchor="middle" font-size="13" fill="#737373"><tspan x="570.0">usually far less </tspan><tspan x="570.0" y="78">compute</tspan></text>
       <text x="403.3" y="110" text-anchor="middle">gives a base model</text><text x="403.3" y="128" text-anchor="middle" fill="#737373">that continues text</text>
       <text x="570.0" y="110" text-anchor="middle">gives an assistant</text><text x="570.0" y="128" text-anchor="middle" fill="#737373">that answers</text>
-      <rect x="343.3" y="160" width="286.7" height="36" rx="8" fill="#ffffff" stroke="#10b981" stroke-width="2"/><text x="486.7" y="183" text-anchor="middle" fill="#171717">evaluate on unseen tests</text>
+      <rect x="343.3" y="160" width="286.7" height="36" rx="8" fill="#ffffff" stroke="#10b981" stroke-width="2"/><text x="486.7" y="183" text-anchor="middle" fill="#171717">evaluate on development data</text>
       </g>
       </svg>
       ```

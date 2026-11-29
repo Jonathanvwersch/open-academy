@@ -144,9 +144,9 @@ knowledge_points:
     key_prereqs: [value-functions, policies-returns]
     title: "Update value estimates after each episode"
     tldr: |
-      - Saving every past return uses more memory after every episode.
+      - Saving every past return takes more memory with each new return.
       - The update uses one divided by the number of returns counted so far as its step size.
-      - Replacing one over the count with a fixed step size weights recent episodes more heavily.
+      - A fixed step size gives more weight to recently added returns.
       - A fixed step size lets the estimate track an environment that changes over time.
     explain: |
       ### Averaging without storing every return
@@ -391,7 +391,7 @@ knowledge_points:
       | Property | Monte Carlo | TD(0) |
       | --- | --- | --- |
       | When it updates | End of each episode | After every step |
-      | Task types | Episodic only | Episodic and continuing |
+      | Task types | Episodic for the complete-return method here | Episodic and continuing |
       | Target | Complete sampled return | One reward plus a prediction |
 
       Poor guesses for $V(s_{t+1})$ can pull TD(0) targets away from the true value. Monte Carlo averages returns it actually observed. It can still estimate an average return from a recorded state when that state leaves out some details needed to predict the next step.

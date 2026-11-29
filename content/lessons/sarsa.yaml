@@ -90,7 +90,7 @@ knowledge_points:
 
       With exploration, Finish gives $4$ points and Send averages $3$, as we'll calculate below. If Review always chooses Pro, Send gives $6$ and beats Finish.
 
-      In Sutton and Barto's cliff-walking example, exploration near the cliff can incur a large penalty, so SARSA learns a safer path. In finite discounted tasks with bounded rewards, its estimates can converge to the optimal values. The policy must become greedy in the limit, visit every state-action pair infinitely often and use the step sizes described in the Q-learning lesson. Q-learning uses greedy targets even with continued exploration.
+      In Sutton and Barto's cliff-walking example, exploratory moves risk a large penalty, so SARSA learns a safer path. In finite discounted tasks with bounded rewards, SARSA can converge to the optimal action values. One guarantee assumes the chance of a nongreedy move goes to zero, every state-action pair gets infinitely many visits, and step sizes follow the Q-learning conditions. Q-learning uses greedy targets even during exploration.
     worked: |
       Let's compare the targets for sending this draft to review with reward $0$ and discount $1$. Pro is worth $6$, Lite is worth $-6$, and the routing agent explores uniformly with probability $0.5$; otherwise it chooses Pro.
 
@@ -119,7 +119,7 @@ knowledge_points:
     explain: |
       ### Choose, update, then use the choice
 
-      A SARSA loop starts by choosing the first action from the behavior policy. After taking it, the loop sees a reward and the next state. A terminal state gives a reward-only target. Otherwise, choose the next action from the behavior policy and include its estimated value in the target. Update the old entry, then carry the new state and action into the next turn. If an outside time limit stops data collection, still include the estimated value of an action chosen in the last observed state before resetting.
+      A SARSA loop starts by choosing the first action from the behavior policy. After taking it, the loop sees a reward and the next state. A terminal state gives a reward-only target. Otherwise, choose the next action from the behavior policy and include its estimated value in the target. Update the old entry, then carry the new state and action into the next turn. A data-collection time limit can stop the run while the task still has actions and rewards ahead. Include the value of an action chosen in that last state before resetting.
 
       ### A request that comes back for editing
 

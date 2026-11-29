@@ -408,7 +408,7 @@ knowledge_points:
       </g></svg>
       ```
 
-      The L1 penalty can make the loss lowest at exactly $0$ for a weight. The worked example shows when that happens. A weight of $0$ means the model ignores that input, so L1 also tells us which inputs the model can do without. L2 makes weights small but leaves almost all of them nonzero.
+      The L1 penalty can make the loss lowest at exactly $0$ for a weight. The worked example shows when that happens. A weight of $0$ tells us the fitted model ignores that input. L2 makes weights small but leaves almost all of them nonzero.
 
       Neither penalty is better in general. L1 suits problems where we expect only a few inputs to matter. L2 is the usual default, and it's the penalty that weight decay comes from.
     worked: |
@@ -474,8 +474,8 @@ knowledge_points:
 final: rg-explain-decay
 summary: |
   - Regularization changes training to reduce overfitting. Its benefit on new examples must be measured. The L2 penalty adds $\lambda\sum_j w_j^2$ to the loss, so each weight settles where shrinking it further would cost more data loss than it saves.
-  - In gradient descent, the L2 penalty becomes weight decay. Every update first multiplies each weight by $1-2\eta\lambda$ and then takes the usual data step.
-  - We choose $\lambda$ by validation error, because too small a value still overfits and too large a value underfits. We usually leave the bias out of the penalty.
+  - In plain gradient descent, the L2 penalty multiplies the old weight by $1-2\eta\lambda$ and adds the data step computed at that same old weight.
+  - We choose $\lambda$ by validation error. Too little penalty can leave a model overfitting, while too much can shrink useful weights and cause underfitting. We usually leave the bias out of the penalty.
   - Stopping early and dropout also regularize. Dropout switches off random units of a neural network during training.
   - The L1 penalty $\lambda\sum_j|w_j|$ contributes a fixed-size pull towards zero for nonzero weights. It can make the loss lowest at zero for some weights.
 

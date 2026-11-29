@@ -103,7 +103,7 @@ knowledge_points:
 
       For two views with nonzero vectors $z_i$ and $z_j$, SimCLR uses their cosine similarity.
       $$\text{sim}(z_i,z_j)=\frac{z_i\cdot z_j}{\|z_i\|\,\|z_j\|}.$$
-      Cosine similarity ignores length, so the encoder cannot raise a score just by making vectors longer. It can only raise the score by pointing two vectors the same way. Dividing by both lengths is called normalisation. In SimCLR's tests, leaving it out made $h$ worse.
+      Cosine similarity ignores length, so the encoder cannot raise a score just by making vectors longer. To raise it, the two directions have to get closer together. Dividing by both lengths is called normalisation. In SimCLR's tests, leaving it out made $h$ worse.
 
       ### Temperature
 

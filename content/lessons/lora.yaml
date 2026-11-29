@@ -12,7 +12,7 @@ where_this_fits: |
 
   LoRA, short for low-rank adaptation, is a cheap way to fine-tune a large model. It keeps the pretrained weights fixed and trains only a change to some of the weight matrices. That change is built from two thin matrices, each with only a few rows or columns.
 
-  Full fine-tuning trains the base weights and stores a changed model for each task. LoRA saves space when a low-rank change is enough for the task.
+  Full fine-tuning updates the base weights. If we fine-tune separately for each task, keeping a full copy of the weights for each one takes space. LoRA can save that space when a low-rank change is enough.
 knowledge_points:
   - id: lora-frozen-change
     key_prereqs: [matrices, gradient-descent]
@@ -254,15 +254,13 @@ knowledge_points:
       $$
       If both matrices are zero, $Ax=0$ and every $b_i=0$, so both matrices get zero gradients. If $x$ is nonzero, a randomly initialized $A$ can give a nonzero $Ax$. This lets a loss gradient reach $B$ first. Once $B$ changes, a loss gradient can reach $A$ too.
 
-      With the original scale $\alpha/r$, merge the scaled product into $W$. Our examples use scale $1$. Either choice trains the same $r(d+k)$ entries.
-
       ### Merging the change into W
 
       After training, we can build $BA$ once and add it into the frozen matrix:
 
       $$W'=W+BA$$
 
-      Here $W'$, read "W prime", is the new weight matrix. It has the same shape as $W$, so predicting with the merged model takes exactly the same work as predicting with the original one.
+      Here $W'$, read "W prime", is the new weight matrix. It has the same shape as $W$, so the merged model uses the same matrix multiplication as the original. With scale $\alpha/r$, add $(\alpha/r)BA$. The scale changes the contribution of $BA$ and leaves its parameter count unchanged.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" aria-label="Left, during training: the frozen grey matrix W plus the trained orange product BA, two separate pieces. An arrow labelled merge points right to one green matrix W prime = W + BA, with the same shape as W, used after training">

@@ -143,11 +143,11 @@ knowledge_points:
     explain: |
       ### Many inputs at once
 
-      A neuron multiplies each input by its own weight and adds the results to get its **score**, before any ReLU. If two neurons start with identical weights and receive identical updates, they stay copies of each other. Random weights give them different starting points.
+      A neuron's **score** adds its weighted inputs. Random weights let neurons start differently. Identical weights would stay identical under identical updates.
 
       We'll measure a list of numbers by its **typical size**, found by squaring the numbers, averaging the squares and taking the square root. Numbers that are all $1$ or $-1$ have typical size $1$.
 
-      Let's take a neuron with two inputs, both $1$. The two weights are chosen **independently**, like separate coin tosses, so the second weight has the same chance of being $+1$ or $-1$ whichever sign came first.
+      Take two inputs, both $1$. Choose the weights **independently**, like separate coin tosses, with $+1$ and $-1$ equally likely.
 
       | Weights | Score | Score squared |
       | --- | --- | --- |
@@ -168,7 +168,7 @@ knowledge_points:
 
       ### The rule for the starting size
 
-      With $n$ inputs of typical size $1$, choose each weight independently, with positive and negative values of each size equally likely. If $a$ is the weights' typical size, $w_ix_i$ has average square $a^2x_i^2$. The input squares add up to $n$, and each pair of weights gives the same cross-term cancellation as in the two-input case. To keep the score's typical size at $1$:
+      With $n$ inputs of typical size $1$, start the bias at zero. Choose each weight independently, with positive and negative values of each size equally likely. If $a$ is the weights' typical size, $w_ix_i$ has average square $a^2x_i^2$. The input squares add up to $n$, and each pair of weights gives the same cross-term cancellation as in the two-input case. To keep the score's typical size at $1$:
       $$
       \begin{aligned}
       n a^2&=1 &&\text{add }n\text{ contributions}\\
@@ -178,7 +178,7 @@ knowledge_points:
       $$
       This is **LeCun initialization**.
 
-      Here's what three sizes do for $n=100$ inputs:
+      Consider a chain of linear layers with $100$ inputs each, zero biases and independent weights at the same scale $a$. Starting at typical size $1$ and averaging over the weight draws:
 
       - $a=1$ gives scores of typical size $\sqrt{100}=10$, so the activations explode over several layers.
       - $a=0.1$ gives typical size $1$, so the size is kept.
@@ -206,7 +206,7 @@ knowledge_points:
       4. **Apply ReLU.** Setting negative scores to $0$ halves the average square here because the scores are symmetric.
          $$2\times\tfrac12=1$$
 
-      The outputs have an average square of $1$, so their typical size is $\sqrt1=1$, the same as the inputs, and the next layer starts from the same size.
+      Averaged over the random weights, the squared output is $1$. Its typical size is $\sqrt1=1$, the same as the inputs.
     problems:
       - wi-init-scale-basics
       - wip-init-self-explain
@@ -331,7 +331,7 @@ knowledge_points:
     title: "Rescale across a batch instead"
     tldr: |
       - Batch normalization does the same rescaling for each neuron, across a batch of examples.
-      - So each example's result depends on which other examples share its batch, and small batches make it jumpy.
+      - During training, each example's result depends on which other examples share its batch. Small batches can make it jumpy.
       - The usual prediction setup uses saved batch statistics. Layer normalization can compute its statistics on one example at a time.
     explain: |
       ### Rows and columns of a batch
@@ -381,7 +381,7 @@ knowledge_points:
 
       ### Limitations of batch normalization
 
-      Because BatchNorm averages over the batch, each example's output depends on which other examples are in the batch with it.
+      During training, BatchNorm averages over the batch, so each example's output depends on which other examples are in the batch with it.
 
       - With small batches, the mean and standard deviation jump around. For one neuron's outputs $a<b$ across a two-example batch, look at what happens when we leave out $\epsilon$.
 
@@ -418,8 +418,8 @@ knowledge_points:
 final: wi-explain
 summary: |
   - Each layer multiplies the numbers passing through it, so after $d$ layers a chain with weight $w$ gives $h_d=w^dx$: activations explode when the factor's size is above $1$ and vanish when it's below $1$, and backpropagation's slopes do the same.
-  - A neuron with $n$ inputs and independent, symmetric random weights of typical size $a$ gives scores whose average square is $n\,a^2$ when the inputs have typical size $1$, so LeCun initialization uses $a=1/\sqrt n$, and He initialization uses $a=\sqrt{2/n}$ for ReLU layers.
+  - A neuron with $n$ inputs, zero bias and independent, symmetric random weights of typical size $a$ gives scores whose average square over weight draws is $n\,a^2$ when the inputs have typical size $1$. LeCun initialization uses $a=1/\sqrt n$, and He initialization uses $a=\sqrt{2/n}$ for ReLU layers.
   - Layer normalization rescales one example's outputs from a layer via $\hat h_i=(h_i-\mu)/\sqrt{s^2+\epsilon}$, then applies a learned gain $\gamma_i$ and shift $\beta_i$ to adjust the scale and centre of the values the next layer sees.
-  - Batch normalization does the same for each neuron across the examples in a batch, which makes it depend on the batch, while LayerNorm needs only the example itself.
+  - During training, batch normalization works across the examples in a batch for each neuron. The usual setup uses saved statistics at prediction time. LayerNorm always uses the example itself.
 
   **Next:** The transformer block lesson builds the repeated block inside language models, which uses layer normalization to keep a very deep network trainable.

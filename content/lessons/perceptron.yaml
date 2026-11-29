@@ -110,7 +110,7 @@ knowledge_points:
     tldr: |
       - We can draw each house as a point on a map, using its two inputs.
       - Points with a zero score form a straight line separating yes from no.
-      - The weights turn this line, and the bias slides it.
+      - The weights set the line's direction. With the weights fixed, changing the bias slides the line.
     explain: |
       ### Every house on one map
 
@@ -153,7 +153,7 @@ knowledge_points:
 
       $$2x_1-x_2-1=0.$$
 
-      With two inputs, this equation is always a straight line whenever the weight vector is nonzero (at least one weight isn't $0$), because we can solve it for one input. If every weight is $0$, the score is constant and there is no separating boundary. With more inputs and a nonzero weight vector, the zero-score set is a flat surface called a **hyperplane**. Be careful not to think that better weights could bend it. The weights turn the line and the bias slides it, but it always stays straight.
+      With two inputs, this equation is always a straight line whenever the weight vector is nonzero (at least one weight isn't $0$), because we can solve it for one input. If every weight is $0$, the score is constant and there is no separating boundary. With more inputs and a nonzero weight vector, the zero-score set is a flat surface called a **hyperplane**. The weights set the line's direction and can also change its position. With the weights fixed, changing the bias moves the line without turning it.
 
       ### Which side says yes
 

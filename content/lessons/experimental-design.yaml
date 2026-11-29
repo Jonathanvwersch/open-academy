@@ -32,7 +32,7 @@ knowledge_points:
 
       ### Two baselines
 
-      A **baseline** is a model we use as a reference. In these comparisons we fit it on the same training data and score it on the same validation data as the new model. We usually use two kinds.
+      A **baseline** is a model we use as a reference. In this example we fit both baselines on the same training data as the new model and score all three on the same validation data.
 
       - **The simplest sensible model.** In the loss functions lesson, we saw that the best constant prediction under squared error is the mean. This baseline predicts the mean training price for every house. Fitting it takes one mean calculation.
       - **The previous best.** This is the best model that we, or others, already have for the task. Here it's a line model that uses only a house's size.
@@ -153,7 +153,7 @@ knowledge_points:
       - Model N adds three inputs to the size-only line.
       - To see what one of them adds, we remove it, retrain and keep everything else the same.
       - This experiment is called an ablation.
-      - The rise in validation error estimates how much the removed part helped with the others still in place.
+      - The change in validation error estimates how much the removed part helped with the others still in place.
     explain: |
       ### Which part helps?
 
@@ -169,10 +169,10 @@ knowledge_points:
       2. Remove one added input. Keep size and the other two inputs. Keep the split and training length fixed. If the removed part is a training stage, training gets shorter, so keep the other stages unchanged.
       3. Try the same five rates for each model. Let each choose its own best rate on validation data, then compare errors.
 
-      For an error, a worse result is a higher one, so we measure the rise:
-      $$\text{rise}=\text{error without the part}-\text{error of the full model}$$
+      We measure the change in error by subtracting the full model's error:
+      $$\text{change}=\text{error without the part}-\text{error of the full model}$$
 
-      A big rise suggests the part helps. A rise near zero suggests little benefit. A negative rise means removing it lowered the error.
+      A large increase suggests the part helps. A change near zero suggests little effect. A negative change means removing the part lowered the error.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" aria-label="Ablation of model N, whose full validation error is 400. Removing bedrooms gives 435, a rise of 35. Removing age gives 405, a rise of 5. Removing distance to the station gives 420, a rise of 20. The bedrooms bar is the longest.">
@@ -285,7 +285,7 @@ knowledge_points:
       </svg>
       ```
 
-      The dots show scores. Use the table to match seeds. A model's **spread** is its largest score minus its smallest. For N it is $410-390=20$.
+      The dots show scores. Use the table to match seeds. We'll describe the spread using the **range**, the highest score minus the lowest. For N it is $410-390=20$.
 
       To compare two models, subtract their scores within each seed. Those two scores came from the same split, so this comparison controls for differences between splits. Removing age raises the mean error by 5, but on seed 2 it improves the score. Removing bedrooms raises the mean error by 35 and makes the score worse on every seed.
 
@@ -334,7 +334,7 @@ final: ed-explain
 summary: |
   - A baseline is a reference model fitted on the same training data and scored on the same validation data as a new model. Compare with the simplest sensible model and the previous best. Count a win over the previous best as an improvement to check further.
   - A controlled experiment changes only the thing being tested. Keep the data split, the training length and the tuning effort the same, choose hyperparameters on the validation set and score the final model once on the test set.
-  - An ablation removes one part of a method at a time, keeps everything else the same and measures the rise in error: $\text{rise}=\text{error without the part}-\text{error of the full model}$.
+  - An ablation removes one part of a method at a time, keeps everything else the same and measures the change in error, $\text{error without the part}-\text{error of the full model}$.
   - A random seed lets a random number generator repeat its choices. Compare models on matching seeds and examine the size and direction of the score differences within each pair.
 
   **Next:** Images as tensors shows how a picture becomes a grid of numbers. This gives us new inputs whose effects we can test with these comparisons.

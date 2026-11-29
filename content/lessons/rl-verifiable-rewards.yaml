@@ -21,7 +21,7 @@ knowledge_points:
     title: "Let a program check the answer"
     tldr: |
       - Some problems have answers a program can check, like a maths question with a known answer or code with tests.
-      - The program gives a reward of 1 when the check passes and 0 when it fails.
+      - Our checker gives a reward of 1 when a reply passes and 0 when it fails.
       - A good check passes correct answers given in the asked-for format and fails the rest. No learned reward model is needed.
     explain: |
       ### Problems with a known answer
@@ -228,7 +228,7 @@ knowledge_points:
       4. **Divide each distance by the standard deviation.** This gives the advantages.
          $$A_1=1,\qquad A_2=-1,\qquad A_3=1,\qquad A_4=-1$$
 
-      The two correct replies get advantage $1$ and the two that failed the check get $-1$. The policy will be pushed towards replies like 1 and 3 and away from replies like 2 and 4.
+      The two replies that pass the check get advantage $1$, and the two that fail get $-1$. The policy will be pushed towards replies like 1 and 3 and away from replies like 2 and 4, even though reply 4 got the maths right.
     problems:
       - rlvr-group-advantage-basics
       - rlvr3-worked-self-explain
@@ -248,7 +248,7 @@ knowledge_points:
     explain: |
       ### One advantage for every token
 
-      **Outcome-supervised GRPO** scores each finished reply and gives all its tokens the same advantage $A_i$. **Process supervision** also scores intermediate steps, so tokens can get different advantages within one reply. In our checker example, reply 4's correct working gets a negative advantage because the reply fails the format check.
+      **Outcome-supervised GRPO** scores each finished reply and gives all its tokens the same advantage $A_i$. **Process supervision** also scores intermediate steps, so tokens can get different advantages within one reply. In our example, reply 4 gives the right total, but all its tokens get a negative advantage because it fails the format check.
 
       ### Using PPO's clipped objective
 
@@ -258,9 +258,9 @@ knowledge_points:
 
       Here $c$ is the clip range. The `clip` function leaves ratios between $1-c$ and $1+c$ unchanged. It sets smaller ratios to $1-c$ and larger ones to $1+c$.
 
-      Average the clipped terms per reply, then average the replies, so long and short replies count equally. For each sampled token, let $u$ be its probability under the frozen starting policy divided by its current probability, given the same preceding text. Its penalty is $u-\ln u-1$, which estimates KL when tokens come from the current policy.
+      Average the clipped terms per reply, then average the replies, so long and short replies count equally. For each sampled token, let $u$ be its probability under the frozen starting policy divided by its current probability, given the same preceding text. The penalty $u-\ln u-1$ averages to KL for tokens from the current policy.
 
-      GRPO averages these penalties the same way and subtracts $\beta$ times their average from the objective. Gradient ascent increases this objective.
+      GRPO subtracts $\beta$ times the batch average penalty. As the current policy changes, the old batch gives only a proxy for its KL.
 
       ### Starting from an SFT model
 
@@ -296,7 +296,7 @@ knowledge_points:
       - rlvr4-robot-task
 final: rlvr-explain-training
 summary: |
-  - A verifiable reward comes from a program, the checker, that compares a reply's final answer with a reference answer or runs code on tests. It gives $1$ when the check passes and $0$ when it fails, so no learned reward model is needed.
+  - A verifiable reward comes from a program, the checker, that compares a reply's final answer with a reference answer or runs code on tests. Our checker gives $1$ for a pass and $0$ for a failure. The checker supplies the reward directly.
   - A reward function finds the final answer, tidies harmless differences such as spaces and a full stop, and compares it with the reference. Each of its rules decides which replies earn reward.
   - The policy writes a group of $m$ answers to each prompt. When rewards differ, GRPO gives answer $i$ the advantage $A_i=\frac{r_i-\operatorname{mean}(r)}{\operatorname{std}(r)}$. The standard deviation averages squared distances from the mean over all $m$ answers before taking the square root. Equal rewards give zero advantages and no push from the rewards.
   - In outcome-supervised GRPO, every token of answer $i$ gets $A_i$ in PPO's clipped objective, with a KL penalty towards the reference model. GRPO needs no critic, and training often starts from an SFT model so that some answers pass.

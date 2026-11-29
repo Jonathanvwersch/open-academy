@@ -65,10 +65,10 @@ knowledge_points:
       1. **Write the instruction.** The model needs to know which task we mean, so the first line says it in plain words.
          `Decide whether each review is positive or negative.`
 
-      2. **Add the input and stop where the answer begins.** We put the review on the next line and end with a label slot, so the next token the model predicts is the label.
+      2. **Add the input and stop where the answer begins.** We put the review on the next line and end with a place for the model to write the label.
          We write `Review: The film was a delight.` on the next line and `Sentiment:` on the line after it.
 
-      3. **Read the continuation with greedy decoding.** Suppose the model's next-token probabilities after this prompt are $0.6$ for "positive", $0.3$ for "negative" and $0.05$ for "The", the likeliest other token, and every other token in the vocabulary shares the remaining $0.05$. Greedy decoding writes the token whose probability is highest.
+      3. **Read the continuation with greedy decoding.** Suppose each label is one token. The model gives $0.6$ to "positive", $0.3$ to "negative" and $0.05$ to "The", the likeliest other token. Every other token in the vocabulary shares the remaining $0.05$. Greedy decoding writes the token whose probability is highest.
          $$\max(0.6,\ 0.3,\ 0.05)=0.6\ \Rightarrow\ \text{positive}$$
 
       The model has labelled the review without another training run. To label another review, we change only the middle line and run the model again with the same weights.
@@ -91,10 +91,10 @@ knowledge_points:
     explain: |
       ### Solved examples before the new input
 
-      Our zero-shot review prompt said what to do but not how the answer should look. We can show the model instead of telling it. Before the new review we add reviews that are already labelled, each written in exactly the form we want back. The picture shows two of them, followed by the new review in orange.
+      Our zero-shot review prompt named both labels. To show the exact answer format, we can put labelled reviews before the new one. The picture shows two labelled examples, followed by the new review in orange.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" aria-label="A prompt drawn as a stack of four boxes inside a bracket labelled context window. From top: a grey instruction box, two blue demonstration boxes, the first with Review Boring and far too long and Sentiment negative, the second with Review I loved every minute and Sentiment positive, then an orange new input box with Review The film was a delight and Sentiment with no label. An arrow leads from the orange box to a green box holding the continuation from the model, positive.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" aria-label="A prompt drawn as a stack of four boxes inside a bracket marking the prompt. From top: a grey instruction box, two blue demonstration boxes, the first with Review Boring and far too long and Sentiment negative, the second with Review I loved every minute and Sentiment positive, then an orange new input box with Review The film was a delight and Sentiment with no label. An arrow leads from the orange box to a green box holding the continuation from the model, positive.">
         <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
           <rect x="40" y="10" width="380" height="40" rx="6" fill="#d4d4d4"/>
           <text x="52" y="35">Decide whether each review is positive or negative.</text>
@@ -111,7 +111,7 @@ knowledge_points:
           <text x="432" y="128" fill="#3b82f6">2 demonstrations</text>
           <text x="432" y="225" fill="#f59e0b">new input</text>
           <path d="M28 10 H20 V260 H28" stroke="#737373" stroke-width="2" fill="#ffffff" fill-opacity="0"/>
-          <text x="40" y="290" fill="#737373">all inside the context window</text>
+          <text x="40" y="290" fill="#737373">prompt uses part of the context window</text>
           <path d="M432 248 H500 M492 242 L500 248 L492 254" stroke="#737373" stroke-width="2" fill="#ffffff" fill-opacity="0"/>
           <rect x="506" y="226" width="110" height="44" rx="6" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
           <text x="561" y="253" text-anchor="middle" fill="#10b981">positive</text>
@@ -271,17 +271,17 @@ knowledge_points:
 
       Our review prompt may work well, but how far can we trust it? CS224N lists several weaknesses of prompting. Results are sensitive to the wording of the prompt and to the order of the demonstrations, so the same examples in a different order can give a different accuracy.
 
-      It's also unclear what the model takes from the demonstrations. CS224N cites a 2022 study by Min and colleagues in which demonstrations with randomly chosen labels gave almost the same accuracy as demonstrations with correct labels. The GPT-3 paper itself says it is unclear which of two things happens. Either few-shot prompting teaches the model a new task while it is in use, or it helps the model recognise a task it already learned in pretraining.
+      It's also unclear what the model takes from the demonstrations. In a [2022 study by Min and colleagues](https://arxiv.org/abs/2202.12837), randomly chosen demonstration labels had little effect on accuracy across the classification and multiple-choice tasks they tested. The GPT-3 paper asks whether few-shot prompting can teach the model a new task while it is in use or helps it recognise a task it already learned in pretraining.
 
       ### Costs and limits
 
-      Other limits come from how prompting works. Each request includes the whole prompt. Without prefix caching, the model repeats the work for the shared text. The context window also caps how many demonstrations we can include.
+      Other limits come from how prompting works. Each request includes the whole prompt. With **prefix caching**, the server saves and reuses the model's calculations for shared starting text. Otherwise it repeats that work for each request. The context window also caps how many demonstrations we can include.
 
       The GPT-3 paper reports few-shot results below the best fine-tuned models on many of its tasks. Which approach does better depends on the model, examples and task.
 
       ### What to do about it
 
-      We test a prompt the way we test a model. We keep some labelled examples out of the prompt and measure accuracy on them, since they play the part of held-out test text. We can compare a few wordings and orders this way. Choosing the best one on these examples makes its score a little optimistic, so check the chosen prompt again on fresh labelled examples.
+      We test a prompt the way we test a model. Keep some labelled examples out of the prompt and compare wordings and orders on those examples. They are development data because they guide the choice of prompt. Measure the chosen prompt's accuracy on fresh test examples.
 
       A **benchmark** is a fixed set of test tasks and scoring rules used to compare models. Public benchmarks carry an extra risk. The GPT-3 paper checked for contamination, meaning test questions that also appeared in the pretraining text. A model that has seen the answers can score higher than it would on fresh questions.
 
