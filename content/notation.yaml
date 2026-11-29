@@ -6,6 +6,12 @@ avoid:
     use: 'write "learning rate" or $\eta$'
 terms:
   - {
+      id: on-policy-control,
+      label: on-policy control,
+      match: ['\bon-policy\b'],
+      introduced_by: [sarsa],
+    }
+  - {
       id: python-random-seed,
       label: "Python's random.seed",
       match: ['\brandom\.seed\('],

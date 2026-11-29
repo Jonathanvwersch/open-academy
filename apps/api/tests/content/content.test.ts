@@ -269,21 +269,21 @@ test('real content indexes round-trip with subject and confusable lookups intact
     ['determinants', 'rank-span'],
     ['logistic-regression', 'classification-softmax'],
     ['rlhf', 'dpo'],
+    ['sarsa', 'q-learning'],
     ['sgd-minibatch', 'momentum-adam'],
     ['value-functions', 'q-learning'],
   ] as const;
   const listedPairs = loadedContent.concepts.flatMap(({ id, confused_with }) =>
     (confused_with ?? []).map((confusedId) => `${id}:${confusedId}`),
   );
-
   expect(roundTripped.subjectsByCourseId).toBeInstanceOf(Map);
   expect(roundTripped.confusablesById).toEqual(content.confusablesById);
   expect(listedPairs.sort()).toEqual(
     expectedPairs.map(([conceptId, confusedId]) => `${conceptId}:${confusedId}`).sort(),
   );
-  for (const [conceptId, confusedId] of expectedPairs) {
-    expect(roundTripped.confusablesById.get(conceptId)).toEqual(new Set([confusedId]));
-    expect(roundTripped.confusablesById.get(confusedId)).toEqual(new Set([conceptId]));
+  for (const id of new Set(expectedPairs.flat())) {
+    const peers = expectedPairs.flatMap(([a, b]) => (a === id ? [b] : b === id ? [a] : []));
+    expect(roundTripped.confusablesById.get(id)).toEqual(new Set(peers));
   }
   expect(roundTripped.courses.map(({ id }) => id)).toEqual(content.courses.map(({ id }) => id));
   for (const course of loadedContent.courses) {
