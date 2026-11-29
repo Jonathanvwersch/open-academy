@@ -9,9 +9,9 @@ terms:
     introduced_by:
       - model-based-rl
   - id: rl-environment-model
-    label: environment model in reinforcement learning
+    label: learned environment model in reinforcement learning
     match:
-      - \benvironment models?\b
+      - \blearned environment models?\b
     introduced_by:
       - model-based-rl
   - id: rl-outcome-models

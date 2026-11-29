@@ -3,6 +3,8 @@ version: 1
 objective: |
   **Goal:** use a model to predict outcomes, trace how Dyna-Q learns from real actions and predictions, and explain what happens when a prediction is wrong.
 recap:
+  - concept: dynamic-programming
+    text: For each possible outcome of an action, add its reward to the discounted next-state value. Weight those totals by the probabilities from the model to get the action's expected target.
   - concept: q-learning
     text: Q-learning updates one Q-table entry for the current state and chosen action. Move it toward the reward plus the discounted best action value in the next state. If the episode ends, use only the reward.
 where_this_fits: |
@@ -80,7 +82,7 @@ knowledge_points:
     explain: |
       ### Learn from real and predicted outcomes
 
-      A **transition** records a state, the action taken there, and the resulting next state and reward. **Dyna-Q** learns a model by storing outcomes from real transitions. It uses the model to make **simulated** transitions, each with one predicted next state and reward. The Q-learning rule is the same for both. With a learning rate of $0.5$, either update moves the Q-value halfway toward its target.
+      A **transition** records a state, the action taken there, and the resulting next state and reward. **Dyna-Q** stores outcomes from real transitions in a learned environment model. It uses the model to make **simulated** transitions, each with one predicted next state and reward. The Q-learning rule is the same for both. With a learning rate of $0.5$, either update moves the Q-value halfway toward its target.
 
       **Tabular** Dyna-Q uses two tables. In the Q-table, $Q(s,a)$ is the estimate for state $s$ and action $a$. For the model table, go back to the version where a build always succeeds. It holds one outcome per state and action pair. For example, the entry for cold and build stores warm and $0$. A model with random outcomes can keep several possibilities and their chances.
 
