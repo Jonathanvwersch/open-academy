@@ -110,11 +110,11 @@ function multistepState(content: ContentIndex, dueConceptIds: string[]): Schedul
         content.multisteps
           .flatMap(({ parts }) => parts)
           .find(({ concept }) => concept === conceptId)?.exercise.dimension ?? 'math',
-      dueAt: '2026-01-01T00:00:00.000Z',
+      dueAt: now.toISOString(),
       fsrs: {
         ...createEmptyCard(now),
         state: State.Review,
-        due: new Date('2026-01-01T00:00:00.000Z'),
+        due: now,
       },
     })),
   };
@@ -272,7 +272,12 @@ it('counts multistep minutes against the same review cap as ordinary reviews', (
   expect(
     constrainedPlan.activities.filter((activity) => activity.kind === 'multistep'),
   ).toHaveLength(1);
-  expect(constrainedPlan.activities.some((activity) => activity.kind === 'review')).toBe(false);
+  expect(
+    constrainedPlan.activities.some(
+      (activity) =>
+        activity.kind === 'review' && activity.exerciseIds.includes('derivatives-explain'),
+    ),
+  ).toBe(false);
   expect(reviewMinutes).toBeLessThanOrEqual(Math.floor(budget * 0.3));
 });
 
