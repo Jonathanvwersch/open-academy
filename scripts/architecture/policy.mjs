@@ -73,21 +73,9 @@ export const cliBuiltins = new Set([
 export const simulatorBuiltins = new Set(['node:fs/promises', 'node:path', 'node:url']);
 
 export const sourceLineAllowlist = {
-  'apps/api/src/db/learner-store.ts': {
-    max: 1520,
-    reason: 'Learner-store queries share transactional state and query-budget constraints.',
-  },
   'apps/api/src/db/schema.ts': {
     max: 726,
     reason: 'Drizzle schemas and relations stay together for migration tooling.',
-  },
-  'apps/api/src/features/tutor/routes.ts': {
-    max: 617,
-    reason: 'Tutor endpoints share middleware and response contracts.',
-  },
-  'apps/api/scripts/learner-simulation-http-driver.ts': {
-    max: 581,
-    reason: 'The simulation HTTP driver shares its deterministic transport protocol.',
   },
   'apps/api/tests/content/content.test.ts': {
     max: 2682,
@@ -157,10 +145,6 @@ export const sourceLineAllowlist = {
     max: 729,
     reason: 'Paper reading state and pagination share one reader view.',
   },
-  'apps/web/src/features/sessions/session-page.tsx': {
-    max: 1129,
-    reason: 'Session activity state and navigation remain coordinated in one route.',
-  },
   'apps/web/src/features/tutor/tutor-sidebar.tsx': {
     max: 1383,
     reason: 'Tutor interactions share the sidebar conversation and lesson state.',
@@ -168,14 +152,6 @@ export const sourceLineAllowlist = {
   'packages/engine/src/cli/index.test.ts': {
     max: 1703,
     reason: 'Large CLI integration tests remain untouched for PR C.',
-  },
-  'packages/engine/src/course/learn-home.ts': {
-    max: 762,
-    reason: 'Learn-home request orchestration shares request-scoped scheduler state.',
-  },
-  'packages/engine/src/cli/index.ts': {
-    max: 1171,
-    reason: 'CLI commands share pack resolution, parsed arguments, and file-edit transactions.',
   },
   'packages/engine/src/engine/create-engine.test.ts': {
     max: 750,
@@ -188,10 +164,6 @@ export const sourceLineAllowlist = {
   'packages/engine/src/quizzes/quiz-commands.test.ts': {
     max: 559,
     reason: 'Large quiz-command tests remain untouched for PR C.',
-  },
-  'packages/engine/src/quizzes/quiz-commands.ts': {
-    max: 617,
-    reason: 'Quiz commands coordinate transactional state progression.',
   },
   'packages/engine/src/simulator/simulator.ts': {
     max: 2120,
