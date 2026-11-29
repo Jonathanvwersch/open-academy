@@ -4,19 +4,19 @@ objective: |
   **Goal:** estimate training-state memory and explain how splitting examples, stored values or model computations changes what each worker stores, computes and sends.
 recap:
   - concept: pretraining
-    text: For a dense language model, six times the number of parameters times the number of training tokens estimates the arithmetic work of the forward and backward passes.
+    text: When every token uses the same model layers, six times the number of parameters times the number of training tokens estimates the arithmetic work of the forward and backward passes.
   - concept: momentum-adam
     text: Adam updates each parameter using two running averages, one of its gradients and one of its squared gradients. It saves both averages for the next update.
 where_this_fits: |
   ### What is distributed training?
 
-  Distributed training divides the work of updating one model among several workers. Here, a worker is one running copy of the training program, also called a process, using one GPU. A GPU is a processor that speeds up calculations such as matrix multiplication and has a fixed amount of memory.
+  Distributed training divides the work of updating one model among several workers. A process is a program while it is running. Each worker is one process running the training program on its own GPU. A GPU speeds up calculations such as matrix multiplication and has a fixed amount of memory. Parallelism means having workers do different parts of the job at the same time.
 
-  A training job can hit two limits: its values may not fit in one GPU's memory, or computing each update on one GPU may take too long. We can assign workers different examples, different pieces to store or different parts of the model to compute. Sending values between workers takes time, so each split has a cost as well as a benefit.
+  Training can exceed one GPU's memory for weights, gradients and other saved values. It can also take too long on one GPU. Workers can handle different examples, store different weights or run different layers. Sending values between workers also takes time.
 knowledge_points:
   - id: dt-memory
     key_prereqs: [pretraining, momentum-adam]
-    title: Count what training stores
+    title: Count bytes for training
     tldr: |
       - Training stores weights, their gradients and any extra values used to update them.
       - To count the bytes, find what training keeps for one weight and multiply by the number of weights.
@@ -26,23 +26,23 @@ knowledge_points:
 
       The **optimizer** is the algorithm that updates the parameters. Its **optimizer state** is the extra information it saves for those updates. Adam keeps two values per parameter: a running average of gradients and a running average of squared gradients. **Model state** includes the parameters, their gradients and the optimizer state.
 
-      A **bit** stores a zero or one, and eight bits make one **byte**. **Floating point** stores a number like scientific notation: some bits encode its significant digits and others encode its scale. **Precision** is how finely a format can distinguish nearby numbers at a given scale. A 32-bit floating-point number (FP32) takes four bytes. With FP32 weights, gradients and both Adam averages, four values take sixteen bytes per parameter.
+      A **bit** stores a zero or one, and eight bits make one **byte**. A **floating-point format** stores a number in parts: some bits encode its digits and others tell us how far to move the point. For example, moving the point in 1.25 two places right gives 125. **Precision** is how closely a format can distinguish nearby numbers. If a format can store 1.126 and 1.127 separately, it has finer precision around 1 than a format that rounds both to 1.13.
 
       ### Count the bytes per parameter
 
-      **Mixed precision** means using more than one numerical format. In our setup the **working weights**, the copies used to run the layers, and their gradients use 16-bit floating point (FP16) at two bytes each. GPUs can run matrix arithmetic faster in FP16. Values stored or sent in FP16 take half the bytes of FP32 values.
-
-      Adam saves a separate FP32 weight, the **master copy**, in its optimizer state. An update can be too small to change a weight stored in FP16. Adam updates the FP32 master copy so it can retain smaller changes, then rounds that copy for the next forward pass. Both running averages also stay in FP32.
+      **Mixed precision** uses more than one numerical format. In our setup Adam updates a weight in 32-bit floating point (FP32, four bytes). We call it the **master weight**. Adam keeps it alongside its two running averages, so the optimizer state now has three FP32 values per parameter. After each update, we round the master weight to 16-bit floating point (FP16, two bytes) to get the **working weight** used by the layers. We store its gradient in FP16, too.
 
       Let $N$ be the number of parameters and $b$ the model-state bytes per parameter. The full model state takes $S=Nb$ bytes.
 
       ### What this estimate leaves out
 
-      Systems papers call the values produced by layers **activations**. These are the hidden values from the neural network lessons. An activation function is the rule that can produce such a value. Saved layer outputs take less space in FP16 and may still be needed during backpropagation, which computes gradients in reverse layer order. Allow room for those saved values and for short-lived results, such as an intermediate array created during a calculation.
+      **Activations** are outputs produced as data passes through the layers. This includes outputs of operations like matrix multiplication as well as those of activation functions. Backpropagation uses saved inputs to find weight gradients: for example, the gradient of a layer's weight depends on the input it multiplied. The model-state count leaves out these saved values and short-lived results, such as a partial sum during a calculation.
     worked: |
+      Here's why we keep the master weight. At 1, the next larger FP16 number is $1+1/1024$. Suppose an update adds $1/4096$ to a weight of 1. The result is closer to 1, so rounding it to FP16 gives 1 again. The FP32 master weight keeps the change. Four such changes can accumulate there and then appear in the FP16 working weight.
+
       Let's count the model-state bytes for a text model with 2 million parameters using the mixed-precision Adam setup above.
 
-      1. **Count one parameter's bytes.** Add the working parameter, gradient, master copy and both averages.
+      1. **Count one parameter's bytes.** Add the working weight, gradient, master weight and both running averages.
 
          $$b=2+2+4+4+4=16.$$
 
@@ -50,11 +50,13 @@ knowledge_points:
 
          $$S=2{,}000{,}000\times16=32{,}000{,}000.$$
 
-      The job needs 32 million bytes for model state alone. Both precision setups cost sixteen bytes per parameter. The mixed-precision setup can still save space on activations and speed up arithmetic.
+      The job needs 32 million bytes for model state alone. An all-FP32 setup also costs sixteen bytes per parameter: four each for the weight, gradient and two running averages. Here mixed precision pays off in faster matrix arithmetic on GPUs that accelerate FP16 and less memory for activations saved in FP16. An FP16 value also takes half as many bytes to send as an FP32 value.
 
-      To see how quickly this grows, Llama 3 has a 70-billion-parameter version. At sixteen bytes per parameter, its model state alone would take about 1,120 billion bytes in this setup. An 80 GB H100 can hold 80 billion bytes, so that job's state would already exceed one GPU's memory.
+      Llama 3 is a released language model with a 70-billion-parameter version. At sixteen bytes per parameter, its model state alone would take about 1,120 billion bytes. One gigabyte (GB) is one billion bytes, so that is 1,120 GB. An H100 is a GPU available with 80 GB of memory. One such GPU cannot fit that model state.
 
-      Memory counts stored values. For time, we also estimate work in **floating-point operations (FLOPs)**, such as additions and multiplications. For a dense language model with $N$ parameters and $D$ training tokens, the forward pass costs roughly $2ND$ FLOPs and the backward pass $4ND$ FLOPs. Together they cost about $6ND$ FLOPs, excluding the optimizer update. If our 2-million-parameter text model trains on 1,000 tokens in one batch, these passes cost roughly 12 billion FLOPs. The next step divides that work among workers.
+      Even when the stored values fit, the GPU still has to do the arithmetic. Here a **dense** language model runs every token through the same layers and uses the full weight matrices in those layers. We count its work in **floating-point operations (FLOPs)**, such as additions and multiplications.
+
+      In a forward matrix multiplication, each weight contributes roughly one multiplication and one addition per token. The backward pass does two matrix multiplications of comparable work: one finds gradients for the weights and the other finds gradients for the inputs to pass to the preceding layer. For $N$ parameters and $D$ training tokens, the forward pass takes about $2ND$ FLOPs and the backward pass about $4ND$. Together they take about $6ND$ FLOPs, excluding the optimizer update.
 
       In Python, underscores make a long integer easier to read. This code counts the model-state bytes:
 
@@ -83,15 +85,15 @@ knowledge_points:
     explain: |
       ### A copy for each worker
 
-      A **batch** is the set of examples used for one update. **Data parallelism** gives different parts of that batch to workers running the same model. In **replicated data parallelism**, each worker keeps a full copy of the model and its optimizer state. Each copy is a **replica**, and the copies start from the same values.
+      A **batch** is the set of examples used for one update. **Data parallelism** gives different parts of that batch to workers running the same model. When every worker stores a full copy of the model and its optimizer state, we call it **replicated data parallelism**. The next step will spread that storage across workers instead.
 
-      Each worker averages the prediction losses on its own data and finds the gradient of that average. This is its **local gradient**. A next-token language model scores many tokens per example, so the workers' averages count equally when they score the same number of tokens. Then the full-batch gradient is the mean of the local gradients. With the same starting values and mean gradient, the workers apply the same update.
+      Each scored token contributes one prediction loss, called a **loss term**. A worker averages the loss terms it scores and finds the gradient of that average. This is its **local gradient**. If workers score the same number of tokens, each local average accounts for the same share of the full batch's loss terms. Averaging their local gradients then gives the **full-batch gradient**, the gradient of the full batch's average loss. Workers with the same starting values and full-batch gradient apply the same update.
 
       ### How workers share the result
 
-      A **collective** is an exchange that a group of workers performs together. To **reduce** values here means to combine them, for example by adding the gradients for the same parameter across workers. An **all-reduce** gives every worker the entire combined result.
+      A **collective** is an exchange that a group of workers performs together. To **reduce** values means to combine them. For gradients we add the values for the same parameter. Other reductions can use a rule like keeping the largest value. An **all-reduce** gives every worker the entire combined result.
 
-      Think of the gradient vector as an ordered list. A **slice** is a chunk of consecutive entries. **Reduce-scatter** sums matching entries and gives each worker a different slice of the result. **All-gather** collects the slices in order so everyone gets the whole vector. Together they give the same result as a sum all-reduce. Seeing the two collectives separately will help when we want each worker to keep only one slice.
+      Think of the gradient vector as an ordered list. A **slice** is a chunk of consecutive entries. **Reduce-scatter** sums matching entries and gives each worker a different slice of the result. **All-gather** collects the slices in order so everyone gets the whole vector. Together they do what all-reduce does when it uses addition. If each worker only needs a slice to update its own weights, reduce-scatter is enough.
 
       The diagram tracks two gradient entries. The symbol “·” marks an entry the worker does not hold.
 
@@ -110,7 +112,7 @@ knowledge_points:
 
       Splitting examples can reduce each worker's computation for a fixed batch. The workers still spend time exchanging gradients, and adding workers leaves the amount of model state on each worker unchanged. If that state is too large, we can divide the stored values among the workers.
     worked: |
-      Let's average two entries of the full-batch gradient for our text model. Each worker scores 500 of the batch's 1,000 tokens. For these two entries, worker 1 gets $[2,6]$ and worker 2 gets $[4,2]$.
+      Suppose our 2-million-parameter text model fits on one GPU. To cut the arithmetic per worker, let's give two workers 500 tokens each from a batch of 1,000 tokens. For two entries of the local gradient, worker 1 gets $[2,6]$ and worker 2 gets $[4,2]$.
 
       1. **Reduce-scatter.** Sum each position. Worker 1 receives the first sum; worker 2 receives the second.
 
@@ -118,21 +120,23 @@ knowledge_points:
 
       2. **All-gather.** The workers share their pieces in order. Now both hold $[6,8]$.
 
-      3. **Average the sums.** Each worker scored half the tokens, so divide by two.
+      3. **Average the sums.** Each worker scored half the tokens, so its local gradient has weight $1/2$. Dividing both contributions by two before adding would also work. Here the exchange gives us the sum, so we divide that sum by two.
 
          $$[6/2,\ 8/2]=[3,4].$$
 
-      Both copies use $[3,4]$ to update these weights. Each worker does about 6 billion FLOPs for the forward and backward passes on its 500 tokens, half the single-worker estimate for 1,000 tokens. That comparison excludes the time spent exchanging gradients.
+      Both copies use $[3,4]$ to update these weights. Each worker handles half the tokens, so its forward and backward passes do about half the arithmetic. There is extra communication: for these two entries, each worker sends one value in reduce-scatter and one in all-gather. With two-byte values, each worker sends four bytes and receives four. The time depends on how quickly the workers can exchange those bytes.
 
-      This Python code tracks the sums held by the two workers. The list comprehension divides each gathered sum by two. The function `zip(first, second)` would also let us pair entries at matching positions before adding them.
+      In Python, we can add the two pairs of entries and put their sums in one list. The loop divides each sum by two and adds it to the list of means.
 
       ```python
       first = [2, 6]
       second = [4, 2]
-      shard_1 = first[0] + second[0]
-      shard_2 = first[1] + second[1]
-      gathered = [shard_1, shard_2]
-      means = [v / 2 for v in gathered]
+      first_sum = first[0] + second[0]
+      second_sum = first[1] + second[1]
+      gathered = [first_sum, second_sum]
+      means = []
+      for total in gathered:
+          means.append(total / 2)
       print(means)
       # [3.0, 4.0]
       ```
@@ -155,19 +159,19 @@ knowledge_points:
     explain: |
       ### What each worker keeps
 
-      **Sharding** divides stored values into pieces called **shards**, each held by a different worker. The **Zero Redundancy Optimizer (ZeRO)** is the method Rajbhandari and colleagues proposed for removing extra copies of model state in data parallelism. Workers still train on different examples. Each is in charge of the optimizer updates for its own subset of the weights.
+      **Sharding** divides stored values into pieces called **shards**, each held by a different worker. The **Zero Redundancy Optimizer (ZeRO)** is a method for spreading model state across data-parallel workers. Adam still supplies the update rule. Each worker runs its own examples and is responsible for updating a particular group of weights.
 
-      Let $W$, $G$ and $O$ be the bytes for all the working weights, gradients and optimizer state, respectively. Divide each sharded group by the number of workers $k$, assuming equal shards.
+      ZeRO's three **stages** are levels of sharding. The first splits the optimizer state because it accounts for most of the bytes in our Adam setup. Each successive level splits another group. Let $W$ count bytes for all the working weights, $G$ for all the gradients and $O$ for the optimizer state, including the FP32 master weights. With $k$ workers and equal shards, divide each group that is split by $k$.
 
-      - **Stage 1** splits optimizer state, the largest group in our Adam example. Each worker keeps $W+G+O/k$ bytes.
+      - **Stage 1** splits optimizer state. Each worker keeps $W+G+O/k$ bytes.
       - **Stage 2** also splits stored gradients. Each worker keeps $W+(G+O)/k$ bytes.
-      - **Stage 3** also splits working weights. Each worker keeps $(W+G+O)/k$ bytes when no layer's full weights are assembled.
+      - **Stage 3** also splits working weights. Each worker keeps $(W+G+O)/k$ bytes **between layer computations**, when it holds only its own shards.
 
       ### How a worker runs a layer
 
-      **Fully sharded data parallelism (FSDP)** uses the same approach as ZeRO stage 3. Each worker runs its own examples through the whole layer, so it first uses all-gather to assemble all of that layer's working weights. After the forward pass it can discard the temporary assembly to free memory and keep its shard. It gathers the working weights again when it needs them for backpropagation.
+      **Fully sharded data parallelism (FSDP)** uses the same approach as ZeRO stage 3. Each worker uses all-gather to bring a layer's full working weights together and run the layer on its own examples. As soon as that layer finishes its forward computation, the worker can discard the temporary full set and keep its own shard. It gathers the working weights again for that layer's backward computation.
 
-      A reduce-scatter sums the workers' gradients and delivers each slice to the worker in charge of those weights. With equally sized local losses as in our data-parallel example, workers divide those sums by the number of workers. Each uses its averaged gradient slice and Adam averages to update its FP32 master shard, then rounds that shard to FP16.
+      Each worker computes local gradients for the whole layer. A reduce-scatter delivers the sum for each weight to the worker responsible for it. When workers have the same number of loss terms, dividing by the number of workers gives each one its slice of the full-batch gradient. The worker uses those gradients and its two running averages per weight to update the FP32 master weights it owns, then rounds them to FP16.
 
       The picture shows the left and right pieces of one layer's working weights, before and after assembly.
 
@@ -183,7 +187,7 @@ knowledge_points:
 
       ### What still takes space
 
-      Sharding can help if keeping a full copy of the state on every worker is the problem. Check how much space the worker needs during a layer as well. It must have room for the assembled weights and the activations it uses at the same time. Each weight gather also takes time.
+      Sharding saves room between layer computations. During a layer the worker still needs room for the gathered weights, activations and temporary results. Each weight gather also takes time.
     worked: |
       Our 2-million-parameter text model has 32 million bytes of model state. Let's compare ZeRO stages with two workers and equal shards. All byte counts in the calculations below are in millions. The working weights and gradients each take 4 million bytes, and Adam's state takes 24 million bytes.
 
@@ -193,7 +197,7 @@ knowledge_points:
 
       2. **Also split the gradients in stage 2.** Keep the full working weights and half of everything else.
 
-         $$4+28/2=18.$$
+         $$4+(4+24)/2=18.$$
 
       3. **Also split the weights in stage 3.** Before any layer is assembled, each worker holds half of the total.
 
@@ -201,16 +205,19 @@ knowledge_points:
 
       Stage 3 keeps 2 million fewer bytes per worker than stage 2 between layer computations. It has to bring the working weights together each time it needs a full layer.
 
-      The Python calculation keeps the terms separate. Here `//` gives an integer quotient, and the byte counts divide evenly:
+      Now take the 70-billion-parameter Llama 3 example. With 32 workers and equal shards, ZeRO stage 3 brings the stored state from 1,120 GB to $1{,}120/32=35$ GB per GPU between layer computations. That fits within 80 GB. Whether the full job fits depends on how much of the remaining memory the gathered weights, activations and temporary results need.
+
+      The Python code prints the per-worker byte count for stages 1, 2 and 3 in order. Here `//` gives an integer quotient, and the byte counts divide evenly:
 
       ```python
       weights = 4_000_000
-      other_state = 28_000_000
+      gradients = 4_000_000
+      optimizer_state = 24_000_000
       workers = 2
-      other_shard = other_state // workers
-      total = weights + other_state
-      print(weights + other_shard)
-      print(total // workers)
+      print(weights + gradients + optimizer_state // workers)
+      print(weights + (gradients + optimizer_state) // workers)
+      print((weights + gradients + optimizer_state) // workers)
+      # 20000000
       # 18000000
       # 16000000
       ```
@@ -233,9 +240,9 @@ knowledge_points:
     explain: |
       ### Two ways to divide the work
 
-      **Model parallelism** assigns different pieces of a model's computation to different workers. If a whole layer is too large to run after gathering its weights, several workers can compute that layer together. A **tensor** is an array of numbers, such as a vector or a matrix. **Tensor parallelism** splits arrays so workers share the work inside a layer.
+      **Model parallelism** assigns different pieces of a model's computation to different workers. A **tensor** is an array of numbers, such as a vector or a matrix. **Tensor parallelism** splits arrays so each worker can store fewer weights and do less arithmetic inside a layer. The time saved depends on how much the workers need to exchange.
 
-      Recall how we transpose the weight matrix to turn each neuron's row of weights into a column. Each neuron then pairs the same row of inputs with its own column. Here worker 1 uses the first column and worker 2 uses the second.
+      Transposing the weight matrix turns each neuron's row of weights into a column. Here worker 1 stores only the first column and worker 2 only the second. The preceding layer provides the same input row to both.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 126" aria-label="Both workers receive input row (2, 1). Worker 1 pairs it with weight column (1, 1) and gets score 3. Worker 2 pairs it with weight column (2, 0) and gets score 4. The output row contains the scores (3, 4).">
@@ -252,9 +259,9 @@ knowledge_points:
 
       ### Send small batches through layers
 
-      **Pipeline parallelism** assigns successive groups of whole layers to different workers. This helps when individual layers fit and the whole stack is too large. Each group is a pipeline **stage**. ZeRO's stages describe which values are sharded, while pipeline stages describe who runs which layers.
+      **Pipeline parallelism** assigns successive groups of whole layers to different workers. Each group is a pipeline **stage**, a step in the path each example takes through the model. A ZeRO stage is a choice of which values to store in shards.
 
-      A **microbatch** is a smaller group of examples inside a batch. Stage 1 can start the second microbatch while stage 2 uses the activations that stage 1 produced for the first microbatch. All microbatches contribute to a single update.
+      A **microbatch** is a smaller group of examples inside a batch. Stage 1 can start the second microbatch while stage 2 uses the first one's activations.
 
       ### The time spent waiting
 
@@ -274,7 +281,6 @@ knowledge_points:
 
       $$\frac{p-1}{m+p-1}.$$
 
-      With a fixed batch, more microbatches shrink the bubble but leave fewer examples in each microbatch. Very small groups can make the GPU's arithmetic less efficient, so a smaller bubble can still mean a slower run.
     worked: |
       Let's split our text model into two consecutive groups of layers and compare one and three microbatches.
 
@@ -286,9 +292,11 @@ knowledge_points:
 
          $$\frac{2-1}{3+2-1}=\frac14.$$
 
-      With three microbatches, each stage spends a smaller fraction of its time waiting.
+      With three microbatches, each stage spends a smaller fraction of its time waiting. Splitting a fixed batch into too many microbatches can still slow training down. A tiny microbatch makes a smaller matrix product that may give the GPU too little arithmetic to keep all its units busy.
 
-      One training schedule finishes the entire forward pass first. Then the last stage starts backpropagation and sends loss gradients toward the first stage. The backward work has the same waiting pattern in reverse. If every stage takes equal time within each pass and transfers take no time, both passes have the same idle fraction, even if a backward slot takes longer than a forward slot.
+      In the GPipe schedule, all microbatches finish the forward pass before any start the backward pass. The backward pass goes through the stages in reverse order, starting at the last stage. If all stages take the same time within each pass and transfers take no time, each stage is idle for one of four slots in each pass of our example. Each pass therefore spends a quarter of its time idle, even if the backward slots last longer.
+
+      Each stage adds up the microbatch gradients before making one update. When microbatches have the same number of loss terms, divide the sum by the number of microbatches. For different counts, multiply each gradient of a microbatch's average loss by its share of the batch's loss terms before adding.
 
       In Python, the loop prints the idle fraction for each of the two microbatch counts:
 
@@ -301,6 +309,8 @@ knowledge_points:
       # 0.5
       # 0.25
       ```
+
+      **Which split fits the job?** Use replicated data parallelism when a full copy fits and you need to process the batch faster. Use sharding when the stored state is too large but a layer can still run with its gathered weights. If a single layer is too large or slow, split its computation with tensor parallelism. If layers fit individually but take too much memory together, consider pipeline parallelism.
     problems:
       [
         dt-model-basics,

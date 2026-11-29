@@ -27,7 +27,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: Why does the worked example count an FP32 master copy as well as the FP16 working parameter?
+    prompt: Why does the worked example count an FP32 master weight as well as the FP16 working weight?
     lesson_only: true
     options:
       - id: a
@@ -116,7 +116,7 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: What does ordinary replicated data parallelism divide among workers?
+    prompt: What does replicated data parallelism divide among workers?
     options:
       - id: a
         text: Columns from inside each weight matrix.
@@ -159,7 +159,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: Two workers train full copies of a language model on equal numbers of loss terms. For one parameter, their local mean-loss gradients are ${{= a }}$ and ${{= b }}$. What gradient should both copies use for this parameter?
+    prompt: Two workers train full copies of a language model and have the same number of loss terms. For one parameter, their local gradients are ${{= a }}$ and ${{= b }}$. What full-batch gradient should both workers use for this parameter?
     params:
       a:
         min: 2
@@ -183,11 +183,11 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: Two workers get mean-loss gradient lists named first and second on equal halves of the batch. The code is meant to return global mean-loss gradients in the same order. What should it print after the calculation is fixed?
+    prompt: Two workers have the same number of loss terms. Their local gradient lists are named first and second. The code is meant to find the full-batch gradient in the same order. What should it print after the calculation is fixed?
     code: |-
       first = [8, 2]
       second = [4, 6]
-      combined = [a + b for a, b in zip(first, second)]
+      combined = [first[0] + second[0], first[1] + second[1]]
       print(combined[1])
     answer: 4
     tolerance:
@@ -258,7 +258,7 @@ exercises:
       - id: a
         text: Stage 2 keeps every working weight on each worker.
         correct: true
-        feedback: Between uses, stage 2 retains all working weights on each worker. Stage 3 retains just one shard per worker.
+        feedback: Between layer computations, stage 2 keeps all working weights on each worker. Stage 3 keeps one shard per worker.
       - id: b
         text: Stage 2 keeps every optimizer average on each worker.
         correct: false
@@ -267,7 +267,7 @@ exercises:
         text: Stage 2 keeps every gradient on each worker.
         correct: false
         feedback: Stage 2 already shards gradients.
-    solution: Between uses, stage 2 retains all working weights on each worker. Stage 3 retains just one shard per worker.
+    solution: Between layer computations, stage 2 keeps all working weights on each worker. Stage 3 keeps one shard per worker.
   - id: dt-shard-template
     dimension: math
     type: numeric
@@ -336,7 +336,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A model with 2 million parameters uses ZeRO stage 1 on four workers with equal shards. All state uses 4-byte FP32 values without separate master weights. The team changes from plain gradient descent with no saved averages to Adam. How many additional million bytes of model state does each worker keep between uses?
+    prompt: A model with 2 million parameters uses ZeRO stage 1 on four workers with equal shards. All state uses 4-byte FP32 values without separate master weights. The team changes from plain gradient descent with no saved averages to Adam. How many additional million bytes of model state does each worker keep between layer computations?
     answer: 4
     tolerance:
       abs: 0.000001
@@ -505,7 +505,7 @@ exercises:
     role: review
     difficulty: 2
     est_minutes: 2
-    prompt: An 8-million-parameter language model uses ZeRO stage 1 with four workers and equal shards. Working weights and gradients need 2 bytes per value. Adam keeps a master weight and two averages per parameter at 4 bytes per value. What is the stored model state per worker in million bytes between uses?
+    prompt: An 8-million-parameter language model uses ZeRO stage 1 with four workers and equal shards. Working weights and gradients need 2 bytes per value. Adam keeps a master weight and two running averages per parameter at 4 bytes per value. What is the stored model state per worker in million bytes between layer computations?
     answer: 56
     tolerance:
       abs: 0.000001
@@ -637,7 +637,7 @@ exercises:
     role: recall
     difficulty: 1
     est_minutes: 1
-    prompt: In ordinary replicated data parallelism, what does each worker run and how are local gradients combined when each worker has the same number of loss terms?
+    prompt: In replicated data parallelism, what does each worker run and how are local gradients combined when each worker has the same number of loss terms?
     knowledge_point: dt-data
     rubric:
       - id: part-1
@@ -670,7 +670,7 @@ exercises:
       - id: c
         text: All-reduce with a sum.
         correct: false
-        feedback: Sum all-reduce combines matching entries. These workers already have the sums for different positions.
+        feedback: An all-reduce with addition sums matching entries. These workers already have the sums for different positions.
     solution: All-gather collects the slices in order and gives the full result to each worker.
   - id: dt-data-formula
     dimension: math
@@ -678,7 +678,7 @@ exercises:
     role: recall
     difficulty: 1
     est_minutes: 0.5
-    prompt: Two data-parallel workers have equally many loss terms. For one parameter, let $a$ and $b$ be their local mean-loss gradients. Give the expression for the full batch's mean-loss gradient for that parameter. Type * for multiplication if needed.
+    prompt: Two data-parallel workers have the same number of loss terms. For one parameter, let $a$ and $b$ be their local gradients. Give the expression for the full-batch gradient for that parameter. Type * for multiplication if needed.
     knowledge_point: dt-data
     answer: (a+b)/2
     variables:
@@ -695,19 +695,19 @@ exercises:
     role: recall
     difficulty: 1
     est_minutes: 1
-    prompt: In fully sharded data parallelism, which model-state values stay sharded between uses, and what happens to a layer's weights when a worker needs to run it?
+    prompt: In fully sharded data parallelism, which model-state values stay sharded between layer computations, and what happens to a layer's working weights when a worker needs to run it?
     knowledge_point: dt-shard
     rubric:
       - id: part-1
-        criterion: Name working parameters, gradients and optimizer state as the values stored in shards.
+        criterion: Name working weights, gradients and optimizer state as the values stored in shards.
         weight: 1
         required: true
       - id: part-2
-        criterion: Say that an all-gather temporarily assembles the layer's complete working parameters.
+        criterion: Say that an all-gather temporarily collects the layer's full working weights.
         weight: 1
         required: true
-    exemplar: Working parameters, gradients and optimizer state stay sharded between uses. An all-gather assembles the full working weights when the worker needs to run the layer.
-    solution: Working parameters, gradients and optimizer state stay sharded between uses. An all-gather assembles the full working weights when the worker needs to run the layer.
+    exemplar: Working weights, gradients and optimizer state stay sharded between layer computations. An all-gather collects the full working weights when the worker needs to run the layer.
+    solution: Working weights, gradients and optimizer state stay sharded between layer computations. An all-gather collects the full working weights when the worker needs to run the layer.
   - id: dt-shard-contrast
     dimension: conceptual
     type: mc
