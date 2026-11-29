@@ -1,42 +1,41 @@
 concept: actor-critic
 version: 1
 objective: |
-  **Goal:** compute the one-step feedback from a learned value function and use it to update both the policy and the value prediction.
+  **Goal:** after each action, compare its reward and predicted future return with what you expected before acting. Use the difference to update the policy and the starting state's prediction.
 recap:
   - concept: policy-gradients
     text: A policy-gradient update multiplies the gradient of the sampled action's log probability by a return minus a baseline. The baseline can depend on the state, and it stays the same across actions in that state.
 where_this_fits: |
   ### What is an actor–critic method?
 
-  An **actor–critic method** learns a policy, called the actor, and a value function, called the critic, whose predictions help update the policy. The actor chooses what to try. The critic estimates how much reward the current policy can collect from a state, so it can help judge where a choice led.
+  An **actor–critic method** learns a policy, called the actor, and a value function, called the critic, whose predictions help update the policy. The actor chooses what to try. The critic predicts the discounted return the policy can expect from each state.
 
-  REINFORCE waits for the rewards through the end of an episode. In the one-step version, we can already compare what the action earned and what we expect from where it led with what we expected before choosing. The starting state, action, reward and next state together make one transition, enough for both parts to learn.
+  REINFORCE waits for the rewards through the end of an episode. In one-step actor–critic, we add the observed reward to the discounted prediction for the next state. Then we subtract the prediction for the starting state. The starting state, action, reward and next state make up one transition. Both the actor and the critic can learn from it immediately.
 knowledge_points:
   - id: ac-one-step
     key_prereqs: [value-functions]
-    title: Judge a choice one step later
+    title: Judge a choice as soon as you see its outcome
     tldr: |
       - Add the reward just earned to the discounted predicted value of where the action led.
       - Compare that total with the prediction for where the action started.
-      - The gap compares the action with the average across the policy's choices there.
     explain: |
       ### Make a prediction for each state
 
-      In one-step actor–critic, we subtract a typical return as the baseline, as in REINFORCE. We use a **state-value prediction** $\hat V(s)$, which estimates the expected discounted return from state $s$ under the current policy. The hat marks a learned prediction of the true value $V(s)$.
+      A **state-value prediction** $\hat V(s)$ estimates the expected discounted return from state $s$ under the current policy. The hat marks a learned prediction of the true value $V(s)$. In one-step actor–critic, we subtract $\hat V(s)$ as the baseline.
 
       The **one-step return** $y$ uses one observed reward $r$ and a prediction for the rest of the episode. We discount the prediction at the state $s'$ we just reached by the factor $\gamma$.
 
       $$y=r+\gamma\hat V(s').$$
 
-      The critic will train its prediction for the starting state using $y$ as a target. Using the next prediction to build that target is called **bootstrapping**. A **terminal state** ends the episode, so its future value is zero. In a **nonterminal state**, the agent can act again.
+      We can build this target for the starting state as soon as we observe $r$ and $s'$. Building a target from a prediction we already have is called **bootstrapping**. A **terminal state** ends the episode, so use zero for $\hat V(s')$ if we land there. In a **nonterminal state**, the agent can act again.
 
       ### Compare with the starting prediction
 
-      The **state-value TD error** $\delta$ is the one-step return minus the starting prediction. TD stands for temporal difference: the reward and the prediction one step later tell us how far off the earlier prediction was on this transition.
+      The **state-value TD error** $\delta$ is the one-step return minus the starting state's value prediction. TD means temporal difference. We compare value predictions one time step apart, accounting for the reward and discount between them.
 
       $$\delta=y-\hat V(s).$$
 
-      To fix a bug, a coding assistant first picks a bug report, then chooses between testing one changed function and testing the whole app. It tests the function and earns reward $2$ for finding where to patch the code. With $\gamma=0.5$, the predicted return before choosing was $4$, averaging over both choices. From the state with the failure report, it is $8$.
+      A coding assistant learns from rewards for progress on a bug. It first picks a bug report. In the “Awaiting test” state it can test one changed function or the whole app. It tests the function, finds a failure that shows where to patch the code, and earns $2$. It is now in “Failure found.” The critic predicts $4$ in “Awaiting test,” averaging the two tests according to their policy probabilities, and $8$ in “Failure found.” Let $\gamma=0.5$.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 156" aria-label="While the assistant is awaiting a test choice, its policy is valued at 4. Testing the changed function earns reward 2 and reveals a failure, from which the predicted value is 8. Add half of 8 to 2 and compare with 4.">
@@ -54,11 +53,11 @@ knowledge_points:
       </svg>
       ```
 
-      ### What the gap can tell us
+      ### What the TD error tells us
 
-      An action's **advantage** is its expected return if we take it first and then follow the policy, minus the expected return of following the policy from the start. Imagine rerunning the same test choice from the same state under a fixed policy. With exact values, averaging the gaps over its possible rewards and next states gives that choice's advantage.
+      An action's **advantage** is its action value minus the value of the state where we choose it. It measures how much better that action is than choosing according to the policy there. With exact values, averaging the one-step targets for that action gives its action value. So the TD error estimates advantage. An overly high next-state prediction can make that estimate too high.
 
-      A value prediction averages over possible futures, so using it in place of one run's later rewards can reduce noise. An overly high next prediction can encourage the actor to choose that test too often. An **n-step target** uses up to $n$ observed rewards and then bootstraps from the last state reached if the episode continues. That delays feedback and can reduce the effect of mistaken predictions.
+      Using a prediction in place of one run's later rewards can reduce noise. An **n-step target** waits for up to $n$ observed rewards. If the episode continues, it bootstraps from the last state reached. This trades slower feedback for less reliance on a prediction.
     worked: |
       Let's judge the test of the changed function using the predictions of $4$ while awaiting a test choice and $8$ after finding the failure.
 
@@ -66,10 +65,10 @@ knowledge_points:
          $$y=2+0.5\times 8=6.$$
       2. **Compare with the baseline.** The baseline says we expected $4$ before making the choice.
          $$\delta=6-4=2.$$
-      3. **Check what changes at the end.** Suppose the same test had confirmed that the bug was already fixed. It would also earn $2$ for a useful result, but the task would be over, so no later rewards would count.
+      3. **Check what changes at the end.** Suppose the same test found the failure just as the session's time limit expired. It still earns $2$, but the session ends before the assistant can patch anything.
          $$\delta=2-4=-2.$$
 
-      The observed transition beats the starting prediction. The terminal alternative falls short even though it pays the same immediate reward.
+      With time left to patch the code, the target beats the starting prediction. With the session over, the reward alone falls short of that same prediction.
     problems:
       - ac-one-step-basics
       - ac-one-step-self
@@ -81,31 +80,30 @@ knowledge_points:
     key_prereqs: [policy-gradients]
     title: Change the policy after a choice
     tldr: |
-      - The slope of the sampled action's log probability tells the actor which way raises that probability.
-      - The gap tells the actor whether to move along that slope or against it.
-      - A positive gap pushes toward the sampled action, and a negative gap pushes away from it.
+      - The log-probability gradient tells the actor how to change the policy parameters to make the sampled action more likely.
+      - The TD error tells the actor whether to move along that gradient or against it.
     explain: |
       ### Turn the gap into a policy update
 
-      Once we've compared the critic's two predictions using the observed reward, we can use the gap to improve the policy. The **one-step actor update** is a policy-gradient step with the state-value TD error in place of REINFORCE's full return minus the baseline.
+      REINFORCE subtracts a baseline from a sampled return to estimate the action's advantage. The TD error estimates the same advantage using only one transition and the critic's predictions. The **one-step actor update** scales the log-probability gradient by this TD error.
 
       Let $\theta$ be the policy parameters and $\pi_\theta(a\mid s)$ the probability of action $a$ in state $s$ under those parameters. The subscript in $\nabla_\theta$ means we take the gradient with respect to $\theta$. The gradient of the sampled action's log probability points in the direction that raises it fastest locally. By the log-derivative trick, we can find it by dividing the probability's gradient by the probability itself.
 
-      The score we want to improve is the expected discounted return from the start of the episode. The **episode discount weight** $I$ starts at $1$ and is multiplied by the discount factor $\gamma$ after each choice. At choice $t$, counting from $t=0$, the weight is $I=\gamma^t$. The one-step return discounts future rewards relative to the current choice. The extra weight accounts for the delay from the start of the episode to that choice. When $\gamma=1$, nothing is discounted and $I$ stays at $1$.
+      Our score is the expected discounted return from the episode's start. In the earlier REINFORCE example, the full return was already discounted from that start. Our target starts at choice $t$, so we scale its TD error by the **episode discount weight** $I=\gamma^t$ to account for the $t$ steps already elapsed. At the first choice $t=0$, so $I=1$. Multiply it by $\gamma$ after each choice. At $\gamma=1$ it stays at $1$.
 
       With actor learning rate $\alpha>0$ and TD error $\delta$, the update is
 
       $$\theta_{\mathrm{new}}=\theta+\alpha I\delta\,\nabla_\theta\ln\pi_\theta(a\mid s).$$
 
-      ### The gap and slope together set the direction
+      ### The TD error and slope set the direction
 
-      In the assistant's test state, raising $\theta$ increases the probability of testing the changed function, $(1+\theta)/4$ for $-1<\theta<3$. The rest of the probability goes to testing the whole app. At $\theta=1$ both have probability $0.5$. The sampled test's probability slope is $0.25$, so its log-probability slope is $0.5$.
+      In “Awaiting test,” give the function test a simple probability that rises with $\theta$: $(1+\theta)/4$. The whole-app test gets the remaining probability. Keep $-1<\theta<3$ so both probabilities are positive. At $\theta=1$ each test has probability $0.5$. The function test's probability slope is $0.25$, so its log-probability slope is $0.25/0.5=0.5$.
 
       The arrows show the direction for that positive slope. The episode weight is positive in this example. For small enough changes to the parameter:
 
-      - A positive gap pushes along the slope, making the sampled targeted test more likely.
-      - A zero gap leaves the policy parameters alone for this transition.
-      - A negative gap pushes against the slope, making the sampled targeted test less likely.
+      - A positive TD error pushes along the slope, making the function test more likely.
+      - A zero TD error leaves the policy parameters alone.
+      - A negative TD error pushes against the slope, making the function test less likely.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 112" aria-label="For the example's positive log-probability slope, a negative TD error moves left, a zero TD error stays at the old parameter, and a positive TD error moves right.">
@@ -115,7 +113,7 @@ knowledge_points:
       <path d="M74 46 l10 -5 v10 Z M286 46 l-10 -5 v10 Z" fill="#f59e0b"/>
       <circle cx="180" cy="46" r="5" fill="#171717"/>
       <text x="180" y="25">Old parameter</text>
-      <text x="74" y="77">Negative gap</text><text x="180" y="77">Zero gap</text><text x="286" y="77">Positive gap</text>
+      <text x="74" y="77" font-size="11">Negative TD error</text><text x="180" y="77" font-size="11">Zero TD error</text><text x="286" y="77" font-size="11">Positive TD error</text>
       <text x="180" y="100">When the log-probability slope is positive</text>
       </g>
       </svg>
@@ -127,7 +125,7 @@ knowledge_points:
 
       1. **Find the episode discount weight.** The assistant already picked a bug report before choosing a test at $t=1$. That one completed choice brings the weight from $1$ to $0.5$.
          $$I=1\times 0.5=0.5.$$
-      2. **Scale the slope.** Start with the slope of $0.5$, then multiply it by the feedback, learning rate and episode weight to get the change.
+      2. **Scale the slope.** Start with the slope of $0.5$, then multiply it by the TD error, learning rate and episode weight to get the change.
          $$\alpha I\delta\,\nabla_\theta\ln\pi_\theta(a\mid s)=0.5\times0.5\times2\times0.5=0.25.$$
       3. **Add the change.** The result is positive, so the parameter grows.
          $$\theta_{\mathrm{new}}=1+0.25=1.25.$$
@@ -145,30 +143,28 @@ knowledge_points:
     title: Train the critic too
     tldr: |
       - The critic moves the starting state's prediction toward the one-step return.
-      - The actor uses the same gap to update the policy.
-      - Compute the gap once from the old predictions before changing either part.
+      - The actor and critic use the same TD error.
+      - Compute the TD error once from the old predictions before changing either part.
     explain: |
       ### Move the value prediction toward the target
 
-      After a transition, we can train the critic's value table as well as the actor's policy. Bootstrapping lets the critic use the observed reward right away. Its own prediction may bias the target, but it avoids waiting for all the rewards and can reduce noise.
-
-      A **tabular critic** stores one prediction per state. **TD(0)** is the one-step temporal-difference prediction update. The zero means the update gives no extra credit to visits earlier than the latest transition, unlike methods that also update predictions for earlier visits. The next prediction supplies part of the target; only the starting prediction moves toward it.
+      A **tabular critic** stores one prediction per state in a table. It can update after every transition by using the one-step return as a target. **TD(0)** is this one-step temporal-difference prediction update. The zero means we make no updates for earlier visits. We use the next state's prediction to build the target and move the starting state's prediction toward that target.
 
       $$\hat V(s)_{\mathrm{new}}=\hat V(s)+\beta\delta.$$
 
-      Here $\beta$ is the critic learning rate. With $0<\beta\leq 1$, a positive gap raises the prediction, a negative gap lowers it, and a zero gap leaves it alone. In the coding-assistant example, the gap of $2$ says the prediction of $4$ was below this transition's target. A rate of $0.25$ moves the prediction a quarter of the way toward that target.
+      The critic learning rate $\beta$ is the fraction of the way to move toward the target. A rate of $1$ reaches the target, and a smaller positive rate moves partway toward it. We use $0<\beta\leq 1$ so the update doesn't overshoot. In our example, a rate of $0.25$ closes one quarter of the difference.
 
-      ### Share the gap between the two updates
+      ### Share the TD error between the two updates
 
-      Separate learning rates let us control how fast the policy and the predictions change. The actor uses the episode weight because it scores the whole episode from the start. The critic predicts the return from the state it's updating, so its step has no extra weight for when that state was visited.
+      Separate learning rates let us control how fast the policy and the predictions change. The actor discounts from the episode's start. The critic compares a target and a prediction that both start at the same state. It has no discount to apply for time before that state.
 
-      In the diagram, both updates start with the old gap of $2$. If we first changed the critic's prediction from $4$ to $4.5$ and then computed the gap again, the actor would see $1.5$. That smaller gap hides part of how much the test beat the original prediction. We keep the original gap for both updates.
+      In the diagram, both updates use the original TD error of $6-4=2$. If we changed the starting prediction to $4.5$ first, we'd get $6-4.5=1.5$ instead. The actor would no longer be comparing the outcome with what it expected before the test.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 128" aria-label="Both updates use the gap of 2. The critic scales it by its rate. The actor scales it by its rate, the episode weight and the slope.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 128" aria-label="Both updates use the TD error of 2. The critic scales it by its rate. The actor scales it by its rate, the episode weight and the slope.">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#171717">
-      <rect x="92" y="6" width="176" height="32" rx="6" fill="#ffffff" stroke="#d4d4d4"/>
-      <text x="180" y="27">Gap from old values: 2</text>
+      <rect x="71" y="6" width="218" height="32" rx="6" fill="#ffffff" stroke="#d4d4d4"/>
+      <text x="180" y="27">TD error from old values: 2</text>
       <path d="M180 38 V55 H87 V77 M180 55 H273 V77" stroke="#737373" stroke-width="2" fill="#ffffff" fill-opacity="0"/>
       <path d="M87 78 l-5 -8 h10 Z M273 78 l-5 -8 h10 Z" fill="#737373"/>
       <rect x="5" y="78" width="164" height="43" rx="6" fill="#ffffff" stroke="#3b82f6"/>
@@ -179,16 +175,16 @@ knowledge_points:
       </svg>
       ```
     worked: |
-      Let's finish the update for the test of the changed function. The critic has two entries: $4$ for awaiting a test and $8$ for finding a failure. The gap from those old values is $2$. We already found that the actor's parameter moves from $1$ to $1.25$.
+      Let's finish both updates and get ready for the next choice. The critic has two entries: $4$ for “Awaiting test” and $8$ for “Failure found.” The TD error from those old values is $2$. We already found that the actor's parameter moves from $1$ to $1.25$.
 
-      1. **Scale the gap.** The critic's learning rate of $0.25$ moves the prediction one quarter of the way toward the target.
+      1. **Scale the TD error.** The critic's learning rate of $0.25$ moves the prediction one quarter of the way toward the target.
          $$\beta\delta=0.25\times2=0.5.$$
       2. **Update the starting prediction.** Add that change to the entry for awaiting a test.
          $$\hat V(s)_{\mathrm{new}}=4+0.5=4.5.$$
       3. **Set the weight for the next choice.** After both updates, multiply the current weight of $0.5$ by the discount factor of $0.5$.
          $$I_{\mathrm{new}}=0.5\times0.5=0.25.$$
 
-      In Python, `"awaiting_test"` and `"failure_found"` name the two states, and `values[state]` looks up the starting prediction. Read `0 if ended else values[next_state]` as “use zero if the episode ended; otherwise read the next state's value.” The operators `+=` and `*=` add to or multiply the current value and store the result. The code prints the updated starting prediction, policy parameter and next choice's weight, in that order.
+      In Python, `"awaiting_test"` and `"failure_found"` name the two states, and `values[state]` looks up the starting prediction. We start the code at the second choice, where `weight` has already gone from $1$ to $0.5$. Read `0 if ended else values[next_state]` as “use zero if the episode ended; otherwise read the next state's value.” The operators `+=` and `*=` add to or multiply the current value and store the result. The code prints the updated starting prediction, policy parameter and next choice's weight, in that order.
 
       ```python
       values = {"awaiting_test": 4, "failure_found": 8}
@@ -217,6 +213,6 @@ summary: |
   - The actor is the policy that samples actions, and the critic is a learned value function whose predictions help assess those actions.
   - The state-value TD error is $\delta=r+\gamma\hat V(s')-\hat V(s)$, with zero value for a terminal next state.
   - The actor scales the sampled action's log-probability gradient by the learning rate, episode weight and TD error: $\theta_{\mathrm{new}}=\theta+\alpha I\delta\,\nabla_\theta\ln\pi_\theta(a\mid s)$.
-  - The tabular critic uses the same gap to update the starting prediction: $\hat V(s)_{\mathrm{new}}=\hat V(s)+\beta\delta$.
+  - The tabular critic uses the same TD error to update the starting prediction: $\hat V(s)_{\mathrm{new}}=\hat V(s)+\beta\delta$.
 
   **Next:** In *Continuous actions*, we'll use a probability distribution to choose actions from a range of numbers.
