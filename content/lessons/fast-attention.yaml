@@ -224,7 +224,7 @@ knowledge_points:
 
     tldr: |
       - Softmax divides by a total over every key, which isn't known until the last block.
-      - So we keep two running totals, one for the weights and one for the weighted values.
+      - So we keep two running totals, one for the exponentials of the scores and one for the values multiplied by those exponentials.
       - With exact arithmetic, dividing the totals gives the same result as doing all the keys at once.
     explain: |
       ### Why softmax needs a total across blocks
@@ -237,7 +237,7 @@ knowledge_points:
 
       $$o=\frac{\sum_{j=1}^{T}e^{s_j}v_j}{\sum_{j=1}^{T}e^{s_j}}.$$
 
-      The top and the bottom are both plain sums, and a sum can be added up a few terms at a time. So the kernel keeps two running totals for each query. One is $\ell$, the sum of $e^{s_j}$ over the keys seen so far. The other is $u$, the sum of $e^{s_j}v_j$. Like a value, $u$ is a vector of $d_h$ numbers, and dividing it by $\ell$ divides each of them. Each new block adds its own terms to both. After the last block, the output is $u/\ell$. This way of computing softmax is called **online softmax**, because it updates its totals as each block arrives. The kernel never stores the weights $P$; it builds the output directly.
+      The top and the bottom are both plain sums, and a sum can be added up a few terms at a time. So the kernel keeps two running totals for each query. One is $\ell$, the sum of $e^{s_j}$ over the keys seen so far. The other is $u$, the sum of $e^{s_j}v_j$. Like a value, $u$ is a vector of $d_h$ numbers, and dividing it by $\ell$ divides each of them. Each new block adds its own terms to both. After the last block, the output is $u/\ell$. This way of computing softmax is called **online softmax**, because it updates its totals as each block arrives. The kernel builds the output directly without storing the weight table $P$.
 
       Without rounding, online softmax gives the same output as processing all the keys together. Computers round intermediate results, so the two versions can differ. Another problem is that a large score can produce an exponential too big to store. The next step shows how FlashAttention avoids that problem.
 
@@ -346,11 +346,11 @@ knowledge_points:
 
       The sums run over the keys in the new block. Rescaling shrinks both old totals by the same factor, so it doesn't change their ratio. FlashAttention does this for each query row.
 
-      ### Limitations of fast attention kernels
+      ### How blocking changes the traffic
 
-      A fused kernel must move at least $4Td_h$ numbers. A real kernel reads every block of $K$ and $V$ again for each block of queries, so it reads more. The FlashAttention paper shows that the extra traffic of a blocked kernel shrinks as the on-chip memory grows, because bigger blocks mean fewer passes over the data. But the $T\times T$ tables still never go to HBM. So the earlier $1.024$ MB and intensity of $500$ are best cases.
+      With no cache hits, our eight query blocks read all of $K$ and $V$ eight times. Reading $Q$ and writing $O$ moves 0.512 MB, and the key and value reads add $8\times0.512=4.096$ MB, for 4.608 MB altogether. Bigger blocks can mean fewer rereads. Even with these rereads, the $T\times T$ tables stay off HBM.
 
-      The dense matrix multiplies still cost $4T^2d_h$ FLOPs in this model. At fixed head width, doubling the prompt quadruples that work. Actual time depends on memory traffic, the hardware and how well the kernel uses it. The running maximum keeps exponential arguments at most zero for a row of finite scores; it does not guarantee identical floating-point results.
+      The dense matrix multiplies still cost $4T^2d_h$ FLOPs in this model. At fixed head width, doubling the prompt quadruples that work. Actual time depends on memory traffic, the hardware and how well the kernel uses it. For finite scores, subtracting the running maximum keeps every exponential at most one. The result can still differ slightly when the computer rounds.
     worked: |
       Let's run the four keys again, with scores $0$, $0$, $1$ and $1$ and values $1$, $3$, $2$ and $4$, this time keeping a running largest score $m$.
 

@@ -239,7 +239,7 @@ knowledge_points:
 
       $$\text{throughput}=\frac{B}{\text{ITL}}.$$
 
-      Sharing weight reads can raise throughput. Larger batches can also lengthen each run, and so each user's ITL, as on this server. Once the maths takes most of each run, throughput can level off, or saturate. From 32 to 64 the run time doubles, so throughput stays at 1,600 tokens/s.
+      Sharing weight reads can raise throughput. Larger batches can also lengthen each run, and so each user's ITL, as on this server. Once the maths takes most of each run, throughput can reach a plateau: doing twice as much maths takes twice as long. From 32 to 64 the run time doubles, so throughput stays at 1,600 tokens/s.
 
       Teams pick the batch with the most throughput that still meets their targets for each user, and the smaller one if two tie.
     worked: |
@@ -289,7 +289,7 @@ knowledge_points:
 final: infm-explain-final
 summary: |
   - Time to first token (TTFT) is the wait from sending a request until the first output token arrives, and inter-token latency (ITL) is the gap between consecutive output tokens.
-  - For $N\ge 2$ individually timed tokens, average ITL is the first-to-last elapsed time divided by $N-1$. Its reciprocal gives the post-first-token rate when that elapsed time is positive.
+  - If you time $N$ tokens individually, divide the time from first to last by the $N-1$ gaps to find average ITL. When that time is positive, taking the reciprocal of the average in seconds gives the post-first-token rate.
   - If completion coincides with the last token, end-to-end latency is TTFT plus all the later gaps. A one-token reply has no inter-token interval, so in that case the total is just TTFT.
   - With nearest rank, at least 50%, 90% and 99% of requests are at or below p50, p90 and p99 respectively. At most 1% are strictly above p99, and ties can put many requests exactly at it. Percentiles help reveal slow waits that the mean can hide.
   - Batching gives every sequence in a batch its next token in one run, so throughput is $B/\text{ITL}$. Sharing weight reads can improve throughput before saturation, but gains can plateau. Larger batches can lengthen runs and slow each user's stream, as they do on the made-up server.

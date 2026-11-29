@@ -81,7 +81,7 @@ knowledge_points:
 
       ### Room for more than the weights
 
-      Fitting the weights is not enough to serve a model. The GPU also needs memory for each layer's results while it works. Each conversation keeps numbers about its earlier tokens in GPU memory for later steps. These numbers grow as the conversation gets longer. A later lesson measures how much memory they use. So a model that only just fits can serve very few conversations.
+      Fitting the weights is not enough to serve a model. It also needs **working memory** for temporary layer outputs and for each conversation's attention history. It saves keys and values, two lists of numbers per earlier token and attention head, so it can use them again when the next token arrives. A later lesson measures how much memory they use. So a model that only just fits can serve very few conversations.
     worked: |
       Let's work out how much memory Llama 3 8B's weights take at FP32, FP16 and INT8, and how much of the H100's 80 GB each one leaves.
 
@@ -136,7 +136,7 @@ knowledge_points:
 
       Llama 3 8B's weights fit in the H100's 80 GB. But where is that memory, and how do the weights reach the parts that do the maths?
 
-      The H100's chip is made of 132 **streaming multiprocessors** (SMs). Each SM is a small processor with its own calculators, including Tensor Cores, which are built to do matrix multiplies fast. Together the SMs can do about 990 trillion 16-bit floating-point operations (FLOPs) per second. FLOPs is a count and FLOP/s a rate. A trillion is $10^{12}$, written T, so that's about 990 TFLOP/s, which we'll round to 1,000 TFLOP/s. Each operation the model runs, such as one matrix multiply, runs on the GPU as a small program called a **kernel**.
+      The H100's chip is made of 132 **streaming multiprocessors** (SMs). Each SM has general arithmetic units and Tensor Cores that specialize in matrix multiplication. Together the SMs can do about 990 trillion 16-bit floating-point operations (FLOPs) per second. Count the operations in FLOPs and report the rate in FLOP/s. A trillion is $10^{12}$, written T, so that's about 990 TFLOP/s, which we'll round to 1,000 TFLOP/s. A **kernel** is a program the GPU runs, for example to multiply two matrices. It can split that work across many SMs.
 
       ### Three levels of memory
 
@@ -210,7 +210,7 @@ knowledge_points:
     explain: |
       ### Decoding reads every weight
 
-      A chat model writes its reply by **decoding**. Each pass through the model makes one new token, and the next pass needs that token. An operation's **arithmetic intensity** $I$ is the FLOPs it does for each byte it moves to or from GPU memory. A GPU's **ops:byte ratio**, read "ops per byte", is its peak FLOP/s divided by its memory bandwidth. For the H100 it's $1{,}000\times10^{12}/(3.35\times10^{12})\approx300$ FLOPs per byte. When $I$ is below that ratio, the operation is memory-bound, so memory sets its speed.
+      A chat model writes its reply by **decoding**. Each pass through the model makes one new token, and the next pass needs that token. To find the bottleneck, compare decode's **arithmetic intensity** $I$ with the GPU's **ops:byte ratio**. The H100's ratio is $1{,}000\times10^{12}/(3.35\times10^{12})\approx300$ FLOPs per byte. When $I$ is below that ratio, the operation is memory-bound, so memory sets its speed.
 
       Each pass multiplies one token's vector by every weight matrix. A $(1\times k)$ vector times a $(k\times n)$ matrix costs $2kn$ FLOPs, a multiply and an add per weight. Almost all parameters sit in these matrices, so one token costs about 2 FLOPs per parameter, and nearly every weight must be read from HBM.
 
@@ -222,7 +222,7 @@ knowledge_points:
       \begin{aligned}
       \text{FLOPs}&=2\times8\times10^9=1.6\times10^{10} &&\text{count two operations per parameter}\\
       \text{maths time}&=\frac{1.6\times10^{10}}{1000\times10^{12}}\text{ s}=0.016\text{ ms} &&\text{divide by peak compute rate}\\
-      I&=\frac{1.6\times10^{10}}{1.6\times10^{10}}=1\text{ FLOP per byte} &&\text{divide work by weight bytes}
+      I&=\frac{1.6\times10^{10}\ \text{FLOPs}}{1.6\times10^{10}\ \text{bytes}}=1\text{ FLOP per byte}
       \end{aligned}
       $$
 

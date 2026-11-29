@@ -14,7 +14,7 @@ where_this_fits: |
 
   A KV cache stores earlier tokens' attention keys and values so a language model can reuse them while generating text. Without one, a simple generation loop would process the whole growing history again for each prediction, delaying the reply.
 
-  Prefill fills the cache while processing the prompt. Decode adds an entry as it processes each new token. Each key and value is a list of numbers. If we store those numbers in 16 bits each, they take two bytes each in GPU memory.
+  Prefill fills the cache with keys and values for the prompt. Decode adds a pair for each new input. Those lists of numbers take up GPU memory as the reply grows.
 
   We'll follow a chat assistant running Llama 3 8B on an NVIDIA H100 server GPU. The weights take about 16 GB of the GPU's 80 GB, so we need to work out how much space remains for the cache.
 knowledge_points:
@@ -31,7 +31,7 @@ knowledge_points:
 
       Our chat assistant has processed a three-token prompt. Its last output predicts a fourth token. When we pass that prediction into the model to get another prediction, what can we keep from the prompt?
 
-      In **causal attention**, each token attends only to itself and earlier tokens. Its hidden representation is the list of numbers carried for that token between layers. Each layer computes keys and values from its input representation. Appending a token cannot change the earlier representations, so their keys and values stay the same under fixed model weights.
+      In **causal attention**, each token attends only to itself and earlier tokens. A token's hidden values are the numbers it carries from one layer to the next. Later tokens cannot change those earlier values, because earlier tokens never attend to them. With the same weights, each layer therefore computes the same keys and values for the earlier tokens.
 
       A token's position is its place in the full sequence. When the fourth token is the only new input, we still tell the model it is in position four. Labelling it as position one could change its key. Each blue box holds a prompt token's key and value. The orange box holds the new entry.
 
@@ -50,9 +50,9 @@ knowledge_points:
       </g></svg>
       ```
 
-      ### Feed back one token
+      ### Pass the newest token into the model
 
-      A **decoder** is the language model that predicts what token comes next. Prefill builds its **KV cache** at every layer. A decode call runs it on the next input token, appends that token's key and value, then uses its query to read the whole cache. Once a query has produced its token's attention output, its job is finished. The cache can leave that query out.
+      A **KV cache** is the collection of keys and values saved at every layer. A causal decoder is a next-token model that uses causal attention. In decode it appends the newest token's key and value. That token's query reads the whole cache, but later tokens bring their own queries, so there's no need to store this one.
 
       A **generation loop** repeatedly calls the decoder and selects a token from its next-token scores. Each call takes input tokens and a cache, then returns scores and the updated cache. The loop keeps that cache and feeds back only the selected token, at the next position in the full sequence.
 
@@ -60,7 +60,7 @@ knowledge_points:
 
       Each new query still scores all stored keys and mixes their values, so long histories cost time and memory. Editing the conversation's first token can change later representations. Loading updated model weights can also invalidate a saved cache. The assistant must then recompute affected entries before continuing.
     worked: |
-      Let's trace two generated tokens after a three-token prompt, using a tiny one-layer, one-head decoder. Write the number of processed tokens as $T$. Each processed token contributes one key and one value, the pair inside each diagram box.
+      Let's trace two generated tokens after a three-token prompt, using a tiny one-layer, one-head decoder. Let $T$ count the tokens the model has processed. Each processed token contributes one key and one value, the pair inside each diagram box.
 
       1. **Prefill the prompt.** Processing its three tokens stores three keys and three values. The final prompt output predicts the first generated token.
          $$T=3.$$
@@ -72,9 +72,9 @@ knowledge_points:
 
       Here is that trace in runnable Python. The outer generation loop first passes the prompt, then one selected token. Our toy decoder uses token IDs 0 and 1, with one-number embeddings 1 and 2. Its query, key and value all equal the embedding, so each attention head uses just one number per vector.
 
-      `exp` is the exponential function used by softmax, and `zip` pairs weights with values for their weighted average. The toy gives token 0 a score equal to that average and token 1 a score of 3 minus that average. The scores tie at an average of 1.5. We chose this output rule so the prediction changes as the cache grows. Higher scores win.
+      `exp` is the exponential function used by softmax, and `zip` pairs weights with values for their weighted average. The toy picks whichever token scores higher. We score token 0 with the average and token 1 with 3 minus the average, so the prediction can change as the cache grows.
 
-      The cache is a pair of lists, `(keys, values)`, and `append` adds one entry. Processing prompt tokens in order means future entries have not been added yet, enforcing causal attention. We keep only the last token's scores because they predict the next token after the input. Real prefill batches the prompt. This toy isolates cache growth; a full decoder also needs the position handling described above and its other components.
+      The cache is a pair of lists, `(keys, values)`, and `append` adds one entry. Processing prompt tokens in order means future entries have not been added yet, enforcing causal attention. We keep only the last token's scores because they predict the next token after the input. Real prefill processes the prompt in one pass. The toy uses a loop to show which entries it adds. It leaves out the position handling that a full decoder needs.
 
       ```python
       from math import exp
@@ -124,11 +124,11 @@ knowledge_points:
     explain: |
       ### Share one key-value set
 
-      We now know what each layer stores. The next question is how many copies of keys and values the model needs for its heads.
+      Each distinct set of keys and values takes memory. Can several query heads use the same set?
 
-      We'll call the query-producing parts of attention **query heads** and the key-and-value-producing parts **key-value heads**. Ordinary multi-head attention gives each query head its own key-value head for each token. We can also organise a model so several query heads share one key-value head. Shared keys and values still let each query produce its own attention weights.
+      A **query head** makes the query. A **key-value head** supplies the pairs it reads. Ordinary multi-head attention gives each query head its own key-value head for each token. We can also organise a model so several query heads share one key-value head. Shared keys and values still let each query produce its own attention weights.
 
-      Imagine four query heads. We can give them four key-value heads, two heads shared in pairs, or one head shared by all four. The picture shows the middle case. Each line connects a query head to the key-value head it reads.
+      Imagine four query heads. We can give them one set each, a shared set for each pair of queries, or a single set shared by all four. The picture shows the middle case. Each line connects a query head to the key-value head it reads.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 165" aria-label="Four query heads in two groups. Query heads 1 and 2 read key-value head A. Query heads 3 and 4 read key-value head B. Each key-value head is stored once.">
@@ -143,25 +143,25 @@ knowledge_points:
       </g></svg>
       ```
 
-      ### Count the stored heads
+      ### Count the key-value sets in memory
 
       Write the number of query heads as $n_h$ and the number of key-value heads as $n_{kv}$. With evenly sized groups, each stored set serves this number of query heads.
 
       $$\text{query heads per KV head}=\frac{n_h}{n_{kv}}.$$
 
       - **Multi-head attention (MHA)** uses $n_{kv}=n_h$, with no sharing.
-      - **Grouped-query attention (GQA)** shares a key-value head within each group. There is more than one group, each containing several query heads.
+      - **Grouped-query attention (GQA)** shares a key-value head within each group. Each of these groups has at least two query heads.
       - **Multi-query attention (MQA)** uses $n_{kv}=1$, shared by every query head.
 
       Llama 3 8B uses GQA with 32 query heads and 8 key-value heads. Four query heads read each stored key-value head. If we used its query-head count in a storage estimate, we would count four times as many sets as it actually stores.
 
       ### Limitations
 
-      Sharing is part of the model's architecture and training. Suppose we delete heads from an existing MHA cache to save memory. Its queries would read different keys and values from those used in training, so the outputs could change.
+      Sharing is part of the model's design. A model trained with a separate set for each query head cannot get GQA just by deleting cached sets: that would change which keys and values its queries see.
     worked: |
       Let's compare storage for four query heads. Suppose each key or value vector has two numbers, and each number takes 2 bytes.
 
-      1. **Count one stored head.** We count one token in one layer. There are two vectors, two numbers in each vector and 2 bytes per number, giving the three factors below.
+      1. **Count one key-value pair.** We count the bytes stored for one token, in one head and one layer. There are two vectors, two numbers in each vector and 2 bytes per number, giving the three factors below.
          $$\underbrace{2}_{\text{vectors}}\times\underbrace{2}_{\text{numbers each}}\times\underbrace{2}_{\text{bytes each}}=8\text{ bytes}.$$
 
       2. **Give every query head its own set.** MHA stores four key-value heads.
@@ -183,7 +183,7 @@ knowledge_points:
       - kvc-heads-new-model
   - id: kvc-memory
     key_prereqs: [gpu-inference-basics, multi-head-attention]
-    title: Work out the cache's memory
+    title: Count how many bytes the cache needs
 
     tldr: |
       - Every processed token stores a key and a value in every layer.
@@ -204,9 +204,9 @@ knowledge_points:
 
       $$\text{cache bytes}=2\times L\times n_{kv}\times d_h\times b\times T\times B.$$
 
-      For unequal lengths, replace $T\times B$ with the total processed tokens across the sequences.
+      If the sequences have different lengths, add their processed token counts in place of $T\times B$.
 
-      ### Sizes for our assistant
+      ### What makes the cache grow?
 
       Llama 3 8B has 32 layers, 8 key-value heads and head size 128. With 16-bit keys and values, $b=2$. We'll report its total cache in GB, where one GB is $10^9$ bytes.
 
@@ -214,7 +214,7 @@ knowledge_points:
 
       ### Limitations
 
-      This counts the stored numbers alone. Servers can reserve a block of memory for several entries at once, then fill it as a reply grows. A chunk with space for 128 entries would have 28 unused slots when holding 100 entries. Temporary calculations also need room. On our 80 GB GPU, the roughly 16 GB of weights already consume part of the budget. A growing cache can use up the remaining space, so we must limit the total tokens kept across conversations.
+      This counts the stored numbers alone. Servers can reserve a block of memory for several entries at once, then fill it as a reply grows. A chunk with space for 128 entries would have 28 unused slots when holding 100 entries. The GPU also needs temporary memory for each layer's outputs. On our 80 GB GPU, the roughly 16 GB of weights already consume part of the budget. A growing cache can use up the remaining space, so we must limit the total tokens kept across conversations.
     worked: |
       Let's estimate the 16-bit cache for four independent Llama 3 8B conversations, each with 1,000 processed tokens.
 
@@ -259,7 +259,7 @@ knowledge_points:
 
       A cache can also save work across requests. Our assistant receives system instructions, which are rules placed before the user's message. Many requests may share these rules. A **prefix** is a sequence of tokens at the beginning of a prompt.
 
-      Suppose a user's request to generate a reply has cached keys and values for token IDs `[7, 8, 9, 2]`. A new request starts `[7, 8, 9, 5]`. Causal attention keeps the first three tokens' representations unchanged by the different ending, so their stored entries can be reused, shown in blue. The old ending is grey. The new token, ID 5 at position four, is orange and needs processing to get the new prompt's next-token scores.
+      Suppose a user's request to generate a reply has cached keys and values for token IDs `[7, 8, 9, 2]`. A new request starts `[7, 8, 9, 5]`. Causal attention lets the new request reuse the three blue entries. The old ending in grey no longer fits. The model processes the orange token at position four to get next-token scores.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 150" aria-label="Two four-token requests share the first three token IDs, 7, 8 and 9, in blue. The old ending, ID 2, is grey and cannot be reused. The new ending, ID 5, is orange and needs fresh computation.">
@@ -275,7 +275,7 @@ knowledge_points:
 
       ### Reuse the matching beginning
 
-      **Prefix caching** retains prompt keys and values for later requests with an identical beginning. Reuse requires the same token IDs, model weights and original position numbers. Matching tokens in the middle can have different earlier context and therefore different representations.
+      **Prefix caching** retains prompt keys and values for later requests with an identical beginning. Reuse requires the same token IDs, model weights and original position numbers. If an earlier token changes, matching tokens farther along can attend to it and get different hidden values. That is why only a matching beginning counts.
 
       When new prompt tokens follow the matching prefix, the number of prompt tokens still to process is
 
@@ -285,7 +285,7 @@ knowledge_points:
 
       ### Limitations
 
-      We must keep prefix entries in memory to reuse them. If we discard them to free memory, a later request must recompute them. Now suppose the new prompt is exactly `[7, 8, 9, 2]`. All four token IDs match. A server that reuses only whole cache blocks can reuse only complete matching blocks it still has in memory. Here we can reuse individual entries, but keys and values alone do not supply the final next-token scores. Saving those scores as well would allow immediate selection. With only keys and values, we can reuse `[7, 8, 9]` and process token ID 2 again. That rebuilds the fourth entry and recovers the scores, so only three entries are reused in this case.
+      We must keep prefix entries in memory to reuse them. If we discard them to free memory, a later request must recompute them. Now suppose the new prompt is exactly `[7, 8, 9, 2]`. All four token IDs match. A server that recycles only full blocks of cache memory can reuse only complete matching blocks it still holds. Here we can reuse individual entries, but the cache stores keys and values, not next-token scores. If we saved the scores too, we could select a token immediately. With only keys and values, we can reuse `[7, 8, 9]` and process token ID 2 again. That rebuilds the fourth entry and recovers the scores, so only three entries are reused in this case.
     worked: |
       Let's count saved token computations for two requests. Here one token computation means processing one token through the model. Both requests begin with the same 600-token system instructions. Each then has a different 200-token user message, making 800 prompt tokens per request. Assume the model weights and token positions match, and the shared entries are retained.
 
