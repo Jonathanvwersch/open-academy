@@ -12,7 +12,7 @@ where_this_fits: |
 
   **Request scheduling** is the rule a model server uses to choose which waiting and running requests to include in each model step. A chat server can be halfway through several replies when another prompt arrives. It has to decide whether there is room for the new prompt and what to do if a reply already underway needs more space.
 
-  Those choices affect both the wait before a reply starts and the gaps while it appears. We'll trace the memory decisions first, then use both kinds of wait to judge a scheduling policy.
+  Those choices affect both the wait before a reply starts and the gaps while it appears. We'll trace the memory decisions first, then compare two scheduling policies using both kinds of wait.
 knowledge_points:
   - id: rs-admission
     key_prereqs: [llm-serving]
@@ -20,16 +20,19 @@ knowledge_points:
     tldr: |
       - Admission means giving a waiting request a place in a model step.
       - Its prompt needs enough free blocks to store its keys and values.
-      - Starting with room for the prompt leaves more room for other requests, but the reply may need more blocks later.
+      - Reserving blocks for the whole possible reply can use up space other requests need.
+      - Reserving just for the prompt saves space now, but the reply may need more blocks later.
     explain: |
       ### What must fit before a request starts?
 
-      **Admission** is the decision to move a waiting request into the running batch. We can decide at a model step boundary, because continuous batching lets the membership change between steps. In our simplified chat server, each request has one sequence, the requests share no cache blocks, and we assume there is time to process a whole prompt in one step. We'll check memory first.
+      **Admission** is the decision to add a waiting request to the group the model processes together. That group is the **running batch**. With continuous batching, the server can add requests to the group between model steps.
+
+      Our chat server generates one reply per request. A **sequence** is the list of tokens for that request: its prompt followed by the reply so far. Some servers let requests with the same opening tokens use the same cache blocks for that opening. Here each request has its own blocks. We also assume the server has time to process a whole prompt in one step, so we can focus on whether it has enough space.
 
       Our server has six KV cache blocks, and each can hold four tokens' keys and values. Reply A uses two blocks, and reply B uses three. Request C is waiting with a five-token prompt. The row below shows the whole block pool. C has to wait because its fifth token needs a second block.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 105" aria-label="Six cache blocks. A owns two, B owns three and one is free. The waiting five-token prompt C needs two blocks.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 105" aria-label="Six cache blocks. A owns two, B owns three and one is free. The waiting five-token prompt C needs two blocks in total, so there is one too few.">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717">
       <text x="24" y="20">Cache blocks before C can start</text>
       <path d="M24 33h46v32H24z M77 33h46v32H77z" fill="#3b82f6"/>
@@ -37,7 +40,7 @@ knowledge_points:
       <rect x="289" y="33" width="46" height="32" fill="#d4d4d4"/>
       <text x="47" y="54" text-anchor="middle">A</text><text x="100" y="54" text-anchor="middle">A</text>
       <text x="153" y="54" text-anchor="middle">B</text><text x="206" y="54" text-anchor="middle">B</text><text x="259" y="54" text-anchor="middle">B</text><text x="312" y="54" text-anchor="middle">free</text>
-      <text x="24" y="90">C is waiting for two free blocks.</text>
+      <text x="24" y="90">C needs two blocks. Only one is free.</text>
       </g>
       </svg>
       ```
@@ -48,11 +51,11 @@ knowledge_points:
 
       $$\text{free}=\text{total}-\text{occupied}$$
 
-      Under this memory rule the request can start when its prompt needs at most the number of free blocks. A shorter prompt of four tokens could start in one block. C could start once a second block became free.
+      The **prompt-fit rule** allows a request to start when its prompt needs at most the number of free blocks. A shorter prompt of four tokens could start in one block. C needs at least two free blocks before it can start.
 
-      ### Room now and room later
+      ### Why allocate just the prompt?
 
-      The vLLM paper describes allocating blocks for the prompt and adding blocks as needed during generation. Reserving enough for every reply's maximum length at the start could keep other requests waiting while reserved blocks sit idle. Allocating as you go lets more prompts fit today, but a running reply may need another block when the pool is full. We'll see how the scheduler handles that next.
+      The 2023 paper [*Efficient Memory Management for Large Language Model Serving with PagedAttention*](https://arxiv.org/abs/2309.06180) introduces vLLM, a system that serves language models. It allocates blocks for the prompt and adds blocks as needed during generation. Reserving space for each reply's maximum length could leave blocks idle while other requests wait. Allocating as you go lets more prompts fit, but a running reply may need another block when the pool is full.
     worked: |
       Let's decide whether the five-token prompt C can start in the six-block pool.
 
@@ -65,12 +68,14 @@ knowledge_points:
 
       C needs two blocks and only one is free, so C stays in the queue.
 
-      In Python, `//` divides and rounds down. Adding one less than the block size before `//` counts any partly filled block, while keeping exact multiples unchanged.
+      In Python, `//` divides and rounds down, so `5 // 4` counts one full block. The remainder, `5 % 4`, is one token. It needs another block. If the remainder is zero, all tokens already fit in the full blocks.
 
       ```python
-      def fits(total_blocks, occupied_blocks, prompt_tokens, tokens_per_block):
-          free = total_blocks - occupied_blocks
-          needed = (prompt_tokens + tokens_per_block - 1) // tokens_per_block
+      def fits(total, occupied, tokens, block_size):
+          free = total - occupied
+          needed = tokens // block_size
+          if tokens % block_size > 0:
+              needed += 1
           return needed <= free
 
       print(fits(6, 5, 5, 4))  # False
@@ -93,45 +98,49 @@ knowledge_points:
     explain: |
       ### Which reply keeps going?
 
-      **Preemption** is the scheduler's decision to stop running an unfinished request temporarily so another request can use its resources. In our server, that means taking a reply out of the running batch and freeing its KV cache blocks. The paper's vLLM scheduler serves requests in arrival order and takes the latest-arriving running request out first when it needs to make space for earlier work.
+      **Preemption** is the scheduler's decision to stop running an unfinished request temporarily so another request can use its resources. Here the server takes the reply out of the running batch and frees its KV cache blocks. The scheduler described in the 2023 vLLM paper gives priority to earlier arrivals. When earlier work needs space, it pauses the latest-arriving running request first.
 
-      Let's return to our chat server. Suppose C is still waiting. A arrived before B. One more model step uses the last free block for A, and eventually A fills that block. When A needs another block, the server pauses B and can release all three of B's blocks. A can then take one and continue. The diagram follows the six blocks through that decision.
+      Back at our chat server, the requests arrived in order: A, B, then C. A takes the last free block for its third block while C waits. Once A fills it and needs a fourth block, the server pauses B. A uses one of the three blocks B releases.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 204" aria-label="The first row has three A blocks and three B blocks. B pauses and frees its three blocks. A grows into one of them, leaving four A blocks and two free blocks.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 251" aria-label="At first A has two blocks, B has three and one is free. A takes the free block while C waits. When A needs a fourth block, B pauses and frees its three blocks. A takes one, leaving two free. B is paused and C is still waiting.">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717">
-      <text x="24" y="21">Before A needs another block</text>
-      <path d="M24 32h46v30H24z M77 32h46v30H77z M130 32h46v30H130z" fill="#3b82f6"/>
-      <path d="M183 32h46v30H183z M236 32h46v30H236z M289 32h46v30H289z" fill="#f59e0b"/>
-      <g text-anchor="middle"><text x="47" y="52">A</text><text x="100" y="52">A</text><text x="153" y="52">A</text><text x="206" y="52">B</text><text x="259" y="52">B</text><text x="312" y="52">B</text></g>
-      <path d="M178 73h2v21h5l-6 6-6-6h5z" fill="#737373"/>
-      <text x="24" y="122">After B pauses and A grows</text>
-      <path d="M24 133h46v30H24z M77 133h46v30H77z M130 133h46v30H130z M183 133h46v30H183z" fill="#3b82f6"/>
-      <path d="M236 133h46v30H236z M289 133h46v30H289z" fill="#d4d4d4"/>
-      <g text-anchor="middle"><text x="47" y="153">A</text><text x="100" y="153">A</text><text x="153" y="153">A</text><text x="206" y="153">A</text><text x="259" y="153">free</text><text x="312" y="153">free</text></g>
-      <text x="24" y="189">B is waiting to resume.</text>
+      <text x="24" y="21">One block is free. C is waiting.</text>
+      <path d="M24 32h46v30H24z M77 32h46v30H77z" fill="#3b82f6"/>
+      <path d="M130 32h46v30H130z M183 32h46v30H183z M236 32h46v30H236z" fill="#f59e0b"/>
+      <rect x="289" y="32" width="46" height="30" fill="#d4d4d4"/>
+      <g text-anchor="middle"><text x="47" y="52">A</text><text x="100" y="52">A</text><text x="153" y="52">B</text><text x="206" y="52">B</text><text x="259" y="52">B</text><text x="312" y="52">free</text></g>
+      <text x="24" y="92">A takes the last free block.</text>
+      <path d="M24 103h46v30H24z M77 103h46v30H77z M289 103h46v30H289z" fill="#3b82f6"/>
+      <path d="M130 103h46v30H130z M183 103h46v30H183z M236 103h46v30H236z" fill="#f59e0b"/>
+      <g text-anchor="middle"><text x="47" y="123">A</text><text x="100" y="123">A</text><text x="153" y="123">B</text><text x="206" y="123">B</text><text x="259" y="123">B</text><text x="312" y="123">A</text></g>
+      <text x="24" y="163">B pauses. A gets its fourth block.</text>
+      <path d="M24 174h46v30H24z M77 174h46v30H77z M130 174h46v30H130z M289 174h46v30H289z" fill="#3b82f6"/>
+      <path d="M183 174h46v30H183z M236 174h46v30H236z" fill="#d4d4d4"/>
+      <g text-anchor="middle"><text x="47" y="194">A</text><text x="100" y="194">A</text><text x="153" y="194">A</text><text x="206" y="194">free</text><text x="259" y="194">free</text><text x="312" y="194">A</text></g>
+      <text x="24" y="233">B is paused. C is still waiting.</text>
       </g>
       </svg>
       ```
 
-      A sequence needs its whole cache to compute attention for its next token. The paper takes a sequence's blocks out together when it pauses. In our example there is no sharing, so every block B held becomes available to the running batch.
+      To make B's next token, the model needs the keys and values from all of B's earlier tokens. Once B is paused, the model won't use any of those blocks until B returns, so vLLM can release them together. In this example no other request needs B's blocks. The server holds off admitting C until B has resumed and finished, giving the paused reply its turn before a new request can take that space.
 
       ### How does a paused reply resume?
 
-      With **swapping**, the server saves the paused sequence's KV blocks in host memory, the memory outside the GPU, and copies them back when the sequence can run again. With **recomputation**, the server discards the blocks and later processes the original prompt followed by the output tokens already generated. That rebuilds the cache for what the model had already read and written so it can continue from there.
+      With **swapping**, the server copies the paused reply's cache to the server's main memory, outside the memory the model uses for its active cache. When the reply can run again, the server copies those blocks back. With **recomputation**, the server discards the blocks and later processes the original prompt followed by the reply tokens already generated. This rebuilds the cache so the model can continue from where it stopped.
 
       ### A pause has a cost
 
-      Swapping costs time to move the cache out and back. Recomputation costs another pass over the tokens so far. If B had already started streaming, pausing it can lengthen the gap before its next token. The original paper compares both recovery methods; which costs less depends on the workload and the system.
+      **Streaming** means sending the reply as the model generates its tokens. If B is already streaming, the pause can lengthen the gap before its next token. To choose a recovery method, compare the time for both copies with the time for another model pass over the tokens so far. Recomputation makes sense when that pass is faster. Swapping makes sense when both copies together are faster and there's room to save the blocks.
     worked: |
       Let's follow A's next allocation when A and B each hold three blocks, none are free, and A needs one more.
 
-      1. **Choose which reply to pause.** The server keeps earlier requests running first. B arrived later, so pause B and release its three blocks.
+      1. **Choose which reply to pause.** A was here first, so the scheduler pauses B and releases its three blocks to make space for A.
       2. **Allocate A's new block.** A takes one block from the space B released.
          $$3-1=2\ \text{free blocks}$$
       3. **Check whether B can return now.** B needs three blocks for its existing cache, but only two are free. B stays paused until it can recover that cache.
 
-      A can keep writing even though B has to wait for space.
+      A can keep writing. C's prompt would fit in the two free blocks, but C waits behind B. After B finishes, C can start as soon as two blocks are free.
     problems:
       - rs-pause-basics
       - rs-pause-self
@@ -142,45 +151,45 @@ knowledge_points:
       - rs-pause-stream
   - id: rs-latency
     key_prereqs: [inference-metrics, llm-serving]
-    title: Check both waits users see
+    title: Check reply start and pace
     tldr: |
       - A chat service can set one time limit for starting a reply and another for the average gap between tokens.
       - A reply passes the pair of limits only if it meets both.
-      - Use requests from the same workload to compare how often two schedulers meet the targets.
+      - Run the same requests at the same times to compare how often two schedulers meet the targets.
     explain: |
       ### When is a reply fast enough?
 
-      A **service-level objective (SLO)** is a measurable target for the service. For latency, we can set limits on the wait to start and on the average gap after that, then require a minimum fraction of requests to meet both. We'll use time to first token (TTFT) from when the user sends the request, including the queue wait. The average inter-token latency (ITL) is the mean of the gaps between consecutive output tokens. It measures the pace of a streamed reply with at least two tokens.
+      A **service-level objective (SLO)** is a measurable target for the service. We can set limits on the time to first token (TTFT), from sending a request to seeing its first output token, and on the average inter-token latency (ITL), the mean of the gaps between consecutive output tokens. The first wait includes any time in the queue. We measure only replies of at least two tokens here, since one token leaves no gap to time.
 
-      Our chat service might set a TTFT limit of 200 ms and an average ITL limit of 40 ms and aim for at least 75% of requests to meet both. These are made-up limits for practice. Count an exact match as a pass. In the toy log below, all four measured requests stream at least two tokens and finish.
+      ### Compare a whole and split prompt
 
-      | Request | TTFT (ms) | Average ITL (ms) |
+      Let's use four new requests, J through M, and say our service wants at least 75% to start within 200 ms and average 40 ms or less between tokens. J is already streaming when K's long prompt arrives. Processing it in one step can start K's reply sooner but make J wait longer for its next token. Splitting the prompt across steps can shorten J's gaps while pushing K's first token later.
+
+      Here's a made-up log for that comparison. In each pair, the first time is TTFT and the second is average ITL.
+
+      | Request | Whole (ms) | Split (ms) |
       | --- | ---: | ---: |
-      | A | 100 | 50 |
-      | B | 150 | 30 |
-      | C | 200 | 40 |
-      | D | 250 | 20 |
+      | J | (100, 50) | (100, 35) |
+      | K | (150, 30) | (190, 30) |
+      | L | (200, 40) | (200, 40) |
+      | M | (250, 20) | (250, 20) |
 
       **SLO attainment** here is the fraction of the measured requests that pass both limits. If $m$ requests pass both and $n$ requests were measured, the fraction is:
 
       $$\text{attainment}=\frac{m}{n}$$
 
-      ### Starting sooner can slow the stream
-
-      Picture a long prompt arriving while A and B are streaming. If we process the whole prompt in their next step, the new reply can start sooner, but the extra work can lengthen the step and delay A and B's next tokens. If we defer that prompt, the streaming replies can proceed and the new user waits longer. Serving LLMs showed another choice: split the prompt into smaller parts and process them across steps.
-
       ### Test a policy on the requests it will serve
 
-      Two separate pass percentages can hide which requests missed each limit. Count passes on the same row before pooling them across requests. This toy log shows how to do the check. To compare policies for deployment, use a larger log and compare them under the same mix and arrival rate of requests, since a busier queue changes the wait people see.
+      Count a pass only when both numbers for the same request meet their limits. Two separate percentages can hide which requests missed each limit. For a deployment decision, test both policies on the same larger set of prompts and send each prompt at the same time in both tests. That way, differences in the number arriving per second don't give one policy a busier queue.
     worked: |
-      Let's check whether our four-request log reaches the target of 75% passing both limits.
+      Let's check which policy reaches the target of 75% passing both limits.
 
-      1. **Mark the TTFT passes.** A, B and C start within 200 ms. D starts too late.
-      2. **Keep only rows that also pass average ITL.** B and C meet the 40 ms limit. A passes the first limit but has an average gap of 50 ms.
-      3. **Divide by all measured requests.** Each of the four requests gets one vote, including the misses.
+      1. **Check the whole-prompt policy.** J starts within 200 ms but averages 50 ms per gap, and M starts too late. Only K and L pass both limits. Divide by all four requests because the target is a fraction of everybody measured.
          $$\frac{2}{4}=0.5$$
+      2. **Check the split-prompt policy.** J's average gap falls to 35 ms. K starts later but still meets both limits, and L still passes. That gives three passing requests out of four.
+         $$\frac{3}{4}=0.75$$
 
-      The log reaches 50%, so the policy falls short of the 75% target in this sample. Three out of four requests pass each limit when checked separately, but the misses are on different rows.
+      In this log, splitting meets the 75% target and processing the whole prompt in one step falls short.
     problems:
       - rs-target-basics
       - rs-target-self
