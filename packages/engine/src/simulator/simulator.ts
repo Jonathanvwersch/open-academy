@@ -2,7 +2,7 @@ import type { Card } from 'ts-fsrs';
 import { createEmptyCard, fsrs, generatorParameters, Rating, State } from 'ts-fsrs';
 import type { CourseCatalogPayload, CoursePayload, LearnPayload } from '../api/course.js';
 import type { QuizPayload } from '../api/quizzes.js';
-import type { SessionActivity, SessionPayload, TodayPayload } from '../api/sessions.js';
+import type { SessionPayload, TodayPayload } from '../api/sessions.js';
 import type { ContentEdge, ContentIndex } from '../course/types.js';
 import { filterSchedulerStateForContent } from '../graph/content-filters.js';
 import { topicIsComplete } from '../graph/course-status.js';
@@ -28,7 +28,7 @@ import {
 } from '../memory/fsrs.js';
 import { implicitRepetition } from '../memory/implicit-repetition.js';
 import type { ImplicitRepetitionTraceEvent } from '../memory/mastery-service.js';
-import { initialMastery, type MasteryState } from '../memory/types.js';
+import { initialMastery } from '../memory/types.js';
 import {
   adjustedMinutesForLearnerPace,
   explainReviewSelection,
@@ -52,7 +52,6 @@ import {
   auditPlacementGrants,
   emptyPlacementAuditState,
   isOverplacedGap,
-  type PlacementAuditState,
   recordLessonRunsAtWithdrawal,
   recordOverplacement,
   type SimulationPlacementGrantEvidence,
@@ -65,12 +64,8 @@ import type {
   InvariantId,
   LearnerSimulationOptions,
   LearnerSimulationReport,
-  LessonHaltEvent,
-  LessonRetryEvent,
   ProfileSimulationReport,
   QuizInvariant,
-  RemedialReviewEvent,
-  RemediationFlagEvent,
   RemediationSimulationReport,
   SimulationCardEvidence,
   SimulationLessonRunEvidence,
@@ -79,67 +74,13 @@ import type {
   SimulationViolation,
   SimulationViolationEvidence,
 } from './report-types.js';
+import {
+  isReviewActivity,
+  type LearnerProgress,
+  type ProfileRuntime,
+  type SimActivity,
+} from './runtime-types.js';
 import { answerFor, exerciseFor, wrongAnswerFor } from './support.js';
-
-interface SimActivity extends SessionActivity {
-  projectId?: string;
-  paperId?: string;
-}
-
-const isReviewActivity = (activity: Pick<SimActivity, 'kind'>) =>
-  activity.kind === 'review' || activity.kind === 'multistep';
-
-interface LearnerProgress {
-  masteryByKey: Map<string, { state: MasteryState; inferred: boolean }>;
-  lessonRuns: Array<{
-    conceptId: string;
-    status: 'in_progress' | 'needs_retry' | 'quiz' | 'completed';
-    retryAfter?: Date | null;
-    haltedAt?: Date | null;
-  }>;
-  remediationFlags: Array<{ conceptId: string; targetPrereqId: string }>;
-  placedOut: Set<string>;
-}
-
-interface ProfileRuntime {
-  profile: SimulationProfile;
-  seed: number;
-  report: ProfileSimulationReport;
-  violationKeys: Set<string>;
-  offeredProjectKeys: Set<string>;
-  lastPracticed: Map<string, number>;
-  choiceStartability: Map<string, boolean>;
-  answered: number;
-  wrongAnswers: number;
-  weakPrereqs: string[];
-  completedRemedialReviews: Set<string>;
-  lastHaltedPointIndex: Map<string, number>;
-  haltEvents: LessonHaltEvent[];
-  remediationFlagEvents: RemediationFlagEvent[];
-  remedialReviewEvents: RemedialReviewEvent[];
-  retryEvents: LessonRetryEvent[];
-  postRetryCompletionEvents: LessonRetryEvent[];
-  checkedReviewLogIds: Set<string>;
-  pendingP18: Array<{ day: number; conceptId: string; sourceConceptId: string }>;
-  openFlagKeys: Set<string>;
-  awaitingRetryStart: Set<string>;
-  retriedConcepts: Set<string>;
-  completedAfterRetryConcepts: Set<string>;
-  noProgressHalts: Map<
-    string,
-    { day: number; targetPrereqIds: string[]; reviewed: boolean; violationReported?: boolean }
-  >;
-  overdueRetryReported: Set<string>;
-  activityKeyById: Map<string, string>;
-  decisionAttempts: Map<string, number>;
-  violationEvidenceContext: SimulationViolationEvidence;
-  planEvidenceByDay: Map<number, SimulationPlanEvidence[]>;
-  activeBehaviors: SimulationViolationEvidence['behaviors'];
-  reviewActivityDimensionOrder: Map<string, Map<string, number>>;
-  reviewActivityAttemptIndex: Map<string, number>;
-  placement: PlacementAuditState;
-  p28Audit: P28Audit;
-}
 
 const graphRemovedConcepts = new Set([
   'inverses-linear-systems',
