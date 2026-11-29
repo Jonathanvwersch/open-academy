@@ -492,7 +492,12 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: "A batch starts with {{=n}} copies and runs for {{=c}} calls. All copies step on every call until call {{=c-1}}, when copy A moves right from tile 3 to the exit. On the last call the batch again supplies right for A. No other copy finishes, and A's exit is the only ending during the trace. A batch that resets A on its exit call applies right on the last call. A second batch waits until the last call, when it resets A and ignores right. How many transitions does the second batch record in all?"
+    prompt: |
+      Two batches each run {{=n}} copies for {{=c}} calls. Batch 1 resets a copy on the same call that ends its episode. Batch 2 resets it on the next call and skips that copy's action on that call.
+
+      In both batches, every copy starts ready to step. Copy A reaches the exit on call {{=c-1}}. No other episode ends. On the last call, A takes a step in Batch 1 but only resets in Batch 2.
+
+      How many transitions does Batch 2 record across all calls?
     params:
       n:
         min: 4

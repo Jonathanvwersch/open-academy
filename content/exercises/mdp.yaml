@@ -91,7 +91,7 @@ exercises:
         correct: false
         feedback: There is no wall-specific penalty. Every step that doesn't reach the goal gives $-1$.
       - id: b
-        text: The move still uses one time step, and it ends outside the goal tile.
+        text: The move still uses one time step, and it does not reach the exit.
         correct: true
         feedback: Staying in tile 1 is a nonterminal transition, so the ordinary step reward applies.
       - id: c
@@ -200,7 +200,7 @@ exercises:
     difficulty: 1
     est_minutes: 1
     prompt: >-
-      In a Markov decision process (MDP), an agent takes action $a$ in state $s$, and the environment determines the next state. If $s'$ is a possible next state, what does $p(s'\mid s,a)$ describe?
+      In a Markov decision process (MDP), an agent takes action $a$ in state $s$. If $s'$ is a possible next state after that action, what does $p(s'\mid s,a)$ describe?
     options:
       - id: a
         text: The chance of choosing action $a$ after arriving in state $s'$.
@@ -535,7 +535,7 @@ exercises:
     role: core
     difficulty: 2
     est_minutes: 4
-    prompt: "An agent controls a character that can move left or right in a game where each transition gives a fixed reward. Explain what the state must contain, how to describe where each move can lead, and how to specify rewards."
+    prompt: "You are writing an MDP for a game where the character can move left or right. Each transition gives a fixed reward. Explain what information the state needs to keep so the past adds nothing to your predictions. For a given state and move, describe how to list the possible destinations and their chances and how to record the reward for each."
     rubric:
       - id: state
         criterion:

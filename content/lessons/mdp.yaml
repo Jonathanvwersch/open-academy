@@ -8,13 +8,15 @@ recap:
 where_this_fits: |
   ### What is a Markov decision process?
 
-  A **Markov decision process**, or **MDP**, consists of a set of states, the actions available in each state, and a joint probability distribution for the next state and reward given the current state and action. A discounted MDP also includes a discount factor for weighting later rewards. The **Markov property** means that once we know the current state and action, knowing the earlier history leaves the probabilities of those state-and-reward pairs unchanged.
+  A **Markov decision process**, or **MDP**, describes a task in terms of situations (**states**) and available choices (**actions**). For each state and action it gives the chances of landing in each next state and receiving each score, or **reward**, together.
 
-  In other words, we can look at the current situation and the decision maker's choice to work out what can happen next and how likely each outcome is. For example, in a game, the model can tell us how likely a move is to reach the exit and earn a bonus.
+  The **Markov property** means the current state and action give you all the information you need to predict those chances. Knowing the earlier moves and rewards doesn't change them. A discounted MDP also specifies how much later rewards count compared with the next one.
+
+  An MDP lets you compare choices without trying every run. For example, how likely is a move to reach a game's exit and earn 10 points?
 knowledge_points:
   - id: mdp-task
     key_prereqs: []
-    title: Describe a game agent's task
+    title: Describe the choices in a game
     tldr: |
       - A state records the current situation, such as where a game character is.
       - At each time step, the decision maker chooses an action, and the game returns a next state and a score called a reward.
@@ -22,9 +24,7 @@ knowledge_points:
     explain: |
       ### A four-tile game level
 
-      A **state**, $s$, records the current situation. An **action**, $a$, is an available choice, and a **reward**, $r$, is the score received after acting.
-
-      A game **agent**, the decision maker, controls a character on a level of four tiles numbered 1 to 4 from left to right. The character starts on tile 1. A left or right action moves the character one tile unless a wall blocks the move. Each action takes one time step, even at a wall. Entering tile 4, the exit, ends the run and earns $+10$. Every other action earns $-1$, so reaching the exit in fewer steps earns a higher total.
+      A game **agent** controls a character on four tiles numbered 1 to 4 from left to right. The current tile is its **state**, $s$. It starts on tile 1 and picks an **action**, $a$, to move left or right. Each action takes one time step, even if a wall keeps the character in place. The **reward**, $r$, is the score for that move. Entering the exit at tile 4 earns $+10$ and ends the run. Any other move earns $-1$, so reaching the exit in fewer steps earns a higher total.
 
       The picture follows three right moves. Blue arrows show movement, grey bars mark walls, and the green tile is the exit.
 
@@ -49,19 +49,19 @@ knowledge_points:
 
       ### What one step records
 
-      For this level, we try using the tile number as the state. One **transition** records what happens during a time step, including staying in place. A whole run is called an **episode**. A **terminal state** ends the episode on arrival. Here tile 4 is terminal, so no action follows arrival there.
+      In this level, the tile number is enough to describe the current situation. A **transition** records one move and its outcome, even if a wall keeps the character on the same tile. A whole run is called an **episode**. A **terminal state** ends the episode on arrival. Here tile 4 is terminal, so no action follows arrival there.
 
-      We label time steps $t=0,1,2,\dots$. A **subscript**, the small label below a letter, records the time. The arrow shows that action $a_t$ in state $s_t$ produces reward $r_{t+1}$ and next state $s_{t+1}$ one step later.
+      We label time steps $t=0,1,2,\dots$. The small label at the lower right of a letter, called a **subscript**, records the time. We label the action $a_t$ by when we choose it and label the reward $r_{t+1}$ by when it arrives, together with the next state $s_{t+1}$.
 
       $$(s_t,a_t)\longrightarrow(r_{t+1},s_{t+1}).$$
 
       ### Enough information to predict
 
-      A state has the **Markov property** if the probabilities for each next-state and reward pair stay the same across all histories that lead to the current state and action. Here the current tile and chosen move tell us exactly where the character ends up and how many points the game awards.
+      A state has the **Markov property** if knowing the moves and rewards that brought us here doesn't change the chances of any next-state and reward pair once we know the current state and action. For instance, whether the character ever bumped into a wall makes no difference to what happens when it moves right from tile 3.
 
-      Suppose a different version has an energy meter: the character can move when the meter is full and stays put when it is empty. Two runs can bring the character to tile 3 with different energy levels, so choosing right can either reach the exit or leave the character in place. Recording both the tile and the meter level tells us which outcome to expect.
+      Now suppose a move uses energy, and a character can reach tile 3 with enough energy left to move again or with none. A right move from tile 3 reaches the exit only if the character has energy left. The tile alone no longer has the Markov property. Keeping the tile and energy together in the state lets us predict what happens next.
     worked: |
-      Let's record a right move from tile 3 and a separate left move from tile 1.
+      Let's use just the current tile and action to predict two outcomes: a right move from tile 3 and a left move from tile 1.
 
       1. **Record the starting point and choice.** The state is the current tile, and the agent chooses which way to move the character.
          $$s_t=3,\qquad a_t=\text{right}.$$
@@ -69,10 +69,10 @@ knowledge_points:
       2. **Apply the movement rule.** The next tile is 4, so the arrival ends the episode and earns the exit reward.
          $$s_{t+1}=4,\qquad r_{t+1}=10.$$
 
-      3. **Check a wall move.** For a separate step, take $s_t=1$ and $a_t=\text{left}$. The wall leaves the character on tile 1 and the ordinary step reward applies.
+      3. **Check a wall move.** For a separate step, take $s_t=1$ and $a_t=\text{left}$. The wall leaves the character on tile 1, and the move still costs one point.
          $$s_{t+1}=1,\qquad r_{t+1}=-1.$$
 
-      Both records attach a reward to one time step, even when the tile number stays the same.
+      In either case, you can predict both parts of the outcome without knowing how the character got there.
     problems:
       - mdpp-state-basics
       - mdpp-task-why
@@ -91,7 +91,7 @@ knowledge_points:
     explain: |
       ### One choice can have two outcomes
 
-      The **joint distribution** $p(s',r\mid s,a)$ gives the chance of landing in next state $s'$ and receiving reward $r$, given current state $s$ and action $a$. The prime marks the next state. For each fixed state and available action, the chances of all such pairs add to $1$.
+      The **joint distribution** gives the chance of each next-state and reward pair once the current state and action are known. We write it $p(s',r\mid s,a)$. Read the bar as “given” and the comma before it as “and”: next state $s'$ and reward $r$, given state $s$ and action $a$. The mark on $s'$ distinguishes the next state from the current one. For fixed $s$ and $a$, the chances of all the pairs add to $1$.
 
       Take the four-tile game level with $+10$ for entering the exit at tile 4 and $-1$ for every other move. On a slippery ice version of the level, a move succeeds with probability $0.8$ and otherwise the character stays put. Walls still block movement. From tile 3, choosing right leads to one of the two pairs shown below: tile 4 with $+10$ or tile 3 with $-1$.
 
@@ -120,15 +120,15 @@ knowledge_points:
 
       To find a destination's probability, add up the chances of all pairs with that destination, across all rewards. The total over all destinations is still $1$ for each fixed state and action. Here tile 4 pairs with just one reward, $+10$, so $p(4\mid3,\text{right})=0.8$. The other branch gives $p(3\mid3,\text{right})=0.2$.
 
-      A **deterministic transition** has one certain next state. A **stochastic transition** has several possible next states. At the left wall, a left move leaves the character on tile 1 whether the move succeeds or fails on the ice. Both branches lead to the same destination, so $p(1\mid1,\text{left})=1$.
+      Moving right on the ice is **stochastic** because there is more than one possible destination. At the left wall, attempting left always leaves the character on tile 1. That transition is **deterministic**: the destination is certain, so $p(1\mid1,\text{left})=1$.
 
       ### The average reward of one action
 
-      The level has a **deterministic reward rule**: each transition gives one fixed score. Its next-state probabilities and reward rule together specify the joint distribution. In a game with a random bonus, several rewards could pair with the same destination. The next-state probabilities alone would leave those reward chances unspecified.
+      On this level, once you know the move and its destination, you know its reward. Imagine a variant where reaching tile 4 sometimes earns $+10$ and sometimes $+12$. The chance of reaching tile 4 would include both rewards. To predict the score as well as the destination, the MDP needs the chance of each pair.
 
       To predict the **expected next reward**, multiply each possible reward by the chance of receiving it and add the products. This uses the expected value from the recap.
 
-      Be careful about interpreting an average as a guaranteed score. An attempt produces just one branch's reward. The average describes many such trials.
+      One attempt earns a single reward. The average compares choices across many attempts.
     worked: |
       Let's find the expected reward of choosing right from tile 3 on the ice.
 
@@ -150,7 +150,7 @@ knowledge_points:
          \end{aligned}
          $$
 
-      Right has the higher expected immediate reward: $7.8$ compared with $-1$. To picture these averages, imagine repeatedly placing the character on tile 3 and trying one move each time.
+      Right has the higher expected next reward, $7.8$ compared with $-1$. These are the averages you'd compare if you repeatedly started on tile 3 and tried one move at a time.
     problems:
       - mdpp-transition-basics
       - mdpp-transition-why
@@ -162,7 +162,7 @@ knowledge_points:
       - mdpp-delivery-template
   - id: mdp-discount
     key_prereqs: []
-    title: Weight later rewards
+    title: Decide how much later rewards count
     tldr: |
       - Rewards can arrive several steps after a choice.
       - A discount factor sets how much less each extra step of delay counts.
@@ -170,7 +170,7 @@ knowledge_points:
     explain: |
       ### Rewards arrive at different times
 
-      A reward's **weight** is the number we multiply it by when evaluating it from the current time. **Discounting** uses smaller weights for later rewards when we prefer progress sooner. In the four-tile game level without ice, three right moves from tile 1 reach the exit at tile 4. The goal reward $+10$ arrives on the third move.
+      A reward's **weight** is the number we multiply it by before adding it to the total. **Discounting** lets us make later rewards count less, even in games with no charge for each step. Return to the level without ice. Three right moves from tile 1 reach the exit, so the $+10$ arrives on the third move.
 
       The next reward, after the first move, has weight $1$. The goal reward has two extra steps of delay beyond that next reward.
 
@@ -191,30 +191,30 @@ knowledge_points:
 
       ### Choose how delay affects a reward
 
-      A **discount factor**, $\gamma$ (gamma), is between 0 and 1, including both endpoints. Each extra step of delay multiplies the previous weight by $\gamma$. For a later reward $r$ delayed by $k\ge1$ extra steps beyond the next reward, the weighted amount is
+      The **discount factor**, $\gamma$ (gamma), can be any number from 0 to 1. The next reward counts in full. For a reward $r$ that arrives $k$ extra steps after that one, multiply by $\gamma$ once for each extra step.
 
       $$\gamma^k r.$$
 
-      At delay $k=0$, the weight is 1. At $k=2$, multiply by $\gamma$ twice. Here $\gamma=0.9$.
+      The first reward has no extra delay and needs no multiplication. The third reward has two extra steps of delay, so we multiply it by $\gamma$ twice.
 
       - With $\gamma=0$, only the next reward counts.
       - With $\gamma=0.9$, later rewards have smaller weights.
       - With $\gamma=1$, every reward has weight $1$.
 
-      Be careful: discounting also makes delayed penalties count less strongly, which can encourage delaying costs. A very small discount factor can almost ignore a distant goal. Discounting changes only the weight we give a reward when we evaluate it.
+      With a small discount factor, distant gains count for little. Distant penalties count for less too, so an agent might prefer a move that puts off a cost. The game still pays each reward at the same time and for the same move.
 
       ### The complete task description
 
-      We can now write the pieces of a discounted MDP as $(S,A,p,\gamma)$:
+      We can now collect the four pieces of the discounted MDP in one list, written $(S,A,p,\gamma)$.
 
-      - $S$ contains every possible state $s$. Here $S=\{1,2,3,4\}$: the braces list the members of the set.
+      - $S$ contains every possible state $s$. The braces in $S=\{1,2,3,4\}$ enclose the list of tiles.
       - $A$ tells us which actions are available in each state. Here we allow left and right until the episode ends.
       - $p$ gives the joint probabilities of next states and rewards. On this level without ice, each state and available action yields one certain pair. The move determines the next tile, and the reward rule gives $+10$ on entry to tile 4 and $-1$ otherwise.
       - $\gamma$ weights rewards by delay; here it is $0.9$.
 
-      When a task runs in episodes, we also specify how each run starts and ends. Here we start on tile 1 and mark tile 4 terminal, with no available actions.
+      To run an episode, start on tile 1. Tile 4 has no actions and ends the run.
     worked: |
-      Let's weight the goal reward and one step cost for three right moves from tile 1 without ice, using $\gamma=0.9$ and viewing the rewards from before the first move.
+      Start on tile 1 before making any moves. We'll use $\gamma=0.9$ to compare what each of the next three right moves contributes to the total.
 
       1. **Count the goal reward's delay.** It arrives after the third move, two extra steps beyond the next reward. Its weight has two factors of $0.9$.
          $$\gamma^2=0.9\times0.9=0.81.$$
@@ -222,10 +222,10 @@ knowledge_points:
       2. **Weight the goal reward.** Entry to tile 4 gives $10$, which we multiply by its weight.
          $$0.81\times10=8.1.$$
 
-      3. **Weight one step cost.** The reward after the second move is $-1$, with one extra step of delay.
+      3. **Count the first two rewards.** The first $-1$ counts in full. The second $-1$ is one step later.
          $$0.9\times(-1)=-0.9.$$
 
-      Discounting reduces the size of both the delayed goal reward and the delayed cost. With $\gamma=1$, each would keep its full size.
+      Adding the three contributions gives $-1-0.9+8.1=6.2$. With $\gamma=1$ we would count every reward in full and get $8$ instead.
     problems:
       - mdpp-discount-basics
       - mdpp-discount-why
@@ -240,7 +240,7 @@ final: mdpp-explain
 summary: |
   - A discounted MDP specifies states, available actions, the joint distribution $p(s',r\mid s,a)$ of the next state and reward, and a discount factor.
   - The Markov property means that for a given state and action, the earlier history leaves the probabilities of all next-state and reward pairs unchanged.
-  - Next-state probabilities $p(s'\mid s,a)$ add to 1 over next states for each fixed state and available action. When the reward is fixed for each transition, these probabilities and the reward rule together specify the joint distribution.
+  - For each state and action, the next-state probabilities $p(s'\mid s,a)$ add to 1. If each destination has a fixed reward for that move, pairing each destination with its reward gives the joint distribution.
   - The expected next reward weights each possible reward by its probability and adds the results.
   - The next reward has weight $1$. The discount factor $\gamma$ gives a later reward weight $\gamma^k$ for $k\ge1$ extra steps of delay.
 

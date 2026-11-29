@@ -10,7 +10,7 @@ where_this_fits: |
 
   A **state-value function** gives the expected return from each state under a policy. An **action-value function** gives the expected return from each state and first action, with the policy choosing the actions after that.
 
-  A valuable game move might cost a point now and lead to a much larger bonus later. A value turns those future rewards into one number the agent can use to compare choices. The Bellman equations let us find values by looking one step ahead at a time.
+  A valuable game move might cost a point now and lead to a larger reward at the exit. A value turns those future rewards into one number the agent can use to compare choices. In a game with many possible runs, listing every run can be impractical. The Bellman equations give us a way to calculate the values one step at a time.
 knowledge_points:
   - id: vf-state-value
     key_prereqs: [policies-returns, probability-basics, mdp]
@@ -24,7 +24,7 @@ knowledge_points:
 
       The **state value** $V^\pi(s)$ is the expected return when the agent starts in state $s$ and follows policy $\pi$. If there are several possible runs, the value weights each run's return by its chance.
 
-      A game agent controls a character on a level of four tiles numbered 1 to 4 from left to right. The character starts on tile 1 and can move left or right. A wall blocks movement at the edge. Entering the exit at tile 4 ends the episode with $+10$; every other move gives $-1$. We'll use $\gamma=0.9$.
+      A game agent controls a character on a level of four tiles numbered 1 to 4 from left to right. The character starts on tile 1 and can move left or right. Moving into a wall leaves the character in place and still costs a point. Entering tile 4 earns $+10$ and ends the run, or episode. Every other move gives $-1$. We'll use $\gamma=0.9$.
 
       Each tile is a state. We'll start with the simplest policy, "always move right". When a policy always picks one action, we just write that action, so here $\pi(s)=\text{right}$. That's the same as $\pi(\text{right}\mid s)=1$.
 
@@ -41,7 +41,7 @@ knowledge_points:
       $$
       Starting on tile 2 skips the first step:
       $$-1+0.9\times10=8.$$
-      From tile 3, the next step pays $+10$, so the value is $10$. On tile 4 the episode is over, so its value is $0$.
+      From tile 3, entering tile 4 pays $+10$, so the value is $10$. From tile 4, no rewards remain, so its value is $0$.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" aria-label="A four-tile game level. Orange arrows show the policy always moving right, with reward minus 1 for the moves from tile 1 to 2 and from 2 to 3, and plus 10 for the move from 3 to 4. Under that policy the values are 6.2 on tile 1, where the character starts, 8 on tile 2, 10 on tile 3 and 0 on tile 4, the goal, where the episode ends">
@@ -171,7 +171,7 @@ knowledge_points:
       $$
       The right move is better.
 
-      ### Back from moves to the tile
+      ### Combine action values into a state value
 
       The state value is the average of the action values, each weighted by the chance $\pi(a\mid s)$ that the policy picks it. With two actions,
 
@@ -229,7 +229,7 @@ knowledge_points:
 
       ### One Bellman backup
 
-      These backups use the known probabilities and rewards of the game. We start from guesses, called estimates, written as $V(s)$. A **Bellman backup** puts these estimates into the right-hand side to give a new estimate for one state. A single estimate can move further from its true value. In a finite MDP with $\gamma<1$, updating every state from the previous estimates brings them to $V^\pi$: each round shrinks the largest error to at most $\gamma$ times its size.
+      Instead of listing every run, we can start with guesses $V(s)$ for the state values. A **Bellman backup** uses the one-step equation above with the guesses for next-state values to update the current state's guess. It uses the game's known probabilities and rewards. With finitely many states and actions and $\gamma<1$, each round updates every state using the previous round's guesses. The largest gap from a true value shrinks to at most $\gamma$ times the previous round's largest gap, even if an individual guess gets worse.
 
       The picture sets up a backup for tile 2 under the policy that goes right with probability $0.8$, from made-up estimates $V(1)=5$ and $V(3)=9$.
 
@@ -286,7 +286,7 @@ knowledge_points:
       - vfp-arm-retry-backup
   - id: vf-bellman-optimality
     key_prereqs: [policies-returns, mdp]
-    title: "Find the highest expected return"
+    title: "Find the highest expected return from each tile"
     tldr: |
       - A state's optimal value is the highest expected return a policy can get from there.
       - First average the reward plus discounted next value for each move. Then pick the largest of those averages.

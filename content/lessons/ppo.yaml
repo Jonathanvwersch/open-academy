@@ -10,7 +10,7 @@ recap:
 where_this_fits: |
   ### What is PPO?
 
-  **Proximal policy optimization (PPO)** is a policy gradient method that uses a clipped objective to update a policy several times on the same batch. Clipping removes a sample's incentive to push its action probability farther once the ratio to its old probability passes a threshold in the favored direction. The update can still move ratios outside that range. PPO is used in reinforcement learning from human feedback (RLHF) for language models.
+  **Proximal policy optimization (PPO)** is a policy gradient method that updates a policy several times using the same group of recorded moves. Its training score stops improving for an individual recorded move once the new policy has made that move enough more likely or enough less likely, depending on how well it did. This rule is called clipping. It helps reuse the records without rewarding ever larger changes, but it does not set a hard limit on how much the policy can change.
 
 knowledge_points:
   - id: ppo-advantage
@@ -276,7 +276,7 @@ knowledge_points:
       - ppor-llm-token
   - id: ppo-clip
     key_prereqs: [policy-gradients, policies-returns]
-    title: "Stop rewarding changes past the clip range"
+    title: "Stop rewarding further changes past a threshold"
     tldr: |
       - Clipping gives each sample a flat region in the direction its advantage favors.
       - Moving the probability ratio farther into that region earns no extra credit from that sample.
@@ -340,7 +340,7 @@ knowledge_points:
 
       ### What clipping prevents
 
-      Clipping removes that sample's incentive to raise the ratio above $1+c$ for positive advantage or lower it below $1-c$ for negative advantage. A gradient step can cross either threshold, and updates driven by other samples can move the ratio farther because they share parameters. Clipping gives no hard bound on the new policy and no guarantee of higher return. Some implementations monitor policy change and stop updating a batch early.
+      Clipping removes that sample's incentive to raise the ratio above $1+c$ for positive advantage or lower it below $1-c$ for negative advantage. The flat part belongs to one move's training score. Other samples can still change the shared policy parameters and move this ratio farther out. Clipping sets no hard bound on that change and does not guarantee higher return.
     worked: |
       Let's evaluate the clipped term with $c=0.2$, so ratios are clipped to the range $0.8$ to $1.2$. Each old probability is $0.5$.
 

@@ -10,7 +10,7 @@ where_this_fits: |
 
   An agent that learns from rewards keeps choosing between two things. It can **exploit**, by taking the action that has paid best so far. Or it can **explore**, by trying another action to find out what it really pays. The exploration problem is deciding how much of each to do.
 
-  It matters because an agent only learns about the actions it takes. If it always exploits, one unlucky reward can turn it away from a good action for ever. Too much exploring means paying for poor actions.
+  It matters because an agent only learns about the actions it takes. If it always exploits, one unlucky reward can turn it away from a good action for ever. Exploring too often means giving up chances to earn more reward from actions already known to work well.
 
 knowledge_points:
   - id: xpl-greedy-trap
@@ -23,7 +23,7 @@ knowledge_points:
     explain: |
       ### A slot machine with two arms
 
-      Imagine a slot-machine game with two buttons, A and B. We'll call the two choices **arms**, and a pull means choosing one. Each pull pays a reward straight away. There's only one state, so the policy gives the probability of each arm.
+      Imagine one slot-machine game with two buttons, A and B. In the maths of these games each choice is called an **arm**, and a pull means pressing its button. Each pull pays a reward straight away.
 
       Arm A pays $1$ on every pull. Arm B pays $4$ half the time and nothing the other half, so on average it pays $4\times0.5=2$ per pull, which is more than A. The agent doesn't know any of this. All it can do is pull arms and keep an **estimate** for each one, which is the average of the rewards that arm has paid so far.
 
@@ -87,7 +87,7 @@ knowledge_points:
       - Epsilon-greedy usually takes the best-looking action, but now and then picks one at random.
       - The random pick can also land on the best-looking action, which adds a little to its chance.
       - With positive epsilon, every available action can be tried in states the agent visits.
-      - In stable tasks, reliable estimates can justify less exploration.
+      - If rules stay fixed, explore more early and use what you learn later.
     explain: |
       ### Explore at random, now and then
 
@@ -190,7 +190,7 @@ knowledge_points:
 
       ### The entropy bonus
 
-      An **entropy bonus** adds $\beta$ times the average policy entropy at the states visited during training to the score being optimized. Here $\beta$ is a weight we choose. For a return-based objective this gives:
+      The **objective** is the score training tries to increase. An **entropy bonus** adds to that score by rewarding spread-out choices. Multiply the average policy entropy at the visited states by a weight $\beta$ and add the result to the expected return.
 
       $$\text{expected return}+\beta\times\text{average statewise entropy}$$
 

@@ -12,9 +12,9 @@ recap:
 where_this_fits: |
   ### What is deep Q-learning?
 
-  Deep Q-learning is Q-learning with a neural network in place of the table of Q-values. The network reads a state and outputs one Q-value for each action.
+  Deep Q-learning, often called DQN for Deep Q-Network, uses a neural network in place of the table of Q-values. The network reads a state and outputs one Q-value for each action.
 
-  A table needs a row for every state. A video game can show more screens than a table could hold, so a network shares weights across states and can estimate values for new screens. Shared weights can also make training unstable. The [2013 DQN preprint](https://arxiv.org/abs/1312.5602) used experience replay, and the [2015 Nature paper](https://doi.org/10.1038/nature14236) added a separate target network. Both are stabilisers in canonical DQN; they do not guarantee convergence.
+  A table needs a row for every state. A video game can show more screens than a table could hold, so a network shares weights across states and can estimate values for new screens. Sharing weights also means a change to one prediction can shift the numbers used to train other predictions. The [2013 DQN preprint](https://arxiv.org/abs/1312.5602) reused moves from memory, and the [2015 Nature paper](https://doi.org/10.1038/nature14236) added a frozen copy of the network for calculating targets. Both help training, without guaranteeing it settles on the correct values.
 knowledge_points:
   - id: dqn-q-network
     key_prereqs: [q-learning, loss-functions, exploration]
@@ -59,9 +59,9 @@ knowledge_points:
 
       So the left output has weight $1$ and bias $2$, and the right output has weight $1$ and bias $4$. Real Q-networks have many layers, but they're trained the same way.
 
-      ### Training it on the TD target
+      ### Train the network on the one-step target
 
-      A network has no table entry to nudge. Instead we use the TD target as the label, which we write $y$, and take a gradient step on the squared error
+      A network has no table entry to nudge. Instead we use the one-step Q-learning target, written $y$, and take a gradient step on the squared error
 
       $$L=\big(Q(s,a)-y\big)^2.$$
 
@@ -69,7 +69,7 @@ knowledge_points:
 
       Be careful: a step changes the weights, so it changes the values for every tile, even unvisited ones. That's how a network handles new states, and later in this lesson it also causes trouble.
     worked: |
-      Let's train our Q-network, $Q(s,\text{left})=s+2$ and $Q(s,\text{right})=s+4$, on one move. The character was on tile 2, moved right, got reward $r=-1$ and landed on tile 3. We use a learning rate of $\eta=0.1$. RL books often write the learning rate as $\alpha$.
+      Let's train our Q-network, $Q(s,\text{left})=s+2$ and $Q(s,\text{right})=s+4$, on one move. The character was on tile 2, moved right, got reward $r=-1$ and landed on tile 3. We use a learning rate of $\eta=0.1$ and a discount factor of $\gamma=0.9$.
 
       1. **Predict.** The prediction is the network's output for the action the agent chose, right, on tile 2.
          $$Q(2,\text{right})=2+4=6.$$
@@ -126,7 +126,7 @@ knowledge_points:
 
       **Experience replay** stores recent transitions in a **replay buffer** and samples random minibatches for training. For target calculation each transition needs $(s,a,r,s',\text{terminated})$: the state, action, reward, next state and a flag indicating a true terminal state. The buffer can be a list of transition records; when full, discard the oldest. A **minibatch** is the group of sampled transitions used for one gradient step. Its loss here is the average of their squared errors.
 
-      Training on successive moves can overemphasize recent states: on the four-tile level a random agent takes 6 moves on average to first reach tile 3. Many updates on tiles 1 and 2 can change the estimate for tile 3 before it gets visited again. Random replay reduces this correlation and lets the agent reuse its moves.
+      Training on consecutive moves can overemphasize whichever tiles the character just visited. For example, several updates near the left wall can change the value predicted for tile 3 before the character gets there again. Random replay mixes moves from different times and lets the agent reuse them.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" aria-label="Five transitions are stored. Only move 5 terminates at the exit on tile 4. Moves 2 and 5 are drawn at random into the minibatch">
@@ -265,11 +265,11 @@ knowledge_points:
 
       ### A frozen copy for the targets
 
-      A **target network** is a copy of the Q-network used only to compute targets. Let $\theta$ be the online Q-network's weights and biases, and $\theta^-$ be the frozen copy. For a nonterminal move, the target is
+      A **target network** is a copy of the Q-network used only to compute targets. Call the Q-network we're training the online network. Let $\theta$ be its weights and biases, and $\theta^-$ be the frozen copy. For a nonterminal move, the target is
 
       $$y=r+\gamma\max_{a'}Q(s',a';\theta^-).$$
 
-      At regular intervals we copy the Q-network's weights into the target network. Between copies, the target for any given transition stays fixed. No gradient flows through the target; only the prediction changes during a gradient update. The 2015 DQN used a copy interval of $10{,}000$ steps.
+      At regular intervals we copy the Q-network's weights into the target network. Between copies, the target for any given transition stays fixed. Treat the computed target as a constant when taking the gradient. The update changes only the network that made the prediction. The 2015 DQN used a copy interval of $10{,}000$ steps.
 
       The target network changes only when we copy. A longer copy interval keeps targets steady for longer, but delays incorporating what the online network has learned.
     worked: |
@@ -302,7 +302,7 @@ knowledge_points:
       4. **Compare the gaps.** With the trained network's target the prediction is still about $0.88$ too high. With the copy's target the gap closes, here exactly to $0$ because of our neat numbers.
          $$5.3-4.418=0.882,\qquad 5.3-5.3=0.$$
 
-      After $C$ steps we would copy the trained weights into the target network, so the targets catch up all at once and then hold still again.
+      If the copy interval is $C$ training steps, after $C$ steps we would copy the trained weights into the target network, so the targets catch up all at once and then hold still again.
     problems:
       - dqn-target-network-basics
       - dqnt-slide-self-explain
@@ -358,7 +358,7 @@ knowledge_points:
 
       Be careful to pick actions with the Q-network, which has the newest values.
 
-      In the 2015 paper, learning started after $50{,}000$ random moves had filled the buffer, with one gradient step every $4$ moves. The network read the last four screens, since one screen can't show which way things move. With one design and one set of settings, DQN learned 49 Atari 2600 games (a late-1970s games console) from the screen and score alone, and it scored at least $75\%$ of a professional human games tester's score on more than half of them.
+      In the 2015 paper, learning started after $50{,}000$ random moves had filled the buffer, with one gradient step every $4$ moves. The network read the last four screens, since one screen can't show which way things move. With one design and one set of settings, DQN learned to play 49 games for the Atari 2600 console from the screen and score alone, and it scored at least $75\%$ of a professional human games tester's score on more than half of them.
 
       ### Limitations
 
@@ -426,7 +426,8 @@ knowledge_points:
       for state, action, reward, next_state, terminated in minibatch:
           target = reward
           if not terminated:
-              target += gamma * max(values(next_state, target_weights, target_biases))
+              next_values = values(next_state, target_weights, target_biases)
+              target += gamma * max(next_values)
           targets.append(target)
 
       errors = []
@@ -441,7 +442,7 @@ knowledge_points:
       # 5.47
       ```
 
-      To train, take a gradient step on the mean loss using the online weights and biases only, as in the first worked example. At the copy interval, use `target_weights = weights.copy()` and `target_biases = biases.copy()`. Separate lists keep later online updates from changing the frozen copy.
+      To train, take a gradient step on the mean loss using the online weights and biases only, as in the first worked example. At the copy interval, use `target_weights = weights.copy()` and `target_biases = biases.copy()`. Assigning a list to another name would leave both names pointing at the same list. Copying it lets us change the training weights without changing the frozen weights.
     problems:
       - dqn-training-loop-basics
       - dqnl-done-self-explain
@@ -455,6 +456,6 @@ final: dqn-explain-stability
 summary: |
   - A Q-network takes a state and outputs one Q-value per action. DQN reduces the squared error between the chosen action's online prediction and a fixed target.
   - Experience replay trains on random minibatches from a buffer. It helps mix experiences and lets the agent reuse data. A separate target network holds a given transition's target steady between copies. Both help stabilise DQN.
-  - The target is $y=r+\gamma\,(1-\text{terminated})\max_{a'}Q(s',a';\theta^-)$. A true terminal masks the next-state value; an external timeout still uses the state reached before reset. Only the online network gets gradient updates.
+  - The target is $y=r+\gamma\,(1-\text{terminated})\max_{a'}Q(s',a';\theta^-)$. Leave out the next-state value when the game ends. If an external timer stops the run, use the state the action reached before the reset. Only the online network gets gradient updates.
 
   **Next:** Policy gradients learn the policy directly, which also works when there are too many actions to take a max over.

@@ -8,9 +8,9 @@ recap:
 where_this_fits: |
   ### What is Q-learning?
 
-  **Q-learning** estimates the optimal action values from observed transitions. Its target is the observed reward plus the discounted best estimated value in the next state. Tabular Q-learning moves one stored estimate toward this target after each action.
+  **Q-learning** uses the result of each move to estimate the best expected return after taking a particular action. It combines the reward it just received with its best estimate for what comes after, reduced by the discount factor. That combined number is the target for the update. In tabular Q-learning, the agent stores one estimate per state and action in a table.
 
-  A game agent can use this update even if it doesn't know how the level works. It sees where a move takes the character and what reward it earns, then uses those results to improve its estimate.
+  A game agent can use this update without knowing the odds of different outcomes or the rewards in advance. It sees where a move takes the character and what reward it earns, then uses those results to improve its estimate.
 knowledge_points:
   - id: ql-q-table
     key_prereqs: [value-functions, mdp]
@@ -201,7 +201,7 @@ knowledge_points:
       - So now and then the agent picks a move at random, which lets it find better ones.
       - The update uses the best next estimate while the agent can follow a different rule to collect experience.
     explain: |
-      ### Always picking the best can get stuck
+      ### A bad estimate can stop an agent trying a good move
 
       While the agent learns, it has to choose its moves somehow. The obvious choice is greedy, the move with the biggest value so far. But early on, that value can be wrong.
 
@@ -310,7 +310,7 @@ knowledge_points:
 
       The 500-episode worked example uses the game level without the side exit, with $\eta=0.5$, $\varepsilon=0.1$, $\gamma=0.9$ and a fixed sequence of random draws. In that run, right ends up worth $6.2$, $8$ and $10$ on tiles 1, 2 and 3, and left ends up worth $4.58$, $4.58$ and $6.2$, rounded to 2 decimals. Once right is greedy, left values change only through exploration, so they settle last.
 
-      ### When the estimates converge
+      ### When the estimates approach the best values
 
       The classical tabular result gives convergence to the optimal values with probability one in a finite MDP with bounded rewards and $\gamma<1$. Every relevant state-action pair must be visited infinitely often. For each pair, let $\alpha_n$ be the learning rate on its $n$th update. The rates must add up without bound, while their squares add up to a finite number:
 
@@ -321,7 +321,7 @@ knowledge_points:
 
       This lets updates keep correcting earlier estimates while their sensitivity to individual outcomes fades. The fixed rate $0.5$ illustrates learning on this deterministic level. It doesn't meet the general step-size conditions.
 
-      ### Limitations: one entry per state
+      ### Limitations: one table entry per state and action
 
       A sliding cursor game whose state stores the cursor's exact position and velocity has far more than six entries. Even a tiny change gives another state. A table can update an entry only when the agent tries that exact state and action.
 

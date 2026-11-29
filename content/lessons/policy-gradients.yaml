@@ -29,7 +29,7 @@ knowledge_points:
     explain: |
       ### A game agent that picks a direction
 
-      A game agent controls a character on four tiles numbered 1 to 4 from left to right. It starts on tile 1 and chooses left or right. A wall blocks moves at the edges. Reaching the exit on tile 4 gives $+10$ and ends the episode; every other move gives $-1$. We use $\gamma=0.9$.
+      A game agent controls a character on four tiles numbered 1 to 4 from left to right. It starts on tile 1 and chooses left or right. A move into a wall leaves it on the same tile. Reaching the exit on tile 4 gives $+10$ and ends the episode; every other move gives $-1$. We use $\gamma=0.9$.
 
       Our policy has one parameter, $\theta$. On every nonterminal tile it chooses right with probability
 
@@ -116,7 +116,7 @@ knowledge_points:
       - pgp-grasp-score
   - id: pg-log-trick
     key_prereqs: [chain-rule, probability-basics]
-    title: "Estimate the slope by trying actions"
+    title: "Use sample actions to estimate the policy gradient"
     tldr: |
       - We need the score's slope, but the agent can only try actions.
       - A trick with logs rewrites that slope as an average over the actions the policy actually picks.

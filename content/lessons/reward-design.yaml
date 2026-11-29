@@ -95,13 +95,13 @@ knowledge_points:
     explain: |
       ### Rewards along the way
 
-      **Reward shaping** adds intermediate rewards to guide learning. Extra rewards can also change what the agent maximises, so check whether the bonus changes which policy scores highest.
+      **Reward shaping** adds intermediate rewards to guide learning. A **policy** is the agent's rule for choosing actions. Check whether the added rewards would make a different policy earn the highest average return.
 
       ### A score for each tile
 
       From here on, the level also has the step cost. The move that reaches tile 4 gives $+10$, and every other move gives $-1$. The $-1$ already makes shorter paths worth more, so we set $\gamma=1$. Then a return is the sum of the rewards.
 
-      **Potential-based shaping** gives a transition from $s$ to $s'$ the bonus $F=\gamma\Psi(s')-\Psi(s)$, using the same discount $\gamma$ as the return and a fixed state score $\Psi$. Here $\gamma=1$ and the potential $\Psi$ is the tile number:
+      Start by assigning each state a fixed score called its **potential**, $\Psi$. For a move from state $s$ to state $s'$, **potential-based shaping** adds the discounted potential of the destination and subtracts that of the starting state. The bonus is $F=\gamma\Psi(s')-\Psi(s)$, using the same discount as the return. Here $\gamma=1$ and the potential is the tile number.
 
       $$F=\Psi(s')-\Psi(s).$$
 
@@ -149,9 +149,9 @@ knowledge_points:
       $$
       The rewards now distinguish right from left before the exit.
 
-      In a finite episode ending after $T$ moves, the discounted bonuses cancel in pairs at intermediate states, leaving $-\Psi(s_0)+\gamma^T\Psi(s_T)$. From a fixed start, shaping preserves policy rankings if the final term is constant across paths. Zero potential at every terminal state is sufficient. At $\gamma=1$, equal terminal potentials also work, as in this level. At $\gamma<1$, even a shared nonzero exit potential can favor one finishing time over another.
+      If the run ends after $T$ moves, the potential of each middle state is added on arrival and subtracted on departure with the same discount. That leaves $-\Psi(s_0)+\gamma^T\Psi(s_T)$, where $s_0$ is the start and $s_T$ the finish. From the same start, all runs gain the same amount if the finish term is the same, so policy rankings stay the same. Setting every terminal potential to zero is one way to ensure this. Equal nonzero terminal potentials also work at $\gamma=1$, but discounting can give different weights to different finishing times.
 
-      In a continuing task with $\gamma<1$ and bounded potentials, the final term vanishes as $T$ grows. The return then shifts by just $-\Psi(s_0)$. See [Ng, Harada & Russell (1999)](https://aima.cs.berkeley.edu/~russell/papers/icml99-shaping.pdf).
+      If the task keeps going without ending and the potentials stay within a fixed range, discounting with $\gamma<1$ makes the last term tend to zero as more moves are counted. The return then shifts by just $-\Psi(s_0)$. See [Ng, Harada & Russell (1999)](https://aima.cs.berkeley.edu/~russell/papers/icml99-shaping.pdf).
     worked: |
       Let's add up the shaped return for two paths from tile 1. We use the step-cost rewards with $\gamma=1$. On top of them, each move earns the bonus $\Psi(s')-\Psi(s)$, where $\Psi$ is the tile number.
 
@@ -223,11 +223,11 @@ knowledge_points:
 
       ### Reward hacking
 
-      With no time limit, any finishing run can be outscored by another that makes one more loop first. If the task allows a never-ending run, repeating this positive loop gives a return that diverges to $+\infty$.
+      With no time limit, any finishing run can be outscored by another that makes one more loop first. If the task allows a never-ending run, repeating the loop adds one point each time. The total grows without limit.
 
       The bonus pays for moving right even when the next move undoes that progress.
 
-      It happens in real systems. In 2016, OpenAI trained an agent on the boat-racing game CoastRunners, which gives points for hitting targets. The agent scored more by circling and hitting the same targets again and again than by finishing the race. A chatbot's **language model**, a program that writes replies, can be trained with a policy-gradient method, with its reward given by a **reward model**, a second model trained to score replies the way people would. The language model can learn replies the reward model rates highly but people don't actually prefer.
+      In 2016, OpenAI trained an agent on the boat-racing game CoastRunners. It scored more by circling to hit the same targets than by finishing the race. A similar problem occurs with chatbots. A **reward model** learns to score replies based on people's preferences. During training, the chatbot tries to earn higher scores, but it may learn replies that score well without actually helping people.
 
       ### Asking how a reward could be gamed
 
@@ -239,7 +239,7 @@ knowledge_points:
 
       With $\gamma=1$, potential-based bonuses add up to zero around any loop, so they close the loophole here. After training, watch what the agent does, since a reward that rose during training doesn't by itself show the task is done.
     worked: |
-      Let's check whether looping beats finishing under the $+3$ bonus. Each move gives $-1$, the move into tile 4 gives $+10$, each move right also earns $+3$, and $\gamma=1$.
+      Let's check whether looping beats finishing under the $+3$ bonus. The base reward is $+10$ for entering tile 4 and $-1$ for any other move. Every move right also earns $+3$, including the final move. We use $\gamma=1$.
 
       1. **Find the return of the direct path.** Add the right-move bonus to each reward, including arrival at the goal.
          $$
@@ -256,14 +256,14 @@ knowledge_points:
       3. **Add the round trips to the direct path.** If the character makes $n$ round trips once it reaches tile 2, it can still finish the same way, so its return grows by $1$ for each one.
          $$G_0=17+n.$$
 
-      The finishing returns have no finite upper bound: one more loop always adds $1$. Compare the potential-based bonus:
+      There is no highest score among runs that finish, because one more lap adds $1$. Compare that with the potential-based bonus:
       $$
       \begin{aligned}
       \text{round trip}&=(-1+1)+(-1-1) &&\text{add the two shaped rewards}\\
       &=0-2=-2 &&\text{add the two moves}
       \end{aligned}
       $$
-      With this bonus, looping always costs.
+      With this bonus, each extra lap loses two points.
     problems:
       - rd-hacking-basics
       - rdp-hacking-self-explain
@@ -278,7 +278,7 @@ knowledge_points:
 final: rd-explain-reward-design
 summary: |
   - A sparse reward, such as $+10$ only for reaching the goal, is easy to write and says exactly what we want, but an agent acting at random may almost never reach it, so at first it has nothing to learn from.
-  - Potential-based shaping adds $F=\gamma\Psi(s')-\Psi(s)$. In a finite episode the return shifts by $-\Psi(s_0)+\gamma^T\Psi(s_T)$. A zero terminal potential leaves policy rankings unchanged for each start. In a discounted continuing task with bounded potentials, the final term vanishes.
+  - Potential-based shaping adds $F=\gamma\Psi(s')-\Psi(s)$. In a finite episode the return shifts by $-\Psi(s_0)+\gamma^T\Psi(s_T)$. Setting the potential to zero at the end keeps the original ranking of policies from each start. It does not fix any loophole already in the original rewards. In a discounted continuing task with bounded potentials, the final term vanishes.
   - Reward hacking is earning reward through a loophole without doing the intended task. At $\gamma=1$, an uncapped positive loop can make finishing returns unbounded.
   - To find the risks, ask what the easiest way to earn the reward is, look for loops, faked signs of success and bonuses never taken back, and watch what the trained agent actually does.
 
