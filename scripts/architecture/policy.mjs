@@ -133,10 +133,6 @@ export const sourceLineAllowlist = {
     max: 559,
     reason: 'Large quiz-command tests remain untouched for PR C.',
   },
-  'packages/engine/src/simulator/simulator.ts': {
-    max: 2116,
-    reason: 'Profile orchestration and the daily simulation loop remain together by design.',
-  },
   'packages/engine/src/store/learner-store.contract.ts': {
     max: 1950,
     reason: 'The learner-store contract suite remains untouched for PR C.',
