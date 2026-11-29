@@ -157,7 +157,7 @@ knowledge_points:
     worked: |
       Keep the question and instruction from the prompt above. Let's see how to check the reply when the app supplies different passages.
 
-      1. **The app supplies only B.** A reply saying "The passage explains retries, but not how to save job logs" follows the instruction. B is about jobs, but it doesn't answer this question.
+      1. **The app supplies only B.** The passage says "Set job retries on the Jobs page." A reply saying "The passage explains retries, but not how to save job logs" follows the instruction.
       2. **The app supplies A.** Suppose the reply says "Export them from the Settings page (passage A)." The citation looks useful, but checking A shows that it names a different page. The search and prompt assembly succeeded. The error is in the reply.
     problems:
       - rag-use-basics
