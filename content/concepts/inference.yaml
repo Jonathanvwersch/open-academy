@@ -64,7 +64,7 @@ concepts:
       difficulty: 3,
       est_minutes: 30,
       goal_weight: 2,
-      dimensions: [conceptual, implementation, transfer],
+      dimensions: [conceptual, implementation, math, transfer],
       prereqs: [{ id: llm-serving }, { id: inference-metrics }],
       encompassings: [{ id: llm-serving, weight: 0.16 }, { id: inference-metrics, weight: 0.05 }],
       objectives:
@@ -76,6 +76,10 @@ concepts:
           {
             text: "Trace cache block allocations to decide which requests can start, continue or resume",
             dimension: implementation,
+          },
+          {
+            text: "Calculate the percentage of measured requests that meet both latency limits",
+            dimension: math,
           },
           {
             text: "Compare scheduling policies by the fraction of requests meeting both latency limits",
