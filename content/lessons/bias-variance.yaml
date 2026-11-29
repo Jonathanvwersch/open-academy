@@ -38,7 +38,7 @@ knowledge_points:
 
       **Observation noise** $\epsilon$ is $y_0-f(x_0)$, so it averages to zero. Assume it is independent of training: knowing the training set leaves the chances of noise values unchanged. We assume squared predictions and squared noise have finite averages so the total error is finite. **Irreducible error** is the noise variance $\operatorname{Var}(\epsilon)$, which remains if we predict $f(x_0)$.
 
-      For **expected test mean squared error (MSE)**, fit on a fresh training set and test on a fresh target. Average squared errors, weighting each pair by its probability. The three-part sum is a **decomposition**.
+      **Expected test mean squared error (MSE)** is the long-run average squared error when we repeatedly fit on fresh training sets and test on fresh targets. The three-part sum is a **decomposition**.
 
       $$\mathbb E[(y_0-\hat f(x_0))^2]=\operatorname{Var}(\hat f(x_0))+[\operatorname{Bias}(\hat f(x_0))]^2+\operatorname{Var}(\epsilon).$$
 
@@ -78,7 +78,7 @@ knowledge_points:
       </g></svg>
       ```
     worked: |
-      Let's find the expected test MSE for the load-time forecast. Suppose the test noise is equally likely to add or subtract one millisecond, so it averages to zero. It is independent of the training set.
+      Let's find the expected test MSE for the load-time forecast. Suppose the test noise is equally likely to add or subtract one millisecond, so it averages to zero. It is independent of the training set. With only a few possible training-set and target pairs, each pair contributes its squared error weighted by its probability. Here all four pairs are equally likely.
 
       1. **Find the mean prediction.** Each training set is equally likely.
          $$\mathbb E[\hat f(x_0)]=(6+10)/2=8.$$
