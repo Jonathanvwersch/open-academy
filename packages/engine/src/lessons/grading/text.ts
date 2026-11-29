@@ -1,4 +1,4 @@
-import type { Exercise } from '../../course/schemas.js';
+import type { Exercise } from '../../course/exercise-schemas.js';
 import { graded, normalizeText } from './shared.js';
 import type { GradeResult, TextExercise } from './types.js';
 

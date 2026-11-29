@@ -7,8 +7,10 @@ import { promisify } from 'node:util';
 import { expect, test } from 'vitest';
 import { loadContentFromDirectory } from '../course/load.js';
 import { memoryStore } from '../store/memory-store.js';
-import { directMemoryDriver, memorySimulatorAudit } from './memory-driver.js';
-import { type SimulationProfile, simulateLearners } from './simulator.js';
+import { memorySimulatorAudit } from './memory-audit.js';
+import { directMemoryDriver } from './memory-driver.js';
+import type { SimulationProfile } from './profiles.js';
+import { simulateLearners } from './simulator.js';
 
 const contentDirectory = fileURLToPath(new URL('../../../../content', import.meta.url));
 

@@ -1,3 +1,4 @@
+import type { Exercise } from '../../course/exercise-schemas.js';
 import type { MistakeCategory } from '../../course/schemas.js';
 
 export type Correctness = 0 | 0.5 | 1;
@@ -27,25 +28,10 @@ export interface ExplanationGrader {
   grade(exercise: ExplainExercise, answer: unknown): Promise<GradeResult>;
 }
 
-export type ExplainExercise = Extract<
-  import('../../course/schemas.js').Exercise,
-  { type: 'explain' }
->;
-export type NumericExercise = Extract<
-  import('../../course/schemas.js').Exercise,
-  { type: 'numeric'; answer: number }
->;
-export type ExpressionExercise = Extract<
-  import('../../course/schemas.js').Exercise,
-  { type: 'expression' }
->;
-export type TextExercise = Extract<import('../../course/schemas.js').Exercise, { type: 'text' }>;
-export type CodeCompleteExercise = Extract<
-  import('../../course/schemas.js').Exercise,
-  { type: 'code_complete' }
->;
-export type CodeReadExercise = Extract<
-  import('../../course/schemas.js').Exercise,
-  { type: 'code_read' }
->;
-export type DebugExercise = Extract<import('../../course/schemas.js').Exercise, { type: 'debug' }>;
+export type ExplainExercise = Extract<Exercise, { type: 'explain' }>;
+export type NumericExercise = Extract<Exercise, { type: 'numeric'; answer: number }>;
+export type ExpressionExercise = Extract<Exercise, { type: 'expression' }>;
+export type TextExercise = Extract<Exercise, { type: 'text' }>;
+export type CodeCompleteExercise = Extract<Exercise, { type: 'code_complete' }>;
+export type CodeReadExercise = Extract<Exercise, { type: 'code_read' }>;
+export type DebugExercise = Extract<Exercise, { type: 'debug' }>;

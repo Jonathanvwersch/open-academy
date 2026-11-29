@@ -4,7 +4,7 @@ import { MAXIMUM_INTERVAL_DAYS, newReviewCard } from '../memory/fsrs.js';
 import { initialMastery } from '../memory/types.js';
 import type { StoredReviewCard } from '../store/learner-store.js';
 import type { LessonRun } from '../store/lesson-store.js';
-import { buildCoursePayload } from './course-payload.js';
+import { buildCoursePayload } from './course-payload-build.js';
 import { loadContentFromDirectory } from './load.js';
 import type { Dimension } from './schemas.js';
 import type { ContentIndex } from './types.js';

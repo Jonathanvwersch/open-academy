@@ -2,17 +2,19 @@ import { z } from 'zod';
 import { emptyAnswerMessage } from '../api/answer-validation.js';
 import { lessonStudyCourseIds, resolveLessonCourse } from '../lessons/course-context.js';
 import type { GradeResult } from '../lessons/grading/types.js';
+import {
+  answerLessonQuiz,
+  startLessonQuiz,
+  submitLessonQuiz,
+} from '../lessons/lesson-quiz-commands.js';
 import { lessonRunState } from '../lessons/reads.js';
 import {
   answerLessonProblem,
-  answerLessonQuiz,
-  type LessonGrader,
   practiceLessonPoint,
-  startLessonQuiz,
   startLessonRun,
-  submitLessonQuiz,
 } from '../lessons/run-commands.js';
 import type { LessonRuntime } from '../lessons/run-recovery.js';
+import type { LessonGrader } from '../lessons/run-types.js';
 import { applyMastery } from '../memory/mastery-service.js';
 import { type EngineRequest, type EngineResult, respond } from './types.js';
 

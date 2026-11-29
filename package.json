@@ -22,7 +22,7 @@
     "test:unit": "vitest run --project unit",
     "test:e2e": "playwright test",
     "test:e2e:generated-pack": "node scripts/generated-pack-smoke.mjs",
-    "test:architecture": "node --test scripts/architecture/check.test.mjs",
+    "test:architecture": "node --test scripts/architecture/*.test.mjs",
     "test:tooling": "node --test scripts/tooling.test.mjs",
     "typecheck": "pnpm -r typecheck && tsc --noEmit -p tsconfig.json",
     "lint": "biome check .",

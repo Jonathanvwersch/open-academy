@@ -1,4 +1,5 @@
-import type { Exercise, KnowledgePoint } from '../course/schemas.js';
+import type { Exercise } from '../course/exercise-schemas.js';
+import type { KnowledgePoint } from '../course/schemas.js';
 
 export type LessonRunStatus = 'in_progress' | 'quiz' | 'completed';
 export type KnowledgePointStatus = 'passed' | 'active' | 'locked';

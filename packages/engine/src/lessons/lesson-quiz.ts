@@ -1,4 +1,5 @@
-import type { Exercise, KnowledgePoint } from '../course/schemas.js';
+import type { Exercise } from '../course/exercise-schemas.js';
+import type { KnowledgePoint } from '../course/schemas.js';
 import { instantiateExercise, isTemplate } from '../course/templates.js';
 import type { LessonProblemRow } from './lesson-runner.js';
 

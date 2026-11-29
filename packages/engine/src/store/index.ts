@@ -5,7 +5,7 @@ export { startOfNextCalendarDay } from '../memory/fsrs.js';
 export { TOPIC_SPEED_DECAY, TOPIC_SPEED_POLICY } from '../memory/speed.js';
 export type { MasteryRecord, MasteryState } from '../memory/types.js';
 export { initialMastery } from '../memory/types.js';
-export { MULTISTEP_REPEAT_DAYS } from '../planner/scheduler.js';
+export { MULTISTEP_REPEAT_DAYS } from '../planner/config.js';
 export type { QuizQuestion } from '../quizzes/mixed-quiz.js';
 export type {
   Attempt,

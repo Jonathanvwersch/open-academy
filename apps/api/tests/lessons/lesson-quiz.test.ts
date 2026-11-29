@@ -1,4 +1,7 @@
-import { type Exercise, ExerciseSchema } from '@open-academy/engine/internal/course/schemas';
+import {
+  type Exercise,
+  ExerciseSchema,
+} from '@open-academy/engine/internal/course/exercise-schemas';
 import { instantiateExercise } from '@open-academy/engine/internal/course/templates';
 import {
   quizQuestionsPerStep,

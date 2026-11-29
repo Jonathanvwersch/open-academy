@@ -1,5 +1,5 @@
 import { type EvalFunction, type MathNode, parse } from 'mathjs';
-import type { Exercise } from './schemas.js';
+import type { Exercise } from './exercise-schemas.js';
 
 type TemplateNumericExercise = Extract<Exercise, { type: 'numeric'; answer_expr: string }> & {
   params: Record<string, ParameterRange>;

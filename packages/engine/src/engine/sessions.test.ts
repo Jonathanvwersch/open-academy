@@ -3,7 +3,7 @@ import { expect, test } from 'vitest';
 import type { SessionActivity } from '../api/sessions.js';
 import { loadContentFromDirectory } from '../course/load.js';
 import { sessionActivityPayload } from '../planner/session-commands.js';
-import { currentActivity } from './sessions.js';
+import { currentActivity } from './session-current-activity.js';
 
 const activity = (id: string, overrides: Partial<SessionActivity> = {}): SessionActivity => ({
   id,

@@ -1,7 +1,7 @@
 import type { TopicSpeedEvidence } from '../memory/speed.js';
 import type { MasteryRecord } from '../memory/types.js';
-import type { ActivityKind, SchedulerState } from '../planner/scheduler.js';
 import type { SessionKind } from '../planner/session-budget.js';
+import type { ActivityKind, SchedulerState } from '../planner/types.js';
 import type { Attempt, CoreStore, Id, NewRow } from './core-store.js';
 import type { StoredReviewCard } from './learner-store.js';
 

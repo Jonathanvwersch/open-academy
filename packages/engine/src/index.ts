@@ -1,6 +1,6 @@
+export type { Exercise, Multistep } from './course/exercise-schemas.js';
+export { ExerciseSchema, MultistepSchema } from './course/exercise-schemas.js';
 export { ContentValidationError, parseCourses } from './course/load.js';
-export type { Exercise, Multistep } from './course/schemas.js';
-export { ExerciseSchema, MultistepSchema } from './course/schemas.js';
 export { instantiateExercise, isTemplate } from './course/templates.js';
 export type {
   ContentEdge,

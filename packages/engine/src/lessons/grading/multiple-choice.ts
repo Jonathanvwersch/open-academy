@@ -1,4 +1,4 @@
-import type { Exercise } from '../../course/schemas.js';
+import type { Exercise } from '../../course/exercise-schemas.js';
 import { graded } from './shared.js';
 import type { GradeResult } from './types.js';
 

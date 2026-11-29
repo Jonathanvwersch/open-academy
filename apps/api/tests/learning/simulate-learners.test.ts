@@ -2,22 +2,20 @@ import { newReviewCard, scheduleReview } from '@open-academy/engine/internal/mem
 import { implicitRepetition } from '@open-academy/engine/internal/memory/implicit-repetition';
 import { ensureReviewCard } from '@open-academy/engine/internal/memory/mastery-service';
 import type { SchedulerState } from '@open-academy/engine/internal/planner/scheduler';
-import { directMemoryDriver } from '@open-academy/engine/internal/simulator/memory-driver';
+import { SimulatedApiFailureError } from '@open-academy/engine/internal/simulator/driver';
+import { compressionPlanEvidence } from '@open-academy/engine/internal/simulator/invariants/compression-plan';
 import {
-  lessonRunConceptsAtWithdrawal,
-  p20HasWithdrawnCreditViolation,
-  p20OpenDependentIds,
-  p21HasUnboundedWithdrawalViolation,
-  p22HasProtectedWithdrawalViolation,
-  p23ChangedHistoryIds,
-} from '@open-academy/engine/internal/simulator/placement';
-import {
-  attributeActivityLogs,
   auditP11DescendantCard,
   auditP15Trace,
+} from '@open-academy/engine/internal/simulator/invariants/prerequisite-reset';
+import {
   auditP24Offer,
-  compressionPlanEvidence,
-  type InvariantId,
+  p28ExpectedDue,
+  p28ExpectedInitialDue,
+  p28Speed,
+} from '@open-academy/engine/internal/simulator/invariants/quiz';
+import { retryDecisionEvidence } from '@open-academy/engine/internal/simulator/invariants/retry-plan';
+import {
   newActivitiesForReplan,
   p5HasNoWorkWindow,
   p6HasFeasibleOverdueReview,
@@ -33,21 +31,29 @@ import {
   p18HasMissedPickup,
   p18PlanCoversTopic,
   p19HasEarlyReviewViolation,
-  p28ExpectedDue,
-  p28ExpectedInitialDue,
-  p28Speed,
   planUsageMinutes,
-  renderMarkdownReport,
   requireP17ReviewMinutes,
-  retryDecisionEvidence,
   reviewFeasible,
   reviewOverdueDaysForAudit,
-  SimulatedApiFailureError,
-  type SimulationProfile,
   scenarioCourseFilterSkipReason,
   selectedReviewConceptsForAudit,
-  simulateLearners,
   validateSimulationCourseIds,
+} from '@open-academy/engine/internal/simulator/invariants/review-plan';
+import { directMemoryDriver } from '@open-academy/engine/internal/simulator/memory-driver';
+import {
+  lessonRunConceptsAtWithdrawal,
+  p20HasWithdrawnCreditViolation,
+  p20OpenDependentIds,
+  p21HasUnboundedWithdrawalViolation,
+  p22HasProtectedWithdrawalViolation,
+  p23ChangedHistoryIds,
+} from '@open-academy/engine/internal/simulator/placement';
+import type { SimulationProfile } from '@open-academy/engine/internal/simulator/profiles';
+import { renderMarkdownReport } from '@open-academy/engine/internal/simulator/report';
+import type { InvariantId } from '@open-academy/engine/internal/simulator/report-types';
+import {
+  attributeActivityLogs,
+  simulateLearners,
 } from '@open-academy/engine/internal/simulator/simulator';
 import { eq } from 'drizzle-orm';
 import { type Card, Rating, State } from 'ts-fsrs';
