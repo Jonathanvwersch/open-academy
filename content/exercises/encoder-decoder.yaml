@@ -568,7 +568,7 @@ exercises:
     role: "recall"
     difficulty: 1
     est_minutes: 0.5
-    prompt: "In T5, which attention operation can make a decoder vector depend on the last source token at the first output position?"
+    prompt: "In T5, which attention operation lets the first decoder position directly read the last input position's encoded vector?"
     solution: "Cross-attention directly connects each decoder position to the encoder output. All source tokens are already available."
     options:
       - id: "a"
