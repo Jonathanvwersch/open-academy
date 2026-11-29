@@ -71,9 +71,6 @@ test.each(failureCases)(
   },
 );
 
-// PyTorch labs are skipped where torch isn't installed (see each lab's requirements.txt).
-const hasTorch = spawnSync('python3', ['-c', 'import torch']).status === 0;
-
 test.each([
   ['reference', '_solution/pca.py', true, 9],
   ['starter', 'starter/pca.py', false, 0],
@@ -237,7 +234,7 @@ test.each([
   }
 });
 
-test.skipIf(!hasTorch).each([
+test.each([
   ['reference', '_solution/classifier.py', true],
   ['starter', 'starter/classifier.py', false],
   ['buggy evaluation', '_solution/buggy.py', false],
@@ -283,7 +280,7 @@ test.skipIf(!hasTorch).each([
       } else if (file.includes('buggy')) {
         const check = result.tests.find((check) => check.id === 'test_evaluation_mode');
         expect(check?.passed).toBe(false);
-        expect(check?.message).toContain('Call model.eval() and use torch.no_grad()');
+        expect(check?.message).toContain('Use training=False and record_grads=False');
         expect(result.tests.filter((check) => !check.passed).map((check) => check.id)).toEqual([
           'test_evaluation_mode',
         ]);

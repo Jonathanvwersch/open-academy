@@ -31,7 +31,9 @@ jobs:
         shell: bash
         run: |
           python3 -m venv .venv
-          .venv/bin/python -m pip install 'torch>=2.2,<3' --index-url https://download.pytorch.org/whl/cpu
+          if grep -qE '^torch[<=>]' labs/*/requirements.txt; then
+            .venv/bin/python -m pip install 'torch>=2.2,<3' --index-url https://download.pytorch.org/whl/cpu
+          fi
           requirements=()
           for requirements_file in labs/*/requirements.txt; do
             requirements+=(-r "$requirements_file")

@@ -5,9 +5,6 @@ import json
 from pathlib import Path
 import sys
 
-import torch
-
-
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
@@ -25,9 +22,6 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT / "work/results.json")
     parser.add_argument("--seed", type=int, default=7)
     args = parser.parse_args()
-    torch.set_default_device("cpu")
-    torch.set_num_threads(1)
-    torch.use_deterministic_algorithms(True)
     suite = load(ROOT / "tests/checks.py", "image_checks")
     try:
         candidate = load(args.implementation.resolve(), "image_candidate")
