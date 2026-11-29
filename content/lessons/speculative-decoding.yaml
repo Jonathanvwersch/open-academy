@@ -180,7 +180,7 @@ knowledge_points:
     tldr: |
       - When the big model picks tokens at random, there's no single right token to compare a guess against.
       - So we accept each guess with a chance based on how the two models' probabilities compare.
-      - After a rejection, the replacement rule makes the next-token probabilities match the big model's at that prefix.
+      - Accepted guesses and replacements together match the big model's next-token probabilities at that prefix.
     explain: |
       ### Drawing tokens at random
 
