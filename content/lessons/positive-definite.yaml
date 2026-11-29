@@ -90,7 +90,7 @@ knowledge_points:
 
       A **basis** is a set of vectors that build every input in exactly one way by scaling and adding. The **spectral theorem** says that every real symmetric matrix has a basis of perpendicular eigenvectors of length one. Its eigenvalues are real, so we can compare them with zero. Length one makes each vector's dot product with itself equal to one. For $B$, divide each input arrow by its length $\sqrt{2}$. Each row adds the input entries, so the output also gets divided by $\sqrt{2}$. The eigenvalue stays the same.
 
-      For a two-by-two matrix $A$, call those basis eigenvectors $e_1$ and $e_2$, with eigenvalues $m_1$ and $m_2$. Use multipliers $k_1$ and $k_2$ to build $x$ from them. When you multiply by $A$, you can apply it to each part of the input separately and add the results.
+      For a real symmetric two-by-two matrix $A$, call those basis eigenvectors $e_1$ and $e_2$, with eigenvalues $m_1$ and $m_2$. Use multipliers $k_1$ and $k_2$ to build $x$ from them. When you multiply by $A$, you can apply it to each part of the input separately and add the results.
       $$\begin{aligned}
       x&=k_1e_1+k_2e_2\\
       Ax&=k_1Ae_1+k_2Ae_2\\
