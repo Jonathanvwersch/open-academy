@@ -755,3 +755,21 @@ terms:
       match: ['\bstronger[- ]judge\b'],
       introduced_by: [reward-hacking],
     }
+  - {
+      id: request-admission,
+      label: "request admission and the prompt-fit rule",
+      match: ['\b(?:request admission|prompt[- ]fit rule)\b'],
+      introduced_by: [request-scheduling],
+    }
+  - {
+      id: request-preemption,
+      label: "preemption in LLM serving",
+      match: ['\bpreempt(?:ion|s|ed|ing)?\b'],
+      introduced_by: [request-scheduling],
+    }
+  - {
+      id: service-level-objective,
+      label: "service-level objective (SLO)",
+      match: ['\b(?:service[- ]level objectives?|SLOs?)\b'],
+      introduced_by: [request-scheduling],
+    }
