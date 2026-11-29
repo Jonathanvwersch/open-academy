@@ -386,14 +386,26 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, implementation, transfer]
     prereqs: [{ id: decision-trees }, { id: bias-variance }]
+    encompassings:
+      [
+        { id: descriptive-statistics, weight: 0.05 },
+        { id: loss-functions, weight: 0.01 },
+        { id: probability-basics, weight: 0.04 },
+        { id: overfitting, weight: 0.01 },
+      ]
     objectives:
       [
         {
           text: "Distinguish bagging, random forests and boosting by how they combine models",
           dimension: conceptual,
         },
+        {
+          text: "Compute bagged and out-of-bag predictions, and update a boosted model and its residuals",
+          dimension: implementation,
+        },
+        { text: "Use held-out prediction errors to select ensemble settings", dimension: transfer },
       ]
-    status: stub
+    status: authored
   - id: svm
     title: Support vector machines
     description: Finding a separating boundary with a maximum margin.
