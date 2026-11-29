@@ -1,0 +1,446 @@
+concept: knn
+version: 1
+objective: |
+  **Goal:** make k-nearest-neighbours classification and regression predictions, implement them in plain Python, choose k with a validation set, and scale features from training data alone while recognising k-NN's limits.
+recap:
+  - concept: vectors
+    text: "The Euclidean distance between two feature vectors $p$ and $q$ is the length of $q - p$, written $\\|q-p\\|_2=\\sqrt{\\sum_{j=1}^{d}(q_j-p_j)^2}$ (the double bars and subscript $2$ denote this standard length)."
+  - concept: supervised-learning
+    text: "Supervised learning uses a training dataset of input-target pairs $(x_i,y_i)$ to predict $\\hat y$ for new inputs. Classification predicts a category (often called a class), while regression predicts a numerical quantity."
+  - concept: train-test-split
+    text: "Hyperparameters are settings chosen before training, selected by validation error. To prevent data leakage, compute any preprocessing values from the training set alone and reuse them on validation and test data."
+where_this_fits: |
+  ### What is k-nearest neighbours?
+
+  A **k-nearest neighbours (k-NN)** predictor is a supervised learning method that stores the entire training dataset. For any new input vector $x_0$, it finds the $k$ closest training inputs using Euclidean distance and combines their targets into a prediction.
+
+  Linear regression fits one straight-line formula across every input, which misses relationships that curve or group into separate clusters. k-NN makes no assumption about one single formula across all inputs. Instead, it predicts directly from the most similar past examples, making it a strong, flexible starting model for both classification and regression.
+knowledge_points:
+  - id: knn-classify
+    key_prereqs: [vectors, supervised-learning]
+    title: "Predict a class from nearest neighbours"
+    tldr: |
+      - A k-NN classifier stores the training examples and compares each new input to them by distance.
+      - It finds the k closest training inputs and takes a majority vote of their class labels.
+      - Choosing an odd k avoids vote ties when there are two classes.
+    explain: |
+      ### Formal definition of the k-NN classifier
+
+      In classification, each training example $(x_i, y_i)$ pairs a feature vector $x_i$ with a category label $y_i$, called its **class**. Given a positive integer $k$, $n$ training examples $(x_1,y_1),\ldots,(x_n,y_n)$, and a new input vector $x_0$ (often called the **query**), the **k-nearest neighbours classifier** finds the **neighbourhood** $N_0$: the collection of the $k$ training examples closest to $x_0$ by Euclidean distance. We write $i \in N_0$ to mean that training example $i$ belongs to that neighbourhood.
+
+      For each class $c$, the classifier computes the share of neighbours in $N_0$ carrying label $c$ (the vertical bar $\mid$ means "given"):
+
+      $$\text{share}(c \mid x_0) = \frac{\text{number of } i \in N_0 \text{ with } y_i = c}{k}.$$
+
+      It then predicts the class with the largest share, which for two classes is a majority vote. Unlike linear regression, k-NN learns no weights during training; it stores the training set and computes distances at prediction time.
+
+      ### Classifying a support ticket
+
+      Suppose we sort incoming support tickets into two classes, **routine** or **urgent**, from two features: the ticket's error count and its retry count (how many times the user's request retried after failing). We have five training tickets: $x_1=(3,4)$ is urgent, $x_2=(1,3)$ is routine, $x_3=(3,0)$ is routine, $x_4=(7,3)$ is routine, and $x_5=(6,7)$ is urgent. A new query ticket arrives at $x_0=(3,3)$.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" aria-label="A 2D plot of five support tickets by error count and retry count, with query ticket x0 at (3,3). A dashed circle of radius 3 around (3,3) encloses the k equals 3 nearest neighbours: urgent ticket x1 at (3,4) at distance 1, routine ticket x2 at (1,3) at distance 2, and routine ticket x3 at (3,0) at distance 3. Routine ticket x4 at (7,3) and urgent ticket x5 at (6,7) lie outside the circle. The majority vote predicts routine.">
+        <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#171717">
+          <path d="M90 296 V24 M124 296 V24 M158 296 V24 M192 296 V24 M226 296 V24 M260 296 V24 M294 296 V24 M328 296 V24 M362 296 V24 M90 296 H362 M90 262 H362 M90 228 H362 M90 194 H362 M90 160 H362 M90 126 H362 M90 92 H362 M90 58 H362 M90 24 H362" stroke="#d4d4d4" stroke-width="1" fill="#ffffff" fill-opacity="0"/>
+          <path d="M90 296 H374 M90 296 V18" stroke="#737373" stroke-width="1.5" fill="#ffffff" fill-opacity="0"/>
+          <circle cx="192" cy="194" r="102" fill="#3b82f6" fill-opacity="0.06" stroke="#737373" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="90" y="314" text-anchor="middle" fill="#737373">0</text>
+          <text x="124" y="314" text-anchor="middle" fill="#737373">1</text>
+          <text x="158" y="314" text-anchor="middle" fill="#737373">2</text>
+          <text x="192" y="314" text-anchor="middle" fill="#737373">3</text>
+          <text x="226" y="314" text-anchor="middle" fill="#737373">4</text>
+          <text x="260" y="314" text-anchor="middle" fill="#737373">5</text>
+          <text x="294" y="314" text-anchor="middle" fill="#737373">6</text>
+          <text x="328" y="314" text-anchor="middle" fill="#737373">7</text>
+          <text x="362" y="314" text-anchor="middle" fill="#737373">8</text>
+          <text x="76" y="300" text-anchor="end" fill="#737373">0</text>
+          <text x="76" y="232" text-anchor="end" fill="#737373">2</text>
+          <text x="76" y="164" text-anchor="end" fill="#737373">4</text>
+          <text x="76" y="96" text-anchor="end" fill="#737373">6</text>
+          <text x="76" y="28" text-anchor="end" fill="#737373">8</text>
+          <text x="226" y="334" text-anchor="middle" fill="#171717">error count</text>
+          <text x="34" y="160" text-anchor="middle" fill="#171717" transform="rotate(-90 34 160)">retry count</text>
+          <circle cx="192" cy="160" r="6" fill="#f59e0b"/>
+          <circle cx="124" cy="194" r="6" fill="#3b82f6"/>
+          <circle cx="192" cy="296" r="6" fill="#3b82f6"/>
+          <circle cx="328" cy="194" r="6" fill="#3b82f6"/>
+          <circle cx="294" cy="58" r="6" fill="#f59e0b"/>
+          <path d="M185 187 L199 201 M199 187 L185 201" stroke="#171717" stroke-width="2.5"/>
+          <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="204" y="156" fill="#f59e0b">x1 (3,4)</text>
+          <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="124" y="180" text-anchor="middle" fill="#3b82f6">x2 (1,3)</text>
+          <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="204" y="288" fill="#3b82f6">x3 (3,0)</text>
+          <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="328" y="180" text-anchor="middle" fill="#3b82f6">x4 (7,3)</text>
+          <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="306" y="62" fill="#f59e0b">x5 (6,7)</text>
+          <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="204" y="210" fill="#171717" font-weight="700">x0 (3,3)</text>
+          <circle cx="422" cy="70" r="6" fill="#3b82f6"/>
+          <text x="438" y="75">routine ticket</text>
+          <circle cx="422" cy="98" r="6" fill="#f59e0b"/>
+          <text x="438" y="103">urgent ticket</text>
+          <path d="M416 120 L428 132 M428 120 L416 132" stroke="#171717" stroke-width="2.5"/>
+          <text x="438" y="131">new ticket x0</text>
+          <text x="416" y="176" font-weight="700">k = 3 neighbourhood</text>
+          <text x="416" y="200" fill="#737373">dashed circle: radius 3</text>
+          <text x="416" y="224" fill="#171717">votes: 2 routine, 1 urgent</text>
+          <text x="416" y="248" fill="#3b82f6" font-weight="700">prediction: routine</text>
+        </g>
+      </svg>
+      ```
+
+      The dashed circle of radius $3$ around $x_0$ reaches out to the three closest tickets: $x_1$ at distance $1$, $x_2$ at distance $2$, and $x_3$ right on the circle at distance $3$. Two are routine and one is urgent, so with $k=3$ the classifier predicts **routine**. With $k=1$, only $x_1$ is in the neighbourhood, so the prediction switches to **urgent**.
+
+      ### Breaking ties and skipping the square root
+
+      Two kinds of ties can occur. With two classes, a **vote tie** happens when half the neighbours vote for each class, so an odd $k$ prevents vote ties. A **distance tie** happens when two training points are equally close to $x_0$; programs break it with a fixed rule (such as taking the earlier training example) or a random choice.
+
+      You do not need the square root just to rank neighbours. Squaring preserves order for nonnegative numbers, so sorting by squared Euclidean distance finds the exact same $k$ neighbours faster.
+    worked: |
+      Let's classify the new ticket $x_0=(3,3)$ using $k=3$ and Euclidean distance on our five training tickets.
+
+      1. **Find the distance to each training ticket.** Subtract coordinates, square them, add them, and take the square root.
+         $$
+         \begin{aligned}
+         \|x_1 - x_0\|_2 &= \sqrt{(3-3)^2 + (4-3)^2} = \sqrt{1} = 1 \\
+         \|x_2 - x_0\|_2 &= \sqrt{(1-3)^2 + (3-3)^2} = \sqrt{4} = 2 \\
+         \|x_3 - x_0\|_2 &= \sqrt{(3-3)^2 + (0-3)^2} = \sqrt{9} = 3 \\
+         \|x_4 - x_0\|_2 &= \sqrt{(7-3)^2 + (3-3)^2} = \sqrt{16} = 4 \\
+         \|x_5 - x_0\|_2 &= \sqrt{(6-3)^2 + (7-3)^2} = \sqrt{25} = 5
+         \end{aligned}
+         $$
+
+      2. **Pick the $k=3$ closest neighbours.** Sorting by distance puts $x_1$, $x_2$, and $x_3$ first (curly braces list the members of a set).
+         $$N_0 = \{x_1,\; x_2,\; x_3\}$$
+
+      3. **Compute each class share and predict the majority class.** Among the three neighbours, two are routine ($x_2$, $x_3$) and one is urgent ($x_1$).
+         $$\text{share}(\text{routine}\mid x_0) = \frac{2}{3}, \qquad \text{share}(\text{urgent}\mid x_0) = \frac{1}{3}$$
+
+      Because $2/3 > 1/3$, the classifier predicts **routine**.
+
+      Here is the same classifier in plain Python. `zip(a, b)` pairs matching coordinates of two vectors. `sorted(train, key=...)` orders examples from smallest to largest (passing `reverse=True` would flip that order), `lambda item: ...` is a short inline function taking each `(features, label)` tuple, and `[:k]` slices the first `k` items. In the loop, `_` ignores the features, `votes.get(label, 0)` looks up the current count (defaulting to `0`), and `max(votes, key=votes.get)` returns the label with the highest count.
+
+      ```python
+      train = [
+          ((3, 4), "urgent"),
+          ((1, 3), "routine"),
+          ((3, 0), "routine"),
+          ((7, 3), "routine"),
+          ((6, 7), "urgent"),
+      ]
+      query = (3, 3)
+      k = 3
+
+      def sq_dist(a, b):
+          return sum((ai - bi) ** 2 for ai, bi in zip(a, b))
+
+      nearest = sorted(train, key=lambda item: sq_dist(item[0], query))[:k]
+      votes = {}
+      for _, label in nearest:
+          votes[label] = votes.get(label, 0) + 1
+      pred = max(votes, key=votes.get)
+      print(pred, votes)
+      # routine {'urgent': 1, 'routine': 2}
+      ```
+    problems:
+      - knn-classify-basics
+      - knnp-classify-self-explain
+      - knnp-classify-dist-template
+      - knnp-classify-vote
+      - knnp-classify-k-flip
+      - knnp-classify-code-read
+      - knnp-classify-new-setting
+  - id: knn-regression
+    key_prereqs: [vectors, supervised-learning]
+    title: "Average neighbour targets for regression"
+    tldr: |
+      - For numerical targets, k-NN regression averages the targets of the k closest training inputs.
+      - Unlike linear regression, k-NN assumes no fixed formula and adapts to curved relationships.
+      - Because it averages training targets, k-NN regression stays inside their minimum and maximum.
+    explain: |
+      ### Formal definition of k-NN regression
+
+      In step 1, each training ticket carried a class label. Now suppose each ticket instead carries a numerical target $y_i$, such as its resolution time in minutes. Given a positive integer $k$ and a new query vector $x_0$, **k-NN regression** finds the same neighbourhood $N_0$ of the $k$ closest training inputs to $x_0$ and predicts the mean of their targets (summing over every neighbour $i$ in $N_0$):
+
+      $$\hat y_0 = \frac{1}{k}\sum_{i \in N_0} y_i.$$
+
+      When there is only one feature, Euclidean distance simplifies to the absolute difference $\sqrt{(q-p)^2} = |q-p|$. On our five tickets with resolution times $y_1=42$, $y_2=12$, $y_3=18$, $y_4=30$, and $y_5=58$ minutes, changing $k$ changes which neighbours enter the average: at $k=1$, only $x_1$ counts ($\hat y_0 = 42$ minutes), while at $k=5$, all five tickets average to $\hat y_0 = 32$ minutes.
+
+      ### Parametric versus non-parametric models
+
+      Linear regression is a **parametric** model because it assumes one fixed formula ($\hat y = w \cdot x + b$) for every input, described by a small, fixed set of parameters learned from the data. k-NN is **non-parametric** because it assumes no fixed formula across all inputs and instead builds each prediction from nearby training points.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" aria-label="Two side-by-side plots of the same six points forming a U-shaped curve. On the left, a flat blue linear regression line misses the curve. On the right, an orange k equals 2 nearest-neighbours regression curve bends down and back up to follow the local points.">
+        <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#171717">
+          <text x="170" y="24" text-anchor="middle" font-weight="700">Linear regression (parametric)</text>
+          <path d="M50 216 H290 M50 216 V44" stroke="#737373" stroke-width="1.5" fill="#ffffff" fill-opacity="0"/>
+          <line x1="65" y1="136" x2="275" y2="136" stroke="#3b82f6" stroke-width="3"/>
+          <circle cx="70" cy="66" r="5" fill="#171717"/>
+          <circle cx="110" cy="156" r="5" fill="#171717"/>
+          <circle cx="150" cy="186" r="5" fill="#171717"/>
+          <circle cx="190" cy="186" r="5" fill="#171717"/>
+          <circle cx="230" cy="156" r="5" fill="#171717"/>
+          <circle cx="270" cy="66" r="5" fill="#171717"/>
+          <text x="170" y="242" text-anchor="middle" fill="#737373">input x</text>
+          <text x="30" y="130" text-anchor="middle" fill="#737373">y</text>
+          <text x="170" y="122" text-anchor="middle" fill="#3b82f6">straight line misses curve</text>
+          <text x="480" y="24" text-anchor="middle" font-weight="700">k-NN regression, k = 2 (non-parametric)</text>
+          <path d="M360 216 H600 M360 216 V44" stroke="#737373" stroke-width="1.5" fill="#ffffff" fill-opacity="0"/>
+          <path d="M370 111 H420 V171 H460 V186 H500 V171 H540 V111 H590" stroke="#f59e0b" stroke-width="3" fill="#ffffff" fill-opacity="0"/>
+          <circle cx="380" cy="66" r="5" fill="#171717"/>
+          <circle cx="420" cy="156" r="5" fill="#171717"/>
+          <circle cx="460" cy="186" r="5" fill="#171717"/>
+          <circle cx="500" cy="186" r="5" fill="#171717"/>
+          <circle cx="540" cy="156" r="5" fill="#171717"/>
+          <circle cx="580" cy="66" r="5" fill="#171717"/>
+          <text x="480" y="242" text-anchor="middle" fill="#737373">input x</text>
+          <text x="340" y="130" text-anchor="middle" fill="#737373">y</text>
+          <text x="480" y="100" text-anchor="middle" fill="#f59e0b">follows local shape</text>
+        </g>
+      </svg>
+      ```
+
+      When the true relationship is curved, a straight line misses it, while k-NN adapts to the nearby points. When the true relationship is close to a straight line, linear regression usually wins because every training point helps narrow down just a few weights, whereas k-NN averages only $k$ neighbours and is more affected by random variation in those few targets.
+
+      Do not expect k-NN regression to predict beyond the range of the training targets (called **extrapolating**). Because $\hat y_0$ is an average of training targets, it can never predict above the largest training target or below the smallest.
+    worked: |
+      Let's predict the resolution time for ticket $x_0=(3,3)$ using $k=3$ on our five tickets with targets $y_1=42$, $y_2=12$, $y_3=18$, $y_4=30$, and $y_5=58$ minutes.
+
+      1. **Identify the $k=3$ nearest neighbours.** Using the same Euclidean distances from step 1 ($1, 2, 3, 4, 5$), the three closest tickets are $x_1$, $x_2$, and $x_3$.
+         $$N_0 = \{x_1,\; x_2,\; x_3\}$$
+
+      2. **Collect their targets.** Read the recorded resolution time for each neighbour in $N_0$.
+         $$y_1 = 42, \qquad y_2 = 12, \qquad y_3 = 18$$
+
+      3. **Average those three targets.** Add them up and divide by $k=3$.
+         $$\hat y_0 = \frac{42 + 12 + 18}{3} = \frac{72}{3} = 24$$
+
+      So k-NN regression with $k=3$ predicts a resolution time of $24$ minutes.
+
+      In plain Python, we replace the vote count from step 1 with `sum(...) / k`.
+
+      ```python
+      train = [
+          ((3, 4), 42),
+          ((1, 3), 12),
+          ((3, 0), 18),
+          ((7, 3), 30),
+          ((6, 7), 58),
+      ]
+      query = (3, 3)
+      k = 3
+
+      def sq_dist(a, b):
+          return sum((ai - bi) ** 2 for ai, bi in zip(a, b))
+
+      nearest = sorted(train, key=lambda item: sq_dist(item[0], query))[:k]
+      pred = sum(target for _, target in nearest) / k
+      print(pred)
+      # 24.0
+      ```
+    problems:
+      - knn-regression-basics
+      - knnp-regress-self-explain
+      - knnp-regress-mean-template
+      - knnp-regress-parametric
+      - knnp-regress-extrapolate
+      - knnp-regress-code-complete
+      - knnp-regress-new-setting
+  - id: knn-choose-k
+    key_prereqs: [train-test-split]
+    title: "Choose k using validation error"
+    tldr: |
+      - The number of neighbours k is a hyperparameter that controls how smoothly predictions change from one input to nearby inputs.
+      - At k = 1, training error is zero because every training point matches itself, yet validation error can be high.
+      - We try several values of k and pick the one with the lowest validation error.
+    explain: |
+      ### How k shapes the decision boundary
+
+      In both classification and regression, the number of neighbours $k$ is a **hyperparameter** because we pick it before evaluating predictions rather than learning it as a weight from the training data. For a classifier, the **error rate** is the fraction of examples predicted with the wrong class, and **accuracy** is the fraction predicted correctly ($1 - \text{error rate}$). On a feature plot, the **decision boundary** is the border separating regions where the classifier predicts different classes. Changing $k$ changes how jagged or smooth that border is.
+
+      Compare three regimes on the same dataset of $n$ training examples:
+
+      - **Small $k$ (such as $k=1$):** When we score k-NN on the training set itself, each training point $x_i$ sits at distance $0$ from itself, so it is always its own closest neighbour. That gives a training error rate of $0$ whenever no two identical inputs have different labels. Yet the decision boundary bends around single unusual training examples, which often hurts accuracy on new data.
+      - **Moderate $k$:** Averaging or voting across several neighbours smooths out single unusual examples while keeping the overall trend in each region, giving lower validation error.
+      - **Very large $k$ (up to $k=n$):** The neighbourhood grows so wide that local patterns disappear. At $k=n$, every query gets the same prediction: the overall majority class (when one class leads) or the overall mean target.
+
+      ### Choosing k with a validation set
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" aria-label="Plot of training error rate in blue and validation error rate in orange as k increases from 1 to 15. Training error starts at 0 percent at k equals 1 and rises smoothly to 24 percent at k equals 15. Validation error is U-shaped: 26 percent at k equals 1, falling to a minimum of 12 percent at k equals 5, then rising to 27 percent at k equals 15.">
+        <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#171717">
+          <path d="M80 215 H560 M80 215 V35" stroke="#737373" stroke-width="1.5" fill="#ffffff" fill-opacity="0"/>
+          <path d="M80 155 H560 M80 95 H560 M80 35 H560" stroke="#d4d4d4" stroke-width="1" fill="#ffffff" fill-opacity="0"/>
+          <path d="M220 215 V35" stroke="#10b981" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="70" y="219" text-anchor="end" fill="#737373">0%</text>
+          <text x="70" y="159" text-anchor="end" fill="#737373">10%</text>
+          <text x="70" y="99" text-anchor="end" fill="#737373">20%</text>
+          <text x="70" y="39" text-anchor="end" fill="#737373">30%</text>
+          <text x="100" y="236" text-anchor="middle" fill="#737373">1</text>
+          <text x="160" y="236" text-anchor="middle" fill="#737373">3</text>
+          <text x="220" y="236" text-anchor="middle" fill="#10b981" font-weight="700">5</text>
+          <text x="280" y="236" text-anchor="middle" fill="#737373">7</text>
+          <text x="400" y="236" text-anchor="middle" fill="#737373">11</text>
+          <text x="520" y="236" text-anchor="middle" fill="#737373">15</text>
+          <text x="320" y="258" text-anchor="middle" fill="#171717">number of neighbours k</text>
+          <text x="26" y="125" text-anchor="middle" fill="#171717" transform="rotate(-90 26 125)">error rate</text>
+          <polyline points="100,215 160,167 220,143 280,125 400,95 520,71" stroke="#3b82f6" stroke-width="3" fill="#ffffff" fill-opacity="0"/>
+          <polyline points="100,59 160,119 220,143 280,125 400,89 520,53" stroke="#f59e0b" stroke-width="3" fill="#ffffff" fill-opacity="0"/>
+          <circle cx="100" cy="215" r="4.5" fill="#3b82f6"/>
+          <circle cx="160" cy="167" r="4.5" fill="#3b82f6"/>
+          <circle cx="220" cy="143" r="4.5" fill="#3b82f6"/>
+          <circle cx="280" cy="125" r="4.5" fill="#3b82f6"/>
+          <circle cx="400" cy="95" r="4.5" fill="#3b82f6"/>
+          <circle cx="520" cy="71" r="4.5" fill="#3b82f6"/>
+          <circle cx="100" cy="59" r="4.5" fill="#f59e0b"/>
+          <circle cx="160" cy="119" r="4.5" fill="#f59e0b"/>
+          <circle cx="220" cy="143" r="7" fill="#ffffff" stroke="#10b981" stroke-width="2.5"/>
+          <circle cx="220" cy="143" r="3.5" fill="#f59e0b"/>
+          <circle cx="280" cy="125" r="4.5" fill="#f59e0b"/>
+          <circle cx="400" cy="89" r="4.5" fill="#f59e0b"/>
+          <circle cx="520" cy="53" r="4.5" fill="#f59e0b"/>
+          <text x="232" y="54" fill="#10b981" font-weight="700">best k = 5</text>
+          <text x="456" y="42" fill="#f59e0b" font-weight="700">validation error</text>
+          <text x="456" y="114" fill="#3b82f6" font-weight="700">training error</text>
+        </g>
+      </svg>
+      ```
+
+      As $k$ grows, training error climbs from $0\%$, while validation error typically traces a U-shape: high when $k$ is too small, lowest at a moderate $k$, and high again when $k$ is too large. To choose $k$, we score candidate values on the validation set, pick the $k$ with the lowest validation error, and score that chosen model once on the untouched test set.
+
+      Be careful never to choose $k$ by training error. Training error almost always favours $k=1$, even when $k=1$ performs poorly on new data.
+    worked: |
+      Suppose a support team splits $500$ labelled tickets (with distinct feature vectors) into $300$ training, $100$ validation, and $100$ test tickets. They evaluate four odd values of $k$ and record each split's classification error rate:
+
+      | $k$ | Training error | Validation error |
+      |---:|---:|---:|
+      | $1$ | $0\%$ | $26\%$ |
+      | $3$ | $8\%$ | $16\%$ |
+      | $5$ | $12\%$ | $12\%$ |
+      | $11$ | $20\%$ | $21\%$ |
+
+      1. **Ignore training error for model selection.** At $k=1$, every training ticket is its own nearest neighbour at distance $0$, so training error is $0\%$, yet $26$ of $100$ validation tickets are misclassified.
+
+      2. **Pick the $k$ with the lowest validation error.** Comparing $26\%$, $16\%$, $12\%$, and $21\%$ gives our chosen value $k^* = 5$.
+         $$k^* = 5 \quad (\text{validation error } 12\%)$$
+
+      3. **Evaluate the chosen model once on the test set.** After fixing $k=5$, the team scores it on the $100$ untouched test tickets and finds $13$ errors.
+         $$\text{test error} = \frac{13}{100} = 13\%$$
+
+      So $k=5$ is the chosen hyperparameter, and $13\%$ is the final test error estimate.
+    problems:
+      - knn-choose-k-basics
+      - knnp-choose-k-self-explain
+      - knnp-choose-k-error-rate-template
+      - knnp-choose-k-table
+      - knnp-choose-k-all-n
+      - knnp-choose-k-spot-mistake
+      - knnp-choose-k-new-setting
+  - id: knn-scaling-limits
+    key_prereqs: [vectors, train-test-split]
+    title: "Rescale features and know k-NN limits"
+    tldr: |
+      - Features with large numerical ranges dominate Euclidean distance and can distort which neighbours look closest.
+      - Min-max scaling rescales each feature to lie between 0 and 1 using only the training minimum and maximum to avoid data leakage.
+      - k-NN slows down on large datasets and loses accuracy with many features as nearby points spread apart.
+    explain: |
+      ### Why feature scale changes who counts as a neighbour
+
+      In the vectors lesson, we saw that Euclidean distance squares each coordinate difference and adds them up. Suppose our support tickets now record **message length in characters** ($1000$ to $5000$) and **error count** ($0$ to $10$). A difference of $1200$ characters adds $1{,}440{,}000$ to the squared distance, while a difference of $6$ errors adds only $36$. Message length swamps error count. Even changing units from single characters to thousands of characters turns that $1200$ difference into $1.2$ (adding $1.44$ instead of $1{,}440{,}000$), which flips which tickets count as closest.
+
+      ### Min-max scaling without data leakage
+
+      **Min-max scaling** rescales each feature so its training values lie between $0$ and $1$ (written $[0, 1]$). For feature $j$, let $x_{j,\min}$ and $x_{j,\max}$ be its smallest and largest values in the training set; the rescaled value $x_j'$ is:
+
+      $$x_j' = \frac{x_j - x_{j,\min}}{x_{j,\max} - x_{j,\min}}.$$
+
+      Every training value of feature $j$ now lies in $[0,1]$, so all features contribute on a comparable scale. Just as we learned in the train-test-split lesson, compute $x_{j,\min}$ and $x_{j,\max}$ from the **training set alone** and reuse those exact numbers on validation and test inputs. Scaling the whole dataset before splitting leaks test-set values into the training bounds.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 265" aria-label="Left: unscaled support tickets with message characters on the horizontal axis from 1000 to 5000 and error count on the vertical axis from 0 to 10; among routine ticket A at (1000,0), urgent ticket B at (2200,10), and routine ticket C at (5000,4), query Q at (2200,4) has distance 6 to B, distance 1200 to A, and distance 2800 to C. Right: after min-max scaling both axes to [0,1], query Q at (0.3,0.4) is closest to A at (0,0) with distance 0.5, closer than B at (0.3,1.0) with distance 0.6 and C at (1.0,0.4) with distance 0.7.">
+        <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#171717">
+          <text x="165" y="22" text-anchor="middle" font-weight="700">Unscaled (characters swamp errors)</text>
+          <path d="M55 210 H285 M55 210 V45" stroke="#737373" stroke-width="1.5" fill="#ffffff" fill-opacity="0"/>
+          <line x1="121" y1="144" x2="121" y2="45" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 4"/>
+          <circle cx="55" cy="210" r="5.5" fill="#3b82f6"/>
+          <circle cx="121" cy="45" r="5.5" fill="#f59e0b"/>
+          <circle cx="275" cy="144" r="5.5" fill="#3b82f6"/>
+          <path d="M115 138 L127 150 M127 138 L115 150" stroke="#171717" stroke-width="2.5"/>
+          <text x="64" y="204" fill="#3b82f6">A (1000, 0)</text>
+          <text x="132" y="50" fill="#f59e0b">B (2200, 10)</text>
+          <text x="275" y="132" text-anchor="middle" fill="#3b82f6">C (5000, 4)</text>
+          <text x="132" y="150" font-weight="700">Q (2200, 4)</text>
+          <text x="130" y="98" fill="#f59e0b">d = 6 (nearest)</text>
+          <text x="170" y="236" text-anchor="middle" fill="#737373">message characters</text>
+          <text x="24" y="128" text-anchor="middle" fill="#737373" transform="rotate(-90 24 128)">errors</text>
+          <text x="480" y="22" text-anchor="middle" font-weight="700">After min-max scaling to [0, 1]</text>
+          <path d="M390 210 H570 M390 210 V45" stroke="#737373" stroke-width="1.5" fill="#ffffff" fill-opacity="0"/>
+          <line x1="441" y1="144" x2="390" y2="210" stroke="#10b981" stroke-width="2.5" stroke-dasharray="5 4"/>
+          <circle cx="390" cy="210" r="5.5" fill="#3b82f6"/>
+          <circle cx="441" cy="45" r="5.5" fill="#f59e0b"/>
+          <circle cx="560" cy="144" r="5.5" fill="#3b82f6"/>
+          <path d="M435 138 L447 150 M447 138 L435 150" stroke="#171717" stroke-width="2.5"/>
+          <text x="398" y="226" fill="#3b82f6">A (0, 0)</text>
+          <text x="452" y="50" fill="#f59e0b">B (0.3, 1.0)</text>
+          <text x="560" y="132" text-anchor="middle" fill="#3b82f6">C (1.0, 0.4)</text>
+          <text x="452" y="150" font-weight="700">Q (0.3, 0.4)</text>
+          <text x="444" y="196" fill="#10b981" font-weight="700">d = 0.5 (nearest)</text>
+          <text x="480" y="250" text-anchor="middle" fill="#737373">scaled characters</text>
+          <text x="360" y="128" text-anchor="middle" fill="#737373" transform="rotate(-90 360 128)">scaled errors</text>
+        </g>
+      </svg>
+      ```
+
+      ### Limitations of k-NN
+
+      Even with scaled features, k-NN has two major limits:
+
+      - **Prediction cost:** k-NN stores the entire training set and computes the distance from each new query to all $n$ training points across $d$ features, so prediction time grows with $n \times d$.
+      - **Many features (high dimensions):** Each extra feature adds another squared difference $(q_j - p_j)^2 \ge 0$ to the distance. When many extra features carry random variation unrelated to the target (called **noise**), they push points apart so even the $k$ nearest training points sit far from $x_0$. A simpler parametric model like linear regression can assign irrelevant features weights near $0$, whereas standard k-NN treats every feature equally in the distance sum, so k-NN's accuracy drops sharply as $d$ grows.
+    worked: |
+      Let's compare the nearest neighbour of query ticket $Q=(2200, 4)$ among three training tickets: $A=(1000, 0)$ (routine), $B=(2200, 10)$ (urgent), and $C=(5000, 4)$ (routine), before and after min-max scaling.
+
+      1. **Find the unscaled Euclidean distances.** Character counts are in the thousands while error counts are single digits.
+         $$d(Q, A) = \sqrt{1200^2 + 4^2} \approx 1200, \qquad d(Q, B) = \sqrt{0^2 + 6^2} = 6, \qquad d(Q, C) = 2800$$
+
+      2. **Compute training minimums and maximums.** Use only the three training tickets: message length ranges from $1000$ to $5000$ (span $4000$) and errors range from $0$ to $10$ (span $10$).
+         $$x_{\min} = (1000, 0), \qquad x_{\max} = (5000, 10)$$
+
+      3. **Apply min-max scaling to each point.** Subtract the training minimum and divide by the training span.
+         $$A'=(0, 0), \qquad B'=(0.3, 1.0), \qquad C'=(1.0, 0.4), \qquad Q'=(0.3, 0.4)$$
+
+      4. **Recompute Euclidean distances on the scaled points.** Now both features sit on $[0,1]$.
+         $$d(Q', A') = \sqrt{0.3^2 + 0.4^2} = 0.5, \qquad d(Q', B') = 0.6, \qquad d(Q', C') = 0.7$$
+
+      Scaling flips the nearest neighbour from urgent ticket $B$ to routine ticket $A$.
+
+      Here is the training-only min-max scaler in plain Python, using list comprehensions to compute column minimums and maximums.
+
+      ```python
+      train_x = [(1000, 0), (2200, 10), (5000, 4)]
+      mins = [min(row[j] for row in train_x) for j in range(2)]
+      maxs = [max(row[j] for row in train_x) for j in range(2)]
+
+      def scale(x, mins, maxs):
+          return tuple((x[j] - mins[j]) / (maxs[j] - mins[j]) for j in range(len(x)))
+
+      query = (2200, 4)
+      print([scale(x, mins, maxs) for x in train_x])
+      print(scale(query, mins, maxs))
+      # [(0.0, 0.0), (0.3, 1.0), (1.0, 0.4)]
+      # (0.3, 0.4)
+      ```
+    problems:
+      - knn-scaling-limits-basics
+      - knnp-scaling-self-explain
+      - knnp-scaling-minmax-template
+      - knnp-scaling-leakage
+      - knnp-scaling-cost-dim
+      - knnp-scaling-debug
+      - knnp-scaling-new-setting
+final: knn-explain
+summary: |
+  - A **k-nearest neighbours (k-NN)** predictor stores the training set and finds the $k$ training inputs $N_0$ closest to a new query $x_0$ by Euclidean distance $\|x_i - x_0\|_2$.
+  - For classification, k-NN predicts the class with the largest share in $N_0$; for regression, it predicts the mean target $\hat y_0 = \frac{1}{k}\sum_{i \in N_0} y_i$.
+  - The hyperparameter $k$ controls smoothness: $k=1$ gives $0$ training error when identical inputs share the same label, yet can be jagged on new data, while very large $k$ misses local patterns; choose $k$ by validation error.
+  - Because raw feature ranges distort Euclidean distance, rescale features using training-set statistics only, and remember that k-NN's prediction cost grows with dataset size and its accuracy drops in high dimensions.
+
+  **Next:** Decision trees also build non-linear predictions without assuming a straight-line formula, but instead of storing every example they learn a compact tree of feature splits.
