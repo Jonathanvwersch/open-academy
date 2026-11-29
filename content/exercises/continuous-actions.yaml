@@ -324,7 +324,9 @@ exercises:
           return -((a - mu) ** 2) / (2 * sigma ** 2) - ____ - 0.5 * math.log(2 * math.pi)
     accept:
       - "log_std"
+      - "(log_std)"
       - "math.log(sigma)"
+      - "(math.log(sigma))"
     solution: >-
       The second term of $\ln\pi_\theta(a\mid s)$ is $-\ln\sigma$. Since `log_std` already stores $\ln\sigma$, writing `log_std` (or `math.log(sigma)`) completes the formula.
 
