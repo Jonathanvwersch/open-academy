@@ -983,7 +983,7 @@ exercises:
     role: recall
     difficulty: 1
     est_minutes: 0.5
-    prompt: "An episode passes through state $s$ twice, yielding returns $4$ and $8$. Which Monte Carlo variant records only the return $4$ from this episode?"
+    prompt: "An episode passes through state $s$ at step $1$ (return $4$) and again at step $3$ (return $8$). Which Monte Carlo variant records only the return $4$ from this episode?"
     options:
       - id: a
         text: First-visit Monte Carlo
