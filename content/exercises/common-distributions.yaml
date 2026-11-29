@@ -246,7 +246,7 @@ exercises:
       - answer_expr: "n * 0.2"
         category: misunderstood_definition
         feedback: '$np$ is the expected value $E[X]$. Standard deviation is $\sqrt{np(1-p)}$.'
-    solution: The variance is $\text{Var}(X)=np(1-p)={{= n}}\times 0.2\times 0.8={{= n*0.16}}$, so the standard deviation is $\sqrt{ {{= n*0.16}} }={{= sqrt(n*0.16)}}$.
+    solution: The variance is $\text{Var}(X)=np(1-p)={{= n}}\times 0.2\times 0.8={{= n*0.16}}$, so the standard deviation is $\sqrt{ {{= n*0.16}} }\approx {{= round(sqrt(n*0.16), 2)}}$.
 
   - id: cd-binom-at-least-one
     dimension: math
