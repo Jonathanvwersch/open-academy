@@ -223,7 +223,7 @@ knowledge_points:
     title: "Choose what to quantise and how"
 
     tldr: |
-      - Storing only the weights in a smaller format cuts the bytes read, so decoding gets faster.
+      - Storing weights in a smaller format can speed up decode when reading those weights is the bottleneck.
       - Weight-only quantisation can still use the original multiply and sum formats.
       - With both weights and activations in FP8, supported hardware can multiply faster while adding the products in a wider format.
     explain: |
