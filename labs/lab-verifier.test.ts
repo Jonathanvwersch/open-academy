@@ -234,10 +234,7 @@ test.each([
   }
 });
 
-// Only image-classifier needs PyTorch (see its requirements.txt).
-const hasTorch = spawnSync('python3', ['-c', 'import torch']).status === 0;
-
-test.skipIf(!hasTorch).each([
+test.each([
   ['reference', '_solution/classifier.py', true],
   ['starter', 'starter/classifier.py', false],
   ['buggy evaluation', '_solution/buggy.py', false],
@@ -283,7 +280,7 @@ test.skipIf(!hasTorch).each([
       } else if (file.includes('buggy')) {
         const check = result.tests.find((check) => check.id === 'test_evaluation_mode');
         expect(check?.passed).toBe(false);
-        expect(check?.message).toContain('Call model.eval() and use torch.no_grad()');
+        expect(check?.message).toContain('Use training=False and record_grads=False');
         expect(result.tests.filter((check) => !check.passed).map((check) => check.id)).toEqual([
           'test_evaluation_mode',
         ]);
@@ -299,6 +296,24 @@ test.skipIf(!hasTorch).each([
   },
   30_000,
 );
+
+test('image classifier rejects a negative seed before writing verifier results', () => {
+  const directory = mkdtempSync(join(tmpdir(), 'academy-lab-image-'));
+  try {
+    const output = join(directory, 'results.json');
+    const run = spawnSync(
+      'python3',
+      [nnVerifier, 'image-classifier', '--seed', '-1', '--output', output],
+      { encoding: 'utf8' },
+    );
+    expect(run.error).toBeUndefined();
+    expect(run.status).toBe(2);
+    expect(run.stderr).toContain('--seed must be non-negative');
+    expect(() => readFileSync(output, 'utf8')).toThrow(/ENOENT/);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
 
 test('reference linear regression solution passes deterministic verifier checks', () => {
   const directory = mkdtempSync(join(tmpdir(), 'academy-lab-'));
