@@ -755,3 +755,45 @@ terms:
       match: ['\bstronger[- ]judge\b'],
       introduced_by: [reward-hacking],
     }
+  - {
+      id: recurrent-network,
+      label: "recurrent neural network",
+      match: ['\brecurrent (?:neural )?networks?\b', '\bRNNs?\b'],
+      introduced_by: [rnns],
+    }
+  - {
+      id: recurrent-hidden-state,
+      label: "recurrent hidden state",
+      match: ['\brecurrent hidden states?\b'],
+      introduced_by: [rnns],
+    }
+  - {
+      id: unrolling-recurrence,
+      label: "unrolling a recurrence",
+      match: ['\bunroll(?:s|ed|ing)?\b'],
+      introduced_by: [rnns],
+    }
+  - {
+      id: backpropagation-through-time,
+      label: "backpropagation through time",
+      match: ['\bbackpropagation through time\b', '\bBPTT\b'],
+      introduced_by: [rnns],
+    }
+  - {
+      id: gradient-growth-over-depth,
+      label: "vanishing and exploding gradients",
+      match: ['\b(?:vanishing|exploding) gradients?\b'],
+      introduced_by: [rnns, weight-init-normalization],
+    }
+  - {
+      id: gradient-clipping,
+      label: "gradient clipping",
+      match: ['\bgradient clipping\b'],
+      introduced_by: [rnns],
+    }
+  - {
+      id: truncated-bptt,
+      label: "truncated backpropagation through time",
+      match: ['\btruncated backpropagation(?: through time)?\b'],
+      introduced_by: [rnns],
+    }
