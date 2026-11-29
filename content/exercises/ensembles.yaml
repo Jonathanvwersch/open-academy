@@ -21,9 +21,9 @@ exercises:
         correct: false
         feedback: "A bootstrap sample may repeat some rows and omit others."
       - id: d
-        text: "Give each tree the previous tree's residuals."
+        text: "Pick which rows to train on using the previous tree's mistakes."
         correct: false
-        feedback: "Fitting current residuals belongs to squared-error boosting."
+        feedback: "The previous tree's mistakes do not affect which rows the next tree draws."
     solution: "Each tree trains on a separately drawn bootstrap sample."
   - id: ens-bagging-why-mean
     dimension: conceptual
@@ -134,7 +134,7 @@ exercises:
     prompt: "For which tree is a training row out of bag?"
     options:
       - id: a
-        text: "A tree that used the row in only one branch."
+        text: "A tree that drew the row less often than the other trees did."
         correct: false
         feedback: "Any copy of the row in training makes it in bag."
       - id: b
@@ -225,10 +225,10 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: "Two bagged regression trees predict build time in seconds. In tree 1 two splits on file count reduce the training sum of squared errors by 4 and 8 squared seconds. Tree 2 never splits on file count. What is the mean decrease in the sum of squared errors for the file-count feature, in squared seconds?"
+    prompt: "Two bagged regression trees predict build time in seconds. In tree 1 two splits on the number of changed files lower the sum of squared training errors by 4 and 8. Tree 2 never splits on that feature. What is its feature importance score in seconds squared?"
     answer: 6
     tolerance: { abs: 0 }
-    solution: "Sum the decreases for each tree, then average over both trees: $(4+8+0)/2=6$ squared seconds."
+    solution: "Sum the decreases for each tree, then average over both trees: $(4+8+0)/2=6$ seconds squared."
   - id: ens-oob-score
     dimension: transfer
     type: numeric
@@ -255,7 +255,7 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: "What extra source of variation distinguishes a typical random forest from ordinary bagged trees?"
+    prompt: "Which action does a random forest add to the bagging procedure?"
     options:
       - id: a
         text: "Draw a fresh bootstrap sample for each tree."
@@ -266,9 +266,9 @@ exercises:
         correct: false
         feedback: "The training labels stay fixed."
       - id: c
-        text: "Fit the next tree to the current residuals."
+        text: "Draw a fresh set of training rows for each split."
         correct: false
-        feedback: "That is training for squared-error boosting."
+        feedback: "Each tree keeps the same training sample as it grows. The split divides the rows that reach it."
       - id: d
         text: "Draw a fresh set of candidate features for each split."
         correct: true
