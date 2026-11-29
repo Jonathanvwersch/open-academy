@@ -744,7 +744,7 @@ exercises:
     est_minutes: 0.5
     prompt: "Using the basis matrix $P$ for an ordered basis $B$, fill in the missing factor that converts a standard-coordinate vector $x$ into $B$-coordinates in $[x]_B = \\underline{\\quad\\quad}\\,x$."
     accept: ["P^-1", "P^{-1}", "P⁻¹", "P^(-1)"]
-    regex: "^P\\s*(?:\\^\\s*\\{?\\(?-1\\)?\\}?|⁻¹)$"
+    regex: "^\\s*P\\s*(?:\\^\\s*(?:\\{\\s*[-−]\\s*1\\s*\\}|\\(\\s*[-−]\\s*1\\s*\\)|[-−]\\s*1)|⁻¹)\\s*$"
     solution: Since $x=P[x]_B$, multiplying on the left by $P^{-1}$ gives $[x]_B=P^{-1}x$.
   - id: cob-recall-matrix-explain
     dimension: conceptual
@@ -808,7 +808,7 @@ exercises:
     est_minutes: 0.5
     prompt: "For a standard-basis matrix $A$ and basis matrix $P$, fill in the missing left factor in the change-of-basis formula $\\tilde A = \\underline{\\quad\\quad}\\,A P$."
     accept: ["P^-1", "P^{-1}", "P⁻¹", "P^(-1)"]
-    regex: "^P\\s*(?:\\^\\s*\\{?\\(?-1\\)?\\}?|⁻¹)$"
+    regex: "^\\s*P\\s*(?:\\^\\s*(?:\\{\\s*[-−]\\s*1\\s*\\}|\\(\\s*[-−]\\s*1\\s*\\)|[-−]\\s*1)|⁻¹)\\s*$"
     solution: The change-of-basis formula is $\tilde A=P^{-1}AP$, so the missing left factor is $P^{-1}$.
   - id: cob-explain-summary
     dimension: conceptual
