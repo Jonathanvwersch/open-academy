@@ -6,7 +6,7 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: "Which event is the admission of a request to a language model's running batch?"
+    prompt: "When does a language model server admit a waiting request?"
     options:
       - id: a
         text: "The server records the prompt in its waiting queue."
@@ -158,12 +158,12 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: "Which change is preemption in a model server?"
+    prompt: "What happens when a model server preempts a reply?"
     options:
       - id: a
         text: "Pause a running reply and release its cache blocks."
         correct: true
-        feedback: "This makes the resources available while the unfinished request waits."
+        feedback: "Other requests can use the freed blocks while the paused reply waits."
       - id: b
         text: "Keep a new prompt waiting for its initial blocks."
         correct: false
@@ -470,7 +470,12 @@ exercises:
     role: core
     difficulty: 2
     est_minutes: 3
-    prompt: "Explain how the scheduler checks that a new prompt fits, what happens to the KV cache when a running reply is paused and later resumed, and how the service measures success against a first-token and average-gap target."
+    prompt: |-
+      You're checking whether a chat server's scheduling policy meets its latency target. Explain three decisions:
+
+      1. How does the scheduler check whether a waiting prompt fits?
+      2. What happens to the KV cache when the server pauses a running reply and later resumes it?
+      3. How does the server measure whether enough requests meet both time limits?
     rubric:
       - id: prompt-fit
         criterion: "Explain that a prompt needs one block per group of tokens rounded up, and can start if it needs no more blocks than are free."
