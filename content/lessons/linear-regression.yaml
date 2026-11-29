@@ -4,7 +4,7 @@ objective: |
   **Goal:** predict a number with a linear regression model, which multiplies each feature by its weight, adds the results and adds a bias; say what each weight and the bias mean; and compute predictions for many examples at once with $Xw+b\mathbf 1$.
 recap:
   - concept: supervised-learning
-    text: "A supervised model takes an example's inputs and predicts its target, such as a price. We write the prediction as $\\hat y$ and the target as $y$, and training adjusts the model's parameters until $\\hat y$ is close to $y$."
+    text: "A supervised model takes an example's inputs and predicts its target, such as a price. We write the prediction as $\\hat y$ and the target as $y$. Training fits parameters to reduce loss on examples with known targets."
   - concept: dot-product
     text: "The dot product multiplies the matching entries of two vectors and adds the products into one number, so $(3,10)\\cdot(100,2)=3\\times100+10\\times2=320$."
   - concept: matrices
@@ -12,9 +12,9 @@ recap:
 where_this_fits: |
   ### What is linear regression?
 
-  Linear regression is a model that predicts a number from a few measurements. Predicting a number is what "regression" means. It multiplies each measurement by its own weight, adds the results, and then adds one fixed number called the bias.
+  A linear regression model predicts a numerical quantity as a weighted sum of its features plus a constant. Each feature contributes its value times its weight. The constant, called the bias, shifts every prediction by the same amount.
 
-  It's often the first model people try, because it's fast and every number in it has a meaning you can read off, such as how much each extra square metre adds to a house's price.
+  It's often the first model people try, because it's fast and you can see how each input affects the prediction. For instance, a weight can tell you how much each extra square metre adds to a house's predicted price when its other features stay fixed.
 
   A model can give a prediction for every row of a matrix in one calculation. We'll see what the weights and the fixed amount called the bias mean, then predict several house prices together.
 knowledge_points:
@@ -62,11 +62,13 @@ knowledge_points:
 
       ### The model in symbols
 
-      A **linear regression model** predicts a number by multiplying each feature by its own weight, adding the results, and adding a bias. The **features** are the measurements of one example, collected in a vector $x$; here $x=(100,2)$. Each feature has a **weight**, collected in a vector $w$ in the same order, so $w=(3,10)$. The **bias** $b$ is a single number, here $50$. The area and bedroom pieces together are exactly a dot product, so the whole model is
+      A **linear regression model** predicts a numerical quantity as a dot product plus a constant:
 
       $$\hat y=w\cdot x+b.$$
 
-      Later lessons show how training finds the weights and the bias from data.
+      The **prediction** $\hat y$ is the model's output for the input vector $x$. Each **weight** is the coefficient that multiplies its feature. The vector $w$ lists the weights in the same order as the features. The **bias** $b$ is the constant added once to their dot product.
+
+      For our house, $x=(100,2)$, $w=(3,10)$ and $b=50$. Later lessons show how training finds the weights and bias from data.
 
       ### Why the bias is there
 
@@ -169,9 +171,9 @@ knowledge_points:
 
       ### What each number means
 
-      A **weight** is how much the prediction changes when its feature rises by one unit and every other feature stays the same. Raising a feature by $k$ units changes the prediction by its weight times $k$. So area adds $3$ thousand pounds per m², and each bedroom adds $10$ thousand pounds.
+      A **weight** is the coefficient of its feature, so it gives the change in prediction for a one-unit increase in that feature with all others fixed. Raising a feature by $k$ units changes the prediction by its weight times $k$. So each extra square metre adds $3$ thousand pounds to the predicted price, and each extra bedroom adds $10$ thousand pounds.
 
-      The **bias** is the prediction when every feature is $0$. No real house has no area, so think of it as the starting amount the feature pieces build on.
+      The **bias** is the constant term. It equals the prediction when every feature is $0$. A house with zero area is outside our examples, so here the bias serves as the starting amount for the feature contributions.
 
       ### Comparing weights
 
