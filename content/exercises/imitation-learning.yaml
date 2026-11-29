@@ -1,0 +1,842 @@
+concept: imitation-learning
+exercises:
+  - id: il-clone-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: Which training row is used to clone a policy from an expert’s run?
+    options:
+      - {
+          id: a,
+          text: "The current state and the expert’s action there",
+          correct: true,
+          feedback: "The policy sees the current state and learns to predict the action the expert chose there.",
+        }
+      - {
+          id: b,
+          text: "The next state and the expert’s action just taken",
+          correct: false,
+          feedback: "The policy needs the state available before the action. The next state is what the action led to.",
+        }
+      - {
+          id: c,
+          text: "The current state and the reward earned there",
+          correct: false,
+          feedback: "A reward scores what happened. Behaviour cloning needs the expert’s action as the target.",
+        }
+    solution: A training row pairs the input available at decision time with the expert action the learner should predict.
+
+  - id: il-clone-self
+    dimension: conceptual
+    type: mc
+    role: practice
+    lesson_only: true
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: Why do we use the same two rows when scoring Rule A and Rule B in the worked example?
+    options:
+      - {
+          id: a,
+          text: "Each score should use only the rows where that rule matched the expert.",
+          correct: false,
+          feedback: "Dropping mismatches removes the evidence about a rule’s errors. Score both rules on every row.",
+        }
+      - {
+          id: b,
+          text: "Both scores should measure agreement with the same expert decisions.",
+          correct: true,
+        }
+      - {
+          id: c,
+          text: "Both rules must make the same choices on those rows after training.",
+          correct: false,
+          feedback: "The candidate rules can disagree. Keeping the expert targets fixed lets us compare their errors.",
+        }
+    solution: Holding the rows fixed gives both rules the same inputs and targets. Any difference in error rate then comes from the two rules’ choices.
+
+  - id: il-clone-input-label
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |
+      In each log entry, the values are the current state, the action the expert took, and the resulting state. How many of the printed pairs use the correct input and target for behaviour cloning?
+    code: |
+      log = [("draft", "save", "saved"),
+             ("saved", "share", "shared")]
+      pairs = [(log[0][2], log[0][1]), (log[1][0], log[1][1])]
+      print(pairs)
+    answer: 1
+    tolerance: { abs: 0 }
+    solution: The first pair uses the resulting state saved for the action save. Only the second pair uses the state before the action together with the expert’s action there.
+
+  - id: il-clone-error-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |
+      A policy agrees with the expert on {{= easy}} short messages and {{= long}} long messages. It disagrees on {{= missed}} other messages. What is its action error rate on these examples? Give a fraction or round to four decimal places.
+    params:
+      easy: { min: 5, max: 7 }
+      long: { min: 2, max: 4 }
+      missed: { min: 1, max: 2 }
+    answer_expr: "missed / (easy + long + missed)"
+    tolerance: { abs: 0.0001 }
+    common_wrong:
+      - {
+          answer_expr: "(easy + long) / (easy + long + missed)",
+          category: misunderstood_definition,
+          feedback: "That is the fraction of actions that match. The error rate counts disagreements.",
+        }
+      - {
+          answer_expr: "missed / (easy + long)",
+          category: math_error,
+          feedback: "The denominator is every labelled example, including the disagreements.",
+        }
+    solution: Divide the {{= missed}} disagreements by the {{= easy + long + missed}} labelled messages.
+
+  - id: il-clone-choose-fit
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |
+      A team is cloning an expert support-chat policy. The table lists what the expert and three candidate policies would do for each of four messages. Which candidate has the lowest action error rate on these examples?
+
+      | Expert | Policy A | Policy B | Policy C |
+      | --- | --- | --- | --- |
+      | escalate | escalate | reply | escalate |
+      | escalate | reply | escalate | escalate |
+      | reply | escalate | reply | escalate |
+      | reply | reply | reply | escalate |
+    options:
+      - {
+          id: a,
+          text: Policy A,
+          correct: false,
+          feedback: "Policy A matches the overall action counts but misses two of the individual targets.",
+        }
+      - { id: b, text: Policy B, correct: true }
+      - {
+          id: c,
+          text: Policy C,
+          correct: false,
+          feedback: "Policy C gets both escalations right but misses both replies.",
+        }
+    solution: Policy B disagrees once in four decisions. Policies A and C each disagree twice.
+
+  - id: il-clone-moderation
+    dimension: transfer
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 1
+    prompt: |
+      A forum moderator sees a thread’s text and whether the thread was already flagged. They choose **publish** or **review**. The log saves the flag before and after each decision. Which training setup lets a cloned policy use the same information as the moderator?
+    options:
+      - {
+          id: a,
+          text: "Input the text and final flag, and predict the moderator’s choice.",
+          correct: false,
+          feedback: "The final flag could already reflect that choice. It is unavailable when the cloned policy has to decide.",
+        }
+      - {
+          id: b,
+          text: "Input the text and initial flag, and predict the thread’s final flag.",
+          correct: false,
+          feedback: "Predicting the final flag learns what happened to the thread. The intended target is the moderation action.",
+        }
+      - {
+          id: c,
+          text: "Input the text and initial flag, and predict the moderator’s choice.",
+          correct: true,
+        }
+    solution: Behaviour cloning maps what the moderator knew at decision time to the action the moderator chose.
+
+  - id: il-shift-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: Which observation shows state distribution shift for a cloned policy?
+    options:
+      - {
+          id: a,
+          text: "The policy matches fewer expert labels after training.",
+          correct: false,
+          feedback: "A lower score on the same rows says its predictions changed. State distribution shift is about which inputs it sees.",
+        }
+      - {
+          id: b,
+          text: "The policy takes longer to decide in familiar states.",
+          correct: false,
+          feedback: "Decision time can change even when a policy visits the same states just as often.",
+        }
+      - {
+          id: c,
+          text: "The policy visits some states more often than the expert did.",
+          correct: true,
+          feedback: "The same state can appear at different rates on the expert’s path and the learner’s path.",
+        }
+    solution: State distribution shift compares how often the two policies encounter states. It can happen even when both policies visit the same kinds of states.
+
+  - id: il-shift-self
+    dimension: conceptual
+    type: mc
+    role: practice
+    lesson_only: true
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: Why do we compare Rule B’s second action with the expert’s choice in **unchecked** in the worked example?
+    options:
+      - {
+          id: a,
+          text: "Rule B has to choose its second action from the state it reached.",
+          correct: true,
+        }
+      - {
+          id: b,
+          text: "Rule B has to repeat the expert’s first action after a mistake.",
+          correct: false,
+          feedback: "We ask what the expert would do in the current state. The expert could recommend a different action there.",
+        }
+      - {
+          id: c,
+          text: "Rule B has to reach the final state on its second action.",
+          correct: false,
+          feedback: "We score agreement with the expert’s current choice, even when that leaves more work to do.",
+        }
+    solution: The expert’s second action on its own run was chosen for **checked**. We need the expert’s advice for Rule B’s actual situation, **unchecked**.
+
+  - id: il-shift-trace
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |
+      A writing agent follows the rule **draft → publish**, **flagged → keep**, **ready → finish**. Publishing a draft with a broken link takes it to **flagged**. Fixing the draft would take it to **ready**. The expert chooses **fix** for a draft or a flagged document and **finish** for a ready one. Starting with a broken draft, which two actions does the agent take and how many match the expert at the states the agent visits?
+    options:
+      - {
+          id: a,
+          text: "Publish then finish, with one match",
+          correct: false,
+          feedback: "Finish is the choice for ready. The learner’s publish action sends a broken draft to flagged.",
+        }
+      - { id: b, text: "Publish then keep, with zero matches", correct: true }
+      - {
+          id: c,
+          text: "Publish then keep, with one match",
+          correct: false,
+          feedback: "The expert would choose fix from flagged, so keep is also a mismatch.",
+        }
+    solution: The learner’s first action **publish** takes it to **flagged**. In that state it chooses **keep**. The expert chooses **fix** in both states, so neither action matches.
+
+  - id: il-shift-holdout
+    dimension: transfer
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |
+      A cloned ticket agent scores well on expert examples it did not train on. In use, one early action can change what the agent sees later. Which test would best measure whether it still matches the expert on the states it actually sees?
+    options:
+      - {
+          id: a,
+          text: "Compare actions on fresh states from full expert runs.",
+          correct: false,
+          feedback: "An expert-run test can miss the states the learner reaches.",
+        }
+      - { id: b, text: "Compare actions on states from full learner runs.", correct: true }
+      - {
+          id: c,
+          text: "Compare actions on expert states from training runs.",
+          correct: false,
+          feedback: "That only scores examples the learner trained on, from paths chosen by the expert.",
+        }
+    solution: Running the policy makes its choices affect its later inputs. Comparing its actions with expert labels on those states measures agreement where the policy actually operates.
+
+  - id: il-shift-read-trace
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |
+      An autocomplete tool starts with an empty line. Its policy chooses a word given the current line, and the dictionary `next_line` gives the updated line. How many of the learner’s two decisions start from a line missing from the expert’s list?
+    code: |
+      expert_states = ["", "hello"]
+      policy = {"": "hi", "hi": "there"}
+      next_line = {("", "hi"): "hi", ("hi", "there"): "hi there"}
+      line = ""
+      for _ in range(2):
+          line = next_line[(line, policy[line])]
+    answer: 1
+    tolerance: { abs: 0 }
+    solution: The first decision occurs on the empty line, which the expert also sees. The second occurs on the line **hi**, which is absent from the expert’s decision states.
+
+  - id: il-shift-query-agent
+    dimension: transfer
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 1
+    prompt: |
+      A search agent learned from experts who start with narrow queries. It sometimes starts with a broad query, gets noisy results, and opens an irrelevant result. Which comparison would assess what it does once it receives noisy results?
+    options:
+      - {
+          id: a,
+          text: "Compare the agent’s and expert’s initial queries on the same tasks.",
+          correct: false,
+          feedback: "Initial queries can explain how it reached noisy results. They cannot tell us what it would do once there.",
+        }
+      - {
+          id: b,
+          text: "Compare the agent’s noisy results with the expert’s usual clean results.",
+          correct: false,
+          feedback: "This can detect a change in inputs. It leaves the agent’s next decision untested.",
+        }
+      - {
+          id: c,
+          text: "Compare the agent’s and expert’s next actions on the same noisy results.",
+          correct: true,
+        }
+    solution: Recovery is about the policy’s action after the early departure. Compare actions while holding the learner-reached state fixed.
+
+  - id: il-dagger-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: In a DAgger round where the learner takes every action, how do we get new training pairs?
+    options:
+      - {
+          id: a,
+          text: "The expert selects the states to visit and labels them.",
+          correct: false,
+          feedback: "More demonstrations follow the expert’s path. DAgger uses the current learner to help find the states to label.",
+        }
+      - {
+          id: b,
+          text: "Run the learner and ask what the expert would do in each visited state.",
+          correct: true,
+          feedback: "The learner influences the inputs, and the expert provides the action targets.",
+        }
+      - {
+          id: c,
+          text: "Run the learner to get the states and use its actions as labels.",
+          correct: false,
+          feedback: "A learner’s action may be wrong. The expert supplies the target for each state.",
+        }
+    solution: Let the current learner affect which states get visited, then ask the expert what action it would take in each recorded state.
+
+  - id: il-dagger-self
+    dimension: conceptual
+    type: mc
+    role: practice
+    lesson_only: true
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: Why does looking up **unchecked** give a training row with the action **check** in the worked example?
+    options:
+      - {
+          id: a,
+          text: "It copies the action that brought Rule B to unchecked.",
+          correct: false,
+          feedback: "The earlier action only tells us how the request reached unchecked. The label tells us what to do once it is there.",
+        }
+      - {
+          id: b,
+          text: "It copies the action Rule B chose while the request was unchecked.",
+          correct: false,
+          feedback: "Rule B kept choosing route in that state. Copying it would reinforce the mistake.",
+        }
+      - {
+          id: c,
+          text: "It copies the action the expert would choose on an unchecked request.",
+          correct: true,
+        }
+    solution: The learner supplies the states by visiting them. The expert supplies the action labels we want the next policy to learn.
+
+  - id: il-dagger-complete-row
+    dimension: implementation
+    type: code_complete
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |
+      A data-cleaning policy chose **drop** on an **ambiguous** row. The action dictionaries give both policies’ decisions at each state. Fill the blank with a dictionary lookup for the next DAgger fit.
+    code: |
+      state = "ambiguous"
+      learner = {"ambiguous": "drop", "clean": "keep"}
+      expert = {"ambiguous": "review", "clean": "keep"}
+      rows = [("clean", "keep")]
+      rows.append((state, ____))
+    accept: ["expert[state]", "expert['ambiguous']"]
+    solution: The learner visited **ambiguous**, so that is the input. Look up what the expert would do there to get **review**, the target for the new row.
+
+  - id: il-dagger-count-template
+    dimension: implementation
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |
+      A DAgger dataset has {{= old}} labelled rows. In the latest run the policy made {{= right}} choices that match the expert and {{= wrong}} that differ. The expert labelled each decision, and the system can store each visit separately. How many rows are used for the next fit?
+    params:
+      old: { min: 5, max: 8 }
+      right: { min: 2, max: 4 }
+      wrong: { min: 1, max: 3 }
+    answer_expr: "old + right + wrong"
+    tolerance: { abs: 0 }
+    common_wrong:
+      - {
+          answer_expr: "old + wrong",
+          category: misapplied_technique,
+          feedback: "DAgger adds the expert-labelled visits even when the learner already agrees with the expert.",
+        }
+      - {
+          answer_expr: "right + wrong",
+          category: misapplied_technique,
+          feedback: "The fit uses the earlier rows as well as every new labelled decision.",
+        }
+    solution: Keep the {{= old}} earlier rows and add one expert-labelled row for each of the {{= right + wrong}} new decisions. That gives {{= old + right + wrong}} rows.
+
+  - id: il-dagger-read-data
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |
+      A quiz assistant chose **skip** both times it got **stuck**. This code builds the next DAgger dataset. When it finishes, how many rows give an expert-labelled example of what to do when **stuck**?
+    code: |
+      data = [("new", "hint"), ("solved", "next")]
+      visited = ["stuck", "stuck", "solved"]
+      expert = {"stuck": "hint", "solved": "next"}
+      for state in visited:
+          data.append((state, expert[state]))
+    answer: 2
+    tolerance: { abs: 0 }
+    solution: Each visit to **stuck** adds a row with the expert’s **hint** label. The earlier row with the same label was for a different input, **new**.
+
+  - id: il-dagger-parser
+    dimension: transfer
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 1
+    prompt: |
+      A cloned text parser often enters the state **field read twice** while reading a document. An expert parser can label that state but seldom reaches it in its own runs. Which change follows DAgger and adds practice on that state?
+    options:
+      - {
+          id: a,
+          text: "Keep earlier rows and add expert labels from further expert runs.",
+          correct: false,
+          feedback: "The expert’s runs seldom reach the state that needs more practice. Use the current learner to discover it.",
+        }
+      - { id: b, text: "Keep earlier rows and add expert labels from learner runs.", correct: true }
+      - {
+          id: c,
+          text: "Replace earlier rows with expert labels from learner runs.",
+          correct: false,
+          feedback: "This uses the right source for new examples but drops earlier rows. DAgger fits on the whole dataset.",
+        }
+    solution: The learned parser can expose the states that need practice. Add the expert’s choices there to the existing training rows.
+
+  - id: il-explain-bc-and-dagger
+    dimension: conceptual
+    type: explain
+    role: core
+    difficulty: 2
+    est_minutes: 2
+    prompt: |
+      In your own words, describe what behaviour cloning trains on, how an early policy mistake can lead to further mistakes, and how a DAgger round changes the next training dataset.
+    rubric:
+      - {
+          id: demonstration,
+          criterion: "Explain that behaviour cloning uses the state as the input and the action the expert took in that state as the target.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: mistake,
+          criterion: "Explain that an early mistake can change the next state to one missing from the demonstrations, where the learner may make more errors.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: aggregate,
+          criterion: "Explain that DAgger gets expert labels for visited states and adds the new examples to earlier rows for the next fit.",
+          weight: 1,
+          required: true,
+        }
+    exemplar: "Behaviour cloning fits a policy to states from expert demonstrations, using the action the expert took in each state as its label. A wrong action can take the learner to a state that the demonstrations left out, where it may make more mistakes. DAgger collects visited states, asks the expert to label them, and fits again on the old and new examples together."
+    solution: "Behaviour cloning fits a policy to states from expert demonstrations, using the action the expert took in each state as its label. A wrong action can take the learner to a state that the demonstrations left out, where it may make more mistakes. DAgger collects visited states, asks the expert to label them, and fits again on the old and new examples together."
+
+  - id: il-review-sort-log
+    dimension: implementation
+    type: code_complete
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: |
+      An expert file sorter makes two decisions per run. Each log entry stores the expert’s action, the input state at decision time, and the resulting state, in that order. Fill the blank with a pair in parentheses to collect one training row for behaviour cloning.
+    code: |
+      log = [("inspect", "queued", "inspected"),
+             ("archive", "inspected", "archived")]
+      data = []
+      for action, state, next_state in log:
+          data.append(____)
+    accept: ["(state, action)"]
+    solution: The input is the current **state** and the target is the expert’s **action** in that state. The resulting state becomes available only after the action.
+
+  - id: il-review-update-round
+    dimension: implementation
+    type: code_read
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: |
+      A DAgger run records the states a formatting assistant visits and the expert’s action in each state. How many rows from the original dataset does this code leave for the next fit?
+    code: |
+      data = [("plain", "style"), ("done", "save")]
+      visited = ["mixed", "broken"]
+      expert = {"mixed": "style", "broken": "reset"}
+      data = [(state, expert[state]) for state in visited]
+    answer: 0
+    tolerance: { abs: 0 }
+    solution: The assignment replaces the entire list with the two new rows. DAgger would keep the original rows and add these examples to them.
+
+  - id: il-review-archived-expert
+    dimension: transfer
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: |
+      A team can run its learned chat policy. Its only record of a retired expert bot is a fixed log of past chats. The learner visits states absent from that log. What does the team still need to run DAgger on those states?
+    options:
+      - {
+          id: a,
+          text: "A way to recover the learner’s actions at the new states",
+          correct: false,
+          feedback: "Those actions explain the learner’s path. They may be mistakes, and the training targets come from the expert.",
+        }
+      - {
+          id: b,
+          text: "A way to reuse the actions stored in the old log",
+          correct: false,
+          feedback: "Reusing the log gives more practice on earlier examples. It cannot label a state absent from the log.",
+        }
+      - { id: c, text: "A way to get the expert’s action labels for the new states", correct: true }
+    solution: Running the learner gives the team a way to collect states. DAgger also requires expert advice about what to do in those states.
+
+  - id: il-review-correction-use
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: |
+      A learned code-formatting assistant sees a file with a missing setting. It applies a default. The expert would ask the user for the setting in that same state. What does a DAgger training row teach the policy to predict?
+    options:
+      - { id: a, text: "Ask the user when a setting is missing.", correct: true }
+      - {
+          id: b,
+          text: "Apply a default when a setting is missing.",
+          correct: false,
+          feedback: "That is what the current learner chose. The next fit uses the expert’s choice as the target.",
+        }
+      - {
+          id: c,
+          text: "Ask the user after applying a default.",
+          correct: false,
+          feedback: "The expert’s action is for the state before the learner applies the default.",
+        }
+    solution: The input is the missing-setting state the learner visited. The target is the expert’s proposed action for that state.
+
+  - id: il-review-shift-with-support
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: |
+      An expert text editor encounters the state **unfinished** once per session. A cloned editor encounters **unfinished** repeatedly because its edits often leave the job incomplete. Both editors encounter the same kinds of states. What does this tell us about the states the learned policy sees?
+    options:
+      - {
+          id: a,
+          text: "The two state distributions agree because their sets of states agree.",
+          correct: false,
+          feedback: "Matching the list of states leaves open how often each state occurs.",
+        }
+      - {
+          id: b,
+          text: "There is state distribution shift because visit frequencies differ.",
+          correct: true,
+        }
+      - {
+          id: c,
+          text: "There is state distribution shift because unfinished is a new state.",
+          correct: false,
+          feedback: "Both policies reach unfinished. Its frequency changed.",
+        }
+    solution: A distribution describes frequencies, so a state can appear in both runs and still contribute to a shift.
+
+  - id: il-review-static-step
+    dimension: transfer
+    type: mc
+    role: review
+    difficulty: 3
+    est_minutes: 1
+    prompt: |
+      A support system gives an agent a fresh ticket drawn at random at each step. A route decision only affects the current ticket. The agent makes several poor routes in a row. Which change would make it possible for those errors to compound through changes in the inputs?
+    options:
+      - {
+          id: a,
+          text: "After a poor route, the same ticket comes back with an incomplete record.",
+          correct: true,
+        }
+      - {
+          id: b,
+          text: "After a poor route, the score for that ticket counts twice as much.",
+          correct: false,
+          feedback: "That changes the cost of an error. It leaves the next ticket independent of the current action.",
+        }
+      - {
+          id: c,
+          text: "After a poor route, the system asks an expert to score that decision.",
+          correct: false,
+          feedback: "That adds feedback about the current choice. It leaves the next ticket unchanged.",
+        }
+    solution: A poor route now changes what the agent sees next. The incomplete record gives the agent a new way to make a follow-up error.
+
+  - id: il-recall-clone-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: il-train-from-expert
+    difficulty: 1
+    est_minutes: 1
+    prompt: In one or two sentences, what does behaviour cloning fit and how does it use an expert’s demonstration at each decision?
+    rubric:
+      - {
+          id: fits,
+          criterion: "Explain that it fits a policy by supervised learning on a fixed dataset of expert demonstrations.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: labels,
+          criterion: "Explain that the current state is the input and the expert’s action in that state is the target.",
+          weight: 1,
+          required: true,
+        }
+    exemplar: "Behaviour cloning fits a policy by supervised learning on a fixed set of expert demonstrations. Each decision gives the current state as input and the expert’s action in that state as the target."
+    solution: "Behaviour cloning fits a policy by supervised learning on a fixed set of expert demonstrations. Each decision gives the current state as input and the expert’s action in that state as the target."
+
+  - id: il-recall-clone-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: il-train-from-expert
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: Which procedure is behaviour cloning?
+    options:
+      - {
+          id: a,
+          text: "Fit a policy to expert actions in a fixed demonstration log.",
+          correct: true,
+        }
+      - {
+          id: b,
+          text: "Collect learner visits and repeatedly fit on new expert labels.",
+          correct: false,
+          feedback: "That is the repeated data collection of DAgger.",
+        }
+      - {
+          id: c,
+          text: "Compare policies by adding their rewards over complete runs.",
+          correct: false,
+          feedback: "That compares their returns. Behaviour cloning compares a policy’s actions with expert targets.",
+        }
+    solution: Behaviour cloning uses the expert demonstrations to supply training inputs and targets in a fixed dataset.
+
+  - id: il-recall-clone-formula
+    dimension: math
+    type: expression
+    role: recall
+    knowledge_point: il-train-from-expert
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |
+      A deterministic policy makes $m$ action mismatches on $n$ labelled rows. Type its action error rate in terms of $m$ and $n$. Use a slash for division.
+    variables: { m: [0, 4], n: [5, 10] }
+    answer: m/n
+    solution: Each mismatch contributes one error. Divide the mismatch count by the total number of labelled rows.
+
+  - id: il-recall-shift-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: il-trace-mistakes
+    difficulty: 1
+    est_minutes: 1
+    prompt: In one or two sentences, what is state distribution shift in behaviour cloning, and what causes it when the learned policy runs?
+    rubric:
+      - {
+          id: frequencies,
+          criterion: "Explain that states may appear with different frequencies in expert training data and learned-policy runs.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: actions,
+          criterion: "Explain that the learned policy’s own actions affect the states it reaches.",
+          weight: 1,
+          required: true,
+        }
+    exemplar: "State distribution shift means the states in learner runs can appear at different frequencies from the states in expert training examples. The learner’s own choices influence which states it sees later."
+    solution: "State distribution shift means the states in learner runs can appear at different frequencies from the states in expert training examples. The learner’s own choices influence which states it sees later."
+
+  - id: il-recall-shift-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: il-trace-mistakes
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: A learner differs from its expert on some decisions. Which observation shows compounding errors?
+    options:
+      - {
+          id: a,
+          text: "The learner makes several mistakes on unrelated requests.",
+          correct: false,
+          feedback: "This shows several errors. It gives no link from one error to the next.",
+        }
+      - {
+          id: b,
+          text: "A mistake takes the learner to a state where it errs again.",
+          correct: true,
+        }
+      - {
+          id: c,
+          text: "The learner makes a mistake and the expert gives it a label.",
+          correct: false,
+          feedback: "That can supply a correction. It says nothing about what happens to later decisions.",
+        }
+    solution: Errors compound when an early error changes the situation in a way that leads the learner to make further errors.
+
+  - id: il-recall-shift-coverage
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: il-trace-mistakes
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: What does a low action error rate on expert-run states tell us about a cloned policy?
+    options:
+      - {
+          id: a,
+          text: "It usually matches the expert on the states measured in those runs.",
+          correct: true,
+        }
+      - {
+          id: b,
+          text: "It usually visits states as often as the expert does in new runs.",
+          correct: false,
+          feedback: "Even occasional mismatches can send the policy to states that rarely or never appeared in those runs.",
+        }
+      - {
+          id: c,
+          text: "It usually earns as much total reward as the expert does in new runs.",
+          correct: false,
+          feedback: "The measured score counts action matches on a particular set of states. It has not measured reward.",
+        }
+    solution: The score measures agreement on the expert’s inputs. The learner’s own actions can take it to a different mix of states.
+
+  - id: il-recall-dagger-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: il-aggregate-data
+    difficulty: 1
+    est_minutes: 1
+    prompt: In one or two sentences, how does DAgger get new training pairs, and what rows go into the next fit?
+    rubric:
+      - {
+          id: pairs,
+          criterion: "Explain that the current learner helps determine the states visited and the expert labels those states with actions.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: fit,
+          criterion: "Explain that the next fit uses both the previous rows and the newly labelled rows.",
+          weight: 1,
+          required: true,
+        }
+    exemplar: "The current learner helps determine which states are visited, and the expert labels each recorded state with the action it would choose. DAgger adds those pairs to the previous rows and fits the next policy on the combined dataset."
+    solution: "The current learner helps determine which states are visited, and the expert labels each recorded state with the action it would choose. DAgger adds those pairs to the previous rows and fits the next policy on the combined dataset."
+
+  - id: il-recall-dagger-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: il-aggregate-data
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: In a DAgger run where the expert sometimes takes control, who supplies the action label at each recorded state?
+    options:
+      - {
+          id: a,
+          text: "Whichever policy chose the action taken in that state",
+          correct: false,
+          feedback: "If the learner chose the action, it still needs the expert’s label.",
+        }
+      - { id: b, text: "The expert asked what it would do in that state", correct: true }
+      - {
+          id: c,
+          text: "The learner after it sees where its choice led",
+          correct: false,
+          feedback: "Seeing the resulting state does not make the learner an expert. The target comes from expert advice.",
+        }
+    solution: Either policy can influence collection when they share control. The expert still provides all the training labels.
+
+  - id: il-recall-dagger-repeat
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: il-aggregate-data
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: Why does DAgger run the learner again after each fit?
+    options:
+      - {
+          id: a,
+          text: "Its new choices may reach different states that need expert labels.",
+          correct: true,
+        }
+      - {
+          id: b,
+          text: "Its new choices make the earlier expert labels out of date.",
+          correct: false,
+          feedback: "Changing the learner does not change what the expert would do in an earlier state. The algorithm keeps those rows.",
+        }
+      - {
+          id: c,
+          text: "Its new choices become targets for the states already labelled.",
+          correct: false,
+          feedback: "The updated policy helps find inputs. The expert still decides the target for a recorded input.",
+        }
+    solution: Changing the policy can change where it goes. Another rollout lets the next round teach it what the expert would do in those states.

@@ -322,14 +322,24 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, implementation, transfer],
       prereqs: [{ id: supervised-learning }, { id: policies-returns }],
+      encompassings:
+        [{ id: supervised-learning, weight: 0.11 }, { id: policies-returns, weight: 0.07 }],
       objectives:
         [
           {
-            text: "Compare behaviour cloning with DAgger's iterative data collection",
+            text: "Explain how cloning fits a policy to expert actions and how early mistakes can change the states it visits",
             dimension: conceptual,
           },
+          {
+            text: "Build an aggregate training dataset from previously labelled rows and expert actions for newly visited states",
+            dimension: implementation,
+          },
+          {
+            text: "Choose a data collection or evaluation strategy when a learned policy visits states missing from demonstrations",
+            dimension: transfer,
+          },
         ],
-      status: stub,
+      status: authored,
     }
   - {
       id: offline-rl,

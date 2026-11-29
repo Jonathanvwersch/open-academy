@@ -1,0 +1,214 @@
+concept: imitation-learning
+version: 1
+objective: |
+  **Goal:** Train a policy from expert actions, explain how its own choices can change the states it sees, and build a dataset with DAgger.
+recap:
+  - concept: supervised-learning
+    text: "Supervised learning fits a model to examples that pair an input with a known target."
+  - concept: policies-returns
+    text: "A policy is a rule that chooses an action from the current state. A deterministic policy always picks the same action in the same state."
+where_this_fits: |
+  ### What is imitation learning?
+
+  **Imitation learning** trains a policy to match the actions an expert would take in different states. The expert might be a person or a rule that already handles the task well.
+
+  A task can be easy to show and hard to describe as a rule. Examples of expert decisions give us training data for that task. Once the trained policy acts on its own, a wrong action can put it in a state that never came up in the expert’s examples. Asking the expert what to do there gives us a new example to learn from.
+knowledge_points:
+  - id: il-train-from-expert
+    title: Learn from expert actions
+    key_prereqs: [supervised-learning, policies-returns]
+    tldr: |
+      - An expert run gives us a state and an action at each step.
+      - Use the state as the input and the expert’s action as the target.
+      - Fit a rule that picks the expert’s action as often as it can on those examples.
+    explain: |
+      ### Record the expert’s decisions
+
+      **Behaviour cloning** is a form of imitation learning that trains a policy by supervised learning on examples recorded while an expert performs a task. Each example pairs the state as input with the expert’s action there as its target, also called a label. We call one such row a **state–action pair**.
+
+      Suppose we’re training a program to send help requests to a support team. An ordinary request starts in **new**. The expert chooses **check** to verify the account number, so the request moves to **checked**. The program only accepts **route** on checked requests. When the expert chooses **route** there, the request moves to **queued**, ready for the team. This record of the expert doing the task is a **demonstration**. It gives us two rows, **new** with **check** and **checked** with **route**.
+
+      We can build a rule that names actions for states in the training rows and uses a default action whenever it has no entry for a state. To fit a policy, we look for a rule that matches as many of the expert’s labels as possible. Let’s compare two candidates. Rule A always chooses **check**. Rule B chooses **check** for **new** and uses **route** as its default.
+
+      ### Score a policy against the labels
+
+      Each named action is a category, so learning to choose an action is a classification problem. On each recorded row, we score a rule’s action as 1 if it differs from the expert’s, or 0 if they agree. The **action error rate** is the average of those scores, so it is the fraction of rows with a mismatch.
+
+      $$\text{action error rate}=\frac{\text{number of mismatched actions}}{\text{number of labelled rows}}.$$
+
+      The diagram puts both rules’ choices next to the expert labels so we can compare their error rates.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" role="img" aria-label="Two labelled rows. In state new, the expert and both rules choose check. In state checked, Rule A chooses check while the expert and Rule B choose route.">
+        <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717">
+          <text x="12" y="25" font-weight="700">State</text>
+          <text x="97" y="25" font-weight="700" fill="#10b981">Expert label</text>
+          <text x="216" y="25" font-weight="700" fill="#3b82f6">Rule A</text>
+          <text x="289" y="25" font-weight="700" fill="#3b82f6">Rule B</text>
+          <path d="M12 39 H348 M12 77 H348" stroke="#d4d4d4"/>
+          <text x="12" y="63">new</text><text x="97" y="63">check</text><text x="216" y="63">check</text><text x="289" y="63">check</text>
+          <text x="12" y="101">checked</text><text x="97" y="101">route</text><text x="216" y="101" fill="#ef4444">check</text><text x="289" y="101">route</text>
+        </g>
+      </svg>
+      ```
+    worked: |
+      Let’s pick between Rules A and B by scoring the two actions each chose.
+
+      1. **Compare Rule A with the labels.** The action for **checked** differs, so we divide one mismatch by the two rows.
+         $$\text{Rule A’s error rate}=1/2.$$
+
+      2. **Compare Rule B with the labels.** Both actions match, so we divide zero mismatches by the same two rows.
+         $$\text{Rule B’s error rate}=0/2=0.$$
+
+      3. **Pick the smaller score.** Rule B matches both expert actions, so we choose it. Its score only tells us how well it does on the two states in the demonstration.
+    problems:
+      - il-clone-basics
+      - il-clone-self
+      - il-clone-input-label
+      - il-clone-error-template
+      - il-clone-choose-fit
+      - il-clone-moderation
+  - id: il-trace-mistakes
+    title: Follow an early mistake
+    key_prereqs: [policies-returns]
+    tldr: |
+      - An action can change which state the learner sees next.
+      - The trained policy may see states the expert rarely saw or never saw.
+      - One wrong action can put the learner in a state where it makes more mistakes.
+    explain: |
+      ### What happens when a request is urgent?
+
+      A **state distribution** describes how often each state occurs, such as how often `checked` appears in the training rows. **State distribution shift** means those frequencies change. Here we’ll compare the training rows with the states that Rule B visits after training.
+
+      Rule B is our **learner**, the policy we fitted to the training data. Our program starts ordinary requests in **new** and high-priority requests in **urgent**. Our demonstration only covered an ordinary request. Now the program receives a high-priority request. The expert would verify the account number first, as on an ordinary request. Rule B falls back to **route**. The program refuses to send a request that hasn’t been checked and marks it **unchecked**. Rule B tries to route it again and the request stays **unchecked**. Asked what to do in **unchecked**, the expert says to verify the account number.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 174" role="img" aria-label="Both runs start in urgent. The expert goes through checked to queued by choosing check and route. Rule B tries to route from urgent and reaches unchecked. Another route leaves the state unchecked.">
+        <defs><marker id="il-arrow-run" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#737373"/></marker></defs>
+        <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717" text-anchor="middle">
+          <text x="12" y="23" text-anchor="start" font-weight="700" fill="#10b981">Expert’s run</text>
+          <text x="34" y="65">urgent</text><text x="180" y="65">checked</text><text x="320" y="65">queued</text>
+          <text x="99" y="50">check</text><text x="249" y="50">route</text>
+          <path d="M64 60 H139" stroke="#737373" stroke-width="2" marker-end="url(#il-arrow-run)"/>
+          <path d="M220 60 H279" stroke="#737373" stroke-width="2" marker-end="url(#il-arrow-run)"/>
+          <path d="M12 87 H348" stroke="#d4d4d4"/>
+          <text x="12" y="113" text-anchor="start" font-weight="700" fill="#3b82f6">Rule B’s run</text>
+          <text x="34" y="155">urgent</text><text x="180" y="155" fill="#ef4444">unchecked</text><text x="320" y="155" fill="#ef4444">unchecked</text>
+          <text x="95" y="140">route</text><text x="249" y="140">route</text>
+          <path d="M64 150 H130" stroke="#737373" stroke-width="2" marker-end="url(#il-arrow-run)"/>
+          <path d="M228 150 H269" stroke="#737373" stroke-width="2" marker-end="url(#il-arrow-run)"/>
+        </g>
+      </svg>
+      ```
+
+      ### How mistakes build on each other
+
+      **Compounding errors** occur when earlier choices lead to states where the policy makes further errors. Rule B’s first mistake puts the request in **unchecked**, a state the expert’s actions avoid. Rule B sees **unchecked** once in its first two decisions. The state appears zero times in the training rows. That’s a shift caused by Rule B’s own action.
+
+      To find the errors the demonstrations miss, compare each action Rule B actually takes with what the expert would do in the same state. Another ordinary demonstration would give us more rows from **new** and **checked**. We need a label for **unchecked** to teach Rule B what to do when it reaches that state.
+    worked: |
+      Let’s compare Rule B’s errors on the two expert rows with its errors over two of its own decisions.
+
+      1. **Count errors on the expert rows.** Rule B matched both expert actions in the ordinary request.
+         $$\text{Action error rate on expert rows}=0/2=0.$$
+
+      2. **Score the urgent request.** Rule B chooses **route** when the request is **urgent**, then again when it’s **unchecked**. The expert would choose **check** in both states, so Rule B gets both decisions wrong.
+         $$\text{Action error rate on Rule B’s run}=2/2=1.$$
+
+      The error rate on the expert rows missed both mistakes. Rule B’s first action took it to a state where its next action failed too.
+    problems:
+      - il-shift-basics
+      - il-shift-self
+      - il-shift-trace
+      - il-shift-holdout
+      - il-shift-read-trace
+      - il-shift-query-agent
+  - id: il-aggregate-data
+    title: Label the learner’s states
+    key_prereqs: [supervised-learning]
+    tldr: |
+      - Run the learner to see what states it reaches.
+      - Ask the expert what action to take in each of those states.
+      - Add those examples to the old dataset, fit again, and repeat.
+    explain: |
+      ### Run the learner and ask the expert
+
+      **DAgger**, short for Dataset Aggregation, trains a policy by repeatedly adding expert-labelled examples from states that the current learner reaches. To **aggregate** the data means to put the old and new examples together. Collecting a set of examples and fitting the next policy on the combined data makes up one round.
+
+      Start with Rule B, the policy we fitted to the expert demonstrations. A run that follows a policy is called a **rollout**. During Rule B’s rollout, write down the state just before each action. Ask the expert what it would do in each state on that list. For **unchecked**, that gives us the label **check** even though Rule B chose **route**.
+
+      ### Combine the examples and train again
+
+      Keep the original demonstration rows and add the new expert-labelled rows before fitting the policy again. The next policy may reach different states, so its rollout shows us what the expert should label next. Choose how many rounds to run. At the end, test the fitted policies on fresh requests, ask the expert to label the states they visit, and keep the policy with the lowest action error rate.
+
+      Our example lets Rule B choose every action during its rollout. DAgger can also give the expert a chance to take over at each decision. Letting the expert act sometimes can help an early policy avoid getting stuck. The expert still supplies all the labels.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 195" role="img" aria-label="Run the learner and record the state at each decision. Ask the expert to label each state. Add the new rows to earlier rows, fit on all the rows, and run the updated learner.">
+        <defs><marker id="il-arrow-dagger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#737373"/></marker></defs>
+        <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717">
+          <text x="32" y="24"><tspan fill="#3b82f6" font-weight="700">Run learner</tspan><tspan> and record visited states</tspan></text>
+          <text x="32" y="70"><tspan fill="#10b981" font-weight="700">Ask expert</tspan><tspan> to label each recorded state</tspan></text>
+          <text x="32" y="116">Add the new rows to earlier rows</text>
+          <text x="32" y="162">Train a policy on all rows</text>
+          <path d="M21 30 V59" stroke="#737373" stroke-width="2" marker-end="url(#il-arrow-dagger)"/>
+          <path d="M21 76 V105" stroke="#737373" stroke-width="2" marker-end="url(#il-arrow-dagger)"/>
+          <path d="M21 122 V151" stroke="#737373" stroke-width="2" marker-end="url(#il-arrow-dagger)"/>
+          <path d="M31 177 H323 V18 H301" fill="#d4d4d4" fill-opacity="0" stroke="#737373" stroke-width="2" marker-end="url(#il-arrow-dagger)"/>
+        </g>
+      </svg>
+      ```
+
+      ### When can we collect these labels?
+
+      DAgger needs an expert that can label states the learner reaches, including states it reaches after mistakes. If all we have is a recording, we may have no way to get labels for states outside it.
+    worked: |
+      Let’s restart the urgent request and let Rule B make three decisions this time. It chooses **route** three times, leaving the request stuck. Its three decision states are **urgent**, **unchecked**, and **unchecked**.
+
+      1. **Get the expert’s actions.** The expert would choose **check** in each of those states, so every new row gets **check** as its label.
+         $$\text{New rows}=[(\text{urgent},\text{check}),(\text{unchecked},\text{check}),(\text{unchecked},\text{check})].$$
+
+      2. **Append the new rows.** Keep both **unchecked** rows so each visit counts as one example. In the new rows, that state then has twice the weight of **urgent** when we score a rule.
+         $$\text{Number of rows for the next fit}=2+3=5.$$
+
+      3. **Fit the next rule.** Give every state in the combined rows its recorded action. Here the expert always gives the same action for a given state, so this rule matches all five labels. Use **route** as the default for states outside the data.
+
+      In Python, `data` is a list of pairs written as `(state, action)`. The dictionary `expert` stores the expert’s replies from this rollout, so `expert["unchecked"]` gives `"check"`. The first loop appends a pair to `data` for each visit. The second loop records those pairs in the next rule’s dictionary. The `get` method looks up the action for a state and uses `"route"` if the state has no entry.
+
+      ```python
+      data = [("new", "check"), ("checked", "route")]
+      visited = ["urgent", "unchecked", "unchecked"]
+      expert = {"urgent": "check", "unchecked": "check"}
+
+      for state in visited:
+          data.append((state, expert[state]))
+
+      fitted_actions = {}
+      for state, action in data:
+          fitted_actions[state] = action
+
+      def next_action(state):
+          return fitted_actions.get(state, "route")
+
+      print(data)
+      print(next_action("urgent"), next_action("checked"))
+      # [('new', 'check'), ('checked', 'route'), ('urgent', 'check'), ('unchecked', 'check'), ('unchecked', 'check')]
+      # check route
+      ```
+
+      On the next rollout from **urgent**, the new rule chooses **check**, then **route** once the request is **checked**. The program queues the request.
+    problems:
+      - il-dagger-basics
+      - il-dagger-self
+      - il-dagger-complete-row
+      - il-dagger-count-template
+      - il-dagger-read-data
+      - il-dagger-parser
+final: il-explain-bc-and-dagger
+summary: |
+  - Behaviour cloning fits a policy on expert state–action pairs, using the state as the input and the expert’s action as the label.
+  - The action error rate is the number of mismatched actions divided by the number of labelled rows.
+  - A learner’s actions can change which states it visits, so an early error can lead to further errors on states missing from the expert demonstrations.
+  - DAgger asks the expert to label visited states, adds the new examples to the dataset, and fits the next policy on all the rows.
+
+  **Next:** In Offline RL, you’ll look at how to learn a policy when you have a fixed dataset of past decisions.
