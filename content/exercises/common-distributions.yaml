@@ -230,7 +230,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A batch of $n={{= n}}$ independent API calls is sent, and each call succeeds with probability $p=0.2$. What is the standard deviation of the number of successful calls?
+    prompt: A batch of $n={{= n}}$ independent API calls is sent, and each call succeeds with probability $p=0.2$. What is the standard deviation of the number of successful calls? Give your answer to two decimal places.
     params:
       n:
         min: 25
@@ -255,7 +255,7 @@ exercises:
     est_minutes: 3
     prompt: A spam detector runs on $4$ independent messages. Each message has probability $0.2$ of being spam. What is the probability that at least $1$ of the $4$ messages is spam? Give your answer to four decimal places.
     answer: 0.5904
-    tolerance: { abs: 0.0005 }
+    tolerance: { abs: 0.00005 }
     common_wrong:
       - answer: 0.4096
         category: math_error
@@ -506,7 +506,7 @@ exercises:
         max: 3
         step: 1
     answer_expr: "exp(-lam) * lam^k / factorial(k)"
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0.0005 }
     common_wrong:
       - answer_expr: "exp(-lam) * lam^k"
         category: math_error
@@ -530,7 +530,7 @@ exercises:
         max: 1.5
         step: 0.5
     answer_expr: "1 - exp(-lam * t)"
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0.0005 }
     common_wrong:
       - answer_expr: "exp(-lam * t)"
         category: math_error
@@ -827,7 +827,7 @@ exercises:
     est_minutes: 2
     prompt: A data pipeline runs $5$ independent validation checks, each failing with probability $0.1$. What is the probability that all $5$ checks pass (zero failures)? Give your answer to five decimal places.
     answer: 0.59049
-    tolerance: { abs: 0.0001 }
+    tolerance: { abs: 0.000005 }
     solution: Zero failures in $5$ independent trials means all $5$ pass with probability $0.9^5=0.59049$.
 
   - id: cd-review-unif-subinterval
@@ -849,8 +849,8 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: Support requests arrive at a help desk as a Poisson process at rate $1.5$ requests per minute. What is the probability of receiving exactly $0$ requests during a $2$-minute window? Give your answer to three decimal places and round only at the end.
-    answer: 0.05
-    tolerance: { abs: 0.001 }
+    answer: 0.049787
+    tolerance: { abs: 0.0005 }
     solution: Over $2$ minutes the rate is $\lambda t = 1.5\times 2 = 3$, so $P(N_2=0)=e^{-3}\approx 0.0498$, which rounds to $0.050$.
 
   - id: cd-review-exp-var
