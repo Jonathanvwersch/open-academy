@@ -169,19 +169,19 @@ exercises:
     options:
       - {
           id: a,
-          text: "The policy matches fewer expert labels after training.",
+          text: "The policy matches fewer expert labels on the same training rows.",
           correct: false,
           feedback: "A lower score on the same rows says its predictions changed. State distribution shift is about which inputs it sees.",
         }
       - {
           id: b,
-          text: "The policy takes longer to decide in familiar states.",
+          text: "The policy takes longer to choose an action in familiar states.",
           correct: false,
           feedback: "Decision time can change even when a policy visits the same states just as often.",
         }
       - {
           id: c,
-          text: "The policy makes a larger share of its decisions in some states than the expert did.",
+          text: "Some states account for a larger share of decisions than in expert runs.",
           correct: true,
           feedback: "The same state can appear at different rates on the expert’s path and the learner’s path.",
         }
