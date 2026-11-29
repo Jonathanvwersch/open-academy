@@ -456,8 +456,8 @@ exercises:
     answer: "g * w^t"
     variables:
       g: [-3, 3]
-      w: [0.25, 2]
-      t: [1, 4]
+      w: { values: [-2, -1, -0.5, 0.5, 1, 2] }
+      t: { values: [1, 2, 3, 4, 5] }
     solution: |
       The chain rule multiplies the final slope by one copy of the multiplier per update.
 
