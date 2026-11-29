@@ -101,7 +101,7 @@ knowledge_points:
       Let's follow the application side of one search. We'll use an invented documentation collection with one entry.
 
       1. **Set up the search.** The dictionary pairs “vector caching” with “Cache guide”. Calling `pages.get(phrase)` returns the page name for that phrase, or `None` if the phrase is missing.
-      2. **Run the requested call.** The application reads two labeled entries from the model output and puts them into the dictionary `call`. It checks the tool name, then passes the phrase to the matching function.
+      2. **Run the requested call.** The code uses a sample dictionary `call` with the tool name and phrase already filled in. In the app these entries come from the model output. The application checks the tool name, then passes the phrase to the matching function.
       3. **Record what came back.** The application adds the new observation to the history after the earlier messages. In the code, parentheses group each entry's label and value.
 
       The final entry is `("observation", "Cache guide")`. The model can now ask to read that page, whose name came from the search.
