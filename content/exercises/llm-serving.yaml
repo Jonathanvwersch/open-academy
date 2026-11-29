@@ -1034,7 +1034,7 @@ exercises:
     knowledge_point: lsv-prefill
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A batch step takes $r$ seconds to read weights and $c$ seconds to do arithmetic. Assume both start together and overlap fully, and both must finish before the step ends. Write the estimated step time in seconds."
+    prompt: "A batch step takes $r$ seconds to read weights and $c$ seconds to do arithmetic. Assume both start together and overlap fully, and both must finish before the step ends. Write the estimated step time in seconds. Use `min(...)` or `max(...)` for the smaller or larger of two values."
     answer: "max(r,c)"
     variables: { r: [0.002, 0.02], c: [0.002, 0.04] }
     solution: "The step waits for the slower of reading and arithmetic, so the estimate is $\\max(r,c)$."
