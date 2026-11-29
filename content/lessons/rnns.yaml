@@ -198,7 +198,8 @@ knowledge_points:
     tldr: |
       - A backward path multiplies one local derivative per link.
       - Many factors can make an early state's loss slope tiny or huge.
-      - We can scale down large gradients or save memory by stopping the backward pass at chunk boundaries.
+      - We can scale down the gradient, the vector of loss slopes, when it gets too large.
+      - We can save memory by stopping the backward pass after a fixed number of steps.
     explain: |
       ### See how loss slopes change with distance
 
