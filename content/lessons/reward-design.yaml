@@ -1,7 +1,7 @@
 concept: reward-design
 version: 1
 objective: |
-  **Goal:** spot the risks in a reward before training: tell a sparse reward from a shaped one, add progress bonuses that can't change which behaviour is best, and find the loopholes an agent could use to earn reward without doing the task.
+  **Goal:** spot reward loopholes and distinguish sparse rewards from shaped rewards. Explain when a progress bonus preserves the original ranking of policies and why that also preserves any loophole in the base rewards.
 recap:
   - concept: mdp
     text: "A Markov decision process (MDP) describes states, actions, transitions and rewards $r_{t+1}$. Discount $\\gamma$ weights each later reward by another $\\gamma$. From probability basics, multiply independent events' chances to find the chance they all happen."
@@ -237,7 +237,7 @@ knowledge_points:
       - bonuses that are never taken back when the agent moves away;
       - rewards for a sign of success the agent could fake, such as a coding agent paid when no tests fail; hiding failing tests improves that score without fixing the code.
 
-      With $\gamma=1$, potential-based bonuses add up to zero around any loop, so they close the loophole here. After training, watch what the agent does, since a reward that rose during training doesn't by itself show the task is done.
+      Replacing the $+3$ bonus with potential-based shaping removes the loophole the bonus introduced. At $\gamma=1$, the shaping terms add up to zero around a loop. That cannot fix a loop that already paid under the base rewards. After training, watch what the agent does. A higher score alone doesn't show the task is done.
     worked: |
       Let's check whether looping beats finishing under the $+3$ bonus. The base reward is $+10$ for entering tile 4 and $-1$ for any other move. Every move right also earns $+3$, including the final move. We use $\gamma=1$.
 
@@ -264,6 +264,8 @@ knowledge_points:
       \end{aligned}
       $$
       With this bonus, each extra lap loses two points.
+
+      Now suppose the base game itself paid $+1$ for a lap. The same shaping would add zero around that lap, so it would still pay $+1$. To fix that loophole, rewrite the original rewards instead of adding a potential-based bonus.
     problems:
       - rd-hacking-basics
       - rdp-hacking-self-explain
