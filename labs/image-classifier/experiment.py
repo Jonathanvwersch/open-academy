@@ -1,6 +1,3 @@
-import copy
-import torch
-
 from data import data
 
 
@@ -14,11 +11,9 @@ def experiment(candidate, seed=7):
     records = []
     states = []
     for decay, dropout in SETTINGS:
-        model = candidate.build_model(seed).to(device="cpu")
-        for layer in model.modules():
-            if isinstance(layer, torch.nn.Dropout):
-                layer.p = dropout
-        optimizer = torch.optim.Adam(model.parameters(), lr=0.01, weight_decay=decay)
+        model = candidate.build_model(seed)
+        model.dropout = dropout
+        optimizer = candidate.Adam(model.params, lr=0.01, weight_decay=decay)
         for epoch in range(EPOCHS):
             candidate.train_epoch(model, train, yt, optimizer, 32, seed + epoch)
             train_loss, _ = candidate.evaluate(model, train, yt)
@@ -26,8 +21,8 @@ def experiment(candidate, seed=7):
             records.append(dict(weight_decay=decay, dropout=dropout, epoch=epoch + 1,
                                 train_loss=train_loss, validation_loss=validation_loss,
                                 validation_accuracy=accuracy))
-            states.append(copy.deepcopy(model.state_dict()))
+            states.append({name: param.copy() for name, param in model.params.items()})
     selected = candidate.choose_checkpoint(records)
-    model.load_state_dict(states[selected])
+    model.params = states[selected]
     test_loss, test_accuracy = candidate.evaluate(model, test, ys)
     return records, selected, test_loss, test_accuracy
