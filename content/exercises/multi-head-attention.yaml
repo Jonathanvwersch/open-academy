@@ -198,10 +198,10 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A chat model runs attention over its 4 most recent tokens. For each token, it needs to take in both the newest token and the tokens most similar to it. Why does multi-head attention suit this better than one head?
+    prompt: At its newest token, a chat model can attend to a window of 4 tokens. It needs information from the immediately preceding token and from a different earlier token with related meaning. How can using several attention heads help?
     options:
       - id: a
-        text: Each head has its own weights, so one head can put most weight on the newest token and another on similar ones.
+        text: One head can put most weight on the preceding token and another can put most weight on the related token.
         correct: true
         feedback: One head's weights add up to 1, so it struggles to put a lot of weight on two different tokens at once.
       - id: b
@@ -215,11 +215,11 @@ exercises:
         category: misunderstood_definition
         feedback: Each head's weights for a token still add up to 1; the gain is having several separate sets of weights.
       - id: d
-        text: One head can't compare a token with itself, so it can never take in the newest token.
+        text: Several heads let the model assign weight to earlier tokens that one head cannot see.
         correct: false
         category: incorrect_reasoning
-        feedback: A single head scores each token against every key, including its own.
-    solution: A single head gives each token one set of weights that adds up to 1. Several heads give several sets, so one can follow the newest token while another follows similar tokens.
+        feedback: Each head can attend to the same earlier tokens. The heads differ in how they weight those tokens.
+    solution: A single head gives the newest token one set of weights that adds up to 1. With several heads, one can favour the preceding token while another favours the related earlier token.
   - id: mha-combine-basics
     dimension: conceptual
     type: mc
