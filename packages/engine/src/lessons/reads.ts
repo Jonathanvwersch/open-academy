@@ -11,7 +11,7 @@ import { answerDisplay, correctAnswerDisplay } from './answer-display.js';
 import { answerOptionsFor } from './answer-options.js';
 import { lessonStudyCourseIds, resolveLessonCourse } from './course-context.js';
 import { MULTIPLE_CHOICE_FALLBACK_FEEDBACK } from './grading/multiple-choice.js';
-import { resolveLessonExercise } from './run-commands.js';
+import { resolveLessonExercise } from './lesson-exercises.js';
 import type { LessonRuntime } from './run-recovery.js';
 import { readLessonReviewStatus, readLessonState } from './run-state.js';
 

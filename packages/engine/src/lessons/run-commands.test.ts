@@ -3,8 +3,9 @@ import { expect, test } from 'vitest';
 import { loadContentFromDirectory } from '../course/load.js';
 import { applyMastery } from '../memory/mastery-service.js';
 import { memoryStore } from '../store/memory-store.js';
-import { answerLessonProblem, type LessonCommand, startLessonRun } from './run-commands.js';
+import { answerLessonProblem, startLessonRun } from './run-commands.js';
 import { readLessonState } from './run-state.js';
+import type { LessonCommand } from './run-types.js';
 
 const content = loadContentFromDirectory(
   fileURLToPath(new URL('../../../../tests/fixtures/content', import.meta.url)),
