@@ -1350,3 +1350,9 @@ terms:
   - \bexpected test (?:MSE|mean squared error)\b
   introduced_by:
   - bias-variance
+- id: jacobian
+  label: Jacobian
+  match:
+  - \bJacobians?\b
+  introduced_by:
+  - jacobians

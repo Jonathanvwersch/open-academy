@@ -357,8 +357,19 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math]
     prereqs: [{ id: chain-rule }, { id: gradients }, { id: matrices }]
-    objectives: [{ text: "Compute a Jacobian and apply the matrix chain rule", dimension: math }]
-    status: stub
+    encompassings:
+      - { id: chain-rule, weight: 0.15 }
+      - { id: gradients, weight: 0.02 }
+      - { id: matrices, weight: 0.13 }
+      - { id: partial-derivatives, weight: 0.15 }
+    objectives:
+      - {
+          text: "Explain what a Jacobian's rows, columns and entries represent",
+          dimension: conceptual,
+        }
+      - { text: "Compute a Jacobian from partial derivatives at a given input", dimension: math }
+      - { text: "Multiply stage Jacobians in order to find score and loss rates", dimension: math }
+    status: authored
   - id: taylor-approximation
     title: Linear and quadratic approximation (Taylor)
     description: Approximating a smooth function near a point with its derivatives.
