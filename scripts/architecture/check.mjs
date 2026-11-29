@@ -18,12 +18,32 @@ import {
   simulatorBuiltins,
   sourceEntries,
   sourceLayers,
+  sourceLineAllowlist,
 } from './policy.mjs';
 
 const builtins = new Set(builtinModules.flatMap((name) => [name, `node:${name}`]));
 const skipped = new Set(['node_modules', 'dist', '.git', '.tanstack', '.vite', '__pycache__']);
 const codePattern = /\.(?:[cm]?js|tsx?)$/;
 const testPattern = /(?:\.test\.|\.spec\.|\/tests\/|^tests\/)/;
+
+export function sourceLineLimitError(lineCount, allowance) {
+  if (lineCount <= 500) return null;
+  if (!allowance) {
+    return `source has ${lineCount} lines; split it below 500 or document an exception`;
+  }
+  if (
+    !Number.isInteger(allowance.max) ||
+    allowance.max <= 500 ||
+    typeof allowance.reason !== 'string' ||
+    allowance.reason.trim().length === 0 ||
+    allowance.reason.includes('\n')
+  ) {
+    return 'line-count exception needs a cap above 500 and a one-line reason';
+  }
+  return lineCount > allowance.max
+    ? `source has ${lineCount} lines, above its ${allowance.max}-line cap`
+    : null;
+}
 
 function files(directory) {
   if (!existsSync(directory)) return [];
@@ -134,6 +154,7 @@ export function checkArchitecture(root = fileURLToPath(new URL('../../', import.
   const allFiles = ['apps', 'packages', 'scripts', 'api', 'tests', 'labs'].flatMap((folder) =>
     files(path.join(root, folder)),
   );
+  const lineCounts = new Map();
   if (existsSync(path.join(root, 'src')))
     report('src', 'put application code in apps/web or apps/api, and shared code in packages');
   for (const absolute of allFiles.filter((f) => codePattern.test(f))) {
@@ -142,6 +163,12 @@ export function checkArchitecture(root = fileURLToPath(new URL('../../', import.
     const isTest = testPattern.test(file);
     const generated = file === 'apps/web/src/routeTree.gen.ts';
     const source = readFileSync(absolute, 'utf8');
+    if (!generated) {
+      const lineCount = source.split('\n').length - 1;
+      lineCounts.set(file, lineCount);
+      const limitError = sourceLineLimitError(lineCount, sourceLineAllowlist[file]);
+      if (limitError) report(file, limitError);
+    }
     const parts = file.split('/');
     if (['apps', 'packages', 'scripts'].includes(parts[0])) {
       for (const [i, part] of parts.entries()) {
@@ -379,6 +406,16 @@ export function checkArchitecture(root = fileURLToPath(new URL('../../', import.
     active.delete(file);
   }
   for (const file of graph.keys()) visit(file);
+  if (root === realpathSync(fileURLToPath(new URL('../../', import.meta.url)))) {
+    for (const file of Object.keys(sourceLineAllowlist)) {
+      const lineCount = lineCounts.get(file);
+      if (lineCount === undefined) {
+        report(file, 'line-count exception does not match a source file');
+      } else if (lineCount <= 500) {
+        report(file, `line-count exception is stale; source now has ${lineCount} lines`);
+      }
+    }
+  }
   return [...new Set(errors)];
 }
 

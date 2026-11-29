@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { checkArchitecture } from './check.mjs';
+import { checkArchitecture, sourceLineLimitError } from './check.mjs';
 
 function fixture(files, run) {
   const root = mkdtempSync(path.join(tmpdir(), 'academy-architecture-'));
@@ -454,4 +454,13 @@ test('requires direct dependency declarations and transport-free services', () =
       assert.ok(errors.some((error) => error.includes('keep Hono in routes')));
     },
   );
+});
+
+test('enforces the 500-line threshold and documented caps', () => {
+  assert.equal(sourceLineLimitError(500), null);
+  assert.match(sourceLineLimitError(501), /split it below 500/);
+  const allowance = { max: 520, reason: 'A one-line exception reason.' };
+  assert.equal(sourceLineLimitError(520, allowance), null);
+  assert.match(sourceLineLimitError(521, allowance), /above its 520-line cap/);
+  assert.match(sourceLineLimitError(520, { max: 520, reason: ' \n ' }), /one-line reason/);
 });
