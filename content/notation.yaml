@@ -1134,3 +1134,23 @@ terms:
   - \bwithin-cluster variation\b
   introduced_by:
   - k-means
+- id: nt-xent-loss
+  label: NT-Xent contrastive loss
+  match:
+  - NT-Xent
+  - InfoNCE
+  - contrastive loss
+  introduced_by:
+  - contrastive-learning
+- id: projection-head
+  label: projection head
+  match:
+  - projection head
+  introduced_by:
+  - contrastive-learning
+- id: zero-shot-classification
+  label: zero-shot classification
+  match:
+  - zero-shot
+  introduced_by:
+  - contrastive-learning
