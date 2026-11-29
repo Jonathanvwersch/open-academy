@@ -401,7 +401,7 @@ exercises:
     prompt: "What does the query–key path provide to an attention head, and how does the head combine that with its source write vectors?"
     rubric:
       - id: r1
-        criterion: "State that the query–key path computes the attention weights from queries and keys."
+        criterion: "State that the query–key path provides the attention weights."
         weight: 1
         required: true
       - id: r2
