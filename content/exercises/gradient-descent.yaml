@@ -761,7 +761,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: You train a recommendation model in a gradient-descent loop. The loss over passes is $50,\ 30,\ 18,\ 11,\ 10.9,\ 10.89,\ 10.889$. At this point you check whether the last pass reduced the loss by less than $0.1\%$ of its previous value. What should you do?
+    prompt: You train a recommendation model in a gradient-descent loop. The loss over passes is $50,\ 30,\ 18,\ 11,\ 10.9,\ 10.89,\ 10.889$. Your team first checks the stopping rule now. The rule is to stop if the last pass reduced the loss by less than $0.1\%$ of its previous value. What should you do?
     options:
       - id: a
         text: "Stop: the loss fell by less than the stopping threshold on the last pass."
