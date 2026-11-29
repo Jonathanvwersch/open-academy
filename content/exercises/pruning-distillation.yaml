@@ -78,8 +78,8 @@ exercises:
       weights = [0.3, -0.02, -0.5, 0.15, 0.08, -0.25]
       pruned = [w if abs(w) >= 0.2 else 0.0 for w in weights]
       print(pruned.count(0.0))
-    accept:
-      - "3"
+    answer: 3
+    tolerance: { abs: 0.000001 }
     solution: The sizes $0.02$, $0.15$ and $0.08$ are below $0.2$, so those three weights become 0.0. The weights $-0.5$ and $-0.25$ are large in size and are kept.
   - id: prnp-mag-output-change
     dimension: implementation
@@ -554,7 +554,7 @@ exercises:
     prompt: A team distils a classifier at temperature $T=10$ using the loss $0.9\,H(p,q)+0.1\,(-\ln q_{\text{true}})$, where $H(p,q)$ is the cross-entropy against the teacher's soft targets and $-\ln q_{\text{true}}$ is the hard-label loss at $T=1$. The hard labels dominate training. What explains this?
     options:
       - id: a
-        text: Soft-target gradients scale like $1/T^2$, so at $T=10$ they are about 100 times smaller without a factor $T^2$
+        text: At a temperature this high, soft-target gradients scale roughly like $1/T^2$, so at $T=10$ they are about 100 times smaller without a factor $T^2$
         correct: true
         feedback: Right. Multiplying the soft loss by $T^2=100$ restores the balance.
       - id: b
@@ -987,7 +987,7 @@ exercises:
         weight: 1
         required: true
       - id: speed
-        criterion: Explain that scattered zeros in a dense matrix are still read and multiplied, so a speedup needs structured pruning, such as removing whole rows, or a fixed pattern such as 2:4 that the hardware can skip.
+        criterion: Explain that scattered zeros in a dense matrix are still stored, read and multiplied, so the memory read and the work per request do not drop.
         weight: 1
         required: true
       - id: distill
