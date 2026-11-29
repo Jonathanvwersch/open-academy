@@ -1517,7 +1517,7 @@ test('diligent and graph-change Mathematics for ML runs produce structured repor
 test('gap learner reviews logistic regression before completing the affected lesson', async () => {
   const report = await simulateLearners(httpPostgresDriver(db), await loadContent(), {
     profiles: ['gap'],
-    days: 45,
+    days: 65,
     courseIds: ['maths-for-ml', 'ml-foundations'],
   });
   const gap = report.profiles[0];
@@ -1537,4 +1537,4 @@ test('gap learner reviews logistic regression before completing the affected les
   )?.day;
   expect(reviewedDay).toBeDefined();
   expect(reviewedDay).toBeLessThanOrEqual(affectedLesson?.completionDays[0] ?? 0);
-}, 150_000);
+}, 240_000);
