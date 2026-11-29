@@ -19,7 +19,7 @@ exercises:
           id: zero-score,
           text: "It can be zero for some nonzero real input vector.",
           correct: false,
-          feedback: "A zero score on a nonzero input is possible for a semidefinite-only matrix.",
+          feedback: "The positive semidefinite test allows a nonzero input to score zero.",
         }
       - {
           id: negative-score,
@@ -36,7 +36,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 0.5
-    prompt: "In the worked example, why did we check the score with feature weights $1$ and $-1$ after finding that the score was a square?"
+    prompt: "In the worked example, why did we try weight changes of $1$ and $-1$ after finding that the score was a square?"
     options:
       - {
           id: zero-witness,
@@ -108,7 +108,7 @@ exercises:
       A search model uses a real symmetric matrix $A$ to score changes in two feature weights. The column vector $v$ with entries $2$ and $-1$ is an eigenvector of $A$ with eigenvalue $-2$. What is the quadratic form score on $v$?
     answer: -10
     tolerance: { abs: 0 }
-    solution: "The matrix output is $-2v$, so the score is $-2$ times the dot product of $v$ with itself. That gives $-2(2^2+(-1)^2)=-10$, a negative score that rules out positive semidefiniteness."
+    solution: "Multiplying the input entries by the eigenvalue $-2$ gives output entries $-4$ and $2$. The dot product gives $2(-4)+(-1)(2)=-10$, a negative score that rules out positive semidefiniteness."
   - id: pd-eigen-basics
     dimension: conceptual
     type: mc
@@ -116,23 +116,23 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 0.5
-    prompt: "The eigenvalues of a real symmetric matrix are $0$, $2$ and $4$. How should you classify it?"
+    prompt: "The eigenvalues of a real symmetric matrix are $0$, $2$ and $4$. Which tests for positive definiteness and positive semidefiniteness does it pass?"
     options:
       - {
           id: semidefinite,
-          text: "Positive semidefinite only.",
+          text: "It passes just the positive semidefinite test.",
           correct: true,
           feedback: "All three eigenvalues are nonnegative, and one of them is zero.",
         }
       - {
           id: definite,
-          text: "Both positive definite and positive semidefinite.",
+          text: "It passes both positivity tests.",
           correct: false,
           feedback: "The zero eigenvalue gives a nonzero direction with score zero.",
         }
       - {
           id: neither,
-          text: "Neither positive definite nor positive semidefinite.",
+          text: "It fails both positivity tests.",
           correct: false,
           feedback: "A zero eigenvalue is allowed for positive semidefiniteness.",
         }
@@ -183,7 +183,7 @@ exercises:
           category: incorrect_reasoning,
           feedback: "This is the multiplier along the equal-weights line. Opposite weights give the smaller multiplier.",
         }
-    solution: "Equal weights give eigenvalue ${{= d + 2}}$, while opposite weights give eigenvalue ${{= d - 2}}$. The two directions span the plane, so the smaller of these is the smallest eigenvalue."
+    solution: "Equal weights give eigenvalue ${{= d + 2}}$, while opposite weights give eigenvalue ${{= d - 2}}$. Any eigenvector is a combination of those directions, and its multiplier must agree with any direction it uses, so ${{= d - 2}}$ is the smallest eigenvalue."
   - id: pd-eigen-classify
     dimension: math
     type: mc
@@ -202,7 +202,7 @@ exercises:
         }
       - {
           id: semidefinite,
-          text: "Positive semidefinite only.",
+          text: "It passes just the positive semidefinite test.",
           correct: false,
           feedback: "Semidefiniteness allows zero eigenvalues, but the eigenvalue along the opposite-weights line is negative.",
         }
@@ -241,7 +241,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 0.5
-    prompt: "A real symmetric positive definite matrix $A$ has lower-triangular Cholesky factor $L$. What product gives $A$ for every such factor?"
+    prompt: "A real symmetric positive definite matrix $A$ has lower-triangular Cholesky factor $L$. How do you recover $A$ from $L$?"
     options:
       - {
           id: lower-first,
@@ -569,9 +569,9 @@ exercises:
       - { id: definite, text: "It is positive definite.", correct: true }
       - {
           id: semidefinite,
-          text: "It is positive semidefinite only.",
+          text: "It passes just the positive semidefinite test.",
           correct: false,
-          feedback: "A semidefinite-only matrix has a zero eigenvalue, which rules out a factor with a positive diagonal.",
+          feedback: "A positive semidefinite matrix can have a zero eigenvalue, which would rule out a factor with a positive diagonal.",
         }
       - {
           id: diagonal,
@@ -613,7 +613,7 @@ exercises:
     rubric:
       - {
           id: classification,
-          criterion: "Classify the matrix as positive semidefinite only because all eigenvalues are nonnegative and one is zero.",
+          criterion: "Explain that all eigenvalues are nonnegative, so the matrix passes the positive semidefinite test, and that one zero eigenvalue rules out positive definiteness.",
           weight: 1,
           required: true,
         }
@@ -629,5 +629,5 @@ exercises:
           weight: 1,
           required: true,
         }
-    exemplar: "The matrix is positive semidefinite only because all its eigenvalues are nonnegative and one is zero. That zero eigenvalue sends its eigenvector to zero, so the score is zero even though the input is nonzero. A zero eigenvalue rules out a Cholesky factor with a strictly positive diagonal."
+    exemplar: "The matrix is positive semidefinite because all its eigenvalues are nonnegative. It fails the positive definite test because the zero eigenvalue sends a nonzero eigenvector to zero, giving a score of zero. That zero eigenvalue also rules out a Cholesky factor with a strictly positive diagonal."
     solution: "The same zero eigenvalue supplies a zero-score direction and rules out strict positivity. A Cholesky factor with a strictly positive diagonal requires strict positivity."
