@@ -270,16 +270,16 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 0.5
-    prompt: "In the worked example, why did we subtract the square of the lower left entry before finding the last diagonal entry?"
+    prompt: "In the worked example, why did we subtract the square of the factor's lower left entry, $2$, from the original matrix's lower right entry, $5$?"
     options:
       - {
           id: contribution,
-          text: "The product's lower right entry includes both squared entries from the last row.",
+          text: "The product's lower right entry includes both squared entries from the factor's last row.",
           correct: true,
         }
       - {
           id: wrong-row,
-          text: "The product's lower right entry includes the squared entries from the first row.",
+          text: "The product's lower right entry includes the squared entries from the factor's first row.",
           correct: false,
           feedback: "The lower right entry uses the last row of the factor dotted with itself.",
         }
@@ -289,7 +289,7 @@ exercises:
           correct: false,
           feedback: "The off-diagonal entries already match because each is the dot product of the same two rows, in opposite orders.",
         }
-    solution: "The lower right entry of the product comes from squaring and adding the entries in the factor's second row. Subtract the square of the factor's lower left entry, $2$, from $5$. What remains is the square of the factor's lower right entry."
+    solution: "The factor's second row gives $5=2^2+s^2$, where $s$ is the factor's lower right entry. Subtracting $2^2$ leaves $s^2$."
   - id: pd-factor-last
     dimension: math
     type: numeric
