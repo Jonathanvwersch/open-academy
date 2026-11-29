@@ -7,7 +7,7 @@ exercises:
     difficulty: 1
     est_minutes: 0.5
     prompt: |
-      A recurrent text classifier computes its loss only after reading the whole input. What does it mean if the gradient contribution from that loss to an early state vanishes?
+      A recurrent model reads a support message one word at a time. It predicts the topic and computes a loss after the last word. What does it mean if the slope of that loss with respect to an early state vanishes?
     options:
       - id: a
         text: "The late loss has very little sensitivity to the early state."
@@ -31,7 +31,7 @@ exercises:
     difficulty: 1
     est_minutes: 0.5
     prompt: |
-      Why did we use the factor $1/2$ three times in the worked example?
+      Why did we use the factor $1/2$ twice in the worked example?
     lesson_only: true
     options:
       - id: a
@@ -46,7 +46,7 @@ exercises:
         correct: false
         feedback: "The chain rule uses the derivative of each update. In this example the slope is the same for every hidden value."
     solution: |
-      The loss slope passes backward through three state updates, and the chain rule multiplies their slopes.
+      The loss slope passes backward through two state updates, and the chain rule multiplies their slopes.
 
   - id: lg-grad-template
     dimension: math
@@ -55,7 +55,7 @@ exercises:
     difficulty: 2
     est_minutes: 1
     prompt: |
-      A scalar recurrent model multiplies its state by a shared weight of $1/2$ at every update. It takes ${{= t }}$ updates. The loss at the end has slope ${{= g }}$ with respect to the final state. What is the loss slope with respect to the starting state? Give an exact answer.
+      A recurrent model stores its state as one number. Each update multiplies that number by $1/2$. It takes ${{= t }}$ updates. The loss at the end has slope ${{= g }}$ with respect to the final state. What is the loss slope with respect to the starting state? Give an exact answer.
     params:
       t: { "min": 2, "max": 4, "step": 1 }
       g: { "min": 5, "max": 7, "step": 1 }
@@ -71,7 +71,7 @@ exercises:
     difficulty: 2
     est_minutes: 1
     prompt: |
-      A scalar text model makes three recurrent updates with slopes $1/2$, $-1/2$ and $1/4$ with respect to their previous states, in that order. The loss has slope $4$ with respect to the last state. What is the loss slope with respect to the starting state?
+      A recurrent text model has a one-number state. Its three updates have slopes $1/2$, $-1/2$ and $1/4$ with respect to their previous states, in that order. The loss has slope $4$ with respect to the last state. What is the loss slope with respect to the starting state?
     answer: -0.25
     tolerance: { abs: 0.000001 }
     solution: |
@@ -97,7 +97,7 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt: |
-      Two scalar recurrent models score search queries after three state updates. Each update multiplies its old state by a constant: $1/2$ in model A and $2$ in model B. In both models the loss has slope $1$ with respect to the final state. How many times as large is the loss slope with respect to the starting state in B as in A?
+      Two recurrent models score search queries after three updates to their one-number states. Model A multiplies its old state by $1/2$ each time. Model B multiplies its old state by $2$. In both models the loss has slope $1$ with respect to the final state. How many times as large is the loss slope with respect to the starting state in B as in A?
     answer: 64
     tolerance: { abs: 0.000001 }
     solution: |
@@ -230,22 +230,22 @@ exercises:
     difficulty: 1
     est_minutes: 0.5
     prompt: |
-      Why was the hidden state zero in the worked update even though the output gate was halfway open?
+      Why was the hidden state much smaller than the stored cell value in the worked update?
     lesson_only: true
     options:
       - id: a
-        text: "The new cell value is zero before the output gate acts."
+        text: "The output gate passes only a small share of the activated cell value."
         correct: true
       - id: b
-        text: "The old cell value is zero before the forget gate acts."
+        text: "The forget gate lets very little of the old cell enter the new cell."
         correct: false
-        feedback: "The old cell value starts positive. Its scaled contribution cancels the scaled candidate."
+        feedback: "The forget gate carries three quarters of the old value. The cell ends up holding the same value as before."
       - id: c
-        text: "The candidate is zero before the input gate acts."
+        text: "The input gate makes the candidate cancel the old value."
         correct: false
-        feedback: "The candidate starts negative. Its scaled contribution cancels the scaled old cell value."
+        feedback: "The candidate and the old cell value are both positive, so their contributions add."
     solution: |
-      The cell contributions cancel, so the output gate scales the zero result of applying the activation.
+      The cell keeps its value of $1/2$. The output gate passes only $1/8$ of its activated value to the hidden state.
 
   - id: lg-lstm-template
     dimension: math
@@ -340,9 +340,9 @@ exercises:
         correct: false
         feedback: "The reset gate affects the candidate. That contribution was zero."
       - id: b
-        text: "The candidate activation carried a share of the previous state into the blend."
+        text: "The proposed next state carried a share of the previous state into the blend."
         correct: false
-        feedback: "The candidate activation outputs zero here, so that route contributed zero."
+        feedback: "The proposed next state was zero, so its route contributed zero."
       - id: c
         text: "The update gate carried a share of the previous state into the blend."
         correct: true
@@ -372,7 +372,7 @@ exercises:
     difficulty: 2
     est_minutes: 1
     prompt: |
-      A scalar GRU forms a candidate for a word. The input is $1/4$, the input weight is $1$, the previous hidden state is $1/2$ and the recurrent weight is $-2$. There is no candidate bias. What reset gate value makes the input to the candidate's $\tanh$ activation zero?
+      A GRU with a one-number state forms a candidate for a word. Its input is $1/4$ and its input weight is $1$. Its previous state is $1/2$ and its recurrent weight is $-2$. There is no candidate bias. What reset gate value makes the score going into $\tanh$ zero?
     answer: 0.25
     tolerance: { abs: 0.000001 }
     solution: |
@@ -451,7 +451,7 @@ exercises:
     difficulty: 1
     est_minutes: 0.5
     prompt: |
-      Let $g$ be the loss slope at the final state of a scalar recurrence, $w$ the shared multiplier of the state, and $t$ the number of updates. Type the loss slope at the starting state in terms of g, w and t. Use * for multiplication and ^ for powers.
+      A recurrent model multiplies its one-number state by $w$ at each of $t$ updates. The loss has slope $g$ with respect to the final state. Type the loss slope at the starting state in terms of g, w and t. Use * for multiplication and ^ for powers.
     knowledge_point: lstm-gru-gradient-path
     answer: "g * w^t"
     variables:

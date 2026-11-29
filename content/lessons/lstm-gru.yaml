@@ -5,12 +5,12 @@ objective: |
 where_this_fits: |
   ### What are vanishing gradients, LSTMs and GRUs?
 
-  A vanishing gradient is a training signal that shrinks toward zero as it travels backward through many model steps. A long short-term memory cell (LSTM) and a gated recurrent unit (GRU) are two ways to update the state, the numbers a recurrent network passes from step to step. Both compute gates that control how much old state to carry forward.
+  A gradient is a list of slopes, one for each number a loss depends on. A recurrent network carries numbers called its **state** through a sequence. At each step it uses the previous state and a new input to compute the next state. When the slopes of a late loss with respect to earlier states shrink toward zero over many steps, we call this a **vanishing gradient**.
 
-  Imagine predicting the last word of a message whose first word names the topic. The model needs to carry that clue forward and learn from mistakes at the end. Gates let it preserve a clue across unrelated words and change its state when the topic changes.
+  Think of a model that reads support messages one word at a time and predicts their topic, such as billing or technical support. A word like “refund” gives an early clue, but we score the prediction only after the last word. A long short-term memory cell (LSTM) and a gated recurrent unit (GRU) use computed multipliers called gates to help carry clues forward.
 knowledge_points:
   - id: lstm-gru-gradient-path
-    title: Follow a gradient backwards
+    title: Follow a loss slope backwards
     key_prereqs: [rnns]
     tldr: |
       - A recurrent network passes a state forward at each step.
@@ -19,48 +19,57 @@ knowledge_points:
     explain: |
       ### A late error and an early state
 
-      **Vanishing and exploding gradients** are the shrinking or growth of gradient contributions as they travel backward through many steps. A recurrent network updates its hidden state, the numbers it carries forward, from the previous state and the current input. Backpropagation through time applies the chain rule across these updates.
+      A **loss slope with respect to a state** measures how sensitive the loss is to that state. As we trace a late loss backward, its slope can shrink toward zero (vanish) or grow very large (explode).
 
-      Suppose a model reads a message one word at a time. The upper arrows show the state moving toward the final loss. The blue arrows go in reverse. Each blue arrow from state to state contributes the slope of one update.
+      Call the starting state $h_0$ and the state after word $t$ $h_t$. After “refund please”, loss $L$ scores the prediction against the true topic. In **backpropagation through time**, the blue arrows go back across word positions. At each hop between states, the chain rule multiplies the loss slope by that update's slope.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 104" aria-label="States h0, h1 and h2 feed forward to loss L. Backward arrows run from loss L to h2, then to h1 and h0. Each backward hop between states multiplies by the slope of that update.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 138" aria-label="Starting state h0 and input refund feed into h1. State h1 and input please feed into h2. The prediction from h2 is scored by loss L. The blue arrows go back through the states and multiply the loss slope by each update slope.">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle" fill="#171717">
-      <text x="40" y="21">h₀</text><text x="140" y="21">h₁</text><text x="240" y="21">h₂</text><text x="340" y="21">loss L</text>
-      <text x="90" y="93">× slope</text><text x="190" y="93">× slope</text>
+      <text x="140" y="17">“refund”</text><text x="240" y="17">“please”</text>
+      <text x="40" y="56">h₀</text><text x="140" y="56">h₁</text><text x="240" y="56">h₂</text><text x="340" y="56">loss L</text>
+      <text x="90" y="127">× slope</text><text x="190" y="127">× slope</text>
       </g>
-      <path d="M60 38H120m-7-5 7 5-7 5 M160 38H220m-7-5 7 5-7 5 M260 38H320m-7-5 7 5-7 5" fill="#171717" fill-opacity="0" stroke="#737373" stroke-width="2"/>
-      <path d="M120 65H60m7-5-7 5 7 5 M220 65H160m7-5-7 5 7 5 M320 65H260m7-5-7 5 7 5" fill="#171717" fill-opacity="0" stroke="#3b82f6" stroke-width="2"/>
+      <path d="M140 22V37m-4-6 4 6 4-6 M240 22V37m-4-6 4 6 4-6 M60 72H120m-7-5 7 5-7 5 M160 72H220m-7-5 7 5-7 5 M260 72H320m-7-5 7 5-7 5" fill="#171717" fill-opacity="0" stroke="#737373" stroke-width="2"/>
+      <path d="M120 99H60m7-5-7 5 7 5 M220 99H160m7-5-7 5 7 5 M320 99H260m7-5-7 5 7 5" fill="#171717" fill-opacity="0" stroke="#3b82f6" stroke-width="2"/>
       </svg>
       ```
 
       ### What repeated multiplication does
 
-      Take a one-number state and set aside the word inputs so we can see the recurrence on its own. Write $h_t$ for the state at step $t$ and $w$ for a shared weight. The update is $h_t=w h_{t-1}$, so each state-to-state slope is $w$. If the final loss is $L$ at step $T$, the chain rule gives its slope with respect to the starting state $h_0$:
+      Set the word inputs aside and give the state one number. If all $n$ updates use $h_t=w h_{t-1}$ with the same weight $w$, each update's slope is $w$. The chain rule gives the final loss slope at the starting state:
 
-      $$\frac{\partial L}{\partial h_0}=\frac{\partial L}{\partial h_T}\,w^T.$$
+      $$\frac{\partial L}{\partial h_0}=\frac{\partial L}{\partial h_n}\,w^n.$$
 
-      Here $\partial L/\partial h_T$ is the slope of the loss with respect to the final state, and $w^T$ means $w$ raised to the power $T$. With a final slope of $1$, a weight of $1/2$ shrinks the signal with each hop, $1$ keeps it unchanged, and $2$ doubles it. Actual slopes can vary across steps. When an early contribution shrinks, the loss gives the model little signal about what it should have kept from the early words.
+      The slope at the final state $h_n$ gets multiplied by $w$ once per hop.
 
-      ### Capping a large training update
+      - With $w=1/2$, each hop halves the slope. With $w=-1/2$, its size still halves and its sign flips.
+      - With $w=1$, the slope stays the same.
+      - With $w=2$, each hop doubles the slope.
 
-      **Gradient norm clipping** rescales the parameter gradient before the update if its length exceeds a positive threshold. For gradient vector $\mathbf g$, its length $\|\mathbf g\|$, and threshold $v$, the replacement is
+      A factor with magnitude below one always shrinks the slope's size. With a nonlinear update, the slopes can vary with the input and state, so we multiply the actual slopes at each step.
+
+      ### From state slopes to weight updates
+
+      To trace the loss to a weight through an earlier state, multiply the loss slope at that state by the state's slope with respect to the weight. A tiny loss slope can make this path count very little in the update.
+
+      The **parameter gradient** $\mathbf g$ lists the loss slope for each weight or bias. Training subtracts a small positive multiple of that list from the parameters. Very large slopes can cause a step that overshoots. **Gradient norm clipping** caps $\|\mathbf g\|$, the gradient's length. This norm is the square root of the sum of squared entries. For a positive cap $v$, use
 
       $$\frac{v}{\|\mathbf g\|}\mathbf g\qquad\text{if }\|\mathbf g\|>v.$$
 
-      The new vector points in the same direction and has length $v$. A gradient at or below the threshold stays unchanged, so clipping leaves a tiny signal tiny.
+      The new gradient points the same way and has length $v$. A gradient at or below the cap stays unchanged.
     worked: |
-      Let's trace the final loss back through three updates with weight $w=1/2$ and final loss slope $1$.
+      Let's use the two updates in the diagram with the simple one-number rule. The shared weight is $w=1/2$. The loss has slope $1$ with respect to the final state $h_2$.
 
       1. **Find the local slopes.** Each update scales the previous state by the same weight, so each hop contributes the same derivative.
 
          $$\frac{\partial h_t}{\partial h_{t-1}}=\frac12.$$
 
-      2. **Multiply the slopes.** The chain rule connects the loss to the starting state through all three hops.
+      2. **Multiply the slopes.** The chain rule connects the loss to the starting state through both hops.
 
-         $$\frac{\partial L}{\partial h_0}=1\cdot\frac12\cdot\frac12\cdot\frac12=\frac18.$$
+         $$\frac{\partial L}{\partial h_0}=1\cdot\frac12\cdot\frac12=\frac14.$$
 
-      The slope back at the start is one eighth of the final slope. Each extra hop at this weight halves it again.
+      The slope back at the start is a quarter of the final slope. Each extra hop at this weight halves it again. If the slopes grow instead and the resulting parameter gradient is $(3,4)$, a cap of $1$ scales both entries by $1/5$ because the gradient has length $5$.
     problems:
       [
         lg-grad-basics,
@@ -74,17 +83,19 @@ knowledge_points:
     title: Keep part of the state
     key_prereqs: [rnns]
     tldr: |
-      - A leaky unit keeps a fixed share of its old state in a running average.
+      - A running average keeps a fixed share of its old value.
       - The rest of the weight goes to the new value.
       - A larger share for the old state makes older values fade more slowly.
     explain: |
       ### A running average with memory
 
-      A **leaky unit** is a recurrent unit whose update includes a direct, scaled copy of its previous state. A running average is one example. At each step, it combines a fixed share $\alpha$ of the old average with the remaining share of the new value:
+      A **leaky unit** is a rule for updating a recurrent state with a direct, scaled copy of its old value. In a leaky running average, that copy is combined with a new input each step. Our earlier one-number example was just the old-state term. Now the classifier can also add a clue from the current word.
+
+      In the running average, $m_t$ is the state after word $t$ and $m_{t-1}$ is the state just before it. The input $v_t$ is a score for how strongly word $t$ suggests billing. We choose a fixed old-state share $\alpha$ between zero and one, including both ends.
 
       $$m_t=\alpha m_{t-1}+(1-\alpha)v_t.$$
 
-      Here $m_t$ is the updated average at step $t$, $m_{t-1}$ is the old average, $v_t$ is the new value, and $\alpha$ is the share given to the old average, between $0$ and $1$ inclusive. In the message model, the new value could be a score for how much the current word suggests a certain topic. Follow each value through its multiplier, then add the results.
+      The diagram shows where each part of the updated score comes from. The top route carries part of the old score. The bottom adds the new word's share.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 130" aria-label="Multiply the old average by alpha and the new value by one minus alpha. Add the two weighted values to give the new average.">
@@ -99,15 +110,19 @@ knowledge_points:
 
       ### How long a clue lasts
 
-      When we hold the new values fixed, the slope from the old average to the new one is $\alpha$. Across $k$ updates the chain rule gives a slope of $\alpha^k$, so a share close to one lets a backward signal shrink slowly.
+      With the word scores fixed, the direct slope from one average to the next is $\alpha$. Across $k$ updates the slope is $\alpha^k$. As in the earlier example, a multiplier close to one lets a backward signal shrink slowly. Here a near-one multiplier still leaves a small share for each new word.
 
-      Suppose several words in a row have topic score zero. Each update multiplies the remaining average by $\alpha$. With $\alpha=1/4$ the old clue fades quickly, with $\alpha=3/4$ it fades more slowly, and with $\alpha=1$ it stays at its original value.
+      Suppose the words after “refund” all have score zero. Then only the old score contributes.
+
+      - At $\alpha=1/4$ the old clue fades quickly.
+      - At $\alpha=3/4$ it fades more slowly.
+      - At $\alpha=1$ it stays unchanged.
 
       ### When the topic changes
 
       A fixed share creates a trade-off. With $\alpha=1$, the average keeps its old value even when a new word clearly changes the topic. A smaller fixed share responds faster to a change and also lets unrelated words wash out an earlier clue. The next step lets the model choose a share at each word.
     worked: |
-      Let's track a message's topic score after two words with scores of zero. The starting average is $1$ and the old-state share is $3/4$.
+      Suppose “refund” leaves a billing score of $1$. Let's carry it through the next two words, which both score zero, with an old-state share of $3/4$.
 
       1. **Update after the first word.** A zero new value contributes nothing, so only the old average's share remains.
 
@@ -117,19 +132,19 @@ knowledge_points:
 
          $$m_2=\frac34\cdot\frac34+\frac14\cdot 0=\frac9{16}.$$
 
-      The original clue still accounts for the whole average, at a reduced strength. In Python, the loop visits the word scores in order. The assignment inside the loop replaces the average before the next word.
+      The two words add nothing, so the final average is what's left of the clue from “refund”. The Python loop reuses the new average each time. The name alpha stands for the old-state share $\alpha$.
 
       ```python
       average = 1
-      keep = 0.75
+      alpha = 0.75
       for score in [0, 0]:
-          average = keep * average + (1 - keep) * score
+          average = alpha * average + (1 - alpha) * score
       print(average)
       # 0.5625
       ```
     problems: [lg-leak-basics, lg-leak-worked, lg-leak-template, lg-leak-slope, lg-leak-code]
   - id: lstm-gru-lstm-cell
-    title: Store and reveal a value
+    title: Keep clues with an LSTM
     key_prereqs: [rnns]
     tldr: |
       - A gate is a number the model computes to scale a signal.
@@ -138,17 +153,25 @@ knowledge_points:
     explain: |
       ### Three gates around one memory
 
-      A **long short-term memory cell (LSTM)** is a recurrent unit with a separate cell state for memory and three gates that control how the cell keeps, writes and reveals information. A **gate** is a computed multiplier between zero and one. The sigmoid function takes any real score and returns a value strictly between zero and one. To compute a gate, the model adds a bias to a weighted sum of the current input and previous hidden state, then applies the sigmoid. Each gate has its own weights and bias.
+      A **long short-term memory cell (LSTM)** is a recurrent unit that tracks two values. At step $t$, its cell state $c_t$ stores a clue for later. Its hidden state $h_t$ is the value it makes available to the rest of the network. The name reflects how a clue can last through many individual steps.
 
-      For one cell at step $t$, write $f_t$ for the **forget gate** that scales the old cell state $c_{t-1}$ and $i_t$ for the **input gate** that scales the proposed addition $a_t$. This **candidate** is computed from the current input and previous hidden state. Add the two scaled values to get the new cell state $c_t$:
+      Three gates control the flow. Each applies a sigmoid to a weighted sum of the current input and previous hidden state plus a bias. The sigmoid returns a multiplier strictly between zero and one.
+
+      ### What gets stored and shown
+
+      The **candidate** $a_t$ is the proposed addition to memory. For a one-number word input $x_t$, let $p$ weight that input and $q$ weight the previous hidden state. Add a bias $b$ and apply the hyperbolic tangent $\tanh$, which bounds the result between $-1$ and $1$.
+
+      $$a_t=\tanh(p x_t+q h_{t-1}+b).$$
+
+      The **forget gate** $f_t$ scales the old cell value $c_{t-1}$. The **input gate** $i_t$ scales the candidate. These two routes meet at the sum in the diagram:
 
       $$c_t=f_t c_{t-1}+i_t a_t.$$
 
-      The hidden state $h_t$ carries the cell's exposed value. The function $\tanh$ (hyperbolic tangent) puts the cell value strictly between $-1$ and $1$, with zero mapping to zero. The **output gate** $o_t$ scales the result:
+      Applying $\tanh$ to $c_t$ bounds what the cell can send out even if the stored value is large. Call that result the **activated cell value**. The **output gate** $o_t$ scales it to produce the hidden state:
 
       $$h_t=o_t\tanh(c_t).$$
 
-      Follow the top two paths to the sum, then follow the new cell value down to the hidden state. In the message model, a cell can keep its topic clue while an output gate near zero hides it at the current word.
+      A cell can keep a billing clue for the final prediction while limiting its effect on the rest of the network as it reads “please”.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 160" aria-label="Multiply the old cell value by forget gate f and the candidate by input gate i. Add the results to obtain the new cell value. Apply tanh to the new cell value and multiply by output gate o to obtain the hidden state.">
@@ -164,53 +187,54 @@ knowledge_points:
 
       ### The direct route back through the cell
 
-      On the direct path from old cell to new cell, the slope is $f_t$ when we hold the gates and candidate fixed. Across several steps, the backward signal on this path is scaled by the product of the forget gates. Gates near one can keep the product large even when a clue is several steps away. Several small forget gates still make the product small. The full gradient also includes any other paths from the loss to the old cell.
+      To measure the direct path, hold the gates and candidate fixed. Their changes are counted separately along other paths. The direct slope at each step is $f_t$, so a backward signal along this route is scaled by the product of the forget gates. Several small gates still make that product small. The advantage over a fixed share is that training can learn to keep $f_t$ near one for words that should carry the clue and lower it when the clue stops being useful.
     worked: |
-      Let's update a cell when an opposing word arrives. The old cell value is $1/2$, the candidate is $-1/2$, and all three gates have value $1/2$.
+      Let's see how the classifier can keep a billing clue while sending a smaller signal to the rest of the network. The old cell holds $1/2$ and the current word supplies a candidate of $1/2$. The forget gate is $3/4$ and the input gate is $1/4$. The output gate is only $1/8$.
 
       1. **Add the gated contributions.** The forget gate scales what was stored and the input gate scales what the word adds.
 
-         $$c_t=\frac12\cdot\frac12+\frac12\cdot\left(-\frac12\right)=0.$$
+         $$c_t=\frac34\cdot\frac12+\frac14\cdot\frac12=\frac12.$$
 
-      2. **Find the exposed value.** The output gate acts after the cell update, and $\tanh$ of the new cell value is zero.
+      2. **Find the hidden state.** The output gate multiplies $\tanh(1/2)$, which is about $0.46$.
 
-         $$h_t=\frac12\cdot\tanh(0)=0.$$
+         $$h_t=\frac18\cdot\tanh\!\left(\frac12\right)\approx 0.06.$$
 
-      The gated contributions cancel in the cell. The hidden state is zero as a result. Python can assign several values in one line, pairing the names and values from left to right.
+      The cell still holds $1/2$, and the direct slope back to the old cell is $3/4$. The hidden state is much smaller. For the Python calculation, $\tanh(s)=(e^{2s}-1)/(e^{2s}+1)$ for any score $s$. The code approximates the exponential base $e$ and rounds the hidden state to two places.
 
       ```python
-      old_cell, candidate = 0.5, -0.5
-      forget, write, reveal = 0.5, 0.5, 0.5
-      cell = forget * old_cell + write * candidate
-      activated_cell = 0  # tanh(0) is 0 in this example.
-      hidden = reveal * activated_cell
-      print(cell, hidden)
-      # 0.0 0.0
+      old_cell, candidate = 0.5, 0.5
+      forget_gate, input_gate, output_gate = 0.75, 0.25, 0.125
+      cell = forget_gate * old_cell + input_gate * candidate
+      e_to_twice_cell = 2.718281828459045 ** (2 * cell)
+      activated_cell = (e_to_twice_cell - 1) / (e_to_twice_cell + 1)
+      hidden = output_gate * activated_cell
+      print(cell, round(hidden, 2))
+      # 0.5 0.06
       ```
     problems: [lg-lstm-basics, lg-lstm-worked, lg-lstm-template, lg-lstm-slope, lg-lstm-code]
   - id: lstm-gru-gru-state
-    title: Blend old and new state
+    title: Blend states with a GRU
     key_prereqs: [rnns]
     tldr: |
       - A GRU carries one state from step to step.
-      - Its reset gate scales the history used to propose a new value.
+      - Its reset gate scales the old state used to propose a new value.
       - Its update gate mixes the previous state with that proposal.
     explain: |
       ### One state and two gates
 
-      A **gated recurrent unit (GRU)** is a recurrent unit with one hidden state and two gates. Its reset gate controls how the candidate uses the old state. Its update gate controls the blend of old state and candidate. As with the LSTM, the current input and the previous hidden state provide the information for sigmoid gates.
+      A **gated recurrent unit (GRU)** is a recurrent unit that carries one hidden state and uses two gates to update it. One gate helps compute a proposed next state, called the **candidate**. The other blends that candidate with the old state. As in the LSTM, both gates are computed by applying a sigmoid to a score from the current input and the previous hidden state.
 
-      For one unit at step $t$, write $x_t$ for the current input, $h_{t-1}$ for the old state, and $r_t$ for the **reset gate**. To compute the candidate $\tilde h_t$, multiply the old state by the reset gate before applying the recurrent weight $u$. The input weight $w$ scales the input. Add the results and apply $\tanh$:
+      The **reset gate** $r_t$ scales the previous state $h_{t-1}$ on the route to the candidate. The recurrent weight $u$ then weights that scaled state. The input weight $p$ scales the current word's input $x_t$. In the form below the candidate has no bias. The tilde in $\tilde h_t$ marks the candidate so we can tell it apart from the final hidden state $h_t$.
 
-      $$\tilde h_t=\tanh\!\big(w x_t+u(r_t h_{t-1})\big).$$
+      $$\tilde h_t=\tanh\!\big(p x_t+u(r_t h_{t-1})\big).$$
 
       ### The share given to the old state
 
-      Write $z_t$ for the **update gate**. We use the convention where $z_t$ is the old-state share. Some formulations use the name for the complementary share. The candidate gets the remaining share, so the new hidden state is
+      The **update gate** $z_t$ is the old-state share in this lesson. The candidate gets the share left over after we subtract $z_t$ from one. If you read another GRU formula, check which term its update gate multiplies. Some authors use that name for the candidate's share.
 
       $$h_t=z_t h_{t-1}+(1-z_t)\tilde h_t.$$
 
-      The diagram splits the old state into two routes. The upper route goes straight to the blend. The lower route goes through the reset gate and helps form the candidate. In our message model, a strong clue that the topic has changed could make $r_t$ small to build a fresh candidate and $z_t$ small to give it most of the weight.
+      The top route in the diagram carries the old state straight to the blend. With the gate and candidate held fixed, its slope is $z_t$. A run of update gates near one can keep a backward signal from fading on this route. The classifier can learn gate weights that preserve the billing clue on words like “please” and make room for fresh clues when the input calls for it.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 143" aria-label="The old hidden state splits in two. On the upper route multiply it by update gate z. On the lower route scale it by reset gate r, combine it with current input to form a candidate, then multiply the candidate by one minus z. Add both results to get the new hidden state.">
@@ -224,11 +248,15 @@ knowledge_points:
       </svg>
       ```
 
-      Be careful when the reset gate is near zero. The candidate then depends much less on the old state, but the upper route still carries the old state directly. If $z_t$ is near one at the same time, the new state remains close to the old state.
-    worked: |
-      Let's compute a word update with old state $1/2$, input $1/4$, input weight $1$ and recurrent weight $-1$. The reset gate is $1/2$ and the old-state share is $3/4$.
+      ### When to store separately
 
-      1. **Compute the candidate.** The reset gate scales the history first, and the recurrent term cancels the input term inside the activation.
+      Be careful about assuming a small reset gate wipes the state. It acts on the lower route to the candidate. The upper route still carries the old state, and an update gate near one keeps the new state close to it.
+
+      A GRU is a simpler choice when one blended state is enough. An LSTM gives you separate control of what stays in memory and what the rest of the network sees.
+    worked: |
+      Let's see how much of the billing clue can survive when the GRU proposes a zero candidate. The old state is $1/2$ and the word input is $1/4$. Use input weight $1$ and recurrent weight $-1$ so the two terms cancel when the reset gate is $1/2$. The update gate is $3/4$.
+
+      1. **Compute the candidate.** The reset gate scales the old state to $1/4$. The recurrent weight makes that contribution negative, so it cancels the input term inside $\tanh$.
 
          $$\tilde h_t=\tanh\!\left(\frac14-\frac12\cdot\frac12\right)=0.$$
 
@@ -236,21 +264,23 @@ knowledge_points:
 
          $$h_t=\frac34\cdot\frac12+\frac14\cdot 0=\frac38.$$
 
-      Even though the candidate is zero, the blend retains some of the old state. In Python, the parentheses group the reset calculation before the recurrent weight is applied.
+      The direct route carries $3/8$ into the new state. In Python, scaled_old is the result of applying the reset gate. We use the same calculation for $\tanh$ as in the LSTM example.
 
       ```python
-      old, word = 0.5, 0.25
-      reset, keep = 0.5, 0.75
-      score = 1 * word + (-1) * (reset * old)
-      candidate = 0  # score is 0 here, so tanh(score) is 0.
-      hidden = keep * old + (1 - keep) * candidate
+      old_state, word_input = 0.5, 0.25
+      reset_gate, update_gate = 0.5, 0.75
+      scaled_old = reset_gate * old_state
+      candidate_score = word_input - scaled_old
+      e_to_twice_score = 2.718281828459045 ** (2 * candidate_score)
+      candidate = (e_to_twice_score - 1) / (e_to_twice_score + 1)
+      hidden = update_gate * old_state + (1 - update_gate) * candidate
       print(hidden)
       # 0.375
       ```
     problems: [lg-gru-basics, lg-gru-worked, lg-gru-template, lg-gru-cancel, lg-gru-code]
 final: lg-final
 summary: |
-  - Backpropagation through time multiplies state-to-state slopes. A product of many small slopes weakens the signal from later losses to early states.
+  - Backpropagation through time multiplies state-to-state slopes. Those products can vanish or explode, and gradient norm clipping caps large parameter gradients before the update.
   - A leaky average updates as $m_t=\alpha m_{t-1}+(1-\alpha)v_t$. A larger fixed old-state share $\alpha$ lets earlier values fade more slowly.
   - An LSTM uses separate gates to form its cell state $c_t=f_t c_{t-1}+i_t a_t$ and expose its hidden state $h_t=o_t\tanh(c_t)$.
   - A GRU uses a reset gate when forming its candidate, then shares weight between the old state and the candidate in $h_t=z_t h_{t-1}+(1-z_t)\tilde h_t$.
