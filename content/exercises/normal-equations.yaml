@@ -223,7 +223,8 @@ exercises:
     est_minutes: 2
     prompt: >-
       A linear model predicts $\hat y=b+wx$ with a bias $b$ and weight $w$. At feature values $x=-1$ and $x=1$,
-      its residuals are $-2$ and $2$, respectively. Which conclusion follows about its half-sum squared loss?
+      its residuals (prediction minus target) are $-2$ and $2$, respectively. Which conclusion follows about
+      its half-sum squared loss?
     options:
       - id: a
         text: "The bias slope is zero and the weight slope is positive."
