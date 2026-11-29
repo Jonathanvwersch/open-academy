@@ -11,6 +11,10 @@ Use NumPy for arrays and arithmetic.
 
 From the repository root, with Python 3.10 or newer:
 
+If you started an earlier version of this lab, move your old `work/model.py`
+aside before running setup again. Setup copies the NumPy starter to
+`work/model.py` and leaves your saved copy in place.
+
 ```bash
 python3 -m venv ~/ct-venv
 source ~/ct-venv/bin/activate
@@ -23,7 +27,7 @@ python3 labs/char-transformer/run.py
 
 NumPy installation needs internet access once. Training and checks run locally
 on CPU. Upload `labs/char-transformer/work/results.json` on the project page.
-Setup refuses to overwrite existing work. Move your file aside if you want a reset.
+Setup refuses to overwrite an existing `work/model.py`.
 The verifier writes results even when it exits with code 1 for failed checks.
 
 ## Shapes and caches

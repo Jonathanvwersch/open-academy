@@ -10,6 +10,8 @@ background: |
 
   Work in your own editor. Use NumPy for arrays and arithmetic, and write the model, derivatives and optimizer yourself. The Academy server reads your results file. Run these commands from the repository root. Installing NumPy needs internet access once. Training and verification run offline on CPU.
 
+  If you started an earlier version of this lab, move `labs/char-transformer/work/model.py` aside before running setup again. Setup copies in the NumPy starter and leaves your saved copy in place.
+
   ```bash
   python3 -m venv ~/ct-venv
   source ~/ct-venv/bin/activate
