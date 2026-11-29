@@ -674,10 +674,10 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A document-ranking system logs only a coarse state label that hides part of the earlier session history, so the Markov property does not hold. Why is Monte Carlo prediction often preferred over TD(0) in this setting?"
+    prompt: "A document-ranking system gives two sessions the same state label even though the earlier history can affect how those sessions end. Which property lets Monte Carlo estimate the average return after visits with this label?"
     options:
       - id: a
-        text: Monte Carlo does not bootstrap from $V(s_{t+1})$, so it does not rely on the Markov property across states.
+        text: It averages the returns observed after those visits, without using an estimate for the next state.
         correct: true
         feedback: "MC averages actual returns from each state label directly, whereas TD(0) relies on the Markov property when bootstrapping."
       - id: b
@@ -983,7 +983,7 @@ exercises:
     role: recall
     difficulty: 1
     est_minutes: 0.5
-    prompt: "An episode passes through state $s$ at step $1$ (return $4$) and again at step $3$ (return $8$). Which Monte Carlo variant records only the return $4$ from this episode?"
+    prompt: "An episode visits state $s$ at step $1$, with return $4$, and again at step $3$, with return $8$. Which prediction rule counts only the return $4$ from this episode?"
     options:
       - id: a
         text: First-visit Monte Carlo
@@ -1000,10 +1000,10 @@ exercises:
         category: misunderstood_definition
         feedback: "TD(0) updates after every single transition using $r_{t+1} + \\gamma V(s_{t+1})$ rather than averaging episode returns."
       - id: d
-        text: Constant-$\alpha$ Monte Carlo
+        text: Average the return after the last visit in each episode
         correct: false
         category: misunderstood_definition
-        feedback: "Constant-$\\alpha$ chooses the step size $\\alpha$; it can be used with either first-visit or every-visit updates."
+        feedback: The last visit has return $8$. To count the return of $4$, use the earlier visit.
     solution: "First-visit Monte Carlo keeps only the return following the first appearance of $s$ in each episode, whereas every-visit Monte Carlo includes every appearance."
 
   - id: mctd-rec-mc-cloze

@@ -225,7 +225,7 @@ knowledge_points:
     explain: |
       ### Many houses in one matrix
 
-      A **batch prediction** predicts for several examples in one operation. Training needs all those predictions so it can compare each with its target.
+      A **batch prediction** predicts for several examples in one operation. To score a batch during training, we compare each prediction in that batch with its target.
 
       Place one house in each row of a matrix $X$. Give each row the area then the bedroom count, in the same order as the weights. Our first house has area $100$ and $2$ bedrooms. Its prediction takes the dot product of row 1 with the weights, then adds the bias.
       $$
@@ -321,4 +321,4 @@ summary: |
   - Because each feature adds a fixed amount per unit, the model's predictions change in straight lines.
   - For many examples, we put one per row of $X$, and $Xw+b\mathbf 1$ gives one prediction per row. A column of $1$s with $b$ as its weight can carry the bias instead.
 
-  **Next:** In Loss Functions, we'll compare squared error with another way to score misses and see why the choice can change which prediction is best.
+  **Next:** In Derivatives, we'll measure how quickly a model's prediction changes when we change an input.

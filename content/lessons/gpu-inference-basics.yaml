@@ -47,7 +47,7 @@ knowledge_points:
       Our H100 has 80 GB of memory. The bars show Llama 3 8B's weight memory in three formats. They also show a bigger model with about 70 billion parameters at BF16 and INT8. The red line marks 80 GB.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" aria-label="Bar chart of weight memory against the H100's 80 GB, drawn as a red dashed line. An 8-billion-parameter model takes 32 GB at FP32, 16 GB at BF16 and 8 GB at INT8, all green because they fit. A 70-billion-parameter model takes 140 GB at BF16, a red bar that passes the line, and 70 GB at INT8, a green bar just inside it">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" aria-label="Bar chart of weight memory. A red dashed line marks the 80 GB capacity of the H100. An 8-billion-parameter model takes 32 GB at FP32, 16 GB at BF16 and 8 GB at INT8. All three bars are green because the weights fit. For a 70-billion-parameter model, the red BF16 bar reaches 140 GB and the green INT8 bar reaches 70 GB.">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <rect x="190" y="50" width="83.2" height="28" fill="#10b981"/>
       <rect x="190" y="95" width="41.6" height="28" fill="#10b981"/>
@@ -63,7 +63,7 @@ knowledge_points:
       <text x="239.6" y="114">16 GB</text>
       <text x="218.8" y="159">8 GB</text>
       <text x="562" y="219">140 GB</text>
-      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="380" y="264">70 GB</text>
+      <text x="364" y="264" text-anchor="end">70 GB</text>
       <path d="M190 40 V285" stroke="#737373"/>
       <path d="M398 34 V285" stroke="#ef4444" stroke-width="2" stroke-dasharray="6 5"/>
       <text x="398" y="24" text-anchor="middle" fill="#ef4444">H100 memory: 80 GB</text>
@@ -130,20 +130,20 @@ knowledge_points:
     tldr: |
       - A GPU has a large, slower main memory and a little fast memory on the chip itself.
       - The weights are far too big for the fast memory, so they live in main memory.
-      - Reading from main memory takes time, so a program runs fastest when it reads each number once and reuses it.
+      - Reusing data in fast memory can save slower reads from main memory.
     explain: |
       ### The parts of a GPU
 
       Llama 3 8B's weights fit in the H100's 80 GB. But where is that memory, and how do the weights reach the parts that do the maths?
 
-      The H100's chip is made of 132 **streaming multiprocessors** (SMs). Each SM has general arithmetic units and Tensor Cores that specialize in matrix multiplication. Together the SMs can do about 990 trillion 16-bit floating-point operations (FLOPs) per second. A trillion is $10^{12}$, written T, so that's about 990 TFLOP/s, which we'll round to 1,000 TFLOP/s. A **kernel** is a program the GPU runs, for example to multiply two matrices. It can split that work across many SMs.
+      The H100 SXM has 132 **streaming multiprocessors** (SMs). Each SM has general arithmetic units and Tensor Cores that specialize in matrix multiplication. Together the Tensor Cores can reach about 990 trillion floating-point operations (FLOPs) per second on dense FP16 or BF16 matrix products. A trillion is $10^{12}$, written T, so we'll round this rate to 1,000 TFLOP/s. A **kernel** is a program the GPU runs, for example to multiply two matrices. It can split that work across many SMs.
 
       ### Three levels of memory
 
       The picture shows the memory in layers, from big and slow at the bottom to small and fast on top.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" aria-label="The H100's memory in three layers. At the bottom, HBM, 80 GB, holds the weights, drawn in blue. A blue arrow labelled 3.35 TB per second carries data up to the L2 cache, 50 MB, shared by all SMs. A grey arrow carries it up to a row of SMs, 132 in all, each with Tensor Cores and about 0.5 MB of registers, shared memory and L1 cache. The L2 cache and the SMs are inside a dashed box labelled on the chip, SRAM">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" aria-label="Three layers of memory on the H100. At the bottom, HBM, 80 GB, holds the weights, drawn in blue. A blue arrow labelled 3.35 TB per second carries data up to the L2 cache, 50 MB, shared by all SMs. A grey arrow carries it up to a row of SMs, 132 in all, each with Tensor Cores and about 0.5 MB of registers, shared memory and L1 cache. The L2 cache and the SMs are inside a dashed box labelled on the chip, SRAM">
       <defs><marker id="gib2-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3b82f6"/></marker><marker id="gib2-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#737373"/></marker></defs>
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <rect x="10" y="10" width="620" height="200" rx="8" fill="#ffffff" fill-opacity="0" stroke="#737373" stroke-dasharray="6 5"/>
@@ -170,9 +170,9 @@ knowledge_points:
 
       ### Memory bandwidth
 
-      The **memory bandwidth** is how many bytes per second can move between HBM and the chip. The H100's is about 3.35 TB/s, where a TB is $10^{12}$ bytes. So moving data takes at least
+      The **memory bandwidth** is the maximum rate at which bytes can move between HBM and the chip. The H100 SXM's bandwidth is about 3.35 TB/s, where a TB is $10^{12}$ bytes. Dividing the number of bytes by that rate gives the shortest possible transfer time.
 
-      $$\text{time}=\frac{\text{bytes moved}}{\text{memory bandwidth}}.$$
+      $$\text{transfer time}\ge\frac{\text{bytes moved}}{\text{memory bandwidth}}.$$
 
       A kernel can load a block of weights into SRAM and multiply it by several token vectors. This reads the block from HBM once instead of once per token vector.
 
@@ -210,7 +210,7 @@ knowledge_points:
     explain: |
       ### Decoding reads the weights
 
-      A chat model writes its reply by **decoding**. Each pass through the model makes one new token, and the next pass needs that token. To find the bottleneck, compare decode's **arithmetic intensity** $I$ with the GPU's **ops:byte ratio**. The H100's ratio is $1{,}000\times10^{12}/(3.35\times10^{12})\approx300$ FLOPs per byte. When $I$ is below that ratio, the operation is memory-bound, so memory sets its speed.
+      During **decoding**, each model pass uses the previous token to predict the next. Compare decode's **arithmetic intensity** $I$ with the GPU's **ops:byte ratio**. The H100's ratio is $1{,}000\times10^{12}/(3.35\times10^{12})\approx300$ FLOPs per byte. When $I$ is below that ratio, memory sets the roofline ceiling.
 
       A matrix with $k$ inputs and $n$ outputs uses about $2kn$ FLOPs per token. For this estimate, count one full read of the weights and about 2 FLOPs per parameter.
 
@@ -226,7 +226,7 @@ knowledge_points:
       \end{aligned}
       $$
 
-      The GPU can compute on one block of weights while the next block loads. Assume full overlap, so the slower part sets the step time. Decode's 1 FLOP per byte is far below the GPU's ops:byte ratio of about 300.
+      The GPU can compute on one block of weights while the next block loads. In our ideal estimate, the two tasks overlap fully and run at their peak rates, so the slower one sets the shortest step time. Decode's 1 FLOP per byte is far below the GPU's ops:byte ratio of about 300.
 
       One token every 4.78 ms is about 209 tokens/s. So the top decode speed for one conversation is
 
@@ -285,7 +285,7 @@ knowledge_points:
       2. **Find the time for the maths.** Each of the 8 tokens costs 2 FLOPs per parameter, and 1,000 TFLOP/s is $10^{15}$ FLOP/s.
          $$\frac{8\times2\times8\times10^9}{10^{15}}=1.28\times10^{-4}\text{ s}=0.128\text{ ms}.$$
 
-      3. **Take the slower of the two.** The GPU reads and computes at the same time, so the step lasts as long as the reading.
+      3. **Take the slower of the two.** Under our ideal overlap assumption, the reading alone sets the shortest step time.
          $$\max(4.78,\ 0.128)=4.78\text{ ms}.$$
 
       4. **Count the tokens per second.** Each step makes a token for each of the 8 conversations. Multiply the step rate by 8, using the unrounded read time.

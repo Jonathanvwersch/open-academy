@@ -16,7 +16,7 @@ where_this_fits: |
 knowledge_points:
   - id: ac-one-step
     key_prereqs: [value-functions]
-    title: Judge a choice as soon as you see its outcome
+    title: Judge a choice after one step
     tldr: |
       - Add the reward just earned to the discounted predicted value of where the action led.
       - Compare that total with the prediction for where the action started.
@@ -109,7 +109,7 @@ knowledge_points:
       - A negative TD error pushes against the slope, making the function test less likely.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 112" aria-label="For the example's positive log-probability slope, a negative TD error moves left, a zero TD error stays at the old parameter, and a positive TD error moves right.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 112" aria-label="With a positive log-probability slope, a negative TD error moves left, a zero TD error stays at the old parameter, and a positive TD error moves right.">
       <rect width="360" height="112" rx="8" fill="#d4d4d4"/>
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#171717">
       <path d="M30 46 H330" stroke="#737373" stroke-width="2"/>

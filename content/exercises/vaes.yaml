@@ -504,7 +504,7 @@ exercises:
     difficulty: 3
     est_minutes: 1
     prompt: |
-      On every image in a test set, a VAE encoder returns mean $0$ and variance $1$ for one code coordinate. The prior for that coordinate is standard Gaussian. What can the team infer about that coordinate on these images?
+      On every image in a test set, a Gaussian VAE encoder returns mean $0$ and variance $1$ for one code coordinate. The prior for that coordinate is standard Gaussian. What can a single sampled value of that coordinate tell you about which image was encoded?
     options:
       - {
           id: a,
@@ -514,7 +514,7 @@ exercises:
         }
       - {
           id: b,
-          text: "It varies across draws but carries no information about the input.",
+          text: "It varies across draws but gives no clue which image it came from.",
           correct: true,
         }
       - {

@@ -1,6 +1,12 @@
 concept: mcts
 version: 3
-objective: "Trace one tree search iteration and use the root visit counts to choose a move."
+objective: |
+  **Goal:** Trace one tree search iteration and use the root visit counts to choose a move.
+recap:
+  - concept: model-based-rl
+    text: An environment model predicts what happens after an action. Planning uses those predictions to decide what to do.
+  - concept: bandits
+    text: UCB combines a move's estimated reward with a bonus. At a given round, the bonus is larger for a move tried fewer times.
 where_this_fits: |
   ### What is Monte Carlo tree search?
 
@@ -122,7 +128,7 @@ knowledge_points:
 
       The positive setting $c_{\mathrm{puct}}$ controls how much the bonus counts. Using the square root lets the bonus for an overlooked move grow as other moves get visits, more gradually than if we used the full count. Adding $1$ avoids dividing by zero on an unvisited move.
 
-      The selection score is $Q(s,a)+U(s,a)$. The tree policy follows a move with the largest score. At a fresh node all means are zero. The total count $T(s)$ is also zero, so every bonus is zero and the moves tie.
+      The selection score is $Q(s,a)+U(s,a)$. The tree policy follows a move with the largest score. With our starting values, a fresh node has zero means and zero visits. This formula then gives every move a score of zero.
     worked: |
       Let's choose a move from Start on trial five with $c_{\mathrm{puct}}=1$. Suppose the network gave both root moves a prior of $0.5$ and favored Wait over Raise with priors of $0.9$ and $0.1$. Here is what the first four trials recorded from Ada's viewpoint:
 

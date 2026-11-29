@@ -773,7 +773,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A model uses weight tying. Its three embedding rows for vocabulary IDs 0, 1 and 2 are $(1,3)$, $(2,-1)$ and $(0,2)$. For the final token vector $(2,-1)$, which vocabulary ID gets the largest output score?"
+    prompt: "A model uses weight tying and its output layer has no bias. Its three embedding rows for vocabulary IDs 0, 1 and 2 are $(1,3)$, $(2,-1)$ and $(0,2)$. For the final token vector $(2,-1)$, which vocabulary ID gets the largest output score?"
     answer: 1
     tolerance: { abs: 0.001 }
     common_wrong:
@@ -807,8 +807,8 @@ exercises:
         criterion: Explain that each block preserves shape $T\times d$, so its output can feed the next block.
         weight: 0.25
         required: false
-    exemplar: "Attention lets tokens share information. The MLP computes features for each token separately, using the same weights at every position. Each residual connection adds a sublayer's output to its original input. Blocks preserve shape $T\\times d$, so one block's output can feed the next."
-    solution: "Attention lets tokens share information. The MLP computes features for each token separately, using the same weights at every position. Each residual connection adds a sublayer's output to its original input. Blocks preserve shape $T\\times d$, so one block's output can feed the next."
+    exemplar: "Attention lets tokens share information. The MLP uses a nonlinear activation to compute features for each token separately, with the same weights at every position. Each residual connection adds a sublayer's output to its original input. Blocks preserve shape $T\\times d$, so one block's output can feed the next."
+    solution: "Attention lets tokens share information. The MLP uses a nonlinear activation to compute features for each token separately, with the same weights at every position. Each residual connection adds a sublayer's output to its original input. Blocks preserve shape $T\\times d$, so one block's output can feed the next."
   - id: tb-recall-residual-say
     dimension: conceptual
     type: explain
@@ -1019,7 +1019,7 @@ exercises:
     knowledge_point: tb-stack
     difficulty: 2
     est_minutes: 0.5
-    prompt: "Write the total parameter count of a width-$d$ block with a width-$4d$ MLP hidden layer. Include attention and MLP weights and biases, and two LayerNorms' gains and shifts."
+    prompt: "A width-$d$ transformer block has four square attention projections of width $d$, an MLP with hidden width $4d$, and two LayerNorms. Each attention and MLP projection has one bias per output, and each LayerNorm learns a gain and shift per entry. Write the total parameter count."
     answer: "12*d*d+13*d"
     variables: { "d": { "values": [2, 64, 1024] } }
     solution: "Matrix weights contribute $12d^2$, biases contribute $9d$, and LayerNorm contributes $4d$, giving $12d^2+13d$."

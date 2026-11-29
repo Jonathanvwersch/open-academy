@@ -581,7 +581,7 @@ exercises:
     role: recall
     difficulty: 1
     est_minutes: 0.5
-    prompt: "The current reward is $r$, the discount factor is $g$, the current action estimate is $q$ and the largest next action estimate is $m$. Give the ordinary Q-learning target. Use * for multiplication."
+    prompt: "An action earns reward $r$ and reaches a nonterminal state whose largest action-value estimate is $m$. The discount factor is $g$ and the estimate for the action just taken is $q$. Write the ordinary Q-learning target. Type `*` for multiplication."
     solution: "The target is $r+gm$: discount the largest next action value and add the reward."
     knowledge_point: orl-fixed-log
     answer: "r+g*m"
@@ -674,7 +674,7 @@ exercises:
     role: recall
     difficulty: 1
     est_minutes: 0.5
-    prompt: "For importance sampling of one-decision rewards, how must the logging policy cover the candidate's choices?"
+    prompt: "At a given state in a one-decision task, how must the logging policy cover the candidate's actions for ordinary importance sampling?"
     solution: "Every action the candidate can take needs a positive probability under the logging policy at that state."
     options:
       - {

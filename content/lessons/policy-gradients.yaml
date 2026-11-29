@@ -355,7 +355,7 @@ knowledge_points:
       \end{aligned}
       $$
 
-      For an average based on data, use returns from earlier episodes and fix the baseline before the new action. A badly chosen baseline can add noise; the worked example compares two.
+      Use earlier episodes to estimate the baseline before the new action. To compute the update, differentiate the log probability and treat the measured return and baseline as fixed numbers.
 
       ### Limitations
 
@@ -401,4 +401,4 @@ summary: |
   - Whole-episode REINFORCE multiplies the observed return by the sum of the action log slopes: $\theta_{\text{new}}=\theta+\eta\,G_0\sum_t\nabla_\theta\ln\pi_\theta(a_t\mid s_t)$. The other terms drop out because start and outcome probabilities do not depend on the policy's parameters.
   - Subtracting a baseline $b$ from the return leaves the average estimate unchanged, because $E[\nabla_\theta\ln\pi_\theta(a)]=0$, and a baseline near the typical return usually makes each estimate less noisy.
 
-  **Next:** PPO trains on the same collected moves several times. It limits the credit any one record gives for changing an action's probability, not the size of the update itself.
+  **Next:** The next lesson learns a baseline from experience so the policy can update before an episode ends.

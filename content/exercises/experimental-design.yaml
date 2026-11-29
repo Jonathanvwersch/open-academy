@@ -995,8 +995,8 @@ exercises:
     difficulty: 1
     est_minutes: 0.5
     prompt:
-      The full model error is $f$ and the error with one part removed is $a$. Write the rise in
-      error from removing the part. Type * for multiplication.
+      The full model error is $f$ and the error with one part removed is $a$. Write the change in
+      error, positive for an increase and negative for a decrease.
     knowledge_point: ed-ablation
     answer: a-f
     variables:
@@ -1006,7 +1006,7 @@ exercises:
       a:
         - 100
         - 600
-    solution: Subtract the full model error from the error without the part. The rise is $a-f$.
+    solution: Subtract the full model error from the error without the part. The change is $a-f$.
   - id: ed-seeds-basics
     dimension: conceptual
     type: mc
@@ -1051,7 +1051,7 @@ exercises:
     difficulty: 1
     est_minutes: 1
     target_seconds: 30
-    prompt: Why believe the bedrooms gap of 35 but treat the age gap of 5 as unclear?
+    prompt: In the worked example, why do the paired results give stronger evidence for keeping bedrooms than for keeping age?
     lesson_only: true
     options:
       - id: a
@@ -1069,23 +1069,15 @@ exercises:
         category: incorrect_reasoning
         feedback: A small positive mean gap can come from the run’s random choices.
       - id: c
-        text:
-          Keeping bedrooms wins every seed, with gap 35 above spreads 20 and 30. Removing age wins
-          once, with gap 5 below both spreads.
+        text: Keeping bedrooms lowers error on all three seeds. Keeping age lowers it on only two.
         correct: true
-        feedback:
-          The bedrooms result is larger than the spread and consistent; the age result is small and
-          changes direction.
+        feedback: Removing bedrooms raises error by 35, 30 and 40 across the three paired runs. Removing age lowers error on seed 2.
       - id: d
-        text:
-          The 35 is below both spreads, 20 and 30, so it is reliable; the 5 exceeds the spreads and is
-          too large.
+        text: The full model's errors vary across seeds, so neither ablation can tell us anything.
         correct: false
         category: incorrect_reasoning
-        feedback: 35 exceeds 20 and 30; a gap smaller than the spread is harder to distinguish from luck.
-    solution:
-      The bedrooms gap of 35 exceeds the spreads of 20 and 30 and appears on every seed. The age
-      gap of 5 is below the spreads of 20 and 40 and reverses on the second seed.
+        feedback: Variation across seeds can affect all models. Comparing within each seed tells us which model scored better under those shared conditions.
+    solution: Removing bedrooms raises error on every seed. Removing age raises error on two seeds and lowers it on one, so the evidence for age is mixed.
   - id: edp-spread-template
     dimension: conceptual
     type: numeric
@@ -1094,8 +1086,8 @@ exercises:
     est_minutes: 1
     target_seconds: 30
     prompt:
-      A model's validation errors on three seeds are {{=b}}, {{=c}} and {{=a}}. What is the spread
-      of these results?
+      A model's validation errors on three seeds are {{=b}}, {{=c}} and {{=a}}. How far apart are
+      the highest and lowest errors?
     params:
       a:
         min: 300
@@ -1145,40 +1137,28 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt:
-      On the same three seeds, A has validation errors 300, 320 and 340; B has 310, 290 and 330.
-      What do these results support?
+    prompt: On seeds 1, 2 and 3, A has validation errors 300, 320 and 340. On those same seeds, B has errors 310, 290 and 330. How consistent is B's improvement?
     options:
       - id: a
-        text:
-          "A clear win for B: its best error is 290, so its mean and spread do not matter for this
-          comparison."
+        text: B improves consistently because it has the lowest single error, 290.
         correct: false
         category: incorrect_reasoning
-        feedback: Choosing the best seed highlights luck. Compare the means and spreads over shared seeds.
+        feedback: The best single result can highlight luck. Compare A and B within each seed.
       - id: b
-        text:
-          "No clear difference: B’s mean is 10 lower, below both spreads of 40, and B wins only two of
-          three seeds."
+        text: B has lower mean error by 10, but it has higher error on one seed.
         correct: true
-        feedback: The gap is smaller than the spreads, and A wins the first seed.
+        feedback: B has higher error on seed 1 and lower error on seeds 2 and 3.
       - id: c
-        text:
-          "A clear win for B: its mean is 10 lower, above both spreads of 40, and B wins only two of
-          three seeds."
+        text: B has lower mean error by 10, so its error fell by 10 on every seed.
         correct: false
         category: incorrect_reasoning
-        feedback: 10 is smaller than 40, so the gap does not clearly exceed the spread.
+        feedback: The mean hides variation. The three within-seed changes for B are an increase of 10 and decreases of 30 and 10.
       - id: d
-        text:
-          "A clear win for A: its error is lower on the first seed, so the remaining two seeds can be
-          ignored."
+        text: A has lower error overall because it wins on the first seed.
         correct: false
         category: incorrect_reasoning
         feedback: B wins seeds two and three. One seed does not summarise the repeated comparison.
-    solution:
-      A and B have means 320 and 310 and spreads 40 each. The gap of 10 is below both spreads,
-      and A wins seed 1 while B wins seeds 2 and 3, so there is no clear difference.
+    solution: A and B have mean errors of 320 and 310. B's error is higher by 10 on the first seed and lower by 30 and 10 on the next two, so the improvement is inconsistent in these runs.
   - id: edp-best-seed
     dimension: conceptual
     type: mc
@@ -1255,48 +1235,35 @@ exercises:
     est_minutes: 2
     prompt:
       "Two recommendation models are tested on the same four seeds. Ranking scores (higher is better)
-      are A: 50, 52, 48, 50; B: 58, 60, 56, 62. What do the
-      results support?"
+      are A: 50, 52, 48, 50 and B: 58, 60, 56, 62, in matching seed order. What do the paired scores show?"
     options:
       - id: a
-        text:
-          "There is no clear difference: the mean gap is 9 points, smaller than both spreads of 4 and
-          6."
+        text: B improves by 9 points on each seed because that is the mean difference.
         correct: false
         category: incorrect_reasoning
-        feedback: 9 is larger than both 4 and 6, and B wins all four paired seeds.
+        feedback: The mean improvement is 9, but the individual differences are 8, 8, 8 and 12 points.
       - id: b
-        text:
-          "There is no clear difference: B has a higher mean, but A wins on at least one of the shared
-          seeds."
+        text: B improves by 9 points on average, but A wins on at least one seed.
         correct: false
         category: incorrect_reasoning
         feedback: B scores higher on every shared seed, by 8, 8, 8 and 12 points.
       - id: c
-        text:
-          "B is clearly better: its mean is 9 points higher, above both spreads of 4 and 6, and it wins
-          every seed."
+        text: B improves by 9 points on average and scores higher on all four seeds.
         correct: true
-        feedback: A’s mean is 50 and B’s is 59; the gap exceeds both spreads and B always scores higher.
+        feedback: A's mean is 50 and B's is 59. Each paired score is higher for B.
       - id: d
-        text:
-          "A is clearly better: its mean is 9 points lower, below both spreads of 4 and 6, and lower
-          score is preferable."
+        text: A improves by 9 points on average because its lower scores are better.
         correct: false
         category: incorrect_reasoning
         feedback: Higher ranking score is better in this task.
-    solution:
-      The means are 50 and 59 points and the spreads are 4 and 6 points. B’s gap of 9 exceeds
-      both spreads, and B wins all four seeds.
+    solution: B scores 8, 8, 8 and 12 points higher than A on the paired seeds. The mean improvement is 9 points, and the improvement repeats in all four runs.
   - id: edp-recall-seeds-say
     dimension: conceptual
     type: explain
     role: recall
     difficulty: 1
     est_minutes: 1
-    prompt:
-      In one or two sentences, what is a random seed, and when should you believe a gap between
-      two models?
+    prompt: In one or two sentences, what does a random seed let you repeat, and how do you check whether one model consistently improves on another across several seeds?
     knowledge_point: ed-seeds
     rubric:
       - id: r1
@@ -1304,19 +1271,11 @@ exercises:
         weight: 1
         required: true
       - id: r2
-        criterion:
-          Explain that both models use the same several seeds and that a believable mean gap
-          clearly exceeds both spreads with one model winning all or nearly all seeds.
+        criterion: Explain that both models use the same seeds and that we examine the score differences within each pair to see whether the improvement repeats.
         weight: 1
         required: true
-    exemplar:
-      A random seed lets the same generator repeat its choices. Compare the models on the same
-      several seeds. A mean gap has stronger support if it exceeds both spreads and one model
-      wins all or nearly all seeds.
-    solution:
-      A random seed lets the same generator repeat its choices. Compare the models on the same
-      several seeds. A mean gap has stronger support if it exceeds both spreads and one model
-      wins all or nearly all seeds.
+    exemplar: A random seed lets the same generator repeat its choices. Run both models on the same seeds and compare scores within each seed to see whether the improvement repeats.
+    solution: A random seed lets the same generator repeat its choices. Run both models on the same seeds and compare scores within each seed to see whether the improvement repeats.
   - id: edp-recall-seeds-contrast
     dimension: conceptual
     type: mc

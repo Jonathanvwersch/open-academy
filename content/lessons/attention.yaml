@@ -38,7 +38,7 @@ knowledge_points:
       The diagram compares cat's query with each key using a dot product. Width means the number of components. Our keys have width 4, so we divide by $\sqrt4=2$ to get the blue scores. Summing many component products can make score gaps large, giving one source almost all the influence. This scaling helps control that effect.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" aria-label="For cat's query (2,0,0,0), the key for the is (1,0,0,0), giving dot product 2 and scaled score 1. The key for cat is (0,1,0,0), giving dot product 0 and scaled score 0. Both dot products are divided by the square root of 4, which is 2.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" aria-label="For the query (2,0,0,0) from cat, the key for the is (1,0,0,0), giving dot product 2 and scaled score 1. The key for cat is (0,1,0,0), giving dot product 0 and scaled score 0. Both dot products are divided by the square root of 4, which is 2.">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717">
       <text x="180" y="25" text-anchor="middle">cat's query: (2,0,0,0)</text>
       <path d="M180 40 V65 H85 V92 M180 65 H275 V92 M80 84 L85 92 L90 84 M270 84 L275 92 L280 84" stroke="#d4d4d4" fill="#d4d4d4" fill-opacity="0" stroke-width="2"/>
@@ -102,7 +102,7 @@ knowledge_points:
     explain: |
       ### Give each value a share
 
-      To mix source values, we need a weight to multiply each one by. Scaled scores can be negative or exceed 1. Softmax turns them into positive shares that add up to 1, letting us form a weighted average. For cat's query in the two-token input "the cat", the scaled scores are 1 for "the" and 0 for "cat".
+      To mix source values, we need a weight for each one. Scaled scores can be negative or exceed 1. When every source is allowed and has a finite score, softmax gives each one a positive share and the shares add up to 1. For cat's query in the two-token input "the cat", the scaled scores are 1 for "the" and 0 for "cat".
 
       The blue bars show the scores; the green bars show the resulting shares. A zero score still gets a positive share because raising $e$ to the power 0 gives 1.
 
@@ -239,7 +239,7 @@ final: attn-explain
 summary: |
   - Multiplying embeddings by learned matrices gives queries for seeking information, keys for comparison and values containing the information to pass along.
   - Scaled scores compare a query with each key using $s_{tj}=q_t\cdot k_j/\sqrt{d_k}$, where $d_k$ is the key width.
-  - Softmax turns the scores for one query into positive weights $a_{tj}=e^{s_{tj}}/\sum_{i=1}^{T}e^{s_{ti}}$ that add up to 1.
+  - Softmax turns the finite scores of one query into positive weights $a_{tj}=e^{s_{tj}}/\sum_{i=1}^{T}e^{s_{ti}}$ that add up to 1.
   - Attention forms $o_t=\sum_{j=1}^{T}a_{tj}v_j$ by adding the value vectors multiplied by their assigned weights.
 
   **Next:** Multi-head attention forms several such mixtures in parallel, each with its own learned query, key and value matrices.

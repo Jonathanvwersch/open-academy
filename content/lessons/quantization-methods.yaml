@@ -79,7 +79,7 @@ knowledge_points:
     explain: |
       ### A scale for each block of weights
 
-      **Group-wise quantisation** splits values into groups, with a separate scale for each group. For example, split a weight matrix into blocks of neighbouring weights. Each block can use the same range of codes with a different gap between recovered values. GPTQ can set these scales when it converts the model. During QAT, we can instead simulate rounding with those scales.
+      **Group-wise quantisation** splits values into groups, with a separate scale for each group. For example, split a weight matrix into blocks of neighbouring weights. Each block can use the same range of codes with a different gap between recovered values. GPTQ can set these scales when it converts the model. During QAT, training can simulate the rounding that those scales introduce.
 
       ### Choosing the spacing
 
@@ -171,7 +171,7 @@ knowledge_points:
       $$p\cdot s\cdot t.$$
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 168" aria-label="With a threshold of 100, activation 1270 and weight 2 go to the FP16 path. Activation 4 and weight 1 go to the INT8 path. The two paths' contributions are added after rescaling the integer result.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 168" aria-label="With a threshold of 100, activation 1270 and weight 2 go to the FP16 path. Activation 4 and weight 1 go to the INT8 path. Rescale the integer result, then add the contributions from both paths.">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" text-anchor="middle" fill="#171717">
       <rect x="14" y="9" width="210" height="64" rx="5" fill="#d4d4d4" stroke="#3b82f6"/>
       <rect x="256" y="9" width="210" height="64" rx="5" fill="#d4d4d4" stroke="#10b981"/>

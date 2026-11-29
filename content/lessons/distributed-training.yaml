@@ -30,7 +30,7 @@ knowledge_points:
 
       ### Count the bytes per parameter
 
-      **Mixed precision** uses more than one numerical format. We want the layers to compute with smaller, faster values while keeping enough precision for small weight updates. Adam updates a weight in 32-bit floating point (FP32, four bytes). We call it the **master weight**. Adam keeps it alongside its two running averages, so the optimizer state now has three FP32 values per parameter. After each update, we round the master weight to 16-bit floating point (FP16, two bytes) to get the **working weight** used by the layers. We store its gradient in FP16, too.
+      **Mixed precision** uses more than one numerical format. We want the layers to compute with smaller, faster values while keeping enough precision for small weight updates. In this setup Adam updates a weight in 32-bit floating point (FP32, four bytes). This **master weight** lives alongside Adam's two running averages, giving three FP32 values per parameter to store with the optimizer. After each update, we round the master weight to 16-bit floating point (FP16, two bytes) to get the **working weight** used by the layers. We store its gradient in FP16, too.
 
       Let $N$ be the number of parameters and $b$ the model-state bytes per parameter. The full model state takes $S=Nb$ bytes.
 
@@ -65,7 +65,7 @@ knowledge_points:
 
       Counting bytes tells us whether the state fits. To see how much arithmetic we could share across GPUs, we use a second estimate. A **dense** language model runs every token through the same layers and uses their full weight matrices. We count its work in **floating-point operations (FLOPs)**, such as additions and multiplications.
 
-      In a forward matrix multiplication, each weight contributes roughly one multiplication and one addition per token. The backward pass does two matrix multiplications of comparable work. One finds weight gradients, and the other finds input gradients to pass to the preceding layer. For $N$ parameters and $D$ training tokens, the forward pass takes about $2ND$ FLOPs and the backward pass about $4ND$. Together they take about $6ND$ FLOPs, excluding the optimizer update. The next step uses the token count to see how much arithmetic each worker does.
+      In a forward matrix multiplication, each weight contributes roughly one multiplication and one addition per token. The backward pass does two matrix multiplications of comparable work. One finds weight gradients, and the other finds input gradients to pass to the preceding layer. For $N$ parameters and $D$ training tokens, the forward pass takes about $2ND$ FLOPs and the backward pass about $4ND$. Together the main weight operations take about $6ND$ FLOPs. This estimate leaves out the optimizer update and does not count operations like comparing tokens in attention separately. The next step uses the token count to see how much arithmetic each worker does.
     problems:
       [
         dt-memory-basics,

@@ -1005,7 +1005,7 @@ exercises:
     knowledge_point: sim-vector-envs
     difficulty: 1
     est_minutes: 0.5
-    prompt: A vectorised environment runs several level copies, and copy A reaches its terminal state on a call. What happens to the other copies?
+    prompt: A vectorised environment runs several independent copies of a level. Copy A reaches its terminal state, while the others are still partway through their levels. What happens to those other copies?
     options:
       - id: a
         text: They keep running their own episodes

@@ -69,7 +69,7 @@ exercises:
     est_minutes: 2
     prompt: "Three response times are ${{=m-2*d}}$, ${{=m-d}}$ and ${{=m+3*d}}$ seconds. What is their sample mean in seconds?"
     params:
-      m: { min: 5, max: 9, step: 1 }
+      m: { min: 7, max: 9, step: 1 }
       d: { min: 1, max: 3, step: 1 }
     answer_expr: m
     tolerance: { abs: 0.001 }

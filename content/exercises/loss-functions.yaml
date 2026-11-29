@@ -788,10 +788,10 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A model predicts runtimes for scheduling data jobs. One miss of $2$ minutes can disrupt the schedule, while two misses of $1$ minute are manageable. Which loss gives more weight to the single large miss, and why?"
+    prompt: "A model predicts runtimes for scheduling data jobs. On two runs, one model misses by $2$ minutes once and gets the other time exactly right. A second model misses by $1$ minute on each run. Which loss gives the first model a higher score, and why?"
     options:
       - id: a
-        text: "MSE, because one miss of $2$ costs $4$, more than the $1+1=2$ of two misses of $1$."
+        text: "MSE, because the mean of $4$ and $0$ is higher than the mean of $1$ and $1$."
         correct: true
         feedback: "Squaring makes one big miss cost more than several small ones adding up to the same size."
       - id: b
@@ -809,7 +809,7 @@ exercises:
         correct: false
         category: incorrect_reasoning
         feedback: "Both are $0$ for perfect predictions, but they rank imperfect ones differently, and that is what training uses."
-    solution: "Under MSE one miss of $2$ costs $2^2=4$, while two misses of $1$ cost $1+1=2$, so MSE treats the single big miss as worse, which matches the task. MAE would charge both $2$."
+    solution: "The first model has MSE $(4+0)/2=2$, and the second has MSE $(1+1)/2=1$. Their MAE is $1$ in both cases."
   - id: loss-explain-choice
     dimension: conceptual
     type: explain

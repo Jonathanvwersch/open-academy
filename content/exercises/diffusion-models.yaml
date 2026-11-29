@@ -119,7 +119,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A learner writes one forward diffusion step for a vector $x_{t-1}$ with noise schedule variance $0 < \beta_t < 1$ and standard Gaussian noise $\epsilon_t$ as $x_t = (1 - \beta_t)\, x_{t-1} + \beta_t\, \epsilon_t$. What goes wrong if $x_{t-1}$ starts with variance $1$?
+    prompt: A learner writes a forward diffusion step as $x_t = (1 - \beta_t)\, x_{t-1} + \beta_t\, \epsilon_t$, with $0 < \beta_t < 1$ and fresh standard Gaussian noise $\epsilon_t$ independent of the previous value $x_{t-1}$. What happens to the variance if $x_{t-1}$ has variance $1$?
     options:
       - id: a
         text: The next variance falls below $1$ because $(1-\beta_t)^2+\beta_t^2<1$.
@@ -714,7 +714,7 @@ exercises:
       - id: a
         text: $\bar\alpha_t$ approaches $0$, so $x_t$ becomes almost pure standard Gaussian noise.
         correct: true
-        feedback: Because each $\alpha_s < 1$, the product shrinks near $0$, leaving almost no signal and unit-variance Gaussian noise.
+        feedback: A schedule designed to leave little signal by step $T$ makes the product small enough that Gaussian noise dominates.
       - id: b
         text: $\bar\alpha_t$ approaches $1$, so $x_t$ stays close to the clean data $x_0$.
         correct: false
@@ -723,7 +723,7 @@ exercises:
         text: $\bar\alpha_t$ grows above $1$, so the variance of $x_t$ diverges to infinity.
         correct: false
         feedback: Every $\alpha_s = 1 - \beta_s$ lies between $0$ and $1$, so their product stays between $0$ and $1$.
-    solution: Multiplying many factors $\alpha_s < 1$ drives $\bar\alpha_t$ close to $0$, so $x_T = \sqrt{\bar\alpha_T}\, x_0 + \sqrt{1-\bar\alpha_T}\,\epsilon$ is nearly pure standard Gaussian noise.
+    solution: The schedule makes $\bar\alpha_T$ close to $0$, so the signal in $x_T = \sqrt{\bar\alpha_T}\, x_0 + \sqrt{1-\bar\alpha_T}\,\epsilon$ gets a tiny weight and the standard Gaussian noise gets a weight close to $1$.
 
   - id: diff-rev-conceptual-2
     dimension: conceptual
@@ -766,8 +766,8 @@ exercises:
         criterion: Explain that using square-root weights makes their squares sum to 1, so a unit-variance input keeps variance 1 instead of growing or collapsing.
         weight: 1
         required: true
-    exemplar: The forward process is a fixed sequence of steps that gradually corrupts clean data by scaling down the previous vector by $\sqrt{1 - \beta_t}$ and adding standard Gaussian noise scaled by $\sqrt{\beta_t}$. Using square roots makes the squared weights sum to $1$, so the step preserves unit variance.
-    solution: State that the forward process is a fixed gradual Gaussian noising chain and that square-root weights keep the sum of squared weights equal to $1$ so variance is preserved.
+    exemplar: The forward process is a fixed sequence of steps that gradually corrupts clean data by scaling down the previous vector by $\sqrt{1 - \beta_t}$ and adding independent standard Gaussian noise scaled by $\sqrt{\beta_t}$. The squared weights sum to $1$, so a coordinate with variance $1$ keeps variance $1$.
+    solution: The fixed chain adds Gaussian noise at each step. The squared weights sum to $1$, so a coordinate with variance $1$ keeps variance $1$.
 
   - id: diff-recall-forward-contrast
     knowledge_point: diff-forward-process
@@ -835,7 +835,7 @@ exercises:
     role: recall
     difficulty: 1
     est_minutes: 0.5
-    prompt: Which quantity gives the total fraction of signal variance remaining after $t$ forward diffusion steps?
+    prompt: After two or more forward diffusion steps, which quantity gives the fraction of the original signal variance that remains at step $t$?
     options:
       - id: a
         text: The cumulative product $\bar\alpha_t = \alpha_1 \alpha_2 \cdots \alpha_t$

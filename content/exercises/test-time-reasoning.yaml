@@ -220,7 +220,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 1
-    prompt: "An AI labels six independently sampled replies about a support ticket with these final labels in order: billing, login, billing, login, setup, setup. What result can the self-consistency vote determine by itself?"
+    prompt: "A model labels the same support ticket in six independently sampled replies. Its final labels are billing, login, billing, login, setup, setup. What result can the self-consistency vote determine by itself?"
     options:
       - {
           id: a,

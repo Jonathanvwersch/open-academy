@@ -112,7 +112,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "From its current state, an action always gives reward ${{=r}}$ and leads to the same nonterminal state. The two actions there have optimal action values ${{=q1}}$ and ${{=q2}}$. With discount $\\gamma=0.9$, what is the optimal value of the first action?"
+    prompt: "An action earns reward ${{=r}}$ and always moves the agent to another state, where the episode continues. The two available actions in that state have optimal action values ${{=q1}}$ and ${{=q2}}$. With discount factor $\\gamma=0.9$, what is the optimal value of the action that got the agent there?"
     params:
       r:
         min: -2
@@ -636,7 +636,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: Which order is right for one move of Q-learning?
+    prompt: A Q-learning loop uses an epsilon-greedy policy. It stores the current state in $s$, chooses action $a$ and will land in a nonterminal state $s'$. In what order should the loop make the move and update its table and state variable?
     options:
       - id: a
         text: Choose epsilon-greedily, make the move, update $Q(s,a)$, set $s$ to $s'$.
@@ -699,7 +699,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A variant of the four-tile game level allows three actions from each nonterminal tile: left, right and wait. Tile 4 is the exit and ends the episode. What is the minimum number of Q-table entries the agent needs to choose actions?"
+    prompt: "A game has four tiles. Each nonterminal tile allows left, right and wait. Tile 4 is the exit and ends the episode. How many entries are in a complete Q-table with one entry per available state and action pair?"
     answer: 9
     tolerance:
       abs: 0.001

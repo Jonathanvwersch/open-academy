@@ -309,7 +309,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A text model's layer gets activations $(1270,6)$ and matching weights $(0.5,2)$. It adds the two products. The baseline quantises both activations with one maximum-magnitude symmetric INT8 scale and leaves weights unchanged. The split sends the first feature to FP16 and gives the second its own INT8 scale; with these weights both split products are exact. Which output is larger, and by how much? Give output from split minus output from baseline as a signed number."
+    prompt: "A layer multiplies activations $(1270,6)$ by their matching weights $(0.5,2)$ and adds the products. The baseline quantises both activations with one maximum-magnitude symmetric INT8 scale and leaves the weights unchanged. The split uses FP16 for the first feature and its own INT8 scale for the second. Both split products are exact in this example. What is the split output minus the baseline output?"
     answer: -8
     tolerance: { abs: 0.000001 }
     solution: "The shared activation scale is $10$, so the second activation recovers as $10$ instead of $6$. The first product stays the same, and the split changes the second product by $2(6-10)=-8$."

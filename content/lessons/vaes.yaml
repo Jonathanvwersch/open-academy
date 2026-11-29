@@ -76,7 +76,7 @@ knowledge_points:
       4. **Find the chance of code $b$ given a stripe.** Restrict attention to stripe draws. Divide the chance of draws that were both $b$ and a stripe by the total chance of draws that were stripes.
          $$p(b\mid\text{stripe})=\frac{3/8}{1/2}=\frac34$$
 
-      The encoder's estimate of $2/3$ is close to the true posterior of $3/4$ for $b$. We could check it by adding two contributions. For a continuous code, finding the overall stripe chance means averaging decoder chances along the whole code number line, weighted by the prior density. That can be hard to calculate. The next step introduces a score that lets us train the encoder without calculating the true posterior first.
+      The chance of drawing code $b$ and then a stripe is $\tfrac12\cdot\tfrac34=\tfrac38$. Divide by the overall stripe probability $\tfrac12$ to see that code $b$ accounts for $\tfrac34$ of stripe draws. The encoder's estimate of $\tfrac23$ is close. For a continuous code, finding the overall stripe probability means averaging the decoder's probabilities along the whole code number line, weighted by the prior density. The next step introduces a score we can train with when that average is hard to compute.
     problems:
       [
         vaes-distributions,

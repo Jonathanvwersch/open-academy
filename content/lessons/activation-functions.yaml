@@ -235,7 +235,7 @@ knowledge_points:
 
       ### The slope of each curve
 
-      The picture shows the blue sigmoid curve again, with two red lines that each just touch the curve at one score. These are its tangent lines. At $z=0$ the curve is at its steepest, with slope $0.25$. At $z=3$ the output is about $0.95$ and the curve has nearly levelled off, so its slope is only about $0.045$, and a nudge to the score there barely moves the output.
+      The picture shows the blue sigmoid curve again. At each marked point, the red tangent line goes through the point and has the same slope as the curve there. At $z=0$ the curve is at its steepest, with slope $0.25$. At $z=3$ the output is about $0.95$ and the slope is only about $0.045$, so a small nudge to the score barely moves the output.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" aria-label="The sigmoid curve with two tangent lines. At z = 0 the curve is steepest and the tangent has slope 0.25. At z = 3 the curve has flattened and the tangent has slope about 0.045.">

@@ -702,7 +702,7 @@ exercises:
         weight: 1
         required: true
       - id: equal
-        criterion: Mention that entropy is greatest when all the outcomes are equally likely.
+        criterion: Mention that for a fixed number of outcomes, entropy is greatest when they are equally likely.
         weight: 1
     exemplar: "Entropy is the average surprise of a distribution. Each outcome's surprise comes from its actual probability, and the average weights it by that same actual probability."
   - id: it-recall-entropy-contrast

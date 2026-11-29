@@ -135,9 +135,9 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A person ranks {{= k }} responses to one prompt from best to worst. How many distinct chosen–rejected training pairs can be extracted from this complete ranking?"
+    prompt: "A person ranks {{= k }} responses to one prompt from best to worst, with no ties. How many distinct chosen–rejected training pairs can be extracted from this complete ranking?"
     params:
-      k: { min: 3, max: 9 }
+      k: { min: 4, max: 9 }
     answer_expr: k*(k-1)/2
     tolerance: { abs: 0.000001 }
     common_wrong:

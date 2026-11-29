@@ -368,7 +368,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A text model embeds 10 tokens at width 32. Its attention layer splits that width equally across 4 heads and projects their concatenation back to width 32. What does the layer give for each token?
+    prompt: A text model embeds 10 tokens at width 32. Its attention layer splits that width equally across 4 heads, then applies a square output matrix to the concatenated head outputs. What does the layer give for each token?
     options:
       - id: a
         text: One vector of width 32, made by concatenating four head outputs of width 8 and multiplying by $W_O$.
@@ -396,7 +396,7 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: In multi-head attention over $T$ tokens, what is the shape of one head's matrix of attention weights?
+    prompt: In a multi-head attention layer, each of the $T$ tokens in a sequence can attend to every token in that same sequence. What is the shape of one head's attention weight matrix?
     options:
       - id: a
         text: $T\times T$, with one row for each token and one column for each token it attends to.
@@ -450,7 +450,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: A multi-head attention layer with $h={{=h}}$ heads runs over $T={{=T}}$ tokens. How many attention weights does the layer work out in total, across all heads?
+    prompt: A multi-head attention layer with $h={{=h}}$ heads runs on a sequence of $T={{=T}}$ tokens. Each token can attend to every token in the sequence. How many attention weights does the layer compute across all heads?
     params:
       h: { min: 2, max: 8 }
       T: { min: 3, max: 10 }
@@ -554,7 +554,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A model runs multi-head attention over $T=10$ tokens with embedding width $d=768$ and $h=12$ heads. Its attention weights for all heads are stored in one array with the head first. What is that array's shape?
+    prompt: A model runs multi-head attention on a sequence of $T=10$ tokens with embedding width $d=768$ and $h=12$ heads. Each token can attend to every token in the sequence. The weights for all heads are stored in one array with the head first. What is that array's shape?
     options:
       - id: a
         text: "`(12, 10, 10)`, one $10\\times10$ weight matrix for each of the 12 heads."
@@ -709,7 +709,7 @@ exercises:
     knowledge_point: mha-shapes
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, what does each row of a head's attention weight matrix represent, and why is the matrix $T\\times T$ for $T$ tokens?"
+    prompt: "An attention head lets each token attend to every token in the same $T$-token sequence. In one or two sentences, explain what a row of its weight matrix represents and why the matrix is $T\\times T$."
     rubric:
       - id: r1
         criterion: "Explain that a row holds one query token's weights across source tokens."
@@ -727,7 +727,7 @@ exercises:
     knowledge_point: mha-shapes
     difficulty: 1
     est_minutes: 0.5
-    prompt: "With embedding width $d$ fixed, which quantity grows when the number of heads $h$ increases?"
+    prompt: "A multi-head attention layer keeps its sequence length and embedding width fixed. Which quantity grows when the number of heads increases?"
     options:
       - id: a
         text: "The width of each head"
@@ -749,7 +749,7 @@ exercises:
     knowledge_point: mha-shapes
     difficulty: 2
     est_minutes: 0.5
-    prompt: "A multi-head attention layer has embedding width $d$. Write the number of learned entries in its combined query, key, value and output matrices."
+    prompt: "A multi-head attention layer splits embedding width $d$ equally among its query, key and value heads and projects the joined heads back to width $d$. Write the total number of entries in the four learned matrices."
     answer: "4*d*d"
     variables: { "d": { "values": [2, 64, 512] } }
     solution: "The four matrices each have $d^2$ entries, giving $4d^2$."

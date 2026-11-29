@@ -12,7 +12,7 @@ where_this_fits: |
 
   Quantisation maps a model's numbers to a limited set of representable values, typically stored with fewer bits. For example, we can store 8-bit whole numbers and multiply them by a shared scale to recover approximate weights. We can quantise weights or activations, the numbers flowing between layers.
 
-  Fewer bytes per weight can save memory and speed up a model that spends most of its time reading weights. Some weights are already representable. Others round to a nearby value, and very large weights can make the gaps between representable values wider. We check the model's answers to see how much quality changes.
+  Fewer bytes per weight can save memory and speed up a model that spends most of its time reading weights. When weights share a scale, a very large weight can make the gaps between representable values wider. We check the model's answers to see how much quality changes.
 knowledge_points:
   - id: qz-memory-speed
     key_prereqs: [gpu-inference-basics, arithmetic-intensity]
@@ -42,7 +42,7 @@ knowledge_points:
       The bars show the same model at four precisions, starting from 32-bit floating point (FP32, 4 bytes). Floating-point formats can store fractions as well as whole numbers. Beside each bar is the time to read those weights once, in milliseconds (ms). There are 1,000 ms in a second.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" aria-label="Bars of Llama 3 8B weight memory at four precisions, drawn to scale against the H100's 80 GB: 32 GB at FP32, 16 GB at 16 bits, 8 GB at INT8 and 4 GB at INT4. Beside each bar is the shortest time to read all the weights once at 3.35 TB/s: about 9.6, 4.8, 2.4 and 1.2 milliseconds">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" aria-label="Bars of Llama 3 8B weight memory at four precisions, drawn to scale against the 80 GB capacity of the H100. 32 GB at FP32, 16 GB at 16 bits, 8 GB at INT8 and 4 GB at INT4. Beside each bar is the shortest time to read all the weights once at 3.35 TB/s: about 9.6, 4.8, 2.4 and 1.2 milliseconds">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <path d="M150 40 V270" stroke="#d4d4d4"/>
       <path d="M550 40 V270" stroke="#737373" stroke-dasharray="6 5"/>
@@ -347,8 +347,8 @@ knowledge_points:
 
     tldr: |
       - Rounding the model's numbers can quietly make its answers worse.
-      - So we test both versions on text they never trained on and on the tasks users care about, with enough problems that luck can't explain a drop.
-      - We keep the smaller model only if its scores drop by an amount the product can accept.
+      - We test both versions on fresh text and on the tasks users care about, then check how much of a score difference could come from sampling variability.
+      - Compare the smaller model's scores with the quality the product needs.
     explain: |
       ### Why we have to measure
 
@@ -379,7 +379,7 @@ knowledge_points:
 
       A similar loss can hide worse answers on tasks users care about. Use the same problems for both models so their difference is measured on the same tasks. Record $+1$ if only the original solves it, $-1$ if only the quantised model solves it, or $0$ if both succeed or both fail. Score a solve as 1 and a miss as 0. Each difference subtracts the new model's score from the original's, so the mean is the accuracy drop. For $n$ independent problems, sum the squared deviations from the mean and divide by $n-1$ to estimate variance because the data also estimated the mean. Take its square root for the standard deviation, then divide by $\sqrt{n}$ for the standard error.
 
-      If both drops are acceptable, we ship the quantised model. If a task gets clearly worse, we can try a finer scale, such as one per row or per group, or keep some layers at 16 bits. Some layers are more sensitive to rounding. Quantise one layer at a time to see which hurts the score most.
+      Check the differences against the quality the product needs, taking uncertainty into account. If a task gets worse, we can try a finer scale, such as one per row or per group, or keep some layers at 16 bits. Some layers are more sensitive to rounding. Quantise one layer at a time to see which hurts the score most.
     worked: |
       We quantise the assistant's Llama 3 8B to INT4 and test both models. On the same held-out text, their average losses are $2.00$ and $2.08$. On 500 independently sampled maths problems, both solve 310, only the original solves 90, only INT4 solves 50, and neither solves 50. These numbers are made up for practice.
 

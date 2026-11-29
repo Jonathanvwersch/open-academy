@@ -1120,7 +1120,7 @@ exercises:
     prompt: "An agent samples one action and gets a negative log-derivative estimate of the slope of $J$. What can it conclude about the sign of the true slope?"
     options:
       - id: a
-        text: "It could have either sign because one sample can point the wrong way"
+        text: "A single sample leaves the true slope unknown"
         correct: true
         feedback: "The estimator is right on average. One action and payout can give a different sign from the true slope."
       - id: b

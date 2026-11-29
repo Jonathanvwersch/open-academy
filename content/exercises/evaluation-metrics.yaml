@@ -360,9 +360,9 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 1
-    prompt: You are comparing spam filters that block the same number of test emails. Blocking a
-      genuine email is costly, and users can tolerate some spam reaching their inbox. Which scoring
-      priority fits?
+    prompt: You are comparing spam filters on the same labelled emails. The filters can block
+      different numbers of emails. Users can tolerate some spam reaching their inbox, but they
+      need to trust that a blocked message really was spam. Which scoring priority fits?
     options:
       - id: a
         text: Favour recall alone, even if many genuine emails are blocked.
@@ -645,7 +645,7 @@ exercises:
     knowledge_point: evm-catch
     difficulty: 1
     est_minutes: 0.5
-    prompt: A detector flags no transactions in a test batch that contains fraudulent transactions. What should be reported for its precision?
+    prompt: A detector flags no transactions in a test batch that contains fraudulent transactions. What does the precision formula give for this batch?
     options:
       - id: a
         text: Precision is 1.
@@ -656,7 +656,7 @@ exercises:
         correct: false
         feedback: It is recall that is 0, because every case of fraud was missed. Precision has zero flags on the bottom.
       - id: c
-        text: Precision can't be computed.
+        text: Precision is undefined.
         correct: true
         feedback: There are no flags, so precision would be $0/0$.
     solution: Precision divides flagged fraud by all flags. With no flags, it is $0/0$ and can't be computed.

@@ -257,12 +257,12 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: In the worked example, why do Llama 3 8B's weights have to be read from HBM each time the model uses them?
+    prompt: In the worked example, why can't all of Llama 3 8B's weights stay in fast on-chip memory between model passes?
     options:
       - id: a
         text: The 16 GB of weights is over a hundred times the chip's 0.12 GB of SRAM.
         correct: true
-        feedback: The weights can't stay on the chip, so they stay in HBM and must be read through the 3.35 TB/s link each time.
+        feedback: The whole model fits in HBM. On-chip memory has room for only a fraction of its weights.
       - id: b
         text: HBM is faster than SRAM, so the SMs prefer to read weights from it.
         correct: false
@@ -272,13 +272,13 @@ exercises:
         text: The weights change after every token, so stored copies go out of date.
         correct: false
         category: incorrect_reasoning
-        feedback: During inference the weights stay fixed. They're re-read because they're too big to keep on the chip.
+        feedback: The weights stay fixed during inference. The GPU has to read weights that it did not keep on the chip.
       - id: d
         text: The L2 cache is only used for prompts, so it can't hold any weights.
         correct: false
         category: incorrect_reasoning
         feedback: The L2 cache keeps copies of any recently used data, but at 50 MB it's far too small for 16 GB.
-    solution: The chip's SRAM adds up to about 0.12 GB, and the weights take 16 GB, about 138 times as much, so they can only stay in HBM.
+    solution: The 16 GB of weights is about 138 times the total on-chip SRAM. The complete set of weights lives in HBM, and the GPU can cache only parts on the chip.
   - id: gibp-where-weights
     dimension: conceptual
     type: mc
@@ -563,9 +563,9 @@ exercises:
     prompt: "Llama 3 8B in BF16, with 16 GB of weights, runs on a GPU with a memory bandwidth of 3.35 TB/s and an ops:byte ratio of about 300 FLOPs per byte. {{= b }} conversations decode together, sharing one full weight read per step. What is the total weight-read ceiling in tokens per second, to the nearest whole number?"
     params:
       b: { min: 2, max: 32, step: 2 }
-    answer_expr: "b * 3350 / 16"
+    answer_expr: "round(b * 3350 / 16)"
     tolerance:
-      rel: 0.006
+      abs: 0.5
     common_wrong:
       - answer_expr: "3350 / 16"
         category: incorrect_reasoning

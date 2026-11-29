@@ -213,7 +213,7 @@ exercises:
     role: "basics"
     difficulty: 1
     est_minutes: 1
-    prompt: "A team switches its KV cache from 16-bit entries to packed 4-bit entries, leaving the model and cached tokens unchanged. Which quantity becomes exactly one quarter of its former size?"
+    prompt: "A team switches its KV cache from 16-bit entries to 4-bit entries packed two to a byte, with no padding. It keeps the same entries and stores scales alongside the new codes. Which quantity becomes exactly one quarter of its former size?"
     solution: "The same number of entries now occupies 4 bits each instead of 16. Extra stored data such as scales has to be counted separately."
     options:
       - id: "a"

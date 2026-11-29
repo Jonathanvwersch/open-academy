@@ -207,10 +207,10 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: An HWC image has shape ({{= h }}, {{= w }}, 3). After transpose with (2, 0, 1), what is the size of axis 1 (the second axis)?
+    prompt: An RGB image has shape $({{= h }},{{= w }},3)$ with channels last. After moving the channels to the first axis and keeping the row and column axes in order, what is the size of the second axis?
     params:
       h:
-        min: 2
+        min: 4
         max: 20
         step: 1
       w:

@@ -555,7 +555,7 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: >-
-      An agent moves right from tile 2 to tile 3, receives reward $-1$, and continues its episode. The discount factor is $\gamma=0.9$. The DQN target uses the largest next-state action value from the network being trained. Before an update, it gives left and right on tile 3 values $5$ and $7$, giving a target of $5.3$. Afterwards those values are $5$ and $6.5$. What is the new target for the stored move?
+      An agent moves right from tile 2 to tile 3, receives reward $-1$, and continues its episode. The discount factor is $\gamma=0.9$. In this example, the same network supplies the prediction and the next-state action values for the target. Before an update, it gives left and right on tile 3 values $5$ and $7$, giving a target of $5.3$. Afterwards those values are $5$ and $6.5$. What is the new target for the stored move?
     answer: 4.85
     tolerance: { abs: 0.000001 }
     common_wrong:
@@ -956,7 +956,7 @@ exercises:
     knowledge_point: dqn-q-network
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A Q-network outputs $q$ for the move the agent made, and that move's TD target is $y$. Write the loss for one gradient step."
+    prompt: "A Q-network outputs $q$ for the move the agent made, and that move's TD target is $y$. Write the squared-error loss for one gradient step."
     answer: "(q - y)^2"
     variables: { q: [-5, 10], y: [-5, 10] }
     common_wrong:

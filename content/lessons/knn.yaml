@@ -12,7 +12,7 @@ recap:
 where_this_fits: |
   ### What is k-nearest neighbours?
 
-  A **k-nearest neighbours (k-NN)** predictor is a supervised learning method that stores the entire training dataset. For any new input vector $x_0$, it finds the $k$ closest training inputs using Euclidean distance and combines their targets into a prediction.
+  A **k-nearest neighbours (k-NN)** predictor is a supervised learning method that stores the training examples. For a new input vector $x_0$, it measures distances to the training inputs and combines the targets of the $k$ closest examples. We'll use Euclidean distance throughout this lesson.
 
   Linear regression fits one straight-line formula across every input, which misses relationships that curve or group into separate clusters. k-NN makes no assumption about one single formula across all inputs. Instead, it predicts directly from the most similar past examples, making it a strong, flexible starting model for both classification and regression.
 knowledge_points:
@@ -200,7 +200,7 @@ knowledge_points:
 
       When the true relationship is curved, a straight line misses it, while k-NN adapts to the nearby points. When the true relationship is close to a straight line, linear regression usually wins because every training point helps narrow down just a few weights, whereas k-NN averages only $k$ neighbours and is more affected by random variation in those few targets.
 
-      Do not expect k-NN regression to predict beyond the range of the training targets (called **extrapolating**). Because $\hat y_0$ is an average of training targets, it can never predict above the largest training target or below the smallest.
+      **Extrapolating** means predicting for an input outside the range seen in training. For example, if all the training tickets have at most ten errors, a ticket with twenty errors is outside that range. k-NN can still find the nearest tickets, but their average time stays between the smallest and largest training times. It cannot extend a rising trend past that largest time.
     worked: |
       Let's predict the resolution time for ticket $x_0=(3,3)$ using $k=3$ on our five tickets with targets $y_1=42$, $y_2=12$, $y_3=18$, $y_4=30$, and $y_5=58$ minutes.
 
@@ -438,7 +438,7 @@ knowledge_points:
       - knnp-scaling-new-setting
 final: knn-explain
 summary: |
-  - A **k-nearest neighbours (k-NN)** predictor stores the training set and finds the $k$ training inputs closest to a new query $x_0$ by Euclidean distance $\|x_i-x_0\|_2$. Their indices form the neighbourhood $N_0$.
+  - A **k-nearest neighbours (k-NN)** predictor stores the training set and finds the $k$ training inputs closest to a new query $x_0$. We used Euclidean distance $\|x_i-x_0\|_2$. The neighbours' indices form the neighbourhood $N_0$.
   - For classification, k-NN predicts the class with the largest share in $N_0$; for regression, it predicts the mean target $\hat y_0 = \frac{1}{k}\sum_{i \in N_0} y_i$.
   - The hyperparameter $k$ controls smoothness: $k=1$ gives $0$ training error when identical inputs share the same label, yet can be jagged on new data, while very large $k$ misses local patterns; choose $k$ by validation error.
   - Rescale features using training-set statistics so the units do not decide which neighbours are closest. Noisy features can still hide useful distances, and prediction takes longer with more training examples.

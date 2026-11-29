@@ -82,7 +82,7 @@ knowledge_points:
       For a small nudge, the output moves about $f'(a)$ times the nudge. From $t=3$, compare that estimate with the actual change:
       $$\begin{aligned}6\times0.1&=0.6 &&\text{estimated metres travelled}\\9.61-9&=0.61 &&\text{actual metres travelled}\end{aligned}$$
 
-      The curve bends away from its tangent, so larger nudges give worse estimates. For a $2$-second nudge:
+      On this curve, the gap between the curve and the tangent grows as we move farther from the point where they meet. For a $2$-second nudge:
       $$\begin{aligned}9+6\times2&=21 &&\text{estimated distance at }t=5\\d(5)&=25 &&\text{true distance}\end{aligned}$$
     worked: |
       Let's work out the car's speed at exactly $t=3$, when its distance is $d(t)=t^2$.

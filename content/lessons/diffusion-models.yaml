@@ -121,7 +121,7 @@ knowledge_points:
       - Multiplying each step's signal-retention factor gives the share of signal variance kept up to any step.
       - Substituting forward steps yields one direct jump from clean data to any noise level.
       - Training can sample any step in one calculation using a single Gaussian noise draw.
-      - At large steps, retained signal shrinks near zero and the result is almost pure noise.
+      - When the schedule leaves little signal, the final result is almost pure noise.
     explain: |
       ### Why we need a shortcut
 
@@ -135,7 +135,7 @@ knowledge_points:
          $$x_2 = \sqrt{\alpha_2}\, x_1 + \sqrt{1 - \alpha_2}\, \epsilon_2$$
       2. Substitute $x_1 = \sqrt{\alpha_1}\, x_0 + \sqrt{1 - \alpha_1}\, \epsilon_1$ and combine square roots ($\sqrt{a}\sqrt{b} = \sqrt{ab}$).
          $$x_2 = \sqrt{\alpha_1 \alpha_2}\, x_0 + \sqrt{\alpha_2(1 - \alpha_1)}\, \epsilon_1 + \sqrt{1 - \alpha_2}\, \epsilon_2$$
-      3. Merge the two independent mean-$0$ Gaussian noise terms by adding their variances:
+      3. The sum of independent Gaussian draws is Gaussian. Both noise terms have mean $0$, so their sum has mean $0$ and its variance is the sum of their variances.
          $$\alpha_2(1 - \alpha_1) + (1 - \alpha_2) = \alpha_2 - \alpha_1 \alpha_2 + 1 - \alpha_2 = 1 - \bar\alpha_2.$$
       4. Rewrite that merged noise term as $\sqrt{1 - \bar\alpha_2}\,\epsilon$ for one fresh standard Gaussian vector $\epsilon$.
 
@@ -150,7 +150,7 @@ knowledge_points:
       The picture shows $\sqrt{\bar\alpha_t}$ (blue) and $\sqrt{1-\bar\alpha_t}$ (orange) for the linear schedule of Ho, Jain and Abbeel (2020), where $\beta_t$ rises in equal steps from $\beta_1 = 0.0001$ to $\beta_{1000} = 0.02$.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 245" aria-label="Plot of signal weight sqrt(alpha_bar_t) in blue and noise weight sqrt(1 - alpha_bar_t) in orange across steps t from 0 to 1000 for Ho et al.'s linear schedule. The blue signal curve starts at 1.0 and drops smoothly to near 0 by t equals 1000. The orange noise curve starts at 0.0 and rises smoothly to 1.0. The two curves cross near t equals 260 at height 0.71.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 245" aria-label="Plot of signal weight sqrt(alpha_bar_t) in blue and noise weight sqrt(1 - alpha_bar_t) in orange across steps t from 0 to 1000 for the linear schedule from Ho and colleagues. The blue signal curve starts at 1.0 and drops smoothly to near 0 by t equals 1000. The orange noise curve starts at 0.0 and rises smoothly to 1.0. The two curves cross near t equals 260 at height 0.71.">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#171717">
       <line x1="70" y1="200" x2="590" y2="200" stroke="#737373" stroke-width="1.5"/>
       <line x1="70" y1="25" x2="70" y2="200" stroke="#737373" stroke-width="1.5"/>
@@ -172,7 +172,7 @@ knowledge_points:
       </svg>
       ```
 
-      At $t = 0$, $\bar\alpha_0 = 1$ gives pure signal. Because each $\alpha_1, \dots, \alpha_t$ is less than $1$, multiplying more factors shrinks $\bar\alpha_t$ toward $0$. Where the signal and noise multipliers are equal ($\bar\alpha_t = 0.5$), both curves cross at $\sqrt{0.5} \approx 0.71$. By $t = 1000$, $\bar\alpha_{1000} \approx 0.00004$, so $x_{1000}$ is almost pure standard Gaussian noise.
+      At $t = 0$, $\bar\alpha_0 = 1$ gives pure signal. Each factor $\alpha_t < 1$ shrinks the product, and the schedule determines by how much. Where the signal and noise multipliers are equal ($\bar\alpha_t = 0.5$), both curves cross at $\sqrt{0.5} \approx 0.71$. With this schedule, $\bar\alpha_{1000} \approx 0.00004$, so $x_{1000}$ is almost pure standard Gaussian noise.
 
       The first step adds noise variance $\beta_1$. After that, each step shrinks the earlier noise variance by a factor of $\alpha_t$ before adding new noise. Once two or more steps have added noise, the total noise variance $1 - \bar\alpha_t$ is smaller than the sum of the $\beta$ values.
     worked: |
@@ -255,9 +255,9 @@ knowledge_points:
 
       ### Why the network takes the step index
 
-      A single neural network handles every step from $1$ to $T$, so passing $t$ alongside $x_t$ (as an extra input) tells it how noisy $x_t$ is. A rough-looking image could be a textured photo at small $t$ or heavy noise over a smooth photo at large $t$.
+      A single network handles every step from $1$ to $T$. Giving it $t$ alongside $x_t$ tells it the noise scale used to make that input. A rough-looking image could be a textured photo at small $t$ or heavy noise over a smooth photo at large $t$.
 
-      Ho et al. (2020) reported better image samples with this unweighted squared error on their tests. The weighted objective gave better likelihood. A prediction $\hat\epsilon$ also gives an estimate of the clean image $x_0$. Rearrange $x_t = \sqrt{\bar\alpha_t}\, x_0 + \sqrt{1 - \bar\alpha_t}\, \epsilon$ to get
+      Ho et al. (2020) tested two training losses. The one that weighted the errors differently by step gave better likelihood scores. The unweighted loss above gave better image samples. A prediction $\hat\epsilon$ also gives an estimate of the clean image $x_0$. Rearrange $x_t = \sqrt{\bar\alpha_t}\, x_0 + \sqrt{1 - \bar\alpha_t}\, \epsilon$ to get
 
       $$\hat x_0 = \frac{x_t - \sqrt{1 - \bar\alpha_t}\,\hat\epsilon}{\sqrt{\bar\alpha_t}}.$$
 
@@ -299,7 +299,7 @@ knowledge_points:
 
       $$\mu_\theta(x_t, t) = \frac{1}{\sqrt{\alpha_t}}\left(x_t - \frac{\beta_t}{\sqrt{1 - \bar\alpha_t}}\,\epsilon_\theta(x_t, t)\right), \qquad x_{t-1} = \mu_\theta(x_t, t) + \sigma_t z.$$
 
-      To get the reverse mean $\mu_\theta(x_t, t)$, we subtract a scaled copy of the network's estimate of the total noise in $x_t$, then divide by $\sqrt{\alpha_t}$ to undo the forward step's shrinkage. Here $z$ is a fresh draw of standard Gaussian noise when $t > 1$ and $z = 0$ at the final step. We use $\sigma_t = \sqrt{\beta_t}$ for the reverse standard deviation, one of the choices in the original paper.
+      The estimated accumulated noise in $x_t$ is $\sqrt{1-\bar\alpha_t}\,\epsilon_\theta(x_t,t)$. The reverse update subtracts the fraction $\beta_t/(1-\bar\alpha_t)$ of that estimate, comparing this step's noise variance with all the noise variance so far. Then divide by $\sqrt{\alpha_t}$ to undo this step's shrinkage. Here $z$ is fresh standard Gaussian noise when $t > 1$ and $z = 0$ at the last step. We use $\sigma_t = \sqrt{\beta_t}$, one choice for the reverse standard deviation in the original paper.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 190" aria-label="Reverse denoising chain from left to right. Starting from fresh Gaussian noise xT, each step subtracts a scaled copy of predicted noise epsilon theta and adds smaller fresh noise sigma t z for t greater than 1. At the final step t equals 1, z is set to 0 to produce the clean generated sample x0.">
@@ -383,7 +383,7 @@ knowledge_points:
       - diff-reverse-limitation
 final: diff-final-explain
 summary: |
-  - **Forward process:** each fixed step scales the previous vector by $\sqrt{1 - \beta_t}$ and adds $\sqrt{\beta_t}\,\epsilon_t$, preserving unit variance.
+  - **Forward process:** each fixed step scales the previous vector by $\sqrt{1 - \beta_t}$ and adds independent noise $\sqrt{\beta_t}\,\epsilon_t$. If a coordinate starts with variance $1$, it keeps variance $1$.
   - **Closed-form jump:** cumulative product $\bar\alpha_t = \alpha_1 \cdots \alpha_t$ jumps directly from $x_0$ to $x_t = \sqrt{\bar\alpha_t}\,x_0 + \sqrt{1 - \bar\alpha_t}\,\epsilon$ with one noise draw.
   - **Noise prediction:** one network $\epsilon_\theta(x_t, t)$ is trained with squared error $L_{\text{simple}} = \|\epsilon - \epsilon_\theta(x_t, t)\|^2$ to predict the unscaled added noise $\epsilon$.
   - **Reverse sampling:** starting from pure Gaussian noise $x_T$, each step removes scaled predicted noise and adds $\sigma_t z$ for $t > 1$ (with $z = 0$ at $t = 1$), making standard sampling sequential and slow.

@@ -60,7 +60,7 @@ knowledge_points:
     worked: |
       Let's work out what that one unlucky pull costs the greedy agent over its next 100 pulls. Arm A always pays $1$, and arm B pays $4$ with probability $0.5$ and $0$ otherwise.
 
-      The greedy agent's estimates are $1$ for A and $0$ for B, so it pulls A every time. An agent that instead always pulled B would get its true average of $2$ per pull.
+      The greedy agent's estimates are $1$ for A and $0$ for B, so it pulls A every time. Each pull of B would earn $2$ on average.
       $$100\times1=100\quad\text{for always A},\qquad 100\times2=200\quad\text{for always B}.$$
       Sticking with A instead of B for all 100 pulls costs $100$ in expected reward, not something one extra pull of B could recover.
     problems:
@@ -130,7 +130,7 @@ knowledge_points:
     worked: |
       Using $\varepsilon=0.1$, compare what the agent expects to earn before and after B looks better. The true averages are $1$ for A and $2$ for B. After the unlucky first pull of B, A has the higher estimate.
 
-      1. **Score a pull while A looks best.** Use the tree's probabilities, $0.95$ for A and $0.05$ for B. Multiply by the true averages to see what this rule actually earns, not what the agent estimates.
+      1. **Score a pull while A looks best.** Use the tree's probabilities, $0.95$ for A and $0.05$ for B. Multiply by the true averages to find the expected payoff of the rule.
          $$0.95\times1+0.05\times2=1.05$$
 
       2. **Switch when B looks better.** If B pays $4$ the next time it's pulled, its estimate becomes $(0+4)/2=2$ and overtakes A. That is one possible outcome, not a fixed waiting time. Once B has the better estimate, the chances swap.
@@ -163,7 +163,7 @@ knowledge_points:
 
       ### How spread out the action probabilities are
 
-      **Policy entropy** is a number that measures how hard the action is to predict in one state. It is largest when all actions are equally likely and zero when one is certain. Use the supplied scores in the chart to compare the policies.
+      **Policy entropy** measures how hard the action is to predict in one state. It is largest when all actions are equally likely and zero when one is certain. The chart gives the entropy scores in a unit called nats. We'll use those scores directly.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" aria-label="Three policies over two actions A and B, drawn as blue probability bars. Probabilities 0.5 and 0.5 have entropy 0.69, the largest. Probabilities 0.9 and 0.1 have entropy 0.33. Probabilities 0.99 and 0.01 have entropy 0.06, close to 0">

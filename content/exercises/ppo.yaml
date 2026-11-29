@@ -112,7 +112,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: 'A game character moves one tile along a level and receives reward $-1$. The critic values the tile it left at {{=a}} and the tile it entered at {{=b}}, and $\gamma=0.9$. What is the one-step advantage estimate for the move?'
+    prompt: 'A game character moves one tile along a level, earns reward $-1$ and keeps playing. The critic values the tile it left at {{=a}} and the tile it entered at {{=b}}, and the discount factor is $\gamma=0.9$. What is the one-step advantage estimate for the move?'
     params:
       a: { min: 3, max: 6 }
       b: { min: 4, max: 9 }
@@ -476,7 +476,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: "In the worked example, lowering the probability of moving left on tile 2 from $0.5$ to $0.1$ raises the term from $-2.8$ at $0.4$ to $-0.7$. Why does the surrogate prefer the lower probability?"
+    prompt: "In the worked example, the old policy moves left from tile 2 with probability $0.5$. At current probabilities of $0.4$ and $0.1$, this move has surrogate terms of $-2.8$ and $-0.7$. Why does the move score higher at the lower probability?"
     options:
       - id: a
         text: 'The advantage is negative, so a smaller ratio makes the product $\rho\hat A$ closer to $0$, which is larger.'
@@ -491,7 +491,7 @@ exercises:
         text: "Lowering the probability makes the advantage less negative."
         correct: false
         category: misunderstood_definition
-        feedback: "The advantage is fixed at $-3.5$ for the whole batch. Only the ratio changes."
+        feedback: "This recorded move keeps its advantage estimate of $-3.5$. Only its ratio changes."
       - id: d
         text: "Lowering any action's probability raises the surrogate."
         correct: false
@@ -605,28 +605,28 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt: >-
-      A team maximises the average unclipped surrogate term $\rho_t\hat A_t$ for 30 passes on each batch. Here $\rho_t$ is the current-to-collection action probability ratio at step $t$ and $\hat A_t$ is the action's advantage estimate. Training improves at first and then suddenly gets much worse. What is the most likely cause?
+      A team maximises the average unclipped surrogate term $\rho_t\hat A_t$ for 30 passes on each batch. Here $\rho_t$ is the current-to-collection action probability ratio at step $t$ and $\hat A_t$ is the action's advantage estimate. What risk comes from taking so many updates on the same batch?
     options:
       - id: a
-        text: "The repeated passes kept pushing ratios far from $1$ on noisy advantages, so the policy moved far from the one that collected the data and fell apart."
+        text: "The ratios can move far from $1$ on the strength of noisy advantages."
         correct: true
-        feedback: "Yes. The plain objective keeps rewarding bigger changes, however far they go."
+        feedback: "The plain objective can keep rewarding changes that favour the same sampled advantages even when the policy has moved far from the one that gathered them."
       - id: b
-        text: "The learning rate was too small for the policy to change."
+        text: "The learning rate can shrink to zero from seeing the same examples again."
         correct: false
         category: incorrect_reasoning
-        feedback: "A tiny learning rate gives slow progress. Here the policy changed too much."
+        feedback: "The update schedule sets the learning rate. Reusing a batch does not make it zero."
       - id: c
-        text: "The ratios all stayed at $1$, so the policy never changed."
+        text: "The ratios can get stuck at $1$ because the recorded actions stay fixed."
         correct: false
         category: incorrect_reasoning
-        feedback: "Ratios start at $1$ and move as soon as the policy changes. A policy that never changes wouldn't suddenly get worse."
+        feedback: "The recorded probability stays fixed, but the policy can change the numerator as it updates."
       - id: d
-        text: "Each batch had too many episodes in it."
+        text: "The batch can grow too large because each pass adds more episodes."
         correct: false
         category: incorrect_reasoning
-        feedback: "More episodes make advantage estimates less noisy. The trouble is how far each batch moves the policy."
-    solution: "With no limit, every pass rewards moving probabilities further in the direction of the noisy advantages. After many passes the policy is far from the data and can collapse."
+        feedback: "Each pass revisits the same episodes, so the number of episodes is unchanged."
+    solution: "The unclipped objective can keep rewarding larger probability changes based on the same noisy advantages. After enough updates, the old batch may no longer reflect the states the current policy visits."
   - id: ppor-llm-token
     dimension: conceptual
     type: numeric

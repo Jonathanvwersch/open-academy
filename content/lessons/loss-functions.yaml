@@ -213,7 +213,7 @@ knowledge_points:
     explain: |
       ### The simplest possible model
 
-      The two losses also disagree about which single number a model should predict. The simplest model ignores its inputs and predicts the same number $c$ for every example. This is called a **baseline**, and a real model has to beat the baseline's loss to be worth using. So which $c$ gives the smallest loss?
+      The two losses also disagree about which single number a model should predict. The simplest model ignores its inputs and predicts the same number $c$ for every example. We can use this constant prediction as a **baseline**, a simple reference we can score alongside a more detailed model on the same examples. So which $c$ gives the smallest loss?
 
       ### Two curves with different lowest points
 
@@ -341,7 +341,7 @@ knowledge_points:
 final: loss-explain-choice
 summary: |
   - A loss function maps predictions and targets to one score that training tries to make small.
-  - MAE averages absolute errors; MSE averages squared errors. Both increase as an error grows with the others fixed, and both are zero exactly when all predictions match their targets.
+  - MAE averages absolute errors, and MSE averages squared errors. Both increase when one prediction misses by more and the other predictions stay fixed. Both are zero exactly when every prediction matches its target.
   - Doubling a miss doubles its absolute error and quadruples its squared error. The size of the squared-error slope $2e$ grows with the miss. The absolute-error slope stays at $+1$ or $-1$ away from zero.
   - The mean minimises MSE for a constant prediction, and the median minimises MAE. A value already at an extreme can move farther out without shifting the median.
 

@@ -152,7 +152,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A request is sent at 0 ms. Its first output token arrives at {{= a }} ms, and its last, token number {{= n }}, arrives at {{= a + (n - 1) * g }} ms. How many tokens per second does the user see while the reply streams?
+    prompt: A reply's first output token arrives at {{= a }} ms and its last, token number {{= n }}, arrives at {{= a + (n - 1) * g }} ms. From the first arrival to the last, how many additional tokens per second does the user see on average?
     params:
       a: { min: 200, max: 600, step: 100 }
       n: { min: 51, max: 201, step: 50 }
@@ -167,7 +167,7 @@ exercises:
       - answer_expr: 1000 * n / ((n - 1) * g)
         category: math_error
         feedback: The {{= (n - 1) * g }} ms from the first token to the last holds {{= n - 1 }} gaps and delivers {{= n - 1 }} tokens after the first.
-    solution: "The {{= n - 1 }} gaps fill {{= a + (n - 1) * g }} − {{= a }} = {{= (n - 1) * g }} ms, so the ITL is {{= g }} ms and the user sees $1000/{{= g }}={{= 1000 / g }}$ tokens/s."
+    solution: "The first-to-last interval lasts ${{= a + (n - 1) * g }}-{{= a }}={{= (n - 1) * g }}$ ms. It delivers {{= n - 1 }} more tokens, so the average gap is {{= g }} ms and the rate is $1000/{{= g }}={{= 1000 / g }}$ tokens/s."
   - id: infm-two-assistants
     dimension: math
     type: mc
@@ -686,7 +686,7 @@ exercises:
     knowledge_point: infm-percentiles
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A server records 100 waits. The two slowest waits grow longer while the other 98 stay the same. Which summary stays the same?"
+    prompt: "A server records 100 waits. The two slowest waits grow longer, and the other 98 stay the same. Using nearest rank for percentiles, which summary stays the same?"
     options:
       - id: a
         text: "Mean wait"

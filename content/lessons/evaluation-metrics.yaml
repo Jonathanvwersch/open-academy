@@ -234,4 +234,4 @@ summary: |
   - MAE averages absolute errors, while RMSE is $\sqrt{\text{MSE}}$. Both error scores use the units of the thing predicted, such as thousands of pounds, but RMSE emphasises large misses more.
   - Choose metrics to reflect costly mistakes before model selection, and report the chosen model's scores on an untouched test set.
 
-  **Next:** The deep learning course starts with the perceptron, another classifier to evaluate. It compares a weighted sum of inputs with a cutoff to make a yes-or-no prediction.
+  **Next:** We'll use clues such as the words in an email to compare possible labels for that email.

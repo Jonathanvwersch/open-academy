@@ -255,7 +255,7 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: What does each merge of byte-pair encoding add to the vocabulary?
+    prompt: Which tokens does byte-pair encoding join at each merge?
     options:
       - id: a
         text: The single character that appears most often in the training text.
@@ -266,17 +266,17 @@ exercises:
         text: Every whole word that appears in the training text at least twice.
         correct: false
         category: misunderstood_definition
-        feedback: BPE grows tokens one join at a time, and adds exactly one token per merge.
+        feedback: BPE joins one kind of neighbouring pair per merge.
       - id: c
         text: The most frequent pair of neighbouring tokens, joined into one token.
         correct: true
-        feedback: Each round counts neighbouring pairs and joins the most frequent one into a new token.
+        feedback: Each round counts neighbouring pairs. The merge combines the two tokens of the most frequent pair.
       - id: d
         text: The pair of tokens that appears least often in the training text.
         correct: false
         category: recall_failure
         feedback: BPE joins the most frequent pair, so that common pieces become single tokens.
-    solution: Each merge counts every pair of neighbouring tokens in the training text and adds the most frequent pair, joined together, as one new token.
+    solution: Count each pair of neighbouring tokens in the training text. The most frequent pair becomes one token wherever the merge joins it.
   - id: tok-bpe-self-explain
     lesson_only: true
     dimension: conceptual
@@ -340,7 +340,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: A BPE tokenizer starts from ${{=c}}$ single characters and learns ${{=k}}$ merges. How many tokens $N$ are in its vocabulary if it adds no special tokens?
+    prompt: A BPE tokenizer starts from ${{=c}}$ single characters and learns ${{=k}}$ merges, each producing a new vocabulary entry. How many tokens $N$ are in its vocabulary if it adds no special tokens?
     params:
       c:
         min: 20
@@ -411,7 +411,7 @@ exercises:
         text: The letter t is already in the vocabulary, so BPE has to choose a different letter.
         correct: false
         category: incorrect_reasoning
-        feedback: All the single letters are in the starting vocabulary. Each merge adds one new token made of two neighbouring tokens joined together.
+        feedback: All the single letters are in the starting vocabulary. The first merge joins the most frequent pair of neighbouring letters.
       - id: d
         text: BPE prefers pairs at the end of a word, like the a t at the end of cat.
         correct: false
@@ -438,7 +438,7 @@ exercises:
       - answer: 50001
         category: incomplete_explanation
         feedback: The $256$ starting bytes are tokens too.
-    solution: Each merge adds one token, so the vocabulary is the starting bytes plus the merges plus the special token, $256+50{,}000+1=50{,}257$.
+    solution: GPT-2's vocabulary contains the starting bytes, the tokens produced by its merges and the special end token, $256+50{,}000+1=50{,}257$.
   - id: tok-bpe-two-merges
     dimension: conceptual
     type: numeric
@@ -477,7 +477,7 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: How does a trained BPE tokenizer split a word it never saw during training?
+    prompt: A trained BPE tokenizer sees an unfamiliar word made of units in its starting vocabulary. How does it split the word?
     options:
       - id: a
         text: It counts the pairs in the new word and joins whichever is most frequent.
@@ -485,7 +485,7 @@ exercises:
         category: misapplied_technique
         feedback: Counting happens only in training. A trained tokenizer applies the merges it already learned.
       - id: b
-        text: It starts from single characters and applies its learned merges in order.
+        text: It splits the word into starting units and applies its learned merges in order.
         correct: true
         feedback: Applying the same merges in the same order gives every text a fixed split.
       - id: c
@@ -497,8 +497,8 @@ exercises:
         text: It can't split the word, so it leaves the word out of the text.
         correct: false
         category: incorrect_reasoning
-        feedback: That is the weakness of word tokens. BPE can always fall back on smaller pieces.
-    solution: A trained BPE tokenizer splits the word into single characters, then applies its learned merges one at a time in the order they were learned. The vocabulary and merges don't change.
+        feedback: The word can still be represented by pieces in the starting vocabulary.
+    solution: The tokenizer starts with the same units it used in training, such as characters or bytes. It applies its learned merges in order.
   - id: tok-enc-self-explain
     lesson_only: true
     dimension: conceptual
@@ -590,7 +590,7 @@ exercises:
       - id: a
         text: The text takes fewer tokens, and the model has a larger vocabulary to learn about.
         correct: true
-        feedback: Each added merge joins pairs in the training text and makes one new vocabulary entry.
+        feedback: Each added merge joins pairs in the training text. When a merge creates a new piece, it also grows the vocabulary.
       - id: b
         text: The same texts take more tokens, because there are more tokens to choose from.
         correct: false
@@ -710,7 +710,7 @@ exercises:
     role: core
     difficulty: 2
     est_minutes: 4
-    prompt: "Explain how byte-pair encoding builds a vocabulary from training text, how the trained tokenizer encodes a new word, and why it can represent words outside a whole-word vocabulary."
+    prompt: "Explain how byte-pair encoding builds a vocabulary from training text, how the trained tokenizer encodes a new word, and why a byte-level tokenizer can represent a word outside a whole-word vocabulary."
     rubric:
       - id: r1
         criterion:
@@ -719,18 +719,14 @@ exercises:
         weight: 1
         required: true
       - id: r2
-        criterion:
-          Encode a new word by starting from characters and applying the learned merges in order, without counting
-          pairs again.
+        criterion: Describe splitting a new word into the same starting units used in training and applying the learned merges in order.
         weight: 1
         required: true
       - id: r3
-        criterion:
-          Explain that unseen words can be built from known smaller pieces, avoiding the whole-word tokenizer's
-          unknown-word ID.
+        criterion: Explain that a byte-level tokenizer starting with all 256 bytes can fall back on those bytes for any unseen word.
         weight: 1
         required: true
-    exemplar: "Start with characters or bytes and repeatedly add the most frequent neighbouring token pair until the vocabulary reaches the chosen size, recording the merges in order. Encode a new word by starting from its characters and applying those learned merges in order. Unseen words can be built from known smaller pieces, avoiding a whole-word tokenizer's unknown-word ID."
+    exemplar: "Start with characters or bytes and repeatedly add the most frequent neighbouring token pair until the vocabulary reaches the chosen size, recording the merges in order. To encode a new word, split it into the same starting units used in training and apply the learned merges in order. With all 256 bytes in the starting vocabulary, a byte-level tokenizer can fall back on individual bytes for any word."
   - id: tok-recall-ids-say
     dimension: conceptual
     type: explain
@@ -807,10 +803,10 @@ exercises:
         weight: 1
         required: true
       - id: stop
-        criterion: State that BPE stops when the vocabulary reaches the size chosen in advance.
+        criterion: State that BPE stops at the target vocabulary size or when it runs out of pairs to merge.
         weight: 1
         required: true
-    exemplar: BPE repeatedly joins the most frequent pair of neighbouring tokens in the training text into a new token. It stops when the vocabulary reaches the chosen size.
+    exemplar: BPE repeatedly joins the most frequent pair of neighbouring tokens in the training text into a new token. It stops at the target vocabulary size or when it runs out of pairs to merge.
   - id: tok-recall-merges-contrast
     dimension: conceptual
     type: mc
@@ -840,7 +836,7 @@ exercises:
     knowledge_point: tok-bpe-merges
     difficulty: 1
     est_minutes: 0.5
-    prompt: BPE starts with $c$ distinct characters and learns $m$ merges. Write the vocabulary size $N$, with no extra special tokens.
+    prompt: BPE starts with $c$ distinct characters and learns $m$ merges, each producing a new vocabulary entry. Write the vocabulary size $N$, with no extra special tokens.
     answer: c+m
     variables: { "c": { "values": [2, 16, 256] }, "m": { "values": [1, 100, 50000] } }
     solution: Each merge adds one vocabulary entry, so $N=c+m$.
@@ -854,14 +850,14 @@ exercises:
     prompt: In one or two sentences, how does a trained BPE tokenizer split new text, and what stays fixed after training?
     rubric:
       - id: replay
-        criterion: Explain that encoding starts from characters and replays the learned merges in order.
+        criterion: Explain that encoding starts from the units used in training and replays the learned merges in order.
         weight: 1
         required: true
       - id: fixed
         criterion: State that the vocabulary and merge order stay fixed after training.
         weight: 1
         required: true
-    exemplar: The tokenizer starts from characters and replays the learned merges in order, scanning left to right for each one. The vocabulary and merge order stay fixed after training.
+    exemplar: The tokenizer starts from the same units used in training, such as characters or bytes, and replays the learned merges in order. The vocabulary and merge order stay fixed after training.
   - id: tok-recall-encode-contrast
     dimension: conceptual
     type: mc
@@ -891,7 +887,7 @@ exercises:
     knowledge_point: tok-bpe-encode
     difficulty: 2
     est_minutes: 0.5
-    prompt: What trade-off comes from learning more BPE merges on the same training text?
+    prompt: A BPE tokenizer learns more merges on the same training text, producing a different new piece with each merge. What trade-off does the model face?
     options:
       - id: a
         text: A smaller vocabulary and longer token lists
@@ -900,9 +896,9 @@ exercises:
       - id: b
         text: A larger vocabulary and longer token lists
         correct: false
-        feedback: Each merge adds a vocabulary entry and joins occurrences of two tokens into one, shortening the lists.
+        feedback: Whenever a merge joins two neighbouring tokens into one, the training text gets shorter.
       - id: c
         text: A larger vocabulary and shorter token lists
         correct: true
-        feedback: More merges shorten the text while adding vocabulary entries, including rarer tokens to learn about.
-    solution: Merges add vocabulary entries and reduce the number of tokens in the training text.
+        feedback: New pieces grow the vocabulary. Replacing neighbouring tokens with a single piece makes the text shorter.
+    solution: When merges grow the vocabulary, the model has more distinct tokens to learn. It also gets shorter lists when the merges join pieces in the training text.

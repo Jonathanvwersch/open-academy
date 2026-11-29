@@ -214,28 +214,28 @@ exercises:
     params:
       i: { min: 6, max: 18, step: 3 }
       w: { min: 10, max: 20, step: 5 }
-    prompt: "A toy device has peak compute rate 200 FLOP/s and bandwidth {{=w}} bytes/s. An operation has intensity {{=i}} FLOPs per byte. What is its roofline rate ceiling, in FLOP/s?"
-    answer_expr: min(200, i*w)
+    prompt: "A toy device has a peak compute rate of 200 FLOP/s and a memory bandwidth of {{=w}} bytes/s. A workload has an arithmetic intensity of {{=i}} FLOPs per byte. What is the most work the roofline model allows in two seconds, in FLOPs?"
+    answer_expr: 2 * min(200, i*w)
     tolerance: { abs: 0.000001 }
     common_wrong:
-      - answer_expr: "max(200, i*w)"
+      - answer_expr: "2 * max(200, i*w)"
         category: misapplied_technique
-        feedback: The lower of the two rates is the ceiling; the GPU must respect both limits.
-    solution: 'Memory supports ${{=i}}\times{{=w}}={{=i*w}}$ FLOP/s. The smaller of this rate and 200 FLOP/s is ${{=min(200, i*w)}}$ FLOP/s.'
+        feedback: The GPU must respect both limits, so use the lower rate for the two seconds.
+    solution: 'Memory supports ${{=i}}\times{{=w}}={{=i*w}}$ FLOP/s. The lower of that rate and 200 FLOP/s is ${{=min(200, i*w)}}$ FLOP/s, which allows up to ${{=2 * min(200, i*w)}}$ FLOPs in two seconds.'
   - id: aip-compute-rate
     dimension: math
     type: numeric
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A toy GPU peaks at 180 FLOP/s with 30 bytes/s of memory bandwidth. An operation has intensity 9 FLOPs per byte. What is its roofline ceiling in FLOP/s?
-    answer: 180
+    prompt: A toy GPU peaks at 180 FLOP/s and has a memory bandwidth of 30 bytes/s. An operation does 540 FLOPs at an arithmetic intensity of 9 FLOPs per byte. What is the shortest time in seconds that the roofline model allows for this operation?
+    answer: 3
     tolerance: { abs: 0.000001 }
     common_wrong:
-      - answer: 270
+      - answer: 2
         category: misapplied_technique
-        feedback: Memory can support that rate, but the arithmetic units peak at 180 FLOP/s.
-    solution: 'Memory supports $9\times30=270$ FLOP/s. The smaller ceiling is 180 FLOP/s, so the model predicts a compute-bound operation.'
+        feedback: Two seconds uses the faster rate that memory can support. The arithmetic units can do at most 180 FLOPs each second.
+    solution: 'Memory supports $9\times30=270$ FLOP/s, so the compute ceiling of 180 FLOP/s is the tighter limit. At that rate, 540 FLOPs take $540/180=3$ seconds.'
   - id: aip-equality
     dimension: conceptual
     type: mc

@@ -159,7 +159,7 @@ knowledge_points:
 
       A real buffer holds moves from many runs, or episodes. One record can appear in several minibatches. The 2015 DQN paper kept the last million records and drew minibatches of 32.
 
-      Does a record go stale if the policy changes? The reward and next state still show what happened when that action was taken. Q-learning aims for the best estimate of what to do next, not an estimate of what the old policy did next.
+      If only the policy changes, a replay record still shows a possible outcome for its state and action. Q-learning aims for the best estimate of what to do next, not an estimate of what the old policy did next.
 
       ### When the episode ends
 
@@ -269,7 +269,7 @@ knowledge_points:
 
       $$y=r+\gamma\max_{a'}Q(s',a';\theta^-).$$
 
-      At regular intervals we copy the trained weights into the target network. Until the next copy, each record keeps the same target. The 2015 DQN copied after every $10{,}000$ parameter updates.
+      At regular intervals we copy the trained weights into the target network. Until the next copy, each record keeps the same target. The 2015 DQN paper reports a copy interval of $10{,}000$ parameter updates.
 
       The target network changes only when we copy. A longer copy interval keeps targets steady for longer, but delays incorporating what the online network has learned.
     worked: |
@@ -348,7 +348,7 @@ knowledge_points:
 
       Pick actions in the game with the online network. The frozen copy is only for targets, so acting with it could ignore improvements made since the last copy.
 
-      The 2015 study used the same setup to train separate agents for 49 Atari 2600 games. In a game showing a moving ball, one snapshot can't tell you which way it is going. The network combined four recent game images after processing them. The study filled the replay buffer with $50{,}000$ frames before learning, then took a gradient step for every four chosen actions.
+      The 2015 study used the same setup to train separate agents for 49 Atari 2600 games. In a game showing a moving ball, one snapshot can't tell you which way it is going. The network combined four recent game images after processing them. The study collected $50{,}000$ frames with random play before learning, then took one gradient step for every four chosen actions.
 
       ### Targets for a whole minibatch
 
@@ -443,7 +443,7 @@ knowledge_points:
       - dqnl-robot-arm
 final: dqn-explain-stability
 summary: |
-  - A Q-network takes a state and outputs one Q-value per action. DQN reduces the squared error between the chosen action's online prediction and a fixed target.
+  - A Q-network takes a state and outputs one Q-value per action. In our examples, DQN uses squared error between the chosen action's online prediction and a fixed target.
   - Experience replay trains on random minibatches from a buffer. It helps mix experiences and lets the agent reuse data. A separate target network holds a given transition's target steady between copies. Both help stabilise DQN.
   - The target is $y=r+\gamma\,(1-\text{terminated})\max_{a'}Q(s',a';\theta^-)$. Leave out the next-state value when the game ends. If an external timer stops the run, use the state the action reached before the reset. Only the online network gets gradient updates.
 

@@ -222,7 +222,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A target model's KV cache holds the first {{=n}} tokens of a reply. Token {{= n + 1 }} was chosen on the previous pass. A draft proposes 4 guesses. The target accepts the first {{=a}} and replaces the next guess with its own token. How many tokens' keys and values should the cache hold when the round ends?"
+    prompt: "A target model's KV cache holds the prompt and the first {{=n}} reply tokens. The previous pass chose reply token {{= n + 1 }}. A draft proposes four guesses. The target accepts the first {{=a}} and replaces the next guess with its own token. At the end of the round, how many reply tokens have keys and values in the cache? Exclude prompt tokens."
     params:
       n: { min: 30, max: 60, step: 5 }
       a: { min: 1, max: 3, step: 1 }
@@ -255,7 +255,7 @@ exercises:
     options:
       - {
           id: a,
-          text: The chance that a draft token passes verification.,
+          text: The chance the next guess passes given that all previous guesses passed.,
           correct: true,
           feedback: The estimate treats this chance as constant across positions.,
         }
@@ -273,7 +273,7 @@ exercises:
           category: misunderstood_definition,
           feedback: The draft length is $k$. The acceptance chance is $\alpha$.,
         }
-    solution: The acceptance rate $\alpha$ is a draft token's probability of passing verification.
+    solution: In the speed estimate, $\alpha$ is the chance the next guess passes given that all earlier guesses passed. We assume that chance is the same at every position.
   - id: sdp-speed-self-explain
     dimension: conceptual
     type: mc

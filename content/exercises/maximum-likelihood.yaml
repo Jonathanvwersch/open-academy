@@ -120,12 +120,13 @@ exercises:
     difficulty: 3
     est_minutes: 4
     prompt: >-
-      A bent coin's flips come up heads, tails, tails. For a guessed heads probability $p$, the likelihood is $L(p)=p(1-p)^2=p-2p^2+p^3$. Use the derivative to find the maximum likelihood estimate of $p$. Give two decimal places.
+      Three independent flips of a bent coin give heads, tails, tails. Their likelihood for an unknown heads probability $p$ is $L(p)=p(1-p)^2$. Use its derivative to find the maximum likelihood estimate of $p$ to two decimal places.
     answer: 0.3333
     tolerance:
       abs: 0.006
-    solution: $L'(p)=1-4p+3p^2=(1-p)(1-3p)$, which is 0 at $p=1$ and $p=1/3$. $L(1)=0$, so the
-      top is at $p=1/3\approx0.33$, the fraction of heads.
+    solution: Expand the likelihood as $p-2p^2+p^3$. Its derivative $(1-p)(1-3p)$ is positive
+      before $p=1/3$ and negative from $1/3$ to $1$. Both endpoints have likelihood zero,
+      so the maximum is at $p=1/3\approx0.33$.
   - id: mle-gripper
     dimension: conceptual
     type: mc
@@ -156,7 +157,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 2
-    prompt: Why does the guess with the largest log-likelihood $\ln L$ also have the largest likelihood $L$?
+    prompt: Why do positive likelihoods $L$ and their log-likelihoods $\ln L$ rank model guesses in the same order?
     options:
       - id: a
         text: $\ln x$ always rises, so a larger likelihood always has a larger log.

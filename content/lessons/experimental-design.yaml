@@ -230,9 +230,9 @@ knowledge_points:
 
     tldr: |
       - Training makes some random choices, so the same run can score a little differently each time.
-      - A random seed is a number that fixes those choices.
-      - We run each model with several seeds and look at how much its scores spread.
-      - A gap larger than both models' spreads, with consistent wins, is stronger evidence.
+      - A random seed lets a random number generator repeat its choices.
+      - We run both models with the same seeds and find the score difference within each pair.
+      - An improvement that repeats across seeds is stronger evidence than a win on a single seed.
     explain: |
       ### The same run, a different score
 
@@ -287,9 +287,9 @@ knowledge_points:
 
       The dots show scores. Use the table to match seeds. A model's **spread** is its largest score minus its smallest. For N it is $410-390=20$.
 
-      Removing age raises the mean by 5, below both models' spreads, and improves the score on seed 2. Removing bedrooms raises the mean by 35, above both models' spreads, and worsens every seed.
+      To compare two models, subtract their scores within each seed. Those two scores came from the same split, so this comparison controls for differences between splits. Removing age raises the mean error by 5, but on seed 2 it improves the score. Removing bedrooms raises the mean error by 35 and makes the score worse on every seed.
 
-      This spread check is a rough rule of thumb, not a formal probability test. Calculate each model's spread separately. A gap that exceeds both spreads is stronger evidence if one model also wins on all or nearly all seeds. This rule can miss small, consistent gains; when results are close, run more seeds, check the per-seed differences, or report no clear difference.
+      Even if each model's scores vary widely, the difference between them can be steady. Look at the size and direction of the paired differences. With only three seeds, these results describe the runs we tried. More paired runs would give us a clearer picture of how well the improvement holds up.
 
       Be careful not to report the best seed. The luckiest of several runs makes a model look better than a typical run of it would be.
     worked: |
@@ -312,9 +312,7 @@ knowledge_points:
          | No age | 425 - 385 | 40 |
          | No bedrooms | 450 - 420 | 30 |
 
-      5. **Compare each mean with N's mean.** The age gap is 405 - 400 = 5. The bedrooms gap is 435 - 400 = 35. Compare 5 with spreads 20 and 40, and 35 with spreads 20 and 30.
-
-      6. **Check matching seeds.** Subtract N's score in each row.
+      5. **Compare matching seeds.** Subtract N's score in each row. A positive difference means the ablation has higher error on that seed.
 
          | Seed | No age minus N | No bedrooms minus N |
          | --- | --- | --- |
@@ -322,7 +320,7 @@ knowledge_points:
          | 2 | -5 | 30 |
          | 3 | 15 | 40 |
 
-      Keeping bedrooms wins on all three seeds. Removing age wins on one and loses on two, so its effect is unclear. We still need repeated comparisons with the size-only baseline and the distance ablation before choosing the final model. After choosing, score it once on the 150 test sales.
+      The mean of the paired differences is 5 without age and 35 without bedrooms. These are also the differences between the models' means. Keeping bedrooms wins on all three seeds. Removing age wins on one and loses on two, so its effect is unclear. We still need repeated comparisons with the size-only baseline and the distance ablation before choosing the final model. After choosing, score it once on the 150 test sales.
     problems:
       - ed-seeds-basics
       - edp-seeds-self-explain
@@ -337,6 +335,6 @@ summary: |
   - A baseline is a reference model fitted on the same training data and scored on the same validation data as a new model. Compare with the simplest sensible model and the previous best. Count a win over the previous best as an improvement to check further.
   - A controlled experiment changes only the thing being tested. Keep the data split, the training length and the tuning effort the same, choose hyperparameters on the validation set and score the final model once on the test set.
   - An ablation removes one part of a method at a time, keeps everything else the same and measures the rise in error: $\text{rise}=\text{error without the part}-\text{error of the full model}$.
-  - A random seed fixes a run's random choices. Compare models on matching seeds. Calculate each model's spread separately. A mean gap larger than both spreads, with consistent wins, is stronger evidence of an improvement.
+  - A random seed lets a random number generator repeat its choices. Compare models on matching seeds and examine the size and direction of the score differences within each pair.
 
   **Next:** Images as tensors shows how a picture becomes a grid of numbers. This gives us new inputs whose effects we can test with these comparisons.

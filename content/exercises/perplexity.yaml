@@ -291,7 +291,7 @@ exercises:
     role: review
     difficulty: 2
     est_minutes: 1
-    prompt: A model assigns every true next token in a four-token error message probability $1/3$. What is its perplexity on those four scored tokens?
+    prompt: Given starting text, a model scores a four-token error message that follows it. The model gives each true next token probability $1/3$ using the text before it. What is its perplexity on the four scored tokens?
     answer: 3
     tolerance: { abs: 0.000001 }
     solution: The message has probability $(1/3)^4$. The fourth root of its reciprocal is $3$.

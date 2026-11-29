@@ -12,7 +12,6 @@ where_this_fits: |
 
   A game agent doesn't need to know the odds or rewards in advance. It updates its estimate using the outcome it observes.
 
-  The usual guarantee for this table assumes infinitely many visits to every state-action pair. For each pair, the update rates must sum without bound, while their squares must have a finite sum.
 knowledge_points:
   - id: ql-q-table
     key_prereqs: [value-functions, mdp]
@@ -374,4 +373,4 @@ summary: |
   - Positive $\varepsilon$ gives every available action a chance in states the agent visits. The behavior policy collects experience; Q-learning uses a greedy target and is off-policy.
   - The convergence guarantee assumes finitely many states and actions, fixed bounds on rewards and $\gamma<1$. Keep updating every entry. For each one, the rates must add up without bound but their squares must have a finite sum. A finite run doesn't show these conditions hold forever.
 
-  **Next:** The exploration lesson looks at how much an agent should explore. Deep Q-learning shows how to predict action values when there are too many states for a table.
+  **Next:** We'll see what changes when the target uses the action the agent actually chooses next.

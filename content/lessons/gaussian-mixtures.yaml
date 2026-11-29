@@ -141,7 +141,7 @@ knowledge_points:
 
       The **maximisation step**, or **M-step**, refits weights, means and variances. Keep the E-step shares fixed, even as the parameters change.
 
-      Write $x_i$ for observed score $i$ and $r_{ik}=r_k(x_i)$ for bell $k$'s share of it. If we knew the bell, the density of picking that bell and drawing the score would be $w_k g_k(x_i)$. Since we don't, average the logs of these joint densities using the fixed shares. Sum over all $N$ scores to get the **expected log-likelihood**, which the M-step maximises. Step 4 shows why this helps the fit.
+      Write $x_i$ for observed score $i$ and $r_{ik}=r_k(x_i)$ for bell $k$'s share of it. If we knew the bell, the density of picking that bell and drawing the score would be $w_k g_k(x_i)$. Average the logs of these joint densities using the fixed shares, then sum over all $N$ scores. This gives the **expected complete-data log-likelihood**. The complete data would include both the scores and which bell produced each one. The M-step varies the mixture parameters to maximise this sum.
       $$\sum_{i=1}^{N}\sum_{k=1}^{K}r_{ik}\ln(w_k g_k(x_i)).$$
 
       ### Count each bell's share of the data
@@ -153,7 +153,7 @@ knowledge_points:
 
       ### Find the new centre and spread
 
-      At fixed variance, the centre appears only in the Gaussian exponent. Maximising the expected log-likelihood therefore means minimising the weighted squared distances. The slope in $\mu_k$ is $2\sum_i r_{ik}(\mu_k-x_i)$. Set it to zero to get the weighted mean:
+      At fixed variance, the centre appears only in the Gaussian exponent. Maximising the expected complete-data log-likelihood means minimising the sum of weighted squared distances. That sum has slope $2\sum_i r_{ik}(\mu_k-x_i)$ with respect to $\mu_k$. Set the slope to zero to get the weighted mean.
       $$\mu_k^{\rm new}=\frac{\sum_{i=1}^N r_{ik}x_i}{C_k}.$$
       Equal positive shares give the ordinary mean. Now fix the new centre. Let $v=\sigma_k^2$ and let $S$ be the weighted sum of squared distances. Taking logs turns the Gaussian's $1/\sqrt v$ into $-\ln(v)/2$. The exponent supplies the other term. Together the terms that depend on $v$ are
       $$-\frac{C_k\ln v}{2}-\frac{S}{2v}.$$
@@ -222,9 +222,9 @@ knowledge_points:
 
       The current weights and variances are positive, so every old share $r_{ik}$ is positive. Divide each proposed weighted height $w_k g_k(x_i)$ by its old share. Multiply each ratio by that share and add. The shares cancel, leaving $p(x_i)$. The log curve bends down, so the log of a weighted average is at least the weighted average of the logs (Jensen's inequality). Sum the latter over scores to get a **lower bound** on $\ell$:
       $$\sum_{i=1}^{N}\sum_{k=1}^{K}r_{ik}\ln\frac{w_k g_k(x_i)}{r_{ik}}.$$
-      Before refitting, the E-step makes all the ratios at $x_i$ equal to $p(x_i)$, so the bound equals $\ell$. The bound adds terms $-r_{ik}\ln r_{ik}$ to the expected log-likelihood. Those terms stay fixed. An exact M-step can only raise or keep the bound, and the new $\ell$ is still at least that bound.
+      Before refitting, the E-step makes all the ratios at $x_i$ equal to $p(x_i)$, so the bound equals $\ell$. The bound adds terms $-r_{ik}\ln r_{ik}$ to the expected complete-data log-likelihood. Those terms stay fixed. An exact M-step can only raise or keep the bound, and the new $\ell$ is still at least that bound.
 
-      This assumes exact responsibilities and a refit that maximises the expected log-likelihood within the model. Stop when the gain in one round falls below a small cutoff you choose.
+      This assumes exact responsibilities and a refit that maximises the expected complete-data log-likelihood within the model. Stop when the gain in one round falls below a small cutoff you choose.
 
       ### Limitations
 

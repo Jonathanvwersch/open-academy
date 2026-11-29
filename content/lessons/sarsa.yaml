@@ -90,7 +90,7 @@ knowledge_points:
 
       With exploration, Finish gives $4$ points and Send averages $3$, as we'll calculate below. If Review always chooses Pro, Send gives $6$ and beats Finish.
 
-      In Sutton and Barto's cliff-walking game, exploratory moves near the edge can incur a large penalty, so SARSA learns a safer path under ongoing epsilon-greedy exploration. If exploration gradually goes to zero, every state and action pair keeps being visited, and the learning rate decreases appropriately, both methods converge to an optimal policy (Example 6.6, with the conditions in Sections 6.4–6.5).
+      In Sutton and Barto's cliff-walking example, exploration near the cliff can incur a large penalty, so SARSA learns a safer path. In finite discounted tasks with bounded rewards, its estimates can converge to the optimal values. The policy must become greedy in the limit, visit every state-action pair infinitely often and use the step sizes described in the Q-learning lesson. Q-learning uses greedy targets even with continued exploration.
     worked: |
       Let's compare the targets for sending this draft to review with reward $0$ and discount $1$. Pro is worth $6$, Lite is worth $-6$, and the routing agent explores uniformly with probability $0.5$; otherwise it chooses Pro.
 

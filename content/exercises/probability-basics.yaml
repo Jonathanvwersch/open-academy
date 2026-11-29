@@ -592,7 +592,15 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "Of ${{=above_and_many + not_above_and_many + 10}}$ house sales, ${{=above_and_many + not_above_and_many}}$ received at least two offers. Of those, ${{=above_and_many}}$ sold above asking. Among sales with fewer than two offers, 4 sold above asking and 6 did not. Estimate the probability of selling above asking given at least two offers."
+    prompt: |
+      An estate agent records the following house sales.
+
+      | Offers | Sold above asking | Sold at or below asking |
+      | --- | ---: | ---: |
+      | Fewer than two | $4$ | $6$ |
+      | At least two | ${{=above_and_many}}$ | ${{=not_above_and_many}}$ |
+
+      From these sales, estimate the probability that a house sells above asking given that it receives at least two offers.
     hints: ["Divide the above-asking count by all houses that meet the condition."]
     solution: "Conditioning on at least two offers restricts the population to ${{=above_and_many + not_above_and_many}}$ sales. The ${{=above_and_many}}$ above-asking sales in that group give ${{=above_and_many}}/{{=above_and_many + not_above_and_many}}={{=above_and_many / (above_and_many + not_above_and_many)}}$."
     answer_expr: "above_and_many / (above_and_many + not_above_and_many)"

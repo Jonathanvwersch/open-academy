@@ -285,7 +285,7 @@ exercises:
     role: "practice"
     difficulty: 2
     est_minutes: 2
-    prompt: "For three model scores, a single Gaussian component has responsibilities $0.25$, $0.5$ and $0.15$. What is that component’s new mixture weight?"
+    prompt: "One component of a Gaussian mixture has responsibilities $0.25$, $0.5$ and $0.15$ for three model scores. What is that component’s new mixture weight?"
     solution: "Its effective count is $0.9$ across three observations. The new weight is $0.9/3=0.3$."
     answer: 0.3
     tolerance: { abs: 0.000001 }
@@ -623,7 +623,7 @@ exercises:
     difficulty: 1
     est_minutes: 1
     prompt: "In one or two sentences, define the M-step for a Gaussian mixture. Say what stays fixed and which parameters are chosen."
-    solution: "The M-step holds the responsibilities fixed. It chooses weights, means and variances that maximise the expected log-likelihood, averaging over component choices using those responsibilities."
+    solution: "The M-step holds the responsibilities fixed. It chooses weights, means and variances that maximise the expected complete-data log-likelihood, averaging over component choices using those responsibilities."
     knowledge_point: "gmm-refit"
     rubric:
       - id: "point-1"
@@ -631,10 +631,10 @@ exercises:
         weight: 1
         required: true
       - id: "point-2"
-        criterion: "Identify weights, means and variances as the parameters chosen to maximise the expected log-likelihood."
+        criterion: "Identify weights, means and variances as the parameters chosen to maximise the expected complete-data log-likelihood."
         weight: 1
         required: true
-    exemplar: "The M-step holds the responsibilities fixed. It chooses weights, means and variances that maximise the expected log-likelihood, averaging over component choices using those responsibilities."
+    exemplar: "The M-step holds the responsibilities fixed. It chooses weights, means and variances that maximise the expected complete-data log-likelihood, averaging over component choices using those responsibilities."
   - id: "gmm-fit-contrast"
     dimension: "conceptual"
     type: "mc"
@@ -662,7 +662,7 @@ exercises:
     role: "recall"
     difficulty: 1
     est_minutes: 0.5
-    prompt: "For two observed scores `x` and `y`, a Gaussian component has fixed responsibilities `a` and `b` in the same order. Type the updated mean using `x`, `y`, `a` and `b`. Use `*` for multiplication."
+    prompt: "For two observed scores `x` and `y`, a Gaussian component has fixed responsibilities `a` and `b` in the same order. Their sum is positive. Type the updated mean using `x`, `y`, `a` and `b`. Use `*` for multiplication."
     solution: "Each score enters weighted by its responsibility. Divide their weighted sum by the sum of the responsibilities."
     knowledge_point: "gmm-refit"
     answer: "(a*x+b*y)/(a+b)"

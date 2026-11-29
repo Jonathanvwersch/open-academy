@@ -146,7 +146,7 @@ knowledge_points:
       Average the reward plus discounted next-state estimate over the possible outcomes of action $a$ in state $s$. Then $\max_a$ takes the largest action score. Each sweep reads only the previous table.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 150" aria-label="Draft starts at 0 and rises to 2 on sweep one and 3 on sweep two. Checked starts at 0 and rises to 6 on sweep one, then stays at 6. An arrow leads from Checked's 6 on sweep one to Draft's 3 on sweep two.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 150" aria-label="Draft starts at 0 and rises to 2 on sweep one and 3 on sweep two. Checked starts at 0 and rises to 6 on sweep one, then stays at 6. An arrow leads from the value 6 for Checked on sweep one to the value 3 for Draft on sweep two.">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" fill="#171717" text-anchor="middle">
       <text x="151" y="27">Start</text><text x="248" y="27">Sweep 1</text><text x="353" y="27">Sweep 2</text>
       <text x="52" y="68">Draft</text><text x="151" y="68">0</text><text x="248" y="68">2</text><text x="353" y="68">3</text>

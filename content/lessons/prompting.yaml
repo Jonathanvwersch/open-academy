@@ -94,7 +94,7 @@ knowledge_points:
       Our zero-shot review prompt said what to do but not how the answer should look. We can show the model instead of telling it. Before the new review we add reviews that are already labelled, each written in exactly the form we want back. The picture shows two of them, followed by the new review in orange.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" aria-label="A prompt drawn as a stack of four boxes inside a bracket labelled context window. From top: a grey instruction box, two blue demonstration boxes, the first with Review Boring and far too long and Sentiment negative, the second with Review I loved every minute and Sentiment positive, then an orange new input box with Review The film was a delight and Sentiment with no label. An arrow leads from the orange box to a green box holding the model's continuation positive.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" aria-label="A prompt drawn as a stack of four boxes inside a bracket labelled context window. From top: a grey instruction box, two blue demonstration boxes, the first with Review Boring and far too long and Sentiment negative, the second with Review I loved every minute and Sentiment positive, then an orange new input box with Review The film was a delight and Sentiment with no label. An arrow leads from the orange box to a green box holding the continuation from the model, positive.">
         <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
           <rect x="40" y="10" width="380" height="40" rx="6" fill="#d4d4d4"/>
           <text x="52" y="35">Decide whether each review is positive or negative.</text>
@@ -186,7 +186,7 @@ knowledge_points:
     tldr: |
       - When the possible answers are known, we can ask how likely each one is instead of letting the model write freely.
       - An answer's probability is the product of its tokens' next-token probabilities.
-      - Longer answers multiply more numbers below one, so we compare the average of the tokens' logarithms instead.
+      - The raw product can favour shorter answers, so we can compare the average log probability per token.
     explain: |
       ### Scoring each answer
 
@@ -227,7 +227,7 @@ knowledge_points:
       2. **Multiply the two-token answer's probabilities.** Its product is smaller, so comparing products would choose "great".
          $$p(\text{not great}\mid x)=0.5\times0.4=0.2$$
 
-      3. **Average the two-token answer's logarithms.** An average doesn't shrink just because it has more terms, so the extra token no longer counts against the answer.
+      3. **Average the two-token answer's logarithms.** An average compares the typical log probability of a token in each candidate. Adding a token changes the average according to that token’s probability.
          $$s_{\text{not great}}=\frac{\ln0.5+\ln0.4}{2}\approx\frac{-0.69-0.92}{2}\approx-0.80$$
 
       The per-token score chooses "not great", which suits this review. The probability product ranks "great" higher because it measures the chance of the entire token sequence.
@@ -312,7 +312,7 @@ final: pr-explain-prompt
 summary: |
   - A prompt is the start of a language model's input. Prompting specifies a task in that text so that the continuation is the answer, and a zero-shot prompt does it with an instruction or cue and no solved examples.
   - A few-shot prompt places $K$ demonstrations, each an input and its correct output, before the new input. They show the task and the answer format, and the model uses them in context during the forward pass with no weight updates, within the limit $I+Kd+q+a\le n_{\text{ctx}}$.
-  - To choose among known answers, compute each answer's probability as the product of its tokens' next-token probabilities. Because that favours short answers, compare the per-token score $s=\frac{1}{m}\sum_{j}\ln p(y_j\mid x,y_1,\dots,y_{j-1})$ instead.
+  - To choose among known answers, compute each answer's probability as the product of its tokens' next-token probabilities. A raw product can favour shorter answers. To reduce that length effect, compare the per-token score $s=\frac{1}{m}\sum_{j}\ln p(y_j\mid x,y_1,\dots,y_{j-1})$ instead.
   - Prompt results can change with wording and example order, and long prompts cost more when their prefixes cannot be reused. Measure accuracy on held-out examples and watch for benchmark contamination.
 
   **Next:** Document retrieval puts relevant documents into the prompt so that the model can answer from information it never saw in training.

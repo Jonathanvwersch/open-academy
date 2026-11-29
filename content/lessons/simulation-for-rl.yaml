@@ -117,7 +117,7 @@ knowledge_points:
     explain: |
       ### The loop
 
-      We can now restart the level and take a step in it. To run whole episodes, the agent also needs a rule for choosing an action in each state. Reinforcement learning calls this rule a **policy**. Later lessons are about finding good policies, so here we'll use simple fixed ones, such as "always move right".
+      We can now restart the level and take a step in it. To run whole episodes, the agent needs a rule for choosing an action in each state. Reinforcement learning calls this rule a **policy**. We'll use fixed policies such as "always move right" so we can focus on how the loop works.
 
       Running an episode starts with a call to `reset()`. The policy picks an action using the first observation. The loop calls `step(action)`, adds the reward, and uses the new observation to pick again unless the episode ended.
 

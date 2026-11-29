@@ -4,7 +4,7 @@ objective: |
   **Goal:** shrink a trained classifier by pruning its smallest weights and retraining, tell which pruning patterns actually run faster, and train a smaller student model on a teacher's temperature-softened probabilities.
 recap:
   - concept: inference-metrics
-    text: "Each 16-bit weight takes 2 bytes. With one request, each output token reads all the weights once. Read time is weight bytes divided by bytes read per second, so fewer bytes shorten the inter-token latency (ITL)."
+    text: "In the weights-only estimate for one decoding request, the model reads its weights once per output token. Reading fewer weight bytes can shorten the gap between tokens when those reads set the pace."
   - concept: classification-softmax
     text: "Softmax turns a vector of scores $z$, also called logits, into probabilities $p_k=e^{z_k}/\\sum_j e^{z_j}$. Multiclass cross-entropy is $-\\ln p_{\\text{true}}$, and its gradient with respect to the logits is $p-y$, where $y$ is the one-hot label."
 where_this_fits: |
@@ -181,7 +181,7 @@ knowledge_points:
 
       ### A fixed pattern in between
 
-      **2:4 sparsity** requires at least two zeros in every group of four consecutive weights along a row. Keeping the two largest weights by magnitude meets that limit. Each group stores two values and two 2-bit positions. With 16-bit weights, that takes $2\times16+2\times2=36$ bits, down from $64$. The NVIDIA A100 GPU can use these positions to skip the zeros and process eligible matrix products at up to twice its usual arithmetic rate. NVIDIA measured up to a $1.6$-fold speedup on individual BERT-Large matrix products. The rest of the model still takes time. [NVIDIA's benchmark](https://developer.nvidia.com/blog/?p=22602)
+      **2:4 sparsity** divides each row into non-overlapping groups of four weights and requires at least two zeros in each group. Keeping the two largest weights by magnitude meets that limit. A simple encoding stores two values and two 2-bit positions per group. With 16-bit weights, that takes $2\times16+2\times2=36$ bits, down from $64$. The NVIDIA A100 GPU can skip the zeros in eligible matrix products, with up to twice the arithmetic throughput. NVIDIA measured up to a $1.6$-fold speedup on individual BERT-Large matrix products. The rest of the model still takes time. [NVIDIA's benchmark](https://developer.nvidia.com/blog/?p=22602)
     worked: |
       Let's choose which neuron to remove from a layer of 3 neurons with 3 inputs, ranking each row of the weight matrix by the sum of its weights' sizes. The layer's 3 outputs feed a next layer, which therefore reads 3 inputs.
       $$W=\begin{pmatrix}0.5&-0.4&0.3\\0.1&-0.2&0.1\\-0.6&0.2&0.4\end{pmatrix}$$
@@ -199,7 +199,7 @@ knowledge_points:
 
       4. **Shrink the next layer.** The next layer's weight matrix has one row per next-layer neuron and one column per output of this layer, so its column 2 holds the weights that multiply neuron 2's output. That column is deleted, so the next layer now takes 2 inputs instead of 3.
 
-      Neuron 2's weights were all $0.2$ or less in size, so for inputs of similar size its output tends to be small, and the next layer loses little without it. The whole layer is now a smaller ordinary matrix.
+      The whole layer is now a smaller dense matrix. The row score gives us a candidate to remove. To find out how much the model relied on that neuron, test its predictions after pruning.
 
       In Python, `sum(abs(w) for w in row)` adds up the sizes of the weights in a row, and `round(v, 2)` rounds to 2 decimal places. `sizes.index(m)` gives the position, counting from 0, of the first item equal to `m`, and `enumerate(W)` pairs each row with its position.
 
@@ -230,11 +230,11 @@ knowledge_points:
     explain: |
       ### Learning from another model's outputs
 
-      Distillation trains a separate, smaller model instead of cutting the one we have. **Knowledge distillation** trains a small model, the **student**, to match the output probabilities of a larger trained model, the **teacher**. The teacher's probabilities used as training targets are called **soft targets**, and the one-hot labels are **hard targets**.
+      **Knowledge distillation** trains a model, the **student**, to match the output probabilities of a trained model, the **teacher**. We use a smaller student to save work at inference. The teacher's probabilities are **soft targets**. The one-hot labels are **hard targets**.
 
       Soft targets carry more than the answer. In the 2015 paper introducing it, Hinton et al. point out that an image of a BMW car may get a tiny probability of being a garbage truck, and a far tinier one of being a carrot. Those small values record which classes the teacher finds alike. A truck looks more like a car than a carrot does, and the one-hot label "car" never says so.
 
-      Take an image classifier whose teacher gives the logits $(4,2,0)$ for car, truck and carrot. Softmax gives about $(0.87,0.12,0.02)$. Hinton et al. point out that a value this close to zero, like the carrot's $0.02$, has very little influence on the student's training loss, so the student would learn little about how truck and carrot compare.
+      Take teacher logits $(4,2,0)$ for car, truck and carrot. Softmax gives about $(0.87,0.12,0.02)$. The carrot's small probability has little influence on the student's loss, so the student learns little about that class.
 
       ### Temperature
 
@@ -242,7 +242,7 @@ knowledge_points:
 
       $$q_i=\frac{e^{z_i/T}}{\sum_j e^{z_j/T}}$$
 
-      Here $z_i$ is the logit of class $i$ and $q_i$ is its probability. At $T=1$ this is the ordinary softmax. A higher temperature shrinks the gaps between the logits, so the probabilities move closer to equal:
+      Here $z_i$ is the logit of class $i$ and $q_i$ is its probability. At $T=1$ this is the ordinary softmax. A higher temperature shrinks the gaps between the logits, so the probabilities move closer to equal. The table rounds each probability separately, so a row can add up to slightly more or less than 1.
 
       | $T$ | car | truck | carrot |
       |---|---|---|---|
@@ -333,9 +333,9 @@ knowledge_points:
 
       Each input in the **transfer set**, which can simply be the teacher's training data, is fed to both models, and both divide their logits by the same temperature $T$. This gives the teacher's soft targets $p_i$ and the student's probabilities $q_i$ for each class $i$. The **soft loss** is the cross-entropy of the student's probabilities against the teacher's, $H(p,q)=-\sum_i p_i\ln q_i$, which is smallest when $q$ matches $p$.
 
-      When the true labels are known, Hinton et al. add the **hard loss**, the ordinary cross-entropy $-\ln q_{\text{true}}$, using the student's probabilities at $T=1$ because that is how the student will run after training. The **distillation loss** weights the two with a number $\alpha$ between 0 and 1, and multiplies the soft loss by $T^2$ for a reason we'll see next:
+      When the true labels are known, Hinton et al. add the **hard loss**, the ordinary cross-entropy using the student's probability $q_{\text{true},1}$ of the true class at temperature 1. The subscript 1 marks the temperature the student will use after training. The **distillation loss** blends the two losses with a weight $\alpha$ between 0 and 1. It also multiplies the soft loss by $T^2$.
 
-      $$L=\alpha\,T^2\,H(p,q)+(1-\alpha)\left(-\ln q_{\text{true}}\right)$$
+      $$L=\alpha\,T^2\,H(p,q)+(1-\alpha)\left(-\ln q_{\text{true},1}\right)$$
 
       ### Why multiply by the temperature squared
 
@@ -382,8 +382,8 @@ knowledge_points:
 final: prn-explain
 summary: |
   - Magnitude pruning keeps a weight $w$ when $|w|\ge\tau$ and removes it otherwise. Retraining the kept weights can recover accuracy. Han et al. cut AlexNet from 61 million to 6.7 million weights this way.
-  - Scattered zeros in a dense matrix are still read and multiplied. Structured pruning removes whole rows, leaving a smaller dense matrix, and 2:4 sparsity keeps 2 of every 4 weights in a fixed pattern that some GPUs can skip.
+  - Scattered zeros in a dense matrix are still read and multiplied. Structured pruning can remove whole rows to leave a smaller dense matrix. With 2:4 sparsity, at most two weights in each group of four are nonzero. Some GPUs can skip the zeros.
   - Knowledge distillation trains a small student to match a large teacher's soft targets, computed with temperature $q_i=e^{z_i/T}/\sum_j e^{z_j/T}$; a higher $T$ gives softer probabilities with the same order.
-  - The distillation loss is $L=\alpha\,T^2\,H(p,q)+(1-\alpha)(-\ln q_{\text{true}})$. After training, the student can make predictions on its own.
+  - The distillation loss is $L=\alpha\,T^2\,H(p,q)+(1-\alpha)(-\ln q_{\text{true},1})$. The soft loss uses temperature $T$. The hard loss uses the student's true-class probability at temperature 1. After training, the student can make predictions on its own.
 
   **Next:** Review the inference techniques by asking which ones change the model, which change how its operations run and which change how requests are grouped.

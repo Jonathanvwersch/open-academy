@@ -8,7 +8,7 @@ exercises:
     difficulty: 1
     est_minutes: 2
     prompt: >-
-      In a continuous-action reinforcement learning task, what does a Gaussian policy $\pi_\theta(a\mid s)$ output for a given state $s$?
+      In a task with a continuous action $a$, which quantities specify a Gaussian policy's action distribution in state $s$?
     options:
       - id: a
         text: A mean $\mu_\theta(s)$ and positive standard deviation $\sigma_\theta(s)$ defining a normal density over real-valued actions.

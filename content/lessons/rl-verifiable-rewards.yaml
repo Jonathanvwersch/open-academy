@@ -26,7 +26,7 @@ knowledge_points:
     explain: |
       ### Problems with a known answer
 
-      Some prompts have a right answer that we already know. Take this prompt: "Tom has 3 bags with 4 apples in each. How many apples does he have? End with a line that says Answer: and then the number." The **reference answer** is 12. A program can find the reply's `Answer:` line and compare what follows with 12.
+      Consider this prompt: "Tom has 3 bags of 4 apples. How many apples does he have? Start your final answer line with `Answer:`." The **reference answer** is 12. A program can find the reply's `Answer:` line and compare what follows with 12.
 
       A **verifiable reward** is a reward computed by a program that checks the reply against a reference answer or a set of tests. The program is called a **checker**, or a verifier. Let $x$ be the prompt and $y$ the reply. The usual reward is $1$ when the check passes and $0$ when it fails:
 
@@ -101,7 +101,7 @@ knowledge_points:
     explain: |
       ### Finding the final answer
 
-      In the last step, we scored four replies to the apples prompt by hand. Now we write that checker as a Python function, called the **reward function**. It takes the reply and the reference answer, and it gives back the reward.
+      We can automate the apples example with a Python **reward function**. It takes a reply and a reference answer and returns the reward.
 
       The function does two jobs. First it finds the final answer. It removes whitespace, such as spaces and line breaks, from the ends of the whole reply. Then it searches upward from the last line for one beginning with `Answer:`. It takes just the text after that label, trims both ends of that answer text, and removes any full stops or spaces still at its end. If no line matches, it returns `None`, Python's value for "nothing here".
 
@@ -116,7 +116,7 @@ knowledge_points:
       - **Too strict.** Comparing text means "12.0" doesn't match "12", so a correct reply gets $0$. We keep text comparison here because our references are whole numbers written plainly. A real numerical checker would turn both into numbers before comparing them.
       - **Too forgiving.** A checker that gave $1$ whenever "12" appeared anywhere in the reply would pay for "Answer: 7 or 12 or 20". The policy could then learn to list several numbers instead of solving the problem.
 
-      We take the last `Answer:` line because the model writes its final answer last. Earlier `Answer:` lines can be drafts while it checks its working. Reading from the bottom up finds the final one first.
+      Earlier `Answer:` lines might be drafts, so the checker uses the last one. It ignores unlabelled lines.
 
       A good reward function is strict about the answer itself and forgiving about harmless differences such as spaces and a full stop.
     worked: |
