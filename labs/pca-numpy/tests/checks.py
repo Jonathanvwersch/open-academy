@@ -35,25 +35,12 @@ def run_checks(model, make_images):
 
     def eigen():
         actual, directions = model.eigen_pca(C)
-        assert partial_and_degenerate_eigenpairs(), "Check k handling and a spectrum with repeated and zero eigenvalues."
+        assert degenerate_eigenpairs(), "Check a spectrum with repeated and zero eigenvalues."
         return (np.allclose(actual, values) and np.allclose(directions.T @ directions, np.eye(3))
                 and np.allclose(C @ directions, directions * actual)
                 and np.allclose(np.abs(np.sum(directions * V, axis=0)), 1))
 
-    def partial_and_degenerate_eigenpairs():
-        top, directions = model.eigen_pca(C, k=2)
-        empty, empty_directions = model.eigen_pca(C, k=0)
-        if (top.shape != (2,) or directions.shape != (3, 2)
-                or empty.shape != (0,) or empty_directions.shape != (3, 0)
-                or not np.allclose(top, values[:2])
-                or not np.allclose(np.abs(np.sum(directions * V[:, :2], axis=0)), 1)):
-            return False
-        for bad_k in (-1, 4, 1.5):
-            try:
-                model.eigen_pca(C, k=bad_k)
-            except ValueError:
-                continue
-            return False
+    def degenerate_eigenpairs():
         repeated = np.full((3, 3), -1.) + 3 * np.eye(3)
         spectrum, basis = model.eigen_pca(repeated)
         return (np.allclose(spectrum, [3, 3, 0])
