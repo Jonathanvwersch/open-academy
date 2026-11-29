@@ -590,10 +590,10 @@ exercises:
     difficulty: 3
     est_minutes: 1.5
     prompt: |
-      One code coordinate in a VAE has encoder mean $1$ and standard deviation $2$. The prior is standard Gaussian, and $\ln 4$ is approximately $1.386$. What is the KL penalty using this log value? Round to two decimal places.
-    answer: 1.31
+      One code coordinate in a VAE has encoder mean $1$ and standard deviation $2$. The prior is standard Gaussian. Use $1.386$ for $\ln 4$. The average reconstruction log score is $-2$. What is the negative ELBO? Round to two decimal places.
+    answer: 3.31
     tolerance: { abs: 0.000001 }
-    solution: Square the standard deviation to get variance $4$. The KL is $(1^2+4-1-1.386)/2=1.307$, which rounds to $1.31$.
+    solution: Square the standard deviation to get variance $4$. The KL is $(1^2+4-1-1.386)/2=1.307$. Subtract the average reconstruction log score to get $1.307-(-2)=3.307$, which rounds to $3.31$.
   - id: vaes-review-bug
     dimension: implementation
     type: debug
