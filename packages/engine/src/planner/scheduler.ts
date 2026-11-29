@@ -1,4 +1,3 @@
-import type { Card } from 'ts-fsrs';
 import { Rating, State } from 'ts-fsrs';
 import { orderCourseIdsBySubject } from '../course/course-order.js';
 import { subjectForCourse } from '../course/index.js';
@@ -26,184 +25,49 @@ import {
 import { isLessonRetryReady } from '../lessons/lesson-retry.js';
 import { isDueToday, retrievability, startOfNextCalendarDay } from '../memory/fsrs.js';
 import { implicitRepetition } from '../memory/implicit-repetition.js';
-import type { MasteryRecord } from '../memory/types.js';
 import { masteryRank } from '../memory/types.js';
 import { localDateKey } from '../progress/xp.js';
+import { MULTISTEP_REPEAT_DAYS, SCHEDULER_CONFIG } from './config.js';
+import { adjustedMinutesForLearnerPace } from './minute-budget.js';
+import { mixReviewActivities } from './review-compression.js';
 import type { SessionKind } from './session-budget.js';
+import type {
+  ActivityKind,
+  ActivityReason,
+  Candidate,
+  PlannedActivity,
+  PriorityTerms,
+  ReviewSelectionExplanation,
+  ReviewSelectionResult,
+  SchedulerState,
+  SessionPlan,
+} from './types.js';
 
+export { adjustedMinutesForLearnerPace } from './minute-budget.js';
+export { interleaveReviewExercises, mixReviewActivities } from './review-compression.js';
 export type { SessionKind, SessionPreferences } from './session-budget.js';
 export { sessionBudget } from './session-budget.js';
-
-export type ActivityKind =
-  | 'review'
-  | 'diagnostic'
-  | 'learn'
-  | 'practice'
-  | 'remediate'
-  | 'quick_check'
-  | 'transfer'
-  | 'lab'
-  | 'reflect'
-  | 'teachback'
-  | 'mixed_quiz'
-  | 'paper'
-  | 'multistep';
-
-export const SCHEDULER_CONFIG = {
-  weights: { goal: 1, week_fit: 1, project: 1, unlock: 1, gap: 1, review: 1, cost: 1 },
-  weekday: {
-    reviewBudgetRatio: 0.3,
-    maxNewConcepts: 2,
-    maxActivities: 6,
-    mixedReviewTopics: 3,
-  },
-  repeatWindowDays: 7,
-  consolidationMinutes: 5,
-  multistep: {
-    repeatDays: 30,
-    minimumDueTopics: 2,
-    maxPerSession: 1,
-    extraMinutes: 2,
-  },
-} as const;
-
-export const MULTISTEP_REPEAT_DAYS = SCHEDULER_CONFIG.multistep.repeatDays;
+export type {
+  ActivityKind,
+  ActivityReason,
+  Candidate,
+  PlannedActivity,
+  PriorityTerms,
+  ReviewSelectionExplanation,
+  ReviewSelectionResult,
+  SchedulerState,
+  SessionPlan,
+} from './types.js';
+export { MULTISTEP_REPEAT_DAYS, SCHEDULER_CONFIG };
 
 const RETRY_OVERDUE_DAYS = 2;
 const REVIEW_ROLES = ['review', 'core', 'practice', 'transfer', 'basics'] as const;
 const INDEPENDENT_REVIEW_ROLES = ['transfer', 'review', 'core', 'practice', 'basics'] as const;
 
-export interface PriorityTerms {
-  goal: number;
-  week_fit: number;
-  project: number;
-  unlock: number;
-  gap: number;
-  review: number;
-  cost: number;
-}
-
-export interface ActivityReason {
-  courseId?: string;
-  multistepId?: string;
-  topicIds?: string[];
-  terms: PriorityTerms;
-  summary: string;
-}
-
 export function multistepIdOf(reason: unknown): string | undefined {
   if (typeof reason !== 'object' || reason === null) return undefined;
   const id = (reason as { multistepId?: unknown }).multistepId;
   return typeof id === 'string' ? id : undefined;
-}
-
-export interface PlannedActivity {
-  kind: ActivityKind;
-  conceptId?: string | null;
-  projectId?: string;
-  exerciseIds: string[];
-  plannedMinutes: number;
-  reason: ActivityReason;
-  status?: 'planned' | 'in_progress' | 'completed' | 'skipped';
-}
-
-export interface SchedulerState {
-  topicSpeeds?: Record<string, number>;
-  pendingQuiz?: { plannedMinutes: number };
-  multistepsAllowed?: boolean;
-  timezone?: string;
-  activeCourseId: string | null;
-  studyCourseIds: string[];
-  focusSubjectId?: string;
-  recentLearnMinutesByConcept: Record<string, number>;
-  mastery: MasteryRecord[];
-  cards: Array<{
-    conceptId: string;
-    dimension: MasteryRecord['dimension'];
-    dueAt: string;
-    fsrs?: Card;
-    retrievability?: number;
-  }>;
-  reviewedTodayConceptIds: string[];
-  completedReviewRatingsToday?: Array<{ conceptId: string; rating: number }>;
-  recentAttempts: Array<{
-    conceptId: string;
-    exerciseId: string;
-    dimension?: MasteryRecord['dimension'];
-    correct: number;
-    itemRole: string;
-    createdAt: string;
-  }>;
-  exerciseLastSeen: ReadonlyMap<string, number>;
-  recallAttempts?: Array<{
-    exerciseId: string;
-    correct: number;
-    createdAt: string;
-  }>;
-  remediationFlags: Array<{
-    conceptId: string;
-    targetPrereqId?: string | null;
-    status?: 'open' | 'resolved';
-  }>;
-  projectProgress: Array<{ projectId: string; status: string }>;
-  completedPaperIds: string[];
-  startDate: string;
-  currentProjectId?: string;
-  inProgressConceptId?: string;
-  actualEstimateRatio?: number;
-  usedExerciseIds?: string[];
-  lessonRuns?: Array<{
-    conceptId: string;
-    status: 'in_progress' | 'needs_retry' | 'quiz' | 'completed';
-    startedAt?: string | Date;
-    retryAfter?: string | Date | null;
-  }>;
-  multistepCompletions?: Array<{ multistepId: string; completedAt: string | Date }>;
-}
-
-export interface SessionPlan {
-  activities: PlannedActivity[];
-  reasons: ActivityReason[];
-}
-
-export interface Candidate {
-  activity: PlannedActivity;
-  score: number;
-  adjustedMinutes: number;
-  newConcept: boolean;
-  remediation?: boolean;
-  courseId?: string;
-}
-
-export type ReviewSelectionResult =
-  | 'selected'
-  | 'selected:overdue'
-  | 'covered'
-  | 'not_candidate:reviewedToday'
-  | 'not_candidate:stub'
-  | 'not_candidate:focusFilter'
-  | 'not_candidate:noEligibleExercise'
-  | 'not_candidate:excludedByReplan'
-  | 'rejected:reviewMinuteCap'
-  | 'rejected:budget'
-  | 'rejected:maxActivities'
-  | 'rejected:usesSelectedExercise'
-  | 'rejected:selectedConceptConflict'
-  | 'rejected:other';
-
-export interface ReviewSelectionExplanation {
-  conceptId: string;
-  result: ReviewSelectionResult;
-  coveringConceptId?: string;
-  exerciseIds: string[];
-  exerciseDimensions: string[];
-  candidateMinutes?: number;
-  selectionOrder?: number;
-  reviewMinutes: number;
-  reviewCap: number;
-  usedMinutes: number;
-  budget: number;
-  plannedActivityCount: number;
 }
 
 type ReviewSelectionTrace = {
@@ -1812,153 +1676,6 @@ function packWeekday(
   return { activities: plan, reasons: plan.map((activity) => activity.reason) };
 }
 
-export function mixReviewActivities(selected: Candidate[], content: ContentIndex): Candidate[] {
-  const selectedLearnConcepts = new Set(
-    selected.flatMap((candidate) =>
-      candidate.activity.kind === 'learn' && candidate.activity.conceptId
-        ? [candidate.activity.conceptId]
-        : [],
-    ),
-  );
-  const mergeableReviews = selected.flatMap((candidate, index) =>
-    candidate.activity.kind === 'review' &&
-    candidate.activity.conceptId &&
-    !selectedLearnConcepts.has(candidate.activity.conceptId)
-      ? [{ candidate, index }]
-      : [],
-  );
-  if (mergeableReviews.length < 2) return selected;
-
-  const reviewsByCourse = new Map<string, typeof mergeableReviews>();
-  for (const review of [...mergeableReviews].sort(
-    (left, right) => right.candidate.score - left.candidate.score || left.index - right.index,
-  )) {
-    const courseId = review.candidate.courseId ?? review.candidate.activity.reason.courseId ?? '';
-    const courseReviews = reviewsByCourse.get(courseId) ?? [];
-    courseReviews.push(review);
-    reviewsByCourse.set(courseId, courseReviews);
-  }
-
-  const roundRobinReviews = [];
-  while (true) {
-    let addedReview = false;
-    for (const courseReviews of reviewsByCourse.values()) {
-      const review = courseReviews.shift();
-      if (review) {
-        roundRobinReviews.push(review);
-        addedReview = true;
-      }
-    }
-    if (!addedReview) break;
-  }
-
-  const groupCount = Math.ceil(
-    roundRobinReviews.length / SCHEDULER_CONFIG.weekday.mixedReviewTopics,
-  );
-  const groupSize = Math.floor(roundRobinReviews.length / groupCount);
-  const largerGroups = roundRobinReviews.length % groupCount;
-  const mergedByReview = new Map<Candidate, Candidate>();
-  let offset = 0;
-  for (let groupIndex = 0; groupIndex < groupCount; groupIndex += 1) {
-    const size = groupSize + (groupIndex < largerGroups ? 1 : 0);
-    const group = roundRobinReviews.slice(offset, offset + size);
-    offset += size;
-    const firstReview = group[0]?.candidate;
-    if (!firstReview) continue;
-    const reviews = group.map(({ candidate }) => candidate);
-    const remediationReason = reviews.find(({ activity }) =>
-      activity.reason.summary.includes(' before retrying '),
-    )?.activity.reason.summary;
-    const titles = reviews.map(
-      ({ activity }) =>
-        content.conceptsById.get(activity.conceptId ?? '')?.title ?? activity.conceptId ?? '',
-    );
-    const firstReason = firstReview.activity.reason;
-    const merged: Candidate = {
-      activity: {
-        kind: 'review',
-        conceptId: null,
-        exerciseIds: interleaveReviewExercises(
-          reviews.map(({ activity }) => ({
-            topicId: activity.conceptId ?? '',
-            exerciseIds: activity.exerciseIds,
-          })),
-        ),
-        plannedMinutes: reviews.reduce(
-          (minutes, review) => minutes + review.activity.plannedMinutes,
-          0,
-        ),
-        reason: {
-          topicIds: reviews.flatMap(({ activity }) =>
-            activity.conceptId ? [activity.conceptId] : [],
-          ),
-          terms: {
-            ...firstReason.terms,
-            review: Math.max(...reviews.map((review) => review.activity.reason.terms.review)),
-          },
-          summary: remediationReason ?? `Mixed review: ${titles.join(', ')}.`,
-        },
-      },
-      score: Math.max(...reviews.map((review) => review.score)),
-      adjustedMinutes: reviews.reduce((minutes, review) => minutes + review.adjustedMinutes, 0),
-      newConcept: false,
-    };
-    for (const review of reviews) mergedByReview.set(review, merged);
-  }
-
-  const result: Candidate[] = [];
-  const emitted = new Set<Candidate>();
-  for (const candidate of selected) {
-    const merged = mergedByReview.get(candidate);
-    if (!merged) {
-      result.push(candidate);
-    } else if (!emitted.has(merged)) {
-      result.push(merged);
-      emitted.add(merged);
-    }
-  }
-  return result;
-}
-
-export function interleaveReviewExercises(
-  reviews: Array<{ topicId: string; exerciseIds: string[] }>,
-): string[] {
-  const exerciseIds: string[] = [];
-  const remaining = reviews.map((review) => ({
-    ...review,
-    nextIndex: 0,
-  }));
-  let previousTopicId: string | undefined;
-  while (remaining.some((review) => review.nextIndex < review.exerciseIds.length)) {
-    const available = remaining
-      .filter(
-        (review) =>
-          review.nextIndex < review.exerciseIds.length && review.topicId !== previousTopicId,
-      )
-      .sort(
-        (left, right) =>
-          right.exerciseIds.length - right.nextIndex - (left.exerciseIds.length - left.nextIndex) ||
-          reviews.findIndex((review) => review.topicId === left.topicId) -
-            reviews.findIndex((review) => review.topicId === right.topicId),
-      );
-    const selected =
-      available[0] ??
-      remaining
-        .filter((review) => review.nextIndex < review.exerciseIds.length)
-        .sort(
-          (left, right) =>
-            reviews.findIndex((review) => review.topicId === left.topicId) -
-            reviews.findIndex((review) => review.topicId === right.topicId),
-        )[0];
-    if (!selected) break;
-    const exerciseId = selected.exerciseIds[selected.nextIndex];
-    if (exerciseId) exerciseIds.push(exerciseId);
-    selected.nextIndex += 1;
-    previousTopicId = selected.topicId;
-  }
-  return exerciseIds;
-}
-
 function generateCandidates(
   state: SchedulerState,
   content: ContentIndex,
@@ -2539,11 +2256,6 @@ export function buildRemedialReviewActivityForConcept(
     dueCards,
     { preferBasics: true },
   );
-}
-
-export function adjustedMinutesForLearnerPace(baseMinutes: number, actualEstimateRatio?: number) {
-  const ratio = Math.min(2, Math.max(0.5, actualEstimateRatio ?? 1));
-  return Math.max(1, Math.ceil(baseMinutes * ratio));
 }
 
 function makeCandidate(

@@ -2,7 +2,8 @@ import type { Dimension } from '../course/schemas.js';
 import { startOfNextCalendarDay } from '../memory/fsrs.js';
 import { TOPIC_SPEED_DECAY, TOPIC_SPEED_POLICY, type TopicSpeedEvidence } from '../memory/speed.js';
 import type { MasteryRecord } from '../memory/types.js';
-import { multistepIdOf, SCHEDULER_CONFIG } from '../planner/scheduler.js';
+import { SCHEDULER_CONFIG } from '../planner/config.js';
+import { multistepIdOf } from '../planner/scheduler.js';
 import type {
   Attempt,
   AttemptQuery,
