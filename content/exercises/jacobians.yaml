@@ -87,7 +87,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 1.5
-    prompt: 'A feature program has inputs $x,y$ and returns the table $\begin{pmatrix}x+y&x^2y\\y^2&2x\end{pmatrix}$. It lists the outputs down the first column of the table, then down the second column. At input $(x,y)=(4,3)$, what is row 3, column 2 of the Jacobian for that output list?'
+    prompt: "A program takes inputs $(x,y)$ and returns the feature list $(x+y, y^2, x^2y, 2x)$ in that order. At input $(x,y)=(4,3)$, what is row 3, column 2 of its Jacobian?"
     answer: 16
     tolerance: { abs: 0.001 }
     solution: "The third listed output is $x^2y$ and input 2 is $y$. The derivative in $y$ is $x^2$, which gives $4^2=16$."
@@ -98,7 +98,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 0.5
-    prompt: "A program turns inputs into features and then turns those features into scores. At the values passed through the program, how do you combine the feature Jacobian and the score Jacobian to get the full Jacobian?"
+    prompt: "A program turns inputs into features and uses them to calculate scores. You have both Jacobians for one run. How do you combine them to get the Jacobian from inputs to scores?"
     options:
       - id: a
         text: "Multiply the feature Jacobian by the score Jacobian."

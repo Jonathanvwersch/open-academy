@@ -1,7 +1,7 @@
 concept: jacobians
 version: 1
 objective: |
-  **Goal:** Build a Jacobian from partial derivatives and multiply Jacobians in order to find how a model's scores or error change with its inputs.
+  **Goal:** Build a Jacobian from partial derivatives and multiply Jacobians to find how the outputs of a chain of calculations respond to its inputs.
 recap:
   - concept: chain-rule
     text: Follow each route from an input to an output by multiplying its rates of change. When several routes connect the same input and output, add their contributions.
@@ -12,9 +12,11 @@ recap:
 where_this_fits: |
   ### What is a Jacobian?
 
-  A **Jacobian** is a matrix of partial derivatives, with one row per output and one column per input. Each entry tells us how fast one output changes as we vary one input at the current input values.
+  A **Jacobian** is a matrix of partial derivatives, with one row per output and one column per input. At a chosen input such as $(1,2)$, each entry measures one output's rate as one input changes and the others stay fixed.
 
-  A gradient gives us these rates for one output. A model can produce several scores from the same input, so we need a place to keep the rates for all of them. If the model computes its scores in stages, we can multiply the stages' Jacobians to find how fast each final score changes with each original input.
+  A program estimates a learner's reading and quiz times from their times on the previous lesson. The first stage turns those inputs into new numbers called features. The second uses the features to make two estimates called scores. The actual times are the targets. Comparing scores with targets measures the error.
+
+  Multiplying Jacobians lets us trace input changes through the scores to the error.
 knowledge_points:
   - id: jac-collect-rates
     title: Collect the rates in rows
@@ -26,31 +28,29 @@ knowledge_points:
     explain: |-
       ### One row for each output
 
-      A **Jacobian** is the matrix of partial derivatives of a function. Let $g$ take an input vector $\mathbf{x}$ with $n$ entries and return an output vector with $m$ entries. Write $g_i$ for its $i$th output and $x_j$ for the $j$th input. We write $J_g(\mathbf{x})$ for the Jacobian at $\mathbf{x}$ and use the subscript $ij$ to pick its entry in row $i$, column $j$.
+      Let $g$ take an input vector $\mathbf{x}$ with $n$ entries and return an output vector with $m$ entries. Write $g_i$ for its $i$th output and $x_j$ for the $j$th input. We write $J_g(\mathbf{x})$ for the Jacobian at $\mathbf{x}$ and use the subscript $ij$ to pick its entry in row $i$, column $j$.
 
       $$[J_g(\mathbf{x})]_{ij}=\frac{\partial g_i}{\partial x_j}\quad\text{evaluated at }\mathbf{x}.$$
 
-      Each entry comes from differentiating an output once. Each row is the gradient of one output written across the page. Each column tells you how all the outputs start to change when you vary one input and hold the rest fixed. This gives $m$ rows and $n$ columns, even when those counts differ.
+      Each entry comes from differentiating an output once. Each row is the gradient of one output written across the page. Each column tells you how all the outputs start to change when you vary one input and hold the rest fixed. This gives $m$ rows and $n$ columns.
 
       ### Two inputs to three features
 
-      Call our feature stage $g$. It uses two input numbers $x$ and $y$ to calculate three features, numbers it will use to produce scores. In order, the features are $u=x+y$, $v=x^2$ and $w=2y$. The diagram shows where the rates go. If you vary $x$, the sum and square can change. The third feature only uses $y$, so its rate in the $x$ column is zero.
+      For the program's feature stage $g$, the bold $\mathbf{x}=(x,y)$ means the whole input. Plain $x$ is the earlier reading time, and $y$ is the earlier quiz time. The three features are $u=x+y$, $v=x^2$ and $w=2y$. The diagram shows their rates before we plug in a specific input. The third feature only uses $y$, so its rate in the $x$ column is zero.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" aria-label="Jacobian layout for three features and two inputs. Rows u, v and w are outputs. Columns x and y are inputs. The entry for output w and input x is zero." font-family="ui-sans-serif, system-ui, sans-serif" font-size="16">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" aria-label="Jacobian layout with input columns x and y. The output row for u is 1, 1. The row for v is 2x, 0. The row for w is 0, 2, with the zero highlighted." font-family="ui-sans-serif, system-ui, sans-serif" font-size="16">
         <rect x="134" y="120" width="55" height="40" fill="#3b82f6" fill-opacity="0.16"/>
         <path d="M134 40H244V160H134ZM189 40V160M134 80H244M134 120H244" fill="#ffffff" fill-opacity="0" stroke="#d4d4d4"/>
         <g fill="#171717" text-anchor="middle">
           <text x="160" y="29">x</text><text x="215" y="29">y</text>
           <text x="112" y="66">u</text><text x="112" y="106">v</text><text x="112" y="146">w</text>
-          <text x="160" y="146">0</text>
+          <text x="160" y="66">1</text><text x="215" y="66">1</text>
+          <text x="160" y="106">2x</text><text x="215" y="106">0</text>
+          <text x="160" y="146">0</text><text x="215" y="146">2</text>
         </g>
       </svg>
       ```
-
-      ### Keep the output order fixed
-
-      Here the outputs come in a list, so we know which feature goes with each Jacobian row. Suppose a scoring program instead returns a table, with one column of scores for each item. List the scores down the first column, then down the second, and keep going. That fixes the order, so you can always find the Jacobian row for any score in the table.
     worked: |-
       Let's build the Jacobian for the three features at input $(x,y)=(1,2)$.
 
@@ -60,7 +60,7 @@ knowledge_points:
       2. **Find the square's rates.** The partial derivative of $v$ with respect to $x$ is $2x$, which is $2$ here. Changing $y$ leaves the square alone.
          $$\nabla v(1,2)=(2,0).$$
 
-      3. **Find the last feature's rates.** The third feature is independent of $x$ and doubles $y$.
+      3. **Find the last feature's rates.** Changing $x$ leaves $w$ fixed. Increasing $y$ changes $w=2y$ by twice as much, so its rate in $y$ is $2$.
          $$\nabla w(1,2)=(0,2).$$
 
       4. **Stack the three rows.** Keep the feature order $u,v,w$ down the rows and the input order $x,y$ across the columns.
@@ -69,7 +69,7 @@ knowledge_points:
       So at this input the middle feature rises at rate $2$ if we increase $x$ on its own. If we increase $y$ on its own, that feature stays fixed.
     problems: [jac-rows-basics, jac-rows-self, jac-rows-compute, jac-rows-swap, jac-rows-table]
   - id: jac-compose-rates
-    title: Combine rates across two stages
+    title: Find score rates from feature rates
     key_prereqs: [chain-rule, matrices]
     tldr: |
       - Each stage has its own matrix of rates.
@@ -78,19 +78,19 @@ knowledge_points:
     explain: |-
       ### Which matrix goes on the left?
 
-      A program can turn inputs into features in one stage and features into scores in the next. The **matrix chain rule** combines their rates. It applies when both stages are differentiable at the points where we use them. This means each stage has a linear rule that approximates its output changes for small changes to its inputs.
+      The **matrix chain rule** combines the rates of stages that are differentiable at their inputs. As with gradients, at such a point the slopes together give a good first estimate of each output's change for small input changes.
 
-      Call the input vector $\mathbf{x}$, the feature stage $g$ and the score stage $f$. The combined function $f\circ g$ means run $g$ first and feed its result into $f$. To find the rate for one final score and one original input, we need the score's row from the later stage and the input's column from the earlier stage. A matrix product takes rows from its left factor and columns from its right factor, so the later stage goes on the left.
+      Let $f$ be the score stage. The combined function $f\circ g$ means run $g$ first and feed its features into $f$. To find the rate for one final score and one original input, we need the score's row from $J_f$ and the input's column from $J_g$. Matrix multiplication takes rows from the left matrix and columns from the right matrix, so $J_f$ goes on the left.
 
       $$J_{f\circ g}(\mathbf{x})=J_f(g(\mathbf{x}))\,J_g(\mathbf{x}).$$
 
-      Be careful about where you measure the slopes: $f$ takes the features as its input, so evaluate its Jacobian at the features $g(\mathbf{x})$. The first stage takes the original input $\mathbf{x}$.
+      Measure the slopes of $g$ at the original input $\mathbf{x}$. Measure the slopes of $f$ at the features $g(\mathbf{x})$ because those are the numbers $f$ receives.
 
       ### Each feature gives one route
 
-      Use our feature stage with inputs $x,y$ and features $u=x+y$, $v=x^2$ and $w=2y$. Now turn the features into two scores, $s=uv$ and $t=v+w$. In the picture, follow $x$ to $s$ through each feature. The dashed route gives zero because $w$ does not depend on $x$ and $s$ does not depend on $w$.
+      The program uses $s=uv$ to estimate reading time and $t=v+w$ to estimate quiz time. In the picture, follow $x$ to $s$ through each feature. The dashed route gives zero because $w$ does not depend on $x$ and $s$ does not depend on $w$.
 
-      In the product, the $s$ row pairs its rate in each feature with that feature's rate in the $x$ column. Multiply each pair and add to get the rate from $x$ to $s$. Swapping the matrices would pair different rows and columns, even when both orders fit by shape.
+      For the route through $u$, the $x$ column of $J_g$ gives the rate from $x$ to $u$, and the $s$ row of $J_f$ gives the rate from $u$ to $s$. Multiply those two rates and add the products for all routes. Even if both Jacobians are square with the same size, swapping them would put feature rows where we need score rows.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 180" aria-label="To find the rate from input x to score s, take the dot product of the s row of J sub f and the x column of J sub g. The routes through u and v are blue. The route through w gives zero and is dashed." font-family="ui-sans-serif, system-ui, sans-serif" font-size="16">
@@ -101,12 +101,13 @@ knowledge_points:
         <path d="M71 71L151 112M188 112L268 71" fill="#ffffff" fill-opacity="0" stroke="#737373" stroke-width="2" stroke-dasharray="4 4"/>
         <g fill="#171717" text-anchor="middle">
           <text x="54" y="76">x</text><text x="170" y="35">u</text><text x="170" y="76">v</text><text x="170" y="117">w</text><text x="285" y="76">s</text>
-          <text x="170" y="158">Dot the s row of J<tspan dy="4" font-size="13">f</tspan><tspan dy="-4"> with the x column of J</tspan><tspan dy="4" font-size="13">g</tspan></text>
+          <text x="170" y="151">Dot product of the s row of J<tspan dy="4" font-size="13">f</tspan></text>
+          <text x="170" y="171">and the x column of J<tspan dy="4" font-size="13">g</tspan></text>
         </g>
       </svg>
       ```
     worked: |-
-      Let's find the Jacobian of both scores at the original input $(1,2)$. The feature Jacobian has rows $(1,1)$ for $u$, $(2,0)$ for $v$ and $(0,2)$ for $w$ at this input.
+      Let's find how the two scores respond to the original inputs at $(1,2)$. The feature Jacobian has rows $(1,1)$ for $u$, $(2,0)$ for $v$ and $(0,2)$ for $w$ at this input.
 
       1. **Find the features.** These are the input values at which the score stage measures its slopes.
          $$g(1,2)=(3,1,4).$$
@@ -114,7 +115,7 @@ knowledge_points:
       2. **Find the score rates.** In $s=uv$, changing $u$ with $v$ fixed gives a slope of $v$. Changing $v$ with $u$ fixed gives a slope of $u$. The sum $t=v+w$ rises at rate $1$ when either of its terms increases on its own. The slopes for $w$ in the first row and $u$ in the second row are zero because the scores leave those features out. Now use $u=3$ and $v=1$.
          $$\begin{aligned}J_f(u,v,w)&=\begin{pmatrix}v&u&0\\0&1&1\end{pmatrix}\\[2pt]J_f(3,1,4)&=\begin{pmatrix}1&3&0\\0&1&1\end{pmatrix}.\end{aligned}$$
 
-      3. **Multiply in order.** For instance, the top-left entry adds the three contributions to the effect of $x$ on $s$: $1\cdot1+3\cdot2+0\cdot0=7$.
+      3. **Multiply in order.** The top-left entry gives the rate from $x$ to $s$. Adding the three routes gives $1\cdot1+3\cdot2+0\cdot0=7$.
          $$\begin{aligned}J_{f\circ g}(1,2)&=\begin{pmatrix}1&3&0\\0&1&1\end{pmatrix}\begin{pmatrix}1&1\\2&0\\0&2\end{pmatrix}\\[2pt]&=\begin{pmatrix}7&1\\2&2\end{pmatrix}.\end{aligned}$$
 
       So increasing $x$ alone at that point makes the first score rise at rate $7$ and the second rise at rate $2$.
@@ -124,13 +125,13 @@ knowledge_points:
     title: Trace an error back to inputs
     key_prereqs: [gradients, matrices, chain-rule]
     tldr: |
-      - A model can use one number, called a loss, to measure how far its scores are from their targets.
+      - A loss measures how far the scores are from their targets in one number.
       - The loss has one row of rates, one for each score.
       - Multiplying that row by the score Jacobian gives the loss rate for every original input.
     explain: |-
       ### One loss for two scores
 
-      A **squared-error loss** adds the squares of the gaps between the model's scores and their targets. Let's compare the scores $s,t$ with recorded targets $a,b$, in that order. Here $L$ is the loss as a function of the two scores, with the targets held fixed.
+      A **squared-error loss** adds the squares of the gaps between the scores and their targets. Let $a$ be the learner's actual reading time and $b$ their actual quiz time. Keep both fixed when we calculate the loss $L$ for scores $s,t$.
 
       $$L(s,t)=(s-a)^2+(t-b)^2.$$
 
@@ -143,19 +144,20 @@ knowledge_points:
       Both scores depend on the original inputs $x,y$. The diagram follows $x$ through each score to the loss. The $x$ column of the score Jacobian supplies the first slope on each route, and the loss row supplies the second. Multiply the two slopes on each route, then add the results. Use the $y$ column to do the same for $y$.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 145" aria-label="Two routes run from x to the loss L, one through s and one through t. The x column of the score Jacobian supplies the first slope on each route. The row of the loss Jacobian J sub L supplies the second slope on each route." font-family="ui-sans-serif, system-ui, sans-serif" font-size="16">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 163" aria-label="Two routes run from x to the loss L, one through s and one through t. The x column of the score Jacobian supplies the first slope on each route. The row of the loss Jacobian J sub L supplies the second slope on each route." font-family="ui-sans-serif, system-ui, sans-serif" font-size="16">
         <defs><marker id="jac-loss-route" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#3b82f6"/></marker></defs>
         <g stroke="#3b82f6" stroke-width="2" fill="#ffffff" fill-opacity="0" marker-end="url(#jac-loss-route)">
           <path d="M71 74L151 47"/><path d="M71 74L151 101"/><path d="M188 47L268 74"/><path d="M188 101L268 74"/>
         </g>
         <g fill="#171717" text-anchor="middle">
           <text x="54" y="79">x</text><text x="170" y="52">s</text><text x="170" y="106">t</text><text x="285" y="79">L</text>
-          <text x="170" y="130">Dot the row of J<tspan dy="4" font-size="13">L</tspan><tspan dy="-4"> with the x column</tspan></text>
+          <text x="170" y="130">Dot product of the loss row and</text>
+          <text x="170" y="150">the score Jacobian's x column</text>
         </g>
       </svg>
       ```
 
-      These rates tell us how sensitive the loss is to small changes in each input. The same rule gives loss rates for trainable model parameters if we make them the variables we differentiate with respect to and hold the data fixed.
+      These rates tell us how sensitive the loss is to a small change in each of the program's inputs.
     worked: |-
       Let's measure the loss rates at input $(1,2)$ with targets $(a,b)=(2,7)$. From the previous calculation, the features are $(u,v,w)=(3,1,4)$, and the score Jacobian has rows $(7,1)$ for $s$ and $(2,2)$ for $t$.
 
