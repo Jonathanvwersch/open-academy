@@ -23,7 +23,7 @@ exercises:
         correct: false
         feedback: "Covariance compares each variable with its own expected value, never one variable with the other."
         category: misunderstood_definition
-    solution: "Covariance is the expected product of the deviations $X-E[X]$ and $Y-E[Y]$. It is positive when outcomes with both deviations of the same sign carry more weight than outcomes with opposite signs."
+    solution: "Covariance is the expected product of the deviations $X-E[X]$ and $Y-E[Y]$. It is positive when the probability-weighted positive products outweigh the negative products."
   - id: cov-together-why
     lesson_only: true
     dimension: conceptual
@@ -542,7 +542,7 @@ exercises:
       - id: a
         text: "$\\begin{bmatrix}4&2\\\\2&9\\end{bmatrix}$"
         correct: true
-        feedback: "It is symmetric and its diagonal variances are positive."
+        feedback: "This matrix is possible. The solution gives one pair of variables that produces it."
       - id: b
         text: "$\\begin{bmatrix}4&2\\\\3&9\\end{bmatrix}$"
         correct: false
@@ -553,7 +553,7 @@ exercises:
         correct: false
         feedback: "Diagonal entries are variances, which are averages of squares and can't be negative."
         category: misunderstood_definition
-    solution: A covariance matrix is symmetric, and its diagonal holds variances, which are never negative. Only the first matrix meets both conditions, and its correlation $2/(2\times3)=\tfrac13$ lies between $-1$ and $1$, so it is possible.
+    solution: The other matrices fail symmetry or have a negative variance. For the first matrix, let $U$ and $V$ be independent and each equally likely to be $-1$ or $1$. Then $X=2U$ has variance $4$, $Y=U+\sqrt{8}V$ has variance $9$, and their shared $U$ term gives covariance $2$.
   - id: cov-matrix-total-template
     dimension: math
     type: numeric
