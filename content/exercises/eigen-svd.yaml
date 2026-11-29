@@ -555,19 +555,19 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: A $2\times2$ matrix turns small joint movements of a robot arm into movements of its hand. Its singular values are $2$ and $0.01$. What does that say about the hand?
+    prompt: A $2\times2$ matrix maps two input features to two output scores. Its singular values are $2$ and $0.01$. What does that say about the output lengths?
     options:
       - id: a
-        text: Across all length-$1$ joint movements, the hand's output length ranges from $0.01$ to $2$.
+        text: Across all length-$1$ input vectors, the output length ranges from $0.01$ to $2$.
         correct: true
-        feedback: A length-$1$ joint movement moves the hand at most $2$ in one direction and at most $0.01$ in the other.
+        feedback: A length-$1$ input has output length $2$ along the first right singular direction and $0.01$ along the second.
       - id: b
-        text: The hand moves about $2$ units for every unit of joint movement, in whatever direction it goes.
+        text: The output has length $2$ units for every unit of input, in every direction.
         correct: false
         category: incorrect_reasoning
-        feedback: $2$ is only the largest stretch. In the second output direction the hand moves just $0.01$ per unit.
+        feedback: $2$ is only the largest stretch. In the second output direction the output length is just $0.01$ per unit.
       - id: c
-        text: The hand moves backwards along one direction, because one of the singular values is close to $0$.
+        text: The output reverses one input direction, because one of the singular values is close to $0$.
         correct: false
         category: misunderstood_definition
         feedback: Singular values are lengths; a small one means a short movement, and direction comes from $U$.
@@ -576,7 +576,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: The singular values are exactly the longest and shortest output lengths for length-$1$ inputs.
-    solution: Across all length-$1$ joint movements, the hand's output length ranges from $0.01$ to $2$. These shortest and longest lengths are the singular values, so some movements barely shift the hand while others move it much farther.
+    solution: Across all length-$1$ input vectors, the output length ranges from $0.01$ to $2$. These shortest and longest lengths are the singular values, so some input directions are compressed much more than others.
   - id: eig-low-rank-basics
     dimension: conceptual
     type: mc
@@ -584,7 +584,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 1
-    prompt: How do you make the closest rank-1 matrix to $A$ from its SVD?
+    prompt: Given the SVD of a nonzero matrix $A$, which method guarantees a rank-1 copy with the smallest maximum output error over all unit input vectors?
     options:
       - id: a
         text: Keep only the piece $s_1u_1v_1^\top$ with the largest singular value.

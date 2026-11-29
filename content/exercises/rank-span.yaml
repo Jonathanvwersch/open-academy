@@ -552,27 +552,27 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: 'At one pose, a robot hand velocity is $Jq$, where $q$ contains joint speeds and $J=\begin{bmatrix}1&2\\2&4\end{bmatrix}$. Can the hand move in direction $(1,0)$?'
+    prompt: 'A model computes its two output scores as $Jq$, where $q$ is a vector of two adjustable inputs and $J=\begin{bmatrix}1&2\\2&4\end{bmatrix}$. Can its output be $(1,0)$?'
     options:
       - id: a
-        text: Yes, choosing joint speeds with $J^{-1}$ reaches that direction.
+        text: Yes, choosing inputs with $J^{-1}$ gives that output.
         correct: false
         category: misapplied_technique
         feedback: The dependent columns mean $J$ has no inverse.
       - id: b
-        text: Yes, two joints always control two independent hand directions.
+        text: Yes, two inputs always give two independent output directions.
         correct: false
         category: misunderstood_definition
         feedback: At this pose the two columns give the same line of motion.
       - id: c
-        text: No, every possible hand velocity is a multiple of $(1,2)$.
+        text: No, every possible output is a multiple of $(1,2)$.
         correct: true
         feedback: Both columns lie on that line, which excludes direction $(1,0)$.
       - id: d
-        text: Yes, sufficiently fast joints can overcome the restricted direction.
+        text: Yes, sufficiently large inputs can overcome the restricted direction.
         correct: false
         category: incorrect_reasoning
-        feedback: Larger joint speeds only move the hand faster along the same line.
+        feedback: Larger inputs can change the output length but keep it on the same line.
     solution: $Jq=(q_1+2q_2)(1,2)$. Every nonzero reachable velocity has second component twice its first, so direction $(1,0)$ is unreachable.
   - id: rsp-low-rank-basics
     dimension: conceptual

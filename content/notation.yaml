@@ -42,6 +42,12 @@ terms:
       match: ['\\det\b'],
       introduced_by: [determinants],
     }
+  - {
+      id: discriminant,
+      label: "quadratic discriminant",
+      match: ['\bdiscriminants?\b'],
+      introduced_by: [eigen-svd],
+    }
   - { id: limit, label: "limit notation", match: ['\\lim'], introduced_by: [derivatives] }
   - {
       id: exp,
@@ -159,6 +165,36 @@ terms:
       label: "cosine similarity",
       match: ["cosine similarity"],
       introduced_by: [dot-product],
+    }
+  - {
+      id: scalar-projection,
+      label: "scalar projection",
+      match: ['\bscalar projections?\b'],
+      introduced_by: [dot-product],
+    }
+  - {
+      id: normal-curve,
+      label: "normal curve",
+      match: ['\bnormal curves?\b'],
+      introduced_by: [descriptive-statistics],
+    }
+  - {
+      id: exact-interval,
+      label: "exact confidence interval",
+      match: ['\bexact (?:confidence )?intervals?\b'],
+      introduced_by: [descriptive-statistics],
+    }
+  - {
+      id: joint-probability,
+      label: "joint probability",
+      match: ['\bjoint probabilit(?:y|ies)\b'],
+      introduced_by: [probability-basics],
+    }
+  - {
+      id: low-rank-approximation,
+      label: "low-rank approximation",
+      match: ['\blow[- ]rank approximations?\b'],
+      introduced_by: [eigen-svd],
     }
   - {
       id: permutation-equivariance,

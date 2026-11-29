@@ -12,11 +12,11 @@ exercises:
       - id: a
         text: "An ordered list of numbers, where each position has its own meaning."
         correct: true
-        feedback: "The order says what each number means, such as east first and north second."
+        feedback: "The order says what each number means, such as right first and up second."
       - id: b
         text: "A collection of numbers whose order can change without changing its meaning."
         correct: false
-        feedback: "Order matters: $(2,5)$ is 2 east and 5 north, while $(5,2)$ is a different place."
+        feedback: "Order matters: $(2,5)$ is 2 right and 5 up, while $(5,2)$ is a different place."
       - id: c
         text: "A single number that measures how far something has moved in total."
         correct: false
@@ -25,7 +25,7 @@ exercises:
         text: "A list of numbers that must all be measured in exactly the same units."
         correct: false
         feedback: "A feature vector can mix units, such as square metres, bedrooms and years."
-    solution: "A vector is an ordered list of numbers. Each position has a fixed meaning, so swapping entries changes the vector."
+    solution: "A real coordinate vector is an ordered list of numbers. Each position has a fixed meaning, so swapping entries changes the vector."
   - id: vecp-add-self-explain
     lesson_only: true
     dimension: conceptual
@@ -33,28 +33,28 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: "In the worked example, the robot moves $a=(1,3)$ and then $b=(2,1)$. Why does step 1 add $1+2$ rather than $1+3$?"
+    prompt: "In the worked example, the cursor moves $a=(1,3)$ and then $b=(2,1)$. Why does step 1 add $1+2$ rather than $1+3$?"
     options:
       - id: a
-        text: "The 1 and the 2 are both distances east, so their sum is the total east; the 3 is a distance north."
+        text: "The 1 and the 2 are both horizontal offsets, so their sum is the total right; the 3 is a vertical offset."
         correct: true
         feedback: "Matching components share a meaning, so only they can be added together."
       - id: b
         text: "The first and last numbers written down are always added, whatever they mean."
         correct: false
         category: incorrect_reasoning
-        feedback: "Position in the vector decides what to add, not position on the page: east goes with east."
+        feedback: "Position in the vector decides what to add, not position on the page: horizontal goes with horizontal."
       - id: c
         text: "Adding $1+3$ would give the same end point, since numbers add in any order."
         correct: false
         category: incorrect_reasoning
-        feedback: "$1+3$ mixes an east distance with a north one, giving a wrong east total of 4."
+        feedback: "$1+3$ mixes an horizontal offset with a up one, giving a wrong horizontal total of 4."
       - id: d
-        text: "North components can't be added, so only the east components are combined."
+        text: "Vertical components can't be added, so only the horizontal components are combined."
         correct: false
         category: misunderstood_definition
-        feedback: "Step 2 adds the north components too: $3+1=4$."
-    solution: "Vector addition adds matching components. The 1 and the 2 are both east distances; the 3 is a north distance, so mixing it in would be meaningless."
+        feedback: "Step 2 adds the vertical components too: $3+1=4$."
+    solution: "Vector addition adds matching components. The 1 and the 2 are both horizontal offsets; the 3 is a vertical offset, so mixing it in would be meaningless."
   - id: vecp-add-template
     dimension: math
     type: numeric
@@ -63,8 +63,8 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 2
-    prompt: "A robot moves $({{=a}},{{=b}})$ and then $({{=c}},{{=d}})$, in metres east and north. What is the north component of its combined move, in metres?"
-    solution: "Add the north (second) components: ${{=b}}+({{=d}})={{=b+d}}$. The east components only affect the first component."
+    prompt: "A cursor moves $({{=a}},{{=b}})$ and then $({{=c}},{{=d}})$, in pixels right and up. What is the vertical component of its combined move, in pixels?"
+    solution: "Add the up (second) components: ${{=b}}+({{=d}})={{=b+d}}$. The right components only affect the first component."
     params:
       a: { min: -5, max: 5 }
       b: { min: -5, max: 5 }
@@ -86,9 +86,9 @@ exercises:
         correct: true
         feedback: "Each component is one measurement of that house, in the stated order."
       - id: b
-        text: "A robot's position, 120 metres east and 3 metres north."
+        text: "A model's three predicted prices for three houses."
         correct: false
-        feedback: "These components are house measurements, not distances from a dock."
+        feedback: "These are three inputs for one house. A predicted price would be an output."
       - id: c
         text: "Three different houses, with one measurement for each house."
         correct: false
@@ -110,17 +110,17 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "Follow arrow $a=(1,2)$, then arrow $b=(3,-1)$, with east first and north second. Which vector goes straight from the start to the final end point?"
-    solution: "Add matching components: $(1+3,\\;2+(-1))=(4,1)$. The end point is 4 units east and 1 north of the start."
+    prompt: "Follow arrow $a=(1,2)$, then arrow $b=(3,-1)$, with right first and up second. Which vector goes straight from the start to the final end point?"
+    solution: "Add matching components: $(1+3,\\;2+(-1))=(4,1)$. The end point is 4 units right and 1 unit up from the start."
     options:
       - id: a
         text: "$(4,1)$"
         correct: true
-        feedback: "East: $1+3=4$. North: $2+(-1)=1$."
+        feedback: "Horizontal: $1+3=4$. Vertical: $2+(-1)=1$."
       - id: b
         text: "$(4,3)$"
         correct: false
-        feedback: "The second arrow goes 1 unit south, so the north total is $2-1=1$."
+        feedback: "The second arrow goes 1 unit down, so the vertical total is $2-1=1$."
       - id: c
         text: "$(3,-2)$"
         correct: false
@@ -131,21 +131,21 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A warehouse robot moves $(2,-3)$ metres, then $(-1,5)$ metres, east first and north second. What is its combined move?"
-    solution: "East: $2+(-1)=1$. North: $-3+5=2$. The combined move is $(1,2)$ metres."
+    prompt: "A graphics editor's cursor moves $(2,-3)$ pixels, then $(-1,5)$ pixels, right first and up second. What is its combined move?"
+    solution: "Horizontal: $2+(-1)=1$. Vertical: $-3+5=2$. The combined move is $(1,2)$ pixels."
     options:
       - id: a
-        text: "$(1,2)$ metres"
+        text: "$(1,2)$ pixels"
         correct: true
-        feedback: "Adding matching components gives 1 metre east and 2 north."
+        feedback: "Adding matching components gives 1 pixel right and 2 up."
       - id: b
-        text: "$(3,2)$ metres"
+        text: "$(3,2)$ pixels"
         correct: false
-        feedback: "The second move goes 1 metre west, so the east total is $2-1=1$."
+        feedback: "The second move goes 1 pixel left, so the horizontal total is $2-1=1$."
       - id: c
-        text: "$(1,-8)$ metres"
+        text: "$(1,-8)$ pixels"
         correct: false
-        feedback: "The second move goes 5 metres north, so the north total is $-3+5=2$."
+        feedback: "The second move goes 5 pixels up, so the vertical total is $-3+5=2$."
   - id: vecp-order
     dimension: conceptual
     type: mc
@@ -153,28 +153,28 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 2
-    prompt: "A robot records positions as (metres east, metres north) of its dock. Which statement about the positions $(2,5)$ and $(5,2)$ is true?"
-    solution: "The first component is the distance east and the second the distance north. Swapping them gives a different place."
+    prompt: "A graphics editor records pixel positions in (horizontal, vertical) order. Which statement about the positions $(2,5)$ and $(5,2)$ is true?"
+    solution: "The first component is the horizontal offset and the second the vertical offset. Swapping them gives a different place."
     options:
       - id: a
-        text: "They are different places: one is 2 metres east and 5 north, the other 5 east and 2 north."
+        text: "They are different places: one is 2 pixels right and 5 up, the other 5 right and 2 up."
         correct: true
         feedback: "Each position in the list has its own meaning, so swapping the numbers moves the point."
       - id: b
         text: "They are the same place, because both vectors contain the same two numbers."
         correct: false
         category: misunderstood_definition
-        feedback: "A vector is an ordered list. $(2,5)$ is 2 east and 5 north, but $(5,2)$ is 5 east and 2 north."
+        feedback: "A real coordinate vector is an ordered list. $(2,5)$ is 2 right and 5 up, but $(5,2)$ is 5 right and 2 up."
       - id: c
         text: "They are the same place written in a different order, just as $2+5$ equals $5+2$."
         correct: false
         category: incorrect_reasoning
-        feedback: "Order doesn't matter when adding two numbers, but in a vector the order says which number is east and which is north."
+        feedback: "Order doesn't matter when adding two numbers, but in a vector the order says which number is right and which is up."
       - id: d
-        text: "They are the same place, but the robot must use the order its map was drawn in."
+        text: "They are the same place, but the editor uses different labels for them."
         correct: false
         category: misunderstood_definition
-        feedback: "With east first and north second, the two vectors mark different points on the map."
+        feedback: "With right first and up second, the two vectors mark different points on the canvas."
   - id: vecp-missing-move
     dimension: math
     type: numeric
@@ -183,8 +183,8 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt: >-
-      Using (metres east, metres north) coordinates relative to its dock, a robot starts at the dock and first moves by the displacement $(2,-1)$. After its second move its position is $(5,2)$. What is the north component of the second move, in metres?
-    solution: "The two moves must add to $(5,2)$, so the second move's north component $n$ satisfies $-1+n=2$, giving $n=3$. The whole second move is $(3,3)$."
+      Using (horizontal pixels, vertical pixels) coordinates relative to the canvas origin, a cursor starts at the canvas origin and first moves by the displacement $(2,-1)$. After its second move its position is $(5,2)$. What is the vertical component of the second move, in pixels?
+    solution: "The two moves must add to $(5,2)$, so the second move's up component $n$ satisfies $-1+n=2$, giving $n=3$. The whole second move is $(3,3)$."
     answer: 3
   - id: vec-change-move-basics
     dimension: conceptual
@@ -249,7 +249,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 2
-    prompt: "A robot's planned move is $x=({{=a}},{{=b}})$ metres east and north. It scales the move by $c={{=c}}$. What is the east component of $cx$, in metres?"
+    prompt: "A cursor's planned move is $x=({{=a}},{{=b}})$ pixels right and up. It scales the move by $c={{=c}}$. What is the horizontal component of $cx$, in pixels?"
     solution: "Multiply the first component by the scalar: ${{=c}}\\cdot({{=a}})={{=c*a}}$. Scaling multiplies every component the same way."
     params:
       a: { min: -5, max: 5 }
@@ -263,19 +263,19 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 2
-    prompt: "A robot's planned move is $(6,2)$ metres east and north. A parcel sits halfway along that move. Which move reaches it?"
+    prompt: "A cursor's planned move is $(6,2)$ pixels right and up. A target pixel lies halfway along that move. Which move reaches it?"
     solution: "Multiply both components by $0.5$: $(0.5\\cdot6,\\;0.5\\cdot2)=(3,1)$. A positive scalar keeps the direction."
     options:
       - id: a
-        text: "$(3,1)$ metres"
+        text: "$(3,1)$ pixels"
         correct: true
         feedback: "Multiply every component by one half."
       - id: b
-        text: "$(3,2)$ metres"
+        text: "$(3,2)$ pixels"
         correct: false
         feedback: "Halving only one component turns the arrow."
       - id: c
-        text: "$(-3,-1)$ metres"
+        text: "$(-3,-1)$ pixels"
         correct: false
         feedback: "This is half as long but reversed; the scalar here is $-0.5$, not $0.5$."
   - id: vecp-zero
@@ -285,7 +285,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 2
-    prompt: "A robot's planned move is $(3,4)$ metres east and north. What is the result of multiplying this vector by the scalar $0$?"
+    prompt: "A cursor's planned move is $(3,4)$ pixels right and up. What is the result of multiplying this vector by the scalar $0$?"
     solution: "Scalar multiplication multiplies every component, so both become zero: $(0,0)$, the zero vector. It is still a vector, with no length and no direction."
     options:
       - id: a
@@ -298,7 +298,7 @@ exercises:
         category: misunderstood_definition
         feedback: "Multiplying a vector by a scalar gives a vector with the same number of components, here $(0,0)$."
       - id: c
-        text: "The vector $(0,4)$, a move $4$ metres north."
+        text: "The vector $(0,4)$, a move $4$ pixels up."
         correct: false
         category: misapplied_technique
         feedback: "The scalar multiplies every component, not just the first."
@@ -314,52 +314,52 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: "You want an arrow twice as long as $(1,2)$ that points the same way. Which arrow is it?"
-    solution: "Multiply both components by 2 to get $(2,4)$. It still goes twice as far north as east, so it points the same way and is twice as long."
+    solution: "Multiply both components by 2 to get $(2,4)$. It still goes twice as far up as right, so it points the same way and is twice as long."
     options:
       - id: a
         text: "$(2,4)$"
         correct: true
-        feedback: "Doubling both components keeps the 1-to-2 balance of east to north, so the direction stays."
+        feedback: "Doubling both components keeps the 1-to-2 balance of right to up, so the direction stays."
       - id: b
         text: "$(2,2)$"
         correct: false
         category: misapplied_technique
-        feedback: "Only the first component was doubled. $(2,2)$ goes as far north as east, so it points a different way."
+        feedback: "Only the first component was doubled. $(2,2)$ goes as far up as right, so it points a different way."
       - id: c
         text: "$(2,3)$"
         correct: false
         category: misunderstood_definition
-        feedback: "Adding 1 to each component changes the direction: $(2,3)$ no longer goes twice as far north as east."
+        feedback: "Adding 1 to each component changes the direction: $(2,3)$ no longer goes twice as far up as right."
       - id: d
         text: "$(1,4)$"
         correct: false
         category: misapplied_technique
-        feedback: "Only the second component was doubled, which turns the arrow towards north."
+        feedback: "Only the second component was doubled, which turns the arrow towards up."
   - id: vecp-negative
     dimension: conceptual
     type: mc
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A robot moved $(2,-3)$ metres east and north. Which move takes it straight back to where it started?"
+    prompt: "A cursor moved $(2,-3)$ pixels right and up. Which move takes it straight back to where it started?"
     solution: "Going straight back is the same move reversed, which means multiplying every component by $-1$: $(-2,3)$, the same length in the opposite direction."
     options:
       - id: a
-        text: "It should move $(-2,3)$ metres."
+        text: "It should move $(-2,3)$ pixels."
         correct: true
         feedback: "Multiplying by $-1$ flips both signs, so the arrow points straight back."
       - id: b
-        text: "It should move $(-2,-3)$ metres."
+        text: "It should move $(-2,-3)$ pixels."
         correct: false
         feedback: "Both components must flip sign, not just the first."
       - id: c
-        text: "It should move $(2,3)$ metres."
+        text: "It should move $(2,3)$ pixels."
         correct: false
         feedback: "Both components must flip sign, not just the second."
       - id: d
-        text: "It should move $(-3,2)$ metres."
+        text: "It should move $(-3,2)$ pixels."
         correct: false
-        feedback: "Swapping the components changes which number is east and which is north. Only the signs should change."
+        feedback: "Swapping the components changes which number is right and which is up. Only the signs should change."
   - id: vecp-subtract
     dimension: math
     type: numeric
@@ -367,8 +367,8 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A robot's moves are $a=(1,2)$ and $b=(3,-1)$ metres east and north. It makes move $a$ three times, then move $b$ reversed. What is the north component of $3a-b$, in metres?"
-    solution: "First $3a=(3,6)$. Subtract the north component of $b$: $6-(-1)=7$, because subtracting a negative number adds its size."
+    prompt: "A cursor's moves are $a=(1,2)$ and $b=(3,-1)$ pixels right and up. It makes move $a$ three times, then move $b$ reversed. What is the vertical component of $3a-b$, in pixels?"
+    solution: "First $3a=(3,6)$. Subtract the vertical component of $b$: $6-(-1)=7$, because subtracting a negative number adds its size."
     answer: 7
   - id: vecp-find-scalar
     dimension: math
@@ -377,7 +377,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A robot's standard move is $(2,1)$ metres east and north. One instruction scales it to $(-6,-3)$. What scalar $c$ was used?"
+    prompt: "A cursor's standard move is $(2,1)$ pixels right and up. One instruction scales it to $(-6,-3)$. What scalar $c$ was used?"
     solution: "Each component was multiplied by the same number: $2c=-6$ and $1c=-3$, so $c=-3$. The negative sign means the move is reversed and three times as long."
     answer: -3
   - id: vec-length-distance-basics
@@ -467,7 +467,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A robot moves $(3,-4)$ metres east and north. Which calculation gives its straight-line distance from where it started?"
+    prompt: "A cursor moves $(3,-4)$ pixels right and up. Which calculation gives its straight-line distance from where it started?"
     solution: "The squares are 9 and 16, which add to 25, whose square root is 5. A negative component still gives a positive square."
     options:
       - id: a
@@ -477,7 +477,7 @@ exercises:
       - id: b
         text: "$3+4=7$"
         correct: false
-        feedback: "7 is the route east then south, not the straight line."
+        feedback: "7 is the route right then down, not the straight line."
       - id: c
         text: "$3^2+(-4)^2=25$"
         correct: false
@@ -489,7 +489,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A robot is $({{=3*k}},{{=-4*k}})$ metres east and north of its dock. What is its straight-line distance to the dock, in metres?"
+    prompt: "A cursor is $({{=3*k}},{{=-4*k}})$ pixels right and up from the canvas origin. What is its straight-line distance to the canvas origin, in pixels?"
     solution: "The squares are ${{=9*k*k}}$ and ${{=16*k*k}}$, which add to ${{=25*k*k}}$. Its square root, ${{=5*k}}$, is the straight-line length."
     params:
       k: { min: 1, max: 6 }
@@ -500,21 +500,21 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A robot is 3 metres east and 4 metres north of its dock. Why must it take the square root after adding the squared distances to find how far away the dock is?"
-    solution: "Pythagoras' theorem gives the square of the straight-line length. For $(3,4)$ the squares add to 25 square metres, and the square root gives the length, 5 metres."
+    prompt: "A cursor is 3 pixels right and 4 pixels up of the canvas origin. Why must it take the square root after adding the squared distances to find how far away the canvas origin is?"
+    solution: "Pythagoras' theorem gives the square of the straight-line length. For $(3,4)$ the squares add to 25 squared pixels, and the square root gives the length, 5 pixels."
     options:
       - id: a
-        text: "The squares add up to the squared length, so the root is needed to get back to metres."
+        text: "The squares add up to the squared length, so the root is needed to get back to pixels."
         correct: true
-        feedback: "The squared distances are in square metres; their square root is in metres."
+        feedback: "The squared distances are in squared pixels; their square root is in pixels."
       - id: b
         text: "The root is the step that makes negative components count as positive amounts."
         correct: false
         feedback: "Squaring already makes each contribution positive. The root turns squared length into length."
       - id: c
-        text: "The root turns the straight-line distance into the route east and then north."
+        text: "The root turns the straight-line distance into the route right and then up."
         correct: false
-        feedback: "The route east then north is 7 metres. Square, add and take the root to get the straight line, 5 metres."
+        feedback: "The route right then up is 7 pixels. Square, add and take the root to get the straight line, 5 pixels."
   - id: vecp-distance
     dimension: math
     type: numeric
@@ -522,8 +522,8 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A robot is at $(1,1)$ and a parcel is at $(4,5)$, in metres east and north of the charging dock. What is the straight-line distance between them, in metres?"
-    solution: "The move from robot to parcel is $(4-1,\\;5-1)=(3,4)$. Its length is $\\sqrt{3^2+4^2}=\\sqrt{25}=5$ metres."
+    prompt: "A cursor is at $(1,1)$ and a target pixel is at $(4,5)$, in pixels right and up from the canvas origin. What is the straight-line distance between them, in pixels?"
+    solution: "The move from the cursor to the target pixel is $(4-1,\\;5-1)=(3,4)$. Its length is $\\sqrt{3^2+4^2}=\\sqrt{25}=5$ pixels."
     answer: 5
   - id: vecp-units
     dimension: conceptual
@@ -532,19 +532,19 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt: >-
-      A house app records feature vectors in (number of rooms, kilometres to the town centre) order. It compares two houses whose vectors are $(2,5)$ and $(4,1)$. It computes Euclidean distances directly from the recorded numbers, with no scaling. It converts the second component to metres and leaves the first unchanged. What happens to its distance comparisons?
+      A house app records feature vectors in (number of rooms, kilometres to the town centre) order. It compares two houses whose vectors are $(2,5)$ and $(4,1)$. It computes Euclidean distances directly from the recorded numbers, with no scaling. It converts the second component to metres and leaves the first unchanged. How does the second feature's contribution to this squared distance change?
     solution: "In metres, the town-centre gaps become 1,000 times larger, and their squares 1,000,000 times larger. Rescaling measurements to similar ranges stops one choice of units dominating the comparison."
     options:
       - id: a
-        text: "Distance to the town centre can now have much more influence on the comparison."
+        text: "The town-centre feature contributes a much larger squared gap."
         correct: true
         feedback: "Its gaps become 1,000 times larger before squaring."
       - id: b
-        text: "The comparisons stay exactly the same, because the houses themselves have not changed."
+        text: "The town-centre feature contributes the same squared gap."
         correct: false
         feedback: "The houses are the same, but the numbers that get squared and added are not."
       - id: c
-        text: "Number of rooms must now have the greatest influence on the comparison."
+        text: "The town-centre feature contributes a much smaller squared gap."
         correct: false
         feedback: "The room gaps stay the same while the other component grows."
   - id: vecp-zero-length
@@ -563,7 +563,7 @@ exercises:
     role: check
     difficulty: 1
     est_minutes: 2
-    prompt: "A robot's movements are $a=(1,2)$ and $b=(3,-1)$ metres east and north. Find $3a-b$ to plan three journeys of $a$ followed by the reverse of $b$. Answer as `(east, north)`."
+    prompt: "A cursor's offsets are $a=(1,2)$ and $b=(3,-1)$ pixels right and up. Find $3a-b$ to combine three copies of $a$ and the reverse of $b$. Answer as `(horizontal, vertical)`."
     accept: ["(0,7)", "(0, 7)", "0,7", "0, 7", "[0,7]", "[0, 7]"]
     hints: ["Compute $3a$ first.", "$3a=(3,6)$. Now subtract each matching entry of $b$."]
     solution: "$3a = (3, 6)$, and $(3, 6) - (3, -1) = (0, 7)$."
@@ -574,7 +574,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 1
-    prompt: "A flying warehouse robot is 3 metres east, 4 north and 12 above its dock. What is the L2 length of its position vector $x=(3,4,12)$, in metres?"
+    prompt: "A model has three weights stored as the vector $x=(3,4,12)$. What is the L2 length of $x$?"
     answer: 13
     tolerance: { abs: 0.001 }
     common_wrong:
@@ -592,7 +592,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 2
-    prompt: "A flying robot travels $v=(1,-2,2)$ metres in east, north, upward order. What is its straight-line distance from its start, $\\|v\\|_2$, in metres?"
+    prompt: "A model's three weights change by the update vector $v=(1,-2,2)$. What is the L2 length of this update?"
     answer: 3
     tolerance: { abs: 0.001 }
     common_wrong:
@@ -616,29 +616,29 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 2
-    prompt: "A robot is at $(1,1)$ and its parcel at $(4,5)$, in metres east and north from the dock. What is their Euclidean distance, in metres?"
+    prompt: "A search model stores two documents as vectors $(5,2)$ and $(2,6)$ of counts for the same two words. What is the Euclidean distance between these vectors?"
     answer: 5
     tolerance: { abs: 0.001 }
     common_wrong:
       - {
           answer: 7,
           category: misunderstood_definition,
-          feedback: "Adding $|3|+|4|$ measures a route east then north, not the direct distance.",
+          feedback: "Adding $|3|+|4|$ gives the sum of absolute differences, not the Euclidean distance.",
         }
       - { answer: 25, category: math_error, feedback: "You forgot the square root." }
     hints: ["Distance is the norm of the difference vector."]
-    solution: "The difference is $(3, 4)$, and $\\sqrt{9 + 16} = 5$."
+    solution: "The second vector minus the first is $(-3,4)$, and $\\sqrt{9 + 16} = 5$."
   - id: vec-scale-dominance
     dimension: conceptual
     type: mc
     role: core
     difficulty: 2
     est_minutes: 2
-    prompt: "You compare houses by Euclidean distance on two raw features: floor area in m² (range 40–300) and number of bedrooms (range 1–5). What happens?"
+    prompt: "You compare houses by Euclidean distance on two raw features: floor area in square metres and number of bedrooms. The two houses differ by 50 square metres and 2 bedrooms. What happens in this comparison?"
     options:
       - {
           id: a,
-          text: "Area has much more influence on the distance, so bedroom count can barely affect the comparison.",
+          text: "The area gap contributes much more to the squared distance.",
           correct: true,
         }
       - {
@@ -738,7 +738,7 @@ exercises:
         criterion: Explain that combining two moves adds matching components.
         weight: 1
         required: true
-    exemplar: "A vector's components are numbers in a fixed order, where each position has its own meaning. To combine two moves, add their matching components, such as east to east and north to north."
+    exemplar: "A vector's components are numbers in a fixed order, where each position has its own meaning. To combine two moves, add their matching components, such as right to right and up to up."
   - id: vec-recall-points-moves-contrast
     dimension: conceptual
     type: mc
@@ -747,20 +747,20 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 0.5
-    prompt: Vectors $a$ and $b$ list metres east first and metres north second. What does the second component of $a+b$ record?
+    prompt: Vectors $a$ and $b$ list horizontal offsets first and vertical offsets second. What does the second component of $a+b$ record?
     options:
       - id: a
-        text: The difference between the northward parts of the two moves.
+        text: The difference between the vertical parts of the two moves.
         correct: false
         feedback: That is the second component of $a-b$, which subtracts matching components.
       - id: b
-        text: The total northward movement of the two moves.
+        text: The total vertical movement of the two moves.
         correct: true
-        feedback: The second components both measure northward movement, so vector addition adds them.
+        feedback: The second components both measure vertical movement, so vector addition adds them.
       - id: c
-        text: The total eastward movement of the two moves.
+        text: The total horizontal movement of the two moves.
         correct: false
-        feedback: Eastward movement occupies the first component in this ordering.
+        feedback: horizontal movement occupies the first component in this ordering.
     solution: Vector addition combines the two moves by adding matching components.
   - id: vec-recall-points-moves-formula
     dimension: math
@@ -807,7 +807,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 0.5
-    prompt: A robot is at point $b$ and needs to reach point $a$. Which vector gives the move it needs?
+    prompt: A cursor is at point $b$ and needs to reach point $a$. Which vector gives the move it needs?
     options:
       - id: a
         text: The sum $a+b$
@@ -816,7 +816,7 @@ exercises:
       - id: b
         text: The reverse $-b$
         correct: false
-        feedback: The reverse of $b$ takes the robot from $b$ back to the origin.
+        feedback: The reverse of $b$ takes the cursor from $b$ back to the origin.
       - id: c
         text: The difference $a-b$
         correct: true

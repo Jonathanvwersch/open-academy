@@ -4,42 +4,40 @@ objective: |
   **Goal:** compute the standard error of an average or success rate, and use an interval for the difference to judge whether two success rates really differ, recognising when small samples leave us unsure.
 recap:
   - concept: probability-basics
-    text: "A probability is a chance between 0 and 1. The fraction of past trials that succeeded estimates the chance of success. Independent trials do not change one another's chances."
+    text: "The expected value is the long-run average. The fraction of trials that succeed estimates their chance of success. Independent trials do not change one another's chances."
 where_this_fits: |
   ### What are the mean, variance and confidence intervals?
 
-  The mean is the average of a set of results, variance measures how spread out they are, and a confidence interval gives a range the long-run average or success chance probably lies in.
+  The mean gives the average, and variance measures how spread out the results are. Over endless trials, the average we'd get is the **long-run average**, or expected value. The fraction that would succeed is the **long-run success chance**.
 
-  The **long-run average** is the average we'd get over endless trials. We never see it, so we estimate it from our trials. The **long-run success chance** is the fraction succeeding over endless trials.
+  A **confidence interval** is a range we calculate from our results to estimate a value such as the long-run success chance. If we repeat the experiment many times, about 95% of the intervals from a good 95% method capture that value.
 
-  An updated robot holds an object on 9 of 10 grasps, against 7 of 10 before. Is it better or lucky? Results change from test to test, and these tools tell us by how much. We'll start with grasp times because spread is easiest to see in times, then count successes as numbers.
+  A team writes checks for programming tasks. Its code assistant passes on 9 of 10 tasks after an update, up from 7 of 10. Could that be luck? We'll start with average response time because a success rate is also an average.
 knowledge_points:
   - id: ds-centre-spread
     key_prereqs: []
     title: Find the average and spread
     tldr: |
-      - The mean adds the results and divides by how many there are.
-      - Averaging the squared distances from the mean gives the variance, a measure of spread.
-      - Taking its square root gives the standard deviation, so spread uses the original units again.
+      - The mean is the sum of the results divided by their count.
+      - To estimate spread, sample variance adds squared distances from the mean and divides by one less than the count.
+      - The square root of variance is the standard deviation, which measures spread in the original units.
     explain: |
-      ### Average grasp time
+      ### Average response time
 
-      Our grasping robot takes 2, 4 and 6 seconds on three attempts.
-
-      The **sample mean** adds the observed values and divides by their count to estimate the long-run average, the average we'd get over endless trials. We write it as $\bar x$, read "x bar". If $n$ is the count and $x_1$ through $x_n$ are the observations, then
+      A **sample** is the collection of results we record. The **sample mean** is their sum divided by their count. It estimates the long-run average. We write the mean as $\bar x$, read "x bar". The **sample size**, $n$, is the number of observations, labelled $x_1$ through $x_n$.
 
       $$\bar x=\frac{x_1+\cdots+x_n}{n}.$$
 
-      One slow grasp can pull the mean up, so we should also look at the individual times.
+      Our code assistant takes 2, 4 and 6 seconds to answer three tasks, so the mean is 4 seconds. If all three took 4 seconds, the mean would stay the same. We need a second number to tell the two sets of times apart.
 
       ### Distances from the average
 
-      On the number line, 4 sits between 2 and 6. An observation minus the mean is its **deviation**:
-      $$\begin{aligned}2-4&=-2 &&\text{first grasp}\\4-4&=0 &&\text{second grasp}\\6-4&=2 &&\text{third grasp}\end{aligned}$$
+      A **deviation** is an observation minus the mean. A time below the mean gives a negative deviation, and a time above it gives a positive one.
+      $$\begin{aligned}2-4&=-2 &&\text{first task}\\4-4&=0 &&\text{second task}\\6-4&=2 &&\text{third task}\end{aligned}$$
       All three deviations are in seconds.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 180" aria-label="Grasp times 2, 4 and 6 seconds on a number line. Their mean is 4. Deviations are minus 2, 0 and plus 2 seconds.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 180" aria-label="Response times 2, 4 and 6 seconds on a number line. Their mean is 4. Deviations are minus 2, 0 and plus 2 seconds.">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" fill="#171717">
       <path d="M60 100 H540" stroke="#737373"/><path d="M300 45 V120" stroke="#10b981" stroke-width="2"/>
       <path d="M140 65 H300 M300 80 H460" stroke="#3b82f6" stroke-width="3"/>
@@ -47,27 +45,27 @@ knowledge_points:
       <text x="220" y="55" text-anchor="middle" fill="#3b82f6">−2</text><text x="380" y="70" text-anchor="middle" fill="#3b82f6">+2</text>
       <text x="300" y="30" text-anchor="middle" fill="#10b981">mean = 4</text>
       <text x="140" y="130" text-anchor="middle">2</text><text x="300" y="130" text-anchor="middle">4</text><text x="460" y="130" text-anchor="middle">6</text>
-      <text x="300" y="165" text-anchor="middle">grasp time (seconds)</text>
+      <text x="300" y="165" text-anchor="middle">response time (seconds)</text>
       </g></svg>
       ```
 
-      Adding signed deviations gives zero even when results differ. Squaring them prevents that cancellation. **Sample variance**, written $s^2$, estimates the spread of individual results using these squared distances:
+      Deviations from the sample mean always sum to zero: subtracting the mean once per result takes away exactly the total of the results. Squaring keeps distances on both sides in the sum. **Sample variance**, written $s^2$, estimates spread by dividing that sum of squares by one less than the sample size.
 
       $$s^2=\frac{(x_1-\bar x)^2+\cdots+(x_n-\bar x)^2}{n-1}.$$
 
-      Why one less? We fitted the mean to these points, so distances to it tend to be smaller than distances to the long-run average. We divide by one less to correct for this, when trials are independent and conditions stay the same. Why the correction is exactly one is beyond this lesson. We need at least two times because one alone tells us nothing about spread, and would make $n-1$ zero.
+      For independent trials under unchanged conditions, dividing by one less corrects for using the sample's own mean. The sample mean is the centre that makes the sum of squared distances smallest. Dividing by the full count would therefore underestimate the variance on average. We need at least two results for $n-1$ to be positive.
 
       ### Spread in the original units
 
-      Squaring a distance in seconds gives seconds squared, so variance isn't itself a time. The **sample standard deviation**, $s$, takes the square root to measure spread in seconds again:
+      The **sample standard deviation**, $s$, is the square root of the sample variance. Squaring the deviations gave us seconds squared. The square root brings us back to seconds.
 
       $$s=\sqrt{s^2}.$$
 
-      Three times of 4 seconds would give the same average but no spread, because they wouldn't differ.
+      If every task took 4 seconds, each deviation would be zero, so the standard deviation would also be zero.
     worked: |
-      Let's summarise the three grasp times.
+      Let's summarise the three response times.
 
-      1. **Find the average.** We add all three times and divide by three because each attempt counts equally.
+      1. **Find the average.** We add all three times and divide by three because each task counts equally.
          $$\bar x=\frac{2+4+6}{3}=4\text{ seconds}.$$
 
       2. **Square the distances.** We square before adding so the negative and positive deviations don't cancel.
@@ -94,20 +92,18 @@ knowledge_points:
     key_prereqs: [probability-basics]
     title: How sure is an average?
     tldr: |
-      - Repeating an experiment gives slightly different averages.
-      - The standard error measures how much the average typically wobbles, and more trials make it smaller.
-      - Going two standard errors either side of our average gives a range that usually holds the long-run average.
+      - The standard error measures how much the average varies when we repeat an experiment with the same number of trials.
+      - Averaging more independent trials reduces that spread under the same conditions.
+      - When the averages form a bell shape, two standard errors either way give an approximate 95% confidence interval.
     explain: |
       ### Repeating the experiment
 
-      We time 100 independent grasps on varied objects and positions, whether they hold the object or drop it. Suppose step 1's calculation on all 100 gives mean 4 seconds and standard deviation 2 seconds. How much might another experiment's average differ?
+      The **standard error**, or **SE**, is the standard deviation of the estimates we'd get by repeating an experiment with the same sample size. We time the code assistant on 100 independently chosen programming tasks. The mean is 4 seconds and the sample standard deviation is 2 seconds. How much might a fresh average vary?
 
-      Imagine running a 25-grasp experiment five separate times. We call each run's group of grasps a **batch**, with its own average.
-
-      A **standard error**, or **SE**, measures how much an estimate varies across repeats of the same size. We made up these averages to match the rule below. Repeating with 100-grasp batches puts their averages closer together.
+      To see what sample size does, compare five runs of 25 tasks with five runs of 100 under the same conditions. Each dot shows one run's average. If two averages are both 3.6 seconds, both dots go at 3.6, one above the other.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 250" aria-label="Illustrative batch averages on one shared time axis. Dots stack vertically where averages tie, so height only separates tied dots. Five averages for batches of 25 are 3.6, 3.6, 4, 4.4, 4.4 seconds. Five for batches of 100 are 3.8, 3.8, 4, 4.2, 4.2 seconds. Applying step 1 to the five averages in each row gives sample standard deviations of 0.4 and 0.2 seconds. Individual-time standard deviation is held at 2 seconds.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 250" aria-label="Two rows of example averages on the same time axis. The individual times have a standard deviation of 2 seconds in both settings. The five averages for 25 tasks are 3.6, 3.6, 4, 4.4 and 4.4 seconds. The two 3.6 dots sit one above the other at 3.6. The averages for 100 tasks are 3.8, 3.8, 4, 4.2 and 4.2 seconds. The standard deviations of these two rows are 0.4 and 0.2 seconds.">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717">
       <text x="25" y="28">Dots stack when batch averages tie</text>
       <text x="25" y="50">25 per batch: standard deviation = 0.4 seconds</text><text x="25" y="120">100 per batch: standard deviation = 0.2 seconds</text>
@@ -121,15 +117,17 @@ knowledge_points:
 
       ### More trials reduce uncertainty
 
-      A slow and a fast grasp pull their batch average in opposite directions, so their effects partly cancel. Four times as many grasps only halves the standard error. We won't prove this square-root rule here:
+      For independent trials under unchanged conditions, the variance of the total grows by a factor of $n$. Dividing the total by $n$ divides every deviation by $n$, so it divides the variance by $n^2$. The variance of the mean is therefore one $n$th of the variance of a single trial.
 
-      $$\mathrm{SE}(\bar x)=\frac{s}{\sqrt n}.$$
+      Taking the square root gives the standard error of the mean, written $\mathrm{SE}(\bar x)$. It's the spread of a single trial divided by $\sqrt n$. We estimate that individual spread with the sample standard deviation $s$.
 
-      We read $\mathrm{SE}(\bar x)$ as "the standard error of $\bar x$". Here $s$ measures individual-time spread and $n$ counts trials. We need independent trials under unchanged conditions.
+      $$\mathrm{SE}(\bar x)\approx\frac{s}{\sqrt n}.$$
+
+      Going from 25 tasks to 100 doubles $\sqrt n$, so the standard error halves if individual times have the same spread.
 
       ### A range for the long-run average
 
-      With enough trials and no extreme times dominating, averages cluster around the long-run average in a **bell shape**. The curve is taller where more averages fall. Its maths puts about 95% within 1.96 standard errors, which we round to 2.
+      As samples grow, their averages tend to form a symmetric **bell shape** around the long-run average. Rare, very slow answers can make it take more trials, so there's no fixed cutoff. A **normal curve** models that bell. The area over a range gives the fraction of averages in it. Its middle 95% extends 1.96 standard errors either way. We'll round that to 2.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" aria-label="A bell shape for averages across repeated experiments. The shaded middle extends two standard errors either side of the long-run average and contains about 95 percent of averages when the approximation works well.">
@@ -147,12 +145,12 @@ knowledge_points:
 
       $$\text{estimate}\;\pm\;2\times\mathrm{SE}.$$
 
-      The sign $\pm$ means subtract and add to get the endpoints. "Confidence" refers to the method, because about 95% of ranges built this way contain the long-run average. Individual grasp times can lie well outside them.
+      The sign $\pm$ means subtract and add to get the endpoints. If individual times follow a normal curve, a **t interval** accounts for having to estimate their spread. It uses a larger multiplier for smaller samples.
 
-      Below, four experiments' ranges contain 4 and one misses it. Over very many experiments, about 1 in 20 would miss the long-run average.
+      Each line below is one experiment's interval. It captures the long-run average if it crosses the dashed line at 4 seconds. We usually don't know where that line is. The 95% describes how often the method captures it over many repeats.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 250" aria-label="Five illustrative intervals for average grasp time, each extending 0.4 seconds from its estimate. Estimates 3.7, 3.9, 4.1 and 4.3 give intervals containing the long-run average of 4. The estimate 4.5 gives 4.1 to 4.9 and misses 4. Over very many suitable experiments about 1 in 20 would miss, not 1 in 5.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 250" aria-label="Five illustrative intervals for average response time, each extending 0.4 seconds from its estimate. Estimates 3.7, 3.9, 4.1 and 4.3 give intervals containing the long-run average of 4. The estimate 4.5 gives 4.1 to 4.9 and misses 4. Over very many suitable experiments about 1 in 20 would miss, not 1 in 5.">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717">
       <path d="M280 30 V205" stroke="#737373" stroke-dasharray="4 4"/><text x="280" y="20" text-anchor="middle">long-run average = 4 seconds</text>
       <path d="M105 50 H305 M155 80 H355 M205 110 H405 M255 140 H455" stroke="#3b82f6" stroke-width="3"/>
@@ -164,15 +162,15 @@ knowledge_points:
       </g></svg>
       ```
     worked: |
-      Let's find a range for the long-run average from our 100 timed grasps.
+      Let's find a range for the long-run average from our 100 timed tasks.
 
       1. **Find the standard error.** Because we average 100 times, we divide their spread by $\sqrt{100}$.
-         $$\mathrm{SE}(\bar x)=\frac{2}{\sqrt{100}}=0.2\text{ seconds}.$$
+         $$\mathrm{SE}(\bar x)\approx\frac{2}{\sqrt{100}}=0.2\text{ seconds}.$$
 
       2. **Find the interval.** We extend our estimate by two standard errors each way for an approximate 95% range.
          $$\begin{aligned}2(0.2)&=0.4 &&\text{margin in seconds}\\4-0.4&=3.6 &&\text{lower endpoint}\\4+0.4&=4.4 &&\text{upper endpoint}\end{aligned}$$
 
-      We estimated the long-run average, so this isn't a limit on individual grasp times.
+      We estimated the long-run average, so this isn't a limit on individual response times.
 
     problems:
       [ds-se-basics, ds-se-why, ds-mean-se-template, ds-interval-template, ds-fourfold, ds-coverage]
@@ -182,29 +180,31 @@ knowledge_points:
     tldr: |
       - A success rate is the average when successes count as one and failures as zero.
       - Its standard error measures how much that rate varies between experiments.
-      - With enough successes and failures, two standard errors either side give a range for the true chance of success.
+      - With enough successes and failures in independent trials, two standard errors either side give a range for the long-run success chance.
     explain: |
       ### Count each success as 1
 
-      Of our 100 timed grasps, 80 held the object. A **success rate** is the successful fraction. We write it as $\hat p$, read "p hat", because it estimates the long-run success chance, the fraction succeeding over endless trials.
+      The observed **success rate** is the fraction of trials that succeed. We write $p$ for the long-run success chance and $\hat p$ for our estimate of it, read "p hat". The hat marks an estimate.
 
-      Count each success as 1 and each failure as 0. Their average is exactly the success rate, so the previous step's reasoning about averages applies.
+      The assistant passed the checks on 80 of our 100 timed tasks, so $\hat p=80/100$. If we record a 1 for each success and a 0 for each failure, the mean of those numbers is $\hat p$. We can use the standard error of a mean.
 
       ### Where the spread comes from
 
-      We need the spread of these zeros and ones. A success is $1-\hat p$ above their average; a failure is $\hat p$ below it. Average their squared distances:
-      $$\begin{aligned}\frac{80(1-\hat p)^2+20\hat p^2}{100}&=\hat p(1-\hat p)^2+(1-\hat p)\hat p^2 &&\text{replace fractions by rates}\\&=\hat p(1-\hat p)[(1-\hat p)+\hat p] &&\text{factor the shared terms}\\&=\hat p(1-\hat p) &&\text{the bracket equals one}\end{aligned}$$
-      We divided by 100 instead of 99, changing the standard deviation by about half a percent. We'll use this simpler form. Take its square root, then apply the previous step's rule for an average:
-      $$\begin{aligned}s&\approx\sqrt{\hat p(1-\hat p)} &&\text{estimate individual spread}\\\mathrm{SE}(\hat p)&\approx\frac{\sqrt{\hat p(1-\hat p)}}{\sqrt n} &&\text{divide by the square root of count}\\&=\sqrt{\frac{\hat p(1-\hat p)}n} &&\text{combine square roots}\end{aligned}$$
-      We use this approximation as our standard-error formula.
+      To get the spread of the zeros and ones, measure how far each is from the mean. A 1 sits $1-\hat p$ above it, and a 0 sits $\hat p$ below it. The squared distances are weighted by how often they occur: $80/100=\hat p$ for successes and $20/100=1-\hat p$ for failures.
 
-      This reads "the standard error of $\hat p$". The failure fraction is $1-\hat p$, because every attempt either succeeds or fails, and $n$ counts all attempts.
+      Each weighted term has a factor of $\hat p$ and a factor of $1-\hat p$. Take one of each outside the brackets.
+
+      $$\begin{aligned}\hat p(1-\hat p)^2+(1-\hat p)\hat p^2&=\hat p(1-\hat p)\big[(1-\hat p)+\hat p\big]\\&=\hat p(1-\hat p).\end{aligned}$$
+
+      We just divided the sum of squares by the full count through the fractions. With 100 tasks, using 99 as in step 1 would increase the standard deviation by about half a percent. We use the simpler approximation for large samples. Taking the square root gives the spread of individual outcomes. Dividing that spread by $\sqrt n$, where $n$ counts all tasks, gives the estimated standard error of $\hat p$.
+
+      $$\mathrm{SE}(\hat p)\approx\sqrt{\frac{\hat p(1-\hat p)}{n}}.$$
 
       ### When to trust the range
 
-      A common rule of thumb is at least 10 successes and 10 failures. This helps the bell approximation, but doesn't guarantee it. With very few of either outcome, repeated rates are lopsided, so we can't trust $\pm2\mathrm{SE}$. Instead, collect more trials or use an exact method in statistics software, which calculates from the possible success counts rather than assuming a bell shape.
+      A common **rule of thumb** is to require at least 10 successes and 10 failures before using the bell approximation. Ten is a rough cutoff to screen for rare outcomes. If almost every task succeeds, a repeat has little room to score higher and much more room to score lower. Collect more trials or use an **exact interval** from statistics software, which uses the probabilities of the possible success counts.
 
-      We also need independent trials. If every test grasp is on the same mug in the same spot, a quirk of that setup affects all attempts, so they aren't 100 independent pieces of evidence about varied objects and positions. We should test across the conditions we want the robot to handle.
+      Sample independent tasks from the conditions where we want to use the assistant. For example, picking one random difficulty level for a whole batch could make all its tasks easy together. Independent repeats of a single task still only tell us about that task.
     worked: |
       Let's use our 80 successes and 20 failures to estimate the long-run success chance.
 
@@ -212,12 +212,12 @@ knowledge_points:
          $$\hat p=\frac{80}{100}=0.8.$$
 
       2. **Find the standard error.** Because the rate averages zeros and ones, we use their spread.
-         $$\mathrm{SE}(\hat p)=\sqrt{\frac{0.8(0.2)}{100}}=0.04.$$
+         $$\mathrm{SE}(\hat p)\approx\sqrt{\frac{0.8(0.2)}{100}}=0.04.$$
 
       3. **Build the interval.** Both counts pass our rule of thumb, so we extend the rate by two standard errors.
          $$\begin{aligned}2(0.04)&=0.08 &&\text{margin}\\0.8-0.08&=0.72 &&\text{lower endpoint}\\0.8+0.08&=0.88 &&\text{upper endpoint}\end{aligned}$$
 
-      Our range is 72% to 88%, which is 8 **percentage points** either side of 80%. Percentage points measure the difference between two percentages.
+      The range is 72% to 88%. We call the difference between two percentages **percentage points**: going from 80% to 88% is an increase of 8 percentage points.
 
     problems:
       [
@@ -235,13 +235,13 @@ knowledge_points:
     tldr: |
       - Subtracting the original success rate from the updated rate estimates the improvement.
       - Both rates are uncertain, so the difference needs a range that combines their standard errors.
-      - If that range stays clear of zero, it's good evidence that the two success rates really differ.
+      - If the tests are independent and each has enough successes and failures, a range that excludes zero supports a difference.
     explain: |
       ### Look at the difference in rates
 
-      The robot's engineers test each version on 200 fresh grasps, with 160 successes before the update and 180 after. The earlier quick test gave 7 and 9 out of 10, as in our opening.
+      To check whether the update helped, the team that wrote the checks runs a larger test. They independently draw 200 fresh tasks for each version from the kinds of tasks the assistant will face. The original passes 160 and the update passes 180.
 
-      We call the observed rates $\hat p_1$ for original and $\hat p_2$ for updated. We subtract original from updated to estimate the improvement, $d$:
+      Use a small 1 for the original version and a small 2 for the update. Their observed rates are $\hat p_1$ and $\hat p_2$. The estimated improvement $d$ is the updated rate minus the original rate.
 
       $$d=\hat p_2-\hat p_1.$$
 
@@ -249,22 +249,22 @@ knowledge_points:
 
       ### Combine the two uncertainties
 
-      Either estimate can be off in either direction, so subtraction doesn't remove uncertainty. For independent estimates, the squared standard errors add:
+      Both estimates vary across repeats. For independent samples, either rate can come in high or low regardless of the other. When we square the error in their difference, the product of the two errors averages to zero, leaving the two squared standard errors. Write $\mathrm{SE}_1$ and $\mathrm{SE}_2$ for the rates' standard errors and $\mathrm{SE}_{\mathrm{diff}}$ for the standard error of the difference.
 
       $$\mathrm{SE}_{\mathrm{diff}}=\sqrt{\mathrm{SE}_1^2+\mathrm{SE}_2^2}.$$
 
-      The small 1 and 2 tell us which version's standard error we're using. A raised 2 means we square that error, and "diff" means the difference. We extend the difference by two combined standard errors:
+      Extend the difference by two combined standard errors to get an approximate interval.
 
       $$d\pm2\mathrm{SE}_{\mathrm{diff}}.$$
 
-      When tests are independent, conditions comparable and counts large enough, a range excluding zero supports a real difference. If zero is inside, the evidence doesn't settle whether the versions differ, rather than proving they're equal.
+      With independent samples, comparable conditions and enough successes and failures for both versions, an interval above zero supports improvement, and one below zero supports a drop. If it includes zero, no change is still plausible.
 
       ### Large and small experiments
 
-      Both experiments share a difference axis, so we can see whether either range crosses the line at zero improvement.
+      The number line shows updated minus original success chance, from worse on the left to better on the right. The dashed line marks no change. Compare the interval for the larger test with the rough range from the opening test, where 7 and 9 tasks passed out of 10.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 250" aria-label="Intervals for updated minus original success chance on one shared axis. With 160 of 200 versus 180 of 200 successes, the interval is about 0.03 to 0.17 and excludes zero. With 7 of 10 versus 9 of 10, a rough interval is minus 0.15 to 0.55 and includes zero. The small experiment also fails the count rule, so its interval is only a warning, not a reliable 95 percent interval.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 250" aria-label="The dashed line at zero marks no change in success chance. With 160 of 200 versus 180 of 200 successes, the interval lies to the right of zero, from about 0.03 to 0.17. With 7 of 10 versus 9 of 10, the rough range goes from minus 0.15 to 0.55 and crosses zero. The small test has fewer than 10 failures per version, so this range is unreliable.">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717">
       <path d="M60 195 H540 M60 195 v5 M180 195 v5 M300 195 v5 M420 195 v5 M540 195 v5" stroke="#737373"/>
       <path d="M180 25 V195" stroke="#737373" stroke-dasharray="4 4"/>
@@ -280,23 +280,25 @@ knowledge_points:
 
       ### Limits of the comparison
 
-      With 140/200 versus 160/200, individual ranges of about 0.64–0.76 and 0.74–0.86 overlap. Yet the difference range is about 0.01–0.19, excluding zero. Using overlap alone would hide this evidence of improvement.
+      If both versions answer the same tasks, their rates can rise together when the tasks are easy. Subtract the original outcome from the updated outcome task by task. For independent tasks, use the standard error of a mean on those differences.
+
+      Be careful about comparing separate intervals by eye. Suppose another test has 140 successes out of 200 before the update and 160 out of 200 after. The separate intervals overlap, from about 0.64 to 0.76 and from 0.74 to 0.86. The interval for the difference is about 0.01 to 0.19, which supports improvement.
     worked: |
       Let's compare both experiments using the difference in long-run success chances.
 
       1. **Find the improvement.** We compare the rates by subtracting original from updated.
          $$\begin{aligned}\hat p_1&=160/200=0.80 &&\text{original rate}\\\hat p_2&=180/200=0.90 &&\text{updated rate}\\d&=0.90-0.80=0.10 &&\text{subtract original from updated}\end{aligned}$$
 
-      2. **Combine the uncertainties.** Either estimated rate could change in a fresh test, so ignoring one would understate uncertainty in their difference.
+      2. **Combine the uncertainties.** Squaring each rate's estimated standard error gives $\hat p(1-\hat p)/n$. Add those two terms and take the square root so we account for uncertainty in both rates.
          $$\mathrm{SE}_{\mathrm{diff}}=\sqrt{\frac{0.8(0.2)}{200}+\frac{0.9(0.1)}{200}}\approx0.035.$$
 
-      3. **Check the interval.** Both versions pass the count rule, so we can judge the difference.
+      3. **Check the interval.** The original has 160 successes and 40 failures. The update has 180 successes and 20 failures. Both meet our rule of thumb of at least 10 of each.
          $$\begin{aligned}2\mathrm{SE}_{\mathrm{diff}}&\approx2(0.035)=0.07 &&\text{approximate margin}\\0.10-0.07&=0.03 &&\text{lower endpoint}\\0.10+0.07&=0.17 &&\text{upper endpoint}\end{aligned}$$
 
-      4. **Answer the opening question.** We repeat the calculation for 7 versus 9 successes because that quick test first made us wonder whether the update helped.
+      4. **Try the smaller test.** The opening test gave 7 and 9 successes. Let's see what happens if we apply the same calculation to those counts.
          $$\begin{aligned}d&=0.9-0.7=0.20 &&\text{difference in observed rates}\\\mathrm{SE}_{\mathrm{diff}}&=\sqrt{\frac{0.7(0.3)}{10}+\frac{0.9(0.1)}{10}}\approx0.173 &&\text{combine both uncertainties}\\2\mathrm{SE}_{\mathrm{diff}}&\approx0.35 &&\text{round the margin}\\0.20-0.35&=-0.15 &&\text{lower endpoint}\\0.20+0.35&=0.55 &&\text{upper endpoint}\end{aligned}$$
 
-      The range from the larger experiment excludes zero, so it supports improvement without proving it. The range from the smaller experiment includes zero and fails the count rule, so it doesn't settle whether the long-run success chances differ.
+      The larger test's interval is entirely above zero, so it supports improvement. The smaller test's range crosses zero. It also misses our rule of thumb: the original has just 3 failures, and the update has just 1. We'd need more evidence before judging the update from that test.
     problems:
       [
         ds-difference-basics,
@@ -310,8 +312,8 @@ knowledge_points:
 final: ds-explain
 summary: |
   - Mean, variance and standard deviation describe the average and spread of results.
-  - Standard error measures variation across experiments using $s/\sqrt n$ for a mean or $\sqrt{\hat p(1-\hat p)/n}$ for a rate.
+  - Standard error is the standard deviation of estimates across repeated samples of the same size. With independent trials under unchanged conditions, we estimate it by $s/\sqrt n$ for a mean or $\sqrt{\hat p(1-\hat p)/n}$ for a success rate.
   - About 95% of estimate $\pm2\mathrm{SE}$ intervals contain the long-run average or success chance when the approximation works well.
-  - A difference interval excluding zero supports a real difference when independent tests pass the count rule.
+  - A difference interval excluding zero supports a difference when the tests are independent and both meet the rule of thumb of at least 10 successes and 10 failures.
 
-  **Next:** Information theory measures how uncertain we are about which outcome will happen, rather than about an estimated average.
+  **Next:** Information theory measures how uncertain we are about which outcome will happen.

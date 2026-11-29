@@ -41,33 +41,33 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 1
-    prompt: "What does the sign of a dot product tell you about two arrows?"
+    prompt: "What does the sign of a dot product tell you about two non-zero vectors?"
     options:
       - {
           id: a,
-          text: "Positive means the first arrow is longer, and negative means it is shorter.",
+          text: "Positive means the first vector is longer, and negative means it is shorter.",
           correct: false,
           feedback: "Length is measured by the norm; the sign depends on how the directions compare.",
         }
       - {
           id: b,
-          text: "Positive means the arrows' tips are far apart, and negative means they are close.",
+          text: "Positive means their tips are far apart, and negative means they are close.",
           correct: false,
           feedback: "Distance between tips is never negative, but a dot product can be.",
         }
       - {
           id: c,
-          text: "Positive means roughly the same way, zero means a right angle, and negative means more than a right angle apart.",
+          text: "Positive means the angle is smaller than a right angle, zero means it is a right angle, and negative means it is larger.",
           correct: true,
-          feedback: "The sign follows whether one arrow's shadow on the other points forwards, nowhere or backwards.",
+          feedback: "The sign follows whether the scalar projection is positive, zero or negative.",
         }
       - {
           id: d,
-          text: "Positive means every component of both arrows is positive, and negative means one is not.",
+          text: "Positive means every component of both vectors is positive, and negative means one is not.",
           correct: false,
           feedback: "Signs of single components are not enough; $(3,-1)\\cdot(1,0)=3$ is positive even with a negative component.",
         }
-    solution: "A dot product is positive for arrows less than a right angle apart, zero for perpendicular arrows and negative for arrows more than a right angle apart."
+    solution: "The scalar projection gives the sign. It is positive for an angle smaller than a right angle, zero at a right angle and negative for an angle larger than a right angle."
   - id: dot-direction-only-basics
     dimension: conceptual
     type: mc
@@ -382,8 +382,8 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 2
-    prompt: "Two arrows are $a=(3,4)$ and $b=(2,0)$. The projection of $a$ onto $b$, the distance $a$ goes in $b$'s direction, is 3. What is $a\\cdot b$?"
-    solution: "Multiply the projection by $b$'s length: $3\\times2=6$. Direct multiplication agrees: $3\\times2+4\\times0=6$."
+    prompt: "Two arrows are $a=(3,4)$ and $b=(2,0)$. The signed scalar component of $a$ along the unit direction of $b$ is 3. What is $a\\cdot b$?"
+    solution: "Multiply the signed component by $b$'s length: $3\\times2=6$. Direct multiplication agrees: $3\\times2+4\\times0=6$."
     tolerance: { abs: 0.000001 }
     answer: 6
 
@@ -421,8 +421,8 @@ exercises:
     difficulty: 3
     est_minutes: 3
     prompt: >-
-      In (metres east, metres north) order, a straight corridor runs along the vector $b=(3,4)$ and a robot makes the displacement $a=(2,11)$. How many metres has it moved along the corridor?
-    solution: "The distance along the corridor is the projection of $a$ onto $b$. The dot product is $2\\times3+11\\times4=50$ and $\\|b\\|=5$, so the projection is $50/5=10$ metres."
+      In a two-parameter model, an update is $a=(2,11)$ and a reference update is $b=(3,4)$. What is the signed scalar component of $a$ along the unit direction of $b$?
+    solution: "The signed component is the dot product with the unit direction of $b$. Since $a\\cdot b=2\\times3+11\\times4=50$ and $\\|b\\|=5$, the component is $50/5=10$."
     tolerance: { abs: 0.000001 }
     answer: 10
   - id: dotp-why-not-lengths
@@ -467,7 +467,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "Two robot movements are $a=(3,4)$ and $b=(4,3)$, in metres east and north. What is their cosine similarity?"
+    prompt: "Two documents have word-count vectors $a=(3,4)$ and $b=(4,3)$ for the same two words. What is their cosine similarity?"
     solution: "The dot product is $12+12=24$ and both lengths are 5. Divide by both lengths to get $24/(5\\times5)=0.96$."
     tolerance: { abs: 0.000001 }
     answer: 0.96
@@ -535,7 +535,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A robot has not moved, so its movement vector is $(0,0)$. Another movement is $(1,2)$ metres east and north. Can cosine similarity compare their directions?"
+    prompt: "Two proposed changes to a model's weights are $(0,0)$ and $(1,2)$. Can cosine similarity compare their directions?"
     solution: "Cosine similarity divides by both norms. The zero vector has norm zero, making the ratio undefined."
     options:
       - {
@@ -590,20 +590,20 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 2
-    prompt: "Two robot movements are $(1,1)$ and $(10,10)$ metres east and north. Their cosine similarity is one. What does that establish?"
-    solution: "Both movements point in the same direction because each covers equal distances east and north. Their lengths are different."
+    prompt: "Two documents have word-count vectors $(1,1)$ and $(10,10)$ for the same two words. Their cosine similarity is one. What does that establish?"
+    solution: "The two counted words occur in the same proportions. The second document has ten times as many occurrences of each word, so its vector is ten times as long."
     options:
       - {
           id: a,
-          text: "They have the same heading but different travel distances.",
+          text: "They have the same proportions for the two words but different counts.",
           correct: true,
-          feedback: "One is ten times longer, so their endpoints differ.",
+          feedback: "Each count in the second document is ten times the matching count in the first.",
         }
       - {
           id: b,
-          text: "They represent exactly the same movement.",
+          text: "They have exactly the same count for each word.",
           correct: false,
-          feedback: "Cosine similarity ignores their different lengths.",
+          feedback: "Cosine similarity ignores the size of the counts when they scale together.",
         }
       - {
           id: c,
@@ -748,7 +748,7 @@ exercises:
     role: core
     difficulty: 2
     est_minutes: 4
-    prompt: "Two robots record their movements as vectors of metres east and north. Explain in 2–4 sentences what the dot product of the two movement vectors tells you about their directions, why a longer movement can raise it even though the directions are no closer, and how cosine similarity fixes that."
+    prompt: "Two developers propose updates to the same model's weights, written as vectors. Explain in 2–4 sentences what the dot product of the two update vectors tells you about their directions, why a larger update can raise it even though the directions are no closer, and how cosine similarity fixes that."
     rubric:
       - {
           id: r1,

@@ -425,7 +425,7 @@ exercises:
         weight: 1
         required: true
     exemplar: Each entry in $XW$ is a dot product of one house row and one weight column. The shapes are $5\times3$ for $X$, $3\times2$ for $W$ and $5\times2$ for $XW$. Write the two adjustments as a row and repeat it five times. Add each entry to the prediction in the matching row and column.
-    solution: The matching inner sizes let us take two dot products per house. Adding the same pair of adjustments to each row keeps the product's shape.
+    solution: The shapes of $X$, $W$ and $XW$ are $5\times3$, $3\times2$ and $5\times2$. Each product entry dots one house row with one weight column. Adding the same pair of adjustments to each row keeps the product's shape.
   - id: mat-check-shape
     dimension: math
     type: mc
@@ -470,14 +470,17 @@ exercises:
         text: $784 \times 784$
         correct: false
         category: misunderstood_definition
+        feedback: The matching inner dimensions are summed over; they do not become the output dimensions.
       - id: c
         text: $10 \times 32$
         correct: false
         category: misunderstood_definition
+        feedback: The product has one row per image and one column per score.
       - id: d
         text: Undefined
         correct: false
         category: misunderstood_definition
+        feedback: The number of columns of $X$ matches the number of rows of $W$, so the product is defined.
     solution: 'Inner dimensions 784 match and the outer ones remain: $32 \times 10$, i.e. 10 scores for each of the 32 images.'
   - id: mat-product-entry
     dimension: math

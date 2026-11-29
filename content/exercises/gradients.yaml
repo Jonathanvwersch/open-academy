@@ -211,7 +211,7 @@ exercises:
     role: core
     difficulty: 2
     est_minutes: 4
-    prompt: 'Using $f(x,y)=x^2+2y^2$ at $P=(1.5,1)$, or a hill of your own, explain in your own words: what the gradient at a point tells you, how you get the slope in any chosen direction from it, and why a small step along $-\nabla f$ lowers the function fastest.'
+    prompt: 'For the differentiable function $f(x,y)=x^2+2y^2$ at $P=(1.5,1)$, where the gradient is nonzero, explain in your own words: what the gradient at a point tells you, how you get the slope in any chosen direction from it, and why $-\nabla f$ gives the greatest first-order decrease among steps of the same small Euclidean length.'
     rubric:
       - {
           id: what-gradient,
@@ -231,7 +231,7 @@ exercises:
           weight: 1,
           required: true,
         }
-    exemplar: "The gradient at a point collects the partial derivatives, here $(3, 4)$. It is a vector pointing in the direction where $f$ rises fastest, and its length, $5$, is that fastest slope. To get the slope in any other direction, take a unit vector $u$ for that direction and compute $\\nabla f\\cdot u$: for $u=(0.6, 0.8)$ it is $5$, for $(0.8, -0.6)$ it is $0$, and for $(-0.6, -0.8)$ it is $-5$. Because $\\nabla f\\cdot u = \\|\\nabla f\\|\\cos\\theta$, the slope is most negative when $u$ points opposite the gradient, so a small step along $-\\nabla f$ lowers $f$ fastest."
+    exemplar: "The gradient at a point collects the partial derivatives, here $(3, 4)$. It is a vector pointing in the direction where $f$ rises fastest, and its length, $5$, is that fastest slope. To get the slope in any other direction, take a unit vector $u$ for that direction and compute $\\nabla f\\cdot u$: for $u=(0.6, 0.8)$ it is $5$, for $(0.8, -0.6)$ it is $0$, and for $(-0.6, -0.8)$ it is $-5$. Because $\\nabla f\\cdot u = \\|\\nabla f\\|\\cos\\theta$, the slope is most negative when $u$ points opposite the gradient, so a step along $-\\nabla f$ gives the largest first-order decrease for a fixed Euclidean step length."
   - id: gradp-why-vector
     lesson_only: true
     dimension: conceptual
@@ -345,7 +345,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A robot is at $(1,2)$ on a surface with height $h(x,y)=x^2+3y^2$. Which vector is the gradient of its height there?"
+    prompt: "A model has loss $h(x,y)=x^2+3y^2$ with weights $x$ and $y$. What is its gradient at $(1,2)$?"
     options:
       - id: a
         text: "$(2,12)$, one height slope for each coordinate."
@@ -362,7 +362,7 @@ exercises:
         category: math_error
         feedback: "The x-partial is $2x$, which is 2 at $x=1$."
       - id: d
-        text: "$(1,2)$, the robot's current position."
+        text: "$(1,2)$, the current weights."
         correct: false
         category: misunderstood_definition
         feedback: "The position gives the input coordinates; the gradient contains the surface's partial derivatives."
@@ -510,10 +510,10 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A robot is at $(1,1)$ on a surface with height $h(x,y)=x^2+3y^2$. Its unit walking direction is $(0.6,0.8)$. What is the directional derivative of its height?"
+    prompt: "A model has loss $h(x,y)=x^2+3y^2$ at weights $(x,y)=(1,1)$. What is the directional derivative along the unit update direction $(0.6,0.8)$?"
     answer: 6
     tolerance: { abs: 0.001 }
-    hints: ["At $(1,1)$, the gradient is $(2,6)$. Take its dot product with the walking direction."]
+    hints: ["At $(1,1)$, the gradient is $(2,6)$. Take its dot product with the update direction."]
     solution: "The gradient is $(2,6)$, so the slope is $(2,6)\\cdot(0.6,0.8)=1.2+4.8=6$."
   - id: gradp-steepest-self-explain
     lesson_only: true
@@ -704,7 +704,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A robot is at $(3,4)$ on a surface with height $h(x,y)=x^2+y^2$. Which unit direction gives the steepest local decrease, and what is its slope?"
+    prompt: "A model has loss $h(x,y)=x^2+y^2$ at weights $(x,y)=(3,4)$. Which Euclidean unit direction gives the steepest local decrease, and what is its slope?"
     options:
       - id: a
         text: "$(-0.6,-0.8)$, with slope $-10$."
@@ -834,7 +834,7 @@ exercises:
     knowledge_point: grad-points-uphill
     difficulty: 1
     est_minutes: 0.5
-    prompt: "The gradient at $P$ is $(a,b)$ and a unit direction is $(0.6,0.8)$. Write the slope in that direction as a scalar expression."
+    prompt: "A function is differentiable at $P$ with gradient $(a,b)$. A unit direction is $(0.6,0.8)$. Write the slope in that direction as a scalar expression."
     answer: "0.6*a+0.8*b"
     variables: { "a": [1, 5], "b": [-4, 4] }
     solution: "The dot product gives $0.6a+0.8b$."
