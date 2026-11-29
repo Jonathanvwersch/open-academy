@@ -177,10 +177,6 @@ export const sourceLineAllowlist = {
     max: 1455,
     reason: 'Cross-file validation passes share the parsed content graph and issue collector.',
   },
-  'packages/engine/src/cli/index.ts': {
-    max: 1171,
-    reason: 'CLI commands share pack resolution, parsed arguments, and file-edit transactions.',
-  },
   'packages/engine/src/engine/create-engine.test.ts': {
     max: 750,
     reason: 'Large engine integration tests remain untouched for PR C.',
