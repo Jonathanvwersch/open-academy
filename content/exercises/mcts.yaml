@@ -362,7 +362,7 @@ exercises:
     role: "practice"
     difficulty: 2
     est_minutes: 2
-    prompt: "AlphaZero is playing against itself to collect training examples. The root has two legal moves. Hold has ${{= h }}$ visits and Sprint has ${{= s }}$ visits. What is the probability it plays Sprint? Give a decimal to three places and round only at the end."
+    prompt: "A self-play search samples its next move in proportion to root visit counts. The root has two legal moves. Hold has ${{= h }}$ visits and Sprint has ${{= s }}$ visits. What is the probability it plays Sprint? Give a decimal to three places and round only at the end."
     solution: "Divide Sprint's count by the total root count. Its probability is ${{= s / (h + s) }}$ before rounding."
     answer_expr: "s / (h + s)"
     params: { "h": { "min": 4, "max": 7 }, "s": { "min": 1, "max": 3 } }
@@ -706,12 +706,12 @@ exercises:
     role: "recall"
     difficulty: 1
     est_minutes: 1
-    prompt: "How does AlphaZero use root visit counts to choose a move when playing against itself to collect training examples? How does it choose in a test match with its learned network held fixed?"
-    solution: "In training games it samples moves in proportion to the root visit counts. In test matches it chooses a move with the largest root count."
-    exemplar: "In training games it samples moves in proportion to the root visit counts. In test matches it chooses a move with the largest root count."
+    prompt: "How can AlphaZero use root visit counts to try different moves in its training games? How does it choose a move in a test match with the network held fixed?"
+    solution: "It can sample a move using the root visit counts during training. In a test match it chooses a move with the largest root count."
+    exemplar: "It can sample a move using the root visit counts during training. In a test match it chooses a move with the largest root count."
     rubric:
       - id: "training"
-        criterion: "State that AlphaZero samples moves in proportion to root visit counts in training games."
+        criterion: "Explain that AlphaZero can sample moves using the root visit counts during training."
         required: true
         weight: 1
       - id: "evaluation"

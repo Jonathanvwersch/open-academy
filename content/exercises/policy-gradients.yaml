@@ -903,8 +903,8 @@ exercises:
       A policy uses REINFORCE without a baseline. Every return lies between 50 and 60. Consider each
       chosen action contribution to the update on its own. What happens?
     solution:
-      Every return gives a positive weight to its chosen actions. The shared large positive level
-      makes quality differences hard to separate from noise.
+      Every return gives a positive weight to its chosen actions. A suitable action-independent
+      baseline can remove much of this common offset and reduce variance.
     options:
       - id: a
         text: Every chosen action gets zero push; positive returns contain no useful information.
@@ -922,7 +922,7 @@ exercises:
         category: incorrect_reasoning
         feedback: All returns here are positive, including those from worse episodes.
       - id: d
-        text: Every chosen action gets a positive push; small push differences give noisy comparisons.
+        text: Every sampled action's log-probability gradient gets a positive weight, even in the worse episodes.
         correct: true
   - id: pgp-reuse-episodes
     dimension: conceptual

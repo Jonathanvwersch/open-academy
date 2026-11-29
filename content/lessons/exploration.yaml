@@ -12,7 +12,7 @@ where_this_fits: |
 
   An agent only learns about the actions it takes. If it always exploits, one unlucky reward can turn it away from a good action. Exploring too often means giving up chances to earn rewards from known choices.
 
-  Or reward uncertainty in the policy's choices, measured by entropy. Calculate entropy in each visited state, then average the scores, counting repeat visits.
+  We can also encourage exploration by giving the policy a bonus when its choices are harder to predict. Entropy measures that uncertainty.
 
 knowledge_points:
   - id: xpl-greedy-trap
@@ -222,4 +222,4 @@ summary: |
   - Agents often start with a large $\varepsilon$ and lower it as their estimates improve. Exploring usually costs some reward now, in exchange for better choices later.
   - For the entropy bonus, use one entropy score for each visit, including repeats. Multiply their average by $\beta$ and add it to the training objective.
 
-  **Next:** See how Q-learning can keep exploring with epsilon-greedy even when the game is too big for a table.
+  **Next:** The bandits lesson uses the number of times each action has been tried to decide when to try it again.

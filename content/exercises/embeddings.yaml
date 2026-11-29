@@ -798,17 +798,17 @@ exercises:
     knowledge_point: emb-learned-similar
     difficulty: 1
     est_minutes: 1
-    prompt: In one or two sentences, how does training change the embedding table, and what tends to happen to tokens used in similar ways?
+    prompt: In one or two sentences, how does training change the embedding table, and how might the vectors of tokens used in similar contexts compare?
     rubric:
       - id: training
         criterion: Explain that training adjusts the table's numbers to improve the model's task, such as guessing the next token.
         weight: 1
         required: true
       - id: directions
-        criterion: Explain that tokens used in similar ways tend to get vectors pointing in similar directions.
+        criterion: Explain that tokens used in similar contexts can get vectors that point in similar directions.
         weight: 1
         required: true
-    exemplar: Training adjusts the embedding table's numbers to help the model do its task, such as guessing the next token. Tokens used in similar ways tend to get vectors pointing in similar directions.
+    exemplar: Training adjusts the embedding table to help the model do its task, such as guessing the next token. Tokens used in similar contexts can get vectors that point in similar directions.
   - id: emb-recall-similar-contrast
     dimension: conceptual
     type: mc
@@ -816,7 +816,7 @@ exercises:
     knowledge_point: emb-learned-similar
     difficulty: 1
     est_minutes: 0.5
-    prompt: Two embeddings have different lengths. Which measure compares their directions while removing the effect of their lengths?
+    prompt: Two nonzero embeddings have different lengths. Which measure compares their directions while removing the effect of their lengths?
     options:
       - id: a
         text: Their dot product
@@ -838,7 +838,7 @@ exercises:
     knowledge_point: emb-learned-similar
     difficulty: 2
     est_minutes: 0.5
-    prompt: Write the cosine similarity of the two-dimensional vectors $(a,b)$ and $(c,d)$. Type `sqrt(...)` for square root.
+    prompt: Write the cosine similarity of the nonzero vectors $(a,b)$ and $(c,d)$. Type `sqrt(...)` for square root and `*` for multiplication.
     answer: (a*c+b*d)/(sqrt(a*a+b*b)*sqrt(c*c+d*d))
     variables: { a: [1, 5], b: [-5, 5], c: [1, 5], d: [-5, 5] }
     solution: The dot product is $ac+bd$. Divide by both lengths to get $\frac{ac+bd}{\sqrt{a^2+b^2}\sqrt{c^2+d^2}}$.

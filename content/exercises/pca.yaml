@@ -353,7 +353,7 @@ exercises:
       - id: a
         text: Both are correct, and every first-component score from the second program is the negative of the first program's.
         correct: true
-        feedback: A principal component is defined only up to sign. Flipping it flips each score, and the variance stays the same.
+        feedback: Both signs of a unit eigenvector give the same variance. Flipping its sign flips every score.
       - id: b
         text: The second program has a bug, because principal components must have positive entries.
         correct: false
@@ -646,7 +646,7 @@ exercises:
         text: Eigenvalues are always the diagonal entries of a matrix.
         correct: false
         category: misunderstood_definition
-        feedback: That is true for a diagonal matrix only. Here the covariance $36$ makes the eigenvalues $100$ and $25$.
+        feedback: A diagonal covariance matrix has its eigenvalues on the diagonal. Here the covariance $36$ changes the eigenvalues to $100$ and $25$.
     solution: Rotating to perpendicular unit axes keeps each squared length, so the total variance is the same whether you add the feature variances or the eigenvalues.
   - id: pcap-pve-compute
     dimension: math
@@ -1179,7 +1179,7 @@ exercises:
         text: $60\%$ of the users are rebuilt with no error from the first component.
         correct: false
         category: misunderstood_definition
-        feedback: The PVE is about the variance of the whole table. The other $40\%$ of the total variance is the average squared rebuild error over all users, so the error is spread across them.
+        feedback: The other $40\%$ of total variance is the squared rebuild error summed across users and divided by $n-1$. This share does not tell us how many users are rebuilt exactly.
       - id: d
         text: The first eigenvalue of the covariance matrix is $0.6$.
         correct: false
@@ -1250,7 +1250,7 @@ exercises:
     role: review
     difficulty: 1
     est_minutes: 1
-    prompt: "`eigenvalues` holds the eigenvalues of a sample covariance matrix. Fill the blank with an expression that uses `eigenvalues`, so the code prints each component's proportion of variance explained, `[0.6, 0.3, 0.1]`, for any list of eigenvalues."
+    prompt: "`eigenvalues` holds the eigenvalues of a sample covariance matrix. Assume their sum is positive. Fill the blank with an expression using `eigenvalues` so the code prints the proportion of variance explained by each component."
     code: |
       eigenvalues = [6, 3, 1]
       total = ____

@@ -146,7 +146,7 @@ knowledge_points:
 
       ### Where training starts
 
-      The policy starts as a copy of the SFT model, so it equals the reference. Then every log ratio is $0$, so $z=0$, and every pair has loss $-\ln\sigma(0)=\ln2\approx0.693$.
+      In this setup, the policy and the reference both start from the same SFT model. Each log ratio is then $0$, so $z=0$ and every pair starts with loss $-\ln\sigma(0)=\ln2\approx0.693$.
 
       Subtracting each reference log-probability measures the change for that same reply. Longer replies can have smaller probabilities because their probabilities multiply more token probabilities.
     worked: |

@@ -136,7 +136,7 @@ knowledge_points:
       3. **Average the selected losses.** We add the two response losses and divide by two.
          $$L=\frac{-\ln(0.5)-\ln(0.25)}{2}\approx1.04.$$
 
-      The response-only mean is $1.04$. The prompt probability $0.1$ is excluded, so changing it would leave this mean unchanged.
+      The response-only mean is $1.04$. It would stay the same if only the excluded prompt-target probability changed and the response probabilities stayed fixed.
 
       This Python code pairs the probabilities and mask using `zip`. `None` marks the first token, which has no earlier token to predict it. Python treats zero as false and one as true, so `if keep` selects response entries. It never evaluates `log(None)`.
 

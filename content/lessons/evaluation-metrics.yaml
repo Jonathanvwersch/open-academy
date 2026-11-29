@@ -92,7 +92,7 @@ knowledge_points:
 
       $$\text{precision}=\frac{\text{TP}}{\text{TP}+\text{FP}}.$$
 
-      The denominator counts only transactions in the Predicted fraud column. Missed cases were never flagged, so they don't count against precision.
+      The denominator counts the transactions in the Predicted fraud column. Missed cases were never flagged, so they don't appear in either part of this fraction.
 
       ### Of the fraudulent transactions, how many did we catch?
 

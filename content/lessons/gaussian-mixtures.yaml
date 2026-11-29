@@ -228,9 +228,9 @@ knowledge_points:
 
       ### Limitations
 
-      A run can stop where small changes don't help, even if other parameters give a higher log-likelihood. Try several starting guesses and compare their final log-likelihoods. A **global maximum** is the highest possible log-likelihood, but there may be no finite highest value.
+      A run can stop even when a different starting guess leads to a better fit. A **global maximum** is the highest possible log-likelihood. For a Gaussian mixture, there may be no finite highest value.
 
-      A bell centred on one observed score gets taller and narrower as its standard deviation shrinks. Halving it doubles the peak. If other bells give the remaining scores fixed positive heights, the likelihood can grow without bound. To restart, choose a random observed score as the centre and reset the bell's standard deviation to the standard deviation of all the scores. This is outside EM, so log-likelihood may drop.
+      As a bell narrows around one observed score, its peak gets taller. If the other bells keep giving the remaining scores positive density, the likelihood can grow without bound. Setting a minimum variance during the refit prevents this kind of collapse. With the same minimum in every run, you can try several starting guesses and compare their final log-likelihoods.
     worked: |
       Let's check the two-score refit at scores $0$ and $4$. The starting bells had equal weights, centres $0$ and $4$, and variance $8/\ln 3$. They now have equal weights, centres $1$ and $3$, and variance $3$. Both models are symmetric about score $2$, so within each model the two observed scores have the same density.
 

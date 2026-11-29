@@ -10,7 +10,7 @@ recap:
 where_this_fits: |
   ### What is a reward model?
 
-  A reward model is a model that reads a prompt and a response and gives back one number, the response's **reward**, which is higher for responses people prefer. It learns this from pairs of responses where a person said which one was better.
+  A reward model reads a prompt and a response and gives the response a score, its **reward**. We train it to give higher rewards to responses people are more likely to prefer. It learns from pairs where a person chose one response over the other.
 
   Why is it useful? A language model's own replies can still be unhelpful, and to improve them we need to know which of its replies people prefer. Asking a person about every reply is far too slow. A reward model gives that judgement straight away, as a number. Later lessons train the language model to write replies that get high rewards.
 knowledge_points:
@@ -88,7 +88,7 @@ knowledge_points:
 
       InstructGPT, an OpenAI model from 2022, collected its preferences this way. People ranked between 4 and 9 responses from OpenAI's own models to each prompt. Its reward model was a language model whose last layer was swapped for one that gives a single number.
 
-      "A is better than B" doesn't say how much better. When many people compare the same two responses, the share who pick A does show how much better it is. The next step uses this.
+      Each choice tells us which response one rater preferred. When many people compare the same two responses, the share who pick A estimates how often A wins. The next step models that chance.
     worked: |
       Let's count the preference pairs we get when a person ranks four responses to one prompt. These are different from A and B, so we'll call them P, Q, R and S, in order from best to worst.
 
@@ -177,7 +177,7 @@ knowledge_points:
 
       The second and fourth rows give the same probability, because only the difference goes into the sigmoid. So be careful not to read a reward of $10$ as "good" on its own. Adding the same number to the rewards of all the responses to a prompt changes nothing, so a reward only means something next to the reward of another response to the same prompt.
 
-      Many comparisons of the same two responses show how much better one is. If 88 out of 100 people prefer A over B, the model should give A a reward $2$ higher, because $\sigma(2)\approx0.88$. If only 60 out of 100 prefer A, a gap of $2$ is too big. The curve reaches $0.6$ at a difference of about $0.4$, so A's reward should be only a little higher.
+      Repeated comparisons help estimate how often A wins. If 88 out of 100 people prefer A, a reward gap near $2$ fits those choices because $\sigma(2)\approx0.88$. If 60 out of 100 choose A, a gap near $0.4$ fits better because $\sigma(0.4)\approx0.60$. The gaps model the frequency of those choices.
     worked: |
       Let's find the probability that a person prefers "The cat sat on the mat." (response A) over "Cat mat the sat on." (response B), when the reward model gives them $r_A=2.5$ and $r_B=0.5$. We'll write values to three decimals but keep the exact ones in the calculator, and round to two decimals only at the end.
 
@@ -219,7 +219,7 @@ knowledge_points:
 
       $$L=-\ln\sigma(r_w-r_l).$$
 
-      For a whole dataset, we average this loss across all the preference pairs. InstructGPT trained its reward model with this loss.
+      To train on many pairs, combine their losses. InstructGPT used this pairwise loss and grouped comparisons from the same prompt.
 
       The red curve shows the loss against the difference $r_w-r_l$.
 
@@ -265,7 +265,7 @@ knowledge_points:
       \end{aligned}
       $$
 
-      Gradient descent moves against these slopes. If we could set the two rewards directly, it would push $r_w$ up and $r_l$ down by the same amount. The push is strong when $p$ is small and fades as $p$ nears $1$. In a real reward model, one neural network computes every reward, so gradient descent changes the network's weights in the way that raises $r_w-r_l$.
+      Gradient descent moves against these slopes. If we could set the two rewards directly, it would push $r_w$ up and $r_l$ down by the same amount. The push is strong when $p$ is small and fades as $p$ nears $1$. In a real reward model, the same network scores every response. Training combines the pushes from many pairs when it updates those shared weights.
 
       ### It copies the raters' habits
 

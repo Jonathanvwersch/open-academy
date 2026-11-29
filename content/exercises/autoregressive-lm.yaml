@@ -260,7 +260,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: "A training text is {{=T}} tokens long. How many next-token training examples does it give?"
+    prompt: A training window has {{=T}} tokens. Each scored position predicts the next token within that window. How many next-token predictions have a target?
     params:
       T: { min: 5, max: 40 }
     answer_expr: T - 1
@@ -538,7 +538,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A chatbot uses greedy decoding. Two users send the same prompt to the same model with the same stopping rule. For the first choice, vocabulary IDs 3 and 7 tie for the highest probability. What happens in the two runs?
+    prompt: A chatbot uses greedy decoding and breaks ties by taking the lower token ID. Two runs use the same prompt and stopping rule, and the model gives the same probabilities whenever it sees the same prefix. IDs 3 and 7 tie for the first choice. What happens in the two runs?
     options:
       - id: a
         text: Both start with ID 3 and get the same text.
@@ -548,7 +548,7 @@ exercises:
         text: Each chooses randomly between IDs 3 and 7 and may get different text.
         correct: false
         category: misunderstood_definition
-        feedback: "Greedy decoding handles a tie with a fixed rule, so both runs make the same choice."
+        feedback: This chatbot uses the lower ID to break ties, so both runs start with the same choice.
       - id: c
         text: Both start with ID 3 and get different text after that.
         correct: false

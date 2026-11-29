@@ -65,9 +65,9 @@ knowledge_points:
       </svg>
       ```
 
-      **Pretraining data** is this long stream of cleaned, deduplicated tokens, cut into windows of a fixed length $T$. Each window is trained on its own, like one sequence of tokens in the opening, so its first token has nothing before it to be predicted from. Every later token is predicted from the ones before it, so a window gives $T-1$ predictions.
+      In this setup, the cleaned token stream is cut into windows of length $T$. Each window is a training sequence on its own, so there is no prefix for its first token. We predict each later token from the ones before it, giving $T-1$ predictions per window.
 
-      Be careful not to think of duplicates as harmless extra data. A model that sees the same passage many times tends to memorise it word for word, and every repeat costs training time without teaching anything new.
+      Repeating the same passage can make a model more likely to memorise it word for word. Each exact copy also takes up training time that could go to different text.
     worked: |
       Let's count how many predictions a tiny collection gives the model to learn from. It has three documents, "the cat sat on the mat", the same sentence again, and "a dog ran". As in the picture, each word is one token, and we pack the tokens into windows of $T=4$.
 
@@ -178,7 +178,7 @@ knowledge_points:
 
       What does more compute buy, and can we know before paying for it?
 
-      In 2020, Kaplan and colleagues at OpenAI found a pattern across many language models. As long as neither model size nor data holds it back, loss on unseen test text falls smoothly as compute grows. This test text is held out: it is kept out of training. Labs measure loss on it and use it to pick a checkpoint, a saved copy of the weights. If test text leaks into training, the model has already seen it, so its score looks better than it really is.
+      In 2020, Kaplan and colleagues at OpenAI found that loss on new text falls as compute grows, as long as neither model size nor training data holds the model back. A **development set** holds text used to compare versions of the model during training. **Held-out test text** stays separate from both training and those choices, so it can measure performance on new text after the team chooses a model.
 
       Every tenfold compute increase multiplies loss by about the same factor. The picture starts at loss $4$ and uses factor $0.9$, close to their measurements. Apply it once per tenfold step:
       $$
@@ -288,7 +288,7 @@ knowledge_points:
       </svg>
       ```
 
-      First comes the text data, filtered and deduplicated as we saw earlier. Next the tokenizer turns the text into tokens, which are packed into windows as in the first step. It gets its own box because the same tokenizer is used whenever the finished model reads or writes text. Then the pretraining run trains the model on those tokens, often for weeks. During the run, the team training it watches the loss fall and regularly saves **checkpoints**, copies of all the weights, so that if one of thousands of GPUs fails, training can resume from the last checkpoint.
+      First we filter the text and remove repeated copies. The tokenizer turns it into tokens, and we pack them into windows. The finished model uses the same tokenizer to read and write text. During pretraining, the team saves **checkpoints**, copies of the weights and the other state needed to resume training. If a GPU fails, the team can restart from the last checkpoint.
 
       ### What pretraining produces
 
@@ -298,13 +298,13 @@ knowledge_points:
 
       Turning a base model into a helpful assistant is the job of **post-training**. It usually starts with supervised fine-tuning, training on examples of the answers we want. The model is trained in the same way, on next-token prediction, but on a much smaller set of example conversations that show good answers. It often goes on to methods that learn from people's preferences between two answers, or from problems whose answers can be checked. Later lessons cover each of these.
 
-      Post-training sees far less text than pretraining, so most of what the model knows comes from pretraining. Post-training mostly changes how the model responds. Throughout pretraining and post-training, the team **evaluates** the model on tests it never trained on, to pick the best checkpoint and catch problems early.
+      The fine-tuning examples in this pipeline make up a much smaller dataset than the pretraining text. Throughout the run, the team checks performance on development data to compare checkpoints and catch problems. It saves separate test examples for the final evaluation.
 
       So the **LLM training pipeline** is the sequence of data, tokenizer, pretraining and post-training, with evaluation running alongside.
     worked: |
       Let's compare the compute of pretraining and supervised fine-tuning for one model with $P=10^9$ parameters, using $C\approx6PD$.
 
-      1. **Pick the pretraining tokens.** Aiming for the lowest loss, we use the Chinchilla ratio of $20$ tokens per parameter, so pretraining uses
+      1. **Pick the pretraining tokens.** We'll use the Chinchilla ratio of $20$ tokens per parameter as a planning assumption, so pretraining uses
          $$D_{\text{pre}}=20\times10^9=2\times10^{10}\text{ tokens}.$$
 
       2. **Count the fine-tuning tokens.** Suppose we fine-tune on $10^4$ example conversations of $500$ tokens each.
@@ -316,7 +316,7 @@ knowledge_points:
       4. **Compare them.** Dividing one by the other, the $6P$ cancels, so the ratio is just the ratio of tokens.
          $$\frac{C_{\text{pre}}}{C_{\text{fine}}}=\frac{2\times10^{10}}{5\times10^6}=4000.$$
 
-      With these numbers, pretraining sees $4000$ times as much text as fine-tuning, and costs $4000$ times as much compute, which is why almost all the compute of training an LLM goes into pretraining.
+      In this example, pretraining processes $4000$ times as many tokens as fine-tuning. Under our compute estimate, it also takes $4000$ times as much arithmetic.
     problems:
       - pt-training-pipeline-basics
       - ptp-pipeline-self-explain

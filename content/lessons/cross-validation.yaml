@@ -63,7 +63,7 @@ knowledge_points:
 
       ### Train a fresh model each round
 
-      By the end, each of the six builds has been used for validation once and for training twice. Be careful to start round 2 with an untrained model. The model from round 1 has already learned from group B, which round 2 needs for validation.
+      By the end, each build has been used for validation once and for training twice. Start round 2 with an untrained model. The first model already learned from group B, which round 2 needs for validation. Fit any preprocessing on the training folds for that round too. Keep duplicates and related rows together when forming folds, so a version of the same example can't reach training and validation together.
     worked: |
       Let's collect the training and validation builds for round 2, then use Python to do this for every round. Group A has builds 1 and 2, group B has 3 and 4, and group C has 5 and 6.
 
@@ -117,7 +117,7 @@ knowledge_points:
       \mathrm{CV}(k) = \frac{E_1 + E_2 + \cdots + E_k}{k}
       $$
 
-      The dots stand for all the fold errors between the ones written out. For our three groups, we add the validation errors from A, B and C and divide by three. Each of the three errors counts equally.
+      The dots stand for all the fold errors between the ones written out. For our three groups, add the validation errors from A, B and C and divide by three. This gives each fold the same weight. To calculate one MSE across all held-out predictions from unequal folds, weight each fold's MSE by its size.
 
       ### What changes when you use more folds?
 

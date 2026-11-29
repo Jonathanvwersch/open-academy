@@ -186,7 +186,7 @@ exercises:
           id: a,
           text: "It records a preference without measuring its size.",
           correct: true,
-          feedback: "One comparison gives an order. The share of those people who pick A gives a sense of size.",
+          feedback: One comparison gives an order. With more raters we can estimate how often A is preferred.,
         }
       - {
           id: b,
@@ -200,7 +200,7 @@ exercises:
           correct: false,
           feedback: "No scale was used. The person only said which response was better.",
         }
-    solution: "A comparison only gives an order. If most people pick A over B, the two are far apart, and if people split nearly evenly, they're close."
+    solution: One choice gives the rater's preferred order. More choices let us estimate the chance that a rater picks A over B, but the choices do not record how large an advantage any individual rater saw.
   - id: rmp-robot-pour
     dimension: math
     type: numeric
@@ -365,10 +365,8 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt:
-      Out of 100 people who compared responses A and B, 73 preferred A. The Bradley–Terry model
-      gives the preference probability $P(A\text{ over }B)=\sigma(r_A-r_B)$, using the responses' rewards
-      $r_A,r_B$ and the sigmoid $\sigma(z)=1/(1+e^{-z})$. Which reward difference $r_A-r_B$ matches this
-      best?
+      Out of 100 people who compared responses A and B, 73 preferred A. Under the Bradley–Terry model,
+      which difference $r_A-r_B$ between the two rewards best fits those choices?
     options:
       - { id: a, text: "$1$", correct: true, feedback: "$\\sigma(1)=1/(1+e^{-1})\\approx0.73$." }
       - {
@@ -396,7 +394,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: "A reward model scores three summaries, A, B and C, at $r_A=2$, $r_B=0$ and $r_C=-1$. In the model’s pairwise comparison, what probability does it assign to A being preferred if a reviewer sees only A and C? Give two decimal places."
+    prompt: A reward model scores three summaries, A, B and C, at $r_A=2$, $r_B=0$ and $r_C=-1$. What probability does the Bradley–Terry model assign to a reviewer preferring A when comparing A and C? Give two decimal places.
     answer: 0.9525741268
     tolerance: { abs: 0.005 }
     common_wrong:
@@ -537,10 +535,9 @@ exercises:
     difficulty: 2
     est_minutes: 1
     prompt:
-      A reward model gives the chosen response reward $r_w$ and the rejected response reward $r_l$.
-      The chosen response is 3 points ahead, so the sigmoid gives a preference probability
-      $p=\sigma(3)\approx0.95$ for it. The loss is $L=-\ln\sigma(r_w-r_l)$. What does one more
-      gradient-descent step do to the two rewards?
+      Suppose we can train the chosen and rejected responses' rewards, $r_w$ and $r_l$, directly.
+      The chosen response is $3$ points ahead, giving a Bradley–Terry preference probability near $0.95$.
+      How does one gradient-descent step on the pair's loss change the two rewards?
     options:
       - {
           id: a,

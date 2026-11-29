@@ -20,7 +20,7 @@ knowledge_points:
     tldr: |
       - A dataset table stores one example per row and one feature per column.
       - Its shape $(n, d)$ records the number of rows $n$ and columns $d$.
-      - Using decimal numbers (`float`) lets training nudge parameters by small fractions.
+      - Using `float` values lets the example store parameters with fractional parts.
     explain: |
       ### Organizing a dataset into rows and columns
 
@@ -59,7 +59,7 @@ knowledge_points:
 
       Be careful not to treat these as interchangeable just because they contain the same values. Code that loops over example rows expects each row to be a list of features; passing a flat list `[1.0, 2.0]` drops the row structure and causes row-wise code to fail or misread the data.
 
-      Each entry also has a **data type**. Because gradient descent nudges weights by small fractions such as $0.1$, we store inputs, targets, and parameters as Python `float` values (written with a decimal point like `1.0`).
+      Each entry also has a **data type**. Here we use Python's `float` type, written with a decimal point as in `1.0`. It can store fractional values, so we can make small updates such as $0.1$ to a weight.
     worked: |
       Let's store our dataset in plain Python lists and check that weight `w = [2.0]` and bias `b = 1.0` reproduce both targets.
 
@@ -310,7 +310,7 @@ knowledge_points:
 
       Be careful, too, with the `loss` printed inside the loop: it was computed before the update, so it scores the old parameters. To measure the updated model, run a fresh forward pass and loss calculation.
 
-      Finally, larger models in later lessons include layers whose behavior differs between **training mode** (`training=True`) and **evaluation mode** (`training=False`). In our simple linear model `training` does not change the formula yet, but keeping the evaluation-mode flag separate from turning off gradient calculation is a habit you will need later.
+      Some layers change their behavior between **training mode** and **evaluation mode**. A model might select the mode with a flag such as `training=False`. Turning off gradient tracking is a separate choice. Our linear model uses the same formula in either mode, so the example just runs a new prediction and scores it without calculating gradients.
     worked: |
       Let's run pass 2 by hand from $w=1.8$, $b=0.5$ and $\eta=0.1$, then write the full plain-Python training loop.
 
@@ -323,7 +323,7 @@ knowledge_points:
       Here is the complete training loop in plain Python:
 
       ```python
-      def predict(x, w, b, training=True):
+      def predict(x, w, b):
           return [w * row[0] + b for row in x]
 
       def mse_loss(preds, targets):
@@ -336,7 +336,7 @@ knowledge_points:
 
       for step in range(1000):
           grad_w, grad_b = 0.0, 0.0                  # 1. reset gradients
-          preds = predict(x, w, b, training=True)    # 2. forward pass
+          preds = predict(x, w, b)                   # 2. forward pass
           loss = mse_loss(preds, y)                  # 3. compute loss
           for row, pi, yi in zip(x, preds, y):       # 4. accumulate gradients
               grad_w += 2 * (pi - yi) * row[0] / n
@@ -346,8 +346,8 @@ knowledge_points:
           if step < 3:
               print(step + 1, round(loss, 2))
 
-      # Evaluate the final model: evaluation mode, no gradient computation
-      final_preds = predict(x, w, b, training=False)
+      # Score the final parameters without computing gradients.
+      final_preds = predict(x, w, b)
       new_loss = mse_loss(final_preds, y)
       print(round(new_loss, 4), round(w, 2), round(b, 2))
       # 1 6.5
@@ -374,4 +374,4 @@ summary: |
   - A training loop repeats reset gradients, forward pass, loss, backward pass, and update.
   - When evaluating a model, set evaluation mode (`training=False`) and skip gradient tracking as two separate controls.
 
-  **Next:** Logistic regression predicts probabilities for yes-or-no outcomes and trains with this same loop.
+  **Next:** We'll use the same update loop on smaller groups of training examples.

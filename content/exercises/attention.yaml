@@ -434,9 +434,8 @@ exercises:
     est_minutes: 4
     prompt:
       An attention query is $q=(2,0,0,0)$. The first source has key $k_1=(2,0,0,0)$ and value vector
-      $v_1=(4,0,0,0)$; the second has key $k_2=(0,1,0,0)$ and value vector $v_2=(0,4,0,0)$. Compute the
-      first component of the attention output using scaled scores with key width $d_k=4$, then softmax and
-      a weighted sum. Round only the final answer to two decimals.
+      $v_1=(4,0,0,0)$. The second source has key $k_2=(0,1,0,0)$ and value $v_2=(0,4,0,0)$. What is the
+      first component of the scaled dot-product attention output? Round only the final answer to two decimal places.
     answer: 3.52
     tolerance: { abs: 0.006 }
     solution: The dot products are $4$ and $0$, giving scaled scores $2$ and $0$. The first output component is $4e^2/(e^2+1)\approx3.52$, keeping full precision until the final rounding.
@@ -486,7 +485,7 @@ exercises:
     prompt: |
       A query $q_1=(1,0)$ has keys $k_1=(2,0)$ and $k_2=(0,2)$, with value vectors $v_1=(10,0)$ and $v_2=(0,0)$. The key width is $d_k=2$.
 
-      Compute the first component of $o_1=\sum_{j=1}^{2}a_{1j}v_j$, using scores $s_{1j}=q_1\cdot k_j/\sqrt{d_k}$ and weights $a_{1j}=\text{softmax}_j(s_{1j})$. Round only at the end and give two decimal places.
+      What is the first component of the scaled dot-product attention output? Round only at the end and give two decimal places.
     answer: 8.0443
     tolerance: { abs: 0.02 }
     common_wrong:
@@ -513,7 +512,7 @@ exercises:
         "Compute each score $s_{1j}=q_1\\cdot k_j/\\sqrt{d_k}$ first.",
         "Scores are $\\sqrt2 \\approx 1.414$ and $0$; apply softmax to them.",
       ]
-    solution: "The scores are $s_{11}=\\sqrt2\\approx1.414$ and $s_{12}=0$, with $e^{1.414}\\approx4.112$. Softmax exponentiates and normalizes these scores, giving $a_{11}=e^{\\sqrt2}/(e^{\\sqrt2}+1)\\approx0.80443$ and $a_{12}\\approx0.19557$ when computed without intermediate rounding. Their weighted sum is $o_1\\approx(8.0443,0)$, so the first component rounds to $8.04$."
+    solution: "The scaled scores are $\\sqrt2$ and $0$, so softmax gives the first source weight $e^{\\sqrt2}/(e^{\\sqrt2}+1)$. Only the first source contributes to the first component, which is $10e^{\\sqrt2}/(e^{\\sqrt2}+1)\\approx8.04$."
   - id: attn-recall-score-say
     dimension: conceptual
     type: explain
@@ -590,7 +589,7 @@ exercises:
     knowledge_point: attn-make-weights
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Which quantity must be positive and belongs to a set that adds up to 1 for each query?"
+    prompt: A query can attend to every source, and all of its scores are finite. Which quantity is always positive and sums to 1 across the sources?
     options:
       - id: a
         text: "A scaled query–key score"

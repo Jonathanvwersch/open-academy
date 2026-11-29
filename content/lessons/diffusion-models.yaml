@@ -10,7 +10,7 @@ recap:
 where_this_fits: |
   ### What is a diffusion model?
 
-  A **diffusion model** is a generative model that creates new data examples (such as images or audio) resembling a training set. It uses two sequences of **random vectors** (lists of random numbers, one per pixel or feature) matching the data size: a fixed forward process gradually adds Gaussian noise until pure standard Gaussian noise remains, and a learned reverse process removes noise step by step to turn fresh noise into a new example.
+  A **diffusion model** learns to turn noise into new examples such as images or audio. A fixed process gradually adds Gaussian noise to real examples until mostly noise remains. The model learns to reverse that process. To generate something new, we draw fresh standard Gaussian noise and let the model denoise it.
 
   Generating a detailed image from pure noise in one pass is hard because one network must invent every coarse shape and fine texture at once. Diffusion models split that problem into hundreds of tiny denoising steps.
 knowledge_points:
@@ -25,16 +25,16 @@ knowledge_points:
     explain: |
       ### Turning data into noise
 
-      To learn how to turn noise into new data, we first define the easy direction that turns data into noise. The **forward process** (or **diffusion process**) is a fixed sequence of $T$ steps that starts from a clean data vector $x_0$ (the **signal**) and produces noisy vectors $x_1, x_2, \dots, x_T$ of the exact same size, where each step depends only on the vector right before it.
+      The **forward process** starts from a clean data vector $x_0$, called the **signal**. It produces $T$ noisy vectors $x_1,\ldots,x_T$ of the same size. Each step depends only on the preceding vector.
 
       Before training, we fix a **noise schedule** of $T$ small numbers $\beta_1, \dots, \beta_T$, each between $0$ and $1$. At step $t$, we scale the previous vector $x_{t-1}$ down by $\sqrt{1-\beta_t}$ and add a fresh **standard Gaussian vector** $\epsilon_t$ (a vector whose entries are drawn independently from a standard Gaussian with mean $0$ and variance $1$) scaled by $\sqrt{\beta_t}$:
 
       $$x_t = \sqrt{1 - \beta_t}\, x_{t-1} + \sqrt{\beta_t}\, \epsilon_t.$$
 
-      Each entry of $x_t$ is therefore drawn from a Gaussian centred at $\sqrt{1-\beta_t}\, x_{t-1}$ with variance $\beta_t$.
+      Once $x_{t-1}$ is fixed, entry $i$ of $x_t$ is drawn from a Gaussian centred at $\sqrt{1-\beta_t}\,x_{t-1,i}$ with variance $\beta_t$.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 165" aria-label="Forward diffusion chain from left to right: clean data x0 moves through step 1 to x1 (light noise), step 2 to x2 (more noise), and step T to xT (pure standard Gaussian noise). Each step multiplies the previous vector by sqrt(1 - beta_t) and adds sqrt(beta_t) times standard Gaussian noise.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 165" aria-label="Forward diffusion chain from left to right: clean data x0 moves through step 1 to x1 (light noise), step 2 to x2 (more noise), and step T to xT (almost pure standard Gaussian noise). Each step multiplies the previous vector by sqrt(1 - beta_t) and adds sqrt(beta_t) times standard Gaussian noise.">
       <defs><marker id="dm1-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3b82f6"/></marker></defs>
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <rect x="20" y="38" width="102" height="58" rx="8" fill="#ffffff" fill-opacity="0" stroke="#10b981" stroke-width="2.5"/>
@@ -54,7 +54,7 @@ knowledge_points:
       <text x="489" y="55" text-anchor="middle" font-size="13" fill="#3b82f6">… T</text>
       <rect x="518" y="38" width="102" height="58" rx="8" fill="#ffffff" fill-opacity="0" stroke="#f59e0b" stroke-width="2.5"/>
       <text x="569" y="63" text-anchor="middle" font-weight="600">xT</text>
-      <text x="569" y="83" text-anchor="middle" font-size="13" fill="#737373">pure noise</text>
+      <text x="569" y="83" text-anchor="middle" font-size="13" fill="#737373">mostly noise</text>
       <text x="320" y="138" text-anchor="middle" fill="#737373">Each step keeps √(1 − βt) of the previous vector and adds √βt of standard Gaussian noise.</text>
       </g>
       </svg>
@@ -68,7 +68,7 @@ knowledge_points:
 
       $$\bigl(\sqrt{1-\beta_t}\bigr)^2 \cdot 1 + \bigl(\sqrt{\beta_t}\bigr)^2 \cdot 1 = (1-\beta_t) + \beta_t = 1.$$
 
-      The step is **variance-preserving** because it replaces a fraction $\beta_t$ of the signal's variance with noise while keeping the total variance at $1$ across hundreds of steps.
+      The step keeps $(1-\beta_t)$ times the old variance and adds $\beta_t$. It is **variance-preserving** for unit variance, which stays at $1$ across the steps.
 
       ### How step size changes the mix
 
@@ -91,7 +91,7 @@ knowledge_points:
       3. **Add the two vectors entry by entry.**
          $$x_1 = (0.4 + 0.3,\ -0.8 - 0.3) = (0.7,\ -1.1)$$
 
-      Both entries moved toward the noise draw while staying near the original scale of $x_0$. In plain Python, `zip(x_prev, eps)` pairs matching entries from both lists, and a loop builds the new noisy vector:
+      The same noise rule nudges the first entry up and the second down. In plain Python, `zip(x_prev, eps)` pairs matching entries from both lists, and a loop builds the new noisy vector.
 
       ```python
       import math
@@ -143,7 +143,7 @@ knowledge_points:
 
       $$x_t = \sqrt{\bar\alpha_t}\, x_0 + \sqrt{1 - \bar\alpha_t}\, \epsilon.$$
 
-      Here $\epsilon$ is a single standard Gaussian vector replacing all $t$ noise draws at once. Given $x_0$, each entry of $x_t$ is Gaussian with mean $\sqrt{\bar\alpha_t}\, x_0$ and variance $1 - \bar\alpha_t$.
+      Here $\epsilon$ is a single standard Gaussian vector replacing all $t$ noise draws at once. Given $x_0$, entry $i$ of $x_t$ is Gaussian with mean $\sqrt{\bar\alpha_t}\,x_{0,i}$ and variance $1 - \bar\alpha_t$.
 
       ### How signal and noise trade places over time
 
@@ -172,9 +172,9 @@ knowledge_points:
       </svg>
       ```
 
-      At $t = 0$, $\bar\alpha_0 = 1$ gives pure signal. Because each $\alpha_1, \dots, \alpha_t$ is less than $1$, multiplying more factors shrinks $\bar\alpha_t$ toward $0$. Where signal and noise variances are equal ($\bar\alpha_t = 0.5$), both curves cross at $\sqrt{0.5} \approx 0.71$. By $t = 1000$, $\bar\alpha_{1000} \approx 0.00004$, so $x_{1000}$ is almost pure standard Gaussian noise.
+      At $t = 0$, $\bar\alpha_0 = 1$ gives pure signal. Because each $\alpha_1, \dots, \alpha_t$ is less than $1$, multiplying more factors shrinks $\bar\alpha_t$ toward $0$. Where the signal and noise multipliers are equal ($\bar\alpha_t = 0.5$), both curves cross at $\sqrt{0.5} \approx 0.71$. By $t = 1000$, $\bar\alpha_{1000} \approx 0.00004$, so $x_{1000}$ is almost pure standard Gaussian noise.
 
-      Be careful not to add the $\beta$ values to get $1 - \bar\alpha_t$. Each step shrinks earlier noise by $\alpha_t$ before adding new noise, so the total noise variance $1 - \bar\alpha_t$ is always smaller than the sum of the $\beta$ values.
+      The first step adds noise variance $\beta_1$. After that, each step shrinks the earlier noise variance by a factor of $\alpha_t$ before adding new noise. Once two or more steps have added noise, the total noise variance $1 - \bar\alpha_t$ is smaller than the sum of the $\beta$ values.
     worked: |
       Let's jump straight from our clean 2-pixel image $x_0 = (0.5, -1.0)$ to step $t = 2$ under a schedule with $\beta_1 = 0.2$ and $\beta_2 = 0.2$, using a single standard Gaussian noise draw $\epsilon = (0.5, -0.5)$.
 
@@ -286,7 +286,7 @@ knowledge_points:
     key_prereqs: [gaussian-distribution, vectors]
     title: Generate data by removing noise
     tldr: |
-      - Generation starts from pure standard Gaussian noise and steps backward to zero noise.
+      - Generation starts from standard Gaussian noise and steps backward to produce a new sample.
       - Each step removes a scaled fraction of the predicted noise and rescales the vector.
       - Intermediate steps add fresh Gaussian noise for diversity; the final step adds none.
       - Many small sequential steps make standard diffusion sampling slow.
@@ -299,7 +299,7 @@ knowledge_points:
 
       $$\mu_\theta(x_t, t) = \frac{1}{\sqrt{\alpha_t}}\left(x_t - \frac{\beta_t}{\sqrt{1 - \bar\alpha_t}}\,\epsilon_\theta(x_t, t)\right), \qquad x_{t-1} = \mu_\theta(x_t, t) + \sigma_t z.$$
 
-      Inside $\mu_\theta(x_t, t)$, subtracting $\frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\,\epsilon_\theta(x_t, t)$ removes the small slice of noise added at step $t$, and dividing by $\sqrt{\alpha_t}$ undoes that step's shrinkage. Here $z$ is fresh standard Gaussian noise when $t > 1$ (and $z = 0$ at the final step $t = 1$), and $\sigma_t$ is a fixed reverse standard deviation, commonly set to $\sigma_t = \sqrt{\beta_t}$ to match the forward step's noise scale.
+      To get the reverse mean $\mu_\theta(x_t, t)$, we subtract a scaled copy of the network's estimate of the total noise in $x_t$, then divide by $\sqrt{\alpha_t}$ to undo the forward step's shrinkage. Here $z$ is a fresh draw of standard Gaussian noise when $t > 1$ and $z = 0$ at the final step. We use $\sigma_t = \sqrt{\beta_t}$ for the reverse standard deviation, one of the choices in the original paper.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 190" aria-label="Reverse denoising chain from left to right. Starting from fresh Gaussian noise xT, each step subtracts a scaled copy of predicted noise epsilon theta and adds smaller fresh noise sigma t z for t greater than 1. At the final step t equals 1, z is set to 0 to produce the clean generated sample x0.">
@@ -333,7 +333,7 @@ knowledge_points:
 
       ### Why we still add noise while denoising
 
-      It can look odd to add fresh noise $\sigma_t z$ during a denoising step. Each reverse step draws from a Gaussian distribution centred at $\mu_\theta(x_t, t)$ with standard deviation $\sigma_t$. If we always kept only the average $\mu_\theta(x_t, t)$, the model would blend competing image details together into a blurry average instead of committing to sharp features. At the last step $t = 1$, we set $z = 0$ so the finished output $x_0$ has no leftover noise.
+      It can look odd to add fresh noise $\sigma_t z$ during a denoising step. In this sampler, each intermediate step draws from a Gaussian centred at $\mu_\theta(x_t, t)$ with standard deviation $\sigma_t$. The draw lets the next vector vary even when the starting vector is the same. At the final step $t = 1$, we skip the fresh noise and return the predicted mean as $x_0$.
 
       ### Slow sampling with many steps
 

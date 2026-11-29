@@ -126,7 +126,7 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: "What is a perceptron's decision boundary?"
+    prompt: "Which inputs lie on the decision boundary of a perceptron with a nonzero weight vector?"
     options:
       - {
           id: a,
@@ -240,7 +240,7 @@ exercises:
           text: "XOR needs more than two inputs to tell the cases apart",
           correct: false,
           category: misunderstood_definition,
-          feedback: "XOR is defined on exactly two inputs, so the number of inputs is not the limit. Plot the four input points and try to separate yes from no with one straight line.",
+          feedback: "This XOR rule already has all the inputs it needs. Plot the four input points and try to separate the two yes points from the two no points with one straight line.",
         }
       - {
           id: c,
@@ -263,11 +263,11 @@ exercises:
     role: review
     difficulty: 2
     est_minutes: 2
-    prompt: A neuron has weight vector $w=(2,1)$ for inputs $x_1,x_2$ and bias $b=-4$. Its decision
-      boundary crosses the $x_1$-axis (where $x_2=0$) at what value of $x_1$?
+    prompt: A perceptron has weight vector $w=(3,1)$ for inputs $x_1,x_2$ and bias $b=-6$. At
+      what value of $x_1$ does its decision boundary cross the $x_1$-axis?
     answer: 2
     tolerance: { abs: 0.001 }
-    solution: "$2x_1 + 0 - 4 = 0$, so $x_1 = 2$."
+    solution: "Set $x_2=0$ on the horizontal axis and set the score to zero. This gives $3x_1-6=0$, so $x_1=2$."
   - id: perc-review-and
     dimension: math
     type: mc
@@ -390,10 +390,10 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 1
-    prompt: A house has perceptron score $z=0$, exactly on the decision boundary. Under the step
-      activation that outputs $1$ when $z>0$ and $0$ otherwise, what does the perceptron output?
+    prompt: A house lies exactly on the perceptron's decision boundary. The perceptron only
+      shortlists houses with positive scores. What output does the house get, and why?
     options:
-      - { id: a, text: "0, because the step needs a positive score", correct: true }
+      - { id: a, text: "0, because the score on the line is zero", correct: true }
       - {
           id: b,
           text: "1, because a score of 0 reaches the bar",
@@ -415,7 +415,7 @@ exercises:
           category: misunderstood_definition,
           feedback: "A score of 0 is fine. The step gives 1 only for a positive score, so 0 gives 0.",
         }
-    solution: "The step outputs 1 only when $z > 0$. A score of exactly 0 isn't above 0, so the output is 0; zero is included in the non-positive case."
+    solution: "The decision boundary is where the score is zero. The step requires a positive score for output $1$, so this house gets $0$."
   - id: percp-weight-sign
     dimension: conceptual
     type: mc
@@ -518,7 +518,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: "What is a perceptron's decision boundary?"
+    prompt: "What does it mean for an input to lie on a perceptron's decision boundary when its weight vector is nonzero?"
     options:
       - { id: a, text: "The inputs whose score $w \\cdot x + b$ is exactly $0$", correct: true }
       - {
@@ -690,7 +690,7 @@ exercises:
           text: "Yes, if both weights are set to 1",
           correct: false,
           category: incorrect_reasoning,
-          feedback: "With any weights the boundary $w_1 x_1 + w_2 x_2 + b = 0$ is a straight line.",
+          feedback: "With these weights, the boundary $x_1+x_2+b=0$ is a straight line.",
         }
       - {
           id: c,
@@ -706,7 +706,7 @@ exercises:
           category: incorrect_reasoning,
           feedback: "Negative inputs are fine. The problem is the shape of the boundary.",
         }
-    solution: "The yes region is a disc around the park, and its edge is a circle. A perceptron's boundary is always a straight line, so it can only split the map into two halves."
+    solution: "The yes region has a circular edge. A perceptron with a nonzero weight vector uses a straight line to split the map, and zero weights give the same answer everywhere."
   - id: percp-xor-why
     dimension: conceptual
     type: mc

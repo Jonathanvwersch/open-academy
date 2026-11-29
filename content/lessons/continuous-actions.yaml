@@ -12,19 +12,19 @@ where_this_fits: |
 
   A Gaussian policy is a stochastic policy $\pi_\theta(a\mid s)$ that maps each state $s$ to a normal probability density over real-valued actions $a$, using a parameterised mean $\mu_\theta(s)$ and a positive standard deviation $\sigma_\theta(s)$.
 
-  In our policy-gradients lesson, the agent chose from a small list of discrete moves and assigned a separate probability to each one. Many software and AI decisions take continuous values instead, such as adjusting a server's request-rate cap, setting a bid amount, or choosing a cache budget. There are infinitely many real numbers, so we cannot list a probability for every action. A Gaussian policy outputs the centre and spread of a bell curve and draws actions from it, giving a smooth density whose logarithm REINFORCE can differentiate.
+  In the policy-gradients lesson, the agent chose from a small list of moves. A controller adjusting a server's rate limit needs to choose an amount, which can vary continuously. A Gaussian policy gives the centre and spread of a bell curve and draws an action from it. The curve gives a density at each action, so we can take its log and differentiate it for REINFORCE.
 knowledge_points:
   - id: ca-gaussian-policy
     key_prereqs: [gaussian-distribution, linear-regression, policy-gradients]
     title: "Turn state features into a bell"
     tldr: |
-      - A continuous action can be any real number, so a policy outputs a bell curve instead of a list of probabilities.
+      - A Gaussian policy gives a bell-shaped density over real-valued actions.
       - The policy computes a mean from the state and exponentiates an unconstrained spread parameter so the standard deviation stays positive.
       - To act, we draw unit normal noise, scale it by the spread, and shift it by the mean.
     explain: |
       ### From discrete moves to real numbers
 
-      Suppose our RL agent is a software controller that adjusts a server's request-rate cap each minute based on a scalar load score $x$ (how far traffic exceeds its baseline). A positive action $a$ raises the cap and a negative action $a$ lowers it. Because $a$ can be any real number, the policy cannot list a separate probability for every action.
+      Suppose a controller adjusts a server's request-rate cap each minute based on a load score $x$, which says how far traffic is from its usual level. A positive action $a$ raises the cap and a negative action lowers it. We'll let $a$ be any real number for now and discuss how to handle limits later.
 
       Instead, a **Gaussian policy** maps each state $s$ and parameter vector $\theta=(\theta_\mu,\theta_\sigma)$ to a normal probability density over real-valued actions:
 
@@ -127,7 +127,7 @@ knowledge_points:
 
       Many software controllers pick several continuous numbers at each step, such as a rate adjustment $a_1$ and a memory budget adjustment $a_2$. A **diagonal Gaussian policy** models an action vector $a=(a_1,\dots,a_k)$ by giving each component $a_j$ its own mean $\mu_j$ and standard deviation $\sigma_j$, drawn independently (it is called diagonal because the components vary independently with no cross-component links).
 
-      Because independent densities multiply, $\pi_\theta(a\mid s)=\pi_\theta(a_1\mid s)\times\dots\times\pi_\theta(a_k\mid s)$, taking the log turns that product into a sum:
+      To get the density of the full action, multiply the independent components' densities. Taking the log turns that product into a sum.
 
       $$\ln\pi_\theta(a\mid s)=\sum_{j=1}^k\left(-\frac{(a_j-\mu_j)^2}{2\sigma_j^2}-\ln\sigma_j-\frac{1}{2}\ln(2\pi)\right).$$
 
@@ -310,9 +310,9 @@ knowledge_points:
 
       Gaussian policies have three practical limits:
 
-      - **Tiny spread:** if $\sigma$ shrinks too close to zero, exploration stops and the $1/\sigma^2$ factor in the mean gradient blows up updates. Practitioners clamp $\theta_\sigma$ above a floor (such as $-2$, keeping $\sigma\ge e^{-2}\approx0.14$).
-      - **Bounded action ranges:** a Gaussian can sample any real number, even outside a valid range $[a_{\min},a_{\max}]$ like $[0,10]$ for a rate cap. Clipping every sample below $0$ to $0$ and above $10$ to $10$ turns the executed distribution into a bell plus two spikes at the endpoints, which no longer matches the raw Gaussian density.
-      - **Single peak:** a Gaussian peaks only at $\mu$. If a load balancer can clear congestion either by shedding traffic ($a=-5$) or by adding a second pool ($a=+5$), while doing nothing ($a=0$) times out, a single bell cannot cover both without peaking over $0$.
+      - **Tiny spread.** Samples cluster near the mean, so the agent explores less. Dividing by $\sigma^2$ can also make the mean update large. A lower bound of $-2$ on $\theta_\sigma$, for example, keeps $\sigma\ge e^{-2}\approx0.14$.
+      - **Bounded actions.** Suppose a rate cap must lie in $[0,10]$. Clipping samples maps everything below $0$ to $0$ and everything above $10$ to $10$. Each endpoint then gets a probability from a whole tail. Evaluating the original Gaussian density at the clipped value misses that probability.
+      - **Single peak.** Suppose adjustments near $-5$ and $+5$ work well, but those near $0$ fail. A Gaussian can concentrate near one of the two good actions. If it gives both actions high density, it also gives high density to the bad actions between them.
     worked: |
       Let's update $\theta_\sigma$ from $\theta_\sigma=0$ ($\sigma=1$) with $\mu=4$, $G-b=2$, and $\eta=0.1$ for two sampled actions: a far action $a=6$ and a nearby action $a=4.5$.
 

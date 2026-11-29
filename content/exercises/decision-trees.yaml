@@ -62,7 +62,7 @@ exercises:
       - standard
       - '"standard"'
       - "'standard'"
-    solution: Two attempts satisfies the first test, so the function returns standard. That ends the prediction before the device test.
+    solution: With two attempts, the first test passes. The function returns `standard` before reaching the device test.
   - id: dt-follow-mean-template
     dimension: implementation
     type: numeric
@@ -81,7 +81,7 @@ exercises:
         step: 2
     answer_expr: (a + b) / 2
     tolerance: { abs: 0.000001 }
-    solution: Three modules sends the request left, along with the training requests with two and three changed modules. The leaf predicts their mean, $({{= a}} + {{= b}})/2 = {{= (a + b) / 2}}$ minutes.
+    solution: A request with three changed modules goes left with the training requests that changed two or three. The leaf predicts their mean, $({{= a}} + {{= b}})/2 = {{= (a + b) / 2}}$ minutes.
   - id: dt-follow-triage-label
     dimension: conceptual
     type: mc
@@ -407,7 +407,7 @@ exercises:
       predict(4, 11)
     answer: 5
     tolerance: { abs: 0.000001 }
-    solution: Four files enters the first branch because equality passes the test. Eleven records fails the inner test, so the prediction is five seconds.
+    solution: The query has four files, so it passes the first test. It has eleven records, so it fails the inner test and gets a prediction of five seconds.
   - id: dt-review-remaining-entropy
     dimension: implementation
     type: numeric

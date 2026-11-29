@@ -193,7 +193,7 @@ exercises:
     knowledge_point: rlhf-rl-terms
     difficulty: 1
     est_minutes: 1
-    prompt: In one or two sentences, how does RLHF describe a language model writing a reply in reinforcement-learning terms?
+    prompt: In one or two sentences, identify the state and action when a language model writes a reply in RLHF. Say when the reward model's score is added, before any KL adjustment.
     rubric:
       - id: r1
         criterion: State that the state is the prompt plus the tokens so far and an action is the next token.
@@ -316,7 +316,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: The policy and the reference model give a reply exactly the same probability. What is the reply's KL-penalised reward?
+    prompt: The policy and the reference model both give a sampled reply the same positive probability. What is the reply's KL-penalised reward?
     options:
       - id: a
         text: Exactly the reward model's score $r_\phi(x,y)$.
@@ -384,17 +384,17 @@ exercises:
     est_minutes: 1
     prompt:
       A team raises the KL penalty coefficient $\beta$ from $0.01$ to $1$ and keeps everything else
-      the same. What should they expect?
+      the same. What incentive changes in the training objective?
     options:
       - id: a
-        text: The policy stays closer to the SFT model and gains less reward model score.
+        text: The objective penalizes a given amount of drift from the reference more heavily.
         correct: true
-        feedback: A larger $\beta$ makes drifting cost more, so the policy changes less.
+        feedback: The same KL divergence now subtracts more from the objective.
       - id: b
-        text: The policy drifts further from the SFT model.
+        text: The objective makes a given amount of drift from the reference cheaper.
         correct: false
         category: incorrect_reasoning
-        feedback: A larger $\beta$ makes the penalty for drifting larger, so the policy drifts less.
+        feedback: The KL divergence is multiplied by the larger coefficient, so its cost goes up.
       - id: c
         text: The reward model gives higher scores to every reply.
         correct: false

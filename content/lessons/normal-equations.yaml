@@ -34,7 +34,7 @@ knowledge_points:
 
       The target vector $y$ follows the same row order as $X$. A **residual** is the prediction minus its target. For example $i$ that is $r_i=\hat y_i-y_i$. The **residual vector** collects these differences as $r=X\theta-y$.
 
-      **Ordinary least squares**, or **least squares**, chooses the parameters with the smallest sum of squared residuals. We can compare fits using the mean or half the sum. Both scale the total by the same positive factor for every set of parameters, so they agree on the best fit.
+      **Ordinary least squares**, or **least squares**, chooses the parameters with the smallest sum of squared residuals. The mean and half the sum also give the same best fit. Each is a fixed positive multiple of the sum.
 
       Write $J(\theta)$ for the loss at parameters $\theta$. We use half the sum because the derivative of $\tfrac12 z^2$ with respect to a number $z$ is just $z$. The transpose $r^\top$ makes the column of residuals into a row. For two examples, the product of the row $[r_1,r_2]$ and the matching column is $r_1r_1+r_2r_2$.
 

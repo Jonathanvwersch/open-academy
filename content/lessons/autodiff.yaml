@@ -8,7 +8,7 @@ recap:
 where_this_fits: |
   ### What is automatic differentiation?
 
-  **Automatic differentiation** computes exact derivatives of a function written as a program. It breaks the calculation into basic operations (such as addition, multiplication, and powers) whose local derivatives are known, and applies the chain rule. You write only the forward calculation, from inputs to loss, and the software computes every slope for you.
+  **Automatic differentiation** computes derivatives by applying the chain rule to the operations in a calculation. Each operation, such as addition or multiplication, has a rule for its own derivative. The software combines those rules, so you can write the forward calculation from inputs to loss and let it find the slopes.
 
   Why do we need it? In the backpropagation lesson, we wrote out backward steps by hand. Real models have millions of weights and change often. Rewriting backward steps by hand each time would be slow and error-prone. An automatic differentiation engine handles that bookkeeping automatically, and this lesson explains how it works.
 knowledge_points:
@@ -48,7 +48,7 @@ knowledge_points:
 
       When we mark $w$ as **tracked** for gradients, the engine records every operation whose result depends on $w$, which here means $z$, $e$ and $L$. The fixed numbers $x$ and $y$ don't need slopes of their own, so we leave them untracked, yet the multiply still saves the value of $x$ because its local slope with respect to $w$ needs $x$.
 
-      Be careful not to think that automatic differentiation reads your source code and writes out an algebraic derivative formula. It records only the operations that actually ran. If code chooses between two calculations, for example with an `if` that checks a value, that run's record holds only the branch that executed.
+      An engine that records operations as they run is called **eager**. If an `if` statement chooses between two calculations, that run's record holds the branch that executed. The engine uses its local derivative rules along that branch.
     worked: |
       Let's follow the record as an autodiff engine builds it for $w=2$, $x=3$ and $y=4$, with only $w$ tracked for gradients.
 
@@ -115,7 +115,7 @@ knowledge_points:
 
       An input you created directly, rather than one calculated from other tracked values, is called a **leaf**. In a typical eager autodiff engine, each tracked leaf has a stored gradient slot (often named `grad`) that holds the accumulated derivative of the loss with respect to that leaf. After the backward pass on our example, $w$'s stored gradient holds $12$.
 
-      Be careful not to think the backward pass changes the weights. It only computes slopes, so $w$ is still $2$ afterwards. Using those slopes to update the weights is a separate step, which the next lesson adds. Also, automatic differentiation engines commonly **accumulate** into each leaf's stored gradient by default—adding each backward pass's slope to whatever is already stored—and release the forward record afterward to save memory. Accumulating is handy when summing gradients across several small batches, but it means you must reset stored gradients to $0$ before computing a fresh gradient.
+      After the backward pass, $w$ is still $2$. The update that uses its slope is a separate step. In engines that **accumulate** gradients by default, each backward pass adds to the slope already stored. Clear that slot when you want a fresh gradient. The engine can also release the saved forward values to save memory. To run backward again from the same record, ask the engine to keep the values or run the forward calculation again.
     worked: |
       Let's find $dL/dw$ for $L=(wx-y)^2$ at $w=2$, $x=3$ and $y=4$ by walking the record backward, and trace how a small plain-Python routine stores and resets the gradient.
 
@@ -131,7 +131,7 @@ knowledge_points:
       4. **Go back through the multiply.** The local slope of $wx$ with respect to $w$ is the saved input $x=3$.
          $$\frac{dL}{dw}=4\times3=12$$
 
-      Here are the same steps in plain Python. Each forward pass saves the numbers the backward step needs, and the caller adds each returned slope into `grad_w`. Real autodiff engines discard the forward record after each backward pass, so we recompute the forward values before running `backward` a second time.
+      Here are the same steps in plain Python. Each forward pass saves the numbers that `backward` needs. The caller adds each returned slope to `grad_w`. We run the forward calculation again to show how a fresh record gives a second gradient contribution.
 
       ```python
       w = 2.0
@@ -206,7 +206,7 @@ knowledge_points:
 
       ### Counting the passes
 
-      A forward-mode pass works out each value and its slope together, so it needs one pass per input and no recording. Reverse mode needs the values before it can start at the output, so it makes one recording pass, then one backward pass per output, all from that one record.
+      A forward-mode pass carries a slope alongside each value. To get every input-output derivative, run one such pass per input. Reverse mode records one forward pass, then runs one backward pass per output. Those backward passes can share the same record if it is kept.
 
       | Inputs | Outputs | Forward mode | Reverse mode |
       | --- | --- | --- | --- |
@@ -241,7 +241,7 @@ knowledge_points:
       ]
 final: ad-explain
 summary: |
-  - Automatic differentiation computes exact derivatives of a program by breaking it into elementary operations with known local derivatives and applying the chain rule. In eager reverse mode, the software records each executed operation, the values it joins, and any number its local slope will need.
+  - Automatic differentiation uses the chain rule with local derivative rules. It computes slopes to the precision of its arithmetic. In eager reverse mode, the engine records the operations that ran and the values their derivative rules will need.
   - A reverse-mode backward pass walks that record in reverse, starting from slope $1$ at the loss, multiplying local slopes and adding where a value was used twice. For $L=(wx-y)^2$ at $w=2$, $x=3$ and $y=4$, it gives $dL/dw=12$.
   - When a leaf's stored gradient accumulates across backward passes, clear it before a fresh calculation. The backward pass never changes the weights.
   - Forward mode needs one pass per input, and reverse mode needs one recording pass plus one backward pass per output, so with many weights and one loss, reverse mode is far cheaper.

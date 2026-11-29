@@ -6,7 +6,7 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: What is pretraining data?
+    prompt: Which input would we use to pretrain a language model by predicting the next token in ordinary text?
     options:
       - id: a
         text: A list of question-and-answer pairs written by people to show good replies.
@@ -15,7 +15,7 @@ exercises:
       - id: b
         text: A huge stream of cleaned, deduplicated text tokens cut into windows of a fixed length.
         correct: true
-        feedback: "Pretraining data is filtered and deduplicated text, tokenized and packed into windows of $T$ tokens."
+        feedback: This setup filters the text, removes copies, and turns the tokens into windows of length $T$.
       - id: c
         text: The vocabulary of tokens, each paired with a short definition of its meaning.
         correct: false
@@ -24,7 +24,7 @@ exercises:
         text: A list of website addresses that a crawler has yet to visit.
         correct: false
         feedback: Website addresses tell a crawler where to look. Pretraining data is the text collected and cleaned from those pages.
-    solution: "Pretraining data is a long stream of filtered, deduplicated text that has been tokenized and cut into windows of a fixed length $T$."
+    solution: We tokenize the cleaned text and group it into windows. Within each window, the tokens that actually follow each prefix are the training targets.
   - id: ptp-data-self-explain
     lesson_only: true
     dimension: conceptual
@@ -109,7 +109,7 @@ exercises:
         correct: false
         category: incorrect_reasoning
         feedback: "The main risk is what the model learns: repeated passages encourage memorising them word for word."
-    solution: Deduplication removes repeated copies because a model trained on the same passage many times tends to memorise it, and the repeats add nothing new to learn.
+    solution: Repeating a passage can make the model more likely to memorise it. Removing copies leaves more training time for different passages.
   - id: ptp-window-predictions-template
     dimension: math
     type: numeric
@@ -489,10 +489,10 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: What does a scaling law predict?
+    prompt: In language-model pretraining, what does a loss scaling law predict?
     options:
       - id: a
-        text: The test loss a model will reach, from the compute, parameters or data used to train it.
+        text: An estimate of the model’s loss on new text given its training compute, parameter count or token count.
         correct: true
         feedback: A scaling law is a formula for loss in terms of the scale of training.
       - id: b
@@ -788,7 +788,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: 'A base model, straight out of pretraining, is given the text "What is the boiling point of water?". What is it most likely to do?'
+    prompt: 'A base model, straight out of pretraining, is given the text "What is the boiling point of water?". What does its training objective teach it to do with that text?'
     options:
       - id: a
         text: Refuse, because it was never told it is allowed to answer questions.
@@ -798,7 +798,7 @@ exercises:
       - id: b
         text: Continue the text the way similar text continues online, perhaps with more questions.
         correct: true
-        feedback: A base model has learned to continue text, so it writes what tends to follow, which for a quiz-style question is often more questions.
+        feedback: It learned to predict continuations. That could mean writing an answer, another question or text in another format, depending on the prompt and model.
       - id: c
         text: Ask the user to rephrase, because the question has no labelled answer.
         correct: false
@@ -819,9 +819,9 @@ exercises:
     prompt: Why does a pretraining team regularly save checkpoints during a run?
     options:
       - id: a
-        text: So that if hardware fails, training restarts from the last saved weights.
+        text: To resume training from the most recent save if hardware fails.
         correct: true
-        feedback: A checkpoint is a copy of all the weights, so a crash only loses the work since it was saved.
+        feedback: A training checkpoint saves the weights and the state needed to continue the run.
       - id: b
         text: So that the model can memorise the text it saw before each checkpoint.
         correct: false
@@ -837,7 +837,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: "Saving the weights doesn't change the compute per token. It only means a failure doesn't send training back to the start."
-    solution: A checkpoint is a copy of all the weights. Runs spread over thousands of GPUs can fail part-way, and checkpoints let training restart from the last copy; they also let the team compare models from different points in the run.
+    solution: A training checkpoint saves the weights along with state such as the optimizer's running values and the current step. The team can reload that state after a hardware failure and repeat only the work since the last save.
   - id: ptp-fine-tune-ratio-template
     dimension: math
     type: numeric
@@ -1139,10 +1139,10 @@ exercises:
         weight: 1
         required: true
       - id: "meaning"
-        criterion: "Explain that post-training turns the base model into a helpful assistant and mostly changes how it responds."
+        criterion: Explain that post-training adapts the base model to respond as an assistant, for instance by learning from example conversations.
         weight: 1
         required: true
-    exemplar: "Pretraining produces a base model that continues text. Post-training turns it into a helpful assistant, mostly changing how it responds."
+    exemplar: Pretraining produces a base model that continues text. Post-training can adapt it to answer requests by training it on examples of the replies we want.
   - id: "pt-recall-pipeline-contrast"
     dimension: "conceptual"
     type: "mc"
@@ -1150,12 +1150,12 @@ exercises:
     knowledge_point: "pt-training-pipeline"
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Which activity gives an independent check while model weights are being developed?"
+    prompt: Which activity helps the team check its progress on examples excluded from training?
     options:
       - id: "a"
-        text: "Evaluation on unseen tests"
+        text: Evaluation on development examples
         correct: true
-        feedback: "Evaluation checks tasks the model never trained on."
+        feedback: Development examples are kept out of the data used for weight updates.
       - id: "b"
         text: "Saving model checkpoints"
         correct: false
@@ -1164,7 +1164,7 @@ exercises:
         text: "Training on example conversations"
         correct: false
         feedback: "Example conversations are used in supervised fine-tuning."
-    solution: "Evaluation checks tasks the model never trained on."
+    solution: Evaluating on development data lets the team check progress on examples it has kept out of training. A separate test set supplies the final score.
   - id: "pt-recall-pipeline-formula"
     dimension: "math"
     type: "expression"

@@ -67,13 +67,13 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: "Fill the blank with the Python built-in type for decimal numbers so each entry is converted to a decimal."
+    prompt: "Fill the blank with the Python built-in type used here to store numbers with fractional parts."
     code: |
       raw = [1, 2]
       x = [[____(v)] for v in raw]
       print(x)  # [[1.0], [2.0]]
     accept: ["float"]
-    solution: "`float` is Python's built-in type for decimal numbers, needed because parameter updates nudge weights by small fractions."
+    solution: "`float` lets Python store fractional values. Converting the two integers gives `1.0` and `2.0`."
   - id: ptb-tensor-template
     dimension: implementation
     type: numeric
@@ -544,7 +544,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: The worked loop ends by calling `predict(x, w, b, training=False)` to compute `new_loss`. Why are fresh predictions needed?
+    prompt: After the last update in the worked loop, why do we call `predict(x, w, b)` again before measuring `new_loss`?
     options:
       - id: a
         text: The saved `preds` used earlier parameters, so the final parameters need a new forward
@@ -552,9 +552,9 @@ exercises:
         correct: true
         feedback: Changing `w` and `b` does not recalculate earlier prediction lists.
       - id: b
-        text: The saved `preds` are current, but `training=False` must convert them into floats.
+        text: The saved `preds` have the right values, but a second pass converts them into floats.
         correct: false
-        feedback: "`training=False` selects evaluation behavior; `preds` already hold floats."
+        feedback: "The saved predictions are already floats. Their values came from parameters that have since changed."
       - id: c
         text: The saved `preds` update automatically with `w` and `b`, but `mse_loss` needs the targets again.
         correct: false
@@ -793,12 +793,12 @@ exercises:
     knowledge_point: ptb-tensors
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Why do we store weights and inputs as decimal numbers (`float`) rather than integers (`int`) in a training loop?"
+    prompt: "Why do the examples store the weights as `float` values?"
     options:
       - id: a
         text: "Gradient updates nudge parameters by small fractions such as $0.1$."
         correct: true
-        feedback: "Fractional learning rates and slopes produce decimal parameter values."
+        feedback: "After even one update, a weight may have a fractional part."
       - id: b
         text: "Python lists cannot hold integers in nested tables."
         correct: false
@@ -807,7 +807,7 @@ exercises:
         text: "Integers cannot be added or multiplied in a forward pass."
         correct: false
         feedback: "Integers support addition and multiplication, but they cannot represent fractional updates."
-    solution: "Training nudges weights by small fractional steps, so parameters and data are stored as decimals (`float`)."
+    solution: "Training can nudge a weight by a fraction such as $0.1$. The `float` type can represent a weight with a fractional part."
   - id: ptb-recall-linear-say
     dimension: conceptual
     type: explain

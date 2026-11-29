@@ -13,7 +13,7 @@ recap:
       Low training error with much higher or rising validation error suggests overfitting. A flexible
       model can follow its training examples so closely that it copies them.
   - concept: pytorch-basics
-    text: "In each training iteration, reset gradient accumulators to zero, run the forward pass, compute the loss, compute fresh gradients, and update parameters. For evaluation, switch to evaluation mode (`training=False`) and skip gradient tracking separately."
+    text: "In each training iteration, reset gradient accumulators to zero, run the forward pass, compute the loss, compute fresh gradients, and update parameters. For evaluation, switch the model to evaluation mode and skip gradient tracking separately."
   - concept: regularization
     text: "Dropout randomly sets some units' outputs to zero during training. It is switched off for evaluation."
 where_this_fits: |-
@@ -28,7 +28,7 @@ knowledge_points:
     title: Read what the loss curve shows
     tldr: |
       - A loss curve plots the loss after each training update.
-      - Each update shrinks the distance to the best prediction by a factor set by the learning rate.
+      - In our example, the learning rate sets how far each update moves toward or past the best prediction.
       - A small rate is slow, a good one is fast, and too large a rate makes the loss grow.
       - A flat curve may just mean the model has reached its best.
     explain: |-
@@ -204,7 +204,7 @@ knowledge_points:
     tldr: |
       - A wrong slope can still make the loss fall, so a falling loss can't prove the slope code is right.
       - To test a slope, nudge one weight up and down a little and measure how much the loss changes.
-      - If that measured slope and the code's slope differ by much, the slope code has a bug.
+      - A large disagreement is a reason to check the slope code and how you measured it.
     explain: |-
       ### A falling loss can hide a mistake
 
@@ -233,17 +233,17 @@ knowledge_points:
 
       We divide by $2h$ because that is the distance between $w-h$ and $w+h$. A **gradient check** compares this numerical slope with the code slope, one parameter at a time.
 
-      Choose $h$ small enough that the curve is almost straight between nudges; the two nudged points then give the slope at $w$. Computers store numbers with limited digits, so subtracting nearly equal losses loses precision when $h$ is tiny. Libraries often use about $0.000001$; we use $0.01$ for readable arithmetic, giving $-12$; correct code agrees, buggy code gives $-6$.
+      Choose $h$ small enough that the curve is almost straight between nudges; the two nudged points then give the slope at $w$. Computers store numbers with limited digits, so subtracting nearly equal losses loses precision when $h$ is tiny. The right nudge depends on the scale of the weight and the calculation's precision. Here $0.01$ gives $-12$; the buggy code gives $-6$.
 
       The **relative difference** compares disagreement with slope size:
 
       $$\frac{|a-n|}{\max(|a|,|n|)}.$$
 
-      Here $a$ is the code slope, $n$ the numerical slope, and bars mean absolute value. We divide the disagreement by the larger slope's magnitude. A result of $0.5$ means they disagree by half that magnitude. Same-sign values lie between $0$ and $1$; opposite signs can exceed $1$, signalling a bug.
+      Here $a$ is the code slope, $n$ the numerical slope, and bars mean absolute value. We divide the disagreement by the larger slope's magnitude. A result of $0.5$ means they disagree by half that magnitude. If both slopes are zero, they agree and we skip this division. When the slopes have opposite signs, their relative difference exceeds $1$.
 
       ### Limitations
 
-      As a rough guide, a relative difference below about $0.001$ is usually fine. Between $0.001$ and $0.01$, check more carefully; well above $0.01$ usually means a bug. Each check costs two loss computations, so check a few parameters, not all of a large model's millions of parameters. Be careful not to trust a formula just because loss falls.
+      Large disagreements call for inspection. Close to zero, compare absolute differences too. Keep the calculation deterministic, and choose a smooth point: a nudge across a corner can measure two different slopes. Each check costs two loss computations, so check a few parameters, not all of a large model's millions of parameters. Be careful not to trust a formula just because loss falls.
     worked: |-
       Let's check the weight slope for the request just introduced.
 

@@ -305,7 +305,7 @@ exercises:
         correct: false
         feedback: Pairwise scores do not tell us absolute correctness.
       - id: c
-        text: Equal credit can come from equal-quality pairs or from a mixture of wins and losses.
+        text: Equal credit can come from pairs judged to be ties or from a mixture of wins and losses.
         correct: true
         feedback: Reporting the counts reveals this difference that the single rate compresses.
     solution: Four half-credit ties and two full-credit wins both give two points out of four prompts. Counts show whether the comparison found ties throughout or mixed strengths and weaknesses.

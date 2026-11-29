@@ -9,7 +9,7 @@ recap:
 where_this_fits: |
   ### What is regularization?
 
-  Regularization changes training to stop a model fitting its examples too closely and improve performance on new examples. A model's **weights** are the numbers it learns to set how strongly each input affects its prediction. A common form adds a **penalty** to the loss that grows with the weights.
+  Regularization changes training to reduce overfitting and can improve performance on new examples. A model's **weights** are the numbers it learns to set how strongly each input affects its prediction. A common form adds a **penalty** to the loss that grows with the weights.
 
   The overfitting lesson fixed overfitting by switching to a less flexible model. Regularization keeps a flexible model and holds its weights back by a chosen amount.
 
@@ -19,13 +19,13 @@ knowledge_points:
     key_prereqs: [loss-functions, derivatives, vectors]
     title: "Add a penalty for large weights"
     tldr: |
-      - Large weights let a prediction jump between almost identical inputs, which is how a model copies quirks.
+      - Large weights in a linear model can make its predictions change sharply between similar inputs.
       - So we add a penalty to the loss that grows with the squared weights.
       - The best weight is then smaller, at the point where fitting the data and keeping the penalty low balance out.
     explain: |
       ### Why large weights are a warning sign
 
-      A weight says how much the prediction changes when its input rises by one. To copy a quirk, a model's prediction has to jump between examples that look almost the same, and only large weights turn a small change in the inputs into a big change in the prediction. Say a model has two inputs that almost always rise and fall together, with weights $+50$ and $-49$. When the two inputs are equal, the weights nearly cancel. If the first input is $0.1$ higher than the second, the prediction rises by an extra $50\times0.1=5$. A model with small weights changes its predictions more gently, and gentle changes are more likely to hold up on new examples.
+      In a linear model, a weight says how much the prediction changes when its input rises by one, with other inputs held fixed. A large weight can turn a small input change into a large prediction change. Say a model has two inputs that almost always rise and fall together, with weights $+50$ and $-49$. When the two inputs are equal, the weights nearly cancel. If the first input is $0.1$ higher than the second, the prediction rises by an extra $50\times0.1=5$. A model with small weights changes its predictions more gently, and gentle changes are more likely to hold up on new examples.
 
       So instead of the loss alone, we train the model to make the loss plus a penalty as small as possible.
 
@@ -147,8 +147,8 @@ knowledge_points:
     title: "Shrink every weight on each update"
     tldr: |
       - In gradient descent, the penalty adds a pull towards zero to every update.
-      - So each update shrinks the weight by a fixed fraction, then adds the usual step from the data.
-      - This is called weight decay, and the weight settles where the two pulls balance.
+      - With a suitable learning rate, this shrinks the old weight by a fixed fraction before adding the data step.
+      - This is called weight decay. A weight at rest has its two pulls in balance.
     explain: |
       ### What the penalty does to one update
 
@@ -273,13 +273,13 @@ knowledge_points:
 
       ### Choosing it with validation error
 
-      We train a model for each of several values of $\lambda$ and keep the value with the lowest validation error. We rarely know how big $\lambda$ should be, so we try values spaced by factors of ten, such as $0.01$, $0.1$, $1$ and $10$. We use the test examples once, for a final score.
+      We train a model for each of several values of $\lambda$ and keep the value with the lowest validation error. We can try values spaced by factors of ten, such as $0.01$, $0.1$, $1$ and $10$. We use the test examples once, for a final score.
 
-      Be careful not to choose $\lambda$ by training loss. It is always lowest at $\lambda=0$, because the penalty only worsens the training fit.
+      Be careful not to choose $\lambda$ by training loss. When training finds the minimum, $\lambda=0$ gives the smallest possible data loss on the training set. Adding a penalty can trade some of that fit for smaller weights.
 
       ### Which weights to penalize
 
-      Many models also have a **bias** $b$, an extra number added to every prediction, as in $\hat y=wx+b$. We usually leave $b$ out of the penalty. The bias moves every prediction by the same amount, so it can't make predictions swing between nearby examples. Shrinking it wouldn't make the model any smoother, so it would only add error.
+      Many models also have a **bias** $b$, an extra number added to every prediction, as in $\hat y=wx+b$. We usually leave $b$ out of the penalty. The bias moves every prediction by the same amount, so it can't make predictions swing between nearby examples. Shrinking it does not make a linear model smoother. It can pull the predictions away from their typical target.
 
       ### Other ways to regularize
 
@@ -348,7 +348,7 @@ knowledge_points:
 
       ### Shrinking towards zero, update by update
 
-      Say an input has nothing to do with the target, such as a random number, and its weight starts at $1$. The data doesn't pull on it, so only the penalty acts. Use $\eta=0.1$, with $\lambda=0.5$ for L2 and $\lambda=2$ for L1. Both penalties move our running example's best weight from $3$ to $2$, so they are equally strong there. Here their updates differ:
+      Say an input has nothing to do with the target, such as a random number, and its weight starts at $1$. For this example, assume the data loss is constant in this weight, so only the penalty acts. Use $\eta=0.1$, with $\lambda=0.5$ for L2 and $\lambda=2$ for L1. Both penalties move our running example's best weight from $3$ to $2$, so they are equally strong there. Here their updates differ:
       $$
       \begin{aligned}
       \text{L2 multiplier}&=1-2(0.1)(0.5)=0.9 &&\text{find the fraction kept}\\
@@ -357,7 +357,7 @@ knowledge_points:
       \text{L1 after five updates}&=1-5(0.2)=0 &&\text{subtract five equal steps}
       \end{aligned}
       $$
-      L2, in orange, gets ever closer to $0$ without reaching it. L1, in red, reaches $0$. When a finite step would cross $0$ instead of landing on it, clamping the weight to $0$ (rather than bouncing back and forth across $0$) matches the true L1 minimum at $0$.
+      L2, in orange, gets ever closer to $0$ without reaching it. L1, in red, reaches $0$. A plain gradient step can overshoot $0$ and bounce across it. In this penalty-only example, stopping at $0$ gives the minimum.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" aria-label="A weight starting at 1, followed for six updates with no pull from the data and learning rate 0.1. Under L2 with λ = 0.5, in orange, it is multiplied by 0.9 each update: 0.9, 0.81, 0.73, 0.66, 0.59 and 0.53. Under L1 with λ = 2, in red, it falls by 0.2 each update: 0.8, 0.6, 0.4, 0.2, then 0 at update 5, where it stays.">
@@ -408,7 +408,7 @@ knowledge_points:
       </g></svg>
       ```
 
-      So L1 sets weights that don't help enough to exactly $0$, and the worked example shows what "enough" means. A weight of $0$ means the model ignores that input, so L1 also tells us which inputs the model can do without. L2 makes weights small but leaves almost all of them nonzero.
+      The L1 penalty can make the loss lowest at exactly $0$ for a weight. The worked example shows when that happens. A weight of $0$ means the model ignores that input, so L1 also tells us which inputs the model can do without. L2 makes weights small but leaves almost all of them nonzero.
 
       Neither penalty is better in general. L1 suits problems where we expect only a few inputs to matter. L2 is the usual default, and it's the penalty that weight decay comes from.
     worked: |
@@ -454,7 +454,7 @@ knowledge_points:
 
       On our example, L1 and L2 both give $w=2$. On the second problem, the L1 total is lowest at exactly $w=0$, the corner of $|w|$. A corner has no single slope, so a lowest point there never shows up as a zero slope. L2 shrinks this weight to $1/3$ but keeps it, while L1 switches it off.
 
-      In general, just right of $0$ the total's slope is the data slope plus $\lambda$, and just left of $0$ it's the data slope minus $\lambda$. If the data slope at $w=0$ is smaller than $\lambda$ in size, the total rises on both sides, so L1 keeps the weight at $0$. Compare our two problems with $\lambda=2$:
+      At $0$, the right-hand slope is the data slope plus $\lambda$, and the left-hand slope is the data slope minus $\lambda$. If the data slope there has magnitude less than $\lambda$, the total rises on both sides near $0$. For our one-weight squared-error examples, that makes $0$ the minimum. Compare our two problems with $\lambda=2$:
       $$
       \begin{aligned}
       \text{second problem's data slope}&=2(0-0.5)=-1 &&\text{evaluate at zero}\\
@@ -473,10 +473,10 @@ knowledge_points:
       - rgp-l1-sensor
 final: rg-explain-decay
 summary: |
-  - Regularization changes training so that a model fits its training examples less closely and does better on new ones. The L2 penalty adds $\lambda\sum_j w_j^2$ to the loss, so each weight settles where shrinking it further would cost more data loss than it saves.
+  - Regularization changes training to reduce overfitting. Its benefit on new examples must be measured. The L2 penalty adds $\lambda\sum_j w_j^2$ to the loss, so each weight settles where shrinking it further would cost more data loss than it saves.
   - In gradient descent, the L2 penalty becomes weight decay. Every update first multiplies each weight by $1-2\eta\lambda$ and then takes the usual data step.
   - We choose $\lambda$ by validation error, because too small a value still overfits and too large a value underfits. We usually leave the bias out of the penalty.
   - Stopping early and dropout also regularize. Dropout switches off random units of a neural network during training.
-  - The L1 penalty $\lambda\sum_j|w_j|$ moves each weight a fixed distance towards $0$ on every update, so it sets weights that don't help enough to exactly $0$.
+  - The L1 penalty $\lambda\sum_j|w_j|$ contributes a fixed-size pull towards zero for nonzero weights. It can make the loss lowest at zero for some weights.
 
   **Next:** The generalization lesson asks what it means for a model to work on examples it has never seen, and when that can fail.

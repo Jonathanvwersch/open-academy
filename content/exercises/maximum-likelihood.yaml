@@ -563,14 +563,14 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: One request takes 50 ms instead of the predicted 7 ms; the other prediction errors are about 1 ms. What happens when the model is trained to minimise MSE?
+    prompt: One request takes 50 ms instead of the predicted 7 ms. How does this request's contribution to mean squared error compare with that of a request whose prediction is off by 1 ms?
     options:
       - id: a
-        text: Its squared error of 1849 swamps the rest, so training pulls the model's predictions towards it.
+        text: It contributes 1849 times as much squared error, so it can have a strong influence on the fit.
         correct: true
         feedback: Squaring makes one big miss count as much as about 1849 errors of 1 ms.
       - id: b
-        text: Very little, because averaging over all the readings smooths away a single error.
+        text: It contributes about as much, because averaging gives every request the same weight.
         correct: false
         feedback: The average includes 1849, which outweighs many small squared errors.
       - id: c
@@ -578,8 +578,8 @@ exercises:
         correct: false
         feedback: It counts $43^2=1849$ times as much, because the error is squared.
     solution:
-      The error $50-7=43$ squares to 1849. Gaussian noise almost never misses by that much, so the
-      fit bends towards the bad reading.
+      The error $50-7=43$ squares to 1849, compared with 1 for a request off by 1 ms. The same number
+      of requests divides both contributions in the mean, so the ratio is still 1849 to 1.
   - id: mle-which-model
     dimension: conceptual
     type: mc
@@ -799,7 +799,7 @@ exercises:
     knowledge_point: mle-logs
     difficulty: 1
     est_minutes: 0.5
-    prompt: "For an exact sequence of independent flips containing $h$ heads and $t$ tails, write the log-likelihood as a function of heads probability $p$. Type `ln(...)` for natural logarithms."
+    prompt: "For an exact sequence of independent flips containing $h$ heads and $t$ tails, write the log-likelihood as a function of heads probability $p$, where $0<p<1$. Type `ln(...)` for natural logarithms."
     answer: "h*log(p)+t*log(1-p)"
     variables: { "h": { "values": [2, 5, 10] }, "t": { "values": [2, 5, 10] }, "p": [0.05, 0.95] }
     solution: "Each heads contributes $\\ln p$ and each tails contributes $\\ln(1-p)$, giving $h\\ln p+t\\ln(1-p)$."

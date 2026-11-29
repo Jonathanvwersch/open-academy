@@ -5,7 +5,7 @@ recap:
   - concept: autoregressive-lm
     text: "A language model gives probabilities for the next token from the tokens before it. Multiplying them gives the chance of several tokens in a row, such as $p(\\text{cat sat}\\mid\\text{the})=p(\\text{cat}\\mid\\text{the})\\times p(\\text{sat}\\mid\\text{the cat})$."
   - concept: pretraining
-    text: "Pretraining produces a base model that continues text by predicting each token from the ones before it. Held-out test text is kept out of training. If it leaks in, the model's test scores look better than they really are."
+    text: "Pretraining produces a base model that continues text by predicting each token from the ones before it. Held-out test text is kept out of training. If it leaks in, the test can overstate performance on new text."
 where_this_fits: |
   ### What is prompting?
 
@@ -125,9 +125,9 @@ knowledge_points:
 
       When a model does a task by following the instruction or demonstrations in its input, we call it **in-context learning**. It happens while the model reads the prompt, during the forward pass. CS224N uses this name "to stress that no gradient updates are performed". **Fine-tuning** instead trains a pretrained model further on labelled examples, which updates the weights. The GPT-3 paper notes fine-tuning typically uses thousands to hundreds of thousands of them.
 
-      The demonstrations set the format too. Both demonstrations end with one lowercase word, so a single lowercase word is the natural continuation of the new example.
+      Both demonstrations end with one lowercase label, showing the model what format to use.
 
-      Be careful not to think the model remembers the demonstrations afterwards. The next prompt needs them again.
+      Be careful not to think the model remembers the demonstrations afterwards. A new request needs those demonstrations in its context to use them again.
 
       ### How many examples fit
 
@@ -198,9 +198,9 @@ knowledge_points:
 
       Each factor is the probability of the next answer token given the prompt and the answer tokens before it.
 
-      ### Longer answers score lower
+      ### Compare answers of different lengths
 
-      Every factor is at most $1$, so each extra token can only shrink the product, and the comparison leans towards short answers. To remove this bias, the GPT-3 paper normalised the probability by the number of tokens on most tasks. We use the **per-token score** $s$, the average natural logarithm of the tokens' probabilities. Since $\ln(ab)=\ln a+\ln b$, the logarithm turns the product into a sum, and dividing by $m$ makes it a per-token average:
+      Every factor is at most $1$, so appending a token can only lower the product or leave it unchanged. A raw product can favour short answers. The GPT-3 authors used per-token likelihood for most multiple-choice tasks to account for length. Here we use a **per-token score** $s$, the average natural logarithm of the tokens' probabilities. Since $\ln(ab)=\ln a+\ln b$, we can add the logs and divide by the total of $m$ tokens:
 
       $$s=\frac{1}{m}\sum_{j=1}^{m}\ln p(y_j\mid x,y_1,\dots,y_{j-1}).$$
 
@@ -215,9 +215,9 @@ knowledge_points:
 
       ### Choosing the answer words
 
-      For yes-or-no tasks, the GPT-3 paper used answer words with meaning, such as "True" and "False" instead of 0 and 1. The model has met those words with that meaning in text, while a bare 0 or 1 carries none. That is why our labels are words.
+      For tasks with two classes, the GPT-3 authors used labels such as "True" and "False". Those words already tell the model what the labels mean in a truth-checking task. If we use codes like 0 and 1, the prompt needs to establish what each one stands for.
 
-      Be careful not to read the winner as proof that it's right. Scoring only ranks the options we list, so one of them always wins, even when none fits.
+      Be careful not to read the winner as proof that it's right. Scoring only ranks the options we list, so the highest score can go to an option even when none fits.
     worked: |
       Let's score two candidate answers for the prompt "Review: The plot made no sense. Sentiment:". To see the length problem we need candidates of different lengths, so this time we compare the phrases "great", one token, and "not great", two tokens. Suppose the model gives "great" probability $0.25$ straight after the prompt. It gives "not" probability $0.5$, and then "great" probability $0.4$ after "not".
 
@@ -230,7 +230,7 @@ knowledge_points:
       3. **Average the two-token answer's logarithms.** An average doesn't shrink just because it has more terms, so the extra token no longer counts against the answer.
          $$s_{\text{not great}}=\frac{\ln0.5+\ln0.4}{2}\approx\frac{-0.69-0.92}{2}\approx-0.80$$
 
-      The per-token score chooses "not great", which suits this review, while the raw product would have chosen "great" just because it's shorter.
+      The per-token score chooses "not great", which suits this review. The probability product ranks "great" higher because it measures the chance of the entire token sequence.
 
       In the code below, the dictionary `options`, a Python lookup table from keys to values, maps each answer to its list of token probabilities, and `.items()` gives each answer with its list. `sum(log(p) for p in probs)` adds the natural logarithm of every probability in the list, and `len(probs)` counts the tokens. `None` is Python's value for "nothing yet", so the first answer always becomes the best so far, and the loop then keeps the answer with the highest score. `:.2f` prints a number rounded to two decimal places.
 
@@ -264,7 +264,7 @@ knowledge_points:
     title: Where prompting falls short, and how to test it
     tldr: |
       - A prompt's results can change with details that seem unimportant, such as wording and the order of the examples.
-      - The whole prompt is read again for every prediction, and only so many examples fit.
+      - Without a reusable prefix, each request processes the full prompt again. Only so many examples fit.
       - So we measure a prompt on labelled examples kept out of it, and fine-tune when we have plenty of labelled data.
     explain: |
       ### Small changes, different answers
@@ -275,9 +275,9 @@ knowledge_points:
 
       ### Costs and limits
 
-      Other limits come from how prompting works. The model reads the whole prompt again for every prediction, so the cost grows with every input we label. The context window also caps how many demonstrations we can include.
+      Other limits come from how prompting works. Each request includes the whole prompt. Without prefix caching, the model repeats the work for the shared text. The context window also caps how many demonstrations we can include.
 
-      Prompting usually performs worse than fine-tuning. The GPT-3 paper reports few-shot results well below the best fine-tuned models on many tasks, and close to random guessing on some tasks that ask whether one sentence follows from another.
+      The GPT-3 paper reports few-shot results below the best fine-tuned models on many of its tasks. Which approach does better depends on the model, examples and task.
 
       ### What to do about it
 
@@ -285,7 +285,7 @@ knowledge_points:
 
       A **benchmark** is a published test set used to compare models, and public benchmarks carry an extra risk. The GPT-3 paper checked for contamination, meaning test questions that also appeared in the pretraining text. A model that has seen the answers can score higher than its real ability.
 
-      When we have many labelled examples and many predictions to make, fine-tuning on the examples is usually the better choice, since it tends to score higher and each prediction no longer needs the long prompt.
+      With many labelled examples and many predictions to make, fine-tuning is worth testing. It can improve accuracy and remove the need for a long prompt.
     worked: |
       Let's compare two orders of the same $10$ demonstrations in our review prompt, using $20$ labelled reviews kept out of the prompt, and then count the reading cost. We run the model with each order on the $20$ reviews and count the correct labels. Order A gets $15$ right and order B gets $12$.
 
@@ -295,7 +295,7 @@ knowledge_points:
       2. **Choose the better order.** The demonstrations are the same, yet order A labels $3$ more reviews correctly, so we keep order A.
          $$0.75-0.6=0.15$$
 
-      3. **Count the prompt tokens read.** The prompt, demonstrations included, is $500$ tokens, and every one of $1000$ new reviews needs a prediction, so the prompt is read $1000$ times. The model does work for every token it reads, so we measure the cost in tokens read.
+      3. **Count the prompt tokens read.** The prompt, demonstrations included, is $500$ tokens, and every one of $1000$ new reviews needs a prediction, so we send the prompt $1000$ times. With no prefix caching, the model processes every token each time.
          $$1000\times500=500{,}000$$
 
       Changing only the order moved accuracy from $60\%$ to $75\%$, a difference of $15$ percentage points, or $15$ more correct labels per $100$. The cost of the prompt also grows with every prediction. Both are reasons to measure a prompt before relying on it.
@@ -313,6 +313,6 @@ summary: |
   - A prompt is the start of a language model's input. Prompting specifies a task in that text so that the continuation is the answer, and a zero-shot prompt does it with an instruction or cue and no solved examples.
   - A few-shot prompt places $K$ demonstrations, each an input and its correct output, before the new input. They show the task and the answer format, and the model uses them in context during the forward pass with no weight updates, within the limit $I+Kd+q+a\le n_{\text{ctx}}$.
   - To choose among known answers, compute each answer's probability as the product of its tokens' next-token probabilities. Because that favours short answers, compare the per-token score $s=\frac{1}{m}\sum_{j}\ln p(y_j\mid x,y_1,\dots,y_{j-1})$ instead.
-  - Prompt results can change with wording and example order, the prompt is re-read for every prediction, and prompting usually performs worse than fine-tuning, so measure prompts on held-out labelled examples and watch for benchmark contamination.
+  - Prompt results can change with wording and example order, and long prompts cost more when their prefixes cannot be reused. Measure accuracy on held-out examples and watch for benchmark contamination.
 
   **Next:** Document retrieval puts relevant documents into the prompt so that the model can answer from information it never saw in training.

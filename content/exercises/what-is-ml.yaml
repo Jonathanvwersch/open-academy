@@ -98,7 +98,7 @@ exercises:
         text: "Instructions a person writes for every case"
         correct: false
         category: misunderstood_definition
-        feedback: "That is ordinary programming, the thing machine learning replaces."
+        feedback: "Those instructions specify each answer in advance. Supervised learning uses examples with targets to fit a rule."
       - id: c
         text: "Nothing: it guesses until a person approves"
         correct: false
@@ -131,7 +131,7 @@ exercises:
         text: "A rule learned from past sales is always exactly right, while a hand-written one never is"
         correct: false
         category: incorrect_reasoning
-        feedback: "Learned models make mistakes too; they are just usually much smaller than a guessed rule's."
+        feedback: "A fitted model can make mistakes too. Compare the rules on sales they haven't seen to find out which works better."
       - id: d
         text: "Hand-written rules can only use words, so they cannot work with prices or areas at all"
         correct: false
@@ -144,7 +144,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: The rule is price $=w\times$ area (price in £ thousands, area in m²). With $w=4$, a 60 m² house is predicted at 240, but it sold for 180. How should $w$ change?
+    prompt: The rule is price $=w\times$ area (price in £ thousands, area in m²). With $w=4$, a 60 m² house is predicted at 240, but it sold for 180. How would you change $w$ to reduce the miss on this sale?
     options:
       - id: a
         text: Lower $w$, because the prediction is above the sale price
@@ -273,7 +273,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: A model multiplies each of a house's measurements by a positive weight and adds the results. The measurements are all positive. It predicts £310k for a house that sold for £330k. What does training do next?
+    prompt: A model predicts a house price by multiplying each measurement by a weight and adding the results. The measurements are all positive. It predicts £310k for a house that sold for £330k. What small update would improve its prediction on this sale?
     options:
       - id: a
         text: Raise the weights a little, so the prediction moves up towards £330k
@@ -294,7 +294,7 @@ exercises:
         correct: false
         category: incorrect_reasoning
         feedback: Mistakes are exactly what training learns from, so the house stays in.
-    solution: The prediction is £20k too low. Every measurement is positive, so raising the weights raises the prediction, and training nudges them up to bring it closer to £330k.
+    solution: The prediction is £20k too low. Since the measurements are positive, a small increase in the weights would bring this prediction closer to £330k.
   - id: ml-predict-house
     dimension: math
     type: numeric
@@ -325,27 +325,27 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: "Why does the course teach derivatives before gradient descent?"
+    prompt: "Suppose we already know the current loss during training. Why does gradient descent also need derivatives of the loss?"
     options:
       - id: a
-        text: "Gradient descent needs to know which way to change each weight, and derivatives tell you that"
+        text: "They tell us how a small change to a weight affects the loss."
         correct: true
         feedback: "Derivatives say whether nudging a weight up makes the loss rise or fall."
       - id: b
-        text: "Derivatives are where the house's measurements are stored before the model uses them"
+        text: "They keep track of the measurements used to make each prediction."
         correct: false
         category: misunderstood_definition
-        feedback: "That's what vectors do."
+        feedback: "The input vector holds the measurements. The derivatives tell us about changing the weights."
       - id: c
-        text: "Derivatives replace the loss, so once you have them you no longer need to score mistakes"
+        text: "They tell us how many predictions missed their training targets."
         correct: false
         category: misunderstood_definition
-        feedback: "Derivatives are taken of the loss; they need it."
+        feedback: "You can count misses by comparing predictions with targets. A derivative measures how the loss changes."
       - id: d
-        text: "The order is arbitrary, and the lessons could be taken the other way round just as well"
+        text: "They tell us that the current predictions minimise the loss at every weight choice."
         correct: false
         category: incorrect_reasoning
-        feedback: "Gradient descent uses the loss slope to choose its next step, so it helps to learn how to find that slope first."
+        feedback: "A derivative here describes a small change near the current weights. It does not compare all possible weights."
     solution: "Derivatives tell gradient descent how the loss changes as each weight changes."
   - id: ml-why-new-houses
     dimension: conceptual

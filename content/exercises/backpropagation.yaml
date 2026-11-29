@@ -567,7 +567,7 @@ exercises:
     role: review
     difficulty: 2
     est_minutes: 2
-    prompt: "An image classifier uses the same network to train on 64 labelled images and, later, to classify a new image without changing its weights. Why does training need to keep more calculated values in memory than prediction alone, also called inference?"
+    prompt: "A classifier can either train on a batch of images or make predictions on the same batch. Why does a typical training run keep intermediate values from the forward pass in memory longer?"
     options:
       - {
           id: a,
@@ -586,7 +586,7 @@ exercises:
           text: "Gradients take more memory than the parameters they belong to",
           correct: false,
           category: misunderstood_definition,
-          feedback: "Each gradient has the same shape as its parameter. The extra memory holds the forward pass's intermediate values.",
+          feedback: "A parameter gradient has one entry per parameter value. Saving the intermediate forward values is a separate memory cost.",
         }
       - {
           id: d,
@@ -884,7 +884,7 @@ exercises:
         correct: false
         feedback: "Only one weight was nudged, so the comparison covers that weight's slope."
       - id: c
-        text: "The tested weight's slope is right at this parameter setting."
+        text: "The backward slope for this weight agrees with the estimate at the tested setting."
         correct: true
         feedback: "The estimate checks the chosen parameter at the point where it was measured."
     solution: "A gradient check gives evidence about the parameter and point you actually tested."
@@ -1052,7 +1052,7 @@ exercises:
       - id: b
         text: "Grow the nudge until both scores are farther from zero."
         correct: false
-        feedback: "The nudges would still straddle the point where the slope jumps."
+        feedback: "A larger interval gives a less local estimate. Use smaller nudges that keep the score on the same side of the corner."
       - id: c
         text: "Switch to another training example with a larger positive score."
         correct: false

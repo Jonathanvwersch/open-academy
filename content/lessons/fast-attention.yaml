@@ -14,7 +14,7 @@ where_this_fits: |
 
   A fast attention kernel computes the attention output in a single GPU program. FlashAttention is one example: it works through blocks of keys, keeping only the current scores and running totals in on-chip memory.
 
-  As GPUs for inference showed, a GPU keeps its data in a large main memory, HBM, which is slower to reach than its small on-chip memory. And as Memory-bound vs compute-bound showed, an operation doing fewer FLOPs per byte moved than the GPU's ops:byte ratio spends its time waiting on memory. Attention on a long prompt makes a score for every pair of tokens, and moving those scores through HBM makes it slow.
+  A GPU can reach the data in its small on-chip memory faster than it can reach its large main memory, HBM. Full attention on a long prompt gives every pair of tokens a score. Moving all those scores through HBM can take longer than computing them.
 knowledge_points:
   - id: fa-standard-traffic
     key_prereqs: [attention, arithmetic-intensity, gpu-inference-basics]
@@ -27,7 +27,7 @@ knowledge_points:
     explain: |
       ### Attention as three kernels
 
-      Follow one query head of the language model Llama 3 8B on an H100 SXM, the GPU variant whose bandwidth we use. The prompt has $T=1{,}000$ tokens. The query, key and value matrices $Q$, $K$ and $V$ each have $T$ rows and the same width, $d_h=128$. So the key width $d_k$ in the score formula is $d_h$ here.
+      Use the head width of the language model Llama 3 8B and the bandwidth of an H100 SXM GPU. The prompt has $T=1{,}000$ tokens. The query, key and value matrices $Q$, $K$ and $V$ each have $T$ rows of width $d_h=128$. We'll count every query and key pair. A decoder can skip blocks of future tokens, which changes the counts.
 
       A **kernel** is a program the GPU runs across many compute units. Kernels share results in GPU memory. A recent write can still have an on-chip copy, called a cache entry. Reading that copy is a **cache hit**. Assume no hits, so each table is written to and read from main memory (HBM) in full.
 
@@ -123,7 +123,7 @@ knowledge_points:
     tldr: |
       - Doing all of attention in one GPU program keeps the big score tables on the chip.
       - The chip's fast memory is small, so the program works through the data in small blocks.
-      - This cuts the bytes moved a lot while doing the same arithmetic.
+      - This saves memory traffic while keeping the same two matrix products.
     explain: |
       ### One kernel for the whole calculation
 
@@ -308,7 +308,7 @@ knowledge_points:
 
     tldr: |
       - Large scores can make the exponentials in softmax too big to store.
-      - Subtracting the largest score from every score keeps them at most one and leaves the weights unchanged.
+      - Subtracting the largest score keeps every exponential at most one and leaves the weights unchanged.
       - When a later block brings a larger score, we shrink both running totals to match, so the output stays the same.
     explain: |
       ### Big scores break the exponential

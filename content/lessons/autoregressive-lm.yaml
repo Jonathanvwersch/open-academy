@@ -79,7 +79,7 @@ knowledge_points:
     worked: |
       Let's work out the next-token probabilities after "the cat" from the scores $1$ for sat and $0$ for the other four words, and then the chance of "cat sat" after "the". We'll keep the decimals shown along the way and round to 2 only at the end.
 
-      1. **Raise $e$ to each score.** Softmax first makes every score positive, so sat gets $e^1$ and each of the other four words gets $e^0$.
+      1. **Raise $e$ to each score.** The resulting numbers are all positive. For "sat" we get $e^1$, and for each of the other four words we get $e^0$.
          $$e^1\approx2.718,\qquad e^0=1$$
 
       2. **Add them up.** The total is what the five words will share.
@@ -147,7 +147,7 @@ knowledge_points:
 
       ### All the predictions in one run
 
-      Because of the causal mask, position $t$ sees only $x_1,\dots,x_t$, so one run of the transformer over the input makes all $T-1$ predictions at once, each from its own prefix. Without the mask, position $t$ could look at $x_{t+1}$, the very token it's meant to predict, and it would learn to copy it. We'd then need one run per prefix.
+      With the causal mask, position $t$ sees only $x_1,\dots,x_t$. One run can therefore make all $T-1$ predictions at once, each from its own prefix. Without the mask, position $t$ could read the answer $x_{t+1}$. We'd have to give unmasked attention each prefix separately to keep its next token hidden.
 
       Each prediction is scored with cross-entropy, minus the log of the probability given to the true next token. The sentence's loss is the average over the positions:
 
@@ -212,7 +212,7 @@ knowledge_points:
     title: "Write new text one word at a time"
     tldr: |
       - To write, predict a next token, choose one and add it to the text.
-      - Choose the most likely token, breaking ties by lowest vocabulary ID, or draw using the probabilities.
+      - Choose the most likely token or draw a token using the probabilities.
       - Repeating this writes a continuation, with every choice becoming part of the next input.
     explain: |
       ### Writing one token at a time
@@ -223,7 +223,7 @@ knowledge_points:
 
       ### Taking the top word or drawing at random
 
-      **Greedy decoding** always takes the most probable token, which here is on. When tokens tie for the highest probability, choose the tied token with the lowest vocabulary ID. With the same model, prompt and stopping rule, that fixed choice gives the same text every time. Greedy decoding can get stuck repeating a phrase if writing it makes that phrase the most likely continuation again.
+      **Greedy decoding** takes a token with the highest probability, which here is "on". To make ties repeatable in our examples, we'll choose the tied token with the lowest vocabulary ID. With the same probabilities, prompt and stopping rule, the choices repeat. Greedy decoding can get stuck repeating a phrase if writing it makes that phrase the most likely continuation again.
 
       **Sampling** draws the next token at random, giving each token a chance equal to its probability. Picture the probabilities laid end to end along a line from 0 to 1. We take a **uniform draw** $u$ from $0\le u<1$, which means intervals of equal length have equal chances. An interval of length $0.5$ covers half the line, so it gets half the draws on average. We choose the token whose stretch contains $u$.
 

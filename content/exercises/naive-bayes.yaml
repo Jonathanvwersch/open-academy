@@ -282,7 +282,7 @@ exercises:
     difficulty: 1
     est_minutes: 0.5
     lesson_only: true
-    prompt: "Why does the spam count in the denominator go up by two when we smooth the “invoice” probability in the worked example?"
+    prompt: "Why do we add two to the denominator when we smooth the probability that a spam email contains ‘invoice’ in the worked example?"
     options:
       - {
           id: "a",
@@ -535,7 +535,7 @@ exercises:
     options:
       - {
           id: "a",
-          text: "It fits the assumption, since rates can vary across classes.",
+          text: "Different rates are possible even if the features are independent within each class.",
           correct: true,
         }
       - {

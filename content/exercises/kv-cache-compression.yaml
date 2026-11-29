@@ -634,7 +634,7 @@ exercises:
     solution: "The recipe averages the key projections in each group and does the same for the value projections."
     options:
       - id: "a"
-        text: "Average the key and value projections within each group, keeping them separate."
+        text: "Average the keys’ projection matrices and the values’ projection matrices separately within each group."
         correct: true
       - id: "b"
         text: "Lower the bit count of the projection weights while keeping every head."

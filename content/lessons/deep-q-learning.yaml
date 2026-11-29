@@ -269,7 +269,7 @@ knowledge_points:
 
       $$y=r+\gamma\max_{a'}Q(s',a';\theta^-).$$
 
-      At regular intervals we copy the trained weights into the target network. Until the next copy, each record keeps the same target. The 2015 DQN copied after every $10{,}000$ steps.
+      At regular intervals we copy the trained weights into the target network. Until the next copy, each record keeps the same target. The 2015 DQN copied after every $10{,}000$ parameter updates.
 
       The target network changes only when we copy. A longer copy interval keeps targets steady for longer, but delays incorporating what the online network has learned.
     worked: |
@@ -348,7 +348,7 @@ knowledge_points:
 
       Pick actions in the game with the online network. The frozen copy is only for targets, so acting with it could ignore improvements made since the last copy.
 
-      The 2015 study used the same setup to train separate agents for 49 Atari 2600 games. In a game showing a moving ball, one snapshot can't tell you which way it is going. The network used four consecutive screenshots as input. The study began training after $50{,}000$ recorded moves and took a gradient step every $4$ moves.
+      The 2015 study used the same setup to train separate agents for 49 Atari 2600 games. In a game showing a moving ball, one snapshot can't tell you which way it is going. The network combined four recent game images after processing them. The study filled the replay buffer with $50{,}000$ frames before learning, then took a gradient step for every four chosen actions.
 
       ### Targets for a whole minibatch
 
@@ -427,7 +427,7 @@ knowledge_points:
       loss = sum(errors) / len(errors)
       print([round(t, 2) for t in targets])
       print(round(loss, 2))
-      # [4.4, 3.5, 10.0]
+      # [4.4, 3.5, 10]
       # 5.47
       ```
 

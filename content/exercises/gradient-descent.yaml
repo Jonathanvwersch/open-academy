@@ -394,7 +394,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: For the steeper bowl $f(w)=4w^2$, the slope is $8w$. Gradient descent shrinks $w$ toward $0$ only for learning rates below some limit. What is that limit?
+    prompt: On the bowl $f(w)=4w^2$, the slope is $8w$. Starting away from $w=0$, gradient descent converges to $0$ only for positive learning rates below some limit. What is that limit?
     answer: 0.25
     tolerance:
       abs: 0.001
@@ -855,9 +855,9 @@ exercises:
     role: core
     difficulty: 3
     est_minutes: 3
-    prompt:
-      For loss $L(w)=4(w-1)^2$ as a function of weight $w$, gradient descent converges only for
-      learning rates below some threshold $\eta_{\max}$. What is this threshold?
+    prompt: Consider gradient descent on $L(w)=4(w-1)^2$, starting at any weight other than $w=1$.
+      It converges to $w=1$ only for positive learning rates below a threshold $\eta_{\max}$.
+      What is this threshold?
     answer: 0.25
     tolerance:
       abs: 0.001

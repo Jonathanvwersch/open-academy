@@ -664,7 +664,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: An estate agent notices that in her town the first $50$ m² of a house add much more to its price than the area beyond $150$ m². Why can't the house-price model $3\cdot\text{area}+10\cdot\text{bedrooms}+50$ capture this?
+    prompt: An estate agent notices that for houses with the same bedroom count, the first $50$ m² add much more per square metre than area beyond $150$ m². Why can't the house-price model $3\cdot\text{area}+10\cdot\text{bedrooms}+50$ capture this?
     options:
       - id: a
         text: Each square metre adds the same $3$ thousand pounds, so price rises in a straight line with area.

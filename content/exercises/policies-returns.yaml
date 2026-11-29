@@ -422,7 +422,7 @@ exercises:
         }
       - {
           id: c,
-          text: The exit reward gains more weight than the earlier penalty does.,
+          text: The weighted exit reward rises by more than the weighted penalty grows.,
           correct: true,
         }
     solution: The final gain's contribution rises from $2.5$ to $8.1$, while the second step's cost contribution changes only from $-0.5$ to $-0.9$.
@@ -507,22 +507,22 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "Two randomised policies each run once with the same discount. Policy A gets return $8$ and policy B gets return $2$. What can we conclude from these observations alone?"
+    prompt: "Two randomised policies each run once from the same starting state with the same discount. Policy A gets return $8$ and policy B gets return $2$. What do these two runs establish about the policies' long-run average returns?"
     options:
       - {
           id: a,
-          text: A will score higher whenever these policies run.,
+          text: A has the higher long-run average return.,
           correct: false,
-          feedback: Random choices can produce different trips on later runs.,
+          feedback: A's run scored higher here. Another starting-to-ending run of either policy can produce a different score.,
         }
-      - { id: b, text: A scored higher on these two observed runs., correct: true }
+      - { id: b, text: Either policy could have the higher long-run average return., correct: true }
       - {
           id: c,
-          text: B must use invalid action probabilities.,
+          text: B's long-run average return is at most $2$.,
           correct: false,
-          feedback: A low return does not tell us that the action probabilities are invalid.,
+          feedback: A single run does not bound B's future scores. Other runs may earn more than $2$.,
         }
-    solution: The returns score the observed runs; judging the policies more generally requires considering the possible runs and their frequencies.
+    solution: These returns describe two observed runs. Comparing long-run averages requires considering the other possible runs and how often they occur.
   - id: pr-discount-continuing
     dimension: conceptual
     type: mc

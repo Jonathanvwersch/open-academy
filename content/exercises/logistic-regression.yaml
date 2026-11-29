@@ -695,7 +695,7 @@ exercises:
     knowledge_point: "lr-binary-cross-entropy"
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Write binary cross-entropy for predicted probability $p$ of label 1 and observed label $y$, which is 0 or 1. Type `ln(...)` for the natural logarithm."
+    prompt: "Write binary cross-entropy for predicted probability $p$ of label 1, where $0<p<1$, and observed label $y$, which is 0 or 1. Type `ln(...)` for the natural logarithm."
     answer: "-(y*log(p)+(1-y)*log(1-p))"
     variables: { "p": [0.05, 0.95], "y": { "values": [0, 1] } }
     solution: "The loss is $-[y\\ln p+(1-y)\\ln(1-p)]$."

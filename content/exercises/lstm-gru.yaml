@@ -396,11 +396,11 @@ exercises:
     difficulty: 2
     est_minutes: 1
     prompt: |
-      A GRU with a one-number state forms a candidate for a word. Its input is $1/4$ and its input weight is $1$. Its previous state is $1/2$ and its recurrent weight is $-2$. There is no candidate bias. What reset gate value makes the score going into $\tanh$ zero?
+      A GRU with a one-number state forms a candidate for a word. Its input and previous state are both $1/2$. The input weight is $1$, the recurrent weight is $-4$, and the candidate bias is zero. What reset gate value makes the score going into $\tanh$ zero?
     answer: 0.25
     tolerance: { abs: 0.000001 }
     solution: |
-      If the reset gate is $r$, the activation input is $1/4+(-2)\cdot r\cdot(1/2)=1/4-r$. This is zero at $r=1/4$.
+      With reset gate $r$, the score is $1\cdot(1/2)+(-4)\cdot r\cdot(1/2)=1/2-2r$. The score is zero at $r=1/4$.
 
   - id: lg-gru-code
     dimension: implementation

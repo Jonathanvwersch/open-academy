@@ -550,7 +550,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: "A server's time per run, with every sequence writing, is 8 ms at batch size 1, 16 ms at batch size 16, 30 ms at batch size 48 and 60 ms at batch size 96. Every user must see at least 50 tokens per second. What is the highest throughput the server can reach while meeting that, in tokens per second?"
+    prompt: "A server's time per run, with every sequence writing, is 8 ms at batch size 1, 16 ms at batch size 16, 30 ms at batch size 48 and 60 ms at batch size 96. Every user must see at least 50 tokens per second. What is the highest throughput among these four batch sizes that meets the target, in tokens per second?"
     answer: 1000
     tolerance: { abs: 0.5 }
     common_wrong:
@@ -567,12 +567,12 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A company uses a language model to summarise a million documents overnight, and nobody reads the summaries until morning. How should it choose the batch size?
+    prompt: A company uses a language model to summarise a million documents overnight, and nobody reads the summaries until morning. The team measures each batch size end to end on the same set of documents. How should it choose the batch size?
     options:
       - id: a
-        text: Pick the batch size with the highest throughput, since no one is waiting on any single summary.
+        text: Pick the batch size that finishes the most documents per hour.
         correct: true
-        feedback: Only the total time for the whole job matters, and the most tokens per second finishes it soonest.
+        feedback: This measures end-to-end throughput, including prompt processing and generating the summaries.
       - id: b
         text: Pick a batch size of 1, so each summary has the lowest inter-token latency.
         correct: false
@@ -583,7 +583,7 @@ exercises:
         correct: false
         category: misapplied_technique
         feedback: Nobody sees a summary start, so how long any one waits doesn't matter. Total throughput does.
-    solution: No user is watching, so per-request latency doesn't matter. The job finishes soonest with the highest throughput, so choose the batch size that gives the most tokens per second.
+    solution: No user is watching, so per-request latency doesn't matter. Choose the batch size that finishes the most documents per hour on the test set.
   - id: infm-explain-final
     dimension: conceptual
     type: explain
@@ -719,17 +719,17 @@ exercises:
     knowledge_point: infm-batching
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, what is batching, and what expensive work do the requests share?"
+    prompt: "In one or two sentences, what is batching during ordinary decode, and what expensive work can the requests share?"
     rubric:
       - id: requests
         criterion: "Explain that batching runs the model on several requests at once and gives each its next token."
         weight: 1
         required: true
       - id: shared-read
-        criterion: "State that the requests share one read of the model weights per run."
+        criterion: "State that a batched kernel can share a read of the model weights across requests."
         weight: 1
         required: true
-    exemplar: "Batching runs the model on several requests at once and gives each its next token. The requests share one read of the model weights per run."
+    exemplar: "Batching runs the model on several requests at once and gives each its next token. A batched kernel can reuse a weight read across those requests."
   - id: infm-recall-batching-contrast
     dimension: conceptual
     type: mc

@@ -80,7 +80,7 @@ exercises:
     dimension: conceptual
     difficulty: 2
     est_minutes: 1
-    prompt: A search agent's critic is accurate at the starting state but overvalues every possible next state of a filter. The discount factor is positive. How do the TD errors for this filter compare on average with those computed using exact state values?
+    prompt: A search agent applies a filter that always leaves the task running. Its critic is accurate at the starting state but overvalues every possible next state. The discount factor is positive. How do the TD errors for this filter compare on average with those computed using exact state values?
     options:
       - {
           id: a,

@@ -170,7 +170,7 @@ exercises:
     prompt: "A compiler records the graph `a = x * 2`, then `b = a + 1`, then `y = b * b`, and only `y` is returned. Nothing else uses `a` or `b`. What can it conclude about `a` and `b`?"
     options:
       - id: a
-        text: They can stay on chip inside one fused kernel and never be written to GPU memory.
+        text: They can stay on chip inside one fused kernel and never be written to HBM.
         correct: true
         feedback: Each is used only by the next operation in the chain, so one kernel can compute them and pass them on.
       - id: b
@@ -280,7 +280,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: 'A learner says: "Fusing three elementwise operations into one kernel makes the GPU do less arithmetic, and that''s why it''s faster." What''s wrong with this?'
+    prompt: 'A learner says: "Fusing the multiply-by-2, add-1 and square chain into one kernel makes the GPU do less arithmetic, and that''s why it''s faster." What''s wrong with this?'
     options:
       - id: a
         text: Nothing, because fusion removes two of the three operations.
@@ -334,7 +334,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 3
-    prompt: On an H100 GPU with 3.35 TB/s of memory bandwidth, a chain of {{= k }} elementwise operations runs on a tensor of {{= n }} million numbers at 16-bit precision. Each operation, run on its own, reads and writes the whole tensor. The chain is memory-bound. How many microseconds does fusing it into one kernel save? Round to the nearest microsecond.
+    prompt: On an H100 GPU with 3.35 TB/s of memory bandwidth, a chain of {{= k }} elementwise operations runs on a tensor of {{= n }} million numbers at 16-bit precision. Each operation, run on its own, reads and writes the whole tensor. Assume both versions sustain the stated bandwidth and ignore other costs. How many microseconds does fusing the chain into one kernel save? Round to the nearest microsecond.
     params:
       k:
         min: 2
@@ -513,7 +513,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: In an e-graph, one group holds {{= p }} equal versions of an expression $u$ and another group holds {{= q }} equal versions of an expression $v$. A third group holds a single node, a multiplication whose arrows point to those two groups. How many versions of the product does that node stand for?
+    prompt: In an e-graph, one group holds {{= p }} equal versions of an expression $u$ and another group holds {{= q }} equal versions of an expression $v$. A third group holds a multiplication node with the two groups as its ordered inputs. How many ordered input pairs does that node represent?
     params:
       p:
         min: 2
@@ -996,7 +996,7 @@ exercises:
         weight: 1
         required: true
       - id: keep
-        criterion: "Explain that an e-graph keeps every version, and extraction picks the cheapest one at the end."
+        criterion: "Explain that an e-graph retains equivalent versions it discovers, and extraction uses the cost model to pick the cheapest one found."
         weight: 1
         required: true
     exemplar: "A greedy rewriter throws away the old version after each swap, so a rule that needed it can no longer match. An e-graph keeps every version, and extraction picks the cheapest at the end."
@@ -1040,7 +1040,7 @@ exercises:
     knowledge_point: mlc-autotune
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, why does a compiler time tile sizes on the GPU to choose one, and why must it tune again for a new GPU or tensor shape?"
+    prompt: "In one or two sentences, why does a compiler time tile sizes on the GPU to choose one, and why might tuning need to run again for a new GPU or tensor shape?"
     rubric:
       - id: measure
         criterion: "Explain that many small tiles waste start-up time and big tiles let fewer run at once, and these effects are hard to predict, so the compiler times the candidates."

@@ -152,10 +152,10 @@ exercises:
           answer: 1,
           tolerance: { abs: 0.001 },
           category: recall_failure,
-          feedback: "Review the relevant calculation.",
+          feedback: "A slope of $1$ is possible for ReLU on positive scores. Sigmoid's derivative multiplies its output by one minus that output.",
         }
     hints: ["$\\sigma'(z) = \\sigma(z)(1-\\sigma(z))$ is maximised where $\\sigma = 0.5$."]
-    solution: "At $z=0$: $0.5 \\times 0.5 = 0.25$."
+    solution: "Write $p=\\sigma(z)$. The slope $p(1-p)=1/4-(p-1/2)^2$ is largest when $p=1/2$, which occurs at $z=0$. The maximum is $1/4$."
   - id: act-vanishing
     dimension: transfer
     type: numeric
@@ -213,10 +213,10 @@ exercises:
         }
       - {
           id: r3,
-          criterion: "Mention that a ReLU neuron with a negative score for every input has slope $0$ and stops learning.",
+          criterion: "Mention that a ReLU neuron with a negative score for every input has slope $0$ and sends no loss slope back through its activation.",
           weight: 1,
         }
-    exemplar: "A stack of weighted sums plus biases is still one weighted sum plus bias, so a nonlinear activation is needed to add a bend. When training nudges the weights, the output changes by about the activation's slope times the change in score. Far from $z=0$, sigmoid and tanh are nearly flat, so their outputs barely respond and training learns slowly. A ReLU neuron whose score is negative for every input always outputs $0$ with slope $0$, so it stops learning."
+    exemplar: "A stack of weighted sums plus biases is still one weighted sum plus bias, so a nonlinear activation lets the network add a bend. When training nudges the weights, the output changes by about the activation's slope times the change in score. Far from $z=0$, sigmoid and tanh are nearly flat, so little loss slope passes back through them. A ReLU neuron whose score is always negative has slope $0$, so its activation sends no loss slope back to its weights."
   - id: act-explain-layers
     dimension: conceptual
     type: explain
@@ -227,7 +227,7 @@ exercises:
     rubric:
       - {
           id: r1,
-          criterion: "Explains that a weighted sum plus bias fed into another weighted sum plus bias is still one weighted sum plus bias, so without a nonlinear activation extra layers add nothing",
+          criterion: "Explain that composing weighted sums plus biases gives another weighted sum plus bias, so extra layers need a nonlinear activation to express a bend.",
           weight: 2,
           required: true,
         }
@@ -245,7 +245,7 @@ exercises:
         }
       - {
           id: r3,
-          criterion: "Mention that a ReLU neuron with a negative score for every input always outputs $0$ and stops learning.",
+          criterion: "Mention that a ReLU neuron with a negative score for every input always outputs $0$ and sends no loss slope back through its activation.",
           weight: 1,
         }
     exemplar: "If you feed one weighted sum plus bias into another, you can multiply it out into a single weighted sum plus bias, so a stack of layers with nothing between them draws the same straight boundaries as one layer. A nonlinear activation such as ReLU or sigmoid bends each score, which stops the stack collapsing. ReLU's slope is 1 for a positive score, so changes pass through in full, and 0 for a negative score, so they're blocked; a unit that is always negative is dead. Sigmoid's slope is at most 0.25 at z = 0 and close to 0 far from it, where the curve is flat and the output barely responds."
@@ -383,7 +383,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: "Which of these candidate activations $\\phi(z)$, placed between layers, would still leave the whole network a single straight-line rule?"
+    prompt: "A one-input, one-output network uses linear layers. Which activation $\\phi(z)$ between them guarantees the result is still a straight line for any weights and biases?"
     options:
       - { id: a, text: "$\\phi(z) = 3z + 2$", correct: true }
       - {
@@ -557,11 +557,11 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 1
-    prompt: "An email classifier should output how likely an email is to be spam. During training, a score measures how far its prediction is from the known answer. Near a neuron's input score of zero, why does a sigmoid let this score change when a feeding weight changes, compared with a step output?"
+    prompt: "An email classifier has a small positive score before its output activation. What changes about the training signal for a weight feeding that score if we replace the step with a sigmoid?"
     options:
       - {
           id: a,
-          text: "Sigmoid gives values between zero and one and has a slope there, so changing a feeding weight can change the prediction-error score.",
+          text: "The sigmoid has a slope there, so a change to the weight can affect the prediction and the loss.",
           correct: true,
         }
       - {
@@ -585,7 +585,7 @@ exercises:
           category: incomplete_explanation,
           feedback: "A zero slope gives no training signal from that path, even when the prediction is wrong.",
         }
-    solution: "Sigmoid's range fits an output that represents how likely the email is to be spam. Near zero its curve rises, so a feeding weight can change the prediction-error score. The step is flat at a small positive score, so its zero slope gives no training signal through that path."
+    solution: "At a small positive score, the sigmoid passes some of the loss slope back to the weight. The step has zero slope there and passes none back."
   - id: actp-tanh-range
     dimension: conceptual
     type: mc
@@ -758,7 +758,7 @@ exercises:
     options:
       - {
           id: a,
-          text: "It always outputs 0 with slope 0, so weight changes have no effect",
+          text: "It outputs zero and sends no loss slope back through its activation.",
           correct: true,
         }
       - {
@@ -775,7 +775,7 @@ exercises:
           category: recall_failure,
           feedback: "ReLU doesn't level off at 1. For negative scores it's flat at 0.",
         }
-    solution: "With every score negative, ReLU outputs 0 with slope 0, so nudging the neuron's weights or bias doesn't move its output. It's a dead unit."
+    solution: "On each email, the activation gives zero and has zero slope. This is a dead unit because its activation sends no loss slope back to its weights or bias."
   - id: actp-stack-self-explain
     lesson_only: true
     dimension: conceptual
@@ -832,7 +832,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: "Straight lines can be negative: $y=6x-1$ gives $-1$ at $x=0$. The real sign is the unequal rises."
-    solution: "The rises are $1-(-2)=3$, $4-1=3$ and $10-4=6$. Stacked linear layers equal one straight line, which rises equally per step, so this model must have an activation between its layers."
+    solution: "The rises are $1-(-2)=3$, $4-1=3$ and $10-4=6$. A stack of linear layers without any intervening activation would always rise by the same amount for equal input steps."
   - id: actp-squash-self-explain
     lesson_only: true
     dimension: conceptual

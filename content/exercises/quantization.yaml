@@ -158,12 +158,12 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: 'A colleague says: "INT4 weights are a quarter of the size, so our Llama 3 8B chat assistant on one H100 will decode at about 840 tokens per second in production when serving one request at a time." What is wrong with this?'
+    prompt: 'A colleague says: "INT4 weights are a quarter of the size, so our Llama 3 8B chat assistant on one H100 SXM will decode at about 840 tokens per second in production when serving one request at a time." What is wrong with this?'
     options:
       - id: a
-        text: 840 tokens per second is a best case from reading the weights alone, and real systems read other data and never reach full bandwidth.
+        text: About 840 tokens per second is the ceiling for one full weight read per token at peak bandwidth. It excludes other work and traffic.
         correct: true
-        feedback: The estimate divides weight bytes by peak bandwidth. It is an upper limit, and the real speed is lower.
+        feedback: The estimate divides peak bandwidth by weight bytes per token. Real decoding reads other data as well, and it may sustain less than peak bandwidth.
       - id: b
         text: INT4 weights are half the size of 16-bit weights, so the right figure is about 420 tokens per second.
         correct: false
@@ -173,13 +173,13 @@ exercises:
         text: Decode speed is set by the maths speed, so quantising the weights alone gives no speed-up at all.
         correct: false
         category: incorrect_reasoning
-        feedback: With one request at a time, decode is limited by reading the weights, so smaller weights do help.
+        feedback: With one request at a time, weight reads can limit decode. Smaller weights can shorten those reads.
       - id: d
         text: INT4 stores 16 different values, so the speed-up should be 16 times, about 3,300 tokens per second.
         correct: false
         category: misunderstood_definition
         feedback: The number of values doesn't set the speed. The bytes read per token do, and those fall by four times.
-    solution: The figure of about 840 tokens per second comes from dividing 4 GB of weights by the full 3.35 TB/s. It is an upper limit. Real decoding also reads other data and doesn't use the full bandwidth, so it is slower.
+    solution: The figure is $3.35$ TB/s divided by $4$ GB per token, or about 840 tokens/s. It assumes one full weight read per token at peak bandwidth. Actual decoding also does arithmetic and reads other data.
   - id: qz-int8-scale-basics
     dimension: conceptual
     type: mc
@@ -433,7 +433,7 @@ exercises:
     prompt: Some activations in a model reach values of about 100,000. Which 2-byte format can store them without overflowing?
     options:
       - id: a
-        text: BF16, because it has as many exponent bits as FP32 and so covers the same range.
+        text: BF16, because its wider exponent range includes magnitudes around 100,000.
         correct: true
         feedback: BF16's 8 exponent bits reach about $3.4\times10^{38}$, far above 100,000.
       - id: b
@@ -509,7 +509,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: In weight-and-activation quantisation, what is calibration data used for?
+    prompt: In weight-and-activation quantisation with fixed activation scales, what is calibration data used for?
     options:
       - id: a
         text: It is a small sample of text passed through the model to record typical activation sizes and choose their scales in advance.
@@ -594,10 +594,10 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: In the worked example, the loss rose by only $0.08$. Why did we still decide the INT4 model isn't good enough for users who ask maths questions?
+    prompt: The service in the worked example can accept a drop of at most two percentage points in maths accuracy. Its held-out text loss rose by only $0.08$. Why does the INT4 model miss the maths target?
     options:
       - id: a
-        text: Its maths accuracy fell from 80% to 72%, and an average loss over ordinary text can hide a drop in one skill.
+        text: Its maths accuracy fell by eight points, a drop the ordinary-text loss did not show.
         correct: true
         feedback: The task test showed 40 fewer problems solved out of 500, which the small change in loss didn't reveal.
       - id: b
@@ -648,7 +648,7 @@ exercises:
     prompt: A team chooses its activation scales by running a set of news articles through the model. Then it measures the quantised model's loss on those same articles. What is the problem with this test?
     options:
       - id: a
-        text: The text isn't held out, so the test is easier than real use and can hide quality loss.
+        text: The text was used to choose the scales, so the test can hide quality loss on fresh inputs.
         correct: true
         feedback: The scales were chosen to suit those articles. Quality should be measured on text not used to choose them.
       - id: b
@@ -666,7 +666,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: Perplexity is $e^{\text{loss}}$, so the two show the same change. The problem is the reused text.
-    solution: The articles were used to choose the scales, so they aren't held out. A test on them is easier than real use, so it should use different text.
+    solution: The articles were used to choose the scales. Test on different text to measure how well those scales work on fresh inputs.
   - id: qzp-choose-eval
     dimension: conceptual
     type: mc
@@ -980,7 +980,7 @@ exercises:
     prompt: "In one or two sentences, why do we use held-out text to measure language-modelling loss, and why do we also test tasks that users care about?"
     rubric:
       - id: held-out
-        criterion: "Explain that text used to train the model or choose scales would make the test too easy."
+        criterion: "Explain that text used to train the model or choose scales can make the test too easy."
         weight: 1
         required: true
       - id: tasks
@@ -1004,7 +1004,7 @@ exercises:
       - id: b
         text: "Compare their loss on the text used to choose the scales."
         correct: false
-        feedback: "That text isn't held out, so it makes the test too easy."
+        feedback: "That text was used to choose the scales, so it can hide quality loss on fresh inputs."
       - id: c
         text: "Compare their accuracy on a set of programming problems."
         correct: true
@@ -1017,7 +1017,7 @@ exercises:
     knowledge_point: qz-quality
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A model's average language-modelling loss on held-out text is $L$. Write its perplexity. Use `exp(...)` for powers of $e$."
+    prompt: "A model's average next-token cross-entropy on held-out text is $L$, computed with natural logs. Write its perplexity. Use `exp(...)` for powers of $e$."
     answer: "exp(L)"
     variables: { L: [0.1, 5] }
     solution: "Perplexity is $e^L$, the exponential of the average loss."

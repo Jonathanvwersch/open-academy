@@ -12,7 +12,7 @@ where_this_fits: |
 
   Multi-head attention runs several attention calculations, called **heads**, side by side on the same tokens and joins their results into one output per token.
 
-  In "the cat sat", "sat" needs both "cat" and its own meaning. One head splitting its attention weights between them blurs both values. Two heads can each favour one.
+  In "the cat sat", the model can use both who did the sitting and what they did. One head blends the values for "cat" and "sat" into a single vector. With two heads, one can focus on "cat" while the other focuses on "sat".
 knowledge_points:
   - id: mha-heads
     key_prereqs: [attention, matrices, dot-product]
@@ -75,7 +75,7 @@ knowledge_points:
 
       ### What each head computes
 
-      With $h$ heads, head $i$ has its own matrices $W_Q^{(i)}$, $W_K^{(i)}$ and $W_V^{(i)}$, each of shape $d\times d_k$ with $d_k=d/h$, so that the heads together come back to width $d$. Token $t$ scores its query against the key of every token $j$:
+      We use $h$ heads of equal width, with $h$ dividing $d$ evenly. Head $i$ has three matrices $W_Q^{(i)}$, $W_K^{(i)}$ and $W_V^{(i)}$ of shape $d\times d_k$. We choose $d_k=d/h$ so the joined outputs have width $d$. Token $t$ scores its query against each key $j$:
 
       $$s^{(i)}_{tj}=\frac{q^{(i)}_t\cdot k^{(i)}_j}{\sqrt{d_k}}$$
 
@@ -83,7 +83,7 @@ knowledge_points:
 
       $$o^{(i)}_t=\sum_j a^{(i)}_{tj}\,v^{(i)}_j,\qquad a^{(i)}_{tj}=\frac{e^{s^{(i)}_{tj}}}{\sum_m e^{s^{(i)}_{tm}}}$$
 
-      Since $d_k<d$, it is tempting to picture each head reading only $d_k$ entries of the embedding. In fact every head's matrices multiply all $d$ entries of $e_t$. Only the query, key and value that come out have $d_k$ entries.
+      Every head's matrices use all $d$ entries of $e_t$. The width $d_k$ tells us how many entries each of its queries, keys and values has.
     worked: |
       Let's work out what each head gives "sat", using the queries, keys and values above. We keep every digit while calculating and show 3 decimals along the way, then round the outputs to 2 decimals at the end.
 
@@ -294,7 +294,7 @@ knowledge_points:
 
       Putting the $h$ query matrices side by side gives one $d\times d$ matrix, also named $W_Q$ as with one head. Then $XW_Q$ is $T\times d$, and its first $d_k$ columns are head 1's queries, the next $d_k$ are head 2's, and so on. Each column still uses all $d$ entries of the embedding. Code computes this one product, cuts it into heads, and does the same for $W_K$ and $W_V$.
 
-      The four learned $d\times d$ matrices $W_Q$, $W_K$, $W_V$ and $W_O$ hold $4d^2$ numbers whatever $h$ is. With $d=4$, one head of width 4, two of width 2 and four of width 1 all learn $64$ numbers.
+      With this choice of head width, the four learned $d\times d$ matrices $W_Q$, $W_K$, $W_V$ and $W_O$ hold $4d^2$ numbers for any allowed $h$. With $d=4$, one head of width 4, two of width 2 and four of width 1 all learn $64$ matrix entries.
 
       ### What more heads cost
 

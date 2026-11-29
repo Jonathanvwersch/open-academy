@@ -106,7 +106,7 @@ knowledge_points:
 
       ### How offline algorithms use the log
 
-      **Batch-constrained Q-learning (BCQ)** proposes actions like those in the log. It can adjust a proposal slightly before comparing Q values, so a small variation on a logged action can win.
+      **Batch-constrained Q-learning (BCQ)** proposes actions like those in the log. When actions take continuous values, it can make a small adjustment to a proposal before comparing Q values.
 
       **Bootstrapping Error Accumulation Reduction (BEAR)** constrains the policy itself. It compares a group of choices from the learned policy with a group from the behaviour policy at the same state. The groups should contain similar kinds of actions, which helps keep errors from spreading through targets.
 
@@ -171,7 +171,7 @@ knowledge_points:
 
       $$99\times(0.5/0.99)/100=0.5.$$
 
-      For a chat with two replies, the chance of seeing that exact chat multiplies the chance of each step given what happened so far. In the same chat system, both policies share the starting chances and the next-state chances after the same reply in the same state. Those factors cancel when we divide the two probabilities for the chat. Only the reply ratios remain. If each is $2$, the chat gets weight $4$.
+      For a chat with two replies, compare its whole probability under the two policies. Both policies start in the same states at the same rates, and a given reply in a given state has the same chances of each next state and reward. Those factors cancel in the ratio, leaving the product of the two reply ratios. If each is $2$, the chat gets weight $4$.
     worked: |
       Let's estimate the candidate's return from four one-reply chats that started in the same state. The link earned $8$, and the three forms earned $0$, $3$ and $3$.
 

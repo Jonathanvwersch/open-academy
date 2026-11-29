@@ -21,7 +21,7 @@ knowledge_points:
     title: Process the prompt, then generate
 
     tldr: |
-      - The whole prompt is known up front, so the model reads all its tokens in one pass, called prefill.
+      - The whole prompt is known up front, so prefill can process its tokens together.
       - That pass gives the first token of the reply, so it adds to the wait before the reply starts.
       - Each later token needs the one before it, so decode makes them one at a time and sets the gaps between tokens.
     explain: |
@@ -29,7 +29,7 @@ knowledge_points:
 
       Our chat assistant must read a prompt before it can answer. Suppose its prompt is the three tokens "the cat sat", treating each word as one token. All three are already known. Within each model layer, a stage of calculation, their positions can be processed in parallel. The causal mask still stops a position from using later tokens. A **pass** means one forward calculation through the model on its current input.
 
-      **Prefill** is this processing of the known prompt. The causal mask lets the last prompt position use all prompt tokens to predict what follows them. It supplies probabilities for the first output token. We choose that token and send it to the user.
+      **Prefill** is the processing of the known prompt. In this example it takes one pass. Some serving systems split long prompts across several passes. Once the model has processed the last input position, it gives the probabilities for the first output token. We choose that token and send it to the user.
 
       ### Extending the answer
 
@@ -130,7 +130,7 @@ knowledge_points:
 
       $$p_i=\frac{e^{z_i/\tau}}{\sum_j e^{z_j/\tau}},\qquad \tau>0.$$
 
-      The sum runs over all vocabulary tokens $j$. At $\tau=1$, this is ordinary softmax. At $\tau=0.5$, Yes has probability about $0.94$; at $\tau=2$, about $0.67$. Positive temperature preserves the score order. Raising it makes the distribution more even: the leader loses probability and the lowest-ranked tokens gain. An individual token between them can gain or lose probability.
+      The sum runs over all vocabulary tokens $j$. At $\tau=1$, this is ordinary softmax. At $\tau=0.5$, Yes has probability about $0.94$. At $\tau=2$, it's about $0.67$. Positive temperature preserves the score order. If the logits differ, raising the temperature lowers the top probabilities and raises the lowest ones. A token between them can gain or lose probability.
 
       ### Random draws and greedy choices
 
@@ -391,7 +391,7 @@ knowledge_points:
 
       This complete Python example takes a nonempty list of positive probabilities summing to 1. As in top-k, tied probabilities keep their input order. We use `append` to add an index to `keep` before checking the threshold. Once the total reaches $p$, `break` exits the loop, leaving the crossing token included. The final loop repeats the worked draw $u=0.85$.
 
-      Rounding during addition can leave a sum just under the probability cutoff $p$, so `math.fsum` adds the retained probabilities more accurately at the boundary.
+      For this small list, we use `math.fsum` to sum the kept probabilities accurately at the boundary. Recomputing the sum at every step takes more work for long lists. A faster implementation can keep a running sum and recompute it only when rounding could affect the cutoff.
 
       ```python
       import math

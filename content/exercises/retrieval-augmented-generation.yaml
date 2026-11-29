@@ -413,7 +413,7 @@ exercises:
     role: "review"
     difficulty: 2
     est_minutes: 1.5
-    prompt: "A dense retriever uses $k$ for the number of passages it returns. It changes $k$ from $1$ to $2$ while keeping the query, collection and scoring rule fixed. How does the set of returned passages change?"
+    prompt: "A dense retriever uses $k$ for the number of passages it returns. It changes $k$ from $1$ to $2$ while keeping the query, collection and ranking order fixed. How does the set of returned passages change?"
     options:
       - id: "a"
         text: "The first passage is kept and the second-ranked passage is added."

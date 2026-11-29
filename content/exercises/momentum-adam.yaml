@@ -358,7 +358,7 @@ exercises:
           correct: false,
           feedback: "Changing gradients still form a weighted history after correction.",
         }
-    solution: "Starting the averages at zero makes their early values too small relative to the gradients they average. Dividing by the weight assigned to real gradients removes that starting effect."
+    solution: "Some of each early average's weight still goes to the starting zero. Dividing by the weight assigned to observed gradients or their squares removes that starting effect."
   - id: mad-correction-why
     lesson_only: true
     dimension: conceptual
@@ -601,9 +601,8 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt:
-      An Adam parameter has zero signed and squared-gradient averages. How does a positive epsilon
-      affect its next update?
+    prompt: For one Adam update, the corrected signed and squared-gradient averages are both zero.
+      What happens when the move uses a positive epsilon?
     options:
       - id: a
         text: It keeps the denominator positive while the zero signed average gives no move.
@@ -686,7 +685,7 @@ exercises:
         feedback: Take the square root of 9 before adding epsilon to form the denominator.
     solution:
       The shared scaled direction is $2/(\sqrt9+1)=0.5$. Multiplying by each learning rate and
-      subtracting gives changes -0.2 and -0.1, showing that Adam retains the global rate\'s effect.
+      subtracting gives changes $-0.2$ and $-0.1$.
   - id: mad-explain-adam
     dimension: math
     type: explain

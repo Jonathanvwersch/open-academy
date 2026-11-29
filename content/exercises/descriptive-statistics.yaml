@@ -48,7 +48,7 @@ exercises:
         }
       - {
           id: b,
-          text: To stop negative and positive distances from cancelling out.,
+          text: To stop negative and positive deviations from cancelling out.,
           correct: true,
           feedback: The deviations sum to zero but their squares retain the spread.,
         }
@@ -273,7 +273,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: "The square root controls how standard error scales with an independent sample count; it cannot create independence."
-    solution: "The copies share the information in one prompt. Treating them as 100 independent prompt would shrink the estimated standard error without adding independent evidence."
+    solution: "The copies share the information in one prompt. Treating them as 100 independent prompts would shrink the estimated standard error without adding independent evidence."
   - id: ds-interval-basics
     dimension: conceptual
     type: mc
@@ -743,7 +743,7 @@ exercises:
       - id: a
         text: "The share of sample means exactly equal to the long-run average"
         correct: false
-        feedback: "Sample means vary between experiments, so almost none equal the long-run average exactly."
+        feedback: "Sample means vary between experiments. Confidence describes how often the whole interval contains the long-run average."
       - id: b
         text: "The share of these intervals containing the long-run average"
         correct: true
@@ -760,7 +760,7 @@ exercises:
     knowledge_point: ds-average-wobble
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Individual observations have sample standard deviation $s$, and there are $n$ independent trials under unchanged conditions. Write the standard error of their mean. Type `sqrt(...)` for a square root."
+    prompt: "Individual observations have sample standard deviation $s$. There are $n$ independent trials under unchanged conditions. Write an estimate of the standard error of the mean. Type `sqrt(...)` for a square root."
     answer: "s/sqrt(n)"
     variables: { "s": [0.5, 5], "n": [25, 400] }
     solution: "Divide the individual spread by the square root of the count: $s/\\sqrt n$."

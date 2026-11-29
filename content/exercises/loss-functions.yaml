@@ -129,7 +129,7 @@ exercises:
     est_minutes: 2
     prompt: "Predictions $(2, 4, 6)$, targets $(1, 4, 8)$. What is the mean squared error? (2 decimal places)"
     answer: 1.6667
-    tolerance: { abs: 0.01 }
+    tolerance: { abs: 0.005 }
     common_wrong:
       - {
           answer: 5,
@@ -538,7 +538,7 @@ exercises:
     prompt: Why does the median price 300 minimise MAE for sales at 290, 300 and 560 thousand pounds, rather than the mean of about 383.33?
     options:
       - id: a
-        text: Moving away from 300 increases distances to two prices while reducing distance to only one
+        text: Moving from 300 increases two distances by the full move, while the third can shrink by at most that much
         correct: true
       - id: b
         text: The largest error has the steepest absolute-error slope, so it balances the two smaller errors
@@ -581,9 +581,9 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt:
-      Three house prices, in tens of thousands of pounds, are {{=a}}, {{=a+3}} and {{=a+18}}. What
-      constant minimises MAE?
+    prompt: |
+      Three house prices, in tens of thousands of pounds, are {{=mod(a,3)==0 ? a : (mod(a,3)==1 ? a+3 : a+18)}}, {{=mod(a,3)==0 ? a+3 : (mod(a,3)==1 ? a+18 : a)}}, and {{=mod(a,3)==0 ? a+18 : (mod(a,3)==1 ? a : a+3)}}.
+      What constant prediction minimises the mean absolute error for these three houses?
     params:
       a:
         min: 20
@@ -592,9 +592,7 @@ exercises:
     answer_expr: a+3
     tolerance:
       abs: 0.001
-    solution:
-      The ordered middle price is {{=a+3}}. Moving away from it increases two distances while
-      reducing only one, so it minimises MAE.
+    solution: Sort the prices to get {{=a}}, {{=a+3}}, and {{=a+18}}. The middle one, {{=a+3}}, minimises the mean absolute error. Moving away from it increases at least two distances and can shrink at most one.
     common_wrong:
       - answer_expr: a+7
         category: math_error

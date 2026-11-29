@@ -6,7 +6,7 @@ exercises:
     role: core
     difficulty: 2
     est_minutes: 2
-    prompt: An SFT implementation sets prompt-target losses to zero, then takes the mean over every target position. More prompt tokens are added while the response tokens and their predicted probabilities stay fixed. What happens to the reported loss?
+    prompt: An SFT implementation sets prompt-target losses to zero, then takes the mean over every target position. At least one response target has positive loss. More prompt tokens are added while the response tokens and their predicted probabilities stay fixed. What happens to the reported loss?
     options:
       - id: a
         text: It falls because the denominator grows.

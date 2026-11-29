@@ -175,7 +175,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A toy model predicts the next token in a line of code. At the last input token, its vector is $(1,2)$ and the head adds $({{=p}},-2)$. That head is the only addition before a linear readout. The score vector for a semicolon is $(2,1)$. What is the semicolon's full logit?"
+    prompt: "A toy model predicts the next token in a line of code. At the last input token, its vector is $(1,2)$ and the head adds $({{=p}},-2)$. That head is the only addition before a linear readout with no bias. The score vector for a semicolon is $(2,1)$. What is the semicolon's full logit?"
     params: { p: { min: 3, max: 6 } }
     answer_expr: "2*(p+1)"
     tolerance: { abs: 0.001 }
@@ -206,7 +206,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A model predicts the next token in a line of code. At the last token, the input vector is $(2,1)$ and one head adds $(1,-3)$ before the final linear readout. The score vector for a closing bracket is $(-2,-1)$ and for a comma it is $(1,3)$. What is the comma's full logit minus the closing bracket's full logit?"
+    prompt: "A model predicts the next token in a line of code. At the last token, the input vector is $(2,1)$ and one head adds $(1,-3)$ before the final linear readout with no bias. The score vector for a closing bracket is $(-2,-1)$ and for a comma it is $(1,3)$. What is the comma's full logit minus the closing bracket's full logit?"
     answer: 1
     tolerance: { abs: 0.001 }
     solution: "The final vector is $(3,-2)$. The comma logit is $-3$ and the bracket logit is $-4$, so the difference is $1$."

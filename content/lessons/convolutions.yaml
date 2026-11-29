@@ -5,7 +5,7 @@ recap:
   - concept: images-as-tensors
     text: "A grayscale image is an $H\\times W$ grid of brightnesses indexed `img[r, c]` from zero. A colour image in CHW layout has shape $(3, H, W)$, with separate grids for red, green and blue."
   - concept: mlp-forward-pass
-    text: "A neuron that reads every input is called fully connected. It takes a weighted sum, adds a bias and applies ReLU. In a layer with $d_\\text{in}$ inputs and $d_\\text{out}$ neurons, each neuron has $d_\\text{in}$ weights and one bias."
+    text: "In a fully connected layer, each neuron reads every input. It takes a weighted sum, adds a bias and can apply ReLU. In a layer with $d_\\text{in}$ inputs and $d_\\text{out}$ neurons, each neuron has $d_\\text{in}$ weights and one bias."
 where_this_fits: |
   ### What is a convolution?
 
@@ -21,7 +21,7 @@ knowledge_points:
     tldr: |
       - A filter is a small grid of weights that responds to a pattern, such as an edge.
       - We slide it across the image, multiplying it with each small square of pixels and adding up.
-      - The results form a smaller grid, called a feature map, showing where the pattern appears.
+      - In our unpadded example the results form a smaller grid, called a feature map, showing where the filter responds.
     explain: |
       ### Find a dark-to-bright edge
 
@@ -137,7 +137,7 @@ knowledge_points:
     tldr: |
       - The output has one cell for each place the filter fits inside the image.
       - Padding adds a border of zeros, so the filter fits in more places and the output shrinks less.
-      - Stride is how far the filter jumps between places, so a bigger stride gives a smaller output.
+      - Stride is how far the filter jumps between places. A bigger stride usually gives fewer output positions.
       - Counting the places that fit gives the output's height and width.
     explain: |
       ### Add zeros around the image
@@ -237,7 +237,7 @@ knowledge_points:
       \end{aligned}
       $$
 
-      The brackets $\lfloor\ \rfloor$ mean “round down”. For output width, replace image height $H$ with image width $W$. We use the same square filter, padding and stride in both directions.
+      The brackets $\lfloor\ \rfloor$ mean “round down”. For output width, replace image height $H$ with image width $W$. We use the same square filter, padding and stride in both directions, and assume the filter fits inside the padded image.
 
       For our $5\times5$ image and $k=3$:
 
@@ -428,7 +428,7 @@ knowledge_points:
 
       Like fully connected layers, convolutional layers can run in sequence. A second convolution reads the first one's feature map, not the original image. Let's trace which image pixels reach its output.
 
-      A **receptive field** is the input region that can affect one output cell. To recognise a whole object, an output must see all of it. We'll run two $3\times3$ convolutions on a $5\times5$ image, both with stride 1 and no padding.
+      A **receptive field** is the input region that can affect one output cell. A larger receptive field lets an output combine clues from farther apart in an image. We'll run two $3\times3$ convolutions on a $5\times5$ image, both with stride 1 and no padding.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 310" aria-label="Two stride 1 convolutions with no padding turn a 5 by 5 input into a 3 by 3 first map, then one green output cell. Both arrows are labelled 3 by 3 filter. Only the final output cell is highlighted. The blank grids show sizes." font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">

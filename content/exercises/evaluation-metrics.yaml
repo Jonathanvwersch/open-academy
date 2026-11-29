@@ -360,9 +360,9 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 1
-    prompt:
-      A spam filter marks spam as positive. Blocking a genuine email is very costly, but users can
-      tolerate some spam in their inbox. Which priority fits?
+    prompt: You are comparing spam filters that block the same number of test emails. Blocking a
+      genuine email is costly, and users can tolerate some spam reaching their inbox. Which scoring
+      priority fits?
     options:
       - id: a
         text: Favour recall alone, even if many genuine emails are blocked.
@@ -481,14 +481,12 @@ exercises:
       - id: b
         text: Opposite signed errors cancel even when both predictions miss.
         correct: true
-        feedback: Both predictions miss by $20$, so both error scores are $20$.
+        feedback: Both predictions miss by $20$ thousand pounds, so MAE and RMSE are each $20$ thousand pounds.
       - id: c
         text: They should average the predictions, which would differ from the average actual price.
         correct: false
         feedback: With signed errors summing to zero, the two averages are equal. Measure each miss before averaging.
-    solution:
-      Signed error averages can cancel overpricing against underpricing. Absolute or squared errors reveal
-      both misses, giving MAE = RMSE = $20$.
+    solution: A signed average can hide both misses. The MAE and RMSE are each $20$ thousand pounds.
   - id: evm-units
     dimension: conceptual
     type: mc
@@ -619,7 +617,9 @@ exercises:
         "fp": { "values": [1, 15, 30] },
         "fn": { "values": [1, 15, 30] },
       }
-    solution: "Accuracy divides the correct counts by all counts: $(\text{TP}+\text{TN})/(\text{TP}+\text{TN}+\text{FP}+\text{FN})$."
+    solution: >-
+      Accuracy divides the correct counts by the total:
+      $(\text{TP}+\text{TN})/(\text{TP}+\text{TN}+\text{FP}+\text{FN})$.
   - id: evm-recall-catch-say
     dimension: conceptual
     type: explain
@@ -667,7 +667,10 @@ exercises:
     knowledge_point: evm-catch
     difficulty: 1
     est_minutes: 0.5
-    prompt: Write precision using confusion-matrix counts $\text{TP}$, $\text{FP}$ and $\text{FN}$. Type `tp`, `fp` and `fn` for those counts.
+    prompt:
+      A confusion matrix records true positives ($\text{TP}$), false positives ($\text{FP}$) and
+      false negatives ($\text{FN}$). Write the expression for precision, using the counts you need.
+      Type `tp`, `fp` and `fn` for these counts.
     answer: tp/(tp+fp)
     variables:
       {

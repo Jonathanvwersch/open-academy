@@ -150,7 +150,7 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 2
-    prompt: "In the GAN minimax game $\\min_G \\max_D V(D,G) = \\mathbb{E}_{x\\sim p_{\\text{data}}}[\\ln D(x)] + \\mathbb{E}_{z\\sim p_z}[\\ln(1-D(G(z)))]$, what are $D$ and $G$ each trying to achieve?"
+    prompt: "A GAN uses the value $V(D,G) = \\mathbb{E}_{x\\sim p_{\\text{data}}}[\\ln D(x)] + \\mathbb{E}_{z\\sim p_z}[\\ln(1-D(G(z)))]$. What does the discriminator $D$ want to happen to $V$, and what does the generator $G$ want?"
     options:
       - id: a
         text: "$D$ maximizes $V$ by pushing $D(x)$ towards $1$ and $D(G(z))$ towards $0$, while $G$ minimizes $V$ by pushing $D(G(z))$ towards $1$."
@@ -204,17 +204,17 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: "For a fixed generator $G$, a data point $x$ has real density $p_{\\text{data}}(x)=0.3$ and generated density $p_g(x)=0.7$. What is the optimal discriminator probability $D^*_G(x)$?"
+    prompt: "For a fixed generator $G$, a data point $x$ has real density $p_{\\text{data}}(x)=0.15$ and generated density $p_g(x)=0.35$. What probability does the optimal discriminator assign to $x$ being real?"
     answer: 0.3
     tolerance: { abs: 0.001 }
     common_wrong:
       - answer: 0.7
         category: misapplied_technique
-        feedback: "0.7 puts $p_g(x)$ in the numerator instead of $p_{\\text{data}}(x)$."
+        feedback: "$0.7$ comes from dividing the generated density $0.35$ by the total density $0.50$. Use the real density in the numerator."
       - answer: 0.429
         category: math_error
-        feedback: "Divide by the sum $p_{\\text{data}}(x)+p_g(x)=1.0$, rather than dividing $p_{\\text{data}}(x)$ by $p_g(x)$."
-    solution: "Substitute into $D^*_G(x)=\\frac{p_{\\text{data}}(x)}{p_{\\text{data}}(x)+p_g(x)}=\\frac{0.3}{0.3+0.7}=0.3$."
+        feedback: "Use the total density $0.15+0.35=0.50$ as the denominator. Dividing by the generated density alone gives the ratio of real to generated density."
+    solution: "Divide the real density by the total density to get $D^*_G(x)=0.15/(0.15+0.35)=0.3$."
 
   - id: gan-minimax-optimal-d-template
     dimension: math
@@ -262,9 +262,9 @@ exercises:
     prompt: "A student says: 'At the GAN global equilibrium where $p_g = p_{\\text{data}}$, the generator's samples look completely real, so the optimal discriminator outputs $D^*_G(x)=1$ everywhere.' What is wrong with this reasoning?"
     options:
       - id: a
-        text: "When $p_g(x)=p_{\\text{data}}(x)$ everywhere, real and generated samples are indistinguishable, so $D^*_G(x)=\\frac{p_{\\text{data}}(x)}{2p_{\\text{data}}(x)}=0.5$ everywhere."
+        text: "The two sources have the same distribution, so the optimal discriminator gives $0.5$ to samples from either source."
         correct: true
-        feedback: "Correct: an optimal discriminator cannot tell equal distributions apart, so it outputs $0.5$ everywhere."
+        feedback: "An optimal discriminator cannot tell equal distributions apart. It gives $0.5$ wherever their shared density is positive."
       - id: b
         text: "At equilibrium, the optimal discriminator outputs $D^*_G(x)=0$ everywhere because it learns to reject every sample."
         correct: false
@@ -275,7 +275,7 @@ exercises:
         correct: false
         category: incorrect_reasoning
         feedback: "When $p_g = p_{\\text{data}}$, the same value $x$ is equally likely to come from either source, so no function of $x$ can separate them."
-    solution: "At $p_g=p_{\\text{data}}$, substituting into $D^*_G(x)=\\frac{p_{\\text{data}}(x)}{p_{\\text{data}}(x)+p_g(x)}$ gives $0.5$ everywhere; the discriminator can do no better than a fair coin flip."
+    solution: "Where the two equal densities are positive, the real density is half the total density. So $D^*_G(x)=0.5$ on samples from either source."
 
   - id: gan-alternating-basics
     dimension: conceptual
@@ -438,9 +438,9 @@ exercises:
     prompt: "Why is the generator usually trained with the non-saturating loss $-\\ln D(G(z))$ instead of the minimax loss $\\ln(1-D(G(z)))$?"
     options:
       - id: a
-        text: "When $D(G(z))$ is close to $0$ early in training, $\\ln(1-D(G(z)))$ has a near-zero gradient, whereas $-\\ln D(G(z))$ gives a strong gradient with the same equilibrium."
+        text: "When $D(G(z))$ is close to $0$, the non-saturating loss keeps a steep slope with respect to the discriminator's pre-sigmoid score."
         correct: true
-        feedback: "Correct: the non-saturating loss prevents vanishing generator gradients when $D$ easily rejects $G$'s samples."
+        feedback: "The non-saturating loss keeps the score slope near $-1$, so this factor of the generator gradient stays strong."
       - id: b
         text: "Because $-\\ln D(G(z))$ eliminates the discriminator so the generator can train directly on real labels."
         correct: false
@@ -450,7 +450,7 @@ exercises:
         text: "Because $\\ln(1-D(G(z)))$ has an infinitely steep slope when $D(G(z))$ is near $0$, causing parameter updates to explode."
         correct: false
         category: incorrect_reasoning
-        feedback: "Near $D(G(z))=0$, $\\ln(1-D(G(z)))$ is nearly flat with slope $-D(G(z))\\approx 0$; it is $-\\ln D(G(z))$ that stays steep there."
+        feedback: "As a function of the pre-sigmoid score, the minimax loss has slope $-D(G(z))$. This slope is close to zero when $D(G(z))$ is close to zero."
       - id: d
         text: "Because $-\\ln D(G(z))$ changes the equilibrium so the optimal discriminator outputs $1$ everywhere."
         correct: false
@@ -579,18 +579,18 @@ exercises:
         weight: 1
         required: true
       - id: equilibrium
-        criterion: "State that when $p_g = p_{\\text{data}}$, the optimal discriminator outputs $1/2$ (or $0.5$) everywhere because real and generated samples are indistinguishable."
+        criterion: "State that when $p_g = p_{\\text{data}}$, the optimal discriminator outputs $1/2$ (or $0.5$) on samples from either source because those samples are indistinguishable."
         weight: 1
         required: true
       - id: nonsaturating
-        criterion: "Explain that early in training when $D(G(z))\\approx 0$, the minimax loss $\\ln(1-D(G(z)))$ has a near-zero gradient, whereas $-\\ln D(G(z))$ keeps a strong gradient with the same equilibrium."
+        criterion: "Explain that when $D(G(z))$ is close to zero, the minimax loss has a nearly flat slope with respect to the discriminator's pre-sigmoid score. The non-saturating loss keeps that slope steep."
         weight: 1
         required: true
       - id: mode-collapse
         criterion: "Mention mode collapse as a training failure where the generator maps many noise inputs to the same few outputs."
         weight: 0.5
         required: false
-    exemplar: "A GAN trains two competing networks: the generator $G$ maps a random noise vector $z$ to a synthetic sample $G(z)$, and the discriminator $D$ estimates the probability in $(0,1)$ that a sample came from the real data. For a fixed generator, the optimal discriminator is $D^*_G(x)=p_{\\text{data}}(x)/(p_{\\text{data}}(x)+p_g(x))$, so at equilibrium when $p_g=p_{\\text{data}}$ it outputs $0.5$ everywhere because real and generated samples cannot be told apart. Early in training, $D$ easily rejects generated samples so $D(G(z))\\approx 0$, making the minimax generator loss $\\ln(1-D(G(z)))$ nearly flat with a near-zero gradient; switching to the non-saturating loss $-\\ln D(G(z))$ gives a strong gradient when $G$ is losing while keeping the same equilibrium. Keeping $G$ and $D$ synchronized also helps prevent mode collapse, where $G$ maps many noise inputs to the same few outputs."
+    exemplar: "The generator $G$ turns random noise into a synthetic sample. The discriminator $D$ estimates the probability that a sample came from the real data. At equilibrium the two sources have the same distribution, so the optimal discriminator outputs $0.5$ on samples from either one. Early in training, $D(G(z))$ may be close to zero. The minimax loss then has a nearly flat slope with respect to the discriminator's score. The non-saturating loss keeps that slope close to $-1$."
 
   - id: gan-review-conceptual-1
     dimension: conceptual
@@ -933,7 +933,7 @@ exercises:
     role: recall
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Which generator loss avoids near-zero gradients early in training when $D(G(z))$ is close to $0$?"
+    prompt: "Which generator loss stays steep as a function of the discriminator's pre-sigmoid score when $D(G(z))$ is close to $0$?"
     options:
       - id: a
         text: "The non-saturating loss $-\\ln D(G(z))$"
@@ -943,13 +943,13 @@ exercises:
         text: "The minimax generator loss $\\ln(1-D(G(z)))$"
         correct: false
         category: recall_failure
-        feedback: "The minimax loss has score slope $-D(G(z))\\approx 0$ when $D(G(z))\\approx 0$, which is what causes near-zero gradients."
+        feedback: "The minimax loss has score slope $-D(G(z))$, which is close to zero in this case."
       - id: c
         text: "Mean squared error on the noise vector $z$"
         correct: false
         category: recall_failure
         feedback: "The generator is trained through $D(G(z))$, not by comparing its output to the noise vector $z$."
-    solution: "Minimizing $-\\ln D(G(z))$ (equivalently maximizing $\\ln D(G(z))$) keeps a strong gradient when $D(G(z))\\approx 0$."
+    solution: "The non-saturating loss $-\\ln D(G(z))$ has score slope $-(1-D(G(z)))$, which is close to $-1$ in this case."
 
   - id: gan-recall-failures-formula
     knowledge_point: gan-training-failures

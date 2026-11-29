@@ -270,10 +270,10 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: "A language model labels reviews correctly when given a few-shot prompt. The next request sends a new review with no demonstrations. What does the model keep from the earlier prompt?"
+    prompt: "A language model labels reviews correctly when given a few-shot prompt. The next request sends only a new review and uses no conversation history. Can the model use the earlier demonstrations for this request?"
     options:
       - id: a
-        text: Nothing, because no weights changed, so the demonstrations must be sent again.
+        text: No. The weights stayed fixed and the demonstrations are outside the new context.
         correct: true
         feedback: In-context learning lasts only while the demonstrations are in the input.
       - id: b
@@ -283,7 +283,7 @@ exercises:
       - id: c
         text: The task itself, but only for requests that arrive within a few minutes.
         correct: false
-        feedback: There is no memory between separate requests. Only the current input matters.
+        feedback: This request has no conversation history, so the demonstrations are outside its context.
     solution: In-context learning uses the demonstrations in the current input with no weight update. A new prompt without them gets none of their effect.
   - id: pr-few-sql
     dimension: transfer
@@ -478,7 +478,7 @@ exercises:
         text: Products are only valid for answers that are written in plain English words.
         correct: false
         feedback: The product rule holds for any tokens. The problem is the extra factors from extra tokens.
-    solution: Each extra token adds a factor at most one, so longer names score lower even when they fit well. Averaging log probabilities per token removes that bias.
+    solution: A longer name can lose under the raw product even when its individual tokens score well. Averaging log probabilities compares how much probability the model gives each candidate per token.
 
   - id: pr-limits-basics
     dimension: conceptual
@@ -508,7 +508,7 @@ exercises:
     lesson_only: true
     difficulty: 1
     est_minutes: 1
-    prompt: Why does the worked example multiply the $500$-token prompt by $1000$ reviews?
+    prompt: Without prefix caching, why does the worked example multiply the $500$-token prompt by $1000$ reviews?
     options:
       - id: a
         text: The model reads the whole prompt again for every prediction.
@@ -529,7 +529,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A team labels {{=n}} customer messages with a language model. Each request contains the same {{=p}}-token few-shot prompt, demonstrations included, followed by one message of {{=m}} tokens. Ignoring the answers, how many input tokens does the model read in total?"
+    prompt: "A team labels {{=n}} customer messages with a language model. Each request contains the same {{=p}}-token few-shot prompt, demonstrations included, followed by one message of {{=m}} tokens. With no prefix caching and ignoring the answers, how many input tokens does the model process in total?"
     params:
       n: { min: 100, max: 900, step: 100 }
       p: { min: 200, max: 800, step: 100 }
@@ -576,7 +576,7 @@ exercises:
       - id: a
         text: The model may have seen the answers, so the score can overstate its ability.
         correct: true
-        feedback: Test questions that leaked into pretraining are no longer held out, so scores look better than they are.
+        feedback: Test questions that leaked into pretraining are no longer held out, so scores may overstate performance on new questions.
       - id: b
         text: Pretraining text has no effect on few-shot scores, so it does not matter.
         correct: false
@@ -634,12 +634,12 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A team must sort $2$ million server log lines into $4$ categories. They have $50{,}000$ labelled log lines and a pretrained model with a $2048$-token context window. Which approach fits best?"
+    prompt: "A team must sort $2$ million server log lines into $4$ categories. They have $50{,}000$ labelled log lines and a pretrained model with a $2048$-token context window. Which approach uses those labels for training and avoids including demonstrations at prediction time?"
     options:
       - id: a
-        text: Fine-tune on the labelled lines, since prompting re-reads the prompt for every line and usually does worse.
+        text: Fine-tune on the labelled lines, then classify each new line without demonstrations.
         correct: true
-        feedback: With plenty of labelled data and many predictions, fine-tuning is usually the better choice.
+        feedback: Fine-tuning can learn from the labelled lines before the model starts classifying new ones.
       - id: b
         text: Put all $50{,}000$ labelled lines into one few-shot prompt, so the model sees every example.
         correct: false
@@ -648,7 +648,7 @@ exercises:
         text: Use a zero-shot prompt, because labelled examples cannot improve a pretrained model.
         correct: false
         feedback: Labelled examples can improve it, through demonstrations or through fine-tuning.
-    solution: The context window caps the demonstrations, the prompt is re-read $2$ million times, and prompting generally performs worse than fine-tuning. With $50{,}000$ labels, fine-tune.
+    solution: Fine-tuning updates the weights using the labelled lines. The resulting model can then classify new lines without examples in the prompt.
 
   - id: pr-explain-prompt
     dimension: conceptual
@@ -783,7 +783,7 @@ exercises:
     role: review
     difficulty: 3
     est_minutes: 2
-    prompt: "An email tool sorts messages as `spam` or `not spam` by scoring both answers after a few-shot prompt. `spam` is one token and `not spam` is two. Every message comes out as `spam`, including obvious personal emails. What is the most likely cause?"
+    prompt: "An email tool sorts messages as `spam` or `not spam` by scoring both answers after a few-shot prompt. `spam` is one token and `not spam` is two. After the prompt for one email, the probability for `spam` alone is $0.3$. The probabilities along the two-token path for `not spam` are $0.6$ and then $0.4$. The tool selects `spam`. Which scoring rule explains this choice?"
     options:
       - id: a
         text: It compares raw products, which penalise the two-token answer for its length.
@@ -797,7 +797,7 @@ exercises:
         text: Scoring answers only works when every answer is exactly two tokens long.
         correct: false
         feedback: Scoring works for any lengths. The comparison just needs to account for length.
-    solution: Multiplying more probabilities at most one gives a smaller product, so `not spam` loses on length. Compare per-token scores instead.
+    solution: The product for `not spam` is $0.6 \times 0.4=0.24$, below $0.3$. Averaging log probabilities gives about $-0.71$ for `not spam` and $-1.20$ for `spam`, which reverses the ranking.
 
   - id: pr-recall-task-say
     dimension: conceptual
@@ -980,7 +980,7 @@ exercises:
     prompt: "In one or two sentences, name one weakness of few-shot prompting and say how to check a prompt before relying on it."
     rubric:
       - id: weakness
-        criterion: Name a weakness, such as sensitivity to wording or example order, re-reading the prompt for every prediction, or usually performing worse than fine-tuning.
+        criterion: Name a weakness, such as sensitivity to wording or example order, repeatedly processing demonstrations without prefix caching, or running out of room for demonstrations.
         weight: 1
         required: true
       - id: check
@@ -1017,12 +1017,12 @@ exercises:
     knowledge_point: pr-limits
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Which weakness makes few-shot prompting expensive when a team must label millions of items?"
+    prompt: "With no prefix caching, which weakness makes few-shot prompting expensive when a team must label millions of items?"
     options:
       - id: a
         text: The whole prompt is read again for every prediction.
         correct: true
-        feedback: The prompt's tokens are paid for on every item.
+        feedback: The model has to process the demonstrations for every item.
       - id: b
         text: Results change with the order of the examples.
         correct: false

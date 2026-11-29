@@ -490,7 +490,7 @@ exercises:
     prompt: "What value does `weight` store? `shares` contains one component’s responsibilities for four observed document scores."
     solution: "The component explains $2.5$ scores’ worth. Divide by the four scores to get $0.625$."
     code: |
-      shares = [0.25, 0.5, 1.0, 0.75]
+      shares = [0.5, 0.5, 0.75, 0.75]
       weight = sum(shares) / len(shares)
     answer: 0.625
     tolerance: { abs: 0.000001 }

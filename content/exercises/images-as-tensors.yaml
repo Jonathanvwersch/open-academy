@@ -226,7 +226,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: An HWC RGB array contains pixel triples in row order. What goes wrong if you reshape it into three grids, each with height $H$ and width $W$, to make CHW planes?
+    prompt: An HWC RGB array contains several pixel triples in row order. What goes wrong if you reshape it into three grids, each with height $H$ and width $W$, to make CHW planes?
     options:
       - id: a
         text: It regroups consecutive values, mixing channels within the supposed colour planes.
@@ -310,9 +310,8 @@ exercises:
         text: Keep values unchanged and move the channel axis to the first position.
         correct: false
         feedback: Axis movement changes layout while leaving brightness values unchanged.
-    solution:
-      Convert to floating point and divide each value by 255. This changes the brightness scale
-      while preserving each pixel's channel values and position.
+    solution: Convert to floating point and divide each value by 255. This changes the scale while
+      keeping each number attached to its original pixel and channel.
   - id: iat-scale-self-explain
     lesson_only: true
     dimension: conceptual
@@ -358,7 +357,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A channel has already been rescaled to {{= q/10 }}. Its mean is 0.5 and its standard deviation is 0.25. What is the standardised value?
+    prompt: A pixel value in one channel has already been rescaled to {{= q/10 }}. The channel mean is 0.5 and its standard deviation is 0.25. What is the standardised value?
     params:
       q:
         min: 0
@@ -400,7 +399,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: An image channel rescales to {{= q/5 }}. The model expects mean 0.4 and standard deviation 0.2. What value should be fed for that channel?
+    prompt: A pixel value in one channel rescales to {{= q/5 }}. For that channel, the model expects a mean of 0.4 and a standard deviation of 0.2. What standardised value should it receive?
     params:
       q:
         min: 0

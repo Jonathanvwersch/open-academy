@@ -12,7 +12,7 @@ recap:
 where_this_fits: |
   ### What is RLHF?
 
-  RLHF, reinforcement learning from human feedback, is a way of training a language model with reinforcement learning using scores learned from people's preferences. The model writes replies, a reward model scores them, and PPO trains the model on those scores adjusted by a penalty.
+  RLHF stands for reinforcement learning from human feedback. It uses people's feedback to improve a policy's replies. In the recipe we'll study, the language model writes replies, a reward model scores them, and PPO trains the language model on those scores adjusted by a penalty.
 
   Supervised fine-tuning needs people to write good example replies. Ranking lets people give feedback by choosing between replies the model already wrote. A reward model learns from those choices, so the language model can learn from its scores on new replies it writes. The penalty limits drift from the starting model because the reward model can get people's preferences wrong.
 knowledge_points:
@@ -138,7 +138,7 @@ knowledge_points:
       4. **Try a reply the policy has made less likely.** Say another reply to the same prompt, "Red.", has $r_\phi=1$, a policy log-probability of $-4$ and a reference log-probability of $-3$. Its log ratio is $-4-(-3)=-1$, so subtracting the penalty adds reward.
          $$R=1-0.1\times(-1)=1.1.$$
 
-      The policy pays for making "Blue." more likely than the reference did, and gains a little for making "Red." less likely. The next step shows why the penalty still comes out positive on average.
+      The policy pays for making "Blue." more likely than the reference did, and gains a little for making "Red." less likely. Across all replies, the average adjustment can only leave the reward unchanged or lower it.
     problems:
       - rlhf-kl-reward-basics
       - rlhf2-worked-self-explain

@@ -33,7 +33,7 @@ knowledge_points:
 
       ### Covariance
 
-      For two features, we multiply their centred values example by example, add the products, and divide by $n-1$. The **covariance** of features $j$ and $k$ is
+      Pair the two features' centred values. Add the products of each pair, then divide by $n-1$, so we need at least two examples. The **sample covariance** of features $j$ and $k$ is
       $$S_{jk}=\frac{1}{n-1}\sum_{i=1}^{n}c_{ij}\,c_{ik}$$
       With $k=j$ it is exactly the sample variance of feature $j$ from the descriptive statistics lesson, which uses the same $n-1$ divisor.
 
@@ -45,7 +45,7 @@ knowledge_points:
       $$S=\frac{1}{n-1}C^\top C$$
       This works because entry $(j,k)$ of $C^\top C$ is the dot product of centred columns $j$ and $k$, which is the sum of products above. $S$ has the variances on its diagonal, and $S$ is symmetric, because $S_{jk}=S_{kj}$.
 
-      Some textbooks divide by $n$ instead. That multiplies $S$ by a number, which scales its eigenvalues but keeps its eigenvectors, and the next step shows that PCA's axes are eigenvectors of $S$.
+      Dividing by $n$ instead scales $S$ and its eigenvalues. Its eigenvectors stay the same.
     worked: |
       Let's build the covariance matrix for a small table. A music app records how many minutes five users listened on Saturday (feature 1) and on Sunday (feature 2). The rows are $(20,35)$, $(28,29)$, $(30,40)$, $(40,45)$ and $(32,51)$.
 
@@ -114,7 +114,7 @@ knowledge_points:
 
       The **first principal component** direction $v_1$ is the unit vector $u$ that makes the score variance $u^\top Su$ as large as possible, and $z_{i1}=v_1^\top c_i$ are its scores.
 
-      The eigen-SVD lesson showed that $C^\top C$ has a full set of perpendicular unit eigenvectors. Scaling by $\frac{1}{n-1}$ keeps eigenvectors, so $S=\frac{1}{n-1}C^\top C$ has them too. Call them $v_1,\dots,v_p$ with eigenvalues $\lambda_1\ge\dots\ge\lambda_p$. They span every vector, so any unit $u$ is a mix $u=a_1v_1+\dots+a_pv_p$. Taking the dot product of both sides with $v_m$ leaves only $a_m$, because $v_m^\top v_l=0$ when $l\ne m$ and $v_m^\top v_m=1$. So $a_m=v_m^\top u$.
+      Both $C^\top C$ and its scaled version $S$ have a full set of perpendicular unit eigenvectors $v_1,\dots,v_p$. Order them by eigenvalue, $\lambda_1\ge\dots\ge\lambda_p$. They span every vector, so any unit $u$ is a mix $u=a_1v_1+\dots+a_pv_p$. Dotting with $v_m$ picks out $a_m$ because $v_m^\top v_l=0$ for $l\ne m$ and $v_m^\top v_m=1$.
 
       The pieces $a_mv_m$ are perpendicular, so by Pythagoras $a_1^2+\dots+a_p^2$ is the squared length of $u$, which is $1$.
 
@@ -146,7 +146,7 @@ knowledge_points:
       </svg>
       ```
 
-      If $v_1$ is a principal component, so is $-v_1$, which flips every score but not the variance, so software may report either sign.
+      Flipping $v_1$ flips every score and keeps the variance, so software may report either sign. If the largest eigenvalue is tied, any unit direction in the span of the tied eigenvectors keeps that variance.
     worked: |
       Let's find the principal components of the five centred listening rows $(-10,-5)$, $(-2,-11)$, $(0,0)$, $(10,5)$ and $(2,11)$, whose covariance matrix is $S=\begin{bmatrix}52&36\\36&73\end{bmatrix}$.
 
@@ -318,7 +318,7 @@ knowledge_points:
 
       ### Limitations
 
-      PCA depends on the units of each feature. If a logging system records a feature in milliseconds instead of seconds, its values become $1000$ times larger and its variance $1000^2$ times larger, which can make the first component point almost entirely along it. When features use different units, the usual fix is to **standardise** them. After centring, divide each column by its sample standard deviation so that every feature has variance $1$. When all features share a unit, such as minutes, people often leave them as they are, since then a feature with a larger spread really does vary more.
+      PCA depends on each feature's units. Recording a time in milliseconds instead of seconds multiplies its values by $1000$ and its variance by $1000^2$. The first component can end up pointing almost entirely along that feature. To **standardise** features with different units, divide each centred column by its sample standard deviation so it has variance $1$. Drop constant columns, which have no variation and a standard deviation of zero. If all features share a unit, such as minutes, you may want to keep real differences in their spread.
 
       PCA also finds only straight lines and flat subspaces, so it can miss curved structure. Points along a circular arc need only one number, the position along the arc, but no straight line through them captures that.
     worked: |
@@ -360,4 +360,4 @@ summary: |
   - Keeping $k$ components gives scores $z=V_k^\top c$ and the rebuild $\hat x=\bar x+\sum_{m=1}^{k}z_mv_m$. Its squared error, summed over examples and divided by $n-1$, is $\lambda_{k+1}+\dots+\lambda_p$.
   - The proportion of variance explained by component $m$ is $\lambda_m/(\lambda_1+\dots+\lambda_p)$. A scree plot of these values helps choose $k$, and features in different units are usually standardised first.
 
-  **Next:** PCA compresses data with straight directions chosen from the features alone. Soft clustering, a later lesson, also look for structure in data with no answer column. They describe the data as a few groups of nearby points, called clusters, each with its own mean and covariance matrix.
+  **Next:** We'll model data as groups with different means and spreads, then estimate the chance that each group produced a particular example.

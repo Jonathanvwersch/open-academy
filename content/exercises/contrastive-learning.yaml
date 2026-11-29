@@ -35,9 +35,9 @@ exercises:
         text: There are $2N=6$ views, and removing the anchor A1 and its positive A2 leaves four
         correct: true
       - id: b
-        text: Each photo gives two negatives, and there are $N-1=2$ photos
+        text: Four other photos give one negative view each
         correct: false
-        feedback: The count is right but the reason isn't. Each other photo gives two views, and those views are the negatives.
+        feedback: There are two other photos, and each gives two negative views.
       - id: c
         text: There are $2N=6$ views, and removing only the anchor A1 leaves four
         correct: false
@@ -49,7 +49,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: A contrastive method takes a batch of $N={{= N }}$ unlabelled photos and makes two random views of each. For one view, the other view of the same photo is its positive, and every view from a different photo is a negative. How many negatives does that one view have?
+    prompt: A SimCLR batch contains $N={{= N }}$ unlabelled photos, with two random views per photo. If you pick one of the views as an anchor, how many negative views does it have?
     params:
       N:
         min: 3
@@ -71,7 +71,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: Self-supervised learning trains on a task whose targets come from unlabelled data itself. Which of these training tasks is self-supervised?
+    prompt: Which of these tasks trains a model by self-supervised learning?
     options:
       - id: a
         text: Given two random crops of photos, predict whether they came from the same photo
@@ -172,7 +172,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A music app has thousands of unlabelled song recordings and wants an encoder whose vectors are close for clips of the same song. It plans to train it contrastively on batches of recordings. Which choice of pairs fits?
+    prompt: A music app has thousands of unlabelled recordings. It wants an encoder that gives similar vectors to different excerpts from the same recording. Which training pairs fit that goal?
     options:
       - id: a
         text: Two random 3-second clips from the same recording are a positive pair; clips from other recordings in the batch are negatives
@@ -185,8 +185,8 @@ exercises:
       - id: c
         text: A clip and a copy of the same clip are a positive pair; clips from other recordings are negatives
         correct: false
-        feedback: Identical copies give the encoder nothing to learn, because it can match them exactly. The two views should differ.
-    solution: Cutting two different clips from one recording works like two crops of one photo. The pair comes from the data itself, and the clips differ enough that the encoder has to recognise the song.
+        feedback: Matching a clip to its copy leaves out the skill the app needs, which is matching different excerpts from one recording.
+    solution: Use two excerpts from one recording as a positive pair. They can sound different while still belonging together, so practice on those pairs trains the encoder for the app's goal.
   # cl-similarity
   - id: cl-similarity-basics
     dimension: conceptual
@@ -226,7 +226,7 @@ exercises:
         correct: false
         feedback: The temperature was $0.5$. The $10$ is the product of the two lengths.
       - id: c
-        text: "$4/5$ is the first entry of $z_2$ divided by its length"
+        text: "Only $z_2$ determines the similarity, so divide its first entry by its length"
         correct: false
         feedback: That happens to give $0.8$ here only because $z_1$ points along the first axis. Cosine similarity divides the dot product by both lengths.
     solution: $z_1\cdot z_2=2\cdot4+0\cdot3=8$, $\|z_1\|=2$ and $\|z_2\|=5$, so $\text{sim}=8/10=0.8$.
@@ -236,7 +236,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: Two projection vectors have cosine similarity $0.6$. A contrastive loss divides each cosine similarity by a temperature $\tau=0.2$ to get a scaled score. What is the scaled score?
+    prompt: Two SimCLR projection vectors have cosine similarity $0.6$. The temperature is $\tau=0.2$. What is their scaled score?
     answer: 3
     tolerance: { abs: 0.001 }
     common_wrong:
@@ -302,7 +302,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: An anchor view has cosine similarity $0.9$ with its positive and $0.5$ with a negative. A contrastive loss divides each cosine similarity by a temperature $\tau=0.1$. By how much does the positive's scaled score exceed the negative's?
+    prompt: A SimCLR anchor has cosine similarity $0.9$ with its positive and $0.5$ with a negative. The temperature is $\tau=0.1$. By how much does the positive's scaled score exceed the negative's?
     answer: 4
     tolerance: { abs: 0.001 }
     common_wrong:
@@ -530,7 +530,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: A team trains a sentence encoder contrastively. Each batch holds $4$ sentences, and each sentence is rewritten in two different ways, giving $8$ rewrites. Two rewrites of the same sentence are a positive pair, and rewrites of different sentences are negatives. For one anchor rewrite, the cosine similarity with its positive is $0.5$ and with every other rewrite is $0$. The loss is $-\ln$ of the positive's softmax probability over the other rewrites' similarities, each divided by $\tau=0.5$. Use a calculator to find the loss, to 2 decimal places.
+    prompt: A team trains a sentence encoder with an NT-Xent loss. It makes two rewrites of each of $4$ sentences. Rewrites of the same sentence are positives, and those of different sentences are negatives. One anchor has cosine similarity $0.5$ with its positive and $0$ with each negative. The temperature is $\tau=0.5$. Find the anchor's loss to two decimal places.
     answer: 1.1654
     tolerance: { abs: 0.006 }
     common_wrong:

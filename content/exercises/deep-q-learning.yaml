@@ -924,7 +924,7 @@ exercises:
         weight: 1
         required: true
       - id: shared
-        criterion: Mention that one set of weights makes every value, so a step on one tile also changes the values of other tiles.
+        criterion: Mention that the weights are shared, so a training step on one tile can change the values of other tiles.
         weight: 1
     exemplar: "A Q-network reads a state and outputs one Q-value per action. For one move, we take a gradient step on $\\big(Q(s,a)-y\\big)^2$, with the TD target $y$ held fixed as the label."
   - id: dqn-recall-q-network-contrast
@@ -1038,7 +1038,7 @@ exercises:
     knowledge_point: dqn-target-network
     difficulty: 1
     est_minutes: 1
-    prompt: In one or two sentences, what is a target network, and why does deep Q-learning need one?
+    prompt: In one or two sentences, what is a target network, and how does it help stabilize deep Q-learning?
     rubric:
       - id: copy
         criterion: Explain that a target network is a frozen copy of the Q-network used only to compute targets, with the trained weights copied into it every $C$ steps.

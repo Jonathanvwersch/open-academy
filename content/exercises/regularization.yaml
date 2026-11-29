@@ -207,14 +207,14 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt:
-      A regression model predicts article reading time from text features. It trains with squared
-      error plus an L2 penalty. The data loss is only a few units, but an engineer sets the penalty
-      strength to $\lambda=1000$. What will training most likely produce?
+      A linear model uses standardised text features to predict article reading time. Its squared-error
+      data loss is only a few units with the weights set to zero, and it minimises data loss plus an
+      L2 penalty with strength $\lambda=1000$. What will training most likely produce?
     options:
       - id: a
         text: Weights very close to $0$, so the predictions barely respond to the features.
         correct: true
-        feedback: Any sizeable weight costs far more in penalty than it saves in data loss, so the model underfits.
+        feedback: With all weights at zero the total loss is only a few units. Large weights would exceed that total through the penalty alone.
       - id: b
         text: The same weights as with $\lambda=0$, because the penalty is added after training.
         correct: false
@@ -227,7 +227,7 @@ exercises:
         text: The best predictions on new articles, because a stronger penalty always helps.
         correct: false
         feedback: Too strong a penalty underfits; $\lambda$ is chosen by validation error.
-    solution: With $\lambda=1000$, the penalty dominates the total loss, so training keeps every weight near $0$ and the predictions hardly depend on the input features, which is underfitting.
+    solution: The total loss at its minimum cannot be higher than the few units it costs with zero weights. Since the penalty is $1000$ times the sum of squared weights, every weight at the minimum must be small.
   - id: rg-weight-decay-basics
     dimension: conceptual
     type: mc
@@ -532,7 +532,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: Why do we usually leave the bias out of the penalty?
+    prompt: In a linear regression model, why do we usually leave the bias out of the penalty?
     options:
       - id: a
         text: The bias has no input, so its slope is always zero.
@@ -611,7 +611,8 @@ exercises:
     est_minutes: 2
     prompt:
       You try penalty strengths $\lambda=0.01$, $0.1$, $1$ and $10$. The validation error keeps
-      falling all the way to $\lambda=10$, the largest value you tried. What should you do next?
+      falling all the way to $\lambda=10$, the largest value you tried. Which next experiment checks
+      whether a stronger penalty would improve the model further?
     options:
       - id: a
         text: Keep $\lambda=10$, because it was the best value tried.
@@ -620,16 +621,16 @@ exercises:
       - id: b
         text: Try larger values, such as $100$, because the lowest point may lie beyond $10$.
         correct: true
-        feedback: Validation error eventually rises again as the model underfits, so we look for where it turns.
+        feedback: This checks whether stronger penalties still improve validation error or have begun to hurt it.
       - id: c
         text: Go back to $\lambda=0$, because falling error means the penalty isn't working.
         correct: false
-        feedback: Falling validation error means a stronger penalty is helping, so removing the penalty would undo that.
+        feedback: The trend favours stronger penalties within the values tested. Removing the penalty does not test a stronger value.
       - id: d
         text: Compare the values on the test examples instead.
         correct: false
         feedback: The test examples stay untouched until one final score.
-    solution: The best $\lambda$ is where validation error stops falling and starts rising. It hadn't turned by $10$, so we try larger values to find that point.
+    solution: The largest tested value gave the lowest validation error so far. Testing larger values can reveal further improvement, a plateau or a rise in validation error.
   - id: rgp-robot-strength
     dimension: transfer
     type: mc
@@ -800,7 +801,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A churn model predicts customer retention from $30$ account features, trained with an L1 penalty. Afterwards, the weights for $8$ of the features are exactly $0$. What does that tell you?
+    prompt: A linear churn model gives each of $30$ account features its own weight. After training with an L1 penalty, $8$ of the weights are exactly $0$. What does that tell you?
     options:
       - id: a
         text: Those $8$ features are broken and always equal $0$.
@@ -811,14 +812,14 @@ exercises:
         correct: false
         feedback: Setting unhelpful weights to exactly $0$ is what L1 is meant to do.
       - id: c
-        text: The model ignores those $8$ features, since they didn't help enough to pay their penalty.
+        text: The fitted model ignores those $8$ features because they contribute zero to its score.
         correct: true
-        feedback: Their weights couldn't lower the data loss by more than the penalty costs, so L1 switched them off.
+        feedback: Multiplying a feature by its zero weight makes its score contribution zero for every input.
       - id: d
         text: Those $8$ features matter most, because L1 pulls hardest on important weights.
         correct: false
         feedback: L1 pulls every weight equally hard; useful ones resist because the data pulls back.
-    solution: L1 sets a weight to exactly $0$ when its input doesn't lower the data loss enough to pay the penalty, so the model makes its predictions without those $8$ features.
+    solution: L1 can yield zero fitted weights. This model's score does not depend on those eight features, although they could still be useful in a different model or alongside a different set of inputs.
   - id: rg-explain-decay
     dimension: math
     type: explain

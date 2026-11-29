@@ -10,9 +10,9 @@ recap:
 where_this_fits: |
   ### What are initialization and normalization?
 
-  Initialization is how we choose a network's weights before training starts. Normalization is an extra step inside the network that rescales a layer's outputs so they stay about the same size. Both stop the numbers in a deep network from growing or shrinking out of control.
+  Initialization is how we choose a network's weights before training starts. Normalization is an extra step inside the network that rescales a layer's outputs so they stay about the same size. Both can keep the numbers in a deep network from growing or shrinking too quickly.
 
-  Why does that matter? Every layer multiplies the numbers passing through it. If each layer doubles its input, ten layers make it about a thousand times bigger. Backpropagation multiplies the slopes in the same way. A tiny slope barely moves a weight, while a huge slope can move it too far in one update. Well-sized starting weights stop each layer from growing or shrinking the numbers, and normalization keeps it that way during training.
+  Why does that matter? Imagine a chain of layers that each multiply their input by a weight. If each layer doubles its input, ten layers make it about a thousand times bigger. Backpropagation multiplies the slopes in the same way. A tiny slope barely moves a weight, while a huge slope can move it too far in one update. Well-sized starting weights can keep the numbers steady at first. Normalization rescales them during training.
 knowledge_points:
   - id: wi-depth-chain
     key_prereqs: [backpropagation, mlp-forward-pass, gradient-descent]
@@ -82,11 +82,11 @@ knowledge_points:
       \end{aligned}
       $$
 
-      When the weight's size, ignoring its sign, is above $1$, the activations grow very fast with depth, which we call **exploding activations**. When it's below $1$, they shrink towards $0$, which we call **vanishing activations**. Only a weight whose size is close to $1$ keeps them a sensible size.
+      When the weight's size, ignoring its sign, is above $1$, the activations grow very fast with depth, which we call **exploding activations**. When it's below $1$, they shrink towards $0$, which we call **vanishing activations**. A weight of size $1$ preserves the size at any depth in this chain.
 
       ### The slopes do the same on the way back
 
-      In the backpropagation lesson, we passed the loss's slope backwards and multiplied it by each operation's local derivative. Each layer here computes $h_k=w\,h_{k-1}$, so its local derivative for its input is $w$. The slope is therefore multiplied by $w$ at every layer it passes back through. With a weight of $0.5$, the slopes that reach the first layers are tiny, so those weights hardly change in training, which is called **vanishing gradients**. With a weight of $2$ they're huge, so each update throws those weights far off, which is called **exploding gradients**.
+      In the backpropagation lesson, we passed the loss's slope backwards and multiplied it by each operation's local derivative. Each layer here computes $h_k=w\,h_{k-1}$, so its local derivative for its input is $w$. The slope is therefore multiplied by $w$ at every layer it passes back through. With a weight of $0.5$, the slopes shrink on their way to the first layers. These **vanishing gradients** can make their weights change very slowly. With a weight of $2$, the slopes grow on the way back. This is called **exploding gradients** and can make updates too large.
 
       Even a weight only a little above $1$ makes the numbers grow large in a deep network. With a weight of $1.1$, fifty layers multiply the input by:
 
@@ -139,11 +139,11 @@ knowledge_points:
       - A neuron adds up its inputs, each times a random starting weight.
       - The more inputs it adds, the bigger that total tends to be.
       - So we use smaller starting weights for more inputs, keeping outputs about as large as inputs.
-      - Layers with ReLU need slightly larger weights, because ReLU turns about half the outputs into zero.
+      - For symmetric scores, ReLU removes half their average square. Larger starting weights can make up for that.
     explain: |
       ### Many inputs at once
 
-      A neuron multiplies each input by its own weight and adds the results to get its **score**, before any ReLU. Neurons that start with identical weights can stay identical as they train and learn only one pattern between them. Random weights give them different starting points.
+      A neuron multiplies each input by its own weight and adds the results to get its **score**, before any ReLU. If two neurons start with identical weights and receive identical updates, they stay copies of each other. Random weights give them different starting points.
 
       We'll measure a list of numbers by its **typical size**, found by squaring the numbers, averaging the squares and taking the square root. Numbers that are all $1$ or $-1$ have typical size $1$.
 
@@ -203,7 +203,7 @@ knowledge_points:
          $$a^2\times1=0.2^2=0.04$$
       3. **Find the average square of a score.** Add the $50$ contributions; the cross terms average to $0$.
          $$n\,a^2=50\times0.04=2$$
-      4. **Apply ReLU.** Turning the negative half of the scores into $0$ halves the average square.
+      4. **Apply ReLU.** Setting negative scores to $0$ halves the average square here because the scores are symmetric.
          $$2\times\tfrac12=1$$
 
       The outputs have an average square of $1$, so their typical size is $\sqrt1=1$, the same as the inputs, and the next layer starts from the same size.
@@ -221,13 +221,13 @@ knowledge_points:
     title: "Rescale one example's layer outputs"
     tldr: |
       - As training changes the weights, a layer's outputs can grow, shrink or drift together.
-      - Layer normalization fixes this for each example by subtracting the outputs' average and dividing by their spread.
-      - The outputs then sit around zero with a typical size of one.
+      - Layer normalization subtracts one example's average and divides by a measure of its spread.
+      - Before gain and shift, the values sit around zero and typically have a size near one.
       - A learned stretch and shift let the network choose another size or centre.
     explain: |
       ### Why a good start isn't enough
 
-      A good starting size only helps at the start. Training changes the weights at every step, and the outputs are made from those weights, so a layer's outputs may become ten times bigger or all move up together, and the next layers see numbers of the wrong size. Normalization fixes the size on every forward pass instead.
+      Training can change the weights enough that outputs become ten times bigger or all move up together. Normalization adjusts the outputs on each forward pass.
 
       ### Rescaling four outputs
 
@@ -275,11 +275,11 @@ knowledge_points:
 
       ### What layer normalization does
 
-      **Layer normalization**, or LayerNorm, rescales one example's layer outputs and applies a learned **gain** $\gamma$ (gamma) and **shift** $\beta$ (beta). First it subtracts the outputs' mean $\mu$ and divides by $\sqrt{s^2+\epsilon}$, where $s^2$ is their squared standard deviation and $\epsilon>0$ prevents division by zero. Then it outputs $\gamma\hat h_i+\beta$:
+      **Layer normalization**, or LayerNorm, rescales one example's layer outputs and applies a learned **gain** $\gamma$ (gamma) and **shift** $\beta$ (beta). First it subtracts the outputs' mean $\mu$ and divides by $\sqrt{s^2+\epsilon}$, where $s^2$ is their squared standard deviation and $\epsilon>0$ prevents division by zero. Each neuron $i$ then uses its own gain $\gamma_i$ and shift $\beta_i$.
 
-      $$\hat h_i=\frac{h_i-\mu}{\sqrt{s^2+\epsilon}},\qquad y_i=\gamma\hat h_i+\beta$$
+      $$\hat h_i=\frac{h_i-\mu}{\sqrt{s^2+\epsilon}},\qquad y_i=\gamma_i\hat h_i+\beta_i$$
 
-      Here $h_i$ is the output of neuron $i$, the hat on $\hat h_i$ (read "h-hat") marks its normalized value, $\mu$ (mu) is the mean, and $s$ is the standard deviation. Training adjusts $\gamma$ and $\beta$ (usually starting at $\gamma=1$, $\beta=0$) so the network can still pick another size or centre if that helps. With a tiny $\epsilon$ (such as $10^{-5}$) and $s>0$, dividing by $\sqrt{s^2+\epsilon}$ is practically the same as dividing by $s$, so we use $s$ in the hand arithmetic below.
+      Here $h_i$ is the output of neuron $i$, the hat on $\hat h_i$ (read "h-hat") marks its normalized value, $\mu$ (mu) is the mean, and $s$ is the standard deviation. The gain usually starts at $1$ and the shift at $0$. When $s^2$ is much larger than $\epsilon$, dividing by $\sqrt{s^2+\epsilon}$ is close to dividing by $s$. We'll use $s$ for the hand calculations.
 
       Now let's see what happens when the outputs drift, changing size or all moving up, keeping the gain at $1$ and the shift at $0$.
 
@@ -301,7 +301,7 @@ knowledge_points:
       \text{normalized}&=(-1.4,-0.2,0.2,1.4) &&\text{divide by }5
       \end{aligned}
       $$
-      Both changes leave the normalized outputs unchanged.
+      The shift cancels exactly. The tenfold scale change cancels when we leave out $\epsilon$.
 
       If all the outputs are equal, then $s=0$ and $\epsilon>0$ inside $\sqrt{s^2+\epsilon}$ prevents division by zero.
     worked: |
@@ -311,12 +311,12 @@ knowledge_points:
          $$\mu=\frac{4+8+10+12+16}{5}=\frac{50}{5}=10$$
       2. **Subtract the mean.** This centres the outputs on $0$.
          $$-6,\ -2,\ 0,\ 2,\ 6$$
-      3. **Find the standard deviation.** We square the differences, average them and take the square root. Normalization divides by all $5$ outputs. A small-sample estimate would divide by one less.
+      3. **Find the standard deviation.** We square the differences, average them and take the square root. Normalization divides by all $5$ outputs.
          $$s=\sqrt{\frac{36+4+0+4+36}{5}}=\sqrt{16}=4$$
       4. **Divide by it.** This makes the typical size $1$.
          $$\hat h=-1.5,\ -0.5,\ 0,\ 0.5,\ 1.5$$
 
-      Whatever size the five outputs had, the next layer now receives numbers centred on $0$ with typical size $1$.
+      With gain $1$ and shift $0$, these are the values the next layer receives.
     problems:
       - wi-layer-norm-basics
       - wip-ln-self-explain
@@ -332,7 +332,7 @@ knowledge_points:
     tldr: |
       - Batch normalization does the same rescaling for each neuron, across a batch of examples.
       - So each example's result depends on which other examples share its batch, and small batches make it jumpy.
-      - After training it must fall back on saved averages, so layer normalization suits networks that run on one input at a time.
+      - The usual prediction setup uses saved batch statistics. Layer normalization can compute its statistics on one example at a time.
     explain: |
       ### Rows and columns of a batch
 
@@ -383,7 +383,7 @@ knowledge_points:
 
       Because BatchNorm averages over the batch, each example's output depends on which other examples are in the batch with it.
 
-      - With small batches, the mean and standard deviation jump around. For one neuron's outputs $a<b$ across a two-example batch, all information beyond their order disappears:
+      - With small batches, the mean and standard deviation jump around. For one neuron's outputs $a<b$ across a two-example batch, look at what happens when we leave out $\epsilon$.
 
         1. **Find the mean.** It sits halfway between them.
            $$\mu=(a+b)/2.$$
@@ -393,7 +393,7 @@ knowledge_points:
            $$s=(b-a)/2.$$
         4. **Divide by it.** Both outputs lose their original sizes.
            $$((a-\mu)/s,(b-\mu)/s)=(-1,1).$$
-      - A trained network often runs on one example, with no batch to average over. During training, BatchNorm saves each neuron's mean and squared standard deviation, updating those values after every batch. Afterwards it uses the saved values, and the network behaves a little differently than it did in training.
+      - A trained network often runs on one example, with no batch to average over. The usual BatchNorm setup updates saved estimates of each neuron's mean and squared standard deviation as training batches arrive. At prediction time, it uses those estimates.
 
       LayerNorm needs only the example itself, so it works the same in training and afterwards, with any batch size. That suits a network that often runs on one input at a time, such as a language model predicting one word at a time.
     worked: |
@@ -418,8 +418,8 @@ knowledge_points:
 final: wi-explain
 summary: |
   - Each layer multiplies the numbers passing through it, so after $d$ layers a chain with weight $w$ gives $h_d=w^dx$: activations explode when the factor's size is above $1$ and vanish when it's below $1$, and backpropagation's slopes do the same.
-  - A neuron with $n$ inputs and random weights of typical size $a$ gives scores whose average square is $n\,a^2$ when the inputs have typical size $1$, so LeCun initialization uses $a=1/\sqrt n$, and He initialization uses $a=\sqrt{2/n}$ for ReLU layers.
-  - Layer normalization rescales one example's outputs from a layer via $\hat h_i=(h_i-\mu)/\sqrt{s^2+\epsilon}$, then applies a learned gain $\gamma$ and shift $\beta$, so drift in the weights doesn't change the size the next layer sees.
+  - A neuron with $n$ inputs and independent, symmetric random weights of typical size $a$ gives scores whose average square is $n\,a^2$ when the inputs have typical size $1$, so LeCun initialization uses $a=1/\sqrt n$, and He initialization uses $a=\sqrt{2/n}$ for ReLU layers.
+  - Layer normalization rescales one example's outputs from a layer via $\hat h_i=(h_i-\mu)/\sqrt{s^2+\epsilon}$, then applies a learned gain $\gamma_i$ and shift $\beta_i$ to adjust the scale and centre of the values the next layer sees.
   - Batch normalization does the same for each neuron across the examples in a batch, which makes it depend on the batch, while LayerNorm needs only the example itself.
 
   **Next:** The transformer block lesson builds the repeated block inside language models, which uses layer normalization to keep a very deep network trainable.

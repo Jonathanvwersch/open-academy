@@ -168,7 +168,7 @@ exercises:
     prompt: In the step-2 worked example with $\beta_1 = 0.2$ and $\beta_2 = 0.2$, why was the total noise variance at step $2$ equal to $0.36$ instead of $\beta_1 + \beta_2 = 0.40$?
     options:
       - id: a
-        text: Because step 2 shrinks the noise added at step 1 by $\alpha_2 = 0.8$, so the combined noise variance is $0.8(0.2) + 0.2 = 0.36$.
+        text: Because step 2 multiplies the earlier noise variance by $\alpha_2 = 0.8$, then adds new variance. The result is $0.8(0.2) + 0.2 = 0.36$.
         correct: true
         feedback: Each step scales down everything from earlier steps, including earlier noise, so the remaining signal is $\alpha_1\alpha_2 = 0.64$ and noise variance is $1 - 0.64 = 0.36$.
       - id: b
@@ -381,9 +381,9 @@ exercises:
     prompt: Why does a diffusion model's noise-prediction network $\epsilon_\theta(x_t, t)$ receive the step number $t$ as an input alongside the noisy vector $x_t$?
     options:
       - id: a
-        text: One network shares its weights across all $T$ steps and needs $t$ to know how much noise is present in $x_t$.
+        text: One network shares its weights across all $T$ steps and uses $t$ to learn which noise scale applies to $x_t$.
         correct: true
-        feedback: The same noisy pattern means very different things at small $t$ versus large $t$, so $t$ tells the shared network the noise level.
+        feedback: The same pattern might be a real detail at small $t$ or mostly noise at large $t$. The step tells the network which noise scale to expect.
       - id: b
         text: The network multiplies $x_t$ by $t$ inside the loss function to increase the weight on large steps.
         correct: false
@@ -459,7 +459,7 @@ exercises:
       - id: a
         text: Because each reverse step draws from a Gaussian distribution centred at $\mu_\theta(x_t, t)$, so adding $\sigma_t z$ samples from it for $t > 1$.
         correct: true
-        feedback: Sampling from each intermediate Gaussian keeps generated outputs diverse and prevents collapse toward blurred averages.
+        feedback: The fresh draw lets the next vector vary even when the current vector is fixed.
       - id: b
         text: Because the reverse mean $(0.5, -1.0)$ has the wrong sign until $\sigma_2 z$ is added.
         correct: false
@@ -467,7 +467,7 @@ exercises:
       - id: c
         text: Because we always add $\sigma_t z$ at every step, including the final step $t = 1$.
         correct: false
-        feedback: At the final step $t = 1$, we set $z = 0$ so the generated output $x_0$ is clean.
+        feedback: At the final step $t = 1$, we set $z = 0$ and return the predicted mean as $x_0$.
     solution: For $t > 1$, the reverse step samples from a Gaussian centred at $\mu_\theta(x_t, t)$ with standard deviation $\sigma_t$ by adding $\sigma_t z$.
 
   - id: diff-reverse-mean-template
@@ -502,18 +502,18 @@ exercises:
     prompt: In Ho et al.'s reverse sampling loop from $t = T$ down to $t = 1$, why is the fresh noise term $\sigma_t z$ included for $t > 1$ and set to $0$ at $t = 1$?
     options:
       - id: a
-        text: Intermediate steps sample from each Gaussian transition for diversity, while the last step returns the clean mean without leftover noise.
+        text: Intermediate steps draw from the Gaussian transition. The last step returns its mean without a fresh draw.
         correct: true
-        feedback: Randomness during intermediate steps lets the chain explore realistic details, and setting $z = 0$ at $t = 1$ avoids leaving grain on the final output.
+        feedback: Adding $\sigma_t z$ makes the next vector vary around the predicted mean. Setting $z = 0$ in the final step returns that mean as the output.
       - id: b
         text: At $t = 1$, $\beta_1$ is always equal to $0$, so $\sigma_1$ is undefined.
         correct: false
-        feedback: $\beta_1$ is small and positive (such as $0.0001$), so $\sigma_1 = \sqrt{\beta_1}$ is defined; we set $z = 0$ by choice to output a clean sample.
+        feedback: $\beta_1$ is small and positive, so $\sqrt{\beta_1}$ is defined. It is $z$ that the sampling algorithm sets to zero.
       - id: c
         text: Adding noise at $t > 1$ is only used during training, and during sampling $z$ is always $0$ at every step.
         correct: false
         feedback: Standard diffusion sampling adds $\sigma_t z$ at every step $t > 1$ and sets $z = 0$ only at $t = 1$.
-    solution: Intermediate reverse steps add $\sigma_t z$ to sample from each learned Gaussian transition, while the final step $t = 1$ sets $z = 0$ to display the clean mean $\mu_\theta(x_1, 1)$.
+    solution: Intermediate reverse steps add $\sigma_t z$ to sample from each Gaussian transition. The final step sets $z = 0$ and returns the predicted mean $\mu_\theta(x_1, 1)$.
 
   - id: diff-reverse-code-read
     dimension: implementation
@@ -941,11 +941,11 @@ exercises:
         weight: 1
         required: true
       - id: final-z-zero
-        criterion: Explain that fresh noise $\sigma_t z$ is added for intermediate steps $t > 1$ and set to $0$ at the final step $t = 1$ so the output $x_0$ is clean.
+        criterion: Explain that intermediate steps add fresh noise and the final step sets $z = 0$ to return the predicted mean as $x_0$.
         weight: 1
         required: true
-    exemplar: Generation starts from a fresh standard Gaussian noise vector $x_T$ and applies the learned reverse update step by step from $t = T$ down to $t = 1$, subtracting a scaled fraction of the predicted noise at each step. Intermediate steps add fresh noise $\sigma_t z$ to sample from the reverse Gaussian, and at the final step $t = 1$ we set $z = 0$ to return a clean sample $x_0$.
-    solution: Start from standard Gaussian noise $x_T$, iterate the reverse denoising update from $t = T$ to $1$, and set $z = 0$ at $t = 1$ so the output is clean.
+    exemplar: Generation starts with a fresh standard Gaussian vector $x_T$ and uses the trained noise predictor to reverse the steps from $t = T$ down to $t = 1$. Intermediate steps add fresh noise $\sigma_t z$ to sample from the reverse Gaussian, while the final step sets $z = 0$ and returns the predicted mean as $x_0$.
+    solution: Start from standard Gaussian noise $x_T$ and apply the learned reverse update from $t = T$ down to $1$. Set $z = 0$ in the last step so the output is the predicted mean.
 
   - id: diff-recall-reverse-contrast
     knowledge_point: diff-reverse-sampling

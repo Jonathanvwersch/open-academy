@@ -4,7 +4,7 @@ objective: |
   **Goal:** spot reward loopholes and distinguish sparse rewards from shaped rewards. Explain when a progress bonus preserves the original ranking of policies and why that also preserves any loophole in the base rewards.
 recap:
   - concept: mdp
-    text: "An MDP describes states, actions and the chances of next states and rewards. For every extra turn of delay, multiply a reward's weight by $\\gamma$. Multiply independent probabilities to find the chance all the events happen."
+    text: "An MDP describes states, actions and the chances of next states and rewards. For every extra turn of delay, multiply a reward's weight by $\\gamma$."
 where_this_fits: |
   ### What is reward design?
 
@@ -287,4 +287,4 @@ summary: |
   - Reward hacking earns points without doing the intended task. With no discount or time limit, a loop that pays extra points can make a finishing run score as high as you like.
   - To find the risks, ask what the easiest way to earn the reward is, look for loops, faked signs of success and bonuses never taken back, and watch what the trained agent actually does.
 
-  **Next:** Simulation environments let software agents practise in code and let us test whether learned policies work in different levels or settings.
+  **Next:** You'll see how an agent can learn from examples of the actions an expert takes.

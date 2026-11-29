@@ -129,9 +129,9 @@ knowledge_points:
       </g></svg>
       ```
 
-      ### Count the parameter changes
+      ### Count the updates
 
-      An **update** is one parameter change after a batch. Three epochs with two batches each give $3\times2=6$ updates. Batch size one gives four updates per epoch.
+      An **update** is one application of the update rule after a batch, even if the average gradient is zero. Three epochs with two batches each give $3\times2=6$ updates. Batch size one gives four updates per epoch.
 
       For a dataset of $N$ examples divided into full batches of size $m$, the count is:
 

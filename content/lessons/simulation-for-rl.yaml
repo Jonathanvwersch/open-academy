@@ -4,7 +4,7 @@ objective: |
   **Goal:** Write a simulator loop that distinguishes termination from truncation, collect moves from several copies, and compare a policy's returns across game settings.
 recap:
   - concept: mdp
-    text: "An MDP gives the chances of each next state and reward given the current state and action. Multiply independent probabilities to find the chance they all happen, and add the probabilities of mutually exclusive ways to get the same result."
+    text: "An MDP gives the chances of each next state and reward given the current state and action."
 where_this_fits: |
   ### What is a simulation environment?
 
@@ -164,7 +164,7 @@ knowledge_points:
       2. **Always left.** Each move bumps the wall on tile 1 for $-1$. The exit is never reached, so on step 5 the external cap makes `step` report `truncated`.
          $$\text{total}=5\times(-1)=-5$$
 
-      Try left, left, right, right, right as a third check. The game reaches its own ending exactly at the cap: `terminated` is true and `truncated` is false. Here are the first two episodes in Python.
+      Try left, left, right, right, right as a third check. The game reaches its own ending exactly at the cap. In this simulator, `terminated` is true and `truncated` is false because the cap did not cut the game short. Here are the first two episodes in Python.
 
       - `class GameLevel` groups the level's data, `self.tile` and the step count `self.steps`, with its two functions `reset` and `step`. Inside them, `self` means "this level".
       - `def` names a function and its inputs. `if` runs code only when a condition is true; `else` handles the other case. `==` tests equality. `not in` checks whether the action is missing from the list of choices, and `raise ValueError` stops with an error message if so.
@@ -333,11 +333,11 @@ knowledge_points:
     explain: |
       ### The train/test environment gap
 
-      A **train/test environment gap** occurs when a policy scores worse after a rule changes. For example, an agent that usually jumps across a hurdle might struggle if jumps sometimes fail. First let an agent learn and choose its policy with some rules. Then keep the policy fixed and measure how it does under rules you didn't train it on.
+      A **train/test environment gap** arises when the task has different rules or settings during training and testing. For example, an agent that practises with reliable jumps might struggle if jumps sometimes fail at test time. Train the policy under one set of rules, then hold it fixed and measure how it does under another.
 
       ### A jump with different success rates
 
-      Add a jump from tile 1 to tile 3. A success costs $-1$, and a right move into the exit pays $+10$. On failure the piece stays on tile 1, the run ends and the jump pays $-10$. Compare games that differ only in this setting: how often the jump works. In the first comparison, it always works during training but works half the time at test.
+      Add a jump from tile 1 to tile 3. A success pays $-1$, and a right move into the exit pays $+10$. On failure the piece remains on tile 1, but the game enters a separate terminal failure state and pays $-10$. In the first comparison, the jump always works during training and works half the time at test.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" aria-label="The four-tile level. Green arrows below the tiles walk from 1 to 2 to 3 to 4, total 8. An orange arc above jumps from tile 1 to tile 3 and is followed by one step right, total 9 in training. A red note says that on the test setting the jump works half the time, and otherwise the jump fails, which ends the episode with minus 10">

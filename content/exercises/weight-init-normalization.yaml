@@ -390,14 +390,15 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: Why not start every weight in a layer at the same value 0.1?
-    solution: Identical starting weights make neurons compute the same outputs and receive the same
-      slopes. They then change together rather than becoming different neurons.
+    prompt: Two hidden neurons have identical starting weights and biases. Their connections to the rest of the network are symmetric, so each training step gives them the same update. What problem does this create?
+    solution:
+      With identical incoming weights and biases, the neurons compute the same outputs. Identical
+      updates keep them equal, so the pair learns only one pattern.
     options:
       - id: a
         text: Equal weights cannot change during training, even if their slopes are different.
         correct: false
-        feedback: Training can change equal weights; the problem is their matching outputs and slopes.
+        feedback: Training can change equal weights. The issue is that identical updates keep them equal.
         category: incorrect_reasoning
       - id: b
         text: Equal weights always make the score too large, regardless of the number of inputs.
@@ -405,15 +406,15 @@ exercises:
         feedback: The score size depends on the inputs; identical neurons are the issue here.
         category: incorrect_reasoning
       - id: c
-        text: Neurons would compute the same outputs and get the same slopes, staying identical copies.
+        text: The neurons always compute the same output, so the pair can learn only one pattern.
         correct: true
         feedback:
-          Identical starting weights make neurons compute the same outputs and receive the same
-          slopes. They then change together rather than becoming different neurons.
+          With identical incoming weights and biases, the neurons compute the same outputs. Identical
+          updates keep them equal, so the pair learns only one pattern.
       - id: d
         text: Equal weights are fine because only their typical size matters for useful training.
         correct: false
-        feedback: Randomness also matters so neurons can develop different outputs.
+        feedback: Different starting weights help neurons develop different outputs.
         category: incorrect_reasoning
   - id: wip-init-five-layers
     dimension: math
@@ -511,7 +512,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: For outputs 1, 7, 9, 15, why does LayerNorm divide the centred values by 5?
+    prompt: In the hand calculation for outputs 1, 7, 9 and 15, why do we divide the centred values by 5?
     solution:
       The centred values have average square $(49+1+1+49)/4=25$, so their standard deviation is
       $5$. Dividing by $5$ gives typical size $1$.
@@ -1105,7 +1106,7 @@ exercises:
     knowledge_point: wi-layer-norm
     difficulty: 1
     est_minutes: 0.5
-    prompt: "For one example, neuron $i$ outputs $h_i$. The layer’s outputs have mean $\\mu$ and standard deviation $s>0$. Write $\\hat h_i$ before LayerNorm applies learned gain and shift. Type `h_i` and `mu`."
+    prompt: "For one example, neuron $i$ outputs $h_i$. The layer’s outputs have mean $\\mu$ and standard deviation $s>0$. Ignoring epsilon, write $\\hat h_i$ before LayerNorm applies learned gain and shift. Type `h_i` and `mu`."
     answer: "(h_i-mu)/s"
     variables: { "h_i": [-10, 10], "mu": [-5, 5], "s": [0.1, 5] }
     solution: "Subtract the mean from the neuron’s output and divide by the standard deviation to get $(h_i-\\mu)/s$."
@@ -1156,7 +1157,7 @@ exercises:
     knowledge_point: wi-batch-norm
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A neuron outputs $h$. Its outputs across the training batch have mean $\\mu$ and standard deviation $s>0$. Write its BatchNorm output including learned gain $\\gamma$ and shift $\\beta$. Type `mu`, `gamma` and `beta`."
+    prompt: "A neuron outputs $h$. Its outputs across the training batch have mean $\\mu$ and standard deviation $s>0$. Ignoring epsilon, write its BatchNorm output including learned gain $\\gamma$ and shift $\\beta$. Type `mu`, `gamma` and `beta`."
     answer: "gamma*(h-mu)/s+beta"
     variables: { "h": [-10, 10], "mu": [-5, 5], "s": [0.1, 5], "gamma": [0.5, 2], "beta": [-2, 2] }
     solution: "Subtract the mean, divide by the standard deviation, multiply by the gain and add the shift to get $\\gamma(h-\\mu)/s+\\beta$."

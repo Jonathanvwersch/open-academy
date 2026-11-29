@@ -276,7 +276,7 @@ knowledge_points:
 
       An **output head** turns a model's final internal vector into token scores. **Medusa** (Cai et al., 2024) adds heads that read that vector and guess different future positions. The head for two tokens ahead can guess directly from that vector. Medusa also offers a faster acceptance rule that can change the output probabilities. We can train just the new heads and leave the original model unchanged.
 
-      **EAGLE** uses a small draft network to predict the vector that the target's final layer would produce. It takes the previous final-layer vector and the embedding of the chosen token. The target's output head turns that vector into token scores. Feeding the predicted vector back into the draft network with the chosen token's embedding lets it predict another position.
+      **EAGLE** uses a small draft network to predict the internal vector that goes into the target's output head. The draft network starts with the previous position's vector and the embedding for the token just chosen. The target's output head turns the predicted vector into token scores for the next choice. The draft network can use that vector and the new token's embedding to keep drafting.
 
       ### Looking up an earlier phrase
 

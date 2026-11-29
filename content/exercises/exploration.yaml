@@ -110,9 +110,9 @@ exercises:
     prompt: 'A learner says: "My agent pulled every arm once, then always pulled the arm with the best estimate. It tried them all, so it can''t miss the best arm." What is wrong with this?'
     options:
       - id: a
-        text: One pull gives one random reward, which can be far from the arm's average, and the agent never checks again.
+        text: One pull can give a reward far from the arm's average, and the agent may never try that arm again.
         correct: true
-        feedback: A single unlucky reward can make a good arm look bad for ever under a greedy rule.
+        feedback: A single unlucky reward can make a good arm look worse than the others. If their estimates stay higher, a greedy agent never revisits it.
       - id: b
         text: Nothing is wrong, because after one pull of each arm every estimate equals that arm's true average.
         correct: false
@@ -123,7 +123,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: Always pulling the lowest estimate wastes pulls on arms that really are poor. The fix is to keep trying others some of the time.
-    solution: Each arm's estimate after one pull is just one random reward. A greedy agent never pulls the unlucky arm again, so it can miss the best arm.
+    solution: After one pull, each estimate is based on a single reward. If the best arm looks worse than the others and their estimates stay higher, a greedy agent never pulls the best arm again.
   - id: xpl-trap-cost
     dimension: conceptual
     type: numeric
@@ -235,7 +235,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: An agent uses epsilon-greedy with $\varepsilon={{=eps}}$ and has ${{=k}}$ actions. Its random pick chooses among all ${{=k}}$ actions with equal chance. What is the probability that it takes the action with the best estimate? Give a decimal answer.
+    prompt: An agent uses epsilon-greedy with $\varepsilon={{=eps}}$ and has ${{=k}}$ actions, one with a higher estimate than the others. Its random pick chooses among all ${{=k}}$ actions with equal chance. What is the probability that it takes the action with the best estimate? Give a decimal answer.
     params:
       eps: { min: 0.1, max: 0.4, step: 0.1 }
       k: { min: 2, max: 4 }
@@ -468,12 +468,12 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A learner adds an entropy bonus with a very large weight, $\\beta=100$, to an agent whose returns are between $0$ and $10$. What is most likely to happen?"
+    prompt: "An agent chooses one of two actions in a one-step game. Its expected return is between $0$ and $10$ under any policy. It optimizes expected return plus $100$ times the entropy of its action probabilities. How can that large bonus affect the choice probabilities?"
     options:
       - id: a
-        text: The bonus outweighs the return, so the policy stays close to picking every action equally and barely improves.
+        text: It can favor picking the two actions with similar probabilities even when one earns more on average.
         correct: true
-        feedback: With $\beta=100$, staying spread out is worth far more than any return the agent can earn.
+        feedback: In this game, an even split earns an entropy bonus of about 69, while choosing one action with certainty earns zero bonus.
       - id: b
         text: The policy quickly puts all its probability on the best action, because the bonus speeds up learning.
         correct: false
@@ -484,7 +484,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: The bonus is part of the objective on every update, so a large weight matters all the time.
-    solution: The objective is return plus $100$ times entropy. Entropy changes are worth far more than the returns of $0$ to $10$, so training keeps the policy near random.
+    solution: An even split adds about $69$ to the objective. Choosing one action with certainty adds zero, and its expected return can beat the even split's by at most $10$.
   - id: xpl-ent-break-even
     dimension: conceptual
     type: numeric
@@ -570,13 +570,13 @@ exercises:
         weight: 1
         required: true
       - id: stuck
-        criterion: Explain that one unlucky result can make a good action's estimate low, and because the agent never tries that action again, its estimate never changes.
+        criterion: Explain that one unlucky result can make a good action's estimate low. If the other estimates keep looking better, the agent will never try the action again to correct its estimate.
         weight: 1
         required: true
       - id: explore
         criterion: Mention that exploring usually pays less now but improves an estimate, so later choices can be better.
         weight: 1
-    exemplar: "A greedy agent always takes the action with the best estimate. If a good action pays badly the first time, its estimate looks poor, the agent never tries it again, and so the estimate is never corrected."
+    exemplar: "A greedy agent always takes an action with the best estimate. If a good action pays badly the first time and the other estimates stay higher, the agent never tries it again and its estimate stays low."
   - id: xpl-recall-greedy-trap-contrast
     dimension: conceptual
     type: mc

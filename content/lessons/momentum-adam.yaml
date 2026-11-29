@@ -175,13 +175,13 @@ knowledge_points:
     key_prereqs: [sgd-minibatch]
     title: "Fix averages that start at zero"
     tldr: |
-      - Averages that start at zero come out too small for the first few updates.
+      - A zero start pulls the running averages toward zero, especially during the first few updates.
       - Part of each average's weight is still sitting on that starting zero.
       - Dividing by the weight the real gradients have fixes both averages.
     explain: |
       ### How zero affects the first averages
 
-      Our averages start at zero, making them initially smaller than the gradients they describe. If every batch gives gradient $4$ and $\beta_1=0.75$:
+      Early on, some of each average's weight still goes to zero. Suppose every batch gives gradient $4$ and $\beta_1=0.75$:
 
       $$
       \begin{aligned}
@@ -310,7 +310,7 @@ knowledge_points:
 
       Adding the positive $\epsilon$ (epsilon) to the square root keeps the denominator above zero. Keep the uncorrected, or **raw**, averages for the next batch. Putting corrected values into the next averaging calculation would give early gradients too much weight. Use the corrected averages only for the move.
 
-      With several parameters, repeat this calculation using each parameter's own slope and stored averages. All parameters use the same settings and update count $t$. Our examples use $\beta_1=\beta_2=0.75$ for easy arithmetic. Common choices, held fixed throughout training, are $\beta_1=0.9$ and $\beta_2=0.999$. Epsilon is usually tiny, such as $10^{-8}$, meaning $0.00000001$.
+      With several parameters, repeat this calculation using each parameter's own slope and stored averages. In these examples the parameters share the settings and update count $t$, and we use $\beta_1=\beta_2=0.75$ for easy arithmetic. Common choices are $\beta_1=0.9$ and $\beta_2=0.999$. Epsilon is usually tiny, such as $10^{-8}$, meaning $0.00000001$.
 
       ### A learning rate still matters
 

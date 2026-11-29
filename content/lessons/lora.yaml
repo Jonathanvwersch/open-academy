@@ -54,7 +54,7 @@ knowledge_points:
       </svg>
       ```
 
-      Training starts with $\Delta W$ full of zeros. Then $\Delta Wx$ is all zeros too, so before the first update the model gives exactly the answers the pretrained model gave.
+      Training starts with $\Delta W$ full of zeros. Then $\Delta Wx$ is zero too, so the layer initially computes the same output as the pretrained layer.
 
       ### The same answer as changing W
 
@@ -62,7 +62,7 @@ knowledge_points:
 
       $$Wx+\Delta Wx=(W+\Delta W)x$$
 
-      So a frozen $W$ with a trained $\Delta W$ can make any change that fine-tuning $W$ directly could, and the pretrained weights stay untouched underneath.
+      If we allow any entries in $\Delta W$, adding it to the frozen $W$ can reproduce any change we'd make by training $W$ directly. LoRA restricts the change to a smaller set of possibilities, which we'll see in the next step.
 
       Be careful not to think that freezing alone saves anything. A full $\Delta W$ has exactly as many entries as $W$, so we'd still be training as many numbers as before. The next step describes $\Delta W$ with far fewer numbers.
     worked: |
@@ -252,7 +252,7 @@ knowledge_points:
       \frac{\partial L}{\partial a_j}&=\sum_i\frac{\partial L}{\partial(BAx)_i}b_ix_j &&\text{add paths through all entries}
       \end{aligned}
       $$
-      If both matrices are zero, $Ax=0$ and every $b_i=0$, so every gradient is zero. With $A$ random, $Ax$ is almost never zero, so $B$ can move. Once some $b_i$ is nonzero, $A$ can get gradients too.
+      If both matrices are zero, $Ax=0$ and every $b_i=0$, so both matrices get zero gradients. If $x$ is nonzero, a randomly initialized $A$ can give a nonzero $Ax$. This lets a loss gradient reach $B$ first. Once $B$ changes, a loss gradient can reach $A$ too.
 
       With the original scale $\alpha/r$, merge the scaled product into $W$. Our examples use scale $1$. Either choice trains the same $r(d+k)$ entries.
 
