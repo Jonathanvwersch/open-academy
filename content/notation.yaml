@@ -275,7 +275,7 @@ terms:
       id: distribution-shift,
       label: "Distribution shift",
       match: ['\bdistribution shifts?\b'],
-      introduced_by: [offline-rl],
+      introduced_by: [generalization, offline-rl],
     }
   - {
       id: offline-policy-constraint,
