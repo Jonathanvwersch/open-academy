@@ -469,7 +469,7 @@ exercises:
         }
       - {
           id: mistake,
-          criterion: "Explain that an early mistake can change the next state to one missing from the demonstrations, where the learner may make more errors.",
+          criterion: "Explain that an early mistake can take the learner to a state rarely seen or missing in the demonstrations, where it may make further errors.",
           weight: 1,
           required: true,
         }
