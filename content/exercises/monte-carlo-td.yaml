@@ -239,6 +239,8 @@ exercises:
     constraints:
       - mod(g - v, n) == 0
       - g != v
+      - v + (g - v) / n != n
+      - v + (g - v) / n != n - 1
     answer_expr: "v + (g - v) / n"
     tolerance:
       abs: 0.001
@@ -415,6 +417,9 @@ exercises:
       r: { min: 0, max: 4, step: 1 }
     constraints:
       - abs(r + 0.5 * vnext - vs) > 0.1
+      - r + 0.5 * vnext - vs != vs
+      - r + 0.5 * vnext - vs != vnext
+      - r + 0.5 * vnext - vs != r
     answer_expr: "r + 0.5 * vnext - vs"
     tolerance:
       abs: 0.001
