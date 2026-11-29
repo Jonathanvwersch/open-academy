@@ -304,9 +304,9 @@ knowledge_points:
     key_prereqs: [q-learning, pytorch-basics, exploration]
     title: "Put the whole training loop together"
     tldr: |
-      - Each pass of the DQN loop picks a move, stores it and trains on a random handful of stored moves.
+      - Pick a move, store it and train on a random handful of stored moves.
       - For each move in the minibatch, use the frozen network for the next-state value in its target. The network being trained gives the predictions.
-      - This loop learned dozens of Atari games from the screen, but it needs a short list of actions and lots of practice.
+      - DQN needs a short list of actions and lots of practice.
     explain: |
       ### The DQN loop
 

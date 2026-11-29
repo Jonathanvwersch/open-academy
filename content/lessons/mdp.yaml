@@ -91,7 +91,7 @@ knowledge_points:
     explain: |
       ### One choice can have two outcomes
 
-      The **joint distribution** gives the chance of each next-state and reward pair once the current state and action are known. We write it $p(s',r\mid s,a)$. Read the bar as “given” and both commas as “and”: next state $s'$ and reward $r$, given state $s$ and action $a$. The mark on $s'$ distinguishes the next state from the current one. For fixed $s$ and $a$, the chances of all the pairs add to $1$.
+      Once the current state and action are known, each next-state and reward pair has a probability. Write it as $p(s',r\mid s,a)$. Read the bar as “given” and both commas as “and”: next state $s'$ and reward $r$, given state $s$ and action $a$. The mark on $s'$ distinguishes the next state from the current one. For fixed $s$ and $a$, the chances of all the pairs add to $1$.
 
       Take the four-tile game level with $+10$ for entering the exit at tile 4 and $-1$ for every other move. On a slippery ice version of the level, a move succeeds with probability $0.8$ and otherwise the character stays put. Walls still block movement. From tile 3, choosing right leads to one of the two pairs shown below: tile 4 with $+10$ or tile 3 with $-1$.
 
@@ -231,9 +231,9 @@ knowledge_points:
       - mdpp-charger-weight
 final: mdpp-explain
 summary: |
-  - A discounted MDP specifies states, available actions, the joint distribution $p(s',r\mid s,a)$ of the next state and reward, and a discount factor.
+  - A discounted MDP specifies states, available actions, the probabilities $p(s',r\mid s,a)$ of next-state and reward pairs, and a discount factor.
   - The Markov property means that for a given state and action, the earlier history leaves the probabilities of all next-state and reward pairs unchanged.
-  - For each state and action, the next-state probabilities $p(s'\mid s,a)$ add to 1. If each destination has a fixed reward for that move, pairing each destination with its reward gives the joint distribution.
+  - For each state and action, the next-state probabilities $p(s'\mid s,a)$ add to 1. If each destination has a fixed reward for that move, its next-state and reward pair has the same probability as the destination alone.
   - The expected next reward weights each possible reward by its probability and adds the results.
   - The next reward has weight $1$. The discount factor $\gamma$ gives a later reward weight $\gamma^k$ for $k\ge1$ extra steps of delay.
 
