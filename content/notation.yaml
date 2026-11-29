@@ -15,7 +15,12 @@ terms:
   - {
       id: rl-outcome-models,
       label: "sample and distribution models in reinforcement learning",
-      match: ['\b(?:sample|distribution) models?\b'],
+      match:
+        [
+          '\bsample models?\b',
+          '\b(?:a|the|its|this|that) (?:\*\*)?distribution model\b',
+          '\b(?:these|those|both|two|several|many) distribution models\b',
+        ],
       introduced_by: [model-based-rl],
     }
   - {
