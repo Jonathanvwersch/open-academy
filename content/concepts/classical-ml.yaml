@@ -386,8 +386,16 @@ concepts:
     objectives:
       [
         {
-          text: "Describe the expectation and maximisation steps for a Gaussian mixture",
+          text: "Explain how a Gaussian mixture models unlabelled scores and how EM refits it",
           dimension: conceptual,
         },
+        {
+          text: "Compute mixture densities, responsibilities and one-dimensional EM updates",
+          dimension: math,
+        },
+        {
+          text: "Implement the density, responsibility, refit and scoring calculations in Python",
+          dimension: implementation,
+        },
       ]
-    status: stub
+    status: authored
