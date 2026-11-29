@@ -117,7 +117,7 @@ knowledge_points:
     title: Stack the colour channels
     tldr: |
       - A colour pixel has three numbers, for red, green and blue, and each is called a channel.
-      - Some tools keep each pixel's three numbers together, while many deep-learning models expect one separate grid per channel.
+      - Some tools keep each pixel's three numbers together, while many models expect one separate grid per channel.
       - A transpose reorders the axes to switch layouts and keeps every number with its pixel.
       - A reshape can give the right shape with the pixels scrambled.
     explain: |
