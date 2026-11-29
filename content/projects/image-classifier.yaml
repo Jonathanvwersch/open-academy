@@ -2,13 +2,13 @@ id: image-classifier
 title: "Image classifier"
 status: authored
 est_hours: 5
-objective: "Train a small CNN on a provided image dataset in PyTorch, diagnose overfitting, and compare regularisation strategies."
+objective: "Implement and train a small CNN with NumPy, diagnose overfitting, and compare regularisation strategies."
 background: |
   A small convolutional network can learn to tell horizontal bars from vertical bars. You will train one using just 96 generated grayscale images, with 400 validation images and 400 test images held aside. Each image has one channel and measures 12 by 12 pixels. The bars move between images, and strong background noise makes their direction harder to see. About one label in eight is deliberately reversed to model annotation mistakes.
 
-  You already know how convolutions share weights, how mini-batches estimate gradients, and how validation curves guide training choices. Here you will put those ideas together in PyTorch. The unregularised network learns training details that hurt validation predictions. You will diagnose that overfitting, compare it with weight decay plus dropout, and fix a planted evaluation bug. Success on these generated images says little about performance on photographs.
+  You already know how convolutions share weights, how mini-batches estimate gradients, and how validation curves guide training choices. Here you will connect those ideas by writing the CNN's forward and backward passes, binary cross-entropy and Adam. Use NumPy for arrays and arithmetic and implement the learning algorithms yourself. You will compare the baseline with weight decay plus dropout and fix a planted evaluation bug.
 
-  The generator, split, optimizer setup, checkpoint storage and final test scoring are provided. Everything runs locally on a laptop CPU. The verifier needs no network access after installation. The app records your results without running your code.
+  The starter provides data, seeded shuffling, optimizer state allocation, checkpoint storage and final test scoring. Everything runs locally on a laptop CPU. The verifier needs no network access after installation. The app records your results without running your code.
 
   **Setup**
   ```bash
@@ -37,25 +37,25 @@ tasks:
     md: |
       Inspect `data.py`. It creates independent training, validation and test sets of 96, 400 and 400 images. Each split has equal numbers of both target labels. Label 0 means horizontal; label 1 means vertical before deliberate annotation mistakes reverse about one in eight labels. Pixel noise has standard deviation 0.5, and each bar adds 0.8 to its pixels. These generated intensities can fall outside the usual display range. The image layout is `(batch, channel, height, width)`.
 
-      Implement `normalize(train, validation, test)`. Compute a single mean and population standard deviation from training pixels. Clamp the standard deviation to at least `1e-6`. Use those two values to scale all three splits. Return three new tensors in the same order and leave the inputs unchanged. You are done when the training pixels have mean near zero and standard deviation near one, and `test_train_only_normalization` passes.
+      Implement `normalize(train, validation, test)`. Compute one mean and population variance from training pixels. Take the square root of the variance and clamp the standard deviation to at least `1e-6`. Use the training mean and standard deviation to scale all three splits. Return three new arrays in the same order and leave the inputs unchanged. You are done when the training pixels have mean near zero and standard deviation near one, and `test_train_only_normalization` passes.
   - id: t-cnn
     title: Build a small network
     md: |
-      Implement `build_model(seed)` using the seeded initialization in the starter. Return a `Sequential` model on `device="cpu"` with `Conv2d(1, 8, 3, padding=1)`, `ReLU`, `MaxPool2d(2)`, `Flatten`, `Dropout(0.25)` and `Linear(8 * 6 * 6, 1)` in that order. Pooling halves each spatial dimension, so the linear layer receives 288 values per image. The experiment runner turns dropout off for the unregularised baseline.
+      Implement `conv_forward` and `conv_backward`. Zero-pad by one pixel, gather nine shifted slices, and multiply patches by the eight 3×3 filters. In the backward pass, accumulate the gradients of overlapping patches and crop back to the input shape. Implement `pool_forward` and `pool_backward` with disjoint 2×2 windows. Save the winning index per window and send each backward value only to that winner.
 
-      Return raw logits of shape `(batch, 1)`. A logit at least zero predicts label 1. The binary loss used next handles the sigmoid internally. You are done when batches of 1 and 5 images produce finite outputs with the required shape and `test_cnn_shapes_and_seed` passes.
+      Connect the layers in `CNN.forward`: convolution, ReLU, max pool, flatten, inverted dropout, then an affine layer from 288 features to one raw logit per image. In `CNN.backward`, use the saved values to propagate gradients in reverse and return a fresh gradient for each parameter. Implement `build_model(seed)` using the seeded generators and the parameter shapes in the README. After implementing binary loss in the next task, `test_cnn_shapes_and_seed` checks layer fixtures and takes finite differences of the convolution, pooling and composed network.
   - id: t-minibatch
     title: Train one epoch
     md: |
-      Implement `train_epoch` with the supplied optimizer and seeded shuffled order. Call `model.train()` so dropout is active. For every group in `order.split(batch_size)`, clear gradients, calculate mean `binary_cross_entropy_with_logits`, call `backward()`, then call `step()`. Use `.squeeze(1)` to match the target shape `(batch,)`.
+      Implement `binary_loss(logits, y)` with `np.logaddexp` for numerical stability. Return the mean loss and the mean-loss gradient `(sigmoid(logits) - y) / batch_size`. Implement `Adam.step` using the starter's optimizer state. Add weight decay to each gradient, update both moments, correct their initial bias and update parameters in place.
 
-      Keep the last partial batch. The verifier checks that 65 images at batch size 32 cause three updates. You are done when `test_minibatch_updates` passes, including its numerical comparison with the expected parameter updates.
+      Finish `train_epoch` using the supplied shuffled order. Call the forward pass with dropout and caching enabled. Pass the one-dimensional logits to the loss, reshape its gradient back to `(batch, 1)`, run the backward pass and give the resulting gradients to the optimizer. Keep the last partial batch. `test_minibatch_updates` checks that 65 images at batch size 32 cause three correct updates and checks two Adam steps against a calculation.
   - id: t-debug
     title: Fix changing evaluation scores
     md: |
       The starter's `evaluate` contains a planted bug. Run `test_evaluation_mode` through the verifier and read its failure message. Why could the same weights and images give different validation scores? Inspect which layers behave differently during training and evaluation.
 
-      Fix `evaluate` so it returns mean binary loss and accuracy without changing weights or recording gradients. Call it twice on the same inputs and check that the results agree. You are done when `test_evaluation_mode` passes. In `work/notes.md`, record the symptom, its cause, and why disabling gradients alone would leave part of the bug in place.
+      Fix `evaluate` so it returns mean binary loss and accuracy using logit threshold zero. In NumPy, the `training` flag controls dropout and `record_grads` controls saving the backward cache. Disable both and confirm that repeated scores agree and the weights stay unchanged. You are done when `test_evaluation_mode` passes. In `work/notes.md`, explain why disabling cache recording alone leaves scores random.
   - id: t-select
     title: Keep the best validation score
     md: |
@@ -70,8 +70,9 @@ tasks:
       The baseline validation loss reaches a minimum early, then rises while training loss continues falling. Explain why this is overfitting and how the small training set and incorrect labels contribute. For each run, subtract its best validation loss from its final validation loss. The regularised run has a much smaller rise. Divide its rise by the baseline rise to measure the reduction. The checker requires baseline loss to rise by more than 0.15 and the ratio to be below 0.30. Compare the best validation losses too, then keep the checkpoint with the lowest validation loss across both runs. All choices are finished before the final test score. You are done when all seven checks pass and your notes connect both curves to the chosen checkpoint.
 acceptance:
   - "All seven public verifier checks pass."
-  - "Training-only normalization, seeded initialization and mini-batch updates match the function contracts."
-  - "Evaluation disables dropout and gradient recording, and repeated scores agree."
+  - "Convolution, pooling and composed CNN backward passes agree with finite differences."
+  - "Training-only normalization, seeded initialization, binary loss, Adam and mini-batch updates match the function contracts."
+  - "Evaluation disables dropout and backward caches, and repeated scores agree."
   - "Both runs use the same split, initialization and batch orders. The lowest validation loss across both runs selects the checkpoint before test scoring."
   - "After the baseline validation minimum, its training loss falls by more than half and its final validation loss rises by more than 0.15."
   - "The regularised validation-loss rise is less than 30% of the baseline rise. Each rise is final loss minus that run's minimum."
