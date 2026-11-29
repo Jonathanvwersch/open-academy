@@ -209,7 +209,7 @@ knowledge_points:
 
       ### Limitations
 
-      The two training reports with two failed jobs were both Urgent. If Routine reports can also have two failed jobs, the extra test may send those reports to the wrong queue. To **prune** a tree, we replace a test and everything below it with a single leaf. That leaf uses all the training examples that reached the removed test. If the most frequent labels tie, we need a consistent choice. For this example we'll use Routine.
+      The two training reports with two failed jobs were both Urgent. If Routine reports can also have two failed jobs, the extra test may send those reports to the wrong queue. **Tree pruning** makes a tree smaller by replacing a test and everything below it with a single leaf. That leaf uses all the training examples that reached the removed test. If the most frequent labels tie, we need a consistent choice. For this example we'll use Routine.
 
       A **validation set** is a group of labelled examples kept out of training and used to choose between models. We'll use it to decide whether to keep the deeper bug-report tree or prune its second test. A separate test set can check the chosen tree on data that played no role in either training or selection.
     worked: |

@@ -18,6 +18,12 @@ terms:
       introduced_by: [decision-trees],
     }
   - {
+      id: decision-tree-pruning,
+      label: "Tree pruning",
+      match: ['\b(?:tree pruning|prun(?:e|es|ed|ing) (?:a |the )?(?:decision )?trees?)\b'],
+      introduced_by: [decision-trees],
+    }
+  - {
       id: python-random-seed,
       label: "Python's random.seed",
       match: ['\brandom\.seed\('],
