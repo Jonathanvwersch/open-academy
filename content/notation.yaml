@@ -6,6 +6,18 @@ avoid:
     use: 'write "learning rate" or $\eta$'
 terms:
   - {
+      id: normal-equations,
+      label: "normal equations",
+      match: ['\bnormal equations\b'],
+      introduced_by: [normal-equations, orthogonality-projections],
+    }
+  - {
+      id: design-matrix,
+      label: "design matrix X",
+      match: ['\bdesign matrix\s+\$X\$'],
+      introduced_by: [normal-equations],
+    }
+  - {
       id: python-random-seed,
       label: "Python's random.seed",
       match: ['\brandom\.seed\('],
@@ -418,7 +430,7 @@ terms:
       id: prediction-residual-vector,
       label: "Prediction residual vector",
       match: ['\bresidual vector\b', '\br\s*=\s*Xw\s*-\s*y\b'],
-      introduced_by: [gradient-descent],
+      introduced_by: [gradient-descent, normal-equations],
     }
   - {
       id: shifted-square-slope,
