@@ -1,0 +1,472 @@
+concept: monte-carlo-td
+version: 1
+objective: |
+  **Goal:** estimate a policy's state values $V^\pi(s)$ without a transition model using first-visit, every-visit, and incremental Monte Carlo prediction and one-step TD(0) prediction, implement both updates in plain Python, and explain the trade-offs between them.
+recap:
+  - concept: value-functions
+    text: "The state value $V^\\pi(s)$ is the expected discounted return $E[G_t\\mid s_t=s]$ under policy $\\pi$, and a terminal state has value $0$. A Bellman backup computes $V(s)$ from known transition probabilities and next-state values."
+where_this_fits: |
+  ### What are Monte Carlo and TD(0) prediction?
+
+  Monte Carlo prediction and TD(0) prediction are model-free methods for estimating a policy's state-value function $V^\pi(s)$ directly from observed sequences of states and rewards, without knowing the environment's transition probabilities.
+
+  In the value functions lesson, Bellman backups needed every transition probability and reward distribution in advance. Real software systems and AI tasks rarely hand you that model. Both methods in this lesson learn values from observed runs instead: Monte Carlo waits for each **episode** (a complete run from start to a terminal state) to finish, while TD(0) updates after every single step.
+knowledge_points:
+  - id: mc-td-mc-prediction
+    key_prereqs: [value-functions, policies-returns, probability-basics]
+    title: "Estimate state values from complete episodes"
+    tldr: |
+      - Monte Carlo prediction estimates a state's value by averaging returns seen after visiting it.
+      - First-visit counts only the first appearance per episode; every-visit counts all appearances.
+      - Both need no transition model and converge to the true values as episodes grow.
+      - Because they wait for complete returns, they only work on episodes that end.
+    explain: |
+      ### Learning values without a model
+
+      **Monte Carlo (MC) prediction** is a model-free method that estimates the state-value function $V^\pi(s) = E[G_t \mid s_t = s]$ as the sample average of observed returns $G_t$ following visits to state $s$ across complete episodes under policy $\pi$.
+
+      Why does this work? In the probability basics lesson, we saw that averaging many outcomes approaches their expected value. Because a state's value is an expected return, running policy $\pi$ and averaging the returns from state $s$ requires no transition probabilities at all.
+
+      ### Two episodes in a ticket pipeline
+
+      Consider an automated support assistant that moves each ticket through three active states, $A$ (triage), $B$ (draft), and $C$ (verify), before reaching the terminal state $T$ (closed), where the episode ends with value $0$. Each transition before closing pays reward $0$, closing from $C$ pays $+12$, and the discount factor is $\gamma = 0.5$. The assistant follows a fixed policy $\pi$ (a fixed rule for drafting and checking tickets), and we do not know the transition probabilities between stages, such as how often a draft has to be rewritten.
+
+      Each time the assistant enters state $s$ during an episode is a **visit** to $s$. In Episode 1, the ticket goes straight through: $A \to B \to C \to T$. In Episode 2, the first draft fails its check and loops back into Drafting ($B$) for a second pass, giving $A \to B \to B \to C \to T$, so $B$ is visited twice.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" aria-label="Two episodes in a four-stage ticket pipeline with states A, B, C and terminal state T, discount 0.5, and final reward plus 12. Episode 1 visits A, B, C, T with returns 3, 6, 12, and 0. Episode 2 visits A, B, B again, C, T with returns 1.5, 3 for the first visit to B, 6 for the second visit to B, 12 for C, and 0 for T">
+      <defs>
+      <marker id="mc1-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3b82f6"/></marker>
+      <marker id="mc1-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#f59e0b"/></marker>
+      </defs>
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
+      <text x="20" y="34" font-size="15" fill="#3b82f6">Episode 1 (one visit to B)</text>
+      <rect x="20" y="50" width="96" height="44" rx="6" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
+      <text x="68" y="70" text-anchor="middle">A</text>
+      <text x="68" y="87" text-anchor="middle" font-size="13" fill="#737373">G = 3</text>
+      <rect x="166" y="50" width="96" height="44" rx="6" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
+      <text x="214" y="70" text-anchor="middle">B (1st)</text>
+      <text x="214" y="87" text-anchor="middle" font-size="13" fill="#3b82f6">G = 6</text>
+      <rect x="312" y="50" width="96" height="44" rx="6" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
+      <text x="360" y="70" text-anchor="middle">C</text>
+      <text x="360" y="87" text-anchor="middle" font-size="13" fill="#737373">G = 12</text>
+      <rect x="458" y="50" width="96" height="44" rx="6" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+      <text x="506" y="70" text-anchor="middle" fill="#10b981">T (end)</text>
+      <text x="506" y="87" text-anchor="middle" font-size="13" fill="#737373">V = 0</text>
+      <path d="M116 72 L162 72" stroke="#3b82f6" stroke-width="2" marker-end="url(#mc1-blue)"/>
+      <text x="140" y="64" text-anchor="middle" font-size="13" fill="#737373">0</text>
+      <path d="M262 72 L308 72" stroke="#3b82f6" stroke-width="2" marker-end="url(#mc1-blue)"/>
+      <text x="286" y="64" text-anchor="middle" font-size="13" fill="#737373">0</text>
+      <path d="M408 72 L454 72" stroke="#3b82f6" stroke-width="2" marker-end="url(#mc1-blue)"/>
+      <text x="432" y="64" text-anchor="middle" font-size="13" fill="#10b981">+12</text>
+
+      <text x="20" y="138" font-size="15" fill="#f59e0b">Episode 2 (two visits to B)</text>
+      <rect x="20" y="154" width="88" height="44" rx="6" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+      <text x="64" y="174" text-anchor="middle">A</text>
+      <text x="64" y="191" text-anchor="middle" font-size="13" fill="#737373">G = 1.5</text>
+      <rect x="142" y="154" width="88" height="44" rx="6" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+      <text x="186" y="174" text-anchor="middle">B (1st)</text>
+      <text x="186" y="191" text-anchor="middle" font-size="13" fill="#f59e0b">G = 3</text>
+      <rect x="264" y="154" width="88" height="44" rx="6" fill="#ffffff" stroke="#737373" stroke-width="2" stroke-dasharray="5 3"/>
+      <text x="308" y="174" text-anchor="middle">B (2nd)</text>
+      <text x="308" y="191" text-anchor="middle" font-size="13" fill="#737373">G = 6</text>
+      <rect x="386" y="154" width="88" height="44" rx="6" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+      <text x="430" y="174" text-anchor="middle">C</text>
+      <text x="430" y="191" text-anchor="middle" font-size="13" fill="#737373">G = 12</text>
+      <rect x="508" y="154" width="88" height="44" rx="6" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+      <text x="552" y="174" text-anchor="middle" fill="#10b981">T (end)</text>
+      <text x="552" y="191" text-anchor="middle" font-size="13" fill="#737373">V = 0</text>
+      <path d="M108 176 L138 176" stroke="#f59e0b" stroke-width="2" marker-end="url(#mc1-amber)"/>
+      <text x="123" y="168" text-anchor="middle" font-size="13" fill="#737373">0</text>
+      <path d="M230 176 L260 176" stroke="#f59e0b" stroke-width="2" marker-end="url(#mc1-amber)"/>
+      <text x="245" y="168" text-anchor="middle" font-size="13" fill="#737373">0</text>
+      <path d="M352 176 L382 176" stroke="#f59e0b" stroke-width="2" marker-end="url(#mc1-amber)"/>
+      <text x="367" y="168" text-anchor="middle" font-size="13" fill="#737373">0</text>
+      <path d="M474 176 L504 176" stroke="#f59e0b" stroke-width="2" marker-end="url(#mc1-amber)"/>
+      <text x="489" y="168" text-anchor="middle" font-size="13" fill="#10b981">+12</text>
+
+      <text x="20" y="232" font-size="13" fill="#737373">First-visit V(B) averages 6 and 3 (gives 4.5). Every-visit V(B) averages 6, 3, and 6 (gives 5).</text>
+      </g>
+      </svg>
+      ```
+
+      ### First-visit and every-visit Monte Carlo
+
+      **First-visit MC** averages the returns that follow only the first occurrence of $s$ in each episode. **Every-visit MC** averages the returns that follow every occurrence of $s$ in each episode.
+
+      If we observe $n$ returns $G^{(1)}, G^{(2)}, \dots, G^{(n)}$ for state $s$, the estimate is
+
+      $$V(s) = \frac{G^{(1)} + G^{(2)} + \dots + G^{(n)}}{n}.$$
+
+      Both methods converge to $V^\pi(s)$ as $n$ grows. In first-visit MC, each return comes from a separate episode, so each average gets closer to the true expected return $V^\pi(s)$ as more episodes accumulate.
+
+      ### Limitations
+
+      Because we only know $G_t$ once an episode ends, Monte Carlo prediction requires **episodic tasks** that always terminate. Be careful to average full discounted returns $G_t$, which add all future discounted rewards from time $t$ onward. Never average only the single immediate reward $r_{t+1}$ leaving state $s$.
+    worked: |
+      Let's compute the first-visit and every-visit Monte Carlo estimates of $V(B)$ from the two ticket-pipeline episodes, with $\gamma = 0.5$.
+
+      1. **Find the returns for Episode 1.** Work backward from the end of $A \xrightarrow{0} B \xrightarrow{0} C \xrightarrow{+12} T$ using $G_t = r_{t+1} + \gamma G_{t+1}$ and $G_3 = 0$.
+         $$
+         \begin{aligned}
+         G_2(C) &= 12 + 0.5 \times 0 = 12 &&\text{last step into } T\\
+         G_1(B) &= 0 + 0.5 \times 12 = 6 &&\text{step back to } B\\
+         G_0(A) &= 0 + 0.5 \times 6 = 3 &&\text{step back to } A
+         \end{aligned}
+         $$
+
+      2. **Find the returns for Episode 2.** Work backward through $A \xrightarrow{0} B \xrightarrow{0} B \xrightarrow{0} C \xrightarrow{+12} T$ with $G_4 = 0$.
+         $$
+         \begin{aligned}
+         G_3(C) &= 12 &&\text{last step into } T\\
+         G_2(B) &= 0 + 0.5 \times 12 = 6 &&\text{second visit to } B\\
+         G_1(B) &= 0 + 0.5 \times 6 = 3 &&\text{first visit to } B\\
+         G_0(A) &= 0 + 0.5 \times 3 = 1.5 &&\text{step back to } A
+         \end{aligned}
+         $$
+
+      3. **Average for first-visit MC.** Keep only the first visit to $B$ in each episode: $6$ from Episode 1 and $3$ from Episode 2.
+         $$V_{\text{first}}(B) = \frac{6 + 3}{2} = 4.5.$$
+
+      4. **Average for every-visit MC.** Keep all three visits to $B$: $6$, $3$, and $6$.
+         $$V_{\text{every}}(B) = \frac{6 + 3 + 6}{3} = 5.$$
+
+      Both methods use the exact same episodes, yet they can give slightly different estimates after a small number of runs when a state repeats inside an episode.
+    problems:
+      - mctd-mc-basics
+      - mctdp-mc-self-explain
+      - mctdp-first-vs-every-return
+      - mctdp-mc-return-template
+      - mctdp-mc-episodic-requirement
+      - mctdp-mc-reward-mistake
+      - mctdp-mc-workflow-transfer
+  - id: mc-td-incremental-mc
+    key_prereqs: [value-functions, policies-returns]
+    title: "Update value estimates after each episode"
+    tldr: |
+      - Saving every past return uses more memory after every episode.
+      - An incremental update nudges the estimate toward the new return by one over the visit count.
+      - Replacing one over the count with a fixed step size weights recent episodes more heavily.
+      - A fixed step size lets the estimate track an environment that changes over time.
+    explain: |
+      ### Averaging without storing every return
+
+      In the previous step, we stored every return for state $s$ and divided their total by the count. After thousands of tickets, saving every past return wastes memory.
+
+      Suppose state $s$ has been visited $n - 1$ times with average $V_{n-1}$, and a new episode gives return $G_n$. We want to write the new average $V_n$ as the old estimate $V_{n-1}$ plus a correction, so we split $(n - 1)V_{n-1}$ into $n V_{n-1} - V_{n-1}$. That gives the **incremental mean update**, using only $V_{n-1}$, $G_n$, and the updated visit count $n = N(s)$:
+      $$
+      \begin{aligned}
+      V_n &= \frac{(n - 1)V_{n-1} + G_n}{n} &&\text{combine old total and new return}\\
+      &= \frac{n V_{n-1} - V_{n-1} + G_n}{n} &&\text{split } (n - 1)V_{n-1} \text{ to pull out } V_{n-1}\\
+      &= V_{n-1} + \frac{1}{n}\big(G_n - V_{n-1}\big) &&\text{separate } V_{n-1} \text{ from the correction}
+      \end{aligned}
+      $$
+      The term $G_n - V_{n-1}$ is the error between the new return and our old estimate. We move the estimate a fraction $1/n$ of the way toward $G_n$.
+
+      ### Constant-alpha Monte Carlo
+
+      When an environment can change over time, such as user behaviour shifting on a support platform, old episodes become stale. **Constant-$\alpha$ Monte Carlo** replaces $1/N(s_t)$ with a fixed **step size** $\alpha$ satisfying $0 < \alpha \le 1$:
+
+      $$V(s_t) \leftarrow V(s_t) + \alpha\big(G_t - V(s_t)\big).$$
+
+      Here the arrow $\leftarrow$ means "replace the stored value on the left with the new value on the right." The number $V(s_t)$ is the current estimate, $G_t$ is the episode's return from step $t$, and $\alpha$ sets how far we move toward $G_t$.
+
+      Take $V(B) = 4$ and a new return $G_t = 6$, so the error is $6 - 4 = +2$:
+
+      - With $\alpha = 0.1$, $V(B)$ moves to $4.2$ (slow, smooth change).
+      - With $\alpha = 0.5$, $V(B)$ moves halfway to $5.0$.
+      - With $\alpha = 1.0$, $V(B)$ jumps all the way to $6.0$ (forgetting all earlier episodes).
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 165" aria-label="A number line from 3.5 to 6.5 showing old estimate V(B) equals 4 and target return G equals 6, with error plus 2. Markers show step size 0.1 landing at 4.2, step size 0.5 landing at 5.0, and step size 1.0 landing at 6.0">
+      <defs>
+      <marker id="mc2-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#f59e0b"/></marker>
+      </defs>
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
+      <line x1="60" y1="88" x2="580" y2="88" stroke="#737373" stroke-width="2"/>
+      <line x1="140" y1="80" x2="140" y2="96" stroke="#171717" stroke-width="2"/>
+      <text x="140" y="116" text-anchor="middle">4.0</text>
+      <text x="140" y="136" text-anchor="middle" font-size="13" fill="#737373">old V(B)</text>
+
+      <line x1="176" y1="82" x2="176" y2="94" stroke="#3b82f6" stroke-width="2"/>
+      <circle cx="176" cy="88" r="5" fill="#3b82f6"/>
+      <text x="176" y="64" text-anchor="middle" font-size="13" fill="#3b82f6">α = 0.1</text>
+      <text x="176" y="46" text-anchor="middle" font-size="13" fill="#3b82f6">4.2</text>
+
+      <line x1="320" y1="80" x2="320" y2="96" stroke="#f59e0b" stroke-width="2"/>
+      <circle cx="320" cy="88" r="5" fill="#f59e0b"/>
+      <text x="320" y="64" text-anchor="middle" font-size="13" fill="#f59e0b">α = 0.5</text>
+      <text x="320" y="46" text-anchor="middle" font-size="13" fill="#f59e0b">5.0</text>
+
+      <line x1="500" y1="80" x2="500" y2="96" stroke="#10b981" stroke-width="2"/>
+      <circle cx="500" cy="88" r="5" fill="#10b981"/>
+      <text x="500" y="64" text-anchor="middle" font-size="13" fill="#10b981">α = 1.0</text>
+      <text x="500" y="46" text-anchor="middle" font-size="13" fill="#10b981">6.0</text>
+      <text x="500" y="116" text-anchor="middle">6.0</text>
+      <text x="500" y="136" text-anchor="middle" font-size="13" fill="#10b981">return G</text>
+
+      <path d="M146 100 L494 100" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#mc2-amber)"/>
+      <text x="320" y="154" text-anchor="middle" font-size="13" fill="#737373">error G − V(B) = +2</text>
+      </g>
+      </svg>
+      ```
+
+      Be careful with the sign of $G_t - V(s_t)$. When the observed return $G_t$ is smaller than $V(s_t)$, the error is negative, so adding $\alpha(G_t - V(s_t))$ pulls $V(s_t)$ downward. For example, if $V(B) = 6$, $G_t = 4$, and $\alpha = 0.5$, then the error is $4 - 6 = -2$ and $V(B)$ drops to $6 + 0.5(-2) = 5$.
+    worked: |
+      Let's update $V(B)$ incrementally on the ticket pipeline after Episode 1 and Episode 2, first with exact sample-average weights $1/N(B)$, then with constant $\alpha = 0.5$.
+
+      1. **Update with $1/N(B)$ on the third visit to $B$.** After the first two visits gave returns $6$ and $3$, we have $N(B) = 2$ and $V(B) = 4.5$. Now the third return $G = 6$ arrives, so $N(B)$ becomes $3$.
+         $$V(B) \leftarrow 4.5 + \frac{1}{3}(6 - 4.5) = 4.5 + 0.5 = 5.$$
+
+      2. **Update with constant $\alpha = 0.5$.** Starting from $V(B) = 4$ with a new return $G = 6$, compute the error and scale it by $\alpha$.
+         $$V(B) \leftarrow 4 + 0.5 \times (6 - 4) = 5.$$
+
+      3. **Run the same update in plain Python.** In Python, `reversed(episode)` walks through the list of `(state, reward)` pairs from the last step back to the first, and `counts.get(s, 0)` returns `0` if state `s` has not been seen yet.
+
+      ```python
+      def mc_update(values, counts, episode, gamma, alpha=None):
+          g = 0.0
+          for state, reward in reversed(episode):
+              g = reward + gamma * g
+              counts[state] = counts.get(state, 0) + 1
+              step = alpha if alpha is not None else 1.0 / counts[state]
+              old = values.get(state, 0.0)
+              values[state] = old + step * (g - old)
+
+      v_avg = {"B": 4.5}
+      c_avg = {"B": 2}
+      mc_update(v_avg, c_avg, [("B", 0), ("C", 12)], gamma=0.5)
+      print(round(v_avg["B"], 2))
+
+      v_const = {"B": 4.0}
+      c_const = {"B": 1}
+      mc_update(v_const, c_const, [("B", 0), ("C", 12)], gamma=0.5, alpha=0.5)
+      print(round(v_const["B"], 2))
+      ```
+
+      Running that code prints `5.0` for both checks without storing a list of past returns.
+    problems:
+      - mctd-inc-basics
+      - mctdp-inc-self-explain
+      - mctdp-inc-mean-template
+      - mctdp-const-alpha-template
+      - mctdp-inc-code-read
+      - mctdp-inc-negative-error
+      - mctdp-inc-code-complete
+  - id: mc-td-td0-update
+    key_prereqs: [value-functions, policies-returns]
+    title: "Update a value after one step"
+    tldr: |
+      - TD(0) updates a state's value immediately after one transition, without waiting for the episode to end.
+      - It replaces the full return with the reward plus the discounted estimate of the next state.
+      - Updating one estimate from another estimate is called bootstrapping.
+      - The gap between that one-step target and the old estimate is the TD error.
+    explain: |
+      ### Learning from a single transition
+
+      **TD(0)** (one-step temporal-difference prediction) is a model-free method that updates $V(s_t)$ immediately after observing one transition $(s_t, r_{t+1}, s_{t+1})$ under policy $\pi$:
+
+      $$V(s_t) \leftarrow V(s_t) + \alpha\big(r_{t+1} + \gamma V(s_{t+1}) - V(s_t)\big).$$
+
+      Here $r_{t+1}$ is the reward just received, $s_{t+1}$ is the next state, $\gamma$ is the discount factor, and $0 < \alpha \le 1$ is the step size.
+
+      ### TD target, TD error, and bootstrapping
+
+      Compare this with constant-$\alpha$ Monte Carlo. Monte Carlo waits until the episode ends to use the full return $G_t$ as its target. TD(0) instead builds the **TD target** $r_{t+1} + \gamma V(s_{t+1})$ after a single step. Updating one value estimate from another value estimate is called **bootstrapping**. Like a Bellman backup, TD(0) bootstraps from $V(s_{t+1})$, yet it needs only one sampled transition and no transition probabilities.
+
+      The difference between the TD target and the current estimate is the **TD error**:
+
+      $$\delta_t = r_{t+1} + \gamma V(s_{t+1}) - V(s_t).$$
+
+      With this shorthand, the TD(0) rule reads $V(s_t) \leftarrow V(s_t) + \alpha \delta_t$. When $s_{t+1}$ is a terminal state, $V(s_{t+1}) = 0$, so the TD target is simply $r_{t+1}$. The update diagram below compares how far ahead Monte Carlo and TD(0) look before updating $V(s_t)$.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" aria-label="Side-by-side update diagrams for Monte Carlo and TD(0). On the left, Monte Carlo starts at state s_t and follows a chain of transitions all the way down to the terminal state T to form the full return G_t. On the right, TD(0) starts at state s_t, takes one orange transition with reward r_{t+1} to the next state s_{t+1}, and stops there using the current estimate V(s_{t+1})">
+      <defs>
+      <marker id="td-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3b82f6"/></marker>
+      <marker id="td-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#f59e0b"/></marker>
+      </defs>
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
+      <text x="155" y="28" text-anchor="middle" font-size="15" fill="#3b82f6">Monte Carlo (waits for episode end)</text>
+      <circle cx="155" cy="58" r="16" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
+      <text x="155" y="63" text-anchor="middle">s_t</text>
+      <line x1="155" y1="74" x2="155" y2="100" stroke="#3b82f6" stroke-width="2" marker-end="url(#td-blue)"/>
+      <circle cx="155" cy="116" r="14" fill="#ffffff" stroke="#737373" stroke-width="1.5"/>
+      <line x1="155" y1="130" x2="155" y2="154" stroke="#3b82f6" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#td-blue)"/>
+      <rect x="139" y="160" width="32" height="28" rx="4" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+      <text x="155" y="179" text-anchor="middle" fill="#10b981">T</text>
+      <text x="155" y="212" text-anchor="middle" font-size="13" fill="#737373">target: full return G_t</text>
+
+      <line x1="320" y1="20" x2="320" y2="215" stroke="#d4d4d4" stroke-width="1.5"/>
+
+      <text x="480" y="28" text-anchor="middle" font-size="15" fill="#f59e0b">TD(0) (updates after one step)</text>
+      <circle cx="480" cy="58" r="16" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+      <text x="480" y="63" text-anchor="middle">s_t</text>
+      <line x1="480" y1="74" x2="480" y2="112" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#td-amber)"/>
+      <text x="515" y="98" font-size="13" fill="#f59e0b">r_{t+1}</text>
+      <circle cx="480" cy="134" r="18" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+      <text x="480" y="139" text-anchor="middle">s_{t+1}</text>
+      <text x="480" y="176" text-anchor="middle" font-size="13" fill="#171717">use current V(s_{t+1})</text>
+      <text x="480" y="212" text-anchor="middle" font-size="13" fill="#737373">target: r_{t+1} + γ V(s_{t+1})</text>
+      </g>
+      </svg>
+      ```
+
+      ### Does bootstrapping converge?
+
+      Learning a guess from another guess sounds risky, yet for any fixed policy $\pi$, tabular TD(0) converges to the true values $V^\pi(s)$. For a small fixed $\alpha$, the average value estimate settles on $V^\pi(s)$, even though individual updates still bounce around slightly. If $\alpha$ shrinks gradually toward $0$ across updates, the estimates settle on $V^\pi(s)$ with certainty.
+
+      Be careful with the timing of $\delta_t$. Although $\delta_t$ measures the error in $V(s_t)$, you can only compute it at step $t + 1$, after $r_{t+1}$ and $s_{t+1}$ arrive.
+    worked: |
+      Let's run TD(0) along one ticket episode $A \xrightarrow{0} B \xrightarrow{0} C \xrightarrow{+12} T$, starting from current estimates $V(A) = 1$, $V(B) = 4$, $V(C) = 10$, and $V(T) = 0$, with $\gamma = 0.5$ and $\alpha = 0.5$.
+
+      1. **Update $A$ on transition $A \xrightarrow{0} B$.** Form the TD target using $V(B) = 4$, compute the TD error, and move $V(A)$ halfway toward the target.
+         $$
+         \begin{aligned}
+         \delta_0 &= 0 + 0.5 \times 4 - 1 = 1 &&\text{TD target } 2 \text{ minus } V(A)\\
+         V(A) &\leftarrow 1 + 0.5 \times 1 = 1.5 &&\text{update } V(A)
+         \end{aligned}
+         $$
+
+      2. **Update $B$ on transition $B \xrightarrow{0} C$.** Use $V(C) = 10$ to form the TD target and update $V(B)$.
+         $$
+         \begin{aligned}
+         \delta_1 &= 0 + 0.5 \times 10 - 4 = 1 &&\text{TD target } 5 \text{ minus } V(B)\\
+         V(B) &\leftarrow 4 + 0.5 \times 1 = 4.5 &&\text{update } V(B)
+         \end{aligned}
+         $$
+
+      3. **Update $C$ on transition $C \xrightarrow{+12} T$.** Because $T$ is terminal, $V(T) = 0$, so the TD target is just $12$.
+         $$
+         \begin{aligned}
+         \delta_2 &= 12 + 0.5 \times 0 - 10 = 2 &&\text{TD target } 12 \text{ minus } V(C)\\
+         V(C) &\leftarrow 10 + 0.5 \times 2 = 11 &&\text{update } V(C)
+         \end{aligned}
+         $$
+
+      4. **Run the same loop in plain Python.** Each tuple in `transitions` holds `(state, reward, next_state, done)`, where `done` is `True` when `next_state` is terminal.
+
+      ```python
+      def td0_step(values, state, reward, next_state, done, gamma, alpha):
+          next_v = 0.0 if done else values.get(next_state, 0.0)
+          td_error = reward + gamma * next_v - values.get(state, 0.0)
+          values[state] = values.get(state, 0.0) + alpha * td_error
+
+      values = {"A": 1.0, "B": 4.0, "C": 10.0}
+      transitions = [
+          ("A", 0, "B", False),
+          ("B", 0, "C", False),
+          ("C", 12, "T", True),
+      ]
+      for s, r, s_next, done in transitions:
+          td0_step(values, s, r, s_next, done, gamma=0.5, alpha=0.5)
+      print(values)  # {'A': 1.5, 'B': 4.5, 'C': 11.0}
+      ```
+
+      Every state updated immediately on its own transition, before the episode even ended.
+    problems:
+      - mctd-td0-basics
+      - mctdp-td0-self-explain
+      - mctdp-td-error-template
+      - mctdp-td0-update-template
+      - mctdp-td0-terminal-value
+      - mctdp-td0-debug-bug
+      - mctdp-td0-code-read
+  - id: mc-td-compare-mc-td
+    key_prereqs: [value-functions, probability-basics]
+    title: "Compare Monte Carlo and TD(0)"
+    tldr: |
+      - TD(0) updates online on every step and works on continuing tasks; Monte Carlo needs episodes that end.
+      - Monte Carlo targets are unbiased but noisier; TD(0) targets have less noise but carry bias from current estimates.
+      - On a fixed batch, TD(0) links states using the Markov structure, while Monte Carlo averages each state alone.
+    explain: |
+      ### Online learning, bias, and noise
+
+      Both Monte Carlo and TD(0) estimate $V^\pi(s)$ from experience without a transition model, so how do you choose between them? Two ideas frame the trade-off. First, some tasks never end — we call those **continuing tasks** — whereas episodic tasks always reach a terminal state. Second, a target is **unbiased** if its expected value equals the true $V^\pi(s)$, and **biased** if it is systematically pulled off by an imperfect estimate.
+
+      | Property | Monte Carlo | TD(0) |
+      | --- | --- | --- |
+      | When it updates | End of each episode | After every single step |
+      | Task types | Episodic tasks only | Episodic and continuing tasks |
+      | Target $G_t$ vs $r_{t+1} + \gamma V(s_{t+1})$ | Unbiased (average target equals $V^\pi(s)$), high noise from many random steps | Biased whenever $V(s_{t+1}) \neq V^\pi(s_{t+1})$, lower noise from one random step |
+
+      Because TD(0) bootstraps from $V(s_{t+1})$, poor initial guesses slow it down early on. Monte Carlo never uses $V(s_{t+1})$, so its target stays unbiased even when initial guesses are far off or when the Markov property fails.
+
+      ### Batch training on eight short episodes
+
+      Suppose you have only a fixed batch of $8$ completed episodes from an unknown system with discount $\gamma = 1$, and you replay that batch repeatedly until each method settles:
+
+      - $1$ episode: $A \xrightarrow{0} B \xrightarrow{0} T$
+      - $6$ episodes: $B \xrightarrow{+1} T$
+      - $1$ episode: $B \xrightarrow{0} T$
+
+      Both methods agree on $V(B) = 6/8 = 0.75$, because $6$ of the $8$ visits to $B$ ended with $+1$ and $2$ ended with $0$. What about $V(A)$?
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 190" aria-label="Diagram of an eight-episode batch with states A, B, and terminal state T. One episode goes from A to B with reward 0 and then to T with reward 0. Seven more start at B, six paying plus 1 and one paying 0. Batch Monte Carlo sets V(A) equals 0 from the single observed return from A, while batch TD(0) sets V(A) equals 0.75 because A always transitions to B and V(B) equals 0.75">
+      <defs>
+      <marker id="cmp-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#f59e0b"/></marker>
+      <marker id="cmp-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#10b981"/></marker>
+      <marker id="cmp-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#ef4444"/></marker>
+      </defs>
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
+      <rect x="40" y="55" width="90" height="54" rx="6" fill="#ffffff" stroke="#171717" stroke-width="2"/>
+      <text x="85" y="87" text-anchor="middle" font-size="17">A</text>
+
+      <rect x="240" y="55" width="110" height="54" rx="6" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+      <text x="295" y="78" text-anchor="middle" font-size="16">B</text>
+      <text x="295" y="98" text-anchor="middle" font-size="13" fill="#f59e0b">V(B) = 0.75</text>
+
+      <rect x="490" y="20" width="110" height="44" rx="6" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+      <text x="545" y="47" text-anchor="middle" fill="#10b981">T (reward +1)</text>
+
+      <rect x="490" y="102" width="110" height="44" rx="6" fill="#ffffff" stroke="#ef4444" stroke-width="2"/>
+      <text x="545" y="129" text-anchor="middle" fill="#ef4444">T (reward 0)</text>
+
+      <path d="M130 82 L236 82" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#cmp-amber)"/>
+      <text x="183" y="72" text-anchor="middle" font-size="13" fill="#737373">1/1, r = 0</text>
+
+      <path d="M350 72 L486 44" stroke="#10b981" stroke-width="2.5" marker-end="url(#cmp-green)"/>
+      <text x="415" y="44" text-anchor="middle" font-size="13" fill="#10b981">6 of 8</text>
+
+      <path d="M350 92 L486 122" stroke="#ef4444" stroke-width="2.5" marker-end="url(#cmp-red)"/>
+      <text x="415" y="124" text-anchor="middle" font-size="13" fill="#ef4444">2 of 8</text>
+
+      <text x="40" y="168" font-size="13" fill="#3b82f6">Batch MC: V(A) = 0 (only 1 return seen from A)</text>
+      <text x="360" y="168" font-size="13" fill="#f59e0b">Batch TD(0): V(A) = 0 + 1 × 0.75 = 0.75</text>
+      </g>
+      </svg>
+      ```
+
+      ### Batch updates and sharing information across states
+
+      Batch Monte Carlo sets $V(A) = 0$, the average of the single return seen from $A$. Batch TD(0) sets $V(A) = 0.75$: it uses the Markov property to combine the transition $A \to B$ with all eight episodes that pass through $B$, where $B$ pays $+1$ six times out of eight. In general, batch TD(0) matches the transition probabilities and average rewards seen in the data, then finds the exact values of that estimated model — a solution called the **certainty-equivalence** estimate. Because it shares information from $B$ back to $A$ instead of treating each state in isolation, TD(0) typically learns faster on Markov tasks.
+    worked: |
+      Let's compute the batch Monte Carlo and batch TD(0) estimates on the eight-episode batch with $\gamma = 1$: one episode $A \xrightarrow{0} B \xrightarrow{0} T$, six episodes $B \xrightarrow{+1} T$, and one episode $B \xrightarrow{0} T$.
+
+      1. **Find $V(B)$ for both methods.** State $B$ appears $8$ times in total, with immediate terminal returns of $+1$ six times and $0$ two times.
+         $$V_{\text{MC}}(B) = V_{\text{TD}}(B) = \frac{6 \times 1 + 2 \times 0}{8} = 0.75.$$
+
+      2. **Find $V(A)$ with batch Monte Carlo.** State $A$ appears once, in $A \xrightarrow{0} B \xrightarrow{0} T$, whose complete return is $G_0 = 0 + 1 \times 0 = 0$.
+         $$V_{\text{MC}}(A) = \frac{0}{1} = 0.$$
+
+      3. **Find $V(A)$ with batch TD(0).** In the batch, every transition leaving $A$ goes to $B$ with reward $0$. At convergence, the TD error from $A$ is $0$, so $V_{\text{TD}}(A)$ equals its TD target using $V_{\text{TD}}(B) = 0.75$.
+         $$V_{\text{TD}}(A) = 0 + 1 \times 0.75 = 0.75.$$
+
+      Batch Monte Carlo matches the single return observed from $A$, while batch TD(0) combines the transition $A \to B$ with all eight visits to $B$.
+    problems:
+      - mctd-cmp-basics
+      - mctdp-cmp-self-explain
+      - mctdp-cmp-continuing-task
+      - mctdp-cmp-bias-noise
+      - mctdp-cmp-batch-template
+      - mctdp-cmp-non-markov
+      - mctdp-cmp-code-compare
+final: mctd-final-explain
+summary: |
+  - **Monte Carlo prediction** estimates $V^\pi(s)$ without a transition model by averaging complete returns $G_t$ from finished episodes (first-visit counts the first appearance of $s$ per episode; every-visit counts all appearances).
+  - **Incremental and constant-$\alpha$ Monte Carlo** update $V(s_t) \leftarrow V(s_t) + \alpha(G_t - V(s_t))$ without storing past returns, using $\alpha = 1/N(s_t)$ for exact sample averages or a fixed $0 < \alpha \le 1$ to track changing environments.
+  - **TD(0) prediction** bootstraps after a single transition $(s_t, r_{t+1}, s_{t+1})$ using the TD target $r_{t+1} + \gamma V(s_{t+1})$ and TD error $\delta_t = r_{t+1} + \gamma V(s_{t+1}) - V(s_t)$, updating $V(s_t) \leftarrow V(s_t) + \alpha \delta_t$ with $V(\text{terminal}) = 0$.
+  - **Monte Carlo vs TD(0):** Monte Carlo targets are unbiased and do not rely on the Markov property, while TD(0) updates online on every step, works on continuing tasks, has lower target noise, and exploits Markov structure across states.
+
+  **Next:** In Q-learning, you will extend one-step TD updates from evaluating a fixed policy to learning optimal action values $Q^*(s, a)$ directly from experience.
