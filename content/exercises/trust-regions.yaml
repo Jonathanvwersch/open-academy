@@ -308,7 +308,7 @@ exercises:
     role: "recall"
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A policy's old and candidate probabilities of one action in a state are $p$ and $q$. Write that action's contribution to the old-to-candidate KL divergence in nats. Type \\`log(...)\\` for the natural logarithm and \\`*\\` for multiplication."
+    prompt: "A policy's old and candidate probabilities of one action in a state are $p$ and $q$, both positive. Write that action's contribution to the old-to-candidate KL divergence in nats. Type \\`log(...)\\` for the natural logarithm and \\`*\\` for multiplication."
     knowledge_point: "trpo-kl"
     answer: "p*log(p/q)"
     variables:
