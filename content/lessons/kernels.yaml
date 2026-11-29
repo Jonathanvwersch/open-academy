@@ -5,7 +5,7 @@ objective: |
 where_this_fits: |
   ### What is a kernel?
 
-  A kernel is a function that maps two inputs to vectors using the same transformation and returns their inner product. For ordinary vectors, this is the dot product you get by multiplying matching entries and adding.
+  A kernel is a function that returns the inner product of two inputs after the same transformation has been applied to both. For ordinary vectors, this is the dot product you get by multiplying matching entries and adding.
 
   Suppose a spam classifier picks up on messages that use the words “free” and “winner” together. A new feature could multiply their word counts, so it grows when both words appear often. If the model tracks many words, listing features for every pair is expensive. A kernel can compare two messages using all those products without building either list.
 knowledge_points:
@@ -126,7 +126,7 @@ knowledge_points:
 
       ### Give each comparison a signed weight
 
-      A **support vector machine (SVM)** is a classifier with a **decision boundary** where its score is zero and its prediction changes. Training looks for a wide band on either side of the boundary, called the **margin**, while penalising examples on the wrong side or inside that band. We'll encode wanted messages as $+1$ and unwanted ones as $-1$ so the score's sign tells us the predicted class.
+      A **support vector machine (SVM)** is a classifier with a **decision boundary** where its score is zero and its prediction changes. Training aims for a large **margin**, the distance from that boundary to either edge of a band around it. It penalises examples inside the band or on the wrong side. We'll encode wanted messages as $+1$ and unwanted ones as $-1$ so the score's sign tells us the predicted class.
 
       The SVM starts with a linear score on the mapped features. Its feature weights form a vector that SVM training lets us write as a weighted sum of mapped training vectors. The score uses a dot product with that sum. We can take the dot product with each term separately, so each term needs just a kernel comparison with a training vector $z_i$ and its learned weight $a_i$. Then add the learned bias $b$.
 
