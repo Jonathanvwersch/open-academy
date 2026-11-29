@@ -977,7 +977,7 @@ exercises:
     knowledge_point: knn-choose-k
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Which value of $k$ makes a k-NN regressor predict the exact same number (the overall training mean) for every possible query input?"
+    prompt: "On a dataset of $n = 200$ training examples, which value of $k$ makes a k-NN regressor predict the exact same number (the overall training mean) for every possible query input?"
     options:
       - id: a
         text: "$k = n$, the full training set size"
