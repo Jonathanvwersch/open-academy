@@ -308,7 +308,7 @@ knowledge_points:
       </svg>
       ```
 
-      At score $0$, where $p=0.5$, the orange line shows a slope of $-0.5$. Raising the score to $0.1$ lowers the loss from $0.69$ to $0.64$. At score $2$, where $p=0.88$, the slope is $-0.12$.
+      At score $0$, where $p=0.5$, the orange line shows a slope of $-0.5$. Raising the score from $0$ to $0.1$ lowers the loss from $0.69$ to $0.64$. At score $2$, where $p=0.88$, the slope is $-0.12$. Both slopes are $p-1$, the probability minus the label.
 
       First find how the probability changes with the score.
 
