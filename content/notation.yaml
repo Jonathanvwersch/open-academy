@@ -6,6 +6,24 @@ avoid:
     use: 'write "learning rate" or $\eta$'
 terms:
   - {
+      id: naive-bayes-classifier,
+      label: "Naive Bayes",
+      match: ['\bnaive bayes\b'],
+      introduced_by: [naive-bayes],
+    }
+  - {
+      id: conditional-independence,
+      label: "conditional independence",
+      match: ['\bconditional independence\b', '\bconditionally independent\b'],
+      introduced_by: [naive-bayes],
+    }
+  - {
+      id: laplace-smoothing,
+      label: "Laplace smoothing",
+      match: ['\blaplace smoothing\b'],
+      introduced_by: [naive-bayes],
+    }
+  - {
       id: python-random-seed,
       label: "Python's random.seed",
       match: ['\brandom\.seed\('],

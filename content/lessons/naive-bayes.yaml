@@ -1,0 +1,236 @@
+concept: naive-bayes
+version: 1
+objective: "**Goal:** predict a class from binary features by multiplying within-class probabilities, estimate those probabilities from counts, and write the scoring rule in Python."
+recap:
+  - concept: logistic-regression
+    text: "When a prediction has exactly two possible answers, their probabilities add to one. If you know one probability, subtract it from one to get the other."
+where_this_fits: |
+  ### What is Naive Bayes?
+
+  Naive Bayes is a method for predicting which group a new item belongs to. Each possible group is a **class**, and a program that predicts a class is a **classifier**. An email filter might predict either spam or inbox. It looks at clues such as whether an email contains a particular word. We call these clues **features**.
+
+  Naive Bayes treats clues as independent within each class. That’s the “naive” part. It lets us count individual clues in past examples, called **training emails**, and then use the counts to estimate the chance of seeing several clues together. We'll use these estimates to write a Python function that scores a new email.
+knowledge_points:
+  - id: nb-within-class
+    title: "Find the chance of seeing clues together"
+    key_prereqs: [probability-basics]
+    tldr: |
+      - Pick a class and look at the emails in that class.
+      - Assume that knowing one clue leaves the chances of the other clues unchanged.
+      - Multiply the chances of the observed clues within that class.
+    explain: |
+      ### Independent once we know the class
+
+      The **conditional independence assumption** says that within a single class, knowing the other clues leaves the chance of any one clue unchanged. A filter needs the chance of seeing all the clues together to compare classes. There may be few or no training emails with that exact combination. The assumption lets us estimate its chance from the individual words.
+
+      Let $C$ be an event such as “the email is spam,” and let $A$ and $B$ be two events describing the clues we saw. The bar in $P(A\mid C)$ reads “given,” so it means the chance of $A$ among emails in class $C$. Under the assumption,
+
+      $$P(A\text{ and }B\mid C)=P(A\mid C)\,P(B\mid C).$$
+
+      Whether a word appears is a **binary feature** because it has two possible values, present or absent. The observed value is whichever of those two we see in the email. With more features, Naive Bayes multiplies one probability per observed value, all from the same class.
+
+      ### Check the assumption within each class
+
+      When two words tend to appear together within a class, multiplying their individual chances can give a poor estimate. To see whether the chance of one word changes when we learn the other is present, compare the two chances within that class.
+
+      The table shows how eight emails contain “offer” and “invoice.”
+
+      | Clues in the email | Spam | Inbox |
+      | --- | --- | --- |
+      | Both words | 2 | 0 |
+      | Only “offer” | 0 | 2 |
+      | Only “invoice” | 0 | 2 |
+      | Neither word | 2 | 0 |
+
+      Across all eight emails, half contain “invoice.” Among emails with “offer,” that chance is still one half. Within spam, half contain “invoice,” but every spam email with “offer” contains “invoice.” Checking the whole batch would miss the relationship within spam.
+
+      ### When two clues repeat each other
+
+      Suppose we combine two sets of clues for a filter, and both use “contains offer.” In a separate batch of spam, say three quarters of emails contain it. Both copies always agree, so the chance that both say yes is $3/4$. Naive Bayes multiplies $3/4$ by $3/4$ and gets $9/16$. Keeping one copy avoids counting the same observation twice.
+    worked: |
+      Let's estimate the chance that an email contains “offer” and lacks “invoice,” given that it is spam. Among spam emails, three quarters contain “offer” and two thirds lack “invoice.”
+
+      1. **Read the spam probabilities.** Use $3/4$ for finding “offer” and $2/3$ for missing “invoice,” since we're only looking at spam.
+      2. **Multiply within the class.** Under the model's assumption, the combined chance is
+         $$\frac{3}{4}\times\frac{2}{3}=\frac{1}{2}.$$
+
+      The model puts the chance of seeing both clues at one half among spam emails.
+    problems:
+      [
+        nb-joint-basics,
+        nb-joint-why,
+        nb-joint-product,
+        nb-joint-absent,
+        nb-joint-duplicate,
+        nb-joint-builds,
+      ]
+  - id: nb-score-classes
+    title: "Choose the most likely class"
+    key_prereqs: [probability-basics]
+    tldr: |
+      - Each class starts with a probability before we look at the email.
+      - Multiply that starting probability by the chance of seeing the clues in that class.
+      - Predict the class with the largest score.
+      - To get probabilities, divide each score by the total of the scores.
+    explain: |
+      ### From clues to a class score
+
+      A **class score** is the chance that an email belongs to a class and shows the **evidence**, meaning the clues we saw in the new email. The score gives us a way to compare classes for that email.
+
+      Let $C$ mean the email belongs to the class and $E$ mean it shows the evidence. The **prior** $P(C)$ is the chance of the class before we see any clues. The **likelihood** $P(E\mid C)$ is the chance of the evidence within the class. The score is the product $P(C)P(E\mid C)$. For example, if one tenth of all emails are spam and half of those contain “offer,” then half of one tenth of all emails are both spam and contain “offer.” That's why we multiply.
+
+      ### Turn a class score into a probability
+
+      The **posterior** $P(C\mid E)$ is the chance of the class after we see the evidence. Suppose 5 out of 100 emails are spam with “offer” and 9 out of 100 are inbox mail with “offer.” These are the two class scores, $5/100$ and $9/100$. Every email with “offer” falls in one of those groups, so the chance of seeing it is $14/100$.
+
+      **Bayes' rule** says to divide a class score by that overall chance, $P(E)$. For spam this gives $5/14$, the fraction of emails with “offer” that are spam. The rule requires $P(E)>0$ because we cannot divide by zero.
+
+      $$P(C\mid E)=\frac{P(C)\,P(E\mid C)}{P(E)}.$$
+
+      The divisor is the same positive number for every class, so we can predict the class with the highest score. Be careful about picking the class with the higher within-class rate. In our batch, say there were 10 spam emails and 90 inbox emails. The within-class rate of “offer” is $5/10$ for spam and $9/90$ for inbox, yet the inbox score of $9/100$ beats the spam score of $5/100$.
+    worked: |
+      Let's classify an email that contains “offer” and lacks “invoice.” In this separate example, take the probabilities as given. The next step shows how to learn them from past emails.
+
+      | Class | Prior | “offer” appears given class | “invoice” is absent given class |
+      | --- | --- | --- | --- |
+      | Spam | $1/3$ | $3/4$ | $2/3$ |
+      | Inbox | $2/3$ | $1/4$ | $1/2$ |
+
+      1. **Score spam.** Multiply the spam prior by the two probabilities for spam.
+         $$\frac{1}{3}\times\frac{3}{4}\times\frac{2}{3}=\frac{1}{6}.$$
+      2. **Score inbox.** Use the inbox prior and its two probabilities.
+         $$\frac{2}{3}\times\frac{1}{4}\times\frac{1}{2}=\frac{1}{12}.$$
+      3. **Choose spam.** The spam score is higher. To find the posterior probability of spam, first add the scores to get the total chance of seeing these clues.
+         $$\frac{1}{6}+\frac{1}{12}=\frac{1}{4}.$$
+      4. **Find the probability of spam after seeing the clues.** Divide the spam score by the total.
+         $$\frac{1/6}{1/4}=\frac{2}{3}.$$
+
+      The model predicts spam with a posterior probability of two thirds.
+    problems:
+      [
+        nb-score-basics,
+        nb-score-why,
+        nb-score-posterior,
+        nb-score-rare,
+        nb-score-normalize,
+        nb-score-tickets,
+      ]
+  - id: nb-learn-counts
+    title: "Learn probabilities from counts"
+    key_prereqs: [probability-basics]
+    tldr: |
+      - Count how many labelled emails belong to each class to estimate the priors.
+      - Within each class, count how many emails have the feature value you want.
+      - Add one to the count of each possible value so an unseen value can still get a positive probability.
+    explain: |
+      ### Counting labelled emails
+
+      To learn probabilities, use training emails that come with their correct classes. This is **labelled data**. Estimate a class prior by dividing the number of emails in that class by the number of emails overall. To estimate the chance of finding a word in a class, divide the number of emails with the word in that class by the total for that class.
+
+      ### What happens when a count is zero
+
+      Suppose none of the spam emails we collected contains “invoice.” That gives an estimate of zero for the chance that “invoice” appears in spam. An email with that word would then get a spam score of zero because the score multiplies the feature probabilities. This can happen even when the other words strongly suggest spam.
+
+      **Laplace smoothing** adds one to the count of each possible feature value before converting the counts to probabilities. A word can be present or absent, so the total count goes up by two. Let $n$ be the number of emails in the class. Let $k$ be the number of those emails that have the feature value we want, such as a word being present. The smoothed estimate for that value is
+
+      $$\frac{k+1}{n+2}.$$
+
+      After adding one to each count, both counts are positive. We divide both by their new total, so the probabilities still add to one. We do this separately for each binary feature within each class.
+    worked: |
+      Let's use a new batch of training emails to estimate the spam prior and the chance that “invoice” appears given spam. Four of the emails are spam and six go to the inbox. None of the four spam emails contains “invoice.”
+
+      1. **Count the share of spam.** Four of the ten emails belong to spam.
+         $$P(\text{spam})=\frac{4}{10}=\frac{2}{5}.$$
+      2. **Give “invoice” a positive chance within spam.** Its present count rises from zero to one, and its absent count rises from four to five. The adjusted total is six.
+         $$P(\text{present}\mid\text{spam})=\frac{0+1}{4+2}=\frac{1}{6}.$$
+
+      The smoothed chance that “invoice” is absent is $5/6$. The two chances add up to one.
+    problems:
+      [
+        nb-count-basics,
+        nb-count-why,
+        nb-count-smooth,
+        nb-count-prior,
+        nb-count-absence,
+        nb-count-builds,
+      ]
+  - id: nb-python-score
+    title: "Score an email in Python"
+    key_prereqs: [probability-basics]
+    tldr: |
+      - Start the score at the class prior.
+      - For each feature, take the probability of the value the email actually has.
+      - Multiply the score by that probability and repeat for each feature.
+    explain: |
+      ### Encode words as ones and zeros
+
+      An email can be represented by a list with a $1$ for each word it contains and a $0$ for each word it lacks. For a filter that checks for “offer” and “invoice” in that order, $[1,0]$ describes an email with “offer” and no “invoice.”
+
+      For each word in a class we can store just the probability of a $1$. If that probability is $p$, the chance of a $0$ is $1-p$. One stored number gives us the chance for either value.
+
+      ### Multiply by one feature probability at a time
+
+      To score one class with code, start at the prior and multiply by a probability for each word in turn. We'll pair the list of observed ones and zeros with the list of chances of seeing a one in that class. Both lists follow the same word order. Python’s `zip` pairs the first entries, then the second entries and so on.
+
+      Use the training batch from the previous step, with four spam emails and six inbox emails. If three spam emails contain “offer” and zero contain “invoice,” the smoothed chances of finding the words are $2/3$ and $1/6$. The diagram shows how the score for $[1,0]$ changes as we use each word.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" role="img" aria-label="For the spam class, the running score starts at two fifths, becomes four fifteenths after multiplying by the chance that offer appears, and becomes two ninths after multiplying by the chance that invoice is absent.">
+        <g fill="#d4d4d4" stroke="#d4d4d4" stroke-width="2">
+          <rect x="10" y="3" width="340" height="42" rx="6"/>
+          <rect x="10" y="69" width="340" height="42" rx="6"/>
+          <rect x="10" y="135" width="340" height="42" rx="6"/>
+          <path d="M180 45v19m-6-6l6 6 6-6m-6 53v19m-6-6l6 6 6-6"/>
+        </g>
+        <g fill="#171717" font-size="17" font-family="ui-sans-serif, system-ui, sans-serif" text-anchor="middle">
+          <text x="180" y="30">Spam starts at 2/5</text>
+          <text x="180" y="96">“offer” appears: 2/5 × 2/3 = 4/15</text>
+          <text x="180" y="162">No “invoice”: 4/15 × (1 − 1/6) = 2/9</text>
+        </g>
+      </svg>
+      ```
+    worked: |
+      Let's add the inbox class. Of the six inbox emails, one contains “offer” and three contain “invoice.” After smoothing, those word probabilities are $1/4$ and $1/2$.
+
+      1. **Score the inbox class.** Subtract the chance of “invoice” from one, then use that result for the missing word.
+         $$\frac{3}{5}\times\frac{1}{4}\times\left(1-\frac{1}{2}\right)=\frac{3}{40}.$$
+      2. **Compare the classes.** The spam score from the diagram is $2/9$, which is larger. The code computes both scores from the class counts and the word counts. If neither score is larger, it reports a tie.
+
+      ```python
+      def smooth_counts(present_counts, class_size):
+          chances = []
+          for count in present_counts:
+              chances.append((count + 1) / (class_size + 2))
+          return chances
+
+      def class_score(prior, values, chances_of_one):
+          score = prior
+          for value, p_present in zip(values, chances_of_one):
+              if value == 1:
+                  score = score * p_present
+              else:
+                  score = score * (1 - p_present)
+          return score
+
+      values = [1, 0]
+      spam_score = class_score(4 / 10, values, smooth_counts([3, 0], 4))
+      inbox_score = class_score(6 / 10, values, smooth_counts([1, 3], 6))
+      if spam_score > inbox_score:
+          print("spam")
+      elif inbox_score > spam_score:
+          print("inbox")
+      else:
+          print("tie")
+      ```
+
+      In `class_score`, each pass through the loop takes the next number from `chances_of_one` and names it `p_present`. This is the chance of finding the current word in that class. The program prints `spam` because its score is higher.
+    problems:
+      [nb-code-basics, nb-code-why, nb-code-absent, nb-code-output, nb-code-reset, nb-code-tags]
+final: nb-explain
+summary: |
+  - Naive Bayes assumes that within a fixed class, the chance of the observed values together is the product of their individual chances.
+  - A class score is its prior $P(C)$ times the likelihood $P(E\mid C)$ of the observed evidence $E$ in that class. The largest score gives the prediction, and dividing a score by the total gives its posterior probability.
+  - If a binary feature value occurs $k$ times among $n$ training examples in a class, Laplace smoothing estimates its within-class probability as $(k+1)/(n+2)$.
+  - In Python, start with the class prior and multiply it by one probability per observed feature, using $1-p$ for a value of zero when $p$ is the chance of a one.
+
+  **Next:** We'll check what a model learned by comparing its performance on training data and on new data.

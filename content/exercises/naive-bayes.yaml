@@ -1,0 +1,877 @@
+concept: naive-bayes
+exercises:
+  - id: nb-joint-basics
+    type: mc
+    role: basics
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "When the email's class is known, what does Naive Bayes assume about whether two different words appear?"
+    options:
+      - {
+          id: "a",
+          text: "Seeing one word leaves the chance of the other unchanged.",
+          correct: true,
+          feedback: "The assumption applies to the features while the class is fixed.",
+        }
+      - {
+          id: "b",
+          text: "Seeing one word makes both words equally likely.",
+          correct: false,
+          feedback: "The two words can have different probabilities within the class.",
+        }
+      - {
+          id: "c",
+          text: "Seeing one word makes every class equally likely.",
+          correct: false,
+          feedback: "An observed word can have different rates in different classes.",
+        }
+    solution: "Fix the class first. Within that class, learning whether one word appears leaves the probability of the other word unchanged."
+
+  - id: nb-joint-why
+    type: mc
+    role: practice
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 0.5
+    lesson_only: true
+    prompt: "Why do both probabilities in the worked example come from spam emails?"
+    options:
+      - {
+          id: "a",
+          text: "The calculation has already predicted that the email is spam.",
+          correct: false,
+          feedback: "This calculation estimates the chance of the clues within one class.",
+        }
+      - {
+          id: "b",
+          text: "The calculation asks how often the clues occur within spam.",
+          correct: true,
+        }
+      - {
+          id: "c",
+          text: "The model reuses the spam rates for every class.",
+          correct: false,
+          feedback: "The model uses each class's own rates.",
+        }
+    solution: "We're finding the chance of both clues given spam, so the two probabilities must both be for spam."
+
+  - id: nb-joint-product
+    type: numeric
+    role: practice
+    dimension: math
+    difficulty: 2
+    est_minutes: 1.5
+    prompt: "Among archived support chats, the probabilities of containing “refund” and “receipt” are ${{= a}}/10$ and ${{= b}}/10$, respectively. What probability does Naive Bayes give to both words appearing, given that a chat is archived?"
+    params: { "a": { "min": 2, "max": 4 }, "b": { "min": 5, "max": 8 } }
+    answer_expr: "a * b / 100"
+    tolerance: { abs: 0.000001 }
+    common_wrong:
+      - {
+          "answer_expr": "(a + b) / 10",
+          "category": "math_error",
+          feedback: "Multiply the two chances to find the joint chance within the class.",
+        }
+    solution: "Multiply the two within-class chances to get ${{= a}}/10 \\times {{= b}}/10={{= a * b / 100}}$."
+
+  - id: nb-joint-absent
+    type: numeric
+    role: practice
+    dimension: math
+    difficulty: 2
+    est_minutes: 1
+    prompt: "Among spam emails, the chance that “offer” appears is $0.5$ and the chance that “trial” appears is $0.2$. What probability does Naive Bayes give to “offer” appearing and “trial” being absent, given spam?"
+    answer: 0.4
+    tolerance: { abs: 0.000001 }
+    solution: "The chance that “trial” is absent is $1-0.2=0.8$. The product for the two observed values is $0.5\\times0.8=0.4$."
+
+  - id: nb-joint-duplicate
+    type: mc
+    role: practice
+    dimension: conceptual
+    difficulty: 2
+    est_minutes: 1
+    prompt: "An inbox filter stores two features. Both use the exact same check for “invoice.” What problem can this cause in Naive Bayes?"
+    options:
+      - {
+          id: "a",
+          text: "The model gives both classes the same prior.",
+          correct: false,
+          feedback: "The prior depends on how common each class is.",
+        }
+      - {
+          id: "b",
+          text: "The model treats one observation as two pieces of evidence.",
+          correct: true,
+        }
+      - {
+          id: "c",
+          text: "The model estimates the two rates from different classes.",
+          correct: false,
+          feedback: "Each class still uses its own rate for both features.",
+        }
+    solution: "Both features report the same observation, so the model multiplies the same information twice."
+
+  - id: nb-joint-builds
+    type: numeric
+    role: practice
+    dimension: math
+    difficulty: 3
+    est_minutes: 1
+    prompt: "For a failed software build, the chances of a timeout, a retry and a passing cache check are $0.4$, $0.5$ and $0.7$, respectively. What probability does Naive Bayes give to all three clues, a timeout, a retry and no passing cache check, given a failed build?"
+    answer: 0.06
+    tolerance: { abs: 0.000001 }
+    solution: "The chance of no passing cache check is $1-0.7=0.3$. The three factors give $0.4\\times0.5\\times0.3=0.06$."
+
+  - id: nb-score-basics
+    type: mc
+    role: basics
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "For a fixed email, which quantity can a Naive Bayes filter compare across classes to pick its prediction?"
+    options:
+      - {
+          id: "a",
+          text: "The prior times the chance of the clues in the class.",
+          correct: true,
+          feedback: "This product gives the score for one class.",
+        }
+      - {
+          id: "b",
+          text: "The prior plus the chance of the clues in the class.",
+          correct: false,
+          feedback: "The chance that the class and the clues occur together comes from multiplying.",
+        }
+      - {
+          id: "c",
+          text: "The prior times the chance of the clues across all classes.",
+          correct: false,
+          feedback: "Use the probability of the clues within the class being scored.",
+        }
+    solution: "The product gives the class score. Dividing every score by the same positive total preserves their order."
+
+  - id: nb-score-why
+    type: mc
+    role: practice
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 0.5
+    lesson_only: true
+    prompt: "Why does the worked example add the spam and inbox scores before finding the probability of spam?"
+    options:
+      - {
+          id: "a",
+          text: "The sum gives the chance that any email is spam.",
+          correct: false,
+          feedback: "The spam prior already gives the chance of spam before seeing the words.",
+        }
+      - {
+          id: "b",
+          text: "The sum gives the chance of seeing the clues in either class.",
+          correct: true,
+        }
+      - {
+          id: "c",
+          text: "The sum gives the chance of seeing the clues within spam.",
+          correct: false,
+          feedback: "The chance within spam comes from multiplying the two spam feature probabilities.",
+        }
+    solution: "The scores cover all the ways to see the clues, so their sum gives the overall chance of the clues."
+
+  - id: nb-score-posterior
+    type: numeric
+    role: practice
+    dimension: math
+    difficulty: 2
+    est_minutes: 1.5
+    prompt: "A mail model uses only the spam and inbox classes. The spam prior is $0.2$. The chance of seeing “deal” given spam is ${{= a}}/10$, and given inbox mail it is ${{= b}}/10$. After seeing “deal,” what probability does the model assign to spam? Round to three decimal places."
+    params: { "a": { "min": 5, "max": 8 }, "b": { "min": 1, "max": 3 } }
+    answer_expr: "round(a / (a + 4 * b), 3)"
+    tolerance: { abs: 0.000001 }
+    common_wrong:
+      - {
+          "answer_expr": "round(a / 50, 3)",
+          "category": "math_error",
+          feedback: "That is the spam score. Divide it by the sum of the two scores.",
+        }
+    solution: "The spam score is $0.2 \\times {{= a}}/10$ and the inbox score is $0.8 \\times {{= b}}/10$. Dividing the spam score by their sum gives ${{= round(a / (a + 4 * b), 3)}}$."
+
+  - id: nb-score-rare
+    type: mc
+    role: practice
+    dimension: conceptual
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A spam filter learns that “claim” is more common within spam than within inbox mail. What could still make it predict inbox for an email containing the word, if that's its only feature?"
+    options:
+      - {
+          id: "a",
+          text: "The inbox prior is large enough to outweigh its lower feature probability.",
+          correct: true,
+        }
+      - {
+          id: "b",
+          text: "The divisor for inbox mail is smaller than the divisor for spam.",
+          correct: false,
+          feedback: "Both classes use the same divisor, the overall chance of the clues.",
+        }
+      - {
+          id: "c",
+          text: "The spam feature probability is larger than the spam prior.",
+          correct: false,
+          feedback: "The prediction compares products across classes. This comparison only uses factors within spam.",
+        }
+    solution: "The prior is one factor of the score, so it can change which class has the larger product."
+
+  - id: nb-score-normalize
+    type: numeric
+    role: practice
+    dimension: math
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A mail filter scores the classes work, personal and spam at $0.12$, $0.02$ and $0.06$ after seeing an email's words. What is the posterior probability for work?"
+    answer: 0.6
+    tolerance: { abs: 0.000001 }
+    solution: "The scores total $0.20$. Divide the work score by that total to get $0.12/0.20=0.6$."
+
+  - id: nb-score-tickets
+    type: numeric
+    role: practice
+    dimension: math
+    difficulty: 3
+    est_minutes: 1
+    prompt: "A ticket classifier uses billing and technical as its only classes, with a billing prior of one quarter. In billing tickets, “charge” and “plan” each appear with probability $0.6$. In technical tickets, “charge” appears with probability $0.2$ and “plan” with probability $0.6$. What is the Naive Bayes posterior probability of billing for a ticket containing both words?"
+    answer: 0.5
+    tolerance: { abs: 0.000001 }
+    solution: "The billing score is $0.25\\times0.6\\times0.6=0.09$ and the technical score is $0.75\\times0.2\\times0.6=0.09$. The billing score is half of their total."
+
+  - id: nb-count-basics
+    type: mc
+    role: basics
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "You want to estimate the chance of seeing “trial” given spam before smoothing. Which fraction should you use?"
+    options:
+      - {
+          id: "a",
+          text: "Spam emails with “trial” divided by all emails with “trial”.",
+          correct: false,
+          feedback: "That gives the chance of spam given “trial”.",
+        }
+      - {
+          id: "b",
+          text: "Spam emails with “trial” divided by all emails.",
+          correct: false,
+          feedback: "That estimates the chance of spam and “trial” occurring together in the full data.",
+        }
+      - {
+          id: "c",
+          text: "Spam emails with “trial” divided by all spam emails.",
+          correct: true,
+          feedback: "The condition tells us to count within spam.",
+        }
+    solution: "The condition is spam, so the denominator counts all the spam emails."
+
+  - id: nb-count-why
+    type: mc
+    role: practice
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 0.5
+    lesson_only: true
+    prompt: "Why does the spam count in the denominator go up by two when we smooth the “invoice” probability in the worked example?"
+    options:
+      - {
+          id: "a",
+          text: "We add one count for spam and one for inbox.",
+          correct: false,
+          feedback: "This calculation only uses the spam class.",
+        }
+      - { id: "b", text: "We add one count for present and one for absent.", correct: true }
+      - {
+          id: "c",
+          text: "We add one count for “offer” and one for “invoice”.",
+          correct: false,
+          feedback: "This calculation only uses the “invoice” feature.",
+        }
+    solution: "Within spam, “invoice” has two possible values, and each gets one extra count."
+
+  - id: nb-count-smooth
+    type: numeric
+    role: practice
+    dimension: math
+    difficulty: 2
+    est_minutes: 1.5
+    prompt: "In a training set, {{= k}} of 8 spam emails contain “upgrade”, and 5 of 12 inbox emails contain it. What is the Laplace-smoothed probability of “upgrade” appearing given spam?"
+    params: { "k": { "min": 1, "max": 3 } }
+    answer_expr: "(k + 1) / 10"
+    tolerance: { abs: 0.000001 }
+    common_wrong:
+      - {
+          "answer_expr": "k / 8",
+          "category": "math_error",
+          feedback: "That is the original fraction. The two feature counts each increase by one.",
+        }
+    solution: "Add one to each of the two feature counts within spam. The present count becomes ${{= k + 1}}$, and dividing by the new total of 10 gives ${{= (k + 1) / 10}}$."
+
+  - id: nb-count-prior
+    type: numeric
+    role: practice
+    dimension: math
+    difficulty: 2
+    est_minutes: 1
+    prompt: "Of 25 training emails, 10 are labelled spam. Three spam emails and six inbox emails contain “deal”. What prior does the observed class share give to spam?"
+    answer: 0.4
+    tolerance: { abs: 0.000001 }
+    solution: "Before looking at any words, the fraction of training emails labelled spam is $10/25=0.4$."
+
+  - id: nb-count-absence
+    type: numeric
+    role: practice
+    dimension: math
+    difficulty: 2
+    est_minutes: 1
+    prompt: "In six spam training emails, “bonus” appears in five. In ten inbox training emails, it appears in four. What is the Laplace-smoothed probability of “bonus” being absent, given spam?"
+    answer: 0.25
+    tolerance: { abs: 0.000001 }
+    solution: "One spam email lacks “bonus”. After adding one to each value's count, the absent count is two out of eight, or $0.25$."
+
+  - id: nb-count-builds
+    type: numeric
+    role: practice
+    dimension: math
+    difficulty: 3
+    est_minutes: 1
+    prompt: "A classifier trains on six failed builds and six successful builds. All six failed builds and two successful builds retried a test. What score does Naive Bayes give to failure for a build that did not retry? Retry status is the only feature. Use Laplace-smoothed feature probabilities and the observed class shares."
+    answer: 0.0625
+    tolerance: { abs: 0.000001 }
+    solution: "The failure prior is $6/12=1/2$, and the smoothed chance of no retry given failure is $(0+1)/(6+2)=1/8$. The product is $1/2\\times1/8=1/16$."
+
+  - id: nb-code-basics
+    type: mc
+    role: basics
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "You are coding a Naive Bayes score. What should the running score hold just before your loop reads the first feature?"
+    options:
+      - {
+          id: "a",
+          text: "The probability of the first feature value.",
+          correct: false,
+          feedback: "The first pass of the loop will multiply by that factor.",
+        }
+      - {
+          id: "b",
+          text: "The prior probability of the class being scored.",
+          correct: true,
+          feedback: "This keeps one prior in the final product.",
+        }
+      - {
+          id: "c",
+          text: "The total of the final scores across classes.",
+          correct: false,
+          feedback: "That total is only available after scoring every class.",
+        }
+    solution: "Start with the prior and let each loop pass supply one feature factor."
+
+  - id: nb-code-why
+    type: mc
+    role: practice
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 0.5
+    lesson_only: true
+    prompt: "Why does the worked example run the line under `else` when it scores “invoice”?"
+    options:
+      - {
+          id: "a",
+          text: "The email lacks “invoice”, so the code uses its chance of absence.",
+          correct: true,
+        }
+      - {
+          id: "b",
+          text: "The stored probability for “invoice” is below one half.",
+          correct: false,
+          feedback: "The branch depends on the observed value.",
+        }
+      - {
+          id: "c",
+          text: "The code enters that branch after using the first probability.",
+          correct: false,
+          feedback: "The branch depends on whether the current word appears, regardless of how many features have been read.",
+        }
+    solution: "The observed value for “invoice” is zero, so the code multiplies by the chance of zero."
+
+  - id: nb-code-absent
+    type: code_complete
+    role: practice
+    dimension: implementation
+    difficulty: 2
+    est_minutes: 1
+    prompt: "Complete the Python expression for `chance` when a word is absent. The variable `p` gives the probability that the word appears in the class being scored."
+    code: |
+      if present == 1:
+          chance = p
+      else:
+          chance = ____
+      score = score * chance
+    accept: ["1 - p", "(1 - p)", "1.0 - p", "(1.0 - p)"]
+    solution: "Presence and absence make up the whole distribution, so enter `1 - p`."
+
+  - id: nb-code-output
+    type: code_read
+    role: practice
+    dimension: implementation
+    difficulty: 2
+    est_minutes: 1
+    prompt: "What number does the score code print? In `values`, zero marks a word's absence and one marks its presence. In `rates`, each entry gives the chance the word appears within the class. The starting `score` is the class prior."
+    code: |
+      values = [0, 1]
+      rates = [0.2, 0.5]
+      score = 0.5
+      for value, p in zip(values, rates):
+          if value == 1:
+              score = score * p
+          else:
+              score = score * (1 - p)
+      print(score)
+    answer: 0.2
+    tolerance: { abs: 0.000001 }
+    solution: "The code uses $0.8$ for the first value and $0.5$ for the second. The product is $0.5\\times0.8\\times0.5=0.2$."
+
+  - id: nb-code-reset
+    type: debug
+    role: practice
+    dimension: implementation
+    difficulty: 2
+    est_minutes: 1
+    prompt: "The code should return a class score. The variable `prior` is the class prior and `chances` holds the probabilities of the observed values within the class. Select the faulty line and its replacement."
+    code: |
+      def class_score(prior, chances):
+          score = prior
+          for chance in chances:
+              score = prior * chance
+          return score
+    buggy_line: 4
+    fix_options:
+      - { id: "a", text: "score = chance * score", correct: true }
+      - {
+          id: "b",
+          text: "score = chance + score",
+          correct: false,
+          feedback: "The observed values contribute as a product.",
+        }
+      - {
+          id: "c",
+          text: "score = score * prior",
+          correct: false,
+          feedback: "This repeats the prior and skips the current feature.",
+        }
+    solution: "Use the running score in the product. Starting from the prior on every pass discards the factors from earlier passes."
+
+  - id: nb-code-tags
+    type: code_read
+    role: practice
+    dimension: implementation
+    difficulty: 3
+    est_minutes: 1
+    prompt: "An incident report can be tagged access or outage. The list `values` says whether it contains “login” and “error” in that order. Each call passes a class prior and that class's rates for the words appearing. What tag does this code print?"
+    code: |
+      def class_score(prior, values, rates):
+          score = prior
+          for value, p in zip(values, rates):
+              if value == 1:
+                  score = score * p
+              else:
+                  score = score * (1 - p)
+          return score
+
+      values = [1, 0]
+      access = class_score(0.4, values, [0.5, 0.2])
+      outage = class_score(0.6, values, [0.4, 0.5])
+      if access > outage:
+          print("access")
+      else:
+          print("outage")
+    accept: ["access", "'access'", '"access"']
+    solution: "The access score is $0.4\\times0.5\\times0.8=0.16$, and the outage score is $0.6\\times0.4\\times0.5=0.12$, so the code prints `access`."
+
+  - id: nb-joint-explain
+    type: explain
+    role: recall
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 1
+    knowledge_point: nb-within-class
+    prompt: "In one or two sentences, what does conditional independence within a class say about the features, and how does it let Naive Bayes calculate their chance together?"
+    rubric:
+      - {
+          id: "fixed-class",
+          criterion: "Explain that once the class is fixed, learning other feature values leaves a feature's probability unchanged.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: "product",
+          criterion: "Describe multiplying the observed feature probabilities within that class.",
+          weight: 1,
+          required: true,
+        }
+    exemplar: "Once you fix the class, knowing one or more other feature values leaves a feature's probability unchanged. To find the chance of the observed values together within that class, multiply their individual probabilities within the class."
+    solution: "Once you fix the class, knowing one or more other feature values leaves a feature's probability unchanged. To find the chance of the observed values together within that class, multiply their individual probabilities within the class."
+
+  - id: nb-joint-recall
+    type: mc
+    role: recall
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 0.5
+    knowledge_point: nb-within-class
+    prompt: "The chance of seeing “sale” in an email differs between the spam and inbox classes. How does that fact relate to the model's conditional independence assumption?"
+    options:
+      - {
+          id: "a",
+          text: "It fits the assumption, since rates can vary across classes.",
+          correct: true,
+        }
+      - {
+          id: "b",
+          text: "It breaks the assumption, since a feature must have one rate overall.",
+          correct: false,
+          feedback: "The model estimates a feature probability for each class.",
+        }
+      - {
+          id: "c",
+          text: "It proves the assumption, since the classes have different rates.",
+          correct: false,
+          feedback: "To check the assumption, look at how features occur together within a fixed class.",
+        }
+    solution: "The assumption is about relationships between features once the class is fixed. It allows a single feature to have different rates across classes."
+
+  - id: nb-joint-formula
+    type: expression
+    role: recall
+    dimension: math
+    difficulty: 1
+    est_minutes: 0.5
+    knowledge_point: nb-within-class
+    prompt: "Within one class, two observed feature values have individual probabilities `a` and `b`. Under the Naive Bayes assumption, type the expression for their chance of occurring together. Type `*` for multiplication."
+    answer: "a*b"
+    variables: { "a": [0.1, 0.8], "b": [0.1, 0.8] }
+    solution: "Multiply the two probabilities from within that class."
+
+  - id: nb-score-explain
+    type: explain
+    role: recall
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 1
+    knowledge_point: nb-score-classes
+    prompt: "In one or two sentences, how do you get a Naive Bayes class score, and how do you turn it into the posterior probability of the class?"
+    rubric:
+      - {
+          id: "class-score",
+          criterion: "Describe multiplying the prior by the likelihood of the observed features in the class.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: "posterior",
+          criterion: "Describe dividing that score by the total of all class scores.",
+          weight: 1,
+          required: true,
+        }
+    exemplar: "Multiply the prior by the chance of the observed features given the class. Divide that score by the total of all the class scores to get the posterior."
+    solution: "Multiply the prior by the chance of the observed features given the class. Divide that score by the total of all the class scores to get the posterior."
+
+  - id: nb-score-recall
+    type: mc
+    role: recall
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 0.5
+    knowledge_point: nb-score-classes
+    prompt: "A mail filter reports the probability that an email is spam after seeing its words. Which quantity has it reported?"
+    options:
+      - {
+          id: "a",
+          text: "The prior for spam.",
+          correct: false,
+          feedback: "The prior applies before seeing any words.",
+        }
+      - {
+          id: "b",
+          text: "The likelihood within spam.",
+          correct: false,
+          feedback: "The likelihood asks how likely the words are among spam emails.",
+        }
+      - { id: "c", text: "The posterior for spam.", correct: true }
+    solution: "The posterior describes the updated probability of the class after seeing the evidence."
+
+  - id: nb-score-formula
+    type: expression
+    role: recall
+    dimension: math
+    difficulty: 1
+    est_minutes: 0.5
+    knowledge_point: nb-score-classes
+    prompt: "An email has two possible classes. The score for spam is `s` and the score for inbox is `i`. Both scores are positive. Type the expression for the posterior probability of spam."
+    answer: "s/(s+i)"
+    variables: { "s": [0.01, 0.4], "i": [0.01, 0.4] }
+    solution: "The spam posterior is the spam score divided by the sum of the two scores."
+
+  - id: nb-count-explain
+    type: explain
+    role: recall
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 1
+    knowledge_point: nb-learn-counts
+    prompt: "In one or two sentences, what does Laplace smoothing change about the two counts for a feature, and what problem does this fix?"
+    rubric:
+      - {
+          id: "add-counts",
+          criterion: "Say that the count of each possible value in the class goes up by one.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: "zero-score",
+          criterion: "Explain that this gives unseen values a positive probability, preventing a zero factor in the score.",
+          weight: 1,
+          required: true,
+        }
+    exemplar: "Add one to the count of each possible value within the class. This gives a positive estimate to an unseen value, so it doesn't make the whole class score zero."
+    solution: "Add one to the count of each possible value within the class. This gives a positive estimate to an unseen value, so it doesn't make the whole class score zero."
+
+  - id: nb-count-recall
+    type: mc
+    role: recall
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 0.5
+    knowledge_point: nb-learn-counts
+    prompt: "In the training emails labelled spam, a certain word appears every time. The filter uses Laplace smoothing. What does the model learn about the chance of that word appearing given spam?"
+    options:
+      - {
+          id: "a",
+          text: "It is one, because the word appears every time.",
+          correct: false,
+          feedback: "Smoothing gives absence a positive count, so presence has probability below one.",
+        }
+      - { id: "b", text: "It is below one, because absence gets a positive count.", correct: true }
+      - {
+          id: "c",
+          text: "It is one half, because present and absent are both possible.",
+          correct: false,
+          feedback: "Smoothing adds one to each count. It does not make unequal counts equal.",
+        }
+    solution: "A word that has always appeared still has an absent count of one after smoothing, so the chance that it appears is below one."
+
+  - id: nb-count-formula
+    type: expression
+    role: recall
+    dimension: math
+    difficulty: 1
+    est_minutes: 0.5
+    knowledge_point: nb-learn-counts
+    prompt: "A class contains `n` training emails, and a particular two-valued feature is present in `k` of those emails. Type the Laplace-smoothed probability that the feature is present given the class."
+    answer: "(k+1)/(n+2)"
+    variables: { "k": [0, 5], "n": [5, 20] }
+    solution: "Add one to the count of the value and two to the total for the class."
+
+  - id: nb-code-explain
+    type: explain
+    role: recall
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 1
+    knowledge_point: nb-python-score
+    prompt: "Your Python classifier stores the probability of value one for every feature in a class. In one or two sentences, how do you start the score, and what factor do you multiply in for an observed zero?"
+    rubric:
+      - {
+          id: "initial-score",
+          criterion: "Say that the running score starts at the class prior.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: "zero-factor",
+          criterion: "Say that an observed zero contributes one minus the stored probability.",
+          weight: 1,
+          required: true,
+        }
+    exemplar: "Start the score at the class prior. A zero contributes one minus the stored probability because the two values exhaust the possible outcomes."
+    solution: "Start the score at the class prior. A zero contributes one minus the stored probability because the two values exhaust the possible outcomes."
+
+  - id: nb-code-recall
+    type: mc
+    role: recall
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 0.5
+    knowledge_point: nb-python-score
+    prompt: "A Python scorer stores probabilities only for the value one. The next feature has an observed value of zero. Which number should the loop use as its next factor?"
+    options:
+      - {
+          id: "a",
+          text: "The probability of one within the current class.",
+          correct: false,
+          feedback: "That probability applies when the observed value is one.",
+        }
+      - {
+          id: "b",
+          text: "The probability of zero across all classes.",
+          correct: false,
+          feedback: "Use the probability within the class being scored.",
+        }
+      - { id: "c", text: "The probability of zero within the current class.", correct: true }
+    solution: "A zero contributes the probability of zero within the class, which is one minus the stored rate for one."
+
+  - id: nb-code-formula
+    type: expression
+    role: recall
+    dimension: math
+    difficulty: 1
+    est_minutes: 0.5
+    knowledge_point: nb-python-score
+    prompt: "In a Naive Bayes scoring loop, `s` is the score before the next feature, and `p` is the probability of that feature being one within the class. The observed value is zero. Type the updated score. Type `*` for multiplication."
+    answer: "s*(1-p)"
+    variables: { "s": [0.01, 0.8], "p": [0.1, 0.9] }
+    solution: "Multiply the running score by one minus the stored probability of value one."
+
+  - id: nb-review-within
+    type: mc
+    role: review
+    dimension: conceptual
+    difficulty: 2
+    est_minutes: 1
+    prompt: "You have enough training emails to compare word rates for spam. In which case does multiplying the two individual probabilities give the true chance of seeing both words within spam?"
+    options:
+      - { id: "a", text: "The words are independent within the spam class.", correct: true }
+      - {
+          id: "b",
+          text: "The words are independent across all the training mail.",
+          correct: false,
+          feedback: "Overall independence does not guarantee independence within spam.",
+        }
+      - {
+          id: "c",
+          text: "The words have equal rates within the spam class.",
+          correct: false,
+          feedback: "Equal rates say nothing about how often the words appear together.",
+        }
+    solution: "The product applies when knowing about one word leaves the chance of the other word unchanged within the class."
+
+  - id: nb-review-rank
+    type: mc
+    role: review
+    dimension: conceptual
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A filter assigns one positive score to each of its three possible classes for an email. What happens to the ranking when it converts all three scores to posterior probabilities?"
+    options:
+      - { id: "a", text: "The ranking stays the same for all three classes.", correct: true }
+      - {
+          id: "b",
+          text: "The ranking reverses for the classes at the ends.",
+          correct: false,
+          feedback: "A common positive divisor preserves the order.",
+        }
+      - {
+          id: "c",
+          text: "The largest class loses its lead if its score is below one half.",
+          correct: false,
+          feedback: "The probability scale changes, but the former largest score is still largest after the division.",
+        }
+    solution: "All scores are divided by the same positive total, so every comparison has the same result."
+
+  - id: nb-review-score
+    type: numeric
+    role: review
+    dimension: math
+    difficulty: 3
+    est_minutes: 1
+    prompt: "A classifier has only two labels, urgent and routine. The urgent prior is $0.4$. In urgent alerts, “down” and “retry” appear with probabilities $0.5$ and $0.2$, respectively. For an alert that contains “down” but lacks “retry”, what is its Naive Bayes score for urgent?"
+    answer: 0.16
+    tolerance: { abs: 0.000001 }
+    solution: "Within urgent alerts, the chance of no “retry” is $0.8$. The urgent score is $0.4\\times0.5\\times0.8=0.16$."
+
+  - id: nb-review-zero
+    type: numeric
+    role: review
+    dimension: math
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A training set has 18 inbox emails and 12 spam emails. “Quota” occurs in all 18 inbox emails and in 8 spam emails. After Laplace smoothing, what is the probability of “quota” being absent given inbox?"
+    answer: 0.05
+    tolerance: { abs: 0.000001 }
+    solution: "The inbox absent count is zero, so the adjusted count is one out of $18+2=20$. This gives $0.05$."
+
+  - id: nb-review-loop
+    type: code_complete
+    role: review
+    dimension: implementation
+    difficulty: 2
+    est_minutes: 1
+    prompt: "Complete the update so the function scores a report for one class. Here `prior` is the class prior and `chances` contains the probabilities of the report's observed values within the class."
+    code: |
+      def score_class(prior, chances):
+          score = prior
+          for chance in chances:
+              score = ____
+          return score
+    accept: ["score * chance", "chance * score", "(score * chance)", "(chance * score)"]
+    solution: "Multiply the running score by `chance` on each pass to keep the prior and all the factors."
+
+  - id: nb-review-code-prob
+    type: code_read
+    role: review
+    dimension: implementation
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A filter stores `p` as the chance that “invoice” appears given inbox. For an inbox class prior of $0.5$, what score does this code print for an email with no “invoice” and no other features?"
+    code: |
+      p = 0.3
+      score = 0.5
+      value = 0
+      if value == 1:
+          score = score * p
+      else:
+          score = score * (1 - p)
+      print(score)
+    answer: 0.35
+    tolerance: { abs: 0.000001 }
+    solution: "The observed zero uses $1-0.3=0.7$, so the score is $0.5\\times0.7=0.35$."
+
+  - id: nb-explain
+    type: explain
+    role: core
+    dimension: conceptual
+    difficulty: 2
+    est_minutes: 2
+    prompt: "In a few sentences, explain what Naive Bayes assumes within each class, how it chooses a class for a new email, and how it keeps an unseen feature value from making the class score zero."
+    rubric:
+      - {
+          id: "assumption",
+          criterion: "Explain the within-class independence assumption.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: "prediction",
+          criterion: "Describe multiplying the prior and the observed feature probabilities for each class and choosing the largest score.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: "smoothing",
+          criterion: "Describe adding one to each possible value's count within a class so unseen values receive positive probabilities.",
+          weight: 1,
+          required: true,
+        }
+    exemplar: "Within a class it assumes that learning other feature values leaves each feature probability unchanged. It multiplies the prior by the individual probabilities of the observed values within each class, then picks the class with the highest score. With Laplace smoothing it adds one to the count for every possible feature value within the class, giving an unseen value a positive probability."
+    solution: "Within a class it assumes that learning other feature values leaves each feature probability unchanged. It multiplies the prior by the individual probabilities of the observed values within each class, then picks the class with the highest score. With Laplace smoothing it adds one to the count for every possible feature value within the class, giving an unseen value a positive probability."
