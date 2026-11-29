@@ -390,7 +390,15 @@ exercises:
       counts = {}
       for label in labels:
           counts[label] = ____ + 1
-    accept: ["counts.get(label, 0)"]
+    accept:
+      [
+        "counts.get(label, 0)",
+        "(counts.get(label, 0))",
+        "((counts.get(label, 0)))",
+        "counts.get((label), 0)",
+        "counts.get(label, (0))",
+        "counts.get((label), (0))",
+      ]
     solution: "Use `counts.get(label, 0)` to read that label's count, starting from zero when it first appears."
   - id: ttr-review-vote-reset
     dimension: implementation
