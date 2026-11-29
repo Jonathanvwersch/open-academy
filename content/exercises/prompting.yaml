@@ -422,7 +422,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A candidate answer has two tokens. After the prompt, a language model gives its first token probability {{=a/10}}, and then its second token probability {{=b/10}}. What is the answer's per-token score, the average natural logarithm of its token probabilities? Give two decimal places."
+    prompt: "A candidate answer has two tokens. After the prompt, a language model gives its first token probability {{=a/10}}, and then its second token probability {{=b/10}}. What is the answer's per-token score, using natural logarithms? Give two decimal places."
     params:
       a: { min: 2, max: 9, step: 1 }
       b: { min: 2, max: 9, step: 1 }
