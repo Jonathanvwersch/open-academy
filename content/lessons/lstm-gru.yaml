@@ -250,7 +250,7 @@ knowledge_points:
 
       ### The share given to the old state
 
-      The **update gate** $z_t$ uses the same sigmoid formula as the reset gate with its own weights and bias. It sets how much of the old state to keep in the blend. The candidate gets the remaining share.
+      The **update gate** $z_t$ uses the same sigmoid formula as the reset gate with its own weights and bias. It sets how much of the old state to keep in the blend. The candidate gets the remaining share. Goodfellow and Cho et al. use the update gate for the old state's share, while some GRU write-ups use it for the candidate's share.
 
       $$h_t=z_t h_{t-1}+(1-z_t)\tilde h_t.$$
 
