@@ -453,7 +453,7 @@ exercises:
           text: "Random spoken words, while their speakers stay in training",
           correct: false,
           category: misapplied_technique,
-          feedback: "Holding out words tests new words; it does not keep speakers separate.",
+          feedback: "Other recordings can still contain the same words from the same speakers. This split does not test new voices.",
         }
     solution: "Hold out several speakers and keep every recording from them out of training. The test then estimates performance on voices the model has not heard."
   - id: ttsp-which-set-fit
