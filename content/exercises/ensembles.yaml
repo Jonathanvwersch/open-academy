@@ -225,7 +225,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: "Two bagged regression trees predict build time in seconds. In tree 1 two splits on the number of changed files lower the sum of squared training errors by 4 and 8. Tree 2 never splits on that feature. What is its feature importance score in seconds squared?"
+    prompt: "Two bagged regression trees predict build time in seconds. In tree 1 two splits on the number of changed files lower the sum of squared training errors by 4 and 8. Tree 2 never splits on that feature. If importance is the mean reduction in the sum of squared training errors due to the feature across both trees, what is its score in seconds squared?"
     answer: 6
     tolerance: { abs: 0 }
     solution: "Sum the decreases for each tree, then average over both trees: $(4+8+0)/2=6$ seconds squared."
