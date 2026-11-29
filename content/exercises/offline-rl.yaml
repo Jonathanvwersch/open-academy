@@ -273,7 +273,7 @@ exercises:
     difficulty: 3
     est_minutes: 1
     prompt: "An autocomplete policy picks suggestions with large estimated returns that rarely appear in its training log. What change would a conservative Q-learning approach make?"
-    solution: "CQL adds a term that pushes Q estimates for actions the learner considers down relative to estimates for actions taken in the log."
+    solution: "CQL penalises high Q estimates for possible actions relative to actions taken in the log."
     options:
       - {
           "id": "a",

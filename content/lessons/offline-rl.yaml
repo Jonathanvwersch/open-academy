@@ -8,7 +8,7 @@ recap:
 where_this_fits: |
   ### What is offline RL?
 
-  **Offline reinforcement learning** learns a policy using only a fixed dataset of past interactions. It aims to maximise expected return, the average return the policy would earn over many runs.
+  **Offline reinforcement learning** learns a policy using only a fixed dataset of past interactions. It aims to maximise expected return, the average return we'd get by using the policy again and again.
 
   Suppose you want to improve a support chatbot using conversations it already had. Its dataset is a log of replies and what happened after them. It can show which replies led to resolved requests, but it gives you little evidence for the value of a reply the chatbot rarely used.
 knowledge_points:
@@ -22,19 +22,19 @@ knowledge_points:
     explain: |
       ### What the log can tell us
 
-      In offline RL, the learner trains on a fixed log. Each row records a **transition**: the state, the action taken, the reward and the next state. The rule that chose the logged actions is the **behaviour policy**. The learner can read a row again to update its estimates without taking the action again.
+      In offline RL, the learner trains on a fixed log. Each row shows the state, which action was taken, what it earned and where it led. That's one **transition**. The **behaviour policy**, also called the **logging policy**, chose the actions in the log. The learner can reread a row without taking the action again.
 
       Imagine a support chatbot. In a new conversation it can ask for details, which earns no immediate reward and moves the conversation to a state called “details received”. The log shows what happened when the bot sent a help link from that state. It has no examples of sending an account form there.
 
-      ### An untried reply can raise the Q-learning target
+      ### A reply missing from the log can raise the Q-learning target
 
       The Q-learning target $y$ for a transition adds the logged reward $r$ to the discounted largest estimated action value $Q(s',a')$ at the next state $s'$. Here $a'$ runs over the available next actions, and $\gamma$ is the discount factor.
 
       $$y=r+\gamma\max_{a'}Q(s',a').$$
 
-      If the transition ends the episode, the target is just the logged reward $r$.
+      An **episode** goes from the start of a task to its end. Here it's one chat. If a transition ends the chat, the target is just the logged reward $r$.
 
-      At “details received”, the chatbot's current Q estimates are $4$ for the help link and $10$ for the account form. There are no logged outcomes for sending the form in this state. Asking for details takes the chatbot to “details received”, so the larger estimate, $10$, raises the target for asking for details.
+      Suppose both estimates at “details received” started at $10$. The logged outcomes brought the help link's estimate down to $4$. The form's estimate stayed at $10$ because the log never shows it being sent there. Asking for details leads to that state, so the form's higher estimate raises the target for asking for details.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 150" aria-label="Ask for details earns zero and leads to details received. At details received the help link is logged and scores 4, and the account form is unlogged and scores 10. The maximum uses 10.">
@@ -54,7 +54,7 @@ knowledge_points:
 
       ### How a new policy shifts what we see
 
-      **Distribution shift** is a difference between how often states or actions occur in the log and how often they occur under the policy we want to use. The account form shows why this matters during training. The maximum picks its score even though the chatbot never sent the form in that state in the log. After deployment, the form could also lead to conversation states that rarely appeared in the log. Reading the same rows again won't show how customers would respond to the form.
+      **Distribution shift** is a difference between how often states or actions occur in the log and how often they occur under the policy we want to use. The maximum picks the form's score even though the log has no outcomes for it there. When the trained chatbot starts answering real requests, sending the form could also lead to states that rarely appeared in the log.
     worked: |
       Let's work out the target for asking for details with a discount factor of $0.5$.
 
@@ -149,11 +149,11 @@ knowledge_points:
     explain: |
       ### Evaluate a policy from past decisions
 
-      **Off-policy evaluation** estimates a policy's expected return using experience from a different policy. Call the policy we're evaluating the **candidate policy**. Suppose a chat earns one reward after its only reply. That reward is its return. From the same state, the behaviour policy sends a help link one quarter of the time and otherwise sends a form. The candidate sends the link half the time.
+      **Off-policy evaluation** estimates a policy's expected return using experience from a different policy. Call the policy we're evaluating the **candidate policy**. Suppose each chat earns one reward after its only reply. From the same state, the behaviour policy sends a link one quarter of the time and otherwise sends a form. The candidate sends the link half the time.
 
       ### Give each logged reward a weight
 
-      **Importance sampling** estimates an average under one probability distribution by weighting observations from another. Without weights, links count at their behaviour rate of one quarter on average. Doubling their weight gives them the candidate's share of one half. For each reply, dividing the candidate probability by the behaviour probability makes that correction.
+      **Importance sampling** estimates an average under one probability distribution by weighting observations from another. An unweighted average counts links one quarter of the time on average. We want them to count half the time. We need a weight that multiplies the old probability into the new one, so we divide the new probability by the old one.
 
       For each of the $n$ logged chats, let $r_i$ be its reward. Let $p_i$ and $b_i$ be the probabilities of its reply in its state under the candidate and behaviour policies, respectively. Write $J$ for the candidate's expected return. The hat in $\widehat J$ marks our estimate:
 
@@ -161,11 +161,11 @@ knowledge_points:
 
       ### When the estimate can mislead
 
-      Both policies must start in the same states with the same probabilities. A reply in a given state must also have the same reward chances under either policy. If the link resolves half of requests in that state, it should do so under either policy.
+      These weights correct only for changes in reply probabilities. They assume both policies start in the same states at the same rates, and a given reply in a given state has the same chances of earning each reward.
 
-      The behaviour policy must give positive probability to every action the candidate can take there. If it never sends a link, there are no link rewards to weight. A rare link can get a large weight, so a few chats can dominate the estimate.
+      If the candidate can send a reply, the behaviour policy needs some chance of sending it too. There's nothing to weight if that chance is zero. If the behaviour policy sends links $1\%$ of the time and the candidate sends them $50\%$ of the time, a single link reward enters the average multiplied by $50$.
 
-      With several decisions, each path probability includes one factor for each logged choice. In the ratio of path probabilities, the shared chances of starting in and moving between states cancel. Dividing the two products of action probabilities is the same as multiplying the ratio for each decision. This can make a few runs count even more.
+      For a chat with two replies, the chance of seeing that exact chat multiplies the chance of each step given what happened so far. In the same chat system, both policies share the starting chances and the next-state chances after the same reply in the same state. Those factors cancel when we divide the two probabilities for the chat. Only the reply ratios remain. If each is $2$, the chat gets weight $4$.
     worked: |
       Let's estimate the candidate's return from four one-reply chats that started in the same state. The link earned $8$, and the three forms earned $0$, $3$ and $3$.
 
