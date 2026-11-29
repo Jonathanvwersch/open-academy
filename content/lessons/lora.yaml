@@ -4,7 +4,7 @@ objective: |
   **Goal:** fine-tune a model with LoRA by freezing its weight matrices and training a small change $BA$ for each, count that change's $r(d+k)$ trainable numbers for a $d\times k$ matrix, explain why a low-rank change can be enough, and merge it back into the weights.
 recap:
   - concept: sft
-    text: "Supervised fine-tuning uses example prompt–response pairs as training targets. Full fine-tuning makes the base weights trainable. LoRA can use the same examples while keeping those weights frozen."
+    text: "In response-only supervised fine-tuning, the prompt provides context and the response tokens are the targets. Full fine-tuning makes the base weights trainable. LoRA can use the same examples while keeping those weights frozen."
   - concept: eigen-svd
     text: "A big matrix can often be closely approximated by a low-rank one, which takes far fewer numbers to describe."
 where_this_fits: |
