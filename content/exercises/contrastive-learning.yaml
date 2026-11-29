@@ -681,7 +681,7 @@ exercises:
       - answer: 0.2204
         category: misapplied_technique
         feedback: That is the image-to-text loss for $I_1$, which compares $I_1$ with both captions. For $T_1$, compare it with both images.
-      - answer: 0.6201
+      - answer: 0.4741
         category: misapplied_technique
         feedback: That skips the temperature. Divide each similarity by $\tau=0.5$ first.
     solution: $T_1$'s scaled scores are $0.9/0.5=1.8$ with $I_1$ and $0.4/0.5=0.8$ with $I_2$. Its probability for $I_1$ is $e^{1.8}/(e^{1.8}+e^{0.8})=1/(1+e^{-1})\approx0.731$, so the loss is $-\ln0.731\approx0.31$.
