@@ -575,7 +575,7 @@ exercises:
     role: core
     difficulty: 1
     est_minutes: 3
-    prompt: "In a few sentences, explain what makes PTQ and QAT different, why a separate scale can help small weights, and how LLM.int8() handles a feature whose activation exceeds the cutoff in magnitude."
+    prompt: "In a few sentences, explain what makes PTQ and QAT different, why a separate scale can help small weights, and how LLM.int8() handles a feature whose activation exceeds the cutoff in magnitude. Include how it combines the FP16 and INT8 results."
     rubric:
       - id: point-1
         criterion: "Explain that PTQ converts a trained model and QAT includes quantisation effects in training predictions."
