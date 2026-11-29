@@ -11,7 +11,11 @@ import { attemptAllowsRetry } from '../memory/retry.js';
 import { withReviewTopics } from '../planner/home-plan.js';
 import { attemptedExerciseIdsByActivity } from '../planner/review-topics.js';
 import type { SessionPreferences } from '../planner/scheduler.js';
-import { createSession, replacePlannedActivities } from '../planner/session-commands.js';
+import {
+  createSession,
+  replacePlannedActivities,
+  sessionActivityPayload,
+} from '../planner/session-commands.js';
 import { updateSessionProgress } from '../planner/session-progress.js';
 import { localDateKey, xpGoalFor } from '../progress/xp.js';
 import type { EngineLearnerRepository } from './repository.js';
@@ -83,7 +87,7 @@ function activeActivity(activities: SessionActivity[]) {
 export function currentActivity(
   activities: SessionActivity[],
   runStatuses: ReadonlyMap<string, { status: string } | undefined>,
-  content: Pick<EngineRequest['content'], 'lessonsByConcept'>,
+  content: Pick<EngineRequest['content'], 'lessonsByConcept' | 'multistepsById' | 'conceptsById'>,
 ): { activities: SessionActivity[]; current: SessionPayload['current'] } {
   const withLessonState: SessionActivity[] = activities.map((activity) => {
     if (activity.kind !== 'learn') return activity;
@@ -122,7 +126,35 @@ export function currentActivity(
       activity.id === final?.id
         ? activity.exerciseIds.find((id) => completedIds.has(id))
         : activity.exerciseIds.find((id) => !completedIds.has(id));
-    return { ...activity, ...(exerciseId ? { exerciseId } : {}) };
+    const multistep = activity.multistepId
+      ? content.multistepsById.get(activity.multistepId)
+      : undefined;
+    const partExerciseId =
+      exerciseId ??
+      [...activity.exerciseIds].reverse().find((id) => completedIds.has(id)) ??
+      activity.exerciseIds[0];
+    const partIndex =
+      multistep?.parts.findIndex(({ exercise }) => exercise.id === partExerciseId) ?? -1;
+    const part = partIndex < 0 ? undefined : multistep?.parts[partIndex];
+    const partConcept = part ? content.conceptsById.get(part.concept) : undefined;
+    return {
+      ...activity,
+      ...(exerciseId ? { exerciseId } : {}),
+      ...(multistep && part && partConcept
+        ? {
+            multistep: {
+              title: multistep.title,
+              context: multistep.context,
+              partNumber: partIndex + 1,
+              partCount: multistep.parts.length,
+              conceptId: part.concept,
+              conceptTitle: partConcept.title,
+              lessonAvailable: content.lessonsByConcept.has(part.concept),
+            },
+            lessonAvailable: content.lessonsByConcept.has(part.concept),
+          }
+        : {}),
+    };
   });
   return {
     activities: sessionActivities,
@@ -225,15 +257,17 @@ export async function sessionById(request: EngineRequest, sessionId: string) {
     : undefined;
   if (!session) return respond({ error: 'Session not found' }, 404);
   const serializedActivities: SessionActivity[] = activities.map((activity) => ({
-    ...withReviewTopics(
-      {
-        ...activity,
-        conceptTitle: activity.conceptId
-          ? index.conceptsById.get(activity.conceptId)?.title
-          : undefined,
-      },
-      index,
-      attemptedByActivity.get(activity.id),
+    ...sessionActivityPayload(
+      withReviewTopics(
+        {
+          ...activity,
+          conceptTitle: activity.conceptId
+            ? index.conceptsById.get(activity.conceptId)?.title
+            : undefined,
+        },
+        index,
+        attemptedByActivity.get(activity.id),
+      ),
     ),
     progress: activity.progress as SessionActivity['progress'],
     lessonAvailable: activity.conceptId ? index.lessonsByConcept.has(activity.conceptId) : false,
@@ -320,15 +354,17 @@ export async function activeSession(request: EngineRequest) {
       ? {
           ...fullSession,
           activities: activities.map((activity) =>
-            withReviewTopics(
-              {
-                ...activity,
-                conceptTitle: activity.conceptId
-                  ? request.content.conceptsById.get(activity.conceptId)?.title
-                  : undefined,
-              },
-              request.content,
-              attemptedByActivity.get(activity.id),
+            sessionActivityPayload(
+              withReviewTopics(
+                {
+                  ...activity,
+                  conceptTitle: activity.conceptId
+                    ? request.content.conceptsById.get(activity.conceptId)?.title
+                    : undefined,
+                },
+                request.content,
+                attemptedByActivity.get(activity.id),
+              ),
             ),
           ),
           serverNow: now,

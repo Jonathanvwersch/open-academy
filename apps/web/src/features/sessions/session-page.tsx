@@ -343,7 +343,7 @@ export function SessionPage() {
       tutorSidebar.clearContext();
       return;
     }
-    const allowed = !['review', 'quick_check', 'assessment'].includes(activity.kind);
+    const allowed = !['review', 'multistep', 'quick_check', 'assessment'].includes(activity.kind);
     tutorSidebar.setContext({
       conceptId: activity.conceptId ?? undefined,
       conceptTitle: activity.conceptTitle ?? undefined,
@@ -421,7 +421,7 @@ export function SessionPage() {
     const mode =
       activity.kind === 'quick_check'
         ? 'assessment'
-        : activity.kind === 'review'
+        : activity.kind === 'review' || activity.kind === 'multistep'
           ? 'review'
           : 'practice';
     try {
@@ -651,19 +651,44 @@ export function SessionPage() {
   const headerTopics = activity.allReviewTopics ?? reviewTopics;
   const isMixedReview = activity.kind === 'review' && headerTopics.length >= 2;
   const reviewTopicTitles = headerTopics.map((topic) => topic.title).join(', ');
+  const multistepContext = activity.multistep ? (
+    <>
+      <div className="hidden rounded-lg border bg-card p-4 md:block">
+        <p className="text-sm font-medium">Context</p>
+        <div className="mt-2">
+          <Markdown>{activity.multistep.context}</Markdown>
+        </div>
+      </div>
+      <details className="rounded-lg border bg-card p-4 md:hidden">
+        <summary className="cursor-pointer text-sm font-medium">Problem context</summary>
+        <div className="mt-3">
+          <Markdown>{activity.multistep.context}</Markdown>
+        </div>
+      </details>
+    </>
+  ) : undefined;
   if (showingRequestedCompletedActivity) {
     const title = isMixedReview
       ? 'Mixed review'
       : activity.kind === 'paper'
         ? 'Paper reading'
-        : (activity.conceptTitle ?? sessionActivityLabel(activity.kind));
+        : (activity.multistep?.title ??
+          activity.conceptTitle ??
+          sessionActivityLabel(activity.kind));
     return (
       <section className="space-y-6">
         <SessionActivityHeader
           title={title}
           label={sessionActivityLabel(activity.kind)}
-          subtitle={isMixedReview ? reviewTopicTitles : undefined}
+          subtitle={
+            isMixedReview
+              ? reviewTopicTitles
+              : activity.multistep
+                ? activity.multistep.conceptTitle
+                : undefined
+          }
         />
+        {multistepContext}
         <p role="status">{title} complete.</p>
         <Button asChild>
           <Link to="/session/$id" params={{ id }} search={{}}>
@@ -674,7 +699,7 @@ export function SessionPage() {
     );
   }
   const mode =
-    activity.kind === 'review'
+    activity.kind === 'review' || activity.kind === 'multistep'
       ? 'review'
       : activity.kind === 'quick_check'
         ? 'assessment'
@@ -683,6 +708,7 @@ export function SessionPage() {
   const activityTitle =
     (isMixedReview ? 'Mixed review' : undefined) ??
     (activity.kind === 'lab' ? labProjectQuery.data?.project.title : undefined) ??
+    activity.multistep?.title ??
     activity.conceptTitle ??
     (activity.kind === 'paper'
       ? 'Paper reading'
@@ -693,8 +719,9 @@ export function SessionPage() {
           : ['quick_check', 'assessment'].includes(activity.kind)
             ? 'Quiz'
             : sessionActivityLabel(activity.kind));
-  const lessonLink =
-    activity.conceptId && activity.lessonAvailable
+  const lessonLink = activity.multistep?.lessonAvailable
+    ? { conceptId: activity.multistep.conceptId, from: id }
+    : activity.conceptId && activity.lessonAvailable
       ? { conceptId: activity.conceptId, from: id }
       : undefined;
   const canSubmitAnswer =
@@ -756,6 +783,7 @@ export function SessionPage() {
     }
     return 'upcoming';
   });
+  const questionProgressLabel = activity.kind === 'multistep' ? 'Part' : 'Question';
   const finalAnswered =
     !lesson?.final || (activity?.progress?.completedExerciseIds ?? []).includes(lesson.final);
   if (lessonRunnerActive && activity?.kind === 'learn' && activity.conceptId) {
@@ -875,13 +903,17 @@ export function SessionPage() {
         lessonLink={
           isMixedReview || (isExplainQuestion && canSubmitAnswer) ? undefined : lessonLink
         }
+        lessonLinkPosition={activity.multistep ? 'below' : undefined}
         subtitle={
           isMixedReview
             ? reviewTopicTitles
-            : (recapPoint?.title ??
-              (isExplainQuestion ? 'Explain it in your own words' : undefined))
+            : activity.multistep
+              ? activity.multistep.conceptTitle
+              : (recapPoint?.title ??
+                (isExplainQuestion ? 'Explain it in your own words' : undefined))
         }
       />
+      {multistepContext}
       {explainRun ? (
         <LessonSteps
           state={explainRun}
@@ -943,7 +975,7 @@ export function SessionPage() {
             style={{ minHeight: questionMinHeight }}
           >
             <CardContent className="flex flex-1 flex-col gap-5">
-              <QuestionProgress states={questionStates} />
+              <QuestionProgress states={questionStates} itemLabel={questionProgressLabel} />
               <div className="flex flex-1 items-center justify-center py-6">
                 <ThinkingIndicator />
               </div>
@@ -956,7 +988,7 @@ export function SessionPage() {
             style={{ minHeight: questionMinHeight }}
           >
             <CardContent ref={questionContent} className="space-y-5">
-              <QuestionProgress states={questionStates} />
+              <QuestionProgress states={questionStates} itemLabel={questionProgressLabel} />
               {isMixedReview ? (
                 <p className="text-sm text-muted-foreground">
                   From:{' '}
@@ -1011,7 +1043,7 @@ export function SessionPage() {
                 <FeedbackPanel
                   result={currentResult}
                   slowTargetSeconds={
-                    activity.kind === 'review' &&
+                    (activity.kind === 'review' || activity.kind === 'multistep') &&
                     typeof currentResult.durationMs === 'number' &&
                     typeof exerciseQuery.data.target_seconds === 'number' &&
                     currentResult.durationMs > exerciseQuery.data.target_seconds * 1000

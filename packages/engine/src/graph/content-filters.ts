@@ -1,6 +1,6 @@
 import type { ContentIndex } from '../course/types.js';
 import type { MasteryRecord } from '../memory/types.js';
-import type { SchedulerState } from '../planner/scheduler.js';
+import { multistepIdOf, type SchedulerState } from '../planner/scheduler.js';
 
 export function filterMasteryRecordsForContent(
   content: ContentIndex,
@@ -55,6 +55,9 @@ export function filterSchedulerStateForContent(
       content.projectsById.has(project.projectId),
     ),
     completedPaperIds: state.completedPaperIds.filter((paperId) => content.papersById.has(paperId)),
+    multistepCompletions: state.multistepCompletions?.filter(({ multistepId }) =>
+      content.multistepsById.has(multistepId),
+    ),
     lessonRuns: state.lessonRuns?.filter((run) => content.conceptsById.has(run.conceptId)),
     ...(state.currentProjectId && !content.projectsById.has(state.currentProjectId)
       ? { currentProjectId: undefined }
@@ -78,11 +81,21 @@ export function sessionActivityIsInContent(
     conceptId?: string | null;
     projectId?: string | null;
     exerciseIds: string[];
+    kind?: string;
+    reason?: unknown;
   },
 ): boolean {
+  const multistepId = multistepIdOf(activity.reason);
+  const multistep = multistepId ? content.multistepsById.get(multistepId) : undefined;
   return (
     (!activity.conceptId || content.conceptsById.has(activity.conceptId)) &&
     (!activity.projectId || content.projectsById.has(activity.projectId)) &&
+    (activity.kind !== 'multistep' ||
+      Boolean(
+        multistep &&
+          activity.exerciseIds.length === multistep.parts.length &&
+          activity.exerciseIds.every((id, index) => multistep.parts[index]?.exercise.id === id),
+      )) &&
     activity.exerciseIds.every((exerciseId) => content.exercisesById.has(exerciseId))
   );
 }

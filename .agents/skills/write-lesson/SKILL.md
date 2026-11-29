@@ -82,6 +82,15 @@ Follow [Explain questions: rubrics and exemplars](../write-questions/SKILL.md#ex
 - **final:** the "Explain it" self-check before the quiz. It is one `explain` question that makes the learner connect the steps in their own words, because recalling beats rereading. The learner sees the model answer and marks their own work, so it is not part of the quiz score. Ask for at most 3 things, with 2–4 required criteria that match the prompt and at most 2 optional extras taught in the lesson. Include an exemplar.
 - **summary:** 3–4 bullets that restate the main results, each a complete sentence a learner could revise from, formula included where there is one. Add nothing new. Finish with the `**Next:**` line saying what the next lesson does with this idea.
 
+### Application and connection topics
+
+Most topics teach one idea. A course also needs two other kinds of topic:
+
+- **Application topics** take a skill the learner already has and teach how to use it in a real setting: the same maths, now inside a word problem, a training log or a system design. They teach how to find the quantities in a messy setting, and that is new knowledge, so they get worked examples like any topic.
+- **Connection topics** teach a link between two topics that learners won't notice alone, such as why cross-entropy loss and maximum likelihood give the same answer. Their prerequisites are both topics they connect.
+
+Both are normal lessons with the structure above. They differ from multistep problems, which teach nothing new and only practise skills together. When you plan a unit, check whether its skills need an application topic before the multistep problems can use them in context.
+
 ## 2. How a lesson should sound
 
 Write the way a good teacher talks while working through a problem at a whiteboard with one student. The learner should feel that a person is explaining something to them, not reading notes about it. Lessons written as compressed facts separated by colons and full stops are hard to follow, and they read as machine-written, so learners stop trusting them and skip to the questions.

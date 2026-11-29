@@ -13,6 +13,7 @@ import type { FlowStore } from '../store/flow-store.js';
 import type { Activity, Session, SessionStore } from '../store/session-store.js';
 import { withReviewTopics } from './home-plan.js';
 import {
+  multistepIdOf,
   type PlannedActivity,
   planSession,
   replan,
@@ -25,6 +26,18 @@ type InitialProgress = (
   activity: PlannedActivity,
   lesson: IndexedLesson | undefined,
 ) => Promise<unknown>;
+
+export function sessionActivityPayload<
+  T extends { kind: string; reason?: unknown; multistepId?: string },
+>(activity: T) {
+  const { reason, ...activityWithoutReason } = activity;
+  const multistepId =
+    activity.kind === 'multistep' ? (activity.multistepId ?? multistepIdOf(reason)) : undefined;
+  return {
+    ...activityWithoutReason,
+    ...(multistepId ? { multistepId } : {}),
+  };
+}
 
 export async function plannedActivityRow(
   activity: PlannedActivity,
@@ -169,7 +182,7 @@ export async function createSession(
       );
       const [created] = await store.insertActivities(learnerId, session.id, [row]);
       if (!created) throw new Error('Unable to insert session activity');
-      return withReviewTopics(created, index);
+      return sessionActivityPayload(withReviewTopics(created, index));
     }),
   );
   return { kind: 'created' as const, session: { ...session, userId: learnerId, activities } };
@@ -189,7 +202,11 @@ export async function replacePlannedActivities(
   },
 ) {
   if ((session.plan as { quizFollowUp?: string }).quizFollowUp) {
-    return { activities: session.activities.map((activity) => withReviewTopics(activity, index)) };
+    return {
+      activities: session.activities.map((activity) =>
+        sessionActivityPayload(withReviewTopics(activity, index)),
+      ),
+    };
   }
   const state = await reads.schedulerState(now, index);
   const activities = session.activities.map((activity) => ({
@@ -230,7 +247,9 @@ export async function replacePlannedActivities(
   const attemptedByActivity = await reads.attemptedExerciseIdsByActivity(inProgressReviewIds);
   return {
     activities: [...preserved, ...created].map((activity) =>
-      withReviewTopics(activity, index, attemptedByActivity.get(activity.id)),
+      sessionActivityPayload(
+        withReviewTopics(activity, index, attemptedByActivity.get(activity.id)),
+      ),
     ),
   };
 }

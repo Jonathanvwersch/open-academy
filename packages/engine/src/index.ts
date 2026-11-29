@@ -1,6 +1,6 @@
 export { ContentValidationError, parseCourses } from './course/load.js';
-export type { Exercise } from './course/schemas.js';
-export { ExerciseSchema } from './course/schemas.js';
+export type { Exercise, Multistep } from './course/schemas.js';
+export { ExerciseSchema, MultistepSchema } from './course/schemas.js';
 export { instantiateExercise, isTemplate } from './course/templates.js';
 export type {
   ContentEdge,
@@ -11,6 +11,7 @@ export type {
   IndexedCourse,
   IndexedExercise,
   IndexedLesson,
+  IndexedMultistep,
   IndexedPaper,
   IndexedProject,
 } from './course/types.js';

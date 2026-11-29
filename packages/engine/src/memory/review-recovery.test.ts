@@ -97,29 +97,48 @@ async function reviewFixture() {
       ]);
       return review;
     },
-    addCard: async (conceptId: string, dimension: 'conceptual' | 'math', mature = false) => {
+    addMultistep: async (exerciseIds: string[], status: 'planned' | 'in_progress', idx: number) => {
+      const [multistep] = await store.insertActivities(userId, savedSession.id, [
+        activityRow(idx, {
+          kind: 'multistep',
+          status,
+          exerciseIds,
+          conceptId: null,
+          reason: { multistepId: 'fixture-gradient-path' },
+        }),
+      ]);
+      if (!multistep) throw new Error('Could not create multistep activity');
+      return multistep;
+    },
+    addCard: async (
+      conceptId: string,
+      dimension: 'conceptual' | 'math',
+      mature = false,
+      cardDueAt = dueAt,
+    ) => {
       const lastReviewAt = new Date('2026-01-01T12:00:00Z');
       const fsrs = mature
         ? {
-            ...newReviewCard(dueAt),
+            ...newReviewCard(cardDueAt),
             state: State.Review,
+            due: cardDueAt,
             last_review: lastReviewAt,
             stability: 12,
             difficulty: 5,
             reps: 8,
           }
-        : newReviewCard(dueAt);
+        : newReviewCard(cardDueAt);
       return store.insertReviewCard(userId, {
         conceptId,
         dimension,
         fsrs,
-        dueAt,
+        dueAt: cardDueAt,
         lastReviewAt: mature ? lastReviewAt : null,
         reps: fsrs.reps,
         lapses: fsrs.lapses,
       });
     },
-    answer: async (activityId: string, exerciseId: string, durationMs = 1000) => {
+    answer: async (activityId: string, exerciseId: string, durationMs = 1000, correct = 1) => {
       const exercise = index.exercisesById.get(exerciseId);
       if (!exercise) throw new Error(`Missing exercise: ${exerciseId}`);
       const prepared = await prepareExerciseAttempt(
@@ -135,7 +154,7 @@ async function reviewFixture() {
         store,
         runtime,
         prepared,
-        { correct: 1, feedback: 'Correct', gradedBy: 'deterministic' },
+        { correct, feedback: correct ? 'Correct' : 'Not quite', gradedBy: 'deterministic' },
         'UTC',
       );
     },
@@ -404,4 +423,46 @@ test('review recovery reserves a later review’s original topic before filling 
   expect(first.exerciseIds).toEqual([survivor]);
   expect(second.exerciseIds).toHaveLength(1);
   expect(revised.exercisesById.get(second.exerciseIds[0])?.concept).toBe(laterTopic);
+});
+
+test('adds a separate prerequisite review instead of extending an in-progress multistep', async () => {
+  const fixture = await reviewFixture();
+  await fixture.addCard('derivatives', 'math', true, new Date('2026-01-25T12:00:00Z'));
+  await fixture.addCard('gradients', 'math', true);
+  const firstReview = await fixture.addReview(
+    ['dx-gradients'],
+    { conceptId: 'gradients', reason: {} },
+    0,
+  );
+  expect((await fixture.answer(firstReview.id, 'dx-gradients', 1000, 0)).activityCompleted).toBe(
+    true,
+  );
+
+  const secondReview = await fixture.addReview(
+    ['dx-gradients'],
+    { conceptId: 'gradients', reason: {} },
+    1,
+  );
+  const multistep = await fixture.addMultistep(['fixture-multistep-derivative'], 'in_progress', 2);
+  expect((await fixture.answer(secondReview.id, 'dx-gradients', 1000, 0)).activityCompleted).toBe(
+    true,
+  );
+
+  const activities = await fixture.store.listActivities(userId, {
+    sessionIds: [secondReview.sessionId],
+  });
+  expect(activities.find(({ id }) => id === multistep.id)).toMatchObject({
+    kind: 'multistep',
+    status: 'in_progress',
+    exerciseIds: ['fixture-multistep-derivative'],
+  });
+  expect(activities).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({
+        kind: 'review',
+        conceptId: 'derivatives',
+        status: 'in_progress',
+      }),
+    ]),
+  );
 });

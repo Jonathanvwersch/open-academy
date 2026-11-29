@@ -54,14 +54,14 @@ export async function updateSessionProgress(
     };
   }
   const attemptedByActivity =
-    activity.kind === 'review'
+    activity.kind === 'review' || activity.kind === 'multistep'
       ? await reads.attemptedExerciseIdsByActivity([activity.id])
       : new Map<string, Set<string>>();
   const completed = input.complete === true;
   const { complete: _complete, ...postedProgress } = input;
   let progress = { ...(activity.progress ?? {}), ...postedProgress };
   const now = clock();
-  if (completed && activity.kind === 'review') {
+  if (completed && (activity.kind === 'review' || activity.kind === 'multistep')) {
     const attemptedExerciseIds = attemptedByActivity.get(activity.id) ?? new Set<string>();
     const missingExerciseIds = activity.exerciseIds.filter(
       (exerciseId) => !attemptedExerciseIds.has(exerciseId),
@@ -77,7 +77,7 @@ export async function updateSessionProgress(
         },
       };
     }
-    if (removedQuestions && activity.status !== 'completed') {
+    if (activity.kind === 'review' && removedQuestions && activity.status !== 'completed') {
       const index = await reads.content();
       const context = { index, now, session, userId: learnerId, timeZone };
       activity = await recordRecoveredReviewRatings(

@@ -48,6 +48,7 @@ export async function loadSchedulerState(
     learnMinutes: recentLearnActivities,
     reviewLogFacts: todayReviewLogs,
     completedReviewLogFacts: completedReviewLogsToday,
+    multistepCompletions,
     recallAttempts: recallAttemptRows,
     topicSpeeds: speedEvidence,
   } = facts;
@@ -134,6 +135,7 @@ export async function loadSchedulerState(
       startedAt: run.startedAt,
       retryAfter: run.retryAfter ?? undefined,
     })),
+    multistepCompletions,
     startDate: settings?.startDate || localDateKey(now, timezone),
   };
 }

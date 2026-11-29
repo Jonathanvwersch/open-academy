@@ -49,7 +49,7 @@ export async function restartTopic(
     const prerequisiteChecker = createPrerequisiteChecker(masteryByKey, runRows, content);
     const activitiesToSkip = dependentActivities
       .filter((activity) => {
-        if (activity.kind === 'review') {
+        if (activity.kind === 'review' || activity.kind === 'multistep') {
           return activity.exerciseIds.some(
             (exerciseId) => content.exercisesById.get(exerciseId)?.concept === conceptId,
           );

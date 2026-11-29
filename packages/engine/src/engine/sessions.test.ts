@@ -1,5 +1,8 @@
+import { fileURLToPath } from 'node:url';
 import { expect, test } from 'vitest';
 import type { SessionActivity } from '../api/sessions.js';
+import { loadContentFromDirectory } from '../course/load.js';
+import { sessionActivityPayload } from '../planner/session-commands.js';
 import { currentActivity } from './sessions.js';
 
 const activity = (id: string, overrides: Partial<SessionActivity> = {}): SessionActivity => ({
@@ -29,9 +32,25 @@ const content = {
     ['lesson', lesson],
     ['quiz', { ...lesson, concept: 'quiz' }],
   ]),
+  conceptsById: new Map(),
+  multistepsById: new Map(),
 };
 
 const noRuns = new Map<string, { status: string }>();
+
+test('session activity payload strips internal reasons and keeps multistep identity', () => {
+  expect(
+    sessionActivityPayload({
+      id: 'activity',
+      kind: 'multistep',
+      reason: { multistepId: 'fixture-gradient-path' },
+    }),
+  ).toEqual({
+    id: 'activity',
+    kind: 'multistep',
+    multistepId: 'fixture-gradient-path',
+  });
+});
 
 test('uses the active activity unless a completed lesson or final is pinned', () => {
   const current = activity('current');
@@ -86,6 +105,45 @@ test('session activities expose the next incomplete or completed final exercise'
     { id: 'final', exerciseId: 'final' },
   ]);
   expect(result.current.completedFinalId).toBe('final');
+});
+
+test('session payload exposes context and the current multistep part', async () => {
+  const fixture = await loadContentFromDirectory(
+    fileURLToPath(new URL('../../../../tests/fixtures/content', import.meta.url)),
+  );
+  const multistep = fixture.multistepsById.get('fixture-gradient-path');
+  expect(multistep).toBeDefined();
+  if (!multistep) throw new Error('Fixture multistep was not indexed');
+  const [first, second] = multistep.parts;
+  if (!first || !second) throw new Error('Fixture multistep has too few parts');
+
+  const result = currentActivity(
+    [
+      activity('multi', {
+        kind: 'multistep',
+        multistepId: multistep.id,
+        exerciseIds: multistep.parts.map(({ exercise }) => exercise.id),
+        status: 'in_progress',
+        progress: { completedExerciseIds: [first.exercise.id] },
+      }),
+    ],
+    noRuns,
+    fixture,
+  );
+
+  expect(result.activities[0]).toMatchObject({
+    exerciseId: second.exercise.id,
+    lessonAvailable: true,
+    multistep: {
+      title: multistep.title,
+      context: multistep.context,
+      partNumber: 2,
+      partCount: multistep.parts.length,
+      conceptId: second.concept,
+      conceptTitle: fixture.conceptsById.get(second.concept)?.title,
+      lessonAvailable: true,
+    },
+  });
 });
 
 test('completed deep links stay openable without changing the current activity', () => {

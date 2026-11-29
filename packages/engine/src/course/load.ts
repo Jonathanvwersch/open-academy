@@ -11,6 +11,7 @@ import {
   ExerciseSchema,
   IdSchema,
   LessonSchema,
+  MultistepSchema,
   NotationSchema,
   normalizeLesson,
   PaperSchema,
@@ -95,6 +96,7 @@ function parseContentData(
     courses: [],
     lessons: [],
     exercises: [],
+    multisteps: [],
     projects: [],
     papers: [],
   };
@@ -202,6 +204,16 @@ function parseContentData(
     });
   }
 
+  for (const displayFile of yamlFiles(files, 'multisteps')) {
+    const raw = readYaml(files, displayFile, issues);
+    const parsed = MultistepSchema.safeParse(raw);
+    if (parsed.success) {
+      data.multisteps?.push({ value: parsed.data, file: displayFile });
+    } else {
+      addZodIssues(issues, displayFile, raw, parsed.error);
+    }
+  }
+
   const exercisesById = new Map(data.exercises.map(({ value }) => [value.id, value]));
   for (const lesson of lessonInputs) {
     data.lessons.push({
@@ -265,7 +277,15 @@ async function readContentFiles(root: string): Promise<Record<string, string>> {
   const files: Record<string, string> = {};
   const paths = ['curriculum.yaml', 'sources/index.yaml', 'notation.yaml'];
 
-  for (const directory of ['courses', 'concepts', 'lessons', 'exercises', 'projects', 'papers']) {
+  for (const directory of [
+    'courses',
+    'concepts',
+    'lessons',
+    'exercises',
+    'multisteps',
+    'projects',
+    'papers',
+  ]) {
     paths.push(
       ...(await directoryYamlFiles(join(root, directory))).map((file) =>
         toContentRelative(root, file),

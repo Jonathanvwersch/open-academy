@@ -450,6 +450,9 @@ interface SimActivity extends SessionActivity {
   paperId?: string;
 }
 
+const isReviewActivity = (activity: Pick<SimActivity, 'kind'>) =>
+  activity.kind === 'review' || activity.kind === 'multistep';
+
 interface LearnerProgress {
   masteryByKey: Map<string, { state: MasteryState; inferred: boolean }>;
   lessonRuns: Array<{
@@ -1185,7 +1188,7 @@ export function planUsageMinutes(
   return {
     usedMinutes: chargeable.reduce((total, activity) => total + activity.plannedMinutes, 0),
     usedReviewMinutes: chargeable
-      .filter((activity) => activity.kind === 'review')
+      .filter(isReviewActivity)
       .reduce((total, activity) => total + activity.plannedMinutes, 0),
   };
 }
@@ -1199,7 +1202,7 @@ export function p18PlanCoversTopic(
 ): boolean {
   return coveringActivities.some(
     (activity) =>
-      activity.kind !== 'review' ||
+      !isReviewActivity(activity) ||
       activity.status === 'in_progress' ||
       reviewFeasible(selectedReviewMinutes, remainingBudget, remainingReviewCap, overdueDays),
   );
@@ -1656,9 +1659,9 @@ function activityDueCoverage(
     for (const dueConceptId of dueTopicsCoveredByForAudit(conceptId, state, content, now)) {
       covered.add(dueConceptId);
     }
-    if (activity.kind === 'review' && dueConceptIds.has(conceptId)) covered.add(conceptId);
+    if (isReviewActivity(activity) && dueConceptIds.has(conceptId)) covered.add(conceptId);
   }
-  if (activity.kind === 'review') {
+  if (isReviewActivity(activity)) {
     for (const topic of activity.reviewTopics ?? []) {
       if (dueConceptIds.has(topic.conceptId)) covered.add(topic.conceptId);
     }
@@ -1705,7 +1708,7 @@ function activityDueCardCoverage(
   for (const card of dueCards) {
     if (
       implicitlyCovered.has(card.conceptId) ||
-      (activity.kind === 'review' &&
+      (isReviewActivity(activity) &&
         explicitlyReviewedDimensions.has(`${card.conceptId}/${card.dimension}`))
     ) {
       covered.add(dueCardKey(card));
@@ -1767,13 +1770,13 @@ function auditReviewPlanInvariants(
   const selectedConceptsForActivity = (activity: SimActivity) =>
     selectedReviewConceptsForAudit(reviewConceptIdsForActivity(activity), explanations);
   const coverageByActivity = selectedPlanActivities.map((activity) =>
-    activity.kind === 'review' && selectedConceptsForActivity(activity).length === 0
+    isReviewActivity(activity) && selectedConceptsForActivity(activity).length === 0
       ? new Set<string>()
       : activityDueCoverage(activity, state, content, now),
   );
   const allCovered = new Set(coverageByActivity.flatMap((coverage) => [...coverage]));
   const nonRemediationReviews = selectedPlanActivities.flatMap((activity) =>
-    activity.kind === 'review'
+    isReviewActivity(activity)
       ? selectedConceptsForActivity(activity)
           .filter((conceptId) => !openRemediationConceptIds.has(conceptId))
           .map((conceptId) => ({ activity, conceptId }))
@@ -1795,7 +1798,7 @@ function auditReviewPlanInvariants(
     0,
   );
   const selectedReviewMinutes = budgetActivities
-    .filter((activity) => activity.kind === 'review')
+    .filter(isReviewActivity)
     .reduce((total, activity) => total + activity.plannedMinutes, 0);
   const reviewCap = explanations[0]?.reviewCap ?? Math.floor(budgetMinutes * 0.3);
   const remainingBudgetMinutes = Math.max(0, budgetMinutes - unfinishedMinutes);
@@ -1887,7 +1890,7 @@ function auditReviewPlanInvariants(
     }
   }
   const reviewConceptIds = selectedPlanActivities
-    .filter(({ kind }) => kind === 'review')
+    .filter(isReviewActivity)
     .flatMap(reviewConceptIdsForActivity);
   for (const conceptId of selectedReviewConceptsForAudit(reviewConceptIds, explanations)) {
     markChecked(runtime, 'P19');
@@ -2124,6 +2127,33 @@ async function auditSessionActivity(
   state: SchedulerState,
   content: ContentIndex,
 ) {
+  if (activity.kind === 'multistep') {
+    const multistep = activity.multistepId
+      ? content.multistepsById.get(activity.multistepId)
+      : undefined;
+    const incompleteConceptIds =
+      multistep?.parts.flatMap(({ concept }) => {
+        const topic = content.conceptsById.get(concept);
+        const run = progress.lessonRuns.find((item) => item.conceptId === concept);
+        const states =
+          topic?.dimensions.map(
+            (dimension) =>
+              progress.masteryByKey.get(masteryKey(concept, dimension))?.state ?? 'not_assessed',
+          ) ?? [];
+        return progress.placedOut.has(concept) || topicIsComplete(run?.status, states)
+          ? []
+          : [concept];
+      }) ?? [];
+    if (!multistep || incompleteConceptIds.length > 0) {
+      const conceptId = incompleteConceptIds[0] ?? multistep?.parts[0]?.concept ?? '';
+      addViolation(runtime, day, 'P1', multistep?.id ?? 'missing-multistep', incompleteConceptIds, {
+        courseId,
+        ...(conceptId ? { conceptId } : {}),
+        evidenceConceptIds: multistep?.parts.map(({ concept }) => concept) ?? [],
+        details: `Multistep ${multistep?.id ?? 'content'} was offered before every part concept was complete`,
+      });
+    }
+  }
   if (activity.kind === 'lab') {
     const session = await api.require<SessionPayload>(
       { kind: 'session', sessionId: sessionId },
@@ -3227,7 +3257,7 @@ async function processActivity(
     }
     return { lessons: 1, reviews: 0, reviewAttempts: 0 };
   }
-  if (activity.kind === 'review') {
+  if (isReviewActivity(activity)) {
     const progress = await readProgress(audit, api.userId ?? '');
     const attemptedExerciseIds = new Set<string>();
     let pendingExerciseIds = exerciseIds;
@@ -3924,7 +3954,7 @@ async function processActivityWithMetrics(
   activity: SimActivity,
 ) {
   const userId = api.userId ?? '';
-  const tracksCards = activity.kind === 'learn' || activity.kind === 'review';
+  const tracksCards = activity.kind === 'learn' || isReviewActivity(activity);
   const readActivityLogs = () => audit.activityReviewLogsAt(userId, now);
   const beforeSchedulerState = tracksCards
     ? await audit.schedulerState(userId, now, content)
@@ -3932,7 +3962,7 @@ async function processActivityWithMetrics(
   const beforeCards = tracksCards ? await audit.reviewCards(userId) : [];
   const previousLogsByCardId = new Map<string, { rating: string; createdAt: Date }>();
   const completedReviewConceptIds = new Set<string>();
-  if (activity.kind === 'review') {
+  if (isReviewActivity(activity)) {
     const activityCardIds = beforeCards
       .filter((card) =>
         activity.exerciseIds.some((exerciseId) => {
@@ -3953,7 +3983,7 @@ async function processActivityWithMetrics(
     for (const priorActivity of priorSessionActivities) {
       if (
         priorActivity.id !== activity.id &&
-        priorActivity.kind === 'review' &&
+        isReviewActivity(priorActivity) &&
         priorActivity.status === 'completed'
       ) {
         for (const exerciseId of priorActivity.exerciseIds) {
@@ -3966,7 +3996,7 @@ async function processActivityWithMetrics(
   const beforeLogIds = new Set(tracksCards ? (await readActivityLogs()).map(({ id }) => id) : []);
   runtime.activeBehaviors.B3PartialExplain = false;
   const implicitRepetitionTrace: P15TraceEvent[] = [];
-  if (activity.kind === 'review') {
+  if (isReviewActivity(activity)) {
     runtime.reviewActivityAttemptIndex.set(activity.id, 0);
     runtime.reviewActivityDimensionOrder.set(activity.id, new Map());
   }
@@ -3976,10 +4006,9 @@ async function processActivityWithMetrics(
           implicitRepetitionTrace.push({
             ...event,
             targetSpeed: runtime.p28Audit.speed(event.targetConceptId ?? ''),
-            activityOrder:
-              activity.kind === 'review'
-                ? Math.max(0, (runtime.reviewActivityAttemptIndex.get(activity.id) ?? 0) - 1)
-                : null,
+            activityOrder: isReviewActivity(activity)
+              ? Math.max(0, (runtime.reviewActivityAttemptIndex.get(activity.id) ?? 0) - 1)
+              : null,
           });
       }
     : undefined;
@@ -4067,7 +4096,7 @@ async function processActivityWithMetrics(
     };
   }
   const savedActivityStatus =
-    activity.kind === 'review' || activity.kind === 'learn'
+    isReviewActivity(activity) || activity.kind === 'learn'
       ? await audit.activityStatus(activity.id)
       : undefined;
   const activityCompleted = savedActivityStatus === 'completed';
@@ -4080,7 +4109,7 @@ async function processActivityWithMetrics(
   const beforeById = new Map(beforeCards.map((card) => [card.id, card]));
   const afterById = new Map(afterCards.map((card) => [card.id, card]));
   const encompassing = tracksCards ? buildEncompassingIndex(content) : undefined;
-  if (activity.kind === 'review' && activityCompleted && beforeSchedulerState) {
+  if (isReviewActivity(activity) && activityCompleted && beforeSchedulerState) {
     const minimumRatingByConcept = new Map<string, number>();
     for (const log of newLogs) {
       const rating = Number(log.rating);
@@ -4124,29 +4153,28 @@ async function processActivityWithMetrics(
         return order === undefined ? [] : [[log.cardId, order] as const];
       }),
     );
-    const prerequisiteResetContext =
-      activity.kind === 'review'
-        ? {
-            hardPrerequisiteIdsByConcept: new Map(
-              [...new Set(p15ActivityLogs.map((log) => log.conceptId))].map((conceptId) => [
-                conceptId,
-                content.conceptsById
-                  .get(conceptId)
-                  ?.prereqs.filter((prerequisite) => prerequisite.strength === 'hard')
-                  .map((prerequisite) => prerequisite.id) ?? [],
-              ]),
-            ),
-            completedReviewConceptIds,
-            coveredDimensionKeys: new Set(
-              activity.exerciseIds.flatMap((exerciseId) => {
-                const exercise = content.exercisesById.get(exerciseId);
-                return exercise?.concept && exercise.dimension
-                  ? [`${exercise.concept}/${exercise.dimension}`]
-                  : [];
-              }),
-            ),
-          }
-        : undefined;
+    const prerequisiteResetContext = isReviewActivity(activity)
+      ? {
+          hardPrerequisiteIdsByConcept: new Map(
+            [...new Set(p15ActivityLogs.map((log) => log.conceptId))].map((conceptId) => [
+              conceptId,
+              content.conceptsById
+                .get(conceptId)
+                ?.prereqs.filter((prerequisite) => prerequisite.strength === 'hard')
+                .map((prerequisite) => prerequisite.id) ?? [],
+            ]),
+          ),
+          completedReviewConceptIds,
+          coveredDimensionKeys: new Set(
+            activity.exerciseIds.flatMap((exerciseId) => {
+              const exercise = content.exercisesById.get(exerciseId);
+              return exercise?.concept && exercise.dimension
+                ? [`${exercise.concept}/${exercise.dimension}`]
+                : [];
+            }),
+          ),
+        }
+      : undefined;
     const p15 = auditP15Trace(
       beforeCards,
       afterCards,
@@ -4220,7 +4248,7 @@ async function processActivityWithMetrics(
   }
 
   let explicitReviews = 0;
-  if (activity.kind === 'review') {
+  if (isReviewActivity(activity)) {
     explicitReviews = newLogs.length;
 
     if (!encompassing) throw new Error('Missing encompassing index for review audit');
@@ -4417,20 +4445,14 @@ export function compressionPlanEvidence(
     }),
   ];
   const executionReviewConceptIds = new Set(
-    executionActivities
-      .filter((activity) => activity.kind === 'review')
-      .flatMap(conceptIdsForActivity),
+    executionActivities.filter(isReviewActivity).flatMap(conceptIdsForActivity),
   );
   const reviewConceptIds =
     phase === 'replan'
-      ? new Set(
-          activities
-            .filter((activity) => activity.kind === 'review')
-            .flatMap(conceptIdsForActivity),
-        )
+      ? new Set(activities.filter(isReviewActivity).flatMap(conceptIdsForActivity))
       : executionReviewConceptIds;
   const taskConceptIds = activities.flatMap((activity) =>
-    activity.kind === 'learn' || activity.kind === 'review' ? conceptIdsForActivity(activity) : [],
+    activity.kind === 'learn' || isReviewActivity(activity) ? conceptIdsForActivity(activity) : [],
   );
   const coverageByTask = new Map(
     [...new Set(taskConceptIds)].map((conceptId) => [
@@ -4501,7 +4523,7 @@ export function retryDecisionEvidence(
     activities
       .filter(
         (activity) =>
-          activity.kind === 'review' &&
+          isReviewActivity(activity) &&
           carriedOverActivityIds.has(activity.id) &&
           (activity.status === 'in_progress' || activity.status === 'completed'),
       )
@@ -4881,7 +4903,7 @@ function auditSavedSessionPlan(
     ],
     cardIds: activityDueCardCoverage(activity, state, content, now),
     selectedCardIds: new Set(
-      activity.kind === 'review'
+      isReviewActivity(activity)
         ? (activity.exerciseIds ?? []).flatMap((exerciseId) => {
             const exercise = content.exercisesById.get(exerciseId);
             if (!exercise) return [];
@@ -4937,7 +4959,7 @@ function auditSavedSessionPlan(
     const selectedReviewMinutes = activities
       .filter(
         (activity) =>
-          activity.kind === 'review' &&
+          isReviewActivity(activity) &&
           activity.status !== 'completed' &&
           activity.status !== 'skipped' &&
           !(planLabel === 'replan' && activity.status === 'in_progress'),
@@ -5336,7 +5358,7 @@ async function simulateProfile(
         initialExplanations[0]?.reviewCap ??
         Math.floor(initialBudgetMinutes * SCHEDULER_CONFIG.weekday.reviewBudgetRatio);
       const homeReviewMinutes = homePlanActivities
-        .filter((activity) => activity.kind === 'review')
+        .filter(isReviewActivity)
         .reduce((total, activity) => total + activity.plannedMinutes, 0);
       runtime.violationEvidenceContext = {
         ...emptyViolationEvidence(),

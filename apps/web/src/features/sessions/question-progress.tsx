@@ -18,7 +18,13 @@ const stateLabels: Record<QuestionState, string> = {
   upcoming: 'upcoming',
 };
 
-export function QuestionProgress({ states }: { states: QuestionState[] }) {
+export function QuestionProgress({
+  states,
+  itemLabel = 'Question',
+}: {
+  states: QuestionState[];
+  itemLabel?: string;
+}) {
   if (states.length <= 1) return null;
 
   const currentIndex = states.indexOf('current');
@@ -44,9 +50,9 @@ export function QuestionProgress({ states }: { states: QuestionState[] }) {
       className="flex min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-2"
     >
       <p className="text-sm text-muted-foreground">
-        Question {Math.max(0, questionIndex) + 1} of {states.length}
+        {itemLabel} {Math.max(0, questionIndex) + 1} of {states.length}
       </p>
-      <ol aria-label="Questions" className="flex min-w-0 max-w-full flex-wrap gap-2">
+      <ol aria-label={`${itemLabel}s`} className="flex min-w-0 max-w-full flex-wrap gap-2">
         {states.map((state, index) => {
           const key = `${state}-${stateCounts[state]}`;
           stateCounts[state] += 1;
@@ -57,7 +63,7 @@ export function QuestionProgress({ states }: { states: QuestionState[] }) {
               className={cn('size-2.5 shrink-0 rounded-full', stateClasses[state])}
             >
               <span className="sr-only">
-                Question {index + 1}, {stateLabels[state]}
+                {itemLabel} {index + 1}, {stateLabels[state]}
               </span>
             </li>
           );

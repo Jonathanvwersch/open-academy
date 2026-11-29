@@ -48,6 +48,16 @@ export interface SessionActivity {
   plannedMinutes: number;
   status: string;
   lessonAvailable?: boolean;
+  multistepId?: string;
+  multistep?: {
+    title: string;
+    context: string;
+    partNumber: number;
+    partCount: number;
+    conceptId: string;
+    conceptTitle: string;
+    lessonAvailable: boolean;
+  };
   lessonRunner?: boolean;
   lessonQuiz?: boolean;
   lastAttempt?: {

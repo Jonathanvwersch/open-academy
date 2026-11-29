@@ -557,6 +557,26 @@ export const ExerciseFileSchema = z
   })
   .strict();
 
+export const MultistepSchema = z
+  .object({
+    id: IdSchema,
+    course: IdSchema,
+    title: z.string().min(1),
+    context: z.string().min(1),
+    parts: z
+      .array(
+        z
+          .object({
+            concept: IdSchema,
+            exercise: ExerciseSchema,
+          })
+          .strict(),
+      )
+      .min(3)
+      .max(6),
+  })
+  .strict();
+
 export const ProjectSchema = z
   .object({
     id: IdSchema,
@@ -672,6 +692,7 @@ export type SourceIndexEntry = z.infer<typeof SourceIndexEntrySchema>;
 export type SourceIndex = z.infer<typeof SourceIndexSchema>;
 export type NotationRegistry = z.infer<typeof NotationSchema>;
 export type Exercise = z.infer<typeof ExerciseSchema>;
+export type Multistep = z.infer<typeof MultistepSchema>;
 export type Project = z.infer<typeof ProjectSchema>;
 export type Paper = z.infer<typeof PaperSchema>;
 export type Dimension = z.infer<typeof DimensionSchema>;

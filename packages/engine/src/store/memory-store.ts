@@ -2,6 +2,7 @@ import type { Dimension } from '../course/schemas.js';
 import { startOfNextCalendarDay } from '../memory/fsrs.js';
 import { TOPIC_SPEED_DECAY, TOPIC_SPEED_POLICY, type TopicSpeedEvidence } from '../memory/speed.js';
 import type { MasteryRecord } from '../memory/types.js';
+import { multistepIdOf, SCHEDULER_CONFIG } from '../planner/scheduler.js';
 import type {
   Attempt,
   AttemptQuery,
@@ -554,7 +555,9 @@ function scopedStore(
         if (
           event.kind === 'knowledge_point' ||
           event.kind === 'review' ||
-          ((activity?.kind === 'learn' || activity?.kind === 'review') &&
+          ((activity?.kind === 'learn' ||
+            activity?.kind === 'review' ||
+            activity?.kind === 'multistep') &&
             state?.sessions.has(activity.sessionId))
         ) {
           result[
@@ -1646,7 +1649,10 @@ function scopedStore(
           reviewLogFacts.push({ conceptId, createdAt: log.createdAt });
         const activityId = log.attemptId ? activityIds.get(log.attemptId) : undefined;
         const activity = activityId ? state?.activities.get(activityId) : undefined;
-        if (activity?.kind === 'review' && activity.status === 'completed') {
+        if (
+          (activity?.kind === 'review' || activity?.kind === 'multistep') &&
+          activity.status === 'completed'
+        ) {
           completedReviewLogFacts.push({
             activityId: activity.id,
             conceptId,
@@ -1655,6 +1661,20 @@ function scopedStore(
           });
         }
       }
+      const multistepRepeatCutoff =
+        query.now.getTime() - SCHEDULER_CONFIG.multistep.repeatDays * 86_400_000;
+      const multistepCompletions = [...(state?.activities.values() ?? [])].flatMap((activity) => {
+        if (
+          activity.kind !== 'multistep' ||
+          activity.status !== 'completed' ||
+          !activity.completedAt ||
+          activity.completedAt.getTime() < multistepRepeatCutoff ||
+          activity.completedAt > query.now
+        )
+          return [];
+        const multistepId = multistepIdOf(activity.reason);
+        return multistepId ? [{ multistepId, completedAt: activity.completedAt }] : [];
+      });
       const recall = new Set(query.recallExerciseIds);
       const recallRows = (state?.attempts ?? [])
         .filter(({ exerciseId }) => recall.has(exerciseId))
@@ -1705,6 +1725,7 @@ function scopedStore(
         })),
         reviewLogFacts,
         completedReviewLogFacts,
+        multistepCompletions,
         recallAttempts: recallRows
           .filter(({ exerciseId }, i) => recallRows[i - 1]?.exerciseId !== exerciseId)
           .map(({ exerciseId, correct, createdAt }) => ({ exerciseId, correct, createdAt })),
