@@ -170,7 +170,8 @@ export function checkArchitecture(root = fileURLToPath(new URL('../../', import.
     const generated = file === 'apps/web/src/routeTree.gen.ts';
     const source = readFileSync(absolute, 'utf8');
     if (!generated) {
-      const lineCount = source.split('\n').length - 1;
+      const lineCount =
+        source.length === 0 ? 0 : source.split('\n').length - (source.endsWith('\n') ? 1 : 0);
       lineCounts.set(file, lineCount);
       const limitError = sourceLineLimitError(lineCount, sourceLineAllowlist[file]);
       if (limitError) report(file, limitError);
