@@ -18,7 +18,7 @@ where_this_fits: |
 knowledge_points:
   - id: lsv-batching
     key_prereqs: [inference-metrics, gpu-inference-basics]
-    title: "Generate tokens for several replies in one batch"
+    title: "Batch tokens from several replies"
 
     tldr: |
       - One decode step reads the weights once and makes a token for every reply in the batch.
