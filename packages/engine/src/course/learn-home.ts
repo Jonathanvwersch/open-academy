@@ -18,20 +18,20 @@ import { deriveLessonState } from '../lessons/lesson-runner.js';
 import { isDueToday, startOfNextCalendarDay } from '../memory/fsrs.js';
 import { masteryRank } from '../memory/types.js';
 import { activePlacementRuns } from '../placement/diagnostic-commands.js';
+import {
+  currentLearnerUnit,
+  effectiveFocusSubjectId,
+  schedulerRecentLearnMinutesBySubject,
+} from '../planner/course-context.js';
 import { type ProjectionCourse, projectCourseFinishes } from '../planner/finish-projection.js';
 import {
   attemptedExerciseIdsByActivity as groupAttemptedExerciseIdsByActivity,
   reviewTopicsForActivity,
 } from '../planner/review-topics.js';
-import type { PlannedActivity, SchedulerState, SessionPreferences } from '../planner/scheduler.js';
-import {
-  currentLearnerUnit,
-  effectiveFocusSubjectId,
-  planSession,
-  type SessionKind,
-  schedulerRecentLearnMinutesBySubject,
-  sessionBudget,
-} from '../planner/scheduler.js';
+import { planSession } from '../planner/scheduler.js';
+import type { SessionPreferences } from '../planner/session-budget.js';
+import { type SessionKind, sessionBudget } from '../planner/session-budget.js';
+import type { PlannedActivity, SchedulerState } from '../planner/types.js';
 import { buildStreak } from '../progress/streak.js';
 import {
   averageDailyXp,

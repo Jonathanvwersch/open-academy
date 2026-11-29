@@ -9,7 +9,7 @@ import { calculateCredit } from '../memory/mastery.js';
 import { applyImplicitRepetitions, getTopicSpeed } from '../memory/mastery-service.js';
 import { updateActivityAndAdvance } from '../planner/activity-advance.js';
 import { loadSchedulerState } from '../planner/load-scheduler-state.js';
-import { buildReviewActivityForConcept } from '../planner/scheduler.js';
+import { buildReviewActivityForConcept } from '../planner/review-candidates.js';
 import { localDateKey } from '../progress/xp.js';
 import type { FlowStore, TimedQuizItem, TimedQuizRun } from '../store/flow-store.js';
 import type { LearnerStore } from '../store/learner-store.js';

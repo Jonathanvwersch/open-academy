@@ -3,13 +3,10 @@ import type { ContentIndex } from '../../course/types.js';
 import { filterSchedulerStateForContent } from '../../graph/content-filters.js';
 import { masteryKey } from '../../graph/prerequisites.js';
 import { isDueToday } from '../../memory/fsrs.js';
-import {
-  adjustedMinutesForLearnerPace,
-  explainReviewSelection,
-  type ReviewSelectionExplanation,
-  SCHEDULER_CONFIG,
-  type SchedulerState,
-} from '../../planner/scheduler.js';
+import { SCHEDULER_CONFIG } from '../../planner/config.js';
+import { adjustedMinutesForLearnerPace } from '../../planner/minute-budget.js';
+import { explainReviewSelection } from '../../planner/scheduler.js';
+import type { ReviewSelectionExplanation, SchedulerState } from '../../planner/types.js';
 import { emptyViolationEvidence, schedulerCardEvidence } from '../evidence.js';
 import type {
   SimulationLessonRunEvidence,

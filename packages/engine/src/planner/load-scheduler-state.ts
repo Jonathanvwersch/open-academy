@@ -6,7 +6,8 @@ import { topicSpeed } from '../memory/speed.js';
 import { localDateKey } from '../progress/xp.js';
 import type { Id, Settings } from '../store/core-store.js';
 import type { SessionStore } from '../store/session-store.js';
-import { effectiveFocusSubjectId, type SchedulerState } from './scheduler.js';
+import { effectiveFocusSubjectId } from './course-context.js';
+import type { SchedulerState } from './types.js';
 
 export type LoadedSchedulerState = Pick<
   Partial<SchedulerState>,

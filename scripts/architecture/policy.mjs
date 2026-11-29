@@ -185,10 +185,6 @@ export const sourceLineAllowlist = {
     max: 750,
     reason: 'Large engine integration tests remain untouched for PR C.',
   },
-  'packages/engine/src/planner/scheduler.ts': {
-    max: 1516,
-    reason: 'Weekday packing coordinates candidate state while focused seams are extracted.',
-  },
   'packages/engine/src/quizzes/quiz-commands.test.ts': {
     max: 559,
     reason: 'Large quiz-command tests remain untouched for PR C.',

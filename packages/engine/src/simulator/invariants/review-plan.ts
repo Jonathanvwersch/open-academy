@@ -6,11 +6,8 @@ import {
   masteryKey,
 } from '../../graph/prerequisites.js';
 import { isLessonRetryReady } from '../../lessons/lesson-retry.js';
-import {
-  lessonRetryOverdue,
-  type ReviewSelectionExplanation,
-  type SchedulerState,
-} from '../../planner/scheduler.js';
+import { lessonRetryOverdue } from '../../planner/course-context.js';
+import type { ReviewSelectionExplanation, SchedulerState } from '../../planner/types.js';
 import type { SimulationProfile } from '../profiles.js';
 import { isScriptedScenarioProfile } from '../profiles.js';
 import type { DailySimulationStats } from '../report-types.js';

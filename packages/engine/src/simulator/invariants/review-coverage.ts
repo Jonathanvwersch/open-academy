@@ -3,7 +3,7 @@ import type { ContentIndex } from '../../course/types.js';
 import { buildEncompassingIndex, type EncompassingIndex } from '../../graph/encompassing.js';
 import { isDueToday, startOfNextCalendarDay } from '../../memory/fsrs.js';
 import { implicitRepetition } from '../../memory/implicit-repetition.js';
-import type { SchedulerState } from '../../planner/scheduler.js';
+import type { SchedulerState } from '../../planner/types.js';
 import { localDateKey } from '../../progress/xp.js';
 import { isReviewActivity, type SimActivity } from '../runtime-types.js';
 
