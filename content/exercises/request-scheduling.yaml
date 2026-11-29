@@ -367,7 +367,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A chat service counts a request as passing if it starts within 200 ms and has an average inter-token gap of at most 40 ms. Its test log has {{= a }} requests at (150 ms, 35 ms), {{= b }} at (100 ms, 50 ms), {{= c }} at (200 ms, 40 ms) and {{= d }} at (250 ms, 20 ms); each pair is (time to first token, average gap). What percentage pass? Give the nearest whole percent."
+    prompt: "A chat service counts a request as passing if it starts within 200 ms and has an average inter-token gap of at most 40 ms. Its test log has {{= a }} requests at (150 ms, 35 ms), {{= b }} at (100 ms, 50 ms), {{= c }} at (200 ms, 40 ms) and {{= d }} at (250 ms, 20 ms); each pair is (time to first token, average gap). What percentage pass? Round to the nearest whole percent and enter the number without the % sign."
     params:
       {
         "a": { "min": 3, "max": 5, "step": 1 },
