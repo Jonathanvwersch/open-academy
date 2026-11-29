@@ -6,6 +6,12 @@ avoid:
     use: 'write "learning rate" or $\eta$'
 terms:
   - {
+      id: k-means-objective,
+      label: "k-means distortion and within-cluster variation",
+      match: ['\bk-means (?:objective|distortion)\b', '\bwithin-cluster variation\b'],
+      introduced_by: [k-means],
+    }
+  - {
       id: python-random-seed,
       label: "Python's random.seed",
       match: ['\brandom\.seed\('],

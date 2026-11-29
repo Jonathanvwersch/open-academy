@@ -355,8 +355,22 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math, implementation]
     prereqs: [{ id: vectors }, { id: what-is-ml }]
-    objectives: [{ text: "Perform one assignment-and-update step of k-means", dimension: math }]
-    status: stub
+    objectives:
+      [
+        {
+          text: "Explain what k-means minimises and why starting centres matter",
+          dimension: conceptual,
+        },
+        {
+          text: "Compute distortion and carry out one assignment-and-update round",
+          dimension: math,
+        },
+        {
+          text: "Implement an assignment-and-update round in plain Python",
+          dimension: implementation,
+        },
+      ]
+    status: authored
   - id: pca
     title: Principal component analysis
     description: Finding orthogonal directions that capture the most variation in data.

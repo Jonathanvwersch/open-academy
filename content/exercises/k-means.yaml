@@ -1,0 +1,699 @@
+concept: k-means
+exercises:
+  - id: km-score-objective
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "You use k-means to group unlabelled account activity vectors into four clusters. Which quantity should be as small as possible?"
+    options:
+      - {
+          id: "a",
+          text: "The sum of squared distances from accounts to the overall mean.",
+          correct: false,
+          feedback: "The overall mean describes the whole dataset and stays fixed when the groups change.",
+        }
+      - {
+          id: "b",
+          text: "The sum of squared distances from accounts to their own centres.",
+          correct: true,
+          feedback: "This score measures the spread around each group's own centre.",
+        }
+      - {
+          id: "c",
+          text: "The sum of squared distances from each centre to every other centre.",
+          correct: false,
+          feedback: "Distances between centres omit how the accounts are distributed inside each group.",
+        }
+    solution: "Each account contributes its squared distance to the mean of the group it belongs to."
+  - id: km-score-why-square
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "The group with saved-search counts $0$ and $2$ has centre $1$. Why does the account at $0$ contribute a positive amount to k-means distortion?"
+    options:
+      - {
+          id: "a",
+          text: "Its signed difference is squared, so either side of the centre adds a cost.",
+          correct: true,
+        }
+      - {
+          id: "b",
+          text: "Its group contains two accounts, so both accounts add the same fixed cost.",
+          correct: false,
+          feedback: "The cost for each account depends on its distance from the centre.",
+        }
+      - {
+          id: "c",
+          text: "Its signed difference is averaged with the other account's difference.",
+          correct: false,
+          feedback: "Averaging the signed differences would cancel them here. Distortion adds squared differences.",
+        }
+    solution: "The difference $0-1$ is $-1$, and squaring it gives a contribution of $1$."
+    lesson_only: true
+  - id: km-score-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A search team groups daily click counts into two clusters. The first has counts $0$ and ${{= 2*a}}$ with centre ${{= a}}$. The second has counts ${{= 20-b}}$ and ${{= 20+b}}$ with centre $20$. What is the total k-means distortion using squared Euclidean distance?"
+    params: { a: { min: 3, max: 5 }, b: { min: 4, max: 6 } }
+    answer_expr: "2*a^2+2*b^2"
+    tolerance: { abs: 0.000001 }
+    common_wrong:
+      - {
+          answer_expr: "2*a+2*b",
+          category: "misapplied_technique",
+          feedback: "That is the sum of the straight-line distances. Square each one before adding.",
+        }
+    solution: "The two distances in the first group are both ${{= a}}$ and those in the second are both ${{= b}}$. Square and add all four to get ${{= 2*a^2+2*b^2}}$."
+  - id: km-score-vector
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "Two app sessions in one cluster have activity vectors $(1,2)$ and $(5,8)$, with coordinates (search count, click count) and centre $(3,5)$. What is this cluster's contribution to k-means distortion using squared Euclidean distance?"
+    answer: 26
+    tolerance: { abs: 0.000001 }
+    solution: "Each vector differs from its centre by $2$ in one coordinate and $3$ in the other in absolute value, so it contributes $4+9=13$. The two terms sum to $26$."
+    common_wrong:
+      - {
+          answer: 13,
+          category: "math_error",
+          feedback: "One session contributes $13$. The other contributes the same amount, and distortion adds both.",
+        }
+      - {
+          answer: 52,
+          category: "misapplied_technique",
+          feedback: "This is twice the point-to-centre score. The question asks for distortion.",
+        }
+  - id: km-score-labels
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 1
+    prompt: "A mail app has a feature vector and a human spam-or-legitimate label for every email in its training set. Its goal is to predict that human label for new emails. Which plan uses the information that directly serves this goal?"
+    options:
+      - {
+          id: "a",
+          text: "Fit two k-means centres to the features and use their cluster IDs as predictions.",
+          correct: false,
+          feedback: "The two cluster IDs come from distances. A matching number of groups does not tell you which messages humans labelled as spam.",
+        }
+      - {
+          id: "b",
+          text: "Fit two k-means centres to the features and use distance to a centre as a spam score.",
+          correct: false,
+          feedback: "Distances describe how well a feature vector fits a group. They give no measure of agreement with human labels.",
+        }
+      - {
+          id: "c",
+          text: "Fit a supervised model to the features using the human labels as targets.",
+          correct: true,
+        }
+    solution: "The known answers are the human spam decisions, so supervised learning can fit a rule to predict those answers. K-means groups points by their feature distances."
+  - id: km-update-mean
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A k-means run uses squared Euclidean distance to group app sessions. Every session has been assigned, and each group has at least one member. How does the run update a centre?"
+    options:
+      - {
+          id: "a",
+          text: "Use the coordinate means of all the sessions in the dataset.",
+          correct: false,
+          feedback: "The overall mean includes sessions belonging to other centres.",
+        }
+      - {
+          id: "b",
+          text: "Use the coordinates of the assigned session closest to the old centre.",
+          correct: false,
+          feedback: "The best centre can lie between sessions. All assigned sessions influence the new location.",
+        }
+      - {
+          id: "c",
+          text: "Use the coordinate means of the sessions assigned to that centre.",
+          correct: true,
+          feedback: "The assigned sessions determine the new mean for this centre.",
+        }
+    solution: "With memberships held fixed, the mean of the assigned points gives the smallest squared-distance sum for that group."
+  - id: km-update-why-assign-first
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Starting at centres $0$ and $7$, k-means puts the account with $2$ saved searches in the first group. Why does that choice use the centre at $0$ before the centre moves to $1$?"
+    options:
+      - {
+          id: "a",
+          text: "The assignment fixes the group whose members will determine the new mean.",
+          correct: true,
+        }
+      - {
+          id: "b",
+          text: "The assignment uses a centre that must stay on an observed count.",
+          correct: false,
+          feedback: "An initial centre can be chosen from the data. The updated centre is a mean and can lie between observations.",
+        }
+      - {
+          id: "c",
+          text: "The assignment fixes a group size that every later round must keep.",
+          correct: false,
+          feedback: "Each new round can change memberships and group sizes as the centres move.",
+        }
+    solution: "The current positions determine the distances used for this assignment. The resulting groups then determine the new centres."
+    lesson_only: true
+  - id: km-update-tie-code
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "One k-means round assigns saved-filter counts using squared Euclidean distance, then updates two centres. The starting centres are the first and last counts in the list, and ties go to the first centre. What number does the code print?"
+    code: |
+      counts = [2, 6, 10]
+      first, second = counts[0], counts[-1]
+      group = []
+      for count in counts:
+          if (count - first) ** 2 <= (count - second) ** 2:
+              group.append(count)
+      print(sum(group) / len(group))
+    answer: 4
+    tolerance: { abs: 0.000001 }
+    solution: "Counts $2$ and $6$ go to the first centre because $6$ is equally far from both. Their mean is $4$."
+  - id: km-update-vector
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "Session vectors $(0,0)$, $(2,4)$ and $(6,2)$ give (search count, click count). In one k-means round, use the first and last sessions as the starting centres, in that order. Use squared Euclidean distance and give ties to the first centre. After assignment and update, what is the click-count coordinate of the first centre?"
+    answer: 2
+    tolerance: { abs: 0.000001 }
+    solution: "The middle point has squared distance $20$ to each centre and joins the first group. Averaging the click counts $0$ and $4$ gives $2$."
+    common_wrong:
+      - {
+          answer: 1,
+          category: "math_error",
+          feedback: "One is the first group's mean search count. The question asks for its mean click count.",
+        }
+      - {
+          answer: 0,
+          category: "misapplied_technique",
+          feedback: "At $(2,4)$ the squared distances tie. That point goes with the first centre before you take the mean.",
+        }
+  - id: km-update-code
+    dimension: implementation
+    type: code_complete
+    role: practice
+    difficulty: 3
+    est_minutes: 1
+    prompt: "Each value in `counts` gives a user's number of open tabs. Complete the Python expression that replaces `centre`, the centre of the first group, after assignment by squared Euclidean distance. The initial centres are the smallest and largest tab counts, and the lower centre wins ties."
+    code: |
+      counts = [3, 5, 8, 11]
+      centre, other = min(counts), max(counts)
+      group = []
+      for count in counts:
+          if (count - centre) ** 2 <= (count - other) ** 2:
+              group.append(count)
+      centre = ____
+    accept: ["sum(group) / len(group)", "(sum(group) / len(group))", "sum(group)/float(len(group))"]
+    solution: "Use `sum(group) / len(group)` to average the counts assigned to the first centre. The group contains $3$ and $5$, giving $4$."
+  - id: km-runs-choose
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Three k-means runs on the same unlabelled documents use the same number of clusters and different starting centres. Their group memberships have stopped changing. Which rule chooses a run according to the k-means objective?"
+    options:
+      - {
+          id: "a",
+          text: "Choose the run that stabilised in the fewest rounds.",
+          correct: false,
+          feedback: "The number of rounds measures how fast a run stabilised. Fast runs can have high distortion.",
+        }
+      - {
+          id: "b",
+          text: "Choose the run with the smallest final distortion.",
+          correct: true,
+          feedback: "A smaller final score means points fit their assigned centres better under the objective.",
+        }
+      - {
+          id: "c",
+          text: "Choose the run with the largest separation between centres.",
+          correct: false,
+          feedback: "Centre separation ignores how closely documents sit to their own centres.",
+        }
+    solution: "Compare the distortion at the end of each run. The smallest distortion gives the best score seen among the runs."
+  - id: km-runs-why-stable
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "With centres $3$ and $15$, the saved-search counts $0,2,7$ keep their first group and $15$ keeps its second group after reassignment. Why will another update leave the centres where they are?"
+    options:
+      - {
+          id: "a",
+          text: "The gap between the centres prevents either mean from moving.",
+          correct: false,
+          feedback: "The gap influences which points go together. The assigned points determine each mean.",
+        }
+      - {
+          id: "b",
+          text: "The lower distortion of this run keeps the centres fixed.",
+          correct: false,
+          feedback: "A lower score than another run does not imply that this run is stable.",
+        }
+      - {
+          id: "c",
+          text: "The membership of each group stays fixed, so its mean stays fixed.",
+          correct: true,
+        }
+    solution: "Each update averages exactly the same values as before because neither group gained or lost a point."
+    lesson_only: true
+  - id: km-runs-stop-code
+    dimension: implementation
+    type: code_complete
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A k-means run uses squared Euclidean distance. In Python, lists `old` and `new` hold the group numbers for the same queries in the same order on successive rounds. Complete the comparison between the two lists that sets whether the run should stop."
+    code: |
+      stop = ____
+    accept:
+      [
+        "old == new",
+        "new == old",
+        "(old == new)",
+        "(new == old)",
+        "not (old != new)",
+        "not (new != old)",
+      ]
+    solution: "Compare the lists with `old == new`. They are equal exactly when every query keeps its group."
+  - id: km-runs-compare-vectors
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |
+      Two completed k-means runs used squared Euclidean distance on the same app sessions. Each vector contains (search count, click count).
+
+      - Run A groups $(0,0)$ with $(0,2)$ around centre $(0,1)$, and $(4,0)$ with $(4,2)$ around centre $(4,1)$.
+      - Run B groups $(0,0)$ with $(4,0)$ around centre $(2,0)$, and $(0,2)$ with $(4,2)$ around centre $(2,2)$.
+
+      What is the distortion of the better-scoring run?
+    answer: 4
+    tolerance: { abs: 0.000001 }
+    solution: "Each point in A is one unit from its centre, so A scores $4$. Each point in B is two units from its centre, so B scores $16$ and A wins."
+    common_wrong:
+      - {
+          answer: 1,
+          category: "math_error",
+          feedback: "That is the contribution of a single point in run A. All four points count.",
+        }
+      - {
+          answer: 16,
+          category: "misapplied_technique",
+          feedback: "This is run B's score. Compare it with the smaller score for run A.",
+        }
+  - id: km-runs-claim
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 1
+    prompt: "An app team groups the same session vectors twice with k-means, using the same number of clusters and squared Euclidean distance. Runs A and B both stop changing assignments, but B has lower distortion. What follows about run A?"
+    options:
+      - {
+          id: "a",
+          text: "It is stable, and there is a grouping with a better score.",
+          correct: true,
+        }
+      - {
+          id: "b",
+          text: "It is still changing, since a stable result must have the smallest possible score.",
+          correct: false,
+          feedback: "Stability only says that another round will leave the grouping unchanged.",
+        }
+      - {
+          id: "c",
+          text: "It is stable, and another round from its final state will reach run B.",
+          correct: false,
+          feedback: "Once the same assignments give the same means, another round repeats that state.",
+        }
+    solution: "Run A is stable because its assignments stopped changing. Run B proves that a lower score is possible."
+  - id: km-review-zero
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 0.5
+    prompt: "A k-means run on app usage vectors ends with zero distortion using squared Euclidean distance. What must be true of every session?"
+    options:
+      - {
+          id: "a",
+          text: "Its vector equals the mean of the entire dataset.",
+          correct: false,
+          feedback: "Different clusters can have different means even if every cluster contributes zero.",
+        }
+      - { id: "b", text: "Its vector equals the centre of its assigned group.", correct: true }
+      - {
+          id: "c",
+          text: "Its vector is equally far from every group centre.",
+          correct: false,
+          feedback: "A point can sit directly on its assigned centre and still be far from other centres.",
+        }
+    solution: "Every contribution is nonnegative, so zero total distortion requires zero distance from every point to its assigned centre."
+  - id: km-review-unchanged-score
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 0.5
+    prompt: "With centres held fixed during k-means assignment, a document is equally far from its current centre and an alternative centre, both of which are nearest. If a tie rule moves only this document and both groups stay nonempty, what happens to total distortion before updating either centre?"
+    options:
+      - {
+          id: "a",
+          text: "It goes down, because the document has found a new group.",
+          correct: false,
+          feedback: "Changing an assignment lowers distortion only when the new distance is smaller.",
+        }
+      - {
+          id: "b",
+          text: "It goes up, because the alternative group gains a member.",
+          correct: false,
+          feedback: "With centres fixed, the change is determined by the moved point's distance in each group.",
+        }
+      - {
+          id: "c",
+          text: "It stays the same, because the document keeps the same squared distance.",
+          correct: true,
+        }
+    solution: "The one changed term still uses the same distance squared, and all other terms stay fixed."
+  - id: km-review-pairwise
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A cluster's app sessions have download counts $3$ and $9$. What is the cluster's within-cluster variation under the ordered-pair definition with squared Euclidean distance?"
+    answer: 36
+    tolerance: { abs: 0.000001 }
+    solution: "The two directions between the sessions each contribute $6^2=36$, and each self-pair contributes zero. Divide $72$ by $2$ to get $36$."
+    common_wrong:
+      - {
+          answer: 72,
+          category: "math_error",
+          feedback: "That is the pairwise sum. Divide by the two sessions in the cluster.",
+        }
+      - {
+          answer: 18,
+          category: "misapplied_technique",
+          feedback: "That is the point-to-centre score. The ordered-pair version is twice as large at the mean.",
+        }
+  - id: km-review-update-cost
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 3
+    est_minutes: 1
+    prompt: "In a k-means round on search-query lengths, the centre at $1$ receives queries of lengths $1$ and $5$ tokens. Holding these assignments fixed, by how much does updating this centre decrease the group's contribution to distortion using squared Euclidean distance?"
+    answer: 8
+    tolerance: { abs: 0.000001 }
+    solution: "The old centre scores $0+16=16$. The new mean is $3$, which scores $4+4=8$, so the score decreases by $8$."
+    common_wrong:
+      - {
+          answer: 4,
+          category: "math_error",
+          feedback: "After updating, both queries contribute $4$, so the new score is $8$.",
+        }
+      - {
+          answer: 16,
+          category: "misapplied_technique",
+          feedback: "This is the original score. Subtract the score after updating the centre.",
+        }
+  - id: km-review-update-code
+    dimension: implementation
+    type: code_read
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: "Run one k-means round for counts of completed uploads. The two starting centres are the first and last entries of `counts`. The code assigns by squared Euclidean distance with ties going to the first centre, and prints the updated second centre. What number does it print?"
+    code: |
+      counts = [1, 4, 7, 9]
+      first, second = counts[0], counts[-1]
+      group = []
+      for count in counts:
+          if (count - first) ** 2 > (count - second) ** 2:
+              group.append(count)
+      print(sum(group) / len(group))
+    answer: 8
+    tolerance: { abs: 0.000001 }
+    solution: "The second centre receives $7$ and $9$. Their mean is $8$."
+  - id: km-review-score-code
+    dimension: implementation
+    type: code_read
+    role: review
+    difficulty: 3
+    est_minutes: 1
+    prompt: "This Python code scores one grouping of accounts by weekly edit count. `groups` contains the assigned counts and `centres` contains their corresponding means in the same order. What k-means distortion does the code print?"
+    code: |
+      groups = [[1, 3], [6, 10]]
+      centres = [2, 8]
+      score = 0
+      for j in range(len(groups)):
+          for count in groups[j]:
+              score += (count - centres[j]) ** 2
+      print(score)
+    answer: 10
+    tolerance: { abs: 0.000001 }
+    solution: "The first group contributes $1+1$, and the second contributes $4+4$. The printed total is $10$."
+  - id: km-recall-score-explain
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, what distance term does each point contribute to k-means distortion, and how are those terms combined?"
+    rubric:
+      - {
+          id: "term",
+          criterion: "State that each point contributes its squared straight-line distance to its assigned centre.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: "sum",
+          criterion: "State that distortion adds these terms across all points.",
+          weight: 1,
+          required: true,
+        }
+    exemplar: "Each point contributes the squared straight-line distance to the centre of its assigned group. Distortion is the sum of those contributions over all points."
+    knowledge_point: km-score-groups
+  - id: km-recall-score-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which k-means quantity scores an entire grouping using one term per data point?"
+    options:
+      - {
+          id: "a",
+          text: "The nearest-centre assignment.",
+          correct: false,
+          feedback: "An assignment gives a group number to a point.",
+        }
+      - {
+          id: "b",
+          text: "The updated centroid.",
+          correct: false,
+          feedback: "A centroid gives a centre location for one group.",
+        }
+      - { id: "c", text: "The total distortion.", correct: true }
+    solution: "Distortion adds the contributions of all data points, so it gives one score for the whole grouping."
+    knowledge_point: km-score-groups
+  - id: km-recall-score-formula
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A one-dimensional cluster has points at coordinates $x$ and $y$, and its centre is at coordinate $m$. Write its contribution to k-means distortion in terms of $x$, $y$ and $m$. Use `^` for powers and `*` for multiplication."
+    knowledge_point: km-score-groups
+    answer: "(x-m)^2+(y-m)^2"
+    variables: { x: [-5, 5], y: [-5, 5], m: [-5, 5] }
+    solution: "Square the distance from each point to $m$ and add the two contributions."
+  - id: km-recall-update-explain
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, explain how a round of k-means assigns points and then moves the centres, assuming every group receives at least one point."
+    rubric:
+      - {
+          id: "assignment",
+          criterion: "State that each point goes to the nearest current centre, measured by squared straight-line distance.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: "update",
+          criterion: "State that each centre moves to the coordinate-wise mean of the points assigned to it.",
+          weight: 1,
+          required: true,
+        }
+    exemplar: "Give each point to the current centre with the smallest squared straight-line distance. Then move each centre to the mean of its group's points, taking the mean separately for each coordinate."
+    knowledge_point: km-assign-update
+  - id: km-recall-update-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which action holds the current centre locations fixed while choosing a group for each point?"
+    options:
+      - { id: "a", text: "Assigning points to their nearest centre.", correct: true }
+      - {
+          id: "b",
+          text: "Updating centres to their group means.",
+          correct: false,
+          feedback: "Updating holds memberships fixed and can move a centre.",
+        }
+      - {
+          id: "c",
+          text: "Choosing starting centres from the data.",
+          correct: false,
+          feedback: "Choosing a start sets centre positions before the first assignment.",
+        }
+    solution: "During assignment, the current centres stay in place and each point chooses the closest one."
+    knowledge_point: km-assign-update
+  - id: km-recall-update-formula
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A k-means cluster contains exactly two points. They have first coordinates $a$ and $b$. What is the new first coordinate of this cluster's centre, in terms of $a$ and $b$? Use `*` for multiplication and `/` for division."
+    knowledge_point: km-assign-update
+    answer: "(a+b)/2"
+    variables: { a: [-5, 5], b: [-5, 5] }
+    solution: "For each coordinate the updated centre uses the arithmetic mean of the two assigned points' values."
+  - id: km-recall-runs-explain
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, why try different initial centres for k-means, and how do you choose among the completed runs?"
+    rubric:
+      - {
+          id: "starts",
+          criterion: "Explain that different starts can yield different stable groupings and scores.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: "select",
+          criterion: "State that you keep the run with the smallest final distortion.",
+          weight: 1,
+          required: true,
+        }
+    exemplar: "Different initial centres can lead to different stable groupings with different scores. Keep the completed run with the smallest distortion."
+    knowledge_point: km-compare-runs
+  - id: km-recall-runs-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which observation establishes that a k-means grouping is stable under another round, assuming fixed tie-breaking and nonempty groups?"
+    options:
+      - {
+          id: "a",
+          text: "Every point has a nonzero squared distance from its assigned centre.",
+          correct: false,
+          feedback: "A score can include positive distances whether or not assignments change.",
+        }
+      - {
+          id: "b",
+          text: "Every point keeps its assignment when reassigned to the updated centres.",
+          correct: true,
+        }
+      - {
+          id: "c",
+          text: "Every centre was selected from the original points at the start of the run.",
+          correct: false,
+          feedback: "This describes a way to choose the first centres. It gives no stopping condition.",
+        }
+    solution: "If reassignment changes no membership, recomputing the means leaves the updated centres in the same places."
+    knowledge_point: km-compare-runs
+  - id: km-recall-runs-claim
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which guarantee applies to each ordinary k-means round, with nonempty groups and squared Euclidean distance?"
+    options:
+      - { id: "a", text: "Total distortion stays the same or decreases.", correct: true }
+      - {
+          id: "b",
+          text: "Total distortion reaches the smallest possible value.",
+          correct: false,
+          feedback: "Each round improves or preserves its current score. The smallest possible score may require a different start.",
+        }
+      - {
+          id: "c",
+          text: "Each group keeps the same number of points.",
+          correct: false,
+          feedback: "A point can change groups during assignment, changing the group sizes.",
+        }
+    solution: "Assignment chooses the nearest centres, and the update minimises squared distance for the new memberships. Both moves preserve or lower distortion."
+    knowledge_point: km-compare-runs
+  - id: km-explain
+    dimension: conceptual
+    type: explain
+    role: core
+    difficulty: 2
+    est_minutes: 2
+    prompt: "You want to use k-means to group unlabelled usage vectors into a fixed number of nonempty groups. Explain how you score a grouping, how you carry out one round, and how you pick a result if you start the algorithm several times."
+    rubric:
+      - {
+          id: "score",
+          criterion: "Describe distortion as the sum of squared straight-line distances from each point to its assigned centre.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: "assign",
+          criterion: "Assign each point to its nearest current centre.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: "update",
+          criterion: "Move each centre to the coordinate-wise mean of the points assigned to it.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: "choose",
+          criterion: "Keep the completed run with the lowest final distortion.",
+          weight: 1,
+          required: true,
+        }
+    exemplar: "Add the squared straight-line distances from all points to their assigned centres to get distortion. A round assigns each point to its nearest current centre, then moves each centre to the mean of its assigned points, one coordinate at a time. Keep the completed run with the lowest distortion."
