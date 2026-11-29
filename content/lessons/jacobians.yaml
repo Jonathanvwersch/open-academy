@@ -28,9 +28,16 @@ knowledge_points:
     explain: |-
       ### Two inputs to three features
 
-      The program reads the previous reading and quiz times as numbers of minutes, $x$ and $y$. The bold $\mathbf{x}=(x,y)$ names the whole pair. The feature stage $g$ computes the total time $u=x+y$, the square of the reading time $v=x^2$ and twice the quiz time $w=2y$. Squaring makes large readings count more, and doubling gives the quiz time more weight.
+      The program reads the previous reading and quiz times as numbers of minutes, $x$ and $y$. The bold $\mathbf{x}=(x,y)$ names the whole pair. The feature stage $g$ computes the total time $u=x+y$, the square of the reading time $v=x^2$ and twice the quiz time $w=2y$. These are example features chosen to show how different formulas respond to the inputs.
 
-      The diagram shows which rates depend on where we start. The rate $2x$ changes with $x$, and the other entries stay the same. The highlighted zero is one example of a rate for an unused input. Changing $x$ leaves $w$ fixed.
+      ### One row for each output
+
+      In general, let $g$ take an input vector $\mathbf{x}$ with $n$ entries and return $m$ outputs. Write $g_i$ for output $i$ and $x_j$ for input $j$. We write $J_g(\mathbf{x})$ for the Jacobian at $\mathbf{x}$. The subscripts $ij$ pick row $i$ and column $j$. For example, row $2$, column $1$ is the rate of the second feature $v$ with respect to the first input $x$.
+
+      $$[J_g(\mathbf{x})]_{ij}=\frac{\partial g_i}{\partial x_j}\quad\text{evaluated at }\mathbf{x}.$$
+
+      For each entry, differentiate its output once with respect to its input, holding the other inputs fixed. Each row is the gradient of one output written across the page. Each column gives the rates for one input. This gives $m$ rows and $n$ columns.
+      In the diagram, the derivative of $v=x^2$ with respect to $x$ is $2x$, the only rate that varies with the input. The highlighted zero shows that changing $x$ leaves $w=2y$ fixed.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" aria-label="Jacobian layout with input columns x and y. The output row for u is 1, 1. The row for v is 2x, 0. The row for w is 0, 2, with the zero highlighted." font-family="ui-sans-serif, system-ui, sans-serif" font-size="16">
@@ -46,13 +53,6 @@ knowledge_points:
       </svg>
       ```
 
-      ### One row for each output
-
-      In general, let $g$ take an input vector $\mathbf{x}$ with $n$ entries and return $m$ outputs. Write $g_i$ for output $i$ and $x_j$ for input $j$. We write $J_g(\mathbf{x})$ for the Jacobian at $\mathbf{x}$. The subscripts $ij$ pick row $i$ and column $j$. For example, row $2$, column $1$ is the rate of the second feature $v$ with respect to the first input $x$.
-
-      $$[J_g(\mathbf{x})]_{ij}=\frac{\partial g_i}{\partial x_j}\quad\text{evaluated at }\mathbf{x}.$$
-
-      For each entry, differentiate its output once with respect to its input, holding the other inputs fixed. Each row is the gradient of one output written across the page. Each column gives the rates for one input. This gives $m$ rows and $n$ columns.
     worked: |-
       Let's build the Jacobian for the three features at input $(x,y)=(1,2)$.
 
@@ -80,7 +80,7 @@ knowledge_points:
     explain: |-
       ### From an input to a score
 
-      Let $x$ and $y$ be the earlier reading and quiz times entered as plain numbers of minutes. The feature stage $g$ computes $u=x+y$, $v=x^2$ and $w=2y$ from those numbers. The score stage $f$ returns $s=uv$ and $t=v+w$. Our toy program treats those results as its estimates of the two times in minutes.
+      Let $x$ and $y$ be the earlier reading and quiz times entered as plain numbers of minutes. The feature stage $g$ computes $u=x+y$, $v=x^2$ and $w=2y$ from those numbers. The score stage $f$ returns $s=uv$ and $t=v+w$. The program uses $s$ to predict the reading time and $t$ to predict the quiz time, both in minutes.
 
       In the picture, $x$ can affect $s$ through $u$ or $v$. The dashed lines mark where a route through $w$ would go, but neither link carries a change. In the feature Jacobian $J_g$, take the entry in row $u$, column $x$. In the score-stage Jacobian $J_f$, take the entry in row $s$, column $u$. Their product gives the contribution through $u$. Add the products for all the features, including zero for $w$.
 
@@ -101,7 +101,7 @@ knowledge_points:
 
       ### Which matrix goes on the left?
 
-      The **matrix chain rule** multiplies the slope matrices of two stages to add up the routes. Each stage must be differentiable at the input it receives. There its slopes give a first estimate of how small input changes affect its outputs.
+      The **matrix chain rule** multiplies the slope matrices of two stages to add up the routes. Each stage must be differentiable at its starting input. Its Jacobian times a column of small changes to those inputs estimates the changes to its outputs.
 
       The combined function $f\circ g$ means run $g$ first and feed its features into $f$. To get the rate from $x$ to $s$, use the score row from $J_f$ on the left and the original input column from $J_g$ on the right. Reversing the order would start with feature rows instead of score rows.
 
@@ -176,7 +176,7 @@ knowledge_points:
       3. **Find the loss rates for the inputs.** Multiply the loss row by the combined Jacobian from the previous step. Column $x$ gives $2\cdot7+(-4)\cdot2=6$. Column $y$ gives $2\cdot1+(-4)\cdot2=-6$.
          $$\begin{pmatrix}2&-4\end{pmatrix}\begin{pmatrix}7&1\\2&2\end{pmatrix}=\begin{pmatrix}6&-6\end{pmatrix}.$$
 
-      If the earlier reading time $x$ were recorded slightly higher, the loss would rise. If the earlier quiz time $y$ were recorded slightly higher instead, it would fall. The rates have the same magnitude, so the loss is equally sensitive to small recording errors in either input here.
+      Suppose we record the reading time $x$ as $0.01$ minute higher. Multiplying that change by its rate gives an estimated loss increase of $0.06$. If we record the quiz time $y$ as $0.01$ minute higher instead, the estimate is a decrease of $0.06$. The estimates have equal magnitudes, but the actual loss changes can differ because the rates can change as the inputs move.
     problems: [jac-loss-basics, jac-loss-self, jac-loss-compute, jac-loss-sign, jac-loss-transfer]
 final: jac-explain
 summary: |
