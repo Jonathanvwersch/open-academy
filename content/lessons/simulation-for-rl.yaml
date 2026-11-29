@@ -406,4 +406,4 @@ summary: |
   - A batched call can collect $N$ transitions from $N$ independent copies, resetting only completed copies. Keep the last observation for the transition and the reset observation for the next action.
   - A policy can score differently on new game settings. Training with random settings optimizes average return; evaluate individual settings to see where the policy struggles.
 
-  **Next:** In a game-agent project, compare returns on training and held-out settings and use the difference to decide what to vary during training.
+  **Next:** In the game-agent project, compare a random policy with REINFORCE and PPO on the same grid using held-out seeds for start cells and action sampling.
