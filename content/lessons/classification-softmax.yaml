@@ -248,7 +248,7 @@ knowledge_points:
       1. **Find the slopes.** Each slope is the class's probability minus its label, with label $(0,1,0)$.
          $$0.67-0=0.67,\qquad0.24-1=-0.76,\qquad0.09-0=0.09$$
 
-      2. **Update the biases.** Each bias moves by minus its slope, so the dog's goes up and the other two go down. Each score moves by the same amount.
+      2. **Update the biases.** Subtract each class's slope from its bias. The dog's bias goes up and the other two go down. Each score changes by exactly the change to its own bias.
          $$z_{\text{cat}}=2-0.67=1.33,\qquad z_{\text{dog}}=1+0.76=1.76,\qquad z_{\text{bird}}=0-0.09=-0.09$$
 
       3. **Recompute the dog's probability.** We raise $e$ to each new score and divide by the new total.
