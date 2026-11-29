@@ -75,7 +75,7 @@ knowledge_points:
 
       ### When exploration changes the value of a route
 
-      Compare Finish for $4$ points with Send for $0$. Review has two models: Pro earns $6$ points and Lite earns $-6$. Both end the request, so with $\gamma=1$ the return from Send equals the review reward. Suppose the table already holds those values. Pro is the greedy choice because its value is higher. With $\varepsilon=0.5$, half the choices go straight to Pro, and the other half are split evenly between Pro and Lite.
+      In this version of the routing example, we'll use new rewards and a different discount. Compare Finish for $4$ points with Send for $0$. Review has two models: Pro earns $6$ points and Lite earns $-6$. Both end the request, so with $\gamma=1$ the return from Send equals the review reward. Suppose the table already holds those values. Pro is the greedy choice because its value is higher. With $\varepsilon=0.5$, half the choices go straight to Pro, and the other half are split evenly between Pro and Lite.
 
       | Model | Value | Chance |
       | --- | ---: | ---: |
