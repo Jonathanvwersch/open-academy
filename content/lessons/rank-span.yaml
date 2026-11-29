@@ -8,7 +8,7 @@ recap:
 where_this_fits: |
   ### What are span and rank?
 
-  The span of a set of vectors contains everything we can build by scaling and adding them. To find a matrix's rank, remove redundant columns one at a time until the remaining columns are independent. The rank is the number left.
+  The span of a set of vectors contains everything we can build by scaling and adding them. A matrix's rank is the largest number of columns we can choose so that none of the chosen columns can be built from the others.
 
   Why do we need them? In the lesson on inverses and linear systems, we wrote equations as $Ax=b$ and solved them. A $2\times2$ matrix with a nonzero determinant always gives one answer. But what if the determinant is zero, or the matrix isn't square? Span and rank tell us whether $Ax=b$ has one solution, none or infinitely many. They also explain why a tall, narrow matrix times a short, wide one can be stored with far fewer numbers than the product.
 knowledge_points:
@@ -35,7 +35,7 @@ knowledge_points:
       The orange arrow reaches this point. By choosing other amounts of each, including negative and fractional ones, we can land on any point of the plane, because $u$ and $v$ point along different lines. The grey dashed line shows every multiple of $u$ on its own, so one vector alone only reaches the points on its own line.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" aria-label="A grid with the origin at the bottom left. The blue arrow u = (2, 1) goes from the origin to (2, 1). Two green arrows, each v = (1, 2), continue from (2, 1) to (3, 3) and then to (4, 5). The orange arrow goes straight from the origin to (4, 5), the combination 1u + 2v. A grey dashed line through the origin and (2, 1) marks every multiple of u">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" aria-label="A grid with the origin near the lower left. The blue arrow u = (2, 1) goes from the origin to (2, 1). Two green arrows, each v = (1, 2), continue from (2, 1) to (3, 3) and then to (4, 5). The orange arrow goes straight from the origin to (4, 5), the combination 1u + 2v. A grey dashed line through the origin and (2, 1) marks every multiple of u">
       <defs><marker id="rs1-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3b82f6"/></marker><marker id="rs1-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#10b981"/></marker><marker id="rs1-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#f59e0b"/></marker></defs>
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <path d="M50 400 V50 M100 400 V50 M150 400 V50 M200 400 V50 M250 400 V50 M300 400 V50 M350 400 V50 M400 400 V50 M50 400 H400 M50 350 H400 M50 300 H400 M50 250 H400 M50 200 H400 M50 150 H400 M50 100 H400 M50 50 H400" stroke="#d4d4d4" stroke-width="1" fill="#ffffff" fill-opacity="0"/>
@@ -320,7 +320,7 @@ knowledge_points:
     key_prereqs: [matrices, vectors, inverses-linear-systems]
     title: "Store a big matrix as two small ones"
     tldr: |
-      - Multiplying one column by one row makes a matrix whose columns lie along one line.
+      - Multiplying a nonzero column by a nonzero row gives a matrix whose columns span a line.
       - More generally, a product can only reach vectors built from the first matrix's columns.
       - When few columns are needed, keeping the two smaller matrices can save many numbers.
     explain: |
@@ -342,12 +342,9 @@ knowledge_points:
 
       ### A tall matrix times a wide one
 
-      Take a tall, narrow $m\times k$ matrix $F$ and a short, wide $k\times n$ matrix $G$, where $k$ is much smaller than $m$ and $n$. Follow one column of the product:
+      Let $F$ have shape $m\times k$ and $G$ have shape $k\times n$. Multiplying a column of $G$ by $F$ gives the matching column of $FG$.
 
-      1. Multiplying $F$ by one column of $G$ makes the matching column of $FG$.
-      2. As in the lesson's third step, that multiplication combines the $k$ columns of $F$, so the result lies in their span.
-      3. Pick any $k+1$ columns of $FG$. The columns at those positions in $G$ have only $k$ rows, so eliminating on those columns leaves at least one without a pivot. In the original columns of $G$, the skipped column minus its combination of earlier pivot columns gives zero, with coefficient 1 on the skipped column.
-      4. Multiply that zero combination by $F$. The coefficients stay the same, but now they multiply the matching columns of $FG$. The result is still zero, so the chosen product columns are dependent:
+      Pick any $k+1$ columns of $G$ if there are that many. They have only $k$ rows, so one can be written as a combination of the others. Multiplying by $F$ preserves that combination, because matrix multiplication preserves sums and scaling. The matching columns of $FG$ are dependent, so
 
       $$\operatorname{rank}(FG)\le k.$$
 
@@ -385,7 +382,7 @@ knowledge_points:
       </svg>
       ```
 
-      This is why machine learning often stores a big matrix of low rank as two thin factors.
+      For a matrix of positive rank $k$, choose $k$ independent columns for $F$. They span all the columns. Store the weights that rebuild each original column in the corresponding column of $G$. Then $FG$ gives the original matrix.
     worked: |
       Let's multiply a $3\times2$ matrix $F$ by a $2\times3$ matrix $G$, so $k=2$. Then we'll check the rank of the product and count the numbers each form stores.
 
@@ -430,8 +427,8 @@ knowledge_points:
 final: rsp-explain-rank
 summary: |
   - A linear combination multiplies each vector by a number and adds the results, $c_1u+c_2v$. The span of a set of vectors is all of their linear combinations, which can be a line, a plane or all of space. A vector $b$ is in the span when the equations for the amounts have a solution.
-  - Vectors are linearly independent when none of them is a linear combination of the others. Elimination is how we test it. The rank, $\operatorname{rank}(A)$, is the number of pivots elimination leaves, and it equals the number of independent columns.
+  - Vectors are linearly independent when none of them is a linear combination of the others. Elimination finds the pivots. Their count is $\operatorname{rank}(A)$, the largest number of columns you can choose that are independent together.
   - $Ax$ is a combination of the columns of $A$, so $Ax=b$ has a solution only when $b$ is in the column space. Then there's exactly one solution if the rank equals the number of unknowns and infinitely many if it's smaller. A square matrix has an inverse exactly when it's full rank, and for a $2\times2$ matrix that means a nonzero determinant.
-  - A nonzero column times a nonzero row, $uv^\top$, has rank 1, and an $m\times k$ matrix times a $k\times n$ matrix has rank at most $k$, so a low-rank matrix can be stored as two thin factors with $mk+kn$ numbers instead of $mn$.
+  - A nonzero column times a nonzero row, $uv^\top$, has rank 1. An $m\times k$ matrix times a $k\times n$ matrix has rank at most $k$. Storing the factors saves entries when $mk+kn<mn$.
 
   **Next:** The orthogonality and projections lesson finds the closest point in a column space when $b$ isn't in it, which is how we fit a line to data points that don't all lie on it.

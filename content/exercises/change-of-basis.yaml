@@ -558,23 +558,23 @@ exercises:
     role: review
     difficulty: 2
     est_minutes: 1
-    prompt: Two $n\times n$ matrices $A$ and $\tilde A$ satisfy $\tilde A=P^{-1}AP$ for an invertible matrix $P$. What does this tell you about $A$ and $\tilde A$?
+    prompt: Two $n\times n$ matrices $A$ and $\tilde A$ satisfy $\tilde A=P^{-1}AP$ for an invertible matrix $P$. Which conclusion follows for every such pair?
     options:
       - id: a
-        text: They are similar matrices representing the same linear transformation in two different bases.
+        text: They are similar and represent the same linear transformation in the corresponding bases.
         correct: true
         feedback: $P$ translates coordinates between the two bases while the underlying linear transformation stays identical.
       - id: b
         text: They have the exact same entries in every row and column.
         correct: false
         category: misunderstood_definition
-        feedback: Changing basis usually changes the entries of a matrix, for example turning a matrix with nonzero off-diagonal entries into a diagonal one.
+        feedback: Similarity allows the entries to match, as they do for the identity, but it does not require them to match.
       - id: c
         text: One matrix is the inverse of the other.
         correct: false
         category: misunderstood_definition
-        feedback: $\tilde A=P^{-1}AP$ does not make $\tilde A=A^{-1}$; both represent the same forward transformation.
-    solution: Matrices related by $\tilde A=P^{-1}AP$ for an invertible $P$ are similar, meaning they represent the same linear transformation in two different coordinate systems.
+        feedback: The formula changes coordinates for the forward map. It does not require $A$ to have an inverse.
+    solution: Matrices related by $\tilde A=P^{-1}AP$ for invertible $P$ are similar. They represent the same map in the corresponding bases.
   - id: cobr-find-std-from-basis
     dimension: math
     type: numeric
@@ -756,7 +756,7 @@ exercises:
     prompt: In one or two sentences, what does it mean for two square matrices $A$ and $\tilde A$ to be similar, and how are they linked by a basis matrix $P$?
     rubric:
       - id: similar-meaning
-        criterion: Explain that similar matrices represent the same linear transformation in two different bases.
+        criterion: Explain that similar matrices represent the same linear transformation in the corresponding bases.
         weight: 1
         required: true
       - id: similar-formula
@@ -764,11 +764,11 @@ exercises:
         weight: 1
         required: true
       - id: loop-extra
-        criterion: Explain the right-to-left order of $P$, $A$, and $P^{-1}$ (convert input to standard, apply $A$, convert output back).
+        criterion: Explain that $P$ converts to the basis used by $A$, then $A$ applies the map and $P^{-1}$ converts the result back.
         weight: 1
         required: false
-    exemplar: Two square matrices $A$ and $\tilde A$ are similar when they represent the same linear transformation in two different bases, related by $\tilde A=P^{-1}AP$ for an invertible basis matrix $P$. Reading right to left, $P$ converts an input to standard coordinates, $A$ applies the transformation, and $P^{-1}$ converts the output back to the new basis.
-    solution: Similar matrices satisfy $\tilde A=P^{-1}AP$ for an invertible $P$ and represent the same linear transformation in two different bases.
+    exemplar: Two square matrices are similar if $\tilde A=P^{-1}AP$ for an invertible $P$, so they represent the same linear map in the corresponding bases. Reading right to left, $P$ converts to the basis used by $A$, then $A$ applies the map and $P^{-1}$ converts the result back.
+    solution: Similar matrices satisfy $\tilde A=P^{-1}AP$ for an invertible $P$ and represent the same linear map in the corresponding bases.
   - id: cob-recall-matrix-contrast
     dimension: conceptual
     type: mc
@@ -787,7 +787,7 @@ exercises:
         text: "$S^{-1} A T$"
         correct: false
         category: misapplied_technique
-        feedback: $S^{-1}AT$ swaps the input and output bases, mapping $C$-coordinates to $B$-coordinates instead.
+        feedback: The input is written in basis $B$, so the rightmost factor must be $S$. If the input and output spaces have different dimensions, $S^{-1}AT$ may not even be defined.
       - id: c
         text: "$T A S^{-1}$"
         correct: false

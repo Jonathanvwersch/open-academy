@@ -131,7 +131,7 @@ knowledge_points:
     explain: |
       ### From basis coordinates to standard coordinates
 
-      In step 1, we solved two equations by hand to find $[x]_B=(3,1)$ for $x=(4,2)$. For many vectors, or in higher dimensions, matrix multiplication does this in one step.
+      In step 1, we solved two equations to find $[x]_B=(3,1)$ for $x=(4,2)$. Here we'll build a matrix that converts basis coordinates to standard coordinates. Once we have its inverse, we can convert the other way by multiplying by that inverse.
 
       Given an ordered basis $B=(b_1,\dots,b_n)$ of $\mathbb{R}^n$, form its **basis matrix** $P_B$ whose $j$th column is the basis vector $b_j$ written in standard coordinates:
 
@@ -211,7 +211,7 @@ knowledge_points:
     key_prereqs: [matrices, inverses-linear-systems]
     title: "Rewrite a matrix in another basis"
     tldr: |
-      - A linear transformation has different matrices in different bases.
+      - A change of basis can change the matrix of a linear transformation.
       - To apply a standard-basis matrix in a new basis, convert to standard coordinates, apply the matrix, and convert back.
       - That three-step product gives the new matrix, and a good basis can make it diagonal (zero off the main diagonal).
     explain: |
@@ -223,7 +223,7 @@ knowledge_points:
 
       $$\tilde A = P^{-1} A P.$$
 
-      Two square matrices $A$ and $\tilde A$ related by $\tilde A=P^{-1}AP$ for an invertible matrix $P$ are called **similar**. Similar matrices describe the same underlying linear map viewed through two coordinate systems.
+      Two square matrices $A$ and $\tilde A$ related by $\tilde A=P^{-1}AP$ for an invertible matrix $P$ are called **similar**. Similar matrices represent the same map in the corresponding bases. The entries can stay the same. For example, $P^{-1}IP=I$ because the identity map leaves every vector unchanged in any basis.
 
       ### Follow a vector around the loop
 
