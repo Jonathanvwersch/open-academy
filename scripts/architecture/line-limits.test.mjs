@@ -23,7 +23,9 @@ test('ignores the generated Vercel bundle output directory', () => {
 });
 
 test('checks source line limits, exact allowlist caps, and stale caps in fixtures', () => {
-  const [allowlistedFile, { max }] = Object.entries(sourceLineAllowlist)[0];
+  const allowlistEntry = Object.entries(sourceLineAllowlist).find(([, entry]) => entry.max > 501);
+  assert.ok(allowlistEntry, 'expected a sourceLineAllowlist entry with max > 501');
+  const [allowlistedFile, { max }] = allowlistEntry;
   const lines = (count) => `${'// line\n'.repeat(count)}`;
 
   fixture(
