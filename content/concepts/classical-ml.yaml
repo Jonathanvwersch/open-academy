@@ -205,9 +205,35 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math]
     prereqs: [{ id: linear-regression }, { id: inverses-linear-systems }, { id: gradients }]
+    encompassings:
+      [
+        { id: linear-regression, weight: 0.25 },
+        { id: inverses-linear-systems, weight: 0.12 },
+        { id: gradients, weight: 0.07 },
+        { id: matrices, weight: 0.2 },
+        { id: supervised-learning, weight: 0.17 },
+        { id: partial-derivatives, weight: 0.09 },
+      ]
     objectives:
-      [{ text: "Derive and apply the normal equations for least squares", dimension: math }]
-    status: stub
+      - {
+          text: "Write a linear model's training predictions and squared loss in matrix form",
+          dimension: math,
+        }
+      - {
+          text: "Derive the normal equations by setting the loss gradient to zero and solve them for the best-fitting parameters",
+          dimension: math,
+        }
+      - { text: "Explain when a least-squares fit has unique parameters", dimension: conceptual }
+    sources:
+      - {
+          title: "Stanford CS229 notes, §1.2 The normal equations",
+          url: "https://cs229.stanford.edu/main_notes.pdf",
+        }
+      - {
+          title: "Boyd and Vandenberghe, Introduction to Applied Linear Algebra, §§10.1, 11.2, 12.1–12.3 and 13.1",
+          url: "https://web.stanford.edu/~boyd/vmls/vmls.pdf",
+        }
+    status: authored
   - id: feature-engineering
     title: "Features: scaling, one-hot encoding, polynomial features"
     description: Transforming raw columns into useful model inputs.
@@ -281,14 +307,26 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math, implementation]
     prereqs: [{ id: vectors }, { id: supervised-learning }, { id: train-test-split }]
-    objectives:
+    encompassings:
       [
-        {
-          text: "Make a k-nearest-neighbours prediction and explain the role of k",
-          dimension: conceptual,
-        },
+        { id: vectors, weight: 0.21 },
+        { id: supervised-learning, weight: 0.01 },
+        { id: train-test-split, weight: 0.10 },
       ]
-    status: stub
+    objectives:
+      - {
+          text: "Compute k-nearest-neighbours classification and regression predictions and rescale features with training bounds",
+          dimension: math,
+        }
+      - {
+          text: "Explain how k controls smoothness, how validation error selects k, and why k-NN slows down or loses accuracy in high dimensions",
+          dimension: conceptual,
+        }
+      - {
+          text: "Implement k-nearest-neighbours classification, regression and training-only min-max scaling in plain Python",
+          dimension: implementation,
+        }
+    status: authored
   - id: decision-trees
     title: Decision trees
     description: Building interpretable prediction rules by splitting on informative features.
