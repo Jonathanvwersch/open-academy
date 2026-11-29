@@ -433,14 +433,23 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math, implementation]
     prereqs: [{ id: mlp-forward-pass }, { id: logistic-regression }, { id: backpropagation }]
-    objectives:
+    encompassings:
       [
-        {
-          text: "Describe the competing objectives of a GAN's generator and discriminator",
-          dimension: conceptual,
-        },
+        { id: mlp-forward-pass, weight: 0.04 },
+        { id: logistic-regression, weight: 0.15 },
+        { id: backpropagation, weight: 0.06 },
+        { id: derivatives, weight: 0.00 },
+        { id: probability-basics, weight: 0.00 },
+        { id: gradient-descent, weight: 0.02 },
       ]
-    status: stub
+    objectives:
+      - text: "Describe the competing objectives of a GAN's generator and discriminator and explain mode collapse and the non-saturating loss"
+        dimension: conceptual
+      - text: "Compute the minimax value, optimal discriminator D*(x), and generator gradients passed through a frozen discriminator"
+        dimension: math
+      - text: "Trace and debug plain-Python implementations of alternating discriminator ascent and generator descent steps"
+        dimension: implementation
+    status: authored
   - id: diffusion-models
     title: Diffusion models
     description: Learning to reverse a gradual noising process to generate data.
