@@ -406,11 +406,27 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math, implementation]
     prereqs: [{ id: vaes }, { id: gaussian-distribution }]
+    encompassings:
+      [
+        { id: vaes, weight: 0 },
+        { id: gaussian-distribution, weight: 0.04 },
+        { id: vectors, weight: 0.09 },
+        { id: probability-basics, weight: 0 },
+        { id: maximum-likelihood, weight: 0.02 },
+      ]
     objectives:
       [
         {
-          text: "Explain the forward noising and learned reverse process of a diffusion model",
+          text: "Explain how a diffusion model's forward noising process and learned reverse process generate new data",
           dimension: conceptual,
         },
+        {
+          text: "Compute forward noising in one step and in closed form, the simplified noise-prediction loss, and one reverse denoising step",
+          dimension: math,
+        },
+        {
+          text: "Implement and trace forward noising and reverse denoising steps in plain Python",
+          dimension: implementation,
+        },
       ]
-    status: stub
+    status: authored
