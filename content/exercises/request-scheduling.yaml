@@ -816,17 +816,17 @@ exercises:
     prompt: "A chat server counts completed two-token replies in a total counter and counts replies that meet both time limits in a pass counter. The limits are at most 140 ms to the first token and at most 60 ms between tokens. One request is sent at 100 ms and its tokens arrive at 235 ms and 300 ms on the same clock. How should the server update its counters?"
     options:
       - id: a
-        text: "Increase both counters by one."
+        text: "Increase the total by one. Increase the pass count by one."
         correct: false
         category: incorrect_reasoning
         feedback: "The initial wait of 135 ms meets its limit, but the gap of 65 ms is too long."
       - id: b
-        text: "Leave both counters unchanged."
+        text: "Leave the total unchanged. Leave the pass count unchanged."
         correct: false
         category: incorrect_reasoning
         feedback: "A completed two-token reply is included in the total even if it misses a time limit."
       - id: c
-        text: "Increase the total counter by one and leave the pass counter unchanged."
+        text: "Increase the total by one. Leave the pass count unchanged."
         correct: true
         feedback: "The reply is measured, but it does not pass both time limits."
     solution: "The first-token wait is 135 ms and the gap is 65 ms. The gap exceeds 60 ms, so only the total increases."
