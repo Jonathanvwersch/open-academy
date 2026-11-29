@@ -902,7 +902,7 @@ exercises:
         feedback: Pretraining updates the weights on large amounts of unlabelled text.
     solution: Few-shot prompting puts labelled examples in the prompt and leaves the weights unchanged.
   - id: pr-recall-few-formula
-    dimension: math
+    dimension: implementation
     type: text
     role: recall
     knowledge_point: pr-few-shot
@@ -960,7 +960,7 @@ exercises:
         feedback: That ignores every later token of the answer.
     solution: The per-token score averages the tokens' log probabilities, so length alone does not lower it.
   - id: pr-recall-score-formula
-    dimension: math
+    dimension: implementation
     type: expression
     role: recall
     knowledge_point: pr-score-options
