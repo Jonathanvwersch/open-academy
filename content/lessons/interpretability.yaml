@@ -23,11 +23,9 @@ knowledge_points:
     explain: |
       ### Where to look and what to add
 
-      In mechanistic interpretability, we can trace what a head adds by following two parts of its computation.
-
       The **destination** is the token whose vector the head updates. The **query–key path** computes the attention weights at that destination from its query and the source keys.
 
-      The **output–value path** uses two learned matrices. The value matrix makes a value vector from a source token's vector. The head's output matrix gives that value the same number of entries as the destination vector, so the two can be added.
+      Mechanistic interpretability traces both parts of the computation: the query–key path gives the weights, and the **output–value path** determines what each source can add. The value matrix makes a value vector from each source token. The head normally mixes the values using the weights, then applies its output matrix so the result has the same number of entries as the destination vector.
 
       **Linearity of a matrix map** means that adding vectors before multiplying by the matrix gives the same result as multiplying each vector and then adding. Scaling a vector before the matrix gives the same result as scaling after it. So we can apply the head's output matrix to each source value before mixing. That lets us track each source's contribution separately. Call this transformed value for source $j$ its **write vector** $w_j$.
 
@@ -37,7 +35,7 @@ knowledge_points:
 
       $$h = \sum_j a_j w_j.$$
 
-      We'll use a toy attention-only transformer, which has no MLP sublayer. This model has one head, no biases and no normalization. For "Paris is in", the prediction is made at the last token, "in", so that is the destination. To keep the calculation short, we leave "is" out of the mix, so it has weight zero. The diagram pairs each remaining source's green weight with its blue write vector and shows the sum the head adds.
+      Our toy attention-only transformer has no MLP sublayer, one head, no biases, and no normalization. For "Paris is in", we predict at the last token, "in". A destination can attend to itself, so we use "Paris" and "in" as the only sources. Rather than computing the two paths, we choose the weights and write vectors by hand. The diagram pairs each green weight with its blue write vector.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 172" aria-label="“Paris” has weight 0.75 and write vector (4, 0). “in” has weight 0.25 and write vector (0, −4). Multiply each vector by its weight and then add to get the head output (3, −1).">
@@ -69,7 +67,7 @@ knowledge_points:
 
          $$h=(3,0)+(0,-1)=(3,-1).$$
 
-      Paris accounts for the first component, and "in" accounts for the second.
+      "Paris" accounts for the first component, and "in" accounts for the second.
     problems:
       - interp-write-basics
       - interp-write-self
@@ -79,17 +77,17 @@ knowledge_points:
       - interp-write-transfer
   - id: interp-read-score
     key_prereqs: [transformer-block]
-    title: Trace a token's score
+    title: Trace a candidate's score
     tldr: |
       - The head adds its output to the token vector.
       - The model reads a score for each candidate token from the resulting vector.
-      - If the model scores by taking a dot product, each part of the sum contributes its own score.
+      - If the model scores by taking a dot product, the input vector and the head output each contribute their own score.
     explain: |
       ### Read a score from the sum
 
-      The **residual stream** carries each token's vector through the model. Each sublayer adds its output to that vector. In our one-layer example, the final vector at the destination is the input token vector $x$ plus the head output $h$.
+      The **residual stream** carries each token's vector through the model. Each sublayer adds its output to that vector. In our one-layer example, we use the toy embedding $x=(1,2)$ as the input for "in", with no separate position vector. The final vector at "in" is $x$ plus the head output $h$.
 
-      The **unembedding** is the output matrix that gives one score, or logit, per possible next token before softmax. Each row is that candidate's **score vector**, which we call $u$. We dot it with the final token vector to get the candidate's logit $z$. The diagram shows how the sum is scored for France using its row $(1,1)$.
+      The **unembedding** is the model's final readout matrix. It gives one score, or logit, per possible next token before softmax. Each row is that candidate's **score vector**, which we call $u$. We dot it with the final token vector to get the candidate's logit $z$. The diagram shows how the sum is scored for France using its row $(1,1)$.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 150" aria-label="The input token vector (1, 2) and the head output (3, −1) add to (4, 1). The readout dots that sum with the France score vector (1, 1), giving score 5.">
@@ -114,13 +112,9 @@ knowledge_points:
 
       The term $u\cdot h$ is the head's direct contribution to this logit in our linear readout. A positive contribution raises the score, and a negative one lowers it. If the head's output is at right angles to the score vector, their dot product is zero even though the head's output can be nonzero.
 
-      We'll see that this head raises the France score. It lowers the Spain score because Spain has a different score vector, $(-1,1)$. With the head output $(3,-1)$, its contribution to Spain is:
-
-      $$(-1)\times 3+1\times(-1)=-4.$$
-
       ### Limitations
 
-      This exact split uses a linear readout with no final normalization. The term $u\cdot h$ counts the head's direct effect. In a deeper model, it misses any effect that passes through later layers when they use the head's output.
+      Some models apply LayerNorm after the last block, before scoring. That step rescales the combined vector, so the two dot products above no longer add up to the full score. In our toy model, $u\cdot h$ measures what the head adds directly at the readout. In a deeper model, that term would miss changes to what later layers add when they use the head's output.
     worked: |
       Let's find the France logit for "Paris is in". The toy model gives the last token the input vector $x=(1,2)$, adds the head output $h=(3,-1)$, and scores France with $u=(1,1)$.
 
@@ -136,7 +130,9 @@ knowledge_points:
 
          $$z=3+2=5.$$
 
-      The head raises the France logit by $2$.
+      The head raises the France logit by $2$. For Spain, a rival answer, the score vector is $(-1,1)$. The same head output lowers Spain's logit:
+
+      $$(-1)\times3+1\times(-1)=-4.$$
     problems:
       - interp-score-basics
       - interp-score-self
@@ -181,13 +177,13 @@ knowledge_points:
 
       The score gap can shrink while France still beats Spain, so the head can help France without being necessary for France to beat Spain. Even if the gap stays the same, the head may still affect other tokens' scores.
 
-      Our result is for this prompt with the head output set to zero. In a larger model, zero can be unlike the values the model normally sees at that point. Researchers can check whether the result holds on other prompts or with a different replacement value.
+      Our result is for this prompt with the head output set to zero. In a larger model, an unusual input to later layers can change what they do in ways that don't reflect the head's usual role. Researchers can check other prompts or try replacing the head's output with its average across a set of reference prompts.
     worked: |
       Let's measure how much the France-over-Spain gap falls if we zero the head. The prompt is "Paris is in" and the score vectors are $(1,1)$ for France and $(-1,1)$ for Spain.
 
       1. **Get the original gap.** The original final vector is $(4,1)$. Read each score and subtract Spain's from France's.
 
-         $$g_{\text{original}}=(4+1)-(-4+1)=8.$$
+         $$g_{\text{original}}=(1\times4+1\times1)-((-1)\times4+1\times1)=8.$$
 
       2. **Get the ablated gap.** With the head output zeroed, the final vector is the input $(1,2)$.
 
