@@ -821,23 +821,23 @@ exercises:
     role: recall
     difficulty: 1
     est_minutes: 0.5
-    prompt: "At the GAN global equilibrium $p_g = p_{\\text{data}}$ with the optimal discriminator $D^*_G(x)=1/2$, what is the value of $V(D^*_G, G)$?"
+    prompt: "In the GAN minimax game $\\min_G \\max_D V(D,G)$, how do the two networks move $V(D,G)$?"
     options:
       - id: a
-        text: "$-\\ln 4$"
+        text: "$D$ maximizes $V(D,G)$ (reducing its classification loss) while $G$ minimizes $V(D,G)$."
         correct: true
-        feedback: "Correct: $\\ln(1/2)+\\ln(1/2)=-\\ln 2 - \\ln 2 = -\\ln 4$."
+        feedback: "Correct: $D$ steps uphill on $V(D,G)$ to separate real from generated samples, while $G$ steps downhill to make generated samples look real."
       - id: b
-        text: "$0$"
+        text: "Both $D$ and $G$ minimize $V(D,G)$ together so the shared objective reaches zero."
         correct: false
         category: recall_failure
-        feedback: "$V=0$ would require $D(x)=1$ on real data and $D(G(z))=0$ on generated data, which means $D$ perfectly separates them."
+        feedback: "If both minimized $V$, $D$ would classify real samples as fake ($D(x)\\to 0$) instead of separating real from generated data."
       - id: c
-        text: "$-\\ln 2$"
+        text: "$G$ maximizes $V(D,G)$ to push $D(G(z))$ toward $1$, while $D$ minimizes $V(D,G)$."
         correct: false
         category: recall_failure
-        feedback: "$-\\ln 2$ is only one of the two terms; adding both $\\ln(1/2)$ terms gives $-\\ln 4$."
-    solution: "Substituting $D^*_G(x)=1/2$ into both terms gives $\\ln(1/2)+\\ln(1/2)=-\\ln 4$."
+        feedback: "Because the second term is $\\ln(1-D(G(z)))$, pushing $D(G(z))$ toward $1$ makes $V(D,G)$ smaller, not larger—so $G$ minimizes $V$ and $D$ maximizes it."
+    solution: "Because $V(D,G)$ is negative binary cross-entropy, $D$ maximizes $V$ to classify accurately while $G$ minimizes $V$ so $\\ln(1-D(G(z)))$ becomes more negative."
 
   - id: gan-recall-minimax-formula
     knowledge_point: gan-minimax-game
