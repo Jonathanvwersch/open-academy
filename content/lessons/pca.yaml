@@ -243,7 +243,7 @@ knowledge_points:
       4. **Combine the errors across users.** The other rows give squared errors $25$, $0$, $25$ and $25$ in the same way. Add all five errors and divide by $n-1=4$, as we do for sample variance.
          $$\frac{25+25+0+25+25}{4}=25=\lambda_2$$
 
-      The picture uses centred coordinates, so the drops land at $\hat x_i-\bar x$, such as $(24,32)-(30,40)=(-6,-8)$. Each orange drop joins a point to its rebuild. Every drop has length $5$, so its squared length is the $25$ above, and the drops are all parallel to $v_2$. One number per user keeps the position along $v_1$ and loses only the smaller spread along $v_2$.
+      The picture uses centred coordinates, so the drops land at $\hat x_i-\bar x$, such as $(24,32)-(30,40)=(-6,-8)$. Each of the four orange drops has length $5$ and is parallel to $v_2$. The point at the origin stays where it is, so its error is zero. One number per user keeps the position along $v_1$ and loses only the smaller spread along $v_2$.
 
       In plain Python, the score is a dot product written with `sum` and `zip`, and the rebuild adds the mean back entry by entry. `round(r, 6)` rounds to six decimal places, which hides tiny floating-point errors in the printed values.
 

@@ -237,7 +237,7 @@ knowledge_points:
       \end{aligned}
       $$
 
-      The brackets $\lfloor\ \rfloor$ mean “round down”. For output width, replace image height $H$ with image width $W$. We use the same square filter, padding and stride in both directions, and assume the filter fits inside the padded image.
+      The brackets $\lfloor\ \rfloor$ mean “round down”. For output width, replace image height $H$ with image width $W$. We use the same square filter, padding and stride in both directions. The filter reads adjacent pixels and fits inside the padded image.
 
       For our $5\times5$ image and $k=3$:
 
@@ -487,7 +487,7 @@ knowledge_points:
       \text{side in the picture}&=1+2(3-1)=5 &&\text{use two layers of side three}
       \end{aligned}
       $$
-      This assumes stride 1 without pooling, which shrinks a map by keeping the largest nearby values.
+      This counts stride-1 layers that each read the previous layer's map directly.
 
       ### Keep the strongest nearby response
 
@@ -633,7 +633,7 @@ knowledge_points:
       ]
 final: conv-explain
 summary: |
-  - A convolutional layer's feature maps form CHW output $(C_{\text{out}},H_{\text{out}},W_{\text{out}})$, with $H_{\text{out}}=\lfloor(H+2p-k)/s\rfloor+1$ for image height $H$ and $W_{\text{out}}=\lfloor(W+2p-k)/s\rfloor+1$ for image width $W$.
+  - A convolutional layer's feature maps form CHW output $(C_{\text{out}},H_{\text{out}},W_{\text{out}})$. For the filters here, which read adjacent pixels, $H_{\text{out}}=\lfloor(H+2p-k)/s\rfloor+1$ and $W_{\text{out}}=\lfloor(W+2p-k)/s\rfloor+1$.
   - Weight sharing reuses each filter's weights and bias across positions, so the layer needs $C_{\text{out}}(C_{\text{in}}k^2+1)$ parameters.
   - Max pooling keeps the largest value in each patch without weights or biases.
   - Stacking $L$ stride-1 convolutions of side $k$, without pooling, gives receptive-field side $1+L(k-1)$.

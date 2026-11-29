@@ -10,7 +10,7 @@ recap:
 where_this_fits: |
   ### What is a training loop from scratch?
 
-  A **training loop** repeats five stages to adjust a model's parameters so its predictions improve. On each pass it resets the stored gradients to zero, runs the forward pass, measures the loss, computes fresh gradients, and updates the parameters.
+  A **training loop** repeats the steps that adjust a model's parameters so its predictions improve. In our loop, each pass starts by clearing the stored gradients, then predicts, scores the predictions, computes fresh gradients, and updates the parameters.
 
   Why write it from scratch in plain Python? Automatic differentiation and gradient descent explain how slopes and updates work individually, but training a model requires wiring data, parameters, predictions, loss, gradients, and updates together in the right order. Writing the loop with ordinary Python lists and floats makes every moving part visible.
 knowledge_points:
@@ -29,12 +29,12 @@ knowledge_points:
       Let's store a dataset of two examples: inputs $x$ of $1$ and $2$ with targets $y$ of $3$ and $5$. They follow $y=2x+1$, and we'll see whether our training loop discovers weight $2$ and bias $1$ from the data.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 190" aria-label="Inputs x have shape (2, 1), with rows 1 and 2. Targets y hold two matching numbers, 3 and 5, one per example">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 190" aria-label="Inputs x have shape (2, 1), with rows 1 and 2. The flat target list has shape (2,), with values 3 and 5, one per example">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717">
       <text x="200" y="30" text-anchor="middle">inputs x</text>
       <text x="200" y="50" text-anchor="middle" fill="#737373">shape (2, 1)</text>
       <text x="360" y="30" text-anchor="middle">targets y</text>
-      <text x="360" y="50" text-anchor="middle" fill="#737373">shape (2, 1)</text>
+      <text x="360" y="50" text-anchor="middle" fill="#737373">shape (2,)</text>
       <rect x="160" y="65" width="80" height="100" fill="#ffffff" stroke="#737373" stroke-width="1.5"/>
       <path d="M160 115 H240" stroke="#737373" stroke-width="1.5"/>
       <rect x="320" y="65" width="80" height="100" fill="#ffffff" stroke="#737373" stroke-width="1.5"/>
@@ -63,7 +63,7 @@ knowledge_points:
     worked: |
       Let's store our dataset in plain Python lists and check that weight `w = [2.0]` and bias `b = 1.0` reproduce both targets.
 
-      1. **Build the tables.** Each inner list in `x` is one example row, so `x` has shape `(len(x), len(x[0])) = (2, 1)`. We store `y` as one target per row and use `float` entries throughout.
+      1. **Store the inputs and targets.** Each inner list in `x` is one example row, so `x` has shape `(len(x), len(x[0])) = (2, 1)`. The targets form a flat list `y` with one number per example. All entries use `float`.
 
       2. **Compute the weighted sum for every row.** For each row of `x`, pair every feature with its matching weight, add the products, and add the bias `b`:
          $$2\times1+1=3,\qquad 2\times2+1=5.$$
@@ -123,7 +123,7 @@ knowledge_points:
       </svg>
       ```
 
-      Packaging the forward pass into a function `forward(x, w, b)` lets us call it cleanly on any batch of input rows while keeping `w` and `b` explicit so the training loop can update them.
+      This forward function accepts a batch with one feature in each row. It takes the weight and bias as arguments so the training loop can update them.
 
       ### What the input and output sizes set
 
@@ -265,7 +265,7 @@ knowledge_points:
     title: "Repeat the update in a training loop"
     tldr: |
       - Each update changes the parameters, so the next pass needs fresh predictions and fresh gradients.
-      - A training loop resets gradient accumulators, predicts, computes loss, computes gradients, and updates parameters in that order.
+      - Each pass predicts, computes the loss, computes fresh gradients, and updates parameters. Clear the old gradients before computing the fresh ones.
       - Evaluating a model cleanly uses evaluation mode and skips gradient tracking as two separate controls.
     explain: |
       ### Repeating the five stages
@@ -277,6 +277,8 @@ knowledge_points:
       3. **Loss:** score those predictions against the targets.
       4. **Backward pass:** compute each parameter's gradient from the current errors.
       5. **Parameter update:** move each parameter against its gradient.
+
+      Our loop clears gradients at the start. You can also clear them after computing the loss, before the backward pass writes the fresh gradients.
 
       ### Watching the loss fall
 
@@ -371,7 +373,7 @@ summary: |
   - A dataset table puts one example per row and one feature per column, with shape `(rows, columns)` and `float` entries for fractional updates.
   - A linear model computes $\hat y = w \cdot x + b$ with the same parameters for every row; feature counts set parameter sizes, while row count sets prediction count.
   - One training step computes the loss, computes gradients without changing parameters, and then updates parameters against their gradients.
-  - A training loop repeats reset gradients, forward pass, loss, backward pass, and update.
+  - A training loop repeats the forward pass, loss, backward pass, and update. Clear stored gradients before each backward pass that needs fresh gradients.
   - When evaluating a model, set evaluation mode (`training=False`) and skip gradient tracking as two separate controls.
 
   **Next:** We'll use the same update loop on smaller groups of training examples.

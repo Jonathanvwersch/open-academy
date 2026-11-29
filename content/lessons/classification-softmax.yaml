@@ -10,7 +10,7 @@ recap:
 where_this_fits: |
   ### What is softmax?
 
-  Softmax maps a vector of class scores to a probability distribution over the classes. Each probability is positive and they sum to 1. Cross-entropy measures how much probability the model gave to what actually happened.
+  Softmax maps a vector of class scores to a probability distribution over the classes. Each probability is positive and they sum to 1. Cross-entropy turns the probability given to the true class into a loss. A lower probability gives a larger loss.
 
   Why? Logistic regression answers yes-or-no questions, but many questions have more answers, such as whether an image shows a cat, a dog or a bird. The information theory lesson scored probabilities with cross-entropy but never said where they come from. A model's scores can be any numbers, so we need a way to turn several scores into one set of probabilities, and then a loss and a training step that work with them.
 knowledge_points:
@@ -41,7 +41,7 @@ knowledge_points:
       Squaring would give nonnegative numbers, but it would wrongly rank a score of $-3$ above a score of 2.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" aria-label="Softmax in two moves for a cat, a dog and a bird. Left, the blue scores are 2, 1 and 0. Middle, raising e to the power of each score gives 7.39, 2.72 and 1, which add up to 11.11. Right, dividing each by 11.11 gives the green probabilities 0.67, 0.24 and 0.09, which add up to 1">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" aria-label="Softmax in two moves for a cat, a dog and a bird. Left, the blue scores are 2, 1 and 0. Middle, raising e to the power of each score gives values of about 7.39, 2.72 and 1, with a total of about 11.11. Right, dividing each by the total gives the green probabilities, shown rounded as 0.67, 0.24 and 0.09. The probabilities sum to 1.">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="20" y="30" fill="#171717" text-anchor="start">Scores</text>
       <path d="M20 250 H190" stroke="#737373"/>
@@ -113,11 +113,11 @@ knowledge_points:
       1. **Raise $e$ to each score.** This makes every number positive and keeps them in the same order.
          $$e^2\approx7.39,\qquad e^1\approx2.72,\qquad e^0=1$$
 
-      2. **Add them up.** The total is what we'll share out.
-         $$7.39+2.72+1=11.11$$
+      2. **Add them up.** Call the total $T$.
+         $$T=e^2+e+1\approx11.11$$
 
       3. **Divide each by the total.** Dividing by the total makes the three add up to 1.
-         $$p_{\text{cat}}=\frac{7.39}{11.11}\approx0.67,\qquad p_{\text{dog}}=\frac{2.72}{11.11}\approx0.24,\qquad p_{\text{bird}}=\frac{1}{11.11}\approx0.09$$
+         $$p_{\text{cat}}=\frac{e^2}{T}\approx0.67,\qquad p_{\text{dog}}=\frac{e}{T}\approx0.24,\qquad p_{\text{bird}}=\frac{1}{T}\approx0.09$$
 
       The probabilities add up to 1, and cat, with the highest score, gets the biggest share.
     problems:
@@ -184,13 +184,13 @@ knowledge_points:
     worked: |
       Let's work out the loss if the image shows a dog, using the scores 2, 1 and 0 from the last step.
 
-      1. **Find the true class's probability.** Softmax gave the dog $2.72$ out of a total of $11.11$.
-         $$p_{\text{dog}}=\frac{2.72}{11.11}\approx0.245$$
+      1. **Find the true class's probability.** Softmax gave the dog $e^1$ out of the total $T=e^2+e^1+e^0$.
+         $$p_{\text{dog}}=\frac{e^1}{T}\approx0.245$$
 
       2. **Take minus the natural log.** The log of a probability below 1 is negative, so the minus sign makes the loss positive.
-         $$L=-\ln0.245\approx1.41$$
+         $$L=-\ln p_{\text{dog}}\approx1.41$$
 
-      3. **See why the losses are 1 apart.** The exact total $T$ is $e^2+e^1+e^0$, about $11.11$, so the dog's probability is $e^1/T$. Using the log rules from the derivatives lesson, we can separate the shared total from the class's score.
+      3. **See why the losses are 1 apart.** Using the log rules from the derivatives lesson, we can separate the shared total from the class's score.
          $$\begin{aligned}
          L&=-\ln\frac{e^1}{T} &&\text{use the true class probability}\\
          &=\ln\frac{T}{e^1} &&\text{flip the fraction to remove the minus}\\

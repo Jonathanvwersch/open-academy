@@ -41,7 +41,7 @@ knowledge_points:
 
       ### Show the model what to write
 
-      **Chain-of-thought prompting** gives the model solved examples that show the working before the final answer. Each solved example is called a **demonstration**. When the model starts its reply, these examples are part of the text it uses to predict the next token, so it can follow the same pattern on a new question.
+      **Chain-of-thought prompting** asks the model to write out intermediate steps before giving an answer. A prompt can include a **demonstration**, a solved example that shows the working. When the model starts its reply, the demonstration is part of the text it uses to predict the next token, so it can follow the same pattern on a new question.
 
       A prompt can also ask for steps without a demonstration by appending “Let's think step by step” to the question ([Kojima et al., 2022](https://arxiv.org/abs/2205.11916)).
 

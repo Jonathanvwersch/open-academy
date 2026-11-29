@@ -334,7 +334,7 @@ knowledge_points:
 
       In our estimate, we split the weights evenly over $N$ GPUs and leave out any weights stored on every GPU. Each GPU reads about $1/N$ of the weights per step, so at peak bandwidth the read takes about
 
-      $$\frac{\text{sharded weight bytes}}{N\times\text{memory bandwidth}}.$$
+      $$\frac{\text{bytes of all split weights}}{N\times\text{memory bandwidth}}.$$
 
       Some splits require the GPUs to exchange partial results. Include the time for those transfers.
 
@@ -412,7 +412,7 @@ knowledge_points:
 
       Processing a new prompt can interrupt replies already generating tokens. In our timing model, reading the weights and doing the maths overlap fully, so the slower of the two sets the step time. With continuous batching, a new request's prefill can join the same step as everyone else's decoding. What happens to those other users?
 
-      Each weight contributes a multiply and an add per prompt token, two floating-point operations (FLOPs). We count only the dominant weight-matrix multiplies. A TFLOP/s is a trillion floating-point operations per second. The H100 does about 990 TFLOP/s, which we round to 1,000 TFLOP/s. For a 2,000-token prompt to Llama 3 8B:
+      Estimate the dominant matrix multiplies by treating all model parameters as weights used once per prompt token. Count a multiply and an add per weight, or two floating-point operations (FLOPs). A TFLOP/s is a trillion floating-point operations per second. The H100 SXM peaks at about 990 TFLOP/s for dense 16-bit matrix products. Round that to 1,000 TFLOP/s for a 2,000-token prompt to Llama 3 8B:
 
       $$
       \begin{aligned}

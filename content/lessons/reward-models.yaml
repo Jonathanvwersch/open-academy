@@ -72,13 +72,13 @@ knowledge_points:
       </svg>
       ```
 
-      Rater 1 is generous and gives A a 9 and B a 6. Rater 2 is strict and gives A a 5 and B a 2. If we trained on the scores, the model would be told that A is worth 9 and also that it's worth 5. It can't match both, and the 4-point difference only shows how generous each rater is. Their gaps match here only by chance, since a third rater could give A a 4 and B a 3. Yet every rater agrees that A is better than B.
+      Rater 1 is generous and gives A a 9 and B a 6. Rater 2 is strict and gives A a 5 and B a 2. If we trained on the scores, the model would be told that A is worth 9 and also that it's worth 5. It can't match both, and the 4-point difference only shows how generous each rater is. Both gaps happen to be three points here. A third rater could give A a 4 and B a 3, agreeing on the order with a smaller gap.
 
       ### Comparing two responses
 
       So we ask a simpler question. We show a person two responses to the same prompt and ask which is better. No one has to decide what a 9 means, and the two raters above give the same answer. Each answer is stored as a **preference pair**. It holds the prompt and two responses, the one the person chose and the one they rejected.
 
-      To get more pairs per prompt, ask a person to rank responses from best to worst. With no ties, each pair gives one comparison. Count them without counting either order twice:
+      To get more pairs per prompt, ask a person to rank $k$ responses from best to worst. With no ties, each pair gives one comparison. Count them without counting either order twice:
       $$
       \begin{aligned}
       \text{ordered pairs}&=k(k-1) &&\text{pair each response with every other one}\\
@@ -188,7 +188,7 @@ knowledge_points:
          $$e^{-2}\approx0.135.$$
 
       3. **Put it into the sigmoid.** The sigmoid is 1 divided by 1 plus that number.
-         $$P(A\text{ over }B)=\frac{1}{1+0.135}\approx0.881.$$
+         $$P(A\text{ over }B)=\frac{1}{1+e^{-2}}\approx0.881.$$
 
       4. **Find the chance of the other choice.** A person picks one or the other, so the two chances add up to 1.
          $$P(B\text{ over }A)\approx1-0.881=0.119.$$
@@ -250,9 +250,9 @@ knowledge_points:
       </svg>
       ```
 
-      - When the difference is $2$, the order is right. Then $p=0.88$ and the loss is only $0.13$.
-      - When it's $0$, the rewards are equal. Then $p=0.5$ and the loss is $0.69$.
-      - When it's $-2$, the order is backwards. Then $p=0.12$ and the loss is $2.13$.
+      - When the difference is $2$, the order is right. Then $p\approx0.88$ and the loss is about $0.13$.
+      - When it's $0$, the rewards are equal. Then $p=0.5$ and the loss is about $0.69$.
+      - When it's $-2$, the order is backwards. Then $p\approx0.12$ and the loss is about $2.13$.
 
       ### Which way the rewards move
 
@@ -280,12 +280,12 @@ knowledge_points:
          $$p=\sigma(-1)=\frac{1}{1+e^{1}}\approx0.269.$$
 
       3. **Find the loss.** It's minus the log of that probability.
-         $$L=-\ln0.269\approx1.313.$$
+         $$L=-\ln\sigma(-1)=\ln(1+e)\approx1.313.$$
 
       4. **Find the two slopes.** They're $p-1$ for the chosen reward and $1-p$ for the rejected one.
          $$\frac{\partial L}{\partial r_w}\approx-0.731,\qquad\frac{\partial L}{\partial r_l}\approx0.731.$$
 
-      Rounded, the loss is $1.31$, almost twice the $0.69$ for equal rewards. The slopes are $-0.73$ and $0.73$, so gradient descent pushes the chosen reward up and the rejected reward down with equal strength.
+      Rounded, the loss is $1.31$, almost twice the $0.69$ for equal rewards. The slopes are $-0.73$ and $0.73$. If we could set the rewards directly, gradient descent would raise the chosen reward and lower the rejected one by equal amounts.
     problems:
       - rm-preference-loss-basics
       - rmp-slopes-self-explain
@@ -300,6 +300,6 @@ summary: |
   - A reward model reads a prompt and a response and gives one number, the reward, that is higher for responses people prefer.
   - People's preferences are collected as comparisons, because raters use number scales differently even when they agree on which response is better. Ranking $k$ responses without ties gives $k(k-1)/2$ preference pairs.
   - The Bradley–Terry model gives the probability that a person prefers A over B as $\sigma(r_A-r_B)$, so only the difference between rewards matters.
-  - The reward model is trained with the loss $L=-\ln\sigma(r_w-r_l)$, averaged over the pairs, which pushes the chosen response's reward up and the rejected one's down, most strongly when the model has the order wrong.
+  - The reward model is trained with the loss $L=-\ln\sigma(r_w-r_l)$, averaged over the pairs. Each pair encourages a larger gap $r_w-r_l$, with the strongest push when the model gives the rejected response a much higher reward.
 
   **Next:** RLHF, reinforcement learning from human feedback, uses this reward model to train a language model to write responses that get high rewards.

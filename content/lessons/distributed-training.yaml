@@ -38,7 +38,7 @@ knowledge_points:
 
       **Activations** are outputs produced as data passes through the layers. This includes outputs of operations like matrix multiplication as well as those of activation functions. Backpropagation uses saved inputs to find weight gradients. For example, the gradient of a weight depends on the input that weight multiplied. The model-state count leaves out these saved values and short-lived results, such as a partial sum during a calculation.
     worked: |
-      Here's why we keep the master weight. FP16 stores ten fraction bits. Near 1, the first of those bits represents one half, the second one quarter, and so on down to $1/2^{10}=1/1024$. Flipping only the last fraction bit from zero to one gives the next number above 1, which is $1+1/1024$. Suppose an update adds $1/4096$ to a weight of 1. The result is closer to 1, so rounding it to FP16 gives 1 again. The FP32 master weight keeps the change. Four such changes can accumulate there and then appear in the FP16 working weight.
+      Here's why we keep the master weight. FP16 stores ten fraction bits. Just above 1, the first of those bits represents one half, the second one quarter, and so on down to $1/2^{10}=1/1024$. Flipping only the last fraction bit from zero to one gives the next number above 1, which is $1+1/1024$. Suppose an update adds $1/4096$ to a weight of 1. The result is closer to 1, so rounding it to FP16 gives 1 again. The FP32 master weight keeps the change. After three such updates the master weight has passed the midpoint, so the working weight rounds up to $1+1/1024$.
 
       Let's count the model-state bytes for a text model with 2 million parameters using the mixed-precision Adam setup above.
 
@@ -112,7 +112,7 @@ knowledge_points:
 
       Splitting examples can reduce each worker's computation for a fixed batch. The workers still spend time exchanging gradients, and adding workers leaves the amount of model state on each worker unchanged. If that state is too large, we can divide the stored values among the workers.
     worked: |
-      Suppose our 2-million-parameter text model fits on one GPU. To cut the arithmetic per worker, let's give two workers 500 tokens each from a batch of 1,000 tokens. For two entries of the local gradient, worker 1 gets $[2,6]$ and worker 2 gets $[4,2]$.
+      Suppose our 2-million-parameter text model fits on one GPU. Split the batch by whole training sequences so each worker gets 500 tokens. For two entries of the local gradient, worker 1 gets $[2,6]$ and worker 2 gets $[4,2]$.
 
       1. **Reduce-scatter.** Sum each position. Worker 1 receives the first sum; worker 2 receives the second.
 
@@ -258,7 +258,7 @@ knowledge_points:
       </g></svg>
       ```
 
-      Each worker can apply an activation function to its own score without an exchange. If the next layer multiplies both scores by weights and adds them, it needs both scores as inputs. An all-gather gives each worker the full row $(3,4)$.
+      Each worker can apply an activation function to its own score without an exchange. If the next layer needs both results, an all-gather gives each worker the full row. With no activation between the layers, that row is $(3,4)$.
 
       ### Send small batches through layers
 

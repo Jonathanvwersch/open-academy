@@ -100,13 +100,13 @@ knowledge_points:
 
       The **standard error**, or **SE**, is the standard deviation of the estimates we'd get by repeating an experiment with the same sample size. We time the code assistant on 100 independently chosen programming tasks. The mean is 4 seconds and the sample standard deviation is 2 seconds. How much might a fresh average vary?
 
-      To see what sample size does, compare five runs of 25 tasks with five runs of 100 under the same conditions. Each dot shows one run's average. If two averages are both 3.6 seconds, both dots go at 3.6, one above the other.
+      Compare five runs of 25 tasks with five runs of 100 under the same conditions. Each dot shows one run's average. Dots stack when two averages match.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 250" aria-label="Two rows of example averages on the same time axis. The individual times have a standard deviation of 2 seconds in both settings. The five averages for 25 tasks are 3.6, 3.6, 4, 4.4 and 4.4 seconds. The two 3.6 dots sit one above the other at 3.6. The averages for 100 tasks are 3.8, 3.8, 4, 4.2 and 4.2 seconds. The standard deviations of these two rows are 0.4 and 0.2 seconds.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 250" aria-label="Two rows of example averages on the same time axis. The individual times have a standard deviation of 2 seconds in both settings. The five averages for 25 tasks are 3.6, 3.6, 4, 4.4 and 4.4 seconds. The two 3.6 dots sit one above the other at 3.6. The averages for 100 tasks are 3.8, 3.8, 4, 4.2 and 4.2 seconds. The sample standard deviations of these two rows are 0.4 and 0.2 seconds.">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717">
       <text x="25" y="28">Dots stack when batch averages tie</text>
-      <text x="25" y="50">25 per batch: standard deviation = 0.4 seconds</text><text x="25" y="120">100 per batch: standard deviation = 0.2 seconds</text>
+      <text x="25" y="50">25 per batch: sample standard deviation = 0.4 seconds</text><text x="25" y="120">100 per batch: sample standard deviation = 0.2 seconds</text>
       <path d="M100 185 H540 M180 185 v5 M260 185 v5 M340 185 v5 M420 185 v5 M500 185 v5" stroke="#737373"/>
       <g fill="#3b82f6"><circle cx="180" cy="80" r="5"/><circle cx="180" cy="66" r="5"/><circle cx="340" cy="80" r="5"/><circle cx="500" cy="80" r="5"/><circle cx="500" cy="66" r="5"/>
       <circle cx="260" cy="150" r="5"/><circle cx="260" cy="136" r="5"/><circle cx="340" cy="150" r="5"/><circle cx="420" cy="150" r="5"/><circle cx="420" cy="136" r="5"/></g>
@@ -117,7 +117,7 @@ knowledge_points:
 
       ### More trials reduce uncertainty
 
-      For independent trials under unchanged conditions, the variance of the total grows by a factor of $n$. Dividing the total by $n$ divides every deviation by $n$, so it divides the variance by $n^2$. The variance of the mean is therefore one $n$th of the variance of a single trial.
+      A trial's true variance is its long-run average squared deviation from the true mean. Independent trials have no tendency to deviate together, so their variances add. With $n$ trials under the same conditions, the total has $n$ times the variance of one trial. Dividing by $n$ to get the mean divides squared deviations by $n^2$. That leaves one $n$th of a single trial's variance.
 
       Taking the square root gives the standard error of the mean, written $\mathrm{SE}(\bar x)$. It's the spread of a single trial divided by $\sqrt n$. We estimate that individual spread with the sample standard deviation $s$.
 
@@ -127,7 +127,7 @@ knowledge_points:
 
       ### A range for the long-run average
 
-      As samples grow, their averages tend to form a symmetric **bell shape** around the long-run average. Rare, very slow answers can make it take more trials, so there's no fixed cutoff. A **normal curve** models that bell. The area over a range gives the fraction of averages in it. Its middle 95% extends 1.96 standard errors either way. We'll round that to 2.
+      For independent trials under the same conditions and with finite, positive true variance, a **normal curve** approximates their averages better as the sample grows. It forms a symmetric bell around the long-run average. Rare, very slow answers can mean we need more trials. The area over a range estimates the fraction of averages in it. The middle 95% extends about 1.96 standard errors either way. We'll round that to 2.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" aria-label="A bell shape for averages across repeated experiments. The shaded middle extends two standard errors either side of the long-run average and contains about 95 percent of averages when the approximation works well.">
@@ -249,7 +249,7 @@ knowledge_points:
 
       ### Combine the two uncertainties
 
-      Both estimates vary across repeats. For independent samples, either rate can come in high or low regardless of the other. When we square the error in their difference, the product of the two errors averages to zero, leaving the two squared standard errors. Write $\mathrm{SE}_1$ and $\mathrm{SE}_2$ for the rates' standard errors and $\mathrm{SE}_{\mathrm{diff}}$ for the standard error of the difference.
+      Let $e_1$ and $e_2$ be the estimated rates minus their true rates. Squaring their difference gives $e_1^2+e_2^2-2e_1e_2$. Each error averages to zero. With independent samples, their product averages to the product of those zeros. The two squares average to the squared standard errors, $\mathrm{SE}_1^2$ and $\mathrm{SE}_2^2$. Call the difference's standard error $\mathrm{SE}_{\mathrm{diff}}$.
 
       $$\mathrm{SE}_{\mathrm{diff}}=\sqrt{\mathrm{SE}_1^2+\mathrm{SE}_2^2}.$$
 

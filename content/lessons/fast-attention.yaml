@@ -131,14 +131,14 @@ knowledge_points:
 
       $$4Td_h \text{ numbers}.$$
 
-      Compare that minimum with standard attention. The FLOPs stay $4T^2d_h$, so fewer bytes also raise intensity:
+      Compare that minimum with standard attention. Counting only the two matrix multiplications still gives $4T^2d_h$ FLOPs. With fewer bytes, that work has higher intensity:
 
       $$
       \begin{aligned}
       \text{traffic ratio}&=\frac{4Td_h+4T^2}{4Td_h}=1+T/d_h &&\text{divide standard traffic by the minimum}\\
       I&=\frac{4T^2d_h}{4Td_hb}=T/b &&\text{divide unchanged work by minimum bytes}\\
       I&=T/2 &&\text{use two bytes per number}\\
-      T&>600 &&\text{solve }T/2>300\text{ for the prompt length}
+      T&>600 &&\text{solve }I>300\text{ at the minimum traffic}
       \end{aligned}
       $$
 
@@ -146,9 +146,9 @@ knowledge_points:
 
       ### Working in blocks
 
-      On-chip memory is small. An H100 has 132 compute units, called streaming multiprocessors or SMs. A kernel splits work among **groups of threads**. A thread is a short sequence of instructions. Each group runs on one SM and can share at most $232{,}448$ bytes of on-chip memory. Our head's $K$ alone is $256{,}000$ bytes, so it doesn't fit.
+      On-chip memory is small. The H100 SXM has 132 compute units, called streaming multiprocessors or SMs. A kernel splits work among **groups of threads**. A thread is a short sequence of instructions. Each group runs on one SM and can share at most $232{,}448$ bytes of on-chip memory. Our head's $K$ alone is $256{,}000$ bytes, so it doesn't fit.
 
-      In this example, each group loads a block of 128 queries, then reads blocks of 128 keys and values one at a time. It adds each block's contribution to running totals and discards the scores. Each of the five blocks holds $128\times128$ numbers because the block length equals the head width. We can estimate how much on-chip space it takes to keep the three inputs at 16 bits and the scores and running output at 32 bits.
+      In this example, each group loads 128 queries, then reads blocks of 128 keys and values. For each key and value block, it computes scores, adds the contribution to the running output and discards the scores. The three input blocks, the score block and the running output each hold $128\times128$ numbers. Estimate the space for the inputs at 16 bits and the other two at 32 bits.
 
       $$
       \begin{aligned}
@@ -161,7 +161,7 @@ knowledge_points:
       The five blocks fit in this simplified budget with room for each query's softmax sum and largest score. A real kernel also has to account for its storage layout and other temporary data. The 1,000 query rows fill seven 128-row blocks and part of an eighth. The picture shows four of them.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" aria-label="Left, HBM holds Q, K, V and O for one head, each split into four blocks of rows. Right, the on-chip memory of one SM holds query block 1, loaded once, key block 2 and value block 2, brought in one block at a time, the scores for this pair of blocks, and the running output, which is written once to block 1 of O">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" aria-label="Left, the diagram shows four blocks of rows from each of the matrices Q, K, V and O in HBM. Right, the on-chip memory of one SM holds query block 1, loaded once, key block 2 and value block 2, brought in one block at a time, the scores for this pair of blocks, and the running output, which is written once to block 1 of O">
       <defs><marker id="fa2-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#737373"/></marker></defs>
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <text x="10" y="50">HBM</text>
@@ -330,7 +330,7 @@ knowledge_points:
 
       ### A running largest score
 
-      But a kernel working in blocks only knows the largest score after the last block. So it keeps $m$, the largest score so far, and subtracts it from each score, adding $e^{s_j-m}$ to $\ell$ and $e^{s_j-m}v_j$ to $u$. When a new block raises the largest score to $m_{\text{new}}$, rewrite each old exponential relative to it:
+      A kernel working in blocks keeps $m$, the largest score so far. Its totals $\ell$ and $u$ now sum shifted terms $e^{s_j-m}$ and $e^{s_j-m}v_j$. If the next block has no larger score, keep $m$ and add its terms with the same shift. If the maximum rises to $m_{\text{new}}$, rewrite each old exponential relative to it:
 
       $$
       \begin{aligned}

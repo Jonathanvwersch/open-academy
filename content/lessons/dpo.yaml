@@ -24,7 +24,7 @@ knowledge_points:
 
       In RLHF, PPO trains the policy to make the KL-penalised reward high on average. For one prompt $x$ and any policy $\pi$, that average is
       $$J(\pi)=\sum_y\pi(y\mid x)\,r(x,y)-\beta\,\mathrm{KL}(\pi\Vert\pi_{\text{ref}}).$$
-      The sum runs over every reply $y$, and $r(x,y)$ is the reply's reward, for example the reward model's score $r_\phi(x,y)$. We use a positive penalty weight $\beta$ and finite rewards. We work on the reference's support, the replies it gives positive probability. Assigning probability outside that set would make the KL penalty infinite. The KL term averages RLHF's log-ratio penalty over the replies $\pi$ writes. We write it $\mathrm{KL}(\pi\Vert\pi_{\text{ref}})$, the KL from $\pi$ to the reference.
+      Here $r(x,y)$ is reply $y$'s reward, such as the reward model's score $r_\phi(x,y)$. Use finite rewards and a positive penalty weight $\beta$. The KL term averages RLHF's log-ratio penalty over replies $\pi$ can produce. Skip replies that $\pi$ gives zero probability. A positive numerator over a reference probability tending to zero sends the log ratio to infinity. We therefore work on the reference's **support**, the replies it gives positive probability.
       $$\mathrm{KL}(\pi\Vert\pi_{\text{ref}})=\sum_y\pi(y\mid x)\ln\frac{\pi(y\mid x)}{\pi_{\text{ref}}(y\mid x)}.$$
       Each log ratio is weighted by its reply's probability under $\pi$. DPO starts from the formula for the best policy and turns it into a training loss.
 
@@ -38,7 +38,7 @@ knowledge_points:
       2. We multiply it by $e^{r/\beta}$, so a reply with a higher reward gets a bigger boost.
       3. We divide by $Z(x)=\sum_y\pi_{\text{ref}}(y\mid x)\,e^{r(x,y)/\beta}$, the sum of the boosted numbers, so the probabilities add up to 1. This sum must be finite.
 
-      A large $\beta$ makes $r/\beta$ close to 0, and $e^0=1$, so every boost is close to 1 and $\pi^*$ stays near the reference. The chart shows the best policy for a prompt with two replies. The worked example computes its numbers.
+      If $\beta$ is large compared with the reward magnitudes, the ratios $r/\beta$ are close to zero. Then the boosts stay close to $e^0=1$ and $\pi^*$ stays near the reference. The chart shows the best policy for a prompt with two replies. The worked example computes its numbers.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" aria-label="A bar chart of two replies to one prompt. The reference model gives Blue and Red probability 0.5 each. With rewards 2 for Blue and 1 for Red and beta equal to 1, the best policy gives Blue 0.73 and Red 0.27">
@@ -164,8 +164,8 @@ knowledge_points:
       4. **Apply the sigmoid.** This is the chance the implicit rewards give that $y_w$ is preferred.
          $$\sigma(1)=\frac{1}{1+e^{-1}}\approx\frac{1}{1.368}\approx0.731.$$
 
-      5. **Take minus the natural log.** This is the loss for the pair. Since $\sigma(1)=1/1.368$, minus its log is the log of the denominator, so we don't need the rounded $0.731$.
-         $$L_{\text{DPO}}=-\ln\frac{1}{1.368}=\ln1.368\approx0.313.$$
+      5. **Take minus the natural log.** This is the loss for the pair. Taking minus the log of the exact reciprocal gives the log of its denominator.
+         $$L_{\text{DPO}}=\ln(1+e^{-1})\approx0.313.$$
 
       The loss is below the starting value $\ln2\approx0.693$, because the policy already raises the chosen poem and lowers the rejected one compared with the reference.
     problems:
@@ -186,7 +186,7 @@ knowledge_points:
     explain: |
       ### The slope for each reply
 
-      Gradient descent lowers the DPO loss, but what does that do to the two replies? The reference is frozen, so only the policy's two log-probabilities can change. We treat each one as an input and find the loss's slope with respect to it. Write $p=\sigma(z)$ for the chance the implicit rewards give that $y_w$ is preferred.
+      Gradient descent lowers the DPO loss, but what does that do to the two replies? The reference stays fixed. This pair's loss depends on two of the policy's log-probabilities. Treat each one as an input to find the loss's slope with respect to it. Write $p=\sigma(z)$ for the chance the implicit rewards give that $y_w$ is preferred.
 
       Since $\sigma(z)=\frac{1}{1+e^{-z}}$, we have $-\ln\sigma(z)=\ln(1+e^{-z})$. Its slope with respect to $z$ is $\frac{-e^{-z}}{1+e^{-z}}$. Since $1-\sigma(z)=\frac{e^{-z}}{1+e^{-z}}$, this equals $-(1-\sigma(z))=p-1$. By the chain rule we multiply it by the slope of $z$ with respect to each log-probability, which is $\beta$ for the chosen reply and $-\beta$ for the rejected one:
       $$

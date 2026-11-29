@@ -272,7 +272,7 @@ knowledge_points:
          \end{aligned}
          $$
 
-      Repeat the round, using the previous round's guesses for every calculation. With finitely many states and actions and $\gamma<1$, the guesses approach the true values: the average of next-state errors can't exceed the largest error, and the discount multiplies it by a number below one. Keep tile 4 at zero because no further rewards come after the exit.
+      Repeat the round, using the previous round's guesses for every calculation. With finitely many states and actions and $\gamma<1$, the guesses approach the true values. The size of the average next-state error can't exceed the largest error size, and the discount makes that bound smaller whenever there is still an error. Keep tile 4 at zero because no further rewards come after the exit.
 
       Now try averaging game outcomes rather than choices. On an icy version of tile 1 the agent always chooses right, but the character reaches tile 2 with chance $0.8$ and stays in place otherwise. Either outcome pays $-1$. With guesses $V(1)=5$ and $V(2)=8$, the backup is
       $$V(1)\leftarrow 0.8(-1+0.9\times8)+0.2(-1+0.9\times5)=5.66.$$
@@ -327,7 +327,7 @@ knowledge_points:
       V(1)&=-1+0.9\times(-1)=-1.9 &&\text{sweep two: use tile two's old estimate}
       \end{aligned}
       $$
-      Each sweep carries the $+10$ one tile further back. The largest estimated action score can differ from the largest true action score by at most the biggest error among the estimates. The discount shrinks that error on each sweep. Once the estimates stop changing exactly, they equal $V^*$. In this game, moving right from any starting tile earns those values.
+      Each sweep carries the $+10$ one tile further back. The largest estimated action score can differ from the largest true action score by at most the biggest error among the estimates. The discount shrinks that error on each sweep. The estimates approach $V^*$. If a sweep leaves them exactly unchanged, they have reached it. In this game, moving right from any starting tile earns those values.
 
       Repeating sweeps like this is called **value iteration**.
 

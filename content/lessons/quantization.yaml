@@ -29,7 +29,7 @@ knowledge_points:
 
       ### Memory at each precision
 
-      There are 8 bits in a byte, so at 16 bits each number takes 2 bytes. INT8 and INT4 are 8-bit and 4-bit integer formats. Each halving of the bits halves the memory:
+      There are 8 bits in a byte, so at 16 bits each number takes 2 bytes. INT8 and INT4 are 8-bit and 4-bit integer formats. Halving the bits halves the space for the weight codes:
 
       $$
       \begin{aligned}
@@ -103,15 +103,15 @@ knowledge_points:
     title: "Turn numbers into 8-bit integers"
 
     tldr: |
-      - To store a weight as a small whole number, we pick a scale, the gap between neighbouring stored values.
+      - Pick a scale for the integer codes. Adjacent codes decode to weights one scale apart.
       - Dividing each weight by the scale and rounding gives its integer, and multiplying back recovers it to within half a gap.
       - One very large weight widens every gap, so models often use a separate scale for each small group of weights.
     explain: |
       ### Set the distance between codes
 
-      An 8-bit integer ranges from $-128$ to $127$. Our **symmetric INT8 scheme** uses $[-127,127]$ with zero mapped to zero. Skipping $-128$ gives matching positive and negative limits, so opposite weights map to opposite stored integers.
+      A signed 8-bit integer ranges from $-128$ to $127$. Our **symmetric INT8 scheme** uses $[-127,127]$ with zero mapped to zero. Skipping $-128$ gives matching positive and negative limits, so opposite weights map to opposite stored integers.
 
-      We pick one scale $s$ for a group of numbers, such as a whole weight matrix or one row of it. Think of $s$ as the gap between neighbouring stored values. The weight farthest from zero sets the scale, so it lands at $127$ if positive or $-127$ if negative. Then we round. In the diagram, the top line holds the weights $x$ and the bottom line their integers $q$. Dividing by $s=0.01$ sends $-1.27$ to $-127$ and $1.27$ to $127$. Rounding moves each result by at most half a step.
+      We pick one scale $s$ for a group of numbers, such as a whole weight matrix or one row of it. Neighbouring integer codes recover weights that differ by $s$. Set the scale so the largest-magnitude weight lands at $127$ or $-127$ before rounding. In the diagram, the top line holds the weights $x$ and the bottom line their integers $q$. Dividing by $s=0.01$ sends $-1.27$ to $-127$ and $1.27$ to $127$. Rounding moves each result by at most half a step.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" aria-label="Two number lines. The top line runs from -1.27 to 1.27 and marks four weights: -0.514, 0.006, 0.333 and 1.27. The bottom line runs from -127 to 127, with 0 marked in the middle of both lines, and marks their integers: -51, 1, 33 and 127. A nearly vertical line joins each weight to its integer, because dividing by the scale 0.01 sends each weight right above its integer and rounding moves each point less than half a step">
@@ -306,7 +306,7 @@ knowledge_points:
       </svg>
       ```
 
-      FP16 and BF16 both use 2 bytes. BF16 spends 8 bits on the exponent, like FP32, so it covers a similar range but has fewer representable values within it. FP16 spends 5 bits on the exponent, limiting its range. The one-byte FP8 format E4M3 gets its name from 4 exponent and 3 mantissa bits.
+      FP16 and BF16 both use 2 bytes. BF16 spends 8 bits on the exponent, like FP32, so it covers a similar range but has fewer representable values within it. FP16 spends 5 bits on the exponent, limiting its range. E4M3, one of the one-byte formats the H100 supports, uses 4 exponent bits and 3 mantissa bits.
 
       Floating point can represent small and large numbers in the same group because each number has its own exponent. With integer codes, one large value can set the scale and leave small values rounding to zero. Finding a good scale is easier for fixed weights than for activations that change with each prompt.
 
@@ -320,7 +320,7 @@ knowledge_points:
     worked: |
       The assistant gets a prompt of 1,000 tokens and then writes a reply one token at a time, with one request at a time. Compare INT4 weight-only for smaller weights with FP8 weights and activations for faster arithmetic. Using TFLOP/s for trillions of floating-point operations per second, round the H100 to 1,000 TFLOP/s of 16-bit maths and 2,000 TFLOP/s of FP8 maths.
 
-      1. **Count the prefill maths.** For each token, the weight matrices use each weight in one multiplication and one addition. Count each floating-point operation, or FLOP. These matrix multiplies make up most of the work.
+      1. **Estimate the prefill maths.** Treat all 8 billion parameters as weights in the matrix multiplies. Count one multiplication and one addition per weight per token. Each counts as one floating-point operation, or FLOP.
          $$2\times8\times10^9\times1000=1.6\times10^{13}\text{ FLOPs}$$
 
       2. **Time the prefill for INT4 weight-only.** The maths is still 16-bit. We leave out the small cost of turning INT4 weights back into 16 bits.
@@ -395,9 +395,9 @@ knowledge_points:
 
       5. **Find the standard error of the drop.** The differences average $(90-50)/500=0.08$. The $310+50=360$ ties each have difference zero. To find the sample standard deviation, sum the squared deviations, divide by $500-1$, and take the square root. Divide that by $\sqrt{500}$:
          $$\sqrt{\frac{90(1-0.08)^2+50(-1-0.08)^2+360(0-0.08)^2}{499\times500}}\approx0.0234.$$
-         That's about 2.34 percentage points. The 8-point drop is about 3.4 standard errors, well past the rough two-standard-error benchmark from the recap. For example, related variations of the same problem would not count as independent trials.
+         That's about 2.34 percentage points. The 8-point drop is about 3.4 standard errors from zero. A rough two-standard-error interval runs from 3.3 to 12.7 percentage points. It assumes independent trials, so don't count related variations as independent problems.
 
-      The loss rose by $0.08$, but the maths accuracy dropped by eight percentage points. If our service can accept at most a two-point drop in maths accuracy, this model misses that target.
+      The loss rose by $0.08$, but the maths accuracy dropped by eight percentage points. Even the lower end of the rough interval exceeds a two-point drop, so this model misses that service target.
     problems:
       - qz-quality-basics
       - qzp-quality-self-explain

@@ -112,7 +112,7 @@ knowledge_points:
 
       $$\hat A_t=\delta_t+(\gamma\lambda)\,\delta_{t+1}+(\gamma\lambda)^2\,\delta_{t+2}+\dots$$
 
-      The sum stops at the end of the episode. If the batch stops earlier, sum only the errors you saw and keep the final next-state prediction in the last error.
+      The sum stops at the end of the episode. If the batch cuts off an episode in progress, add only the errors you recorded. The run could still earn rewards, so keep the critic's next-state prediction in the last error.
 
       - With $\lambda=0$, only $\delta_t$ is left, which is the one-step estimate.
       - With $\lambda=1$ in a complete episode, later predictions cancel, leaving $G_t-V(s_t)$. A wrong starting prediction shifts all the advantages at that state equally. As with REINFORCE's action-independent baseline, this shift averages to zero in the policy-gradient calculation.
@@ -206,7 +206,7 @@ knowledge_points:
 
       $$\rho_t(\theta)=\frac{\pi_\theta(a_t\mid s_t)}{\pi_{\theta_\text{old}}(a_t\mid s_t)}.$$
 
-      A ratio of $1$ means no change. Above $1$, the action got more likely. Below $1$, it got less likely. If the old policy moved right from tile 3 with probability $0.5$ and the new one gives $0.6$, the ratio is $1.2$.
+      The denominator is positive because the old policy sampled this action. A ratio of $1$ means no change. Above $1$, the action got more likely. Below $1$, it got less likely. If the old policy moved right from tile 3 with probability $0.5$ and the new one gives $0.6$, the ratio is $1.2$.
 
       ### The surrogate objective
 
@@ -333,7 +333,7 @@ knowledge_points:
       </svg>
       ```
 
-      The dashed line is the plain term $\rho\hat A$, the blue line is the clipped objective, and the grey lines mark $1-c$ and $1+c$. In the right plot all the values are negative. When $\hat A>0$, the objective goes flat once $\rho$ passes $1+c$. A flat line has zero slope, so that sample stops pushing its action's probability up. When $\hat A<0$, the objective goes flat once $\rho$ falls below $1-c$, so the sample stops pushing its probability down.
+      The dashed line is the plain term $\rho\hat A$, the blue line is the clipped objective, and the grey lines mark $1-c$ and $1+c$. When $\hat A>0$, the objective goes flat once $\rho$ passes $1+c$. A flat line has zero slope, so that sample stops pushing its action's probability up. When $\hat A<0$, the objective goes flat once $\rho$ falls below $1-c$, so the sample stops pushing its probability down.
 
       The minimum keeps the plain term whenever it is lower. If a good action has become less likely, say $\rho=0.6$ with $\hat A=1$, the term is $0.6$ and its slope still pushes the probability back up. In the same way, if a bad action has become more likely, the plain term is lower and still pushes it back down. Clipping only removes the gain from moving further in the direction the advantage wants.
 

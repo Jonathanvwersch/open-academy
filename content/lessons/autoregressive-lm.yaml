@@ -77,19 +77,19 @@ knowledge_points:
 
       Be careful not to read $p(\text{sat}\mid\text{the cat})$ as the chance that sat appears somewhere in the sentence. It's the chance that sat comes next, straight after "the cat".
     worked: |
-      Let's work out the next-token probabilities after "the cat" from the scores $1$ for sat and $0$ for the other four words, and then the chance of "cat sat" after "the". We'll keep the decimals shown along the way and round to 2 only at the end.
+      Let's work out the next-token probabilities after "the cat" from the scores $1$ for sat and $0$ for the other four words, and then the chance of "cat sat" after "the". We'll keep $e$ in the formulas and round the displayed probabilities.
 
       1. **Raise $e$ to each score.** The resulting numbers are all positive. For "sat" we get $e^1$, and for each of the other four words we get $e^0$.
          $$e^1\approx2.718,\qquad e^0=1$$
 
       2. **Add them up.** The total is what the five words will share.
-         $$2.718+4\times1=6.718$$
+         $$e+4\times1=e+4\approx6.718$$
 
-      3. **Divide each by the total.** This makes the five probabilities add up to 1. Each of the other four words gets $1/6.718\approx0.1489$, and sat gets
-         $$p(\text{sat}\mid\text{the cat})=\frac{2.718}{6.718}\approx0.4046$$
+      3. **Divide each by the total.** This makes the five probabilities add up to 1. Each of the other four words gets $1/(e+4)\approx0.1489$, and sat gets
+         $$p(\text{sat}\mid\text{the cat})=\frac{e}{e+4}\approx0.4046$$
 
       4. **Multiply along the sentence.** Suppose the model also gives $p(\text{cat}\mid\text{the})=0.5$. The chance of cat and then sat is the first probability times the second.
-         $$p(\text{cat sat}\mid\text{the})=0.5\times0.4046\approx0.20$$
+         $$p(\text{cat sat}\mid\text{the})=0.5\times\frac{e}{e+4}\approx0.20$$
 
       Rounded, sat gets $0.40$ and each other word $0.15$, which add up to 1. After "the", the model expects "cat sat" about one time in five.
     problems:
@@ -161,22 +161,22 @@ knowledge_points:
 
       Be careful not to score position $t$ against $x_t$. The model already has $x_t$ as input, so its target is the token after it, $x_{t+1}$.
     worked: |
-      Let's turn the four tokens "the cat sat on" into training examples and work out their loss. Suppose the model gives probability $0.5$ to cat after "the", $0.4046$ to sat after "the cat" and $0.5$ to on after "the cat sat". We'll keep the decimals shown along the way and round to 2 only at the end.
+      Let's turn the four tokens "the cat sat on" into training examples and work out their loss. Suppose the model gives probability $0.5$ to cat after "the", $q=e/(e+4)$ to sat after "the cat", and $0.5$ to on after "the cat sat". The middle probability is about $0.4046$.
 
       1. **Make the pairs.** With $T=4$ tokens there are $T-1=3$ examples, each a prefix and the word after it.
          $$\text{the}\to\text{cat},\qquad\text{the cat}\to\text{sat},\qquad\text{the cat sat}\to\text{on}$$
 
       2. **Score each prediction.** Cross-entropy is minus the natural log of the probability given to the true next word.
-         $$-\ln0.5\approx0.693,\qquad-\ln0.4046\approx0.905,\qquad-\ln0.5\approx0.693$$
+         $$-\ln0.5\approx0.693,\qquad-\ln q\approx0.905,\qquad-\ln0.5\approx0.693$$
 
       3. **Average them.** The sentence's loss is the mean over its three positions.
-         $$L=\frac{0.693+0.905+0.693}{3}\approx0.76$$
+         $$L=\frac{-\ln0.5-\ln q-\ln0.5}{3}\approx0.76$$
 
       Adding logs is the same as taking the log of a product, $\ln a+\ln b=\ln(ab)$. Use that rule to connect the total loss to the chance of "cat sat on" after "the":
       $$
       \begin{aligned}
       0.693+0.905+0.693&=2.291 &&\text{add the rounded losses}\\
-      -\ln0.5-\ln0.4046-\ln0.5&=-\ln(0.5\times0.4046\times0.5) &&\text{combine the logs}\\
+      -\ln0.5-\ln q-\ln0.5&=-\ln(0.5\times q\times0.5) &&\text{combine the logs}\\
       &\approx-\ln0.1012 &&\text{multiply the probabilities}
       \end{aligned}
       $$
@@ -217,7 +217,7 @@ knowledge_points:
     explain: |
       ### Writing one token at a time
 
-      Give the model a prompt like "the cat sat". Choose a token from the last position's probabilities, add it to the prompt and run the model again. This is **autoregressive generation**. Stop at the length limit or when the model chooses the special token it learned to use at the end of a text.
+      Give the model a prompt like "the cat sat". Choose a token from the last position's probabilities, add it to the prompt and run the model again. This is **autoregressive generation**. Stop at the length limit. A model with an end-of-text token can also stop when it chooses that token.
 
       Suppose that after "the cat sat" the model gives these probabilities: $0.2$ for the, $0.1$ for cat, $0.1$ for sat, $0.5$ for on and $0.1$ for mat. Which word should we choose?
 
@@ -264,7 +264,7 @@ knowledge_points:
 
       With teacher forcing, the model trained on real text. When it writes, a poorly chosen word stays in the text it reads. Later predictions can build on that mistake and introduce more.
 
-      During training, we already have all the inputs and can score the guesses in one run. When writing, each guess uses the token chosen on the last run, so each new token needs another run.
+      During training, we already have all the inputs and can score the guesses in one run. In the one-token decoding loop above, each guess uses the token chosen on the last run.
     worked: |
       Let's write two more words after "the cat sat" by sampling, with the random numbers $u=0.72$ and then $u=0.30$.
 
@@ -316,6 +316,6 @@ summary: |
   - An autoregressive language model gives, at every position, a next-token distribution $p(x_{t+1}\mid x_1,\dots,x_t)$: a softmax over one score for each token in the vocabulary.
   - Multiplying next-token probabilities one after another gives the chance of several words in a row after a start, such as $p(\text{cat sat}\mid\text{the})=p(\text{cat}\mid\text{the})\times p(\text{sat}\mid\text{the cat})$.
   - A sentence of $T$ tokens gives $T-1$ training examples: the input is $x_1,\dots,x_{T-1}$ and the targets are the same tokens shifted left by one. With a causal mask and teacher forcing, one run scores them all, and the loss is the average of $-\ln$ of each true next token's probability.
-  - To write, the model repeatedly predicts, chooses a token, by greedy decoding or by sampling, and adds it to the input. Its own mistakes become its input, and each new token needs another run.
+  - In the one-token decoding loop, the model predicts, chooses a token by greedy decoding or sampling, and adds that token to the input for the next run. Its own mistakes become part of that input.
 
   **Next:** The next lesson uses the probabilities of observed next tokens to measure how well a model predicts unseen text.

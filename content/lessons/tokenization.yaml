@@ -92,7 +92,7 @@ knowledge_points:
       3. **Count the tokens.** There are six ids, one for each word.
          $$T=6$$
 
-      4. **Decode a list of ids.** Decoding goes the other way, looking up the token at each position. The ids $(4,3,0,1)$ give "mat", "on", "the" and "cat", so the text is "mat on the cat".
+      4. **Decode a list of ids.** Look up each id in the vocabulary and join the words with single spaces. The ids $(4,3,0,1)$ give "mat", "on", "the" and "cat", so the text is "mat on the cat".
 
       The same five ids can be reused in any order, so this vocabulary can encode any sentence made only from its five words.
     problems:
@@ -313,11 +313,11 @@ knowledge_points:
 
       ### Limitations
 
-      Cutting text into multi-letter tokens causes three known problems. The model sees only token ids, and an id hides its letters, so a question like "how many r's are in strawberry?" is harder than it looks. Numbers get cut into uneven chunks, which gets in the way of digit-by-digit arithmetic. And a language that was rare in the training text gets split into smaller pieces, so its sentences take more tokens.
+      Cutting text into multi-letter tokens causes three known problems. The model sees only token ids, and an id hides its letters, so a question like "how many r's are in strawberry?" is harder than it looks. Numbers can get cut into uneven chunks, which gets in the way of digit-by-digit arithmetic. A language with few examples in the tokenizer's training data can end up using smaller pieces and take more tokens to represent.
     worked: |
       Let's encode "the cats sat" with our three merges and turn it into token ids. We number the vocabulary with the $9$ letters in alphabetical order, a $0$, c $1$, e $2$, h $3$, m $4$, n $5$, o $6$, s $7$ and t $8$, followed by the merged tokens in the order they were made, at $9$, th $10$ and the $11$.
 
-      1. **Split at the spaces and into letters.** Merges never cross a space, so each word is handled on its own, giving t h e, c a t s and s a t.
+      1. **Split at the spaces and into letters.** This toy tokenizer only merges within words, giving t h e, c a t s and s a t.
 
       2. **Apply merge 1, a + t.** Wherever a is followed by t, the two join, giving t h e, c at s and s at.
 

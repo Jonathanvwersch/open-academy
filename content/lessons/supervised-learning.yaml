@@ -1,7 +1,7 @@
 concept: supervised-learning
 version: 6
 objective: |
-  **Goal:** for any prediction problem, name its inputs, target, model and parameters, score predictions with squared error and average loss, and explain why training picks the parameters with the smallest average loss and then checks the model on examples it didn't learn from.
+  **Goal:** name the inputs, target, model and parameters in a supervised prediction problem, calculate squared errors and their average for numerical predictions, and explain how training searches for settings with lower loss and why we evaluate on held-out examples.
 recap:
   - concept: what-is-ml
     text: "Machine learning uses data or experience to improve performance on a task. One way to learn is to fit a model's adjustable numbers to examples."
@@ -34,7 +34,7 @@ knowledge_points:
       300+50&=350 &&\text{add the fixed amount}
       \end{aligned}
       $$
-      The guess is a little below the real price. In the diagram, size goes in on the left and the guess comes out on the right. The real price, 370, never goes into the rule; we only compare the guess with it.
+      In the diagram, size $x$ goes in on the left and the prediction $\hat y$ (“y-hat”) comes out on the right. The adjustable numbers $w=3$ and $b=50$ are its **parameters**. The real price $y=370$ is there to compare with the prediction.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" aria-label="The input, a 100 square metre house, goes into a model with adjustable numbers w equals 3 and b equals 50, which outputs the prediction 350; the known target 370 is only compared with the prediction">
@@ -68,7 +68,7 @@ knowledge_points:
 
       ### The parts, in general
 
-      **Supervised learning** fits a model to a **dataset** of input-target pairs $(x,y)$. The model takes input $x$ and predicts $\hat y$ ("y-hat"), which we can compare with target $y$. We write the model as $f_\theta$, where $\theta$ ("theta") stands for its adjustable numbers, called **parameters**. Our model is
+      **Supervised learning** fits a model to a **dataset** of input-target pairs $(x,y)$. We write the model as $f_\theta$, where $\theta$ (“theta”) stands for its parameters. Our model is
 
       $$\hat y=w\times\text{size}+b,$$
 
@@ -170,7 +170,7 @@ knowledge_points:
       2. **Add the signed errors.** This shows the problem with using them directly.
          $$10+(-20)+10=0$$
 
-      3. **Square each error instead.** Every square is positive, so nothing can cancel.
+      3. **Square each error instead.** Squares are zero or positive, so errors on opposite sides of the target no longer cancel.
          $$10^2=100,\qquad (-20)^2=400,\qquad 10^2=100$$
 
       The signed total said "perfect", but the squared errors show that every house was missed, and house 2 by the most.
