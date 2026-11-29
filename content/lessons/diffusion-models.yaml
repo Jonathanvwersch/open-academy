@@ -3,6 +3,8 @@ version: 1
 objective: |
   **Goal:** compute forward noising in one step and in closed form, score a noise-predicting network with the simplified diffusion loss, and trace one reverse denoising step in plain Python.
 recap:
+  - concept: vaes
+    text: "A variational autoencoder encodes an input into a Gaussian distribution over latent codes and decodes sampled codes back into data, balancing reconstruction against a KL penalty toward a standard Gaussian prior."
   - concept: gaussian-distribution
     text: "A Gaussian distribution is a bell-shaped density fixed by its mean $\\mu$ and standard deviation $\\sigma$ (variance $\\sigma^2$). A standard Gaussian has mean $0$ and variance $1$."
 where_this_fits: |

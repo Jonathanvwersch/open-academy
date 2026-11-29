@@ -1,0 +1,606 @@
+concept: cross-validation
+exercises:
+  - id: cv-rotate-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: "What happens in one round of k-fold cross-validation?"
+    solution: "One fold supplies the validation examples for the round. A fresh model learns from the other folds."
+    options:
+      - id: a
+        text: "Fit on the held-out fold and validate on the remaining folds."
+        correct: false
+        feedback: "The fold left out of the fit is the validation fold. The remaining folds supply training examples."
+      - id: b
+        text: "Fit on the remaining folds and validate on the held-out fold."
+        correct: true
+        feedback: "Exactly one fold is reserved for scoring in each round."
+      - id: c
+        text: "Fit on all the folds and validate on the held-out fold."
+        correct: false
+        feedback: "This puts the validation examples inside the training set for that round."
+  - id: cv-rotate-worked
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    lesson_only: true
+    prompt: "In the worked example with build groups A, B and C, why is training a fresh model necessary when we move from validating on A to validating on B?"
+    solution: "The round that validates on A trained on B and C. Reusing that fitted model to score B would give it prior access to the validation examples."
+    options:
+      - id: a
+        text: "The first model used group C, which must stay out of both rounds."
+        correct: false
+        feedback: "Group C belongs to the training set for both rounds."
+      - id: b
+        text: "The first model used group B, which must stay out of this round's fit."
+        correct: true
+      - id: c
+        text: "The first model excluded group A, which must stay out of this round's fit."
+        correct: false
+        feedback: "Group A can help train the new model because group B is held out this time."
+  - id: cv-rotate-code
+    dimension: implementation
+    type: code_complete
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "Three groups contain build IDs. Complete the `if` condition so that `training` supplies the fitting examples for the round that validates on the second group. Write a single comparison between `i` and `held_out`."
+    solution: "`i != held_out` adds the first and third groups and leaves the second group for validation."
+    code: |
+      folds = [["a", "b"], ["c", "d"], ["e", "f"]]
+      held_out = 1
+      training = []
+      for i in range(len(folds)):
+          if ____:
+              training.extend(folds[i])
+    accept: ["i != held_out", "held_out != i", "(i != held_out)", "(held_out != i)"]
+  - id: cv-rotate-fit-count
+    dimension: implementation
+    type: numeric
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: "A product team runs four-fold cross-validation on a model that predicts how long a support ticket will stay open. In how many of the rounds does a particular ticket take part in fitting?"
+    solution: "The ticket is held out in the round that validates on its fold. It takes part in fitting in the other three rounds."
+    answer: 3
+    tolerance: { abs: 0 }
+  - id: cv-rotate-reused-model
+    dimension: implementation
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "Four folds contain product reviews. A developer fits a model on folds 1, 2 and 4, then scores it on fold 3. They keep that fitted model and score it on fold 2 for the next round. What should they do to make fold 2 a valid held-out check?"
+    solution: "Fold 2 was part of the first fit. The second round needs a fresh model trained on folds 1, 3 and 4."
+    options:
+      - id: a
+        text: "Fit a fresh model on folds 1, 3 and 4."
+        correct: true
+      - id: b
+        text: "Fit a fresh model on folds 1, 2 and 4."
+        correct: false
+        feedback: "That training set still includes fold 2, which is the new validation fold."
+      - id: c
+        text: "Keep the fitted model but score fewer reviews in fold 2."
+        correct: false
+        feedback: "Any review from fold 2 was available during the old fit. Scoring fewer rows leaves that problem in place."
+  - id: cv-rotate-duplicate
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A spam classifier uses three folds. The same labelled email appears as a duplicate row in folds A and C. If we keep both copies, which rounds can score the email after its duplicate was seen in training?"
+    solution: "When A is held out, the model sees the copy in C, and when C is held out it sees the copy in A. Both validation rounds leak information from a duplicate."
+    options:
+      - id: a
+        text: "The rounds that hold out A or C."
+        correct: true
+      - id: b
+        text: "Only the round that holds out B."
+        correct: false
+        feedback: "The round holding out B does train on both copies, but neither copy is scored there."
+      - id: c
+        text: "None of the rounds, because their validation rows have different positions."
+        correct: false
+        feedback: "Separating row positions still allows one copy into training and its identical counterpart into validation."
+  - id: cv-average-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: "A cross-validation run gives one mean squared error on each validation fold. How do you combine them into one cross-validation error?"
+    solution: "The cross-validation error is the average of the held-out fold errors. Using all the rounds gives every fold a say."
+    options:
+      - id: a
+        text: "The smallest of the held-out fold errors."
+        correct: false
+        feedback: "The smallest value describes only the easiest round for that model."
+      - id: b
+        text: "The average error measured on the training folds."
+        correct: false
+        feedback: "The score uses errors on examples held out of each fit."
+      - id: c
+        text: "The average of the held-out fold errors."
+        correct: true
+        feedback: "Each held-out fold contributes its error once."
+  - id: cv-average-worked
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    lesson_only: true
+    prompt: "In the worked example, the model misses by different amounts on the two builds in group A. Why do we square each miss before taking their mean?"
+    solution: "Mean squared error squares each prediction error first. This makes misses in either direction count, even when one prediction is too high and another is too low."
+    options:
+      - id: a
+        text: "So predictions above and below their actual times both add to the error."
+        correct: true
+      - id: b
+        text: "So the difference between the two build times becomes the fold error."
+        correct: false
+        feedback: "Each miss compares one prediction with its own actual time."
+      - id: c
+        text: "So the two misses contribute equally even when one is larger."
+        correct: false
+        feedback: "Squaring gives a larger miss a larger contribution."
+  - id: cv-average-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A model predicts video upload time. In three-fold cross-validation, its validation mean squared errors are ${{=a}}$, ${{=b}}$ and ${{=c}}$ square seconds. Its mean training error is ${{=a-2}}$ square seconds. What is its cross-validation error in square seconds?"
+    solution: "Use the three validation errors and leave out the training error. Their mean is $({{=a}}+{{=b}}+{{=c}})/3={{=(a+b+c)/3}}$ square seconds."
+    params:
+      a: { min: 3, max: 9, step: 3 }
+      b: { min: 12, max: 18, step: 3 }
+      c: { min: 24, max: 30, step: 3 }
+    constraints: ["(a+b+c)/3 != b"]
+    answer_expr: "(a+b+c)/3"
+    tolerance: { abs: 0 }
+  - id: cv-average-predictions
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A model predicting software build time runs two-fold cross-validation. On held-out fold A, the actual times are $4$ and $8$ minutes and the corresponding predictions are $3$ and $11$ minutes. On held-out fold B, the mean squared error is $9$ square minutes. What is the cross-validation mean squared error in square minutes?"
+    solution: "The misses on A square to $1$ and $9$, so A's mean squared error is $5$. Average the two fold errors to get $(5+9)/2=7$ square minutes."
+    answer: 7
+    tolerance: { abs: 0 }
+  - id: cv-average-loo
+    dimension: implementation
+    type: numeric
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: "A model that predicts query duration is evaluated with leave-one-out cross-validation on 11 recorded queries. How many queries does the model train on in one round?"
+    solution: "One query is held out, so the model fits on the remaining 10 queries."
+    answer: 10
+    tolerance: { abs: 0 }
+  - id: cv-average-budget
+    dimension: implementation
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A team has 20 labelled pull requests and can afford at most five fits per model. They want each pull request to be held out once and want as many training examples per fit as possible. Which plan should they choose?"
+    solution: "Five equal folds of four use five fits and train on 16 requests in each. Two folds train on 10 per fit, while leaving one out at a time would need 20 fits."
+    options:
+      - id: a
+        text: "Two-fold cross-validation with groups of ten."
+        correct: false
+        feedback: "This fits within budget, but each fit gets ten training examples. A feasible plan gives each fit more."
+      - id: b
+        text: "Five-fold cross-validation with groups of four."
+        correct: true
+      - id: c
+        text: "Leave-one-out cross-validation with groups of one."
+        correct: false
+        feedback: "With 20 examples this uses 20 fits, which is above the limit."
+  - id: cv-select-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: "Two models predict build time. Both use the same folds and error measure for cross-validation. Which score should decide which model to train on all the folds?"
+    solution: "Choose the lower cross-validation error. It averages errors on examples held out of the corresponding fits."
+    options:
+      - id: a
+        text: "The lowest training error across the two models."
+        correct: false
+        feedback: "Training error measures examples the model already saw and can reward overfitting."
+      - id: b
+        text: "The lowest cross-validation error across the two models."
+        correct: true
+        feedback: "The comparison uses each model's average error on held-out folds."
+      - id: c
+        text: "The lowest separate test error across the two models."
+        correct: false
+        feedback: "The test set is saved for the final score after model selection."
+  - id: cv-select-worked
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    lesson_only: true
+    prompt: "The two-input build-time model has a cross-validation error of $6$ square minutes and a separate test error of $8$. Why does $8$ describe the final fitted model?"
+    solution: "We measured $8$ on the separate test builds after training the chosen model on all six builds in the folds. The $6$ was the average error across three rounds and helped us choose the two-input model."
+    options:
+      - id: a
+        text: "It describes how the final fit predicted builds kept out of selection and fitting."
+        correct: true
+      - id: b
+        text: "It describes how the three fold models predicted builds used to choose the inputs."
+        correct: false
+        feedback: "That describes the score of $6$ from cross-validation."
+      - id: c
+        text: "It describes how the final fit predicted builds it trained on from all three folds."
+        correct: false
+        feedback: "The score of $8$ came from the separate test builds."
+  - id: cv-select-table
+    dimension: implementation
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "Two support-ticket models use the same three folds. A's validation errors are $1$, $8$ and $9$ minutes. B's validation errors are $7$, $2$ and $3$ minutes. Each error is a mean absolute error. Which candidate should the team refit, and why?"
+    solution: "B has average validation error $(7+2+3)/3=4$ minutes. A averages $(1+8+9)/3=6$ minutes, so B wins across all three folds."
+    options:
+      - id: a
+        text: "Refit A because its first-fold error is smaller."
+        correct: false
+        feedback: "A wins on the first fold, but model selection uses all the folds."
+      - id: b
+        text: "Refit B because its average validation error is smaller."
+        correct: true
+      - id: c
+        text: "Refit both because both candidates win at least one fold."
+        correct: false
+        feedback: "Winning any one fold does not cancel a difference in overall average error."
+  - id: cv-select-refit
+    dimension: implementation
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: "A team reserved 12 logs for its final test and used the remaining 60 logs in cross-validation. It chose a model that predicts query duration and has a fitted copy from every fold. How should the team produce the model it will test?"
+    solution: "Keep the settings selected by cross-validation and fit again on all 60 logs in the folds. The 12 test logs stay outside that fit."
+    options:
+      - id: a
+        text: "Keep the copy that made the fewest mistakes on its own validation fold."
+        correct: false
+        feedback: "Each copy was fitted on only part of the 60 logs. Fit again on the full set of logs used in the comparison."
+      - id: b
+        text: "Keep the chosen settings and fit from scratch on all 72 logs."
+        correct: false
+        feedback: "That would use the test logs during fitting and spoil the separate final check."
+      - id: c
+        text: "Keep the chosen settings and fit from scratch on the 60 logs."
+        correct: true
+  - id: cv-select-overfit
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "Two models predict checkout time using the same folds. The more flexible model has much smaller training error and higher cross-validation error than the simpler model. How should the team interpret the flexible model's result?"
+    solution: "The flexible model fits the training examples closely but does worse on held-out examples. This pattern is a sign of overfitting, and the lower cross-validation error favours the simpler model."
+    options:
+      - id: a
+        text: "Its smaller training error shows that it makes better predictions on new data."
+        correct: false
+        feedback: "The cross-validation checks are the evidence about held-out predictions, and it performs worse there."
+      - id: b
+        text: "It can be overfitting details of the examples it trained on."
+        correct: true
+      - id: c
+        text: "It can be underfitting because its training predictions are too inaccurate."
+        correct: false
+        feedback: "Its training error is smaller. The problem is that it loses that advantage on held-out examples."
+  - id: cv-select-test-reuse
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A team uses cross-validation to choose a recommendation model, then scores it on separate test examples. After seeing that score, it tries another setting and reports whichever version scores lower on those same test examples. What would give the ultimately selected version a separate final evaluation?"
+    solution: "The original test set now helped choose the setting. Freeze the settings and use a fresh set of examples that played no role in fitting or the choice."
+    options:
+      - id: a
+        text: "Freeze the settings, then score the chosen version on fresh held-out examples."
+        correct: true
+      - id: b
+        text: "Freeze the settings, then report the same test score a second time."
+        correct: false
+        feedback: "Rescoring on the original examples leaves their role in model selection unchanged."
+      - id: c
+        text: "Freeze the settings, then report the lowest error on any training fold."
+        correct: false
+        feedback: "A training error measures examples used for fitting and cannot supply a separate final evaluation."
+  - id: cv-explain-workflow
+    dimension: conceptual
+    type: explain
+    role: core
+    difficulty: 2
+    est_minutes: 1
+    prompt: "How would you use k-fold cross-validation to compare two models and give the chosen model a final test score? Explain how you use each fold, how you pick the model, and how you get the final score."
+    solution: "For each candidate, fit a fresh model in every round using all folds except the one held out for validation. Use the same folds and error measure for both candidates, then choose the one with the lowest average validation error. Fit the chosen candidate again on all examples in the folds and score it on the separate test set."
+    exemplar: "For each candidate, fit a fresh model in every round using all folds except the one held out for validation. Use the same folds and error measure for both candidates, then choose the one with the lowest average validation error. Fit the chosen candidate again on all examples in the folds and score it on the separate test set."
+    rubric:
+      - {
+          id: rounds,
+          criterion: "Describe holding out each fold in turn and fitting a fresh model on the other folds.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: choice,
+          criterion: "Choose the model with the lowest average validation error measured on the same folds with the same error measure.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: final,
+          criterion: "Fit the chosen candidate on all examples in the folds, then score on a separate test set.",
+          weight: 1,
+          required: true,
+        }
+  - id: cv-recall-rotate-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    knowledge_point: cv-rotate-folds
+    prompt: "In one or two sentences, what are the groups in k-fold cross-validation, and what do you do with them in each round?"
+    solution: "Folds are non-overlapping groups of roughly equal size. In each round, a different fold supplies the validation examples and a fresh model is trained on the other folds."
+    exemplar: "Folds are non-overlapping groups of roughly equal size. In each round, a different fold supplies the validation examples and a fresh model is trained on the other folds."
+    rubric:
+      - {
+          id: groups,
+          criterion: "Describe the folds as non-overlapping groups of roughly equal size.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: round,
+          criterion: "Explain that each round holds out a different fold for validation and fits a fresh model on the rest.",
+          weight: 1,
+          required: true,
+        }
+  - id: cv-recall-rotate-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    knowledge_point: cv-rotate-folds
+    prompt: "What changes between rounds of k-fold cross-validation that stays fixed in a single train-validation split?"
+    solution: "In k-fold cross-validation a different group supplies the validation examples each round. A single split holds the same group out."
+    options:
+      - id: a
+        text: "Which prediction error measure is used."
+        correct: false
+        feedback: "The measure can stay the same so the scores can be averaged and compared."
+      - id: b
+        text: "Which examples are reserved for the separate final test."
+        correct: false
+        feedback: "That test set stays separate from every round of cross-validation."
+      - id: c
+        text: "Which group of examples is held out for validation."
+        correct: true
+  - id: cv-recall-rotate-formula
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    knowledge_point: cv-rotate-folds
+    prompt: "In k-fold cross-validation, let $k$ be the number of folds. Write an expression in $k$ for the number of folds used to fit the model in one round."
+    solution: "We leave one group out for validation, so $k-1$ folds are used to fit the model."
+    answer: "k - 1"
+    variables: { k: [2, 12] }
+  - id: cv-recall-average-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    knowledge_point: cv-average-errors
+    prompt: "In one or two sentences, which errors go into a cross-validation error estimate, and how are they combined?"
+    solution: "Each round measures error on its own held-out fold using the chosen error measure. The cross-validation error is the average of those fold errors."
+    exemplar: "Each round measures error on its own held-out fold using the chosen error measure. The cross-validation error is the average of those fold errors."
+    rubric:
+      - {
+          id: errors,
+          criterion: "Say that each error is measured on that round's held-out validation fold.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: average,
+          criterion: "Say that the validation fold errors are averaged.",
+          weight: 1,
+          required: true,
+        }
+  - id: cv-recall-average-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    knowledge_point: cv-average-errors
+    prompt: "What determines the number of folds in leave-one-out cross-validation?"
+    solution: "Every example gets its own one-example fold, so the number of folds equals the number of examples."
+    options:
+      - id: a
+        text: "The number of examples available for cross-validation."
+        correct: true
+      - id: b
+        text: "The number of model settings being compared."
+        correct: false
+        feedback: "Each candidate uses every fold regardless of how many settings are compared."
+      - id: c
+        text: "The number of examples in the separate test set."
+        correct: false
+        feedback: "Examples in the separate test set do not take part in cross-validation."
+  - id: cv-recall-average-formula
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    knowledge_point: cv-average-errors
+    prompt: "A two-fold cross-validation run gives validation errors $a$ on the first fold and $b$ on the second. Write the cross-validation error as an expression in $a$ and $b$. Use `/` for division."
+    solution: "The error is the mean of the two validation errors, $(a+b)/2$."
+    answer: "(a+b)/2"
+    variables: { a: [1, 20], b: [1, 20] }
+  - id: cv-recall-select-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    knowledge_point: cv-choose-and-test
+    prompt: "In one or two sentences, how do you choose between candidates using cross-validation, and how do you evaluate the final fit?"
+    solution: "Choose the candidate with the lowest average validation error on the same folds and error measure. Refit it on all examples used in cross-validation and score it on a separate test set."
+    exemplar: "Choose the candidate with the lowest average validation error on the same folds and error measure. Refit it on all examples used in cross-validation and score it on a separate test set."
+    rubric:
+      - {
+          id: choose,
+          criterion: "Describe choosing the lowest average validation error on the same folds with the same error measure.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: test,
+          criterion: "Describe refitting on all the fold data and scoring the result on the separate test set.",
+          weight: 1,
+          required: true,
+        }
+  - id: cv-recall-select-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    knowledge_point: cv-choose-and-test
+    prompt: "When do examples that served as validation folds help fit a model that will receive the separate test score?"
+    solution: "Every fold is available for the last fit after selection. The separate test examples are left out of that fit."
+    options:
+      - id: a
+        text: "During every fold's fit, before averaging the validation errors."
+        correct: false
+        feedback: "Within each round the validation fold stays out of the fit."
+      - id: b
+        text: "While scoring the final model on the separate test set."
+        correct: false
+        feedback: "Scoring evaluates predictions from a model whose settings and parameters are fixed."
+      - id: c
+        text: "During the refit of the chosen candidate, after model selection."
+        correct: true
+  - id: cv-recall-select-contrast2
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    knowledge_point: cv-choose-and-test
+    prompt: "Why keep the same error measure when using cross-validation to compare two candidates?"
+    solution: "Using the same measure means both candidates are judged by the same rule, so their averages can guide the choice."
+    options:
+      - id: a
+        text: "It judges both sets of held-out predictions by the same rule."
+        correct: true
+      - id: b
+        text: "It guarantees that each candidate gets the same fold errors."
+        correct: false
+        feedback: "Even under the same measure, different predictions can give different fold errors."
+      - id: c
+        text: "It allows the same fitted model to score every validation fold."
+        correct: false
+        feedback: "Validation still needs a fresh fit for every fold."
+  - id: cv-review-changed-folds
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A developer compares two search-ranking models using the same error measure but randomly assigns documents to new folds for the second model. What is the advantage of rerunning both models with the same folds?"
+    solution: "The same folds expose both candidates to the same training and validation examples in each round. This keeps differences in the assigned splits from affecting the comparison."
+    options:
+      - id: a
+        text: "Both candidates can share fitted weights in each round."
+        correct: false
+        feedback: "Each candidate needs its own fit on the round's training examples."
+      - id: b
+        text: "Both candidates can be compared on the same assignments of training and validation examples."
+        correct: true
+      - id: c
+        text: "Both candidates can be scored without a separate final test."
+        correct: false
+        feedback: "The final test has a different job. It evaluates the selected candidate after the comparison."
+  - id: cv-review-missing-folds
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A five-fold run for an email classifier stops after scoring the first four held-out folds. What is missing from the error estimate based on those four scores?"
+    solution: "The fifth fold has only been used in training so far. Finish the round that leaves that fold out and include its validation error."
+    options:
+      - id: a
+        text: "A training error for the fit that used the fifth fold."
+        correct: false
+        feedback: "The score combines validation errors, not training errors."
+      - id: b
+        text: "A test error for the final model fitted on all five folds."
+        correct: false
+        feedback: "That test score is for final evaluation and stays separate from the fold average."
+      - id: c
+        text: "A prediction error from evaluating on the fifth fold without training on it."
+        correct: true
+  - id: cv-review-validation-code
+    dimension: implementation
+    type: code_complete
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: "Query IDs are assigned to three folds. The loop visits each fold in turn. Complete the assignment so `validation` contains that round's validation examples. Index `folds` directly with `held_out`."
+    solution: "`folds[held_out]` selects the group at the index held out in this round."
+    code: |
+      folds = [[0, 1], [2, 3], [4, 5]]
+      for held_out in range(len(folds)):
+          validation = ____
+          print(validation)
+    accept: ["folds[held_out]", "(folds[held_out])", "folds[held_out][:]", "(folds[held_out][:])"]
+  - id: cv-review-reserve-test
+    dimension: implementation
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A team has 54 labelled chat messages and wants to reserve 9 for the final test. It will use five-fold cross-validation to choose its classifier's settings. Which fold layout and evaluation plan should it use?"
+    solution: "Reserve the 9 test messages first, then split the other 45 into five folds of nine. Use the test messages after choosing the settings and refitting."
+    options:
+      - id: a
+        text: "Five folds of nine messages, with nine other messages reserved for the test."
+        correct: true
+      - id: b
+        text: "Five folds of nine messages, with one fold also serving as the final test."
+        correct: false
+        feedback: "That fold already took part in choosing or fitting the model."
+      - id: c
+        text: "Five folds of roughly eleven messages, with nine of those messages used for the test."
+        correct: false
+        feedback: "This folds the test data into cross-validation. Reserve the test data before forming any folds."
