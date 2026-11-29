@@ -1,7 +1,7 @@
 concept: ppo
 version: 1
 objective: |
-  **Goal:** explain what PPO's clipping prevents, by estimating advantages with a critic, comparing new and old action probabilities with a ratio, and seeing how the clipped objective caps how far one batch can move the policy.
+  **Goal:** estimate advantages with a critic, compare new and old action probabilities, and explain where PPO's clipped objective stops rewarding further changes.
 recap:
   - concept: policy-gradients
     text: "A policy-gradient update adjusts policy parameters using return $G_t$ minus baseline $b$, scaled by learning rate $\\eta$ and the policy's log-probability gradient. This makes actions with above-baseline returns more likely."
@@ -10,7 +10,7 @@ recap:
 where_this_fits: |
   ### What is PPO?
 
-  PPO (proximal policy optimization) trains a policy. It makes actions that did better than usual more likely, and limits how far one batch of experience can move the policy. Proximal means near. Experience is slow to collect, so we want several updates per batch, and the limit stops them wrecking the policy. PPO is standard in robotics and in reinforcement learning from human feedback (RLHF) for language models.
+  **Proximal policy optimization (PPO)** is a policy gradient method that uses a clipped objective to update a policy several times on the same batch. Clipping removes a sample's incentive to push its action probability farther once the ratio to its old probability passes a threshold in the favored direction. The update can still move ratios outside that range. PPO is used in reinforcement learning from human feedback (RLHF) for language models.
 
 knowledge_points:
   - id: ppo-advantage
@@ -18,14 +18,14 @@ knowledge_points:
     title: "Score each action by how much better it did than usual"
     tldr: |
       - A critic is a second model that predicts the return from each state.
-      - An action's advantage is how much better it did than the critic expected.
+      - An action's advantage compares its expected return with the usual return from the same state.
       - So a move can score well even when its own reward is negative, because it leads somewhere better.
     explain: |
-      ### A corridor robot
+      ### Train a critic to predict returns
 
-      Our robot lives in a corridor of 4 cells, numbered 1 to 4 from the left. It starts in cell 1 and moves left or right. If it moves into a wall, it stays where it is. Reaching cell 4 ends the episode with reward $+10$, and every other step gives $-1$. We use $\gamma=0.9$.
+      The **critic** estimates how much discounted reward the current policy can expect from each state. One way to train it is to play a complete episode, compute the sampled return $G_t$ from each step, and update the critic to shrink the squared error $(V(s_t)-G_t)^2$. Over many episodes the goal is to fit the average return from each state.
 
-      PPO (proximal policy optimization), which trains our robot's policy, also trains a second model, the **critic**, to predict returns. We write its estimates as $V(s)$, without the $\pi$. Say they are $V(1)=5$, $V(2)=7$ and $V(3)=9$. The critic is still learning, so these are rough guesses. Nothing happens after cell 4, so its value is $0$.
+      On the four-tile game level, the character starts on tile 1 and can move left or right. Walls block moves at the edges. Reaching the exit on tile 4 gives $+10$ and ends the episode; every other move gives $-1$. With $\gamma=0.9$, suppose the critic predicts $V(1)=5$, $V(2)=7$ and $V(3)=9$. The terminal tile has value $0$.
 
       ### Better or worse than usual
 
@@ -38,7 +38,7 @@ knowledge_points:
       $$\hat A_t=\delta_t=r_{t+1}+\gamma V(s_{t+1})-V(s_t).$$
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" aria-label="Four cells in a row, numbered 1 to 4, with the critic's values 5, 7, 9 and 0 written above them. Cell 4 is the goal with reward plus 10. From cell 2, a green arrow to the right, into cell 3, is labelled delta equals 0.1. A red arrow to the left, into cell 1, is labelled delta equals minus 3.5">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" aria-label="Four tiles in a row, numbered 1 to 4, with critic values 5, 7, 9 and 0 written above them. Tile 4 is the goal with reward plus 10. From tile 2, a green arrow to the right, on tile 3, is labelled delta equals 0.1. A red arrow to the left, on tile 1, is labelled delta equals minus 3.5">
       <defs>
       <marker id="ppo1-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#10b981"/></marker>
       <marker id="ppo1-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#ef4444"/></marker>
@@ -52,10 +52,10 @@ knowledge_points:
       <rect x="180" y="80" width="140" height="70" fill="#ffffff" stroke="#737373" stroke-width="2"/>
       <rect x="320" y="80" width="140" height="70" fill="#ffffff" stroke="#737373" stroke-width="2"/>
       <rect x="460" y="80" width="140" height="70" fill="#f59e0b" fill-opacity="0.15" stroke="#737373" stroke-width="2"/>
-      <text x="110" y="121">cell 1</text>
-      <text x="250" y="121">cell 2</text>
-      <text x="390" y="121">cell 3</text>
-      <text x="530" y="113">cell 4</text>
+      <text x="110" y="121">tile 1</text>
+      <text x="250" y="121">tile 2</text>
+      <text x="390" y="121">tile 3</text>
+      <text x="530" y="113">tile 4</text>
       <text x="530" y="135" font-size="14">goal, +10</text>
       <circle cx="250" cy="180" r="5" fill="#171717"/>
       <line x1="256" y1="180" x2="378" y2="180" stroke="#10b981" stroke-width="3" marker-end="url(#ppo1-green)"/>
@@ -66,21 +66,21 @@ knowledge_points:
       </svg>
       ```
 
-      PPO uses $\hat A_t$ in place of $G_t-b$. In the picture, right from cell 2 scores $0.1$ and left scores $-3.5$.
+      PPO uses $\hat A_t$ in place of $G_t-b$. In the picture, right from tile 2 scores $0.1$ and left scores $-3.5$.
 
-      Be careful: a positive advantage doesn't need a positive reward. Moving right from cell 2 earns $-1$, yet it's better than usual.
+      Be careful: a positive advantage doesn't need a positive reward. Moving right from tile 2 earns $-1$, yet it's better than usual.
     worked: |
-      Let's score both moves from cell 2 with the critic's values $V(1)=5$, $V(2)=7$, $V(3)=9$ and $\gamma=0.9$.
+      Let's score both moves from tile 2 with the critic's values $V(1)=5$, $V(2)=7$, $V(3)=9$ and $\gamma=0.9$.
 
-      1. **Move right.** The robot gets $-1$ and lands in cell 3.
+      1. **Move right.** The character gets $-1$ and lands on tile 3.
          $$\delta=-1+0.9\times9-7=0.1.$$
 
-      2. **Move left.** The robot gets $-1$ and lands in cell 1.
+      2. **Move left.** The character gets $-1$ and lands on tile 1.
          $$\delta=-1+0.9\times5-7=-3.5.$$
 
-      3. **Read the signs.** Moving right did slightly better than the critic expected from cell 2, so its advantage is positive. Moving left did much worse, so its advantage is negative.
+      3. **Read the signs.** Moving right did slightly better than the critic expected from tile 2, so its advantage is positive. Moving left did much worse, so its advantage is negative.
 
-      With only two actions, both scores push the policy towards moving right in cell 2, because lowering the chance of left raises the chance of right. If both moves are equally likely, the push from the left move is much stronger, because its score is much larger in size. Both moves earned the same reward of $-1$.
+      With only two actions, both scores push the policy towards moving right on tile 2, because lowering the chance of left raises the chance of right. If both moves are equally likely, the push from the left move is much stronger, because its score is much larger in size. Both moves earned the same reward of $-1$.
     problems:
       - ppo-advantage-basics
       - ppoa-worked-self-explain
@@ -101,9 +101,9 @@ knowledge_points:
     explain: |
       ### Two ways to estimate
 
-      The one-step estimate $\delta_t$ trusts the critic for everything after the first step. If the critic's value for the next state is too high, the estimate is too high every time we use it. An error that leans the same way on average is called **bias**.
+      The one-step estimate $\delta_t$ uses the critic's prediction after the first step. This is called **bootstrapping**. Errors in the critic's predictions can make the estimate too high or too low on average. This systematic error is **bias**.
 
-      At the other extreme we can use the critic only for the starting state, and the real return for everything after it, $\hat A_t=G_t-V(s_t)$. That has no bias, because the real return is exactly what the critic is trying to predict. But it depends on every later move. A few unlucky moves late in the episode drag down the score of a good first move. This spread from episode to episode is called **variance**.
+      In a complete episode played by the current policy, the mean of $G_t$, given its state and action, is $Q^\pi(s_t,a_t)$. Subtracting the critic's starting estimate gives mean $Q^\pi(s_t,a_t)-V(s_t)$. This equals the true advantage only if $V(s_t)=V^\pi(s_t)$. Later moves can still add noise. The variance measures how spread out the estimate is across episodes.
 
       ### Adding up the one-step errors
 
@@ -114,8 +114,8 @@ knowledge_points:
       The sum stops at the end of the episode. The number $\lambda$ is between $0$ and $1$, and we choose it.
 
       - With $\lambda=0$, only $\delta_t$ is left, which is the one-step estimate.
-      - With $\lambda=1$, later value guesses cancel, leaving $G_t-V(s_t)$.
-      - Values in between give some of each: a little bias and a little variance.
+      - With $\lambda=1$ in a complete episode, later estimates cancel, leaving $G_t-V(s_t)$. This removes bootstrapping bias. An inaccurate starting baseline still shifts the advantage estimate, but that shift is the same for every action at the state and adds zero to the expected policy gradient.
+      - Intermediate values can reduce variance at the cost of some bootstrapping bias.
 
       For $\lambda=1$, expand two consecutive errors to see the cancellation:
       $$
@@ -132,21 +132,20 @@ knowledge_points:
       \end{aligned}
       $$
 
-      In the worked example below, one corridor episode gives $\hat A_0=0.3$ with $\lambda=0$, about $0.55$ with $\lambda=0.5$, and $1.2$ with $\lambda=1$.
+      In the worked example below, one game episode gives $\hat A_0=0.3$ with $\lambda=0$, about $0.55$ with $\lambda=0.5$, and $1.2$ with $\lambda=1$.
 
-      The PPO paper, by Schulman and colleagues in 2017, used $\lambda=0.95$ with $\gamma=0.99$ in its robot-control runs.
 
-      Be careful: a larger $\lambda$ isn't always better. It leans more on real rewards, so the estimate gets noisier, and we need more episodes to average the noise away.
+      A larger $\lambda$ leans more on sampled rewards. When later rewards are noisy, this can increase variance.
     worked: |
       Let's compute the GAE for the episode $1\to2\to3\to4$ with $\gamma=0.9$ and $\lambda=0.5$, so $\gamma\lambda=0.45$.
 
-      1. **Find the first one-step error.** The first move earns $-1$ and goes from cell 1 to cell 2.
+      1. **Find the first one-step error.** The first move earns $-1$ and goes from tile 1 to tile 2.
          $$\delta_0=-1+0.9\times7-5=0.3.$$
 
-      2. **Find the other two errors.** Repeat for the next move and the move into terminal cell 4, whose value is $0$.
+      2. **Find the other two errors.** Repeat for the next move and the move into terminal tile 4, whose value is $0$.
          $$
          \begin{aligned}
-         \delta_1&=-1+0.9\times9-7=0.1 &&\text{use cell three's value}\\
+         \delta_1&=-1+0.9\times9-7=0.1 &&\text{use tile three's value}\\
          \delta_2&=10+0.9\times0-9=1 &&\text{no return after the goal}
          \end{aligned}
          $$
@@ -177,7 +176,7 @@ knowledge_points:
          \end{aligned}
          $$
 
-      Both ways give $1.2$, so with $\lambda=1$ the critic's guesses really do cancel. With $\lambda=0.5$, $\hat A_0$ happens to round to the same $0.55$ as $\hat A_1$.
+      Both ways give $1.2$: at $\lambda=1$ the later estimates cancel, and the starting baseline remains. With $\lambda=0.5$, $\hat A_0$ happens to round to the same $0.55$ as $\hat A_1$.
     problems:
       - ppo-gae-basics
       - ppog-worked-self-explain
@@ -198,7 +197,7 @@ knowledge_points:
     explain: |
       ### Reusing a batch
 
-      A batch is the steps the current policy collected. A plain policy gradient method takes one gradient step on a batch and then throws it away, because the batch only shows how that exact policy behaves. We'd like several passes per batch, where a pass is one sweep of gradient steps through the whole batch. Each sample in the batch is one state, the action taken there and its advantage estimate.
+      A batch is a set of steps collected under one policy. An on-policy update without correction needs fresh samples after the policy changes. PPO uses several passes over the same batch. Each sample includes a state, the action taken there and its advantage estimate.
 
       The trouble is that after the first step the policy has changed, while the batch came from the old one. We call the policy that collected the batch $\pi_{\theta_\text{old}}$.
 
@@ -208,7 +207,7 @@ knowledge_points:
 
       $$\rho_t(\theta)=\frac{\pi_\theta(a_t\mid s_t)}{\pi_{\theta_\text{old}}(a_t\mid s_t)}.$$
 
-      A ratio of $1$ means no change. Above $1$, the action got more likely. Below $1$, it got less likely. If the old policy moved right from cell 3 with probability $0.5$ and the new one gives $0.6$, the ratio is $1.2$.
+      A ratio of $1$ means no change. Above $1$, the action got more likely. Below $1$, it got less likely. If the old policy moved right from tile 3 with probability $0.5$ and the new one gives $0.6$, the ratio is $1.2$.
 
       ### The surrogate objective
 
@@ -229,9 +228,9 @@ knowledge_points:
 
       For an action with a positive advantage, $\rho_t\hat A_t$ keeps growing as the ratio grows, so every pass pushes the probability further. But $\hat A_t$ is a noisy estimate from one batch, made while following the old policy. After many passes the new policy can be far from the old one, and the batch no longer tells us how it behaves. A policy that changes too much in one go can suddenly get much worse, and then it collects worse experience to learn from.
 
-      PPO's clipping solves this.
+      PPO's clipping removes some of that incentive.
     worked: |
-      Let's see which changes the surrogate prefers. Suppose the old policy moves right from cell 3 with probability $0.5$. That move reaches the goal, so with the critic from step 1 its advantage is $\hat A=10+0-9=1$.
+      Let's see which changes the surrogate prefers. Suppose the old policy moves right from tile 3 with probability $0.5$. That move reaches the goal, so with the critic from step 1 its advantage is $\hat A=10+0-9=1$.
 
       1. **Raise the probability to $0.6$.** Compute the ratio, then weight the advantage.
          $$
@@ -249,7 +248,7 @@ knowledge_points:
          \end{aligned}
          $$
 
-      3. **Try a bad move.** The old policy also moves left from cell 2 with probability $0.5$. Step 1 found its advantage, $\hat A=-3.5$. Lower its probability to $0.4$.
+      3. **Try a bad move.** The old policy also moves left from tile 2 with probability $0.5$. Step 1 found its advantage, $\hat A=-3.5$. Lower its probability to $0.4$.
          $$
          \begin{aligned}
          \rho&=0.4/0.5=0.8 &&\text{compare probabilities}\\
@@ -277,15 +276,15 @@ knowledge_points:
       - ppor-llm-token
   - id: ppo-clip
     key_prereqs: [policy-gradients, policies-returns]
-    title: "Cap how far one update can go"
+    title: "Stop rewarding changes past the clip range"
     tldr: |
-      - PPO stops rewarding a change once an action's probability has moved more than a set amount, usually 20 percent, from its old value.
-      - Pushing further earns nothing, so noisy estimates can't drag the policy far in one batch.
-      - That makes several passes over each batch safe, though the limit is soft because one update also shifts other probabilities.
+      - Clipping gives each sample a flat region in the direction its advantage favors.
+      - Moving the probability ratio farther into that region earns no extra credit from that sample.
+      - Other samples can still push its ratio beyond the clip range.
     explain: |
       ### Clipping the ratio
 
-      PPO's fix is to stop rewarding the ratio once it leaves a range around $1$. We pick a **clip range** $c$, usually $c=0.2$, so the range is $0.8$ to $1.2$. The PPO paper calls this number $\epsilon$. We use $c$, because other RL lessons use $\varepsilon$ for the exploration rate, how often an agent tries a random action. The function $\text{clip}(\rho,1-c,1+c)$ leaves $\rho$ alone inside the range and replaces it with the nearest end outside.
+      The **clip width** $c$ sets a range around $1$. With $c=0.2$ the range is $0.8$ to $1.2$. The PPO paper writes the clip width as $\epsilon$.
 
       PPO's **clipped objective** takes, for each sample, the smaller of the plain term and the clipped term. The picture below shows what that does.
 
@@ -294,7 +293,7 @@ knowledge_points:
       ### What the minimum does
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" aria-label="Two plots of one sample's term against the ratio rho from 0 to 2, with c equals 0.2. Grey lines mark rho equals 0.8 and 1.2. Left, advantage plus 1: the dashed grey line rho times A rises without limit, and the blue clipped objective follows it up to rho equals 1.2, value 1.2, then stays flat. Right, advantage minus 1: the dashed line falls from 0 to minus 2, and the blue clipped objective is flat at minus 0.8 for rho below 0.8, then follows the dashed line down">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" aria-label="Two plots of one sample term against the ratio rho from 0 to 2, with c equals 0.2. Grey lines mark rho equals 0.8 and 1.2. Left, advantage plus 1: the dashed grey line rho times A rises without limit, and the blue clipped objective follows it up to rho equals 1.2, value 1.2, then stays flat. Right, advantage minus 1: the dashed line falls from 0 to minus 2, and the blue clipped objective is flat at minus 0.8 for rho below 0.8, then follows the dashed line down">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <text x="180" y="30" text-anchor="middle" font-size="16">advantage = +1</text>
       <text x="500" y="30" text-anchor="middle" font-size="16">advantage = −1</text>
@@ -341,11 +340,11 @@ knowledge_points:
 
       ### What clipping prevents
 
-      Clipping takes away any gain from pushing an action's probability past $1\pm c$ times its old value, so noisy estimates can't drag the policy far in one batch. That makes it safe to take several passes over each batch. The paper's robot-control runs in the MuJoCo physics simulator used 10 passes. The limit is soft, though. All samples share the same parameters $\theta$, so a step that raises one action's probability can also change probabilities in other states. People often track how far the new probabilities have moved from the old ones on the batch, and stop the passes once that gets too large.
+      Clipping removes that sample's incentive to raise the ratio above $1+c$ for positive advantage or lower it below $1-c$ for negative advantage. A gradient step can cross either threshold, and updates driven by other samples can move the ratio farther because they share parameters. Clipping gives no hard bound on the new policy and no guarantee of higher return. Some implementations monitor policy change and stop updating a batch early.
     worked: |
       Let's evaluate the clipped term with $c=0.2$, so ratios are clipped to the range $0.8$ to $1.2$. Each old probability is $0.5$.
 
-      1. **Good action pushed far.** Moving right from cell 3, with $\hat A=1$, went from $0.5$ to $0.8$. Compare the plain and clipped terms.
+      1. **Good action pushed far.** Moving right from tile 3, with $\hat A=1$, went from $0.5$ to $0.8$. Compare the plain and clipped terms.
          $$
          \begin{aligned}
          \rho&=0.8/0.5=1.6 &&\text{compare probabilities}\\
@@ -357,7 +356,7 @@ knowledge_points:
 
       2. **Read the result.** The term is stuck at $1.2$, so raising this probability further earns nothing.
 
-      3. **Bad action pushed far.** Moving left from cell 2, with $\hat A=-3.5$, went from $0.5$ to $0.1$.
+      3. **Bad action pushed far.** Moving left from tile 2, with $\hat A=-3.5$, went from $0.5$ to $0.1$.
          $$
          \begin{aligned}
          \rho&=0.1/0.5=0.2 &&\text{compare probabilities}\\
@@ -369,7 +368,7 @@ knowledge_points:
 
       4. **Read the result.** The term is stuck at $-2.8$, the same as at $\rho=0.8$. The plain term was $-0.7$, but the clipped objective gives no credit for lowering the probability past $0.4$, where $\rho=0.8$.
 
-      5. **Good action that fell.** Suppose instead that moving right from cell 3 went from $0.5$ to $0.3$.
+      5. **Good action that fell.** Suppose instead that moving right from tile 3 went from $0.5$ to $0.3$.
          $$
          \begin{aligned}
          \rho&=0.3/0.5=0.6 &&\text{compare probabilities}\\
@@ -395,7 +394,7 @@ summary: |
   - The advantage scores an action against the usual, $A(s,a)=Q(s,a)-V(s)$. A critic gives the one-step estimate $\hat A_t=\delta_t=r_{t+1}+\gamma V(s_{t+1})-V(s_t)$.
   - GAE adds up the one-step errors, weighting the error $k$ steps later by $(\gamma\lambda)^k$. $\lambda=0$ gives $\delta_t$, $\lambda=1$ gives $G_t-V(s_t)$, and values in between trade bias for variance.
   - The ratio $\rho_t(\theta)$ compares the new and old probability of each action, so one batch can be reused for several gradient steps on $\rho_t\hat A_t$.
-  - PPO clips the ratio to $1\pm c$ and takes the minimum, so no sample gains from moving its action's probability far from the old policy. This stops a noisy batch from pushing the policy too far.
+  - PPO takes the smaller of the plain and clipped terms. A sample's term goes flat beyond the threshold in its favored direction; the update itself can still take ratios outside the clip range.
   - One round of PPO runs the policy to collect a batch, computes advantages with GAE and the critic, takes several passes of gradient ascent on $L^\text{CLIP}$ while training the critic on the returns, and then makes the new policy the old one.
 
   **Next:** The reward design lesson looks at choosing the rewards that PPO and other methods learn from.
