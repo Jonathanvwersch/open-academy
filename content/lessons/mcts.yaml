@@ -142,18 +142,13 @@ knowledge_points:
 
       3. **Follow Tunnel.** The larger bonus gives Tunnel the higher total, even with the lower mean.
 
-      In Python, `** 0.5` takes the square root. `scores.get` is a function that looks up a move's score. The `key=` argument tells `max` to compare the moves by those scores and return the move with the highest one.
+      In Python, `q`, `p`, `n`, `t` and `c` are the mean, prior, move count, total count and bonus scale. `** 0.5` takes the square root. The `key=` argument tells `max` to compare the moves by looking up their scores with `scores.get`.
 
       ```python
-      def score(
-          mean, prior, visits,
-          total_visits, exploration,
-      ):
-          scale = exploration * prior
-          size = total_visits ** 0.5
-          bonus = scale * size
-          bonus = bonus / (1 + visits)
-          return mean + bonus
+      def score(q, p, n, t, c):
+          bonus = c * p * t ** 0.5
+          bonus = bonus / (1 + n)
+          return q + bonus
 
       scores = {
           "Bridge": score(
@@ -163,7 +158,9 @@ knowledge_points:
               0.375, 0.5, 1, 4, 1
           ),
       }
-      best = max(scores, key=scores.get)
+      best = max(
+          scores, key=scores.get
+      )
       print(best)  # Tunnel
       ```
     problems:
