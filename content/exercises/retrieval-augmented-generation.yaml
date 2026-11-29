@@ -6,21 +6,21 @@ exercises:
     role: "basics"
     difficulty: 1
     est_minutes: 0.5
-    prompt: "In a dot-product retriever for software documentation, which pair of vectors gives the score for a candidate passage?"
+    prompt: "A retriever scores passages from an app's help guide using dot products. Which two vectors does it use to score one passage?"
     options:
       - id: "a"
-        text: "The query vector and the candidate passage vector."
+        text: "The query vector and the vector for the passage being scored."
         correct: true
-        feedback: "This compares the candidate directly with what the user is searching for."
+        feedback: "This compares the passage directly with what the user is searching for."
       - id: "b"
-        text: "The candidate passage vector and the vector for a different passage."
+        text: "The vector for the passage being scored and the vector for a different passage."
         correct: false
         feedback: "That measures similarity between passages and leaves out the query."
       - id: "c"
         text: "The query vector and a second copy of that query vector."
         correct: false
-        feedback: "That gives the same value for every candidate and cannot rank them."
-    solution: "The query vector stays fixed while the retriever computes one dot product with each candidate's vector."
+        feedback: "That gives every passage the same score and cannot rank them."
+    solution: "The query vector stays fixed while the retriever computes one dot product with each passage vector."
   - id: "rag-find-self-explain"
     dimension: "conceptual"
     type: "mc"
@@ -150,7 +150,7 @@ exercises:
         correct: true
         feedback: "The question says what to find out, and the passage text supplies possible evidence."
       - id: "b"
-        text: "The question and the vector scores assigned by the retriever."
+        text: "The question and the scores assigned by the retriever."
         correct: false
         feedback: "Scores tell the system which passages to select but do not contain their facts."
       - id: "c"
@@ -164,7 +164,7 @@ exercises:
     role: "practice"
     difficulty: 1
     est_minutes: 0.5
-    prompt: "In the worked prompt about job logs, why did the instruction ask the model to name the passage it used?"
+    prompt: "In the job logs prompt, why did the instruction ask the model to name the passage it used?"
     lesson_only: true
     options:
       - id: "a"
