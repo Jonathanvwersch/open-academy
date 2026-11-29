@@ -5,6 +5,8 @@ objective: |
 recap:
   - concept: policy-gradients
     text: A policy-gradient update multiplies the gradient of the sampled action's log probability by a return minus a baseline. The baseline can depend on the state, and it stays the same across actions in that state.
+  - concept: monte-carlo-td
+    text: TD(0) uses the reward and the discounted next-state prediction as a target. It moves the starting state's prediction toward that target without waiting for the episode to finish.
 where_this_fits: |
   ### What is an actor–critic method?
 

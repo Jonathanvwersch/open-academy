@@ -375,7 +375,7 @@ terms:
       id: one-step-td-prediction,
       label: "TD(0)",
       match: ['\bTD\(0\)'],
-      introduced_by: [actor-critic],
+      introduced_by: [monte-carlo-td],
     }
   - {
       id: n-step-target,
