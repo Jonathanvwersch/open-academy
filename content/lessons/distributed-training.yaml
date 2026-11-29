@@ -299,7 +299,7 @@ knowledge_points:
 
       **GPipe** is a method for training with pipeline parallelism. Its schedule finishes all forward microbatches before starting any backward work. The backward pass goes through the stages in reverse order. In the ideal schedule, stages start work as soon as inputs arrive, take the same amount of time within each pass, and pass results with no delay. Each stage waits for one of four slots in each pass of our example. That's a quarter of each pass, even if the backward slots last longer.
 
-      Each stage combines the microbatch gradients before making one update. If the microbatches have the same number of loss terms, average their gradients. If one microbatch has one loss term and another has three, the second accounts for three quarters of the batch's loss. Suppose their gradients for one weight are 2 and 6. The full-batch gradient for that weight is:
+      Each stage combines the gradients of the microbatches' mean losses before making one update. If the microbatches have the same number of loss terms, average those gradients. Suppose the first microbatch has one loss term and the second has three. For one weight, the gradients of their mean losses are 2 and 6, respectively. The full-batch gradient weights each one by its share of loss terms:
 
       $$\frac{1}{4}\times 2+\frac{3}{4}\times 6=5.$$
 
