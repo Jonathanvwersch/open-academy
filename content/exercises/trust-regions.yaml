@@ -84,11 +84,11 @@ exercises:
     prompt: "When practical TRPO scores a candidate using the old policy's samples, what does it use as a weight for each visit's advantage estimate?"
     options:
       - id: "a"
-        text: "The candidate policy's probability of the observed action"
+        text: "The candidate probability of the observed action on its own"
         correct: false
-        feedback: "The old probability also matters because it explains how often the action appears in the data."
+        feedback: "This leaves the old sampling probability in the average. Dividing by it cancels that weight."
       - id: "b"
-        text: "The old policy's probability of the observed action"
+        text: "The old probability of the observed action on its own"
         correct: false
         feedback: "The old probability already determines how often the action was sampled."
       - id: "c"
@@ -179,22 +179,22 @@ exercises:
     role: "practice"
     difficulty: 1
     est_minutes: 1
-    prompt: "In the worked example, why did the search keep going after the half step?"
+    prompt: "In the worked example, why didn't the search keep the full step even though it got the higher score?"
     lesson_only: true
     options:
       - id: "a"
-        text: "The half step exceeded the divergence limit."
-        correct: false
-        feedback: "Its divergence of $0.02$ nats passes the $0.03$-nat limit."
+        text: "The full step exceeded the divergence limit."
+        correct: true
+        feedback: "Its divergence of about $0.144$ nats exceeds the $0.04$-nat limit."
       - id: "b"
-        text: "The half step used a different starting policy."
+        text: "The full step started from the wrong policy."
         correct: false
         feedback: "All fractions are measured from the old policy."
       - id: "c"
-        text: "The half step lowered the score below the old score."
-        correct: true
-        feedback: "A small enough divergence cannot make up for a score decrease."
-    solution: "The half step passed the divergence check but scored below the old policy on the batch."
+        text: "The full step used scores from a different batch."
+        correct: false
+        feedback: "Both trials use the same two visits from the old policy."
+    solution: "The full step improved the score but exceeded the KL limit, and both checks must pass."
   - id: "trpo-search-check"
     dimension: "implementation"
     type: "mc"
