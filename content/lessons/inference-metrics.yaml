@@ -10,7 +10,7 @@ where_this_fits: |
 
   Inference means running a trained model to answer requests. Inference metrics are the numbers that say how fast it does that. They tell us how long a user waits before the reply starts, how quickly the rest appears, and how many tokens the server writes per second for all its users together.
 
-  A reply can feel slow because it takes long to start or because it then trickles in. These delays have different causes. Serving more users at once can raise the total number of tokens sent per second while slowing each reply, so we measure both.
+  A reply can feel slow because it takes long to start or because it then trickles in. The first wait includes reading the prompt; later gaps include choosing each next token. Serving more users at once can raise the total number of tokens sent per second while slowing each reply, so we measure both.
 knowledge_points:
   - id: infm-one-request
     key_prereqs: []
@@ -62,15 +62,15 @@ knowledge_points:
 
       **Inter-token latency (ITL)** is the gap between two consecutive output tokens. For a reply with $N\ge 2$ tokens, average ITL is $(t_N-t_1)/(N-1)$, where $t_1$ and $t_N$ are the first and last arrival times. Here each gap is 20 ms, as the blue bracket shows. A one-token reply has no inter-token gap.
 
-      **End-to-end latency** is the time from sending the request to its completion. Here the last token marks completion. A server that sends a separate completion message may finish later. For $N\ge 2$ in this trace,
+      **End-to-end latency** is the time from sending the request to its completion. Here the last token marks completion. If the server signals that the request is done separately, that signal can arrive later. For $N\ge 2$ in this trace,
 
       $$\text{end-to-end latency}=\text{TTFT}+(N-1)\times\text{ITL}.$$
 
-      Five tokens have four gaps because the wait for the first token is already in TTFT. If a one-token reply completes when that token arrives, end-to-end latency equals TTFT.
+      Five tokens have four gaps between them. The separate wait for the first token is TTFT. If a one-token reply completes when that token arrives, end-to-end latency equals TTFT.
 
       ### Tokens per second for one user
 
-      The **post-first-token rate** is the number of later tokens divided by the elapsed time from the first to the last token. When that time is positive, the rate is the reciprocal of average ITL in seconds. One token every 20 ms gives 50 tokens per second:
+      The **post-first-token rate** is the number of later tokens divided by the elapsed time from the first to the last token. The elapsed time must be greater than zero before we can divide by it. The resulting rate is the reciprocal of average ITL in seconds. One token every 20 ms gives 50 tokens per second:
 
       $$\text{tokens/s}=\frac{1}{\text{ITL}}.$$
     worked: |
@@ -191,9 +191,9 @@ knowledge_points:
 
       ### Why a batch is cheap
 
-      Consider a chat model with 8 billion weights on a GPU, a chip that does many calculations at once. The weights sit in the GPU's main memory because they won't all fit on the chip. Each run reads them once and uses them in each sequence's calculations.
+      Consider a chat model with 8 billion weights. The weights sit in the GPU's main memory because they won't all fit on the chip. Each run reads them once and uses them in each sequence's calculations.
 
-      Each weight uses 2 bytes (16 bits). An H100 server GPU can read about 3.35 TB, or 3,350 GB, per second. With 1 GB equal to $10^9$ bytes and 1 TB equal to $10^{12}$ bytes, estimate one read's time:
+      Each weight uses 2 bytes (16 bits). An H100 SXM GPU can read about 3.35 TB, or 3,350 GB, per second. With 1 GB equal to $10^9$ bytes and 1 TB equal to $10^{12}$ bytes, estimate one read's time:
 
       $$
       \begin{aligned}
@@ -206,7 +206,7 @@ knowledge_points:
 
       ### Throughput and each user's wait
 
-      To see both limits at small batch sizes, use a made-up server with slower arithmetic. We measure after the first token to exclude reading the prompt. Each run then gives each user one token, so its time is their ITL.
+      The read took 4.8 ms on the H100 example. To illustrate how both reading and maths can set the pace, switch to a toy server and time only reply generation. Each run makes one token per user, so its duration is their ITL.
 
       | $B$ | Time per run (ITL) | Each user's tokens/s | Throughput (tokens/s) |
       | --- | --- | --- | --- |
@@ -239,7 +239,7 @@ knowledge_points:
 
       $$\text{throughput}=\frac{B}{\text{ITL}}.$$
 
-      Sharing weight reads can raise throughput. Larger batches can also lengthen each run, and so each user's ITL, as on this server. Once the maths takes most of each run, throughput can reach a plateau: doing twice as much maths takes twice as long. From 32 to 64 the run time doubles, so throughput stays at 1,600 tokens/s.
+      Sharing weight reads can raise throughput. On this server, larger batches lengthen each run, so each user waits longer between tokens. Once the maths takes most of each run, throughput can reach a plateau: doing twice as much maths takes twice as long. From 32 to 64 the run time doubles, so throughput stays at 1,600 tokens/s.
 
       Teams pick the batch with the most throughput that still meets their targets for each user, and the smaller one if two tie.
     worked: |
@@ -292,6 +292,6 @@ summary: |
   - If you time $N\ge2$ tokens individually, divide the time from first to last by the $N-1$ gaps to find average ITL. When that time is positive, taking the reciprocal of the average in seconds gives the post-first-token rate.
   - If completion coincides with the last token, end-to-end latency is TTFT plus all the later gaps. A one-token reply has no inter-token interval, so in that case the total is just TTFT.
   - With nearest rank, at least 50%, 90% and 99% of requests are at or below p50, p90 and p99 respectively. At most 1% are strictly above p99, and ties can put many requests exactly at it. Percentiles help reveal slow waits that the mean can hide.
-  - Batching gives every sequence in a batch its next token in one run, so throughput is $B/\text{ITL}$. Sharing weight reads can improve throughput before saturation, but gains can plateau. Larger batches can lengthen runs and slow each user's stream, as they do on the made-up server.
+  - Batching gives every sequence in a batch its next token in one run, so throughput is $B/\text{ITL}$. Sharing weight reads can improve throughput until it plateaus. Larger batches can lengthen runs and slow each user's stream, as they do on the made-up server.
 
   **Next:** The prefill and decode lesson splits a request into its two phases, reading the prompt and writing tokens one at a time, and shows which one sets the TTFT and which sets the ITL.

@@ -27,9 +27,7 @@ knowledge_points:
     explain: |
       ### Running one operation at a time
 
-      A GPU stores tensors in HBM and uses faster on-chip memory during calculations.
-
-      In **eager execution**, each operation runs as Python reaches it. A **kernel** is a program that runs on the GPU. An operation that only changes how the same data is indexed, such as a transpose view, can run without a kernel.
+      In **eager execution**, each operation runs as Python reaches it. A **kernel** is a program that runs on the GPU. An operation that only changes how the same data is indexed, such as reading a matrix with its row and column indices swapped, can run without a kernel.
 
       For the eager examples here, assume each simple operation launches its own kernel and reads and writes through main GPU memory (HBM). To apply `y = (x * 2 + 1) ** 2` to each entry of an array, Python asks the GPU to multiply before it reaches the addition. The addition reads the stored product back.
 
@@ -41,7 +39,7 @@ knowledge_points:
 
       ### Breaking big operations into small ones
 
-      Next the compiler **lowers** the graph, which means it rewrites each big operation as a few primitive ones. Primitives come in three kinds. **Elementwise** operations work on each number separately. **Reduce** operations combine many numbers into one, like a sum. **Movement** operations rearrange numbers without arithmetic, like a transpose. The picture shows softmax lowered.
+      Next the compiler **lowers** the graph, which means it rewrites each big operation as a few primitive ones. Primitives come in three kinds. **Elementwise** operations work on each number separately. **Reduce** operations combine many numbers into one, like a sum. **Movement** operations can copy numbers into a different layout without arithmetic. The picture shows softmax's parts. We omit the usual largest-score subtraction for these small inputs.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290" aria-label="Top: a graph with input x, one softmax node and output y. Bottom: the same softmax lowered to three primitives in a row, exp on each score (elementwise), sum (reduce) and divide (elementwise), with an extra arrow from exp to divide because each exponential is used again by the divide">
@@ -85,10 +83,10 @@ knowledge_points:
       3. **Divide each exponential by the sum.** This is elementwise again, and it needs both the exponentials from step 1 and the sum from step 2.
          $$\left(\tfrac{1}{6},\ \tfrac{2}{6},\ \tfrac{3}{6}\right)\approx(0.17,\ 0.33,\ 0.5).$$
 
-      4. **Count what our eager model writes to HBM.** Each primitive has its own kernel here, so the exp kernel writes its 3 results, the sum kernel writes 1 number and the divide kernel writes 3. We count only writes because they're enough to compare with a merged kernel. The sum and divide kernels also read the exponentials back, and the divide reads the sum.
+      4. **Count what our eager model writes to HBM.** Each primitive has its own kernel here, so the exp kernel writes its 3 results, the sum kernel writes 1 number and the divide kernel writes 3. For this comparison, count writes only. In this model each intermediate write also causes a later read. The sum and divide kernels also read the exponentials back, and the divide reads the sum.
          $$3+1+3=7\text{ numbers}.$$
 
-      Only the last 3 of those numbers are the answer we want. With the whole graph recorded, the compiler can see all three primitives together. A row this small fits on chip, so it can run them as one kernel. That kernel reads the row once, keeps the exponentials on chip, adds them up there, divides, and writes only the 3 results, instead of 7.
+      Only the last 3 of those numbers are the answer we want. With the whole graph recorded, the compiler can see all three primitives together. A fused kernel can run all three operations on this small row without writing intermediate results to HBM. That kernel reads the row once, keeps the exponentials on chip, adds them up there, divides, and writes only the 3 results, instead of 7.
     problems:
       - mlc-record-graph-basics
       - mlcp-lower-self-explain
@@ -111,7 +109,7 @@ knowledge_points:
 
       Language models often chain operations that touch every entry in an array. To see what fusing such operations saves, use a short made-up chain on an H100 SXM GPU with bandwidth of 3.35 TB/s.
 
-      We'll run a made-up chain, multiply by 2, add 1 and square, on 50 million 16-bit numbers. At 2 bytes per number, the tensor is 100 MB, where 1 MB is $10^6$ bytes. Under our eager model, each of three kernels reads 100 MB from HBM and writes 100 MB back, as on the left. Fused, the chain reads $x$ once and writes $y$ once, keeping in-between values on chip. Assume both versions round in the same order and to the same format, so we're changing only where the intermediate numbers are kept.
+      For each of 50 million 16-bit numbers, multiply by 2, add 1, then square. At 2 bytes per number, the tensor is 100 MB, where 1 MB is $10^6$ bytes. Under our eager model, each of three kernels reads 100 MB from HBM and writes 100 MB back, as on the left. Fused, the chain reads $x$ once and writes $y$ once, keeping in-between values on chip. Assume both versions round in the same order and to the same format, so we're changing only where the intermediate numbers are kept.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 335" aria-label="A bar across the top stands for HBM, the GPU memory. Left: eager execution runs three kernels, times 2, plus 1 and square, each with a blue arrow reading 100 MB from HBM and an orange arrow writing 100 MB back, so 600 MB moves in all. Right: one fused kernel does all three operations with one blue read and one orange write, so 200 MB moves and the in-between values stay on chip">
@@ -145,7 +143,7 @@ knowledge_points:
 
       $$\text{eager bytes}=2kS,\qquad\text{fused bytes}=2S.$$
 
-      In our multiply, add and square example, the fused kernel does three floating-point operations (FLOPs) per number. Compare those operations with the bytes moved to see what limits speed.
+      In our multiply, add and square example, the fused kernel does three floating-point operations (FLOPs) per number. Compare those operations with the bytes moved to find the arithmetic intensity $I$ and see what limits speed.
 
       $$
       \begin{aligned}
@@ -222,7 +220,7 @@ knowledge_points:
     explain: |
       ### Rewriting a graph
 
-      **Rewrite rules** replace patterns with equivalent ones. Without rounding, dividing each query entry by a fixed nonzero number scales all its attention scores. For $T$ tokens and key width $d_k$, that is $Td_k$ divisions instead of $T^2$, fewer when $T>d_k$.
+      **Rewrite rules** replace pieces of an expression with equivalent calculations. Without rounding, dividing each query entry by a fixed nonzero number scales all its attention scores. For $T$ tokens and key width $d_k$, that is $Td_k$ divisions instead of $T^2$, fewer when $T>d_k$.
 
       These four rules apply when there is no rounding. The letters $x$, $y$ and $z$ stand for expressions:
 
@@ -244,11 +242,11 @@ knowledge_points:
       \end{aligned}
       $$
 
-      Only the first rule lowers the cost at once. After that rewrite, the second rule needs a multiplication where there's now an addition. None of the four rules takes the new expression to $a$.
+      Only the first rule lowers the cost at once. After the rewrite, $(a+a)\div2$ no longer has the product needed by the second rule. None of the four rules takes the new expression to $a$.
 
       ### Keeping every version
 
-      An **e-graph** keeps every version it finds. It sorts expressions into groups, called e-classes, where everything in a group has the same value. The arrows point from an operation to the groups for its inputs. It can use any version in each group. Rules add nodes, or merge two groups shown to be equal, and never delete anything.
+      An **e-graph** keeps every version it finds. It sorts expressions into groups, called e-classes, where everything in a group has the same value. The arrows point from an operation to the groups for its inputs. An operation node can take any expression from each input group. Rules add nodes, or merge two groups shown to be equal, and never delete anything.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" aria-label="An e-graph for (a times 2) divided by 2. Dashed boxes are groups of equal values. The top group holds a divide node, with arrows to a middle group and to the group holding 2. The middle group holds two nodes, a times 2 and a plus a. The times node points to the groups for a and for 2; the plus node points twice to the group for a. So the divide node stands for both (a times 2) divided by 2 and (a plus a) divided by 2">
@@ -276,9 +274,9 @@ knowledge_points:
       </svg>
       ```
 
-      The top node stands for both versions. One operation node can stand for many versions. If it can use any of $p$ forms on the left and any of $q$ on the right, it represents $p\times q$ combinations. A group that refers to itself can stand for infinitely many forms, like $a$, $a\times1$ and $(a\times1)\times1$.
+      The top node stands for both versions. One operation node can stand for many versions. If a two-input operation can use any of $p$ forms for its first input and $q$ for its second, it represents $p\times q$ combinations. A group that refers to itself can stand for infinitely many forms, like $a$, $a\times1$ and $(a\times1)\times1$.
 
-      **Equality saturation** means applying every chosen rule again adds no nodes or equalities. A compiler may stop earlier at a size or time limit. In either case, **extraction** uses the cost model to pick the cheapest version found in the top group.
+      **Equality saturation** is reached when another round of applying the rules finds no new expressions or merges. A compiler may stop earlier at a size or time limit. In either case, **extraction** uses the cost model to pick the cheapest version found in the top group.
     worked: |
       Let's run the e-graph on $(a\times2)\div2$ with our made-up costs: 1 for an addition, 2 for a multiplication and 4 for a division.
 
@@ -317,7 +315,7 @@ knowledge_points:
       - mlcp-attention-scale-template
   - id: mlc-autotune
     key_prereqs: [gpu-inference-basics, fast-attention]
-    title: "Tune each kernel for one GPU"
+    title: "Try kernel settings and measure their speed"
 
     tldr: |
       - One GPU program can split its work into blocks of many different sizes.
@@ -326,9 +324,9 @@ knowledge_points:
     explain: |
       ### Many ways to run one kernel
 
-      Here we learned fusion first. A compiler can rewrite first to expose more operations it can fuse. Next, tune the fused kernel that squares $2x+1$ for 50 million 16-bit numbers. The GPU splits the work into **tiles**, blocks of numbers handed out to its many compute units, in parallel. Each tile has a fixed cost to start, so many small tiles waste time. Big tiles need more on-chip memory each, so fewer run at once. That can leave the compute unit waiting when none of its current tiles is ready to continue.
+      After the compiler has chosen a calculation, it still needs to choose how the GPU runs it. Tune the fused kernel that squares $2x+1$ for 50 million 16-bit numbers. The GPU splits the work into **tiles**, blocks of numbers handed out to its many compute units, in parallel. Each tile has a fixed cost to start, so many small tiles waste time. Big tiles need more on-chip memory each, so fewer run at once. The compute unit can sit idle when all its current tiles are waiting for data.
 
-      The best choice depends on the GPU, such as its SRAM and number of compute units, and on the tensor shapes. These effects interact in ways that are hard to predict, so compilers measure instead.
+      The best choice depends on the GPU, such as its amount of on-chip SRAM and number of compute units, and on the tensor shapes. These effects interact in ways that are hard to predict, so compilers measure instead.
 
       ### Timing candidates on the real GPU
 
@@ -356,7 +354,7 @@ knowledge_points:
       </svg>
       ```
 
-      The middle tile wins. Timing every variant can be slow. An autotuner can use measured examples to predict which candidates look fast, using features such as tile size and memory use. Then it times the promising candidates.
+      The middle tile wins. Timing every variant can be slow. An autotuner can learn from the times of configurations it has tested. It uses properties such as tile size and memory use to predict times for ones it has not tested. Then it times the promising candidates.
 
       ### How close to the best possible
 
@@ -368,7 +366,6 @@ knowledge_points:
 
       A tuning choice only holds for one GPU and one shape. A kernel tuned for one shape, such as a long prompt during prefill, may be slow for another, such as one token at a time during decode. A different GPU needs tuning again too. So compilers save tuning results for reuse.
 
-      Be careful not to assume bigger tiles are always faster just because there are fewer of them to start. In our timings the biggest tile is slower than the middle one.
     worked: |
       Let's pick a tile size for the fused kernel from our made-up timings, then check how close it gets to the fastest possible time on the H100.
 
@@ -397,7 +394,7 @@ knowledge_points:
 final: mlc-explain
 summary: |
   - An ML compiler records a computational graph, splitting where a Python decision depends on tensor values, then lowers it to primitives: elementwise, reduce and movement. Eager execution sends operations to run as Python reaches them. The graph shows which ones could run together.
-  - Kernel fusion keeps in-between results on chip and reduces launch overhead. In our traffic model, $k$ elementwise operations on $S$ bytes move $2kS$ bytes eagerly and $2S$ fused. For our large, memory-bound chain, estimated time falls by the same factor as bytes.
+  - Kernel fusion can keep intermediate results on chip and avoid starting separate kernels. In our traffic model, $k$ elementwise operations on $S$ bytes move $2kS$ bytes eagerly and $2S$ fused. For our large, memory-bound chain, estimated time falls by the same factor as bytes.
   - An e-graph keeps equivalent versions in groups. Equality saturation applies rewrite rules until nothing new appears, and extraction picks the cheapest by a cost model. Our toy rules assume no rounding. Real rewrites have to account for rounding and overflow.
   - Autotuning times candidate kernels on the real GPU and shape and keeps the fastest. Bytes moved divided by bandwidth gives the fastest time a memory-bound kernel could possibly take.
 

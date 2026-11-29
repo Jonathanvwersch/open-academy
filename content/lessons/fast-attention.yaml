@@ -27,9 +27,9 @@ knowledge_points:
     explain: |
       ### Attention as three kernels
 
-      Follow one query head of the language model Llama 3 8B on an H100 SXM GPU. The prompt has $T=1{,}000$ tokens. The query, key and value matrices $Q$, $K$ and $V$ each have $T$ rows and the same width, $d_h=128$. So the key width $d_k$ in the score formula is $d_h$ here.
+      Follow one query head of the language model Llama 3 8B on an H100 SXM, the GPU variant whose bandwidth we use. The prompt has $T=1{,}000$ tokens. The query, key and value matrices $Q$, $K$ and $V$ each have $T$ rows and the same width, $d_h=128$. So the key width $d_k$ in the score formula is $d_h$ here.
 
-      A **kernel** is a program the GPU runs across many compute units. Kernels can share results through global memory. A **cache hit** serves the read from an on-chip copy rather than main memory (HBM). We assume no hits to count the traffic when each intermediate table takes a full HBM write and read.
+      A **kernel** is a program the GPU runs across many compute units. Kernels share results in GPU memory. A recent write can still have an on-chip copy, called a cache entry. Reading that copy is a **cache hit**. Assume no hits, so each table is written to and read from main memory (HBM) in full.
 
       Standard attention here uses three kernels. The first finds the score table $S$, with $s_{tj}$ in row $t$, column $j$. The second applies softmax to each row of $S$ to give the weight table $P$, which holds the weights $a_{tj}$. The third multiplies $P$ by $V$ to give the outputs $O$, one row per token.
 
@@ -71,7 +71,7 @@ knowledge_points:
 
       ### Longer prompts stay memory-bound
 
-      Finding $S$ multiplies $Q$ by $K$ turned on its side. Each of the $T^2$ scores has $d_h$ terms, about $2d_h$ operations per score. The product $PV$ has $Td_h$ outputs with $T$ terms each, so costs about the same. Softmax needs only a few operations per score, so we leave it out of the FLOP estimate. When $T$ is much bigger than $d_h$, the tables dominate the bytes:
+      To find $S$, take each query's dot product with each key. Each dot product has $d_h$ terms, about one multiply and one add per term. The product $PV$ has $Td_h$ outputs with $T$ terms each, so costs about the same. Softmax needs only a few operations per score, so we leave it out of the FLOP estimate. When $T$ is much bigger than $d_h$, the tables dominate the bytes:
 
       $$
       \begin{aligned}
@@ -82,7 +82,7 @@ knowledge_points:
       \end{aligned}
       $$
 
-      FLOPs and bytes both grow like $T^2$. Their ratio approaches $64$ FLOPs per byte, below the H100's balance point of about $300$ ($1{,}000$ TFLOP/s at 16-bit precision divided by $3.35$ TB/s). In this model, longer prompts stay memory-bound.
+      FLOPs and bytes both grow like $T^2$. Their ratio approaches $64$ FLOPs per byte, below the H100's ops:byte ratio of about $300$ ($1{,}000$ TFLOP/s at 16-bit precision divided by $3.35$ TB/s). With this three-kernel traffic estimate, longer prompts stay memory-bound.
     worked: |
       Let's count the traffic of standard attention for our head, with $T=1{,}000$ tokens, $d_h=128$ and $b=2$ bytes per number. A TB is $10^{12}$ bytes, and a TFLOP is $10^{12}$ floating-point operations. We'll use the H100's figures rounded to $1{,}000$ TFLOP/s and $3.35$ TB/s.
 
@@ -104,7 +104,7 @@ knowledge_points:
          $$I=\frac{5.12\times10^{8}}{9.024\times10^{6}}\approx56.7.$$
          That's about $56.7$ FLOPs per byte. It's below $64$ because at this $T$ the $4Td_h$ inputs and outputs still add about 11% of the bytes.
 
-      6. **Compare the two times.** Give this one head the GPU's full peak rates to see which ceiling is lower. A microsecond is $10^{-6}$ seconds. Moving the bytes at $3.35$ TB/s takes about $2.69$ microseconds, while the maths at $1{,}000$ TFLOP/s takes $0.512$ microseconds. These are limits from the one-head model. They don't predict whole-layer timing.
+      6. **Compare the two times.** Use the GPU's peak rates for this head to compare its shortest possible compute and read times. A microsecond is $10^{-6}$ seconds. Moving the bytes at $3.35$ TB/s takes about $2.69$ microseconds, while the maths at $1{,}000$ TFLOP/s takes $0.512$ microseconds. This comparison is for one head alone, so it does not predict the time for a whole layer.
          $$\frac{9.024\times10^{6}}{3.35\times10^{12}}\approx2.69\times10^{-6}\text{ s}.$$
 
       So moving the data takes about five times as long as the maths, which is what an intensity of $56.7$, well below $300$, predicts.
@@ -229,7 +229,7 @@ knowledge_points:
     explain: |
       ### Why softmax needs a total across blocks
 
-      Let's follow one query, so we can drop the subscript $t$ and write its scores as $s_j$ and the keys' values as $v_j$. Softmax gives key $j$ the weight $e^{s_j}/\ell$, where $\ell$ is the total of the exponentials of all $T$ scores. But an SM working through key blocks has only seen some of the keys. How can it weigh their values before it knows the total?
+      Let's follow one query, so we can drop the subscript $t$ and write its scores as $s_j$ and the value vectors at the same positions as $v_j$. Softmax gives key $j$ the weight $e^{s_j}/\ell$, where $\ell$ is the total of the exponentials of all $T$ scores. But an SM working through key blocks has only seen some of the keys. How can it weigh their values before it knows the total?
 
       ### Divide once at the end
 
@@ -237,9 +237,9 @@ knowledge_points:
 
       $$o=\frac{\sum_{j=1}^{T}e^{s_j}v_j}{\sum_{j=1}^{T}e^{s_j}}.$$
 
-      The top and the bottom are both plain sums, and a sum can be added up a few terms at a time. So the kernel keeps two running totals for each query. One is $\ell$, the sum of $e^{s_j}$ over the keys seen so far. The other is $u$, the sum of $e^{s_j}v_j$. Like a value, $u$ is a vector of $d_h$ numbers, and dividing it by $\ell$ divides each of them. Each new block adds its own terms to both. After the last block, the output is $u/\ell$. This way of computing softmax is called **online softmax**, because it updates its totals as each block arrives. The kernel builds the output directly without storing the weight table $P$.
+      Both sums can be added a block at a time, so the kernel keeps two totals per query. One is $\ell$, the sum of $e^{s_j}$ over the keys seen so far. The other is $u$, the sum of $e^{s_j}v_j$. The vector $u$ has $d_h$ entries; divide each by $\ell$. Each new block adds its own terms to both. After the last block, the output is $u/\ell$. This is **online softmax**: it updates its totals as each block arrives. The kernel builds the output directly without storing the weight table $P$.
 
-      Without rounding, online softmax gives the same output as processing all the keys together. Computers round intermediate results, so the two versions can differ. Another problem is that a large score can produce an exponential too big to store. The next step shows how FlashAttention avoids that problem.
+      Without rounding, online softmax gives the same output as processing all the keys together. Computers round intermediate results. Adding the terms in different orders can change which sums get rounded. Another problem is that a large score can produce an exponential too big to store. The next step shows how FlashAttention avoids that problem.
 
       ### Four keys in two blocks
 
@@ -315,7 +315,7 @@ knowledge_points:
 
       Under the default round-to-nearest mode, **overflow** occurs when a result is too large in magnitude to round to a finite number in the chosen format. For example, in 16-bit floating point (FP16), the largest finite value is $65{,}504$. The value $e^{11}\approx59{,}874$ rounds to a finite value, but $e^{12}\approx162{,}755$ rounds to infinity. Computing softmax directly on large scores can therefore fail.
 
-      Subtracting the same number $c$ from every score leaves each weight unchanged. Here $k$ runs over all keys:
+      Subtracting the same number $c$ from every score leaves each weight unchanged. We use $j$ for the key being weighted and $k$ to sum over all keys.
 
       $$
       \begin{aligned}
@@ -350,15 +350,15 @@ knowledge_points:
 
       With no cache hits, our eight query blocks read all of $K$ and $V$ eight times.
 
-      $\begin{aligned}
+      $$\begin{aligned}
       Q\text{ read and }O\text{ write}&=0.512\text{ MB} \\
       K,V\text{ reads}&=8\times0.512=4.096\text{ MB} \\
       \text{total}&=0.512+4.096=4.608\text{ MB}.
-      \end{aligned}$
+      \end{aligned}$$
 
-      Bigger blocks can mean fewer rereads. The $T\times T$ tables stay off HBM.
+      Bigger query blocks can reduce rereads if they still fit on chip. The $T\times T$ tables stay off HBM.
 
-      The dense matrix multiplies still cost $4T^2d_h$ FLOPs in this model. At fixed head width, doubling the prompt quadruples that work. Actual time depends on memory traffic, the hardware and how well the kernel uses it. For finite scores, subtracting the running maximum keeps every exponential at most one. The sums can still overflow or round, depending on the number format.
+      The matrix multiplies still cost $4T^2d_h$ FLOPs in this model. At fixed head width, doubling the prompt quadruples that work. Actual time depends on memory traffic, the hardware and how well the kernel uses it. For finite scores, subtracting the running maximum keeps every exponential at most one. The sums can still overflow or round, depending on the number format.
     worked: |
       Let's run the four keys again, with scores $0$, $0$, $1$ and $1$ and values $1$, $3$, $2$ and $4$, this time keeping a running largest score $m$.
 
@@ -391,7 +391,7 @@ final: fa-explain
 summary: |
   - In our three-kernel traffic model, each intermediate table makes one round trip to HBM. This gives $4Td_h+4T^2$ numbers moved and intensity below $d_h/b$, or $64$ FLOPs per byte at 16-bit with $d_h=128$.
   - A fused kernel keeps the scores on chip and needs to move as few as $4Td_h$ numbers, which is $1+T/d_h$ times fewer, so its intensity can reach $T/b$.
-  - Online softmax keeps a running exponential sum $\ell$ and weighted-value sum $u$. Their final ratio $u/\ell$ gives dense softmax attention in real arithmetic. Floating-point results can differ.
+  - Online softmax keeps a running exponential sum $\ell$ and weighted-value sum $u$. Their final ratio $u/\ell$ gives the standard softmax attention result in exact arithmetic. Floating-point results can differ.
   - To stop exponentials overflowing, it subtracts a running largest score $m$ and multiplies $\ell$ and $u$ by $e^{m-m_{\text{new}}}$ whenever that score grows.
 
   **Next:** The quantisation lesson stores numbers in fewer bytes each, which cuts memory traffic for the model's learned parameters as well.

@@ -14,11 +14,11 @@ where_this_fits: |
 
   Serving an LLM means running it for many users at the same time. The server takes in their requests, decides which ones the GPU works on at each moment, and streams each reply back token by token.
 
-  Several replies can share one read of the model's weights. When reading those weights dominates the step, generating a token for several users can take about as long as generating one for a single user. We'll use Llama 3 8B on an H100 server GPU to see how a server keeps the GPU busy and limits the delays caused by long prompts.
+  Several replies can share one read of the model's weights. When reading those weights dominates each round of generation, generating a token for several users can take about as long as generating one for a single user. We'll serve Llama 3 8B, an 8-billion-parameter model, on an H100 SXM GPU. We'll batch requests, allocate cache memory in blocks and split work across GPUs to keep replies moving.
 knowledge_points:
   - id: lsv-batching
     key_prereqs: [inference-metrics, gpu-inference-basics]
-    title: "Make many replies at once"
+    title: "Generate tokens for several replies in one batch"
 
     tldr: |
       - One decode step reads the weights once and makes a token for every reply in the batch.
@@ -29,9 +29,9 @@ knowledge_points:
 
       We'll compare the gap between one user's tokens (ITL) with the total tokens per second across all replies (throughput).
 
-      Each decode step makes one reply token per request and reads the weights from GPU memory. Llama 3 8B's weights take about 16 gigabytes (GB), at $10^9$ bytes per GB. The H100 SXM's memory bandwidth, the rate at which it reads memory, is about 3.35 terabytes per second (TB/s), where 1 TB is 1,000 GB. Reading the weights takes about 4.8 milliseconds (ms). Assume arithmetic takes less time, so reads set the step time.
+      Each decode step makes one reply token per request and reads the weights from GPU memory. At 2 bytes per weight, its 8 billion weights occupy 16 gigabytes (GB). The H100 SXM's memory bandwidth, the rate at which it reads memory, is about 3.35 terabytes per second (TB/s), where 1 TB is 1,000 GB. At peak bandwidth, reading 16 GB takes $16/3350\approx0.0048$ seconds, or 4.8 milliseconds (ms). For our small batch, assume the maths finishes sooner than the reads, which then set the step time.
 
-      Each request's prompt plus its reply so far is called a **sequence**. If we put several sequences into a **batch** and decode them together, the weights are read once for all of them. For short sequences the step still takes about 5 ms, so each user's ITL stays about 5 ms. Longer sequences have more cached keys and values to read at every step. A batch of 32 sequences makes 32 tokens per step.
+      Each request's prompt plus its reply so far is called a **sequence**. If we put several sequences into a **batch** and decode them together, the weights are read once for all of them. For short sequences the step still takes about 5 ms, so each user's ITL stays about 5 ms. Longer sequences have more cached keys and values to read, which can push the step beyond this estimate. A batch of 32 sequences makes 32 tokens per step.
 
       ### Two ways to fill the batch
 
@@ -153,9 +153,9 @@ knowledge_points:
 
       $$2\times L\times n_{kv}\times d_h\times b=2\times32\times8\times128\times2.$$
 
-      Here $L=32$ layers, $n_{kv}=8$ key-value heads (each shared by 4 of the 32 query heads), $d_h=128$ numbers per head and $b=2$ bytes per number, and the first 2 counts keys and values. The H100 has 80 GB of memory and the weights take 16 GB, which leaves about 64 GB for KV caches, ignoring some smaller working memory.
+      Here $L=32$ layers, $n_{kv}=8$ key-value heads (each shared by 4 of the 32 query heads), $d_h=128$ numbers per head and $b=2$ bytes per number, and the first 2 counts keys and values. The H100 has 80 GB of memory and the weights take 16 GB, which leaves about 64 GB for KV caches, ignoring temporary layer outputs.
 
-      A server can't know a reply's length in advance. A simple layout stores token entries side by side so the server can find one by counting from the start. If the server reserves enough space for the longest allowed sequence, shorter replies leave much of it empty.
+      A server can't know a reply's length in advance. A simple layout stores token entries side by side so the server can find one by counting from the start. If the layout reserves enough space for each sequence to grow without moving its neighbours, shorter replies leave much of it empty.
 
       ### Blocks and a block table
 
@@ -255,7 +255,7 @@ knowledge_points:
       </svg>
       ```
 
-      **Paging** divides KV storage into fixed-size **blocks** of a few tokens each. The server's cache manager assigns free blocks as a sequence grows and records their locations in the block table. The blocks can sit anywhere in memory. **PagedAttention** (Kwon et al., 2023) is the attention operation that follows this table to read the keys and values.
+      **Paging** divides KV storage into fixed-size **blocks** of a few tokens each. The server assigns free blocks as a sequence grows and records their locations in the block table. The blocks can sit anywhere in memory. **PagedAttention** uses the table to find each block's physical location, so it can read the keys and values in token order.
 
       If each block holds $S$ tokens, a sequence of $T$ tokens needs
 
@@ -299,9 +299,9 @@ knowledge_points:
     explain: |
       ### When one GPU isn't enough
 
-      One GPU might fit the model but have no room for another user's cache. Or the weights themselves don't fit, or each decode step takes too long.
+      One GPU might fit the model but have no room for another user's cache. Even the weights may not fit, or each decode step may take too long.
 
-      A **replica** is a full copy of the model on a separate GPU. Two replicas can double throughput if requests keep both busy and no shared resource limits them. At the same batch size each GPU reads 16 GB per step, so the weight-read estimate for ITL stays the same.
+      A **replica** is a full copy of the model on a separate GPU. Two replicas can double throughput if requests keep both busy and neither is held back by a shared resource such as network capacity. With the same batch size per GPU, each still reads 16 GB per step, so the estimated time between tokens stays the same.
 
       ### Splitting each matrix
 
@@ -336,7 +336,7 @@ knowledge_points:
 
       $$\frac{\text{weight bytes}}{N\times\text{memory bandwidth}}.$$
 
-      The GPUs send their results to each other over hardware links in every layer. The step time includes that communication.
+      The GPUs exchange partial results in every layer. Include the time for those transfers.
 
       ### Splitting the experts
 
@@ -464,7 +464,7 @@ knowledge_points:
 
       ### Two ways to stop the stall
 
-      **Chunked prefill** splits a long prompt into pieces and processes one piece per step, alongside the decoding sequences. A 500-token piece takes about 8 ms of maths, so in the picture the same prompt spreads over 4 steps and no gap is longer than about 8 ms. The new user's first token arrives at about the same time as before, because the prompt still needs the same total maths.
+      **Chunked prefill** splits a long prompt into pieces and processes one piece per step, alongside the decoding sequences. A 500-token piece takes about 8 ms of maths, so in the picture the same prompt spreads over 4 steps and no gap is longer than about 8 ms. The prompt still needs the same total maths. The first token can arrive later if decode work or scheduling gaps add time between chunks.
 
       **Disaggregated serving** assigns prefill and decode to separate sets of GPUs. They no longer compete for time on the same GPU. A new request still waits for prefill, cache transfer and a decode slot. For a 2,000-token Llama 3 8B prompt the transfer is about 0.26 GB ($2{,}000\times131{,}072$ bytes). At 50 GB/s, for example, that is about 5.2 ms of transfer time before any extra overhead.
 
@@ -472,7 +472,7 @@ knowledge_points:
 
       Here is what to try for each problem.
 
-      - If both token waits are acceptable, raise throughput with bigger batches or more replicas.
+      - If first-token and inter-token waits are both acceptable, raise throughput with bigger batches or more replicas.
       - If every token gap is too long, try tensor parallelism.
       - If long prompts cause spikes, try chunks or separate prefill GPUs.
       - If the weights don't fit, use tensor parallelism, or consider expert parallelism if the model has a mixture of experts.
@@ -486,7 +486,7 @@ knowledge_points:
       2. **Find the total token budget.** Each token costs $1.6\times10^{10}$ FLOPs in this model. In 10 ms the GPU can process
          $$\frac{10^{15}\times0.010}{1.6\times10^{10}}=625\text{ tokens}.$$
 
-      3. **Leave room for the decoding users.** They use 32 of the 625 tokens, so at most 593 prompt tokens fit with them. Try 500 to split the 2,000-token prompt evenly.
+      3. **Leave room for the decoding users.** They use 32 of the 625 tokens, so at most 593 prompt tokens fit with them. Use 500, the largest divisor of 2,000 below the budget.
          $$\begin{aligned}
          \text{decode FLOPs}&=32\times1.6\times10^{10} &&\text{count the current users' tokens}\\
          \text{decode maths time}&=\frac{32\times1.6\times10^{10}}{10^{15}}\text{ s}\approx0.5\text{ ms} &&\text{divide by compute rate}\\
@@ -495,9 +495,9 @@ knowledge_points:
          \text{chunks}&=2000/500=4 &&\text{divide the full prompt into pieces}
          \end{aligned}$$
 
-         A 625-token chunk would go over 10 ms once decoding is included.
+         The 8.5 ms of maths takes longer than the 4.8 ms weight read, so it sets the step time. A 625-token chunk would go over 10 ms once decoding is included.
 
-      Each step takes about 8.5 ms in this model, below the 10 ms target. If prompt chunks slow most decode steps, try separate prefill GPUs to remove that recurring work from the decode GPUs. Check whether the added cache transfer still meets the first-token target.
+      Each step takes about 8.5 ms in this model, below the 10 ms target. If prompt chunks slow most decode steps, try separate prefill GPUs to remove that recurring work from the decode GPUs. Check the added cache-transfer time against your service's first-token target.
     problems:
       - lsv-prefill-basics
       - lsv-prefill-self-explain

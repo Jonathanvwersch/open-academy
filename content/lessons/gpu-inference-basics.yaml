@@ -8,11 +8,11 @@ recap:
 where_this_fits: |
   ### What does a GPU do during inference?
 
-  A GPU (graphics processing unit) is a chip with thousands of calculators working together and its own memory for model weights.
+  A GPU (graphics processing unit) is a chip with many arithmetic units working in parallel and its own memory for model weights.
 
-  We'll check whether the weights fit and how memory speed limits decoding for a chat assistant that runs the 8-billion-parameter model Llama 3 8B on one NVIDIA H100 SXM GPU.
+  We'll check whether the weights fit and how memory speed limits decoding for a chat assistant that runs the 8-billion-parameter model Llama 3 8B on one NVIDIA H100 SXM GPU. That tells us whether one GPU is enough and how quickly it can serve a reply.
 
-  Arithmetic intensity measures floating-point operations per byte moved. The GPU's ops:byte ratio divides its peak operations per second by its memory bandwidth in bytes per second. Below that ratio, reading data takes longer than the arithmetic.
+  Once a model fits, its arithmetic intensity tells us how much maths it does for each byte moved. The GPU's ops:byte ratio divides its peak operations per second by its memory bandwidth in bytes per second. Below that ratio, reading data takes longer than the arithmetic.
 knowledge_points:
   - id: gib-model-memory
     key_prereqs: [arithmetic-intensity]
@@ -38,7 +38,7 @@ knowledge_points:
 
       ### Memory for the weights
 
-      If all weights use the same format, the space for the numbers themselves is the parameter count times the bytes per weight. This leaves out other data the model needs while it runs.
+      If all weights use the same format, the space for the numbers themselves is the parameter count times the bytes per weight. This leaves out temporary outputs and each conversation's saved attention data.
 
       $$\text{weight memory}=N\times b,$$
 
@@ -81,7 +81,7 @@ knowledge_points:
 
       ### Room for more than the weights
 
-      Fitting the weights is not enough to serve a model. It also needs **working memory** for temporary layer outputs and for each conversation's attention history. It saves keys and values, two lists of numbers per earlier token and key-value head in each layer. Several query heads can share the same saved pair. A later lesson measures how much memory they use. So a model that only just fits can serve very few conversations.
+      Fitting the weights is not enough to serve a model. It also needs **working memory** for temporary layer outputs and for each conversation's attention history. The model saves keys and values, two lists of numbers per earlier token and key-value head in each layer. Several query heads can share the same saved pair. The next token reads those earlier pairs to attend to the conversation. The more memory the weights occupy, the less is left for conversation history.
     worked: |
       Let's work out how much memory Llama 3 8B's weights take at FP32, FP16 and INT8, and how much of the H100's 80 GB each one leaves.
 
@@ -99,7 +99,7 @@ knowledge_points:
 
       All three fit on one H100, and each halving of the bytes per number leaves more room for serving conversations.
 
-      Try the same calculation on a weight matrix with 4,096 rows and columns. Multiply the row count by the column count, then by the bytes per weight.
+      The same formula can account for individual weight matrices. Try it on an example with 4,096 rows and columns. Multiply the row count by the column count, then by the bytes per weight.
 
       ```python
       weights = 4096 * 4096
@@ -136,7 +136,7 @@ knowledge_points:
 
       Llama 3 8B's weights fit in the H100's 80 GB. But where is that memory, and how do the weights reach the parts that do the maths?
 
-      The H100's chip is made of 132 **streaming multiprocessors** (SMs). Each SM has general arithmetic units and Tensor Cores that specialize in matrix multiplication. Together the SMs can do about 990 trillion 16-bit floating-point operations (FLOPs) per second. Count the operations in FLOPs and report the rate in FLOP/s. A trillion is $10^{12}$, written T, so that's about 990 TFLOP/s, which we'll round to 1,000 TFLOP/s. A **kernel** is a program the GPU runs, for example to multiply two matrices. It can split that work across many SMs.
+      The H100's chip is made of 132 **streaming multiprocessors** (SMs). Each SM has general arithmetic units and Tensor Cores that specialize in matrix multiplication. Together the SMs can do about 990 trillion 16-bit floating-point operations (FLOPs) per second. A trillion is $10^{12}$, written T, so that's about 990 TFLOP/s, which we'll round to 1,000 TFLOP/s. A **kernel** is a program the GPU runs, for example to multiply two matrices. It can split that work across many SMs.
 
       ### Three levels of memory
 
@@ -226,13 +226,13 @@ knowledge_points:
       \end{aligned}
       $$
 
-      Assume reads and computation overlap fully, so the slower part sets the step time. Decode's 1 FLOP per byte is far below the GPU's balance point of about 300.
+      The GPU can compute on one block of weights while the next block loads. Assume full overlap, so the slower part sets the step time. Decode's 1 FLOP per byte is far below the GPU's ops:byte ratio of about 300.
 
       One token every 4.78 ms is about 209 tokens/s. So the top decode speed for one conversation is
 
       $$\text{tokens/s}\le\frac{\text{memory bandwidth}}{\text{weight bytes}}=\frac{3.35\times10^{12}}{16\times10^9}\approx209.$$
 
-      To raise it, we need more memory bandwidth or fewer bytes of weights. At INT8 the ceiling doubles to about 419 tokens/s.
+      To raise it, we need more memory bandwidth or fewer bytes of weights. At INT8 the ceiling doubles to about 419 tokens/s, but rounding the weights to fewer values can affect model quality.
 
       ### Sharing one read across a batch
 
@@ -275,7 +275,7 @@ knowledge_points:
 
       ### Limitations
 
-      These speeds are upper limits. Each conversation also reads its stored data about earlier tokens, and starting each kernel takes a little time, so real systems decode more slowly.
+      These speeds are upper limits. Each conversation also reads its saved keys and values, and starting each kernel takes a little time, so real systems decode more slowly.
     worked: |
       Let's work out how fast Llama 3 8B at BF16 decodes on an H100 when 8 conversations decode together. We'll count only the weights as memory traffic, and use 3.35 TB/s and 1,000 TFLOP/s.
 
