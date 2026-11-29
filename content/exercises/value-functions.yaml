@@ -35,7 +35,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: 'In the worked example, why is the $+10$ multiplied by $0.81$ when we find $V^\pi(1)$?'
+    prompt: 'Starting on tile 1 and always moving right, why do we multiply the $+10$ by $0.81$ when we find $V^\pi(1)$?'
     options:
       - id: a
         text: It arrives two steps after the first reward, so it is shrunk by $\gamma$ twice.
@@ -556,7 +556,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: In the worked example, why does the backup for tile 1 keep $6.2$ and drop $-2.71$?
+    prompt: In the worked example, why does the backup for tile 2 keep $8$ and drop $-1.9$?
     options:
       - id: a
         text: The optimality equation keeps the value of the best action, and moving right is worth more.
@@ -568,11 +568,11 @@ exercises:
         category: incorrect_reasoning
         feedback: Values can be negative. The backup simply keeps the larger of the two.
       - id: c
-        text: Moving left is impossible on tile 1, because a wall is in the way.
+        text: Moving left is impossible on tile 2, because the game only allows moves toward the exit.
         correct: false
         category: misunderstood_definition
-        feedback: Moving left is allowed. It just leaves the character on tile 1, which is worth less.
-    solution: 'The optimality backup takes $\max(6.2,-2.71)=6.2$, the value of the better move, right.'
+        feedback: Moving left is allowed. It takes the character to tile 1, and the backup gives that move a lower value.
+    solution: 'The optimality backup takes $\max(8,-1.9)=8$, the value of the better move, right.'
   - id: vfp-average-or-max
     dimension: conceptual
     type: mc
