@@ -369,6 +369,14 @@ exercises:
         "mean + (noise * std)",
         "(std * noise) + mean",
         "(noise * std) + mean",
+        "(mean + std * noise)",
+        "(mean + noise * std)",
+        "(std * noise + mean)",
+        "(noise * std + mean)",
+        "(mean + (std * noise))",
+        "(mean + (noise * std))",
+        "((std * noise) + mean)",
+        "((noise * std) + mean)",
       ]
     solution: Multiplying by the encoder's standard deviation stretches the original draw. Adding the mean moves it to the encoder's centre.
   - id: vaes-sample-paired
@@ -482,6 +490,11 @@ exercises:
         "kl + (-log_score)",
         "(-log_score) + kl",
         "-(log_score - kl)",
+        "(kl - log_score)",
+        "(-log_score + kl)",
+        "(kl + (-log_score))",
+        "((-log_score) + kl)",
+        "(-(log_score - kl))",
       ]
     solution: The loss is the negative ELBO, so negate the reconstruction log score and add the penalty.
   - id: vaes-kl-unused
@@ -632,6 +645,18 @@ exercises:
         "-log_var + var - 1",
         "-1 - log_var + var",
         "-log_var - 1 + var",
+        "(var - 1 - log_var)",
+        "(var - log_var - 1)",
+        "(var - (1 + log_var))",
+        "(var - (log_var + 1))",
+        "((var - 1) - log_var)",
+        "((var - log_var) - 1)",
+        "(var - 1) - log_var",
+        "(var - log_var) - 1",
+        "(-1 + var - log_var)",
+        "(-log_var + var - 1)",
+        "(-1 - log_var + var)",
+        "(-log_var - 1 + var)",
       ]
     solution: The spread contribution before dividing by two is variance minus one minus log-variance. The squared mean is handled on the next line.
   - id: vaes-final
