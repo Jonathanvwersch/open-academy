@@ -1,11 +1,8 @@
 import type { CoursePayload, LearnPayload } from '../api/course.js';
 import type { SessionActivity, TodayPayload } from '../api/sessions.js';
 import type { ContentIndex } from '../course/types.js';
-import {
-  explainReviewSelectionForReplan,
-  type PlannedActivity,
-  type SchedulerState,
-} from '../planner/scheduler.js';
+import { explainReviewSelectionForReplan } from '../planner/scheduler.js';
+import type { PlannedActivity, SchedulerState } from '../planner/types.js';
 import { activityWasSkipped, processActivityWithMetrics } from './activity-metrics.js';
 import type { SimulatorAudit } from './audit.js';
 import { decisionRandom } from './decisions.js';

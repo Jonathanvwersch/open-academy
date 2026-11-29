@@ -2,12 +2,9 @@ import type { ContentIndex } from '../course/types.js';
 import { filterSchedulerStateForContent } from '../graph/content-filters.js';
 import { createPrerequisiteChecker, labActivityReady, masteryKey } from '../graph/prerequisites.js';
 import { initialLearnProgress } from '../lessons/initial-learn-progress.js';
-import {
-  effectiveFocusSubjectId,
-  type PlannedActivity,
-  replan,
-  type SchedulerState,
-} from '../planner/scheduler.js';
+import { effectiveFocusSubjectId } from '../planner/course-context.js';
+import { replan } from '../planner/scheduler.js';
+import type { PlannedActivity, SchedulerState } from '../planner/types.js';
 import type { Settings } from '../store/core-store.js';
 import type { LessonStore } from '../store/lesson-store.js';
 import type { Activity, Session } from '../store/session-store.js';

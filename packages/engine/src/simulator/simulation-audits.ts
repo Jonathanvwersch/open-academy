@@ -3,7 +3,7 @@ import type { SessionPayload, TodayPayload } from '../api/sessions.js';
 import type { ContentIndex } from '../course/types.js';
 import { topicIsComplete } from '../graph/course-status.js';
 import { masteryKey } from '../graph/prerequisites.js';
-import type { SchedulerState } from '../planner/scheduler.js';
+import type { SchedulerState } from '../planner/types.js';
 import type { SimulatorAudit } from './audit.js';
 import type { SimulatorDriver } from './driver.js';
 import { schedulerCardEvidence } from './evidence.js';

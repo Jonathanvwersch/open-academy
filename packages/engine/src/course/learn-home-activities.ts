@@ -16,14 +16,13 @@ import {
   attemptedExerciseIdsByActivity as groupAttemptedExerciseIdsByActivity,
   reviewTopicsForActivity,
 } from '../planner/review-topics.js';
+import { planSession } from '../planner/scheduler.js';
 import {
-  type PlannedActivity,
-  planSession,
-  type SchedulerState,
   type SessionKind,
   type SessionPreferences,
   sessionBudget,
-} from '../planner/scheduler.js';
+} from '../planner/session-budget.js';
+import type { PlannedActivity, SchedulerState } from '../planner/types.js';
 import { estimateTaskXp, localDateKey } from '../progress/xp.js';
 import { quizOffer } from '../quizzes/quiz-offer.js';
 import type { XpEvent } from '../store/core-store.js';

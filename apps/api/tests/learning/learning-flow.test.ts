@@ -16,10 +16,8 @@ import {
   type ImplicitRepetitionTraceEvent,
   setImplicitRepetitionTrace,
 } from '@open-academy/engine/internal/memory/mastery-service';
-import {
-  dueTopicsCoveredBy,
-  type SchedulerState,
-} from '@open-academy/engine/internal/planner/scheduler';
+import type { SchedulerState } from '@open-academy/engine/internal/planner/types';
+import { dueTopicsCoveredBy } from '@open-academy/engine/internal/planner/weekday-coverage';
 import { and, asc, eq } from 'drizzle-orm';
 import { type Card, Rating, State } from 'ts-fsrs';
 import { afterAll, beforeAll, expect, test, vi } from 'vitest';

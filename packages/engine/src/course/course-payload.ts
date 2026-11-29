@@ -14,7 +14,7 @@ import {
   type PlacementGrantSnapshot,
   withdrawnPlacementCredit,
 } from '../placement/grants.js';
-import type { SchedulerState } from '../planner/scheduler.js';
+import type { SchedulerState } from '../planner/types.js';
 import type { StoredReviewCard } from '../store/learner-store.js';
 import type { LessonRun } from '../store/lesson-store.js';
 
