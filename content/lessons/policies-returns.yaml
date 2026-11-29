@@ -166,7 +166,7 @@ knowledge_points:
       - The discount factor sets how much a reward counts for each step it is delayed.
       - Raising it gives distant gains and penalties more weight, so the score can rise or fall.
       - For constant rewards forever, a discount below one gives a finite total.
-      - A random policy can produce many different trips, so one trip's score can't tell you how well the policy usually does.
+      - Random choices can produce many trips. One score doesn't tell you how the policy usually does.
     explain: |
       ### The same trip with different weights
 
