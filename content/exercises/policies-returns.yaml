@@ -56,13 +56,13 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: Why does the worked example give left probability $0.2$ in cell 2?
+    prompt: Why does the worked example give left probability $0.2$ on tile 2?
     options:
       - {
           id: a,
           text: The wall makes one fifth of right moves fail.,
           correct: false,
-          feedback: Right from cell 2 always succeeds in this corridor.,
+          feedback: Right from tile 2 always succeeds in this level.,
         }
       - { id: b, text: Left takes the probability remaining after right's $0.8$., correct: true }
       - {
@@ -78,7 +78,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: A robot should always choose right in cell 2. Which policy entry expresses that rule?
+    prompt: A game agent should always choose right on tile 2. Which policy entry expresses that rule?
     options:
       - {
           id: a,
@@ -93,7 +93,7 @@ exercises:
           feedback: This sometimes chooses the other action.,
         }
       - { id: c, text: '$\pi(2)=\text{right}$.', correct: true }
-    solution: A deterministic policy maps a state to its chosen action, so this entry always chooses right in cell 2.
+    solution: A deterministic policy maps a state to its chosen action, so this entry always chooses right on tile 2.
   - id: pr-policy-complement
     dimension: math
     type: numeric
@@ -119,7 +119,7 @@ exercises:
     difficulty: 2
     est_minutes: 1
     prompt: >-
-      A robot's policy is $\pi$, and its entry for choosing right in cell 2 is $\pi(\text{right}\mid2)=0.7$. What does that mean for repeated choices in cell 2?
+      A game agent's policy is $\pi$, and its entry for choosing right on tile 2 is $\pi(\text{right}\mid2)=0.7$. What does that mean for repeated choices on tile 2?
     options:
       - {
           id: a,
@@ -134,7 +134,7 @@ exercises:
           correct: false,
           feedback: Probabilities allow variation in how many rights a finite group contains.,
         }
-    solution: The policy chooses right with probability $0.7$ whenever it is asked to choose in cell 2; finite counts can vary.
+    solution: The policy chooses right with probability $0.7$ whenever it is asked to choose on tile 2; finite counts can vary.
   - id: pr-policy-mistake
     dimension: conceptual
     type: mc
@@ -165,10 +165,10 @@ exercises:
     difficulty: 2
     est_minutes: 1
     prompt: >-
-      A deterministic policy $\pi$ chooses left in cell 3, written $\pi(3)=\text{left}$. If left and right are the only actions, what is the probability $\pi(\text{right}\mid3)$ of choosing right there?
+      A deterministic policy $\pi$ chooses left on tile 3, written $\pi(3)=\text{left}$. If left and right are the only actions, what is the probability $\pi(\text{right}\mid3)$ of choosing right there?
     answer: 0
     tolerance: { abs: 0.000001 }
-    solution: The rule always chooses left in cell 3, so the probability of right is $0$.
+    solution: The rule always chooses left on tile 3, so the probability of right is $0$.
   - id: pr-policy-new
     dimension: conceptual
     type: mc
@@ -367,7 +367,7 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt: >-
-      A delivery robot earns $0$, $-2$, then $8$ on three successive actions before its episode ends. With discount factor $\gamma=0.5$, what is its return before the first action?
+      A message delivery service earns $0$, $-2$, then $8$ on three successive actions before its episode ends. With discount factor $\gamma=0.5$, what is its return before the first action?
     answer: 1
     tolerance: { abs: 0.000001 }
     solution: "The return is $0+0.5(-2)+0.5^2(8)=-1+2=1$."
@@ -406,11 +406,11 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: Why does the worked corridor trip score higher with $\gamma=0.9$ than with $\gamma=0.5$?
+    prompt: Why does the worked game run score higher with $\gamma=0.9$ than with $\gamma=0.5$?
     options:
       - {
           id: a,
-          text: The larger discount makes the robot reach the goal sooner.,
+          text: The larger discount makes the character reach the exit sooner.,
           correct: false,
           feedback: Both calculations score the same three-move trip.,
         }
@@ -552,7 +552,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: "A robot patrols forever and earns $+1$ after each action. Which change would give these rewards a finite discounted total?"
+    prompt: "A monitoring agent checks a service forever and earns $+1$ after every check. Which change would give these rewards a finite discounted total?"
     options:
       - {
           id: a,
@@ -574,7 +574,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: "A robot patrols forever, earning $+2$ after each action. Its discount factor is $0.8$. What is its discounted return from the start?"
+    prompt: "A monitoring agent checks a service forever, earning $+2$ after each check. Its discount factor is $0.8$. What is its discounted return from the start?"
     answer: 10
     tolerance: { abs: 0.001 }
     common_wrong:
@@ -603,22 +603,22 @@ exercises:
     difficulty: 2
     est_minutes: 3
     prompt: >-
-      A robot chooses left or right in cells $1$ to $3$ of a corridor; cell $4$ ends a trip. Describe a deterministic policy and a stochastic policy. A trip earns $-1$, $-1$, then $10$ and ends: explain how to find its starting return with discount factor $\gamma=0.9$.
+      A game agent starts its character on tile 1 of a level with four tiles. Each left or right move steps one tile unless a wall blocks it. Entering the exit on tile 4 gives $+10$ and ends the episode; every other move gives $-1$. Give a deterministic policy that reaches the exit in three moves and a stochastic policy that could take those same moves. Find the return for that three-move run from tile 1 with discount factor $\gamma=0.9$.
     rubric:
       - id: policy
-        criterion: Describe one fixed action for each nonterminal cell as a deterministic policy.
+        criterion: Give a deterministic policy that chooses right on tiles 1, 2 and 3.
         weight: 1
         required: true
       - id: stochastic
-        criterion: Describe action probabilities adding to $1$ in each nonterminal cell as a stochastic policy.
+        criterion: Give a policy that randomises on at least one tile, with action probabilities that sum to $1$ and give right a positive chance on tiles 1, 2 and 3.
         weight: 1
         required: true
       - id: return
-        criterion: Weight the rewards by $1$, $0.9$ and $0.81$ to obtain a starting return of $6.2$.
+        criterion: Follow the three right moves to get $-1$, $-1$ and $+10$, then weight them by $1$, $0.9$ and $0.81$ to obtain $6.2$.
         weight: 1
         required: true
-    exemplar: "Always choosing right in cells $1$ to $3$ is deterministic. Choosing right with probability $0.8$ and left with probability $0.2$ in each of those cells is stochastic. The starting return is $(-1)+0.9(-1)+0.81(10)=6.2$."
-    solution: "Always choosing right in cells $1$ to $3$ is deterministic. Choosing right with probability $0.8$ and left with probability $0.2$ in each of those cells is stochastic. The starting return is $(-1)+0.9(-1)+0.81(10)=6.2$."
+    exemplar: "Choose right on tiles 1, 2 and 3 for a deterministic policy. For a stochastic policy, choose right with probability $0.8$ and left with probability $0.2$ on each of those tiles. Both policies can take three right moves, earning $-1$, $-1$ and $+10$. That run has return $(-1)+0.9(-1)+0.81(10)=6.2$."
+    solution: "Choose right on tiles 1, 2 and 3 for a deterministic policy. For a stochastic policy, choose right with probability $0.8$ and left with probability $0.2$ on each of those tiles. Both policies can take three right moves, earning $-1$, $-1$ and $+10$. That run has return $(-1)+0.9(-1)+0.81(10)=6.2$."
   - id: pr-recall-choose-actions-say
     dimension: conceptual
     type: explain
@@ -647,25 +647,25 @@ exercises:
     knowledge_point: pr-choose-actions
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A corridor robot has the policy value $\\pi(\\text{right}\\mid2)=0.8$. What does the $0.8$ give?"
+    prompt: "A game agent has the policy entry $\\pi(\\text{right}\\mid2)=0.8$. What does the $0.8$ give?"
     options:
       - id: a
-        text: The probability of choosing right in cell 2
+        text: The probability of choosing right on tile 2
         correct: true
         feedback: A stochastic policy gives the chance of choosing each action in a state.
       - id: b
-        text: The probability that a right move from cell 2 succeeds
+        text: The probability that a right move from tile 2 succeeds
         correct: false
-        feedback: The chance that a move lands in a given cell is a transition probability $p(s'\mid s,a)$. The policy only gives the chance of choosing the action.
+        feedback: The chance that a move lands in a given tile is a transition probability $p(s'\mid s,a)$. The policy only gives the chance of choosing the action.
       - id: c
-        text: The reward for moving right from cell 2
+        text: The reward for moving right from tile 2
         correct: false
         feedback: The reward rule scores a step. A policy says nothing about the score.
       - id: d
-        text: The fraction of trips from cell 2 that reach the goal
+        text: The fraction of trips from tile 2 that reach the goal
         correct: false
-        feedback: Reaching the goal depends on many later choices. The policy value is about one choice in cell 2.
-    solution: "$\\pi(\\text{right}\\mid2)=0.8$ means the policy chooses right in cell 2 with probability $0.8$."
+        feedback: Reaching the goal depends on many later choices. The policy value is about one choice on tile 2.
+    solution: "$\\pi(\\text{right}\\mid2)=0.8$ means the policy chooses right on tile 2 with probability $0.8$."
   - id: pr-recall-choose-actions-formula
     dimension: math
     type: text
