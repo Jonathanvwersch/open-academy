@@ -10,7 +10,7 @@ where_this_fits: |-
 
   Convex optimisation is finding the lowest value of a bowl-shaped function, sometimes while the inputs must obey rules called constraints.
 
-  Training a model means making its loss, a measure of how wrong its predictions are, as small as possible. Setting the slope to zero finds flat points, but a flat point can be a top or a higher dip. On a bowl-shaped loss, a flat point is always the lowest. Some problems add rules, such as two mixing weights that must sum to $1$. The best allowed point is then often on the rule's edge, where the slope isn't zero. Lagrange multipliers turn these problems back into "solve for zero slope", and in a convex problem the answer is the lowest allowed point.
+  Training a model means making its loss, a measure of how wrong its predictions are, as small as possible. Setting the slope to zero finds flat points, but a flat point can be a top, or a dip higher than another. On a bowl-shaped loss, a flat point is always the lowest. Some problems add rules, such as weights that must sum to $1$. The best allowed point is then often on the rule's edge, where the slope isn't zero. Lagrange multipliers turn these problems back into "solve for zero slope", and with bowl-shaped functions and rules the answer is the lowest allowed point.
 knowledge_points:
   - id: co-convex-function
     key_prereqs: [derivatives]
@@ -22,7 +22,7 @@ knowledge_points:
     explain: |-
       ### Lines between two points
 
-      We want a way to tell, from a formula, that a function has no dip other than its lowest point. Picture the graph of $f(x)=x^2$ and pick two points on it. The straight line joining them is called a **chord**. On $x^2$, every chord lies above the curve between its ends. A curve with two dips fails this: a chord from one dip to the other passes under the bump in the middle.
+      We want a way to tell, from a formula, that a function has no dip other than its lowest point. Picture the graph of $f(x)=x^2$ and pick two points on it. The straight line joining them is called a **chord**. On $x^2$, every chord lies above the curve between its ends. A curve with two dips fails this, because a chord from one dip to the other passes under the bump in the middle.
 
       ### The definition
 
@@ -40,7 +40,7 @@ knowledge_points:
 
       ### A test using the second derivative
 
-      Checking every chord is impossible by hand, so we use slopes. The **second derivative** $f''(x)$, the derivative of $f'(x)$, measures how fast the slope changes. For one input, if $f''(x)\ge0$ for every $x$, the slope never decreases, so the curve bends upwards and stays under its chords: $f$ is convex. If $f''$ is negative somewhere, the curve bends downwards there and a short chord dips below it, so $f$ is not convex. For $x^2$ and for a shifted square such as $(w-4)^2$, the second derivative is $2$.
+      Checking every chord is impossible by hand, so we use slopes. The **second derivative** $f''(x)$, the derivative of $f'(x)$, measures how fast the slope changes. For one input, if $f''(x)\ge0$ for every $x$, the slope never decreases, so the curve bends upwards and stays under its chords, and $f$ is convex. If $f''$ is negative somewhere, the curve bends downwards there and a short chord dips below it, so $f$ is not convex. For $x^2$ and for a shifted square such as $(x-4)^2$, the second derivative is $2$.
 
       A function whose graph is a straight line, such as $3w+1$, is convex too, because its chords lie on the graph. Adding convex terms, each multiplied by a number that is $0$ or more, also gives a convex function, because their chord inequalities add up. So a model's squared error $(w-4)^2$ plus a **penalty** $w^2$, an extra term that grows as the weight gets bigger, is convex.
     worked: |-
@@ -60,7 +60,7 @@ knowledge_points:
       5. **Confirm with the second derivative.** Differentiate twice with the power rule.
          $$f'(x)=3x^2,\qquad f''(x)=6x$$
 
-      For negative $x$, $f''(x)=6x$ is negative, so the slope is falling there and the test fails too. For $x^2$ the same chord joins heights $4$ and $0$, so at the midpoint it has height $2$, above the curve's $1$, which passes, and $f''(x)=2$ never goes negative.
+      For negative $x$, $f''(x)=6x$ is negative, so the slope is falling there and the test fails too. Compare $x^2$. The same chord joins heights $4$ and $0$, so its midpoint height $2$ is above the curve's $1$, and $f''(x)=2$ never goes negative.
     problems:
       - co-convex-function-basics
       - co-convex-self-explain
@@ -100,7 +100,7 @@ knowledge_points:
 
       $$f(\mathbf y)\ge f(\mathbf x)\quad\text{for all }\mathbf y.$$
 
-      So $\mathbf x$ is a **global minimum**: no input gives a lower value. For a convex function whose inputs can take any value, solving "slope $=0$" finds the global minimum, not just a point that might be one. A convex function also has no dip higher than another: the chord from a higher dip to a lower one would pass below the higher dip. So any local minimum, a point lower than everything nearby, is a global minimum.
+      So $\mathbf x$ is a **global minimum**, because no input gives a lower value. For a convex function whose inputs can take any value, so there is no edge to stop at, solving "slope $=0$" finds the global minimum, not just a point that might be one. A convex function also has no dip higher than another: the chord from a higher dip to a lower one would pass below the higher dip. So any local minimum, a point lower than everything nearby, is a global minimum.
 
       ### Without convexity
 
@@ -131,7 +131,7 @@ knowledge_points:
       - co-tangent-lower-bound
   - id: co-equality-constraint
     key_prereqs: [gradients, partial-derivatives]
-    title: Find the lowest point obeying an equation
+    title: Find the lowest point on an allowed line
     tldr: |
       - Sometimes the inputs must satisfy an equation, such as weights that add to a fixed total.
       - At the best point, the function's gradient and the equation's gradient point along the same line.
@@ -149,7 +149,7 @@ knowledge_points:
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" aria-label="Grey rings join points of equal height of f(x, y) = x squared plus y squared, at heights 1, 2 and 4, centred on (0, 0). The black line x + y = 2 touches the height-2 ring at (1, 1). There the blue gradient of f, (2, 2), is at right angles to the line. The grey gradient of h, (1, 1), drawn at (2, 0), points the same way."><defs><marker id="m3b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3b82f6"/></marker><marker id="m3g" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#737373"/></marker></defs><g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717"><path d="M60 279 H412 M156 375 V23" stroke="#737373"/><circle cx="156" cy="279" r="80" fill="#171717" fill-opacity="0" stroke="#d4d4d4" stroke-width="1.5"/><circle cx="156" cy="279" r="113.1" fill="#171717" fill-opacity="0" stroke="#d4d4d4" stroke-width="1.5"/><circle cx="156" cy="279" r="160" fill="#171717" fill-opacity="0" stroke="#d4d4d4" stroke-width="1.5"/><path d="M60 23 L412 375" stroke="#171717" stroke-width="2.5"/><path d="M236 199 L300 135" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#m3b)"/><path d="M316 279 L348 247" stroke="#737373" stroke-width="2.5" marker-end="url(#m3g)"/><text x="356" y="252" fill="#737373">∇h = (1, 1)</text><text x="450" y="60">line: x + y = 2</text><circle cx="236" cy="199" r="4.5" fill="#171717"/><circle cx="156" cy="279" r="4.5" fill="#737373"/><text x="250" y="204">(1, 1)</text><text x="308" y="135" fill="#3b82f6">∇f = (2, 2)</text><text x="81" y="301" fill="#737373">(0, 0)</text><text x="450" y="90" fill="#737373">rings: x² + y² = 1, 2, 4</text><text x="417" y="284">x</text><text x="162" y="35">y</text></g></svg>
       ```
 
-      Along a ring $f$ doesn't change, so for a unit direction $\mathbf u$ along the ring, the slope $\nabla f\cdot\mathbf u$ is $0$. That only happens at right angles to the gradient, so $\nabla f$ is at right angles to the ring. Where the ring and the line touch, they run the same way, so $\nabla f$ is also at right angles to the line. By the same argument, $\nabla h$ is at right angles to the line, because $h$ stays $0$ along it. It is $(1,1)$ everywhere, so the picture draws it at $(2,0)$. So, as long as $\nabla h$ isn't zero, $\nabla f$ and $\nabla h$ lie along the same line, and $\nabla f$ is a number times $\nabla h$. Calling that number $-\lambda$ (lambda) and moving everything to one side, the **Lagrange multiplier** $\lambda$ makes
+      Along a ring $f$ doesn't change, so for a unit direction $\mathbf u$ along the ring, the slope $\nabla f\cdot\mathbf u$ is $0$. That only happens at right angles to the gradient, so $\nabla f$ is at right angles to the ring. Where the ring and the line touch, they run the same way, so $\nabla f$ is also at right angles to the line. By the same argument, $\nabla h$ is at right angles to the line, because $h$ stays $0$ along it. Its value is $(1,1)$ at every point, so the picture draws it at $(2,0)$, away from $\nabla f$. So, as long as $\nabla h$ isn't zero, $\nabla f$ and $\nabla h$ lie along the same line, and $\nabla f$ is a number times $\nabla h$. Calling that number $-\lambda$ (lambda) and moving everything to one side, the **Lagrange multiplier** $\lambda$ makes
 
       $$\nabla f+\lambda\nabla h=\mathbf 0.$$
 
@@ -193,7 +193,7 @@ knowledge_points:
       - co-ensemble-weights
   - id: co-inequality-constraint
     key_prereqs: [gradients]
-    title: Find the lowest point inside a boundary
+    title: Find the lowest point under a limit
     tldr: |
       - Some rules are limits, such as a weight that must stay below a size.
       - Either the best point is inside the limit and the rule doesn't matter, or it sits on the edge.
@@ -218,11 +218,11 @@ knowledge_points:
 
       The sign of $\lambda$ has a meaning. With $\lambda>0$, $\nabla f=-\lambda\nabla g$, so $f$ rises in the direction where $g$ falls, which is into the allowed region. Stepping inside makes $f$ bigger, and the point is already the lowest on the edge, so the edge really stops us. In the picture, $\nabla f=(2,2)$ points into the allowed side and $\nabla g=(-1,-1)$ points out.
 
+      Be careful with a negative multiplier on an edge. It means $f$ falls into the allowed region, so that point isn't the minimum.
+
       ### When the answer is guaranteed
 
-      A set is **convex** if the straight line between any two of its points stays in the set, so the allowed points have no gaps. When $g$ is convex, the allowed points $g(\mathbf x)\le0$ form a convex set, because the chord inequality keeps $g\le0$ between two allowed points. A nonlinear equation can break this: the circle $x^2+y^2=1$ is not convex, since the line from $(1,0)$ to $(-1,0)$ leaves it. If $f$ and $g$ are convex and any equality constraint is linear, the problem is a **convex optimisation problem**, and any point meeting the KKT conditions is a global minimum. Training a support vector machine, a classifier we'll meet later, is a problem of this kind.
-
-      Be careful with a negative multiplier on an edge. It means $f$ falls into the allowed region, so that point isn't the minimum.
+      A set of points is **convex** if the straight line between any two of its points stays in the set, so it has no gaps. When $g$ is convex, the allowed points $g(\mathbf x)\le0$ form a convex set, because the chord inequality keeps $g\le0$ between two allowed points. An equation that isn't linear can break this. The circle $x^2+y^2=1$ is not convex, because the line from $(1,0)$ to $(-1,0)$ leaves it. If $f$ and $g$ are convex and any equality constraint is linear, the problem is a **convex optimisation problem**, and any point meeting the KKT conditions is a global minimum.
     worked: |-
       Let's minimise $f(x,y)=x^2+y^2$ subject to $x+y\ge2$, written as $g(x,y)=2-x-y\le0$.
 

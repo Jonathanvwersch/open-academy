@@ -511,7 +511,7 @@ exercises:
         correct: true
         feedback: "That is the sign rule plus complementary slackness."
       - id: b
-        text: "$\\lambda$ can be any number, as for an equation constraint."
+        text: "$\\lambda$ can be any number, as for an equality constraint."
         correct: false
         category: misunderstood_definition
         feedback: "Either sign is allowed only for an equality constraint. For a limit $g\\le0$, $\\lambda\\ge0$."
