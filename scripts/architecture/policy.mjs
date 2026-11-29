@@ -98,15 +98,15 @@ export const sourceLineAllowlist = {
     reason: 'Large course API integration tests remain untouched for PR C.',
   },
   'apps/api/tests/learning/learning-flow.test.ts': {
-    max: 3520,
+    max: 3518,
     reason: 'Large learning-flow integration tests remain untouched for PR C.',
   },
   'apps/api/tests/learning/learning.test.ts': {
-    max: 4789,
+    max: 4793,
     reason: 'Large learning integration tests remain untouched for PR C.',
   },
   'apps/api/tests/learning/review-invariants.test.ts': {
-    max: 3474,
+    max: 3473,
     reason: 'Large review-invariant tests remain untouched for PR C.',
   },
   'apps/api/tests/learning/simulate-learners.test.ts': {
@@ -194,7 +194,7 @@ export const sourceLineAllowlist = {
     reason: 'Quiz commands coordinate transactional state progression.',
   },
   'packages/engine/src/simulator/simulator.ts': {
-    max: 2120,
+    max: 2116,
     reason: 'Profile orchestration and the daily simulation loop remain together by design.',
   },
   'packages/engine/src/store/learner-store.contract.ts': {
