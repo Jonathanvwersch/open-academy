@@ -34,7 +34,7 @@ knowledge_points:
 
       - The **prior** $p(z)$ is the model's distribution of codes before seeing an input.
       - The **decoder** specifies $p(x\mid z)$, the model's distribution of images for a given code.
-      - The **true posterior** $p(z\mid x)$ describes which codes could explain the observed image under the model. Imagine keeping only model draws that produce $x$ and looking at their codes. It can be hard to calculate this distribution, so the encoder gives an **approximate posterior** $q(z\mid x)$ directly from the image.
+      - The **true posterior** $p(z\mid x)$ describes which codes could explain the observed image under the model. For discrete images, imagine keeping model draws that produce $x$ and looking at their codes. It can be hard to calculate this distribution, so the encoder gives an **approximate posterior** $q(z\mid x)$ directly from the image.
 
       ### Two ways to reach the decoder
 
