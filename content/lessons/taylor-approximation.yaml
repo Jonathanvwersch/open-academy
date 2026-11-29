@@ -6,21 +6,23 @@ recap:
   - concept: derivatives
     text: "The derivative $f'(x_0)$ is the instantaneous rate of change (local slope) of $f(x)$ at $x_0$."
   - concept: gradients
-    text: "The gradient $\\nabla f(\\mathbf{x}_0)$ collects all partial derivatives at $\\mathbf{x}_0$, and $\\nabla f(\\mathbf{x}_0)\\cdot \\mathbf{v}$ gives the rate of change along a direction $\\mathbf{v}$."
+    text: "The gradient $\\nabla f(\\mathbf{x}_0)$ collects all partial derivatives at $\\mathbf{x}_0$, and for a direction vector $\\mathbf{v}$ of length $1$, $\\nabla f(\\mathbf{x}_0)\\cdot \\mathbf{v}$ gives the rate of change per unit distance along $\\mathbf{v}$."
 where_this_fits: |
-  A **Taylor approximation** replaces a complicated smooth function near a chosen point with a simple polynomial built from its value and derivatives at that point.
+  ### What is a Taylor approximation?
 
-  In machine learning, a model's prediction error (called a **loss function**) depends on adjustable numbers called **parameters**, and often combines exponentials, logarithms and high powers that are hard to analyse directly. Zooming in on a small neighbourhood lets us replace the curve or surface with a line or a quadratic we can evaluate and minimise immediately.
+  A **Taylor approximation** replaces a complicated smooth function near a chosen point with a simple polynomial built from its value and derivatives there.
 
-  **Next:** once you can approximate a function locally with a line or a quadratic, you can test whether a point where the gradient is zero is a valley or a peak and understand how training procedures choose their next update.
+  In machine learning, a model's **loss function** depends on adjustable **parameters** and often mixes exponentials, logarithms and high powers that are hard to analyse directly. Zooming in on a small neighbourhood replaces the curve or surface with a line or quadratic we can evaluate immediately to find the downhill direction or, when it bends upward, a local minimum.
+
+  **Next:** local linear and quadratic models let us tell whether a zero-gradient point is a valley or a peak and understand how training chooses updates.
 knowledge_points:
   - id: ta-linear-1d
     title: "Approximate a curve with a line"
     key_prereqs: [derivatives]
     tldr: |
-      - Near $x_0$, a differentiable function $f(x)$ is approximated by its first-order Taylor polynomial $T_1(x) = f(x_0) + f'(x_0)(x - x_0)$.
-      - $T_1(x)$ matches both the height $f(x_0)$ and the slope $f'(x_0)$ at $x_0$.
-      - The error shrinks rapidly as $x$ approaches $x_0$, but grows quickly when $x$ moves far from $x_0$.
+      - Close to a chosen point, a smooth curve looks almost straight.
+      - We build its tangent line from just two numbers: the curve's height and slope at that point.
+      - That first-order Taylor approximation is accurate nearby, but typically drifts away when you step far from the point.
     explain: |
       ### The tangent line at a point
 
@@ -75,13 +77,13 @@ knowledge_points:
     worked: |
       Estimate $\ln(1.2)$ using the first-order Taylor approximation of $f(x) = \ln x$ at $x_0 = 1$.
 
-      1. Evaluate the function at $x_0 = 1$:
+      1. **Find the height.** Evaluate the function at $x_0 = 1$:
          $$f(1) = \ln 1 = 0.$$
-      2. Differentiate and evaluate the slope at $x_0 = 1$:
+      2. **Find the slope.** Differentiate and evaluate at $x_0 = 1$:
          $$f'(x) = \frac{1}{x}, \qquad f'(1) = 1.$$
-      3. Substitute into $T_1(x) = f(x_0) + f'(x_0)(x - x_0)$:
+      3. **Build the tangent line.** Substitute both values into $T_1(x) = f(x_0) + f'(x_0)(x - x_0)$:
          $$T_1(x) = 0 + 1(x - 1) = x - 1.$$
-      4. Evaluate at $x = 1.2$:
+      4. **Evaluate at the target.** Plug in $x = 1.2$:
          $$T_1(1.2) = 1.2 - 1 = 0.2.$$
 
       The exact value is $\ln(1.2) \approx 0.1823$, so the linear estimate is off by about $0.0177$.
@@ -98,9 +100,9 @@ knowledge_points:
     title: "Approximate a curve with a quadratic"
     key_prereqs: [derivatives]
     tldr: |
-      - The second derivative $f''(x_0)$ measures how fast the slope $f'(x)$ changes, giving the curve's local bending.
-      - The second-order Taylor polynomial is $T_2(x) = f(x_0) + f'(x_0)(x - x_0) + \frac{1}{2}f''(x_0)(x - x_0)^2$.
-      - The factor $\frac{1}{2}$ cancels the $2$ produced when differentiating $(x - x_0)^2$ twice.
+      - A straight line misses how a curve bends, because it ignores how the slope itself is changing.
+      - Taking the derivative a second time measures that local bending.
+      - Adding a squared term scaled by half the second derivative gives a quadratic that hugs the curve over a wider neighbourhood.
     explain: |
       ### Adding curvature with the second derivative
 
@@ -153,12 +155,12 @@ knowledge_points:
     worked: |
       Improve the estimate of $\ln(1.2)$ using the second-order Taylor polynomial of $f(x) = \ln x$ at $x_0 = 1$.
 
-      1. From the previous step, $f(1) = 0$ and $f'(x) = \frac{1}{x} = x^{-1}$, so $f'(1) = 1$.
-      2. Differentiate $f'(x) = x^{-1}$ once more to find $f''(x)$:
+      1. **Reuse the height and slope.** From Step 1, we already have $f(1) = 0$ and $f'(x) = \frac{1}{x} = x^{-1}$, so $f'(1) = 1$.
+      2. **Find the curvature.** Differentiate $f'(x) = x^{-1}$ once more and evaluate at $x_0 = 1$:
          $$f''(x) = -x^{-2} = -\frac{1}{x^2}, \qquad f''(1) = -1.$$
-      3. Substitute into $T_2(x) = f(x_0) + f'(x_0)(x - x_0) + \frac{1}{2}f''(x_0)(x - x_0)^2$:
+      3. **Build the quadratic.** Substitute into $T_2(x) = f(x_0) + f'(x_0)(x - x_0) + \frac{1}{2}f''(x_0)(x - x_0)^2$:
          $$T_2(x) = (x - 1) - \frac{1}{2}(x - 1)^2.$$
-      4. Evaluate at $x = 1.2$ (so $x - 1 = 0.2$):
+      4. **Evaluate at the target.** Plug in $x = 1.2$, so $x - 1 = 0.2$:
          $$T_2(1.2) = 0.2 - \frac{1}{2}(0.2)^2 = 0.2 - 0.02 = 0.18.$$
 
       Compare with $\ln(1.2) \approx 0.1823$: the error drops from $0.0177$ (linear) down to $0.0023$ (quadratic).
@@ -175,9 +177,9 @@ knowledge_points:
     title: "Approximate a surface with a plane"
     key_prereqs: [gradients, dot-product, partial-derivatives]
     tldr: |
-      - For a multivariable function $f(\mathbf{x})$, the first-order Taylor approximation is $T_1(\mathbf{x}) = f(\mathbf{x}_0) + \nabla f(\mathbf{x}_0)\cdot(\mathbf{x} - \mathbf{x}_0)$.
-      - Geometrically, $T_1$ is the tangent plane touching the surface at $\mathbf{x}_0$ with the same slopes in every input direction.
-      - Each partial derivative multiplies its own coordinate displacement $\delta_i = x_i - x_{0,i}$.
+      - For a function with several inputs, zooming in on a point makes its surface look like a flat plane.
+      - Multiply each input's partial derivative by how far that input moved, add them up via the dot product, and add the starting height.
+      - That gives the tangent plane matching the surface's height and slopes in every direction.
     explain: |
       ### The tangent plane at a point
 
@@ -224,14 +226,14 @@ knowledge_points:
     worked: |
       Build the first-order Taylor approximation of $f(x, y) = x^2 + 2xy + y^3$ at $\mathbf{x}_0 = (1, 2)$ and estimate $f(1.1, 1.9)$.
 
-      1. Evaluate $f$ at $(1, 2)$:
+      1. **Find the height.** Evaluate $f$ at $(1, 2)$:
          $$f(1, 2) = 1^2 + 2(1)(2) + 2^3 = 1 + 4 + 8 = 13.$$
-      2. Compute the partial derivatives and evaluate the gradient at $(1, 2)$:
+      2. **Find the gradient.** Compute both partial derivatives and evaluate at $(1, 2)$:
          $$\frac{\partial f}{\partial x} = 2x + 2y = 6 \text{ at } (1, 2), \qquad \frac{\partial f}{\partial y} = 2x + 3y^2 = 14 \text{ at } (1, 2).$$
          So $\nabla f(1, 2) = (6, 14)$.
-      3. Write $T_1(x, y)$ with $\delta_x = x - 1$ and $\delta_y = y - 2$:
+      3. **Build the tangent plane.** Combine the height and gradient dot product with $\delta_x = x - 1$ and $\delta_y = y - 2$:
          $$T_1(x, y) = 13 + 6(x - 1) + 14(y - 2).$$
-      4. Evaluate at $(1.1, 1.9)$, where $\boldsymbol{\delta} = (0.1, -0.1)$:
+      4. **Evaluate at the target.** Plug in $(1.1, 1.9)$, where $\boldsymbol{\delta} = (0.1, -0.1)$:
          $$T_1(1.1, 1.9) = 13 + 6(0.1) + 14(-0.1) = 13 + 0.6 - 1.4 = 12.2.$$
 
       The exact value is $f(1.1, 1.9) = 1.21 + 4.18 + 6.859 = 12.249$, so $T_1$ is within $0.049$.
@@ -247,10 +249,9 @@ knowledge_points:
     title: "Approximate a surface with a quadratic"
     key_prereqs: [gradients, dot-product, partial-derivatives]
     tldr: |
-      - The Hessian collects all $n^2$ second-order partial derivatives of $f$ at $\mathbf{x}_0$.
-      - The second-order Taylor polynomial adds $\frac{1}{2}\sum_{i=1}^{n}\sum_{j=1}^{n}\frac{\partial^2 f}{\partial x_i\,\partial x_j}(\mathbf{x}_0)\,\delta_i\delta_j$.
-      - For smooth functions the mixed partials are equal, so the two $(i, j)$ and $(j, i)$ cross terms combine and cancel the $\frac{1}{2}$.
-      - Computing all $n^2$ second partials becomes impractical when $n$ is large.
+      - A surface can bend along each input axis and twist when two inputs move together.
+      - Differentiating every partial derivative a second time gives a grid of second-order partial derivatives (called the Hessian) that captures all of that local bending.
+      - Adding those quadratic terms makes the approximation much closer nearby, but the number of second partials grows as the square of the input count, which is too large for modern models.
     explain: |
       ### Second partial derivatives and the Hessian
 
@@ -303,13 +304,12 @@ knowledge_points:
     worked: |
       Build the second-order Taylor approximation of $f(x, y) = x^2 + 2xy + y^3$ at $(1, 2)$ and estimate $f(1.1, 1.9)$.
 
-      1. From Step 3, $f(1, 2) = 13$, $\frac{\partial f}{\partial x} = 2x + 2y = 6$ at $(1, 2)$ and $\frac{\partial f}{\partial y} = 2x + 3y^2 = 14$ at $(1, 2)$.
-      2. Differentiate those first partials again to get the second-order partial derivatives at $(1, 2)$:
+      1. **Reuse the height and gradient.** From Step 3, $f(1, 2) = 13$, $\frac{\partial f}{\partial x} = 2x + 2y = 6$ at $(1, 2)$ and $\frac{\partial f}{\partial y} = 2x + 3y^2 = 14$ at $(1, 2)$.
+      2. **Find the second partials.** Differentiate those first partials again and evaluate at $(1, 2)$:
          $$\frac{\partial^2 f}{\partial x^2} = \frac{\partial}{\partial x}(2x + 2y) = 2, \qquad \frac{\partial^2 f}{\partial x\,\partial y} = \frac{\partial}{\partial x}(2x + 3y^2) = 2, \qquad \frac{\partial^2 f}{\partial y^2} = \frac{\partial}{\partial y}(2x + 3y^2) = 6y = 12 \text{ at } (1, 2).$$
-      3. Substitute into the two-variable $T_2$ formula with $\delta_x = x - 1$ and $\delta_y = y - 2$:
-         $$T_2(x, y) = 13 + 6\delta_x + 14\delta_y + \frac{1}{2}(2)\delta_x^2 + 2\delta_x\delta_y + \frac{1}{2}(12)\delta_y^2$$
+      3. **Build the quadratic.** Substitute into the two-variable $T_2$ formula with $\delta_x = x - 1$ and $\delta_y = y - 2$ and simplify the $\frac{1}{2}$ factors:
          $$T_2(x, y) = 13 + 6\delta_x + 14\delta_y + \delta_x^2 + 2\delta_x\delta_y + 6\delta_y^2.$$
-      4. Evaluate at $(1.1, 1.9)$, where $\delta_x = 0.1$ and $\delta_y = -0.1$:
+      4. **Evaluate at the target.** Plug in $(1.1, 1.9)$, where $\delta_x = 0.1$ and $\delta_y = -0.1$:
          $$T_2(1.1, 1.9) = 13 + 0.6 - 1.4 + 0.01 - 0.02 + 0.06 = 12.25.$$
 
       The exact value is $f(1.1, 1.9) = 12.249$. Adding the quadratic terms cuts the error from $0.049$ down to $0.001$: because $x^2 + 2xy$ is quadratic, $T_2$ matches it exactly, and expanding $y^3 = (2 + \delta_y)^3 = 8 + 12\delta_y + 6\delta_y^2 + \delta_y^3$ leaves only the cubic term $\delta_y^3 = (-0.1)^3 = -0.001$.
