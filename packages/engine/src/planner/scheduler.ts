@@ -1127,11 +1127,24 @@ function packWeekday(
       .filter(({ activity }) => activity.kind === 'review')
       .flatMap(({ activity }) => dimensionKeysForExercises(activity.exerciseIds)),
   );
+  const remediationReviewDimensions = new Set(
+    candidates.flatMap(({ activity, remediation }) =>
+      remediation && activity.kind === 'review'
+        ? dimensionKeysForExercises(activity.exerciseIds)
+        : [],
+    ),
+  );
   const multistepReviewDimensions = new Set<string>();
   for (const candidate of candidates.filter(({ activity }) => activity.kind === 'multistep')) {
     if (selectedMultisteps >= SCHEDULER_CONFIG.multistep.maxPerSession) break;
     const dimensionKeys = dimensionKeysForExercises(candidate.activity.exerciseIds);
-    if (dimensionKeys.some((key) => selectedReviewDimensions.has(key))) continue;
+    if (
+      dimensionKeys.some(
+        (key) => selectedReviewDimensions.has(key) || remediationReviewDimensions.has(key),
+      )
+    ) {
+      continue;
+    }
     if (reviewMinutes + candidate.adjustedMinutes > reviewCap) continue;
     if (add(candidate)) {
       selectedMultisteps += 1;
@@ -1148,12 +1161,15 @@ function packWeekday(
     .filter(({ candidate }) => candidate.activity.kind === 'review')
     .flatMap((entry) => {
       const originalExerciseIds = entry.candidate.activity.exerciseIds;
-      const exerciseIds = originalExerciseIds.filter((exerciseId) => {
-        const exercise = content.exercisesById.get(exerciseId);
-        return (
-          !exercise || !multistepReviewDimensions.has(`${exercise.concept}/${exercise.dimension}`)
-        );
-      });
+      const exerciseIds = entry.candidate.remediation
+        ? originalExerciseIds
+        : originalExerciseIds.filter((exerciseId) => {
+            const exercise = content.exercisesById.get(exerciseId);
+            return (
+              !exercise ||
+              !multistepReviewDimensions.has(`${exercise.concept}/${exercise.dimension}`)
+            );
+          });
       if (exerciseIds.length === 0) return [];
       const keptRatio = exerciseIds.length / originalExerciseIds.length;
       const candidate =
@@ -1575,6 +1591,7 @@ function packWeekday(
 
   const otherCandidates = candidates
     .filter((candidate) => !['review', 'learn'].includes(candidate.activity.kind))
+    .filter((candidate) => candidate.activity.kind !== 'multistep')
     .sort((left, right) => right.score - left.score);
   for (const candidate of otherCandidates) add(candidate);
 

@@ -8,6 +8,7 @@ import { parseCourses } from '../course/load.js';
 import type { ContentIndex } from '../course/types.js';
 import { initialMastery } from '../memory/types.js';
 import {
+  buildRemedialReviewActivityForConcept,
   buildReviewActivityForConcept,
   explainReviewSelection,
   multistepIdOf,
@@ -267,6 +268,43 @@ it('trims a due review to dimensions not tested by a selected multistep', () => 
     Math.ceil(
       fullReview.plannedMinutes * (review.exerciseIds.length / fullReview.exerciseIds.length),
     ),
+  );
+});
+
+it('preserves a not-due remediation review and skips an overlapping multistep', () => {
+  const content = parseCourses(fixtureFiles, { validate: true });
+  const multistep = content.multisteps[0];
+  expect(multistep).toBeDefined();
+  if (!multistep) throw new Error('Fixture multistep was not indexed');
+  const topics = [...new Set(multistep.parts.map(({ concept }) => concept))];
+  const now = new Date('2026-01-01T12:00:00.000Z');
+  const futureDueAt = new Date('2026-01-03T12:00:00.000Z').toISOString();
+  const baseState = multistepState(content, topics);
+  const state = {
+    ...baseState,
+    cards: baseState.cards.map((card) =>
+      card.conceptId === 'derivatives' ? { ...card, dueAt: futureDueAt } : card,
+    ),
+    remediationFlags: [{ conceptId: 'linear-models', targetPrereqId: 'derivatives' }],
+  };
+  const remediationReview = buildRemedialReviewActivityForConcept(
+    state,
+    content,
+    now,
+    'derivatives',
+  );
+  const plan = planSession(state, content, now, 300);
+  const plannedRemediationReview = plan.activities.find(
+    (activity) =>
+      activity.kind === 'review' &&
+      remediationReview?.exerciseIds.some((id) => activity.exerciseIds.includes(id)),
+  );
+
+  expect(state.cards.find((card) => card.conceptId === 'derivatives')?.dueAt).toBe(futureDueAt);
+  expect(remediationReview).toBeDefined();
+  expect(plan.activities.filter((activity) => activity.kind === 'multistep')).toHaveLength(0);
+  expect(plannedRemediationReview?.exerciseIds).toEqual(
+    expect.arrayContaining(remediationReview?.exerciseIds ?? []),
   );
 });
 
