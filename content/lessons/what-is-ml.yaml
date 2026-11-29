@@ -1,28 +1,30 @@
 concept: what-is-ml
 version: 3
 objective: |
-  **Goal:** explain what machine learning is and how it differs from writing a rule by hand, name the pieces a computer needs to learn a rule by itself (a model with weights, a loss and training), and see how Machine Learning Foundations builds those pieces and how the same pieces can teach a robot.
+  **Goal:** explain how machine learning uses data or experience, and identify the roles of inputs, weights, predictions, loss and rewards in different learning tasks.
 where_this_fits: |
   ### What is machine learning?
 
-  Machine learning is a way of getting a computer to do a task by learning a rule from examples, instead of having a person write the rule. We show it examples along with the answers they should give, and it adjusts its rule until its answers come as close to those as it can.
+  Machine learning is the process of using data or experience to improve how a computer performs a task. In one common kind, we give it examples with known answers and fit a rule that can make predictions on new inputs.
 
-  Why is that useful? Some tasks have a rule we can write down, like turning metres into centimetres. But nobody can write the exact rule that prices a house from its details, or that turns a camera image into the movement a robot arm should make. What we often do have is lots of examples, such as past house sales. Machine learning turns those examples into a rule.
+  Why is that useful? Some tasks have a rule we can write down, like turning metres into centimetres. Other tasks, such as estimating a house price or telling whether a photo shows a cat, are hard to capture in a rule by hand. Past sales and photos whose contents we already know give us examples to learn from.
 knowledge_points:
   - id: ml-what-it-is
     key_prereqs: []
     title: "Learn a rule from examples"
 
     tldr: |
-      - Machine learning means a computer finds a rule from examples whose answers we know.
-      - The rule has adjustable numbers called weights, and learning means choosing them so the rule fits the examples.
+      - Supervised learning means fitting a rule to examples with known answers.
+      - Our rule has an adjustable number called a weight. We choose it so the rule fits the examples.
       - The chosen rule can then give answers for new examples it has never seen.
     explain: |
       ### Three sales and three possible rules
 
-      Let's start with a simple house-price problem. Here are three past sales: a 50 m² (square metre) house sold for £150k (£150,000), an 80 m² house for £240k and a 100 m² house for £300k. In the picture, each sale is a dot, with area along the bottom and price up the side.
+      A **model** is a mathematical rule that takes an input and gives an output. In the price model, a **weight** is an adjustable number the model multiplies by an input. Here that weight controls how much each square metre adds to the predicted price.
 
-      Each line is a possible rule of the form
+      The dots show three past sales: a 50 m² (square metre) house sold for £150k (£150,000), an 80 m² house for £240k and a 100 m² house for £300k.
+
+      Each line follows the form
 
       $$\text{price}=w\times\text{area},$$
 
@@ -62,25 +64,25 @@ knowledge_points:
       </svg>
       ```
 
-      ### Models, weights and targets
+      ### Learning from known answers
 
-      In machine learning, the rule the computer learns from the examples is called a **model**. A model contains adjustable numbers called **weights**, like $w$ here, and learning means choosing their values. When each example comes with its correct answer, that answer is called the **target**, and learning from such examples is called **supervised learning**. Here each house's sale price is its target.
+      **Supervised learning** fits a model to examples that pair inputs with known outputs. The known output is the **target**, also called the **label**. Here the input is area and the target is the sale price.
 
       Be careful not to think that the computer just memorises the examples. A list of past sales could only answer for those three houses, but the rule price $=3\times$ area also prices a 70 m² house it has never seen, at £210k. The examples choose the rule, and the rule is what we use.
 
       ### When no line fits exactly
 
-      Real sales rarely sit exactly on one line. Suppose a fourth house, of 60 m², sold for £190k. Here are each line's misses, the prediction minus the sale price:
+      Real sales rarely sit exactly on one line. Suppose a fourth house, of 60 m², sold for £190k. For each sale, subtract its price from the prediction. The last column shows the miss on the new sale.
 
-      | Weight $w$ | Misses on 50, 80, 100 and 60 m² |
-      | --- | --- |
-      | $2$ | −50, −80, −100, −70 |
-      | $3$ | 0, 0, 0, −10 |
-      | $4$ | +50, +80, +100, +50 |
+      | Weight $w$ | 50 m² | 80 m² | 100 m² | 60 m² |
+      | --- | --- | --- | --- | --- |
+      | $2$ | −50 | −80 | −100 | −70 |
+      | $3$ | 0 | 0 | 0 | −10 |
+      | $4$ | +50 | +80 | +100 | +50 |
 
-      None of the three weights makes every miss 0, but $w=3$ keeps them closest to 0, so it's still the one we'd pick. Real models have thousands of weights, though, so the computer needs a way to choose them without a person checking a picture by eye.
+      None of the three weights makes every miss 0, but $w=3$ keeps them closest to 0. Models with thousands of weights need a way to compare predictions without asking a person to inspect every line.
     worked: |
-      Let's learn the weight $w$ in price $=w\times$ area from the first three sales, which a line fits exactly, so we can check the answer. Area is in m² and price in thousands of pounds. Learning repeats one cycle: predict, compare with the target, and adjust.
+      Let's try one update to the weight $w$ in price $=w\times$ area. We'll predict and compare on the first sale, adjust once, then check whether that weight fits the other two sales. Area is in m² and price is in thousands of pounds.
 
       1. **Guess a weight and predict.** We have to start somewhere, so we try $w=2$ on the 50 m² house.
          $$2\times50=100$$
@@ -88,16 +90,13 @@ knowledge_points:
       2. **Compare with the target.** The house sold for 150, so we subtract that from the prediction to get the miss.
          $$100-150=-50$$
 
-      3. **Adjust the weight.** The miss is negative, so the prediction is too low, and a larger $w$ gives a larger prediction, so we raise $w$ to the next whole number, 3.
+      3. **Adjust the weight.** The prediction is too low. Raising $w$ by 1 adds 50 to the prediction for this 50 m² house, exactly what we need to reach 150.
          $$3\times50=150$$
 
-      4. **Check the second sale.** One house isn't enough, so we try the new weight on the 80 m² house, which sold for 240.
-         $$3\times80=240$$
+      4. **Check the other two sales before adjusting again.** The 80 m² and 100 m² houses sold for 240 and 300.
+         $$3\times80=240,\qquad 3\times100=300$$
 
-      5. **Check the third sale.** The 100 m² house sold for 300.
-         $$3\times100=300$$
-
-      All three predictions now match their sale prices, so $w=3$ is the learned weight. Here we chose each new value by eye. Later in this course, Machine Learning Foundations, we'll see how a computer decides which way to change a weight and by how much.
+      All three predictions match their sale prices, so we keep $w=3$. We could see the exact change needed here. Later we'll see how a computer works out an adjustment when no choice fits every sale.
     problems:
       - ml-what-it-is-basics
       - ml-fit-self-explain
@@ -112,22 +111,22 @@ knowledge_points:
 
     tldr: |
       - We write each house as numbers and combine them with weights to predict a price.
-      - A score called a loss measures how far the predictions miss the sale prices.
+      - A loss is a score that measures how poorly predictions match their targets.
       - Training repeatedly changes the weights to make that loss smaller.
     explain: |
       ### A house as a list of numbers
 
       So far we fitted one weight by trying values, but a real model has several measurements, each with its own weight, and thousands of sales. So what does a computer need to find all those weights by itself?
 
-      First, it needs each house written as numbers. Take a house with an area of 120 m², 3 bedrooms and an age of 20 years. We count the area in tens of square metres, so that it's a small number like the other two, and the house becomes the list $(12,3,20)$. A list of numbers like this is called a **vector**.
+      A **vector** is an ordered list of numbers. To describe a house of 120 m² with 3 bedrooms and an age of 20 years, put area first, then bedrooms, then age. Count area in tens of square metres to keep the arithmetic small: 120 m² is 12 tens, so the vector is $(12,3,20)$.
 
-      ### Weights turn the list into a price
+      ### Multiply each measurement by its weight
 
       Next, the model gives each measurement its own weight and adds up each measurement times its weight. This is called a **weighted sum**. We call the measurements $x_1,x_2,x_3$ and their weights $w_1,w_2,w_3$, where the small number says which measurement it is and $w_1x_1$ means $w_1$ times $x_1$. Then
 
       $$\text{prediction}=w_1x_1+w_2x_2+w_3x_3.$$
 
-      With weights $(25,10,-1)$, each ten square metres adds £25k, each bedroom adds £10k and each year of age takes off £1k. Combine those contributions to price the house:
+      With weights $(25,10,-1)$, every group of ten square metres adds £25k. Each bedroom adds £10k and each year of age takes off £1k. Add those contributions to predict the price.
       $$
       \begin{aligned}
       \text{prediction}&=25\times12+10\times3-1\times20 &&\text{apply the weights}\\
@@ -137,11 +136,13 @@ knowledge_points:
       $$
       It actually sold for £330k.
 
-      ### Scoring the weights and improving them
+      ### Measure how well the predictions match
 
-      Then it needs a score. A **loss** is one number that grows as the predictions move further from the targets, and is 0 only when every prediction is exact. One simple loss adds up the sizes of all the misses, ignoring their signs. **Training** means changing the weights again and again so that the loss on the examples gets smaller.
+      A **loss** is a number that scores how poorly predictions match targets. One loss adds up the sizes of the misses, ignoring their signs. That loss is zero exactly when all predictions are correct.
 
-      For that, it must know which way to move each weight. A **derivative** measures how much one number changes when you nudge another, so it shows how the loss responds to each weight. **Gradient descent** uses it to nudge every weight so the loss falls, over and over. A **matrix**, a grid of numbers with one row per house, lets it make every prediction at once, and finally we test the trained model on houses it never saw.
+      **Training** is fitting a model to data. Here the computer repeatedly updates the weights to make the loss small.
+
+      Gradient descent updates each weight using its derivative, the slope that tells us how a small change to that weight affects the loss. Once training finishes, we score houses it never saw. That tells us whether the rule works beyond the sales used to choose its weights.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 470" aria-label="The seven steps of the house-price model in Machine Learning Foundations, from numbers and the weighted sum through matrices, loss, derivatives and gradient descent to test houses">
@@ -188,7 +189,7 @@ knowledge_points:
       </svg>
       ```
 
-      Each box in the diagram is a piece you'll meet in Machine Learning Foundations. Each piece helps the computer make, score or improve its predictions.
+      The diagram previews the tools we'll learn for making predictions and improving them.
     worked: |
       Let's follow the 120 m² house through the model and score the result. Its weights are £25k per ten square metres, £10k per bedroom and −£1k per year of age, which we write as $(25,10,-1)$, and it sold for £330k. We've simply picked these weights for now, because finding good ones is the job of training.
 
@@ -204,7 +205,7 @@ knowledge_points:
       4. **Compare with the target.** We subtract the sale price from the prediction.
          $$310-330=-20$$
 
-      The miss is −20, so the prediction is £20k too low. A loss grows with the size of misses like this, whatever their sign, and training changes the weights to push it towards 0. Here's what happens to the miss when we change one weight at a time, with the weights listed as (area, bedrooms, age):
+      The prediction is £20k too low. To see how the model responds to weight changes, try raising the area weight by 1 and by 2, then raise only the bedroom weight by 2 for a comparison. The weights are listed in area, bedrooms and age order.
 
       | Weights | Prediction | Miss |
       | --- | --- | --- |
@@ -213,7 +214,7 @@ knowledge_points:
       | $(27,\ 10,\ -1)$ | 334 | +4 |
       | $(25,\ 12,\ -1)$ | 316 | −14 |
 
-      Raising the area weight by 1 moves the prediction by 12, because area is recorded as 12, and a derivative measures this kind of response for the loss.
+      Raising the area weight by 1 moves the prediction by 12, because area is recorded as 12. For training, we'll measure how the loss responds to weight changes.
     problems:
       - ml-house-model-basics
       - ml-weight-self-explain
@@ -224,90 +225,64 @@ knowledge_points:
       - ml-why-new-houses
   - id: ml-to-robots
     key_prereqs: []
-    title: "Teach a robot the same way"
+    title: "From house prices to modern AI"
 
     tldr: |
-      - A robot uses a model to turn what it senses into its next movement.
-      - It can learn by copying a person's recorded movements, or by trial and error with a score called a reward.
-      - Either way, the model predicts, gets scored and changes its weights, just like the house model.
+      - Image classifiers and language models use weights to turn inputs into predictions.
+      - Training can compare those predictions with known targets and adjust the weights to lower the loss.
+      - In a game, reinforcement learning can teach a player to make moves that increase its total score.
     explain: |
-      ### From house prices to a robot arm
+      ### What changes when the input is an image?
 
-      What does a robot learning to pick up a cup have in common with a house-price model?
-
-      Both problems have the same pieces. A camera image is numbers too, one brightness for each tiny dot, or pixel. The diagram compares house prices with a robot learning to pick up a cup from recordings of a person steering it. The inputs and outputs change, but there's still a model with weights, a loss and a target, which is the movement the person made.
+      An **image classifier** is a model that predicts which category an image belongs to. An image is numbers too: in a black-and-white image, each tiny dot, or pixel, has a brightness. The model uses weights to turn those numbers into a prediction for categories such as cat and dog. The training target is the known category, also called a label.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" aria-label="The house-price problem and a robot learning to pick up a cup, side by side: each has an input, a model with weights, an output, a target and a loss">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" aria-label="House-price prediction and image classification side by side. House measurements go in and a price comes out; image pixels go in and a category comes out. Each model uses weights, and its loss compares the prediction with the known sale price or image label.">
         <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
           <text x="140" y="28" font-weight="700">House prices</text>
-          <text x="392" y="28" font-weight="700">Robot picking up a cup</text>
+          <text x="392" y="28" font-weight="700">Image classification</text>
           <rect x="12" y="44" width="616" height="40" rx="8" fill="#171717" fill-opacity="0" stroke="#d4d4d4"/>
           <text x="24" y="69" font-weight="700">Input</text>
           <text x="140" y="69">(area, bedrooms, age)</text>
           <path d="M352 64 H380" stroke="#737373" stroke-width="2"/>
-          <text x="392" y="69">camera image, joint angles</text>
+          <text x="392" y="69">image pixels</text>
           <rect x="12" y="94" width="616" height="40" rx="8" fill="#171717" fill-opacity="0" stroke="#d4d4d4"/>
           <text x="24" y="119" font-weight="700">Model</text>
           <text x="140" y="119">weighted sum</text>
           <path d="M352 114 H380" stroke="#737373" stroke-width="2"/>
-          <text x="392" y="119">neural network</text>
+          <text x="392" y="119">model with weights</text>
           <rect x="12" y="144" width="616" height="40" rx="8" fill="#171717" fill-opacity="0" stroke="#d4d4d4"/>
           <text x="24" y="169" font-weight="700">Output</text>
           <text x="140" y="169">a predicted price</text>
           <path d="M352 164 H380" stroke="#737373" stroke-width="2"/>
-          <text x="392" y="169">a predicted movement</text>
+          <text x="392" y="169">a predicted category</text>
           <rect x="12" y="194" width="616" height="40" rx="8" fill="#171717" fill-opacity="0" stroke="#d4d4d4"/>
           <text x="24" y="219" font-weight="700">Target</text>
           <text x="140" y="219">the real sale price</text>
           <path d="M352 214 H380" stroke="#737373" stroke-width="2"/>
-          <text x="392" y="219">the person's movement</text>
+          <text x="392" y="219">the known image label</text>
           <rect x="12" y="244" width="616" height="40" rx="8" fill="#171717" fill-opacity="0" stroke="#d4d4d4"/>
           <text x="24" y="269" font-weight="700">Loss</text>
           <text x="140" y="269">how far off the prices are</text>
           <path d="M352 264 H380" stroke="#737373" stroke-width="2"/>
-          <text x="392" y="269">how far off the movements are</text>
+          <text x="392" y="269">how poorly predictions fit labels</text>
         </g>
       </svg>
       ```
 
-      A model that controls a robot is called a **policy**. Its input is what the robot senses, and its output is what the robot does next. We train it with the same cycle as the house model: predict, measure the loss, change the weights.
+      A **language model** can use the text so far as input to predict what comes next. The next piece of text in a training example supplies the target. For both images and text, training uses a familiar cycle: make a prediction with the current weights, measure the loss and adjust the weights to reduce the loss.
 
-      ### Three ways to learn
+      ### Learn from patterns, scores or examples of moves
 
-      What tells the model how well it did depends on how we train it. Here are three ways to learn:
+      **Unsupervised learning** finds structure in data without known targets. Given news articles without labels, a model might put stories about football together because they use similar words, and put stories about elections in another group.
 
-      - **Supervised learning** uses examples with known answers, as with house prices.
-      - **Imitation learning** treats a person's recorded demonstrations as the answers, and then uses the supervised cycle.
-      - **Reinforcement learning** has no answers at all, only a score called a **reward** for how well each attempt went. The robot learns by trial and error to make the reward as large as possible.
+      **Reinforcement learning** trains a decision-maker, called an **agent**, to maximise its total **reward**, the sum of the scores it receives over time. The **environment** is what the agent acts on, such as a game. Each turn, the agent sees all or part of the current **state**, such as the position of its character, chooses a move and gets a reward. Paying points to unlock a door can be worthwhile if it leads to more points later.
 
-      Be careful not to think robots need a completely different kind of learning. Their models still predict, get scored and change their weights, so we learn that cycle first on house prices, where we can check it by hand.
-
-      ### What each course covers
-
-      | Course | What you'll work with |
-      | --- | --- |
-      | Machine Learning Foundations | Train and check a model that predicts house prices. |
-      | Deep Learning | Build neural networks, models made from many weighted sums. |
-      | Transformers and LLMs | See how large language models (LLMs) built with transformers learn to predict the next piece of text. |
-      | LLM Inference | See how a trained language model generates text faster. |
-      | Reinforcement Learning | Train a model by trial and error using rewards. |
-      | Mathematics for Machine Learning | Study the maths behind predictions, loss and probability. |
+      A **policy** is the rule the agent uses to choose an action from what it sees. For example, the policy can take the current game board as input and choose the next move as output. **Imitation learning** learns a policy from examples of how to act. One method, called **behavioral cloning**, uses a player's recorded moves as targets and fits the policy with supervised learning.
     worked: |
-      Let's go through one moment of the cup task. A person used a joystick to steer a robot arm to pick up a cup 200 times, and every moment was recorded. We'll take one moment and look only at the elbow joint.
+      We have 200 photos with captions and want to predict caption length. The model takes one photo's pixel values and predicts 6 words. The recorded caption has 10, so its target is 10 and its error is $6-10=-4$ words.
 
-      1. **Name the inputs.** The policy decides from what the robot senses at that moment, which is the camera image and the angles of its joints.
-
-      2. **Name the target.** The answer to copy is what the person did at that moment, which was to turn the elbow by 10° (degrees).
-
-      3. **Predict.** The policy is a neural network, the kind of model you'll build in Deep Learning. It outputs an elbow turn of 6°.
-
-      4. **Measure the miss.** As with house prices, we subtract the target from the prediction.
-         $$6-10=-4$$
-
-      5. **Train.** The policy's output was 4° too little. Training changes the network's weights to shrink misses like this one across all the recorded moments.
-
-      Copying demonstrations with this supervised cycle is called **behavioral cloning**.
+      The caption supplies the answer, just as the recorded price did for a house. That's what makes this supervised learning: the model gets feedback from a known target rather than from the rewards of a series of moves.
     problems:
       - ml-to-robots-basics
       - ml-robot-self-explain
@@ -317,8 +292,9 @@ knowledge_points:
       - ml-robot-sorter
 final: ml-explain
 summary: |
-  - Machine learning means a computer fits a rule, called a model, to examples instead of a person writing the rule, and learning means choosing the model's weights.
-  - The house model predicts with a weighted sum, $w_1x_1+w_2x_2+w_3x_3$, a loss scores how far its predictions are from the targets, and training changes the weights again and again to make the loss smaller.
-  - Machine Learning Foundations builds these pieces one lesson at a time. The same cycle of predicting, scoring and changing the weights can train a robot's policy, with a loss to shrink or a reward to grow.
+  - Machine learning uses data or experience to improve performance. In supervised learning, the examples come with known targets.
+  - The house model predicts with a weighted sum, $w_1x_1+w_2x_2+w_3x_3$. A loss scores how poorly its predictions match the targets, and training fits weights that make this loss small.
+  - Image classifiers and language models can use the same cycle: make predictions, measure loss against targets and adjust the weights.
+  - Unsupervised learning finds structure without targets. Reinforcement learning uses rewards from successive actions to learn a policy that aims for a high total reward.
 
   **Next:** The supervised learning lesson looks at the inputs, target, model and loss in a learning problem.

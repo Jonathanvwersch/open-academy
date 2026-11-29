@@ -6,14 +6,14 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: "What is machine learning?"
+    prompt: "Which description fits machine learning?"
     options:
       - id: a
         text: "Having a person write every rule by hand before the computer sees any examples."
         correct: false
-        feedback: "That is ordinary programming, the thing machine learning replaces when nobody knows the rule."
+        feedback: "That is a hand-written rule. In supervised learning, the examples help determine the rule."
       - id: b
-        text: "Fitting a rule to examples so the computer can make predictions for new inputs."
+        text: "Using data or experience to improve how a computer performs a task."
         correct: true
         feedback: "The rule, called a model, is chosen to fit the examples and then used on inputs it hasn't seen."
       - id: c
@@ -23,8 +23,8 @@ exercises:
       - id: d
         text: "Letting the computer pick any output for each input without looking at past examples."
         correct: false
-        feedback: "Machine learning depends on examples: they are what the rule is fitted to."
-    solution: "Machine learning fits a rule, the model, to examples so it can make predictions on new inputs."
+        feedback: "In supervised learning, past examples pair inputs with known targets so the model can learn from them."
+    solution: "Machine learning uses data or experience to improve performance on a task. A house-price model, for example, learns from past sales and can then predict prices for new houses."
   - id: ml-fit-self-explain
     lesson_only: true
     dimension: conceptual
@@ -63,9 +63,9 @@ exercises:
     prompt: "Which task is a good fit for machine learning rather than hand-written rules?"
     options:
       - id: a
-        text: "Recognising whether a camera image contains a cup"
+        text: "Recognising whether a photo shows a cat"
         correct: true
-        feedback: "Nobody can write down which pixels make a cup, so the rule has to be learned from examples."
+        feedback: "Cats can appear in many poses and settings, so a fixed rule about particular pixels would miss many of them."
       - id: b
         text: "Converting a length in metres to centimetres"
         correct: false
@@ -81,7 +81,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: "Addition is an exact rule you can write down."
-    solution: "Nobody can write down which pixels make a cup, so we learn the rule from labelled images. The other tasks have exact rules already."
+    solution: "Recognising a cat is hard to write as a fixed rule, so we can learn the pattern from labelled photos. The other tasks have exact rules already."
   - id: ml-learns-from
     dimension: conceptual
     type: mc
@@ -381,24 +381,24 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: "What stays the same when machine learning is applied to harder robot tasks?"
+    prompt: "A team switches from predicting house prices to training an image classifier on labelled photos. What part of its approach can it keep?"
     options:
       - id: a
-        text: "The cycle: a model with weights, a score for how well it did, and training that improves that score."
+        text: "Predict with the model, measure its loss, and update its weights."
         correct: true
-        feedback: "The inputs and outputs change, and the score may be a loss or a reward, but the model, score and training cycle carry over."
+        feedback: "Both models use weights to make predictions and can learn by lowering a loss measured against targets."
       - id: b
-        text: "The house measurements and sale prices, which are reused as inputs and targets for robots."
+        text: "Use house measurements as inputs and sale prices as targets."
         correct: false
-        feedback: "Robot tasks use their own inputs, such as camera images, and their own targets."
+        feedback: "The image task uses pixels as inputs and category labels as targets."
       - id: c
-        text: "The model's output, which stays the same whatever the robot sees or is asked to do."
+        text: "Predict a number in pounds for each example the model sees."
         correct: false
-        feedback: "A model should respond to its input rather than return one fixed prediction."
+        feedback: "A price prediction is in pounds. The new model predicts which category a photo belongs to."
       - id: d
-        text: "A hand-written action rule, which a person keeps the same for every robot situation."
+        text: "Write a rule by hand and leave it fixed while scoring it."
         correct: false
-        feedback: "Learning uses examples and training rather than one fixed hand-written rule."
+        feedback: "The training examples help determine the weights, so the rule changes during training."
     solution: "The learning cycle stays the same: a model has weights, a loss measures its mistakes, and training changes the weights to lower the loss."
   - id: ml-robot-self-explain
     lesson_only: true
@@ -407,158 +407,158 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: "In the worked example, why is the miss $6-10=-4$ what training works to bring towards 0?"
+    prompt: "In the caption-length worked example, why is the miss $6-10=-4$ useful for training?"
     options:
       - id: a
-        text: "It measures how far the policy's elbow turn is from the person's, which is what the loss scores."
+        text: "It shows the gap between the predicted and recorded lengths, which contributes to the loss."
         correct: true
         feedback: "Like the price gap for a house, it is the mistake the weights are changed to reduce."
       - id: b
-        text: "It is the turn the policy should output next time, so the robot should now turn the elbow by 4°."
+        text: "It is the model's new target, so the next prediction should be 4 words."
         correct: false
         category: misunderstood_definition
-        feedback: "The target is the person's 10°; the −4 is how far the prediction missed it."
+        feedback: "The target is the recorded length of 10 words. The negative miss shows the prediction fell short."
       - id: c
-        text: "It measures how far the cup is from the robot's hand, so shrinking it moves the hand closer."
+        text: "It measures the change in length since the model's previous prediction for the photo."
         correct: false
         category: misunderstood_definition
-        feedback: "It compares two elbow turns, the predicted and the demonstrated, not positions in the scene."
+        feedback: "The subtraction compares the current prediction with the recorded length."
       - id: d
-        text: "It changes the camera image and joint angles until they agree with the recorded demonstration."
+        text: "It tells us how many words to remove from the caption to match the prediction."
         correct: false
         category: incorrect_reasoning
-        feedback: "The inputs are recorded data and stay fixed; training changes the network's weights."
-    solution: "The −4 is the difference between the policy's prediction and the target, the person's movement. The loss scores gaps like this, and training changes the weights to shrink them, just as with house prices."
+        feedback: "The recorded caption stays fixed. Training changes the model's weights to improve its predictions."
+    solution: "The miss shows that the prediction is 4 words too short. The loss scores gaps like this, and training changes the weights to lower the loss across the photos."
   - id: ml-robot-target
     dimension: conceptual
     type: mc
     role: check
     difficulty: 1
     est_minutes: 1
-    prompt: "A robot learns to pick up a cup from recorded human demonstrations. In supervised-learning terms, what is the target?"
+    prompt: "A model learns to tell cats from dogs using photos that people have labelled. What is the training target for a photo?"
     options:
       - id: a
-        text: "The movement the person made at each moment"
+        text: "The cat or dog label assigned to the photo"
         correct: true
-        feedback: "The demonstrated movement is the answer the policy is trained to reproduce."
+        feedback: "The known label is the answer the model is trained to predict."
       - id: b
-        text: "The camera image at each moment"
+        text: "The pixel values that make up the photo"
         correct: false
         category: misunderstood_definition
-        feedback: "That's an input: what the robot sees when it decides."
+        feedback: "The pixel values are the input the model uses to make a prediction."
       - id: c
-        text: "The cup the robot is picking up"
+        text: "The category the model predicts for the photo"
         correct: false
         category: misunderstood_definition
-        feedback: "The cup is part of the scene, not a number the model predicts."
+        feedback: "The prediction is the model's output and can disagree with the known label."
       - id: d
-        text: "The loss after training is done"
+        text: "The loss the model gives on the photo"
         correct: false
         category: misunderstood_definition
-        feedback: "The loss compares the model's movement with the target."
-    solution: "The target is the movement demonstrated by the person."
+        feedback: "The loss is computed by comparing the model's prediction with the label."
+    solution: "The target is the recorded label for the photo, either cat or dog."
   - id: ml-which-week
     dimension: conceptual
     type: mc
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: "Which course focuses on training a robot by letting it try actions and score how well each attempt went?"
+    prompt: "A program tries different moves in a video game. The game adds or removes points after moves, and the program learns to finish with a higher score. Which approach is it using?"
     options:
       - id: a
-        text: "Reinforcement Learning"
+        text: "Reinforcement learning"
         correct: true
-        feedback: "Reinforcement learning uses rewards to score attempts."
+        feedback: "The point changes are rewards. The program learns which moves yield a high total over the game."
       - id: b
-        text: "Deep Learning"
+        text: "Unsupervised learning"
         correct: false
         category: misunderstood_definition
-        feedback: "Deep Learning focuses on building and training neural networks."
+        feedback: "Unsupervised learning finds patterns in data without targets. Here the program interacts with a game and learns from rewards."
       - id: c
-        text: "Machine Learning Foundations"
+        text: "Imitation learning"
         correct: false
         category: misunderstood_definition
-        feedback: "Machine Learning Foundations focuses on learning from examples with known answers."
+        feedback: "Imitation learning uses recorded moves to learn how to act. Here the program tries moves itself."
       - id: d
-        text: "Transformers and LLMs"
+        text: "Writing a rule by hand"
         correct: false
         category: misunderstood_definition
-        feedback: "Transformers and LLMs focuses on language models."
-    solution: "Reinforcement Learning teaches how to use rewards to learn from trial and error."
+        feedback: "With a fixed hand-written rule, the program would follow the same strategy without learning from the points it gets."
+    solution: "The program is using reinforcement learning. It acts in the game and learns from rewards to improve its total score."
   - id: ml-why-houses
     dimension: conceptual
     type: mc
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: "Why does a course aimed at robotics start with house prices?"
+    prompt: "Why is fitting a one-weight house-price model by hand useful for understanding how an image classifier learns?"
     options:
       - id: a
-        text: "The house model uses the same cycle as a robot policy, with numbers small enough to check by hand"
+        text: "It shows how comparing predictions with known targets guides changes to weights."
         correct: true
-        feedback: "Model, loss and training carry over; only the inputs and outputs grow."
+        feedback: "Both examples fit weights by measuring loss against known targets."
       - id: b
-        text: "Robots are trained on house data, so the house model is the first part of every robot policy"
+        text: "It shows how to find weights once and reuse them unchanged for a different task."
         correct: false
         category: misunderstood_definition
-        feedback: "They're trained on robot data; only the method is shared."
+        feedback: "The image classifier needs weights suited to its own data and task. The training approach carries over."
       - id: c
-        text: "House prices are a harder problem than robotics, so mastering them first makes robots easy"
+        text: "It shows how the same recorded inputs and targets can train both models."
         correct: false
         category: incorrect_reasoning
-        feedback: "They're chosen because they are simpler."
+        feedback: "House measurements and sale prices train the price model. The classifier needs photos and category labels."
       - id: d
-        text: "Robots don't use a loss, so the course needs a separate problem where a loss can be taught"
+        text: "It shows that a loss can guide training only when the target is a number."
         correct: false
         category: misunderstood_definition
-        feedback: "They do: behavioral cloning measures how far the robot's movement is from the demonstrated one."
-    solution: "House prices make the model, loss and training cycle small enough to check by hand, and the same cycle trains a robot policy."
+        feedback: "An image classifier can also use a loss to score predictions against category labels."
+    solution: "The one-weight example makes the link between the target, loss and weight changes easy to see. That link also guides training for a classifier with many weights."
   - id: ml-robot-sorter
     dimension: transfer
     type: mc
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A robot learns to sort red and blue blocks from human demonstrations. Its camera image is the input. Which pairing correctly describes its target and loss?"
+    prompt: "A spam filter learns from emails that people have marked as spam or legitimate. It reads the email text. Which pairing correctly describes its target and loss?"
     options:
       - id: a
-        text: "Target: the demonstrated bin; loss: how wrong the chosen bin is"
+        text: "Target: the recorded label; loss: how poorly the prediction fits the label"
         correct: true
-        feedback: "The person's choice is the answer to copy, and the loss scores how far the robot's choice is from it."
+        feedback: "The recorded label is the answer to predict, and the loss scores how poorly the prediction matches it."
       - id: b
-        text: "Target: the camera image; loss: how wrong the chosen bin is"
+        text: "Target: the email text; loss: how poorly the prediction fits the label"
         correct: false
-        feedback: "The camera image is the input; the demonstrated bin is the answer to copy."
+        feedback: "The model reads the email text as its input and tries to predict the recorded label."
       - id: c
-        text: "Target: the demonstrated bin; loss: the number of recorded images"
+        text: "Target: the recorded label; loss: the number of emails in the data"
         correct: false
-        feedback: "Counting images does not measure how wrong a prediction is."
+        feedback: "The number of emails does not tell us how well the predictions match their labels."
       - id: d
-        text: "Target: the adjustable weights; loss: the number of recorded images"
+        text: "Target: the model's weights; loss: the number of emails in the data"
         correct: false
-        feedback: "Weights are adjusted during training, not copied as targets; the loss measures prediction mistakes."
-    solution: "The target is the demonstrated choice of bin, just as the house target is the known sale price. The loss must measure mistakes in the predicted choice, not the amount of data."
+        feedback: "Weights are the numbers training adjusts. The loss measures how poorly predictions match targets."
+    solution: "The target is the recorded category, spam or legitimate. The loss scores how poorly the filter's prediction matches that category."
   - id: ml-explain
     dimension: conceptual
     type: explain
     role: core
     difficulty: 2
     est_minutes: 4
-    prompt: "A robot model takes camera images and joint angles and predicts a movement; human demonstrations provide target movements. Explain what machine learning means here, what the loss measures, and what training changes."
+    prompt: "A model takes an article's text and predicts how many minutes it takes to read. Each training article comes with a recorded reading time. Explain what machine learning means here, what the loss measures, and what training changes."
     rubric:
       - id: r1
-        criterion: Define machine learning as fitting a rule to examples.
+        criterion: Explain that supervised learning fits a rule for predicting reading time from examples with recorded times.
         weight: 1
         required: true
       - id: r3
-        criterion: Explain that the loss measures how far the predicted movement is from the demonstrated movement.
+        criterion: Explain that the loss scores how far predicted reading times miss the recorded times.
         weight: 1
         required: true
       - id: training
         criterion: Explain that training changes the model's weights to make that loss smaller.
         weight: 1
         required: true
-    exemplar: "Machine learning fits a movement rule to the human examples. The loss measures how far the predicted movement is from the demonstrated movement. Training changes the model's weights to make that loss smaller."
+    exemplar: "Here, machine learning fits a rule for predicting reading time from articles with recorded times. The loss scores how far the predicted times miss those targets. Training changes the model's weights to make the loss smaller."
   - id: ml-recall-rule-say
     dimension: conceptual
     type: explain
@@ -622,14 +622,14 @@ exercises:
     prompt: In one or two sentences, what does a loss measure in a house-price model, and what does training do?
     rubric:
       - id: loss
-        criterion: Explain that a loss grows as the predictions move further from the targets.
+        criterion: Explain that the loss scores how far the predicted prices miss the sale prices.
         weight: 1
         required: true
       - id: training
         criterion: Explain that training repeatedly changes the weights to make the loss on the examples smaller.
         weight: 1
         required: true
-    exemplar: A loss measures how far predictions miss the targets, growing as the misses grow. Training changes the weights again and again to make this loss smaller.
+    exemplar: The house-price loss scores how far predictions miss known sale prices. Training repeatedly changes the weights to lower this loss on the examples.
   - id: ml-recall-house-contrast
     dimension: conceptual
     type: mc
@@ -676,17 +676,17 @@ exercises:
     knowledge_point: ml-to-robots
     difficulty: 1
     est_minutes: 1
-    prompt: In one or two sentences, what is a robot's policy, and what are its input and output?
+    prompt: In one or two sentences, what is a game-playing agent's policy? What does it take as input and produce as output in a board game?
     rubric:
       - id: policy
-        criterion: Explain that a policy is a model that controls a robot.
+        criterion: Explain that a policy is the rule the agent uses to choose an action.
         weight: 1
         required: true
       - id: input-output
-        criterion: Explain that its input is what the robot senses and its output is what it does next.
+        criterion: Explain that the board position is its input and the chosen move is its output.
         weight: 1
         required: true
-    exemplar: A policy is a model that controls a robot. It takes what the robot senses as input and outputs what the robot does next.
+    exemplar: A policy is the rule the agent uses to choose an action. It takes the current board position and outputs a move.
   - id: ml-recall-robots-contrast
     dimension: conceptual
     type: mc
@@ -694,21 +694,21 @@ exercises:
     knowledge_point: ml-to-robots
     difficulty: 1
     est_minutes: 0.5
-    prompt: A robot learns to pick up a cup from 200 recordings of a person steering it with a joystick. Which kind of learning is this?
+    prompt: A game-playing program studies 200 recorded games. For each board position, it uses the move a skilled player made as the answer to predict. Which kind of learning is this?
     options:
       - id: a
         text: Imitation learning
         correct: true
-        feedback: Imitation learning treats a person's recorded demonstrations as the answers, then uses the supervised cycle.
+        feedback: The program fits a policy using a person's recorded moves as targets.
       - id: b
         text: Reinforcement learning
         correct: false
-        feedback: Reinforcement learning has no recorded answers. It learns by trial and error from a reward for each attempt.
+        feedback: Reinforcement learning learns from rewards received after actions, aiming for a high total over many steps.
       - id: c
         text: Writing a rule by hand
         correct: false
-        feedback: A hand-written rule comes from a person and is never fitted to the recordings.
-    solution: The recorded movements are the answers the robot copies, which is imitation learning.
+        feedback: A person would specify the strategy directly when writing a rule by hand. Here the program learns it from recorded games.
+    solution: This is imitation learning because the program learns a policy using another player's moves as targets.
   - id: ml-recall-robots-contrast2
     dimension: conceptual
     type: mc
@@ -716,18 +716,18 @@ exercises:
     knowledge_point: ml-to-robots
     difficulty: 1
     est_minutes: 0.5
-    prompt: A robot learns by trial and error. What tells it how well an attempt went?
+    prompt: A game-playing agent learns through reinforcement learning. What does the game give the agent after a move to help it learn?
     options:
       - id: a
-        text: A recorded movement to copy
+        text: A recorded move to copy
         correct: false
-        feedback: Recorded movements are the answers in imitation learning, which copies a person's demonstrations.
+        feedback: Recorded moves can serve as targets in imitation learning.
       - id: b
-        text: A reward score for the attempt
+        text: A reward for that step
         correct: true
-        feedback: Reinforcement learning scores each attempt with a reward and learns to make it as large as possible.
+        feedback: A reward gives feedback at a step. The goal is a high cumulative reward over many steps.
       - id: c
         text: A weight inside its model
         correct: false
-        feedback: Weights are the numbers training changes. They give no score for an attempt.
-    solution: Reinforcement learning scores attempts with rewards and learns to increase them.
+        feedback: Weights are numbers inside a model. The game gives a separate reward signal.
+    solution: The game gives the agent a reward after it acts. The agent learns to choose moves that increase its total reward over time.

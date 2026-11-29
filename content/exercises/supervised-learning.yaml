@@ -24,7 +24,7 @@ exercises:
           id: c,
           text: "Learning by trial and error, guided by a reward score.",
           correct: false,
-          feedback: "That is reinforcement learning: it learns from rewards, not from known correct answers.",
+          feedback: "That describes reinforcement learning, where an agent receives rewards for its actions.",
         }
       - {
           id: d,
@@ -169,19 +169,31 @@ exercises:
     role: diagnostic
     difficulty: 1
     est_minutes: 1
-    prompt: "A human controls a robot arm and records 100 camera images together with the movement commands sent to the arm. A model learns to predict those commands from each image so that the robot can repeat the task. In supervised learning, what are the recorded movement commands?"
+    prompt: "A support team keeps 100 customer messages and records which department handled each one. A model reads the messages and learns to predict which department should handle them. In supervised learning, what are the recorded department names?"
     options:
       - { id: a, text: "The targets (labels)", correct: true }
-      - { id: b, text: "The inputs", correct: false, category: misunderstood_definition }
+      - {
+          id: b,
+          text: "The inputs",
+          correct: false,
+          category: misunderstood_definition,
+          feedback: "The message text is the input the model reads. The department name is the outcome it learns to predict.",
+        }
       - {
           id: c,
           text: "The reward",
           correct: false,
           category: misunderstood_definition,
-          feedback: "The examples provide the actions to copy, not scores for how well the robot performed. The recorded actions are targets.",
+          feedback: "The recorded department gives the known answer for a message. A reward would score the result of an action.",
         }
-      - { id: d, text: "The model parameters", correct: false, category: misunderstood_definition }
-    solution: "The camera images are the inputs. The human's recorded movement commands are the targets that the model learns to predict."
+      - {
+          id: d,
+          text: "The model parameters",
+          correct: false,
+          category: misunderstood_definition,
+          feedback: "Parameters are adjustable numbers inside the model. The department names are fixed outcomes in the training data.",
+        }
+    solution: "The messages are the inputs. The recorded department names are the targets the model learns to predict."
   - id: sl-classify-vs-regress
     dimension: conceptual
     type: mc
@@ -194,10 +206,10 @@ exercises:
       - { id: a, text: "Deciding whether an email is spam", correct: true }
       - {
           id: b,
-          text: "Predicting how far a robot gripper moves to the right, in metres",
+          text: "Predicting a server's response time in milliseconds",
           correct: false,
           category: misunderstood_definition,
-          feedback: "The target is a measured distance rather than a category, so this is regression.",
+          feedback: "Response time is a numerical quantity, so this is regression.",
         }
       - { id: c, text: "Choosing which of 10 objects is in an image", correct: true }
       - {
@@ -207,7 +219,7 @@ exercises:
           category: misunderstood_definition,
           feedback: "Battery life in minutes is a measured quantity rather than a category label. Classify tasks by the form of the output, not by the fact it is a prediction.",
         }
-    solution: "Spam status and object identity are category labels, so predicting them is classification. Position and battery life are numerical measurements, so predicting them is regression."
+    solution: "Spam status and object identity are category labels, so predicting them is classification. Response time and battery life are numerical quantities, so predicting them is regression."
   - id: sl-review-ingredients
     dimension: conceptual
     type: mc
@@ -944,14 +956,14 @@ exercises:
     prompt: In one or two sentences, what are the input and target in a supervised prediction problem?
     rubric:
       - id: input
-        criterion: Explain that the input is what we know when making a prediction.
+        criterion: Explain that the input contains the features the model uses to make a prediction.
         weight: 1
         required: true
       - id: target
-        criterion: Explain that the target is the answer we want, known for every example in the dataset.
+        criterion: Explain that the target is the known outcome the model is trained to predict.
         weight: 1
         required: true
-    exemplar: The input is what we know when making a prediction, such as a house's size. The target is the answer we want, such as its sale price, known for each example in the dataset.
+    exemplar: The input contains the features the model uses, such as a house's size. The target is the known outcome the model is trained to predict, such as a recorded sale price.
   - id: slp-recall-parts-contrast
     dimension: conceptual
     type: mc
@@ -1113,7 +1125,7 @@ exercises:
         criterion: Explain that these examples are new to the model, like the future examples it will predict.
         weight: 1
         required: true
-    exemplar: Held-back examples are only scored and play no part in choosing the model's parameters. They are new to the model, like future examples, so their score is a fair guide to its performance.
+    exemplar: Held-back examples are scored after fitting the model and play no part in choosing its parameters. If they are similar to future examples, their score estimates how well the model will do on those new examples.
   - id: slp-recall-new-data-contrast
     dimension: conceptual
     type: mc

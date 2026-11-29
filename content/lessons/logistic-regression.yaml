@@ -12,9 +12,9 @@ recap:
 where_this_fits: |
   ### What is logistic regression?
 
-  Logistic regression is a model that answers a yes-or-no question by giving the probability that the answer is yes. Like linear regression, it multiplies inputs by weights and adds them up, but then it squeezes that total into a number between 0 and 1.
+  Logistic regression is a model that estimates the probability of label 1 given the input by applying a function called the sigmoid to a weighted sum of the inputs plus a bias. The sigmoid turns any score into a number strictly between 0 and 1.
 
-  Why do we need it? Many useful questions have two answers: will this house sell within a month, is this email spam, is the robot's path blocked? Linear regression predicts an amount, and an amount such as $-3$ or $7$ can't be a probability. So we need a new last step for the model, a new loss that checks a probability against what happened, and a training step that uses them.
+  This lets us estimate how likely an email is to be spam, a transaction to be fraudulent, or a house to sell within a month. A weighted sum alone can give a score like $-3$ or $7$, outside the range of probabilities. We'll turn that score into a probability, then use a loss to check how much probability the model gave to what actually happened.
 knowledge_points:
   - id: lr-classification
     key_prereqs: [linear-regression, probability-basics, supervised-learning]
@@ -33,7 +33,7 @@ knowledge_points:
 
       ### A score from one input
 
-      Let's use one input, $x$, the number of viewings a house had in its first week. The picture shows six houses. The three with 1, 2 and 3 viewings didn't sell within a month, so they sit on the line for label 0. The three with 5, 6 and 7 viewings did, so they sit on the line for label 1. The blue line, which we'll build next, uses the same vertical axis for its score.
+      Let's use the number of viewings in the first week as input $x$. The picture marks actual labels on two horizontal guides. Houses with 1, 2 and 3 viewings sit on the label 0 guide because they didn't sell within a month. Houses with 5, 6 and 7 sit on the label 1 guide. The blue line uses the vertical scale for a different quantity, the score.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" aria-label="Six houses plotted by the number of viewings in the first week. The houses with 1, 2 and 3 viewings sit on the line for label 0, not sold, and the houses with 5, 6 and 7 viewings sit on the line for label 1, sold within a month. The blue line is the score z equals x minus 4. It gives the house with 6 viewings a score of 2, above 1, and the house with 2 viewings a score of minus 2, below 0">
@@ -78,7 +78,7 @@ knowledge_points:
 
       $$z=wx+b.$$
 
-      Here $x$ is the input, $w$ is its weight and $b$ is the bias. With several inputs we add one weighted term for each, $z=w_1x_1+w_2x_2+\dots+b$, where $x_j$ is the $j$th input and $w_j$ is its weight. For now we'll pick $w=1$ and $b=-4$ by hand, so the score is $z=x-4$, the blue line. The last step shows how training adjusts them.
+      Here $x$ is the input, $w$ is its weight and $b$ is the bias. With several inputs, use $z=w_1x_1+w_2x_2+\dots+b$, with $x_j$ the $j$th input and $w_j$ its weight. For now, pick $w=1$ and $b=-4$ so the score rises by one per viewing and crosses zero at four viewings. We'll train the parameters later.
 
       ### Why a score is not yet an answer
 
@@ -105,25 +105,23 @@ knowledge_points:
     title: "Turn a score into a probability"
 
     tldr: |
-      - A function called the sigmoid squeezes any score into a number between 0 and 1.
-      - That number is the model's probability that the answer is yes.
-      - To decide, we predict yes when the probability is at least one half.
+      - The sigmoid gives a probability above 0 and below 1, whatever score goes in.
+      - Logistic regression uses that number as the estimated probability that the answer is yes.
+      - A decision threshold is a cutoff. At or above the cutoff, we answer yes.
     explain: |
       ### Squeezing a score between 0 and 1
 
-      Our scores can be any number, but a probability must lie between 0 and 1. So we need a function that turns any score into a number in that range, with bigger scores giving bigger numbers.
-
-      The **sigmoid** is a smooth S-shaped function that does this. It takes any number $z$ and gives a number strictly between 0 and 1:
+      The **sigmoid** maps a real score $z$ to a number strictly between 0 and 1:
 
       $$\sigma(z)=\frac{1}{1+e^{-z}}.$$
 
-      The Greek letter $\sigma$ (sigma) is the sigmoid's name, and $e\approx2.718$ is the number from the derivatives lesson. When $z$ is large, $e^{-z}$ is close to 0, so $\sigma(z)$ is close to 1. When $z$ is very negative, $e^{-z}$ is huge, so $\sigma(z)$ is close to 0. At $z=0$, $e^{0}=1$, so $\sigma(0)=1/2$.
+      The Greek letter $\sigma$ (sigma) names this smooth, increasing S-shaped function, and $e\approx2.718$ is the number from the derivatives lesson. When $z$ is large, $e^{-z}$ is close to 0, so $\sigma(z)$ is close to 1. When $z$ is very negative, $e^{-z}$ is huge, so $\sigma(z)$ is close to 0. At $z=0$, $e^0=1$, so $\sigma(0)=1/2$.
 
-      **Logistic regression** is the model that works out the score and then passes it through the sigmoid. Its output, $p=\sigma(wx+b)$, is the model's probability that the label is 1. Training with the loss in the next step is what makes these probabilities good estimates.
+      **Logistic regression** estimates $P(y=1\mid x)$, the probability of label 1 for an example with features $x$. Read the bar $\mid$ as "given". The estimate is $p=\sigma(w\cdot x+b)$, with weight vector $w$ and bias $b$. For one feature, the dot product is just $wx$.
 
       ### Three houses on the curve
 
-      The green curve is the sigmoid, with the score along the bottom and the probability up the side. Here are three houses the model has yet to see. Their viewing counts match some of the earlier houses, so we can use the same score rule $z=x-4$:
+      The green curve is the sigmoid. Read scores along the bottom and probabilities up the side. The dashed line marks a decision cutoff at $0.5$, which we'll use after computing the probabilities. The new houses have the same viewing counts as some of the earlier houses:
 
       - 2 viewings: score $-2$, probability $0.12$, so a sale is unlikely.
       - 4 viewings: score $0$, probability $0.5$, so the model can't tell.
@@ -159,7 +157,7 @@ knowledge_points:
 
       ### From a probability to a decision
 
-      To decide, we compare the probability with a **threshold**, usually $0.5$: predict label 1 if $p\ge0.5$, and label 0 otherwise. Because $\sigma(0)=0.5$, this is the same as predicting 1 whenever the score is at least 0.
+      A **decision threshold** is a cutoff $t$ that turns the estimated probability into a label: predict 1 if $p\ge t$ and 0 otherwise. A common choice is $t=0.5$. Since $\sigma(0)=0.5$, this choice predicts 1 exactly when the score is at least 0.
 
       Be careful not to read a decision as certainty. When the model predicts that the house with 6 viewings will sell, it still gives a $1-0.88=0.12$ chance that it won't. The probability keeps that doubt.
     worked: |
@@ -168,7 +166,7 @@ knowledge_points:
       1. **Work out $e^{-z}$.** The sigmoid needs $e$ raised to minus the score.
          $$e^{-2}\approx0.135.$$
 
-         If the score is $-\ln4$, we can get an exact value for this first move: the inverse rule from the derivatives lesson gives $e^{-z}=e^{\ln4}=4$.
+         For comparison, a different score, $-\ln4$, makes this first step exact: the inverse rule gives $e^{-z}=e^{\ln4}=4$. Return to $z=2$ for the house with 6 viewings.
 
       2. **Put it into the sigmoid.** Dividing 1 by $1+e^{-z}$ gives a number between 0 and 1.
          $$p=\frac{1}{1+0.135}\approx0.88.$$
@@ -189,17 +187,18 @@ knowledge_points:
     title: "Measure how wrong a probability is"
 
     tldr: |
-      - A good loss looks at the probability the model gave to what actually happened.
-      - Binary cross-entropy takes minus the natural log of that probability.
+      - Binary cross-entropy takes minus the natural log of the probability assigned to the observed label.
       - So a probability near 1 costs almost nothing, and a confident wrong answer costs a lot.
     explain: |
-      ### What a good loss should do
+      ### The loss for the observed label
 
-      To train the model we need a loss. A prediction is now a probability, so a good loss should look at the probability the model gave to what actually happened. If that probability is near 1, the loss should be near 0. If it is near 0, the model was confidently wrong, and the loss should be large.
+      For a binary label, **binary cross-entropy** is minus the natural logarithm of the probability the model assigns to the actual label. That probability is the label's **likelihood** under the model, so the loss is also called negative log-likelihood. If $p$ is the probability of label 1 and $y$ is the actual label, the loss is
 
-      ### Minus the log of the probability of what happened
+      $$L=-\left[y\ln p+(1-y)\ln(1-p)\right].$$
 
-      The natural logarithm, $\ln$, does this when we put a minus sign in front. We met it in the derivatives lesson: $\ln1=0$, and $\ln q$ falls without limit as $q$ shrinks towards 0. The red curve shows $-\ln q$, where $q$ is the probability the model gave to the observed label.
+      ### How the loss responds to confidence
+
+      The natural logarithm $\ln$ is zero at 1 and falls without limit as its input shrinks towards 0. The minus sign gives confident mistakes a large loss. The picture compares that penalty with squared error, which cannot exceed 1 for probabilities.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" aria-label="Loss against the probability given to the true label, from 0 to 1. The red curve, minus ln of that probability, is 0 at probability 1 and climbs steeply as the probability falls towards 0, with losses of 0.13 at 0.88, 0.69 at 0.5 and 2.13 at 0.12. The grey dashed curve, squared error, is never more than 1">
@@ -228,11 +227,7 @@ knowledge_points:
       </svg>
       ```
 
-      **Binary cross-entropy** is the loss that takes minus the natural log of the probability the model gave to the observed label. With $p$ the model's probability of label 1 and $y$ the observed label, it is
-
-      $$L=-\left[y\ln p+(1-y)\ln(1-p)\right].$$
-
-      Only one of the two terms is ever used. Substitute each label to see which probability the loss uses:
+      The actual label tells us which term survives. When $y=1$, the factor $1-y$ is zero. When $y=0$, the factor $y$ is zero.
       $$
       \begin{aligned}
       y=1:\quad L&=-[1\ln p+0\ln(1-p)] &&\text{substitute label one}\\
@@ -254,7 +249,7 @@ knowledge_points:
 
       ### Why not squared error?
 
-      For a probability, the squared error $(p-y)^2$ can never be more than 1, as the grey dashed curve shows. A sold house given $p=0.01$ costs $0.98$, not much more than the $0.25$ for an unsure $p=0.5$. Cross-entropy charges $4.61$ and keeps climbing, so confident mistakes cost the most.
+      The grey curve shows squared error $(p-y)^2$, which can't exceed 1 for a probability. A sold house given $p=0.01$ costs $0.98$, compared with $0.25$ at $p=0.5$. Cross-entropy charges $4.61$ and keeps climbing. Logs also turn a product into a sum: for independent examples, adding the log losses is equivalent to taking minus the log of the model's probability for all the observed labels together.
     worked: |
       Let's work out the loss for the new house with 2 viewings, which sold, so $y=1$. The sigmoid gave it $p=\sigma(-2)\approx0.119$.
 
@@ -313,7 +308,29 @@ knowledge_points:
       </svg>
       ```
 
-      At score $0$, where $p=0.5$, the orange line shows a slope of $-0.5$. A small nudge checks this: raising the score from $0$ to $0.1$ lowers the loss from $0.69$ to $0.64$. At score $2$, where $p=0.88$, the slope is only $-0.12$. In both cases the slope is $p-1$, the probability minus the label. Working out the derivative, which we'll skip here, shows that this holds for every score and for label 0 too, so
+      At score $0$, where $p=0.5$, the orange line shows a slope of $-0.5$. Raising the score from $0$ to $0.1$ lowers the loss from $0.69$ to $0.64$. At score $2$, where $p=0.88$, the slope is $-0.12$. Both slopes are $p-1$, the probability minus the label.
+
+      First find how the probability changes with the score.
+
+      $$
+      \begin{aligned}
+      \frac{dp}{dz} &= \frac{e^{-z}}{(1+e^{-z})^2} &&\text{differentiate the sigmoid}\\
+                    &= p(1-p) &&\text{recognise the two probability factors}
+      \end{aligned}
+      $$
+
+      Then multiply by the slope of the loss with respect to $p$. For label 1 the loss is $-\ln p$; for label 0 it is $-\ln(1-p)$.
+
+      $$
+      \begin{aligned}
+      \left.\frac{\partial L}{\partial z}\right|_{y=1} &= \frac{-1}{p}\,p(1-p) &&\text{multiply the slopes for label 1}\\
+                   &=p-1 &&\text{cancel }p\\
+      \left.\frac{\partial L}{\partial z}\right|_{y=0} &= \frac{1}{1-p}\,p(1-p) &&\text{multiply the slopes for label 0}\\
+                   &=p &&\text{cancel }1-p
+      \end{aligned}
+      $$
+
+      Both cases give
 
       $$\frac{\partial L}{\partial z}=p-y.$$
 
@@ -325,7 +342,7 @@ knowledge_points:
 
       $$\frac{\partial L}{\partial w}=(p-y)\,x,\qquad\frac{\partial L}{\partial b}=p-y.$$
 
-      With several inputs, the slope for each weight $w_j$ is $(p-y)\,x_j$.
+      With several inputs the score contains a term $w_jx_j$ for each feature. If only $w_j$ changes, that term changes at rate $x_j$. So its loss slope is $(p-y)x_j$.
 
       ### One gradient descent step
 
@@ -364,9 +381,9 @@ knowledge_points:
       - lr-gradient-transfer
 final: lr-explain-logistic-regression
 summary: |
-  - Binary classification predicts one of two labels, 0 or 1; logistic regression starts from a score $z=wx+b$, which can be any number.
-  - The sigmoid $\sigma(z)=1/(1+e^{-z})$ turns the score into the probability $p$ of label 1, and a threshold such as $p\ge0.5$ turns that into a decision.
-  - Binary cross-entropy, $L=-[y\ln p+(1-y)\ln(1-p)]$, is minus the log of the probability given to the observed label, so a correct decision can still have a loss.
-  - The slope of the loss is $p-y$ for the score and the bias, and $(p-y)x$ for each weight. Gradient descent subtracts each slope times the learning rate.
+  - Logistic regression models the probability of label 1 given input $x$ as $p=\sigma(w\cdot x+b)$. The sigmoid $\sigma(z)=1/(1+e^{-z})$ maps any real score to a number strictly between 0 and 1.
+  - A decision threshold $t$ turns that probability into a label: predict 1 if $p\ge t$ and 0 otherwise.
+  - For a binary label, binary cross-entropy is its negative log-likelihood, $L=-[y\ln p+(1-y)\ln(1-p)]$, using natural logarithms. A correct decision can still have a loss.
+  - The slope of the loss is $p-y$ for the score and bias, and $(p-y)x_j$ for the weight of input $x_j$. Gradient descent subtracts each slope times the learning rate.
 
   **Next:** Later lessons join many weighted scores like this one, each passed through a smooth function such as the sigmoid, to build neural networks.

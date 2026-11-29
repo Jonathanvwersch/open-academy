@@ -16,13 +16,13 @@ exercises:
         }
       - {
           id: b,
-          text: "To provide extra examples for each training update so the model can fit faster.",
+          text: "To give each training update more examples so the model fits faster.",
           correct: false,
           feedback: "Training examples, not held-out test examples, update the model.",
         }
       - {
           id: c,
-          text: "To choose settings and model versions by checking the test score after every training run.",
+          text: "To pick a model or setting by comparing test scores after training.",
           correct: false,
           feedback: "The validation set is used to select hyperparameters.",
         }
@@ -82,7 +82,7 @@ exercises:
         }
       - {
           id: b,
-          text: "A setting you choose before training, such as the learning rate, rather than one the model learns",
+          text: "A model or training setting chosen outside parameter fitting, such as a learning rate.",
           correct: true,
           feedback: "The learning rate is chosen before a fit, while weights are learned from training examples.",
         }
@@ -98,14 +98,14 @@ exercises:
           correct: false,
           feedback: "A prediction is an output, not a training setting.",
         }
-    solution: "A hyperparameter is a setting chosen outside the fitted model parameters and fixed before fitting."
+    solution: "A hyperparameter is a model or training setting chosen outside parameter fitting."
   - id: tts-leakage-basics
     dimension: conceptual
     type: mc
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: "What is data leakage?"
+    prompt: "Which situation is an example of data leakage?"
     options:
       - {
           id: a,
@@ -131,7 +131,7 @@ exercises:
           correct: false,
           feedback: "Different split sizes alone do not make held-out information affect training.",
         }
-    solution: "Data leakage is held-out information reaching the model beyond its set's job: validation or test data shaping the weights, or test data shaping the model choice. Choosing with validation errors is allowed."
+    solution: "Data leakage uses information where it should be unavailable. For example, using test data to choose a model leaks information into model selection. Choosing with validation errors is allowed."
   - id: tts-check-purpose
     dimension: conceptual
     type: mc
@@ -197,24 +197,24 @@ exercises:
     role: transfer
     difficulty: 2
     est_minutes: 2
-    prompt: "You have 60 demonstrations, each a complete recorded attempt in which a person remotely controls a robot to pick up and place an object. Each attempt contains 300 video frames, the individual camera pictures. How should you hold out data to test the robot on new attempts?"
+    prompt: "You have scans from 60 patients, one scan per patient. Each scan contains 300 slices. How should you hold out 20% of the data to test an image model on new patients?"
     options:
-      - { id: a, text: "Hold out 12 complete demonstrations out of the 60", correct: true }
+      - { id: a, text: "Hold out all slices from 12 of the 60 patients", correct: true }
       - {
           id: b,
-          text: "Hold out a random 20% of all frames",
+          text: "Hold out a random 20% of all scan slices",
           correct: false,
           category: misapplied_technique,
-          feedback: "Neighbouring pictures look almost identical. Splitting them can let the robot train on a picture almost identical to one used in the test.",
+          feedback: "Neighbouring slices can look almost identical. A random split can put slices from the same patient on both sides.",
         }
       - {
           id: c,
-          text: "Hold out the last 20% of pictures from every attempt",
+          text: "Hold out the last 20% of slices from every scan",
           correct: false,
           category: misapplied_technique,
-          feedback: "This still shares scenes and objects with training, and tests a different phase of the task.",
+          feedback: "This shares patients with training and only tests slices from one part of each scan.",
         }
-    solution: "Keep each complete demonstration in one set. Neighbouring pictures from the same attempt show nearly the same scene, so splitting them could let the robot train on a picture almost identical to a test picture. To test new objects rather than just new attempts, also keep all demonstrations of each object together."
+    solution: "Keep all slices from each patient in one set. Neighbouring slices can be nearly identical, so splitting them can make test performance look too good. If a patient has repeated scans, keep those scans together too."
   - id: tts-review-test-use
     dimension: conceptual
     type: mc
@@ -427,35 +427,35 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A robot learns to grasp objects from 60 recorded attempts involving 10 objects. You want to check how well it will grasp objects it has never seen. What should you hold out?"
+    prompt: "A speech recognition model learns from 60 recordings by 10 speakers. You want to check how well it recognises speech from new speakers. What should you hold out?"
     options:
       - {
           id: a,
-          text: "Several whole objects, keeping all their attempts out of training",
+          text: "Several speakers, keeping all their recordings out of training",
           correct: true,
         }
       - {
           id: b,
-          text: "Random attempts, while the same objects stay in training",
+          text: "Random recordings, while the same speakers stay in training",
           correct: false,
           category: misapplied_technique,
-          feedback: "The robot would still see those objects during training, so this does not test new objects.",
+          feedback: "The model would still hear those voices in training, so this does not test new speakers.",
         }
       - {
           id: c,
-          text: "The last few seconds of every attempt, after training on the rest",
+          text: "The last few seconds of every recording, after training on the rest",
           correct: false,
           category: misapplied_technique,
-          feedback: "Every object still appears in training, so this tests the end of familiar attempts, not new objects.",
+          feedback: "Every speaker still appears in training, so this tests the end of recordings from familiar voices.",
         }
       - {
           id: d,
-          text: "Random robot commands, while their objects stay in training",
+          text: "Random spoken words, while their speakers stay in training",
           correct: false,
           category: misapplied_technique,
-          feedback: "Holding out commands does not keep whole unseen objects separate from training.",
+          feedback: "Other recordings can still contain the same words from the same speakers. This split does not test new voices.",
         }
-    solution: "Hold out several whole objects and keep every attempt on them out of training. Then the test measures performance on objects the robot has not seen."
+    solution: "Hold out several speakers and keep every recording from them out of training. The test then estimates performance on voices the model has not heard."
   - id: ttsp-which-set-fit
     dimension: conceptual
     type: mc
@@ -911,9 +911,9 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A robot learns to pick up parcels from 60 recorded attempts, each containing 300 video frames, the individual camera pictures. Randomly assigning pictures puts neighbours from one attempt in both training and test. What is the risk when testing on new attempts, and how should you split?"
+    prompt: "An image model detects on-screen menus from 60 game clips, each containing 300 video frames. A random frame split can put neighbouring frames from the same clip in both training and test. What is the risk when testing on new clips, and how should you split?"
     options:
-      - { id: a, text: "Near-duplicate frames leak; hold out whole attempts", correct: true }
+      - { id: a, text: "Near-duplicate frames leak; hold out whole clips", correct: true }
       - {
           id: b,
           text: "Frames are independent; hold out random frames as before",
@@ -933,9 +933,9 @@ exercises:
           text: "Training needs more examples; duplicate the test frames",
           correct: false,
           category: incorrect_reasoning,
-          feedback: "Adding test frames to training would make the leakage worse; keep each attempt in one set.",
+          feedback: "Adding test frames to training would make the leakage worse; keep each clip in one set.",
         }
-    solution: "Neighbouring pictures look almost identical, so the model can effectively see test scenes during training. Keep each complete recorded attempt in one set to keep these related pictures together."
+    solution: "Neighbouring frames can look almost identical, so test frames may be too similar to frames the model trained on. Keep each complete clip in one set."
   - id: ttsp-why-training-average
     dimension: conceptual
     type: mc
@@ -1078,28 +1078,28 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: "In the worked example, why does training error rank the memoriser first while test error ranks the line model first?"
+    prompt: "In the worked example, why does training error rank the memoriser first while validation error ranks the line model first?"
     options:
       - id: a
-        text: "The memoriser stores the training prices, so only the test houses show how it handles houses it hasn't stored."
+        text: "The memoriser stores the training prices. The validation houses show how it handles prices it hasn't stored."
         correct: true
         feedback: "Its training error of 0 comes from storing those exact prices, which says nothing about other houses."
       - id: b
-        text: "The test houses are more expensive, so every model's squared errors are bound to be larger on them."
+        text: "The validation houses are more expensive, so both models must have larger squared errors on them."
         correct: false
         category: incorrect_reasoning
-        feedback: "The line model's test errors stay at 20; the memoriser's grow because it can only copy stored prices."
+        feedback: "The line model misses by 20 on each validation house. The memoriser misses by more because it can only copy stored prices."
       - id: c
-        text: "Test error uses a different loss from training error, so the two rankings are not comparable at all."
+        text: "Validation error uses a different loss from training error, so the two rankings aren't comparable."
         correct: false
         category: misunderstood_definition
-        feedback: "Both are the same average squared error; only the houses they are computed on differ."
+        feedback: "Training and validation both use mean squared error, calculated on different houses."
       - id: d
-        text: "Two test houses are too few to average, so the test ranking is a rounding effect and can be ignored."
+        text: "Two validation houses are too few to average, so the difference is a rounding effect."
         correct: false
         category: incorrect_reasoning
         feedback: "Two houses keep the picture small, but the memoriser's misses of 40 are real errors on unseen houses."
-    solution: "The memoriser is exact on training houses only because it stored their prices. The test houses were never stored, so they reveal that it prices new houses badly, while the line model stays within 20."
+    solution: "The memoriser is exact on training houses only because it stored their prices. On the validation houses it can only copy other prices and misses by more than the line model."
   - id: ttsp-splits-self-explain
     lesson_only: true
     dimension: conceptual
@@ -1197,14 +1197,14 @@ exercises:
     prompt: "In one or two sentences, what is test error, and what does it estimate?"
     rubric:
       - id: "first"
-        criterion: "Explain that test error is the average loss on examples the model was never trained on."
+        criterion: "Explain that test error is the average loss on examples held out from model fitting and selection."
         weight: 1
         required: true
       - id: "second"
         criterion: "Explain that it estimates error on new examples of the same kind."
         weight: 1
         required: true
-    exemplar: "Test error is the model's average loss on examples kept out of training. It estimates error on new examples of the same kind."
+    exemplar: "Test error is the model's average loss on examples held out from fitting and selection. It estimates error on new examples of the same kind."
   - id: "ttsp-recall-held-out-contrast"
     dimension: "conceptual"
     type: "mc"
@@ -1321,14 +1321,14 @@ exercises:
     prompt: "In one or two sentences, what is a hyperparameter, and how do we choose its value?"
     rubric:
       - id: "first"
-        criterion: "Explain that a hyperparameter is fixed before training and remains unchanged during training."
+        criterion: "Explain that a hyperparameter is a model or training setting chosen outside parameter fitting."
         weight: 1
         required: true
       - id: "second"
         criterion: "Explain that we train a model per setting and choose the setting with the lowest validation error."
         weight: 1
         required: true
-    exemplar: "A hyperparameter is a setting fixed before training that training leaves unchanged. We train one model per setting and keep the one with the lowest validation error."
+    exemplar: "A hyperparameter is a model or training setting chosen outside parameter fitting. We train a model for each candidate setting and keep the one with the lowest validation error."
   - id: "ttsp-recall-hyperparameters-contrast"
     dimension: "conceptual"
     type: "mc"
@@ -1350,7 +1350,7 @@ exercises:
         text: "The weight on an input"
         correct: true
         feedback: "Weights are parameters adjusted during training."
-    solution: "Gradient descent learns weights and bias. Hyperparameters are fixed for the training run."
+    solution: "Gradient descent learns weights and bias. Hyperparameters are settings chosen outside that fitting process."
   - id: "ttsp-recall-hyperparameters-contrast2"
     dimension: "conceptual"
     type: "mc"
@@ -1383,14 +1383,14 @@ exercises:
     prompt: "In one or two sentences, what is data leakage, and how does it usually affect held-out error?"
     rubric:
       - id: "first"
-        criterion: "Explain that leakage lets held-out examples shape the model beyond their job."
+        criterion: "Explain that leakage uses information at a stage where it should be unavailable, for example when test data influences training or model selection."
         weight: 1
         required: true
       - id: "second"
         criterion: "Explain that leakage usually makes held-out errors look too good."
         weight: 1
         required: true
-    exemplar: "Data leakage lets held-out examples shape the model beyond their assigned job. It usually makes held-out error look better than it should."
+    exemplar: "Data leakage occurs when information is used where it should be unavailable, such as using a test-set average to fill gaps in training data. It usually makes held-out error look better than it should."
   - id: "ttsp-recall-leakage-contrast"
     dimension: "conceptual"
     type: "mc"

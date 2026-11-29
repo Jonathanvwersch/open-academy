@@ -6,47 +6,45 @@ recap:
   - concept: gradients
     text: "The gradient $\\nabla f$ lists a function's slopes, one for each input. It points the way the function rises fastest, so $-\\nabla f$ points the way it falls fastest."
   - concept: loss-functions
-    text: "A loss is one number that measures how wrong a model's predictions are. For squared error, $(\\hat y-y)^2$, the slope with respect to the prediction is twice the error, $2(\\hat y-y)$."
+    text: "A loss is one number that scores how poorly predictions match targets. Write $\\hat y$ (y-hat) for the prediction and $y$ for the target. Squared error $(\\hat y-y)^2$ has slope $2(\\hat y-y)$ with respect to the prediction."
   - concept: linear-regression
     text: "A linear model predicts $\\hat y=w\\cdot x+b$. The list $x$ holds the inputs, $w$ holds their weights, and $b$ is the bias."
 where_this_fits: |
   ### What is gradient descent?
 
-  Gradient descent is a way of finding the lowest point of a function by taking small steps downhill, over and over. It's how most machine-learning models learn: the function is the model's loss, and each step nudges the weights so that the loss gets a little smaller.
+  Gradient descent tries to find a low point of a function by repeatedly subtracting a scaled copy of its gradient from the current point. The function needs slopes where we take steps. For model training, the function is the loss and the point holds the model's parameters. Think of the loss as height: a suitable update moves us to a lower height.
 
-  Why do we need it? For a simple curve, or a small linear model, algebra can find the lowest point, and we'll practise on those because they're easy to check. But most models have thousands of weights and no such formula. What we can always work out is the gradient where we're standing, and in the gradients lesson we saw that its opposite points downhill. Gradient descent turns that one fact into a way of reaching the bottom.
+  Why do we need it? For a simple curve, or a small linear model, algebra can find the lowest point. Many models have thousands of weights and no such formula. Gradient descent uses the gradient at the current point to decide where to try next.
 knowledge_points:
   - id: gd-downhill-update
     key_prereqs: [gradients, vectors, partial-derivatives]
     title: "Take one step downhill"
 
     tldr: |
-      - The gradient points the way the loss rises fastest, so the opposite way goes downhill fastest.
-      - Gradient descent takes a small step that way.
-      - A small positive number called the learning rate sets the size of each step.
-      - Repeating the step from wherever we land keeps lowering the loss.
+      - The gradient points uphill. Its opposite goes downhill fastest.
+      - Gradient descent multiplies the gradient by a positive learning rate and subtracts the result from the current point.
+      - At the same rate, a steeper slope gives a bigger step.
+      - A suitable rate lowers loss when the gradient is nonzero.
     explain: |
+      ### The update rule
+
+      **Gradient descent** seeks a low point of a function $f$ that has slopes where we move. It repeats this update:
+
+      $$\mathbf p_{\text{new}}=\mathbf p-\eta\,\nabla f(\mathbf p).$$
+
+      Here $\mathbf p$ is the current point and $\nabla f(\mathbf p)$ is the gradient there. The **learning rate** $\eta$ is the positive factor that scales the gradient. In model training, $f$ is the loss and $\mathbf p$ holds the model's **parameters**, such as its weights and bias. The update changes all coordinates together.
+
       ### Walking downhill
 
-      Imagine the loss as the height of the ground, with one direction for each weight. In the gradients lesson, we found that the gradient points the way the height rises fastest, so the opposite direction, $-\nabla f$, is the steepest way down.
+      Picture a landscape where height represents loss. With two weights, you can move along one ground direction for each. The gradient points the way height rises fastest, so $-\nabla f$ points the way it falls fastest.
 
       So the plan is to work out the gradient where we're standing, take a small step the opposite way, and repeat from wherever we land.
 
       ### One step on a bowl
 
-      Let's try one step on a simple landscape, the bowl-shaped function $f(x,y)=x^2+2y^2$, whose lowest point is $(0,0)$. For now, $x$ and $y$ are just its two inputs, the two directions we can move in. The picture shows it from above as a contour map. Each ring joins points at the same height, and the outer rings are higher.
+      Consider $f(x,y)=x^2+2y^2$, a bowl whose lowest point is $(0,0)$. In this example only, $x$ and $y$ name positions in the bowl. The map shows it from above. Each ring connects points at the same height; outer rings are higher.
 
-      We start at $P=(1.5,1)$, where the height is $4.25$. The bowl's slopes are $2x$ and $4y$. The whole gradient would jump right past the bottom, so we use a tenth of it:
-      $$
-      \begin{aligned}
-      \nabla f(P)&=(2\times1.5,\ 4\times1)=(3,4) &&\text{find the slopes}\\
-      0.1\,\nabla f(P)&=(0.3,0.4) &&\text{scale the gradient}\\
-      P-0.1\,\nabla f(P)&=(1.2,0.6) &&\text{subtract along the orange arrow}\\
-      f(1.2,0.6)&=1.2^2+2\times0.6^2=2.16 &&\text{check the lower height}\\
-      P+0.1\,\nabla f(P)&=(1.8,1.4) &&\text{add along the blue arrow}\\
-      f(1.8,1.4)&=1.8^2+2\times1.4^2=7.16 &&\text{check the higher height}
-      \end{aligned}
-      $$
+      At $P=(1.5,1)$ the height is $4.25$ and the gradient is $(3,4)$. Subtracting the whole gradient would cross both axes and land at $(-1.5,-3)$, higher up the bowl, so we'll use a tenth. Steepest descent needn't aim right at $(0,0)$: the coordinates don't shrink in the same proportion. The orange arrow shows subtraction and the blue arrow shows what happens if we add by mistake.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" aria-label="Contour map of the bowl x squared plus 2y squared seen from above, with rings at heights 2.16, 4.25 and 7.16 around the lowest point (0, 0). From P at (1.5, 1), height 4.25, the orange arrow subtracts a tenth of the gradient (3, 4) and lands at (1.2, 0.6), height 2.16. The blue arrow adds it instead and lands at (1.8, 1.4), height 7.16">
@@ -74,17 +72,9 @@ knowledge_points:
       </svg>
       ```
 
-      ### The update rule
-
-      **Gradient descent** takes small steps against the gradient. Here $\mathbf p$ is the point we're starting from. Its two entries give the coordinates in our example. Write one step as
-
-      $$\mathbf p_{\text{new}}=\mathbf p-\eta\,\nabla f(\mathbf p).$$
-
-      The Greek letter $\eta$ (eta) is the **learning rate**, a small positive number that sets the size of the step. On the bowl, $\mathbf p$ was $P$ and $\eta$ was $0.1$. When we train a model, $f$ is its loss and $\mathbf p$ holds its weights and bias, which together are called its **parameters**. One step changes them all at once.
-
       It helps to read the rule one input at a time. If an input's slope is positive, raising that input would raise the height, so the step lowers it. If the slope is negative, the step raises it.
 
-      Be careful with the minus sign. If we add $\eta\,\nabla f$ by habit, we follow the gradient uphill, like the blue arrow's climb to $7.16$.
+      Be careful with the minus sign. Adding instead follows the blue arrow to $(1.8,1.4)$, where the height is $7.16$.
     worked: |
       Let's work through that step on the bowl $f(x,y)=x^2+2y^2$, starting from $P=(1.5,1)$ with a learning rate of $\eta=0.1$.
 
@@ -117,16 +107,16 @@ knowledge_points:
     tldr: |
       - A small learning rate makes slow progress.
       - A learning rate that is too large jumps past the bottom and can make the loss grow.
-      - Steeper curves need smaller rates to stay safe.
+      - A steeper curve can need a smaller learning rate to keep the loss falling.
       - In practice we watch the loss after each step and pick a rate that keeps it falling.
     explain: |
-      ### Why the step size matters
+      ### Why the learning rate matters
 
       Why did we use a learning rate of only $0.1$? A bigger step might seem to reach the bottom sooner, so let's test that.
 
-      ### Three step sizes on one curve
+      ### Three learning rates on one curve
 
-      Along $y=0$ the bowl is just $x^2$. Write it as a loss $f(w)=w^2$, with $w$ standing for a weight. Its slope is $2w$, so one step gives
+      Along $y=0$ the bowl reduces to $x^2$. Rename the single weight $w$. Its loss $f(w)=w^2$ has slope $2w$, so one step gives
 
       $$
       \begin{aligned}
@@ -135,7 +125,7 @@ knowledge_points:
       \end{aligned}
       $$
 
-      So every step multiplies $w$ by $1-2\eta$. Each panel starts at $w=5$ and takes two steps.
+      So each step multiplies $w$ by $1-2\eta$. The diagram compares three rates, each starting from $w=5$ and taking two steps.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" aria-label="Three copies of the curve f of w equals w squared, each starting at w equals 5 and taking two steps. With learning rate 0.1 the steps creep down one side from 5 to 4 to 3.2. With 0.75 they jump across the bottom to minus 2.5, then back to 1.25, closer each time. With 1.25 they jump across to minus 7.5, then to 11.25, climbing higher each time. The third panel is drawn at half the scale">
@@ -187,7 +177,7 @@ knowledge_points:
 
       A step that jumps past the bottom **overshoots**. If each overshoot lands further away, training **diverges**.
 
-      ### The largest safe step size
+      ### Which rates reduce the loss?
 
       Each step multiplies $w$ by $1-2\eta$, so the distance from the bottom shrinks only if that multiplier lies between $-1$ and $1$. With $\eta$ positive, the multiplier is below $1$. For the other bound:
       $$
@@ -199,17 +189,22 @@ knowledge_points:
       $$
       Together, these give $0<\eta<1$.
 
-      Moving the bottom leaves this limit unchanged. For $L(w)=(w-3)^2$, expand the square to find its slope:
+      Find the slope of a shifted square with its bottom at $w=3$ to see whether the limit changes.
+
       $$
       \begin{aligned}
-      L(w)&=(w-3)^2=w^2-6w+9 &&\text{expand the square}\\
-      L'(w)&=2w-6 &&\text{take the slope term by term}\\
-      &=2(w-3) &&\text{factor out two}
+      L(w)&=(w-3)^2 \\
+          &=w^2-6w+9 &&\text{expand}\\
+      L'(w)&=2w-6 &&\text{differentiate}\\
+           &=2(w-3) &&\text{factor}\\
+      w_{\text{new}}-3&=w-\eta\,2(w-3)-3 &&\text{substitute the update}\\
+                      &=(1-2\eta)(w-3) &&\text{factor the signed distance}
       \end{aligned}
       $$
-      Now the same multiplier $1-2\eta$ applies to the offset $w-3$.
 
-      The limit depends on how steep the curve is. Along the other direction of our bowl, $2y^2$, the slope is $4y$:
+      The multiplier is unchanged, so the same limit applies.
+
+      A steeper curve can need a lower learning rate. At the same positive coordinate, the slope $4y$ from $2y^2$ is twice the slope of the squared curve:
       $$
       \begin{aligned}
       y_{\text{new}}&=y-\eta\times4y &&\text{subtract the scaled slope}\\
@@ -219,15 +214,15 @@ knowledge_points:
       \eta&<0.5 &&\text{divide by four}
       \end{aligned}
       $$
-      That's the limit for the whole bowl.
+      Both coordinates must get closer to zero, so the smaller bound, $0.5$, controls the whole bowl.
 
       ### Reading the loss curve
 
-      A **loss curve** plots the loss after each step. A small drop can come from a small learning rate or shallow slopes of the loss. If the rate is small, try a larger one and check that the loss still falls. If the loss rises, the rate is too large.
+      A **loss curve** plots the loss after each step. If the loss has been falling slowly from the start, try a modest increase in the learning rate and check the curve again. A rate that's too large can make the loss rise.
 
       Be careful not to mistake swapping sides for failure. At $\eta=0.75$, $w$ swaps sides, yet the loss falls every step. The warning sign is a loss that goes up.
     worked: |
-      Let's run two steps on $f(w)=w^2$, starting from $w=5$ with $\eta=0.75$, and watch what the loss does.
+      The middle panel crosses the bottom twice. Let's calculate why it still lowers the loss, starting from $w=5$ on $f(w)=w^2$ with $\eta=0.75$.
 
       1. **Find the multiplier.** Every step multiplies $w$ by $1-2\eta$, so we work that out first.
          $$1-2\eta=1-2\times0.75=-0.5.$$
@@ -259,7 +254,7 @@ knowledge_points:
       - A weight changes the loss only through the prediction it helps make.
       - With squared error, a weight's slope is twice the error times that weight's input.
       - The bias's slope is just twice the error.
-      - The error's sign says whether each one should move up or down.
+      - The sign of each slope tells us whether its parameter should go up or down.
     explain: |
       ### Where the slopes come from
 
@@ -267,9 +262,9 @@ knowledge_points:
 
       ### One model, one example
 
-      Take the smallest model, with one input $x$, one weight $w$ and a bias $b$, which predicts $\hat y=wx+b$. We start with $w=1$ and $b=1$, the grey line in the picture.
+      Take a model with one input $x$, one weight $w$ and a bias $b$. It predicts $\hat y=wx+b$. Start with $w=1$ and $b=1$.
 
-      Our one training example is the black dot, $x=2$ with true output $y=7$. The **error** $e$ is the prediction minus the true output, and the loss $L$ is its square:
+      Our training example has input $x=2$ and target $y=7$. The **error** $e$ is the prediction minus the target, and the loss $L$ is its square:
       $$
       \begin{aligned}
       \hat y&=1\times2+1=3 &&\text{predict}\\
@@ -320,13 +315,13 @@ knowledge_points:
       2ex&=2\times(-4)\times2=-16 &&\text{identify the exact slope}
       \end{aligned}
       $$
-      Nudging $b$ moves the prediction by the same amount as the nudge, so the bias's slope is just $2e$. For a model with several inputs, where $x_j$ is the $j$-th input and $w_j$ its weight, and $\partial L/\partial w_j$ means the slope of $L$ for $w_j$,
+      The exact weight slope multiplies two rates: the loss changes at rate $2e$ per unit of prediction, and the prediction changes at rate $x$ per unit of weight. For several inputs, use the matching $x_j$ for weight $w_j$. The bias changes the prediction one for one, since its term is $1\times b$. We write the two partial derivatives as
 
       $$\frac{\partial L}{\partial w_j}=2e\,x_j,\qquad\frac{\partial L}{\partial b}=2e.$$
 
-      Each of these slopes is one entry of the gradient $\nabla L$, so we call it that parameter's gradient. With several examples and a mean squared error loss, we average each slope over the examples.
+      Each slope is one component of the gradient vector. We call it a **parameter gradient**. With mean squared error, the loss is an average, so its slope is the average of the examples' slopes.
 
-      The error's sign sets which way $w$ moves:
+      With the same positive input $x=2$, the error's sign sets which way $w$ moves. A negative input would flip the sign of the weight's slope.
 
       | Example $(x,y)$ | $e$ | $\partial L/\partial w$ | $w$ moves |
       | --- | --- | --- | --- |
@@ -334,9 +329,9 @@ knowledge_points:
       | $(2,1)$ | $2$ | $8$ | down |
       | $(2,3)$ | $0$ | $0$ | not at all |
 
-      Be careful not to read the biggest slope as the most wrong weight. In a model with several inputs, every weight's slope contains the same error $e$, so the weight on the biggest input gets the biggest slope, even though the mistake belongs to the whole prediction.
+      Be careful not to read the biggest slope as the most wrong weight. For one example, all weight slopes share the same $2e$. A larger input in absolute value gives a larger slope in absolute value, even though the miss belongs to the whole prediction.
     worked: |
-      Let's take the step that turns the grey line into the orange one. The model is $\hat y=wx+b$, starting from $w=1$ and $b=1$, with the example $x=2$, $y=7$ and a learning rate of $\eta=0.05$.
+      The grey line in the diagram is our starting model $\hat y=wx+b$, with $w=1$ and $b=1$. Now we'll use the slopes we found for $x=2$, $y=7$ to calculate the new line and check the loss. Use $\eta=0.05$.
 
       1. **Predict.** We put the input into the model with the current weight and bias.
          $$\hat y=1\times2+1=3.$$
@@ -372,7 +367,7 @@ knowledge_points:
 
     tldr: |
       - Training repeats four moves: predict, measure the loss, find the slopes and update.
-      - The slopes change as the weights move, so we work them out again on every pass.
+      - The slopes change as the weights move, so work them out again each time round the loop.
       - With a group of examples, we average the slopes for each weight before updating.
       - When the loss barely falls, we may be near the bottom of a dip.
     explain: |
@@ -407,27 +402,19 @@ knowledge_points:
       </svg>
       ```
 
-      This cycle of predicting, measuring the loss, finding the slopes and updating is called a **training loop**. In our example the error halves on each pass, so the loss falls to a quarter, from $16$ to $4$ to $1$ to $0.25$.
+      This cycle of predicting, measuring the loss, finding the slopes and updating is called a **training loop**. Here a step changes the prediction by $-0.05(2ex^2+2e)=-0.5e$ when $x=2$. That halves the error, so the squared loss falls to a quarter, from $16$ to $4$ to $1$ to $0.25$.
 
       ### Work out the slopes again every pass
 
-      The slopes belong to the point where we're standing, and that point moves. After the first step:
-      $$
-      \begin{aligned}
-      e&=5-7=-2 &&\text{find the new error}\\
-      2ex&=2\times(-2)\times2=-8 &&\text{recalculate the weight slope}\\
-      2e&=2\times(-2)=-4 &&\text{recalculate the bias slope}
-      \end{aligned}
-      $$
-      The error and slopes have halved, so the steps get smaller near the bottom on their own. Reusing the first slopes would keep adding $2$ to the prediction: $3$, $5$, $7$, $9$, $11$. It would sail straight past $7$ and keep going.
+      Recalculate the slopes because they belong to the current point, which moves. Reusing the first slopes would keep adding $2$ to the prediction: $3$, $5$, $7$, $9$, $11$. It would sail straight past $7$ and keep going. The worked example shows how recalculating makes the second step smaller.
 
       ### When to stop
 
-      We stop after a fixed number of passes, or once a pass barely lowers the loss, say by under $0.1\%$. Be careful when the loss has fallen slowly from the start and is still high. If the weights and bias barely move, check the learning rate and the slopes of the loss with respect to the weights and bias. A small learning rate, shallow slopes, or both can explain why the weights and bias move so little.
+      We can stop after a fixed number of passes or when a pass lowers the loss by less than $0.1\%$ of its previous value. If the loss was high and barely fell from the start, check whether the learning rate kept the updates too small.
 
       ### Getting stuck in a dip
 
-      When the loss stops falling, have we found the lowest point? Not always. Gradient descent only sees the slope where it stands, so it walks into the nearest dip and stops wherever the slope is $0$, even if a deeper dip lies somewhere else.
+      When the loss stops falling, have we found the lowest point? Gradient descent uses the slope where it stands, so it can settle in a shallow dip even if a deeper dip lies elsewhere. Wherever the gradient is $0$, the update leaves the parameters unchanged.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" aria-label="A loss curve with two dips. Gradient descent starts on the right, its orange steps roll into the nearer, shallower dip on the right and stop there, where the slope is 0. The deeper dip on the left, the lowest point, is never reached">
@@ -450,7 +437,7 @@ knowledge_points:
       </svg>
       ```
 
-      This can't happen to our linear model. Its squared-error loss is a bowl in $w$ and $b$, so any point where the slopes are all $0$ is as low as it gets. For losses with several dips, a common fix is to train from a few different starting points and keep whichever ends lowest.
+      For a linear model, moving in any fixed direction in parameter space changes each error linearly. Squaring those errors and adding gives a curve that bends upwards or stays flat. So if all slopes are zero, no direction leads to a lower loss. For losses with several dips, try different starting points and see which run ends lowest.
     worked: |
       Let's run the second pass of the loop by hand. The model is still $\hat y=wx+b$, with the example $x=2$, $y=7$ and $\eta=0.05$, and the first pass left us with $w=1.8$ and $b=1.4$.
 
@@ -476,7 +463,7 @@ knowledge_points:
       $$
       The loss falls from $4$ to $1$.
 
-      Here is the same loop in Python, running four passes. In Python, `**` means "to the power of", `range(1, 5)` counts the passes from $1$ to $4$, and `w, b = ..., ...` updates both from their old values at the same time. The `for` line repeats the indented lines once per pass, `lr` stands for the learning rate $\eta$, `dw` and `db` hold the two slopes, and `round(loss, 4)` rounds the loss to four decimal places.
+      Here is the same loop in Python. The decimal literals hold numbers that can have fractional parts. `range(1, 5)` counts from $1$ to $4$, and `**` raises a number to a power. The assignment updates both parameters from their old values. `print` shows the loss calculated before that pass's update.
 
       ```python
       x, y = 2.0, 7.0
@@ -494,7 +481,7 @@ knowledge_points:
 
       ### Find the weight slopes for a batch
 
-      A **batch** is a group of examples used for one update. Put their inputs in the rows of $X$ and their known answers in the same order in $y$. Use two weights $w$ and no bias. Then $Xw$ gives one prediction per row. For the error list $r$, subtract the matching answer from each prediction: $r=Xw-y$. Here $n$ counts the examples.
+      The loop above uses one example. With several examples, the update uses their average slopes. A **batch** is the group used for one update. Put its inputs in the rows of $X$ and targets in the same order in $y$. Leave out the bias to focus on the two weight slopes. Subtract the targets from the predictions, $r=Xw-y$. The list $r$ holds the same kind of error we called $e$ for one example, and $n$ is the example count.
 
       1. **Make one error per row.** With inputs $(2,1)$ and $(3,2)$ and weights $(1,1)$, the predictions are 3 and 5. Both targets are 7.
          $$r=(3-7,\ 5-7)=(-4,-2).$$
@@ -507,6 +494,8 @@ knowledge_points:
 
       4. **Update both weights.** Multiply each of the two slopes by the learning rate $0.05$ and subtract it from the matching weight. Write $w_{\text{new}}$ for the two updated weights.
          $w_{\text{new}}=(1,1)-0.05(-14,-8)=(1.7,1.4).$
+
+      On the same two inputs, the new predictions are $4.8$ and $7.9$. The mean squared error falls from $10$ to $(2.2^2+0.9^2)/2=2.825$.
     problems:
       - gd-training-loop-basics
       - gdp-loop-self-explain
@@ -519,9 +508,9 @@ knowledge_points:
       - gdp-robot-loop
 final: gd-explain-training
 summary: |
-  - Gradient descent finds a low point by stepping against the gradient again and again: $\mathbf p_{\text{new}}=\mathbf p-\eta\,\nabla f(\mathbf p)$.
-  - The learning rate $\eta$ sets the step size. Too small and the loss falls slowly; too large and the steps overshoot until the loss grows, so we watch the loss curve and adjust.
+  - Gradient descent seeks to minimise a function by repeatedly applying the update $\mathbf p_{\text{new}}=\mathbf p-\eta\,\nabla f(\mathbf p)$.
+  - The learning rate $\eta$ is the positive factor that scales the gradient. Too small a rate can make progress slow; too large a rate can make the loss grow.
   - For a linear model with squared error, each weight's slope is twice the error times its input, $2e\,x_j$, and the bias's slope is $2e$. With a batch, we average the slopes over the examples.
-  - A training loop repeats predict, loss, slopes and update, working the slopes out again on every pass, and stops when the loss stops falling, which may be in a dip that isn't the lowest.
+  - A training loop repeats predict, loss, slopes and update, recalculating the slopes each time. One stopping rule is to stop when the loss barely falls. A small drop doesn't prove the loss is as low as it can go.
 
   **Next:** The training and evaluation splits lesson checks whether a model trained this way also does well on examples it has never seen.

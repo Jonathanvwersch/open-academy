@@ -4,15 +4,17 @@ objective: |
   **Goal:** compute MSE and MAE, explain why squared error weighs a large miss much more heavily, and find the best single prediction under each loss: the mean or the median.
 recap:
   - concept: supervised-learning
-    text: "A model with parameters, like a weight $w$, predicts $\\hat y$ for true value $y$, so its error is $\\hat y-y$. Training picks the parameters with the smallest average loss, and squaring each error stops opposite misses cancelling."
+    text: "Write $\\hat y$ (y-hat) for the prediction and $y$ for the known target. The error is $\\hat y-y$. Training adjusts parameters such as a weight $w$ to reduce the average loss. Squaring errors keeps high and low guesses from cancelling."
   - concept: derivatives
     text: "The derivative $f'(x)$ is the slope of $f$ at $x$. A small nudge changes the output by about slope times nudge. Powers follow $(x^n)'=nx^{n-1}$."
 where_this_fits: |
   ### What is a loss function?
 
-  A loss function is a rule that turns all of a model's errors into one number, a score for how wrong its predictions are. It's $0$ when every prediction is exact and grows as predictions move away from their targets.
+  A loss function takes a model's predictions and their targets and returns a score for how poorly they match. Training tries to make this score small.
 
-  Why does the choice matter? Training makes this score as small as it can, so the loss decides what a good model is. Earlier we squared each error so that opposite misses couldn't cancel. Keeping only each error's size works too, but the two rules disagree about large misses, so they can train different models. Here we'll compute both, see how each reacts to a big miss, and find the best prediction under each for a model that always predicts one number.
+  Two losses measure the size of each miss in different ways. Mean absolute error (MAE) averages the sizes, while mean squared error (MSE) averages their squares. Each gives zero only when every prediction is right. If one miss gets bigger and the others stay fixed, both scores rise.
+
+  Think of a model that must predict the same price for every house. A single very expensive sale can pull the best price higher with MSE than with MAE. We'll see how each loss counts a large miss.
 knowledge_points:
   - id: loss-measure-misses
     key_prereqs: [supervised-learning, derivatives]
@@ -22,12 +24,13 @@ knowledge_points:
       - If we average errors as they are, misses that are too high and too low cancel out.
       - To stop that, we either drop each error's sign or square it.
       - Averaging the sizes gives the mean absolute error, and averaging the squares gives the mean squared error.
+      - Both of these losses are zero exactly when every prediction matches its target.
     explain: |
       ### Errors that cancel
 
-      A model makes a prediction for each example, and each prediction has an error, the prediction minus the true value. When the model guesses too high the error is positive, and when it guesses too low it's negative. Say a house-price model, with prices in thousands of pounds, misses three houses by $+3$, $+3$ and $-6$. So how do we turn all of these errors into one score?
+      A **loss function** takes predictions and targets and returns one score, called the **loss**. Training tries to make that score small. For a house-price model we can base it on each **error**, the prediction minus its target. The error is positive for a high guess and negative for a low guess. Say the errors are $+3$, $+3$ and $-6$ thousand pounds.
 
-      The obvious idea is to average the errors. In the picture, each grey arrow starts at $0$ and shows one error's size and direction. The two misses to the right exactly balance the one to the left, so the average is $0$, as if the model were perfect.
+      A first idea is to average the signed errors. For the errors in the diagram, the two positive misses add up to the size of the negative miss. Their average is zero even though every prediction is wrong.
 
       ### Two ways to stop the cancelling
 
@@ -67,15 +70,15 @@ knowledge_points:
 
       ### The two formulas
 
-      Both scores are losses, and they have names. The **mean absolute error (MAE)** averages the error sizes, and the **mean squared error (MSE)** averages the squared errors. Number the examples from $1$ to $n$, and write $\hat y_i$ and $y_i$ for the prediction and true value of example $i$. The $\sum$ sign adds up one term per example, and dividing by $n$ turns the total into an average.
+      The **mean absolute error (MAE)** averages the absolute values of the errors. The **mean squared error (MSE)** averages the squares of the errors. Number the examples from $1$ to $n$, and write $\hat y_i$ and $y_i$ for the prediction and target of example $i$. The $\sum$ sign adds up one term per example, and dividing by $n$ turns the total into an average.
 
       $$\text{MAE}=\frac{1}{n}\sum_{i=1}^{n}|\hat y_i-y_i|$$
 
       $$\text{MSE}=\frac{1}{n}\sum_{i=1}^{n}(\hat y_i-y_i)^2$$
 
-      MAE is in the target's own units, here thousands of pounds. An error of $3$ thousand pounds squares to $9$ squared thousands of pounds, a unit with no everyday meaning, so an MSE can't be compared with a price or an MAE, only with other MSEs.
+      MAE has the same units as the prediction, here thousands of pounds. Squaring also squares the units: a $3$-thousand-pound error gives $9$ in squared units. That makes MSE useful as a score, but it isn't an amount of money. Later, we'll take its square root to get back to the original units.
 
-      Because each error is squared before averaging, a big error counts for much more under MSE than under MAE. The next step shows how much more.
+      Each term in these two losses is nonnegative and is zero only for an exact prediction. So MAE and MSE are both zero exactly when every prediction matches, and both increase if one miss grows and the others stay fixed. The next step shows how squaring makes MSE more sensitive to big misses.
     worked: |
       Let's score the errors $+3$, $+3$ and $-6$ three ways.
 
@@ -96,7 +99,7 @@ knowledge_points:
 
       So the signed average says nothing is wrong, while both losses see the misses. Be careful not to treat MSE as MAE squared. Here MAE is $4$ and $4^2=16$, but MSE is $18$. The table shows that the same MAE can hide very different errors. Every row has an MAE of $4$, but the MSE grows as the error sizes become more uneven.
 
-      | Errors | Average | MAE | MSE |
+      | Errors | Mean signed error | MAE | MSE |
       | --- | --- | --- | --- |
       | $4,4,4$ | $4$ | $4$ | $16$ |
       | $3,3,-6$ | $0$ | $4$ | $18$ |
@@ -121,11 +124,11 @@ knowledge_points:
       - The squared-error slope also grows with the miss, while the absolute-error slope keeps the same size.
       - Squared error therefore gives the biggest misses more influence during training.
     explain: |
-      ### One error, two costs
+      ### Score one error in two ways
 
       In the last table, four sets of errors had an MAE of $4$ but an MSE from $16$ to $48$. To see why, let's look at what each loss charges for a single error $e$.
 
-      In the picture, the horizontal axis is the error and the height is its cost, the loss for that one error, with both curves drawn to the same scale. The blue curve is the squared error $e^2$ and the green V is the absolute error $|e|$. At $e=3$ the costs are $9$ and $3$, and at $e=-6$ they are $36$ and $6$. A miss of size $6$ is twice the size of a miss of $3$, and that doubles the green cost but makes the blue cost four times as big.
+      The horizontal axis shows the error $e$. The height of either curve shows the loss for that one error. The blue curve is squared error $e^2$ and the green V is absolute error $|e|$. On either curve, a slope tells us how fast that score changes.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 350" aria-label="The cost of one error e, drawn to the same scale. The blue squared-error curve e squared reaches 9 at e equals 3 and 36 at e equals minus 6, while the green absolute-error V reaches only 3 and 6. Short orange lines at e equals minus 6 show the slopes, minus 12 for squared error and minus 1 for absolute error">
@@ -161,7 +164,7 @@ knowledge_points:
 
       ### How fast each cost changes
 
-      Training changes a model's predictions, so we want the slope, how fast each cost changes as a prediction moves. Write $e=\hat y-y$ and hold the true value $y$ fixed. Nudging the prediction $\hat y$ up nudges $e$ up by the same amount, so the slope of $e^2$ as the prediction moves, its **derivative with respect to the prediction**, is what the power rule gives:
+      Training changes the predictions, so look at the slope as one prediction moves. Hold the target $y$ fixed. If we raise $\hat y$ by a little, the error $e=\hat y-y$ rises by exactly the same amount. So we can use the slope of $e^2$ against $e$. The power rule gives
 
       $$\text{slope of } e^2 = 2e$$
 
@@ -189,7 +192,7 @@ knowledge_points:
       5. **Do the same for the absolute error.**
          $$|-5.9|-|-6|=5.9-6=-0.1=-1\times0.1$$
 
-      So under squared error the big miss has a slope twice as steep as each small one, while under absolute error all three get the same.
+      Under squared error, the slope sizes are $12$ for the large miss and $6$ for each smaller one. The signs tell us which way to move each prediction. The loss shares also tell a story: the large miss accounts for two thirds of the squared loss but only half of the absolute loss.
     problems:
       - loss-large-errors-basics
       - lossp-large-self-explain
@@ -214,7 +217,7 @@ knowledge_points:
 
       ### Two curves with different lowest points
 
-      Take the true values $1$, $2$ and $6$, shown as black dots. We'll add up the losses rather than average them, since dividing by $3$ shrinks the curve evenly and leaves its lowest point in place. The left plot shows the total squared error $(c-1)^2+(c-2)^2+(c-6)^2$ for each choice of $c$. It's a smooth bowl, lowest at $c=3$. The right plot shows the total absolute error $|c-1|+|c-2|+|c-6|$, which is made of straight pieces and is lowest at $c=2$, the middle value.
+      Imagine a model that predicts the same delivery time for three orders that took $1$, $2$ and $6$ hours. The dots mark the actual times. The plots show total loss instead of average loss. Dividing every height by $3$ would make the curves shorter but would leave their lowest points at the same predictions.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" aria-label="For the values 1, 2 and 6, the total squared error of a constant prediction c is a blue bowl that is lowest, 14, at c equals 3. The total absolute error is a green curve made of straight pieces that is lowest, 5, at c equals 2, the middle value">
@@ -282,11 +285,11 @@ knowledge_points:
       - under MSE, the **mean**, the sum of the values divided by how many there are;
       - under MAE, the **median**, the middle value once they're sorted. With an even number of values, anything between the two middle ones is equally good.
 
-      The slopes from the last step explain why, with $c$ now playing the part of the prediction $\hat y$. At the lowest point the curve is flat, so the slope of the total, the sum of each term's slope, is zero. Under squared error, each term's slope is $2(c-y)$, proportional to the signed distance, and the worked example shows these add to zero at the mean. Under absolute error, every term's slope is $+1$ or $-1$, so they add to zero where as many values lie above $c$ as below it.
+      The slopes from the last step explain why $c$, our prediction, works differently in each loss. For squared error, add the slopes $2(c-y)$, which have the sign of the prediction error. The total slope is zero at the mean, as we'll calculate below. For absolute error every target below $c$ contributes a slope of $+1$ and every target above contributes $-1$. Moving towards the middle reduces the loss until those contributions balance or we reach the middle target.
 
       ### Choosing between them
 
-      Use MSE when one big miss really is worse than several small ones of the same total size. But a few wrongly recorded values, say with an extra zero, drag MSE's predictions towards them, as $6$ dragged the mean. MAE resists that pull. However, its slope stays the same size right up to the target, so it never signals that a prediction is nearly right, and at the corner it has no slope.
+      Use MSE when one big miss matters more than several small ones of the same total size. If the largest delivery time were recorded with an extra zero, the mean would rise but the middle value would stay put. MAE is less sensitive to that mistake. Its slope also reacts differently near a target: it stays just as steep right up to an exact prediction, where the curve has a corner.
     worked: |
       Let's find the best constant $c$ for the values $1$, $2$ and $6$ under each loss.
 
@@ -318,7 +321,7 @@ knowledge_points:
          $$\text{squared: }1+0+16=17$$
          $$\text{absolute: }1+0+4=5$$
 
-      So each loss is lowest at its own choice, and each choice loses under the other loss. Be careful not to assume the best single prediction is always the average, since under MAE the average $3$ gives $6$, worse than the median's $5$. The first two rows of the table make one value more extreme, and the last row has an even number of values. The mean, best under MSE, follows the far value, while the median, best under MAE, stays put.
+      Each loss favours a different prediction. Under MAE, the mean $3$ gives a total of $6$, so it loses to the median. In the table, the first two rows keep the middle value fixed and move only the largest value. The last row shows what happens with an even number of values.
 
       | Values | Mean | Median |
       | --- | --- | --- |
@@ -337,8 +340,9 @@ knowledge_points:
       - lossp-choose-loss
 final: loss-explain-choice
 summary: |
-  - A loss turns a model's errors into one score. MAE averages the error sizes and MSE averages their squares, so opposite errors can't cancel.
-  - Doubling a miss doubles its absolute error but quadruples its squared error. The squared-error slope $2e$ grows with the miss, while the absolute-error slope is $+1$ or $-1$.
-  - The best constant prediction is the mean under MSE and the median under MAE, so a far-off value moves only the MSE choice.
+  - A loss function maps predictions and targets to one score that training tries to make small.
+  - MAE averages absolute errors; MSE averages squared errors. Both increase as an error grows with the others fixed, and both are zero exactly when all predictions match their targets.
+  - Doubling a miss doubles its absolute error and quadruples its squared error. The size of the squared-error slope $2e$ grows with the miss. The absolute-error slope stays at $+1$ or $-1$ away from zero.
+  - The mean minimises MSE for a constant prediction, and the median minimises MAE. A value already at an extreme can move farther out without shifting the median.
 
   **Next:** Partial derivatives find the loss slope for each of a model's weights, holding the others fixed.
