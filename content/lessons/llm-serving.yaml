@@ -112,9 +112,7 @@ knowledge_points:
 
       $$\text{throughput}=\frac{\text{tokens made}}{\text{steps}\times\text{time per step}}.$$
 
-      Both schedules make 12 tokens in steps of about 5 ms each.
-
-      Continuous batching fits those tokens into fewer steps by keeping the slots busy.
+      Both schedules make 12 tokens in steps of about 5 ms each. Continuous batching fits those tokens into fewer steps by keeping the slots busy.
     worked: |
       Let's work out the throughput of both schedules for the toy server, with 2 slots, replies of 6, 2, 2 and 2 tokens, and 5 ms per decode step.
 

@@ -393,7 +393,7 @@ knowledge_points:
       3. **Turn the task counts into accuracy.** Add the 310 problems both solve to each model's wins on its own. Then divide by 500.
          $$(310+90)/500=400/500=80\%,\qquad(310+50)/500=360/500=72\%$$
 
-      4. **Compare the accuracies.** The score fell from 80% to 72%. Subtracting the two rates gives 8 percentage points. Relative to the starting rate, that's a $8/80=10\%$ drop.
+      4. **Compare the accuracies.** The score fell from 80% to 72%. Subtracting the two rates gives 8 percentage points. Relative to the starting rate, that's an $8/80=10\%$ drop.
 
       5. **Find the standard error of the drop.** The differences average $(90-50)/500=0.08$. To find their sample standard deviation, square each difference's distance from that average, add across all 500 problems, divide by $500-1$, then take the square root. Divide that by $\sqrt{500}$:
          $$\sqrt{\frac{90(1-0.08)^2+50(-1-0.08)^2+360(0-0.08)^2}{499\times500}}\approx0.0234.$$

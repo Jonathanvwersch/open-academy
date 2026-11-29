@@ -350,7 +350,7 @@ knowledge_points:
 
       With no cache hits, our eight query blocks read all of $K$ and $V$ eight times. Reading $Q$ and writing $O$ moves 0.512 MB, and the key and value reads add $8\times0.512=4.096$ MB, for 4.608 MB altogether. Bigger blocks can mean fewer rereads. Even with these rereads, the $T\times T$ tables stay off HBM.
 
-      The dense matrix multiplies still cost $4T^2d_h$ FLOPs in this model. At fixed head width, doubling the prompt quadruples that work. Actual time depends on memory traffic, the hardware and how well the kernel uses it. For finite scores, subtracting the running maximum keeps every exponential at most one. The result can still differ slightly when the computer rounds.
+      The dense matrix multiplies still cost $4T^2d_h$ FLOPs in this model. At fixed head width, doubling the prompt quadruples that work. Actual time depends on memory traffic, the hardware and how well the kernel uses it. For finite scores, subtracting the running maximum keeps every exponential at most one. The sums can still overflow or round, depending on the number format.
     worked: |
       Let's run the four keys again, with scores $0$, $0$, $1$ and $1$ and values $1$, $3$, $2$ and $4$, this time keeping a running largest score $m$.
 
