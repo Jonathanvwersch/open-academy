@@ -4,9 +4,9 @@ objective: "Trace one tree search iteration and use the root visit counts to cho
 where_this_fits: |
   ### What is Monte Carlo tree search?
 
-  Monte Carlo tree search (MCTS) is a planning algorithm that builds a tree of possible future states before choosing an action. It repeatedly follows a path from the current state, evaluates where it leads, and uses the result to guide later searches.
+  Monte Carlo tree search (MCTS) is a planning algorithm that builds a tree of possible moves from the current position to decide what to play. “Monte Carlo” refers to estimating outcomes by sampling possible continuations, such as playing out games with randomly chosen moves. Q-learning estimates move values from experience. Search uses the game rules to look several turns ahead from the position you face now.
 
-  In a board game, a few legal moves can lead to many positions several turns later. The tree lets a program spend more of its search on promising moves while still trying alternatives. AlphaZero uses predictions from a neural network to guide this search.
+  AlphaZero is a game-playing program that learns by playing against itself. It uses a neural network, which we treat as a function that gives starting move probabilities and a score for a position. The paper on its Go-playing predecessor, AlphaGo Zero, supplies the search formulas we use here.
 knowledge_points:
   - id: mcts-grow-tree
     title: Grow a tree of moves
@@ -17,46 +17,55 @@ knowledge_points:
     explain: |
       ### Follow a path from the root
 
-      A **search tree** is a record of possible paths from the current position. Each **node** represents a state, and each **edge** represents a legal move leading to another state. The **root** is the node for the current position in the real game. A **leaf** is a node with no outgoing edges in the current tree.
+      A **search tree** records possible paths from the current position. Each **node** represents a position, or **state**, including whose turn it is. Each **edge** represents a legal move from one state to another. The **root** is the node for the position in the game being played. A **leaf** is a node that has no outgoing edges in the tree yet.
 
-      The game program uses a **model**, a rule that tells it which state results from a move. It can apply the rules to a copy of the position and leave the real game unchanged. In a deterministic game, the same move from the same state always gives the same next state.
+      A **model** tells the program which position results from a move. In the MDP lesson, one move could lead to several states with different chances. In our deterministic game, a given move always leads to the same state from the same position. The program uses this rule to try moves in a copy of the game.
 
-      **Selection** starts at the root and uses a rule called the **tree policy** to choose an edge at each node until it reaches a leaf. The rule can weigh how well a move has done against how much there is still to learn about it.
+      One **iteration** starts at the root, follows a path to a leaf, adds moves there if the game can continue, scores the leaf and records the result along the path. **Selection** is the part that follows the path. Its rule for picking edges, the **tree policy**, can give a rarely tried move a turn even when another move has scored higher so far. We'll calculate an example of that choice in the next step.
 
       ### Add choices at the leaf
 
-      **Expansion** adds edges for legal moves from a leaf so later searches can follow them. A **terminal** state, where the game has ended, needs no expansion. Basic MCTS can add one or more new moves; the version used by AlphaGo Zero adds edges for all legal moves at the new position.
+      **Expansion** adds edges for legal moves at the leaf so later iterations can follow them. Basic MCTS may add one or more moves. AlphaGo Zero adds all the legal moves at that leaf. A **terminal** state is one where the game has ended, so it needs no expansion.
 
-      In a board game about crossing a river, suppose the program follows the orange path by trying Bridge. It reaches the Bridge position, where the next player can Block or Pass. The gray lines show the choices expansion adds. The game still waits for its first real move.
+      ### Try a route across the river
+
+      In our board game, Ada tries to cross a river and Ben wins if she gives up. From Start, Ada chooses Bridge or Tunnel. After Bridge, the only moves are Ben's Wait, Ada's Advance and Ben's Yield, in that order. Yield lets Ada cross and win. After Tunnel, Ben can let Ada win at once with Pass or use Block to close a gate. At the Gate position, Ada can Push to cross and win or Retreat to give Ben the win.
+
+      The tree already has Ada's two moves from Start. The orange edge shows the program trying Bridge. The gray edge labeled Wait is what expansion adds at Bridge.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 172" width="280" role="img" aria-label="Start connects by the orange Bridge edge to the Bridge position. From Bridge, new gray edges lead to Block and Pass." font-family="ui-sans-serif, system-ui, sans-serif" font-size="15">
-        <path d="M160 32 L160 69" stroke="#f59e0b" stroke-width="3"/>
-        <path d="M154 100 L87 145 M166 100 L233 145" stroke="#d4d4d4" stroke-width="3"/>
-        <text x="160" y="25" text-anchor="middle" fill="#171717">Start</text>
-        <text x="160" y="91" text-anchor="middle" fill="#171717">Bridge</text>
-        <text x="80" y="163" text-anchor="middle" fill="#171717">Block</text>
-        <text x="240" y="163" text-anchor="middle" fill="#171717">Pass</text>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 188" width="288" role="img" aria-label="From Ada at Start, the orange Bridge move reaches Ben at Bridge. The other move, Tunnel, reaches Ben at Tunnel. Expansion adds Ben's Wait move below Bridge, reaching Ada after Wait." font-family="ui-sans-serif, system-ui, sans-serif" font-size="15">
+        <path d="M151 30 L83 89" stroke="#f59e0b" stroke-width="3"/>
+        <path d="M169 30 L237 89 M77 112 V157" stroke="#d4d4d4" stroke-width="3"/>
+        <text x="160" y="23" text-anchor="middle" fill="#171717">Ada at Start</text>
+        <text x="93" y="56" text-anchor="end" fill="#171717">Bridge</text>
+        <text x="227" y="56" fill="#171717">Tunnel</text>
+        <text x="77" y="108" text-anchor="middle" fill="#171717">Ben at Bridge</text>
+        <text x="243" y="108" text-anchor="middle" fill="#171717">Ben at Tunnel</text>
+        <text x="87" y="140" fill="#171717">Wait</text>
+        <text x="77" y="177" text-anchor="middle" fill="#171717">Ada after Wait</text>
       </svg>
       ```
     worked: |
-      Let's trace one iteration in the board game. The tree already has the Bridge edge from Start. Assume the tree policy chooses Bridge.
+      Let's trace the selection and expansion in the first iteration after Start is expanded. The tree has both root edges and neither has been tried. In this example, the program picks Bridge when the two choices tie.
 
       1. **Follow Bridge.** The program applies the move to a copy of Start and reaches Bridge. Selection stops there because Bridge has no edges yet.
-      2. **Check the next state's rules.** The game can continue and the rules allow Block and Pass. Expansion adds both choices at Bridge.
-      3. **Keep the root.** The real game still sits at Start. The next iteration starts there again and can go farther if it chooses Bridge.
+      2. **Add Ben's Wait move.** Wait is legal at Bridge, so expansion adds it to the tree. A later iteration can follow it.
+      3. **Start again at Ada's turn.** These are trial moves on a copy. Ada has yet to play in the game itself, so the next iteration begins at Start again.
 
-      In this Python model, a pair of strings in parentheses gives the position and move. The model looks up the next position using that pair. Changing the simulated position leaves the root alone.
+      In this Python model, a pair of strings in parentheses gives the position and move. The model uses that pair to look up the next position. The first line printed shows where the trial move took us. The second shows where Ada is still waiting to play.
 
       ```python
       next_position = {
           ("Start", "Bridge"): "Bridge",
-          ("Bridge", "Block"): "Blocked",
-          ("Bridge", "Pass"): "Across",
+          ("Start", "Tunnel"): "Tunnel",
+          ("Bridge", "Wait"): "Ada after Wait",
       }
       root = "Start"
-      position = next_position[(root, "Bridge")]
+      position = root
+      position = next_position[(position, "Bridge")]
       print(position)  # Bridge
+      print(root)      # Start
       ```
     problems:
       [mcts-tree-basics, mcts-tree-worked, mcts-tree-leaf, mcts-tree-trace, mcts-tree-terminal]
@@ -69,29 +78,38 @@ knowledge_points:
     explain: |
       ### Keep a record for each move
 
-      At state $s$, the edge for action $a$ stores four numbers. The **visit count** $N(s,a)$ counts iterations that took the edge. Each iteration gives the edge a score for how the game is expected to turn out, from the viewpoint of the player who chose $a$. The **total action value** $W(s,a)$ is the sum of those scores. The **mean action value** $Q(s,a)$ is their average.
+      At the end of a path, the search gets a score from the network or the actual game result if play has ended. Each move records that score from the viewpoint of the player who made it. At state $s$, the edge for action $a$ stores four numbers:
+
+      - The **visit count** $N(s,a)$ counts iterations that took the edge.
+      - The **total action value** $W(s,a)$ adds up the scores for those visits.
+      - The **mean action value** $Q(s,a)$ is the average of those scores.
+      - The **prior probability** $P(s,a)$ is the starting chance the network assigns to playing $a$ at $s$. The search uses it to help decide what to try.
+
+      A new edge has $N$, $W$ and $Q$ set to zero. Once it has visits, its mean is:
 
       $$
       Q(s,a)=\frac{W(s,a)}{N(s,a)} \qquad \text{when }N(s,a)>0.
       $$
 
-      The **prior probability** $P(s,a)$ gives the initial chance assigned to the action before any results from taking it in the tree. AlphaZero gets initial move probabilities from its neural network, a function that has learned from games. Newly expanded edges start with count, total and mean all zero.
+      As in Q-learning, $Q$ estimates how good a move is. Here we average the scores seen in this tree. Q-learning updates its estimate toward a different target, the reward plus a discounted estimate of the best next move.
 
       ### Add a bonus to the mean
 
-      An **upper confidence bound** (UCB) selection rule adds an exploration bonus to the estimated value. The bonus gives less well tested actions a chance to be tried. The UCB-style rule used by AlphaGo Zero is known as **PUCT**. Let $T(s)$ be the total visit count, found by adding the counts of all legal moves at $s$. The bonus $U(s,a)$ also uses the prior:
+      An **upper confidence bound** (UCB) rule scores a move optimistically by adding an exploration bonus to its estimated value. That extra room gives less tested moves a chance to be tried. AlphaGo Zero uses **PUCT**, a predictor plus UCB rule for trees. The predictor is the network's starting probability for the move.
+
+      Let $T(s)$ be the total visit count across all moves at $s$. The bonus $U(s,a)$ is:
 
       $$
       U(s,a)=c_{\mathrm{puct}}P(s,a)\frac{\sqrt{T(s)}}{1+N(s,a)}.
       $$
 
-      Here $c_{\mathrm{puct}}$ is a positive constant that scales the bonus. The tree policy follows a move with the largest $Q(s,a)+U(s,a)$.
+      The program sets $c_{\mathrm{puct}}$ before searching. A larger positive value gives the bonus more weight. The square root lets the bonus for a neglected move grow as the search tries other moves, and it grows more slowly than the total count. The $1$ in the denominator lets the program score a move even when it has zero visits.
 
-      At the board game's root, Bridge has three visits and Tunnel has one. The network gives them equal prior probabilities. Tunnel gets a larger bonus because its count in the denominator is smaller. If all edge counts are zero, all bonuses are zero, so the implementation needs a rule for breaking ties.
+      The tree policy follows a move with the largest $Q(s,a)+U(s,a)$. At a new position all counts and scores are zero, so the moves tie. In the river game we choose the first listed move whenever scores tie.
     worked: |
-      Let's choose an edge at Start using $c_{\mathrm{puct}}=1$. Bridge has mean $0.5$ and count $3$. Tunnel has mean $0.375$ and count $1$. Both priors are $0.5$, and the square root of the total count is $2$.
+      Let's choose a move out of Start on the fifth iteration, with $c_{\mathrm{puct}}=1$. The first three iterations tried Bridge and recorded a score of $0.5$ each from Ada's viewpoint, so its mean is $0.5$. The fourth tried Tunnel and recorded $0.375$, so its mean is $0.375$. The network gave both moves a prior of $0.5$. The counts add to $4$, whose square root is $2$.
 
-      1. **Score Bridge.** Its three visits put a $4$ in the bonus denominator.
+      1. **Score Bridge.** We add one to its three visits before dividing, which keeps its bonus small.
 
          $$
          0.5+0.5\frac{2}{1+3}=0.75.
@@ -105,7 +123,7 @@ knowledge_points:
 
       3. **Follow Tunnel.** The larger bonus gives Tunnel the higher total, even with the lower mean.
 
-      In Python, `** 0.5` takes the square root, and `max` with `key=scores.get` looks up each move's score to find the largest one.
+      In Python, `** 0.5` takes the square root. `scores.get` is a function that looks up a move's score. The `key=` argument tells `max` to compare the moves by those scores and return the move with the highest one.
 
       ```python
       def score(mean, prior, visits, total_visits, exploration):
@@ -135,48 +153,55 @@ knowledge_points:
     explain: |
       ### Evaluate the position we reach
 
-      **Evaluation** assigns a score to the leaf reached during selection. In basic MCTS, a **rollout** simulates the rest of the game with a simple rule for choosing moves and uses the result. AlphaZero evaluates a newly expanded leaf with its network. One output supplies move probabilities for the new edges. The other output, a single number $v$, estimates the expected game result for the player whose turn it is at the leaf. At a terminal leaf, use the actual result. From a player's viewpoint, a win scores $1$, a draw $0$, and a loss $-1$.
+      **Leaf evaluation** assigns a score to the position reached during selection. In basic MCTS, a **rollout** plays out the rest of the game with a simple rule for choosing moves and scores the resulting game. At a new nonterminal leaf, AlphaZero gives the position to its network and gets two things back: a starting probability for each legal move and a number $v$ estimating the result for the player to move. A terminal leaf already gives the game result. A win scores $1$, a draw $0$, and a loss $-1$ for the player whose viewpoint we use. In this board game no points are scored along the way, and the final score counts in full however many moves it takes.
+
+      ### Limitations
+
+      At Gate, a prediction can miss a good move. The network might give a low score to Ada's chances even though Push wins. If a later iteration tries Push, it can use the known result at the end of the game.
 
       ### Update the edges we followed
 
-      A **backup** updates the edges taken during selection from the root to the leaf. In a two-player **zero-sum** game, one player's gain is the other player's loss. If turns alternate, change the sign when you pass from one player's viewpoint to the other's. Call the score from the viewpoint of the player taking an edge $x$.
+      A **backup** updates the edges selection followed. Like a Bellman backup, it sends information from later positions to earlier ones. Here we add one score to a running average along the path. In a two-player **zero-sum** game, one player's gain is the other's loss. When turns alternate, the score changes sign at each step back. Let $x$ be the score from the viewpoint of the player who made the move. Each update uses the edge's old count and total to get its new count, total and mean.
 
       1. Count the extra visit: $N_{\mathrm{new}}=N_{\mathrm{old}}+1$.
       2. Add the score: $W_{\mathrm{new}}=W_{\mathrm{old}}+x$.
       3. Recompute the mean: $Q_{\mathrm{new}}=W_{\mathrm{new}}/N_{\mathrm{new}}$.
 
-      Edges outside the selected path keep their old statistics, including new outgoing edges at the leaf. In the board game, Ada takes Tunnel and Ben replies with Block. The leaf is Ada's turn. A positive leaf value favors Ada, so the score is negative for Ben's edge and positive for Ada's edge.
+      In our fifth iteration, Ada takes Tunnel. Its first visit had added Ben's Block and Pass edges. Both have zero visits, so Ben's first listed move, Block, wins the tie and takes us to Gate. It's Ada's turn there. A positive score at Gate favors Ada, so we send a negative score back to Block and a positive one back to Tunnel. Bridge and Pass keep their old counts. The new edges for Push and Retreat at Gate start at zero.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 185" width="280" role="img" aria-label="Ada at Start makes Tunnel to reach Ben, who makes Block to reach Ada again. Upward backup arrows label Block negative and Tunnel positive." font-family="ui-sans-serif, system-ui, sans-serif" font-size="15">
-        <text x="65" y="23" fill="#171717">Ada at Start</text>
-        <text x="65" y="98" fill="#171717">Ben at Tunnel</text>
-        <text x="65" y="173" fill="#171717">Ada after Block</text>
-        <path d="M54 83 V33 M48 41 L54 33 L60 41 M54 158 V108 M48 116 L54 108 L60 116" stroke="#3b82f6" stroke-width="2"/>
-        <text x="69" y="62" fill="#171717">Tunnel: positive score</text>
-        <text x="69" y="137" fill="#171717">Block: negative score</text>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 194" width="288" role="img" aria-label="From Ada at Start, Bridge is gray and Tunnel leads to Ben. From Ben at Tunnel, Pass is gray and Block leads to Ada at Gate. Blue arrows send a negative score up through Block and a positive score up through Tunnel." font-family="ui-sans-serif, system-ui, sans-serif" font-size="15">
+        <path d="M149 30 L79 78 M245 106 L269 153" stroke="#d4d4d4" stroke-width="3"/>
+        <path d="M228 78 L166 31 M178 155 L229 107" stroke="#3b82f6" stroke-width="2"/>
+        <path d="M166 31 L172 42 L178 34 Z M229 107 L218 111 L224 118 Z" fill="#3b82f6"/>
+        <text x="160" y="23" text-anchor="middle" fill="#171717">Ada at Start</text>
+        <text x="92" y="57" text-anchor="end" fill="#171717">Bridge</text>
+        <text x="210" y="52" fill="#171717">Tunnel (+)</text>
+        <text x="71" y="98" text-anchor="middle" fill="#171717">Ben at Bridge</text>
+        <text x="237" y="98" text-anchor="middle" fill="#171717">Ben at Tunnel</text>
+        <text x="195" y="124" text-anchor="end" fill="#171717">Block (−)</text>
+        <text x="278" y="147" fill="#171717">Pass</text>
+        <text x="166" y="178" text-anchor="middle" fill="#171717">Ada at Gate</text>
+        <text x="273" y="178" text-anchor="middle" fill="#171717">Ada wins</text>
       </svg>
       ```
 
-      ### Limitations
-
-      A positive network score is an estimate. Beyond the Tunnel leaf there may be a winning reply for Ben that the network has missed. More search gives the program a chance to reach that reply and use the actual outcome if the game ends.
     worked: |
-      Let's back up $v=0.5$ from the leaf where Ada is to move. Tunnel previously had one visit and a total of $0.375$. Block had zero visits and a total of zero.
+      The network at Gate gives Push a probability of $0.75$ and Retreat a probability of $0.25$. It also gives a score of $v=0.5$ for Ada. Let's send that score back. Tunnel had one visit and a total of $0.375$. This is the first visit to Block.
 
-      1. **Convert to Ben's viewpoint.** Block was Ben's move. Its first visit gets the sign opposite Ada's value, so its count becomes one and its mean is the new total.
+      1. **Record Ben's score for Block.** Ben made the move, so we add $-0.5$ to its previous total of zero. This is the only visit, so the mean is the new total.
 
          $$
          Q_{\mathrm{new}}=\frac{0-0.5}{1}=-0.5.
          $$
 
-      2. **Convert back to Ada's viewpoint.** Tunnel was Ada's move. It now has two visits, so we add Ada's score to the total and divide by two.
+      2. **Record Ada's score for Tunnel.** Ada made the move, so we add $0.5$ to its total and divide by the new count of two.
 
          $$
          Q_{\mathrm{new}}=\frac{0.375+0.5}{2}=\frac{7}{16}.
          $$
 
-      In this Python function, `return` gives back the new count, total and mean in that order. We pass in the score after choosing its sign.
+      Bridge stays at three visits. In the Python function below, we use the score from the viewpoint of the player who made the move. The function returns the new count, total and mean in that order.
 
       ```python
       def backup(visits, total, score):
@@ -203,47 +228,51 @@ knowledge_points:
       - You can give moves chances in proportion to their counts.
       - You can also choose the most visited move directly.
     explain: |
-      ### Use the numbers at the root
+      ### Choose by root visit counts
 
-      The **search budget** is the time or number of iterations available before a real move must be played. Once it runs out, AlphaZero bases its choice on how often each root edge was visited. During training it samples a move in proportion to its root count. During evaluation it chooses a move with the largest root count, a choice called **greedy**.
+      The **search budget** is the time or number of iterations available before the player must make a move in the game. Once the budget runs out, AlphaZero chooses based on how often it tried each move at the root. A high mean value $Q$ can come from a single promising result. The visit counts reflect where the whole search spent its effort, guided by both the average scores and the exploration bonus.
 
-      Suppose the board game's search ends with three visits to Bridge and one to Tunnel. Proportional sampling gives Bridge three of the four equal shares of probability. Greedy choice plays Bridge every time with those counts. The visit counts record how often the search selected each move under the rule that combines value and exploration.
+      In **training games**, AlphaZero plays against itself to collect examples and update the network. It samples a move in proportion to its root count, so training can see different positions. In **test matches**, AlphaZero plays with its learned network held fixed to measure its playing strength. It chooses a move with the largest root count, a choice called **greedy**.
 
       ### Control how concentrated the chances are
 
-      In the related AlphaGo Zero search, the **temperature** $\tau$ controls how much the probabilities favor moves with many visits. For $\tau>0$, raise each legal move's count to the power $1/\tau$, then add those powered counts to get their total $Z$. When there is at least one root visit, the chance $\pi(a\mid s)$ of playing action $a$ at root state $s$ is:
+      The AlphaGo Zero paper gives a formula that shows how to move between these behaviors. Its **temperature** $\tau$ controls how much the probabilities favor moves with many visits. For $\tau>0$, raise each legal move's count to the power $1/\tau$, then add the resulting weights. Call that sum the total weight $Z$. The chance $\pi(a\mid s)$ of playing move $a$ at root state $s$ is:
 
       $$
       \pi(a\mid s)=\frac{N(s,a)^{1/\tau}}{Z}.
       $$
 
-      Dividing by the total makes the chances add up to one. At $\tau=1$ the rule samples in proportion to the counts. At a smaller positive temperature, the rule gives the larger counts more weight relative to the smaller ones. As the temperature tends to zero, the rule concentrates on moves with the largest count.
+      At least one move must have a visit so the total weight is positive. At $\tau=1$ the rule samples in proportion to counts. Smaller positive temperatures give the most visited moves more of the probability when counts differ.
+
+      ### Learn from the search and the game
+
+      For each position in a training game, AlphaZero records the move probabilities from its search. When the game ends, it also records the actual result from the viewpoint of the player to move at each saved position. It updates the network so its predicted move probabilities are closer to the search probabilities and its predicted score is closer to the game result.
     worked: |
-      Let's find the chance of playing Bridge with a visit count of $3$, when Tunnel has count $1$ and these are the only moves.
+      The river game's budget ends after five iterations. Bridge has three visits and Tunnel now has two. Let's find Ada's chance of playing Bridge at two temperatures.
 
       1. **Use the counts at temperature one.** Bridge gets its share of the sum of the original counts.
 
          $$
-         \pi(\mathrm{Bridge}\mid s)=\frac{3}{3+1}=\frac{3}{4}.
+         \pi(\mathrm{Bridge}\mid s)=\frac{3}{3+2}=\frac{3}{5}.
          $$
 
       2. **Square the counts at temperature one half.** The reciprocal of one half is two, so Bridge gets its share of the sum of the squared counts.
 
          $$
-         \pi(\mathrm{Bridge}\mid s)=\frac{3^2}{3^2+1^2}=\frac{9}{10}.
+         \pi(\mathrm{Bridge}\mid s)=\frac{3^2}{3^2+2^2}=\frac{9}{13}.
          $$
 
-      Both settings can pick Tunnel, but Bridge gets more of the probability at the lower temperature. A greedy choice with these counts would always play Bridge.
+      Both settings can pick Tunnel, but Bridge gets more of the probability at the lower temperature. In a test match, Ada plays Bridge because it has more visits. Ben plays Wait, Ada plays Advance and Ben plays Yield. Ada crosses the river and wins.
 
-      In Python, `**` raises a number to a power. The expression in square brackets makes a list with one weight per count, and `sum` adds the weights.
+      In Python, `**` raises a number to a power. The expression in square brackets makes a list with one weight per count, and `sum` adds the weights. `round` keeps the printed probability to at most three decimal places.
 
       ```python
-      counts = [3, 1]
+      counts = [3, 2]
       for temperature in [1, 0.5]:
           weights = [count ** (1 / temperature) for count in counts]
-          print(weights[0] / sum(weights))
-      # 0.75
-      # 0.9
+          print(round(weights[0] / sum(weights), 3))
+      # 0.6
+      # 0.692
       ```
     problems:
       [
@@ -259,6 +288,6 @@ summary: |
   - Each search iteration starts at the root, follows the tree policy to a leaf, and expands it if there are new moves to add.
   - PUCT follows a move with the largest mean action value plus its bonus, $Q(s,a)+U(s,a)$.
   - AlphaZero uses the network value at a new leaf and backs up each score from the relevant player's viewpoint, updating the count, total and mean on each selected edge.
-  - When it is time to play, AlphaZero samples in proportion to root visit counts during training and chooses by largest root count during evaluation.
+  - AlphaZero samples from root counts in training games and plays the most visited move in test matches. It learns from both the search probabilities and the game result.
 
-  **Next:** Deep Q-learning uses a network to estimate the value of each action directly.
+  **Next:** In Deep Q-learning, you'll see how to train a network to estimate each action's value directly from experience.

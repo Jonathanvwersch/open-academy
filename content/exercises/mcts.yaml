@@ -37,7 +37,7 @@ exercises:
       - id: "b"
         text: "Bridge has no legal replies yet."
         correct: false
-        feedback: "Expansion added Block and Pass at Bridge."
+        feedback: "Wait is legal at Bridge, and expansion added it to the tree."
       - id: "c"
         text: "The tree drops Bridge after each iteration."
         correct: false
@@ -53,9 +53,9 @@ exercises:
     solution: "The position is a leaf in the current tree and can be expanded because the game continues."
     options:
       - id: "a"
-        text: "It is an internal node because the rules allow moves."
+        text: "It already has edges because the rules allow moves."
         correct: false
-        feedback: "An internal node already has edges in the tree."
+        feedback: "The game rules give possible moves. Expansion still has to add their edges."
       - id: "b"
         text: "It is a terminal position because its edge list is empty."
         correct: false
@@ -110,13 +110,13 @@ exercises:
     role: "basics"
     difficulty: 1
     est_minutes: 1
-    prompt: "Which quantity records the average of the evaluations backed up through a visited move?"
-    solution: "The mean action value is the sum of the backed-up scores divided by the visit count."
+    prompt: "A search has tried a move several times. Which quantity records the average of the scores from those visits?"
+    solution: "The mean action value is the total score divided by the visit count."
     options:
       - id: "a"
         text: "The move's prior probability."
         correct: false
-        feedback: "The prior comes from the network before these evaluations."
+        feedback: "The prior is the network's starting probability for the move."
       - id: "b"
         text: "The move's exploration bonus."
         correct: false
@@ -124,7 +124,7 @@ exercises:
       - id: "c"
         text: "The move's mean action value."
         correct: true
-        feedback: "The mean averages evaluations backed up through that move."
+        feedback: "The mean averages the scores from visits through that move."
   - id: "mcts-score-worked"
     type: "mc"
     dimension: "conceptual"
@@ -317,13 +317,13 @@ exercises:
     role: "basics"
     difficulty: 1
     est_minutes: 1
-    prompt: "What does AlphaZero use to choose its real move during evaluation, after the search budget ends?"
-    solution: "During evaluation AlphaZero chooses a move with the largest root visit count."
+    prompt: "AlphaZero is playing a test match with its learned network held fixed. What does it use to choose the move it plays when the search ends?"
+    solution: "In test matches, AlphaZero chooses a move with the largest root visit count."
     options:
       - id: "a"
         text: "The largest visit count among the root moves."
         correct: true
-        feedback: "Evaluation picks a most-visited root move."
+        feedback: "In a test match, AlphaZero picks a most-visited root move."
       - id: "b"
         text: "The largest exploration bonus among the root moves."
         correct: false
@@ -348,11 +348,11 @@ exercises:
       - id: "b"
         text: "The larger count gains weight relative to the smaller count."
         correct: true
-        feedback: "Squaring three and one gives nine and one, so Bridge takes a bigger share."
+        feedback: "Squaring the counts of three and two gives nine and four, so Bridge takes a bigger share."
       - id: "c"
         text: "The smaller count is dropped from the probability calculation."
         correct: false
-        feedback: "Tunnel's squared count is one and still contributes."
+        feedback: "Tunnel's squared count is four and still contributes."
     lesson_only: true
   - id: "mcts-play-share"
     type: "numeric"
@@ -360,7 +360,7 @@ exercises:
     role: "practice"
     difficulty: 2
     est_minutes: 2
-    prompt: "AlphaZero is sampling a training move with two legal actions at the root. Hold has ${{= h }}$ visits and Sprint has ${{= s }}$ visits. What is Sprint's probability of being played? Give a decimal to three places and round only at the end."
+    prompt: "AlphaZero is playing against itself to collect training examples. The root has two legal moves. Hold has ${{= h }}$ visits and Sprint has ${{= s }}$ visits. What is the probability it plays Sprint? Give a decimal to three places and round only at the end."
     solution: "Divide Sprint's count by the total root count. Its probability is ${{= s / (h + s) }}$ before rounding."
     answer_expr: "s / (h + s)"
     params: { "h": { "min": 4, "max": 7 }, "s": { "min": 1, "max": 3 } }
@@ -396,8 +396,8 @@ exercises:
     role: "practice"
     difficulty: 3
     est_minutes: 2
-    prompt: "A chess search ends with most visits for a pawn move, highest mean action value for a knight move, and highest network prior for a king move. Which move does AlphaZero play during evaluation?"
-    solution: "Evaluation uses the largest root visit count, which belongs to the pawn move."
+    prompt: "In a chess test match, AlphaZero plays with its learned network held fixed. Its search ends with most root visits for a pawn move, highest mean action value for a knight move, and highest network prior for a king move. Which move does it play?"
+    solution: "In a test match, AlphaZero uses the largest root visit count, which belongs to the pawn move."
     options:
       - id: "a"
         text: "The knight move, with the highest mean value."
@@ -410,7 +410,7 @@ exercises:
       - id: "c"
         text: "The pawn move, with the most visits."
         correct: true
-        feedback: "The move with the largest visit count is chosen during evaluation."
+        feedback: "In a test match, AlphaZero plays a move with the largest root visit count."
 
   - id: "mcts-explain-search"
     type: "explain"
@@ -418,9 +418,9 @@ exercises:
     role: "core"
     difficulty: 3
     est_minutes: 2
-    prompt: "In a few sentences, explain how AlphaZero chooses an edge during search, what happens to the selected path after it evaluates a leaf, and how it picks the real move during evaluation."
-    solution: "During search it follows an edge with the highest sum of mean action value and exploration bonus. It backs up the leaf score from the viewpoint of the mover at each selected edge and updates that edge's count, total and mean. During evaluation it plays a move with the largest root visit count."
-    exemplar: "During search it follows an edge with the highest sum of mean action value and exploration bonus. It backs up the leaf score from the viewpoint of the mover at each selected edge and updates that edge's count, total and mean. During evaluation it plays a move with the largest root visit count."
+    prompt: "In a few sentences, explain how AlphaZero chooses an edge during search, how it records the leaf score along the path, and how it picks the move to play in a test match with its network held fixed."
+    solution: "During search it follows an edge with the highest sum of mean action value and exploration bonus. It backs up the leaf score from the viewpoint of the mover at each selected edge and updates that edge's count, total and mean. In a test match it plays a move with the largest root visit count."
+    exemplar: "During search it follows an edge with the highest sum of mean action value and exploration bonus. It backs up the leaf score from the viewpoint of the mover at each selected edge and updates that edge's count, total and mean. In a test match it plays a move with the largest root visit count."
     rubric:
       - id: "selection"
         criterion: "State that edge selection maximizes the mean value plus an exploration bonus."
@@ -431,7 +431,7 @@ exercises:
         required: true
         weight: 1
       - id: "decision"
-        criterion: "State that AlphaZero plays a move with the largest root visit count during evaluation."
+        criterion: "State that AlphaZero plays a move with the largest root visit count in a test match."
         required: true
         weight: 1
   - id: "mcts-review-unvisited-leaf"
@@ -704,16 +704,16 @@ exercises:
     role: "recall"
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, how does AlphaZero use the root visit counts to choose its real move during training and during evaluation?"
-    solution: "During training it samples moves in proportion to the root visit counts. During evaluation it chooses a move with the largest root count."
-    exemplar: "During training it samples moves in proportion to the root visit counts. During evaluation it chooses a move with the largest root count."
+    prompt: "How does AlphaZero use root visit counts to choose a move when playing against itself to collect training examples? How does it choose in a test match with its learned network held fixed?"
+    solution: "In training games it samples moves in proportion to the root visit counts. In test matches it chooses a move with the largest root count."
+    exemplar: "In training games it samples moves in proportion to the root visit counts. In test matches it chooses a move with the largest root count."
     rubric:
       - id: "training"
-        criterion: "State that training samples a move in proportion to its root visit count."
+        criterion: "State that AlphaZero samples moves in proportion to root visit counts in training games."
         required: true
         weight: 1
       - id: "evaluation"
-        criterion: "State that evaluation chooses a move with the largest root visit count."
+        criterion: "State that AlphaZero chooses a move with the largest root visit count in test matches."
         required: true
         weight: 1
     knowledge_point: "mcts-play-move"
