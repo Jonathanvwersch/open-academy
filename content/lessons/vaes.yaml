@@ -195,16 +195,15 @@ knowledge_points:
       2. **Shift to the encoder's centre.** Add the mean to place that step on the code number line.
          $$z=2+(-3)=-1$$
 
-      We can put the two operations in a Python function. Keeping the draw as an argument lets us test how changing the mean or spread would move this particular sample.
+      The Python function takes the mean, standard deviation and noise in that order. Pass the noise in as a number so you can repeat the calculation with a different mean or spread.
 
       ```python
       def latent_code(mean, std, noise):
           return mean + std * noise
 
-      code = latent_code(2, 3, -1)
+      print(latent_code(2, 3, -1))
+      # -1
       ```
-
-      That draw lands below the mean. A positive draw would land above it.
     problems:
       [
         vaes-noise-source,
@@ -236,16 +235,6 @@ knowledge_points:
 
       A loss is a score we want to make smaller. Flip the sign of the ELBO so that raising the ELBO lowers the loss. If $R$ is the average decoder log-likelihood and $K$ is the KL penalty, the **negative ELBO** is the loss $K-R$. We can use an estimate of $R$ from sampled codes. The Gaussian formula gives $K$ without sampling.
 
-      For this Python example we'll take the variance and its natural log as inputs, so the function can compute the penalty with arithmetic alone.
-
-      ```python
-      def gaussian_kl(mean, variance, log_var):
-          return (mean ** 2 + variance - 1 - log_var) / 2
-
-      def vae_loss(reconstruction_log_score, kl):
-          return kl - reconstruction_log_score
-      ```
-
       ### When a code stops carrying information
 
       Making the KL penalty smaller can come at a cost. If a coordinate has the same distribution as the prior for every image, its penalty is zero, yet knowing that coordinate tells us nothing about the input. Training can still favour a code with a positive KL penalty if the decoder's reconstruction score improves by more than that penalty.
@@ -258,6 +247,20 @@ knowledge_points:
          $$2-(-3)=5$$
 
       In this estimate, $2$ comes from the exact KL and $3$ comes from the sampled reconstruction term. A different draw can change the reconstruction term.
+
+      In Python, `mean ** 2` squares the mean. We pass in variance $1$ and its natural log $0$ so that the function needs only arithmetic. The loss function then takes the sampled log score and the computed penalty.
+
+      ```python
+      def gaussian_kl(mean, variance, log_var):
+          return (mean ** 2 + variance - 1 - log_var) / 2
+
+      def vae_loss(reconstruction_log_score, kl):
+          return kl - reconstruction_log_score
+
+      kl = gaussian_kl(-2, 1, 0)
+      print(vae_loss(-3, kl))
+      # 5.0
+      ```
     problems:
       [
         vaes-kl-match,
