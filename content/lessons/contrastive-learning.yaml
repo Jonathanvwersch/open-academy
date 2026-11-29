@@ -168,7 +168,7 @@ knowledge_points:
 
       ### What the gradient does
 
-      Write $s_k$ for candidate $k$'s scaled score and $p_k$ for its softmax probability. The slope of the loss with respect to $s_k$ is $p_k-y_k$, where $y_k$ is 1 for the positive and 0 otherwise. For the positive this is $p_j-1$, which is negative, so gradient descent raises its score. For each negative it is $p_k$, which is positive, so its score goes down. Gradient descent then adjusts the encoder's weights along these slopes, moving the anchor's vector towards its positive and away from its negatives.
+      Write $s_k$ for candidate $k$'s scaled score and $p_k$ for its softmax probability. The slope of the loss with respect to $s_k$ is $p_k-y_k$, where $y_k$ is 1 for the positive and 0 otherwise. For the positive this is $p_j-1$, which is negative, so gradient descent raises its score. For each negative it is $p_k$, which is positive, so its score goes down. Gradient descent then adjusts the shared encoder weights to lower the loss averaged over all anchors, which overall moves anchors towards positives and away from negatives.
 
       ### Temperature again
 
@@ -180,7 +180,7 @@ knowledge_points:
       | 0.5 | 0.79 | 0.23 |
       | 0.1 | 0.9997 | 0.0003 |
 
-      A smaller $\tau$ makes softmax sharper. At a small $\tau$, negatives far below the positive get almost no probability, so nearly all the gradient goes to **hard negatives**, whose similarity is close to the positive's. The SimCLR authors say a suitable temperature helps the model learn from hard negatives, and $\tau=0.1$ worked best in their tests. Our anchor has no hard negative, so its loss is already near 0.
+      A smaller $\tau$ makes softmax sharper. At a small $\tau$, negatives far below the positive get almost no probability, so nearly all the gradient goes to **hard negatives**, whose similarity is close to the positive's. The SimCLR authors say a suitable temperature helps the model learn from hard negatives, and $\tau=0.1$ worked best in their tests. With no hard negative, our anchor's loss is near 0.
 
       The full loss averages $\ell_{i,j}$ over all $2N$ anchors. Every view takes a turn as the anchor, so both $\ell_{i,j}$ and $\ell_{j,i}$ count.
     worked: |
