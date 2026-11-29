@@ -108,27 +108,27 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: "A person ranks three responses to one prompt from best to worst as B, C, A. Each preference pair is written (chosen, rejected). Which of these is not one of the pairs this ranking gives?"
+    prompt: "A person ranks three responses to one prompt from best to worst as B, C, A. Each preference pair is written (chosen, rejected). Which pair records the comparison between B and A?"
     options:
       - {
           id: a,
-          text: "(A, B)",
+          text: "(B, A)",
           correct: true,
-          feedback: "B is ranked above A, so the pair is (B, A), with B chosen.",
+          feedback: "B is ranked above A, so B is chosen over A.",
         }
       - {
           id: b,
-          text: "(B, C)",
+          text: "(A, B)",
           correct: false,
-          feedback: "B is ranked first and C second, so B is chosen over C.",
+          feedback: "This puts the lower-ranked reply first.",
         }
       - {
           id: c,
           text: "(C, A)",
           correct: false,
-          feedback: "C is ranked second and A third, so C is chosen over A.",
+          feedback: "This compares C with A. The question asks for the pair containing B and A.",
         }
-    solution: "The ranking B, C, A gives the pairs (B, C), (B, A) and (C, A). In each pair the higher-ranked response is the chosen one, so (A, B) is not a pair."
+    solution: "B is above A, so B goes first in the chosen–rejected pair (B, A)."
   - id: rmp-pairs-template
     dimension: math
     type: numeric
@@ -207,14 +207,14 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A kitchen robot pours a glass of water 5 times. A person watches and ranks the 5 pours from best to worst. A second person ranks 4 different pours. How many distinct chosen–rejected training pairs can be extracted from the two complete rankings in total?"
+    prompt: "An assistant writes 5 email drafts for one prompt. A reviewer ranks the drafts from best to worst. A second reviewer ranks 4 drafts for another prompt. How many distinct chosen–rejected training pairs can be extracted from the two complete rankings in total?"
     answer: 16
     tolerance: { abs: 0.000001 }
     common_wrong:
       - {
           answer: 9,
           category: math_error,
-          feedback: "That adds the number of pours. Each ranking of k pours gives k(k-1)/2 pairs.",
+          feedback: "That adds the number of drafts. Each ranking of k drafts gives k(k-1)/2 pairs.",
         }
       - {
           answer: 32,
@@ -396,7 +396,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: "A robot tried three ways of picking up a cup, A, B and C, and a model gave them the rewards $r_A=2$, $r_B=0$ and $r_C=-1$. Use the Bradley–Terry model. What is the chance that a person prefers A over C? Give two decimal places."
+    prompt: "A reward model scores three summaries, A, B and C, at $r_A=2$, $r_B=0$ and $r_C=-1$. In the model’s pairwise comparison, what probability does it assign to A being preferred if a reviewer sees only A and C? Give two decimal places."
     answer: 0.9525741268
     tolerance: { abs: 0.005 }
     common_wrong:
@@ -594,10 +594,9 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt:
-      A person compared two ways a robot folded a towel and chose the first. Train the chosen and
-      rejected folds' rewards $r_w$ and $r_l$ directly, starting both at zero. The probability of
-      preferring the chosen fold is $p=\sigma(r_w-r_l)$, where $\sigma(z)=1/(1+e^{-z})$. The loss is
+    prompt: A person compared two helpdesk replies and chose the first. Train the chosen and
+      rejected replies' rewards $r_w$ and $r_l$ directly, starting both at zero. The probability of
+      preferring the chosen reply is $p=\sigma(r_w-r_l)$, where $\sigma(z)=1/(1+e^{-z})$. The loss is
       $L=-\ln p$. After one gradient-descent step on both rewards with learning rate $\eta=1$, what is the
       new $p$? Give two decimal places.
     answer: 0.7310585786

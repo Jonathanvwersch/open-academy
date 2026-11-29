@@ -245,28 +245,28 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A robot logs 6 joint-angle readings, one per time step. A model with attention is trained in one pass to predict, at every step, the reading at the next step. With a causal mask, which readings may the model attend to when it predicts from the fourth reading?
+    prompt: A text model uses attention to predict the next token at each position in a 6-token sequence. With a causal mask, which tokens may the model attend to when it predicts from the fourth token?
     options:
       - id: a
-        text: Readings 1, 2, 3 and 4
+        text: Tokens 1, 2, 3 and 4
         correct: true
-        feedback: Step 4 may use itself and every earlier step, and must not see reading 5, which it predicts.
+        feedback: Step 4 may use itself and every earlier step, and must not see token 5, which it predicts.
       - id: b
-        text: Readings 1 to 6
+        text: Tokens 1 to 6
         correct: false
         category: misapplied_technique
-        feedback: Readings 5 and 6 come later. Reading 5 is exactly what step 4 has to predict, so it must be hidden.
+        feedback: Tokens 5 and 6 come later. Token 5 is exactly what step 4 has to predict, so it must be hidden.
       - id: c
-        text: Reading 5 only
+        text: Token 5 only
         correct: false
         category: misunderstood_definition
-        feedback: Reading 5 is the answer for step 4, so it is the one reading that must be blocked.
+        feedback: Token 5 is the target, so it must be hidden. The mask also hides token 6 because it is later than token 4.
       - id: d
-        text: Readings 3 and 4 only
+        text: Tokens 3 and 4 only
         correct: false
         category: misunderstood_definition
-        feedback: The mask blocks only later steps. Readings 1 and 2 are earlier, so they are allowed.
-    solution: The causal mask works the same way for any sequence. Step $t=4$ may attend to steps $j\le4$, which hides reading 5, the one it is trained to predict.
+        feedback: The mask blocks only later steps. Tokens 1 and 2 are earlier, so they are allowed.
+    solution: The causal mask works the same way for any sequence. Step $t=4$ may attend to steps $j\le4$, which hides token 5, the one it is trained to predict.
   - id: cm-zero-basics
     dimension: conceptual
     type: mc
@@ -368,7 +368,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 3
-    prompt: In a sentence of 3 tokens, position 2 has scores $({{= a }},{{= b }},{{= c }})$ for positions 1, 2 and 3. Apply the causal mask, then the softmax. What weight does position 2 give itself? Round to 2 decimals.
+    prompt: In a sentence of 3 tokens, position 2 has scores $({{= a }},{{= b }},{{= c }})$ for positions 1, 2 and 3. A masking bug lets position 2 attend to position 3. With correct causal attention, what weight would position 2 give itself? Round to 2 decimals.
     params:
       a:
         min: 0

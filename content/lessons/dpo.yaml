@@ -1,16 +1,16 @@
 concept: dpo
 version: 1
 objective: |
-  **Goal:** compute the DPO loss for one preference pair from policy and reference log-probabilities, say which way it pushes each reply, and contrast what DPO and RLHF need and where each can go wrong.
+  **Goal:** compute the DPO loss for one preference pair from policy and reference log-probabilities, interpret the relative log-probability gap, and contrast what DPO and RLHF need and where each can go wrong.
 recap:
   - concept: rlhf
-    text: 'RLHF trains the policy $\pi_\theta$ with PPO on the KL-penalised reward $r_\phi(x,y)-\beta\ln\frac{\pi_\theta(y\mid x)}{\pi_{\text{ref}}(y\mid x)}$. Here $r_\phi$ is the reward model trained on preference pairs, and $\pi_{\text{ref}}$ is a frozen copy of the SFT model.'
+    text: 'PPO-based RLHF trains the policy $\pi_\theta$ on the KL-penalised reward $r_\phi(x,y)-\beta\ln\frac{\pi_\theta(y\mid x)}{\pi_{\text{ref}}(y\mid x)}$. Here $r_\phi$ is the reward model trained on preference pairs, and $\pi_{\text{ref}}$ is a frozen copy of the SFT model.'
 where_this_fits: |
   ### What is DPO?
 
   Direct preference optimisation (DPO) is a way of training a language model straight from preference pairs, with one loss much like the loss that trains a reward model. It aims at the same goal as RLHF, a high reward with a KL penalty. But it uses no separate reward model and no reinforcement learning. The reward comes from the probabilities of the policy and the reference model.
 
-  Why is that useful? RLHF first trains a reward model, then runs PPO, where the policy writes replies, the reward model scores them and the policy is updated, round after round. That loop is slow and has many parts to get right. DPO trains on a fixed set of preference pairs with gradient descent, like ordinary supervised training.
+  In the PPO-based RLHF pipeline, preference pairs train a reward model. Then the policy writes replies, the reward model scores them and PPO updates the policy, round after round. DPO trains on a fixed set of preference pairs with gradient descent, like ordinary supervised training.
 knowledge_points:
   - id: dpo-best-policy
     key_prereqs: [rlhf, information-theory, probability-basics]
@@ -24,9 +24,9 @@ knowledge_points:
 
       In RLHF, PPO trains the policy to make the KL-penalised reward high on average. For one prompt $x$ and any policy $\pi$, that average is
       $$J(\pi)=\sum_y\pi(y\mid x)\,r(x,y)-\beta\,\mathrm{KL}(\pi\Vert\pi_{\text{ref}}).$$
-      The sum runs over every reply $y$, and $r(x,y)$ is the reply's reward, for example the reward model's score $r_\phi(x,y)$. We write $\pi$ for any policy we might pick. The KL term averages RLHF's log-ratio penalty over the replies $\pi$ writes. We write it $\mathrm{KL}(\pi\Vert\pi_{\text{ref}})$, the KL from $\pi$ to the reference.
+      The sum runs over every reply $y$, and $r(x,y)$ is the reply's reward, for example the reward model's score $r_\phi(x,y)$. We use a positive penalty weight $\beta$ and finite rewards. We work on the reference's support, the replies it gives positive probability. Assigning probability outside that set would make the KL penalty infinite. The KL term averages RLHF's log-ratio penalty over the replies $\pi$ writes. We write it $\mathrm{KL}(\pi\Vert\pi_{\text{ref}})$, the KL from $\pi$ to the reference.
       $$\mathrm{KL}(\pi\Vert\pi_{\text{ref}})=\sum_y\pi(y\mid x)\ln\frac{\pi(y\mid x)}{\pi_{\text{ref}}(y\mid x)}.$$
-      Each log ratio is weighted by the probability that $\pi$ gives it. This lesson uses natural logs, so KL is measured in nats. PPO climbs towards the best policy one update at a time. DPO starts from a useful fact. For this goal, we can write the best policy down directly. Step 2 turns that formula into a loss.
+      Each log ratio is weighted by its reply's probability under $\pi$. DPO starts from the formula for the best policy and turns it into a training loss.
 
       ### Boost each reply by its reward
 
@@ -36,7 +36,7 @@ knowledge_points:
 
       1. Each reply starts with its reference probability.
       2. We multiply it by $e^{r/\beta}$, so a reply with a higher reward gets a bigger boost.
-      3. We divide by $Z(x)=\sum_y\pi_{\text{ref}}(y\mid x)\,e^{r(x,y)/\beta}$, the total of the boosted numbers, so the probabilities add up to 1.
+      3. We divide by $Z(x)=\sum_y\pi_{\text{ref}}(y\mid x)\,e^{r(x,y)/\beta}$, the sum of the boosted numbers, so the probabilities add up to 1. This sum must be finite.
 
       A large $\beta$ makes $r/\beta$ close to 0, and $e^0=1$, so every boost is close to 1 and $\pi^*$ stays near the reference. The chart shows the best policy for a prompt with two replies. The worked example computes its numbers.
 
@@ -132,7 +132,7 @@ knowledge_points:
 
       A reward model is trained on preference pairs. Each pair has a prompt $x$, a chosen reply $y_w$ ($w$ for win) and a rejected reply $y_l$ ($l$ for lose). With rewards $r_w$ and $r_l$, the Bradley–Terry loss is $-\ln\sigma(r_w-r_l)$, where $\sigma$ is the sigmoid. Only the difference of the two rewards appears, so $\beta\ln Z(x)$ cancels. That matters, because $Z(x)$ sums over every possible reply, and there are far too many replies to list.
 
-      Any policy $\pi_\theta$ is the best policy for some reward. We find that reward by putting $\pi_\theta$ in place of $\pi^*$ above. Training that reward means training $\pi_\theta$ itself. If the reward fits the preference pairs, $\pi_\theta$ is the best policy for it, which is RLHF's aim. The **implicit reward** of a reply is $\beta\ln\frac{\pi_\theta(y\mid x)}{\pi_{\text{ref}}(y\mid x)}$. It leaves out $\beta\ln Z(x)$, which is the same for both replies in a pair and cancels in the loss. Putting the implicit rewards into the Bradley–Terry loss gives the **DPO loss** for one pair:
+      A policy $\pi_\theta$ with the same support as the reference is optimal for the **implicit reward** $\beta\ln\frac{\pi_\theta(y\mid x)}{\pi_{\text{ref}}(y\mid x)}$. Putting that reward into the best-policy formula recovers $\pi_\theta$. As a reply probability goes to zero, its implicit reward goes to minus infinity. Putting the implicit rewards into the Bradley–Terry loss gives the **DPO loss** for one pair:
       $$
       \begin{aligned}
       z&=\beta\Big[\big(\ln\pi_\theta(y_w\mid x)-\ln\pi_{\text{ref}}(y_w\mid x)\big)\\
@@ -140,7 +140,7 @@ knowledge_points:
       L_{\text{DPO}}&=-\ln\sigma(z)
       \end{aligned}
       $$
-      So $z$ is the chosen reply's implicit reward minus the rejected reply's.
+      So $z$ measures the difference between the chosen and rejected log ratios, scaled by $\beta$. The chosen-to-rejected odds are the chosen probability divided by the rejected probability. When $z>0$, that ratio is higher under the policy than under the reference. It could rise from $1/4$ to $1/2$ while the rejected reply stays more likely.
 
       Over a dataset of pairs, we average this loss and lower it with gradient descent on the policy's weights. The reference stays frozen.
 
@@ -148,7 +148,7 @@ knowledge_points:
 
       The policy starts as a copy of the SFT model, so it equals the reference. Then every log ratio is $0$, so $z=0$, and every pair has loss $-\ln\sigma(0)=\ln2\approx0.693$.
 
-      Be careful not to drop the reference terms and compare $\ln\pi_\theta(y_w\mid x)$ with $\ln\pi_\theta(y_l\mid x)$ directly. Chosen and rejected replies often differ in length. A long reply has a low log-probability under both the policy and the reference, because it adds up more token log-probabilities. Subtracting the reference removes most of this shared effect and leaves how much training has changed each reply.
+      Subtracting each reference log-probability measures the change for that same reply. Longer replies can have smaller probabilities because their probabilities multiply more token probabilities.
     worked: |
       Let's compute the DPO loss for one pair. A prompt asks for a short poem. The policy gives the chosen poem $y_w$ log-probability $-8$ and the rejected poem $y_l$ log-probability $-11$. The reference gives them $-9$ and $-10$, and $\beta=0.5$.
 
@@ -178,11 +178,11 @@ knowledge_points:
       - dpo2-robot-grasp
   - id: dpo-gradient
     key_prereqs: [reward-models, chain-rule, gradient-descent]
-    title: "See how training changes each reply"
+    title: "Find the loss slope for each reply"
     tldr: |
-      - Lowering the DPO loss raises the chosen reply's log-probability and lowers the rejected reply's.
-      - Both pushes have the same size, β times one minus the sigmoid of the gap.
-      - The push is strong when the policy gets the pair wrong and fades as it gets it right.
+      - Lower loss on one pair means a larger chosen-minus-rejected log ratio relative to the reference.
+      - The two slopes point in opposite directions and have equal size.
+      - They get smaller as the reference-relative gap grows.
     explain: |
       ### The slope for each reply
 
@@ -195,23 +195,23 @@ knowledge_points:
       \frac{\partial L_{\text{DPO}}}{\partial\ln\pi_\theta(y_l\mid x)}&=(p-1)(-\beta)=\beta(1-p) &&\text{rejected reply}
       \end{aligned}
       $$
-      Gradient descent moves against the slope. So it raises the chosen reply's log-probability and lowers the rejected one's, and both pushes have size $\beta(1-p)$. Backpropagation carries these slopes on to the policy's weights.
+      The two partial derivatives have opposite signs and the same magnitude, $\beta(1-p)$. If the two log-probabilities were independent inputs, a descent step would raise the chosen one and lower the rejected one. Backpropagation instead combines their contributions to the policy's shared weights.
 
-      ### Strong when wrong, weak when right
+      ### How the gap changes the slopes
 
-      The push depends on how well the policy already ranks the pair. Here are three pairs with $\beta=0.5$:
+      Here are the slope magnitudes for three gaps with $\beta=0.5$:
 
-      | Gap $z$ | $p=\sigma(z)$ | Push $\beta(1-p)$ |
+      | Gap $z$ | $p=\sigma(z)$ | Slope magnitude $\beta(1-p)$ |
       | --- | --- | --- |
-      | $-2$, wrong way round | $0.119$ | $0.440$ |
-      | $0$, no preference yet | $0.5$ | $0.25$ |
-      | $2$, right way round | $0.881$ | $0.060$ |
+      | $-2$ | $0.119$ | $0.440$ |
+      | $0$ | $0.5$ | $0.25$ |
+      | $2$ | $0.881$ | $0.060$ |
 
-      Pairs the policy gets wrong move it most. Pairs it already gets right barely move it.
+      As $z$ grows, $p$ approaches 1 and the slopes approach zero.
 
       ### Both replies can fall
 
-      Be careful not to read a falling loss as "the chosen reply got more likely." The loss sees only the gap $z$. Suppose training moves the chosen reply's log ratio from $0$ to $-1$ and the rejected reply's from $0$ to $-3$. With $\beta=0.5$, $z$ goes from $0$ to $0.5\times2=1$, and the loss falls from $0.693$ to $0.313$. Yet the chosen reply is now less likely than under the reference. The slopes push $y_w$ up and $y_l$ down, but both replies come from the same weights. A weight change that lowers the probability of $y_l$ can lower the probability of $y_w$ too, while the gap still grows. DPO training runs often show both log-probabilities falling.
+      Be careful not to read a falling loss as "the chosen reply got more likely." The loss sees only the gap $z$. Suppose training moves the chosen reply's log ratio from $0$ to $-1$ and the rejected reply's from $0$ to $-3$. With $\beta=0.5$, $z$ goes from $0$ to $0.5\times2=1$, and the loss falls from $0.693$ to $0.313$. Yet the chosen reply is now less likely than under the reference. The slopes push $y_w$ up and $y_l$ down, but both replies come from the same weights. A weight change that lowers the probability of $y_l$ can lower the probability of $y_w$ too, while the gap still grows.
     worked: |
       Let's find the slopes for one pair. A poem pair has chosen log ratio $1$ and rejected log ratio $-1$, and $\beta=0.5$, so $z=0.5\times(1-(-1))=1$.
 
@@ -227,7 +227,7 @@ knowledge_points:
       4. **Compare with the start.** At the start, $z=0$ and $p=0.5$.
          $$\beta(1-p)=0.5\times0.5=0.25.$$
 
-      Gradient descent raises $\ln\pi_\theta(y_w\mid x)$ and lowers $\ln\pi_\theta(y_l\mid x)$. The push of about $0.134$ is about half the starting push, because the policy already ranks this pair the right way round.
+      The partial derivatives are about $-0.134$ and $0.134$, compared with $-0.25$ and $0.25$ at $z=0$. The push is smaller because the chosen reply's odds against the rejected reply have already improved relative to the reference. The shared weights determine how each reply's absolute probability changes.
     problems:
       - dpo-gradient-basics
       - dpo3-worked-self-explain
@@ -240,19 +240,19 @@ knowledge_points:
     key_prereqs: [rlhf, reward-models]
     title: "Compare DPO with RLHF"
     tldr: |
-      - RLHF trains a reward model, then repeats a loop of writing replies, scoring them and updating the policy with PPO.
+      - PPO-based RLHF trains a reward model, then repeats a loop of writing replies, scoring them and updating the policy with PPO.
       - DPO trains on a fixed set of preference pairs with one loss, using only the policy and the reference.
       - RLHF can chase the reward model's mistakes, and DPO never checks replies outside its fixed pairs.
     explain: |
       ### What each one needs
 
-      DPO and RLHF start from the same things. Both use an SFT model, a set of preference pairs, a frozen reference model and a value of $\beta$. After that they do different work.
+      DPO and the PPO-based RLHF pipeline we studied start from the same things. Both use an SFT model, a set of preference pairs, a frozen reference model and a value of $\beta$. After that they do different work.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 350" aria-label="Two training processes. RLHF: preference pairs train a reward model, then a loop where the policy writes replies, the reward model scores them, and PPO updates the policy, which writes again. DPO: fixed preference pairs and the frozen reference feed the DPO loss, and gradient descent updates the policy">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 350" aria-label="Two training processes. PPO-based RLHF: preference pairs train a reward model, then a loop where the policy writes replies, the reward model scores them, and PPO updates the policy, which writes again. DPO: fixed preference pairs and the frozen reference feed the DPO loss, and gradient descent updates the policy">
       <defs><marker id="dpo-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#525252"/></marker></defs>
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
-      <text x="20" y="30" font-weight="600">RLHF</text>
+      <text x="20" y="30" font-weight="600">RLHF with PPO</text>
       <rect x="20" y="45" width="130" height="50" rx="8" fill="#f5f5f5" stroke="#a3a3a3"/>
       <text x="85" y="66" text-anchor="middle">preference</text>
       <text x="85" y="84" text-anchor="middle">pairs</text>
@@ -305,7 +305,7 @@ knowledge_points:
 
       ### Where RLHF can go wrong
 
-      The reward model learned from a limited set of replies and can score new ones wrongly. The policy keeps writing new replies, so chasing their scores can lead it to text the reward model overrates, such as long or repetitive replies. Drift can continue under the KL penalty.
+      The reward model learned from a limited set of replies and can score new ones wrongly. The policy keeps writing new replies, so chasing their scores can lead it to text the reward model overrates, such as long or repetitive replies. A penalty makes drift costly. The policy can still drift when the reward increase outweighs the cost.
 
       ### Where DPO can go wrong
 
@@ -335,9 +335,9 @@ knowledge_points:
       - dpo4-choose-method
 final: dpo-explain-training
 summary: |
-  - For RLHF's goal of a high reward with a KL penalty, the best policy is $\pi^*(y\mid x)=\frac{1}{Z(x)}\pi_{\text{ref}}(y\mid x)e^{r(x,y)/\beta}$: each reply's reference probability boosted by its reward.
+  - With finite rewards, a finite normalising sum and $\beta>0$, the best policy for the KL-penalised objective is $\pi^*(y\mid x)=\frac{1}{Z(x)}\pi_{\text{ref}}(y\mid x)e^{r(x,y)/\beta}$ on the reference's support.
   - Turned around, a policy gives each reply the implicit reward $\beta\ln\frac{\pi_\theta(y\mid x)}{\pi_{\text{ref}}(y\mid x)}$. Putting it into the Bradley–Terry loss gives the DPO loss $-\ln\sigma(z)$, where $z=\beta(\text{chosen reply's log ratio}-\text{rejected reply's log ratio})$.
-  - Lowering the loss raises the chosen reply's log-probability and lowers the rejected one's, each by a push of size $\beta(1-\sigma(z))$, which is largest when the policy ranks the pair the wrong way round.
+  - For a fixed reference and $\beta>0$, lower loss on one pair means a larger gap $z$. The scalar log-probability slopes have opposite signs and magnitude $\beta(1-\sigma(z))$. Both probabilities can fall after a shared-weight update.
   - DPO needs only the policy, the frozen reference and a fixed set of preference pairs. It has no reward model and no loop of writing and scoring replies. RLHF can chase its reward model's mistakes, and DPO can move probability to replies that no pair covers.
 
   **Next:** RL with verifiable rewards trains on problems whose answers a program can check, such as maths with a known final answer, so a checker gives the reward.

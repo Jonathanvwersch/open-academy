@@ -231,28 +231,28 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 1
-    prompt: "A robotics company pretrains a model on text logs from its robots. One $30$-second demonstration was accidentally copied $10{,}000$ times into the logs. What is the main risk if they train on the logs as they are?"
+    prompt: "A team pretrains a support model on chat transcripts. A 30-second chat appears 10,000 times in the training data, and its text is absent from evaluation. What effect is most likely if the team leaves these copies in training?"
     options:
       - id: a
-        text: The model memorises that one demonstration because it sees the same text so often.
+        text: "The model is more likely to memorise that chat."
         correct: true
-        feedback: Seeing the same passage thousands of times encourages memorising it word for word, and each copy repeats the same text.
+        feedback: "Each copy contributes the same next-token targets again."
       - id: b
-        text: The copies supply independent evidence that improves coverage of rare robot behaviours.
+        text: "The model sees a wider range of support conversations."
         correct: false
         category: incorrect_reasoning
-        feedback: These copies all show the same behaviour. They overweight it without adding coverage of other behaviours.
+        feedback: "Copies add training examples while repeating the same conversation."
       - id: c
-        text: The copies have no training effect because identical passages receive no further loss.
+        text: "The evaluation set now contains those training examples."
         correct: false
         category: misunderstood_definition
-        feedback: Repeated targets are still scored. Each copy gives that demonstration more influence on training.
+        feedback: "That would require overlap with the evaluation data."
       - id: d
-        text: The copies reduce the demonstration's influence because its loss is divided by its copy count.
+        text: "The model sees a smaller share of targets from that chat."
         correct: false
         category: misunderstood_definition
-        feedback: Ordinary next-token training does not divide a passage's contribution by how many times it was copied.
-    solution: This is a duplication problem. Training on thousands of copies pushes the model to memorise that one demonstration without teaching anything new, so the logs should be deduplicated first.
+        feedback: "Each copy increases the share of training targets from that chat."
+    solution: "Repeating the same transcript gives its next-token targets a much larger share of the training signal. That increases the risk of memorising its wording."
   - id: pt-training-compute-basics
     dimension: conceptual
     type: mc
@@ -260,11 +260,11 @@ exercises:
     difficulty: 1
     est_minutes: 1
     prompt:
-      Let $P$ be a language model's parameter count and $D$ the number of training tokens. What does
+      Let $P$ be a dense decoder's parameter count and $D$ the number of training tokens. What does
       $C\approx6PD$ estimate?
     options:
       - id: a
-        text: "The total number of floating-point operations needed to train a model with $P$ parameters on $D$ tokens."
+        text: "The dominant floating-point work in the decoder's forward and backward passes."
         correct: true
         feedback: "$C$ is the training compute, counted in FLOPs, for $P$ parameters and $D$ training tokens."
       - id: b
@@ -282,7 +282,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: "$C$ counts operations. Dividing it by a GPU's operations per second turns it into time."
-    solution: "$C\\approx6PD$ is the training compute: about $6$ FLOPs for each parameter and each training token, so $P$ parameters trained on $D$ tokens take about $6PD$ FLOPs."
+    solution: "For a dense decoder, $C\\approx6PD$ counts about two FLOPs per parameter per token in the forward pass and four in the backward pass. Other work, such as comparing tokens and updating weights, can add cost."
   - id: ptp-compute-self-explain
     lesson_only: true
     dimension: conceptual
@@ -471,7 +471,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A team pretrains a model for a robot with $5\\times10^8$ parameters on $4\\times10^{10}$ tokens of text and robot logs. What is its training compute in units of $10^{18}$ FLOPs?"
+    prompt: 'A team pretrains a dense decoder with $P=5\times10^8$ parameters on $D=4\times10^{10}$ tokens of documentation and public Q&A. Estimate training compute using $C\approx6PD$. Give the result in units of $10^{18}$ FLOPs.'
     answer: 120
     tolerance:
       abs: 0.01
@@ -685,18 +685,18 @@ exercises:
         text: The extra tokens let the lab minimise training compute for the same target loss.
         correct: false
         category: incorrect_reasoning
-        feedback: The rule describes the best split for a fixed training budget. More training costs extra now, while a smaller model costs less each time it answers a user.
+        feedback: More training costs extra now, while a smaller model costs less each time it answers a user.
       - id: c
         text: Once the model has enough data, additional training tokens cost no more FLOPs.
         correct: false
         category: misunderstood_definition
-        feedback: "$C\\approx6PD$ holds for any number of tokens. The lab just spends more compute than the compute-optimal split would."
+        feedback: "At a fixed model size, each extra training token adds work in both the forward and backward passes."
       - id: d
         text: More tokens per parameter always gives the lowest loss for a fixed compute budget.
         correct: false
         category: misunderstood_definition
-        feedback: "For a fixed budget, about $20$ tokens per parameter gives the lowest loss. The lab goes past it to get a smaller model."
-    solution: "The $20$ tokens per parameter rule gives the lowest loss for a fixed training budget. A lab may train a smaller model on far more tokens because the smaller model is cheaper to run every time it is used."
+        feedback: "The allocation that minimizes training loss depends on the setup and budget. A lab planning for frequent use may optimize serving costs as well."
+    solution: "Chinchilla used about $20$ tokens per parameter in its training setup. Training a smaller model on more tokens can be worthwhile if that model costs less to run every time it is used."
   - id: ptp-scaling-limits
     dimension: conceptual
     type: mc
@@ -926,7 +926,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A company wants a robot that follows spoken instructions, starting from a language model. It has a huge archive of web text and a small set of $2{,}000$ example instructions paired with the right responses. How should it use them?"
+    prompt: "A company wants a customer-support assistant that follows written instructions, starting from a language model. It has a huge archive of web text and a small set of $2{,}000$ example instructions paired with the right responses. How should it use them?"
     options:
       - id: a
         text: "Pretrain on the web text, then post-train on the $2{,}000$ examples."
@@ -1029,7 +1029,7 @@ exercises:
     knowledge_point: "pt-training-compute"
     difficulty: 1
     est_minutes: 1
-    prompt: "What does training compute measure, and which two run sizes determine it in the approximation $C\\approx6PD$?"
+    prompt: "What does training compute measure, and which two run sizes appear in the dense-decoder approximation $C\\approx6PD$?"
     rubric:
       - id: "definition"
         criterion: "Explain that training compute is the total number of floating-point operations in a run."
@@ -1099,7 +1099,7 @@ exercises:
     knowledge_point: "pt-scaling-laws"
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A lab has fitted a curve for loss as compute rises. What separate question does the rule of about 20 training tokens per parameter help answer?"
+    prompt: "A lab has fitted a curve for loss as compute rises. What separate planning question does a Chinchilla-style estimate of training tokens per parameter help answer?"
     options:
       - id: "a"
         text: "How much loss falls after a tenfold rise in compute."
@@ -1121,7 +1121,7 @@ exercises:
     knowledge_point: "pt-scaling-laws"
     difficulty: 2
     est_minutes: 0.5
-    prompt: "A compute scaling law gives $90\\%$ of the previous loss at each tenfold increase in compute. If the starting loss is $L_0$, write the loss after $k$ tenfold increases. Type `L0` for the starting loss."
+    prompt: "A compute scaling law gives $90\\%$ of the previous loss at each tenfold increase in compute. If the starting loss is $L_0$, write the loss after $k$ tenfold increases. Type `L0` for the starting loss and use `^` for powers."
     answer: "L0*0.9^k"
     variables: { "L0": [1, 8], "k": { "values": [1, 3, 6] } }
     solution: "$L=L_0\\times0.9^k$: multiply the starting loss by $0.9$ once per tenfold increase."

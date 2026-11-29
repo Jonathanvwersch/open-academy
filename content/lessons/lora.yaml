@@ -4,7 +4,7 @@ objective: |
   **Goal:** fine-tune a model with LoRA by freezing its weight matrices and training a small change $BA$ for each, count that change's $r(d+k)$ trainable numbers for a $d\times k$ matrix, explain why a low-rank change can be enough, and merge it back into the weights.
 recap:
   - concept: sft
-    text: "Supervised fine-tuning keeps training a pretrained model on prompt–response pairs, and gradient descent updates every weight."
+    text: "Supervised fine-tuning uses example prompt–response pairs as training targets. Full fine-tuning makes the base weights trainable. LoRA can use the same examples while keeping those weights frozen."
   - concept: eigen-svd
     text: "A big matrix can often be closely approximated by a low-rank one, which takes far fewer numbers to describe."
 where_this_fits: |
@@ -12,19 +12,19 @@ where_this_fits: |
 
   LoRA, short for low-rank adaptation, is a cheap way to fine-tune a large model. It keeps the pretrained weights fixed and trains only a change to some of the weight matrices. That change is built from two thin matrices, each with only a few rows or columns.
 
-  For a model with billions of weights, full fine-tuning needs a gradient for each one and a whole new copy of the model for every task. The change fine-tuning needs is usually close to low rank.
+  Full fine-tuning trains the base weights and stores a changed model for each task. LoRA saves space when a low-rank change is enough for the task.
 knowledge_points:
   - id: lora-frozen-change
     key_prereqs: [matrices, gradient-descent]
     title: "Keep the weights, train a change"
     tldr: |
-      - Fine-tuning normally changes the model's existing weights.
+      - Full fine-tuning makes the model's existing weights trainable.
       - Instead, keep those weights fixed and train a separate change to add to them.
       - Adding the old output and the change's output gives the same result as using the changed weights.
     explain: |
-      ### Fine-tuning changes every weight
+      ### Full fine-tuning trains the base weights
 
-      In a model, each layer multiplies the vector coming in, $x$, by several weight matrices. We'll follow one of them, $W$. When supervised fine-tuning updates every weight, $W$ ends up as a new matrix, and we can write it as the old one plus a change, $W+\Delta W$. The symbol $\Delta$, the Greek capital delta, means "change in", so $\Delta W$ is a matrix with the same shape as $W$ that says how far each entry moved.
+      In a model, each layer multiplies the vector coming in, $x$, by several weight matrices. We'll follow one of them, $W$. When full fine-tuning trains $W$, it can end up as a new matrix, and we can write it as the old one plus a change, $W+\Delta W$. The symbol $\Delta$, the Greek capital delta, means "change in", so $\Delta W$ is a matrix with the same shape as $W$ that says how far each entry moved.
 
       ### Keep W and learn only the change
 
@@ -106,7 +106,7 @@ knowledge_points:
       Write $b_i$ for entry $i$ of $B$ and $a_j$ for entry $j$ of $A$. The entry in row $i$ and column $j$ of $BA$ is $b_ia_j$. So the product is a multiplication table, with $B$ down the side and $A$ along the top.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" aria-label="A multiplication table. The column B = (1, 2, 0, minus 1) runs down the left and the row A = (2, 1, 0, 1) runs along the top. Each cell of the 4 by 4 grid is its row's entry of B times its column's entry of A, so the rows of delta W = BA are (2, 1, 0, 1), (4, 2, 0, 2), (0, 0, 0, 0) and (minus 2, minus 1, 0, minus 1). The 16 entries come from 8 numbers">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" aria-label="Multiply each entry of the column B by each entry of the row A. The four rows of BA are (2, 1, 0, 1), (4, 2, 0, 2), (0, 0, 0, 0) and (minus 2, minus 1, 0, minus 1).">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <rect x="270" y="40" width="46" height="46" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/><text x="293.0" y="68.0" text-anchor="middle" font-weight="600">2</text><rect x="316" y="40" width="46" height="46" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/><text x="339.0" y="68.0" text-anchor="middle" font-weight="600">1</text><rect x="362" y="40" width="46" height="46" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/><text x="385.0" y="68.0" text-anchor="middle" font-weight="600">0</text><rect x="408" y="40" width="46" height="46" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/><text x="431.0" y="68.0" text-anchor="middle" font-weight="600">1</text>
       <rect x="210" y="100" width="46" height="46" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/><text x="233.0" y="128.0" text-anchor="middle" font-weight="600">1</text><rect x="210" y="146" width="46" height="46" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/><text x="233.0" y="174.0" text-anchor="middle" font-weight="600">2</text><rect x="210" y="192" width="46" height="46" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/><text x="233.0" y="220.0" text-anchor="middle" font-weight="600">0</text><rect x="210" y="238" width="46" height="46" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/><text x="233.0" y="266.0" text-anchor="middle" font-weight="600">−1</text>
@@ -125,17 +125,19 @@ knowledge_points:
 
       ### Using more columns and rows
 
-      So one column and one row can only make a simple change. To allow more, we give $B$ a few columns and $A$ the same number of rows, and call that number $r$. Then $BA$ is a sum of $r$ multiplication tables, one for each column of $B$ and the matching row of $A$. Each table's rows are multiples of a different row of $A$, so the rows of the sum can follow different patterns. With $r=2$, $BA$ is column 1 of $B$ times row 1 of $A$, plus column 2 of $B$ times row 2 of $A$.
+      Give $B$ several columns and $A$ the same number of rows. Call that number $r$. The product $BA$ adds $r$ tables, one for each column of $B$ multiplied by the matching row of $A$. This lets the rows of the sum follow different patterns.
 
       **LoRA** freezes a weight matrix $W$ with $d$ rows and $k$ columns, and trains a change made from a $d\times r$ matrix $B$ and an $r\times k$ matrix $A$, with $r$ much smaller than $d$ and $k$:
 
       $$\Delta W=BA$$
 
+      The original formula multiplies $BA$ by $\alpha/r$, with fixed $\alpha$. Here we use a scale of $1$.
+
       The inner sizes are both $r$, so $BA$ is $d\times k$, the shape of $W$. The **rank** of a matrix is the smallest number of column-times-row tables that add up to it, so $BA$ has rank at most $r$, and the chosen $r$ is called the LoRA rank. Here $d$ and $k$ are just the two sizes of one weight matrix.
 
       ### Never building the grid
 
-      The layer can apply the change without building the $d\times k$ grid. Follow the input through the two small products:
+      Matrix multiplication can group $(BA)x$ as $B(Ax)$. This lets the layer apply the change without building the $d\times k$ grid.
 
       1. **Apply A.** Its $r$ rows each give one number.
          $$Ax:\quad(r\times k)(k\times1)=r\times1$$
@@ -192,11 +194,11 @@ knowledge_points:
 
       ### Why fewer trained numbers saves memory
 
-      Training stores a gradient for every trained number, and Adam, a common training method, keeps a running average of past gradients and of their squares for each one. Those costs now apply only to $B$ and $A$. Hu and colleagues, who introduced LoRA in 2021, reported that on GPT-3 it trained about 10,000 times fewer parameters than full fine-tuning and needed about a third of the GPU memory used in training. The memory saving is much smaller than the parameter saving because the frozen weights still fill memory.
+      Training stores gradients for $B$ and $A$. Adam, an algorithm for updating weights, also keeps running averages of those gradients and their squares. On GPT-3, Hu and colleagues reported up to a 10,000-fold reduction in trainable parameters and a threefold reduction in training GPU memory. The frozen weights still take up memory.
 
-      ### Why a low-rank change is enough
+      ### When a low-rank change is enough
 
-      The singular value decomposition (SVD) shows that any matrix can be written as a sum of column-times-row tables, each scaled by a number called a singular value. Keeping the few tables with the largest singular values gives a close low-rank approximation when the ones left out are small. So if the change that fine-tuning needs is mostly a few large tables, a rank-$r$ change $BA$ can match it closely. The LoRA authors found evidence that it usually is. In their GPT-3 experiments on two language tasks, a rank as small as 1 or 2 already scored close to larger ranks.
+      The singular value decomposition (SVD) shows that any matrix can be written as a sum of column-times-row tables, each scaled by a number called a singular value. Keeping the few tables with the largest singular values gives a close low-rank approximation when the ones left out are small. So if the change that fine-tuning needs is mostly a few large tables, a rank-$r$ change $BA$ can match it closely. That was the LoRA authors' hypothesis. When adapting GPT-3 to turn questions into database queries on WikiSQL, changing the query and value matrices gave $73.4\%$ accuracy on held-out examples at rank $1$ and $73.5\%$ at rank $64$ (Table 6). Adapting only the query matrices benefited more from increasing the rank.
 
       When the needed change is far from low rank, a small $r$ falls short, so people raise $r$ or put LoRA on more matrices.
     worked: |
@@ -252,7 +254,7 @@ knowledge_points:
       $$
       If both matrices are zero, $Ax=0$ and every $b_i=0$, so every gradient is zero. With $A$ random, $Ax$ is almost never zero, so $B$ can move. Once some $b_i$ is nonzero, $A$ can get gradients too.
 
-      In practice, LoRA code also multiplies $BA$ by a fixed number, so that the size of the change stays similar when $r$ is changed. It doesn't change the count $r(d+k)$. We leave it out here. With it, each $BA$ below becomes that number times $BA$.
+      With the original scale $\alpha/r$, merge the scaled product into $W$. Our examples use scale $1$. Either choice trains the same $r(d+k)$ entries.
 
       ### Merging the change into W
 
@@ -314,7 +316,7 @@ final: lora-explain
 summary: |
   - LoRA freezes a pretrained weight matrix $W$ and trains only a change to it, so a layer computes $h=Wx+\Delta Wx$, which equals $(W+\Delta W)x$.
   - The change is built from two thin matrices, $\Delta W=BA$, with $B$ of shape $d\times r$ and $A$ of shape $r\times k$, so it has rank at most $r$ and can be applied as $B(Ax)$.
-  - A rank-$r$ change to a $d\times k$ matrix trains $r(d+k)$ numbers instead of $dk$, which is a big saving only when $r$ is much smaller than $d$ and $k$. It works because the change fine-tuning needs is usually close to low rank.
+  - A rank-$r$ change to a $d\times k$ matrix trains $r(d+k)$ numbers instead of $dk$, which is a big saving only when $r$ is much smaller than $d$ and $k$. The saving is useful when the chosen rank is enough for the task.
   - Training starts with $B=0$, so $BA=0$ and the model starts as the pretrained one. Afterwards, $W'=W+BA$ merges the change at no extra cost, or the small adapter is kept separate and swapped per task.
 
   **Next:** In the reward models lesson, we train a model to score responses, using pairs of responses that a person compared. That score is the first step towards training a model on human preferences.

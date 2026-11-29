@@ -26,9 +26,7 @@ knowledge_points:
     explain: |
       ### Writing a reply, one token at a time
 
-      In the PPO lesson, a robot in a corridor looked at its state, picked an action and got rewards, and its policy gave the probability of each action. A language model writing a reply does the same kind of thing. It reads the prompt, picks one token, adds it to the text and picks again, until it picks the end marker `<end>`.
-
-      So the words from the PPO lesson carry over.
+      A language model reads a prompt such as “Name a colour.” It picks a token, adds it to the text and repeats this until it picks the end marker `<end>`. Each choice has the parts of a reinforcement-learning problem.
 
       - The **state** $s_t$ is the prompt plus the tokens written so far.
       - The **action** $a_t$ is the next token.
@@ -122,7 +120,7 @@ knowledge_points:
       | $0.5$ | $1$ | $1.5$ |
       | $2$ | $4$ | $-1.5$ |
 
-      With $\beta=0$ there is no penalty. PPO clipping caps how much improvement each term of the objective gets credit for. Other terms can still move the same action's probability farther. A small $\beta$ charges little for drifting, so the policy has more room to chase the score. A larger $\beta$ puts more weight on staying close to the SFT model.
+      With $\beta=0$ there is no penalty. PPO clipping caps the improvement credited to each objective term. Updates from other terms can still move a token's probability, so clipping alone cannot keep the policy close to the reference. A small $\beta$ charges little for drifting, so the policy has more room to chase the score. A larger $\beta$ puts more weight on staying close to the SFT model.
 
       Be careful not to mix up the reference model with PPO's old policy $\pi_{\theta_\text{old}}$. The old policy is replaced after each batch's PPO passes, while the reference stays fixed throughout the reinforcement-learning stage.
     worked: |
@@ -186,7 +184,7 @@ knowledge_points:
 
       $$\text{average of }r_\phi(x,y)\;-\;\beta\,\mathrm{KL}(\pi_\theta\Vert\pi_{\text{ref}}).$$
 
-      Here the average of $r_\phi(x,y)$ is over the replies $y$ the policy writes to $x$, and the KL compares the two models' probabilities for replies to $x$. With natural logs, KL comes out in nats, and one nat is about $1.44$ bits.
+      Here the average of $r_\phi(x,y)$ is over the replies $y$ the policy writes to $x$, and the KL compares the two models' probabilities for replies to $x$. Natural logs measure KL in units called nats. Using base-2 logs measures it in bits. One nat is about $1.44$ bits.
 
       ### Estimating it from samples
 
@@ -230,7 +228,7 @@ knowledge_points:
       Here's a simple first pass through RLHF. Start with a pretrained language model and run these three stages in order.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 170" aria-label="A simple first pass through the three stages of RLHF, shown from left to right. Stage 1, supervised fine-tuning, learns from example replies people wrote and gives the SFT model, whose frozen copy is the reference model. Stage 2, the reward model, learns r_phi from people's rankings of the SFT model's replies. Stage 3, reinforcement learning, trains the policy with PPO on the reward model's score minus the KL penalty">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 170" aria-label="Supervised fine-tuning on example replies gives the SFT model. Its frozen copy is the reference. Rankings train the reward model. PPO starts from the SFT model and trains on reward scores with a penalty for drifting from the reference.">
       <defs><marker id="rlhf4-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#737373"/></marker></defs>
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <rect x="10" y="20" width="190" height="50" rx="8" fill-opacity="0" stroke="#737373" stroke-width="1.5"/><text x="105" y="50" text-anchor="middle">1. Supervised fine-tuning</text>

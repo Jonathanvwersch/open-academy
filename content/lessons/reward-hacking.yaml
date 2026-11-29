@@ -6,7 +6,7 @@ recap:
   - concept: rlhf
     text: 'PPO trains the policy $\pi_\theta$ on $r_\phi(x,y)-\beta\ln\frac{\pi_\theta(y\mid x)}{\pi_{\text{ref}}(y\mid x)}$ for prompt $x$ and reply $y$, where $r_\phi$ is the reward model and $\pi_{\text{ref}}$ a frozen copy of the SFT model. A larger $\beta$ keeps the policy closer to that copy.'
   - concept: reward-design
-    text: "Reward hacking is an agent earning high reward in a way the designer didn't intend. A corridor robot paid $+3$ for every move right, with nothing taken back for moving left, learned to loop forever."
+    text: "Reward hacking is an agent earning high reward in a way the designer didn't intend. A summarizer paid $+3$ for adding a bullet can keep deleting and restoring a bullet if deletions cost nothing."
 where_this_fits: |
   ### What is reward hacking?
 
@@ -24,15 +24,15 @@ knowledge_points:
     explain: |
       ### A number we can compute
 
-      In the reward design lesson, a $+3$ bonus per move right was meant to reward progress along a corridor, but a robot could earn it by going back and forth.
+      Suppose a summarizer gets a $+3$ bonus every time it adds a bullet, to encourage it to cover more of the source. With no cost for deletion, it can keep deleting and restoring one bullet for the bonus.
 
       The reward model in RLHF plays the same part for what we really want. We want replies that people find helpful and correct, but we can't ask people about every reply written during training. So we use the reward model's score instead.
 
-      A **proxy reward** is a reward we can compute that stands in for a goal we can't measure directly. We call how good a reply really is its **true quality**. We can estimate it, for example by asking careful people to rate the reply out of 10. A proxy can be hand-written, like the corridor bonus, or learned, like the reward model $r_\phi$.
+      A **proxy reward** is a reward we can compute that stands in for a goal we can't measure directly. We call how good a reply really is its **true quality**. We can estimate it, for example by asking careful people to rate the reply out of 10. A proxy can be hand-written, like the per-bullet bonus, or learned, like the reward model $r_\phi$.
 
       ### Keeping the highest score
 
-      The simplest way to optimise a reward is to have the policy write several replies and keep the top-scoring one. This is a real method, called best-of-$n$ sampling, where $n$ is the number of replies. The policy doesn't change, but choosing keeps the highest of the $n$ scores.
+      **Best-of-$n$ sampling** draws $n$ replies from a fixed policy and keeps the one with the highest score.
 
       Suppose the policy writes four replies to "Explain why the sky is blue." Imagine the reward model's scores are on the same scale as true quality, so that we can subtract one from the other. Then each score is true quality plus an error. The error is the amount the reward model is off by. Say the reward model is close on three replies but overrates a long, padded one by $3$ points. Then keeping the top score can keep the padded reply over better ones.
 
@@ -92,7 +92,7 @@ knowledge_points:
       Here is an invented RL run. Every 100 training steps, the policy answers a fixed set of held-out prompts, used to train neither the policy nor the reward model. We record the average rating out of 10 that people gave the replies, and the average reward model score. A reward model's scores only mean something as differences, so we show the score minus the SFT model's average, which starts at $0$. The two charts use different scales.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" aria-label="Two line charts of the same RL run against training steps from 0 to 500. On the left, the reward model score in blue rises at every checkpoint: 0, 1.0, 1.8, 2.4, 2.9 and 3.3. On the right, people's rating in green rises from 5.0 to a peak of 6.8 at step 300, then falls to 6.4 and 5.6">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" aria-label="Over 500 training steps, the reward model score rises from 0 to 3.3. Human ratings rise from 5.0 to 6.8 at step 300, then fall to 5.6.">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <text x="165" y="22" text-anchor="middle">reward model score</text>
       <text x="485" y="22" text-anchor="middle">people's rating (out of 10)</text>
@@ -167,7 +167,7 @@ knowledge_points:
 
       A higher reward model score can hide worse replies. To check, we can have each saved checkpoint answer held-out prompts, then ask people to rate its replies. A **stronger judge** is a separate evaluator that's more reliable on the task than the training reward model, for example a capable language model. It can be cheaper than asking people. Its ratings aren't supplied as training reward, but the same bias, such as a preference for long replies, can mislead both models.
 
-      A rising proxy score paired with falling held-out ratings is a warning sign. Those ratings estimate quality and can be noisy or biased. KL growing faster than before is another reason to look at replies: the policy is moving further from its starting point, though that alone doesn't show hacking.
+      A rising proxy score paired with falling held-out ratings is a warning sign. Those ratings estimate quality and can be noisy or biased. Look at replies if KL starts growing faster. The policy is moving away from its starting point, so the replies can help show whether it has found a shortcut.
 
       ### What to look for in the replies
 
@@ -240,7 +240,7 @@ knowledge_points:
 
       ### When to stop and which checkpoint to keep
 
-      We save checkpoints and rate each on held-out prompts. With **early stopping**, we can stop once the rating hasn't improved for a chosen number of checks, then restore the best checkpoint observed. With two checks without improvement in the example, we'd stop at step 500 and restore step 300. The rating estimates quality, and those prompts now serve to select the checkpoint. For a final test, use a fresh set.
+      We save checkpoints and rate each on held-out prompts. With **early stopping**, we can stop once the rating hasn't improved for a chosen number of checks, then restore the best checkpoint observed. With two checks without improvement in the example, we'd stop at step 500 and restore step 300. Use those ratings to pick a checkpoint. Test the chosen checkpoint on fresh prompts, because the first set already influenced the choice.
 
       ### Fixing the reward model
 

@@ -184,10 +184,10 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: A robot arm's reference policy picks grasp 1 with probability $0.6$ and grasp 2 with
-      probability $0.4$. Grasp 1 has reward $0$ and grasp 2 has reward $1$. The goal is to maximize
+    prompt: An assistant's reference policy picks reply 1 with probability $0.6$ and reply 2 with
+      probability $0.4$. Reply 1 has reward $0$ and reply 2 has reward $1$. The goal is to maximize
       average reward minus a KL penalty against the reference with coefficient $\beta=0.5$. What
-      probability does the best policy give grasp 2? Give two decimals.
+      probability does the best policy give reply 2? Give two decimals.
     answer: 0.83
     tolerance:
       abs: 0.006
@@ -198,7 +198,7 @@ exercises:
       - answer: 0.64
         category: math_error
         feedback: Divide each reward by $\beta=0.5$ before taking $e$ to that power.
-    solution: The boosted numbers are $0.6e^{0}=0.6$ and $0.4e^{1/0.5}=0.4e^2\approx2.956$. Grasp 2 gets $2.956/(0.6+2.956)\approx0.83$.
+    solution: The boosted numbers are $0.6e^{0}=0.6$ and $0.4e^{1/0.5}=0.4e^2\approx2.956$. Reply 2 gets $2.956/(0.6+2.956)\approx0.83$.
   - id: dpo1-recall-say
     dimension: conceptual
     type: explain
@@ -446,10 +446,9 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt:
-      A robot arm's policy is trained with DPO on people's choices between pairs of grasp motions.
-      For one pair, the policy's log-probability of the chosen motion minus the reference's is $3$, and
-      for the rejected motion it is $-2$. With coefficient $\beta=0.1$ on these log ratios, what is the
+    prompt: A documentation assistant is trained with DPO on preferences between pairs of replies.
+      For one pair, the policy's log-probability of the chosen reply minus the reference's is $3$, and
+      for the rejected reply it is $-2$. With coefficient $\beta=0.1$ on these log ratios, what is the
       DPO loss? Round only at the end and give three decimals.
     answer: 0.474
     tolerance:
@@ -541,28 +540,28 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: What does one gradient descent step on the DPO loss for a preference pair do to the policy?
+    prompt: "Treat the chosen and rejected reply log-probabilities as two scalar inputs to the DPO loss. What signs do their partial derivatives have for $\\beta>0$?"
     options:
       - id: a
-        text: Pushes the chosen reply's log-probability up and the rejected reply's down, widening the gap between them.
+        text: "Chosen negative, rejected positive."
         correct: true
-        feedback: The slope is $-\beta(1-p)$ for the chosen reply and $\beta(1-p)$ for the rejected one, and descent moves against the slope. Because both replies share the same weights, both log-probabilities can still fall while the gap grows.
+        feedback: "The derivatives are $-\\beta(1-p)$ for the chosen reply and $\\beta(1-p)$ for the rejected reply, where $p$ is the sigmoid of the gap."
       - id: b
-        text: Raises the log-probabilities of both replies in the pair.
+        text: "Chosen positive, rejected negative."
         correct: false
         category: incorrect_reasoning
-        feedback: The rejected reply's slope is positive, so a descent step lowers its log-probability.
+        feedback: "Raising the chosen input increases the gap, which lowers the loss."
       - id: c
-        text: Lowers the reference model's log-probability of the rejected reply.
+        text: "Chosen negative, rejected negative."
         correct: false
         category: incorrect_reasoning
-        feedback: The reference model is frozen. Only the policy's weights are trained.
+        feedback: "Raising the rejected input shrinks the gap, which raises the loss."
       - id: d
-        text: Raises the chosen reply's log-probability and leaves the rejected one alone.
+        text: "Chosen negative, rejected zero."
         correct: false
         category: incorrect_reasoning
-        feedback: The rejected reply gets a push of the same size in the opposite direction.
-    solution: Lowering $-\ln\sigma(z)$ widens the gap $z$. The gradient pushes the chosen reply's log-probability up and the rejected reply's down, but because both replies share the same weights, both log-probabilities can still fall while the gap grows.
+        feedback: "The rejected input enters the gap with the opposite sign and has a nonzero slope."
+    solution: "The loss decreases as the gap grows. Raising the chosen input grows the gap and raising the rejected input shrinks it, so their slopes are negative and positive, respectively."
   - id: dpo3-worked-self-explain
     lesson_only: true
     dimension: conceptual
@@ -573,7 +572,7 @@ exercises:
     prompt: In the worked example, why is the push about $0.134$ when it was $0.25$ at the start of training?
     options:
       - id: a
-        text: The policy already ranks the pair the right way round, so $1-p$ is smaller.
+        text: The chosen-to-rejected odds improved relative to the reference, so $1-p$ is smaller.
         correct: true
         feedback: With $z=1$, $p\approx0.731$, so $1-p\approx0.269$ instead of $0.5$.
       - id: b
@@ -692,10 +691,10 @@ exercises:
     est_minutes: 3
     prompt: During DPO training, pair P has gap $z=-1$ and pair Q has gap $z=3$. Here $z$ is the
       difference between the chosen and rejected replies' policy-to-reference log ratios, scaled by the
-      coefficient $\beta=0.1$. Which pair's chosen reply gets the bigger push from gradient descent?
+      coefficient $\beta=0.1$. For which pair is the partial derivative with respect to the chosen reply’s policy log-probability larger in magnitude?
     options:
       - id: a
-        text: P, by about 15 times, because P is ranked the wrong way round.
+        text: P, by about 15 times, because its gap is smaller.
         correct: true
         feedback: P's push is $0.1\times(1-\sigma(-1))\approx0.073$ and Q's is $0.1\times(1-\sigma(3))\approx0.0047$.
       - id: b
@@ -713,25 +712,24 @@ exercises:
         correct: false
         category: math_error
         feedback: The push depends on $1-\sigma(z)$, which isn't proportional to $z$. Compute both.
-    solution: $1-\sigma(-1)\approx0.731$ and $1-\sigma(3)\approx0.047$, so P's push is about $15$ times Q's. Pairs ranked the wrong way move the policy most.
+    solution: $1-\sigma(-1)\approx0.731$ and $1-\sigma(3)\approx0.047$, so P's push is about $15$ times Q's. The smaller gap gives a larger scalar slope magnitude at the same $\beta$.
   - id: dpo3-robot-slope
     dimension: math
     type: numeric
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt:
-      A robot arm's grasp policy is trained with DPO. For one pair of grasp motions, the chosen
-      motion's log ratio (policy minus reference) is $1$ and the rejected motion's is $-4$. With
+    prompt: A language model is trained with DPO. For one pair of generated explanations, the chosen
+      reply's log ratio (policy minus reference) is $1$ and the rejected reply's is $-4$. With
       coefficient $\beta=0.2$ on these log ratios, what is the slope of the DPO loss with respect to the
-      policy's log-probability of the rejected motion? Give three decimals.
+      policy's log-probability of the rejected reply? Give three decimals.
     answer: 0.054
     tolerance:
       abs: 0.001
     common_wrong:
       - answer: -0.054
         category: math_error
-        feedback: Check the sign. Raising the rejected motion's log-probability raises the loss, so the slope is positive.
+        feedback: Check the sign. Raising the rejected reply's log-probability raises the loss, so the slope is positive.
       - answer: 0.146
         category: math_error
         feedback: The slope uses $1-\sigma(z)$. You used $\sigma(z)$.
@@ -743,17 +741,17 @@ exercises:
     knowledge_point: dpo-gradient
     difficulty: 1
     est_minutes: 1
-    prompt: In one or two sentences, which way does lowering the DPO loss push the two replies in a preference pair, and when is the push strongest?
+    prompt: "What are the signs of the DPO loss slopes with respect to the chosen and rejected policy log-probabilities, and how does their magnitude change as the reference-relative gap grows? Assume a fixed $\\beta>0$."
     rubric:
       - id: r1
-        criterion: State that it raises the chosen reply's log-probability and lowers the rejected reply's.
+        criterion: State that the chosen reply has a negative partial derivative and the rejected reply has a positive one.
         weight: 1
         required: true
       - id: r2
-        criterion: State that the push is strongest when the policy ranks the pair the wrong way round, and fades as it ranks it right.
+        criterion: State that the slope magnitude decreases as the reference-relative gap grows.
         weight: 1
         required: true
-    exemplar: Lowering the DPO loss raises the policy's log-probability of the chosen reply and lowers that of the rejected reply, both by beta times one minus the sigmoid of the gap. The push is strongest when the policy ranks the pair the wrong way round, and it fades as the policy gets the pair right.
+    exemplar: "The chosen log-probability has a negative partial derivative and the rejected log-probability has a positive one. The magnitudes shrink as the gap grows because the sigmoid of the gap rises toward 1."
   - id: dpo3-recall-contrast
     dimension: conceptual
     type: mc
@@ -973,28 +971,28 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A team is tuning the language model of a home robot assistant. They have 10,000 fixed preference pairs and no time to have the model write and score new replies during training. Which method fits, and what should they watch for?
+    prompt: "A team uses 10,000 fixed preference pairs to tune a support assistant. They cannot generate and rescore replies during training. Which plan both fits the budget and checks for a problem the training data can miss?"
     options:
       - id: a
-        text: DPO, watching for probability moving to replies no pair covers.
+        text: "Train with DPO and inspect fresh replies from the tuned model."
         correct: true
-        feedback: DPO needs only the fixed pairs, and nothing checks the new replies its policy starts to favour.
+        feedback: "Training on fixed pairs leaves the quality of replies outside those pairs unmeasured."
       - id: b
-        text: RLHF with PPO, watching for the reward model's mistakes.
+        text: "Train with PPO and have the reward model score fresh replies during training."
         correct: false
         category: incorrect_reasoning
-        feedback: PPO needs the policy to write new replies every round, which the team can't do.
+        feedback: "This needs the model to generate and score replies during training."
       - id: c
-        text: DPO, watching for the policy chasing the reward model's mistakes.
+        text: "Train with DPO and use the original pair loss to check replies outside the pairs."
         correct: false
         category: incorrect_reasoning
-        feedback: DPO has no reward model to chase. Its risk is replies outside the fixed pairs.
+        feedback: "The pair loss only measures the fixed comparisons."
       - id: d
-        text: RLHF with PPO, which can't go wrong while a KL penalty is used.
+        text: "Train with PPO using only the reference model’s fixed probabilities for the pairs."
         correct: false
         category: incorrect_reasoning
-        feedback: Drift can continue under a KL penalty. PPO also needs new replies every round.
-    solution: With fixed pairs and no loop of writing and scoring, DPO fits. Its loss checks only the pairs, so the team should read the replies the trained model writes.
+        feedback: "The PPO pipeline needs rewards and probabilities for replies sampled during training."
+    solution: "DPO can train on the fixed pairs. Review fresh replies separately to see what the model does outside the comparisons that shaped its loss."
   - id: dpo4-recall-say
     dimension: conceptual
     type: explain
@@ -1077,14 +1075,14 @@ exercises:
     role: core
     difficulty: 2
     est_minutes: 4
-    prompt: "Explain how DPO trains a language model on a preference pair: what its loss compares, which way lowering it pushes each reply, and what DPO does without compared with RLHF."
+    prompt: "For one preference pair, explain what the DPO loss compares, what a lower pair loss says about the relative gap, and which parts of the PPO-based RLHF pipeline DPO skips."
     rubric:
       - id: r1
         criterion: State that the loss compares each reply's policy log-probability with the reference's, and takes $-\ln\sigma$ of $\beta$ times the chosen reply's log ratio minus the rejected reply's.
         weight: 1
         required: true
       - id: r2
-        criterion: State that lowering the loss raises the chosen reply's log-probability and lowers the rejected reply's, relative to the reference.
+        criterion: State that lower loss on a pair means that the chosen-minus-rejected log-ratio gap grows for a fixed reference and positive $\beta$.
         weight: 1
         required: true
       - id: r3
@@ -1092,7 +1090,7 @@ exercises:
         weight: 1
         required: true
       - id: r4
-        criterion: Mention that the push is largest when the policy ranks the pair the wrong way round.
+        criterion: Explain that both policy log-probabilities can fall after a shared-weight update.
         weight: 0.5
         required: false
-    exemplar: For each reply in the pair, DPO takes the policy's log-probability minus the frozen reference's. The loss is minus the log of the sigmoid of beta times the chosen reply's log ratio minus the rejected reply's. Lowering it with gradient descent raises the chosen reply's log-probability and lowers the rejected reply's, relative to the reference, and the push is largest when the policy ranks the pair the wrong way round. Unlike RLHF, DPO needs no separate reward model and no loop of writing and scoring new replies. It learns only from the fixed preference pairs.
+    exemplar: "For each reply, DPO subtracts the frozen reference log-probability from the policy log-probability. It takes the chosen log ratio minus the rejected log ratio, scales the gap by positive $\\beta$, and takes minus the log of its sigmoid. A lower pair loss means the gap grew, even if both policy log-probabilities fell. DPO trains on fixed pairs and skips the separate reward model and the loop of sampling, scoring and updating with PPO."

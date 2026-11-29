@@ -87,10 +87,10 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A robot processes three sensor tokens $(A,B,C)$ using attention with shared transformations and no position-dependent rules. Its outputs are $(u,v,w)$. If the inputs become $(C,A,B)$, what is the new output order?
+    prompt: A text model processes three tokens $(A,B,C)$ using attention with shared transformations and no position-dependent rules. Its outputs are $(u,v,w)$. If the inputs become $(C,A,B)$, what is the new output order?
     options:
       - id: a
-        text: $(w,u,v)$, following the new order of the sensor tokens.
+        text: $(w,u,v)$, following the new order of the text tokens.
         correct: true
         feedback: C carries w, A carries u, and B carries v to their new slots.
       - id: b
@@ -327,18 +327,19 @@ exercises:
     params:
       a: { min: 1, max: 4, step: 1 }
       b: { min: 1, max: 4, step: 1 }
+      s: { min: 2, max: 4, step: 1 }
     constraints: ["a != b"]
-    prompt: "A toy rotary positional encoding turns each query pair counterclockwise by a quarter turn per slot, with zero turn at slot 1. A quarter turn maps any pair $(u,v)$ to $(-v,u)$. The query pair $({{= a }},{{= b }})$ is at slot 3. What is the first entry of its rotated pair?"
-    answer_expr: -a
+    prompt: "A toy rotary positional encoding turns each query pair counterclockwise by a quarter turn per slot, with zero turn at slot 1. A quarter turn maps any pair $(u,v)$ to $(-v,u)$. The query pair $({{= a }},{{= b }})$ is at slot {{= s }}. What is the first entry of its rotated pair?"
+    answer_expr: "s == 2 ? -b : (s == 3 ? -a : b)"
     tolerance: { abs: 0.001 }
     common_wrong:
-      - answer_expr: -b
+      - answer_expr: "s == 2 ? b : (s == 3 ? -b : -a)"
         category: incomplete_explanation
-        feedback: That is one quarter turn, the turn for slot 2. Slot 3 is two quarter turns from slot 1.
+        feedback: Check the number and direction of quarter turns from slot 1.
       - answer_expr: a
         category: misunderstood_definition
         feedback: That leaves the pair unturned. Only slot 1 has zero turn.
-    solution: "Slot 3 gets two quarter turns. The first gives $(-{{= b }},{{= a }})$ and the second gives $(-{{= a }},-{{= b }})$, so the first entry is ${{= -a }}$. A rotation changes direction without changing the pair length."
+    solution: "Slot {{= s }} is {{= s-1 }} quarter turns from slot 1. The first entries after one, two and three turns are $-{{= b }}$, $-{{= a }}$ and ${{= b }}$, respectively. The requested entry is ${{= s == 2 ? -b : (s == 3 ? -a : b) }}$."
   - id: pe-rotary-dot
     dimension: conceptual
     type: numeric
