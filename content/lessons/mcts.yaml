@@ -100,7 +100,7 @@ knowledge_points:
       - The **visit count** $N(s,a)$ counts one visit per iteration that follows the edge.
       - The **total action value** $W(s,a)$ adds up the scores for those visits.
       - The **mean action value** $Q(s,a)$ is the average of those scores.
-      - The **prior probability** $P(s,a)$ is the probability the network assigns to playing $a$ at $s$ before the search tries that move. That's why it's called a prior.
+      - The **move prior** $P(s,a)$ is the probability the network assigns to playing $a$ at $s$ before the search tries that move. That's why it's called a prior.
 
       A new edge has $N$, $W$ and $Q$ set to zero. Once it has visits, its mean is:
 

@@ -114,7 +114,7 @@ exercises:
     solution: "The mean action value is the total score divided by the visit count."
     options:
       - id: "a"
-        text: "The move's prior probability."
+        text: "The move's prior."
         correct: false
         feedback: "The prior is the network's starting probability for the move."
       - id: "b"
@@ -143,7 +143,7 @@ exercises:
         correct: false
         feedback: "The mean is added to the bonus after the bonus is calculated."
       - id: "c"
-        text: "It has the larger prior probability."
+        text: "It has the larger move prior."
         correct: false
         feedback: "Both moves have the same prior in this example."
     lesson_only: true
@@ -153,7 +153,7 @@ exercises:
     role: "practice"
     difficulty: 2
     est_minutes: 2
-    prompt: "A game position has a total of $16$ visits across its outgoing edges. One edge has visit count ${{= n }}$ and prior probability ${{= p }}$. With PUCT exploration constant $1$, what is this edge's exploration bonus? Give a decimal to three places and round only at the end."
+    prompt: "A game position has a total of $16$ visits across its outgoing edges. One move has visit count ${{= n }}$ and move prior ${{= p }}$, the probability assigned by the network. With PUCT exploration constant $1$, what is this move's exploration bonus? Give a decimal to three places and round only at the end."
     solution: "Multiply the prior by the square root of the total count, then divide by one plus the edge count. The bonus is ${{= p * 4 / (1 + n) }}$ before rounding."
     answer_expr: "p * 4 / (1 + n)"
     params: { "n": { "min": 1, "max": 4 }, "p": { "min": 0.25, "max": 0.75, "step": 0.25 } }
@@ -484,7 +484,7 @@ exercises:
     role: "review"
     difficulty: 2
     est_minutes: 2
-    prompt: "In a game tree, the total visits across all edges at a position is $9$. A legal move has count $2$ and prior probability $0.4$. The PUCT exploration constant is $2$. What is the bonus for that move? Give an exact decimal."
+    prompt: "In a game tree, the total visits across all edges at a position is $9$. A legal move has count $2$ and move prior $0.4$, the probability assigned by the network. The PUCT exploration constant is $2$. What is the bonus for that move? Give an exact decimal."
     solution: "Multiply $2$ by the prior and the square root of $9$, then divide by $3$. The bonus is $0.8$."
     answer: 0.8
     tolerance: { "abs": 0.000001 }
@@ -622,14 +622,14 @@ exercises:
     difficulty: 1
     est_minutes: 0.5
     prompt: "Which stored edge quantity comes from AlphaZero's network before the edge has any visits?"
-    solution: "The prior probability is the network's initial move probability."
+    solution: "The move prior is the network's initial probability for the move."
     options:
       - id: "a"
         text: "Mean action value."
         correct: false
         feedback: "This averages results backed up through the edge once there are visits."
       - id: "b"
-        text: "Prior probability."
+        text: "Move prior."
         correct: true
         feedback: "The network supplies the prior before search results accumulate."
       - id: "c"
@@ -643,7 +643,7 @@ exercises:
     role: "recall"
     difficulty: 1
     est_minutes: 0.5
-    prompt: "In PUCT, let $q$ be the mean action value, $p$ the prior probability, $n$ the edge's visit count, $t$ the total visits to all outgoing edges, and $c$ the exploration constant. Type the selection score in terms of $q$, $p$, $n$, $t$ and $c$. Use `*` for multiplication and `sqrt(...)` for square root."
+    prompt: "In PUCT, let $q$ be the mean action value, $p$ the move prior (the network's probability for the move), $n$ the edge's visit count, $t$ the total visits to all outgoing edges, and $c$ the exploration constant. Type the selection score in terms of $q$, $p$, $n$, $t$ and $c$. Use `*` for multiplication and `sqrt(...)` for square root."
     solution: "The score is `q + c*p*sqrt(t)/(1+n)`."
     knowledge_point: "mcts-score-edges"
     answer: "q + c*p*sqrt(t)/(1+n)"
