@@ -566,7 +566,7 @@ exercises:
     role: core
     difficulty: 3
     est_minutes: 4
-    prompt: In your own words, explain (1) how a diffusion model corrupts data in the forward process and why training uses the closed-form jump, (2) what the neural network predicts during training, and (3) how the reverse process generates a new example and its main practical limitation.
+    prompt: In your own words, explain (1) how a diffusion model corrupts data in the forward process and why training uses the closed-form jump, (2) what the neural network takes as input, what it predicts, and how it is scored during training, and (3) how the reverse process generates a new example and its main practical limitation.
     rubric:
       - id: forward-and-jump
         criterion: Explain that the fixed forward process repeatedly shrinks the vector and adds Gaussian noise, and that the closed-form formula jumps straight from $x_0$ to any step $t$ in one calculation using $\bar\alpha_t$.
@@ -759,7 +759,7 @@ exercises:
         weight: 1
         required: true
       - id: variance-preserving
-        criterion: Explain that using square-root weights makes their squares sum to 1, keeping the overall variance preserved instead of growing or collapsing.
+        criterion: Explain that using square-root weights makes their squares sum to 1, so a unit-variance input keeps variance 1 instead of growing or collapsing.
         weight: 1
         required: true
     exemplar: The forward process is a fixed sequence of steps that gradually corrupts clean data by scaling down the previous vector by $\sqrt{1 - \beta_t}$ and adding standard Gaussian noise scaled by $\sqrt{\beta_t}$. Using square roots makes the squared weights sum to $1$, so the step preserves unit variance.
