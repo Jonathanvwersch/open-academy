@@ -673,15 +673,27 @@ exercises:
     solution: "At inference the checker helps select a generated reply. The model's weights stay fixed."
   - id: ttr-budget-recall-formula
     knowledge_point: ttr-spend-a-budget
-    dimension: math
-    type: expression
+    dimension: conceptual
+    type: mc
     role: recall
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A model makes $n$ attempts with a cap of $c$ generated tokens per attempt. Type an expression in `n` and `c` for the maximum total number of generated tokens. Use `*` for multiplication."
-    answer: "n*c"
-    variables: { n: [2, 10], c: [20, 100] }
-    solution: "Every attempt can use up to $c$ tokens, so the maximum for $n$ attempts is $n$ times $c$."
+    prompt: "A model makes three attempts capped at 40 generated tokens each. Two attempts finish below the cap. How do the total tokens generated and the maximum allowed compare?"
+    options:
+      - { id: a, text: "The total generated is below the maximum allowed.", correct: true }
+      - {
+          id: b,
+          text: "The total generated equals the maximum allowed.",
+          correct: false,
+          feedback: "That would require all three attempts to use their full allowance.",
+        }
+      - {
+          id: c,
+          text: "The total generated exceeds the maximum allowed.",
+          correct: false,
+          feedback: "An attempt cannot generate more than its cap, and two stopped earlier.",
+        }
+    solution: "Three caps of 40 allow up to 120 tokens. Finishing below any cap makes the total generated smaller."
   - id: ttr-final
     dimension: conceptual
     type: explain
