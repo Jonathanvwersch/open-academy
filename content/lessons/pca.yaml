@@ -27,7 +27,7 @@ knowledge_points:
 
       The first job is to **centre** the data, which means subtracting each column's mean from every entry in that column. The mean of feature $j$ is $\bar x_j=\frac1n\sum_{i=1}^n x_{ij}$, and the centred entry is
       $$c_{ij}=x_{ij}-\bar x_j$$
-      Row $i$ of the centred table is the vector $c_i$. Picture each row as a point, with one axis per feature. Centring moves this cloud of points to sit around the origin. PCA uses lines through the origin, and without centring the best one would mostly point toward the cloud instead of along its spread.
+      Row $i$ of the centred table is the vector $c_i$. Picture each row as a point, with one axis per feature. Centring moves this cloud of points to sit around the origin. PCA uses lines through the origin, and without centring the best one can tilt toward the cloud's mean instead of following its spread.
 
       ### Covariance
 
