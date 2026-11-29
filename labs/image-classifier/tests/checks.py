@@ -73,8 +73,14 @@ def layer_checks(candidate):
 
 
 def network_gradients(candidate, model):
-    model.params = {name: p.astype(np.float64) for name, p in model.params.items()}
-    x = np.random.default_rng(14).normal(size=(2, 1, 12, 12))
+    rng = np.random.default_rng(14)
+    x = (rng.permutation(288).reshape(2, 1, 12, 12) - 143.5) / 144
+    kernel = np.zeros((8, 1, 3, 3))
+    # Center-only filters keep active pool winners and ReLU signs separated at epsilon=1e-5.
+    kernel[:, 0, 1, 1] = [-1., -0.8, -0.6, -0.4, 0.4, 0.6, 0.8, 1.]
+    model.params = dict(kernel=kernel, conv_bias=np.zeros(8),
+                        dense=rng.normal(0, 0.06, size=(288, 1)), dense_bias=np.zeros(1))
+    model.dropout_rng = rng
     y = np.array([0., 1.])
     rng_state = copy.deepcopy(model.dropout_rng.bit_generator.state)
     logits, cache = model.forward(x, training=True, record_grads=True)
