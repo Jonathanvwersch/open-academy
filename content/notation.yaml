@@ -755,3 +755,21 @@ terms:
       match: ['\bstronger[- ]judge\b'],
       introduced_by: [reward-hacking],
     }
+  - {
+      id: basis-coordinates,
+      label: "basis coordinates [x]_B",
+      match: ['\[[a-zA-Z]+\]_[A-Z]'],
+      introduced_by: [change-of-basis],
+    }
+  - {
+      id: basis-matrix,
+      label: "basis matrix",
+      match: ['\bbasis matri(?:x|ces)\b'],
+      introduced_by: [change-of-basis],
+    }
+  - {
+      id: similar-matrices,
+      label: "similar matrices",
+      match: ['\bsimilar matrices\b'],
+      introduced_by: [change-of-basis],
+    }
