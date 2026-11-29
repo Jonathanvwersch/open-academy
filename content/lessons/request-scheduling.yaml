@@ -168,9 +168,9 @@ knowledge_points:
       A **service-level objective (SLO)** is a measurable target for what users experience. Our latency target says that at least 75% of requests must meet both of these time limits:
 
       - **Time to first token (TTFT):** at most 200 ms from sending the request to seeing its first output token, including any wait for cache space.
-      - **Average inter-token latency (ITL):** at most 40 ms on average between consecutive output tokens. A reply needs at least two tokens to have a measurable gap.
+      - **Average inter-token latency (ITL):** at most 40 ms on average between consecutive output tokens.
 
-      **SLO attainment** is the fraction of measured requests that meet both limits. If $m$ pass both and $n$ are measured, the fraction is:
+      For these examples, measure only requests whose replies have at least two tokens. A one-token reply has no gap and would add to neither count. **SLO attainment** is the fraction of measured requests that meet both limits. If $m$ pass both and $n$ are measured, the fraction is:
 
       $$\text{attainment}=\frac{m}{n}$$
 
