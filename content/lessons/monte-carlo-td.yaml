@@ -394,7 +394,7 @@ knowledge_points:
 
       ### Batch training on eight short episodes
 
-      Suppose you have only a fixed batch of $8$ completed episodes from an unknown system with discount $\gamma = 1$, and you replay that batch repeatedly until each method settles:
+      Suppose you have only a fixed batch of $8$ completed episodes from an unknown system with discount $\gamma = 1$. In **batch updating**, you compute all updates across the $8$ episodes using the current table $V$, apply their combined change once at the end of the pass, and repeat passes with a small step size until $V$ stops changing:
 
       - $1$ episode: $A \xrightarrow{0} B \xrightarrow{0} T$
       - $6$ episodes: $B \xrightarrow{+1} T$
