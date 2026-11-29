@@ -36,8 +36,9 @@ knowledge_points:
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 188" width="330" role="img" aria-label="From Ada at Start, the orange Bridge edge reaches Ben at Bridge, and Tunnel reaches Ben at Tunnel. Expansion adds Wait, leading to Ada after Wait, and Raise, giving Ben the win." font-family="ui-sans-serif, system-ui, sans-serif" font-size="15">
+        <style>text { paint-order: stroke; stroke: #d4d4d4; stroke-width: 2px; stroke-linejoin: round; }</style>
         <path d="M151 30 L83 89" stroke="#f59e0b" stroke-width="3"/>
-        <path d="M169 30 L237 89 M68 115 L52 157 M89 115 L175 157" stroke="#d4d4d4" stroke-width="4"/>
+        <path d="M169 30 L237 89 M68 115 L52 157 M89 115 L175 157" stroke="#737373" stroke-width="4"/>
         <text x="160" y="23" text-anchor="middle" fill="#171717">Ada at Start</text>
         <text x="93" y="56" text-anchor="end" fill="#171717">Bridge</text>
         <text x="227" y="56" fill="#171717">Tunnel</text>
@@ -197,7 +198,8 @@ knowledge_points:
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 265" width="320" role="img" aria-label="From Ada at Start, Bridge goes to Ben at Bridge and Tunnel to Ben at Tunnel. Block leads from Tunnel to Ada at Gate; Pass gives Ada the win. At Gate, Push leads to Ben at the lever and Retreat gives Ben the win. Blue arrows send a negative score up through Block and a positive score up through Tunnel." font-family="ui-sans-serif, system-ui, sans-serif" font-size="15">
-        <path d="M149 30 L79 78 M245 106 L269 153 M154 186 L89 226 M177 186 L236 226" stroke="#d4d4d4" stroke-width="4"/>
+        <style>text { paint-order: stroke; stroke: #d4d4d4; stroke-width: 2px; stroke-linejoin: round; }</style>
+        <path d="M149 30 L79 78 M245 106 L269 153 M154 186 L89 226 M177 186 L236 226" stroke="#737373" stroke-width="4"/>
         <path d="M228 78 L166 31 M178 155 L229 107" stroke="#3b82f6" stroke-width="2"/>
         <path d="M166 31 L172 42 L178 34 Z M229 107 L218 111 L224 118 Z" fill="#3b82f6"/>
         <text x="160" y="23" text-anchor="middle" fill="#171717">Ada at Start</text>
