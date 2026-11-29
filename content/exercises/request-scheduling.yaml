@@ -790,7 +790,7 @@ exercises:
     role: review
     difficulty: 3
     est_minutes: 2
-    prompt: "A serving batch has no free KV cache blocks. Replies A, B and C arrived in that order. A needs three more blocks to continue, B holds five and C holds two. The scheduler pauses the newest running reply first and repeats if it still cannot fit A's allocation. No blocks are shared. What happens in this step?"
+    prompt: "A serving batch has no free KV cache blocks. Replies A, B and C arrived in that order. A needs three more blocks to continue, B holds five and C holds two. The scheduler pauses the newest running reply first and repeats if it still cannot fit A's allocation. No blocks are shared. Which replies does the scheduler pause, and how many blocks are free after it allocates space to A?"
     options:
       - id: a
         text: "Pause B only, then allocate A's blocks and leave two free."
