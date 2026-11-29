@@ -7,7 +7,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 2
-    prompt: A bent coin gave some flips. What is the likelihood of a guess $p$ for its chance of heads?
+    prompt: You flip a bent coin and record the sequence. What does the likelihood of a guessed heads probability $p$ measure?
     options:
       - id: a
         text: The probability of the flips we saw, worked out as if $p$ were the true chance.
@@ -472,9 +472,9 @@ exercises:
     prompt: When is training a model to minimise the mean squared error the same as maximum likelihood?
     options:
       - id: a
-        text: When each reading is its prediction plus Gaussian noise with a fixed $\sigma$.
+        text: When the errors are independent Gaussian draws with a common fixed spread $\sigma$.
         correct: true
-        feedback: Then $\ln L$ is a constant minus the sum of squared errors over $2\sigma^2$.
+        feedback: Independence lets us add the log heights, and the common spread makes each squared error count equally.
       - id: b
         text: Always, whatever kind of data the model predicts, including yes-or-no outcomes.
         correct: false
