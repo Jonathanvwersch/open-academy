@@ -755,3 +755,45 @@ terms:
       match: ['\bstronger[- ]judge\b'],
       introduced_by: [reward-hacking],
     }
+  - {
+      id: kv-cache-compression,
+      label: "KV-cache compression",
+      match: ['\bKV[- ]cache compression\b'],
+      introduced_by: [kv-cache-compression],
+    }
+  - {
+      id: kv-cache-quantization,
+      label: "KV-cache quantisation",
+      match: ['\bKV[- ]cache quanti[sz]ation\b'],
+      introduced_by: [kv-cache-compression],
+    }
+  - {
+      id: grouped-query-attention,
+      label: "grouped-query attention",
+      match: ['\bgrouped[- ]query attention\b', '\bGQA\b'],
+      introduced_by: [kv-cache],
+    }
+  - {
+      id: gqa-uptraining,
+      label: "GQA uptraining",
+      match: ['\buptraining\b'],
+      introduced_by: [kv-cache-compression],
+    }
+  - {
+      id: attention-sink,
+      label: "attention sink",
+      match: ['\battention sinks?\b'],
+      introduced_by: [kv-cache-compression],
+    }
+  - {
+      id: sliding-window-attention,
+      label: "sliding window for attention",
+      match: ['\bsliding[- ]window( attention| cache)?\b'],
+      introduced_by: [kv-cache-compression],
+    }
+  - {
+      id: streamingllm,
+      label: "StreamingLLM",
+      match: ['\bStreamingLLM\b'],
+      introduced_by: [kv-cache-compression],
+    }

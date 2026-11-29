@@ -33,11 +33,19 @@ concepts:
       objectives:
         [
           {
-            text: "Explain how KV-cache compression changes memory use and attention quality",
+            text: "Explain what sharing heads, quantising entries and keeping fewer tokens change about the cache",
             dimension: conceptual,
           },
+          {
+            text: "Calculate cache size and token capacity before and after compression",
+            dimension: math,
+          },
+          {
+            text: "Use plain Python to estimate cache capacity and identify the token positions to retain",
+            dimension: implementation,
+          },
         ],
-      status: stub,
+      status: authored,
     }
   - {
       id: quantization-methods,
