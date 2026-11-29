@@ -80,10 +80,10 @@ exercises:
         category: incorrect_reasoning
         feedback: Adding gives 1.5, which cannot be a probability.
       - id: b
-        text: There are eight cells in the corridor, so each route has chance one eighth.
+        text: There are eight tiles on the level, so each route has chance one eighth.
         correct: false
         category: incorrect_reasoning
-        feedback: There are four cells. Route chances come from the policy choices.
+        feedback: There are four tiles. Route chances come from the policy choices.
       - id: c
         text: The route returns 6.2, which fixes its chance at one eighth.
         correct: false
@@ -156,7 +156,7 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: >-
-      A corridor has cells 1 to 4 from left to right. A robot starts in cell 1. Each action moves it exactly one cell in the chosen direction, except that moving left into the wall leaves it in cell 1. Reaching cell 4 gives $+10$ and ends the episode; other steps give $-1$. With policy parameter $\theta$, the robot chooses right with probability $p=e^\theta/(e^\theta+1)$ in every cell and left otherwise. At $\theta=0$, what is the probability that the entire episode consists of left, right, right, right?
+      A game character starts on tile 1 of a four-tile level and stops at the exit on tile 4. Each move shifts the character one tile left or right unless a wall blocks it. The policy chooses right with probability $p=e^\theta/(e^\theta+1)$ on every nonterminal tile and left otherwise. At $\theta=0$, what is the probability that the episode is left, right, right, right?
     solution:
       Both choices have chance $0.5$. The left hits the wall and three rights finish, so the probability
       is $0.5^4=0.0625$.
@@ -214,10 +214,10 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt: >-
-      A robot can play episodes but is not told the world's transition probabilities. Why can it not directly differentiate an exact formula for its expected return $J(\theta)$ with respect to its policy parameters $\theta$?
+      A game agent can play episodes but is not told the world's transition probabilities. Why can it not directly differentiate an exact formula for its expected return $J(\theta)$ with respect to its policy parameters $\theta$?
     solution:
       An exact expected return weights possible episodes by their chances. Those chances depend
-      on world transitions the robot has not been given.
+      on world transitions the agent has not been given.
     options:
       - id: a
         text: Its discount factor $\gamma$ has no derivative, so its expected return has no derivative.
@@ -244,7 +244,7 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt: >-
-      A grasping robot tests two policies for 1000 episodes each. Policy A's best return is 9 and its average is 4. Policy B's best return is 7 and its average is 6. If the goal is to maximise expected starting return $J$, which policy scores higher on this test, and why?
+      A game agent tests two policies for 1000 episodes each. Policy A's best return is 9 and its average is 4. Policy B's best return is 7 and its average is 6. If the goal is to maximise expected starting return $J$, which policy scores higher on this test, and why?
     solution: $J$ is estimated by the average return. B has average $6>4$.
     options:
       - id: a
@@ -551,7 +551,7 @@ exercises:
         category: incorrect_reasoning
         feedback: An episode probability cannot exceed 1.
       - id: b
-        text: The return divided by the four corridor cells gives exactly 1.5.
+        text: The return divided by the four tiles gives exactly 1.5.
         correct: false
         category: incorrect_reasoning
         feedback: The return is 6.2. The slope sum comes from policy probabilities.
@@ -601,9 +601,9 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt:
-      A corridor has cells 1 to 4 from left to right. A robot starts in cell 1 and chooses left or
-      right. A wall leaves it in place. Reaching cell 4 gives $+10$ and ends the episode. Every other step
-      gives $-1$, with $\gamma=0.9$. In every cell the policy chooses right with probability $p=e^\theta/(e^\theta+1)$
+      A game character starts on tile 1 of a four-tile level numbered from left to right and chooses left or
+      right. A wall leaves it in place. Reaching tile 4 gives $+10$ and ends the episode. Every other step
+      gives $-1$, with $\gamma=0.9$. In every tile the policy chooses right with probability $p=e^\theta/(e^\theta+1)$
       and left otherwise. Currently $p={{=p}}$. An episode takes left, right, right, right. What is the
       sum of $\nabla_\theta\ln\pi_\theta(a_t\mid s_t)$ over its actions?
     solution: Each right contributes $1-p$ and the left contributes $-p$. The sum is $3(1-{{=p}})-{{=p}}=({{=3-4*p}})$.
@@ -632,9 +632,9 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt:
-      A corridor has cells 1 to 4 from left to right. A robot starts in cell 1 and chooses left or
-      right. A wall leaves it in place. Reaching cell 4 gives $+10$ and ends the episode. Every other step
-      gives $-1$, with $\gamma=0.9$. In every cell the policy chooses right with probability $p=e^\theta/(e^\theta+1)$
+      A game character starts on tile 1 of a four-tile level numbered from left to right and chooses left or
+      right. A wall leaves it in place. Reaching tile 4 gives $+10$ and ends the episode. Every other step
+      gives $-1$, with $\gamma=0.9$. In every tile the policy chooses right with probability $p=e^\theta/(e^\theta+1)$
       and left otherwise. Start at $\theta=0$. The episode right, right, right has return $6.2$. With learning
       rate $\eta={{=eta}}$, what is the new $\theta$ after one whole-episode REINFORCE update?
       Give the exact value.
@@ -664,7 +664,7 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt: >-
-      A corridor has cells 1 to 4 from left to right. A robot starts in cell 1, and an attempted move into a wall leaves it in place. Reaching cell 4 gives $+10$ and ends the episode; other steps give $-1$. The discount factor is $\gamma=0.9$. With policy parameter $\theta$, the robot chooses right with probability $p=e^\theta/(e^\theta+1)$ in every cell and left otherwise. Currently $p=0.8$. The episode left, right, right, right has return $4.58$. What whole-episode REINFORCE slope estimate with respect to $\theta$ does it give? Round to two decimal places.
+      A game character starts on tile 1 of a four-tile level numbered from left to right, and an attempted move into a wall leaves it in place. Reaching tile 4 gives $+10$ and ends the episode; other steps give $-1$. The discount factor is $\gamma=0.9$. With policy parameter $\theta$, the agent chooses right with probability $p=e^\theta/(e^\theta+1)$ on every tile and left otherwise. Currently $p=0.8$. The episode left, right, right, right has return $4.58$. What whole-episode REINFORCE slope estimate with respect to $\theta$ does it give? Round to two decimal places.
     solution:
       The slopes sum to $-0.8+3\times0.2=-0.2$. Multiplying by $4.58$ gives $-0.916$, which rounds
       to $-0.92$.
@@ -685,7 +685,7 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt: >-
-      A corridor has cells 1 to 4 from left to right. A robot starts in cell 1, and an attempted move into a wall leaves it in place. Reaching cell 4 gives $+10$ and ends the episode; other steps give $-1$. The discount factor is $\gamma=0.9$. With policy parameter $\theta$, the robot chooses right with probability $p=e^\theta/(e^\theta+1)$ and left otherwise. Now each attempted move succeeds with probability $0.8$ and otherwise leaves the robot in place. These movement probabilities do not depend on $\theta$. What changes in whole-episode REINFORCE?
+      A game character starts on tile 1 of a four-tile level numbered from left to right, and an attempted move into a wall leaves it in place. Reaching tile 4 gives $+10$ and ends the episode; other steps give $-1$. The discount factor is $\gamma=0.9$. With policy parameter $\theta$, the agent chooses right with probability $p=e^\theta/(e^\theta+1)$ and left otherwise. On slippery ice a move succeeds with probability $0.8$ and otherwise leaves the character in place. These movement probabilities do not depend on $\theta$. What changes in whole-episode REINFORCE?
     solution:
       The transition log terms still have zero slope with respect to $\theta$. Use the same update
       with the actions and returns that actually happened.
@@ -715,7 +715,7 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt: >-
-      A walking robot uses whole-episode REINFORCE weighted by the starting return $G_0$, with no baseline. Each visited state has separate policy parameters and is visited once. An episode returns $+20$ and contains one clumsy action with nonzero log-probability gradient. With a small positive learning rate, what happens to that action's probability in its state?
+      A game agent uses whole-episode REINFORCE weighted by the starting return $G_0$, with no baseline. Each visited state has separate policy parameters and is visited once. An episode returns $+20$ and contains one clumsy action with nonzero log-probability gradient. With a small positive learning rate, what happens to that action's probability in its state?
     solution:
       The positive episode return weights every chosen action log-probability gradient. With separate
       state parameters and a small step, the clumsy action becomes more likely too.
@@ -931,10 +931,8 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: >-
-      Plain REINFORCE updates the policy parameters $\theta$ after collecting episodes. Why can it not keep using those episodes as fresh samples for later updates without a correction?
-    solution:
-      The average estimate matches the slope when episodes come from the current policy. Old episodes
-      came from different action probabilities.
+      Vanilla on-policy REINFORCE collects episodes and then changes the policy's action probabilities. Why can directly averaging gradient estimates from those old episodes give a biased estimate for the new policy?
+    solution: The estimator averages under the current policy's episode distribution. Old episodes were drawn under the earlier action probabilities, so using them as if they were current samples can bias the estimate.
     options:
       - id: a
         text: The estimate needs empty storage, and retaining old episodes prevents playing new ones.
@@ -947,7 +945,7 @@ exercises:
         category: incorrect_reasoning
         feedback: Parameter updates do not require changing the discount.
       - id: c
-        text: The estimate averages to the current slope only for episodes drawn with current parameters.
+        text: The old episodes follow the earlier policy's distribution rather than the one being differentiated.
         correct: true
       - id: d
         text: The estimate needs high returns, and every old episode returns less than any new one.
@@ -1051,7 +1049,7 @@ exercises:
         weight: 1
         required: true
       - id: unknown
-        criterion: Mention that the robot isn't told the world's rules, so it can't write $J$ as a formula and has to estimate the slope from played episodes.
+        criterion: Mention that the agent isn't told the world's rules, so it can't write $J$ as a formula and has to estimate the slope from played episodes.
         weight: 1
     exemplar: "$J(\\theta)=E[G_0]$ is the policy's expected return from the start, its average return over many episodes. Gradient ascent raises it by stepping $\\theta$ along the slope, $\\theta_{\\text{new}}=\\theta+\\eta\\,\\nabla_\\theta J$."
   - id: pg-recall-score-contrast
@@ -1061,7 +1059,7 @@ exercises:
     knowledge_point: pg-score
     difficulty: 2
     est_minutes: 0.5
-    prompt: "A robot knows its policy formula and can record its returns in a building. What else would it need to calculate $J(\\theta)$ directly by averaging over all possible episodes?"
+    prompt: "A game agent knows its policy formula and can record its returns on the level. What else would it need to calculate $J(\\theta)$ directly by averaging over all possible episodes?"
     options:
       - id: a
         text: "The rewards and chances of the outcomes its actions can cause"
@@ -1075,7 +1073,7 @@ exercises:
         text: "The return from the best episode it has recorded"
         correct: false
         feedback: "One recorded return scores one run. The expected return weights every possible run by its chance."
-    solution: "The score averages returns over the possible episodes. Without the world's rules, the robot can observe episodes and use them to estimate how the expected return changes."
+    solution: "The score averages returns over the possible episodes. Without the world's rules, the agent can observe episodes and use them to estimate how the expected return changes."
   - id: pg-recall-score-formula
     dimension: math
     type: expression
@@ -1159,10 +1157,10 @@ exercises:
         weight: 1
         required: true
       - id: world
-        criterion: "Explain that the world's transition probabilities do not depend on $\\theta$, so their log terms have zero gradient with respect to $\\theta$."
+        criterion: "Explain that the initial-state and joint next-state/reward probabilities do not depend on $\\theta$, so their log terms have zero gradient with respect to $\\theta$."
         weight: 1
         required: true
-    exemplar: "After an episode, REINFORCE takes a gradient-ascent step using $G_0$ times the sum of the actions' log-probability gradients. The world's transition probabilities are fixed with respect to $\\theta$, so their log terms contribute zero to that gradient."
+    exemplar: "After an episode, REINFORCE takes a gradient-ascent step using $G_0$ times the sum of the actions' log-probability gradients. The start and outcome probabilities are fixed with respect to $\\theta$, so their log terms contribute zero to that gradient."
   - id: pg-recall-reinforce-contrast
     dimension: conceptual
     type: mc
@@ -1170,7 +1168,7 @@ exercises:
     knowledge_point: pg-reinforce
     difficulty: 2
     est_minutes: 0.5
-    prompt: "An episode's probability includes both the policy's action probabilities and the world's transition probabilities. Why can REINFORCE compute its update without the world's probabilities?"
+    prompt: "An episode's probability includes the starting-state, action and joint next-state/reward probabilities. Why can REINFORCE compute its update without the world's probabilities?"
     options:
       - id: a
         text: "The world's probabilities stay fixed when $\\theta$ changes"
@@ -1188,7 +1186,7 @@ exercises:
         text: "The world's probabilities cancel because all moves are equally likely"
         correct: false
         feedback: "Moves can have different chances. What matters is that their chances are fixed when the policy parameters change."
-    solution: "The world's log transition probabilities do not vary with $\\theta$. Only the policy's terms contribute to the log-probability gradient."
+    solution: "The environment's start and outcome log probabilities do not vary with $\\theta$. Only the policy's terms contribute to the log-probability gradient."
   - id: pg-recall-reinforce-formula
     dimension: math
     type: text
