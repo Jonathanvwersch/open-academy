@@ -218,14 +218,20 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, implementation],
       prereqs: [{ id: transformer-block }, { id: causal-masking }],
+      encompassings:
+        [{ id: transformer-block, weight: 0.03 }, { id: causal-masking, weight: 0.19 }],
       objectives:
         [
           {
-            text: "Choose an encoder, decoder or encoder–decoder design for a task",
+            text: "Choose an encoder, decoder or encoder-decoder by tracing which positions each model can read",
             dimension: conceptual,
           },
+          {
+            text: "Build a cross-attention score row and use its weights to mix the encoder values",
+            dimension: implementation,
+          },
         ],
-      status: stub,
+      status: authored,
     }
   - {
       id: perplexity,
@@ -236,9 +242,20 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, math],
       prereqs: [{ id: autoregressive-lm }, { id: information-theory }],
+      encompassings:
+        [{ id: autoregressive-lm, weight: 0.18 }, { id: information-theory, weight: 0.05 }],
       objectives:
-        [{ text: "Calculate perplexity from held-out token probabilities", dimension: math }],
-      status: stub,
+        [
+          {
+            text: "Calculate perplexity from next-token probabilities or mean cross-entropy",
+            dimension: math,
+          },
+          {
+            text: "Choose data and scoring rules for a fair held-out comparison",
+            dimension: conceptual,
+          },
+        ],
+      status: authored,
     }
   - {
       id: distributed-training,
@@ -247,16 +264,25 @@ concepts:
       difficulty: 4,
       est_minutes: 35,
       goal_weight: 2,
-      dimensions: [conceptual, implementation],
+      dimensions: [conceptual, math, implementation],
       prereqs: [{ id: pretraining }, { id: momentum-adam }],
+      encompassings: [{ id: pretraining, weight: 0.02 }, { id: momentum-adam, weight: 0.04 }],
       objectives:
         [
           {
-            text: "Compare data, tensor and pipeline parallelism by what each partitions",
+            text: "Compare replicated data parallelism, ZeRO, tensor parallelism and pipeline parallelism by what each splits and exchanges",
             dimension: conceptual,
           },
+          {
+            text: "Calculate model-state bytes per worker and the idle fraction of a balanced pipeline",
+            dimension: math,
+          },
+          {
+            text: "Trace plain Python estimates for training memory, averaged gradients and pipeline time",
+            dimension: implementation,
+          },
         ],
-      status: stub,
+      status: authored,
     }
   - {
       id: prompting,
@@ -267,14 +293,27 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, implementation, transfer],
       prereqs: [{ id: autoregressive-lm }, { id: pretraining }],
+      encompassings: [{ id: autoregressive-lm, weight: 0.07 }, { id: pretraining, weight: 0.01 }],
       objectives:
         [
+          {
+            text: "Distinguish zero-shot, one-shot and few-shot prompts and explain why in-context learning changes no weights",
+            dimension: conceptual,
+          },
           {
             text: "Design a prompt that uses examples to communicate a task and output format",
             dimension: implementation,
           },
+          {
+            text: "Choose among candidate answers by comparing their token probabilities, correcting for answer length",
+            dimension: implementation,
+          },
+          {
+            text: "Identify the weaknesses of prompting in a new setting and test a prompt on held-out examples",
+            dimension: transfer,
+          },
         ],
-      status: stub,
+      status: authored,
     }
   - {
       id: retrieval-augmented-generation,
@@ -303,14 +342,23 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, implementation, transfer],
       prereqs: [{ id: prompting }, { id: sft }],
+      encompassings: [{ id: prompting, weight: 0 }, { id: sft, weight: 0.05 }],
       objectives:
         [
           {
-            text: "Trace an agent turn from tool selection through observation to response",
+            text: "Distinguish the model's proposed call, the application's execution and the returned observation",
             dimension: conceptual,
           },
+          {
+            text: "Choose a tool and its arguments and pass the returned value into the next model input",
+            dimension: implementation,
+          },
+          {
+            text: "Use observations to decide whether to call another tool, revise the query or answer",
+            dimension: transfer,
+          },
         ],
-      status: stub,
+      status: authored,
     }
   - {
       id: test-time-reasoning,

@@ -5,6 +5,8 @@ objective: |
 recap:
   - concept: q-learning
     text: "A Q-learning target adds the reward we just saw to the discounted highest action value at the next state."
+  - concept: imitation-learning
+    text: "Behaviour cloning trains a policy to predict an expert's recorded action from the state it was taken in."
 where_this_fits: |
   ### What is offline RL?
 

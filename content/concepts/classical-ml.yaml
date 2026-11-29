@@ -205,25 +205,62 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math]
     prereqs: [{ id: linear-regression }, { id: inverses-linear-systems }, { id: gradients }]
+    encompassings:
+      [
+        { id: linear-regression, weight: 0.25 },
+        { id: inverses-linear-systems, weight: 0.12 },
+        { id: gradients, weight: 0.07 },
+        { id: matrices, weight: 0.2 },
+        { id: supervised-learning, weight: 0.17 },
+        { id: partial-derivatives, weight: 0.09 },
+      ]
     objectives:
-      [{ text: "Derive and apply the normal equations for least squares", dimension: math }]
-    status: stub
+      - {
+          text: "Write a linear model's training predictions and squared loss in matrix form",
+          dimension: math,
+        }
+      - {
+          text: "Derive the normal equations by setting the loss gradient to zero and solve them for the best-fitting parameters",
+          dimension: math,
+        }
+      - { text: "Explain when a least-squares fit has unique parameters", dimension: conceptual }
+    sources:
+      - {
+          title: "Stanford CS229 notes, §1.2 The normal equations",
+          url: "https://cs229.stanford.edu/main_notes.pdf",
+        }
+      - {
+          title: "Boyd and Vandenberghe, Introduction to Applied Linear Algebra, §§10.1, 11.2, 12.1–12.3 and 13.1",
+          url: "https://web.stanford.edu/~boyd/vmls/vmls.pdf",
+        }
+    status: authored
   - id: feature-engineering
     title: "Features: scaling, one-hot encoding, polynomial features"
     description: Transforming raw columns into useful model inputs.
     difficulty: 2
     est_minutes: 25
     goal_weight: 2
-    dimensions: [conceptual, implementation, transfer]
+    dimensions: [conceptual, math, implementation, transfer]
     prereqs: [{ id: linear-regression }, { id: gradient-descent }]
+    encompassings: [{ id: linear-regression, weight: 0.13 }, { id: gradient-descent, weight: 0.02 }]
     objectives:
-      [
-        {
-          text: "Choose and apply scaling, encoding or polynomial features for a task",
+      - {
+          text: "Explain what scaling, one-hot encoding and polynomial features change",
+          dimension: conceptual,
+        }
+      - {
+          text: "Compute and interpret standardized values and polynomial predictions",
+          dimension: math,
+        }
+      - {
+          text: "Build numerical features and encode categories in code",
           dimension: implementation,
-        },
-      ]
-    status: stub
+        }
+      - {
+          text: "Choose a feature transformation for the behavior a model needs",
+          dimension: transfer,
+        }
+    status: authored
   - id: naive-bayes
     title: Naive Bayes
     description: Classifying with Bayes' rule and a conditional-independence assumption.
@@ -232,9 +269,23 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math, implementation]
     prereqs: [{ id: bayes-rule }, { id: logistic-regression, strength: soft }]
+    encompassings: [{ id: bayes-rule, weight: 0.25 }, { id: probability-basics, weight: 0.31 }]
     objectives:
-      [{ text: "Compute a Naive Bayes classification from feature likelihoods", dimension: math }]
-    status: stub
+      [
+        {
+          text: "Explain the within-class independence assumption and what happens when a feature is duplicated",
+          dimension: conceptual,
+        },
+        {
+          text: "Estimate class priors and smoothed binary feature probabilities, then compute a Naive Bayes prediction",
+          dimension: math,
+        },
+        {
+          text: "Compute and compare class scores in plain Python using the probabilities of the observed feature values",
+          dimension: implementation,
+        },
+      ]
+    status: authored
   - id: bias-variance
     title: Bias–variance trade-off
     description: Understanding how model complexity changes error on new data.
@@ -243,14 +294,23 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math, transfer]
     prereqs: [{ id: overfitting }, { id: descriptive-statistics }]
+    encompassings: [{ id: overfitting, weight: 0.05 }, { id: descriptive-statistics, weight: 0.07 }]
     objectives:
       [
         {
-          text: "Explain how bias and variance contribute to prediction error",
+          text: "Distinguish signed bias, prediction variance and irreducible error at a fixed input",
           dimension: conceptual,
         },
+        {
+          text: "Calculate expected test mean squared error from its three components",
+          dimension: math,
+        },
+        {
+          text: "Compare model flexibility using the error components or held-out scores",
+          dimension: transfer,
+        },
       ]
-    status: stub
+    status: authored
   - id: cross-validation
     title: Cross-validation
     description: Estimating generalisation while selecting models with repeated data splits.
@@ -259,14 +319,20 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, implementation]
     prereqs: [{ id: train-test-split }, { id: overfitting }]
+    encompassings:
+      - { id: train-test-split, weight: 0.21 }
+      - { id: overfitting, weight: 0.01 }
+      - { id: loss-functions, weight: 0.03 }
     objectives:
-      [
-        {
-          text: "Use a cross-validation split to compare candidate models",
+      - {
+          text: "Explain why k-fold cross-validation fits a fresh model for each held-out fold",
+          dimension: conceptual,
+        }
+      - {
+          text: "Form the folds, score candidates, and refit and test the chosen model",
           dimension: implementation,
-        },
-      ]
-    status: stub
+        }
+    status: authored
   - id: knn
     title: k-nearest neighbours
     description: Predicting from nearby training examples under a chosen distance.
@@ -275,14 +341,26 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math, implementation]
     prereqs: [{ id: vectors }, { id: supervised-learning }, { id: train-test-split }]
-    objectives:
+    encompassings:
       [
-        {
-          text: "Make a k-nearest-neighbours prediction and explain the role of k",
-          dimension: conceptual,
-        },
+        { id: vectors, weight: 0.21 },
+        { id: supervised-learning, weight: 0.01 },
+        { id: train-test-split, weight: 0.10 },
       ]
-    status: stub
+    objectives:
+      - {
+          text: "Compute k-nearest-neighbours classification and regression predictions and rescale features with training bounds",
+          dimension: math,
+        }
+      - {
+          text: "Explain how k controls smoothness, how validation error selects k, and why k-NN slows down or loses accuracy in high dimensions",
+          dimension: conceptual,
+        }
+      - {
+          text: "Implement k-nearest-neighbours classification, regression and training-only min-max scaling in plain Python",
+          dimension: implementation,
+        }
+    status: authored
   - id: decision-trees
     title: Decision trees
     description: Building interpretable prediction rules by splitting on informative features.
@@ -291,14 +369,24 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, implementation]
     prereqs: [{ id: supervised-learning }, { id: information-theory }]
+    encompassings:
+      [{ id: supervised-learning, weight: 0.05 }, { id: information-theory, weight: 0.05 }]
     objectives:
       [
         {
-          text: "Choose an information-based split and trace a tree prediction",
+          text: "Trace a binary decision tree and explain how its leaves predict categories or numbers.",
+          dimension: conceptual,
+        },
+        {
+          text: "Compute information gain and choose a split from labelled examples.",
+          dimension: implementation,
+        },
+        {
+          text: "Compare trees of different sizes using predictions on separate labelled data.",
           dimension: implementation,
         },
       ]
-    status: stub
+    status: authored
   - id: ensembles
     title: Bagging, random forests and boosting
     description: Combining models to improve accuracy and control variance.
@@ -307,14 +395,26 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, implementation, transfer]
     prereqs: [{ id: decision-trees }, { id: bias-variance }]
+    encompassings:
+      [
+        { id: descriptive-statistics, weight: 0.05 },
+        { id: loss-functions, weight: 0.01 },
+        { id: probability-basics, weight: 0.04 },
+        { id: overfitting, weight: 0.01 },
+      ]
     objectives:
       [
         {
           text: "Distinguish bagging, random forests and boosting by how they combine models",
           dimension: conceptual,
         },
+        {
+          text: "Compute bagged and out-of-bag predictions, and update a boosted model and its residuals",
+          dimension: implementation,
+        },
+        { text: "Use held-out prediction errors to select ensemble settings", dimension: transfer },
       ]
-    status: stub
+    status: authored
   - id: svm
     title: Support vector machines
     description: Finding a separating boundary with a maximum margin.
@@ -355,8 +455,23 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math, implementation]
     prereqs: [{ id: vectors }, { id: what-is-ml }]
-    objectives: [{ text: "Perform one assignment-and-update step of k-means", dimension: math }]
-    status: stub
+    encompassings: [{ id: vectors, weight: 0.09 }, { id: what-is-ml, weight: 0.02 }]
+    objectives:
+      [
+        {
+          text: "Explain what k-means minimises and why starting centres matter",
+          dimension: conceptual,
+        },
+        {
+          text: "Compute distortion and carry out one assignment-and-update round",
+          dimension: math,
+        },
+        {
+          text: "Implement an assignment-and-update round in plain Python",
+          dimension: implementation,
+        },
+      ]
+    status: authored
   - id: pca
     title: Principal component analysis
     description: Finding orthogonal directions that capture the most variation in data.

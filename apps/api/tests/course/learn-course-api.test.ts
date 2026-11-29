@@ -1613,7 +1613,7 @@ test('course details group builds-on topics by source course in subject order', 
       topicCount: 20,
       remaining: 20,
     },
-    { courseId: 'deep-learning', title: 'Deep Learning', topicCount: 6, remaining: 6 },
+    { courseId: 'deep-learning', title: 'Deep Learning', topicCount: 8, remaining: 8 },
     {
       courseId: 'reinforcement-learning',
       title: 'Reinforcement Learning',
