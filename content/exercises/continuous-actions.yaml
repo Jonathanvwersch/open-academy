@@ -250,7 +250,7 @@ exercises:
     prompt: >-
       A one-dimensional Gaussian policy has mean $\mu={{= mu}}$ and standard deviation $\sigma={{= sigma}}$. Compute the log-density $\ln\pi_\theta(a\mid s)$ at action $a={{= mu + delta}}$. Round only at the end to two decimal places.
     answer_expr: "-(delta^2) / (2 * sigma^2) - log(sigma) - 0.5 * log(2 * 3.141592653589793)"
-    tolerance: { abs: 0.01 }
+    tolerance: { abs: 0.005 }
     common_wrong:
       - answer_expr: "-(delta^2) / (2 * sigma^2) - log(sigma)"
         category: math_error
@@ -274,7 +274,7 @@ exercises:
     prompt: >-
       A two-dimensional diagonal Gaussian policy has mean vector $\mu=(2,3)$ and standard deviations $\sigma=(1,1)$. What is the joint log-density $\ln\pi_\theta(a\mid s)$ for the action vector $a=({{= 2 + d1}},{{= 3 + d2}})$? Round only at the end to two decimal places.
     answer_expr: "-(d1^2 + d2^2) / 2 - log(2 * 3.141592653589793)"
-    tolerance: { abs: 0.01 }
+    tolerance: { abs: 0.005 }
     common_wrong:
       - answer_expr: "-(d1^2 + d2^2) / 2 - 0.5 * log(2 * 3.141592653589793)"
         category: math_error
@@ -820,7 +820,7 @@ exercises:
     prompt: >-
       A one-dimensional Gaussian policy has mean $\mu=3$ and standard deviation $\sigma=2$. Compute the log-density $\ln\pi_\theta(7\mid s)$ at action $a=7$. Round only at the end to two decimal places.
     answer: -3.61
-    tolerance: { abs: 0.01 }
+    tolerance: { abs: 0.005 }
     common_wrong:
       - answer: -2.92
         tolerance: { abs: 0.01 }
