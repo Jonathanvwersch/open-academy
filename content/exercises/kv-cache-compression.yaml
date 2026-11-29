@@ -1,0 +1,764 @@
+concept: kv-cache-compression
+exercises:
+  - id: kvcc-budget-basics
+    dimension: "conceptual"
+    type: "mc"
+    role: "basics"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "A text assistant serves independent conversations that are all the same length. Its cache budget stays fixed when it starts serving twice as many conversations. What happens to the maximum length per conversation, before rounding?"
+    solution: "Each extra token per conversation costs twice as much across the larger batch, so the budget buys half as many per conversation."
+    options:
+      - id: "a"
+        text: "It stays the same."
+        correct: false
+        feedback: "That would need twice the total storage because there are twice as many independent conversations."
+      - id: "b"
+        text: "It falls by half."
+        correct: true
+        feedback: "Doubling the batch doubles the cost of each additional token per conversation."
+      - id: "c"
+        text: "It falls to a quarter."
+        correct: false
+        feedback: "Only the number of conversations doubled. The bytes for one token stay the same."
+  - id: kvcc-budget-self
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "Why does the worked example divide by 256 bytes when one cached token takes 128 bytes?"
+    solution: "Each extra position has a separate set of keys and values for each of the two conversations."
+    options:
+      - id: "a"
+        text: "The two layers each add another 128 bytes."
+        correct: false
+        feedback: "Both layers were included when finding the cost of one token."
+      - id: "b"
+        text: "The key and value each add 128 bytes."
+        correct: false
+        feedback: "The cost of one token already counts both vectors."
+      - id: "c"
+        text: "Each of the two conversations adds 128 bytes."
+        correct: true
+    lesson_only: true
+  - id: kvcc-budget-code
+    dimension: "implementation"
+    type: "code_read"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "This estimator fits an equal number of cached tokens in two independent requests. What integer does it print?"
+    solution: "One token takes 32 bytes, so one token in each request costs 64 bytes. The budget fits 7 such pairs."
+    code: |
+      def tokens_that_fit(budget, batch, layers, kv_heads, head_size, entry_bytes):
+          token_bytes = 2 * layers * kv_heads * head_size * entry_bytes
+          return budget // (batch * token_bytes)
+
+      print(tokens_that_fit(500, 2, 1, 2, 4, 2))
+    answer: 7
+    tolerance: { abs: 0 }
+  - id: kvcc-budget-template
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A summariser has 2 layers with 2 key-value heads each and 4 numbers per key or value vector. It stores 2 bytes per number. Its {{=budget}}-byte KV-cache budget covers {{=batch}} independent requests with the same cached length. What is the maximum number of cached tokens per request? Count only keys and values."
+    solution: "One token costs 64 bytes, so another token in each request costs {{= 64 * batch}} bytes. Divide {{=budget}} by this cost and round down."
+    params:
+      budget: { min: 896, max: 1152, step: 64 }
+      batch: { min: 2, max: 3 }
+    answer_expr: "floor(budget / (64 * batch))"
+    tolerance: { abs: 0 }
+    common_wrong:
+      - answer_expr: "floor(budget / 64)"
+        tolerance: { abs: 0 }
+        category: "math_error"
+        feedback: "Include one new token for each request when calculating how much the whole batch grows."
+  - id: kvcc-budget-mistake
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "An estimator divides the cache budget by the bytes needed to add one token to every conversation. The result is 12.75, so it reports space for 13 tokens per conversation. What should it report?"
+    solution: "At 13, the cache would exceed the budget. The largest whole number of token positions that fits is 12."
+    options:
+      - id: "a"
+        text: "13 tokens, because the fraction is above one half."
+        correct: false
+        feedback: "Rounding to the nearest integer can exceed a hard budget."
+      - id: "b"
+        text: "12 tokens, because the entire thirteenth position must fit."
+        correct: true
+      - id: "c"
+        text: "12.75 tokens, because the last position fits in part."
+        correct: false
+        feedback: "The model needs a complete set of keys and values at each position."
+  - id: kvcc-budget-uneven
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 3
+    est_minutes: 1
+    prompt: "A text service has 2 layers, 2 key-value heads per layer and 4 entries per key or value vector. Entries occupy 2 bytes each. A 1,024-byte cache holds six tokens for one request and three for a second. How many more tokens can the second request cache if the first stays at six? Count just keys and values."
+    solution: "One token takes 64 bytes, so the budget fits 16 tokens across both requests. Subtract the 9 already cached to get 7."
+    answer: 7
+    tolerance: { abs: 0 }
+  - id: kvcc-heads-basics
+    dimension: "conceptual"
+    type: "mc"
+    role: "basics"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "A model was trained with separate key-value heads. Which change lets groups of query heads share them?"
+    solution: "Grouping changes the projections that make keys and values. Each group needs one shared projection for keys and one for values."
+    options:
+      - id: "a"
+        text: "Share each group's query projection and keep its old key and value projections."
+        correct: false
+        feedback: "GQA shares the key and value projections while keeping the separate query heads."
+      - id: "b"
+        text: "Share each group's key and value projections and keep its query projections."
+        correct: true
+        feedback: "The queries stay separate and each group uses one shared key-value head."
+      - id: "c"
+        text: "Keep all projections and remove the entries for half the cached heads."
+        correct: false
+        feedback: "Deleting entries leaves some queries without the keys and values they were meant to read."
+  - id: kvcc-heads-self
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In the worked example the assistant replaces its four separate key-value heads with two shared heads. Why does the cache halve while the number of queries stays the same?"
+    solution: "The two heads each produce one key and one value per token. Four separate queries can still read those pairs."
+    options:
+      - id: "a"
+        text: "Each group stores one set, and each head still makes a query."
+        correct: true
+      - id: "b"
+        text: "Each group stores two sets, with half the entries per vector."
+        correct: false
+        feedback: "The vector length stays the same as before. There is only one set per group."
+      - id: "c"
+        text: "Each group stores one set, and each head keeps half its old tokens."
+        correct: false
+        feedback: "Grouping changes the stored head count. It keeps the token count unchanged."
+    lesson_only: true
+  - id: kvcc-heads-pool
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "Two key heads will share a key projection under the GQA paper's conversion rule. At the same position in their two projection matrices the weights are $-2$ and $6$. What weight is put at that position in the group's projection before further training?"
+    solution: "Average the corresponding weights of the key heads in the group: $(-2+6)/2=2$."
+    answer: 2
+    tolerance: { abs: 0 }
+  - id: kvcc-heads-template
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A decoder with {{=heads}} query heads originally uses a separate key-value head for each. A new version has {{=groups}} equal query groups sharing one key-value head per group. For the same requests in the same entry format, the original cache held {{=budget}} bytes. How many bytes does the grouped cache need?"
+    solution: "It stores {{=groups}} heads in place of {{=heads}}, or ${{=groups}}/{{=heads}}$ of the original. Multiply the old size by that fraction."
+    params:
+      heads: { min: 12, max: 24, step: 12 }
+      groups: { min: 2, max: 4, step: 2 }
+      budget: { min: 960, max: 1440, step: 240 }
+    answer_expr: "budget * groups / heads"
+    tolerance: { abs: 0 }
+    common_wrong:
+      - answer_expr: "budget / groups"
+        tolerance: { abs: 0 }
+        category: "math_error"
+        feedback: "Use the fraction of stored heads that remains. The group count is not the size of the reduction on its own."
+  - id: kvcc-heads-mistake
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "Someone converts a decoder to grouped-query attention by averaging the key and value projections in each group. They plan to deploy this checkpoint immediately. What step would bring their approach in line with the GQA paper?"
+    solution: "In the paper, uptraining continues pre-training after the projection weights are averaged, so the model can adapt to the sharing."
+    options:
+      - id: "a"
+        text: "Continue pre-training the converted model."
+        correct: true
+      - id: "b"
+        text: "Rebuild each group's old separate projections before deployment."
+        correct: false
+        feedback: "Restoring separate heads would undo the conversion. The paper trains with shared heads."
+      - id: "c"
+        text: "Repeat the averaging with the query projections as well."
+        correct: false
+        feedback: "Query heads remain separate in GQA. They read from shared key-value heads."
+  - id: kvcc-heads-build
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 3
+    est_minutes: 1
+    prompt: "A code assistant has 2 layers with 8 query heads per layer. It is converted to grouped-query attention with 4 queries per group. Each key or value vector has 4 entries at 2 bytes each. How many bytes of keys and values are cached after one request processes 12 tokens?"
+    solution: "Each layer now stores $8/4=2$ key-value heads. The cache uses $2\\times2\\times2\\times4\\times2\\times12=768$ bytes."
+    answer: 768
+    tolerance: { abs: 0 }
+  - id: kvcc-bits-basics
+    dimension: "conceptual"
+    type: "mc"
+    role: "basics"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "A team switches its KV cache from 16-bit entries to packed 4-bit entries, leaving the model and cached tokens unchanged. Which quantity becomes exactly one quarter of its former size?"
+    solution: "The same number of entries now occupies 4 bits each instead of 16. Extra stored data such as scales has to be counted separately."
+    options:
+      - id: "a"
+        text: "The number of distinct tokens held."
+        correct: false
+        feedback: "A change of format keeps the same tokens in this comparison."
+      - id: "b"
+        text: "The bytes for the entries themselves."
+        correct: true
+        feedback: "The entry count is fixed and each code uses a quarter as many bits."
+      - id: "c"
+        text: "The bytes for the whole quantised cache."
+        correct: false
+        feedback: "Scales take extra bytes, so the complete cache is larger than the codes alone."
+  - id: kvcc-bits-self
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "Why does the worked example add 80 bytes to the 320 bytes for the codes?"
+    solution: "Each of the 40 stored scales takes 2 bytes; the model uses those scales when recovering approximate values."
+    options:
+      - id: "a"
+        text: "The four-bit cache also stores a copy of each original key."
+        correct: false
+        feedback: "The example replaces original keys and values with codes and scales."
+      - id: "b"
+        text: "The values require four more bits per entry than the keys."
+        correct: false
+        feedback: "Both keys and values use four-bit codes here."
+      - id: "c"
+        text: "The cache stores the scales needed to recover approximate entries."
+        correct: true
+    lesson_only: true
+  - id: kvcc-bits-round
+    dimension: "implementation"
+    type: "code_read"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A symmetric cache format uses the scale below. What recovered number does the Python code print for this value entry?"
+    solution: "Dividing by 2 gives 3.5, which rounds to 4. Multiplying by 2 gives a recovered value of 8."
+    code: |
+      value = 7
+      scale = 2
+      code = round(value / scale)
+      print(code * scale)
+    answer: 8
+    tolerance: { abs: 0 }
+  - id: kvcc-bits-template
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A packed 4-bit KV cache stores {{=entries}} numeric entries and {{=scales}} scales at 2 bytes each. It stores no other data. How many bytes does it need?"
+    solution: "Two entry codes fit per byte. Add {{= scales * 2}} bytes for the scales to the {{= entries / 2}} bytes of codes."
+    params:
+      entries: { min: 96, max: 192, step: 32 }
+      scales: { min: 6, max: 12, step: 2 }
+    answer_expr: "entries / 2 + 2 * scales"
+    tolerance: { abs: 0 }
+    common_wrong:
+      - answer_expr: "entries / 2"
+        tolerance: { abs: 0 }
+        category: "math_error"
+        feedback: "The packed codes are only part of the cache; the scales take space too."
+  - id: kvcc-bits-compare
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A team halves its KV-cache size by rounding keys and values to fewer bits. Which result would best show whether it can ship the smaller cache for a code assistant?"
+    solution: "Run the same relevant tasks with both formats so a change in answers can be attributed to the cache experiment."
+    options:
+      - id: "a"
+        text: "The two formats use the same scale for each tested group."
+        correct: false
+        feedback: "Matching scales by itself cannot show that the answer quality held up."
+      - id: "b"
+        text: "The two formats score similarly on the same held-out code tasks."
+        correct: true
+      - id: "c"
+        text: "The smaller format stores the same number of tokens in the test."
+        correct: false
+        feedback: "The same tokens can still produce different scores or mixed values after rounding."
+  - id: kvcc-bits-budget
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 3
+    est_minutes: 1
+    prompt: "A document assistant caches 2 key-value heads in each of 2 layers. Each key or value has 4 entries. It packs every entry into 4 bits and stores one 2-byte scale for each key vector and one for each value vector. No other data is stored. How many tokens fit in a 500-byte KV cache for one request?"
+    solution: "Each token has eight vectors. Its 32 entries take 16 bytes, and its eight scales take 16 more, so 15 whole tokens fit."
+    answer: 15
+    tolerance: { abs: 0 }
+  - id: kvcc-window-basics
+    dimension: "conceptual"
+    type: "mc"
+    role: "basics"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "Which rule retains possible attention sinks while keeping the cache size bounded as a conversation grows?"
+    solution: "Early tokens can attract large attention weights. Keeping a few of them and reserving the rest of the space for recent tokens keeps storage bounded."
+    options:
+      - id: "a"
+        text: "Keep only a fixed number of the latest tokens."
+        correct: false
+        feedback: "That rule drops the keys and values for early tokens once newer tokens fill the window."
+      - id: "b"
+        text: "Keep a fixed number of first tokens and a window of the latest tokens."
+        correct: true
+        feedback: "The initial tokens can act as sinks, and the window limits how many recent tokens are cached."
+      - id: "c"
+        text: "Keep a fixed window around the middle of the conversation."
+        correct: false
+        feedback: "The middle window would leave out the first tokens as the conversation grows."
+  - id: kvcc-window-self
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In the worked example, why does token 6 drop out when the assistant processes token 9?"
+    solution: "The window holds the last three tokens. On this update it moves from tokens 6 through 8 to tokens 7 through 9."
+    options:
+      - id: "a"
+        text: "Token 6 is the oldest token in the recent window."
+        correct: true
+      - id: "b"
+        text: "Token 6 has the smallest measured attention weight."
+        correct: false
+        feedback: "This rule selects tokens by position, regardless of their attention weights."
+      - id: "c"
+        text: "Token 6 is the last token of the fixed prefix."
+        correct: false
+        feedback: "The prefix keeps only positions 1 and 2 and neither is removed."
+    lesson_only: true
+  - id: kvcc-window-code
+    dimension: "implementation"
+    type: "code_read"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "The program updates the list of cached token positions after processing position 8. What number does it print?"
+    solution: "The retained list is [1, 2, 6, 7, 8]. Its item at Python index 2, the first entry of the recent window, is 6."
+    code: |
+      positions = [1, 2, 5, 6, 7]
+      positions = positions + [8]
+      positions = positions[:2] + positions[-3:]
+      print(positions[2])
+    answer: 6
+    tolerance: { abs: 0 }
+  - id: kvcc-window-template
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A streaming model has processed {{=length}} tokens. Each of its 2 layers has 2 key-value heads. Every key and value vector has 2 entries of 2 bytes each. The model keeps the first {{=start}} tokens and a window of the latest {{=recent}}, counting each token only once. How many bytes of keys and values does its cache hold?"
+    solution: "A token costs 32 bytes across all heads and layers. Keep the whole history if it fits within {{= start + recent}} positions. The cache holds {{= min(length, start + recent)}} distinct tokens."
+    params:
+      length: { min: 8, max: 16, step: 8 }
+      start: { min: 2, max: 4 }
+      recent: { min: 4, max: 6 }
+    answer_expr: "32 * min(length, start + recent)"
+    tolerance: { abs: 0 }
+    common_wrong:
+      - answer_expr: "32 * recent"
+        tolerance: { abs: 0 }
+        category: "math_error"
+        feedback: "The first tokens are stored in addition to the recent window."
+  - id: kvcc-window-mistake
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "An assistant keeps the first 2 and latest 6 tokens. After processing token 100, it is asked about an instruction at token 40. What can we say about attention to token 40?"
+    solution: "Token 40 belongs to neither retained set, so its cached keys and values cannot be used directly."
+    options:
+      - id: "a"
+        text: "It can read token 40 from the cache because it processed the whole conversation."
+        correct: false
+        feedback: "Processing a token does not guarantee that its keys and values stay in the cache."
+      - id: "b"
+        text: "It can read token 40 directly because the first 2 tokens are retained."
+        correct: false
+        feedback: "Keeping the first two tokens does not keep the keys and values of middle tokens."
+      - id: "c"
+        text: "It cannot read token 40's keys and values from the cache."
+        correct: true
+  - id: kvcc-window-build
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 3
+    est_minutes: 1
+    prompt: "A coding service has 2 layers with one key-value head per layer. Each key or value vector stores 4 entries at 2 bytes each. The service keeps the first 4 and latest 6 tokens if a request exceeds 10 tokens; otherwise it keeps the whole history. Two independent requests have processed 7 and 20 tokens. How many bytes of keys and values do the two caches occupy in total?"
+    solution: "The first retains all 7 tokens and the second retains 10. Each costs 32 bytes, so the total is 544 bytes."
+    answer: 544
+    tolerance: { abs: 0 }
+  - id: kvcc-review-heads
+    dimension: "conceptual"
+    type: "mc"
+    role: "review"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "Two models use the same number of query heads, layers, vector sizes and cache format. They have equal-length histories. One uses a key-value head per query; the other uses a single shared key-value head. What changed about decoding for the second model?"
+    solution: "With one shared head, each query head can still make its own attention weights, while reading the same stored keys and values as the others."
+    options:
+      - id: "a"
+        text: "Queries use the same stored keys and values while making separate weights."
+        correct: true
+      - id: "b"
+        text: "Queries use the same attention weights while reading separate keys and values."
+        correct: false
+        feedback: "The shared objects are the keys and values. Different queries can produce different weights."
+      - id: "c"
+        text: "Queries use the same stored keys, but each stores a separate value vector."
+        correct: false
+        feedback: "Multi-query attention shares both parts of the key-value pair."
+  - id: kvcc-review-bits
+    dimension: "conceptual"
+    type: "mc"
+    role: "review"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "Two versions of an assistant use the same queries and keys, but the second stores rounded values. What can differ in the second version's attention?"
+    solution: "The attention weights come from the queries and keys, which are unchanged here. Those weights mix the changed values."
+    options:
+      - id: "a"
+        text: "Both the attention weights and the mixed output can differ."
+        correct: false
+        feedback: "In this comparison the weights still come from the same queries and keys."
+      - id: "b"
+        text: "The attention weights can differ and the mixed output stays the same."
+        correct: false
+        feedback: "That reverses the roles. Values affect the mixture, and keys affect the weights."
+      - id: "c"
+        text: "The attention weights stay the same and the mixed output can differ."
+        correct: true
+  - id: kvcc-review-budget
+    dimension: "math"
+    type: "numeric"
+    role: "review"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A chat service holds one key-value head in each of its 4 layers. Each vector has 8 entries of 2 bytes each. A cache budget of 1,920 bytes covers 3 equal-length independent requests. How many tokens can each cache? Count only keys and values."
+    solution: "One token needs 128 bytes. Each additional position across the three requests needs 384 bytes, so each can store 5 tokens."
+    answer: 5
+    tolerance: { abs: 0 }
+  - id: kvcc-review-bits-bytes
+    dimension: "math"
+    type: "numeric"
+    role: "review"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A 16-bit KV cache stores 704 bytes of keys and values. A new cache represents the same entries with packed 4-bit codes and 22 one-byte scales. With no other stored data, how many bytes does the new cache need?"
+    solution: "The original has 352 entries. The packed codes need 176 bytes, so the scales raise the total to 198 bytes."
+    answer: 198
+    tolerance: { abs: 0 }
+  - id: kvcc-review-empty
+    dimension: "implementation"
+    type: "code_read"
+    role: "review"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "The function selects which token positions to keep in the cache. What integer does this Python code print?"
+    solution: "The list has three entries, so the function returns the original list. Its length is 3."
+    code: |
+      def retained(positions, start, recent):
+          if len(positions) <= start + recent:
+              return positions
+          return positions[:start] + positions[-recent:]
+
+      print(len(retained([1, 2, 3], 2, 4)))
+    answer: 3
+    tolerance: { abs: 0 }
+  - id: kvcc-review-packed
+    dimension: "implementation"
+    type: "code_read"
+    role: "review"
+    difficulty: 3
+    est_minutes: 1
+    prompt: "This estimate includes a scale for every key or value vector. The decoder caches 8 tokens. What integer does the code print as its cache size in bytes?"
+    solution: "There are 64 vectors in all. Each takes 4 bytes for eight packed entries and 2 bytes for its scale, for a total of 384 bytes."
+    code: |
+      layers = 2
+      kv_heads = 2
+      tokens = 8
+      entries_per_vector = 8
+      bits_per_entry = 4
+      scale_bytes = 2
+      vectors = 2 * layers * kv_heads * tokens
+      print(vectors * (entries_per_vector * bits_per_entry // 8 + scale_bytes))
+    answer: 384
+    tolerance: { abs: 0 }
+  - id: kvcc-review-groups
+    dimension: "implementation"
+    type: "code_read"
+    role: "review"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A decoder groups 12 query heads in sets of 3, with one key-value head in each group. What integer does the code print as the byte cost for one token across all layers?"
+    solution: "The code computes four stored heads and counts both keys and values. At 16 bytes per head per layer, the two layers take 128 bytes for a token."
+    code: |
+      query_heads = 12
+      queries_per_group = 3
+      layers = 2
+      head_size = 4
+      entry_bytes = 2
+      heads = query_heads // queries_per_group
+      print(2 * layers * heads * head_size * entry_bytes)
+    answer: 128
+    tolerance: { abs: 0 }
+  - id: kvcc-final
+    dimension: "conceptual"
+    type: "explain"
+    role: "core"
+    difficulty: 3
+    est_minutes: 3
+    prompt: "What does grouped-query attention change about the stored heads? How does quantisation save space while allowing attention to recover approximate keys and values? How does StreamingLLM's retention rule limit what attention can read from the cache?"
+    rubric:
+      - id: "point-1"
+        criterion: "Explain that query heads in a group share one stored key-value head."
+        weight: 1
+        required: true
+      - id: "point-2"
+        criterion: "Explain that quantisation stores keys and values with fewer bits per entry using codes and information for recovering approximate values."
+        weight: 1
+        required: true
+      - id: "point-3"
+        criterion: "Explain that the retention rule keeps initial and recent tokens, and attention can no longer read the cached keys and values of removed tokens."
+        weight: 1
+        required: true
+    exemplar: "In grouped-query attention each group of queries uses one stored key-value head. Quantisation uses fewer bits per entry and stores information such as scales to recover approximate keys and values. Keeping a few initial tokens and a recent window caps how many tokens are cached. Attention can no longer read the cached keys and values of removed tokens."
+  - id: kvcc-budget-recall-say
+    dimension: "conceptual"
+    type: "explain"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "What does a KV-cache budget measure, and how does it give the maximum cached length for a batch of equal independent requests?"
+    rubric:
+      - id: "point-1"
+        criterion: "Say that the cache budget is the number of bytes available for keys and values."
+        weight: 1
+        required: true
+      - id: "point-2"
+        criterion: "Divide by the bytes required to add one token to every conversation, and round down to a whole token."
+        weight: 1
+        required: true
+    exemplar: "A cache budget is the number of bytes available for storing keys and values. Divide by the cost of one token in every conversation and round down."
+    knowledge_point: "kvcc-budget"
+  - id: kvcc-budget-recall-contrast
+    dimension: "conceptual"
+    type: "mc"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which constraint sets the maximum number of tokens an equal-length batch can cache?"
+    solution: "The budget is shared by every stored key and value from every independent history."
+    options:
+      - id: "a"
+        text: "The keys and values for the whole batch must fit."
+        correct: true
+      - id: "b"
+        text: "The largest query vector in the batch must fit."
+        correct: false
+        feedback: "Query vectors are used to read the cache. The budget here is for cached keys and values."
+      - id: "c"
+        text: "The conversation with the largest entry count must fit."
+        correct: false
+        feedback: "Counting just one request ignores the entries for the other requests."
+    knowledge_point: "kvcc-budget"
+  - id: kvcc-budget-recall-formula
+    dimension: "math"
+    type: "expression"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "The cache budget is $m$ bytes for $b$ independent conversations of equal length, and each token costs $c$ bytes. Write an expression for how many tokens fit per conversation. Assume the division gives a whole number, so no rounding is needed. Type `*` for multiplication."
+    solution: "One token per conversation costs $bc$ bytes across the batch. Divide the budget by that cost to get $m/(bc)$ tokens per conversation."
+    answer: "m/(b*c)"
+    variables:
+      m: [500, 1024]
+      b: [2, 6]
+      c: [16, 40]
+    knowledge_point: "kvcc-budget"
+  - id: kvcc-heads-recall-say
+    dimension: "conceptual"
+    type: "explain"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "What does grouped-query attention assign to each group, and what stays separate?"
+    rubric:
+      - id: "point-1"
+        criterion: "Say that the query heads in each group read one shared key-value head."
+        weight: 1
+        required: true
+      - id: "point-2"
+        criterion: "Say that the query heads remain separate and continue to make their own queries."
+        weight: 1
+        required: true
+    exemplar: "The query heads in a group share one key-value head. Each query head remains separate and makes its own query."
+    knowledge_point: "kvcc-heads"
+  - id: kvcc-heads-recall-contrast
+    dimension: "conceptual"
+    type: "mc"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which change makes a separate-head decoder's projections compatible with grouped-query attention in the GQA paper?"
+    solution: "The recipe averages the key projections in each group and does the same for the value projections."
+    options:
+      - id: "a"
+        text: "Average the key and value projections within each group, keeping them separate."
+        correct: true
+      - id: "b"
+        text: "Lower the bit count of the projection weights while keeping every head."
+        correct: false
+        feedback: "Fewer bits change how numbers are stored. That does not make query heads share one key-value head."
+      - id: "c"
+        text: "Copy the first few token entries back into the cache."
+        correct: false
+        feedback: "Retaining early entries changes which tokens are read. It does not combine projection weights."
+    knowledge_point: "kvcc-heads"
+  - id: kvcc-heads-recall-formula
+    dimension: "math"
+    type: "expression"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A model with $h$ query heads originally gives each query its own key-value head. The model now uses $g$ equal groups, one stored key-value head per group. Write the new cache size divided by the old cache size, with all other settings held fixed. Type `*` if you need multiplication."
+    solution: "The bytes are proportional to the number of stored key-value heads, which changes from $h$ to $g$."
+    answer: "g/h"
+    variables:
+      h: [8, 20]
+      g: [1, 4]
+    knowledge_point: "kvcc-heads"
+  - id: kvcc-bits-recall-say
+    dimension: "conceptual"
+    type: "explain"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "What does KV-cache quantisation do to the cached numbers, and how can attention use them afterwards?"
+    rubric:
+      - id: "point-1"
+        criterion: "Say that quantisation maps key and value entries to a smaller set of representable values, stored as short codes."
+        weight: 1
+        required: true
+      - id: "point-2"
+        criterion: "Say that the model recovers approximate entries from the codes using information such as scales."
+        weight: 1
+        required: true
+    exemplar: "Quantisation maps the cached numbers to a smaller set of values that can be stored as short codes. The model uses the codes and stored information such as scales to recover approximate numbers for attention."
+    knowledge_point: "kvcc-bits"
+  - id: kvcc-bits-recall-contrast
+    dimension: "conceptual"
+    type: "mc"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which operation is needed to recover a value from a cache using symmetric integer quantisation?"
+    solution: "In the symmetric scheme, multiplying each stored code by its scale recovers the approximate value."
+    options:
+      - id: "a"
+        text: "Multiply its integer code by its stored scale."
+        correct: true
+      - id: "b"
+        text: "Average the values for all heads in its query group."
+        correct: false
+        feedback: "Averaging projections is part of the conversion to shared heads. It does not recover a rounded entry."
+      - id: "c"
+        text: "Copy the earliest token's value into the current token's entry."
+        correct: false
+        feedback: "Keeping early entries is a retention policy. It does not recover a coded value."
+    knowledge_point: "kvcc-bits"
+  - id: kvcc-bits-recall-formula
+    dimension: "math"
+    type: "expression"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "There are $n$ packed key and value entries using $p$ bits each. The bits fill a whole number of bytes. Write the total number of bytes for the codes alone, using `*` for multiplication."
+    solution: "There are $np$ stored bits and eight bits per byte."
+    answer: "n*p/8"
+    variables:
+      n: [64, 128]
+      p: [2, 8]
+    knowledge_point: "kvcc-bits"
+  - id: kvcc-window-recall-say
+    dimension: "conceptual"
+    type: "explain"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "What makes a token an attention sink, and where did the StreamingLLM authors often find such tokens?"
+    rubric:
+      - id: "point-1"
+        criterion: "Say that an attention sink receives a large share of attention even when its content has little to do with the current prediction."
+        weight: 1
+        required: true
+      - id: "point-2"
+        criterion: "Say that the authors often found attention sinks among the first tokens."
+        weight: 1
+        required: true
+    exemplar: "An attention sink receives a large share of attention even when its content has little to do with the prediction. The StreamingLLM authors often found sinks among the initial tokens."
+    knowledge_point: "kvcc-window"
+  - id: kvcc-window-recall-contrast
+    dimension: "conceptual"
+    type: "mc"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A recent window alone can lose attention sinks as a conversation grows. How does StreamingLLM change what the cache keeps?"
+    solution: "StreamingLLM keeps the keys and values of the first few tokens even once they leave the recent window."
+    options:
+      - id: "a"
+        text: "It caches new tokens only when the conversation ends."
+        correct: false
+        feedback: "Both methods can cache each new token as it is processed."
+      - id: "b"
+        text: "It keeps the highest-scoring middle tokens as the conversation grows."
+        correct: false
+        feedback: "The rule keeps tokens according to their positions in the conversation."
+      - id: "c"
+        text: "It reserves cache space for the first tokens as the conversation grows."
+        correct: true
+    knowledge_point: "kvcc-window"
+  - id: kvcc-window-recall-formula
+    dimension: "math"
+    type: "expression"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A conversation's cache retains the first $s$ tokens and a window of the latest $w$ tokens. The history is long enough that these sets do not overlap. Give the total number of tokens represented in the cache. Type `*` if you need multiplication."
+    solution: "Add the two set sizes. No retained token belongs to both sets in this case."
+    answer: "s+w"
+    variables:
+      s: [1, 6]
+      w: [4, 16]
+    knowledge_point: "kvcc-window"
