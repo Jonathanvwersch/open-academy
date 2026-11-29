@@ -4,7 +4,7 @@ objective: |
   **Goal:** Write a simulator interaction loop, explain how to collect experience from several copies, and compare a policy's returns across game settings.
 recap:
   - concept: mdp
-    text: "An MDP specifies the joint probability of the next observation and reward given the current state and action. Multiply independent chances along a path and add the chances of distinct paths with the same outcome."
+    text: "An MDP specifies the joint probability of the next state and reward given the current state and action. Multiply independent chances along a path and add the chances of distinct paths with the same outcome."
 where_this_fits: |
   ### What is a simulation environment?
 

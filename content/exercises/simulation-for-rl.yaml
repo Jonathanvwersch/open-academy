@@ -830,21 +830,21 @@ exercises:
     prompt: "For a simulation environment, explain what `reset` does, what `step` returns after an action, and how the policy uses those calls to run an episode."
     rubric:
       - id: r1
-        criterion: Describe reset as starting an episode and returning the start state.
+        criterion: Describe reset as starting an episode and returning the first observation.
         weight: 1
         required: true
       - id: step
-        criterion: Describe step as applying one action and returning the next state, reward and ending flags.
+        criterion: Describe step as applying one action and returning the next observation, reward and ending flags.
         weight: 1
         required: true
       - id: r2
         criterion:
-          Repeat policy action selection, step and reward accumulation using the returned state until either
+          Repeat policy action selection, step and reward accumulation using the returned observation until either
           ending flag is true.
         weight: 1
         required: true
-    exemplar: "Call `reset` to start an episode and get the start state. The policy chooses an action, and `step` applies it and returns the next state, reward and ending flags. Add up the reward and continue from the returned state until either ending flag is true."
-    solution: "Call `reset` to start an episode and get the start state. The policy chooses an action, and `step` applies it and returns the next state, reward and ending flags. Add up the reward and continue from the returned state until either ending flag is true."
+    exemplar: "Call `reset` to start an episode and get the first observation. The policy chooses an action, and `step` applies it and returns the next observation, reward and ending flags. Add up the reward and use each new observation to choose the next action until either ending flag is true."
+    solution: "Call `reset` to start an episode and get the first observation. The policy chooses an action, and `step` applies it and returns the next observation, reward and ending flags. Add up the reward and use each new observation to choose the next action until either ending flag is true."
   - id: sim-recall-reset-step-say
     dimension: conceptual
     type: explain
