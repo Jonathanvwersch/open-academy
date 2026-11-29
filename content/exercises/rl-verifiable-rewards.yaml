@@ -521,7 +521,7 @@ exercises:
     est_minutes: 1
     prompt: "A GRPO group contains ${{=G}}$ answers. Exactly ${{=k}}$ get reward 1 and the rest get 0. Find the advantage of a correct answer to 2 decimal places. Use population standard deviation and round only at the end."
     answer_expr: "(1-k/G)/sqrt((k/G)*(1-k/G))"
-    tolerance: { "abs": 0.006 }
+    tolerance: { "abs": 0.005000000001 }
     common_wrong:
       [
         {
@@ -808,7 +808,7 @@ exercises:
     role: "practice"
     difficulty: 2
     est_minutes: 1
-    prompt: "In GRPO training, the only reward is 1 for a passing answer check and 0 otherwise. A policy never gives a correct final answer on a set of hard prompts. Why does this make an SFT starting model useful?"
+    prompt: "In GRPO training, a response earns 1 if it passes the answer check and 0 otherwise. The current policy never passes the check on a set of hard prompts. Why could starting from an SFT model help?"
     options:
       [
         {

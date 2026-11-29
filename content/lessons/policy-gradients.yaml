@@ -316,7 +316,7 @@ knowledge_points:
 
       $$\theta_{\text{new}}=\theta+\eta\,(G-b)\,\nabla_\theta\ln\pi_\theta(a).$$
 
-      For a whole episode this replaces the $G_0$ multiplying the sum of log slopes in the previous step. For the machine, take the average payout $b=0.5(11)+0.5(13)=12$.
+      To subtract one baseline from $G_0$ in the whole-episode update, fix it before the first action, for example using the starting state. A baseline computed separately at each later state belongs with that state's own log-slope term. For the machine, take the average payout $b=0.5(11)+0.5(13)=12$.
       $$
       \begin{aligned}
       \text{B estimate}&=(13-12)\times0.5=0.5 &&\text{subtract the baseline for B}\\

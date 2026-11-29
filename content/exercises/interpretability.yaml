@@ -573,7 +573,7 @@ exercises:
         correct: false
         feedback: "That changes the prompt, which the ablation keeps fixed."
       - id: b
-        text: "Set the head's whole write vector to zero during the run."
+        text: "Set the head's entire output vector to zero during the run."
         correct: true
       - id: c
         text: "Set the target token's score to zero after the model runs."

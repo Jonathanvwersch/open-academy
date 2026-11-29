@@ -4,15 +4,15 @@ objective: |
   **Goal:** recognise convex functions, use the fact that a zero slope on a convex function is its lowest point, and find a constrained minimum with Lagrange multipliers, for both equality and inequality constraints.
 recap:
   - concept: taylor-approximation
-    text: "A first-order Taylor expansion approximates a smooth function near $x_0$ by its tangent line $f(x_0) + f'(x_0)(x - x_0)$, and a second-order expansion adds the curvature term $\frac{1}{2}f''(x_0)(x - x_0)^2$."
+    text: A first-order Taylor expansion approximates a smooth function near $x_0$ by its tangent line $f(x_0) + f'(x_0)(x - x_0)$, and a second-order expansion adds the curvature term $\frac{1}{2}f''(x_0)(x - x_0)^2$.
   - concept: gradients
-    text: "The gradient $\\nabla f$ lists one partial derivative per input and points steepest uphill. The slope in a unit direction $\\mathbf u$ is $\\nabla f\\cdot\\mathbf u$, which is $0$ at right angles to a nonzero gradient. At a minimum the gradient is zero."
+    text: "At a differentiable point, the slope in a unit direction $\\mathbf u$ is $\\nabla f\\cdot\\mathbf u$. A nonzero gradient points steepest uphill. The gradient is zero at an interior minimum."
 where_this_fits: |-
   ### What is convex optimisation?
 
   Convex optimisation is finding the lowest value of a bowl-shaped function, sometimes while the inputs must obey rules called constraints.
 
-  Training a model means making its loss, a measure of how wrong its predictions are, as small as possible. Setting the slope to zero finds flat points, but a flat point can be a top, or a dip higher than another. On a bowl-shaped loss, a flat point is always the lowest. Some problems add rules, such as weights that must sum to $1$. The best point that obeys the rules often has a slope that isn't zero. Lagrange multipliers turn these problems back into "solve for zero slope". For bowl-shaped problems, that point is the lowest allowed one.
+  Training a model means making its loss as small as possible. A flat point on a general loss can be a peak or a dip. On a differentiable convex loss, a flat point is a global minimum. Constraints, such as weights that must sum to $1$, can put the best allowed point on a slope. Lagrange multipliers give us equations for finding candidates there.
 knowledge_points:
   - id: co-convex-function
     key_prereqs: [derivatives]

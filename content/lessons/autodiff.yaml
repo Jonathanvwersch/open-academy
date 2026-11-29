@@ -229,7 +229,7 @@ knowledge_points:
       3. **Go backward from $s$.** We start with slope $1$ at $s$, and the multiply's local slopes are $v$ towards $u$ and $u$ towards $v$, so one pass reaches both inputs.
          $$\frac{\partial s}{\partial u}=1\times v=3,\qquad\frac{\partial s}{\partial v}=1\times u=2$$
 
-      Both ways give the slopes $3$ and $2$. Forward mode took two passes, one per input, and reverse mode took one recording pass plus one backward pass. With two inputs that's a tie, but every extra input adds a forward pass and adds no passes to reverse mode.
+      Both ways give the slopes $3$ and $2$. Forward mode took two passes, one per input, and reverse mode took one recording pass plus one backward pass. The pass counts are equal here. With one direction per forward pass, each extra input needs another forward pass. Reverse mode still needs only one backward pass for this single output.
     problems:
       [
         ad-modes-basics,

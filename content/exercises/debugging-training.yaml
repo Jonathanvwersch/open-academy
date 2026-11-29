@@ -597,7 +597,7 @@ exercises:
         step: 2
     answer_expr: abs(a-n)/max(abs(a),abs(n))
     tolerance:
-      abs: 0.001
+      abs: 0.000500000001
     solution:
       Take the absolute difference and divide by the larger slope magnitude. This gives $|{{=
       a }}-({{= n }})|/\max(|{{= a }}|,|{{= n }}|)={{= abs(a-n)/max(abs(a),abs(n)) }}$ before rounding.

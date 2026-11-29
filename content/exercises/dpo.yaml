@@ -9,7 +9,7 @@ exercises:
     prompt:
       For one prompt, each reply earns reward $r$. RLHF's goal is the average reward of the policy's
       replies minus the KL divergence from the reference model multiplied by the penalty coefficient
-      $\beta$. What does the best policy for this goal do to each reply's reference probability?
+      $\beta>0$. What does the best policy for this goal do to each reply's reference probability?
     options:
       - id: a
         text: Multiplies it by $e^{r/\beta}$, then rescales so the probabilities add up to 1.
@@ -122,7 +122,7 @@ exercises:
       - a*exp(ra/beta)/(a*exp(ra/beta)+(1-a)*exp(rb/beta)) > 0.01
     answer_expr: a*exp(ra/beta)/(a*exp(ra/beta)+(1-a)*exp(rb/beta))
     tolerance:
-      abs: 0.006
+      abs: 0.005000000001
     common_wrong:
       - answer_expr: exp(ra/beta)/(exp(ra/beta)+exp(rb/beta))
         category: math_error
@@ -141,7 +141,7 @@ exercises:
         correct: true
         feedback: Equal boosts keep the reference's proportions, and dividing by the total brings them back to the reference probabilities.
       - id: b
-        text: The learner is right, because no reply's reward stands out.
+        text: Every policy achieves the same objective, because every reply earns the same reward.
         correct: false
         category: incorrect_reasoning
         feedback: Each reply still starts from its reference probability, and those needn't be equal.
@@ -169,7 +169,7 @@ exercises:
       reward}-\beta\,\mathrm{KL}(\pi\Vert\pi_{\text{ref}})$ for this policy? Use natural logs for the KL and give three decimal places.
     answer: 1.607
     tolerance:
-      abs: 0.002
+      abs: 0.000500000001
     common_wrong:
       - answer: 1.8
         category: math_error
@@ -378,7 +378,7 @@ exercises:
       - abs(log(1 + exp(-beta*((pw - qw) - (pl - ql)))) - 1/(1 + exp(-beta*((pw - qw) - (pl - ql))))) > 0.01
     answer_expr: log(1 + exp(-beta*((pw - qw) - (pl - ql))))
     tolerance:
-      abs: 0.001
+      abs: 0.000500000001
     common_wrong:
       - answer_expr: log(1 + exp(-beta*(pw - pl)))
         category: math_error
@@ -452,7 +452,7 @@ exercises:
       DPO loss? Round only at the end and give three decimals.
     answer: 0.474
     tolerance:
-      abs: 0.002
+      abs: 0.000500000001
     common_wrong:
       - answer: 0.622
         category: math_error
@@ -644,7 +644,7 @@ exercises:
       - mod(round(1000*beta*(1 - 1/(1 + exp(-beta*(a - b))))), 10) != 0
     answer_expr: -beta*(1 - 1/(1 + exp(-beta*(a - b))))
     tolerance:
-      abs: 0.001
+      abs: 0.000500000001
     common_wrong:
       - answer_expr: beta*(1 - 1/(1 + exp(-beta*(a - b))))
         category: math_error
@@ -959,7 +959,7 @@ exercises:
       - abs(p*log(p/q) + (1-p)*log((1-p)/(1-q)) - (q*log(q/p) + (1-q)*log((1-q)/(1-p)))) > 0.005
     answer_expr: p*log(p/q) + (1-p)*log((1-p)/(1-q))
     tolerance:
-      abs: 0.002
+      abs: 0.000500000001
     common_wrong:
       - answer_expr: q*log(q/p) + (1-q)*log((1-q)/(1-p))
         category: math_error

@@ -675,11 +675,11 @@ exercises:
         }
       - {
           id: output-bias,
-          criterion: "Mention that the output bias still contributes to the prediction when all hidden outputs are $0$.",
+          criterion: "Mention that if the output neuron has a bias, it still contributes to the prediction when all hidden outputs are $0$.",
           weight: 0.2,
           required: false,
         }
-    exemplar: "Zero hidden weights and biases give every hidden neuron a score of $0$, so its ReLU output is $0$. At exactly $0$, we take ReLU's local derivative as $0$. The backward step multiplies the arriving loss slope by that local derivative, so the slope passed back through each hidden ReLU is $0$. Even when all hidden outputs are $0$, the output bias still contributes to the prediction."
+    exemplar: "Zero hidden weights and biases give every hidden neuron a score of $0$, so its ReLU output is $0$. At exactly $0$, we take ReLU's local derivative as $0$. The backward step multiplies the arriving loss slope by that local derivative, so the slope passed back through each hidden ReLU is $0$. If the output neuron has a bias, it still contributes to the prediction."
   - id: bp-recall-reuse-say
     dimension: conceptual
     type: explain
@@ -980,7 +980,7 @@ exercises:
     role: review
     difficulty: 1
     est_minutes: 1
-    prompt: "A demand-forecasting model predicts a value larger than the target. The training program runs only the backward pass, then predicts again for the same input. How does this prediction compare with the first one?"
+    prompt: "A deterministic demand-forecasting model predicts a value larger than the target. The training program runs only the backward pass, then predicts again for the same input. How does this prediction compare with the first one?"
     options:
       - id: a
         text: "It moves closer to the target."
@@ -1014,7 +1014,7 @@ exercises:
     est_minutes: 2
     prompt: "A latency model adds the same bias to every response-time prediction in a batch. Its predictions are $18$, $23$ and $22$ milliseconds, and the corresponding targets are $20$, $20$ and $24$ milliseconds. The loss is the mean squared error. What is the loss slope with respect to the shared bias? Enter a fraction or round to four decimal places."
     answer: -0.6666666666666666
-    tolerance: { abs: 0.0001 }
+    tolerance: { abs: 0.000050000001 }
     solution: "The signed errors are $-2$, $3$ and $-2$. The bias contributes equally to all three predictions, so its slope is $2(-2+3-2)/3=-2/3$."
 
   - id: bp-pump-check-reuse

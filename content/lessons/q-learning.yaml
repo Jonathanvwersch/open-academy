@@ -106,7 +106,7 @@ knowledge_points:
     tldr: |
       - After each move, the agent sees the reward and the state it lands in.
       - The reward plus the discounted best table value in the new state gives a target.
-      - The agent shifts its estimate toward the target rather than replacing it outright.
+      - The learning rate sets how far the estimate moves toward the target.
       - A better estimate near the exit improves later targets for moves farther away.
     explain: |
       ### Learning from one move

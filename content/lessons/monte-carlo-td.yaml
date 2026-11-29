@@ -31,7 +31,7 @@ knowledge_points:
 
       Consider an automated support assistant that moves each ticket through three active states, $A$ (triage), $B$ (draft), and $C$ (verify), before reaching the terminal state $T$ (closed), where the episode ends with value $0$. Each transition before closing pays reward $0$, closing from $C$ pays $+12$, and the discount factor is $\gamma = 0.5$. The assistant follows a fixed policy $\pi$ (a fixed rule for drafting and checking tickets), and we do not know the transition probabilities between stages, such as how often a draft has to be rewritten.
 
-      Each time the assistant enters state $s$ during an episode is a **visit** to $s$. In Episode 1, the ticket goes straight through: $A \to B \to C \to T$. In Episode 2, the first draft fails its check and loops back into Drafting ($B$) for a second pass, giving $A \to B \to B \to C \to T$, so $B$ is visited twice.
+      Each time the ticket is in state $s$ counts as a **visit**, including the starting state. In Episode 1 it goes straight through, $A \to B \to C \to T$. In Episode 2 the first draft fails its check and goes back to drafting, $A \to B \to B \to C \to T$. That gives two visits to $B$.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" aria-label="Two episodes in a four-stage ticket pipeline with states A, B, C and terminal state T, discount 0.5, and final reward plus 12. Episode 1 visits A, B, C, T with returns 3, 6, 12, and 0. Episode 2 visits A, B, B again, C, T with returns 1.5, 3 for the first visit to B, 6 for the second visit to B, 12 for C, and 0 for T">
@@ -145,7 +145,7 @@ knowledge_points:
     title: "Update value estimates after each episode"
     tldr: |
       - Saving every past return uses more memory after every episode.
-      - An incremental update nudges the estimate toward the new return by one over the visit count.
+      - The update uses one divided by the number of returns counted so far as its step size.
       - Replacing one over the count with a fixed step size weights recent episodes more heavily.
       - A fixed step size lets the estimate track an environment that changes over time.
     explain: |
@@ -153,7 +153,7 @@ knowledge_points:
 
       In the previous step, we stored every return for state $s$ and divided their total by the count. After thousands of tickets, saving every past return wastes memory.
 
-      Suppose state $s$ has been visited $n - 1$ times with average $V_{n-1}$, and a new episode gives return $G_n$. We want to write the new average $V_n$ as the old estimate $V_{n-1}$ plus a correction, so we split $(n - 1)V_{n-1}$ into $n V_{n-1} - V_{n-1}$. That gives the **incremental mean update**, using only $V_{n-1}$, $G_n$, and the updated visit count $n = N(s)$:
+      Suppose we have counted $n-1$ returns for state $s$ and their average is $V_{n-1}$. When the next return $G_n$ is included, we can update the average without saving the earlier returns. Split $(n-1)V_{n-1}$ into $nV_{n-1}-V_{n-1}$ to get the **incremental mean update**. Here $n=N(s)$ counts the returns included so far. First-visit prediction skips repeat visits in an episode.
       $$
       \begin{aligned}
       V_n &= \frac{(n - 1)V_{n-1} + G_n}{n} &&\text{combine old total and new return}\\

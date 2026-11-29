@@ -6,7 +6,7 @@ recap:
   - concept: monte-carlo-td
     text: "Monte Carlo prediction uses the full return after an episode. TD(0) updates after one transition, using the observed reward plus the discounted estimate of the next state's value."
   - concept: q-learning
-    text: "Q-learning moves one action value toward a target: the observed reward plus the discounted largest action value in the next state. The target is just the reward if the episode ends."
+    text: "Q-learning moves one action value toward the observed reward plus the discounted largest action value in the next state. A transition into a terminal state uses just the reward."
 where_this_fits: |
   ### What is SARSA?
 
@@ -20,13 +20,13 @@ knowledge_points:
     tldr: |
       - SARSA uses the reward and the estimated value of the action chosen next to build a target.
       - The update moves the current action's value partway toward that target.
-      - When the episode ends, the reward is the whole target.
+      - A move into a terminal state uses just its reward as the target.
     explain: |
       ### The next action sets the target
 
       In Q-learning, we used a **target**, a number to move an estimate toward after seeing a reward. **SARSA** is an action-value update rule whose target is the observed reward plus the discounted table value of the action the agent chooses to take next.
 
-      Let $s$ be the current state, $a$ the action taken there, $r$ the reward it earns, $s'$ the next state and $a'$ the action chosen there. These five pieces give SARSA its name: state, action, reward, state, action. The action-value table $Q$ holds an estimated return for each state and action. If the episode continues, the target $y$ is
+      Let $s$ be the current state, $a$ the action taken there, $r$ the reward it earns, $s'$ the next state and $a'$ the action chosen there. These five pieces give SARSA its name: state, action, reward, state, action. The action-value table $Q$ holds an estimated return for each state and action. If $s'$ is nonterminal, the target $y$ is
 
       $$y=r+\gamma Q(s',a'),$$
 
@@ -42,7 +42,7 @@ knowledge_points:
 
       A request routing agent starts in a state called Draft. It can Edit the draft and stay there, Finish the request, or Send the draft to a second state called Review. In Review it chooses one of two language models, Lite or Pro, to finish the request.
 
-      Say Send earns $1$ point and the agent chooses Lite, worth $2$. With $\gamma=0.5$, the target for Send is $2$. If the agent takes Finish instead and earns $1$ point, its target is just $1$. An episode that ends has no next action, so its future value is zero.
+      Say Send earns $1$ point and the agent chooses Lite, worth $2$. With $\gamma=0.5$, the target for Send is $2$. If the agent takes Finish and earns $1$ point, its target is just $1$. Finish takes the task to a terminal state, so there is no next action or future value.
     worked: |
       Let's update the value of sending a draft to review. Its old value is $4$. Sending earns $1$ point and the request continues in review, where the routing agent chooses Lite (value $2$). Pro is also available (value $6$). The discount is $\gamma=0.5$ and the learning rate is $\eta=0.5$.
 
@@ -119,7 +119,7 @@ knowledge_points:
     explain: |
       ### Choose, update, then use the choice
 
-      A SARSA training loop starts by choosing the first action from the behavior policy. After taking that action it sees a reward and the next state. If the episode continues, it uses the behavior policy to choose an action in the new state, updates the old state and action, then carries the new state and the chosen action into the next pass through the loop. If the episode ends, it updates the old entry with a reward-only target and stops.
+      A SARSA loop starts by choosing the first action from the behavior policy. After taking it, the loop sees a reward and the next state. A terminal state gives a reward-only target. Otherwise, choose the next action from the behavior policy and include its estimated value in the target. Update the old entry, then carry the new state and action into the next turn. If an outside time limit stops data collection, still include the estimated value of an action chosen in the last observed state before resetting.
 
       ### A request that comes back for editing
 
@@ -177,8 +177,8 @@ knowledge_points:
       - sarsa-loop-transfer
 final: sarsa-final-explain
 summary: |
-  - SARSA uses the reward $r$ and the table value of the next action actually chosen to form $y=r+\gamma Q(s',a')$ when the episode continues.
-  - It moves the visited entry toward that target with $Q(s,a)\leftarrow Q(s,a)+\eta(y-Q(s,a))$, and when the episode ends the target is just $r$.
+  - In a nonterminal next state, SARSA chooses the next action using the behavior policy and forms $y=r+\gamma Q(s',a')$. A terminal next state gives the target $y=r$.
+  - It moves the visited entry toward that target with $Q(s,a)\leftarrow Q(s,a)+\eta(y-Q(s,a))$.
   - SARSA learns about the policy it follows, while Q-learning uses the largest next-state value to learn about greedy choices even with exploratory behavior.
   - A SARSA loop chooses the next action before the update and carries that same action into the following step.
 

@@ -282,7 +282,7 @@ knowledge_points:
       - rdp-hacking-long-replies
 final: rd-explain-reward-design
 summary: |
-  - A sparse reward, such as $+10$ only for reaching the goal, is easy to write and says exactly what we want, but an agent acting at random may almost never reach it, so at first it has nothing to learn from.
+  - A sparse reward pays at rare moments, such as $+10$ for reaching the goal. Until a random agent reaches the goal, its rewards give it no direct evidence about which actions lead there.
   - Potential-based shaping adds $F=\gamma\Psi(s')-\Psi(s)$. Set the potential to zero at every finish to preserve the policy ranking, including any existing loopholes. In a task that never ends, the finish term shrinks to zero if the potentials stay in a fixed range and $\gamma<1$.
   - Reward hacking earns points without doing the intended task. With no discount or time limit, a loop that pays extra points can make a finishing run score as high as you like.
   - To find the risks, ask what the easiest way to earn the reward is, look for loops, faked signs of success and bonuses never taken back, and watch what the trained agent actually does.

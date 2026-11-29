@@ -269,7 +269,7 @@ exercises:
         max: 5
         step: 1
     answer_expr: (p * r + q * s) / (sqrt(p * p + q * q) * sqrt(r * r + s * s))
-    tolerance: { abs: 0.01 }
+    tolerance: { abs: 0.005000000001 }
     common_wrong:
       - answer_expr: p * r + q * s
         category: misapplied_technique
@@ -413,7 +413,7 @@ exercises:
         max: 1
         step: 1
     answer_expr: -log(exp(2 * p / 10) / (exp(2 * p / 10) + exp(2 * q / 10) + 1))
-    tolerance: { abs: 0.01 }
+    tolerance: { abs: 0.005000000001 }
     common_wrong:
       - answer_expr: -log(exp(p / 10) / (exp(p / 10) + exp(q / 10) + 1))
         category: misapplied_technique
@@ -532,7 +532,7 @@ exercises:
     est_minutes: 3
     prompt: A team trains a sentence encoder with an NT-Xent loss. It makes two rewrites of each of $4$ sentences. Rewrites of the same sentence are positives, and those of different sentences are negatives. One anchor has cosine similarity $0.5$ with its positive and $0$ with each negative. The temperature is $\tau=0.5$. Find the anchor's loss to two decimal places.
     answer: 1.1654
-    tolerance: { abs: 0.006 }
+    tolerance: { abs: 0.005000000001 }
     common_wrong:
       - answer: 1.2740
         category: misapplied_technique
@@ -638,7 +638,7 @@ exercises:
     est_minutes: 3
     prompt: A CLIP-style model compares one image with three prompts and gets cosine similarities $0.25$ for "A photo of a dog.", $0.20$ for "A photo of a cat." and $0.15$ for "A photo of a car.". It divides the similarities by a temperature $\tau=0.05$ and applies softmax. Use a calculator to find the dog prompt's probability, to 2 decimal places.
     answer: 0.6652
-    tolerance: { abs: 0.006 }
+    tolerance: { abs: 0.005000000001 }
     common_wrong:
       - answer: 0.3501
         category: misapplied_technique

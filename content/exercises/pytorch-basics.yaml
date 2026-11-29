@@ -727,7 +727,7 @@ exercises:
     difficulty: 2
     est_minutes: 1
     prompt: |
-      A model has a layer whose behavior differs between training (`training=True`) and evaluation (`training=False`), and it starts in training mode. During evaluation, a script skips computing gradients (`record_grads = False`) but forgets to pass `training=False` when calling `predict`. What happens during that evaluation loss calculation?
+      A model is in training mode. Its `predict` function uses the current mode unless the caller passes `training=False` for evaluation behavior. The caller turns gradient tracking off with `record_grads = False` and leaves out `training=False`. What happens when it computes the evaluation loss?
     options:
       - id: a
         text: "The layer uses evaluation behavior; gradient tracking is on."

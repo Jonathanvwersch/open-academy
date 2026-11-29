@@ -10,7 +10,7 @@ recap:
 where_this_fits: |
   ### What is imitation learning?
 
-  **Imitation learning** trains a policy to match the actions an expert would take in different states. The expert might be a person or a rule that already handles the task well.
+  **Imitation learning** trains a policy from examples of an expert's behaviour. The expert might be a person or a rule that already handles the task well.
 
   A task can be easy to show and hard to describe as a rule. Examples of expert decisions give us training data for that task. Once the trained policy acts on its own, a wrong action can put it in a state that never came up in the expert’s examples. Asking the expert what to do there gives us a new example to learn from.
 knowledge_points:

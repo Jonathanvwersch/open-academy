@@ -23,13 +23,13 @@ knowledge_points:
     key_prereqs: [autoencoders, images-as-tensors]
     title: "Make training pairs without labels"
     tldr: |
-      - We change each photo in two random ways, such as cropping it and shifting its colours, to get two **views**.
+      - We apply a fresh sequence of random changes to each photo twice to get two **views**.
       - Two views of the same photo form a positive pair; views of different photos form negative pairs.
       - With $N$ photos in a batch there are $2N$ views, and each view is in one positive pair and $2(N-1)$ negative pairs.
     explain: |
       ### Views and pairs
 
-      A **data augmentation** is a random change to an input that keeps what it shows, such as cropping a photo, flipping it or shifting its colours. SimCLR applies two random augmentations to each photo, giving two **views** of it. The two views of the same photo form a **positive pair**. Any two views that come from different photos form a **negative pair**.
+      A **data augmentation** is a change to an input, such as cropping a photo or shifting its colours. SimCLR makes each **view** by applying a fresh sequence of random changes, such as a crop followed by a colour shift. The two views of the same photo form a **positive pair**. Views from different photos form a **negative pair**.
 
       Think of a cat photo cropped to its face and the same photo cropped to its tail with paler colours. The pixels are very different, yet both views show the same cat. If an encoder gives them similar vectors, it has likely picked up on what the photo shows.
 
@@ -54,13 +54,13 @@ knowledge_points:
       </g></svg>
       ```
 
-      **Be careful:** the augmentations have to hide easy clues. SimCLR found that crops of one photo usually share the same colours, so with cropping alone a network can match views by colour and learn little else. Adding random colour changes removes that clue.
+      Be careful about easy clues. Two crops of one photo often share similar colours, so with cropping alone a network can match views by colour and learn little else. Random colour changes make that shortcut less reliable.
 
       Like an autoencoder, contrastive learning needs no labels, but its task is different. An autoencoder must rebuild every pixel of its input. A contrastive encoder only has to tell which views share a photo, so its vectors can skip details such as exact colours.
     worked: |
       A batch holds $N=3$ photos, A, B and C. Let's list the pairs for one view.
 
-      1. **Make the views.** Two random augmentations per photo give $2N=6$ views: A1, A2, B1, B2, C1 and C2.
+      1. **Make the views.** Apply a fresh set of random changes for each of the $2N=6$ views, named A1, A2, B1, B2, C1 and C2.
 
       2. **Pick an anchor.** Take A1.
 
@@ -180,7 +180,7 @@ knowledge_points:
       | 0.5 | 0.79 | 0.23 |
       | 0.1 | 0.9997 | 0.0003 |
 
-      A smaller $\tau$ makes softmax sharper. At a small $\tau$, negatives far below the positive get almost no probability, so nearly all the gradient goes to **hard negatives**, whose similarity is close to the positive's. The SimCLR authors say a suitable temperature helps the model learn from hard negatives, and $\tau=0.1$ worked best in their tests. With no hard negative, our anchor's loss is near 0.
+      A smaller $\tau$ makes softmax sharper. Among the negative scores, most of the gradient goes to the **hard negatives** with the highest similarity. Negatives far below the positive get little signal. The SimCLR authors found that $\tau=0.1$ worked best in their tests. With no hard negative, our anchor's loss is near 0.
 
       The full loss averages $\ell_{i,j}$ over all $2N$ anchors. Every view takes a turn as the anchor, so both $\ell_{i,j}$ and $\ell_{j,i}$ count.
     worked: |
@@ -252,7 +252,7 @@ knowledge_points:
 
       ### Classifying with text
 
-      After training, CLIP can sort images into classes without any labelled examples, which is called **zero-shot** classification. Write each class name into a sentence such as "A photo of a {label}.", encode the sentences, and choose the class whose text vector has the highest cosine similarity with the image's vector. On ImageNet this reached 76.2% accuracy, matching ResNet-50, without using any of ImageNet's 1.28 million labelled training photos.
+      After training on image and caption pairs, CLIP can classify images without labelled examples from the target classification dataset. This is **zero-shot** classification. Write each class name into a sentence such as "A photo of a {label}.", encode the sentences, and choose the class whose text vector has the highest cosine similarity with the image's vector. On ImageNet, one model in the CLIP paper reached 76.2% top-1 accuracy, matching a supervised ResNet-50.
 
       **Be careful:** a class name alone can be ambiguous. ImageNet has two classes called "crane", a building machine and a bird, so the name alone cannot tell them apart. Adding context helps, and on Oxford-IIIT Pets, a dataset of cat and dog breed photos, CLIP's authors used "A photo of a {label}, a type of pet."
     worked: |

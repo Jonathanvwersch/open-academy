@@ -47,11 +47,11 @@ exercises:
     prompt: "How do you differentiate $f(g(x))$, a formula $g$ inside a formula $f$?"
     options:
       - id: a
-        text: "Differentiate $f$, evaluate it at $g(x)$, and multiply by $g'(x)$."
+        text: "Evaluate the outer derivative $f'$ at $g(x)$ and multiply by $g'(x)$."
         correct: true
         feedback: "That is the chain rule: outer rate at the inner value, times the inner rate."
       - id: b
-        text: "Differentiate $f$ and evaluate it at $g(x)$; nothing else is needed."
+        text: "Evaluate the outer derivative $f'$ at $g(x)$ and stop there."
         correct: false
         feedback: "That is only the outer rate. The inside changes at its own rate $g'(x)$ too."
       - id: c

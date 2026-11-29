@@ -166,7 +166,7 @@ knowledge_points:
 
       ### Plan the comparison before seeing results
 
-      Choose prompts that resemble the requests your assistant will receive, and keep the rubric fixed. Hide model names so reputation cannot influence the rating. Collect two answers per prompt and reuse them in both display orders. You can flip a coin to choose the initial order; checking both orders checks position bias. Send each order to the LLM judge in a separate request containing only the prompt, rubric and displayed answers. Showing the judge an earlier verdict could influence its next judgment.
+      Choose prompts that resemble the requests your assistant will receive and keep the rubric fixed. Hide model names so the judge can't favour a model based on its label. Collect two answers per prompt and reuse them in both display orders. You can flip a coin to choose the initial order. Comparing the two verdicts helps reveal position bias. Send each order to the judge in a separate request with the prompt, rubric and displayed answers. An earlier verdict could influence the next one.
 
       Translate each Left/Right vote into A or B using that display's positions. Keep both votes. Choose a human reviewer who understands the task, and decide a rule in advance. Here we keep a winner if both orders select that model, keep a tie if both say tie, and send disagreements to that reviewer. The reviewer applies the rubric to give one final decision. Until then, report the prompt as unresolved.
 

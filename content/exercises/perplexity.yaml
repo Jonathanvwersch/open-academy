@@ -392,25 +392,21 @@ exercises:
     knowledge_point: ppl-score-tokens
     difficulty: 1
     est_minutes: 0.5
-    prompt: Two continuations have the same sequence probability strictly between zero and one, but one is longer. Which score indicates a better prediction for the longer continuation?
+    prompt: Two continuations use the same tokenizer and have the same sequence probability strictly between zero and one. One has more scored tokens. Which measure is lower for that continuation?
     options:
       - {
           id: a,
-          text: The sequence probability treats the longer continuation as better.,
+          text: The sequence probability.,
           correct: false,
           feedback: The two raw probabilities are the same.,
         }
       - {
           id: b,
-          text: The total negative log probability treats the longer continuation as better.,
+          text: The total negative log probability.,
           correct: false,
           feedback: The negative log of the same probability is the same for both; the total does not divide by length.,
         }
-      - {
-          id: c,
-          text: The per-token perplexity treats the longer continuation as better.,
-          correct: true,
-        }
+      - { id: c, text: The perplexity., correct: true }
     solution: If the same positive surprise is spread over more tokens, the surprise per token and its matching perplexity are smaller.
   - id: ppl-recall-score-formula
     dimension: math

@@ -397,6 +397,8 @@ concepts:
     prereqs: [{ id: decision-trees }, { id: bias-variance }]
     encompassings:
       [
+        { id: decision-trees, weight: 0.01 },
+        { id: bias-variance, weight: 0 },
         { id: descriptive-statistics, weight: 0.05 },
         { id: loss-functions, weight: 0.01 },
         { id: probability-basics, weight: 0.04 },

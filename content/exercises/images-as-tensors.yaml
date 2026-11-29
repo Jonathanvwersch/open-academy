@@ -87,7 +87,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A grayscale image is advertised as 800×600 (width × height). What is its array shape?
+    prompt: A grayscale image is 800 pixels wide and 600 pixels high. What is the shape of its two-dimensional pixel array?
     options:
       - id: a
         text: (600, 800)
@@ -457,7 +457,7 @@ exercises:
     knowledge_point: iat-pixels-grid
     difficulty: 1
     est_minutes: 0.5
-    prompt: "An image viewer gives the size of a grayscale photo as width by height. In what order does the image array list the two sizes in the array’s shape?"
+    prompt: "An image viewer gives the size of a grayscale photo as width by height. In what order does the shape of its two-dimensional pixel array list those sizes?"
     options:
       - id: a
         text: "Width first, then height."

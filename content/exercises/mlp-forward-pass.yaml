@@ -414,7 +414,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 1
-    prompt: "A text classifier reads 5 document features. Its first layer has 8 neurons, each reading all 5 features. What shapes are this layer's weight matrix $W$ and bias $b$?"
+    prompt: "A text classifier reads 5 document features. Its first layer has 8 neurons, each reading all 5 features. If each row of the weight matrix $W$ holds one neuron's weights, what shape is $W$ and how many entries are in the bias vector $b$?"
     options:
       - { id: a, text: "$W$ is $8 \\times 5$ and $b$ has 8 entries", correct: true }
       - {

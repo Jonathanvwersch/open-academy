@@ -352,7 +352,7 @@ exercises:
     solution: LeCun initialization uses $1/\sqrt n$, so the typical size is $1/{{= k }}={{= 1/k }}$
       before rounding.
     tolerance:
-      abs: 0.001
+      abs: 0.000500000001
     common_wrong:
       - answer_expr: 1/(k*k)
         category: math_error

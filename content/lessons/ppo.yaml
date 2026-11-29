@@ -31,7 +31,7 @@ knowledge_points:
 
       The **advantage** of an action says how much more return we expect from taking it than from acting as usual:
 
-      $$A(s,a)=Q(s,a)-V(s).$$
+      $$A^\pi(s,a)=Q^\pi(s,a)-V^\pi(s).$$
 
       After one step, estimate $Q$ as the reward plus the discounted value of where we landed. The hat in $\hat A_t$ marks an estimate. The one-step estimate is the **temporal-difference (TD) error**, written $\delta_t$. It compares that estimate of $Q$ with the critic's previous prediction $V(s_t)$. The reward $r_{t+1}$ arrives just after the move at time $t$.
 
@@ -292,7 +292,7 @@ knowledge_points:
       ### What the minimum does
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" aria-label="Two plots of one sample term against the ratio rho from 0 to 2, with c equals 0.2. Grey lines mark rho equals 0.8 and 1.2. Left, advantage plus 1: the dashed grey line rho times A rises without limit, and the blue clipped objective follows it up to rho equals 1.2, value 1.2, then stays flat. Right, advantage minus 1: the dashed line falls from 0 to minus 2, and the blue clipped objective is flat at minus 0.8 for rho below 0.8, then follows the dashed line down">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" aria-label="Two plots of one sample term against the ratio rho from 0 to 2, with c equals 0.2. Grey lines mark rho equals 0.8 and 1.2. Left, advantage plus 1: the dashed grey line rho times A rises from 0 to 2, and the blue clipped objective follows it up to rho equals 1.2, value 1.2, then stays flat. Right, advantage minus 1: the dashed line falls from 0 to minus 2, and the blue clipped objective is flat at minus 0.8 for rho below 0.8, then follows the dashed line down">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <text x="180" y="30" text-anchor="middle" font-size="16">advantage = +1</text>
       <text x="500" y="30" text-anchor="middle" font-size="16">advantage = −1</text>
@@ -394,7 +394,7 @@ knowledge_points:
       - ppoc-rlhf
 final: ppo-explain-clipping
 summary: |
-  - The advantage scores an action against the usual, $A(s,a)=Q(s,a)-V(s)$. A critic gives the one-step estimate $\hat A_t=\delta_t=r_{t+1}+\gamma V(s_{t+1})-V(s_t)$.
+  - Under policy $\pi$, an action's true advantage is $A^\pi(s,a)=Q^\pi(s,a)-V^\pi(s)$. Using the critic's estimated values $V$ gives the one-step estimate $\hat A_t=\delta_t=r_{t+1}+\gamma V(s_{t+1})-V(s_t)$.
   - GAE adds up the one-step errors, giving each successive error one more factor of $\gamma\lambda$. $\lambda=0$ gives $\delta_t$, $\lambda=1$ gives $G_t-V(s_t)$ in a complete run, and values in between trade bias for variance.
   - The ratio $\rho_t(\theta)$ compares the new and old probability of each action, so one batch can be reused for several gradient steps on $\rho_t\hat A_t$.
   - PPO takes the smaller of the plain and clipped terms. A sample's term goes flat beyond the threshold in its favored direction; the update itself can still take ratios outside the clip range.

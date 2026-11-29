@@ -357,7 +357,7 @@ knowledge_points:
 
       ### How agents use latent vectors
 
-      A **world model** predicts what an agent will observe after it acts. Given the latent vector of the current observation and the action, it outputs the next observation's latent vector: $256$ numbers instead of $12{,}288$. A **policy**, the network that picks actions, can read the same vector.
+      Suppose a game agent encodes each $64\times64$ RGB image, which has $12{,}288$ values, as a vector of $256$ numbers. A **world model** can read this vector and an action to predict the next observation's latent vector. A **policy**, the rule that chooses actions, can use the same short representation.
 
       ### What the latent vector doesn't tell us
 
@@ -403,9 +403,9 @@ knowledge_points:
       - aep-sum-difference
 final: ae-explain-latent
 summary: |
-  - An autoencoder has an encoder that maps an input of $n$ numbers into a latent vector of $k$ numbers, $z=W_ex+b_e$, and a decoder that rebuilds it, $\hat x=W_dz+b_d$; an undercomplete autoencoder uses $k<n$.
-  - It is trained to copy its own input, so it needs no labels. Training makes the reconstruction error $E=\sum_i(\hat x_i-x_i)^2$ small, and the narrow middle in an undercomplete autoencoder forces the latent vector to keep the patterns that matter.
-  - The compression factor (element-count ratio) $n/k$ compares the input and latent lengths, such as $784/32=24.5$ for a digit (actual storage bytes also depend on number format). The parameters, $kn+k$ for the encoder and $nk+n$ for the decoder, are shared by every image.
+  - An autoencoder maps $n$ input values to a latent vector of $k$ values and decodes it to rebuild the input. Our linear example uses $z=W_ex+b_e$ and $\hat x=W_dz+b_d$. An undercomplete autoencoder uses $k<n$.
+  - The autoencoder trains on its own inputs, so it needs no labels. Our example minimises squared reconstruction error $E=\sum_i(\hat x_i-x_i)^2$. A narrow latent vector encourages the model to preserve patterns that help it rebuild the input.
+  - The ratio $n/k$ compares the input and latent lengths, such as $784/32=24.5$ for a digit. Storage also depends on the number format. In the linear example, the encoder has $kn+k$ parameters and the decoder has $nk+n$, shared across all images.
   - Each latent vector is a point in latent space. Similar images can land near each other, as in the stripe example, but reconstruction training alone does not guarantee that. World models and policies can work with these shorter vectors. The latent numbers have no fixed meaning, and small details can be lost.
 
   **Next:** We'll look at how a network carries information from one input to the next so it can make predictions from a sequence.

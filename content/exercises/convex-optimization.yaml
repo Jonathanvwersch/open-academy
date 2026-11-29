@@ -338,7 +338,7 @@ exercises:
       [
         "For a convex differentiable $L$, $L(\\mathbf y)\\ge L(\\mathbf x)+\\nabla L(\\mathbf x)\\cdot(\\mathbf y-\\mathbf x)$.",
       ]
-    solution: "The change is $(3,2)-(1,1)=(2,1)$, and $\\nabla L\\cdot(2,1)=4-1=3$. So $L(3,2)\\ge5+3=8$."
+    solution: "The change is $(3,2)-(1,1)=(2,1)$. The tangent bound gives $L(3,2)\\ge5+2(2)-1(1)=8$. A loss equal to its tangent plane on this region would reach $8$, so the given information cannot guarantee a higher value."
   # Step 3: equality constraints
   - id: co-equality-basics
     dimension: conceptual
@@ -635,7 +635,7 @@ exercises:
     prompt: "To minimise $f$ subject to $g(\\mathbf x)\\le0$, a learner assumes the constraint is active, solves $\\nabla f+\\lambda\\nabla g=\\mathbf 0$ with $g=0$ at a point where $\\nabla g$ is not zero, and gets $\\lambda=-3$. What does this tell them?"
     options:
       - id: a
-        text: "That edge point is not the minimum: $f$ falls going into the allowed region, so they should try the inactive case."
+        text: "That edge point can be ruled out because $f$ falls as they move into the allowed region."
         correct: true
         feedback: "A negative multiplier breaks the KKT conditions."
       - id: b

@@ -270,9 +270,9 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A house has size ${{=size}}$ m² and ${{=bedrooms}}$ bedrooms. The model is $\\hat y=w_1\\times\\text{size}+w_2\\times\\text{bedrooms}+b$, with $w_1={{=w1}}$, $w_2={{=w2}}$, and $b={{=b}}$. What price does it predict, in thousands?"
+    prompt: "A house has size ${{=size}}$ m² and ${{=bedrooms}}$ bedrooms. The model is $\\hat y=w_1\\times\\text{size}+w_2\\times\\text{bedrooms}+b$, with $w_1={{=w1}}$, $w_2={{=w2}}$, and $b={{=b}}$. What price does it predict in thousands of pounds?"
     hints: ["Substitute each value into the model, then add the three terms."]
-    solution: "Substitute the values: ${{=w1}}\\times{{=size}} + {{=w2}}\\times{{=bedrooms}} + {{=b}} = {{=w1 * size + w2 * bedrooms + b}}$ thousand."
+    solution: "Multiply each input by its weight and add the bias. The prediction is ${{=w1}}\\times{{=size}} + {{=w2}}\\times{{=bedrooms}} + {{=b}} = {{=w1 * size + w2 * bedrooms + b}}$ thousand pounds."
     answer_expr: "w1 * size + w2 * bedrooms + b"
     params:
       w1: { min: 1, max: 5 }
@@ -1095,7 +1095,7 @@ exercises:
     knowledge_point: sl-training-loss
     difficulty: 1
     est_minutes: 0.5
-    prompt: 'Training picks the best setting $\theta^\star$ of the parameters. Fill in the blank: $\theta^\star=\underline{\quad\quad}\ \frac{1}{n}\sum_{i=1}^{n}L\big(f_\theta(x_i),y_i\big)$.'
+    prompt: 'Let $\theta^\star$ be the setting of the model parameters with the lowest average training loss. Fill in the blank: $\theta^\star=\underline{\quad\quad}\ \frac{1}{n}\sum_{i=1}^{n}L\big(f_\theta(x_i),y_i\big)$.'
     accept:
       - argmin
       - arg min

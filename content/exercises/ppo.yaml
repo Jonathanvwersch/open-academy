@@ -704,7 +704,7 @@ exercises:
         correct: false
         category: incorrect_reasoning
         feedback: 'No rounding happens. $\min(0.6,0.8)$ is exactly $0.6$.'
-    solution: '$\min(0.6\times1,\ 0.8\times1)=0.6$. The plain term is lower, so it is kept, and its slope still pushes the probability back towards $0.5$.'
+    solution: '$\min(0.6\times1,\ 0.8\times1)=0.6$. The plain term is lower, so PPO keeps it. Its positive slope still rewards raising the probability.'
   - id: ppoc-inside-range
     dimension: conceptual
     type: numeric

@@ -105,7 +105,7 @@ exercises:
     role: check
     difficulty: 1
     est_minutes: 1
-    prompt: An estate agent's model predicts a house's price in thousands of pounds. Its weights are 3 per m² of area and 10 per bedroom, and its bias is 50. What price does it predict for a 120 m² house with 3 bedrooms?
+    prompt: An estate agent's model predicts a house's price in thousands of pounds. Its weights are 3 per m² of area and 10 per bedroom, and its bias is 50. What price does it predict for a 120 m² house with 3 bedrooms? Give your answer in thousands of pounds.
     answer: 440
     tolerance:
       abs: 0.01

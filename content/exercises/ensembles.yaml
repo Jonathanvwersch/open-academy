@@ -259,7 +259,7 @@ exercises:
     answer: 5.666666666666667
     solution: "The eligible predictions are $7$ for A, $5$ for B and $(5+7)/2=6$ for C. The squared misses average to $(4+4+9)/3=17/3$."
     tolerance:
-      abs: 0.01
+      abs: 0.005000000001
   - id: ens-forest-basics
     dimension: conceptual
     type: mc

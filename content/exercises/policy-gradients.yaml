@@ -261,10 +261,10 @@ exercises:
         category: incorrect_reasoning
         feedback: The best return does not estimate the average.
       - id: d
-        text: They are equal, because both can complete a successful grasp.
+        text: They are equal, because both have positive average returns.
         correct: false
         category: incorrect_reasoning
-        feedback: Success does not imply equal returns or equal success chances.
+        feedback: The sign of the average says whether it is above zero. It does not say which average is larger.
   - id: pg-log-trick-basics
     dimension: conceptual
     type: mc

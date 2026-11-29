@@ -505,13 +505,13 @@ exercises:
       - id: c
         text: "The chance of $A$ once you know that $B$ has happened"
         correct: true
-        feedback: 'The bar reads "given": keep only the outcomes in $B$, then find the fraction also in $A$.'
+        feedback: 'The bar reads "given". Within event $B$, find the share of probability also assigned to $A$.'
       - id: d
         text: "The chance of $A$ divided by the chance of $B$"
         correct: false
         category: misunderstood_definition
         feedback: "The top of the fraction counts outcomes in both $A$ and $B$, not all of $A$."
-    solution: "$P(A\\mid B)$ is the probability of $A$ given $B$: keep only the outcomes where $B$ happened, then find the fraction of them that are also in $A$."
+    solution: "$P(A\\mid B)$ is the probability of $A$ given $B$. Divide the probability that both happen by the probability of $B$."
   - id: pb-conditional-why
     lesson_only: true
     dimension: conceptual
@@ -557,7 +557,7 @@ exercises:
 
       $$P(\text{at most 3}\mid\text{odd})=\frac{2}{3}\approx0.667$$
     answer: 0.6667
-    tolerance: { abs: 0.002 }
+    tolerance: { abs: 0.000500000001 }
     common_wrong:
       - answer: 0.5
         category: incomplete_explanation
@@ -571,14 +571,14 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 3
-    prompt: "Of 20 past sales, 9 sold above asking, and 7 of those 9 had at least two offers. Estimate $P(\\text{at least two offers}\\mid\\text{above asking})$. Give a fraction or round to three decimal places."
+    prompt: "Of 20 past sales, 9 sold above asking and 10 had at least two offers. Seven did both. Estimate $P(\\text{at least two offers}\\mid\\text{above asking})$. Give a fraction or round to three decimal places."
     hints: ["The condition is now above asking: keep only those 9 sales."]
     solution: |
       Keep only the 9 sales above asking, then find the fraction with at least two offers:
 
       $$\frac{7}{9}\approx0.778$$
     answer: 0.7778
-    tolerance: { abs: 0.002 }
+    tolerance: { abs: 0.000500000001 }
     common_wrong:
       - answer: 0.7
         category: misunderstood_definition

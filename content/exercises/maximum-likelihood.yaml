@@ -75,8 +75,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 2
-    prompt: A bent coin is flipped {{= h+t}} times and comes up heads {{= h}} times. What is the
-      maximum likelihood estimate of its chance of heads? Give two decimal places.
+    prompt: A coin is flipped independently {{= h+t}} times with a fixed chance of heads. It lands heads {{= h}} times. What is the maximum likelihood estimate of its chance of heads? Give two decimal places.
     params:
       h:
         min: 2
@@ -88,7 +87,7 @@ exercises:
         step: 1
     answer_expr: h/(h+t)
     tolerance:
-      abs: 0.006
+      abs: 0.005000000001
     solution: The maximum likelihood estimate of a coin's chance of heads is the fraction of heads,
       ${{= h}}/{{= h+t}}\approx{{= round(h/(h+t)*100)/100}}$.
   - id: mle-not-probability
@@ -226,9 +225,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 3
-    prompt:
-      A bent coin is flipped 10 times and comes up heads {{= h}} times. What is the log-likelihood
-      $\ln L$ of the guess $p={{= k/10}}$? Give two decimal places.
+    prompt: You record the exact order of 10 independent flips of one coin. The sequence contains {{= h}} heads. If the probability of heads is $p={{= k/10}}$ on each flip, what is the natural log of the probability of that ordered sequence? Give two decimal places.
     params:
       h:
         min: 2
@@ -240,7 +237,7 @@ exercises:
         step: 1
     answer_expr: h*log(k/10)+(10-h)*log(1-k/10)
     tolerance:
-      abs: 0.006
+      abs: 0.005000000001
     solution: Each head adds $\ln{{= k/10}}$ and each tail adds $\ln{{= 1-k/10}}$, so $\ln L={{=
       h}}\ln{{= k/10}}+{{= 10-h}}\ln{{= 1-k/10}}\approx{{= round((h*log(k/10)+(10-h)*log(1-k/10))*100)/100}}$.
   - id: mle-log-negative

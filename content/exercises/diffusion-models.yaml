@@ -122,7 +122,7 @@ exercises:
     prompt: A learner writes one forward diffusion step for a vector $x_{t-1}$ with noise schedule variance $0 < \beta_t < 1$ and standard Gaussian noise $\epsilon_t$ as $x_t = (1 - \beta_t)\, x_{t-1} + \beta_t\, \epsilon_t$. What goes wrong if $x_{t-1}$ starts with variance $1$?
     options:
       - id: a
-        text: The variance of $x_t$ shrinks below $1$ at every step because $(1-\beta_t)^2 + \beta_t^2 < 1$.
+        text: The next variance falls below $1$ because $(1-\beta_t)^2+\beta_t^2<1$.
         correct: true
         feedback: Without square roots, the squared weights sum to $(1-\beta_t)^2 + \beta_t^2$, which is strictly less than $1$ for $0 < \beta_t < 1$.
       - id: b
@@ -133,7 +133,7 @@ exercises:
         text: The mean of $x_t$ shifts away from zero whenever $\epsilon_t$ has mean $0$.
         correct: false
         feedback: Scaling a zero-mean noise vector leaves its mean at $0$; the problem is that the variance shrinks instead of staying at $1$.
-    solution: For $0 < \beta_t < 1$, the variance becomes $(1-\beta_t)^2 \cdot 1 + \beta_t^2 \cdot 1 = 1 - 2\beta_t(1-\beta_t) < 1$, so the vector's variance collapses instead of staying variance-preserving.
+    solution: For $0<\beta_t<1$, the next variance is $(1-\beta_t)^2+\beta_t^2=1-2\beta_t(1-\beta_t)<1$. The update therefore lowers the variance in this step.
 
   # --- Step 2: diff-closed-form-jump ---
   - id: diff-jump-basics

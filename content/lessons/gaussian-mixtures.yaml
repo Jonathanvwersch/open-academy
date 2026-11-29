@@ -146,7 +146,7 @@ knowledge_points:
 
       ### Count each bell's share of the data
 
-      The **effective count** $C_k$ is how many scores bell $k$ gets credit for after we add its responsibilities.
+      For these EM updates, start every component with a positive weight and variance. A zero-weight component would get no responsibility and could not be refit by these formulas. The **effective count** $C_k$ is how many scores bell $k$ gets credit for after we add its responsibilities.
       $$C_k=\sum_{i=1}^N r_{ik}.$$
       Splitting the log shows that only $C_k\ln w_k$ changes with weight $w_k$. If the slopes $C_k/w_k$ differ, moving weight toward the steeper one helps. So the slopes match at the best fit, making weights proportional to counts. Each score contributes one unit across the counts, so they sum to $N$.
       $$w_k^{\rm new}=\frac{C_k}{N}.$$
@@ -220,7 +220,7 @@ knowledge_points:
       $$\ell=\sum_{i=1}^{N}\ln p(x_i).$$
       ### Why log-likelihood doesn't fall
 
-      For any proposed model, divide each weighted height $w_k g_k(x_i)$ by its old share $r_{ik}$. Multiply each ratio by that same share and add: the shares cancel, leaving $p(x_i)$. The log curve bends down, so the log of a weighted average is at least the weighted average of the logs (Jensen's inequality). Sum the latter over scores to get a **lower bound** on $\ell$:
+      The current weights and variances are positive, so every old share $r_{ik}$ is positive. Divide each proposed weighted height $w_k g_k(x_i)$ by its old share. Multiply each ratio by that share and add. The shares cancel, leaving $p(x_i)$. The log curve bends down, so the log of a weighted average is at least the weighted average of the logs (Jensen's inequality). Sum the latter over scores to get a **lower bound** on $\ell$:
       $$\sum_{i=1}^{N}\sum_{k=1}^{K}r_{ik}\ln\frac{w_k g_k(x_i)}{r_{ik}}.$$
       Before refitting, the E-step makes all the ratios at $x_i$ equal to $p(x_i)$, so the bound equals $\ell$. The bound adds terms $-r_{ik}\ln r_{ik}$ to the expected log-likelihood. Those terms stay fixed. An exact M-step can only raise or keep the bound, and the new $\ell$ is still at least that bound.
 

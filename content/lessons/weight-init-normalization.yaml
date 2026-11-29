@@ -24,7 +24,7 @@ knowledge_points:
     explain: |
       ### A chain of layers
 
-      Let's start with the simplest deep network we can draw, a chain of layers with one neuron each. We leave out the bias (the number a neuron adds) and the ReLU (which turns negative numbers into $0$). Each layer multiplies the number it receives by its weight and passes the result on. We'll give every layer the same weight $w$ and feed in the input $x=1$.
+      Let's start with the simplest deep network we can draw, a chain of layers with one neuron each. We leave out the bias (the number a neuron adds) and the ReLU (which turns negative numbers into $0$). Each layer has its own weight and multiplies its input by that weight. To see what repeated multiplication does, set all the weights to the same value $w$ and feed in $x=1$.
 
       The picture shows three chains. With $w=2$, the number doubles at every layer. With $w=1$, it stays at $1$. With $w=0.5$, it halves at every layer.
 
@@ -164,7 +164,7 @@ knowledge_points:
       &=2 &&\text{add the two input contributions}
       \end{aligned}
       $$
-      All four sign pairs are equally likely, and the cross term $2w_1w_2$ is $+2$ for the two matching pairs and $-2$ for the two mixed pairs, so its average is $0$.
+      The four sign pairs are equally likely. The cross term is $+2$ for matching signs and $-2$ for mixed signs, so its average is $0$.
 
       ### The rule for the starting size
 
@@ -184,7 +184,7 @@ knowledge_points:
       - $a=0.1$ gives typical size $1$, so the size is kept.
       - $a=0.01$ gives typical size $0.1$, so the activations vanish over several layers.
 
-      Each weight is equally likely to be $+a$ or $-a$, so flipping all signs makes a score and its negative equally likely. ReLU sets negative scores to $0$, halving their average square. To compensate:
+      Symmetry makes a draw and its sign-reversed counterpart equally likely, so the score and its negative are equally likely. ReLU zeros the negative scores, halving the average square. Increase the weight scale to compensate.
       $$
       \begin{aligned}
       \tfrac12 n a^2&=1 &&\text{halve the average square}\\

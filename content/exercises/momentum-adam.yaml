@@ -272,10 +272,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt:
-      Before starting-value correction, a parameter has signed average $m_t={{= k*s }}$ and squared-gradient
-      average $v_t={{= s^2 }}$. Ignoring epsilon, what scaled direction does Adam use before multiplying
-      by the learning rate?
+    prompt: Before bias correction, Adam has gradient average $m_t={{= k*s }}$ and squared-gradient average $v_t={{= s^2 }}$ for a parameter. If you scale the uncorrected gradient average by the square root of the uncorrected squared-gradient average, what ratio do you get?
     params:
       k:
         min: -3
@@ -410,7 +407,7 @@ exercises:
       - q != 0
     answer_expr: q/7
     tolerance:
-      abs: 0.001
+      abs: 0.000500000001
     solution: The correction divides by $1-0.75^2=7/16$. Thus $\hat m_2=({{= q/16 }})/(7/16)={{= q/7
       }}$ before rounding.
   - id: mad-correction-clock

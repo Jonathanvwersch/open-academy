@@ -80,7 +80,7 @@ knowledge_points:
     explain: |-
       ### From an input to a score
 
-      From inputs $x,y$, the feature stage $g$ produces $u=x+y$, $v=x^2$ and $w=2y$. The score stage $f$ reports $s=uv$ as the estimated reading time and $t=v+w$ as the estimated quiz time, both in minutes.
+      Let $x$ and $y$ be the earlier reading and quiz times entered as plain numbers of minutes. The feature stage $g$ computes $u=x+y$, $v=x^2$ and $w=2y$ from those numbers. The score stage $f$ returns $s=uv$ and $t=v+w$. Our toy program treats those results as its estimates of the two times in minutes.
 
       In the picture, $x$ can affect $s$ through $u$ or $v$. The dashed lines mark where a route through $w$ would go, but neither link carries a change. In the feature Jacobian $J_g$, take the entry in row $u$, column $x$. In the score-stage Jacobian $J_f$, take the entry in row $s$, column $u$. Their product gives the contribution through $u$. Add the products for all the features, including zero for $w$.
 

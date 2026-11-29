@@ -335,4 +335,4 @@ summary: |
   - With two inputs and a nonzero weight vector, the decision boundary is the line where the score is $0$. It is perpendicular to $w$, which points into the yes side. Changing the direction of $w$ turns the line, and changing the bias alone slides it.
   - A single perceptron can only follow a rule whose yes and no inputs one straight line can separate. AND and OR work, but XOR, whose yes corners are diagonally opposite, can't be computed by one perceptron.
 
-  **Next:** The activation functions lesson replaces the step with smoother functions, which networks of neurons use instead.
+  **Next:** The activation functions lesson shows how a neuron can use a continuous function to turn its score into an output.

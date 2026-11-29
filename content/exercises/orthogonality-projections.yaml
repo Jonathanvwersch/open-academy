@@ -581,7 +581,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A learner says a least-squares line makes the distances from the points to the line, measured at right angles to the line, as small as possible. What is wrong?
+    prompt: A learner fits an ordinary least-squares line to predict $y$ from $t$. They say the fit minimises the sum of squared distances from the points to the line, measured at right angles to it. Which errors does this fit actually use?
     options:
       - id: a
         text: Least squares measures each error vertically, in $y$ at each $t$, and minimises their squares.
@@ -888,7 +888,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 0.5
-    prompt: For a least-squares line $y=c+mt$, what errors are squared?
+    prompt: In ordinary least squares, you fit the line $y=c+mt$ to predict $y$ from $t$. Which errors does the fit square?
     options:
       - id: a
         text: The shortest distances from points to the line.

@@ -169,7 +169,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 1
-    prompt: A team connects a cheap draft to a target for a code assistant. Why must the proposed tokens use the target's tokenizer and vocabulary meanings?
+    prompt: A code assistant's draft model sends token IDs straight to the target. Why do the IDs need to stand for the same tokens in both models?
     options:
       - {
           id: a,
@@ -315,7 +315,7 @@ exercises:
       k: { min: 2, max: 4, step: 1 }
       a: { min: 0.5, max: 0.8, step: 0.1 }
     answer_expr: (1-a^(k+1))/(1-a)
-    tolerance: { abs: 0.006 }
+    tolerance: { abs: 0.005000000001 }
     common_wrong:
       - {
           answer_expr: k*a+1,
@@ -335,7 +335,7 @@ exercises:
       a: { min: 0.6, max: 0.8, step: 0.1 }
       c: { min: 0.1, max: 0.2, step: 0.1 }
     answer_expr: ((1-a^(k+1))/(1-a))/(k*c+1)
-    tolerance: { abs: 0.011 }
+    tolerance: { abs: 0.005000000001 }
     common_wrong:
       - {
           answer_expr: (1-a^(k+1))/(1-a),
@@ -425,7 +425,7 @@ exercises:
     est_minutes: 2
     prompt: A speech assistant's text model takes 6 ms per ordinary token. A speculative round drafts 2 tokens at 0.6 ms per draft pass and takes 6 ms to check. Acceptance is independently 0.5 per position. What is its long-run average ms per output token? Give two decimal places.
     answer: 4.114285714285714
-    tolerance: { abs: 0.006 }
+    tolerance: { abs: 0.005000000001 }
     common_wrong:
       - {
           answer: 2.4,
@@ -963,7 +963,7 @@ exercises:
     knowledge_point: sd-expected-speed
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A draft always gets its first guess wrong. What does each speculative round give, compared with one ordinary decoding step?"
+    prompt: "A draft always gets its first guess wrong. The target check takes as long as an ordinary decoding step, and drafting adds time. How many tokens does each speculative round return, and how long does it take relative to an ordinary step?"
     options:
       - id: a
         text: "No tokens, because every guess is thrown away"

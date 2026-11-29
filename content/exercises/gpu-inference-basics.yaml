@@ -63,7 +63,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: How many bytes does one number take in the INT4 format?
+    prompt: How many bytes per number does tightly packed INT4 use?
     answer: 0.5
     tolerance:
       abs: 0.001
@@ -127,7 +127,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A model has 70 billion parameters, and its weights must fit on one GPU with 80 GB of memory. Of these formats, which has the most bytes per number while still letting the weights fit?
+    prompt: A model has 70 billion weights and the GPU has 80 GB of memory. Ignore scales, metadata and other memory use. Which listed format uses the most bytes per weight while keeping the weights within 80 GB?
     options:
       - id: a
         text: FP32
@@ -469,17 +469,17 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: In the worked example, why is each decode step taken to last 4.78 ms and not 0.128 ms?
+    prompt: In the worked example, why is 4.78 ms the stronger lower bound on the time for a decode step?
     options:
       - id: a
-        text: The GPU reads and computes at the same time, so the slower part, reading the weights, sets the time.
+        text: Even with perfect overlap, the step cannot finish before reading the weights.
         correct: true
-        feedback: The 0.128 ms of maths happens while the 4.78 ms read is still going, so the step lasts 4.78 ms.
+        feedback: The memory and compute estimates are both lower bounds. Reading has the larger one, 4.78 ms.
       - id: b
         text: The maths has to wait until all the reading is done, so the two times are added.
         correct: false
         category: incorrect_reasoning
-        feedback: The two overlap, so the step lasts as long as the slower one. Adding would give 4.91 ms.
+        feedback: Adding the times assumes the read and compute cannot overlap. The lower bound allows them to overlap.
       - id: c
         text: The 0.128 ms is the maths for one conversation, and there are 8 conversations.
         correct: false

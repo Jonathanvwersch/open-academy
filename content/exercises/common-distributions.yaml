@@ -272,7 +272,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: An engineer models the number of failed jobs out of $20$ queued jobs as $\text{Bin}(20, 0.05)$. All $20$ jobs read from the same database, which goes offline $5\%$ of the time and fails every job when down. What is wrong with using the binomial model here?
+    prompt: An engineer models the number of failed jobs out of $20$ as $\text{Bin}(20,0.05)$. All $20$ jobs query the same database at the same time. The database is down $5\%$ of the time, and an outage makes all the jobs fail together. What is wrong with using the binomial model here?
     options:
       - id: a
         text: The $20$ trials are dependent because a shared database outage fails all of them together.
@@ -496,7 +496,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 3
-    prompt: Error events arrive at a logging service according to a Poisson distribution with mean rate $\lambda={{= lam}}$ per minute. What is the probability of observing exactly $k={{= k}}$ error events in one minute? Give your answer to three decimal places and round only at the end.
+    prompt: Errors at a logging service arrive as a Poisson process at a rate of $\lambda={{= lam}}$ per minute. What is the probability of observing exactly $k={{= k}}$ errors in one minute? Give your answer to three decimal places and round only at the end.
     params:
       lam:
         min: 1
@@ -612,7 +612,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 0.5
-    prompt: Which distribution models one draw that selects a single class from $5$ mutually exclusive classes with probabilities $(p_1, p_2, p_3, p_4, p_5)$?
+    prompt: Which distribution describes one draw from five mutually exclusive classes when each class has its own probability and those probabilities can differ?
     options:
       - id: a
         text: Categorical distribution
@@ -901,9 +901,9 @@ exercises:
     prompt: A monitoring team wants to model API requests per minute. Traffic is quiet most of the time, except that a scheduled cron job fires $500$ requests at the top of every hour. Why is a single Poisson($\lambda$) distribution a poor fit here?
     options:
       - id: a
-        text: The scheduled bursts violate both steady rate and independent arrivals.
+        text: The expected count in the first minute of the hour differs from the expected count in other minutes.
         correct: true
-        feedback: A Poisson process requires arrivals to occur independently at a constant average rate.
+        feedback: A single Poisson rate for all minutes would give them all the same expected count.
       - id: b
         text: A Poisson distribution cannot produce counts above $100$.
         correct: false
@@ -912,7 +912,7 @@ exercises:
         text: A Poisson distribution only models continuous waiting times.
         correct: false
         feedback: Poisson models discrete counts; exponential models continuous waiting times.
-    solution: Scheduled bursts of $500$ requests break the constant-rate and independence assumptions required by a Poisson distribution.
+    solution: The scheduled bursts put much more traffic in some minutes than in others. One Poisson distribution with a fixed mean cannot represent both kinds of minute.
 
   # =========================================================================
   # Final explain self-check
@@ -923,7 +923,7 @@ exercises:
     role: core
     difficulty: 2
     est_minutes: 3
-    prompt: Compare the six distributions in this lesson by explaining (1) when to choose Bernoulli, categorical or binomial, (2) what separates a continuous uniform distribution from a discrete uniform distribution, and (3) how Poisson and exponential distributions describe the same arrival process.
+    prompt: Explain when to choose Bernoulli, categorical or binomial, how continuous and discrete uniform distributions differ, and how Poisson and exponential distributions describe the same arrival process.
     rubric:
       - id: discrete-trials
         criterion: Explain that Bernoulli models one binary (0/1) trial, categorical models one choice among $k$ mutually exclusive classes, and binomial counts successes across $n$ independent Bernoulli($p$) trials.

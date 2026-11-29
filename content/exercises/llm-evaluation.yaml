@@ -379,7 +379,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A study compares the same answer pair in both display orders. One order says A wins, and the swapped order says tie. How should the prompt be reported before human resolution of the two judgments?
+    prompt: A study compares the same answer pair in both display orders and sends disagreements to a human reviewer. One verdict says A wins and the other says tie. How should the study record this comparison while waiting for the reviewer?
     options:
       - id: a
         text: As a final tie, since one tie vote overrides any preference for a model.
@@ -635,7 +635,7 @@ exercises:
     knowledge_point: "lev-judge-bias"
     difficulty: 1
     est_minutes: 0.5
-    prompt: "How can you keep a model’s reputation from influencing an LLM judge that compares two answers?"
+    prompt: "How can you keep the names of the models out of the evidence an LLM judge sees?"
     options:
       - id: "a"
         text: "Show the answers without the models’ names."
@@ -649,4 +649,4 @@ exercises:
         text: "Show the answers with the same scoring rubric."
         correct: false
         feedback: "A fixed rubric keeps the criteria the same across pairs. Visible names could still influence the choice."
-    solution: "Hide the models’ names so the judge sees the answers without knowing which model produced each one."
+    solution: "Show the answers with neutral labels so the judge cannot use the displayed model names as evidence."

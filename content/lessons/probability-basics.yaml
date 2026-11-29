@@ -50,7 +50,7 @@ knowledge_points:
 
       ### Events and their probability
 
-      Let's call the event "at least 5" $A$. Its **probability**, written $P(A)$ and read "the probability of $A$", is a number from 0 to 1 that says how likely the event is. When every outcome is equally likely, it's the fraction of the outcomes that are in the event:
+      Let's call the event "at least 5" $A$. Its **probability**, written $P(A)$ and read "the probability of $A$", is a number from 0 to 1 that says how likely the event is. With a finite list of equally likely outcomes, it's the fraction of that list covered by the event.
 
       $$P(A)=\frac{\text{number of outcomes in }A}{\text{number of all outcomes}}$$
 
@@ -151,7 +151,7 @@ knowledge_points:
 
       A measurement like download time can vary smoothly, taking any value in a range. We call that a **continuous** quantity. Its distribution can tell us the chance of a download taking between 2 and 3 seconds. That range can have a positive chance even when any one exact time has probability zero.
     worked: |
-      Let's estimate the distribution of the number of offers a house gets, from the same 20 past sales. Of those sales, 4 got no offers, 6 got 1 offer, 8 got 2 offers and 2 got 3 offers. Let $X$ be the number of offers a sale gets.
+      Let's use the same 20 sales to estimate the distribution of offers in the first week of a listing. Four houses got no offers that week, 6 got 1 offer, 8 got 2 offers and 2 got 3 offers. Let $X$ count a house's first-week offers.
 
       1. **Divide the count for 0 offers by all 20 sales.** As in the last step, the relative frequency of a value is our estimate of its probability.
          $$P(X=0)\approx\frac{4}{20}=0.2$$

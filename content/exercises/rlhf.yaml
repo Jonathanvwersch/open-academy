@@ -131,7 +131,7 @@ exercises:
         step: 0.1
     answer_expr: log(a*b*0.8)
     tolerance:
-      abs: 0.016
+      abs: 0.005000000001
     common_wrong:
       - answer_expr: a*b*0.8
         category: math_error
@@ -657,7 +657,7 @@ exercises:
         step: 0.05
     answer_expr: p*log(p/q) + (1-p)*log((1-p)/(1-q))
     tolerance:
-      abs: 0.002
+      abs: 0.000500000001
     common_wrong:
       - answer_expr: q*log(q/p) + (1-q)*log((1-q)/(1-p))
         category: math_error
@@ -726,7 +726,7 @@ exercises:
     prompt: A support assistant picks one of two replies. Its new policy picks each with probability $0.5$. The reference policy it started from picks them with probabilities $0.25$ and $0.75$. What is $\mathrm{KL}(\text{new}\Vert\text{reference})$ in nats? Give three decimals.
     answer: 0.144
     tolerance:
-      abs: 0.002
+      abs: 0.000500000001
     common_wrong:
       - answer: 0.131
         category: math_error
@@ -760,7 +760,7 @@ exercises:
     knowledge_point: rlhf-kl-average
     difficulty: 1
     est_minutes: 0.5
-    prompt: Replies are sampled from the policy and scored with the reference model's probabilities. Which quantity is the extra average surprise this gives?
+    prompt: Sample replies from the policy. What is the increase in average surprise when you score those replies with the reference model's probabilities instead of the policy's own probabilities?
     options:
       - id: a
         text: $\mathrm{KL}(\pi_\theta\Vert\pi_{\text{ref}})$

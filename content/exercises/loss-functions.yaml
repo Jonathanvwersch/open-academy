@@ -203,7 +203,7 @@ exercises:
     role: transfer
     difficulty: 3
     est_minutes: 3
-    prompt: "Most runs of a data job take 10 minutes, but a few take 60 minutes after a retry. You must predict one constant runtime. Which losses put the best prediction at 10 minutes or above it?"
+    prompt: "Most runs of a data job take 10 minutes, but a few take 60 minutes after a retry. You must predict one constant runtime. What prediction minimises MAE, and what prediction minimises MSE?"
     options:
       - { id: a, text: "MAE gives 10 minutes; MSE gives more than 10 minutes.", correct: true }
       - {

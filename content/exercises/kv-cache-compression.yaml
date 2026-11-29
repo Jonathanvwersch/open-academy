@@ -598,7 +598,7 @@ exercises:
     role: "recall"
     difficulty: 1
     est_minutes: 0.5
-    prompt: "The cache budget is $m$ bytes for $b$ independent conversations of equal length, and each token costs $c$ bytes. Write an expression for how many tokens fit per conversation. Assume the division gives a whole number, so no rounding is needed. Type `*` for multiplication."
+    prompt: "The cache budget is $m$ bytes for $b$ independent conversations of equal length, and each token costs $c$ bytes. Write the token limit per conversation before rounding down to a whole number. Type `*` for multiplication."
     solution: "One token per conversation costs $bc$ bytes across the batch. Divide the budget by that cost to get $m/(bc)$ tokens per conversation."
     answer: "m/(b*c)"
     variables:

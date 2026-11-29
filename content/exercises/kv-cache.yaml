@@ -673,12 +673,12 @@ exercises:
     knowledge_point: kvc-heads
     difficulty: 1
     est_minutes: 0.5
-    prompt: "In an attention layer, every query head has its own key-value head. Which design stores just one key-value head for each token?"
+    prompt: "What is the conventional name for the design in which all query heads share one key-value head?"
     options:
       - id: a
         text: "Grouped-query attention"
         correct: false
-        feedback: "Grouped-query attention keeps more than one group, with one key-value head per group."
+        feedback: "Grouped-query attention assigns one key-value head per group. Its one-group case is called multi-query attention."
       - id: b
         text: "Multi-query attention"
         correct: true

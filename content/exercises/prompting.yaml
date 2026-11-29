@@ -187,7 +187,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: "A prompt for a language model has five lines: `Translate English to French:`, `sea otter => loutre de mer`, `peppermint => menthe poivrée`, `plush girafe => girafe peluche` and `cheese =>`. How many demonstrations $K$ does it contain?"
+    prompt: "A prompt for a language model has five lines. They read `Translate English to French:`, `sea otter => loutre de mer`, `peppermint => menthe poivrée`, `plush giraffe => girafe en peluche` and `cheese =>`. How many demonstrations $K$ does it contain?"
     answer: 3
     tolerance: { abs: 0.001 }
     common_wrong:
@@ -316,9 +316,9 @@ exercises:
     prompt: "A prompt has a known list of possible answers. How does scoring the options with a language model choose one?"
     options:
       - id: a
-        text: It finds the probability of each answer's tokens after the prompt and picks the most probable.
+        text: It scores each candidate from its next-token probabilities and picks the highest-scoring one.
         correct: true
-        feedback: Each candidate is scored as a continuation of the prompt, and the most probable one is chosen.
+        feedback: The model gives each candidate a score as a continuation of the prompt.
       - id: b
         text: It lets the model write freely and picks the option that shares the most words with the output.
         correct: false
@@ -428,7 +428,7 @@ exercises:
       b: { min: 2, max: 9, step: 1 }
     constraints: ["abs(a - b) >= 3"]
     answer_expr: (log(a/10) + log(b/10)) / 2
-    tolerance: { abs: 0.006 }
+    tolerance: { abs: 0.005000000001 }
     common_wrong:
       - answer_expr: log(a/10) + log(b/10)
         category: misunderstood_definition
@@ -443,10 +443,10 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A help desk routes tickets by scoring two label words, `billing` and `shipping`, after a few-shot prompt, and choosing the higher-scoring one. A ticket about a forgotten password arrives. What does the system output?"
+    prompt: "A help desk routes tickets by scoring two label words, `billing` and `shipping`, after a few-shot prompt, and choosing the higher-scoring one. A ticket about a forgotten password arrives and the two labels get different scores. What does the system output?"
     options:
       - id: a
-        text: Whichever of `billing` or `shipping` scores higher, because one listed option always wins.
+        text: Whichever of `billing` or `shipping` scores higher, even though neither label fits.
         correct: true
         feedback: Scoring ranks only the listed options, so it gives one of them even when neither fits.
       - id: b
@@ -616,7 +616,7 @@ exercises:
     prompt: "A code-review tool uses a few-shot prompt with $4$ demonstrations to flag risky code changes. Swapping two demonstrations drops its accuracy on held-out code changes from $80\\%$ to $65\\%$. What is the best response?"
     options:
       - id: a
-        text: Compare several orders on held-out examples and keep the order that does best.
+        text: Compare orders on development examples and check the chosen order on fresh examples.
         correct: true
         feedback: Order is a known sensitivity, so it is treated as a choice to measure.
       - id: b
@@ -627,7 +627,7 @@ exercises:
         text: Remove every demonstration, because zero-shot prompts are never sensitive.
         correct: false
         feedback: Prompts are also sensitive to wording, and dropping the examples loses the format they show.
-    solution: Results depend on example order, so measure several orders on labelled examples kept out of the prompt and use the best.
+    solution: Compare orders on labelled development examples kept out of the prompt. Use a fresh test set to estimate how well the chosen order works.
   - id: pr-limits-choose
     dimension: transfer
     type: mc

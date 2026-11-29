@@ -60,12 +60,12 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: How is the size of a pretraining dataset usually measured?
+    prompt: What unit usually measures how much text a model processes during pretraining?
     options:
       - id: a
         text: "In tokens, such as the $300$ billion that GPT-3 was trained on."
         correct: true
-        feedback: Dataset sizes are counted in tokens. Within each window, every token after the first gives one next-token prediction during training.
+        feedback: A token counts each time the model processes it. The number processed can differ from the number stored in the dataset.
       - id: b
         text: In web pages, since most of the text comes from crawled websites.
         correct: false
@@ -81,7 +81,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: Documents have different lengths. Counting tokens measures how much text they contain.
-    solution: "Pretraining datasets are counted in tokens. GPT-3 was trained on $300$ billion tokens, and Llama 3 on over $15$ trillion."
+    solution: "Pretraining reports how much text the model processed in tokens. GPT-3 processed $300$ billion tokens during training."
   - id: ptp-dedupe-why
     dimension: conceptual
     type: mc
@@ -428,7 +428,7 @@ exercises:
         step: 1
     answer_expr: c * 1e5 / 86400
     tolerance:
-      abs: 0.06
+      abs: 0.050000000001
     common_wrong:
       - answer_expr: c * 1e7 / 86400
         category: math_error
@@ -589,7 +589,7 @@ exercises:
         step: 1
     answer_expr: L0 * 0.9^k
     tolerance:
-      abs: 0.006
+      abs: 0.005000000001
     common_wrong:
       - answer_expr: L0 * 0.9
         category: misapplied_technique
@@ -844,7 +844,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 3
-    prompt: "A model is pretrained on $2\\times10^{12}$ tokens. It is then fine-tuned on ${{= 2^n }}\\times10^4$ example conversations of $500$ tokens each. Both stages train the same model. How many times more training compute does pretraining use than fine-tuning?"
+    prompt: "Pretraining processes $2\\times10^{12}$ tokens. Fine-tuning makes one pass over ${{= 2^n }}\\times10^4$ conversations of $500$ tokens each. Both stages train all the parameters of the same dense model. Assume they cost the same number of FLOPs per token. What is the ratio of pretraining FLOPs to fine-tuning FLOPs?"
     hints:
       - Count the fine-tuning tokens first.
       - "The $6P$ is the same in both stages, so divide the token counts."

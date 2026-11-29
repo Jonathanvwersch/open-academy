@@ -335,6 +335,7 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math, implementation]
     prereqs: [{ id: rnns }]
+    encompassings: [{ id: rnns, weight: 0.15 }]
     objectives:
       - {
           text: "Explain how repeated state updates weaken or amplify a backward signal",

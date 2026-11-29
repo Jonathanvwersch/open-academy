@@ -393,7 +393,7 @@ knowledge_points:
 
       Even with scaled features, k-NN has two major limits:
 
-      - **Prediction cost:** k-NN stores the entire training set and computes the distance from each new query to all $n$ training points across $d$ features, so prediction time grows with $n \times d$.
+      - **Prediction cost.** Our brute-force search computes all $n$ distances for each query, using $d$ features per distance. The distance calculations alone take work proportional to $n\times d$. Sorting those distances adds more work. An index can sometimes avoid checking every point.
       - **Many features (high dimensions):** Each extra feature adds a squared difference $(q_j-p_j)^2$ to the distance. If many features contain **noise**, random variation unrelated to the target, their differences can outweigh those of the useful features. Standard k-NN gives the features equal weight in the distance sum, so irrelevant features can make its predictions worse.
     worked: |
       Let's compare the nearest neighbour of query ticket $Q=(2200, 4)$ among three training tickets: $A=(1000, 0)$ (routine), $B=(2200, 10)$ (urgent), and $C=(5000, 4)$ (routine), before and after min-max scaling.
