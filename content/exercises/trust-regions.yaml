@@ -1,0 +1,552 @@
+concept: trust-regions
+exercises:
+  - id: "trpo-kl-basics"
+    dimension: "conceptual"
+    type: "mc"
+    role: "basics"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "For a batch of experience from the old policy, what does practical TRPO put a limit on?"
+    options:
+      - id: "a"
+        text: "The mean change in action probability for the sampled actions"
+        correct: false
+        feedback: "That uses one action at each visit. KL divergence compares the full distributions."
+      - id: "b"
+        text: "The mean KL divergence between action distributions at the visited states"
+        correct: true
+        feedback: "Practical TRPO averages the old-to-candidate divergence over the batch."
+      - id: "c"
+        text: "The largest KL divergence over all possible states"
+        correct: false
+        feedback: "That would impose a separate limit at every state. Practical TRPO uses a mean."
+    solution: "The constraint averages old-to-candidate KL divergences over the state visits in the old batch."
+  - id: "trpo-kl-why-full"
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In the worked example, why does the second visit's calculation include both defending and attacking even if the agent took only one of those actions?"
+    lesson_only: true
+    options:
+      - id: "a"
+        text: "The divergence compares both policies' full distributions."
+        correct: true
+        feedback: "Both probabilities are part of the distribution at the second state."
+      - id: "b"
+        text: "The divergence counts one visit for each possible action."
+        correct: false
+        feedback: "We count the state visit once when taking the mean."
+      - id: "c"
+        text: "The divergence averages returns from both actions."
+        correct: false
+        feedback: "Returns enter the performance score. Divergence uses action probabilities."
+    solution: "Both actions enter the KL sum because the sum compares two full action distributions at one visit."
+  - id: "trpo-kl-mean"
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "An agent's old batch contains three visits with old-to-candidate KL divergences of $0.01$, $0.02$ and $0.06$ nats. What is the mean divergence in nats?"
+    answer: 0.03
+    tolerance: { abs: 0.000001 }
+    solution: "Add the three visit divergences and divide by three to get $(0.01+0.02+0.06)/3=0.03$."
+  - id: "trpo-kl-direction"
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A game agent's batch contains one visit. The old policy always defends there. The candidate defends with probability $0.8$ and attacks with probability $0.2$. What is the old-to-candidate KL divergence in nats? Round to three decimal places."
+    answer: 0.223
+    tolerance:
+      abs: 0.0005
+    solution: "Defending contributes $\\ln(1/0.8)$ since its old probability is $1$. Attacking contributes zero, so the divergence rounds to $0.223$ nats."
+  - id: "trpo-kl-repeated"
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 3
+    est_minutes: 1
+    prompt: "An AI hint generator visits a review screen twice and a quiz screen once in a batch. The old and candidate policies agree on the review screen. On the quiz screen the old policy always gives a hint, while the candidate gives a hint with probability $0.5$ and stays silent otherwise. What is the batch's mean old-to-candidate KL divergence in nats? Round to three decimal places."
+    answer: 0.231
+    tolerance:
+      abs: 0.0005
+    solution: "The two review visits contribute zero, and the quiz visit contributes $\\ln(1/0.5)$. Divide by all three visits to get $0.231$ nats."
+  - id: "trpo-score-basics"
+    dimension: "conceptual"
+    type: "mc"
+    role: "basics"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "When practical TRPO scores a candidate using the old policy's samples, what does it use as a weight for each visit's advantage estimate?"
+    options:
+      - id: "a"
+        text: "The candidate probability of the observed action on its own"
+        correct: false
+        feedback: "This leaves the old sampling probability in the average. Dividing by it cancels that weight."
+      - id: "b"
+        text: "The old probability of the observed action on its own"
+        correct: false
+        feedback: "The old probability already determines how often the action was sampled."
+      - id: "c"
+        text: "The candidate probability divided by the old probability of the observed action"
+        correct: true
+        feedback: "This ratio upweights actions that became more likely and downweights actions that became less likely."
+    solution: "Use the ratio of candidate to old probability for the action that was taken."
+  - id: "trpo-score-why"
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In the worked example, why does making attack more likely increase the contribution from the attack visit?"
+    lesson_only: true
+    options:
+      - id: "a"
+        text: "Attack's return raises the baseline used for both visits."
+        correct: false
+        feedback: "The baseline stays fixed when we score candidates on this batch."
+      - id: "b"
+        text: "Attack has a positive estimate and a larger weight."
+        correct: true
+        feedback: "The candidate's higher attack probability multiplies a positive advantage by a larger ratio."
+      - id: "c"
+        text: "Attack has a larger return after the candidate change."
+        correct: false
+        feedback: "The sampled return is fixed. The ratio changes how much it counts."
+    solution: "The attack estimate is positive and the probability ratio gives it a larger weight."
+  - id: "trpo-score-one"
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "A game agent's batch has one visit, on which it attacked. The old probability of attacking was ${{=p}}$ and the candidate probability is ${{=q}}$. The attack's advantage estimate is ${{=a}}$ points. What is the candidate's surrogate score for this batch, in points?"
+    params:
+      p: { min: 0.2, max: 0.25, step: 0.05 }
+      q: { min: 0.4, max: 0.5, step: 0.1 }
+      a: { min: 3, max: 7, step: 4 }
+    answer_expr: "q/p*a"
+    tolerance: { abs: 0.000001 }
+    solution: "There is one visit, so its ratio times advantage is the score: $({{=q}}/{{=p}})\\cdot {{=a}}={{=q/p*a}}$ points."
+  - id: "trpo-score-baseline"
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A game agent's only batch visit used the defend action and returned $2$ points. The old policy's expected return from that state is $6$ points. The old and candidate defend probabilities are $0.5$ and $0.25$, respectively. What is the candidate's surrogate score in points?"
+    answer: -2
+    tolerance: { abs: 0.000001 }
+    solution: "Subtract the baseline, giving an advantage estimate of $2-6=-4$. Multiply it by the probability ratio $0.25/0.5$ to get $-2$ points."
+  - id: "trpo-score-discount"
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 3
+    est_minutes: 1
+    prompt: "A code-generation agent tries a longer answer on the only scored visit in its batch. Its sampled rewards from the visit are $2$ points right away and $8$ one step later; there are no later rewards. The discount factor is $0.5$ and the baseline at that state is $4$ points. The old and candidate probabilities of a longer answer there are $0.5$ and $0.75$. What is the candidate's surrogate score in points?"
+    answer: 3
+    tolerance: { abs: 0.000001 }
+    solution: "Discount the later reward to get a return of $2+0.5\\cdot8=6$ points and subtract the baseline to get $2$. The probability ratio $0.75/0.5$ gives a score of $3$ points."
+  - id: "trpo-search-basics"
+    dimension: "conceptual"
+    type: "mc"
+    role: "basics"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "What does TRPO's backtracking line search do after its first policy proposal fails the batch checks?"
+    options:
+      - id: "a"
+        text: "It tests a shorter step in the same direction."
+        correct: true
+        feedback: "Backtracking scales down the proposed change and checks the next candidate."
+      - id: "b"
+        text: "It tests a shorter step in the reverse direction."
+        correct: false
+        feedback: "Backtracking keeps the direction and changes the step length."
+      - id: "c"
+        text: "It recalculates the direction from the rejected policy."
+        correct: false
+        feedback: "The algorithm starts each trial from the old policy, so the rejected policy does not become the new start."
+    solution: "Try a shorter update from the old policy along the proposed direction."
+  - id: "trpo-search-why"
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In the worked example, why didn't the search keep the full step even though it got the higher score?"
+    lesson_only: true
+    options:
+      - id: "a"
+        text: "The full step exceeded the divergence limit."
+        correct: true
+        feedback: "Its divergence of about $0.144$ nats exceeds the $0.04$-nat limit."
+      - id: "b"
+        text: "The full step started from the wrong policy."
+        correct: false
+        feedback: "All fractions are measured from the old policy."
+      - id: "c"
+        text: "The full step used scores from a different batch."
+        correct: false
+        feedback: "Both trials use the same two visits from the old policy."
+    solution: "The full step improved the score but exceeded the KL limit, and both checks must pass."
+  - id: "trpo-search-check"
+    dimension: "implementation"
+    type: "mc"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "In a TRPO candidate check, `divergence` is the mean KL in nats, `limit` is the allowed KL in nats, `score` is the candidate's surrogate score, and `old_score` is the old surrogate score. Which Python condition should accept the candidate?"
+    options:
+      - id: "a"
+        text: "`divergence <= limit and score > old_score`"
+        correct: true
+        feedback: "The KL may reach the limit, while the score must improve."
+      - id: "b"
+        text: "`divergence <= limit or score > old_score`"
+        correct: false
+        feedback: "Using `or` accepts a candidate that passes only one of the checks."
+      - id: "c"
+        text: "`divergence < limit and score >= old_score`"
+        correct: false
+        feedback: "This rejects KL exactly at the limit and accepts a score tie. Both comparisons use the wrong boundary."
+      - id: "d"
+        text: "`divergence <= limit and score > 0`"
+        correct: false
+        feedback: "Compare with the old batch's score. It need not be zero."
+    solution: "The limit is inclusive for divergence, and improvement over the old score is strict."
+  - id: "trpo-search-first"
+    dimension: "implementation"
+    type: "numeric"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A Python TRPO search loops through these \\`trials\\` in order and returns the first passing fraction: \\`[(1, 0.05, 0.8), (0.5, 0.03, 0.5), (0.25, 0.02, 0.6)]\\`. Each triple gives a fraction of the proposed step, a mean KL in nats, and a surrogate score. The limit is $0.03$ nats and the old score is $0.4$. What fraction does the loop return?"
+    answer: 0.5
+    tolerance: { abs: 0.000001 }
+    solution: "The full step exceeds the limit. The half step is at the limit and improves the score, so the loop returns $0.5$ before reaching the quarter step."
+  - id: "trpo-search-compute"
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 3
+    est_minutes: 1
+    prompt: "A code-generation agent can give short or long answers. In the only state visited in its batch, the old policy chooses short with probability $0.5$. The full and half proposals give short answers probabilities of $0.9$ and $0.7$, respectively. Both proposals beat the old surrogate score, and the mean KL limit is $0.2$ nats. What fraction of the proposed step will the search take?"
+    answer: 0.5
+    tolerance: { abs: 0.000001 }
+    solution: "The full step gives $0.5\\ln(0.5/0.9)+0.5\\ln(0.5/0.1)\\approx0.51$ nats. The half step gives $0.5\\ln(0.5/0.7)+0.5\\ln(0.5/0.3)\\approx0.09$ nats and passes."
+  - id: "trpo-final"
+    dimension: "conceptual"
+    type: "explain"
+    role: "core"
+    difficulty: 3
+    est_minutes: 1
+    prompt: "How does practical TRPO score a candidate from an old batch, limit its change, and decide which tried step to keep?"
+    rubric:
+      - id: "first"
+        criterion: "Explain that the surrogate score averages products of the old advantage estimates and candidate-to-old probabilities of the observed actions."
+        weight: 1
+        required: true
+      - id: "second"
+        criterion: "State that the KL limit applies to the mean old-to-candidate divergence across the old batch's visits."
+        weight: 1
+        required: true
+      - id: "third"
+        criterion: "Explain that backtracking takes the first tried step to pass both checks, or keeps the old policy if none passes."
+        weight: 1
+        required: true
+    exemplar: "TRPO weights the old advantage estimates by the ratio of candidate to old probabilities for the sampled actions and averages the products. It limits the mean old-to-candidate KL divergence across the old batch's state visits. It takes the first tried step within the limit that raises the batch score, or keeps the old policy if none passes."
+    solution: "TRPO weights the old advantage estimates by the ratio of candidate to old probabilities for the sampled actions and averages the products. It limits the mean old-to-candidate KL divergence across the old batch's state visits. It takes the first tried step within the limit that raises the batch score, or keeps the old policy if none passes."
+  - id: "trpo-kl-recall-say"
+    dimension: "conceptual"
+    type: "explain"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, define the practical TRPO trust region. Say which direction the KL goes and where it is averaged."
+    knowledge_point: "trpo-kl"
+    rubric:
+      - id: "first"
+        criterion: "State that the comparison goes from the old action distribution to the candidate action distribution at each visit."
+        weight: 1
+        required: true
+      - id: "second"
+        criterion: "State that the region contains candidates whose mean KL over the old batch's visits is at most the chosen limit."
+        weight: 1
+        required: true
+    exemplar: "The divergence goes from the old to the candidate action distribution at each visit. The trust region contains all candidates whose mean divergence over the old batch's visits is at most the limit."
+  - id: "trpo-kl-recall-contrast"
+    dimension: "conceptual"
+    type: "mc"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Two candidates give the same mean old-to-candidate KL divergence on an old batch. One changes a single state's choices much more than the other does. Which rule could distinguish the candidates on that basis?"
+    knowledge_point: "trpo-kl"
+    options:
+      - id: "a"
+        text: "A bound on the maximum state divergence"
+        correct: true
+        feedback: "The maximum notices a single large change when that state has the largest divergence."
+      - id: "b"
+        text: "A bound on the mean batch divergence"
+        correct: false
+        feedback: "By assumption the mean is the same for both candidates."
+      - id: "c"
+        text: "A check for improvement in the surrogate score"
+        correct: false
+        feedback: "The surrogate weights advantages and does not directly test the largest state divergence."
+    solution: "A maximum-state bound can distinguish a large change that averages out over the other visits."
+  - id: "trpo-kl-recall-formula"
+    dimension: "math"
+    type: "expression"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A policy's old and candidate probabilities of one action in a state are $p$ and $q$, both positive. Write that action's contribution to the old-to-candidate KL divergence in nats. Type \\`log(...)\\` for the natural logarithm and \\`*\\` for multiplication."
+    knowledge_point: "trpo-kl"
+    answer: "p*log(p/q)"
+    variables:
+      p: [0.1, 0.9]
+      q: [0.1, 0.9]
+    solution: "Use the old probability as the weight and the numerator, giving $p\\ln(p/q)$."
+  - id: "trpo-score-recall-say"
+    dimension: "conceptual"
+    type: "explain"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, say what the surrogate score holds fixed and how it accounts for a change in action probabilities."
+    knowledge_point: "trpo-score"
+    rubric:
+      - id: "first"
+        criterion: "State that it holds the old batch's state visits fixed."
+        weight: 1
+        required: true
+      - id: "second"
+        criterion: "Explain that it averages old advantage estimates weighted by the candidate-to-old ratios for the sampled actions."
+        weight: 1
+        required: true
+    exemplar: "The surrogate keeps the state visits collected by the old policy fixed. It averages their old advantage estimates after multiplying each by the candidate probability of the sampled action divided by its old probability."
+  - id: "trpo-score-recall-contrast"
+    dimension: "conceptual"
+    type: "mc"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A candidate for a puzzle agent raises the surrogate score, and its new choices can reach a room absent from the old batch. What did the surrogate leave out about that change?"
+    knowledge_point: "trpo-score"
+    options:
+      - id: "a"
+        text: "The candidate's probability for actions sampled in known rooms"
+        correct: false
+        feedback: "Those probabilities are present in the numerator of the ratios."
+      - id: "b"
+        text: "The change in how often the candidate visits different rooms"
+        correct: true
+        feedback: "The surrogate holds the state sample fixed, so an unseen room supplies no visits."
+      - id: "c"
+        text: "The advantages of all the sampled actions in known rooms"
+        correct: false
+        feedback: "Each sampled action's advantage enters the weighted average."
+    solution: "Reweighting adjusts action probabilities while keeping the old mix of state visits."
+  - id: "trpo-score-recall-formula"
+    dimension: "math"
+    type: "expression"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "The old and candidate probabilities of a sampled action are $p$ and $q$, and its old-policy advantage estimate is $a$. Write the contribution of that visit to the surrogate score before taking the mean. Type \\`*\\` for multiplication."
+    knowledge_point: "trpo-score"
+    answer: "q/p*a"
+    variables:
+      p: [0.1, 0.9]
+      q: [0.1, 0.9]
+      a: [-5, 5]
+    solution: "Multiply the advantage estimate by the candidate-to-old probability ratio, giving $(q/p)a$."
+  - id: "trpo-search-recall-say"
+    dimension: "conceptual"
+    type: "explain"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, describe how practical TRPO tries steps during backtracking and what makes it accept a step."
+    knowledge_point: "trpo-search"
+    rubric:
+      - id: "first"
+        criterion: "Explain that it tries shorter fractions of the same proposed change, starting from the old policy each time."
+        weight: 1
+        required: true
+      - id: "second"
+        criterion: "State that the first accepted trial has mean KL at most the limit and surrogate score strictly above the old score."
+        weight: 1
+        required: true
+    exemplar: "Backtracking tries the full change and then shorter fractions of it, all from the old policy. It takes the first try with mean KL at most the limit and a surrogate score higher than the old score."
+  - id: "trpo-search-recall-contrast"
+    dimension: "conceptual"
+    type: "mc"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Why can the first step proposed by practical TRPO fail the batch checks?"
+    knowledge_point: "trpo-search"
+    options:
+      - id: "a"
+        text: "The first step uses local models of how the score and KL change."
+        correct: true
+        feedback: "The approximations can disagree with the batch formulas evaluated at the candidate."
+      - id: "b"
+        text: "The first step uses new experience before it is checked."
+        correct: false
+        feedback: "The checks reuse the old policy's batch."
+      - id: "c"
+        text: "The first step requires KL to grow by a fixed amount each try."
+        correct: false
+        feedback: "Backtracking changes the size of the update, and the resulting KL is measured."
+    solution: "TRPO proposes a step using approximations and checks it using the original score and KL formulas on the batch."
+  - id: "trpo-search-recall-reject"
+    dimension: "conceptual"
+    type: "mc"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A TRPO line search runs out of tries without a candidate that passes both checks. Which policy does it take into the next round?"
+    knowledge_point: "trpo-search"
+    options:
+      - id: "a"
+        text: "The last candidate it tried"
+        correct: false
+        feedback: "The last candidate failed at least one check."
+      - id: "b"
+        text: "The candidate that moved the least"
+        correct: false
+        feedback: "A small step still has to pass both checks."
+      - id: "c"
+        text: "The old policy it started from"
+        correct: true
+        feedback: "With no successful trial there is no update."
+    solution: "If all tries fail, keep the old policy."
+  - id: "trpo-review-mean-limit"
+    dimension: "conceptual"
+    type: "mc"
+    role: "review"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "An agent's trial update has a mean old-to-candidate KL of $0.02$ nats, below the $0.03$-nat limit. A state visited once has a divergence of $0.06$ nats. What does this tell us about practical TRPO's KL check?"
+    options:
+      - id: "a"
+        text: "It passes because the bound applies to the mean across visits."
+        correct: true
+        feedback: "A single state can exceed the limit while the mean stays below it."
+      - id: "b"
+        text: "It fails because the bound applies to every visited state."
+        correct: false
+        feedback: "That would be a maximum divergence check, which is stronger."
+      - id: "c"
+        text: "It fails because the old batch only visited that state once."
+        correct: false
+        feedback: "Each visit contributes to the mean, including states seen once."
+    solution: "The mean passes the limit; individual state divergences can be larger."
+  - id: "trpo-review-score-sign"
+    dimension: "conceptual"
+    type: "mc"
+    role: "review"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "Compared with the old policy, a candidate makes an action with negative estimated advantage more likely in a given state. What happens to that visit's contribution to the surrogate?"
+    options:
+      - id: "a"
+        text: "It becomes less negative because the action is now easier to sample."
+        correct: false
+        feedback: "The higher weight multiplies a negative number, pushing it farther below zero."
+      - id: "b"
+        text: "It stays fixed because the advantage was estimated under the old policy."
+        correct: false
+        feedback: "The advantage is fixed, but the candidate changes the weight."
+      - id: "c"
+        text: "It becomes more negative because its weight increases."
+        correct: true
+        feedback: "The probability ratio rises above one, so the fixed negative advantage contributes a larger penalty."
+    solution: "A higher candidate probability increases the weight on the negative estimate."
+  - id: "trpo-review-kl"
+    dimension: "math"
+    type: "numeric"
+    role: "review"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A puzzle agent's old policy always guesses in a state visited twice. A candidate guesses there with probability $0.9$ and asks for help otherwise. The only other visit is to a state where the two policies agree. What is the mean old-to-candidate KL in nats? Round to three decimal places."
+    answer: 0.07
+    tolerance:
+      abs: 0.0005
+    solution: "Each guess-state visit contributes $\\ln(1/0.9)$ and the other visit contributes zero. The mean rounds to $0.070$ nats."
+  - id: "trpo-review-surrogate"
+    dimension: "math"
+    type: "numeric"
+    role: "review"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A game agent's batch has one defend and one attack in the same state. The old chances of defend and attack are $(0.75,0.25)$ and the candidate chances are $(0.5,0.5)$. The estimated advantages are $3$ points for defend and $-2$ points for attack. What is the candidate's surrogate score in points?"
+    answer: -1
+    tolerance: { abs: 0.000001 }
+    solution: "Defend contributes $(0.5/0.75)\\cdot3=2$ and attack contributes $(0.5/0.25)\\cdot(-2)=-4$. The average is $-1$ point."
+  - id: "trpo-review-no-step"
+    dimension: "implementation"
+    type: "numeric"
+    role: "review"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A Python TRPO search has two entries in \\`trials\\`: \\`[(1, 0.06, 0.3), (0.5, 0.02, 0.1)]\\`. Each stores a step fraction, mean KL in nats and surrogate score. The loop returns the first passing fraction or $0$ to keep the old policy. For a limit of $0.03$ nats and an old score of $0.1$, what does the loop return?"
+    answer: 0
+    tolerance: { abs: 0.000001 }
+    solution: "The full step is over the KL limit, and the half step ties the old score. Neither passes, so the loop returns zero."
+  - id: "trpo-review-reset"
+    dimension: "implementation"
+    type: "mc"
+    role: "review"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "In a Python TRPO line search with a single policy parameter, `old` stores the old parameter, `last` stores the rejected trial parameter, `step` is the full proposed parameter change, and `fraction` is the next fraction to try. Which assignment computes the next `candidate`?"
+    options:
+      - id: "a"
+        text: "`candidate = last + fraction * step`"
+        correct: false
+        feedback: "This adds another move to the rejected trial rather than restarting from the old policy."
+      - id: "b"
+        text: "`candidate = old + fraction * step`"
+        correct: true
+        feedback: "Each trial measures the shortened change from the old parameter."
+      - id: "c"
+        text: "`candidate = fraction * (old + step)`"
+        correct: false
+        feedback: "This scales the final parameter, including the starting value, rather than just the proposed change."
+      - id: "d"
+        text: "`candidate = old - fraction * step`"
+        correct: false
+        feedback: "Subtracting the change sends the trial in the opposite direction."
+    solution: "Scale the proposed parameter change and add it to the old parameter."
+  - id: "trpo-review-return"
+    dimension: "implementation"
+    type: "mc"
+    role: "review"
+    difficulty: 3
+    est_minutes: 1
+    prompt: "A Python TRPO loop updates `chosen` with the current step fraction whenever both checks pass, then continues through all the trials and returns `chosen` after the loop. Fractions are tried from largest to smallest. Which change makes it choose the step used by backtracking?"
+    options:
+      - id: "a"
+        text: "Return `chosen` immediately after recording a passing trial."
+        correct: true
+        feedback: "That stops at the first passing fraction."
+      - id: "b"
+        text: "Return `chosen` immediately after seeing a failing trial."
+        correct: false
+        feedback: "A failed trial is a reason to keep looking for a shorter step."
+      - id: "c"
+        text: "Return the current fraction once the trials are exhausted."
+        correct: false
+        feedback: "The last trial can fail both checks or be smaller than the first passing one."
+    solution: "Return the passing fraction from inside the loop so later trials cannot replace it."

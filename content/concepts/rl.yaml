@@ -355,9 +355,25 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, math, implementation],
       prereqs: [{ id: policy-gradients }, { id: information-theory }],
+      encompassings:
+        [
+          { id: policy-gradients, weight: 0.02 },
+          { id: information-theory, weight: 0.09 },
+          { id: policies-returns, weight: 0.07 },
+        ],
       objectives:
-        [{ text: "Explain how a KL constraint limits a policy update", dimension: conceptual }],
-      status: stub,
+        [
+          {
+            text: "Explain how a mean KL constraint limits a policy update",
+            dimension: conceptual,
+          },
+          { text: "Compute a surrogate score using old-policy data", dimension: math },
+          {
+            text: "Implement the acceptance checks for a backtracking line search",
+            dimension: implementation,
+          },
+        ],
+      status: authored,
     }
   - {
       id: model-based-rl,
