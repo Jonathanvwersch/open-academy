@@ -95,7 +95,7 @@ knowledge_points:
     explain: |
       ### Find trees trained without a row
 
-      A training row is **out of bag** for a tree if the tree's bootstrap sample contains no copy of that row. For an **out-of-bag prediction**, use only the trees for which that row is out of bag. Average their numbers for regression or vote for a class label. Different rows can be left out by different trees.
+      A training row is **out of bag** for a tree if the tree's bootstrap sample contains no copy of that row. For an **out-of-bag prediction**, use only the trees for which that row is out of bag. Average their numbers for regression or vote for a class label. For any ensemble vote, break ties by a fixed rule, such as choosing the first tied label alphabetically. Different rows can be left out by different trees.
 
       Suppose we trained three trees and only tree 1 used build log A. To test what the model can predict without seeing A, leave tree 1 out and combine the predictions from trees 2 and 3.
 
