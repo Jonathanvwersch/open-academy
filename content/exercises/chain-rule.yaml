@@ -288,7 +288,7 @@ exercises:
         feedback: 'That is the input rate, $0.2\times3$ megabytes per second. Multiply by the output rate per input megabyte, $0.5$.'
     hints:
       ["Name the chain: time, file count, input size, output size.", "Multiply the three rates."]
-    solution: '$\frac{dh}{dt}=0.5\times0.2\times3=0.3$ megabytes per second.'
+    solution: 'Multiply the three rates: $0.5\times0.2\times3=0.3$ megabytes of output per second.'
   - id: crp-why-inner-factor
     lesson_only: true
     dimension: conceptual
