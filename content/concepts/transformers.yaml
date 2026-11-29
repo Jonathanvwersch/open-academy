@@ -303,14 +303,23 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, implementation, transfer],
       prereqs: [{ id: prompting }, { id: sft }],
+      encompassings: [{ id: prompting, weight: 0 }, { id: sft, weight: 0.05 }],
       objectives:
         [
           {
-            text: "Trace an agent turn from tool selection through observation to response",
+            text: "Distinguish the model's proposed call, the application's execution and the returned observation",
             dimension: conceptual,
           },
+          {
+            text: "Choose a tool and its arguments and pass the returned value into the next model input",
+            dimension: implementation,
+          },
+          {
+            text: "Use observations to decide whether to call another tool, revise the query or answer",
+            dimension: transfer,
+          },
         ],
-      status: stub,
+      status: authored,
     }
   - {
       id: test-time-reasoning,
