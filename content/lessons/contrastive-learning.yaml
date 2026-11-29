@@ -1,0 +1,287 @@
+concept: contrastive-learning
+version: 1
+objective: |
+  **Goal:** explain how a contrastive loss uses positive and negative pairs to train an encoder without labels, compute the loss for one view, and use a CLIP-style model to classify images by comparing them with text.
+recap:
+  - concept: autoencoders
+    text: "An autoencoder is trained to rebuild its own input, so the input is its own target and no labels are needed. Its encoder turns each input into a shorter **latent vector**, also called a representation."
+  - concept: dot-product
+    text: 'The cosine similarity of two vectors is their dot product divided by both lengths, $\cos\theta=\dfrac{u\cdot v}{\|u\|\,\|v\|}$. It runs from $-1$ (opposite directions) through $0$ (perpendicular) to $1$ (same direction), and it ignores how long the vectors are.'
+  - concept: classification-softmax
+    text: 'Softmax turns scores $z_k$ into probabilities $p_k=e^{z_k}/\sum_j e^{z_j}$. Cross-entropy for one example is $-\ln p_y$ for true class $y$. Its gradient with respect to $z_k$ is $p_k-y_k$, where $y_k$ is 1 for the true class and 0 otherwise.'
+where_this_fits: |
+  ### What is contrastive learning?
+
+  **Self-supervised learning** trains a network on a task whose targets come from the unlabelled data itself. An autoencoder is one example, because its target is its own input.
+
+  **Contrastive learning** trains an encoder so that the vectors of a **positive pair**, two inputs we know belong together, are more similar than the vectors of **negative pairs**, inputs we treat as unrelated. When the pairs come from unlabelled data, it is self-supervised.
+
+  Labels are costly, but unlabelled photos are plentiful. SimCLR, a contrastive method, trained an image encoder on ImageNet's 1.28 million training photos, each labelled with its object, without using the labels. A linear classifier then trained on its vectors labelled 76.5% of test photos correctly, matching ResNet-50, a standard network trained on labels.
+
+knowledge_points:
+  - id: cl-pairs
+    key_prereqs: [autoencoders, images-as-tensors]
+    title: "Make training pairs without labels"
+    tldr: |
+      - We change each photo in two random ways, such as cropping it and shifting its colours, to get two **views**.
+      - Two views of the same photo form a positive pair; views of different photos form negative pairs.
+      - With $N$ photos in a batch there are $2N$ views, and each view is in one positive pair and $2(N-1)$ negative pairs.
+    explain: |
+      ### Views and pairs
+
+      A **data augmentation** is a random change to an input that keeps what it shows, such as cropping a photo, flipping it or shifting its colours. SimCLR applies two random augmentations to each photo, giving two **views** of it. The two views of the same photo form a **positive pair**. Any two views that come from different photos form a **negative pair**.
+
+      Think of a cat photo cropped to its face and the same photo cropped to its tail with paler colours. The pixels are very different, yet both views show the same cat. If an encoder gives them similar vectors, it has likely picked up on what the photo shows.
+
+      ### Counting pairs in a batch
+
+      SimCLR takes a batch of $N$ photos and makes two views of each, so there are $2N$ views. Pick any one view and call it the **anchor**. Its positive is the other view of the same photo. The remaining $2N-2=2(N-1)$ views come from other photos, so they are its negatives. Nobody labels these pairs, because the batch itself tells us which views came from the same photo. SimCLR does not check what the photos show, so two cat photos in one batch still count as a negative pair.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" aria-label="Two photos, A and B, each split into two views by random augmentations. Photo A gives views A1 and A2, joined by a green line labelled positive pair. Photo B gives views B1 and B2, also joined by a green positive line. Grey dashed lines join A1 to B1 and A1 to B2, labelled negative pairs.">
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
+      <rect x="40" y="30" width="100" height="44" rx="6" fill="#171717" fill-opacity="0" stroke="#737373" stroke-width="2"/><text x="90" y="57" text-anchor="middle">photo A</text>
+      <rect x="40" y="150" width="100" height="44" rx="6" fill="#171717" fill-opacity="0" stroke="#737373" stroke-width="2"/><text x="90" y="177" text-anchor="middle">photo B</text>
+      <path d="M140 52 L230 30 M140 52 L230 80 M140 172 L230 150 M140 172 L230 200" stroke="#d4d4d4" stroke-width="1.5" fill="#171717" fill-opacity="0"/>
+      <rect x="230" y="12" width="80" height="36" rx="6" fill="#171717" fill-opacity="0" stroke="#f59e0b" stroke-width="2"/><text x="270" y="35" text-anchor="middle">A1</text>
+      <rect x="230" y="62" width="80" height="36" rx="6" fill="#171717" fill-opacity="0" stroke="#f59e0b" stroke-width="2"/><text x="270" y="85" text-anchor="middle">A2</text>
+      <rect x="230" y="132" width="80" height="36" rx="6" fill="#171717" fill-opacity="0" stroke="#f59e0b" stroke-width="2"/><text x="270" y="155" text-anchor="middle">B1</text>
+      <rect x="230" y="182" width="80" height="36" rx="6" fill="#171717" fill-opacity="0" stroke="#f59e0b" stroke-width="2"/><text x="270" y="205" text-anchor="middle">B2</text>
+      <path d="M310 30 C350 40 350 70 310 80 M310 150 C350 160 350 190 310 200" stroke="#10b981" stroke-width="3" fill="#171717" fill-opacity="0"/>
+      <path d="M310 30 C560 30 560 150 310 150 M310 30 C600 30 600 200 310 200" stroke="#737373" stroke-width="1.5" stroke-dasharray="6 4" fill="#171717" fill-opacity="0"/>
+      <text x="346" y="60" font-size="13" fill="#10b981">positive pair</text><text x="346" y="180" font-size="13" fill="#10b981">positive pair</text>
+      <text x="536" y="112">negative pairs</text><text x="536" y="130">(from A1)</text>
+      </g></svg>
+      ```
+
+      **Be careful:** the augmentations have to hide easy clues. SimCLR found that crops of one photo usually share the same colours, so with cropping alone a network can match views by colour and learn little else. Adding random colour changes removes that clue.
+
+      Like an autoencoder, contrastive learning needs no labels, but its task is different. An autoencoder must rebuild every pixel of its input. A contrastive encoder only has to tell which views share a photo, so its vectors can skip details such as exact colours.
+    worked: |
+      A batch holds $N=3$ photos, A, B and C. Let's list the pairs for one view.
+
+      1. **Make the views.** Two random augmentations per photo give $2N=6$ views: A1, A2, B1, B2, C1 and C2.
+
+      2. **Pick an anchor.** Take A1.
+
+      3. **Find its positive.** A2 is the other view of photo A, so (A1, A2) is the positive pair.
+
+      4. **Find its negatives.** The other views, B1, B2, C1 and C2, come from other photos. That is $2(N-1)=2\times2=4$ negatives.
+
+      The same counting works for every batch size. SimCLR found that bigger batches help, because each anchor gets more negatives. It tried batches from 256 to 8192 photos:
+
+      | Photos $N$ | Views $2N$ | Positives per view | Negatives per view $2(N-1)$ |
+      | --- | --- | --- | --- |
+      | 3 | 6 | 1 | 4 |
+      | 256 | 512 | 1 | 510 |
+      | 4096 | 8192 | 1 | 8190 |
+    problems:
+      - cl-pairs-basics
+      - clp-pairs-self-explain
+      - clp-negatives-template
+      - clp-self-supervised
+      - clp-big-batch
+      - clp-colour-shortcut
+      - clp-autoencoder-target
+      - clp-partner-code
+      - clp-audio-pairs
+  - id: cl-similarity
+    key_prereqs: [dot-product, vectors]
+    title: "Score how alike two views are"
+    tldr: |
+      - An encoder turns each view into a vector, and a small extra network called the projection head turns that into a shorter vector $z$.
+      - We compare two views by the cosine similarity of their $z$ vectors.
+      - We then divide each score by a number $\tau$, called the temperature. A small $\tau$ makes the gaps between scores larger.
+    explain: |
+      ### From views to vectors
+
+      SimCLR passes each view through an **encoder** $f$, a neural network that turns the view into a **representation** vector $h$, playing the same role as an autoencoder's latent vector. A small extra network $g$, called the **projection head**, turns $h$ into a shorter vector $z=g(h)$, so each view goes view $\to h\to z$. The loss compares $z$ vectors.
+
+      SimCLR judged vectors by training a linear classifier on them and measuring its accuracy. Training with a head gave better $h$ vectors than training without one, by more than 10% accuracy. After training, the head is thrown away and $h$ is kept, because $h$ also beat $z$ by more than 10%. The SimCLR paper suggests a reason. The loss teaches $z$ to ignore what the augmentations change, such as colour, so $z$ loses details that $h$ still keeps.
+
+      ### The similarity score
+
+      For two views with vectors $z_i$ and $z_j$, SimCLR's similarity is their cosine similarity,
+      $$\text{sim}(z_i,z_j)=\frac{z_i\cdot z_j}{\|z_i\|\,\|z_j\|}.$$
+      Cosine similarity ignores length, so the encoder cannot raise a score just by making vectors longer. It can only raise the score by pointing two vectors the same way. Dividing by both lengths is called normalisation. In SimCLR's tests, leaving it out made $h$ worse.
+
+      ### Temperature
+
+      Before using a score, SimCLR divides it by a positive number $\tau$, called the **temperature**. The result $\text{sim}(z_i,z_j)/\tau$ is the **scaled score**. Dividing by a small $\tau$ stretches the scores apart. Here are three similarities, $0.8$, $0$ and $-0.6$, scaled by three temperatures:
+
+      | $\tau$ | $0.8/\tau$ | $0/\tau$ | $-0.6/\tau$ |
+      | --- | --- | --- | --- |
+      | 1 | 0.8 | 0 | −0.6 |
+      | 0.5 | 1.6 | 0 | −1.2 |
+      | 0.1 | 8 | 0 | −6 |
+
+      The order never changes. Only the gaps grow. This matters because the next step turns the scaled scores into probabilities, and bigger gaps give more lopsided probabilities.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" aria-label="Four vectors drawn from one origin. The anchor z1 = (2, 0) points right. The positive z2 = (4, 3) points up and to the right, with cosine similarity 0.8 to the anchor. The negative z3 = (0, 1) points straight up, with cosine similarity 0. The negative z4 = (-3, 4) points up and to the left, with cosine similarity -0.6.">
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
+      <path d="M120 220 L560 220 M320 240 L320 20" stroke="#d4d4d4" stroke-width="1"/>
+      <path d="M320 220 L400 220" stroke="#737373" stroke-width="3"/><text x="410" y="215">anchor z1 = (2, 0)</text>
+      <path d="M320 220 L480 100" stroke="#10b981" stroke-width="3"/><text x="488" y="98" fill="#10b981">z2 = (4, 3), sim 0.8</text>
+      <path d="M320 220 L320 180" stroke="#f59e0b" stroke-width="5"/><text x="150" y="190">z3 = (0, 1), sim 0</text>
+      <path d="M320 220 L200 60" stroke="#f59e0b" stroke-width="3"/><text x="70" y="52">z4 = (−3, 4), sim −0.6</text>
+      </g></svg>
+      ```
+    worked: |
+      A batch of $N=2$ photos gives four views with projection vectors $z_1=(2,0)$, $z_2=(4,3)$, $z_3=(0,1)$ and $z_4=(-3,4)$. Views 1 and 2 come from the same photo. Let's score the anchor $z_1$ against the other three with $\tau=0.5$.
+
+      1. **Find the lengths.** $\|z_1\|=2$, $\|z_2\|=\sqrt{16+9}=5$, $\|z_3\|=1$ and $\|z_4\|=\sqrt{9+16}=5$.
+
+      2. **Score the positive.** $\text{sim}(z_1,z_2)=\frac{2\cdot4+0\cdot3}{2\cdot5}=\dfrac{8}{10}=0.8$.
+
+      3. **Score the negatives.** $\text{sim}(z_1,z_3)=\frac{0}{2\cdot1}=0$ and $\text{sim}(z_1,z_4)=\frac{-6+0}{2\cdot5}=-0.6$.
+
+      4. **Divide by the temperature.** The scaled scores are $0.8/0.5=1.6$, $0/0.5=0$ and $-0.6/0.5=-1.2$.
+
+      The positive already has the highest score, which is what training wants for every anchor.
+    problems:
+      - cl-similarity-basics
+      - cls-sim-self-explain
+      - cls-scaled-score
+      - cls-cosine-template
+      - cls-longer-vector
+      - cls-temperature-gap
+      - cls-cosine-code
+      - cls-search-transfer
+  - id: cl-loss
+    key_prereqs: [classification-softmax]
+    title: "Turn the scores into a loss"
+    tldr: |
+      - For each anchor, picking out its positive from the other $2N-1$ views is a classification, with the positive as the right answer.
+      - Softmax over the scaled scores gives the positive a probability, and the loss is minus its natural log.
+      - Lowering the loss raises the positive's score and lowers the negatives' scores.
+    explain: |
+      ### A classification over the batch
+
+      Take an anchor view $i$ whose positive is view $j$. Picking the positive out of the other $2N-1$ views is a softmax classification with one class per candidate view.
+
+      SimCLR's loss for this anchor is called **NT-Xent**, short for normalised temperature-scaled cross-entropy. It is softmax cross-entropy over the scaled scores, with the positive as the true class:
+      $$\ell_{i,j}=-\ln\frac{\exp\big(\text{sim}(z_i,z_j)/\tau\big)}{\sum_{k\neq i}\exp\big(\text{sim}(z_i,z_k)/\tau\big)}.$$
+      Here $\ell_{i,j}$ is the loss for anchor $i$ with positive $j$, and $\exp(x)$ means $e^x$. The sum runs over every view $k$ in the batch except the anchor itself. The fraction is the positive's softmax probability, so the loss is near 0 when that probability is near 1.
+
+      **Be careful:** leave the anchor out of the denominator. Its similarity with itself is always 1, so the positive could at best tie with it.
+
+      ### What the gradient does
+
+      Write $s_k$ for candidate $k$'s scaled score and $p_k$ for its softmax probability. The slope of the loss with respect to $s_k$ is $p_k-y_k$, where $y_k$ is 1 for the positive and 0 otherwise. For the positive this is $p_j-1$, which is negative, so gradient descent raises its score. For each negative it is $p_k$, which is positive, so its score goes down. Gradient descent then adjusts the shared encoder weights to lower the loss averaged over all anchors, which overall moves anchors towards positives and away from negatives.
+
+      ### Temperature again
+
+      Our anchor's similarities give these results, worked out as in the example below:
+
+      | $\tau$ | Positive's probability | Loss |
+      | --- | --- | --- |
+      | 1 | 0.59 | 0.53 |
+      | 0.5 | 0.79 | 0.23 |
+      | 0.1 | 0.9997 | 0.0003 |
+
+      A smaller $\tau$ makes softmax sharper. At a small $\tau$, negatives far below the positive get almost no probability, so nearly all the gradient goes to **hard negatives**, whose similarity is close to the positive's. The SimCLR authors say a suitable temperature helps the model learn from hard negatives, and $\tau=0.1$ worked best in their tests. With no hard negative, our anchor's loss is near 0.
+
+      The full loss averages $\ell_{i,j}$ over all $2N$ anchors. Every view takes a turn as the anchor, so both $\ell_{i,j}$ and $\ell_{j,i}$ count.
+    worked: |
+      We continue with the anchor $z_1$ and its scaled scores $1.6$ (positive), $0$ and $-1.2$ from $\tau=0.5$.
+
+      1. **Exponentiate.** $e^{1.6}\approx4.953$, $e^{0}=1$ and $e^{-1.2}\approx0.301$.
+
+      2. **Add them up.** $4.953+1+0.301=6.254$.
+
+      3. **Find the positive's probability.** $p=4.953/6.254\approx0.792$.
+
+      4. **Take minus the natural log.** $\ell_{1,2}=-\ln0.792\approx0.233$.
+
+      In plain Python, with the standard `math` module:
+
+      ```python
+      import math  # math.log is the natural log, ln
+
+      def nt_xent(pos, negs, tau):
+          scores = [pos / tau] + [s / tau for s in negs]
+          total = sum(math.exp(s) for s in scores)
+          return -math.log(math.exp(pos / tau) / total)
+
+      print(round(nt_xent(0.8, [0.0, -0.6], 0.5), 3))  # 0.233
+      ```
+
+      The function takes the positive's cosine similarity and the negatives' similarities, so the anchor's own score never enters `total`.
+    problems:
+      - cl-loss-basics
+      - clo-loss-self-explain
+      - clo-loss-template
+      - clo-equal-negatives
+      - clo-gradient
+      - clo-temperature-effect
+      - clo-loss-code
+      - clo-self-in-denominator
+      - clo-sentence-pairs
+  - id: cl-clip
+    key_prereqs: [dot-product, classification-softmax]
+    title: "Match images with their captions"
+    tldr: |
+      - CLIP trains an image encoder and a text encoder so that each image's vector is close to its own caption's vector.
+      - In a batch of $N$ image–caption pairs, the $N$ true pairings are positives and the other $N^2-N$ pairings are negatives.
+      - To classify an image, CLIP compares it with captions like "A photo of a dog." and picks the closest.
+    explain: |
+      ### Two encoders, one space
+
+      CLIP, which stands for Contrastive Language–Image Pre-training, applies contrastive learning to images paired with their captions. Pre-training means first training on a large general task. An image encoder turns each image into a vector and a text encoder turns each caption into a vector of the same length. Both vectors are scaled to length 1, so their dot product is their cosine similarity.
+
+      A batch holds $N$ images with their $N$ captions. Comparing every image with every caption gives an $N\times N$ grid of cosine similarities. The $N$ true pairings sit on the diagonal, where row $i$ meets column $i$, and act as positives. The other $N^2-N$ pairings are negatives.
+
+      ### A symmetric loss
+
+      CLIP divides every similarity in the grid by a temperature, then uses cross-entropy twice. Each row asks an image to pick its own caption. Row $i$'s loss is $-\ln$ of the softmax probability of cell $(i,i)$, with softmax over the $N$ scores in row $i$. Each column asks a caption to pick its own image in the same way, with softmax over column $i$. The loss averages the row and column losses, so it is called **symmetric**.
+
+      CLIP does not pick its temperature by hand. It starts the temperature at $0.07$ and updates it by gradient descent along with the weights, capped so scores are never multiplied by more than 100. CLIP's batches held 32,768 pairs, so each image had 32,767 wrong captions to beat.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" aria-label="A 3 by 3 grid of cosine similarities. Rows are images I1, I2 and I3; columns are captions T1, T2 and T3. The three diagonal cells, I1 with T1, I2 with T2 and I3 with T3, are green and marked as the true pairs. The six off-diagonal cells are grey negatives.">
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
+      <text x="300" y="24" text-anchor="middle">T1</text><text x="380" y="24" text-anchor="middle">T2</text><text x="460" y="24" text-anchor="middle">T3</text>
+      <text x="230" y="64" text-anchor="middle">I1</text><text x="230" y="124" text-anchor="middle">I2</text><text x="230" y="184" text-anchor="middle">I3</text>
+      <rect x="260" y="36" width="80" height="50" fill="#10b981" fill-opacity="0.35" stroke="#737373"/><rect x="340" y="36" width="80" height="50" fill="#d4d4d4" fill-opacity="0.4" stroke="#737373"/><rect x="420" y="36" width="80" height="50" fill="#d4d4d4" fill-opacity="0.4" stroke="#737373"/>
+      <rect x="260" y="96" width="80" height="50" fill="#d4d4d4" fill-opacity="0.4" stroke="#737373"/><rect x="340" y="96" width="80" height="50" fill="#10b981" fill-opacity="0.35" stroke="#737373"/><rect x="420" y="96" width="80" height="50" fill="#d4d4d4" fill-opacity="0.4" stroke="#737373"/>
+      <rect x="260" y="156" width="80" height="50" fill="#d4d4d4" fill-opacity="0.4" stroke="#737373"/><rect x="340" y="156" width="80" height="50" fill="#d4d4d4" fill-opacity="0.4" stroke="#737373"/><rect x="420" y="156" width="80" height="50" fill="#10b981" fill-opacity="0.35" stroke="#737373"/>
+      <text x="520" y="100">green: true pairs</text><text x="520" y="124">grey: negatives</text>
+      </g></svg>
+      ```
+
+      ### Classifying with text
+
+      After training, CLIP can sort images into classes without any labelled examples, which is called **zero-shot** classification. Write each class name into a sentence such as "A photo of a {label}.", encode the sentences, and choose the class whose text vector has the highest cosine similarity with the image's vector. On ImageNet this reached 76.2% accuracy, matching ResNet-50, without using any of ImageNet's 1.28 million labelled training photos.
+
+      **Be careful:** a class name alone can be ambiguous. ImageNet has two classes called "crane", a building machine and a bird, so the name alone cannot tell them apart. Adding context helps, and on Oxford-IIIT Pets, a dataset of cat and dog breed photos, CLIP's authors used "A photo of a {label}, a type of pet."
+    worked: |
+      A trained CLIP model compares one image with three prompts and gets these cosine similarities: "A photo of a dog." $0.30$, "A photo of a cat." $0.20$ and "A photo of a car." $0.10$. Suppose the learned temperature is $\tau=0.05$. Let's find the predicted class and its probability.
+
+      1. **Pick the class.** The dog prompt has the highest similarity, so the prediction is dog.
+
+      2. **Scale the scores.** Dividing by $0.05$ gives $6$, $4$ and $2$.
+
+      3. **Exponentiate.** $e^6\approx403.4$, $e^4\approx54.6$ and $e^2\approx7.4$, which add up to $465.4$.
+
+      4. **Apply softmax.** The dog's probability is $403.4/465.4\approx0.87$.
+
+      The raw similarities are close together, but after dividing by the small temperature softmax gives the dog most of the probability.
+    problems:
+      - cl-clip-basics
+      - clc-clip-self-explain
+      - clc-pairings-template
+      - clc-zero-shot-pick
+      - clc-zero-shot-prob
+      - clc-symmetric
+      - clc-row-loss
+      - clc-diagonal-code
+      - clc-ambiguous-label
+final: cl-explain-contrastive
+summary: |
+  - Self-supervised learning makes its targets from unlabelled data. Contrastive learning trains an encoder so that a positive pair, two inputs known to belong together, scores higher than negative pairs.
+  - SimCLR makes two random views of each of $N$ photos. Each of the $2N$ views has one positive and $2(N-1)$ negatives. Crops need colour changes too, or the network can match views by colour alone.
+  - Views are scored by the cosine similarity of their projection-head outputs, divided by a temperature $\tau$. The NT-Xent loss $-\ln\big(e^{\text{sim}(z_i,z_j)/\tau}/\sum_{k\neq i}e^{\text{sim}(z_i,z_k)/\tau}\big)$ is softmax cross-entropy with the positive as the true class.
+  - CLIP pairs images with captions. In a batch of $N$ pairs the $N$ true pairings are positives and the $N^2-N$ others are negatives, and the loss averages cross-entropy over rows and columns. Comparing an image with prompts such as "A photo of a {label}." gives zero-shot classification.
+
+  **Next:** Generative latent-variable models return to rebuilding inputs, adding randomness to the latent vector so the model can generate new examples.

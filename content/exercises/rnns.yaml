@@ -1,0 +1,655 @@
+concept: rnns
+exercises:
+  - id: rnn-state-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "What is passed from one time step into the next update of a recurrent network?"
+    options:
+      - {
+          id: state,
+          text: "The hidden state produced at the previous step.",
+          correct: true,
+          feedback: "The next update reads both the carried state and its own input.",
+        }
+      - {
+          id: input,
+          text: "The original input read at the previous step.",
+          correct: false,
+          feedback: "Each input enters at its own step. Its effect can travel on in the hidden state.",
+        }
+      - {
+          id: bias,
+          text: "The bias computed at the previous step.",
+          correct: false,
+          feedback: "The bias is a shared parameter. It is used again at the next step, where it helps compute a new state.",
+        }
+    solution: "Each update computes a state from the current input and the previous state, so information can travel forward."
+  - id: rnn-state-why
+    dimension: conceptual
+    type: mc
+    role: practice
+    lesson_only: true
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "In the traffic example, the first two measurements are equal. Why do they produce different states?"
+    options:
+      - { id: earlier, text: "The second update reads a different previous state.", correct: true }
+      - {
+          id: weight,
+          text: "The second update uses a different state weight.",
+          correct: false,
+          feedback: "Both updates use a state weight of $2$. What changes is the state that the weight multiplies.",
+        }
+      - {
+          id: bias,
+          text: "The second update adds a different bias.",
+          correct: false,
+          feedback: "The bias stays at zero at both steps. It cannot explain the difference.",
+        }
+    solution: "The second update reads $h_1=1$ in place of the initial state $h_0=0$, so the sum inside ReLU changes."
+  - id: rnn-state-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A recurrent network has one number for its hidden state and starts at zero. It uses state weight ${{= w }}$, input weight $1$, bias $0$ and ReLU. Its successive inputs are ${{= x }}$ and $1$. What is its state after the second input? Round only at the end if needed, to six significant figures."
+    params:
+      w: { min: 2, max: 4 }
+      x: { min: 3, max: 7 }
+    answer_expr: "w * x + 1"
+    tolerance: { abs: 0.000001 }
+    solution: "The first state is ${{= x }}$. The next state is ReLU of ${{= w }}\\cdot{{= x }}+1$, which gives ${{= w * x + 1 }}$."
+  - id: rnn-state-loop
+    dimension: implementation
+    type: code_complete
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "Complete the single line that updates the hidden state from the traffic input x. The state weight is twice the input weight, which is 1. The update uses ReLU and zero bias. Use max with zero as its first argument and write the weighted state before the input."
+    code: |
+      h = 0
+      for x in [3, -1, 0]:
+          h = ____
+    accept:
+      [
+        "max(0, 2 * h + x)",
+        "max(0, (2 * h) + x)",
+        "max(0, h * 2 + x)",
+        "max(0, (h * 2) + x)",
+        "max(0, (2 * h + x))",
+        "max(0, ((2 * h) + x))",
+        "max(0, (h * 2 + x))",
+        "max(0, ((h * 2) + x))",
+      ]
+    solution: "The score is `2 * h + x`, where `h` still holds the previous state. ReLU returns the greater of zero and that score."
+  - id: rnn-state-vector
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: |
+      A recurrent network summarises two activity measurements with a two-entry hidden state. The initial state is the zero vector. Both input vectors are $(1,2)$, and the input weight matrix leaves the input unchanged. The bias is zero and the activation is ReLU. The state weight matrix is
+
+      $$W=\begin{bmatrix}1&-1\\2&1\end{bmatrix}.$$
+
+      Give the second entry of the state after both updates.
+    answer: 6
+    tolerance: { abs: 0.000001 }
+    solution: "The first state is $(1,2)$. In the second update, the second row of the state matrix gives $2\\cdot1+1\\cdot2=4$; the second input entry adds $2$, so ReLU gives $6$."
+  - id: rnn-state-read
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 3
+    est_minutes: 1.5
+    prompt: "This model reads one input per step and saves each state in history, starting with the initial state. What number does it print?"
+    code: |
+      history = [1]
+      for x in [-4, 2, 1]:
+          h = max(0, 2 * history[-1] + x)
+          history.append(h)
+      print(history[-1] - history[1])
+    answer: 5
+    tolerance: { abs: 0.000001 }
+    solution: "ReLU gives states $0$, $2$ and $5$ after the initial state of $1$. The print line subtracts the state after the first input from the final state."
+  - id: rnn-backward-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which loss slopes do you add to get the slope for a recurrent state weight shared across time?"
+    options:
+      - {
+          id: uses,
+          text: "The contributions from each use of that weight.",
+          correct: true,
+          feedback: "Every use is a separate route by which the weight can affect the loss.",
+        }
+      - {
+          id: states,
+          text: "The loss slopes for the hidden states themselves.",
+          correct: false,
+          feedback: "A slope for a state still needs to travel through the update to reach the weight.",
+        }
+      - {
+          id: weights,
+          text: "The loss slopes for all weights at the final step.",
+          correct: false,
+          feedback: "Each parameter has its own slope, and the state weight can affect the loss through uses earlier than the final step.",
+        }
+    solution: "The same parameter is used at every time step, so each use can contribute to the slope for that parameter."
+  - id: rnn-backward-why
+    dimension: conceptual
+    type: mc
+    role: practice
+    lesson_only: true
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "In the traffic example, why is the first contribution to the state weight's loss slope zero?"
+    options:
+      - { id: start, text: "The first use multiplies an initial state of zero.", correct: true }
+      - {
+          id: score,
+          text: "The first score is negative and ReLU blocks the slope.",
+          correct: false,
+          feedback: "The first input gives a positive score of $1$, so ReLU passes the arriving slope through.",
+        }
+      - {
+          id: late,
+          text: "The loss is measured at the final prediction only.",
+          correct: false,
+          feedback: "A loss at the end can still send a slope back along the sequence. The question is what happens when that slope reaches the first use of the weight.",
+        }
+    solution: "The local derivative of the first score for the weight is the initial state, which is zero. Multiplying by that derivative gives a zero contribution."
+  - id: rnn-backward-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A one-number recurrent model starts at state $0$ and reads inputs ${{= a }}$ and $1$. Its shared state weight is $w={{= w }}$, its input weight is $1$, its bias is zero and it uses ReLU. It predicts its last state and has squared-error loss $L$ against target $0$. Find $\\partial L/\\partial w$ at the given weight. Round only at the end if needed, to six significant figures."
+    params:
+      w: { min: 2, max: 4 }
+      a: { min: 2, max: 5 }
+    answer_expr: "2 * (w * a + 1) * a"
+    tolerance: { abs: 0.000001 }
+    solution: "The final state is ${{= w * a + 1 }}$, so its loss slope is ${{= 2 * (w * a + 1) }}$. The second use of $w$ multiplies that slope by the previous state ${{= a }}$, and the first use contributes zero because the initial state is zero."
+  - id: rnn-backward-block
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A one-number recurrent model has initial state $1$, state weight $w=2$, input weight $1$, zero bias and ReLU. The inputs are $-3$, $2$ and $0$, in order. Its loss $L$ is the squared error of the final state against target $3$. Find $\\partial L/\\partial w$ at $w=2$."
+    answer: 4
+    tolerance: { abs: 0.000001 }
+    solution: "The states after each input are $0$, $2$ and $4$, and the final loss slope is $2$. The last contribution is $2\\cdot2=4$. The middle use multiplies a zero state, and the first score is negative so ReLU blocks its slope."
+  - id: rnn-backward-loop
+    dimension: implementation
+    type: code_complete
+    role: practice
+    difficulty: 3
+    est_minutes: 1.5
+    prompt: "This Python loop walks backward through saved states of a one-number ReLU recurrent network. Here q is the loss slope for the current score, g is the loss slope for the current state, and dw holds the weight slope so far. Complete the expression for the contribution of the current use of the state weight. Write q first."
+    code: |
+      states = [0, 2, 5]
+      w = 2
+      g = 4
+      dw = 0
+      for t in range(2, 0, -1):
+          q = g if states[t] > 0 else 0
+          dw += ____
+          g = w * q
+    accept:
+      ["q * states[t - 1]", "q * (states[t - 1])", "(q * states[t - 1])", "(q * (states[t - 1]))"]
+    solution: "The current score used the weight to multiply `states[t - 1]`, so that previous state is the local derivative. Multiply it by `q` before adding the contribution to `dw`."
+  - id: rnn-backward-read
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: "This loop computes a loss slope for the shared state weight. Here states are saved from the forward pass, g starts at the final state's loss slope, q is the score's loss slope, and dw accumulates the weight contributions. What does it print?"
+    code: |
+      states = [1, 2, 3]
+      w = 3
+      g = -2
+      dw = 0
+      for t in range(2, 0, -1):
+          q = g if states[t] > 0 else 0
+          dw += q * states[t - 1]
+          g = w * q
+      print(dw)
+    answer: -10
+    tolerance: { abs: 0.000001 }
+    solution: "The last step contributes $(-2)\\cdot2=-4$ and passes back $-6$. The first step adds $(-6)\\cdot1=-6$, giving a total of $-10$."
+  - id: rnn-distance-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A recurrent network starts with a nonzero loss slope and passes it backward through many links, each with a local derivative of one half. What happens as the path gets longer?"
+    options:
+      - {
+          id: shrink,
+          text: "The slope's magnitude gets smaller toward earlier states.",
+          correct: true,
+          feedback: "Every extra backward link halves the slope's magnitude once more.",
+        }
+      - {
+          id: grow,
+          text: "The slope's magnitude gets larger toward earlier states.",
+          correct: false,
+          feedback: "Each backward link multiplies the slope by one half. It would grow if each factor were above one.",
+        }
+      - {
+          id: same,
+          text: "The slope's magnitude stays the same at earlier states.",
+          correct: false,
+          feedback: "A factor with magnitude one would preserve the magnitude; these factors have magnitude one half.",
+        }
+    solution: "The slope is halved on each link, so the contribution tends to zero as the path grows longer."
+  - id: rnn-distance-why
+    dimension: conceptual
+    type: mc
+    role: practice
+    lesson_only: true
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "In the example that starts at the fourth state's loss slope, why does the first state's loss slope stay at one when the state weight is one?"
+    options:
+      - { id: product, text: "Every backward link multiplies the slope by one.", correct: true }
+      - {
+          id: direct,
+          text: "The loss reads the first state directly.",
+          correct: false,
+          feedback: "We started at the fourth state's slope. The first state receives its slope through the intervening links.",
+        }
+      - {
+          id: short,
+          text: "Only one backward link is used in the calculation.",
+          correct: false,
+          feedback: "There are three links between the fourth and first states. Each applies the same local derivative.",
+        }
+    solution: "All three local derivatives are one, so their product is one and the arriving slope stays at one."
+  - id: rnn-distance-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A recurrent network uses one-number states, multiplies the previous state by ${{= w }}$, and adds the current input. It has no nonlinear activation and only the last state feeds the loss. The loss slope there is $3$. What loss slope reaches the state ${{= k }}$ links earlier? Round only at the end if needed, to six significant figures."
+    params:
+      w: { min: 2, max: 3 }
+      k: { min: 3, max: 6 }
+    answer_expr: "3 * w ^ k"
+    tolerance: { abs: 0.000001 }
+    solution: "Each link multiplies the arriving slope by ${{= w }}$. Across ${{= k }}$ links we get $3\\cdot{{= w }}^{ {{= k }} }={{= 3 * w ^ k }}$."
+  - id: rnn-distance-half
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A recurrent model forms each one-number state by adding its input to half of the previous state, with no nonlinear activation. Only the state after the fifth input feeds the loss, and the loss slope there is $8$. What loss slope reaches the state after the first input?"
+    answer: 0.5
+    tolerance: { abs: 0.000001 }
+    solution: "There are four backward links from the fifth state to the first state. Multiplying the slope by one half on each gives $8(1/2)^4=1/2$."
+  - id: rnn-distance-truncate
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 1.5
+    prompt: "A text model processes the first six words of a message in two chunks of three words. It carries the state between chunks and uses truncated backpropagation through time. Which statement describes what happens to the state after word three?"
+    options:
+      - {
+          id: both,
+          text: "Word four's update uses that state, and the backward path from word six stops at the chunk boundary.",
+          correct: true,
+        }
+      - {
+          id: reset,
+          text: "Word four starts from a fresh state, and the backward path from word six stops at the chunk boundary.",
+          correct: false,
+          feedback: "The backward path stops at the boundary, but the forward pass still carries the state across that boundary.",
+        }
+      - {
+          id: full,
+          text: "Word four's update uses that state, and the backward path from word six continues through word three's update.",
+          correct: false,
+          feedback: "That would let the loss send a slope across chunks. Truncation cuts that backward path at the boundary.",
+        }
+    solution: "The new chunk starts from the state of the previous chunk. Loss in the new chunk does not send a slope back through updates that produced that state."
+  - id: rnn-distance-variable
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 1.5
+    prompt: "A text model has one-number states. On the backward path from the fourth state to the first, the local derivatives (from latest to earliest) are $2$, $1/4$ and $1/2$. The loss reads only the fourth state and its slope there is $12$. What is the loss slope for the first state?"
+    answer: 3
+    tolerance: { abs: 0.000001 }
+    solution: "Multiply by the local derivative on each link. The slope goes from $12$ to $24$, then to $6$, and finally to $3$."
+  - id: rnn-review-clipping
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A recurrent text model sometimes takes oversized parameter steps and rarely learns from distant words. What can scaling down gradients above a chosen length address directly?"
+    options:
+      - {
+          id: large,
+          text: "It limits oversized steps, while distant contributions can stay small.",
+          correct: true,
+        }
+      - {
+          id: small,
+          text: "It strengthens distant contributions, while oversized steps can continue.",
+          correct: false,
+          feedback: "Scaling down a large gradient does not strengthen the small contributions within it.",
+        }
+      - {
+          id: both,
+          text: "It limits oversized steps and restores the strength of distant contributions.",
+          correct: false,
+          feedback: "The scaling can limit the largest steps, but it does not recover the signal lost over long backward paths.",
+        }
+    solution: "Gradient clipping can make a large gradient smaller. It does not undo the multiplication that weakened a distant contribution."
+  - id: rnn-review-backward-math
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A model has one-number ReLU states, with initial state $2$, shared state weight $w=1$, input weight $1$ and zero bias. The inputs are $1$ and $-1$ in order. The loss $L$ is squared error of the final state against target $4$. Find $\\partial L/\\partial w$ at $w=1$."
+    answer: -20
+    tolerance: { abs: 0.000001 }
+    solution: "The two states are $3$ and $2$, so the loss slope starts at $-4$ and ReLU passes it through at both steps. The two contributions are $(-4)\\cdot3$ and $(-4)\\cdot2$, which sum to $-20$."
+  - id: rnn-review-swap
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A team uses the last state of a recurrent model to summarise the order of events in a log. Someone suggests shuffling each log before running the model. Why could that change the last state?"
+    options:
+      - {
+          id: context,
+          text: "An event could arrive when the preceding state is different.",
+          correct: true,
+        }
+      - {
+          id: count,
+          text: "Shuffling could change the number of updates the model runs.",
+          correct: false,
+          feedback: "Shuffling keeps every event, so the network still runs the same number of updates.",
+        }
+      - {
+          id: weight,
+          text: "An event could move to a position with different weights.",
+          correct: false,
+          feedback: "The update uses the same weights at each position. Moving an event changes the sequence of inputs to that update.",
+        }
+    solution: "Each event is combined with the state produced by the events before it. Changing the order can change those intermediate states and the last state."
+  - id: rnn-review-distance-math
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 3
+    est_minutes: 1.5
+    prompt: "A one-number state update multiplies its previous state by $3$ and adds the current input, with no nonlinear activation. Only the state after step six feeds the loss. How many times as large is the loss slope's magnitude at the state after step two as it is at the state after step four? Assume the loss slope at step six is nonzero."
+    answer: 9
+    tolerance: { abs: 0.000001 }
+    solution: "Both slopes share the path back to step four, and the path to step two has two extra links. Each extra link multiplies the slope by $3$, so the magnitude is $3^2=9$ times as large."
+  - id: rnn-review-state-code
+    dimension: implementation
+    type: code_read
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: "This model tracks a hidden state for a stream of app activity. The list inputs contains the measurements in order and h is the state. What number does the model print?"
+    code: |
+      inputs = [2, -5, 4]
+      h = 0
+      for x in inputs:
+          h = max(0, 2 * h + x + 1)
+      print(h)
+    answer: 9
+    tolerance: { abs: 0.000001 }
+    solution: "The first input gives state $3$. The next score is $2\\cdot3-5+1=2$, so the last score is $2\\cdot2+4+1=9$ and ReLU passes it through."
+  - id: rnn-review-backward-code
+    dimension: implementation
+    type: code_read
+    role: review
+    difficulty: 3
+    est_minutes: 1.5
+    prompt: "A one-number ReLU recurrent network has saved its initial state and three later states in states. Only the last state feeds the loss. The variable g starts at its loss slope, and q is the loss slope for the current score. What loss slope for the first state does the loop print?"
+    code: |
+      states = [1, 3, 0, 2]
+      w = 2
+      g = 5
+      for t in range(3, 1, -1):
+          q = g if states[t] > 0 else 0
+          g = w * q
+      print(g)
+    answer: 0
+    tolerance: { abs: 0.000001 }
+    solution: "The third state passes a slope of $10$ to the second state. At the second state ReLU blocks that slope, so the first state receives zero."
+  - id: rnn-explain
+    dimension: conceptual
+    type: explain
+    role: core
+    difficulty: 2
+    est_minutes: 2
+    prompt: "Describe how a recurrent neural network updates its state. Then explain how backpropagation through time finds the loss slope for a shared state weight and why the loss slope reaching an earlier state can become very small or very large."
+    rubric:
+      - {
+          id: forward,
+          criterion: "State that each update uses the previous state and the current input with the same parameters.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: backward,
+          criterion: "Explain that backpropagation through time works backward along the unrolled sequence to find loss slopes.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: add,
+          criterion: "Explain that the loss slope for the shared weight is the sum of its contributions from every time step.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: distance,
+          criterion: "Explain that a backward path multiplies the slope by one local derivative per link, so many factors with magnitudes below one can shrink the slope and many with magnitudes above one can grow it.",
+          weight: 1,
+          required: true,
+        }
+    exemplar: "Each update uses the previous state and the current input with the same weights and bias. Backpropagation through time works backward through the unrolled sequence and adds the contributions from all uses of the shared weight. On the way to an earlier state, each link multiplies the slope by its local derivative. If those factors all have magnitude one half, each link halves the slope. If they all have magnitude two, each link doubles it."
+  - id: rnn-recall-state-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: rnns-state
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, what two inputs does a recurrent network's state update use, and what stays the same about that update across a sequence?"
+    rubric:
+      - {
+          id: inputs,
+          criterion: "Name the current input and the previous hidden state as inputs to the update.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: shared,
+          criterion: "Explain that every position uses the same update rule and parameters.",
+          weight: 1,
+          required: true,
+        }
+    exemplar: "Each update reads the current input and the previous hidden state. It uses the same rule and parameters at every position."
+  - id: rnn-recall-state-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: rnns-state
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which computation lets an earlier word affect the state reached when a later word is read?"
+    options:
+      - { id: state, text: "Feeding the previous hidden state into each update.", correct: true }
+      - {
+          id: batch,
+          text: "Processing each word as its own row in a batch.",
+          correct: false,
+          feedback: "A batch uses the same weights across its rows, but each row is processed independently. The connection here is between successive states.",
+        }
+      - {
+          id: activation,
+          text: "Applying an activation separately to each word's weighted input.",
+          correct: false,
+          feedback: "Applying an activation to a word on its own only uses that word. The recurrent update also uses the state produced earlier.",
+        }
+    solution: "Each hidden state can carry some information from earlier inputs and pass it to the next update."
+  - id: rnn-recall-state-formula
+    dimension: math
+    type: expression
+    role: recall
+    knowledge_point: rnns-state
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Write the score before activation for a one-number recurrent state. The previous state is h, its weight is w, the current input is x, its weight is u, and the bias is b. Use * for multiplication."
+    answer: "w*h + u*x + b"
+    variables: { w: [-3, 3], h: [-3, 3], u: [-3, 3], x: [-3, 3], b: [-3, 3] }
+    solution: "Weight the old state and the current input separately, then add the bias to their sum."
+  - id: rnn-recall-backward-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: rnns-backward
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, what graph does backpropagation through time work backward through, and how does it combine the contributions to a shared weight's loss slope?"
+    rubric:
+      - {
+          id: graph,
+          criterion: "Explain that backpropagation works backward through the network unrolled over the input sequence.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: contributions,
+          criterion: "State that the contributions from all uses of the shared weight are added.",
+          weight: 1,
+          required: true,
+        }
+    exemplar: "It runs backpropagation over the graph with one update per time step. The loss slope for a shared weight is the sum of the contributions from all uses of that weight."
+  - id: rnn-recall-backward-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: rnns-backward
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A model reads a whole message and makes a prediction only at the end. Which calculation sends the loss slope from that prediction to earlier hidden states?"
+    options:
+      - {
+          id: reverse,
+          text: "Backpropagation through the network unrolled over the message.",
+          correct: true,
+        }
+      - {
+          id: forward,
+          text: "A forward pass through the network unrolled over the message.",
+          correct: false,
+          feedback: "The forward pass sends states toward the prediction. Backpropagation carries slopes in the opposite direction.",
+        }
+      - {
+          id: batch,
+          text: "Adding weight contributions across independent messages in a batch.",
+          correct: false,
+          feedback: "Adding across a batch combines parameter contributions from separate examples. The earlier states here belong to the same example.",
+        }
+    solution: "Backpropagation through time follows the connections between consecutive states backward from the loss."
+  - id: rnn-recall-backward-formula
+    dimension: math
+    type: expression
+    role: recall
+    knowledge_point: rnns-backward
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "In a one-number ReLU recurrent network, q is the current score's loss slope after the ReLU derivative has been applied. The state weight is w. Write the loss slope passed to the previous state by this update. Use * for multiplication."
+    answer: "w*q"
+    variables: { w: [-3, 3], q: [-5, 5] }
+    solution: "The score changes at rate w with the previous state. The backward step multiplies q by that local derivative."
+  - id: rnn-recall-distance-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: rnns-distance
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, say what happens to the loss slope along a long backward path when gradients vanish and when they explode."
+    rubric:
+      - {
+          id: shrink,
+          criterion: "Explain that vanishing gradients shrink toward zero over many time steps.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: grow,
+          criterion: "Explain that exploding gradients grow very large over many time steps.",
+          weight: 1,
+          required: true,
+        }
+    exemplar: "With vanishing gradients the contribution to the loss slope shrinks toward zero as it passes through many steps. With exploding gradients that contribution grows very large."
+  - id: rnn-recall-distance-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: rnns-distance
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which change limits the part of the sequence that a loss can send a backward signal through?"
+    options:
+      - {
+          id: truncate,
+          text: "Truncating backpropagation at the sequence chunk boundaries.",
+          correct: true,
+        }
+      - {
+          id: clip,
+          text: "Clipping a gradient when its length is excessive.",
+          correct: false,
+          feedback: "Clipping scales the gradient. Truncation changes which backward paths are included.",
+        }
+      - {
+          id: start,
+          text: "Choosing a zero state before the first input.",
+          correct: false,
+          feedback: "That sets a starting value for the forward pass. It does not impose a boundary partway through the sequence.",
+        }
+    solution: "Truncated backpropagation cuts backward paths at the boundary while carrying the state forward."
+  - id: rnn-recall-distance-formula
+    dimension: math
+    type: expression
+    role: recall
+    knowledge_point: rnns-distance
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A one-number recurrent update multiplies the previous state by w and adds the current input, with no nonlinear activation. The later state's loss slope is g and no other state feeds the loss directly. Write the loss slope that reaches a state exactly three links earlier. Use * for multiplication and ^ for powers."
+    answer: "g*w^3"
+    variables: { w: [-3, 3], g: [-4, 4] }
+    solution: "The three links each multiply the arriving slope by w, so the earlier slope is the later slope times the third power of w."

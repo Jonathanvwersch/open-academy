@@ -4,30 +4,30 @@ objective: |
   **Goal:** describe deterministic and stochastic policies, compute a discounted return, and explain how the discount changes the weight of later rewards.
 recap:
   - concept: mdp
-    text: "A Markov decision process (MDP) describes a task through states, actions, transitions, rewards and a discount factor. A state is the current situation, an action is a choice, and reward $r_{t+1}$ scores that step."
+    text: "In a Markov decision process (MDP), the current state and action give the joint probabilities of the next state and reward. The reward $r_{t+1}$ arrives after the action at time $t$."
 where_this_fits: |
   ### What are policies and returns?
 
-  A policy is a rule for choosing actions. A return is a score made by adding the rewards still to come. Together they let us compare behaviour over a sequence of choices.
-
-  Useful rewards can arrive several steps after a choice, so the return scores the rewards still to come. The discount factor controls how much each later reward counts.
+  A **policy** tells an **agent**, the program making decisions, which move to try in each state. A **discounted return** scores the rewards still to come in one play of the game. You can make an equal reward count for more when it arrives sooner, or count all rewards equally if timing doesn't matter.
 knowledge_points:
   - id: pr-choose-actions
     key_prereqs: [probability-basics, mdp]
     title: Choose actions in each state
     tldr: |
-      - A policy is the robot's rule for which action to take in each state.
+      - A policy is the decision maker's rule for which action to take in each state.
       - The rule can always pick the same action, or give each action a chance of being picked.
       - In each state those chances add up to one, and they say how often each action is chosen.
     explain: |
-      ### A rule for the robot
+      ### A rule for choosing moves
 
-      We now need a rule for choosing an action. Imagine a robot that starts in cell 1 of a corridor with four cells, numbered 1 to 4 from left to right. Its state is its cell, and its actions are left and right. A move into a wall leaves it in place. A step that reaches cell 4 earns $+10$ and ends the trip. Every other step, including a wall bump, earns $-1$.
+      The policies here choose an action using only the current state, not how the agent got there. A **deterministic policy** always chooses the same action in the same state. In other words, its choice has probability $1$.
 
-      The picture shows one possible rule: choose right in cells 1, 2 and 3. Each blue arrow starts in the cell where the choice is made and points toward the next cell. There are no choices after reaching cell 4.
+      In our four-tile game, the program making decisions is the **agent**, and the piece it moves is the character. The character starts on tile 1 and can move left or right. A wall immediately left of tile 1 keeps a left move there in place. Entering the exit on tile 4 gives $+10$ and ends the **episode**, one complete play from start to finish. Other moves cost $1$ point.
+
+      The picture shows one possible rule: choose right on tiles 1, 2 and 3. Each blue arrow starts in the tile where the choice is made and points toward the next tile. There are no choices after reaching tile 4.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 140" aria-label="Four corridor cells, 1 to 4, from left to right. The robot starts in cell 1. Blue arrows choose right from 1 to 2, 2 to 3, and 3 to 4. Cell 4 ends the trip.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 140" aria-label="A game level with four tiles numbered 1 to 4 from left to right. The character starts on tile 1. Blue arrows show right moves from 1 to 2, 2 to 3, and 3 to the exit at tile 4.">
       <defs><marker id="pr-right" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3b82f6"/></marker></defs>
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" fill="#171717">
       <path d="M40 35 H440 V95 H40 Z M140 35 V95 M240 35 V95 M340 35 V95" fill="#d4d4d4" fill-opacity="0" stroke="#d4d4d4" stroke-width="2"/>
@@ -39,17 +39,17 @@ knowledge_points:
       </g></svg>
       ```
 
-      A **policy** specifies how to choose an action in each state. A **deterministic policy** always chooses the same action when given the same state. We write its chosen action as $\pi(s)$, read "pi of s", where $s$ is the state. For the pictured rule,
+      For a deterministic policy, we write its chosen action as $\pi(s)$, read "pi of s", where $s$ is the state. For the pictured rule,
 
       $$\pi(1)=\pi(2)=\pi(3)=\text{right}.$$
 
       ### Allowing random choices
 
-      A **stochastic policy** assigns a probability to each action in a state. A deterministic rule is the special case that puts probability $1$ on one action. We keep the symbol $\pi$, with both the action and state inside the parentheses:
+      A **stochastic policy** can give more than one action a positive probability in the same state. We still call the policy $\pi$, but now $\pi(a\mid s)$ is a probability and the bar means “given”:
 
       $$\pi(a\mid s)=\text{probability of choosing action }a\text{ in state }s.$$
 
-      Read $\pi(\text{right}\mid2)$ as "the probability of choosing right when in cell 2". Each action's probability lies between $0$ and $1$. Add the probabilities for all available actions to get $1$. Here are three possible rules for cell 2:
+      Read $\pi(\text{right}\mid2)$ as "the probability of choosing right when on tile 2". Each action's probability lies between $0$ and $1$. Add the probabilities for all available actions to get $1$. Here are three possible rules for tile 2:
 
       | Rule | Left | Right |
       | --- | --- | --- |
@@ -57,19 +57,18 @@ knowledge_points:
       | Usually right | 0.2 | 0.8 |
       | Either equally | 0.5 | 0.5 |
 
-      Random choices can take the robot from cell 1 to 2, back to 1, then to 2 again. Trying different actions lets us compare the rewards they earn.
+      If left and right are equally likely at every non-exit tile, one run can go from tile 1 to 2, back to 1, then to 2 again. Another might move straight to the exit.
 
-      Be careful not to read $\pi(\text{right}\mid2)=0.8$ as the chance that a chosen move succeeds. It is the probability of choosing right. In this corridor, choosing right from cell 2 always reaches cell 3.
+      If tile 2 were icy, a chosen right move could slip. That would be a transition probability set by the game for a choice already made. Here, $0.8$ is the chance the agent chooses right, and once chosen, the move always works.
     worked: |
-      Let's verify the "usually right" policy in cell 2 and describe what its probabilities mean.
+      Let's use the right-move probability to find the left-move probability on tile 2.
 
       1. **Check the left probability.** Left and right are the only choices, so their probabilities must add to one.
          $$\pi(\text{left}\mid2)=1-0.8=0.2.$$
 
-      2. **Follow a chosen action.** If the robot chooses right, it moves one cell to the right.
-         $$\text{next cell}=2+1=3.$$
+      2. **Compare choosing right with reaching tile 3.** The policy chooses right on about 80 of 100 visits to tile 2. On every one of those right moves, the character reaches tile 3.
 
-      This policy is stochastic because both left and right have a chance of being chosen. Once it chooses an action in this corridor, the resulting movement is certain.
+      The policy's choice is random, but once it chooses, the game always moves the character to the same destination for that choice.
     problems:
       - pr-policy-basics
       - pr-policy-self
@@ -81,24 +80,24 @@ knowledge_points:
       - pr-policy-new
   - id: pr-add-rewards
     key_prereqs: [mdp]
-    title: Add the rewards from a trip
+    title: Score the rewards still to come
     tldr: |
       - A return is a score for the rewards still to come on a trip.
-      - The next reward counts in full, and each reward after it counts a bit less than the one before.
+      - The next reward gets full weight, and the discount factor sets the weight for each later reward.
       - Adding them up gives the return, and rewards that have already arrived are left out.
     explain: |
       ### Rewards arrive after actions
 
-      A policy tells our robot how to choose actions. Let's score the trip produced by three right moves, using the rewards that arrive after each action.
+      Let's score three right moves from tile 1. Reaching tiles 2 and 3 costs a point each. The last move reaches the exit at tile 4 and pays $+10$.
 
-      An **episode** is one complete trip. It starts at time $t=0$. Each action advances time by one. After $T$ actions, the episode ends at time $T$. We label rewards by their arrival time, so the action at time $0$ earns reward $r_1$ at time $1$. Let's follow three right moves on the timeline. This episode has $T=3$.
+      An episode starts at time $t=0$, and each action advances time by one. The capital $T$ labels the final time, which is $3$ here. Rewards appear between tiles in the picture because the moves earn them. We number them by where the arrow ends: $r_1$ arrives at time $1$ after the first move.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 135" aria-label="A trip with states at times 0, 1, 2 and 3: cells 1, 2, 3 and 4. Three right moves earn rewards r1=-1, r2=-1 and r3=+10. The episode ends at T=3.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 135" aria-label="A game run at times 0, 1, 2 and 3: the character starts on tile 1 and moves through tiles 2 and 3 to the exit at tile 4. The three right moves earn rewards r1=-1, r2=-1 and r3=+10. The episode ends at T=3.">
       <defs><marker id="pr-time" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3b82f6"/></marker></defs>
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" fill="#171717" text-anchor="middle">
       <text x="60" y="25">t = 0</text><text x="180" y="25">t = 1</text><text x="300" y="25">t = 2</text><text x="420" y="25">T = 3</text>
-      <text x="60" y="57">cell 1</text><text x="180" y="57">cell 2</text><text x="300" y="57">cell 3</text><text x="420" y="57">cell 4</text>
+      <text x="60" y="57">tile 1</text><text x="180" y="57">tile 2</text><text x="300" y="57">tile 3</text><text x="420" y="57">tile 4</text>
       <path d="M60 75 H172" stroke="#3b82f6" stroke-width="2" marker-end="url(#pr-time)"/>
       <path d="M180 75 H292" stroke="#3b82f6" stroke-width="2" marker-end="url(#pr-time)"/>
       <path d="M300 75 H412" stroke="#3b82f6" stroke-width="2" marker-end="url(#pr-time)"/>
@@ -109,28 +108,28 @@ knowledge_points:
 
       ### A score for the remaining trip
 
-      The **discounted return** adds the rewards still to come, each multiplied by a **weight** that sets how much it counts. At time $t$, we write it $G_t$ and start with $r_{t+1}$ from the action at time $t$. Rewards up to $r_t$ have already arrived and are left out. The discount factor $\gamma$ (gamma) sets these weights.
+      The **discounted return** adds the rewards still to come, each multiplied by a **weight** that sets how much it counts. The letter $G$ stands for return; $G_t$ means the return as of time $t$. Count the reward from the next move, $r_{t+1}$, and those after it. Leave out rewards that have already arrived.
 
-      The next reward gets weight $1$, the following reward gets $\gamma$, and the one after that gets $\gamma^2$. For our three moves this gives
+      We pick a **discount factor** $\gamma$ (gamma) to say how much weight a reward keeps for each extra step of waiting. The next reward has weight $1$, with no extra wait. Multiply the weight by $\gamma$ for every extra step, so the third reward gets $\gamma$ twice. For our three moves this gives
 
       $$G_0=r_1+\gamma r_2+\gamma^2r_3.$$
 
-      For this example, we choose $\gamma=0.9$. Each extra step of delay multiplies a reward's weight by another $0.9$.
+      We'll use $\gamma=0.9$ so a reward keeps 90 percent of its weight per extra step. Use a factor closer to $1$ when distant rewards should count more.
 
       For any finite episode ending at time $T$, the return at an earlier time is
 
       $$G_t=r_{t+1}+\gamma r_{t+2}+\gamma^2r_{t+3}+\dots.$$
 
-      Here $r_{t+1}$ is the reward from the action at time $t$. Each later reward gets one more factor of $\gamma$. Stop after the term containing the final reward $r_T$. At time $T$, reward $r_T$ has already arrived. No rewards remain, so $G_T=0$.
+      The dots mean to carry on in the same pattern until you add the final reward $r_T$ with its weight. By time $T$ even that reward has arrived. Nothing is left to count, so $G_T=0$.
 
-      ### Score the remaining rewards
+      ### Score what remains after one move
 
-      After the first move, $G_1$ includes only the last two rewards. Be careful not to discount the first reward of a return. Even when the episode is already underway, the next reward gets weight $1$. Then use $\gamma$, $\gamma^2$ and so on for the later rewards.
+      After the first move, $G_1$ includes only the last two rewards. Now $r_2$ is the next reward, so it gets weight $1$ and $r_3$ gets weight $\gamma$.
     worked: |
-      Let's score the corridor trip at its start, then score what remains after one move. Its rewards are $r_1=-1$, $r_2=-1$, $r_3=10$, and we use $\gamma=0.9$.
+      Let's score the game run at its start, then score what remains after one move. Its rewards are $r_1=-1$, $r_2=-1$, $r_3=10$, and we use $\gamma=0.9$.
 
-      1. **Assign weights from the start.** The goal reward arrives on the third action, two steps later than the next reward.
-         $$(1,\gamma,\gamma^2)=(1,0.9,0.81).$$
+      1. **Assign weights from the start.** The first two weights are $1$ and $0.9$. The exit pays two steps after the first reward, so its weight is
+         $$\gamma^2=0.9^2=0.81.$$
 
       2. **Add the weighted rewards.** Each reward keeps its sign when we multiply by its weight.
          $$
@@ -150,7 +149,7 @@ knowledge_points:
          \end{aligned}
          $$
 
-      $G_1$ is larger because the first cost has already happened and the goal is closer. $G_0$ starts before the first action, while $G_1$ starts before the second action. This lets us score what remains of a trip as the robot moves. At the end, $G_3=0$ because no rewards remain.
+      $G_1$ is larger because the first cost has already happened and the goal is closer. $G_0$ starts before the first action, while $G_1$ starts before the second action. This lets us score what remains of a trip as the character moves. At the end, $G_3=0$ because no rewards remain.
     problems:
       - pr-return-basics
       - pr-return-self
@@ -162,22 +161,22 @@ knowledge_points:
       - pr-return-new
   - id: pr-weight-delay
     key_prereqs: [mdp]
-    title: Choose how much delay matters
+    title: Compare smaller and larger discount factors
     tldr: |
       - The discount factor sets how much a reward counts for each step it is delayed.
       - Raising it gives distant gains and penalties more weight, so the score can rise or fall.
       - For constant rewards forever, a discount below one gives a finite total.
-      - One trip's score can't judge a random policy, since it can take many trips.
+      - Random choices can produce many trips. One score doesn't tell you how the policy usually does.
     explain: |
       ### The same trip with different weights
 
-      Changing the discount factor lets us score the same trip in different ways. Keep the three rewards $-1$, $-1$, then $+10$ fixed as we change $\gamma$.
+      To see when the exit reward outweighs the cost of reaching it, score the same three rewards, $-1$, $-1$, then $+10$, at different discount factors.
 
-      The **discount factor** $\gamma$ controls the weight given to each extra step of delay. It lies between $0$ and $1$, including both ends. The first three weights are
+      We can set $\gamma$ anywhere from $0$ to $1$. The first three weights are
 
       $$1,\quad\gamma,\quad\gamma^2.$$
 
-      Compare three values of $\gamma$:
+      The weights in each row are listed in the order the rewards arrive:
 
       | $\gamma$ | Weights | $G_0$ |
       | --- | --- | --- |
@@ -189,33 +188,30 @@ knowledge_points:
 
       ### Delayed gains and penalties
 
-      For $0<\gamma<1$, the same positive reward counts for more when it arrives sooner.
+      A larger factor can lower a score when the delayed reward is negative. In a different level, count $0$ for the move from tile 1 to 2 and $-10$ for entering a trap on tile 3, which ends the run.
+      $$
+      G_0=0+0.5(-10)=-5 \qquad\text{with the smaller factor}.
+      $$
+      $$
+      G_0=0+0.9(-10)=-9 \qquad\text{with the larger factor}.
+      $$
 
-      Discounting also reduces the weight of delayed penalties. Be careful not to assume that raising $\gamma$ always raises a return. Imagine a two-action game. Its first action earns $0$. Its second earns $-10$ and ends the game. Weight that penalty to compare the starting returns:
+      ### What one run can tell you about a policy
+
+      Back in the original game, suppose left and right each have probability $0.5$ at every non-exit tile. Three right moves give a return of $6.2$ at $\gamma=0.9$. A left move at the start costs $1$ point and leaves the character on tile 1. If it then goes right three times, each reward in that suffix gets one additional factor of $0.9$:
       $$
       \begin{aligned}
-      G_0&=0+0.5(-10) &&\text{use the smaller discount factor}\\
-      &=0-5 &&\text{weight the penalty}\\
-      &=-5 &&\text{add}\\
-      G_0&=0+0.9(-10) &&\text{use the larger discount factor}\\
-      &=0-9 &&\text{weight the penalty}\\
-      &=-9 &&\text{add}
-      \end{aligned}
-      $$
-
-      ### Limitations
-
-      A single trip's return gives limited evidence about a policy. Suppose left and right each have probability $0.5$ in cells 1 to 3. With $\gamma=0.9$, three rights give return $6.2$. A left wall bump followed by three rights adds a cost and delays those rewards:
-      $$
-      \begin{aligned}
-      G_0&=-1+0.9(6.2) &&\text{add the bump and discount the rest}\\
+      G_0&=-1+0.9[-1+0.9(-1)+0.9^2(10)] &&\text{give each delayed reward an extra factor}\\
+      &=-1+0.9(6.2) &&\text{reuse the score of the three rights}\\
       &=-1+5.58 &&\text{multiply}\\
       &=4.58 &&\text{add}
       \end{aligned}
       $$
-      Both trips can occur under this policy. Judging it requires their chances too.
+      These are two of many possible runs. Neither alone tells you how the random policy performs on average.
 
-      We use $\gamma=1$ only for finite episodes here. A robot patrolling forever for $+1$ per step has an ever-growing total at $\gamma=1$. Its weights form a **geometric series**: each term is the one before times $\gamma$. For $0\leq\gamma<1$, call its total $S$:
+      ### Discounting a run that never ends
+
+      A policy that always moves left stays against the starting wall and never reaches the exit. It loses $1$ per move, so at $\gamma=1$ the losses grow without bound. For $\gamma<1$, the weights form a **geometric series**, a sum where each term is the previous one times $\gamma$. The running total approaches a finite number because successive weights get smaller by the same factor.
 
       $$
       \begin{aligned}
@@ -227,36 +223,36 @@ knowledge_points:
       \end{aligned}
       $$
 
-      The patrol's return at $\gamma=0.9$ is $1/(1-0.9)=10$. Earning $-1$ each step instead gives $-10$.
+      At $\gamma=0.9$ the weights add to $10$. Each move pays $-1$, so the return is $-10$.
     worked: |
-      Let's compare how much the end reward adds to our three-move corridor return at $\gamma=0.5$ and $\gamma=0.9$.
+      To see the other side of the trade-off, go back to a run with a delayed gain: three right moves to the exit. See how the two factors used for the trap score this run instead.
 
-      1. **Find its delay.** Two rewards come before the end reward, so its contribution uses two factors of the discount.
-         $$\text{end reward contribution}=\gamma^2\times10.$$
+      1. **Find the exit reward's delay.** Two rewards come before it, so its contribution uses two factors of the discount.
+         $$\text{exit reward contribution}=\gamma^2\times10.$$
 
-      2. **Score with the smaller factor.** At $\gamma=0.5$, the goal's contribution is $2.5$, and we include the two step costs.
+      2. **Score with the smaller factor.** With $\gamma=0.5$, the weighted exit reward is $2.5$. Include both $-1$ rewards earned before it.
          $$
          \begin{aligned}
          G_0&=(-1)+0.5(-1)+0.5^2(10) &&\text{insert rewards and weights}\\
          &=(-1)+0.5(-1)+0.25(10) &&\text{square the discount}\\
-         &=-1-0.5+0.25(10) &&\text{weight the step cost}\\
-         &=-1-0.5+2.5 &&\text{weight the goal reward}\\
+         &=-1-0.5+0.25(10) &&\text{weight the second reward}\\
+         &=-1-0.5+2.5 &&\text{weight the exit reward}\\
          &=1 &&\text{add the contributions}
          \end{aligned}
          $$
 
-      3. **Score with the usual factor.** At $\gamma=0.9$, the goal's contribution is $8.1$.
+      3. **Score with the larger factor.** At $\gamma=0.9$, the exit reward contributes $8.1$.
          $$
          \begin{aligned}
          G_0&=(-1)+0.9(-1)+0.9^2(10) &&\text{insert rewards and weights}\\
          &=(-1)+0.9(-1)+0.81(10) &&\text{square the discount}\\
-         &=-1-0.9+0.81(10) &&\text{weight the step cost}\\
-         &=-1-0.9+8.1 &&\text{weight the goal reward}\\
+         &=-1-0.9+0.81(10) &&\text{weight the second reward}\\
+         &=-1-0.9+8.1 &&\text{weight the exit reward}\\
          &=6.2 &&\text{add the contributions}
          \end{aligned}
          $$
 
-      The trip earned the same rewards both times. The larger $\gamma$ gave the delayed goal more weight in its score.
+      The trip earned the same rewards both times. The larger $\gamma$ gave the delayed exit reward more weight.
     problems:
       - pr-discount-basics
       - pr-discount-self
@@ -272,8 +268,8 @@ knowledge_points:
 final: pr-explain-trip
 summary: |
   - A deterministic policy $\pi(s)$ picks one action in each state. A stochastic policy $\pi(a\mid s)$ assigns action probabilities that add to $1$.
-  - A return adds rewards from the current time onward, with weights $1,\gamma,\gamma^2,\dots$: $G_t=r_{t+1}+\gamma r_{t+2}+\dots$ through the episode's end.
+  - A return starts with the next reward at full weight. In $G_t=r_{t+1}+\gamma r_{t+2}+\dots$, each later reward gets one more factor of $\gamma$.
   - The discount $\gamma$ controls the weight of delay: $0$ counts only the next reward, while $1$ counts every reward fully in a finite episode.
-  - A return scores one episode. Judging a policy with random outcomes requires considering the possible episodes and how often they occur.
+  - A return scores one episode. When a policy chooses randomly, consider the possible episodes and how often they occur to judge its performance.
 
   **Next:** Value functions use the possible returns under a policy to describe how promising a state or an action is.
