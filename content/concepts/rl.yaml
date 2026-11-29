@@ -81,24 +81,17 @@ concepts:
   - {
       id: deep-q-learning,
       title: Deep Q-learning,
-      description: "Replacing the Q-table with a neural network: experience replay, target networks and why naive function approximation diverges (DQN, 2015).",
+      description: "Replacing the Q-table with a neural network: experience replay, target networks and the risk of divergence (DQN, 2015).",
       difficulty: 4,
       est_minutes: 30,
       goal_weight: 2,
       dimensions: [conceptual, implementation],
-      prereqs: [{ id: q-learning }, { id: exploration }, { id: pytorch-basics }],
-      encompassings:
-        [
-          { id: q-learning, weight: 0.18 },
-          { id: exploration, weight: 0.01 },
-          { id: pytorch-basics, weight: 0.05 },
-          { id: gradient-descent, weight: 0.04 },
-          { id: loss-functions, weight: 0.03 },
-        ],
+      prereqs: [{ id: q-learning }, { id: exploration }],
+      encompassings: [{ id: q-learning, weight: 0.18 }, { id: exploration, weight: 0.01 }],
       objectives:
         [
           {
-            text: "Explain why experience replay and a target network stabilise deep Q-learning",
+            text: "Explain how experience replay and a target network help stabilise DQN",
             dimension: conceptual,
           },
           {
