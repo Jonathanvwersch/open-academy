@@ -17,9 +17,9 @@ knowledge_points:
     title: "Measure how data columns vary together"
 
     tldr: |
-      - Each column of a data table is a feature. Start by subtracting each feature's mean, so the data sits around the origin.
-      - Covariance measures whether two features tend to rise and fall together.
-      - The covariance matrix holds the covariance of every pair of features in one table, with each feature's variance down the diagonal.
+      - Start by subtracting each column's mean, so the data sits around the origin.
+      - Covariance measures whether two columns tend to rise and fall together.
+      - The covariance matrix holds the covariance of every pair of columns in one table, with each column's variance down the diagonal.
     explain: |
       ### Centring the data
 
