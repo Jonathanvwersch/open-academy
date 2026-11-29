@@ -1250,7 +1250,7 @@ exercises:
     role: review
     difficulty: 1
     est_minutes: 1
-    prompt: "`eigenvalues` holds the eigenvalues of a sample covariance matrix. Fill the blank so the code prints each component's proportion of variance explained, `[0.6, 0.3, 0.1]`."
+    prompt: "`eigenvalues` holds the eigenvalues of a sample covariance matrix. Fill the blank with an expression that uses `eigenvalues`, so the code prints each component's proportion of variance explained, `[0.6, 0.3, 0.1]`, for any list of eigenvalues."
     code: |
       eigenvalues = [6, 3, 1]
       total = ____
