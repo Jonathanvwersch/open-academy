@@ -378,7 +378,7 @@ exercises:
     role: "core"
     difficulty: 2
     est_minutes: 1
-    prompt: "You know the overall chance a message is spam and the filter's flag rates for spam and legitimate mail. Explain how to find the joint chance for each message type and a flag, the overall chance of a flag, and then the chance a flagged message is spam."
+    prompt: "You know the overall chance a message is spam and the filter's flag rates for spam and legitimate mail. Explain how to find the joint chance for each message type and a flag, the overall chance of a flag, and the chance a flagged message is spam. State when the division in the last step is possible."
     rubric:
       - id: point1
         criterion: "Explain that for each type you multiply its prior probability by its flag rate to get its joint probability with a flag."
@@ -562,7 +562,7 @@ exercises:
     knowledge_point: "bayes-conditional"
     difficulty: 1
     est_minutes: 1
-    prompt: "How do you compute the conditional probability that a request is slow given that it has an image? Name the probabilities in the numerator and denominator."
+    prompt: "How do you compute the conditional probability that a request is slow given that it has an image? Name the probabilities in the numerator and denominator, and state what must be true of the denominator."
     rubric:
       - id: point1
         criterion: "Name the joint chance of a slow request with an image as the numerator."
