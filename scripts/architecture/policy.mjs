@@ -157,10 +157,6 @@ export const sourceLineAllowlist = {
     max: 729,
     reason: 'Paper reading state and pagination share one reader view.',
   },
-  'apps/web/src/features/sessions/session-page.tsx': {
-    max: 1129,
-    reason: 'Session activity state and navigation remain coordinated in one route.',
-  },
   'apps/web/src/features/tutor/tutor-sidebar.tsx': {
     max: 1383,
     reason: 'Tutor interactions share the sidebar conversation and lesson state.',
