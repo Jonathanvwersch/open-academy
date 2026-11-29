@@ -946,3 +946,21 @@ terms:
   - \bGaussian KL\b
   introduced_by:
   - vaes
+- id: decision-tree-information-gain
+  label: Information gain from a tree split
+  match:
+  - \binformation gain\b
+  introduced_by:
+  - decision-trees
+- id: recursive-binary-splitting
+  label: Recursive binary splitting
+  match:
+  - \brecursive binary splitting\b
+  introduced_by:
+  - decision-trees
+- id: decision-tree-pruning
+  label: Tree pruning
+  match:
+  - \b(?:tree pruning|prun(?:e|es|ed|ing) (?:a |the )?(?:decision )?trees?)\b
+  introduced_by:
+  - decision-trees
