@@ -1256,11 +1256,5 @@ exercises:
       total = ____
       pve = [lam / total for lam in eigenvalues]
       print(pve)
-    accept:
-      [
-        "sum(eigenvalues)",
-        "sum(eigenvalues[:])",
-        "sum(eigenvalues, 0)",
-        "eigenvalues[0] + eigenvalues[1] + eigenvalues[2]",
-      ]
+    accept: ["sum(eigenvalues)", "sum(eigenvalues[:])", "sum(eigenvalues, 0)"]
     solution: The total variance is the sum of the eigenvalues, `sum(eigenvalues)`, which is $10$.
