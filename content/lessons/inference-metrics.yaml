@@ -106,7 +106,7 @@ knowledge_points:
     tldr: |
       - Users wait different lengths of time, and a few very slow waits can pull the average up.
       - Sorting the waits from fastest to slowest lets us read off a typical wait and a slow one.
-      - The p90 wait is a cutoff. At least 90% of the measured requests finished waiting by then.
+      - The 90th-percentile wait, or p90, is a cutoff. At least 90% of the measured requests finished waiting by then.
     explain: |
       ### Many requests, many different waits
 
@@ -144,11 +144,11 @@ knowledge_points:
 
       A **percentile** is a value at a chosen position in the sorted times. The 90th percentile, written **p90**, is 400 ms here. Nine of the ten requests waited that long or less. **p50** describes a typical wait, and **p99** describes the slow end. We call the slowest few requests the **tail**.
 
-      We'll use the nearest-rank rule. Sort the $n$ values from fastest to slowest. The $p$th percentile is the value at position $p\times n/100$, rounded up to a whole number. At least $p$% of the values are at or below it, and at most $(100-p)$% are strictly above it. Ties can put many requests exactly at that value, but still at most $(100-p)$% are strictly above it.
+      We'll use nearest rank because it picks an observed wait. Sort the $n$ waits, count positions from 1, then round $p\times n/100$ up to find the position of the $p$th percentile. At least $p$% of waits are at or below that cutoff, including any ties.
 
       ### Why the tail matters
 
-      A fast typical reply can coexist with much slower replies. Percentiles help expose those waits. A percentile describes only the requests you recorded, and future requests can go differently. Service operators often set latency targets such as "p90 TTFT under 500 ms". Measuring p99 well needs hundreds of requests or more.
+      A fast typical reply can coexist with much slower replies. The team running a server can set a target such as "p90 TTFT under 500 ms". With fewer than 100 observations, nearest-rank p99 is just the maximum. Measure many more requests to check whether a slow wait is typical of the tail.
     worked: |
       Let's summarise the ten times to first token from our chat assistant, sorted from fastest to slowest in milliseconds: 180, 190, 200, 200, 210, 220, 230, 250, 400 and 1200.
 
@@ -191,7 +191,7 @@ knowledge_points:
 
       ### Why a batch is cheap
 
-      Why doesn't a run with $B$ sequences take $B$ times as long? In this preview, a chat model with 8 billion weights runs on a GPU, a chip that can do many calculations at once. The weights sit in the GPU's main memory because they won't all fit on the chip. Each run reads them once and uses them in each sequence's calculations.
+      Consider a chat model with 8 billion weights on a GPU, a chip that does many calculations at once. The weights sit in the GPU's main memory because they won't all fit on the chip. Each run reads them once and uses them in each sequence's calculations.
 
       Each weight uses 2 bytes (16 bits). An H100 server GPU can read about 3.35 TB, or 3,350 GB, per second. With 1 GB equal to $10^9$ bytes and 1 TB equal to $10^{12}$ bytes, estimate one read's time:
 
@@ -202,11 +202,11 @@ knowledge_points:
       \end{aligned}
       $$
 
-      The read stays the same as $B$ grows. The maths grows because each extra sequence needs its own calculations.
+      In this model, a larger batch still reads the weights once. It uses them to do a separate set of matrix calculations for each sequence.
 
       ### Throughput and each user's wait
 
-      The table below uses a made-up server whose maths is much slower, so its maths catches up with the read. These are the runs after the first token, so each run's time is each user's ITL.
+      To see both limits at small batch sizes, use a made-up server with slower arithmetic. We measure after the first token to exclude reading the prompt. Each run then gives each user one token, so its time is their ITL.
 
       | $B$ | Time per run (ITL) | Each user's tokens/s | Throughput (tokens/s) |
       | --- | --- | --- | --- |
@@ -269,7 +269,7 @@ knowledge_points:
       4. **Compare with serving one user.** Choose $B=32$ and divide its throughput by that of $B=1$.
          $$1600/100=16\qquad\text{times the throughput}.$$
 
-      Each user pays for this in waiting time. Suppose the TTFT is 0.3 s at both sizes. Compare the total waits for a 101-token reply:
+      To isolate the effect of slower later tokens, hold TTFT at 0.3 s in this example. Compare the total waits for a 101-token reply:
       $$
       \begin{aligned}
       \text{gaps}&=101-1=100 &&\text{count gaps after the first token}\\

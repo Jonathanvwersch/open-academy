@@ -10,9 +10,9 @@ where_this_fits: |
 
   A GPU (graphics processing unit) is a chip with thousands of calculators working together and its own memory for model weights.
 
-  We'll check whether the weights fit and how memory speed limits decoding for a chat assistant that serves Llama 3 8B, a language model anyone can download, on one NVIDIA H100 SXM GPU, the version that mounts directly on the server's board.
+  We'll check whether the weights fit and how memory speed limits decoding for a chat assistant that runs the 8-billion-parameter model Llama 3 8B on one NVIDIA H100 GPU.
 
-  In the lesson on arithmetic intensity, we learned that an operation's arithmetic intensity $I$ is the FLOPs it does per byte it moves to or from GPU memory. When $I$ is below the GPU's ops:byte ratio (peak FLOP/s ÷ memory bandwidth, about 300 for an H100), the operation is memory-bound.
+  Arithmetic intensity measures floating-point operations per byte moved. The GPU's ops:byte ratio divides its peak operations per second by its memory bandwidth in bytes per second. Below that ratio, reading data takes longer than the arithmetic.
 knowledge_points:
   - id: gib-model-memory
     key_prereqs: [arithmetic-intensity]
@@ -34,7 +34,7 @@ knowledge_points:
       | FP8 and INT8 | 8 | 1 |
       | INT4 | 4 | 0.5 |
 
-      FP (floating-point) formats can represent fractional values. BF16 and FP16 both use 2 bytes, but BF16 can represent a wider range of magnitudes and has coarser steps near the same value. INT formats represent whole numbers, and INT4 packs two numbers into each byte. A later lesson shows how to use integers to store approximate fractional weights.
+      FP (floating-point) formats can represent fractions. BF16 and FP16 both use 2 bytes. BF16 covers a wider range, but can store fewer distinct values between 1 and 2. INT formats store whole numbers. INT4 stores two 4-bit integers in each byte. During quantization, an integer plus a scale can approximate a fractional weight.
 
       ### Memory for the weights
 
@@ -44,7 +44,7 @@ knowledge_points:
 
       where $N$ is the number of parameters. We'll write GB for $10^9$ bytes throughout.
 
-      Our running example is a chat assistant serving Llama 3 8B, which has about 8 billion parameters, on one H100 SXM GPU, which has 80 GB of memory. The bars show its weights at three precisions. They also show Llama 3 70B, a bigger model with about 70 billion parameters, at BF16 and INT8. The red line marks 80 GB.
+      Our H100 has 80 GB of memory. The bars show Llama 3 8B's weight memory in three formats. They also show a bigger model with about 70 billion parameters at BF16 and INT8. The red line marks 80 GB.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" aria-label="Bar chart of weight memory against the H100's 80 GB, drawn as a red dashed line. An 8-billion-parameter model takes 32 GB at FP32, 16 GB at BF16 and 8 GB at INT8, all green because they fit. A 70-billion-parameter model takes 140 GB at BF16, a red bar that passes the line, and 70 GB at INT8, a green bar just inside it">
@@ -166,7 +166,7 @@ knowledge_points:
       </svg>
       ```
 
-      **HBM** (high-bandwidth memory) is the GPU's main memory, 80 GB of chips beside the main chip. The weights live here. The **L2 cache** is 50 MB ($50\times10^6$ bytes) of memory on the chip itself, shared by all the SMs, which keeps copies of recent data. Inside each SM is about 0.5 MB of faster memory still. The SM's registers hold the numbers being worked on. Its L1 cache and its shared memory hold data the SM is about to use. Here "shared" means shared by the calculators inside that one SM. All of this memory on the chip, the L2 cache plus every SM's memory, is called **SRAM**. It's much faster than HBM, but all of it together holds only about a tenth of a gigabyte.
+      **HBM** (high-bandwidth memory) is the GPU's main memory. The weights live in these 80 GB of chips beside the processor. The on-chip **L2 cache** keeps 50 MB of recent data that all SMs can read. Inside each SM are registers for the numbers in use, an L1 cache that keeps copies automatically, and shared memory that a kernel manages explicitly. On-chip memory uses **SRAM** (static random-access memory). It is faster than HBM but holds only about a tenth of a gigabyte across the whole chip.
 
       ### Memory bandwidth
 
@@ -174,7 +174,7 @@ knowledge_points:
 
       $$\text{time}=\frac{\text{bytes moved}}{\text{memory bandwidth}}.$$
 
-      Fewer bytes from HBM means less time. So a kernel runs fastest when it reads each number from HBM once, keeps it in SRAM, and reuses it from there as many times as it can.
+      A kernel can read one block of weights from HBM into SRAM and reuse that block before loading the next. This saves reads even when the full model is too large for SRAM.
 
       Be careful not to mix up memory size and bandwidth. The 80 GB says how much fits, and the 3.35 TB/s says how fast it can be read.
     worked: |

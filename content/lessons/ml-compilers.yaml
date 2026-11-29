@@ -12,7 +12,7 @@ recap:
 where_this_fits: |
   ### What is an ML compiler?
 
-  An ML compiler is a program that takes a model written as ordinary code and turns it into fast programs for the GPU. It can look ahead across the operations it records.
+  An ML compiler is a program that takes a model written as ordinary code and turns it into fast programs for the GPU. It records which operations use each other's results so it can plan how to run them together.
 
   Why do we need one? Separate GPU programs on large arrays can spend most of their time moving intermediate results through GPU memory. A compiler can merge steps, look for cheaper calculations, and time different versions to find the fastest one on a given GPU.
 knowledge_points:
@@ -29,7 +29,7 @@ knowledge_points:
 
       A GPU stores tensors in HBM and uses faster on-chip memory during calculations.
 
-      In **eager execution**, the program sends off each operation as soon as it reaches it. The GPU may run that work later. A **kernel** is a program that runs on the GPU, and an operation can call one or several kernels. Some operations need no kernel: a transpose can change how we index the same stored data.
+      In **eager execution**, Python asks the GPU to run each operation as soon as Python reaches it. A **kernel** is a program that runs on the GPU. One operation can call one or several kernels.
 
       In our toy interpreter each primitive, an operation close to what the GPU runs, gets its own kernel and reads and writes through HBM. To apply `y = (x * 2 + 1) ** 2` to each entry of an array, the interpreter sends the multiplication to the GPU before it reaches the addition. The addition reads the stored product back.
 
@@ -37,7 +37,7 @@ knowledge_points:
 
       A compiler can record the graph by running the code on stand-ins that tell it each array's shape without holding its values. The graph shows that only `+ 1` uses the result of `x * 2`, so one kernel can do both and keep that result on chip.
 
-      A **graph break** ends a recorded region and hands control back to the interpreter. Our toy compiler can record array arithmetic but cannot record a branch that depends on a computed array value. It ends the graph before the branch, lets the interpreter check the condition, then records the chosen branch separately. Its kernels cannot fuse across that break.
+      A **graph break** ends a recorded region and lets ordinary Python resume. Suppose our toy compiler can record array arithmetic but cannot record a branch such as `if x[0] > 0`, which needs a value it hasn't computed. It ends the graph before the branch, lets Python check the condition, then records the chosen branch separately. Its kernels cannot fuse across that break.
 
       ### Breaking big operations into small ones
 
@@ -85,7 +85,7 @@ knowledge_points:
       3. **Divide each exponential by the sum.** This is elementwise again, and it needs both the exponentials from step 1 and the sum from step 2.
          $$\left(\tfrac{1}{6},\ \tfrac{2}{6},\ \tfrac{3}{6}\right)\approx(0.17,\ 0.33,\ 0.5).$$
 
-      4. **Count what our eager model writes to HBM.** Each primitive has its own kernel here, so the exp kernel writes its 3 results, the sum kernel writes 1 number and the divide kernel writes 3. We count only writes because they're enough to compare with a merged kernel. The reads follow the same pattern: the sum and divide kernels read the exponentials back, and the divide reads the sum.
+      4. **Count what our eager model writes to HBM.** Each primitive has its own kernel here, so the exp kernel writes its 3 results, the sum kernel writes 1 number and the divide kernel writes 3. We count only writes because they're enough to compare with a merged kernel. The sum and divide kernels also read the exponentials back, and the divide reads the sum.
          $$3+1+3=7\text{ numbers}.$$
 
       Only the last 3 of those numbers are the answer we want. With the whole graph recorded, the compiler can see all three primitives together. A row this small fits on chip, so it can run them as one kernel. That kernel reads the row once, keeps the exponentials on chip, adds them up there, divides, and writes only the 3 results, instead of 7.
@@ -111,7 +111,7 @@ knowledge_points:
 
       Let's count what keeping results on chip saves. Our running example is a chat assistant serving Llama 3 8B on one NVIDIA H100 SXM GPU, whose memory moves about 3.35 TB/s. Each of the model's 32 layers has small steps that touch every number in a tensor once, such as the residual connection, which adds a sublayer's output to its input.
 
-      We'll run a made-up chain, multiply by 2, add 1 and square, on 50 million 16-bit numbers. At 2 bytes per number, the tensor is 100 MB, where 1 MB is $10^6$ bytes. Under our eager model, each of three kernels reads 100 MB from HBM and writes 100 MB back, as on the left. Fused, the chain reads $x$ once and writes $y$ once, keeping in-between values on chip. Our fused examples preserve arithmetic order, rounding and storage precision.
+      We'll run a made-up chain, multiply by 2, add 1 and square, on 50 million 16-bit numbers. At 2 bytes per number, the tensor is 100 MB, where 1 MB is $10^6$ bytes. Under our eager model, each of three kernels reads 100 MB from HBM and writes 100 MB back, as on the left. Fused, the chain reads $x$ once and writes $y$ once, keeping in-between values on chip. Assume both versions round in the same order and to the same format, so we're changing only where the intermediate numbers are kept.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 335" aria-label="A bar across the top stands for HBM, the GPU memory. Left: eager execution runs three kernels, times 2, plus 1 and square, each with a blue arrow reading 100 MB from HBM and an orange arrow writing 100 MB back, so 600 MB moves in all. Right: one fused kernel does all three operations with one blue read and one orange write, so 200 MB moves and the in-between values stay on chip">
@@ -158,9 +158,9 @@ knowledge_points:
 
       ### What a compiler can merge
 
-      A compiler can fuse a compatible chain of elementwise operations. It can also fuse an elementwise step into the preceding kernel, such as adding a bias after a matrix multiply. FlashAttention computes attention in tiles and keeps intermediate work on chip, avoiding a full score-matrix write to HBM. Simple fusion rules don't find tricks like that, so people still write some kernels by hand.
+      A compiler can fuse a compatible chain of elementwise operations. It can also fuse an elementwise step into the preceding kernel, such as adding a bias after a matrix multiply. FlashAttention computes attention in blocks and keeps intermediate work on chip, avoiding a full score-matrix write to HBM. Simple fusion rules don't find tricks like that, so people still write some kernels by hand.
 
-      Fusion keeps the same FLOPs in this chain. It reduces intermediate memory traffic and kernel-launch overhead, the time needed to start kernels. Launch savings can dominate for small tensors. For our large, memory-bound example, we estimate the benefit from bytes moved alone.
+      Fusion leaves the FLOP count unchanged. It saves both memory traffic and the time to start kernels. For this large, memory-bound tensor, we estimate the gain from bytes alone.
     worked: |
       Let's estimate what fusing our chain saves on the 100 MB tensor, running on the H100 at 3.35 TB/s.
 
@@ -222,7 +222,7 @@ knowledge_points:
     explain: |
       ### Rewriting a graph
 
-      **Rewrite rules** replace patterns with equivalent ones. In exact arithmetic, dividing each query entry by the same nonzero divisor scales every attention score. Dividing $Td_k$ query entries takes fewer operations than dividing $T^2$ scores when $T>d_k$.
+      **Rewrite rules** replace patterns with equivalent ones. Without rounding, dividing each query entry by a fixed nonzero number scales all its attention scores. For $T$ tokens and key width $d_k$, that is $Td_k$ divisions instead of $T^2$, fewer when $T>d_k$.
 
       Here are four rules for exact arithmetic, adapted from Willsey et al. (2021). The letters $x$, $y$ and $z$ stand for expressions:
 
@@ -235,7 +235,7 @@ knowledge_points:
 
       ### Getting stuck after one choice
 
-      Start from $(a\times2)\div2$, equal to $a$ in exact arithmetic. A greedy rewriter takes the cheapest swap and throws the old version away. Turning $a\times2$ into $a+a$ gives $(a+a)\div2$:
+      Start from $(a\times2)\div2$, equal to $a$ without rounding. A greedy rewriter keeps only the cheapest version it can reach in one rewrite. Turning $a\times2$ into $a+a$ gives $(a+a)\div2$:
 
       $$
       \begin{aligned}
@@ -278,7 +278,7 @@ knowledge_points:
 
       The top node stands for both versions. For one fixed binary operation with $p$ finite choices on the left and $q$ on the right, independent choices give $p\times q$ ordered pairs. Some pairs can give equivalent results. Cycles, where a group refers back to itself, can represent infinitely many expressions.
 
-      **Equality saturation** is the fixed point where applying the chosen rules again adds no nodes or equalities. A compiler may stop earlier at a size or time limit. In either case, **extraction** uses the cost model to pick the cheapest version found in the top group.
+      **Equality saturation** means applying every chosen rule again adds no nodes or equalities. A compiler may stop earlier at a size or time limit. In either case, **extraction** uses the cost model to pick the cheapest version found in the top group.
     worked: |
       Let's run the e-graph on $(a\times2)\div2$ with our made-up costs: 1 for an addition, 2 for a multiplication and 4 for a division.
 
@@ -326,7 +326,7 @@ knowledge_points:
     explain: |
       ### Many ways to run one kernel
 
-      Rewriting and fusion settle which kernels to run, and a compiler usually rewrites before it fuses. Next it decides how to run each kernel. Take our fused kernel, which squares $2x+1$ for 50 million 16-bit numbers on the H100. The GPU splits the work into **tiles**, blocks of numbers handed out to its many compute units, which work at the same time. The tile size is a choice. Each tile has a fixed cost to start, so many small tiles waste time. Big tiles need more on-chip memory each, so fewer of them run at once on each compute unit.
+      Here we learned fusion first. A compiler can rewrite first to expose more operations it can fuse. Next, tune the fused kernel that squares $2x+1$ for 50 million 16-bit numbers. The GPU splits the work into **tiles**, blocks of numbers handed out to its many compute units, in parallel. Each tile has a fixed cost to start, so many small tiles waste time. Big tiles need more on-chip memory each, so fewer run at once. That can leave the compute unit waiting when none of its current tiles is ready to continue.
 
       The best choice depends on the GPU, such as its SRAM and number of compute units, and on the tensor shapes. These effects interact in ways that are hard to predict, so compilers measure instead.
 

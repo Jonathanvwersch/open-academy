@@ -14,7 +14,7 @@ where_this_fits: |
 
   Speculative decoding lets a small, fast draft model guess several next tokens, then lets the larger target model check those guesses together. It keeps the guesses that pass the check and supplies a correction when one fails.
 
-  This can make a chat assistant answer faster. Ordinary decoding waits for each new token before starting the next expensive model pass. Checking several guesses together lets us get more tokens from each target pass. We'll follow an assistant serving Llama 3 8B on one NVIDIA H100 SXM, a data-centre GPU whose memory bandwidth and maths rate set our timings, and work out when drafting pays for itself.
+  Ordinary decoding waits for each new token before starting the next expensive model pass. Checking several guesses together lets us get more tokens from one pass of the target, the model whose replies we want. We'll estimate when that pays off for the 8-billion-parameter Llama 3 8B model on an H100 GPU.
 knowledge_points:
   - id: sd-draft-check
     key_prereqs: [kv-cache, arithmetic-intensity, tokenization]
@@ -33,11 +33,11 @@ knowledge_points:
 
       ### Checking a short guess
 
-      Our chat assistant serves Llama 3 8B on one H100 SXM, with 16 GB of 16-bit weights. Suppose a 0.8-billion-parameter draft has 1.6 GB of weights. They share a tokenizer and vocabulary, so tokens mean the same thing to both.
+      Our target has 16 GB of 16-bit weights. Suppose we pair it with a smaller language model with 1.6 GB of weights. Both models use the same tokenizer and vocabulary, so their tokens mean the same thing.
 
-      Both models use **greedy decoding** here, choosing their most probable token. The $k$ draft passes run one after the other, and then the target checks. The target keeps a KV cache, which ends just before the last token of the text, because the previous pass chose that token and it hasn't been fed back in. So the check processes that token plus the $k$ guesses.
+      Both models use **greedy decoding** here, choosing their most probable token. In one **round**, the draft guesses $k$ tokens in sequence, then the target checks them in one pass. The last token of the reply was chosen by the previous pass but hasn't been processed as input yet, so it has no cache entry. The check processes that token plus the $k$ guesses.
 
-      At the last token of the text, the target predicts the first guess. At each draft position, it predicts the next token. Its last prediction is a **bonus token**, an extra output if every guess passes. These are $k+1$ predictions. The causal mask hides later tokens, so each check uses only preceding text. We keep matches until the first mismatch, then use the target's correction and discard later guesses because their prefix is wrong. Afterwards, the cache keeps entries for the last text token and the kept guesses. The correction or bonus enters next round.
+      At the last token of the text, the target predicts the first guess. At each draft position, it predicts the next token. Its last prediction is a **bonus token**, an extra output if every guess passes. The causal mask hides later tokens from each check. We keep matches until the first mismatch, then use the target's correction and discard later guesses because their prefix is wrong. Afterwards, the cache keeps entries for the last text token and the kept guesses. The correction or bonus enters next round.
 
       Suppose the reply so far ends "The capital of France is", and the target chose "is" on its previous pass. The draft guesses "Paris . It is". Words and punctuation represent tokens here.
 
@@ -54,11 +54,9 @@ knowledge_points:
 
       The third fails, so the output ends with the target's "The". Its later "is" followed the wrong prefix, so we ignore it, and no bonus appears.
 
-      If you've met top-k sampling, its $k$ is unrelated to draft length.
-
       ### Sharing the weight read
 
-      We choose $k=4$ as a typical short draft. Checking five positions, $k+1$, can cost about one ordinary pass, as we'll calculate below.
+      With a four-token draft, $k=4$, the target reads its weights once for all five positions. If those reads take longer than the maths, checking can cost about as much as one ordinary pass.
     worked: |
       Let's time the pictured round after "The capital of France is", using our 1.6 GB draft and 16 GB target. We'll estimate each pass from its weight read, keep unrounded times along the way, and round final times to one decimal place.
 
@@ -75,7 +73,7 @@ knowledge_points:
       3. **Find how many tokens survive.** The draft proposes "Paris", ".", "It", "is". Because the target agrees twice and then chooses "The", we keep two guesses and add that correction.
          $$\text{output}=\text{Paris . The}.$$
 
-      4. **Add up the time for the round.** The four draft passes run before the target check, so we add all five pass times for those three output tokens.
+      4. **Add up the time for the round.** Add four passes at the draft's rate and one check at the target's rate to get the cost of those three output tokens.
          $$4t_d+t\approx6.7\text{ ms}.$$
 
       5. **Compare with ordinary decoding.** Without drafting, we would need a separate target pass for each token, so we multiply its pass time by three.
@@ -108,7 +106,7 @@ knowledge_points:
 
       One **round** of drafting and checking produces at least one token, even if its first guess fails. For this timing model, let $\alpha$ (alpha) be the chance that a guess passes. We assume the same chance at every position, even after earlier guesses have passed.
 
-      We start with two guesses as the smallest case showing an intermediate rejection. Rejecting the first gives one token, with chance $1-\alpha$. Accepting one then rejecting gives two, with chance $\alpha(1-\alpha)$. Accepting both gives three, including the bonus, with chance $\alpha^2$.
+      Try two guesses so we can see all three possibilities: no guesses pass, only the first passes, or both pass. Rejecting the first gives one token, with chance $1-\alpha$. Accepting one then rejecting gives two, with chance $\alpha(1-\alpha)$. Accepting both gives three, including the bonus, with chance $\alpha^2$.
 
       ### Average tokens and time
 
@@ -126,7 +124,7 @@ knowledge_points:
       \end{aligned}
       $$
 
-      The fraction computes $E$ for any $k$ without adding terms. At $\alpha=1$, it divides by zero, but the sum gives $k+1$. This estimate follows the speculative decoding paper by Leviathan et al. (2023).
+      The fraction computes $E$ for any $k$ without adding each term. At $\alpha=1$, every guess passes, so use the sum, which gives $k+1$.
 
       Our draft's pass takes $c=0.1$ of a target pass. In target-pass units, drafting costs $kc$ and checking costs 1. Ordinary decoding takes $E$ passes on average for those tokens, so **speed-up** is
 
@@ -145,7 +143,7 @@ knowledge_points:
 
       ### Limitations
 
-      A server can put $B$ users' requests in one pass. At $B=64$, ordinary decode processes 64 positions. Checking four guesses per user processes $64\times5=320$. In our one-weight-read model, that's 320 FLOPs per byte, above the GPU's balance point of about 300. Checking then takes longer than ordinary decode. Measure on real requests, since the chance of accepting also varies with text.
+      The batch size $B$ is the number of users' requests in one pass. At $B=64$, ordinary decode processes 64 positions. Checking four guesses each processes $64\times5=320$. That's 320 FLOPs per weight byte in our model, above the GPU's balance point of about 300. Checking then costs more than ordinary decode.
     worked: |
       Let's estimate the average time per output token for our assistant with $\alpha=0.8$, $k=4$ and $c=0.1$.
 
@@ -158,7 +156,7 @@ knowledge_points:
       3. **Compare with ordinary decoding.** Producing that average token count ordinarily would take 3.3616 target passes, so we divide by the round's cost to find the speed-up.
          $$S=\frac{3.3616}{1.4}\approx2.40.$$
 
-      4. **Find the time per token.** We use target time $t\approx4.7761$ ms from step 1 of the lesson. Multiplying by 1.4 gives round time, then dividing by expected tokens gives the average time per token across many rounds.
+      4. **Find the time per token.** Use the target's 16 GB weight-read estimate, $t\approx4.7761$ ms. Multiply by 1.4 for the round time, then divide by the expected token count.
          $$\frac{1.4\times4.7761}{3.3616}\approx2.0\text{ ms per token}.$$
 
       The round takes about 6.7 ms and averages about 3.36 tokens. Over many rounds, that gives about 2.0 ms per token instead of 4.8 ms under these assumptions.
@@ -186,7 +184,7 @@ knowledge_points:
 
       When our assistant samples, the target assigns each possible next token a probability. Those probabilities make up its **next-token distribution**. We want drafting to save time without changing those chances, or the assistant could give different kinds of replies.
 
-      Write $p(x)$ for the target's probability of token $x$, and $q(x)$ for the draft's, given the same text. Temperature controls how concentrated the probabilities are before sampling, and we use the resulting probabilities here. Green shows the overlap (the smaller bar), which will be each token's chance of being both drafted and accepted.
+      Write $p(x)$ for the target's probability of token $x$, and $q(x)$ for the draft's, given the same text. The green part of each pair of bars has the height of the shorter bar. It shows the probability that the draft proposes that token and the target accepts it.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" aria-label="Target and draft probability bars for A, B, C. A has target 0.6 and draft 0.3, B has target 0.3 and draft 0.5, C has target 0.1 and draft 0.2. Green overlaps are 0.3, 0.3, 0.1.">
@@ -206,7 +204,7 @@ knowledge_points:
 
       $$\min(1,p(x)/q(x)).$$
 
-      Draw a uniform number between 0 and 1 and accept if it falls below the threshold. If $q(x)>p(x)$, only a fraction of proposals survive. Otherwise every proposal of $x$ passes. Since a proposed token has $q(x)>0$, multiplying the proposal and acceptance chances gives
+      Draw a number uniformly between 0 and 1 and accept if it falls below the threshold. A token with $q(x)=0$ can't be proposed, so we never divide by zero. Multiplying the proposal and acceptance chances gives
 
       $$q(x)\min(1,p(x)/q(x))=\min(p(x),q(x)).$$
 

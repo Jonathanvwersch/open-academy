@@ -194,7 +194,7 @@ knowledge_points:
 
       Our assistant's cache grows whenever it processes another token. To plan GPU memory, we count the entries for one token and then multiply by the number of tokens and sequences.
 
-      Picture one token's storage as a pair of vectors in each key-value head, repeated in every layer. A key has $d_h$ numbers, where $d_h$ is the head size. Its value has another $d_h$ numbers. Each number takes $b$ bytes.
+      Picture one token's storage as a pair of vectors in each key-value head, repeated in every layer. Here the head size $d_h$ is the number of components of one key or value vector, which can be smaller than the model's full embedding. Each component takes $b$ bytes.
 
       The **KV-cache size** is the total bytes for the stored keys and values across all layers and key-value heads. With $L$ layers and $n_{kv}$ key-value heads per layer,
 
@@ -214,7 +214,7 @@ knowledge_points:
 
       ### Limitations
 
-      This counts the stored numbers alone. Systems often reserve memory in chunks. A chunk with space for 128 entries would have 28 unused slots when holding 100 entries. Temporary calculations also need room. On our 80 GB GPU, the roughly 16 GB of weights already consume part of the budget. A growing cache can use up the remaining space, so we must limit the total tokens kept across conversations.
+      This counts the stored numbers alone. Servers can reserve a block of memory for several entries at once, then fill it as a reply grows. A chunk with space for 128 entries would have 28 unused slots when holding 100 entries. Temporary calculations also need room. On our 80 GB GPU, the roughly 16 GB of weights already consume part of the budget. A growing cache can use up the remaining space, so we must limit the total tokens kept across conversations.
     worked: |
       Let's estimate the 16-bit cache for four independent Llama 3 8B conversations, each with 1,000 processed tokens.
 
@@ -259,7 +259,7 @@ knowledge_points:
 
       A cache can also save work across requests. Our assistant receives system instructions, which are rules placed before the user's message. Many requests may share these rules. A **prefix** is a sequence of tokens at the beginning of a prompt.
 
-      Suppose one request has cached keys and values for token IDs `[7, 8, 9, 2]`. A new request starts `[7, 8, 9, 5]`. Causal attention keeps the first three tokens' representations unchanged by the different ending, so their stored entries can be reused, shown in blue. The old ending is grey. The new token, ID 5 at position four, is orange and needs processing to get the new prompt's next-token scores.
+      Suppose a user's request to generate a reply has cached keys and values for token IDs `[7, 8, 9, 2]`. A new request starts `[7, 8, 9, 5]`. Causal attention keeps the first three tokens' representations unchanged by the different ending, so their stored entries can be reused, shown in blue. The old ending is grey. The new token, ID 5 at position four, is orange and needs processing to get the new prompt's next-token scores.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 150" aria-label="Two four-token requests share the first three token IDs, 7, 8 and 9, in blue. The old ending, ID 2, is grey and cannot be reused. The new ending, ID 5, is orange and needs fresh computation.">

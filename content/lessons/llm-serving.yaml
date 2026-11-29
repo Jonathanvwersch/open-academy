@@ -23,13 +23,13 @@ knowledge_points:
     tldr: |
       - One decode step reads the weights once and makes a token for every reply in the batch.
       - When finished replies leave empty slots, those steps waste part of that read.
-      - Continuous batching fills each free slot with a new request right away, so the server makes more tokens per second.
+      - Refilling a finished reply's place with a new request can raise throughput. This is continuous batching.
     explain: |
       ### Generate tokens for several replies together
 
       Inter-token latency (ITL) is the gap between reply tokens. **Throughput** is the server's total tokens per second.
 
-      Each decode step makes one reply token per request and reads the weights from GPU memory. Llama 3 8B's weights take about 16 gigabytes (GB), at $10^9$ bytes per GB. The H100 SXM's memory bandwidth, the rate at which it reads memory, is about 3.35 terabytes per second (TB/s), where 1 TB is 1,000 GB. Reading the weights takes roughly 5 milliseconds (ms), much longer than the maths.
+      Each decode step makes one reply token per request and reads the weights from GPU memory. Llama 3 8B's weights take about 16 gigabytes (GB), at $10^9$ bytes per GB. The H100 SXM's memory bandwidth, the rate at which it reads memory, is about 3.35 terabytes per second (TB/s), where 1 TB is 1,000 GB. Reading the weights takes about 4.8 milliseconds (ms). Assume arithmetic takes less time, so reads set the step time.
 
       Each request's prompt plus its reply so far is called a **sequence**. If we put several sequences into a **batch** and decode them together, the weights are read once for all of them. For short sequences the step still takes about 5 ms, so each user's ITL stays about 5 ms. Longer sequences have more cached keys and values to read at every step. A batch of 32 sequences makes 32 tokens per step.
 
@@ -157,7 +157,7 @@ knowledge_points:
 
       Here $L=32$ layers, $n_{kv}=8$ key-value heads (each shared by 4 of the 32 query heads), $d_h=128$ numbers per head and $b=2$ bytes per number, and the first 2 counts keys and values. The H100 has 80 GB of memory and the weights take 16 GB, which leaves about 64 GB for KV caches, ignoring some smaller working memory.
 
-      A server can't know a reply's length in advance. A simple server reserves one unbroken memory stretch per request for its longest allowed sequence, prompt plus reply. Most are shorter, leaving much of each stretch empty.
+      A server can't know a reply's length in advance. A simple layout stores token entries side by side so the server can find one by counting from the start. If the server reserves enough space for the longest allowed sequence, shorter replies leave much of it empty.
 
       ### Blocks and a block table
 
@@ -257,7 +257,7 @@ knowledge_points:
       </svg>
       ```
 
-      **Paging** divides KV storage into fixed-size **blocks** of a few tokens each. A cache manager assigns free blocks as a sequence grows and records them in a **block table** in token order. The blocks can sit anywhere in memory. **PagedAttention** (Kwon et al., 2023) is the attention operation that follows this table to read the keys and values.
+      **Paging** divides KV storage into fixed-size **blocks** of a few tokens each. The server's cache manager assigns free blocks as a sequence grows and records their locations in a **block table** in token order. The blocks can sit anywhere in memory. **PagedAttention** (Kwon et al., 2023) is the attention operation that follows this table to read the keys and values.
 
       If each block holds $S$ tokens, a sequence of $T$ tokens needs
 
@@ -332,13 +332,13 @@ knowledge_points:
       </svg>
       ```
 
-      GPU 1 holds the first row of $W$, so it works out the first entry of $y$. GPU 2 holds the second row and works out the second entry. Then they swap results so both have all of $y$ for the next layer.
+      GPU 1 holds the first row of $W$, so it works out the first entry of $y$. GPU 2 holds the second row and works out the second entry. Then they swap results. Both need all of $y$ because each row of the next weight matrix can use every entry of $y$.
 
       With $N$ GPUs, each reads about $1/N$ of the weights per step, so a decode step takes about
 
       $$\frac{\text{weight bytes}}{N\times\text{memory bandwidth}}.$$
 
-      The price is the swap. The GPUs exchange results in every layer over the links between them, and that time is added to every step.
+      The GPUs send their results to each other over hardware links in every layer. The step time includes that communication.
 
       ### Splitting the experts
 
@@ -468,7 +468,7 @@ knowledge_points:
 
       **Chunked prefill** splits a long prompt into pieces and processes one piece per step, alongside the decoding sequences. A 500-token piece takes about 8 ms of maths, so in the picture the same prompt spreads over 4 steps and no gap is longer than about 8 ms. The new user's first token arrives at about the same time as before, because the prompt still needs the same total maths.
 
-      **Disaggregated serving** assigns prefill and decode to separate sets of GPUs. They no longer compete for time on the same GPU. A new request still waits for prefill, cache transfer and a decode slot. For a 2,000-token Llama 3 8B prompt the transfer is about 0.26 GB ($2{,}000\times131{,}072$ bytes). The time depends on how fast the GPUs can transfer data.
+      **Disaggregated serving** assigns prefill and decode to separate sets of GPUs. They no longer compete for time on the same GPU. A new request still waits for prefill, cache transfer and a decode slot. For a 2,000-token Llama 3 8B prompt the transfer is about 0.26 GB ($2{,}000\times131{,}072$ bytes). At 50 GB/s, for example, that is about 5.2 ms of transfer time before any extra overhead.
 
       ### Choosing a setup for the whole server
 

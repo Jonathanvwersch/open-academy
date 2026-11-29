@@ -177,7 +177,7 @@ knowledge_points:
       4. **Measure the error.** We take the size of each difference. The largest error is $0.004$, below the limit $s/2=0.005$.
          $$|x-\hat x|=(0,\,0.004,\,0.004,\,0.003)$$
 
-      Here is the same calculation in Python. `round` uses the nearest integer with ties to even, and `min` and `max` clamp the result. The list shows the integer codes; in packed INT8 storage each would take one byte.
+      Here is the same calculation in Python. `round` uses the nearest integer with ties to even, and `min` and `max` clamp the result. The Python list shows the codes. An INT8 weight buffer stores each code in one byte.
 
       ```python
       x = [1.27, -0.514, 0.006, 0.333]
@@ -308,21 +308,21 @@ knowledge_points:
       </svg>
       ```
 
-      FP32 has 8 exponent and 23 mantissa bits. FP16 and BF16 (brain floating point) use 2 bytes. BF16 keeps FP32's 8 exponent bits, so it covers a similar range with coarser steps. FP16 has only 5 exponent bits and its largest finite value is 65,504. With rounding to nearest, 65,505 still rounds to 65,504. FP8 uses 1 byte: E4M3 has 4 exponent and 3 mantissa bits.
+      FP16 and BF16 both use 2 bytes. BF16 spends 8 bits on the exponent, like FP32, so it covers a similar range but has fewer representable values within it. FP16 spends 5 bits on the exponent, limiting its range. The one-byte FP8 format E4M3 gets its name from 4 exponent and 3 mantissa bits. These choices affect which values can be stored.
 
-      Floating point copes with very different sizes inside a group, so FP8 still uses a scale but tolerates a rough one. That suits activations, which change with every prompt. Integers need a careful scale per group, which is easiest for fixed weights.
+      Floating point can represent small and large numbers in the same group because each number has its own exponent. With integer codes, one large value can set the scale and leave small values rounding to zero. Finding a good scale is easier for fixed weights than for activations that change with each prompt.
 
       ### What we quantise
 
-      **Weight-only quantisation** quantises the weights and leaves activations in their original format. For example, a kernel can read packed INT4 weights and recover 16-bit values on chip before multiplying by 16-bit activations. This saves weight reads without changing the multiply format.
+      **Weight-only quantisation** quantises the weights and leaves activations in their original format. A GPU program can read two INT4 weight codes from each byte and recover 16-bit values on chip before multiplying by 16-bit activations. This saves weight traffic without changing the multiply format.
 
-      **Weight-and-activation quantisation** quantises both inputs to the matrix multiply. The inputs can be 8-bit while the accumulator, which adds the products, or the output uses a wider format. For example, the H100 supports FP8 inputs with FP32 accumulation and has about twice the peak rate for FP8 inputs as for 16-bit inputs. One TFLOP/s is a trillion floating-point operations per second.
+      **Weight-and-activation quantisation** quantises both matrix-multiply inputs. The **accumulator** holds the running sum of the products. It can use a wider format to keep more precision as the sum grows. An H100 can multiply FP8 inputs and accumulate in FP32 at about twice its peak rate for 16-bit inputs.
 
-      Activation scales can come from values seen as the model runs or from calibration data, a sample of text run through the model in advance. In our integer scheme, a value clips only if its scaled, rounded integer falls outside the allowed range. FP8 conversion behaviour depends on the format and conversion policy.
+      A server can choose an activation scale from the maximum magnitude in the current block, or estimate a scale in advance from activations on sample text. In the integer scheme, clipping happens if a scaled, rounded code falls outside the allowed range. FP8 formats and rounding rules can handle out-of-range values differently.
     worked: |
       The assistant gets a prompt of 1,000 tokens and then writes a reply one token at a time, with one request at a time. Let's compare two common choices on this GPU: INT4 weight-only, which gives the smallest weights, and FP8 weight-and-activation, which gives faster maths. We round the H100 to 1,000 TFLOP/s of 16-bit maths and 2,000 TFLOP/s of FP8 maths.
 
-      1. **Count the prefill maths.** Each of the 1,000 tokens meets each weight in one multiply-add, which is 2 FLOPs. We count only these, because they are most of the work.
+      1. **Count the prefill maths.** For each token, the weight matrices use each weight in one multiplication and one addition. Count each floating-point operation, or FLOP. These matrix multiplies make up most of the work.
          $$2\times8\times10^9\times1000=1.6\times10^{13}\text{ FLOPs}$$
 
       2. **Time the prefill for INT4 weight-only.** The maths is still 16-bit. We leave out the small cost of turning INT4 weights back into 16 bits.
@@ -366,7 +366,7 @@ knowledge_points:
 
       $$\text{perplexity}=e^{\text{loss}}.$$
 
-      You can think of this as an effective number of equally likely choices. The tokenisation affects that number. Suppose the model always gives the true next token probability $1/8$.
+      Think of perplexity as an effective number of equally likely choices. Compare models with the same tokenizer, since splitting the text into different tokens changes what they are asked to predict. Suppose the model always gives the true next token probability $1/8$.
 
       $$
       \begin{aligned}
@@ -379,7 +379,7 @@ knowledge_points:
 
       ### Tests on real tasks
 
-      Average loss can barely move while coding gets worse. Test both models on the same problems: their success rates can move together, so measure uncertainty from their paired differences. Record $+1$ if only the original solves a problem, $-1$ if only the quantised model solves it, $0$ if they agree. The mean difference is the drop in success rate. For independently sampled problems, sum squared distances from the mean, divide by one less than the problem count and take the square root. Divide that sample standard deviation by the square root of the problem count.
+      Loss can barely move while coding gets worse. Test both models on the same problems, since easy problems can help both scores. Record $+1$ if only the original solves it, $-1$ if only the quantised model solves it, or $0$ if both succeed or both fail. The mean is the drop. For $n$ independent problems, divide squared deviations by $n-1$ to estimate variance because we fit the mean too. Divide the resulting standard deviation by $\sqrt{n}$ for the standard error.
 
       If both checks show only a small drop that is acceptable for the product, we ship the quantised model. If a task gets clearly worse, we can try a finer scale, such as one per row or per group, or keep some layers at 16 bits. To find which layers to keep, quantise one layer at a time and see which hurts the score most.
     worked: |
