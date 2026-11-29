@@ -12,7 +12,7 @@ where_this_fits: |
 
   Covariance is a number that measures how two random quantities vary together. It is positive when one tends to be above its average at the same times as the other, and negative when one tends to be above its average while the other is below.
 
-  Variance describes how one quantity spreads out, but a model usually works with many quantities at once. To predict, simulate or compress data, we also need to know which quantities rise and fall together. Covariance gives that link for one pair, correlation puts it on a scale from $-1$ to $1$, and the covariance matrix holds every pair at once.
+  Variance describes how one quantity spreads out, but a model usually works with many quantities at once. To predict one quantity from another, or to spot inputs that carry the same information, we also need to know which quantities rise and fall together. Covariance gives that link for one pair, correlation puts it on a scale from $-1$ to $1$, and the covariance matrix holds every pair at once.
 knowledge_points:
   - id: cov-together
     key_prereqs: [probability-basics]
@@ -24,7 +24,7 @@ knowledge_points:
     explain: |
       ### Two times for one question
 
-      In probability, a random variable is a function that assigns a number to each possible outcome. Suppose an AI assistant answers a question in two stages. The outcome is how one answer goes. The random variable $X$ assigns it the seconds spent finding documents, and $Y$ assigns it the seconds spent writing the reply. The table gives the chance of each pair of values.
+      In probability, a random variable assigns a number to each possible outcome, so it is a function from outcomes to numbers. Suppose an AI assistant answers a question in two stages. It first searches a set of documents for useful text, then writes its reply. Each outcome is one question being answered. The random variable $X$ assigns it the seconds spent searching, the search time, and $Y$ assigns it the seconds spent writing, the writing time. The table gives the chance of each pair of values.
 
       | $X$ (s) | $Y$ (s) | Chance |
       |---|---|---|
@@ -53,15 +53,15 @@ knowledge_points:
 
       ### The definition
 
-      The **covariance** of two random variables $X$ and $Y$ is the expected value of the product of their deviations from their own expected values.
+      The **covariance** of two random variables $X$ and $Y$ is the expected value of the product of their deviations from their own expected values. Here a deviation is a value minus its expected value, which plays the part the sample mean played for data.
 
       $$\operatorname{Cov}[X,Y]=E\big[(X-E[X])(Y-E[Y])\big]$$
 
-      For each outcome, we multiply how far $X$ is from $E[X]$ by how far $Y$ is from $E[Y]$, then weight that product by the outcome's chance. Blue outcomes add to the covariance and red ones subtract. Here the blue outcomes are far more likely, so the covariance is positive: slow searches tend to come with slow replies.
+      For each outcome, we multiply how far $X$ is from $E[X]$ by how far $Y$ is from $E[Y]$, then weight that product by the outcome's chance. Here the blue outcomes are far more likely, so the covariance is positive. Slow searches tend to come with slow replies.
 
       The covariance of $X$ with itself is the expected squared deviation, which is the **variance** $\operatorname{Var}[X]$. The sample variance from descriptive statistics estimates this number from data.
 
-      Multiplying out the brackets and taking the expected value of each term separately, with constants such as $E[Y]$ moved outside, gives a shortcut: the expected product minus the product of the expected values.
+      Two facts about expected values give a shortcut. The expected value of a sum is the sum of the expected values, and a constant such as $E[Y]$ can move outside $E[\,]$. Multiplying out the brackets and using both facts leaves the expected product minus the product of the expected values. Here $E[XY]$ weights each outcome's product $XY$ by its chance.
 
       $$\operatorname{Cov}[X,Y]=E[XY]-E[X]\,E[Y]$$
     worked: |
@@ -102,11 +102,11 @@ knowledge_points:
     explain: |
       ### Three logged answers
 
-      In practice we rarely know the chances in a table. We only have records. Suppose the assistant logs three answers, each as a pair of times in seconds, search time $x$ and writing time $y$.
+      In practice we rarely know the chances in a table, so we work from a record of past results. Suppose the assistant records three answers, each as a pair of times in seconds. Lowercase $x$ and $y$ stand for the recorded search and writing times.
 
       $$(2,1),\quad(4,5),\quad(6,3)$$
 
-      The sample means are $\bar x=4$ and $\bar y=3$. In the picture, the green lines cross at the point of means. The answer at $(2,1)$ is below both means, so its deviations, $-2$ and $-2$, multiply to $+4$. That product is the area of the blue rectangle. The other two answers each sit on one of the green lines, so one of their deviations is zero and their products are $0$.
+      The sample means, written $\bar x$ and $\bar y$, are $4$ and $3$. In the picture, the green lines cross at the point of means. The answer at $(2,1)$ is below both means, so its deviations, $-2$ and $-2$, multiply to $+4$. That product is the area of the blue rectangle. A negative product would count against the total. The other two answers each sit on one of the green lines, so one of their deviations is zero and their products are $0$.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" aria-label="Three logged answers plotted with search time across and writing time up: (2, 1), (4, 5) and (6, 3). Green lines cross at the sample means, 4 and 3. A blue rectangle joins (2, 1) to the crossing point, with sides 2 and 2 and area 4. The other two points lie on the green lines, so their products are 0.">
@@ -128,9 +128,9 @@ knowledge_points:
 
       $$s_{xy}=\frac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar x)(y_i-\bar y)$$
 
-      This is the sample version of the covariance definition. We divide by $n-1$ for the same reason as sample variance: the deviations are measured from the sample's own means, which sit closer to the data than the true averages do. With $y$ replaced by $x$, the formula is the sample variance $s_x^2$. Some books divide by $n$ instead, which gives almost the same answer for large samples.
+      This is the sample version of the covariance definition, and it divides by $n-1$ just as sample variance does. With $y$ replaced by $x$, the formula is the sample variance of the $x$ values, written $s_x^2$. Some books divide by $n$ instead, which gives almost the same answer for large samples.
 
-      Be careful to keep each pair together. Covariance multiplies the deviations of the same answer. If we sort the $y$ values on their own, every pair changes and so does the covariance.
+      Be careful to keep each pair together, for example when cleaning or sorting a table. Covariance multiplies the deviations of the same answer. If we sort the $y$ values on their own, every pair changes and so does the covariance.
     worked: |
       Let's find the sample covariance of the three logged answers $(2,1)$, $(4,5)$ and $(6,3)$.
 
@@ -159,7 +159,7 @@ knowledge_points:
       ]
   - id: cov-correlation
     key_prereqs: [descriptive-statistics]
-    title: Remove the units from covariance
+    title: Rescale covariance to a fixed range
     tldr: |
       - Covariance changes when we change units, so its size alone is hard to read.
       - Dividing by both standard deviations gives the correlation, a number from minus one to one.
@@ -167,7 +167,7 @@ knowledge_points:
     explain: |
       ### Covariance depends on units
 
-      The three logged answers were $(2,1)$, $(4,5)$ and $(6,3)$ seconds, with sample covariance $2\text{ s}^2$. If we record the writing time in milliseconds, every $y$ deviation is $1000$ times larger, so the covariance becomes $2000$. The link between the two times hasn't changed, only the units. So a covariance of $2000$ doesn't tell us whether the link is strong.
+      The three logged answers were $(2,1)$, $(4,5)$ and $(6,3)$ seconds, with sample covariance $2\text{ s}^2$. If we record the writing time in milliseconds, every $y$ deviation is $1000$ times larger, so the covariance becomes $2000$, now in seconds times milliseconds. The link between the two times hasn't changed, only the units. So a covariance of $2000$ doesn't tell us whether the link is strong.
 
       ### The correlation
 
@@ -179,7 +179,7 @@ knowledge_points:
 
       ### Zero covariance can hide a link
 
-      Two random variables are **independent** when $P(X=x\text{ and }Y=y)=P(X=x)\,P(Y=y)$ for every pair of values. Independence makes $E[XY]=E[X]\,E[Y]$, so independent variables always have covariance $0$. The reverse can fail. Let $X$ be $-1$, $0$ or $1$, each with chance $\tfrac13$, and let $Y=X^2$.
+      Two random variables are **independent** when $P(X=a\text{ and }Y=b)=P(X=a)\,P(Y=b)$ for every pair of values $a$ and $b$. A standard result is that independence makes $E[XY]=E[X]\,E[Y]$, so independent variables always have covariance $0$. The reverse can fail. Let $X$ be $-1$, $0$ or $1$, each with chance $\tfrac13$, and let $Y=X^2$.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 290" aria-label="Three equally likely outcomes of X and Y equals X squared: (−1, 1), (0, 0) and (1, 1). The green line marks E[Y] = 2/3. The products of deviations are minus 1/3, 0 and plus 1/3, which cancel to a covariance of 0, although Y is fixed once X is known.">
@@ -194,7 +194,7 @@ knowledge_points:
       </g></svg>
       ```
 
-      Here $E[X]=0$ and $E[Y]=\tfrac23$. The products of deviations in the picture, $-\tfrac13$, $0$ and $\tfrac13$, each have chance $\tfrac13$ and cancel, so the covariance is $0$. Yet knowing $X$ fixes $Y$. Covariance only measures how far the pairs follow a straight line, and this link is a curve. Be careful not to read a correlation near zero as "no relationship". Plot the data to check.
+      Here $E[X]=0$ and $E[Y]=\tfrac23$. The products of deviations in the picture, $-\tfrac13$, $0$ and $\tfrac13$, each have chance $\tfrac13$ and cancel, so the covariance is $0$. Yet knowing $X$ fixes $Y$. Covariance and correlation only measure how closely the pairs follow a straight line, and this link is a curve. Be careful not to read a correlation near zero as "no relationship". Plotting the data shows whether a curve is hiding behind it.
     worked: |
       Let's find the sample correlation of the logged answers $(2,1)$, $(4,5)$ and $(6,3)$, whose sample covariance is $s_{xy}=2$.
 
@@ -210,7 +210,7 @@ knowledge_points:
       4. **Change the units.** In milliseconds, $s_{xy}=2000$ and $s_y=2000$, so the factor of $1000$ cancels.
          $$r=\frac{2000}{2\times2000}=0.5$$
 
-      The correlation is $0.5$ in any units, so slower searches go with slower replies, but the pairs are far from a straight line.
+      The correlation is $0.5$ in any units, so slower searches go with slower replies, but the pairs don't lie close to a straight line.
     problems:
       [
         cov-correlation-basics,
@@ -227,11 +227,11 @@ knowledge_points:
     tldr: |
       - With several quantities, there is a covariance for every pair.
       - The covariance matrix puts each variable's variance where its own row and column meet, and the covariances everywhere else.
-      - Swapping a pair doesn't change its covariance, so the matrix equals its transpose. It also tells us how much a total spreads out.
+      - Swapping a pair doesn't change its covariance, so the matrix equals its transpose. Adding up all its entries gives the variance of the total of the quantities.
     explain: |
       ### Every pair at once
 
-      A machine learning model usually takes many numbers as input for each example, called features, and every pair of them has a covariance. We can write $D$ random variables as a vector $x=(X_1,\dots,X_D)$. Its **covariance matrix** is the $D\times D$ matrix whose entry in row $i$ and column $j$, called entry $(i,j)$, is $\operatorname{Cov}[X_i,X_j]$.
+      A machine learning model usually takes many numbers as input for each example, called features, and every pair of them has a covariance. For $D$ random variables $X_1,\dots,X_D$, the **covariance matrix** is the $D\times D$ matrix whose entry in row $i$ and column $j$, called entry $(i,j)$, is $\operatorname{Cov}[X_i,X_j]$.
 
       - The diagonal entries, where $i=j$, are the variances $\operatorname{Var}[X_i]$, because a variable's covariance with itself is its variance.
       - The other entries, called off-diagonal entries, are the covariances between different variables.
@@ -242,17 +242,17 @@ knowledge_points:
 
       ### One product for the whole matrix
 
-      Put the deviations in a data matrix $C$, one row per observation and one column per variable. Then each entry of $C^\top C$ is a column of $C$ dotted with a column of $C$, which is a sum of products of paired deviations. So one matrix product gives every variance and covariance at once.
+      Put the deviations in a matrix $C$, one row per observation and one column per variable. Then each entry of $C^\top C$ is a column of $C$ dotted with a column of $C$, which is a sum of products of paired deviations. So one matrix product gives every variance and covariance at once.
 
       $$S=\frac{1}{n-1}C^\top C$$
 
       ### The spread of a total
 
-      The total time of an answer is $X+Y$. Its deviation is $(X-E[X])+(Y-E[Y])$. Squaring it gives both squared deviations plus twice their product, and taking expected values gives a rule that uses every entry of the covariance matrix.
+      The total time of an answer is $X+Y$. Its deviation is $a+b$, with $a=X-E[X]$ and $b=Y-E[Y]$. Squaring gives $a^2+b^2+2ab$. The expected value of a sum is the sum of the expected values, so the variance of the total uses every entry of the covariance matrix.
 
       $$\operatorname{Var}[X+Y]=\operatorname{Var}[X]+\operatorname{Var}[Y]+2\operatorname{Cov}[X,Y]$$
 
-      The covariance appears twice, once from each off-diagonal entry. With a positive covariance, slow stages pile up and the total spreads out more than the two variances suggest. For the logged times this gives $4+4+2\times2=12$. The same rule holds for sample variances.
+      The covariance appears twice, once from each off-diagonal entry. With a positive covariance, a slow search tends to come with a slow reply, so the total spreads out more than the two variances suggest. The same rule holds for sample variances and covariances, so for the logged times it gives $4+4+2\times2=12$.
     worked: |
       Let's build the sample covariance matrix of the logged answers with one matrix product.
 
