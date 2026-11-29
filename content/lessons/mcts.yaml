@@ -146,7 +146,8 @@ knowledge_points:
 
       ```python
       def score(q, p, n, t, c):
-          bonus = c * p * t ** 0.5
+          size = t ** 0.5
+          bonus = c * p * size
           bonus = bonus / (1 + n)
           return q + bonus
 
