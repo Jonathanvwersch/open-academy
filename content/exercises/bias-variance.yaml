@@ -523,7 +523,7 @@ exercises:
     role: core
     difficulty: 2
     est_minutes: 2
-    prompt: "Two models predict page load time at one fixed page size. Test noise averages to zero and is independent of the training data. The more flexible model has lower squared bias. Explain why it could still have a higher expected test MSE, how noise variance compares for the two models, and which data you would use to choose between them."
+    prompt: "Two models predict page load time at one fixed page size. Test noise averages to zero and is independent of the training data. The more flexible model has lower squared bias. Explain why it could still have a higher expected test MSE and how noise variance compares for the two models. Describe how you'd choose a model in practice, including which data and score you'd use and which score you'd prefer."
     rubric:
       - {
           id: trade,
