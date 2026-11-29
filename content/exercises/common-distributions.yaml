@@ -929,15 +929,15 @@ exercises:
         weight: 1
         required: true
       - id: uniform-diff
-        criterion: Explain that discrete uniform assigns equal probability $1/m$ to $m$ outcomes, while continuous uniform spreads constant density $1/(b-a)$ over $[a,b]$ so probabilities come from interval areas (and any single point has probability $0$).
+        criterion: Explain that discrete uniform assigns equal probability to each of a finite set of outcomes, while continuous uniform spreads constant density over an interval $[a,b]$ so probabilities come from interval areas rather than single points.
         weight: 1
         required: true
       - id: pois-exp-duality
-        criterion: Explain that for independent steady-rate arrivals at rate $\lambda$, Poisson($\lambda$) counts arrivals in a fixed window (mean $\lambda$) while exponential($\lambda$) models the continuous waiting time until the next arrival (mean $1/\lambda$).
+        criterion: Explain that for independent steady-rate arrivals at rate $\lambda$ per unit time, Poisson counts arrivals in a fixed window (mean $\lambda$ per unit time, or $\lambda t$ over a window of length $t$) while exponential models the continuous waiting time until the next arrival (mean $1/\lambda$).
         weight: 1
         required: true
       - id: memoryless-extra
         criterion: Note that the exponential waiting time is memoryless, so time already waited does not change the remaining wait distribution.
         weight: 0.5
         required: false
-    exemplar: Use Bernoulli for one yes-or-no trial with success probability $p$, categorical for one draw among $k$ mutually exclusive classes whose probabilities sum to $1$, and binomial for the total number of successes in $n$ independent Bernoulli($p$) trials. A discrete uniform distribution gives equal probability $1/m$ to each of $m$ values, whereas a continuous uniform distribution on $[a,b]$ has constant density $1/(b-a)$ so probabilities are areas over sub-intervals and any single exact value has probability $0$. For independent arrivals at a steady rate $\lambda$, Poisson($\lambda$) models the discrete count in a fixed interval (with mean and variance $\lambda$), and exponential($\lambda$) models the continuous waiting time until the next arrival (with mean $1/\lambda$ and the memoryless property).
+    exemplar: Use Bernoulli for one yes-or-no trial with success probability $p$, categorical for one draw among $k$ mutually exclusive classes whose probabilities sum to $1$, and binomial for the total number of successes in $n$ independent Bernoulli($p$) trials. A discrete uniform distribution gives equal probability $1/m$ to each of $m$ values, whereas a continuous uniform distribution on $[a,b]$ has constant density $1/(b-a)$ so probabilities are areas over sub-intervals and any single exact value has probability $0$. For independent arrivals at a steady rate $\lambda$ per unit time, Poisson models the discrete count in a fixed interval (with mean and variance $\lambda$ per unit time, or $\lambda t$ over a window of length $t$), and exponential($\lambda$) models the continuous waiting time until the next arrival (with mean $1/\lambda$ and the memoryless property).
