@@ -10,7 +10,7 @@ recap:
 where_this_fits: |
   ### What is PPO?
 
-  **Proximal policy optimization (PPO)** is a policy gradient method that learns several times from the same recorded moves. Playing more games takes time, so reusing moves helps. PPO stops giving a recorded move extra credit once a good move has become sufficiently more likely or a bad move sufficiently less likely. This is called clipping. It limits what that one record rewards, not what the whole update can do.
+  **Proximal policy optimization (PPO)** is a policy gradient method that learns several times from the same examples instead of gathering new ones for every change to the policy. “Proximal” means nearby: the method favors staying close to the policy that gathered the examples. Its training score stops giving an individual example extra credit for a large enough change in the direction that example favors.
 
 knowledge_points:
   - id: ppo-advantage
@@ -23,9 +23,9 @@ knowledge_points:
     explain: |
       ### Train a critic to predict returns
 
-      The policy model picks moves. A second model, the **critic**, predicts their policy's state value $V^\pi(s)$ with an estimate $V(s)$. After a complete run, compute return $G_t$ for each step and fit $V$ to those returns by minimizing $(V(s_t)-G_t)^2$. That fits the average return from each state over many runs.
+      The policy picks moves. A second model, the **critic**, estimates the policy's true state value $V^\pi(s)$. Call its guess $V(s)$. After a complete run, use each visited state $s_t$ as an input and its observed return $G_t$ as the answer to train toward. Reduce the squared error $(V(s_t)-G_t)^2$ to learn to predict the average return.
 
-      On the four-tile game level, the character starts on tile 1 and can move left or right. Walls block moves at the edges. Reaching the exit on tile 4 gives $+10$ and ends the episode; every other move gives $-1$. With $\gamma=0.9$, suppose the critic predicts $V(1)=5$, $V(2)=7$ and $V(3)=9$. The terminal tile has value $0$.
+      Picture four tiles in a row. Start on tile 1 and move left or right. A left move at the starting wall stays put and costs $1$, just like other non-exit moves. Tile 4 is the exit and pays $+10$. With $\gamma=0.9$, use the critic's guesses $V(1)=5$, $V(2)=7$ and $V(3)=9$. They needn't be exact. There are no more rewards after the exit, so it has value $0$.
 
       ### Better or worse than usual
 
@@ -33,7 +33,7 @@ knowledge_points:
 
       $$A(s,a)=Q(s,a)-V(s).$$
 
-      After one step, we can estimate $Q$ as the reward plus the discounted value of where we landed. The hat in $\hat A_t$ marks an estimate. This advantage estimate is also called the TD (temporal-difference) error $\delta_t$, because it compares value estimates one step apart. The reward for the action at step $t$ arrives one step later, so it's written $r_{t+1}$.
+      After one step, estimate $Q$ as the reward plus the discounted value of where we landed. The hat in $\hat A_t$ marks an estimate. The one-step estimate is the **temporal-difference (TD) error**, written $\delta_t$. It compares that estimate of $Q$ with the critic's previous prediction $V(s_t)$. The reward $r_{t+1}$ arrives just after the move at time $t$.
 
       $$\hat A_t=\delta_t=r_{t+1}+\gamma V(s_{t+1})-V(s_t).$$
 
@@ -57,6 +57,7 @@ knowledge_points:
       <text x="390" y="121">tile 3</text>
       <text x="530" y="113">tile 4</text>
       <text x="530" y="135" font-size="14">goal, +10</text>
+      <line x1="250" y1="150" x2="250" y2="180" stroke="#737373" stroke-width="2"/>
       <circle cx="250" cy="180" r="5" fill="#171717"/>
       <line x1="256" y1="180" x2="378" y2="180" stroke="#10b981" stroke-width="3" marker-end="url(#ppo1-green)"/>
       <text x="320" y="210" fill="#10b981">right: δ = 0.1</text>
@@ -66,7 +67,7 @@ knowledge_points:
       </svg>
       ```
 
-      In PPO, $V(s_t)$ plays the role of the baseline $b$. Instead of waiting for a complete return, the one-step estimate compares the reward plus a predicted continuation with what the critic expected at the starting state.
+      In PPO the starting prediction $V(s_t)$ plays the role of the baseline $b$. Use the critic's guess of the remaining rewards at the next tile rather than playing out the rest of the episode for this estimate.
 
       Be careful: a positive advantage doesn't need a positive reward. Moving right from tile 2 earns $-1$, yet it's better than usual.
     worked: |
@@ -80,7 +81,7 @@ knowledge_points:
 
       3. **Read the signs.** Moving right did slightly better than the critic expected from tile 2, so its advantage is positive. Moving left did much worse, so its advantage is negative.
 
-      With two actions, both estimates favor moving right: raise its probability or lower the probability of left.
+      With two actions, raising the chance of right and lowering the chance of left are the same change. Both estimates favor it.
     problems:
       - ppo-advantage-basics
       - ppoa-worked-self-explain
@@ -103,19 +104,19 @@ knowledge_points:
 
       The one-step estimate $\delta_t$ uses the critic's prediction after the first step. This is called **bootstrapping**. Errors in the critic's predictions can make the estimate too high or too low on average. This systematic error is **bias**.
 
-      A second way is to subtract the critic's starting prediction from the observed return of a full run. From the same state and first move, those returns average to $Q^\pi(s_t,a_t)$. The baseline can still be off, but the estimate no longer depends on predictions of later states. The trade-off is that more sampled moves can make the result vary more across runs.
+      A second way is to subtract the critic's starting prediction from the observed return of a full run. Those returns average to $Q^\pi(s_t,a_t)$ for the same state and move. This avoids errors in the critic's later predictions, but the remaining rewards can vary: one run could reach the exit, and another could spend many moves at the wall.
 
       ### Adding up the one-step errors
 
-      **Generalized advantage estimation**, or GAE, blends the one-step and full-return estimates. Choose $\lambda$ between $0$ and $1$. Each later error gets another factor of the reward discount $\gamma$ and another factor of $\lambda$.
+      PPO needs an advantage estimate for each recorded move before it can score policy changes. **Generalized advantage estimation**, or GAE, adds up the one-step errors. The number $\lambda$ (lambda) between $0$ and $1$ controls how much to rely on later errors. Multiply each later error by another $\gamma$ and $\lambda$ for each step away.
 
       $$\hat A_t=\delta_t+(\gamma\lambda)\,\delta_{t+1}+(\gamma\lambda)^2\,\delta_{t+2}+\dots$$
 
       The sum stops when the episode ends.
 
       - With $\lambda=0$, only $\delta_t$ is left, which is the one-step estimate.
-      - With $\lambda=1$ in a complete episode, later estimates cancel, leaving $G_t-V(s_t)$. This removes bootstrapping bias. An inaccurate starting baseline still shifts the advantage estimate, but that shift is the same for every action at the state and adds zero to the expected policy gradient.
-      - Intermediate values put less weight on later sampled rewards, which can reduce variance, but predictions of later states can again introduce bias.
+      - With $\lambda=1$ in a complete episode, later predictions cancel, leaving $G_t-V(s_t)$. A wrong starting prediction shifts all the advantages at that state equally. As with REINFORCE's action-independent baseline, this shift averages to zero in the policy-gradient calculation.
+      - With $0<\lambda<1$, estimates can vary less from run to run. Some later critic guesses remain, so their errors can make an estimate too high or low on average.
 
       For $\lambda=1$, expand two consecutive errors to see the cancellation:
       $$
@@ -126,7 +127,7 @@ knowledge_points:
       &=r_{t+1}+\gamma r_{t+2}-V(s_t)+\gamma^2V(s_{t+2})
       \end{aligned}
       $$
-      Each added error cancels the last remaining next-state prediction and introduces the next one. When the run ends that final prediction is zero. To avoid recomputing the whole sum at each step, start at the end and reuse the estimate for the next step.
+      Each added error cancels the previous next-state prediction. At the exit the final prediction is zero. To compute GAE for any $\lambda$, work backwards: use the advantage $\hat A_{t+1}$ already computed for the move after this one.
       $$
       \begin{aligned}
       \hat A_t&=\delta_t+\gamma\lambda[\delta_{t+1}+\gamma\lambda\delta_{t+2}+\dots] &&\text{factor the later terms}\\
@@ -135,7 +136,7 @@ knowledge_points:
       $$
 
     worked: |
-      Let's estimate the advantage of the right move from tile 1 in the run $1\to2\to3\to4$. Use $\gamma=0.9$ and $\lambda=0.5$, so $\gamma\lambda=0.45$.
+      Let's estimate the advantage for each move in $1\to2\to3\to4$, starting with time $t=0$ on tile 1. Use $\gamma=0.9$ and $\lambda=0.5$, so $\gamma\lambda=0.45$.
 
       1. **Find the first one-step error.** The first move earns $-1$ and goes from tile 1 to tile 2.
          $$\delta_0=-1+0.9\times7-5=0.3.$$
@@ -154,7 +155,7 @@ knowledge_points:
       4. **Step back once.** We add $0.45$ times the estimate we just found.
          $$\hat A_1=0.1+0.45\times1=0.55.$$
 
-      5. **Step back again.** Weight the next estimate, then add this step's error. Use the unrounded result from the previous line.
+      5. **Step back again.** Weight the next estimate, then add this step's error.
          $$
          \begin{aligned}
          \hat A_0&=0.3+0.45\times0.55 &&\text{use the next estimate}\\
@@ -169,12 +170,12 @@ knowledge_points:
       7. **Compare with the return.** Add the discounted rewards, then subtract the critic's starting estimate.
          $$
          \begin{aligned}
-         G_0&=-1-0.9+8.1=6.2 &&\text{add the weighted rewards}\\
+         G_0&=-1-0.9+0.9^2(10)=6.2 &&\text{weight the exit reward and add}\\
          G_0-V(1)&=6.2-5=1.2 &&\text{subtract the starting value}
          \end{aligned}
          $$
 
-      Both ways give $1.2$. At $\lambda=1$, only the critic's starting prediction remains; the later predictions cancel.
+      Both ways give $1.2$. At $\lambda=1$, only the starting prediction remains. Keep one advantage estimate per move; the next step uses them to score changes to the policy.
     problems:
       - ppo-gae-basics
       - ppog-worked-self-explain
@@ -195,7 +196,7 @@ knowledge_points:
     explain: |
       ### Reusing a batch
 
-      A batch is a set of moves recorded under one policy. Plain on-policy training uses records from the policy it is currently updating. PPO instead reuses the batch for several gradient updates. Each record includes a state, an action and its advantage estimate.
+      A **batch** is a group of moves recorded under one policy. Using fresh moves from the policy you're updating is called **on-policy** training. PPO gathers a fresh batch, then reuses it for several gradient steps. Keep each move's state, action, estimated advantage and old action probability.
 
       After the first gradient update, the policy can already differ from the one that played. Write $\pi_\theta$ for the policy with current parameters $\theta$, and $\pi_{\theta_\text{old}}$ for the one that collected the batch.
 
@@ -209,11 +210,11 @@ knowledge_points:
 
       ### The surrogate objective
 
-      We don't know the new policy's true expected return without knowing all possible runs and their chances. Instead, the **surrogate objective** scores the records we have, giving each advantage more weight when its action becomes more likely.
+      At a recorded state, a move collected half the time but now chosen $0.6$ of the time should count $0.6/0.5=1.2$ times as much. The old chance times this ratio is the new chance. This corrects each action's weight at the recorded state, not how often the new policy visits that state. The **surrogate objective** is this stand-in score for the new policy, not its true expected return.
 
       $$L(\theta)=\text{average over the batch of }\rho_t(\theta)\,\hat A_t.$$
 
-      We climb it with gradient ascent several times per batch. Raising $L$ makes positive-advantage actions more likely and negative-advantage actions less likely. Hold the old policy fixed when differentiating:
+      Raise this score by gradient ascent. Only the current probability changes as we differentiate; keep the old policy fixed.
       $$
       \begin{aligned}
       \nabla_\theta\rho_t&=\frac{\nabla_\theta\pi_\theta(a_t\mid s_t)}{\pi_{\theta_\text{old}}(a_t\mid s_t)} &&\text{differentiate the numerator}\\
@@ -226,9 +227,9 @@ knowledge_points:
 
       For an action with a positive advantage, $\rho_t\hat A_t$ keeps growing as the ratio grows, so every pass pushes the probability further. But $\hat A_t$ is a noisy estimate from one batch, made while following the old policy. After many passes the new policy can be far from the old one, and the batch no longer tells us how it behaves. A policy that changes too much in one go can suddenly get much worse, and then it collects worse experience to learn from.
 
-      The next step removes some of that incentive by giving each record a score that can go flat.
+      Next we'll remove the extra credit a record gives for pushing its action probability even farther.
     worked: |
-      Let's see which changes the surrogate prefers. Suppose the old policy moves right from tile 3 with probability $0.5$. That move reaches the goal, so with the critic from step 1 its advantage is $\hat A=10+0-9=1$.
+      Let's see which changes the score prefers. Use one-step advantages here to keep the arithmetic short; that's GAE with $\lambda=0$. The old policy chooses right from tile 3 with chance $0.5$. With the critic's guess of $9$ on tile 3 and no future rewards after the exit, the advantage is $\hat A=10+0-9=1$.
 
       1. **Raise the probability to $0.6$.** Compute the ratio, then weight the advantage.
          $$
@@ -246,7 +247,7 @@ knowledge_points:
          \end{aligned}
          $$
 
-      3. **Try a bad move.** The old policy also moves left from tile 2 with probability $0.5$. Step 1 found its advantage, $\hat A=-3.5$. Lower its probability to $0.4$.
+      3. **Try a bad move.** The old policy also moves left from tile 2 with probability $0.5$. Reuse its one-step advantage, $\hat A=-3.5$, from the four-tile critic example. Lower its probability to $0.4$.
          $$
          \begin{aligned}
          \rho&=0.4/0.5=0.8 &&\text{compare probabilities}\\
@@ -274,17 +275,17 @@ knowledge_points:
       - ppor-llm-token
   - id: ppo-clip
     key_prereqs: [policy-gradients, policies-returns]
-    title: "Stop rewarding further changes past a threshold"
+    title: "Limit the credit for large probability changes"
     tldr: |
       - Clipping gives each sample a flat region in the direction its advantage favors.
       - Moving the probability ratio farther into that region earns no extra credit from that sample.
-      - Other samples can still push its ratio beyond the clip range.
+      - The limit applies to a recorded move's score, not the policy as a whole.
     explain: |
       ### Clipping the ratio
 
-      The **clip width** $c$ controls the range we use to score a ratio. To clip a ratio, replace anything below $1-c$ with $1-c$, and anything above $1+c$ with $1+c$. A ratio inside the range stays unchanged.
+      Start with the interval from $1-c$ to $1+c$, where $c$ is the **clip width**. To clip a ratio, use the closest end of this interval if it's outside, or keep it as is if it's inside.
 
-      Multiply the original ratio by the advantage for the plain term, and the clipped ratio by the advantage for the clipped term. PPO's **clipped objective** keeps the smaller score for each record.
+      Multiply each version of the ratio by the advantage. If we always used the clipped version, we could hide a move that made the score drop. PPO's **clipped objective** takes the smaller term so it can remove excess credit without hiding a drop.
 
       $$L^\text{CLIP}(\theta)=\text{average of }\min\big(\rho_t\hat A_t,\ \text{clip}(\rho_t,1-c,1+c)\,\hat A_t\big).$$
 
@@ -336,9 +337,9 @@ knowledge_points:
 
       The minimum keeps the plain term whenever it is lower. If a good action has become less likely, say $\rho=0.6$ with $\hat A=1$, the term is $0.6$ and its slope still pushes the probability back up. In the same way, if a bad action has become more likely, the plain term is lower and still pushes it back down. Clipping only removes the gain from moving further in the direction the advantage wants.
 
-      ### What clipping prevents
+      ### Why stop giving extra credit?
 
-      Clipping removes that sample's incentive to raise the ratio above $1+c$ for positive advantage or lower it below $1-c$ for negative advantage. The flat part belongs to one move's training score. Other samples can still change the shared policy parameters and move this ratio farther out. Clipping sets no hard bound on that change and does not guarantee higher return.
+      The advantage comes from one batch under the old policy. Clipping stops a single noisy estimate from continuing to reward a bigger change. It gives no guarantee that the new policy will score better and doesn't set a hard bound on the update.
     worked: |
       Let's evaluate the clipped term with $c=0.2$, so ratios are clipped to the range $0.8$ to $1.2$. Each old probability is $0.5$.
 
@@ -376,11 +377,11 @@ knowledge_points:
          \end{aligned}
          $$
 
-      In the last case the plain term is smaller, so it still pushes the good move's probability up. If a bad move with advantage $-3.5$ gets ratio $1.4$, the plain score is $-4.9$ and the clipped score is $-4.2$. The smaller plain score still pushes the bad move down.
+      In the last case the plain term is smaller, so it still pushes the good move's probability up. For the reverse case, a bad move with ratio $1.4$ has plain score $1.4(-3.5)=-4.9$ and clipped score $1.2(-3.5)=-4.2$. The smaller plain score still pushes the bad move down.
 
-      Now imagine that other moves in the same batch share the same policy parameters. They can change those parameters and push a good move's ratio from $1.3$ to $1.4$ even though that move earns no extra credit past $1.2$. The ratio is free to move; only the credit from that one record is capped.
+      Suppose one shared parameter increases the chance of moving right on both tile 2 and tile 3. If the tile 2 record still gives credit for raising that parameter, the update raises both probabilities. It could push the tile 3 ratio from $1.3$ to $1.4$ even though the tile 3 record gives no extra credit above $1.2$.
 
-      Put the steps together: collect a batch with the old policy, estimate advantages with the critic, and take several gradient steps on the clipped score. Fit the critic to the observed returns. Collect the next batch with the updated policy.
+      Collect a batch, estimate advantages with the critic and take a planned number of gradient steps on the clipped score. Also fit the critic to observed returns, then collect fresh moves under the updated policy. For example, the original paper's game experiments use $c=0.1$ and three passes through each batch; neither setting is a requirement.
     problems:
       - ppo-clip-basics
       - ppoc-worked-self-explain

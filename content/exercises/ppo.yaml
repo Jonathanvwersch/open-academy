@@ -657,7 +657,7 @@ exercises:
     difficulty: 1
     est_minutes: 1
     prompt: >-
-      PPO has a clip width $c$ for the ratio of current to collection probability of a sampled action. What does clipping do to the sample's contribution when the action probability changes beyond the range $1-c$ to $1+c$ times its collection probability?
+      Compare the action's current probability with its probability under the old policy that gathered the batch. What does clipping do to this record's contribution when their ratio goes outside $1-c$ to $1+c$, where $c$ is the clip width?
     options:
       - id: a
         text: "It forces every action probability to lie between $1-c$ and $1+c$."
