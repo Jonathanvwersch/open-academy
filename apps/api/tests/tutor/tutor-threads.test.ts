@@ -22,8 +22,8 @@ import {
   tutorThreads,
   users,
 } from '../../src/db/schema.js';
+import { tutorThreadBodySchema } from '../../src/features/tutor/message-routes.js';
 import type { TutorProvider, TutorResult } from '../../src/features/tutor/provider.js';
-import { tutorThreadBodySchema } from '../../src/features/tutor/routes.js';
 import type {
   ExplanationContext,
   RubricJudgement,
