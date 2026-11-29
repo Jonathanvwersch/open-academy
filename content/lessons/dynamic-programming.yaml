@@ -10,7 +10,7 @@ where_this_fits: |
 
   In reinforcement learning, dynamic programming is a family of algorithms that use a known model of a Markov decision process to compute values and find an optimal policy. The model tells us what rewards and next states are possible after each action and how likely each outcome is.
 
-  Suppose a classifier sorts support tickets by topic. Should it use its draft label or check it against a second model first? A value estimate summarizes the rewards we expect later, so we can score today's choices without listing every possible sequence. **Policy iteration** evaluates the current rule and then improves it. **Value iteration** takes the best-looking score at each update to estimate what the best policy can achieve.
+  A classifier drafts a topic label for a support ticket. It can publish the label or ask another classifier to check it. The reward and next stage depend only on the current stage and the action, not on earlier steps. That's what makes this process Markov. We used single updates in Value functions. Now we'll reuse the updated estimates to plan when to check and when to publish.
 knowledge_points:
   - id: dp-evaluate
     title: Evaluate a fixed policy
@@ -22,34 +22,37 @@ knowledge_points:
     explain: |
       ### Keep the choices fixed
 
-      **Policy evaluation** computes the state value function for a fixed policy. Our classifier starts with a draft topic label for a support ticket. In Draft it can publish for $2$ points and go to Done, or check the label against a second model for $0$ points and go to Checked. Only publishing is available in Checked, for $6$ points, because the system rewards checked labels more. Publishing takes it to Done from either state. The current policy publishes in both states. With discount factor $\gamma=0.5$, points one step later count half as much.
+      **Policy evaluation** computes the state value function for a fixed policy. Our classifier starts in Draft. It can publish for $2$ points and go to Done, or check for $0$ points and go to Checked. In Checked it can only publish, which earns $6$ points and takes it to Done. The ticketing system's designer sets these rewards to give extra credit for checking. The current policy publishes in both states. With discount factor $\gamma=0.5$, points one step later count half as much.
 
       ### Update one estimate per state
 
       A **terminal state** is where the task ends, like Done. Every state where the task can continue is **nonterminal**.
 
-      A **value table** holds one estimate per state. In **iterative policy evaluation**, one **sweep** uses the Bellman expectation equation from Value functions to update every nonterminal entry once. Each update reads the old table and averages under the fixed policy:
+      A **value table** holds one estimate per state. **Iterative policy evaluation** repeats the Bellman expectation update while holding the policy fixed. One **sweep** updates each nonterminal entry once, using only the old table.
 
       $$V_{k+1}(s)=E_\pi\big[r+\gamma V_k(s')\mid s\big].$$
 
-      Here $V_k(s)$ is the estimate for state $s$ after $k$ sweeps, $r$ is the reward on this step, and $s'$ is the next state. The conditional average $E_\pi[\cdot\mid s]$ starts in $s$ and weights each possible result by its chance under policy $\pi$. That includes how the policy picks an action and how the model responds. The terminal state's value stays at zero because there are no further rewards.
+      Here $V_k(s)$ is the estimate for state $s$ after $k$ sweeps, $r$ is the reward on this step, and $s'$ is the next state. Read $E_\pi$ as “average under policy $\pi$.” The bar and $s$ mean we start in state $s$. The policy gives the chances of choosing each action, and the model gives the chances of each reward and next state after that action. Done stays at zero because there are no further rewards.
 
-      The two arrows show the same action, Publish, from different starting states. The policy never checks a draft, so both arrows go straight to Done.
+      The solid arrows show the current policy. Both publish and go straight to Done. The dashed arrow shows the Check action the model allows but this policy never takes.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 136" aria-label="Under the fixed policy, Draft goes to Done for 2 points, and Checked goes to Done for 6 points. Done has value 0.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 136" aria-label="The policy publishes from Draft for 2 points and from Checked for 6 points. Both go to Done, which has value 0. A dashed arrow shows that checking is available from Draft for 0 points and leads to Checked, but the policy does not take it.">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" fill="#171717">
       <text x="24" y="41">Draft</text><text x="24" y="101">Checked</text><text x="323" y="65">Done</text><text x="323" y="87">Value 0</text>
       <text x="134" y="30">Publish: 2 points</text><text x="134" y="118">Publish: 6 points</text>
       <path d="M101 38 H253 L299 59 M101 97 H253 L299 76" fill="#171717" fill-opacity="0" stroke="#3b82f6" stroke-width="2"/>
       <path d="M299 59 L287 59 L292 51 Z M299 76 L292 84 L287 76 Z" fill="#3b82f6"/>
+      <text x="64" y="72">Check: 0 points</text>
+      <path d="M49 47 V80" stroke="#525252" stroke-width="2" stroke-dasharray="4 3"/>
+      <path d="M49 88 L44 79 H54 Z" fill="#525252"/>
       </g>
       </svg>
       ```
 
       ### Know when to stop
 
-      In a **finite model** we can list all states, actions and rewards, even if the task can run forever. When $\gamma<1$, repeated sweeps **converge**: the estimates get as close as we want to the policy's values. In practice, stop when the largest absolute change from the old table to the new one is below a small threshold. The remaining error can be larger than that change, especially when the discount is close to one.
+      The classifier task has a **finite model** because we can list all its states, actions and rewards. With a finite model and $\gamma<1$, the estimates **converge** to the policy's values. That means they get as close as we want if we keep sweeping. In practice, stop when the largest absolute change from the old table to the new one is below a small threshold.
     worked: |
       Let's do one sweep for the policy that publishes immediately, starting every estimate at zero.
 
@@ -59,9 +62,11 @@ knowledge_points:
       2. **Update Checked.** Publishing a checked label pays $6$ points and also leads to Done.
          $$V_1(\text{Checked})=6+0.5\times 0=6.$$
 
-      Another sweep reads the same zero for Done, so neither value changes. We now know the exact values for this policy.
+      3. **Check when to stop.** If the threshold is $0.01$, the largest change after sweep 1 is $6$, so we keep going. Sweep 2 again reads zero for Done and gives $2$ at Draft and $6$ at Checked. The largest change is now $0$, so we stop. Here we know the values are exact because each action ends the task.
 
-      If we store the tables as Python dictionaries, assigning `new = old` gives the old dictionary a second name. It does not copy it, so a write through either name changes what we read through both. To keep the tables separate during the sweep, start `new` as a fresh dictionary.
+      A finite model needn't end. Suppose a service keeps retrying from the same state, earning $1$ each time. With $\gamma=0.99$, its exact value is $100$ because $1+0.99\times100=100$. From an estimate of $99.5$, one sweep gives $99.505$. The change is less than $0.01$, but the estimate is still almost half a point off.
+
+      To store Draft's new value in Python, we could write `new["Draft"] = 2`. If we started with `new = old`, that write would also change `old["Draft"]` because both names refer to the same dictionary. Start `new` as a fresh dictionary so the sweep can still read the old estimates.
     problems:
       - dp-evaluate-basics
       - dp-evaluate-worked
@@ -77,23 +82,21 @@ knowledge_points:
       - A policy that picks a highest-scoring action in each state does at least as well as the old one.
       - Evaluate the new policy and repeat until the choices stay the same.
     explain: |
-      ### Try a different first action
+      ### Score each available action
 
-      Once we know what the current policy is worth, we can ask whether another first move would help. **Policy improvement** builds a new policy that chooses a highest-scoring action in each state, using the old policy's values for what happens after that action. A policy is **greedy** with respect to a value table if it picks an action with the highest one-step score from that table in every state.
+      **Policy improvement** chooses a highest-scoring action in each state. To score an action, ask what return we would get if we took that action once and then followed the old policy $\pi$. This is the action value $Q^\pi(s,a)$.
 
       $$Q^\pi(s,a)=E\big[r+\gamma V^\pi(s')\mid s,a\big].$$
 
-      The action value $Q^\pi(s,a)$ uses state $s$ and first action $a$. The average is over that action's outcomes. The true state value $V^\pi(s')$ assumes that once we reach $s'$, we follow the old policy $\pi$. In our classifier, checking a draft pays nothing right away, but it leads to a checked label that the old policy can publish.
+      For each outcome of action $a$ in state $s$, add the reward to the discounted value $V^\pi(s')$ of following the old policy from the next state. Average those totals using the outcome probabilities. A policy is **greedy** with respect to a value table if it picks a highest-scoring action in every state.
 
       ### Check whether the choices changed
 
-      Why does a one-step test help when the new policy makes different choices throughout the task? At every next state the new choice again scores at least as well as the old one, using the same value table. Applying that comparison along the run gives the **policy improvement theorem**: the new greedy policy does at least as well from every state. The guarantee uses the true values of the old policy.
+      The **policy improvement theorem** says that if these scores use the old policy's exact values, the new greedy policy does at least as well from every state. Its first action scores at least as high as following the old policy. That score assumes we'll switch back to the old policy at the next state. But we can replace that state's old value by the score of its greedy action without lowering the estimate. Repeating the replacement accounts for following the new policy throughout.
 
-      **Policy iteration** alternates full evaluation with greedy improvement. Full evaluation means finding the current policy's values before improving it; using a small stopping threshold gives an approximation. A **deterministic policy** always selects the same action in a given state. Keep that action if it is tied for best, so the policy cannot keep switching between equally good choices.
+      **Policy iteration** alternates full evaluation with greedy improvement. Full evaluation finds the current policy's exact values before changing it. Stopping evaluation at a small threshold instead gives an approximation. For a **deterministic policy**, which picks the same action each time it sees a state, keep the old action if it ties for best. This avoids switching between equally good choices.
 
-      If exact evaluation is followed by no action changes, the policy already picks a highest-scoring action in each state. Its fixed-policy backup therefore gives the same result as taking the maximum in the Bellman optimality equation from Value functions. Its values are the best possible, so the policy is optimal.
-
-      The lower arrow takes you back with a revised policy if any choice changed. Otherwise the loop stops.
+      If exact evaluation is followed by no action changes, the current policy already picks a highest-scoring action in each state. Its value equals the score of that action. Because that score is already the maximum, the values satisfy the Bellman optimality equation. The policy therefore achieves the best possible values.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 147" aria-label="Evaluate the current policy to get its value table. Improve the policy from that table. Use the revised choices and repeat if any changed; stop if they all stay the same.">
@@ -105,6 +108,8 @@ knowledge_points:
       </g>
       </svg>
       ```
+
+      Follow the lower arrow back to Policy if any choice changed. Evaluate the revised policy and try improving it again. If nothing changed, stop.
     worked: |
       Let's improve the classifier policy that publishes in both states. Its values are $2$ at Draft, $6$ at Checked and $0$ at Done, with $\gamma=0.5$.
 
@@ -116,7 +121,7 @@ knowledge_points:
 
       3. **Change Draft to check.** The score $3$ exceeds $2$, so we switch. Checked still publishes because it's the only available action there.
 
-      Evaluating the new policy raises Draft's value to $3$. The two actions there still lead to Done and Checked, whose values haven't changed, so their scores stay the same. The next improvement leaves every choice in place, which tells us the policy is optimal.
+      Evaluating the new policy gives Draft $3$, Checked $6$ and Done $0$. On the next improvement, publishing at Draft still scores $2+0.5\times0=2$ and checking still scores $0+0.5\times6=3$. Draft keeps Check. Checked still has only Publish, so nothing changes and the policy is optimal.
     problems:
       - dp-improve-basics
       - dp-improve-worked
@@ -132,40 +137,42 @@ knowledge_points:
       - Store the best score in each state and repeat.
       - Use the final estimates to choose a highest-scoring action in each state.
     explain: |
-      ### Compare actions before values settle
+      ### Compare action scores
 
-      **Value iteration** estimates the best achievable state values by repeatedly applying Bellman optimality backups. We can start with guesses and take the highest action score from the current estimates:
+      **Value iteration** estimates the best achievable state values by repeatedly applying Bellman optimality backups. Start with a guess for each state's value, then use the highest action score to update it.
 
       $$V_{k+1}(s)=\max_a E\big[r+\gamma V_k(s')\mid s,a\big].$$
 
-      The average combines the possible outcomes of action $a$ in state $s$. Then $\max_a$ takes the largest score across the actions we can choose. Each sweep reads only the previous table. At Draft, each action has one outcome, so we compare two scores without averaging.
-
-      Sweep 2 is the first time Draft can use the new Checked estimate of $6$. The arrow shows where that estimate enters Draft's update: checking earns zero now and half of $6$ later, for a score of $3$.
+      Average the reward plus discounted next-state estimate over the possible outcomes of action $a$ in state $s$. Then $\max_a$ takes the largest action score. Each sweep reads only the previous table.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 150" aria-label="Sweep zero has Checked value 0 and Draft value 0. Sweep one has Checked value 6 and Draft value 2. A diagonal arrow carries Checked's estimate of 6 from sweep one into Draft's backup in sweep two, which stores 3. Checked stays at 6.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 150" aria-label="Draft starts at 0 and rises to 2 on sweep one and 3 on sweep two. Checked starts at 0 and rises to 6 on sweep one, then stays at 6. An arrow leads from Checked's 6 on sweep one to Draft's 3 on sweep two.">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" fill="#171717" text-anchor="middle">
-      <text x="151" y="27">Sweep 0</text><text x="248" y="27">Sweep 1</text><text x="353" y="27">Sweep 2</text>
-      <text x="52" y="68">Checked</text><text x="151" y="68">0</text><text x="248" y="68">6</text><text x="353" y="68">6</text>
-      <text x="52" y="125">Draft</text><text x="151" y="125">0</text><text x="248" y="125">2</text><text x="353" y="125">3</text>
+      <text x="151" y="27">Start</text><text x="248" y="27">Sweep 1</text><text x="353" y="27">Sweep 2</text>
+      <text x="52" y="68">Draft</text><text x="151" y="68">0</text><text x="248" y="68">2</text><text x="353" y="68">3</text>
+      <text x="52" y="125">Checked</text><text x="151" y="125">0</text><text x="248" y="125">6</text><text x="353" y="125">6</text>
       <path d="M118 38 H393 M118 91 H393" stroke="#d4d4d4"/>
-      <path d="M261 73 L336 109" stroke="#3b82f6" stroke-width="2"/>
-      <path d="M336 109 L324 109 L329 101 Z" fill="#3b82f6"/>
+      <path d="M261 111 L336 75" stroke="#3b82f6" stroke-width="2"/>
+      <path d="M336 75 L324 75 L329 83 Z" fill="#3b82f6"/>
       </g>
       </svg>
       ```
 
-      In a finite model with $\gamma<1$, the estimates converge to the optimal state values $V^*$. A sweep stores scores, so to get a policy we compare actions using the final table and record the action names. Stopping on a small change generally leaves approximate values, so the resulting policy needn't be optimal.
+      Sweep 1 reads the starting table, where Checked is still worth $0$. Follow the arrow to see when Draft can first use the $6$ that Sweep 1 writes for Checked.
+
+      Write $V^*(s)$ for the highest expected return any policy can achieve from state $s$. In a finite model with $\gamma<1$, value iteration converges to these optimal values. The table holds numbers, not action names. To build the policy, use the final estimates to score each action again and keep a highest-scoring action per state. If we stop at a small change, the estimates may still be off and the resulting policy may not be optimal.
 
       ### Compare the two loops
 
-      **Generalized policy iteration** lets evaluation and greedy improvement work together. Policy iteration evaluates a fixed policy and then improves it. A value-iteration backup combines them: it selects the best-looking action using the old table and uses that action's score to update the value in the same move.
+      **Generalized policy iteration** describes methods where values drive better choices and those choices give us new values to estimate. A value-iteration backup does both at once. It finds the greedy action from the old table and uses one update under that action to estimate the state's value.
+
+      Use value iteration when fully evaluating each policy would take many sweeps. If each fixed policy is cheap to evaluate, policy iteration lets you compare actions with exact values instead of estimates. Neither is always faster overall.
 
       ### Limitations
 
-      Both algorithms need a model of rewards and transition probabilities. A log of actions, rewards and next states tells us what happened in past runs. To do exact backups, we also need to know what could happen after each action and with what probability. Even with that model, a sweep can be expensive when there are many states or outcomes.
+      Both algorithms need a model of rewards and transition probabilities. Suppose instead that all we have is a record of what the ticketing system did on past tickets. The record shows which outcomes happened but doesn't tell us the exact chances of every possible outcome. Even with a model, a sweep can be expensive when there are many states or outcomes.
     worked: |
-      Let's trace the diagram's sweeps by hand and then run the same updates in Python. Start the table at zero. Draft can publish for $2$ points or check for $0$; Checked publishes for $6$. Publishing ends the task, and the discount factor is $0.5$.
+      Let's trace the diagram's sweeps by hand and then run the same updates in Python. Start the table at zero. Draft can publish for $2$ points or check for $0$. Checked publishes for $6$. Publishing ends the task, and the discount factor is $0.5$.
 
       1. **Sweep once.** Draft compares publishing for $2$ with checking for $0$ plus half the old Checked value of $0$. Checked can only publish, so it gets $6$.
          $$V_1(\text{Draft})=\max(2,0+0.5\times0)=2.$$
@@ -173,11 +180,13 @@ knowledge_points:
       2. **Read the previous sweep.** Draft can now use the Checked value of $6$.
          $$V_2(\text{Draft})=\max(2,0+0.5\times6)=3.$$
 
-      3. **Read off the choices.** Checked stays at $6$ and the next sweep leaves both entries unchanged. Comparing the actions with these values gives check at Draft and publish at Checked.
+      3. **Check the next sweep.** Checked's only action still earns $6$ and reads $0$ for Done, so its estimate stays at $6$. At Draft, publishing still scores $2$ and checking scores $0+0.5\times6=3$. Neither entry changes, so we can keep the winning actions for the policy. Check wins at Draft, and Publish is the only choice at Checked.
 
-      The Python version starts again at zero to reproduce those sweeps. In `model`, each state maps to a dictionary of its actions, and each action maps to a pair of reward and next state. The generator expression `score(outcome, values) for outcome in actions.values()` gives `max` one score per outcome, using only the old value table. After each sweep, measure the largest change before replacing the old table. Here we use $0.01$ as a small stopping threshold; this example settles exactly, so the final change is zero.
+      The Python version starts again at zero to reproduce those sweeps. Each action has just one outcome here, stored as a pair of reward and next state. The generator expression inside `max` gives it one score per action, using the old value table. If an action could have several outcomes, we'd store them with their probabilities. Its score would be the sum of the outcome scores times their probabilities. We'd still pass just one score per action to `max`.
 
-      To build a policy from the final table, we need the action names. Iterating over the `actions` dictionary directly yields its keys, the names. In `max(actions, key=...)`, the short function written with `lambda` takes one of those names, looks up its outcome, and returns its score. Python uses the score to compare the names and returns the name with the highest score.
+      After each sweep, measure the largest change before replacing the old table. The code stops if that change is below $0.01$. Here the change reaches zero on the third sweep.
+
+      To build the policy, give `max` the action names from the dictionary's keys. The `lambda` scores each name using that action's outcome and the final table. This time `max` returns a name instead of a score.
 
       ```python
       model = {
