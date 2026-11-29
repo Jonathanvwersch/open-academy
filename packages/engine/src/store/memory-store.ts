@@ -3,7 +3,7 @@ import { startOfNextCalendarDay } from '../memory/fsrs.js';
 import { TOPIC_SPEED_DECAY, TOPIC_SPEED_POLICY, type TopicSpeedEvidence } from '../memory/speed.js';
 import type { MasteryRecord } from '../memory/types.js';
 import { SCHEDULER_CONFIG } from '../planner/config.js';
-import { multistepIdOf } from '../planner/scheduler.js';
+import { multistepIdOf } from '../planner/weekday-multisteps.js';
 import type {
   Attempt,
   AttemptQuery,

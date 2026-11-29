@@ -1,6 +1,6 @@
 import type { IndexedLesson } from '../course/types.js';
 import { attemptAllowsRetry } from '../memory/retry.js';
-import type { PlannedActivity } from '../planner/scheduler.js';
+import type { PlannedActivity } from '../planner/types.js';
 import type { LessonStore } from '../store/lesson-store.js';
 
 export function isExplainItBeforeQuiz(lesson: IndexedLesson | undefined, exerciseId: string) {

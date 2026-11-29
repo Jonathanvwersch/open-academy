@@ -1,7 +1,7 @@
 import { newReviewCard, scheduleReview } from '@open-academy/engine/internal/memory/fsrs';
 import { implicitRepetition } from '@open-academy/engine/internal/memory/implicit-repetition';
 import { ensureReviewCard } from '@open-academy/engine/internal/memory/mastery-service';
-import type { SchedulerState } from '@open-academy/engine/internal/planner/scheduler';
+import type { SchedulerState } from '@open-academy/engine/internal/planner/types';
 import { SimulatedApiFailureError } from '@open-academy/engine/internal/simulator/driver';
 import { compressionPlanEvidence } from '@open-academy/engine/internal/simulator/invariants/compression-plan';
 import {

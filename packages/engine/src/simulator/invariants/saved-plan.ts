@@ -3,13 +3,10 @@ import type { ContentIndex } from '../../course/types.js';
 import { filterSchedulerStateForContent } from '../../graph/content-filters.js';
 import { masteryKey } from '../../graph/prerequisites.js';
 import { isDueToday } from '../../memory/fsrs.js';
-import {
-  adjustedMinutesForLearnerPace,
-  explainReviewSelection,
-  type ReviewSelectionExplanation,
-  SCHEDULER_CONFIG,
-  type SchedulerState,
-} from '../../planner/scheduler.js';
+import { SCHEDULER_CONFIG } from '../../planner/config.js';
+import { adjustedMinutesForLearnerPace } from '../../planner/minute-budget.js';
+import { explainReviewSelection } from '../../planner/scheduler.js';
+import type { ReviewSelectionExplanation, SchedulerState } from '../../planner/types.js';
 import { emptyViolationEvidence, schedulerCardEvidence } from '../evidence.js';
 import type {
   SimulationLessonRunEvidence,
@@ -233,7 +230,7 @@ export function auditSavedSessionPlan(
         courseId,
         conceptId,
         details:
-          'an eligible retry was at least two days past retryAfter and had scheduler priority (scheduler.ts:250-254, 974-985, 1530-1540), but the home plan omitted it',
+          'an eligible retry was at least two days past retryAfter and had scheduler priority (selectInitialLessons in weekday-learn.ts), but the home plan omitted it',
       });
     }
   }

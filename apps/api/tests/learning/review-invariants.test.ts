@@ -19,15 +19,16 @@ import {
   reviewActivityRating,
   scheduleReview,
 } from '@open-academy/engine/internal/memory/fsrs';
+import { SCHEDULER_CONFIG } from '@open-academy/engine/internal/planner/config';
+import { effectiveFocusSubjectId } from '@open-academy/engine/internal/planner/course-context';
+import { buildReviewActivityForConcept } from '@open-academy/engine/internal/planner/review-candidates';
 import * as schedulerModule from '@open-academy/engine/internal/planner/scheduler';
 import {
-  buildReviewActivityForConcept,
-  effectiveFocusSubjectId,
   explainReviewSelection,
   explainReviewSelectionForReplan,
-  SCHEDULER_CONFIG,
-  sessionBudget,
 } from '@open-academy/engine/internal/planner/scheduler';
+import { sessionBudget } from '@open-academy/engine/internal/planner/session-budget';
+import { dueTopicsCoveredBy } from '@open-academy/engine/internal/planner/weekday-coverage';
 import {
   localDateKey,
   sessionKindForDate,
@@ -2962,9 +2963,7 @@ it('I3 replans a due prerequisite after a completed low-credit coverer', async (
   if (!replanCall) throw new Error('Missing scheduler replan call');
   const replanSelection = plannerSelectionForReplanCall(replanCall);
   expect(
-    schedulerModule
-      .dueTopicsCoveredBy('gradient-descent', replanSelection.state, content, now)
-      .has('derivatives'),
+    dueTopicsCoveredBy('gradient-descent', replanSelection.state, content, now).has('derivatives'),
   ).toBe(true);
   const replanActivities = todayActivities(replanned).filter(
     (activity) => activity.status === 'planned' || activity.status === 'in_progress',

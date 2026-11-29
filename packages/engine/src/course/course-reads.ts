@@ -3,7 +3,7 @@ import { filterMasteryRecordsForContent } from '../graph/content-filters.js';
 import { buildCourseStartState } from '../graph/course-start.js';
 import { activeCourseFor } from '../graph/prerequisites.js';
 import { activePlacementRuns } from '../placement/diagnostic-commands.js';
-import { effectiveFocusSubjectId } from '../planner/scheduler.js';
+import { effectiveFocusSubjectId } from '../planner/course-context.js';
 import type { CourseStore } from '../store/course-store.js';
 import { orderCourseIdsBySubject } from './course-order.js';
 import {

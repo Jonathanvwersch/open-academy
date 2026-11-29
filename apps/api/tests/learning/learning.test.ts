@@ -23,25 +23,29 @@ import {
   recordLessonViewed,
 } from '@open-academy/engine/internal/memory/mastery';
 import { initialMastery } from '@open-academy/engine/internal/memory/types';
+import { SCHEDULER_CONFIG } from '@open-academy/engine/internal/planner/config';
+import { currentLearnerUnit } from '@open-academy/engine/internal/planner/course-context';
 import { loadSchedulerState } from '@open-academy/engine/internal/planner/load-scheduler-state';
+import { buildReviewActivityForConcept } from '@open-academy/engine/internal/planner/review-candidates';
+import {
+  interleaveReviewExercises,
+  mixReviewActivities,
+} from '@open-academy/engine/internal/planner/review-compression';
 import { reviewTopicsForActivity } from '@open-academy/engine/internal/planner/review-topics';
+import {
+  explainReviewSelection,
+  planSession,
+  replan,
+} from '@open-academy/engine/internal/planner/scheduler';
 import type {
   Candidate,
   PlannedActivity,
   SchedulerState,
-} from '@open-academy/engine/internal/planner/scheduler';
+} from '@open-academy/engine/internal/planner/types';
 import {
-  buildReviewActivityForConcept,
-  currentLearnerUnit,
   dueTopicsCoveredBy,
-  explainReviewSelection,
-  interleaveReviewExercises,
   learnLookAheadScore,
-  mixReviewActivities,
-  planSession,
-  replan,
-  SCHEDULER_CONFIG,
-} from '@open-academy/engine/internal/planner/scheduler';
+} from '@open-academy/engine/internal/planner/weekday-coverage';
 import { memoryStore } from '@open-academy/engine/internal/store/memory-store';
 import { fsrs, generatorParameters, Rating, State } from 'ts-fsrs';
 import { beforeAll, expect, test } from 'vitest';

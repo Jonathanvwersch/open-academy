@@ -11,7 +11,7 @@ import type { FlowStore } from '../store/flow-store.js';
 import type { Activity, Session } from '../store/session-store.js';
 import { advanceActivity } from './activity-advance.js';
 import { withReviewTopics } from './home-plan.js';
-import type { SchedulerState } from './scheduler.js';
+import type { SchedulerState } from './types.js';
 
 export type OwnedSession = Session & { userId: Id };
 type LoadedSession = OwnedSession & { activities: Activity[] };

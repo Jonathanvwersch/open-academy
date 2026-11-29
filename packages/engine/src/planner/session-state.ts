@@ -4,13 +4,13 @@ import { localDateKey } from '../progress/xp.js';
 import type { Id } from '../store/core-store.js';
 import type { PlacementReviewStore } from '../store/placement-review-store.js';
 import type { Activity, SessionStore } from '../store/session-store.js';
-import { reviewActivityReason } from './review-topics.js';
 import {
   buildRemedialReviewActivityForConcept,
   buildReviewActivityForConcept,
-  interleaveReviewExercises,
-  type SchedulerState,
-} from './scheduler.js';
+} from './review-candidates.js';
+import { interleaveReviewExercises } from './review-compression.js';
+import { reviewActivityReason } from './review-topics.js';
+import type { SchedulerState } from './types.js';
 
 export async function activeSessionForDate(
   store: SessionStore,

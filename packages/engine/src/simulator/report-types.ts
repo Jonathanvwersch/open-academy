@@ -1,6 +1,6 @@
 import type { ContentIndex } from '../course/types.js';
 import type { ImplicitRepetitionTraceEvent } from '../memory/mastery-service.js';
-import type { ReviewSelectionExplanation } from '../planner/scheduler.js';
+import type { ReviewSelectionExplanation } from '../planner/types.js';
 import type { SimulationPlacementGrantEvidence } from './placement.js';
 import type { SimulationProfile } from './profiles.js';
 

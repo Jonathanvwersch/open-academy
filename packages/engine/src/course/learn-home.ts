@@ -8,13 +8,14 @@ import { courseFoundationIds } from '../graph/prerequisites.js';
 import { isDueToday, startOfNextCalendarDay } from '../memory/fsrs.js';
 import { masteryRank } from '../memory/types.js';
 import { activePlacementRuns } from '../placement/diagnostic-commands.js';
-import { type ProjectionCourse, projectCourseFinishes } from '../planner/finish-projection.js';
-import type { SchedulerState, SessionPreferences } from '../planner/scheduler.js';
 import {
   currentLearnerUnit,
   effectiveFocusSubjectId,
   schedulerRecentLearnMinutesBySubject,
-} from '../planner/scheduler.js';
+} from '../planner/course-context.js';
+import { type ProjectionCourse, projectCourseFinishes } from '../planner/finish-projection.js';
+import type { SessionPreferences } from '../planner/session-budget.js';
+import type { SchedulerState } from '../planner/types.js';
 import { buildStreak } from '../progress/streak.js';
 import {
   averageDailyXp,

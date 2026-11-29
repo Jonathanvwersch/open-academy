@@ -6,7 +6,7 @@ import {
 } from '../graph/prerequisites.js';
 import { deriveLearningDebt } from '../memory/debt.js';
 import type { MasteryRecord } from '../memory/types.js';
-import type { SchedulerState } from '../planner/scheduler.js';
+import type { SchedulerState } from '../planner/types.js';
 import type { CourseStore } from '../store/course-store.js';
 import { courseTopicState, placedOutConceptsFromGrants } from './course-payload.js';
 import { serializeConcept } from './serialize.js';
