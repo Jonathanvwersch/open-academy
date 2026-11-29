@@ -147,7 +147,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: A model monitor logs two features for four requests, (prompt length in hundreds of tokens, response time in seconds), with rows $(11,7)$, $(9,4)$, $(12,6)$ and $(8,3)$. What is the covariance of the two features?
+    prompt: A model monitor logs two features for four requests, (prompt length in hundreds of words, response time in seconds), with rows $(11,7)$, $(9,4)$, $(12,6)$ and $(8,3)$. What is the covariance of the two features?
     answer: 3
     tolerance:
       abs: 0.01
@@ -254,7 +254,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 1
-    prompt: A chatbot logs two centred features per conversation. One conversation has centred values $(5,-10)$, and a direction in feature space is given by the unit vector $u=(0.8,0.6)$. What is the conversation's score along $u$?
+    prompt: A chatbot logs two centred features per conversation. One conversation has centred values $(5,-10)$, and a direction is given by the unit vector $u=(0.8,0.6)$. What is the conversation's score along $u$?
     answer: -2
     tolerance:
       abs: 0.001
@@ -376,7 +376,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: A team runs PCA on 3-feature sentence embeddings. The sample covariance matrix of the centred embeddings is $S=\begin{bmatrix}4&0&0\\0&5&2\\0&2&5\end{bmatrix}$, and its eigenvectors lie along $(1,0,0)$, $(0,1,1)$ and $(0,1,-1)$. What is the variance of the scores on the first principal component?
+    prompt: A team runs PCA on sentence embeddings, lists of 3 numbers that a model computes to describe each sentence. The sample covariance matrix of the centred embeddings is $S=\begin{bmatrix}4&0&0\\0&5&2\\0&2&5\end{bmatrix}$, and its eigenvectors lie along $(1,0,0)$, $(0,1,1)$ and $(0,1,-1)$. What is the variance of the scores on the first principal component?
     answer: 7
     tolerance:
       abs: 0.001
@@ -578,7 +578,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: A team stores 1000 grayscale images for training a classifier, each as 784 pixel features. They replace the images with PCA scores on 50 components, so that any image can be rebuilt. To do this, they must keep the scores, the 50 component vectors and the feature means. How many numbers must they store in total?
+    prompt: A team stores 1000 grayscale images, each as 784 pixel brightness features. They replace the images with PCA scores on 50 components, so that any image can be rebuilt. To do this, they must keep the scores, the 50 component vectors and the feature means. How many numbers must they store in total?
     answer: 89984
     tolerance:
       abs: 0.5
@@ -773,7 +773,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: A language model produces 768-feature embeddings. On a centred sample of them, the 768 feature variances add up to $80$, and the 10 largest eigenvalues of the sample covariance matrix add up to $60$. PCA keeps 10 components and rebuilds each embedding from them. What is the average squared rebuild error, using the $n-1$ divisor, where $n$ is the number of embeddings?
+    prompt: A language model describes each sentence by an embedding, a list of 768 numbers. On a centred sample of them, the 768 feature variances add up to $80$, and the 10 largest eigenvalues of the sample covariance matrix add up to $60$. PCA keeps 10 components and rebuilds each embedding from them. What is the average squared rebuild error, using the $n-1$ divisor, where $n$ is the number of embeddings?
     answer: 20
     tolerance:
       abs: 0.001

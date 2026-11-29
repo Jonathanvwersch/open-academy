@@ -8,9 +8,9 @@ recap:
 where_this_fits: |
   ### What is principal component analysis?
 
-  Principal component analysis, or PCA, finds a few new axes for a data table so that each example can be described by a few numbers instead of many. The new axes are perpendicular directions, chosen in order so that the data spreads out as much as possible along each one.
+  Principal component analysis, or PCA, finds a few new axes for a data table so that each example can be described by a few numbers instead of many. The new axes are perpendicular directions, chosen in order so the data spreads out as much as possible along each.
 
-  Data tables are often wide: a recommender may store hundreds of numbers per user, and an image has thousands of pixel values. Many of those numbers move together, so they carry less information than their count implies. PCA keeps the directions that hold most of the variation, so we can compress the data, plot it in two dimensions, or give another model a smaller input. It uses no labels, so it is unsupervised.
+  Data tables are often wide: an app may store hundreds of numbers per user, and an image has thousands of pixel brightness values. Many of those numbers move together, so they carry less information than their count. PCA keeps the directions holding most of the variation, so we can compress the data, plot it in two dimensions, or give a model a smaller input. It needs no target values to predict, so it is unsupervised.
 knowledge_points:
   - id: pca-centre-covariance
     key_prereqs: [descriptive-statistics, matrices, dot-product]
@@ -23,10 +23,11 @@ knowledge_points:
     explain: |
       ### Centring the data
 
-      PCA works on a data table with $n$ rows and $p$ columns. Each row is one example, such as one user of an app, and each column is one feature, a number recorded for every example. We write $x_{ij}$ for feature $j$ of example $i$.
+      PCA works on a data table with $n$ rows and $p$ columns. Each row is one example, such as one user of an app, and each column is one feature, a number recorded for every example. We write $x_{ij}$ for feature $j$ of example $i$, and $x_i$ for the whole row $i$, a vector of $p$ numbers.
 
       The first job is to **centre** the data, which means subtracting each column's mean from every entry in that column. The mean of feature $j$ is $\bar x_j=\frac1n\sum_{i=1}^n x_{ij}$, and the centred entry is
       $$c_{ij}=x_{ij}-\bar x_j$$
+      Row $i$ of the centred table is the vector $c_i$.
       Every centred column has mean $0$, so the cloud of points sits around the origin. PCA looks for lines through the origin, so it needs this step.
 
       ### Covariance
@@ -95,7 +96,7 @@ knowledge_points:
     explain: |
       ### Scores along a direction
 
-      With the data centred and its covariance matrix $S$ in hand, we can ask which line through the origin the data spreads along most. Take a unit vector $u$ along a line. In the orthogonality lesson, we found that the projection of a vector $x$ onto the line through a unit vector $u$ is $(u^\top x)\,u$. So each centred example, a row $c_i$ of the centred table, has projection $(u^\top c_i)\,u$, so its signed position along the line is its **score** $z_i=u^\top c_i$.
+      Now we can ask which line through the origin the data spreads along most. Take a unit vector $u$ along a line. In the orthogonality lesson, we found that the projection of a vector $x$ onto the line through a unit vector $u$ is $(u^\top x)\,u$. We treat each row as a vector, so $u^\top c_i$ is the dot product of $u$ and $c_i$. Each centred example $c_i$ then has projection $(u^\top c_i)\,u$, so its signed position along the line is its **score** $z_i=u^\top c_i$.
 
       The scores have mean $0$, because every centred column does. With two features, expanding the square shows what their sample variance is:
       $$\begin{aligned}
@@ -109,14 +110,16 @@ knowledge_points:
 
       The **first principal component** direction, also called the first loading vector $v_1$, is the unit vector $u$ that makes the variance of the scores, $u^\top Su$, as large as possible. The scores $z_{i1}=v_1^\top c_i$ are the first principal component scores.
 
-      Since $S=\frac{1}{n-1}C^\top C$, it has perpendicular unit eigenvectors. Call them $v_1,\dots,v_p$ with eigenvalues $\lambda_1\ge\dots\ge\lambda_p$. Any unit $u$ is a mix $u=a_1v_1+\dots+a_pv_p$ with $a_1^2+\dots+a_p^2=1$, and then
+      In the SVD lesson, we used the fact that a symmetric matrix $B^\top B$ has a full set of perpendicular unit eigenvectors. $S$ is $C^\top C$ divided by $n-1$, so it has them too. Call them $v_1,\dots,v_p$ with eigenvalues $\lambda_1\ge\dots\ge\lambda_p$. These $p$ perpendicular unit vectors reach every direction, so any unit $u$ is a mix $u=a_1v_1+\dots+a_pv_p$ with $a_m=v_m^\top u$. The pieces $a_mv_m$ are perpendicular, so by Pythagoras their squared lengths add up to the squared length of $u$, which gives $a_1^2+\dots+a_p^2=1$.
+
+      Since $Sv_m=\lambda_mv_m$, we get $Su=\lambda_1a_1v_1+\dots+\lambda_pa_pv_p$. Dotting with $u$, each $v_m^\top v_l$ is $0$ when $m\ne l$ and $1$ when $m=l$, so
       $$u^\top Su=\lambda_1a_1^2+\dots+\lambda_pa_p^2\le\lambda_1$$
-      So the best direction is the top eigenvector, and its score variance is $\lambda_1$.
+      The bound holds because every $\lambda_m\le\lambda_1$ and the $a_m^2$ add up to $1$. It is reached at $u=v_1$, so the best direction is the top eigenvector, and its score variance is $\lambda_1$.
 
       The second component is the unit direction perpendicular to $v_1$ with the most variance. It is $v_2$, with variance $\lambda_2$, and the pattern continues down the list.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="40 20 330 300" aria-label="Five centred data points at (-10, -5), (-2, -11), (0, 0), (10, 5) and (2, 11) on a grid. A blue line through the origin along the direction (0.6, 0.8) runs through the long axis of the cloud and is labelled first component. A shorter green line along (-0.8, 0.6), perpendicular to it, is labelled second component. The points lie much farther apart along the blue line than along the green one." font-family="sans-serif" font-size="13">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="40 20 370 300" aria-label="Five centred data points at (-10, -5), (-2, -11), (0, 0), (10, 5) and (2, 11) on a grid. A blue line through the origin along the direction (0.6, 0.8) runs through the long axis of the cloud and is labelled first component. A shorter green line along (-0.8, 0.6), perpendicular to it, is labelled second component. The points lie much farther apart along the blue line than along the green one." font-family="sans-serif" font-size="13">
       <line x1="60" y1="170" x2="340" y2="170" stroke="#d4d4d4" stroke-width="1"/>
       <line x1="200" y1="30" x2="200" y2="310" stroke="#d4d4d4" stroke-width="1"/>
       <line x1="110" y1="290" x2="290" y2="50" stroke="#3b82f6" stroke-width="2.5"/>
@@ -184,14 +187,14 @@ knowledge_points:
       $$\hat x_i=\bar x+\sum_{m=1}^{k}z_{im}\,v_m$$
       Here $\bar x$ is the vector of feature means.
 
-      How much do we lose? Because $v_1,\dots,v_p$ are perpendicular unit vectors, a centred example splits exactly as $c_i=\sum_{m=1}^{p}z_{im}v_m$. The rebuild drops the terms with $m>k$, so by Pythagoras its squared error is $\sum_{m>k}z_{im}^2$. Averaging with the $n-1$ divisor turns each $z_{im}^2$ into the score variance $\lambda_m$:
+      How much do we lose? Because $v_1,\dots,v_p$ are perpendicular unit vectors, a centred example splits exactly as $c_i=\sum_{m=1}^{p}z_{im}v_m$, just as $u$ did in the previous step. The rebuild drops the perpendicular pieces with $m>k$, and their squared lengths add, so its squared error is $\sum_{m>k}z_{im}^2$. Averaging with the $n-1$ divisor turns each $z_{im}^2$ into the score variance $\lambda_m$:
       $$\frac{1}{n-1}\sum_{i=1}^{n}\|x_i-\hat x_i\|^2=\lambda_{k+1}+\dots+\lambda_p$$
       Here $\|\cdot\|$ is the length of a vector.
 
-      That means the first $k$ components span the $k$-dimensional subspace closest to the centred data, measured by average squared distance. Keeping the largest variance and making the smallest rebuild error are the same goal.
+      All mixes of $v_1,\dots,v_k$ form a flat set through the origin, a line when $k=1$ and a plane when $k=2$, called a $k$-dimensional **subspace**. So the first $k$ components span the $k$-dimensional subspace closest to the centred data, measured by average squared distance. Keeping the largest variance and making the smallest rebuild error are the same goal.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="40 20 330 300" aria-label="The five centred listening points with the blue first-component line through the origin. Orange segments drop from each of the four outer points to the line, meeting it at right angles at (-6, -8) and (6, 8). Two points land on each of those spots, and each orange segment has length 5. The point at the origin already lies on the line." font-family="sans-serif" font-size="13">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="40 20 370 300" aria-label="The five centred listening points with the blue first-component line through the origin. Orange segments drop from each of the four outer points to the line, meeting it at right angles at (-6, -8) and (6, 8). Two points land on each of those spots, and each orange segment has length 5. The point at the origin already lies on the line." font-family="sans-serif" font-size="13">
       <line x1="60" y1="170" x2="340" y2="170" stroke="#d4d4d4" stroke-width="1"/>
       <line x1="200" y1="30" x2="200" y2="310" stroke="#d4d4d4" stroke-width="1"/>
       <line x1="110" y1="290" x2="290" y2="50" stroke="#3b82f6" stroke-width="2.5"/>
