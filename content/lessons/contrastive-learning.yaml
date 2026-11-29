@@ -38,19 +38,19 @@ knowledge_points:
       SimCLR takes a batch of $N$ photos and makes two views of each, so there are $2N$ views. Pick any one view and call it the **anchor**. Its positive is the other view of the same photo. The remaining $2N-2=2(N-1)$ views come from other photos, so they are its negatives. Nobody labels these pairs, because the batch itself tells us which views came from the same photo. SimCLR does not check what the photos show, so two cat photos in one batch still count as a negative pair.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" aria-label="Two photos, A and B, each split into two views by random augmentations. Photo A gives views A1 and A2, joined by a green line labelled positive pair. Photo B gives views B1 and B2, also joined by a green positive line. Grey dashed lines join A1 to B1 and A1 to B2, labelled negative pairs.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" aria-label="Two photos, A and B, each split into two views by random augmentations. Photo A gives views A1 and A2, joined by a green line labelled positive pair. Photo B gives views B1 and B2, also joined by a green positive line. Grey dashed lines join A1 to B1 and A1 to B2, labelled negative pairs.">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <rect x="40" y="30" width="100" height="44" rx="6" fill="#171717" fill-opacity="0" stroke="#737373" stroke-width="2"/><text x="90" y="57" text-anchor="middle">photo A</text>
       <rect x="40" y="150" width="100" height="44" rx="6" fill="#171717" fill-opacity="0" stroke="#737373" stroke-width="2"/><text x="90" y="177" text-anchor="middle">photo B</text>
-      <path d="M140 52 L230 30 M140 52 L230 80 M140 172 L230 150 M140 172 L230 200" stroke="#a3a3a3" stroke-width="1.5" fill="#171717" fill-opacity="0"/>
+      <path d="M140 52 L230 30 M140 52 L230 80 M140 172 L230 150 M140 172 L230 200" stroke="#d4d4d4" stroke-width="1.5" fill="#171717" fill-opacity="0"/>
       <rect x="230" y="12" width="80" height="36" rx="6" fill="#171717" fill-opacity="0" stroke="#f59e0b" stroke-width="2"/><text x="270" y="35" text-anchor="middle">A1</text>
       <rect x="230" y="62" width="80" height="36" rx="6" fill="#171717" fill-opacity="0" stroke="#f59e0b" stroke-width="2"/><text x="270" y="85" text-anchor="middle">A2</text>
       <rect x="230" y="132" width="80" height="36" rx="6" fill="#171717" fill-opacity="0" stroke="#f59e0b" stroke-width="2"/><text x="270" y="155" text-anchor="middle">B1</text>
       <rect x="230" y="182" width="80" height="36" rx="6" fill="#171717" fill-opacity="0" stroke="#f59e0b" stroke-width="2"/><text x="270" y="205" text-anchor="middle">B2</text>
       <path d="M310 30 C350 40 350 70 310 80 M310 150 C350 160 350 190 310 200" stroke="#10b981" stroke-width="3" fill="#171717" fill-opacity="0"/>
-      <path d="M310 30 C600 60 600 120 310 150 M310 30 C640 70 640 170 310 200" stroke="#737373" stroke-width="1.5" stroke-dasharray="6 4" fill="#171717" fill-opacity="0"/>
+      <path d="M310 30 C520 60 520 120 310 150 M310 30 C560 70 560 170 310 200" stroke="#737373" stroke-width="1.5" stroke-dasharray="6 4" fill="#171717" fill-opacity="0"/>
       <text x="346" y="60" font-size="13" fill="#10b981">positive pair</text><text x="346" y="180" font-size="13" fill="#10b981">positive pair</text>
-      <text x="580" y="112">negative pairs</text><text x="580" y="130">(from A1)</text>
+      <text x="500" y="112">negative pairs</text><text x="500" y="130">(from A1)</text>
       </g></svg>
       ```
 
@@ -123,8 +123,8 @@ knowledge_points:
       <path d="M120 220 L560 220 M320 240 L320 20" stroke="#d4d4d4" stroke-width="1"/>
       <path d="M320 220 L400 220" stroke="#737373" stroke-width="3"/><text x="410" y="215">anchor z1 = (2, 0)</text>
       <path d="M320 220 L480 100" stroke="#10b981" stroke-width="3"/><text x="488" y="98" fill="#10b981">z2 = (4, 3), sim 0.8</text>
-      <path d="M320 220 L320 180" stroke="#f59e0b" stroke-width="5"/><text x="150" y="190" fill="#b45309">z3 = (0, 1), sim 0</text>
-      <path d="M320 220 L200 60" stroke="#f59e0b" stroke-width="3"/><text x="70" y="52" fill="#b45309">z4 = (−3, 4), sim −0.6</text>
+      <path d="M320 220 L320 180" stroke="#f59e0b" stroke-width="5"/><text x="150" y="190" fill="#f59e0b">z3 = (0, 1), sim 0</text>
+      <path d="M320 220 L200 60" stroke="#f59e0b" stroke-width="3"/><text x="70" y="52" fill="#f59e0b">z4 = (−3, 4), sim −0.6</text>
       </g></svg>
       ```
     worked: |
