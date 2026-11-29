@@ -1,12 +1,11 @@
+import type { Exercise, Multistep } from './exercise-schemas.js';
 import type {
   Concept,
   Course,
   Curriculum,
   Dimension,
-  Exercise,
   ExerciseRole,
   Lesson,
-  Multistep,
   NotationRegistry,
   Paper,
   Project,

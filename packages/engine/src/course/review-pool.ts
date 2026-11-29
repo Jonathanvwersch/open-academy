@@ -1,4 +1,5 @@
-import type { Exercise, ExerciseRole } from './schemas.js';
+import type { Exercise } from './exercise-schemas.js';
+import type { ExerciseRole } from './schemas.js';
 import { isTemplate } from './templates.js';
 
 const REVIEW_POOL_ROLES = new Set<ExerciseRole>([

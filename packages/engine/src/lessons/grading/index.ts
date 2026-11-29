@@ -1,4 +1,4 @@
-import type { Exercise } from '../../course/schemas.js';
+import type { Exercise } from '../../course/exercise-schemas.js';
 import { gradeCodeComplete } from './code-complete.js';
 import { gradeCodeRead } from './code-read.js';
 import { gradeDebug } from './debug.js';

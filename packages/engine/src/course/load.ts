@@ -2,16 +2,15 @@ import { readdir, readFile } from 'node:fs/promises';
 import { join, posix, relative } from 'node:path';
 import { parse as parseYaml } from 'yaml';
 import { z } from 'zod';
+import { ExerciseSchema, MultistepSchema } from './exercise-schemas.js';
 import { buildContentIndex } from './index.js';
 import type { LessonInput } from './schemas.js';
 import {
   ConceptSchema,
   CourseSchema,
   CurriculumSchema,
-  ExerciseSchema,
   IdSchema,
   LessonSchema,
-  MultistepSchema,
   NotationSchema,
   normalizeLesson,
   PaperSchema,
