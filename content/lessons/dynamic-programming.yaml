@@ -170,7 +170,7 @@ knowledge_points:
 
       ### Limitations
 
-      Both algorithms need a model of rewards and transition probabilities. Suppose instead that all we have is a record of what the ticketing system did on past tickets. The record shows which outcomes happened but doesn't tell us the exact chances of every possible outcome. Even with a model, a sweep can be expensive when there are many states or outcomes.
+      For each state and action, an exact backup needs the expected immediate reward and the chances of reaching each next state. Past ticket records can help estimate those inputs, but a record alone doesn't tell us their exact values. Even with a model, a sweep can be expensive when there are many states or outcomes.
     worked: |
       Let's trace the diagram's sweeps by hand and then run the same updates in Python. Start the table at zero. Draft can publish for $2$ points or check for $0$. Checked publishes for $6$. Publishing ends the task, and the discount factor is $0.5$.
 
@@ -226,6 +226,6 @@ summary: |
   - Iterative policy evaluation uses $V_{k+1}(s)=E_\pi[r+\gamma V_k(s')\mid s]$ to estimate values while keeping the policy fixed.
   - Policy iteration alternates evaluation and improvement, which chooses actions with the highest $Q^\pi(s,a)=E[r+\gamma V^\pi(s')\mid s,a]$.
   - Value iteration uses $V_{k+1}(s)=\max_a E[r+\gamma V_k(s')\mid s,a]$ and reads out a greedy policy from the final estimates.
-  - Both methods use a known model to average over the possible outcomes of each action.
+  - Both methods use expected immediate rewards and next-state probabilities from a known model.
 
   **Next:** Estimate a policy's values from experience, either by counting the rewards from a complete run or by updating after one observed step.

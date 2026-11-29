@@ -323,7 +323,7 @@ exercises:
     prompt: An AI planner knows the available actions at each state and has logs from past runs. Which missing input prevents it from forming exact dynamic-programming backups?
     options:
       - id: a
-        text: The probabilities of the possible reward and next-state outcomes for each action.
+        text: The expected immediate reward and the probabilities of the next states for each state and action.
         correct: true
       - id: b
         text: The final optimal action for each state from a previously solved run.
@@ -333,7 +333,7 @@ exercises:
         text: The expected discounted return of the current policy from every state.
         correct: false
         feedback: A backup can start from guesses and improve them.
-    solution: Exact backups use the model's outcome probabilities, rewards and next states to compute averages.
+    solution: The backup adds the expected immediate reward to the discounted average of the next-state values. The reward distribution itself is not needed if its mean is known.
   - id: dp-review-policy-values
     dimension: conceptual
     type: mc
