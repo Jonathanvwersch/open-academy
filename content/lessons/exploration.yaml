@@ -10,7 +10,7 @@ where_this_fits: |
 
   An agent can **exploit** by picking the action with the highest estimated value, or **explore** by making a choice to learn more. Value means expected reward for a single pull and expected return for a sequence of moves. An exploratory choice can still land on the action that looks best.
 
-  An agent only learns about the actions it takes. If it always exploits, one unlucky reward can turn it away from a good action. Exploring too often means giving up chances to earn rewards from known choices.
+  An agent observes the reward for the action it takes. If it estimates each action from its own past rewards, one unlucky result can make it keep choosing a worse action. Exploring too often means giving up chances to earn rewards from known choices.
 
   We can also encourage exploration by giving the policy a bonus when its choices are harder to predict. Entropy measures that uncertainty.
 

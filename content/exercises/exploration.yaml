@@ -539,8 +539,8 @@ exercises:
     rubric:
       - id: r1
         criterion:
-          Explain that an agent learns only about actions it takes, so an unlucky early reward can leave a good
-          action looking bad.
+          Explain how an unlucky early reward can make a good action look bad and keep a greedy agent
+          from trying it again.
         weight: 2
         required: true
       - id: r2

@@ -66,7 +66,7 @@ knowledge_points:
 
       ### The two halves as formulas
 
-      An **autoencoder** is a network made of an encoder, which maps an input of $n$ numbers into a latent vector of $k$ numbers, and a decoder, which maps that latent vector back into $n$ numbers. When $k<n$, it is called an **undercomplete autoencoder**, because the narrower middle prevents simply copying every input straight through. (Other variants can use $k\ge n$ by adding extra training constraints, though this lesson focuses on $k<n$.) Let's give each half one layer with no activation $\phi$, so each outputs its weighted sums plus biases directly, which keeps the arithmetic simple:
+      An **autoencoder** is a network made of an encoder, which maps an input of $n$ numbers into a latent vector of $k$ numbers, and a decoder, which maps that latent vector back into $n$ numbers. An **undercomplete autoencoder** has $k<n$, so it has too few entries to give every input number its own slot. Other variants can use $k\ge n$ and add training constraints. Give each half one layer with no activation $\phi$, so each outputs its weighted sums plus biases directly:
 
       $$z=W_ex+b_e$$
 
@@ -109,7 +109,7 @@ knowledge_points:
     tldr: |
       - An autoencoder learns to copy each training image.
       - We score a copy by squaring each pixel's miss and adding them up, so misses can't cancel out.
-      - Training makes that error small, and a narrow middle stops the network just passing pixels through, so it has to find patterns.
+      - A narrow middle encourages the network to keep patterns that help it reconstruct the input.
     explain: |
       ### The input is its own answer
 
@@ -166,7 +166,7 @@ knowledge_points:
 
       ### What fits through a narrow middle
 
-      A narrow middle gives the network fewer places to store pixels, so it needs to capture patterns to rebuild an image. Let's compare three latent sizes for the stripe image $(0.8,0.8,0.2,0.2)$.
+      A narrow middle gives the network fewer places to store pixels. Rebuilding the image can still work if a few numbers describe its pattern. Let's compare three latent sizes for the stripe image $(0.8,0.8,0.2,0.2)$.
 
       - **1 number:** In this example we store the average of all four pixels, so the decoder uses one brightness for both rows.
 
@@ -195,7 +195,7 @@ knowledge_points:
       4. **Square and add.** Squaring stops the two misses cancelling.
          $$E=(-0.2)^2+0.2^2+0^2+0^2=0.08$$
 
-      The stripe image had $E=0$, so this larger error says the uneven image doesn't fit the pattern our weights capture. An anomaly-detection system can use the same signal to flag an unusual image that does not match its training distribution.
+      The stripe image had $E=0$, so this larger error shows that the uneven image fits our weights' pattern less well. An image detector can flag a picture when its reconstruction error is much higher than the errors it sees on ordinary pictures.
     problems:
       - ae-reconstruction-basics
       - aep-recon-self-explain
@@ -378,7 +378,7 @@ knowledge_points:
       $$
       Training rewards good copies, so it may find either representation, or many others.
 
-      The latent vector also keeps only what helps the copy. Say a scanned document shows a tiny mark or icon. It covers few pixels, so dropping it from the copy barely raises $E$. The network may spend no latent numbers on it, so images with and without it get almost the same point, even if a downstream classifier needed it.
+      An autoencoder can leave out details that make little difference to the copy. Say a scanned document shows a tiny mark or icon. It covers few pixels, so dropping it from the copy barely raises $E$. Images with and without the mark can end up at almost the same point, even if a later model needs to tell them apart.
     worked: |
       Let's measure how far apart the three images in the picture are in latent space.
 

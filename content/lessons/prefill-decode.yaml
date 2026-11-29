@@ -10,7 +10,7 @@ recap:
 where_this_fits: |
   ### What are prefill and decode?
 
-  Prefill processes a language model's prompt together, and decode extends the answer one token at a time. This split explains the initial wait and later streaming rate. Both phases must choose an output token. We'll also control these choices through sampling, which randomly selects a token according to its probability, and filters that remove unlikely choices.
+  Prefill processes the prompt and supplies the probabilities for the first reply token once the prompt is complete. Ordinary decode extends the answer one token at a time. This split explains the initial wait and the later streaming rate. We can choose tokens by sampling from their probabilities and filter out unlikely choices before sampling.
 
   We'll follow a chat assistant using the Llama 3 8B language model on one NVIDIA H100 SXM GPU, the processor running the model. Our examples use invented timings and token probabilities.
 
@@ -22,7 +22,7 @@ knowledge_points:
 
     tldr: |
       - The whole prompt is known up front, so prefill can process its tokens together.
-      - That pass gives the first token of the reply, so it adds to the wait before the reply starts.
+      - Finishing prefill gives the probabilities for the first reply token, so it adds to the wait before the reply starts.
       - Each later token needs the one before it, so decode makes them one at a time and sets the gaps between tokens.
     explain: |
       ### Reading the known prompt
@@ -70,7 +70,7 @@ knowledge_points:
       1. **Find the first arrival.** The first token follows prefill and its choice.
          $$\mathrm{TTFT}=115+5=120\text{ ms}.$$
 
-      2. **Find the total request time.** End-to-end latency is the time from sending a request until its last token arrives. Count the later gaps, then add them to the first wait.
+      2. **Find the total request time.** This request ends when the last token arrives. For its end-to-end latency, count the later gaps and add them to the first wait.
          $$\begin{aligned}
          \text{later gaps}&=3-1=2 &&\text{count the gaps after the first token}\\
          \text{total time}&=120+2\times20=160\text{ ms} &&\text{add both gaps to the first wait}
@@ -134,7 +134,7 @@ knowledge_points:
 
       ### Random draws and greedy choices
 
-      Lay the probabilities along a strip from 0 to 1. Pick a random point $u$ on it, with $0\le u<1$, and choose the token covering that point. In code, add probabilities until the total first exceeds $u$. Below, at $\tau=2$, Yes covers two thirds and No covers the rest. The orange line marks $u=0.70$.
+      Lay the probabilities along a strip from 0 to 1. Draw $u$ uniformly from $0\le u<1$ and choose the token covering that point. In code, add probabilities until the total first exceeds $u$. Below, at $\tau=2$, Yes covers two thirds and No covers the rest. The orange line marks $u=0.70$.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 165" aria-label="At temperature 2, Yes covers 0 to 2/3 and No covers 2/3 to 1. A draw of 0.70 falls in the interval for No.">

@@ -95,7 +95,7 @@ exercises:
         }
       - {
           id: c,
-          text: "Speed up the initial prefill pass.",
+          text: "Speed up the prefill work.",
           correct: true,
           feedback: "The measured prompt-processing delay occurs in prefill and contributes to TTFT.",
         }
@@ -678,14 +678,14 @@ exercises:
         correct: false
         feedback: "The first decode pass starts after the first token is chosen, so it can't delay that token."
       - id: b
-        text: "A longer prefill pass"
+        text: "More time spent in prefill"
         correct: true
-        feedback: "Prefill processes every prompt position before the first token can be chosen, so a longer prompt makes it take longer."
+        feedback: "The first token is chosen after prefill processes the prompt. Extra prompt processing delays that choice."
       - id: c
         text: "More decode passes"
         correct: false
         feedback: "Decode passes come after the first token, so they add to the gaps between later tokens."
-    solution: "Prefill processes the whole prompt and supplies the first output probabilities, so a longer prompt delays the first token. Decode passes only affect the reply after it starts."
+    solution: "Extra prompt processing during prefill delays the first token. The later decode passes occur after that token is chosen."
   - id: pd-recall-phases-formula
     dimension: math
     type: expression

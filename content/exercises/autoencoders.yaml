@@ -715,11 +715,11 @@ exercises:
         weight: 1
         required: true
       - id: bottleneck
-        criterion: Explain that a latent vector as long as the input could pass every pixel straight through, while a short one forces the network to keep the patterns that matter for rebuilding the image.
+        criterion: Explain that a latent vector as long as the input could pass every pixel straight through, while a short one encourages the network to keep the patterns that matter for rebuilding the image.
         weight: 1
         required: true
-    exemplar: The encoder turns each image into a latent vector of $256$ numbers, and the decoder rebuilds the image from that vector. Training compares the rebuilt image with the image itself, squaring and adding the pixel differences, and nudges the weights to make that error small, so the images are their own targets and need no labels. An image flattens to $64\times64\times3=12{,}288$ numbers, so the compression factor is $12{,}288/256=48$. A latent vector as long as the input could copy each pixel straight through without needing to find patterns; squeezing through $256$ numbers forces it to keep the patterns that matter for rebuilding the image.
-    solution: An autoencoder learns a summary because rebuilding the image through a narrow latent vector forces it to capture the image's main patterns.
+    exemplar: The encoder turns each image into a latent vector of $256$ numbers, and the decoder rebuilds the image from that vector. Training compares the rebuilt image with the image itself, squaring and adding the pixel differences, and nudges the weights to make that error small, so the images are their own targets and need no labels. An image flattens to $64\times64\times3=12{,}288$ numbers, so the compression factor is $12{,}288/256=48$. A latent vector as long as the input could copy each pixel straight through without needing to find patterns; squeezing through $256$ numbers encourages it to keep the patterns that matter for rebuilding the image.
+    solution: The autoencoder uses each image as its own training target and learns to reconstruct it. The image has $12{,}288$ values, so $256$ entries compress by a factor of $48$ and encourage the encoder to capture shared pixel patterns.
   - id: ae-recall-encode-say
     dimension: conceptual
     type: explain
@@ -810,7 +810,7 @@ exercises:
       - id: a
         text: "A latent vector with fewer numbers than the input."
         correct: true
-        feedback: "The narrow middle forces the network to find patterns that let it rebuild the image."
+        feedback: "There are too few entries to store every pixel separately. The short vector can instead store patterns shared by several pixels."
       - id: b
         text: "An unlabelled training set with many different images."
         correct: false
@@ -819,7 +819,7 @@ exercises:
         text: "A reconstruction with as many numbers as the input."
         correct: false
         feedback: "The output needs the original size to rebuild the image. The restriction is in the middle of the network."
-    solution: "The narrow middle forces the network to find patterns that let it rebuild the image."
+    solution: "There are too few entries to store every pixel separately. The short vector can instead store patterns shared by several pixels."
   - id: ae-recall-error-formula
     dimension: math
     type: expression

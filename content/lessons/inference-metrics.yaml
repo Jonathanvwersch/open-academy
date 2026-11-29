@@ -4,7 +4,7 @@ objective: |
   **Goal:** compute time to first token, inter-token latency, tokens per second and end-to-end latency from a request trace, summarise many requests with percentiles, and explain how batching can improve throughput, lengthen each user's wait and reach a throughput plateau.
 recap:
   - concept: autoregressive-lm
-    text: "A language model writes text one token at a time. It predicts a next-token distribution, chooses a token, adds it to the text and runs again, so each new token needs another run of the model."
+    text: "In ordinary one-token decoding, the model predicts a distribution for the next token, chooses a token, and uses that choice as input for the next run."
 where_this_fits: |
   ### What are inference metrics?
 
@@ -23,7 +23,7 @@ knowledge_points:
     explain: |
       ### Following one request
 
-      A user sends a message at time 0. The model reads the prompt and chooses the first token, then runs again for each later token. Sending the reply as tokens are generated is called **streaming**.
+      A user sends a message at time 0. In this example the model reads the prompt and chooses the first token, then runs again for each later token. Sending the reply as tokens are generated is called **streaming**.
 
       To measure this, we record a **request trace**, a log of when each event happened. We timestamp individual output tokens as they arrive. A server may send several tokens in one message. Timing those messages measures gaps between deliveries, which may differ from gaps between tokens. In the picture, the first token arrives at 250 ms and the next four follow at 20 ms intervals.
 
@@ -74,7 +74,7 @@ knowledge_points:
 
       The **post-first-token rate** is the number of tokens after the first divided by the elapsed time from the first to the last token. The elapsed time must be greater than zero before we can divide by it. The resulting rate is the reciprocal of average ITL in seconds. One token every 20 ms gives 50 tokens per second:
 
-      $$\text{tokens/s}=\frac{1}{\text{ITL}}.$$
+      $$\text{tokens/s}=\frac{1}{\text{average ITL in seconds}}.$$
     worked: |
       Let's calculate TTFT, end-to-end latency, average ITL and the post-first-token rate for a longer reply. The user sends a message at 0 s. The first token arrives at 0.30 s and the 101st and last at 2.30 s.
 
@@ -193,7 +193,7 @@ knowledge_points:
 
       ### Why a batch is cheap
 
-      Consider a chat model with 8 billion weights. The weights sit in the GPU's main memory because they won't all fit on the chip. Each run reads them once and uses them in each sequence's calculations.
+      A GPU is a chip that runs many calculations in parallel. Our model's 8 billion weights live in its main memory. Each run reads them once and reuses them across sequences.
 
       Each weight uses 2 bytes (16 bits). An H100 SXM GPU can read about 3.35 TB, or 3,350 GB, per second. With 1 GB equal to $10^9$ bytes and 1 TB equal to $10^{12}$ bytes, estimate one read's time:
 
@@ -208,7 +208,7 @@ knowledge_points:
 
       ### Throughput and each user's wait
 
-      The read took 4.8 ms on the H100 example. To illustrate how both reading and maths can set the pace, switch to a toy server and time only reply generation. Each run makes one token per user, so its duration is their ITL.
+      The H100 example gives a minimum read time of about 4.8 ms at peak bandwidth. To see how reading and maths can set the pace, switch to a toy server that times only reply generation. Each run makes one token per user, so its duration is their ITL.
 
       | $B$ | Time per run (ITL) | Each user's tokens/s | Throughput (tokens/s) |
       | --- | --- | --- | --- |

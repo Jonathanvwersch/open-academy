@@ -504,7 +504,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 1
-    prompt: "A function $f$ is minimised subject to $g(\\mathbf x)\\le0$, with Lagrangian $f+\\lambda g$. Which statement about the multiplier $\\lambda$ at the answer is true?"
+    prompt: "A smooth function $f$ is minimised subject to a linear bound $g(\\mathbf x)\\le0$, with Lagrangian $f+\\lambda g$. Which statement about the multiplier $\\lambda$ at the answer is true?"
     options:
       - id: a
         text: "$\\lambda\\ge0$, and $\\lambda=0$ unless the answer is on the edge, where $g=0$."
@@ -799,21 +799,21 @@ exercises:
     knowledge_point: co-equality-constraint
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, to minimise $f$ subject to $h(\\mathbf x)=0$, what is the Lagrangian, and what condition do the gradients meet at the answer?"
+    prompt: "In one or two sentences, give the Lagrangian for minimising $f$ subject to $h(\\mathbf x)=0$. If $\\nabla h$ is nonzero at the minimum, what condition do the gradients meet there?"
     rubric:
       - id: point1
         criterion: "State that the Lagrangian is $f$ plus a multiplier $\\lambda$ times $h$: $L=f+\\lambda h$."
         weight: 1
         required: true
       - id: point2
-        criterion: "State that at the answer $\\nabla f+\\lambda\\nabla h=\\mathbf 0$, so $\\nabla f$ and $\\nabla h$ lie along the same line."
+        criterion: "State that at the answer $\\nabla f+\\lambda\\nabla h=\\mathbf 0$, so $\\nabla f$ is a scalar multiple of $\\nabla h$."
         weight: 1
         required: true
       - id: extra1
         criterion: "Mention that for an equality constraint $\\lambda$ can be positive or negative."
         weight: 1
         required: false
-    exemplar: "The Lagrangian is $L=f+\\lambda h$. At the answer its partial derivatives are zero, so $\\nabla f+\\lambda\\nabla h=\\mathbf 0$ and the two gradients lie along the same line."
+    exemplar: "The Lagrangian is $L=f+\\lambda h$. At the minimum with $\\nabla h\\ne\\mathbf 0$, stationarity gives $\\nabla f+\\lambda\\nabla h=\\mathbf 0$, so $\\nabla f=-\\lambda\\nabla h$."
   - id: co-recall-lagrange-contrast
     dimension: conceptual
     type: mc
