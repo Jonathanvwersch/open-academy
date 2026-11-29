@@ -101,7 +101,7 @@ exercises:
     prompt: "Complete the update that adds the current Gaussian component’s contribution. Here `total` holds the mixture density so far, `height` is the component’s unweighted density at one score, and `weight` is its mixture weight."
     solution: "A single contribution is the product of the component weight and its unweighted height. Add that product to the accumulated density."
     code: "total = total + ____"
-    accept: ["weight * height", "height * weight"]
+    accept: ["weight * height", "height * weight", "(weight * height)", "(height * weight)"]
   - id: "gmm-resp-basics"
     dimension: "conceptual"
     type: "mc"
@@ -314,7 +314,7 @@ exercises:
       variance = ____
       if variance == 0:
           raise ValueError("The updated variance must be positive.")
-    accept: ["total / count"]
+    accept: ["total / count", "(total / count)"]
   - id: "gmm-cycle-basics"
     dimension: "conceptual"
     type: "mc"
@@ -508,7 +508,7 @@ exercises:
           parts.append(weight * height)
       total = ____
       first = parts[0] / total
-    accept: ["sum(parts)"]
+    accept: ["sum(parts)", "sum(parts, 0)", "sum(parts, start=0)", "(sum(parts))"]
   - id: "gmm-density-say"
     dimension: "conceptual"
     type: "explain"
