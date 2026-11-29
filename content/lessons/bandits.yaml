@@ -141,7 +141,7 @@ knowledge_points:
 
       Once every arm has been tried, pick the arm with the highest score. If scores tie for first place, you can take the first of those arms in your list. Then observe the reward, add it to the chosen arm's reward total, and increase that arm's count by one. The other arms keep their totals and counts.
 
-      You can get the next round number from the same record. One count goes up each round, so the sum of the counts gives the number of completed rounds. The upcoming round is one more than that.
+      You can get the next round number from the same record. One count goes up each round, so `sum(counts)` in Python gives the number of completed rounds. Add one to get the round number you need for the log.
 
       If a model update makes its replies start failing more often, a long history of passes can keep its sample average high. Giving recent results more weight makes the estimate respond faster.
 
