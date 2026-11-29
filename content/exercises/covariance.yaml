@@ -553,7 +553,7 @@ exercises:
         correct: false
         feedback: "Diagonal entries are variances, which are averages of squares and can't be negative."
         category: misunderstood_definition
-    solution: "A covariance matrix is symmetric, and its diagonal holds variances, which are never negative. Only the first matrix meets both conditions."
+    solution: "A covariance matrix is symmetric, and its diagonal holds variances, which are never negative. Only the first matrix meets both conditions, and its correlation $2/(2\times3)=\tfrac13$ lies between $-1$ and $1$, so it is possible."
   - id: cov-matrix-total-template
     dimension: math
     type: numeric
