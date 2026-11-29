@@ -243,14 +243,23 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math, transfer]
     prereqs: [{ id: overfitting }, { id: descriptive-statistics }]
+    encompassings: [{ id: overfitting, weight: 0.05 }, { id: descriptive-statistics, weight: 0.07 }]
     objectives:
       [
         {
-          text: "Explain how bias and variance contribute to prediction error",
+          text: "Distinguish signed bias, prediction variance and irreducible error at a fixed input",
           dimension: conceptual,
         },
+        {
+          text: "Calculate expected test mean squared error from its three components",
+          dimension: math,
+        },
+        {
+          text: "Compare model flexibility using the error components or held-out scores",
+          dimension: transfer,
+        },
       ]
-    status: stub
+    status: authored
   - id: cross-validation
     title: Cross-validation
     description: Estimating generalisation while selecting models with repeated data splits.

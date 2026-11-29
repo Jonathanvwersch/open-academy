@@ -1,0 +1,159 @@
+concept: bias-variance
+version: 1
+objective: |
+  **Goal:** Split expected test MSE into its three parts and use the trade-off to compare model flexibility.
+recap:
+  - concept: overfitting
+    text: "A flexible model can copy quirks of its training examples and perform poorly on new data. Compare models on held-out validation examples to see how well they predict."
+  - concept: descriptive-statistics
+    text: "Sample variance estimates spread by adding the squared distances from the sample mean and dividing by one less than the number of values."
+where_this_fits: |
+  ### What is the bias–variance trade-off?
+
+  The bias–variance trade-off is the tension between getting predictions right on average and keeping them steady across training sets. If you train twice with the same procedure on two sets of examples, the two fits can give different predictions for the same input. A model that can follow finer patterns may get closer on average while changing more from fit to fit.
+
+  We'll see how both effects shape error on new examples. Some error remains even if we always predict the average of all possible targets for that input.
+knowledge_points:
+  - id: bv-error-parts
+    key_prereqs: []
+    title: Split average test error
+    tldr: |
+      - Bias compares the average prediction with the average target at one input.
+      - Prediction variance is the average squared distance of the predictions from their own mean.
+      - Average squared test error adds squared bias, prediction variance and the target's average squared distance from its own mean.
+    explain: |
+      ### Bias and spread across fits
+
+      Fix a regression input $x_0$. The same input can give different targets on different runs. Call one fresh test target $y_0$ and the long-run average of those targets $f(x_0)$. Collect equally sized batches of examples under the same conditions and fit the same way to each. The prediction at $x_0$ can change with each batch. We write it as $\hat f(x_0)$, with a hat to show it comes from a fit.
+
+      **Bias** here is the long-run average prediction minus the true average target. A regression model's added constant also goes by the name bias. Write $\mathbb E$ for the long-run average of what is inside its brackets.
+
+      $$\operatorname{Bias}(\hat f(x_0))=\mathbb E[\hat f(x_0)]-f(x_0).$$
+
+      **Prediction variance** is the average squared distance from the mean prediction $m=\mathbb E[\hat f(x_0)]$. Average the predictions to find $m$, then average their squared distances from $m$. We write variance as $\operatorname{Var}$. The one-less correction from sample variance is for estimating this long-run quantity from a sample.
+
+      $$\operatorname{Var}(\hat f(x_0))=\mathbb E[(\hat f(x_0)-m)^2].$$
+
+      ### Add the three sources of test error
+
+      **Observation noise** $\epsilon$ is the test target $y_0$ minus $f(x_0)$. It averages to zero. Assume the noise is independent of the training batch: knowing the batch leaves the chances of the noise values unchanged. Assume the averages below are finite, so we can add them. **Irreducible error** is the noise variance $\operatorname{Var}(\epsilon)$. If we always output $f(x_0)$, only noise contributes to our squared error.
+
+      For **expected test mean squared error (MSE)**, calculate the squared error for each pairing of a fresh target and a fresh fit, then average those errors.
+
+      $$\mathbb E[(y_0-\hat f(x_0))^2]=\operatorname{Var}(\hat f(x_0))+[\operatorname{Bias}(\hat f(x_0))]^2+\operatorname{Var}(\epsilon).$$
+
+      The miss combines test noise, the fixed bias and the prediction's deviation from its mean. Squaring gives three squared parts and products between parts. The products average to zero because noise is independent of training and both noise and prediction deviations have mean zero. The two variances already average squared quantities.
+
+      ### Predict load time across fits
+
+      Consider the time a browser takes to display a page of a fixed size. In a toy example, there are two equally likely training batches. Their fits predict 6 and 10 milliseconds. The mean prediction is 8 milliseconds. The true average is 10 milliseconds.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 124" aria-label="Load time in milliseconds. The equally likely predictions are 6 and 10. Their mean is 8, and the true average target is 10.">
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#171717" text-anchor="middle">
+      <path d="M30 60 H330" stroke="#737373"/>
+      <circle cx="60" cy="60" r="5" fill="#3b82f6"/><circle cx="300" cy="60" r="5" fill="#3b82f6"/>
+      <path d="M180 44 V74" stroke="#f59e0b" stroke-width="2"/><path d="M300 32 V50" stroke="#10b981" stroke-width="2"/>
+      <text x="180" y="25">Mean prediction</text><text x="300" y="25">True average</text>
+      <text x="60" y="89">6</text><text x="180" y="89">8</text><text x="300" y="89">10</text>
+      <text x="180" y="113">Load time (milliseconds)</text>
+      </g></svg>
+      ```
+    worked: |
+      Let's find the expected test MSE for the load-time forecast. Suppose the test noise is equally likely to add or subtract one millisecond, so it averages to zero. It is independent of the training batch.
+
+      1. **Find the mean prediction.** Each training batch is equally likely.
+         $$\mathbb E[\hat f(x_0)]=(6+10)/2=8.$$
+      2. **Find the bias.** Subtract the true average from the mean prediction. The negative sign shows the model predicts too low on average.
+         $$\operatorname{Bias}(\hat f(x_0))=8-10=-2\text{ milliseconds}.$$
+      3. **Square the bias.** This gives its contribution to expected test MSE.
+         $$(-2)^2=4\text{ squared milliseconds}.$$
+      4. **Find prediction variance.** Square the distances from the mean prediction and average them.
+         $$\operatorname{Var}(\hat f(x_0))=((6-8)^2+(10-8)^2)/2=4.$$
+      5. **Find noise variance.** The noise averages to zero, so we measure both distances from zero.
+         $$\operatorname{Var}(\epsilon)=((-1)^2+1^2)/2=1.$$
+      6. **Add the three parts.** All three parts are in squared milliseconds.
+         $$\mathbb E[(y_0-\hat f(x_0))^2]=4+4+1=9.$$
+
+      Squared bias and prediction variance contribute four squared milliseconds each. If every fit predicted 8 milliseconds, the bias would stay the same and prediction variance would be zero.
+    problems:
+      [
+        bv-centre-and-target,
+        bv-why-prediction-centre,
+        bv-repeated-fit-template,
+        bv-same-average,
+        bv-noise-floor,
+        bv-api-forecast,
+      ]
+  - id: bv-flexibility-choice
+    key_prereqs: []
+    title: Choose a model's flexibility
+    tldr: |
+      - A more flexible model can follow finer patterns.
+      - Extra flexibility often narrows the average miss and makes fresh fits vary more.
+      - Compare errors on data held out from fitting to see which effect matters more.
+    explain: |
+      ### What a curve can capture
+
+      **Model flexibility** is how much the fitted prediction rule can bend to follow the data. Let's vary page size and plot load time against it. The green curve shows the true average. The blue lines show two fits on different batches. The straight fits stay close together, but miss the shape of the green curve. The flexible fits can follow the bend and also move farther apart when we change batches, especially for larger pages.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 275" aria-label="Two plots of load time versus page size. On the first, the two blue straight fits stay close together and miss the bend in the green true average. On the second, the two blue flexible fits follow the bend but spread out more on the right.">
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#171717" text-anchor="middle">
+      <text x="180" y="15">Load time on the vertical axis</text>
+      <text x="90" y="39">Straight fits</text><text x="270" y="39">Flexible fits</text>
+      <path d="M30 50 V190 H150 M210 50 V190 H330" fill="#171717" fill-opacity="0" stroke="#737373"/>
+      <path d="M30 175 Q90 175 150 102 M210 175 Q270 175 330 102" fill="#171717" fill-opacity="0" stroke="#10b981" stroke-width="2"/>
+      <path d="M30 188 L150 124 M30 180 L150 116 M210 178 Q270 178 330 121 M210 172 Q270 172 330 83" fill="#171717" fill-opacity="0" stroke="#3b82f6" stroke-width="2"/>
+      <text x="90" y="212">Page size</text><text x="270" y="212">Page size</text>
+      <path d="M50 245 H75" stroke="#10b981" stroke-width="2"/><text x="121" y="249">True average</text>
+      <path d="M203 245 H228" stroke="#3b82f6" stroke-width="2"/><text x="266" y="249">Fitted model</text>
+      </g></svg>
+      ```
+
+      This is the **bias–variance trade-off** from the opening. Extra flexibility can bring the mean prediction closer to the true average while increasing prediction variance. The changes depend on the data. If the true average follows a straight line, a curve may offer little reduction in squared bias.
+
+      ### Which change matters more?
+
+      At the same page size, both fits are predicting the same target, so noise variance stays fixed. If squared bias falls by more than prediction variance rises, expected test MSE falls. If prediction variance rises by more than squared bias falls, expected test MSE rises. This explains how a model can improve on the data it fitted and still do worse on fresh pages.
+
+      ### Compare fits on held-out pages
+
+      We usually have one training batch and have to estimate how well each fit predicts. The decomposition tells us why either fit could do better. To compare the fits we have, measure their squared errors on held-out pages and average them. That estimates each fit's error on fresh pages, while expected test MSE also averages over refits. Train the candidates on the same examples so changing the training batch doesn't influence the comparison. Choose the one with the lowest validation MSE.
+
+      ### A small validation set can mislead
+
+      A few easy pages can make a model look better by chance. Compare the fits on enough held-out pages that reflect the page sizes you expect to see.
+    worked: |
+      Let's use made-up numbers to see when the drop in squared bias is worth the extra prediction variance. Each model predicts load time at the same page size. Each faces test noise with the same variance of 1, as in the first example. All entries are in squared milliseconds.
+
+      | Model | Squared bias | Prediction variance |
+      | --- | ---: | ---: |
+      | Straight line | 9 | 1 |
+      | Smooth curve | 4 | 4 |
+      | Sharply bending curve | 1 | 9 |
+
+      1. **Find the straight line's error.** Squared bias accounts for most of its expected test MSE.
+         $$9+1+1=11.$$
+      2. **Find the smooth curve's error.** Compared with the straight line, squared bias drops by 5 and prediction variance rises by 3.
+         $$4+4+1=9.$$
+      3. **Find the sharply bending curve's error.** Compared with the smooth curve, squared bias drops by 3 and prediction variance rises by 5.
+         $$1+9+1=11.$$
+
+      The smooth curve has the lowest expected test MSE at this page size.
+    problems:
+      [
+        bv-flexibility-effect,
+        bv-why-smooth-curve,
+        bv-new-variance-template,
+        bv-validation-choice,
+        bv-noise-change,
+        bv-flexibility-reversal,
+      ]
+final: bv-explain-trade-off
+summary: |
+  - Bias is the mean prediction minus the true average target at a fixed input. Prediction variance measures the spread across fits at that input.
+  - Expected test MSE adds squared bias, prediction variance and the variance of fresh, independent, zero-mean noise.
+  - Extra flexibility often lowers squared bias and raises prediction variance. Use validation error to compare models fitted on the same training data.
+
+  **Next:** With cross-validation, we'll compare models across several choices of held-out examples.
