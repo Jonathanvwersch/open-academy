@@ -277,14 +277,31 @@ concepts:
         { id: weight-init-normalization },
         { id: convolutions, strength: soft },
       ]
+    encompassings:
+      [{ id: backpropagation, weight: 0.13 }, { id: weight-init-normalization, weight: 0.01 }]
     objectives:
       [
         {
-          text: "Explain how an identity skip connection changes a layer's input and gradient path",
+          text: "Explain why a residual block learns a correction and when its shortcut needs a projection",
           dimension: conceptual,
         },
+        {
+          text: "Compute a residual block's output and trace the two contributions to its input loss slope",
+          dimension: implementation,
+        },
       ]
-    status: stub
+    sources:
+      [
+        {
+          title: "Deep Residual Learning for Image Recognition",
+          url: "https://arxiv.org/abs/1512.03385",
+        },
+        {
+          title: "Identity Mappings in Deep Residual Networks",
+          url: "https://arxiv.org/abs/1603.05027",
+        },
+      ]
+    status: authored
   - id: rnns
     title: Recurrent networks and backprop through time
     description: Reusing a recurrent state across sequence steps and differentiating through time.
@@ -293,14 +310,23 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math, implementation]
     prereqs: [{ id: mlp-forward-pass }, { id: backpropagation }]
+    encompassings: [{ id: mlp-forward-pass, weight: 0.2 }, { id: backpropagation, weight: 0.18 }]
     objectives:
       [
         {
-          text: "Trace a recurrent network's state and gradients across a short sequence",
+          text: "Explain how a recurrent network carries information forward and shares parameters across a sequence.",
+          dimension: conceptual,
+        },
+        {
+          text: "Compute a shared weight's loss slope and track how slopes grow or shrink through time.",
+          dimension: math,
+        },
+        {
+          text: "Trace Python code that updates the state and accumulates the weight's loss slope.",
           dimension: implementation,
         },
       ]
-    status: stub
+    status: authored
   - id: lstm-gru
     title: Vanishing gradients, LSTMs and GRUs
     description: How gated recurrent units preserve useful information over long sequences.
@@ -310,15 +336,26 @@ concepts:
     dimensions: [conceptual, math, implementation]
     prereqs: [{ id: rnns }]
     objectives:
-      [{ text: "Explain how an LSTM or GRU gate controls information flow", dimension: conceptual }]
-    status: stub
+      - {
+          text: "Explain how repeated state updates weaken or amplify a backward signal",
+          dimension: conceptual,
+        }
+      - {
+          text: "Compute state updates and trace direct gradient paths through recurrent units",
+          dimension: math,
+        }
+      - {
+          text: "Trace leaky, LSTM and GRU state updates in plain Python",
+          dimension: implementation,
+        }
+    status: authored
   - id: contrastive-learning
     title: Contrastive and self-supervised learning
     description: Learning representations by bringing related views together and separating negatives.
     difficulty: 3
     est_minutes: 30
     goal_weight: 2
-    dimensions: [conceptual, implementation, transfer]
+    dimensions: [conceptual, math, implementation, transfer]
     prereqs: [{ id: autoencoders }, { id: dot-product }, { id: classification-softmax }]
     objectives:
       [
@@ -326,8 +363,39 @@ concepts:
           text: "Explain how positive and negative pairs shape a contrastive objective",
           dimension: conceptual,
         },
+        {
+          text: "Compute cosine similarities, temperature-scaled scores and the NT-Xent loss for one anchor",
+          dimension: math,
+        },
+        {
+          text: "Read and fix plain-Python code for cosine similarity and the contrastive loss",
+          dimension: implementation,
+        },
+        {
+          text: "Use a CLIP-style model to classify images by comparing them with text prompts",
+          dimension: transfer,
+        },
       ]
-    status: stub
+    sources:
+      [
+        {
+          title: "Chen et al., A Simple Framework for Contrastive Learning of Visual Representations (SimCLR)",
+          url: "https://arxiv.org/abs/2002.05709",
+        },
+        {
+          title: "Radford et al., Learning Transferable Visual Models From Natural Language Supervision (CLIP)",
+          url: "https://arxiv.org/abs/2103.00020",
+        },
+      ]
+    encompassings:
+      [
+        { id: autoencoders, weight: 0.01 },
+        { id: dot-product, weight: 0.11 },
+        { id: classification-softmax, weight: 0.21 },
+        { id: images-as-tensors, weight: 0.0 },
+        { id: vectors, weight: 0.04 },
+      ]
+    status: authored
   - id: vaes
     title: Variational autoencoders
     description: Learning a probabilistic latent representation with an encoder, decoder and KL term.
@@ -345,11 +413,28 @@ concepts:
     objectives:
       [
         {
-          text: "Explain the reconstruction and KL terms in a variational autoencoder",
+          text: "Distinguish the encoder, decoder and prior when reconstructing an input or generating data",
           dimension: conceptual,
         },
+        { text: "Explain the ELBO and its gap to the exact log-likelihood", dimension: conceptual },
+        {
+          text: "Compute a Gaussian code draw, its KL penalty to a standard Gaussian prior, and the negative ELBO",
+          dimension: math,
+        },
+        {
+          text: "Implement a Gaussian code draw and the VAE loss in plain Python",
+          dimension: implementation,
+        },
       ]
-    status: stub
+    encompassings:
+      [
+        { id: autoencoders, weight: 0.01 },
+        { id: maximum-likelihood, weight: 0.02 },
+        { id: information-theory, weight: 0.02 },
+        { id: gaussian-distribution, weight: 0.03 },
+        { id: probability-basics, weight: 0.04 },
+      ]
+    status: authored
   - id: gans
     supplemental: true
     title: Generative adversarial networks
@@ -359,14 +444,23 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math, implementation]
     prereqs: [{ id: mlp-forward-pass }, { id: logistic-regression }, { id: backpropagation }]
-    objectives:
+    encompassings:
       [
-        {
-          text: "Describe the competing objectives of a GAN's generator and discriminator",
-          dimension: conceptual,
-        },
+        { id: mlp-forward-pass, weight: 0.04 },
+        { id: logistic-regression, weight: 0.15 },
+        { id: backpropagation, weight: 0.06 },
+        { id: derivatives, weight: 0.00 },
+        { id: probability-basics, weight: 0.00 },
+        { id: gradient-descent, weight: 0.02 },
       ]
-    status: stub
+    objectives:
+      - text: "Describe the competing objectives of a GAN's generator and discriminator and explain mode collapse and the non-saturating loss"
+        dimension: conceptual
+      - text: "Compute the minimax value, optimal discriminator D*(x), and generator gradients passed through a frozen discriminator"
+        dimension: math
+      - text: "Trace and debug plain-Python implementations of alternating discriminator ascent and generator descent steps"
+        dimension: implementation
+    status: authored
   - id: diffusion-models
     title: Diffusion models
     description: Learning to reverse a gradual noising process to generate data.
@@ -375,11 +469,27 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math, implementation]
     prereqs: [{ id: vaes }, { id: gaussian-distribution }]
+    encompassings:
+      [
+        { id: vaes, weight: 0 },
+        { id: gaussian-distribution, weight: 0.04 },
+        { id: vectors, weight: 0.09 },
+        { id: probability-basics, weight: 0 },
+        { id: maximum-likelihood, weight: 0.02 },
+      ]
     objectives:
       [
         {
-          text: "Explain the forward noising and learned reverse process of a diffusion model",
+          text: "Explain how a diffusion model's forward noising process and learned reverse process generate new data",
           dimension: conceptual,
         },
+        {
+          text: "Compute forward noising in one step and in closed form, the simplified noise-prediction loss, and one reverse denoising step",
+          dimension: math,
+        },
+        {
+          text: "Implement and trace forward noising and reverse denoising steps in plain Python",
+          dimension: implementation,
+        },
       ]
-    status: stub
+    status: authored

@@ -19,7 +19,7 @@ exercises:
         category: misunderstood_definition
         feedback: That is exploiting, which uses what the agent already knows.
       - id: c
-        text: To change the rewards the environment gives, so that good actions are easier to find.
+        text: To change the rewards the game gives, so that good actions are easier to find.
         correct: false
         category: misunderstood_definition
         feedback: The agent can't change the rewards. It can only choose which actions to take.
@@ -154,28 +154,28 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A robot arm learns which of two grips picks up a cup. Grip 1 worked on its first try. Grip 2 dropped the cup on its first try. Since then the robot has used only grip 1. Which statement is right?
+    prompt: A service agent compares two ways of delivering messages. Method 1 delivered its first message; method 2 failed on its first attempt. Since then the agent has used only method 1. Which statement is right?
     options:
       - id: a
-        text: The robot can't yet tell which grip is better, because grip 2 was judged on one try that may have been bad luck.
+        text: The agent needs more evidence about method 2 because its first failure may have been bad luck.
         correct: true
-        feedback: One failure is one random result. The robot needs to try grip 2 again to know.
+        feedback: One delivery outcome gives little evidence about the method's success rate.
       - id: b
-        text: Grip 2 is shown to be worse, because it failed the only time it was tried.
+        text: Method 2 is worse because it failed the only time it was tried.
         correct: false
         category: incorrect_reasoning
-        feedback: One try can't show an average. A grip that usually works can still fail once.
+        feedback: A method that usually delivers can still fail once.
       - id: c
-        text: The robot is exploring, because it keeps testing grip 1 on every new cup.
+        text: The agent is exploring because it keeps trying method 1 on new messages.
         correct: false
         category: misunderstood_definition
-        feedback: Using the grip that looks best is exploiting. Exploring would mean trying grip 2.
+        feedback: Using the method that looks best is exploiting. Trying method 2 could reveal new information.
       - id: d
-        text: The robot should switch to grip 2 for good, to make up for not trying it.
+        text: The agent should switch permanently to method 2 to make up for overlooking it.
         correct: false
         category: incorrect_reasoning
         feedback: Switching for good just gets stuck the other way. It needs to keep trying both now and then.
-    solution: This is a greedy agent stuck after one unlucky result. Grip 2's single failure says little about how often it works, so the robot should keep trying it some of the time.
+    solution: The agent committed to the method with the best early result. Trying method 2 again gives it more evidence about how often that method delivers.
   # Step 2: epsilon-greedy
   - id: xpl-eps-basics
     dimension: conceptual
@@ -282,7 +282,7 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: >-
-      A robot has 4 actions and uses epsilon-greedy with exploration probability $\varepsilon=0.2$. Its random pick chooses among all 4 actions with equal chance. One action, turn left, is not the best-looking action. What is the probability that the robot turns left on its next choice?
+      At a maze junction a game agent has 4 actions and uses epsilon-greedy with exploration probability $\varepsilon=0.2$. Its random pick gives all 4 actions equal chance. Turn left has a lower estimate than the greedy action. What is the probability the agent chooses turn left?
     answer: 0.05
     tolerance:
       abs: 0.001
@@ -323,12 +323,12 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: An agent's estimates are poor at the start of training and get better as it learns. How should its epsilon-greedy exploration rate change over training?
+    prompt: A game agent trains on levels whose reward and transition rules stay fixed. It needs to gather evidence about uncertain moves early, then use its reliable estimates more often while still allowing occasional exploration. Which epsilon schedule fits that goal?
     options:
       - id: a
-        text: Start high, so it tries everything while it knows little, then lower it as the estimates improve.
+        text: Start high and lower it to a small positive value once the estimates are reliable.
         correct: true
-        feedback: Early on, exploring is worth a lot. Later, the estimates are good enough to exploit most of the time.
+        feedback: Early exploration collects evidence. A smaller positive rate favors the greedy choice while leaving chances to test alternatives.
       - id: b
         text: Start low, so it collects reward early, then raise it once it has learned which action is best.
         correct: false
@@ -344,7 +344,7 @@ exercises:
         correct: false
         category: incorrect_reasoning
         feedback: With $\varepsilon=0$ the agent is greedy and can stay stuck after one unlucky reward.
-    solution: Exploring is most useful when the estimates are poor, so agents often start with a large $\varepsilon$ and lower it as they learn. The 2015 DQN agent lowered it from $1$ to $0.1$.
+    solution: With stable rules and those training goals, a high initial rate gathers evidence, and a lower positive final rate favors exploitation while allowing occasional exploration.
   - id: xpl-eps-headlines
     dimension: transfer
     type: numeric
@@ -400,7 +400,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: In the worked example, why does policy Y win once the bonus is added, even though its expected return is lower?
+    prompt: In the worked example, why does policy Y win once the bonus is added, even though its estimated expected return is lower?
     options:
       - id: a
         text: Its bonus, $0.5\times0.33$, is $0.135$ more than X's, which outweighs the $0.09$ of return it gives up.
@@ -446,22 +446,22 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: An agent's policy has an expected return of ${{=r}}$ and an entropy of ${{=h}}$ in its start state. Training uses an entropy bonus with weight $\beta={{=b}}$. What objective value does training try to make large?
+    prompt: "Policy A has expected return ${{=r}}$ and average statewise entropy ${{=h}}$ on its collected steps. Policy B has a slightly higher expected return of ${{=r+0.05}}$ and always takes one action per state, so its objective is also ${{=r+0.05}}$. Training adds an entropy bonus with weight $\\beta={{=b}}$. What is A's objective minus B's? A positive answer favors A; a negative answer favors B."
     params:
       r: { min: 2, max: 8, step: 0.5 }
       h: { min: 0.1, max: 0.6, step: 0.1 }
       b: { min: 0.1, max: 0.5, step: 0.1 }
-    answer_expr: r + b * h
+    answer_expr: r + b * h - (r + 0.05)
     tolerance:
       abs: 0.001
     common_wrong:
-      - answer_expr: r + h
+      - answer_expr: r + h - (r + 0.05)
         category: math_error
         feedback: The entropy is scaled by $\beta$ before it's added.
-      - answer_expr: r - b * h
+      - answer_expr: r - b * h - (r + 0.05)
         category: misunderstood_definition
         feedback: The bonus rewards spread, so it's added to the return.
-    solution: The objective is the expected return plus $\beta$ times the entropy, ${{=r}}+{{=b}}\times{{=h}}={{=r+b*h}}$.
+    solution: "A's objective is ${{=r}}+{{=b}}\\times{{=h}}={{=r+b*h}}$. Subtract B's objective, ${{=r+0.05}}$, to get ${{=r+b*h-(r+0.05)}}$. A receives a bonus for its spread-out choices even though B has the higher expected return."
   - id: xpl-ent-huge-weight
     dimension: conceptual
     type: mc
@@ -511,7 +511,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A robot gets a reward only after it makes 20 exact moves in a row, and $0$ otherwise. It explores with epsilon-greedy and an entropy bonus, and after many episodes it has still never seen a reward. What is the most likely reason?
+    prompt: A game pays only for a specific sequence of 20 moves, and gives $0$ otherwise. An agent explores with epsilon-greedy and has seen no reward after many episodes. What is the most likely reason?
     options:
       - id: a
         text: Random actions almost never produce that exact sequence, so it has no reward to learn from.
@@ -527,7 +527,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: An entropy bonus pushes the probabilities to spread out, the opposite of collapsing.
-    solution: Epsilon-greedy and entropy bonuses both explore at random. When reward needs 20 exact moves, random actions almost never stumble on it, so the robot never sees a reward.
+    solution: A long, specific sequence is unlikely to occur by chance. Random exploration can go many episodes without finding that reward.
   # Final
   - id: xpl-explain-problem
     dimension: conceptual
@@ -551,11 +551,11 @@ exercises:
         required: true
       - id: r3
         criterion:
-          Explain that adding $\beta$ times entropy to the objective rewards more spread-out action probabilities,
+          Explain that adding $\beta$ times average statewise entropy to the objective rewards more spread-out action probabilities,
           helping exploration continue.
         weight: 1
         required: true
-    exemplar: "An agent only finds out what an action pays by taking it. If it always takes the action with the best estimate, an action that paid badly once by bad luck may never be tried again, leaving the agent stuck on a worse action. Epsilon-greedy picks a random action with probability $\\varepsilon$, so alternatives keep getting tried and their estimates can recover. A policy that learns action probabilities directly can concentrate on one action too early. Adding $\\beta$ times entropy to expected return rewards more spread-out probabilities and helps the policy keep trying alternatives. Training moves toward a more concentrated policy only when the extra expected return outweighs the lost bonus."
+    exemplar: "A greedy agent can get stuck if an unlucky result makes a good action look bad. With probability $\\varepsilon$, an epsilon-greedy agent chooses randomly, so alternatives can still be tried in states it visits. An entropy bonus rewards spread-out action probabilities by adding $\\beta$ times the average entropy across the visited time steps."
   - id: xpl-recall-greedy-trap-say
     dimension: conceptual
     type: explain
@@ -701,17 +701,17 @@ exercises:
     prompt: In one or two sentences, what does the entropy of a policy measure, and what does an entropy bonus do?
     rubric:
       - id: entropy
-        criterion: Explain that entropy measures how spread out the policy's action probabilities are, largest when every action is equally likely and 0 when one action has probability 1.
+        criterion: Explain that entropy measures how spread out the policy's action probabilities are in a state, largest when the actions are equally likely and 0 when one is certain.
         weight: 1
         required: true
       - id: bonus
-        criterion: Explain that an entropy bonus adds the entropy times a weight $\beta$ to the objective, which keeps the probabilities spread out so the agent keeps trying other actions.
+        criterion: Explain that the bonus adds $\beta$ times the average of these entropies across visited time steps, giving the policy an incentive to keep trying other actions.
         weight: 1
         required: true
       - id: beta
         criterion: Mention that a larger $\beta$ keeps the policy more spread out.
         weight: 1
-    exemplar: "A policy's entropy measures how spread out its action probabilities are. An entropy bonus adds $\\beta$ times the entropy to the objective, giving training an incentive to keep the probabilities spread out."
+    exemplar: "Policy entropy measures how spread out the action probabilities are in one state. The bonus adds $\\beta$ times the average entropy across visited time steps to the objective, encouraging more spread-out choices."
   - id: xpl-recall-entropy-bonus-contrast
     dimension: conceptual
     type: mc
@@ -719,7 +719,7 @@ exercises:
     knowledge_point: xpl-entropy-bonus
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Two policies have the same expected return. One usually picks the same action; the other chooses both actions equally often. Which policy has the higher objective when the entropy weight $\\beta$ is positive?"
+    prompt: "In a one-state game, two policies have the same expected return. One usually picks the same action; the other chooses both actions with equal probability. Which policy has the higher objective when the entropy weight $\\beta$ is positive?"
     options:
       - id: a
         text: "The policy that chooses both actions equally often"
@@ -741,7 +741,7 @@ exercises:
     knowledge_point: xpl-entropy-bonus
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A policy has expected return $R$ and entropy $H$. Write the objective with an entropy bonus of weight $\\beta$. Type `beta` for $\\beta$."
+    prompt: "A policy has expected return $R$ and average statewise entropy $H$ across the visited steps. Write the objective with an entropy bonus of weight $\\beta$. Type `beta` for $\\beta$."
     answer: "R + beta*H"
     variables: { R: [-5, 10], H: [0, 0.69], beta: [0.01, 1] }
-    solution: "The objective is the expected return plus $\\beta$ times the entropy, $R+\\beta H$."
+    solution: "The objective is expected return plus $\\beta$ times the average statewise entropy, $R+\\beta H$."

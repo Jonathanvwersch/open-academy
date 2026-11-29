@@ -1,0 +1,266 @@
+concept: rnns
+version: 1
+objective: |
+  **Goal:** trace a recurrent network's forward and backward passes by hand and in Python, and explain why the loss can have a very small or very large slope for an earlier state.
+recap:
+  - concept: mlp-forward-pass
+    text: "A layer multiplies its input vector by a weight matrix, adds a bias vector and applies an activation to each score."
+  - concept: backpropagation
+    text: "Backpropagation works backward from the loss. On each connection, multiply the arriving loss slope by the local derivative. Add the contributions where several connections lead back to the same value."
+where_this_fits: |
+  ### What is a recurrent neural network?
+
+  A **recurrent neural network**, or RNN, is a neural network that uses the same rule at every position in a sequence to compute a new state from the previous state and the current input. The state is a vector of hidden values that the network carries forward.
+
+  Suppose you want to predict the next word in a message. The most recent word may give you very little to go on. An RNN can hold information from earlier words in its state, so the next prediction can draw on what the network has read so far.
+knowledge_points:
+  - id: rnns-state
+    key_prereqs: [mlp-forward-pass]
+    title: Carry information from earlier inputs
+    tldr: |
+      - Each position uses its own input and the previous state.
+      - The same weights and bias are used at each position.
+      - Drawing one update per position shows how information travels.
+    explain: |
+      ### Update the state one input at a time
+
+      Let's follow the **recurrent hidden state**, the vector that passes from one position to the next. We call each position a time step, even when the inputs are words in a message.
+
+      Write $x_t$ for the input vector and $h_t$ for the hidden state at time step $t$. We choose an initial state $h_0$ before reading any inputs.
+
+      Let's draw three time steps for a model that reads one measurement of a website's traffic at a time. Each blue box applies the same rule. The arrows between the boxes show how the state from one step becomes an input to the next. Drawing the same rule once per time step is called **unrolling** the network.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 408 122" role="img" aria-label="The initial state h0 enters the first update. Each input x1, x2 or x3 enters its own update from above. The states h1 and h2 travel right into the next update, and h3 leaves the third update.">
+        <g stroke="#737373" stroke-width="2">
+          <path d="M18 86h37m66 0h64m66 0h64m66 0h20M88 29v38m130-38v38m130-38v38"/>
+        </g>
+        <path fill="#737373" d="M55 86l-8-5v10zM185 86l-8-5v10zM315 86l-8-5v10zM401 86l-8-5v10zM88 67l-5-8h10zM218 67l-5-8h10zM348 67l-5-8h10z"/>
+        <g fill="#3b82f6">
+          <rect x="55" y="68" width="66" height="36" rx="5"/>
+          <rect x="185" y="68" width="66" height="36" rx="5"/>
+          <rect x="315" y="68" width="66" height="36" rx="5"/>
+        </g>
+        <g fill="#171717" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">
+          <text x="88" y="23">x₁</text><text x="218" y="23">x₂</text><text x="348" y="23">x₃</text>
+          <text x="17" y="78">h₀</text><text x="153" y="78">h₁</text><text x="283" y="78">h₂</text><text x="395" y="78">h₃</text>
+          <text x="88" y="92">Update</text><text x="218" y="92">Update</text><text x="348" y="92">Update</text>
+        </g>
+      </svg>
+      ```
+
+      ### Write the state update
+
+      One common form of the update is:
+
+      $$
+      h_t = \phi(W h_{t-1} + U x_t + b)
+      $$
+
+      The weight matrix $W$ acts on the previous state $h_{t-1}$, the weight matrix $U$ acts on the current input $x_t$, and $b$ is the bias vector. The activation $\phi$ acts on each entry of the sum. Since the rule stays the same, we can run it for as many inputs as we have.
+
+      When we only need one prediction for the sequence, an output layer can read the last state. In our small example we'll use one number for the state, one number for the input and the last state itself as the prediction.
+    worked: |
+      Let's trace the traffic model on inputs $1$, $1$ and $0$. Start at $h_0=0$, take $w=2$ as the state weight, multiply each input by $1$, and use a bias of zero and the ReLU activation.
+
+      1. **Read the first measurement.** The previous state is still the initial state.
+
+         $$h_1 = \operatorname{ReLU}(2\cdot0+1) = 1$$
+
+      2. **Carry the state forward.** The second input has the same value as the first, but the previous state has changed.
+
+         $$h_2 = \operatorname{ReLU}(2\cdot1+1) = 3$$
+
+      3. **Read the last measurement.** Even with a zero input, the model can use the state that reached it.
+
+         $$h_3 = \operatorname{ReLU}(2\cdot3+0) = 6$$
+
+      The prediction is $6$. It depends on measurements from earlier in the sequence through the state passed between steps.
+
+      In Python, we'll keep the states in a list, so we can use them again in the backward pass. The expression `states[-1]` picks the latest one.
+
+      ```python
+      inputs = [1, 1, 0]
+      w = 2
+      states = [0]
+      for x in inputs:
+          h = states[-1]
+          score = w * h + x
+          h = max(0, score)
+          states.append(h)
+      print(states)
+      # [0, 1, 3, 6]
+      ```
+    problems:
+      [
+        rnn-state-basics,
+        rnn-state-why,
+        rnn-state-template,
+        rnn-state-loop,
+        rnn-state-vector,
+        rnn-state-read,
+      ]
+  - id: rnns-backward
+    key_prereqs: [mlp-forward-pass, backpropagation]
+    title: Work backward through the sequence
+    tldr: |
+      - The loss slope at a later state can flow back to an earlier state.
+      - Every use of a shared weight contributes to its loss slope.
+      - Add the contributions to get the slope for the whole sequence.
+    explain: |
+      ### Follow the loss back through time
+
+      **Backpropagation through time**, or BPTT, applies backpropagation to a recurrent network unrolled over its input sequence. In the traffic model, the final state makes the only prediction, but changing an early state can change that prediction too. The loss slope therefore travels backward through the states. Each time step uses the same weight, so we add the loss-slope contributions from all its uses.
+
+      Let's keep our one-number state. Write $a_t=w h_{t-1}+x_t$ for the score and $h_t=\operatorname{ReLU}(a_t)$ for the state. The last state is $h_T$, where $T$ is the number of steps. With target $y$, the squared-error loss is $L=(h_T-y)^2$, so we start with loss slope $2(h_T-y)$ for $h_T$.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 122" role="img" aria-label="Read the arrows from right to left: from loss L to state h3, from h3 to h2, and from h2 to h1. Each state also sends a contribution down toward the same shared weight w.">
+        <path d="M310 28h-61m-49 0h-61m-49 0H29M43 44l135 50m-25-50l39 48m71-48l-55 48" stroke="#f59e0b" stroke-width="2"/>
+        <path d="M249 28l8-5v10zM139 28l8-5v10zM29 28l8-5v10zM178 94l-9 2 4-9zM192 92l-9-3 8-6zM208 92l3-9 6 7z" fill="#f59e0b"/>
+        <g fill="#171717" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16">
+          <text x="315" y="34">Loss L</text><text x="223" y="34">h₃</text><text x="113" y="34">h₂</text><text x="8" y="34">h₁</text>
+          <text x="200" y="114" text-anchor="middle">Shared weight w</text>
+        </g>
+      </svg>
+      ```
+
+      ### Compute slopes and weight contributions
+
+      Let $g_t$ be the arriving loss slope for $h_t$. Let $q_t$ be the loss slope for the score $a_t$. ReLU passes the slope through at a positive score and blocks it at a negative score. We also choose zero slope at a score of zero. Then:
+
+      $$
+      \begin{aligned}
+      q_t &= g_t\,\operatorname{ReLU}'(a_t) \\
+      g_{t-1} &= wq_t \\
+      \frac{\partial L}{\partial w} &= \sum_{t=1}^{T} q_t h_{t-1}
+      \end{aligned}
+      $$
+
+      The prime denotes the derivative of ReLU. The score changes by $w$ per unit change in the previous state, so $wq_t$ is the loss slope we pass back. To see what this use of $w$ contributes, imagine changing the weight in this update while leaving the previous state alone. The score changes by $h_{t-1}$ per unit change in the weight, giving the contribution $q_t h_{t-1}$.
+    worked: |
+      Let's find the loss slope for $w=2$ in the traffic example. The saved states are $0$, $1$, $3$ and $6$, and the target is $y=5$. All three scores are positive, so $q_t=g_t$ on these steps.
+
+      1. **Start at the prediction.** That is where the squared error reads the state.
+
+         $$g_3 = 2(6-5) = 2$$
+
+      2. **Carry the slope backward.** Each earlier state feeds the next score through the weight of $2$.
+
+         $$
+         \begin{aligned}
+         g_2 &= 2\cdot2 = 4 \\
+         g_1 &= 2\cdot4 = 8
+         \end{aligned}
+         $$
+
+      3. **Add the weight contributions.** Each use of $w$ multiplies the previous state for that step.
+
+         $$
+         \begin{aligned}
+         \frac{\partial L}{\partial w} &= 2\cdot3 + 4\cdot1 + 8\cdot0 \\
+         &= 10
+         \end{aligned}
+         $$
+
+      The second and third uses of the weight both affect the loss. The first contribution is zero because the first use multiplies the initial state of zero.
+
+      In Python, `range(3, 0, -1)` visits 3, 2 and 1 in that order. We can check `states[t] > 0` because a ReLU output is positive exactly when its score is positive.
+
+      ```python
+      states = [0, 1, 3, 6]
+      w = 2
+      target = 5
+      error = states[-1] - target
+      g = 2 * error
+      dw = 0
+      for t in range(3, 0, -1):
+          h = states[t]
+          prior = states[t - 1]
+          q = g if h > 0 else 0
+          dw += q * prior
+          g = w * q
+      print(dw)
+      # 10
+      ```
+    problems:
+      [
+        rnn-backward-basics,
+        rnn-backward-why,
+        rnn-backward-template,
+        rnn-backward-block,
+        rnn-backward-loop,
+        rnn-backward-read,
+      ]
+  - id: rnns-distance
+    key_prereqs: [backpropagation]
+    title: See what happens over many steps
+    tldr: |
+      - A backward path multiplies one local derivative per link.
+      - Many factors can make an early state's loss slope tiny or huge.
+      - We can scale down the gradient, the vector of loss slopes, when it gets too large.
+      - We can save memory by stopping the backward pass after a fixed number of steps.
+    explain: |
+      ### See how loss slopes change with distance
+
+      The gradient is a vector with one loss slope for each parameter. In a recurrent network, **vanishing gradients** occur when the signal from a distant step shrinks toward zero on its way back. **Exploding gradients** occur when that signal grows very large. Let's follow a single slope to see how this happens.
+
+      Suppose the activation returns its input unchanged, so our one-number state follows $h_t=w h_{t-1}+x_t$. We call this a linear update. The local derivative from one state to the next is $w$. Trace a path from a later state $h_t$ to an earlier state $h_{t-k}$, where $k$ is the number of links along that path.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 84" role="img" aria-label="The backward path from state h4 passes through states h3 and h2 to reach h1. Each of the three left-pointing arrows contributes a factor of w.">
+        <path d="M348 55h-73m-31 0h-73m-31 0H67" stroke="#f59e0b" stroke-width="2"/>
+        <path d="M275 55l8-5v10zM171 55l8-5v10zM67 55l8-5v10z" fill="#f59e0b"/>
+        <g fill="#171717" font-family="ui-sans-serif, system-ui, sans-serif" font-size="17" text-anchor="middle">
+          <text x="55" y="61">h₁</text><text x="159" y="61">h₂</text><text x="263" y="61">h₃</text><text x="367" y="61">h₄</text>
+          <text x="103" y="44">w</text><text x="207" y="44">w</text><text x="311" y="44">w</text>
+        </g>
+      </svg>
+      ```
+
+      There is one factor of $w$ per link, so the derivative along that path is:
+
+      $$
+      \frac{\partial h_t}{\partial h_{t-k}}=w^k
+      $$
+
+      With $w=1/2$, each extra link halves the slope that reaches the earlier state. With $w=1$, each link passes the slope through unchanged. With $w=2$, each link doubles it. In a nonlinear network the local derivative can vary across steps, so the effect depends on the product along the path.
+
+      ### Limitations
+
+      A tiny contribution from a distant input can make it hard to learn a prediction that depends on that input. Large gradients can cause oversized parameter changes. **Gradient clipping** can limit those changes by scaling a gradient down when its length exceeds a chosen limit. Clipping still leaves the small contributions small.
+
+      The backward pass needs values from the forward pass. Saving those values for the whole sequence can take a lot of memory. **Truncated backpropagation through time** splits the sequence into chunks. It passes the state forward between chunks and stops the backward pass at each chunk boundary. That saves memory, but a loss in one chunk gives no direct backward signal to weight uses in earlier chunks.
+    worked: |
+      Let's find how much of a loss slope at $h_4$ reaches $h_1$. We'll start with a slope of $1$ at $h_4$ so we can see the effect of the path by itself.
+
+      1. **Count the links.** Going from $h_4$ back to $h_1$ crosses three links.
+
+         $$k = 4-1 = 3$$
+
+      2. **Multiply along the path.** The slope at $h_4$ is multiplied by $w$ at each link.
+
+         | Weight $w$ | Slope at $h_1$ |
+         | --- | --- |
+         | $1/2$ | $1\cdot(1/2)^3=1/8$ |
+         | $1$ | $1\cdot1^3=1$ |
+         | $2$ | $1\cdot2^3=8$ |
+
+      The same loss slope at the end can reach an earlier state much weaker or stronger, depending on the weight and how far back it travels.
+    problems:
+      [
+        rnn-distance-basics,
+        rnn-distance-why,
+        rnn-distance-template,
+        rnn-distance-half,
+        rnn-distance-truncate,
+        rnn-distance-variable,
+      ]
+final: rnn-explain
+summary: |
+  - An RNN carries information forward in a hidden state. One common update is $h_t=\phi(W h_{t-1}+U x_t+b)$, with the same weights and bias at every step.
+  - Backpropagation through time follows the unrolled network backward and adds the contributions from every use of a shared weight.
+  - A backward path multiplies local derivatives. In the linear one-number case, the factor over $k$ links is $w^k$, so its magnitude can shrink, stay the same or grow with distance.
+  - Clipping limits large gradients, and truncated backpropagation saves memory by stopping backward paths at chunk boundaries.
+
+  **Next:** Gated recurrent cells learn when to keep or change information in their state.

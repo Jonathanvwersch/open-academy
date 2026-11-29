@@ -1,0 +1,391 @@
+concept: diffusion-models
+version: 1
+objective: |
+  **Goal:** compute forward noising in one step and in closed form, score a noise-predicting network with the simplified diffusion loss, and trace one reverse denoising step in plain Python.
+recap:
+  - concept: vaes
+    text: "A variational autoencoder encodes an input into a Gaussian distribution over latent codes and decodes sampled codes back into data, balancing reconstruction against a KL penalty toward a standard Gaussian prior."
+  - concept: gaussian-distribution
+    text: "A Gaussian distribution is a bell-shaped density fixed by its mean $\\mu$ and standard deviation $\\sigma$ (variance $\\sigma^2$). A standard Gaussian has mean $0$ and variance $1$."
+where_this_fits: |
+  ### What is a diffusion model?
+
+  A **diffusion model** is a generative model that creates new data examples (such as images or audio) resembling a training set. It uses two sequences of **random vectors** (lists of random numbers, one per pixel or feature) matching the data size: a fixed forward process gradually adds Gaussian noise until pure standard Gaussian noise remains, and a learned reverse process removes noise step by step to turn fresh noise into a new example.
+
+  Generating a detailed image from pure noise in one pass is hard because one network must invent every coarse shape and fine texture at once. Diffusion models split that problem into hundreds of tiny denoising steps.
+knowledge_points:
+  - id: diff-forward-process
+    key_prereqs: [gaussian-distribution, vectors, probability-basics]
+    title: Add Gaussian noise step by step
+    tldr: |
+      - The forward process corrupts clean data over many fixed Gaussian noise steps.
+      - Each step shrinks the previous vector slightly and adds a small amount of fresh Gaussian noise.
+      - Square-root weights keep unit variance steady across hundreds of steps.
+      - A fixed noise schedule sets how much signal each step replaces.
+    explain: |
+      ### Turning data into noise
+
+      To learn how to turn noise into new data, we first define the easy direction that turns data into noise. The **forward process** (or **diffusion process**) is a fixed sequence of $T$ steps that starts from a clean data vector $x_0$ (the **signal**) and produces noisy vectors $x_1, x_2, \dots, x_T$ of the exact same size, where each step depends only on the vector right before it.
+
+      Before training, we fix a **noise schedule** of $T$ small numbers $\beta_1, \dots, \beta_T$, each between $0$ and $1$. At step $t$, we scale the previous vector $x_{t-1}$ down by $\sqrt{1-\beta_t}$ and add a fresh **standard Gaussian vector** $\epsilon_t$ (a vector whose entries are drawn independently from a standard Gaussian with mean $0$ and variance $1$) scaled by $\sqrt{\beta_t}$:
+
+      $$x_t = \sqrt{1 - \beta_t}\, x_{t-1} + \sqrt{\beta_t}\, \epsilon_t.$$
+
+      Each entry of $x_t$ is therefore drawn from a Gaussian centred at $\sqrt{1-\beta_t}\, x_{t-1}$ with variance $\beta_t$.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 165" aria-label="Forward diffusion chain from left to right: clean data x0 moves through step 1 to x1 (light noise), step 2 to x2 (more noise), and step T to xT (pure standard Gaussian noise). Each step multiplies the previous vector by sqrt(1 - beta_t) and adds sqrt(beta_t) times standard Gaussian noise.">
+      <defs><marker id="dm1-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3b82f6"/></marker></defs>
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
+      <rect x="20" y="38" width="102" height="58" rx="8" fill="#ffffff" fill-opacity="0" stroke="#10b981" stroke-width="2.5"/>
+      <text x="71" y="63" text-anchor="middle" font-weight="600">x0</text>
+      <text x="71" y="83" text-anchor="middle" font-size="13" fill="#737373">clean data</text>
+      <path d="M124 67 H186" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#dm1-arrow)"/>
+      <text x="155" y="55" text-anchor="middle" font-size="13" fill="#3b82f6">step 1</text>
+      <rect x="190" y="38" width="102" height="58" rx="8" fill="#ffffff" fill-opacity="0" stroke="#737373" stroke-width="2"/>
+      <text x="241" y="63" text-anchor="middle" font-weight="600">x1</text>
+      <text x="241" y="83" text-anchor="middle" font-size="13" fill="#737373">light noise</text>
+      <path d="M294 67 H356" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#dm1-arrow)"/>
+      <text x="325" y="55" text-anchor="middle" font-size="13" fill="#3b82f6">step 2</text>
+      <rect x="360" y="38" width="102" height="58" rx="8" fill="#ffffff" fill-opacity="0" stroke="#737373" stroke-width="2"/>
+      <text x="411" y="63" text-anchor="middle" font-weight="600">x2</text>
+      <text x="411" y="83" text-anchor="middle" font-size="13" fill="#737373">more noise</text>
+      <path d="M464 67 H514" stroke="#3b82f6" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#dm1-arrow)"/>
+      <text x="489" y="55" text-anchor="middle" font-size="13" fill="#3b82f6">… T</text>
+      <rect x="518" y="38" width="102" height="58" rx="8" fill="#ffffff" fill-opacity="0" stroke="#f59e0b" stroke-width="2.5"/>
+      <text x="569" y="63" text-anchor="middle" font-weight="600">xT</text>
+      <text x="569" y="83" text-anchor="middle" font-size="13" fill="#737373">pure noise</text>
+      <text x="320" y="138" text-anchor="middle" fill="#737373">Each step keeps √(1 − βt) of the previous vector and adds √βt of standard Gaussian noise.</text>
+      </g>
+      </svg>
+      ```
+
+      ### Why both factors use square roots
+
+      Suppose pixel values across a dataset are normalised to have variance $1$. Why do we shrink $x_{t-1}$ by $\sqrt{1-\beta_t}$ instead of keeping it at full size?
+
+      Because variance averages squared distances from the mean, multiplying a random value by a number $c$ multiplies its variance by $c^2$, and adding independent noise adds the two variances. When $x_{t-1}$ has variance $1$, the variance of $x_t$ is
+
+      $$\bigl(\sqrt{1-\beta_t}\bigr)^2 \cdot 1 + \bigl(\sqrt{\beta_t}\bigr)^2 \cdot 1 = (1-\beta_t) + \beta_t = 1.$$
+
+      The step is **variance-preserving** because it replaces a fraction $\beta_t$ of the signal's variance with noise while keeping the total variance at $1$ across hundreds of steps.
+
+      ### How step size changes the mix
+
+      In practice, models use tiny steps such as $\beta_1 = 0.0001$ up to $\beta_{1000} = 0.02$ over $T = 1000$ steps. To see how $\beta_1$ controls the mix, take a single pixel $x_0 = 1.0$ with noise draw $\epsilon_1 = -1.0$ at three larger test values:
+
+      - A small $\beta_1 = 0.01$ gives $\sqrt{1-\beta_1} \approx 0.995$ and $\sqrt{\beta_1} = 0.100$, so $x_1 \approx 0.895$ stays mostly signal.
+      - A medium $\beta_1 = 0.36$ gives $\sqrt{1-\beta_1} = 0.800$ and $\sqrt{\beta_1} = 0.600$, so $x_1 = 0.200$ is a strong mix.
+      - A large $\beta_1 = 0.99$ gives $\sqrt{1-\beta_1} = 0.100$ and $\sqrt{\beta_1} \approx 0.995$, so $x_1 \approx -0.895$ is almost all noise.
+
+      Be careful not to expect the two factors $\sqrt{1-\beta_t}$ and $\sqrt{\beta_t}$ to add to $1$. Their sum is greater than $1$ (for $\beta_t = 0.36$, $0.8 + 0.6 = 1.4$), while their squares $0.64 + 0.36 = 1$ add to $1$ so that variance stays balanced.
+    worked: |
+      Let's run one forward step on a 2-pixel image vector $x_0 = (0.5, -1.0)$ using noise variance $\beta_1 = 0.36$ and standard Gaussian noise draw $\epsilon_1 = (0.5, -0.5)$.
+
+      1. **Find the two square-root factors.** Take the square roots of $1 - \beta_1$ and $\beta_1$.
+         $$\sqrt{1 - 0.36} = \sqrt{0.64} = 0.8, \qquad \sqrt{0.36} = 0.6$$
+
+      2. **Scale the clean vector and the noise vector.** Multiply every entry of $x_0$ by $0.8$ and every entry of $\epsilon_1$ by $0.6$.
+         $$0.8 \cdot (0.5, -1.0) = (0.4, -0.8), \qquad 0.6 \cdot (0.5, -0.5) = (0.3, -0.3)$$
+
+      3. **Add the two vectors entry by entry.**
+         $$x_1 = (0.4 + 0.3,\ -0.8 - 0.3) = (0.7,\ -1.1)$$
+
+      Both entries moved toward the noise draw while staying near the original scale of $x_0$. In plain Python, `zip(x_prev, eps)` pairs matching entries from both lists, and a loop builds the new noisy vector:
+
+      ```python
+      import math
+
+      def forward_step(x_prev, eps, beta_t):
+          keep = math.sqrt(1.0 - beta_t)
+          add = math.sqrt(beta_t)
+          out = []
+          for x, e in zip(x_prev, eps):
+              out.append(keep * x + add * e)
+          return out
+
+      x1 = forward_step([0.5, -1.0], [0.5, -0.5], 0.36)
+      print([round(v, 2) for v in x1])  # [0.7, -1.1]
+      ```
+    problems:
+      - diff-forward-basics
+      - diff-forward-why
+      - diff-forward-step-template
+      - diff-forward-variance
+      - diff-forward-code-read
+      - diff-forward-mistake
+  - id: diff-closed-form-jump
+    key_prereqs: [gaussian-distribution, probability-basics]
+    title: Jump directly to any step t
+    tldr: |
+      - Multiplying each step's signal-retention factor gives the share of signal variance kept up to any step.
+      - Substituting forward steps yields one direct jump from clean data to any noise level.
+      - Training can sample any step in one calculation using a single Gaussian noise draw.
+      - At large steps, retained signal shrinks near zero and the result is almost pure noise.
+    explain: |
+      ### Why we need a shortcut
+
+      In the previous step, we moved from $x_0$ to $x_1$ one step at a time. When we train a model with $T = 1000$, we pick a random step such as $t = 800$ and corrupt a clean image to that step. Running $800$ sequential steps for one example would waste time. Because every forward step scales the vector and adds independent Gaussian noise, we can jump straight from $x_0$ to $x_t$ in one calculation.
+
+      ### Combining two steps into one
+
+      Define the **signal retention factor** $\alpha_t = 1 - \beta_t$ at each step $t$, and the **cumulative signal product** $\bar\alpha_t = \alpha_1 \alpha_2 \cdots \alpha_t$ (with $\bar\alpha_0 = 1$). Let's substitute step 1 into step 2:
+
+      1. Write step 2 in terms of $x_1$ and a fresh standard Gaussian draw $\epsilon_2$.
+         $$x_2 = \sqrt{\alpha_2}\, x_1 + \sqrt{1 - \alpha_2}\, \epsilon_2$$
+      2. Substitute $x_1 = \sqrt{\alpha_1}\, x_0 + \sqrt{1 - \alpha_1}\, \epsilon_1$ and combine square roots ($\sqrt{a}\sqrt{b} = \sqrt{ab}$).
+         $$x_2 = \sqrt{\alpha_1 \alpha_2}\, x_0 + \sqrt{\alpha_2(1 - \alpha_1)}\, \epsilon_1 + \sqrt{1 - \alpha_2}\, \epsilon_2$$
+      3. Merge the two independent mean-$0$ Gaussian noise terms by adding their variances:
+         $$\alpha_2(1 - \alpha_1) + (1 - \alpha_2) = \alpha_2 - \alpha_1 \alpha_2 + 1 - \alpha_2 = 1 - \bar\alpha_2.$$
+      4. Rewrite that merged noise term as $\sqrt{1 - \bar\alpha_2}\,\epsilon$ for one fresh standard Gaussian vector $\epsilon$.
+
+      Repeating this up to any step $t$ gives a direct one-shot equation called the **closed-form forward formula**:
+
+      $$x_t = \sqrt{\bar\alpha_t}\, x_0 + \sqrt{1 - \bar\alpha_t}\, \epsilon.$$
+
+      Here $\epsilon$ is a single standard Gaussian vector replacing all $t$ noise draws at once. Given $x_0$, each entry of $x_t$ is Gaussian with mean $\sqrt{\bar\alpha_t}\, x_0$ and variance $1 - \bar\alpha_t$.
+
+      ### How signal and noise trade places over time
+
+      The picture shows $\sqrt{\bar\alpha_t}$ (blue) and $\sqrt{1-\bar\alpha_t}$ (orange) for the linear schedule of Ho, Jain and Abbeel (2020), where $\beta_t$ rises in equal steps from $\beta_1 = 0.0001$ to $\beta_{1000} = 0.02$.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 245" aria-label="Plot of signal weight sqrt(alpha_bar_t) in blue and noise weight sqrt(1 - alpha_bar_t) in orange across steps t from 0 to 1000 for Ho et al.'s linear schedule. The blue signal curve starts at 1.0 and drops smoothly to near 0 by t equals 1000. The orange noise curve starts at 0.0 and rises smoothly to 1.0. The two curves cross near t equals 260 at height 0.71.">
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#171717">
+      <line x1="70" y1="200" x2="590" y2="200" stroke="#737373" stroke-width="1.5"/>
+      <line x1="70" y1="25" x2="70" y2="200" stroke="#737373" stroke-width="1.5"/>
+      <line x1="70" y1="112.5" x2="590" y2="112.5" stroke="#d4d4d4" stroke-width="1" stroke-dasharray="4 4"/>
+      <text x="58" y="30" text-anchor="end">1.0</text>
+      <text x="58" y="117" text-anchor="end">0.5</text>
+      <text x="58" y="204" text-anchor="end">0.0</text>
+      <text x="70" y="220" text-anchor="middle">0</text>
+      <text x="200" y="220" text-anchor="middle">250</text>
+      <text x="330" y="220" text-anchor="middle">500</text>
+      <text x="460" y="220" text-anchor="middle">750</text>
+      <text x="590" y="220" text-anchor="middle">1000</text>
+      <text x="330" y="240" text-anchor="middle" fill="#737373">step t</text>
+      <path d="M70.0,25.0 L96.0,27.6 L122.0,34.3 L148.0,44.6 L174.0,57.9 L200.0,73.3 L226.0,89.8 L252.0,106.5 L278.0,122.7 L304.0,137.6 L330.0,150.9 L356.0,162.4 L382.0,171.8 L408.0,179.5 L434.0,185.4 L460.0,189.9 L486.0,193.2 L512.0,195.5 L538.0,197.1 L564.0,198.2 L590.0,198.9" fill="#ffffff" fill-opacity="0" stroke="#3b82f6" stroke-width="2.5"/>
+      <path d="M70.0,200.0 L96.0,170.2 L122.0,143.8 L148.0,119.5 L174.0,97.8 L200.0,79.3 L226.0,64.0 L252.0,52.0 L278.0,43.0 L304.0,36.5 L330.0,32.0 L356.0,29.1 L382.0,27.3 L408.0,26.2 L434.0,25.6 L460.0,25.3 L486.0,25.1 L512.0,25.1 L538.0,25.0 L564.0,25.0 L590.0,25.0" fill="#ffffff" fill-opacity="0" stroke="#f59e0b" stroke-width="2.5"/>
+      <text x="366" y="144" font-size="14" font-weight="600" fill="#3b82f6">signal weight √(ᾱt)</text>
+      <text x="366" y="56" font-size="14" font-weight="600" fill="#f59e0b">noise weight √(1 − ᾱt)</text>
+      </g>
+      </svg>
+      ```
+
+      At $t = 0$, $\bar\alpha_0 = 1$ gives pure signal. Because each $\alpha_1, \dots, \alpha_t$ is less than $1$, multiplying more factors shrinks $\bar\alpha_t$ toward $0$. Where signal and noise variances are equal ($\bar\alpha_t = 0.5$), both curves cross at $\sqrt{0.5} \approx 0.71$. By $t = 1000$, $\bar\alpha_{1000} \approx 0.00004$, so $x_{1000}$ is almost pure standard Gaussian noise.
+
+      Be careful not to add the $\beta$ values to get $1 - \bar\alpha_t$. Each step shrinks earlier noise by $\alpha_t$ before adding new noise, so the total noise variance $1 - \bar\alpha_t$ is always smaller than the sum of the $\beta$ values.
+    worked: |
+      Let's jump straight from our clean 2-pixel image $x_0 = (0.5, -1.0)$ to step $t = 2$ under a schedule with $\beta_1 = 0.2$ and $\beta_2 = 0.2$, using a single standard Gaussian noise draw $\epsilon = (0.5, -0.5)$.
+
+      1. **Find each signal retention factor $\alpha_s = 1 - \beta_s$.**
+         $$\alpha_1 = 1 - 0.2 = 0.8, \qquad \alpha_2 = 1 - 0.2 = 0.8$$
+
+      2. **Multiply them to get the cumulative signal product $\bar\alpha_2$.**
+         $$\bar\alpha_2 = \alpha_1 \alpha_2 = 0.8 \times 0.8 = 0.64$$
+
+      3. **Find the signal and noise weights.** Take $\sqrt{\bar\alpha_2}$ and $\sqrt{1 - \bar\alpha_2}$.
+         $$\sqrt{\bar\alpha_2} = \sqrt{0.64} = 0.8, \qquad \sqrt{1 - \bar\alpha_2} = \sqrt{0.36} = 0.6$$
+
+      4. **Apply the closed-form formula in one shot.**
+         $$x_2 = 0.8 \cdot (0.5, -1.0) + 0.6 \cdot (0.5, -0.5) = (0.4, -0.8) + (0.3, -0.3) = (0.7,\ -1.1)$$
+
+      Notice that the total noise variance is $1 - 0.64 = 0.36$, rather than $\beta_1 + \beta_2 = 0.40$, because step 2 shrank the step-1 noise variance from $0.20$ down to $0.8 \times 0.20 = 0.16$ before adding $0.20$.
+    problems:
+      - diff-jump-basics
+      - diff-jump-why
+      - diff-jump-alpha-bar-template
+      - diff-jump-xt-template
+      - diff-jump-code-complete
+      - diff-jump-large-t
+  - id: diff-noise-prediction
+    key_prereqs: [maximum-likelihood, vectors]
+    title: Train a network to predict noise
+    tldr: |
+      - Sample a clean example, a random step, and a standard Gaussian noise vector.
+      - Jump straight to the noisy vector and pass it with the step index to one neural network.
+      - Train the network with squared error to predict the added noise.
+      - Rearranging the jump formula turns predicted noise into a clean-data estimate.
+    explain: |
+      ### The simplified training objective
+
+      To reverse the forward process and generate new data later, we need a neural network that can look at a noisy vector $x_t$ and tell which part of it is noise. A single network $\epsilon_\theta(x_t, t)$ with learned weights and biases (written together as $\theta$) takes the noisy vector $x_t$ and the step number $t$, and outputs a predicted noise vector $\hat\epsilon$ of the same size (the hat marks a predicted value).
+
+      One training step works as follows:
+
+      1. Pick a clean example $x_0$ from the training dataset.
+      2. Pick a step $t$ at random with every step from $1$ to $T$ equally likely.
+      3. Draw a standard Gaussian noise vector $\epsilon$ and form $x_t = \sqrt{\bar\alpha_t}\, x_0 + \sqrt{1 - \bar\alpha_t}\, \epsilon$.
+      4. Score the prediction $\hat\epsilon = \epsilon_\theta(x_t, t)$ with the **simplified diffusion loss**, which adds the squared differences across all $d$ entries (the squared distance $\|\epsilon - \hat\epsilon\|^2$):
+
+      $$L_{\text{simple}} = \|\epsilon - \epsilon_\theta(x_t, t)\|^2 = \sum_{i=1}^d \bigl(\epsilon_i - \hat\epsilon_i\bigr)^2.$$
+
+      Training updates the network's weights $\theta$ to make this squared error small across many random draws of $x_0$, $t$ and $\epsilon$.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 205" aria-label="Diffusion training loop diagram from left to right. Clean data x0, random step t, and Gaussian noise epsilon combine in the closed-form jump to make xt. Both xt and t enter the neural network epsilon theta, which outputs predicted noise epsilon hat. The squared error loss compares epsilon hat with the true noise epsilon.">
+      <defs><marker id="dm3-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3b82f6"/></marker><marker id="dm3-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#f59e0b"/></marker></defs>
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
+      <rect x="16" y="24" width="84" height="40" rx="6" fill="#ffffff" fill-opacity="0" stroke="#10b981" stroke-width="2"/>
+      <text x="58" y="49" text-anchor="middle">data x0</text>
+      <rect x="16" y="82" width="84" height="40" rx="6" fill="#ffffff" fill-opacity="0" stroke="#f59e0b" stroke-width="2"/>
+      <text x="58" y="107" text-anchor="middle">noise ε</text>
+      <rect x="16" y="140" width="84" height="40" rx="6" fill="#ffffff" fill-opacity="0" stroke="#737373" stroke-width="2"/>
+      <text x="58" y="165" text-anchor="middle">step t</text>
+      <path d="M100 44 L146 72" stroke="#3b82f6" stroke-width="2" marker-end="url(#dm3-arrow)"/>
+      <path d="M100 102 L146 92" stroke="#f59e0b" stroke-width="2" marker-end="url(#dm3-amber)"/>
+      <rect x="150" y="56" width="110" height="54" rx="8" fill="#ffffff" fill-opacity="0" stroke="#3b82f6" stroke-width="2"/>
+      <text x="205" y="79" text-anchor="middle" font-weight="600">jump to xt</text>
+      <text x="205" y="99" text-anchor="middle" font-size="13" fill="#737373">using ᾱt</text>
+      <path d="M260 83 H310" stroke="#3b82f6" stroke-width="2" marker-end="url(#dm3-arrow)"/>
+      <path d="M100 160 H358 V114" fill="#ffffff" fill-opacity="0" stroke="#737373" stroke-width="2" marker-end="url(#dm3-arrow)"/>
+      <rect x="314" y="56" width="116" height="54" rx="8" fill="#ffffff" fill-opacity="0" stroke="#171717" stroke-width="2"/>
+      <text x="372" y="79" text-anchor="middle" font-weight="600">network εθ</text>
+      <text x="372" y="99" text-anchor="middle" font-size="13" fill="#737373">reads (xt, t)</text>
+      <path d="M430 83 H484" stroke="#3b82f6" stroke-width="2" marker-end="url(#dm3-arrow)"/>
+      <text x="457" y="72" text-anchor="middle" font-size="13">ε̂</text>
+      <rect x="488" y="56" width="136" height="54" rx="8" fill="#ffffff" fill-opacity="0" stroke="#ef4444" stroke-width="2"/>
+      <text x="556" y="79" text-anchor="middle" font-weight="600" fill="#ef4444">loss ||ε - ε̂||²</text>
+      <text x="556" y="99" text-anchor="middle" font-size="13" fill="#737373">compare with ε</text>
+      <path d="M16 102 H6 V194 H556 V114" fill="#ffffff" fill-opacity="0" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#dm3-amber)"/>
+      <text x="310" y="186" text-anchor="middle" font-size="13" fill="#f59e0b">true noise ε is the training target</text>
+      </g>
+      </svg>
+      ```
+
+      ### Why the network takes the step index
+
+      A single neural network handles every step from $1$ to $T$, so passing $t$ alongside $x_t$ (as an extra input) tells it how noisy $x_t$ is. A rough-looking image could be a textured photo at small $t$ or heavy noise over a smooth photo at large $t$.
+
+      Ho et al. (2020) found that this simple unweighted squared error trains better image models than more complex likelihood-weighted formulas. Predicting $\hat\epsilon$ is also equivalent to estimating the clean image $x_0$, because rearranging $x_t = \sqrt{\bar\alpha_t}\, x_0 + \sqrt{1 - \bar\alpha_t}\, \epsilon$ gives
+
+      $$\hat x_0 = \frac{x_t - \sqrt{1 - \bar\alpha_t}\,\hat\epsilon}{\sqrt{\bar\alpha_t}}.$$
+
+      Be careful about the target vector $\epsilon$. The network predicts the unscaled standard Gaussian noise $\epsilon$ from the closed-form jump, whose entries always have variance $1$ at every step $t$, rather than the scaled term $\sqrt{1-\bar\alpha_t}\,\epsilon$.
+    worked: |
+      Let's continue with our step-2 noisy vector $x_2 = (0.7, -1.1)$ from clean image $x_0 = (0.5, -1.0)$, where $\bar\alpha_2 = 0.64$ ($\sqrt{\bar\alpha_2} = 0.8$ and $\sqrt{1-\bar\alpha_2} = 0.6$) and the true noise draw was $\epsilon = (0.5, -0.5)$. Suppose the network outputs $\hat\epsilon = \epsilon_\theta(x_2, 2) = (0.4, -0.4)$.
+
+      1. **Find each coordinate's noise error.** Subtract the predicted noise from the true noise entry by entry.
+         $$\epsilon - \hat\epsilon = (0.5 - 0.4,\ -0.5 - (-0.4)) = (0.1,\ -0.1)$$
+
+      2. **Square and sum to get the simplified loss.** Add the squared errors across both coordinates.
+         $$L_{\text{simple}} = 0.1^2 + (-0.1)^2 = 0.01 + 0.01 = 0.02$$
+
+      3. **Estimate the clean vector $\hat x_0$ from $\hat\epsilon$.** Subtract the predicted noise contribution $\sqrt{1-\bar\alpha_2}\,\hat\epsilon = 0.6 \cdot (0.4, -0.4) = (0.24, -0.24)$ from $x_2$, then divide by $\sqrt{\bar\alpha_2} = 0.8$.
+         $$\hat x_0 = \frac{(0.7 - 0.24,\ -1.1 - (-0.24))}{0.8} = \frac{(0.46,\ -0.86)}{0.8} = (0.575,\ -1.075)$$
+
+      Notice that $x_2 = (0.7, -1.1)$ was $0.22$ away from $x_0 = (0.5, -1.0)$, while the clean estimate $\hat x_0 = (0.575, -1.075)$ cuts that distance in half to about $0.11$.
+    problems:
+      - diff-loss-basics
+      - diff-loss-why
+      - diff-loss-template
+      - diff-x0-hat-template
+      - diff-loss-why-t
+      - diff-loss-debug
+  - id: diff-reverse-sampling
+    key_prereqs: [gaussian-distribution, vectors]
+    title: Generate data by removing noise
+    tldr: |
+      - Generation starts from pure standard Gaussian noise and steps backward to zero noise.
+      - Each step removes a scaled fraction of the predicted noise and rescales the vector.
+      - Intermediate steps add fresh Gaussian noise for diversity; the final step adds none.
+      - Many small sequential steps make standard diffusion sampling slow.
+    explain: |
+      ### Stepping backward from pure noise
+
+      Once the noise predictor $\epsilon_\theta(x_t, t)$ is trained, we generate a brand-new example by running the **reverse process**. We start from a fresh standard Gaussian vector $x_T$ and step backward from $t = T$ down to $t = 1$, removing a little noise at each step until we produce a clean generated output $x_0$.
+
+      At step $t$, Ho et al. (2020) compute the reverse step mean $\mu_\theta(x_t, t)$ and the next less-noisy vector $x_{t-1}$ with the **reverse sampling update**:
+
+      $$\mu_\theta(x_t, t) = \frac{1}{\sqrt{\alpha_t}}\left(x_t - \frac{\beta_t}{\sqrt{1 - \bar\alpha_t}}\,\epsilon_\theta(x_t, t)\right), \qquad x_{t-1} = \mu_\theta(x_t, t) + \sigma_t z.$$
+
+      Inside $\mu_\theta(x_t, t)$, subtracting $\frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\,\epsilon_\theta(x_t, t)$ removes the small slice of noise added at step $t$, and dividing by $\sqrt{\alpha_t}$ undoes that step's shrinkage. Here $z$ is fresh standard Gaussian noise when $t > 1$ (and $z = 0$ at the final step $t = 1$), and $\sigma_t$ is a fixed reverse standard deviation, commonly set to $\sigma_t = \sqrt{\beta_t}$ to match the forward step's noise scale.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 190" aria-label="Reverse denoising chain from left to right. Starting from fresh Gaussian noise xT, each step subtracts a scaled copy of predicted noise epsilon theta and adds smaller fresh noise sigma t z for t greater than 1. At the final step t equals 1, z is set to 0 to produce the clean generated sample x0.">
+      <defs><marker id="dm4-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#f59e0b"/></marker><marker id="dm4-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#10b981"/></marker></defs>
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
+      <rect x="20" y="64" width="96" height="56" rx="8" fill="#ffffff" fill-opacity="0" stroke="#f59e0b" stroke-width="2.5"/>
+      <text x="68" y="88" text-anchor="middle" font-weight="600">xT</text>
+      <text x="68" y="108" text-anchor="middle" font-size="13" fill="#737373">fresh noise</text>
+      <path d="M118 92 H194" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#dm4-amber)"/>
+      <text x="156" y="78" text-anchor="middle" font-size="13" fill="#f59e0b">denoise</text>
+      <text x="156" y="114" text-anchor="middle" font-size="13" fill="#f59e0b">+ σtz</text>
+      <rect x="198" y="64" width="96" height="56" rx="8" fill="#ffffff" fill-opacity="0" stroke="#737373" stroke-width="2"/>
+      <text x="246" y="88" text-anchor="middle" font-weight="600">x2</text>
+      <text x="246" y="108" text-anchor="middle" font-size="13" fill="#737373">rough shape</text>
+      <path d="M296 92 H372" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#dm4-amber)"/>
+      <text x="334" y="78" text-anchor="middle" font-size="13" fill="#f59e0b">t = 2</text>
+      <text x="334" y="114" text-anchor="middle" font-size="13" fill="#f59e0b">+ σ2z</text>
+      <rect x="376" y="64" width="96" height="56" rx="8" fill="#ffffff" fill-opacity="0" stroke="#737373" stroke-width="2"/>
+      <text x="424" y="88" text-anchor="middle" font-weight="600">x1</text>
+      <text x="424" y="108" text-anchor="middle" font-size="13" fill="#737373">fine detail</text>
+      <path d="M474 92 H524" stroke="#10b981" stroke-width="2.5" marker-end="url(#dm4-green)"/>
+      <text x="499" y="78" text-anchor="middle" font-size="13" fill="#10b981">t = 1</text>
+      <text x="499" y="114" text-anchor="middle" font-size="13" fill="#10b981">z = 0</text>
+      <rect x="528" y="64" width="96" height="56" rx="8" fill="#ffffff" fill-opacity="0" stroke="#10b981" stroke-width="2.5"/>
+      <text x="576" y="88" text-anchor="middle" font-weight="600">x0</text>
+      <text x="576" y="108" text-anchor="middle" font-size="13" fill="#737373">generated</text>
+      <text x="320" y="164" text-anchor="middle" fill="#737373">Each step removes a small fraction of predicted noise and adds σtz until the last step.</text>
+      </g>
+      </svg>
+      ```
+
+      ### Why we still add noise while denoising
+
+      It can look odd to add fresh noise $\sigma_t z$ during a denoising step. Each reverse step draws from a Gaussian distribution centred at $\mu_\theta(x_t, t)$ with standard deviation $\sigma_t$. If we always kept only the average $\mu_\theta(x_t, t)$, the model would blend competing image details together into a blurry average instead of committing to sharp features. At the last step $t = 1$, we set $z = 0$ so the finished output $x_0$ has no leftover noise.
+
+      ### Slow sampling with many steps
+
+      The main limitation of standard diffusion models is generation speed. Each reverse step stays close to a single Gaussian only when the forward step $\beta_t$ is tiny, so Ho et al. (2020) run $T = 1000$ sequential network calls to generate one image. Each step depends on the previous output $x_t$, so the $T$ steps cannot run in parallel for one image. Newer diffusion methods speed this up by taking larger reverse steps that skip intermediate $t$ values, or by running diffusion on smaller latent vectors from an autoencoder.
+    worked: |
+      Let's run one reverse step from $t = 2$ to $t = 1$ on a new 2-pixel noisy sample $x_2 = (0.58, -1.16)$ during generation, with schedule values $\beta_2 = 0.36$ ($\alpha_2 = 0.64$) and $\bar\alpha_2 = 0.36$, predicted noise $\hat\epsilon = (0.4, -0.8)$, reverse scale $\sigma_2 = \sqrt{\beta_2} = 0.6$, and fresh noise draw $z = (0.5, -0.5)$.
+
+      1. **Find the noise-removal scale.** Divide $\beta_2$ by $\sqrt{1 - \bar\alpha_2} = \sqrt{0.64} = 0.8$.
+         $$\frac{\beta_2}{\sqrt{1 - \bar\alpha_2}} = \frac{0.36}{0.8} = 0.45$$
+
+      2. **Subtract the scaled predicted noise from $x_2$.** Multiply $\hat\epsilon$ by $0.45$ and subtract entry by entry.
+         $$x_2 - 0.45\,\hat\epsilon = (0.58 - 0.18,\ -1.16 - (-0.36)) = (0.40,\ -0.80)$$
+
+      3. **Divide by $\sqrt{\alpha_2} = \sqrt{0.64} = 0.8$ to get the reverse mean $\mu_\theta(x_2, 2)$.**
+         $$\mu_\theta(x_2, 2) = \frac{(0.40,\ -0.80)}{0.8} = (0.5,\ -1.0)$$
+
+      4. **Add $\sigma_2 z = 0.6 \cdot (0.5, -0.5) = (0.3, -0.3)$ since $t = 2 > 1$.**
+         $$x_1 = (0.5 + 0.3,\ -1.0 - 0.3) = (0.8,\ -1.3)$$
+
+      Next, the loop would run step $t = 1$ on $x_1$ with $z = 0$ to return the clean generated output $x_0$. In plain Python:
+
+      ```python
+      import math
+
+      def reverse_step(x_t, eps_hat, beta_t, alpha_bar_t, z, is_final=False):
+          alpha_t = 1.0 - beta_t
+          noise_scale = beta_t / math.sqrt(1.0 - alpha_bar_t)
+          inv_sqrt_alpha = 1.0 / math.sqrt(alpha_t)
+          sigma_t = 0.0 if is_final else math.sqrt(beta_t)
+          out = []
+          for x, eh, zi in zip(x_t, eps_hat, z):
+              mean = inv_sqrt_alpha * (x - noise_scale * eh)
+              out.append(mean + sigma_t * zi)
+          return out
+
+      x1 = reverse_step(
+          [0.58, -1.16], [0.4, -0.8], 0.36, 0.36, [0.5, -0.5], is_final=False
+      )
+      print([round(v, 2) for v in x1])  # [0.8, -1.3]
+      ```
+    problems:
+      - diff-reverse-basics
+      - diff-reverse-why
+      - diff-reverse-mean-template
+      - diff-reverse-final-step
+      - diff-reverse-code-read
+      - diff-reverse-limitation
+final: diff-final-explain
+summary: |
+  - **Forward process:** each fixed step scales the previous vector by $\sqrt{1 - \beta_t}$ and adds $\sqrt{\beta_t}\,\epsilon_t$, preserving unit variance.
+  - **Closed-form jump:** cumulative product $\bar\alpha_t = \alpha_1 \cdots \alpha_t$ jumps directly from $x_0$ to $x_t = \sqrt{\bar\alpha_t}\,x_0 + \sqrt{1 - \bar\alpha_t}\,\epsilon$ with one noise draw.
+  - **Noise prediction:** one network $\epsilon_\theta(x_t, t)$ is trained with squared error $L_{\text{simple}} = \|\epsilon - \epsilon_\theta(x_t, t)\|^2$ to predict the unscaled added noise $\epsilon$.
+  - **Reverse sampling:** starting from pure Gaussian noise $x_T$, each step removes scaled predicted noise and adds $\sigma_t z$ for $t > 1$ (with $z = 0$ at $t = 1$), making standard sampling sequential and slow.
+
+  **Next:** With diffusion models in place, you have the core mechanics behind modern image and audio generators, including faster reverse-sampling methods and latent diffusion models.
