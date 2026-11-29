@@ -8,28 +8,27 @@ recap:
 where_this_fits: |
   ### What is a projection?
 
-  A projection finds the point on a line, or on a flat plane, that is closest to a given vector. It splits the vector into a part along the line and a leftover at right angles to it.
+  A projection finds the point on a line or a plane that is closest to the tip of a given vector. The move from that point back to the original tip meets the line or plane at right angles.
 
-  A prediction line often misses some of the observed points. Least squares chooses a line that minimises the sum of squared prediction errors. We can find it by projecting the vector of observations onto the set of possible predictions. We'll also see how right angles between a matrix's columns help us find its inverse.
+  In machine learning, we can train a model by choosing predictions that miss the observed values by as little as possible. For a prediction line, subtract each predicted height from the observed height, square each difference and add the squares. **Least squares** chooses the line with the smallest total. Stack the heights into vectors, one entry per observation, and the closest prediction vector tells us which line to use.
+
+  We'll also use right angles to spot matrices we can undo just by swapping rows and columns.
 knowledge_points:
   - id: orth-line-projection
     key_prereqs: [dot-product, vectors]
     title: "Project a vector onto a line"
     tldr: |
-      - A projection is the shadow vector on a line.
-      - Dividing two dot products tells us how many copies of the line's direction vector to use.
-      - Scaling by that amount gives the closest vector on the line.
-      - The leftover is at right angles to the line.
+      - A projection gives the vector on a line nearest to the vector we started with.
+      - Picture dropping from the original tip straight to the line at a right angle.
+      - The projection runs from the origin to where you land.
     explain: |
-      ### The shadow as a vector
+      ### Where the perpendicular meets the line
 
-      In the dot product lesson, we found the shadow of the vector $(7,1)$ on the line through $(6,8)$. A path dropped from the tip of $(7,1)$ meets that line at a right angle at $(3,4)$. Here we call the vectors $x=(7,1)$ and $u=(6,8)$. Two vectors are **perpendicular** when their dot product is zero. The usual word for this in linear algebra is **orthogonal**.
+      The **projection** of a vector $x$ onto the line through a nonzero vector $u$ is the vector $p$ on that line whose tip is closest to the tip of $x$.
 
-      That lesson called the shadow's length, $5$, the projection. From here on, the projection means the shadow vector itself, $(3,4)$.
+      In the dot product lesson, we used the length of the shadow that $x=(7,1)$ casts along the line through $u=(6,8)$. Here we use the whole vector from the origin to the end of that shadow.
 
-      ### The closest point on the line
-
-      In the picture, the blue arrow is $u$ and the green arrow is $x$. The orange arrow, $p=(3,4)$, is the shadow, and the red dashed arrow is the leftover, $x-p=(4,-3)$, which meets the line at a right angle. Pick another point on the line, such as the grey dot $q$. The straight path from it to $x$'s tip is the long side of a right-angled triangle whose other sides are a piece of the line and the red arrow. By Pythagoras' rule that path is longer than the red arrow, so $p$ is the closest point.
+      Trace the red dashed arrow backwards from the tip of $x$ to where it meets the line at a right angle. That's the tip of the orange projection $p=(3,4)$. To see why it is closest, start at the grey dot $q$ instead. The stretch from $q$ to $p$ and the red arrow from $p$ to $x$ are the two sides that meet at a right angle. By Pythagoras' rule, the squared length of the dotted side from $q$ to $x$ is the sum of the other two squared lengths. Any nonzero stretch along the line makes it longer than the red arrow.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="20 10 380 345" aria-label="From the origin, the blue arrow u = (6, 8) and the green arrow x = (7, 1). The orange arrow p = (3, 4) runs halfway along u. A red dashed arrow, the leftover x minus p = (4, minus 3), runs from the tip of p to the tip of x and meets u's line at a right angle. A grey dot q on u's line at (1.5, 2) has a grey dotted path to the tip of x">
@@ -58,26 +57,13 @@ knowledge_points:
 
       ### The formula
 
-      The **projection** of $x$ onto the line through $u$ is the vector on that line closest to $x$. We'll call it $p$:
+      The leftover $x-p$ is at right angles to $u$. Vectors with zero dot product are called **orthogonal**: when both vectors are nonzero, they meet at a right angle. This lets us find the scale of $u$ that makes the projection:
 
       $$p=\frac{u^\top x}{u^\top u}\,u.$$
 
-      As in the inverses lesson, $u^\top x$ is the dot product, and $u^\top u$ is $u$'s length squared. Their ratio tells us how many copies of $u$ make the shadow.
+      The numerator $u^\top x$ dots the line's direction $u$ with $x$. The denominator $u^\top u$ dots $u$ with itself, giving its squared length.
 
-      Why this fraction? Call the number of copies $k$, so the shadow is $ku$. The leftover must be orthogonal to $u$:
-      $$
-      \begin{aligned}
-      x-ku&=(7-6k,\;1-8k) &&\text{subtract the shadow}\\
-      u^\top(x-ku)&=6(7-6k)+8(1-8k) &&\text{dot the leftover with }u\\
-      &=42-36k+8-64k &&\text{expand the products}\\
-      &=50-100k &&\text{collect terms}\\
-      50-100k&=0 &&\text{require a right angle}\\
-      50&=100k &&\text{add }100k\\
-      k&=50/100 &&\text{divide by }100\\
-      &=0.5 &&\text{use half of }u
-      \end{aligned}
-      $$
-      The same moves work for any $x$ and nonzero $u$:
+      Why this fraction? Call the number of copies $k$, so the projection is $ku$. Set the dot product of the leftover and $u$ to zero and solve for $k$:
       $$
       \begin{aligned}
       u^\top(x-ku)&=0 &&\text{require an orthogonal leftover}\\
@@ -87,15 +73,6 @@ knowledge_points:
       \end{aligned}
       $$
 
-      Be careful not to divide by $u$'s length instead of its length squared. That mistake gives:
-      $$
-      \begin{aligned}
-      \text{wrong number of copies}&=50/10 &&\text{divide by length}\\
-      &=5 &&\text{work out the quotient}\\
-      5u&=(30,40) &&\text{scale }u
-      \end{aligned}
-      $$
-      That is far past the shadow.
     worked: |
       Let's project $x=(7,1)$ onto the line through $u=(6,8)$, and check that the leftover really is orthogonal to $u$.
 
@@ -131,7 +108,8 @@ knowledge_points:
       &=5 &&\text{take the square root}
       \end{aligned}
       $$
-      The shadow's length is also 5 here, just by chance.
+
+      Be careful to divide by the squared length in step 3. Dividing by the length $10$ gives $5u=(30,40)$, ten times as far from the origin along the line as the true projection. Dividing $u$ itself by its length is useful for a different reason: it gives a **unit vector**, a vector of length $1$ pointing the same way as $u$.
     problems:
       - orth-line-projection-basics
       - orthp-project-self-explain
@@ -147,34 +125,16 @@ knowledge_points:
     tldr: |
       - A square matrix is called orthogonal when its columns have length one and meet at right angles.
       - Those columns make the transpose its inverse.
-      - It can turn or flip vectors while keeping every length the same.
+      - An orthogonal matrix keeps every vector's length the same.
     explain: |
-      ### Orthogonal vectors of length 1
+      ### Orthogonal matrices
 
-      A unit vector has length 1, so its projection formula simplifies:
-      $$
-      \begin{aligned}
-      u^\top u&=1 &&\text{square its length}\\
-      p&=\frac{u^\top x}{1}u &&\text{put that into the projection formula}\\
-      &=(u^\top x)u &&\text{divide by one}
-      \end{aligned}
-      $$
-      Unit vectors at right angles also make matrices easy to undo. A set of vectors is **orthonormal** when each has length 1 and every pair is orthogonal.
+      An **orthogonal matrix** is a square matrix whose columns have length 1 and meet pairwise at right angles. We call a set of vectors with these two properties **orthonormal**. The right angles made the dot product zero in the projection step. Here, those zeros help the transpose undo the matrix.
 
-      Take two vectors, the blue $(0.6,0.8)$ and green $(-0.8,0.6)$. Their component squares add to the same total:
-      $$
-      \begin{aligned}
-      \text{each length}&=\sqrt{0.36+0.64} &&\text{use the squared components}\\
-      &=\sqrt{1} &&\text{add the squares}\\
-      &=1 &&\text{take the square root}\\
-      \text{their dot product}&=-0.48+0.48 &&\text{multiply matching entries}\\
-      &=0 &&\text{add the products}
-      \end{aligned}
-      $$
-      Both tips sit on the grey circle of radius 1, and they meet at a right angle.
+      Look at the blue $(0.6,0.8)$ and green $(-0.8,0.6)$ arrows. Both tips sit on the circle of radius 1, and the little square marks their right angle. The grey arrows show the horizontal and vertical unit directions before we turn them.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="100 60 440 220" aria-label="A grey half circle of radius 1 around the origin. The blue arrow (0.6, 0.8) and the green arrow (minus 0.8, 0.6) both end on the circle, so both have length 1, and a small square at the origin marks the right angle between them. Grey dashed arrows show (1, 0) and (0, 1) for comparison">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="100 60 440 220" aria-label="A grey half circle of radius 1 around the origin. The blue arrow (0.6, 0.8) and the green arrow (minus 0.8, 0.6) both end on the circle, so both have length 1, and a small square at the origin marks the right angle between them. The grey dashed horizontal (1, 0) and vertical (0, 1) arrows are the original directions before they turn to blue and green">
       <defs><marker id="orth2-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3b82f6"/></marker><marker id="orth2-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#10b981"/></marker><marker id="orth2-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#737373"/></marker></defs>
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <path d="M140 250 H500 M320 270 V70" stroke="#d4d4d4"/>
@@ -194,13 +154,13 @@ knowledge_points:
       </svg>
       ```
 
-      ### Orthogonal matrices
+      ### Why the transpose undoes the matrix
 
-      Now stand the two vectors side by side as the columns of a matrix,
+      Stand the blue and green vectors side by side as the columns of $Q$:
 
       $$Q=\begin{bmatrix}0.6&-0.8\\0.8&0.6\end{bmatrix}.$$
 
-      A square matrix with orthonormal columns is an **orthogonal matrix**. To find entry $(i,j)$ of $Q^\top Q$:
+      To see whether $Q^\top$ undoes $Q$, check whether applying $Q$ and then $Q^\top$ gives the identity matrix $I$. To find entry $(i,j)$ of $Q^\top Q$:
 
       1. Dot row $i$ of $Q^\top$ with column $j$ of $Q$.
       2. Row $i$ of $Q^\top$ is column $i$ of $Q$, so this dots two columns of $Q$.
@@ -208,23 +168,25 @@ knowledge_points:
 
       $$Q^\top Q=I.$$
 
-      To check for an inverse, ask whether a combination of columns of $Q$ with at least one nonzero coefficient can give the zero vector. Let $x$ be the vector of coefficients, one per column of $Q$, and suppose $Qx=0$, where $0$ is the zero vector:
+      We also need to know that $Q$ has an inverse. If two inputs gave the same output, their difference $z$ would satisfy $Qz=0$. Let's see which differences can do that:
       $$
       \begin{aligned}
-      Q^\top Qx&=Q^\top0 &&\text{multiply by the transpose}\\
-      x&=0 &&\text{use }Q^\top Q=I
+      Q^\top Qz&=Q^\top0 &&\text{multiply by the transpose}\\
+      Iz&=0 &&\text{substitute }I\text{ and multiply on the right-hand side}\\
+      z&=0 &&\text{use the identity}
       \end{aligned}
       $$
-      Only zero coefficients work, so every column has a pivot after elimination. The matrix is square, so every row has a pivot too. That makes $Qx=b$ solvable for any $b$, with no free variables, so $Q$ has an inverse. Now:
+      So $Q$ never sends different inputs to the same output. As in the determinants lesson, for a square matrix that means the inverse exists. Multiply both sides by $Q^{-1}$ on the right so it sits next to $Q$:
       $$
       \begin{aligned}
-      Q^\top QQ^{-1}&=IQ^{-1} &&\text{multiply }Q^\top Q=I\text{ by the inverse}\\
-      Q^\top&=Q^{-1} &&\text{cancel }QQ^{-1}
+      Q^\top(QQ^{-1})&=IQ^{-1} &&\text{multiply on the right and group}\\
+      Q^\top I&=IQ^{-1} &&\text{use }QQ^{-1}=I\\
+      Q^\top&=Q^{-1} &&\text{remove the identity matrices}
       \end{aligned}
       $$
       We can therefore solve $Qx=b$ with $x=Q^\top b$.
 
-      $Q$ also preserves lengths:
+      The same identity shows that any orthogonal matrix preserves the length of an input vector $x$:
       $$
       \begin{aligned}
       \|Qx\|^2&=(Qx)^\top Qx &&\text{write squared length as a self-dot product}\\
@@ -233,17 +195,7 @@ knowledge_points:
       &=\|x\|^2 &&\text{recognise the original squared length}
       \end{aligned}
       $$
-      This $Q$ turns every vector by the same angle, so it's called a rotation matrix.
-
-      Be careful to check the column lengths too. Take $M=\begin{bmatrix}3&-4\\4&3\end{bmatrix}$. Its columns are orthogonal but have length 5:
-      $$
-      \begin{aligned}
-      M^\top M&=25I &&\text{matching columns give }25\text{; different ones give }0\\
-      (M^\top/25)M&=I &&\text{divide by }25\\
-      M^{-1}&=M^\top/25 &&\text{read off the inverse}
-      \end{aligned}
-      $$
-      The inverse needs that extra division.
+      This $Q$ is a **rotation matrix**. The blue arrow makes an angle of about $53^\circ$ with the horizontal grey arrow (their dot product gives a cosine of $0.6$). The vertical grey arrow turns through the same angle to reach the green one. Every vector turns with them because $Q$ combines the turned directions with the original weights.
     worked: |
       Let's check that $Q=\begin{bmatrix}0.6&-0.8\\0.8&0.6\end{bmatrix}$ is orthogonal, then use its transpose to solve $Qx=b$ for $b=(2,11)$.
 
@@ -256,21 +208,33 @@ knowledge_points:
       3. **Multiply $b$ by $Q^\top$.** Since $Q^{-1}=Q^\top$, this gives the solution. The rows of $Q^\top$ are the columns of $Q$, so each entry of $x$ is one column of $Q$ dotted with $b$.
          $$x=\begin{bmatrix}0.6\times2+0.8\times11\\-0.8\times2+0.6\times11\end{bmatrix}=\begin{bmatrix}10\\5\end{bmatrix}$$
 
+         The dot products tell us how many copies of each column make up $b$. Recall the projection formula: for a unit direction $u$, the denominator $u^\top u$ is $1$, so the number of copies is just $u^\top b$.
+
       4. **Check by multiplying by $Q$.** Putting $x$ back in should give $b$.
          $$Q\begin{bmatrix}10\\5\end{bmatrix}=\begin{bmatrix}6-4\\8+3\end{bmatrix}=\begin{bmatrix}2\\11\end{bmatrix}$$
 
-      So $x=(10,5)$. Check that the lengths agree:
+      So $x=(10,5)$. Check that the lengths agree by comparing their squares:
       $$
       \begin{aligned}
       \|x\|^2&=10^2+5^2 &&\text{square the input entries}\\
       &=125 &&\text{add the squares}\\
       \|b\|^2&=2^2+11^2 &&\text{square the output entries}\\
-      &=125 &&\text{add the squares}\\
-      \|x\|&=\sqrt{125} &&\text{take the input's square root}\\
-      \|b\|&=\sqrt{125} &&\text{take the output's square root}
+      &=125 &&\text{add the squares}
       \end{aligned}
       $$
       That fits with $Q$ preserving lengths.
+
+      ### When the columns have length 5
+
+      Be careful to check the column lengths too. Let's find the inverse of $M=\begin{bmatrix}3&-4\\4&3\end{bmatrix}$, whose columns are orthogonal and have length $5$.
+
+      1. **Form $M^\top M$.** Matching columns give $25$, and different columns give $0$. We can write the result as $25I$: multiplying every entry of $I$ by $25$ puts $25$ down the diagonal and leaves the other entries zero.
+         $$M^\top M=\begin{bmatrix}25&0\\0&25\end{bmatrix}=25I$$
+
+      2. **Divide by $25$.** The product now gives the identity, so the same reasoning as for $Q$ gives the inverse.
+         $$(M^\top/25)M=I$$
+
+      The inverse of $M$ is $M^\top/25$. That extra division accounts for the longer columns.
     problems:
       - orth-orthogonal-matrices-basics
       - orthp-transpose-self-explain
@@ -284,32 +248,29 @@ knowledge_points:
     key_prereqs: [inverses-linear-systems, matrices, rank-span]
     title: "Fit a line by squaring prediction errors"
     tldr: |
-      - Measured points often do not all lie on one straight line.
-      - Least squares chooses the line with the smallest sum of squared vertical errors.
-      - At the best fit, the vector of errors is perpendicular to every column of the matrix that makes the predictions.
-      - The line is unique when those columns are independent.
+      - A prediction error is the measured height minus the line's height at the same time.
+      - Squaring those errors and adding them gives a score for the line.
+      - Least squares chooses the line with the smallest score.
     explain: |
-      ### Three points and no exact line
+      ### Least squares for three delays
 
-      Suppose a program records delays of $1$, $3$ and $2$ milliseconds at times $t=-1$, $0$ and $1$. Here $t=0$ is the middle observation time. We'd like a straight line $y=c+mt$ through all three points, where $c$ is its height at $t=0$ and $m$ is its slope, the change in its height when $t$ goes up by $1$. Each point gives one equation:
+      **Least squares** picks predictions that give the smallest sum of squared errors. Each error is the measured value minus the prediction for that measurement.
+
+      Suppose a program measures how long a server takes to answer requests. It records delays of $1$, $3$ and $2$ milliseconds at times $t=-1$, $0$ and $1$, with $t=0$ the middle time. We want to predict the delay with $y=c+mt$, where $c$ is the height at $t=0$ and $m$ is the slope, the change in height per unit of time.
+
+      In the matrix $A$ below, each row gives one prediction. The first column is all ones because each prediction includes one copy of $c$. The second column gives the time that multiplies $m$.
 
       $$\begin{bmatrix}1&-1\\1&0\\1&1\end{bmatrix}\begin{bmatrix}c\\m\end{bmatrix}=\begin{bmatrix}1\\3\\2\end{bmatrix}.$$
 
-      Call the matrix $A$. The two unknowns $x=(c,m)$ give the line, and $b$ lists the measured heights. The system $Ax=b$ asks for a line that hits every reading. Use the readings at $t=-1$ and $t=1$ to fix the only possible line, then check the reading at $t=0$.
-      $$
-      \begin{aligned}
-      (c-m)+(c+m)&=1+2 &&\text{add the two equations}\\
-      2c&=3 &&\text{cancel the slopes}\\
-      c&=1.5 &&\text{divide by two}
-      \end{aligned}
-      $$
-      The middle row needs $c=3$, so there's no solution. The vector $b$ lies outside $A$'s column space.
+      The coefficients $x=(c,m)$ specify the line, and $b$ holds the measured delays. No line hits all three readings, so $Ax=b$ has no exact solution. We'll check that in the example.
 
       ### The closest point instead
 
-      The independent columns of $A$ span a plane that contains every $Ax$. Write the plane's closest point to $b$ as $A\hat x$, where $\hat x$ ("x hat") holds the best $c$ and $m$. Subtract $A\hat x$ from $b$ and from every point in the plane. This shifts the closest point to the origin without changing distances or directions. The origin is now the projection of the error vector $e=b-A\hat x$ onto every line through the origin in the shifted plane. So $e$ is perpendicular to both column directions.
+      Each point in prediction space has three coordinates, one predicted delay per time. Changing $c$ moves it along the first column of $A$. Changing $m$ moves it along the second. These two directions sweep out a plane. Project $b$ onto that plane to get the closest predictions $A\hat x$, where $\hat x$ ("x hat") holds the fitted $c$ and $m$. The error vector $e=b-A\hat x$ runs from the projection to $b$.
 
-      Each entry of $A^\top e$ dots a column with the error. Require these dot products to be zero:
+      Draw a line through $A\hat x$ along either column direction. The closest point on this line to $b$ must still be $A\hat x$: the whole line lies in the plane. In step 1 the closest point on a line was where the perpendicular met it. The same geometry applies here, so $e$ meets both column directions at a right angle.
+
+      Each entry of $A^\top e$ dots the error with a column of $A$. Set these dot products to zero:
       $$
       \begin{aligned}
       A^\top(b-A\hat x)&=0 &&\text{make the error orthogonal to each column}\\
@@ -321,7 +282,7 @@ knowledge_points:
 
       ### What the closest point makes smallest
 
-      The squared length of $e$ is the sum of the squared errors. The closest point makes $e$ as short as possible, so $\hat x$ gives the line with the smallest such sum. That's why this is called **least squares**. In the picture, the orange line is the fit, $y=2+0.5t$, and the red dashes are the errors.
+      The squared length of $e$ adds up the three squared errors. So the closest point gives the smallest sum. The plot shows the fitted line in orange and the prediction errors as vertical red gaps.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="95 30 460 300" aria-label="The three points (minus 1, 1), (0, 3) and (1, 2) on axes of t and y, with the orange least-squares line y = 2 + 0.5t. Red dashed vertical gaps show the errors: minus 0.5 at t = minus 1, 1 at t = 0 and minus 0.5 at t = 1">
@@ -348,10 +309,10 @@ knowledge_points:
       </svg>
       ```
 
-      Be careful not to picture the errors as the shortest distances from the points to the line. They are vertical gaps, measured in $y$ at each $t$. The right angle is between $e$ and the columns of $A$, in three dimensions, so this picture can't show it.
-
     worked: |
       Let's fit $y=c+mt$ to the points $(-1,1)$, $(0,3)$ and $(1,2)$ with the normal equations, using $A$ and $b=(1,3,2)$ from above.
+
+      Two points at different times fix a line. Use the two outside points because they make the middle height easy to check. Halfway between heights $1$ and $2$, the line must have height $1.5$. At $t=0$ the line's height is $c$ because $mt$ vanishes. The middle reading would require $c=3$, so we need a best fit.
 
       1. **Find $A^\top A$.** Each entry dots two columns of $A$. The off-diagonal entries match because swapping the two vectors leaves a dot product unchanged.
          $$
@@ -398,7 +359,7 @@ knowledge_points:
          \end{aligned}
          $$
 
-      The best line is $y=2+0.5t$. Compare its squared errors with those for $y=2+t$:
+      The best line is $y=2+0.5t$. To see what happens if we make it steeper while keeping the same height at $t=0$, try $y=2+t$:
       $$
       \begin{aligned}
       \text{best line's sum}&=(-0.5)^2+1^2+(-0.5)^2 &&\text{square its errors}\\
@@ -410,13 +371,13 @@ knowledge_points:
       &=2 &&\text{add the squares}
       \end{aligned}
       $$
-      Least squares guarantees that no other line has a smaller sum than 1.5.
+      The steeper line hits the first reading exactly, yet its total squared error goes up from $1.5$ to $2$. In the plot, each red gap shows one entry of $e$. Stack the three gaps as coordinates to picture $e$ in prediction space: that's where the right angle lives.
 
       ### When several lines fit just as well
 
-      At the best fit, the error is perpendicular to the plane of predictions. Moving anywhere else in the plane adds a leg to that right triangle, making the total error longer. So only one prediction vector is closest. Will just one line give those heights? That depends on whether two choices of $c$ and $m$ can give the same predictions. As we saw in Rank and Span, only one choice can give them when the columns of $A$ are independent. This means the rank equals the number of columns.
+      Picture a triangle in prediction space with corners at $b$, the fitted prediction $A\hat x$, and any other prediction in the plane. The side from $A\hat x$ to the other prediction lies in the plane. It's a combination of the two columns, so its dot product with $e$ is zero. The right angle is therefore at $A\hat x$. The side within the plane adds a positive squared length to the squared error, just as the stretch from $q$ to $p$ did in step 1. So only one prediction vector is closest.
 
-      What if all three delays of $1$, $3$ and $2$ were recorded at the same time, $t=1$? Our line predicts the same response time for all three. We will find that prediction first and then see which lines give it.
+      Does that vector tell us which line to use? It does when the columns of $A$ are independent, meaning the rank equals the number of columns. Then only one combination of the columns gives those predictions. To see how that can fail, keep the same server delays of $1$, $3$ and $2$ milliseconds but suppose the three requests all arrived at $t=1$. Each line now predicts the same delay for all three requests. Can the data still tell us the slope?
 
       1. **Write the new matrix.** Each row is $(1,1)$ because the line predicts $c+m$ at $t=1$. Both columns are the same, so there is just one independent column.
          $$A=\begin{bmatrix}1&1\\1&1\\1&1\end{bmatrix}$$
@@ -424,10 +385,10 @@ knowledge_points:
       2. **Build the normal equations.** The two columns both contain three ones. Their dot product is $3$, and the dot product of either column with the readings is $1+3+2=6$.
          $$\begin{bmatrix}3&3\\3&3\end{bmatrix}\begin{bmatrix}c\\m\end{bmatrix}=\begin{bmatrix}6\\6\end{bmatrix}$$
 
-      3. **Read the one equation.** Both rows say $3c+3m=6$. Divide by 3 to find the predicted response time at $t=1$.
+      3. **Read the one equation.** Both rows say $3c+3m=6$. Divide by $3$ to find the predicted delay at $t=1$.
          $$c+m=2$$
 
-      The lines $y=2$ and $y=1+t$ both pass through $(1,2)$. Every line through that point gives the same three predicted response times and the same squared errors, so there are infinitely many best lines.
+      This delay is the **mean**: add the three delays and divide by their count, giving $(1+3+2)/3=2$. The lines $y=2$ and $y=1+t$ both pass through $(1,2)$. Every line through that point gives the same predictions and squared errors, so the measurements at that single time leave the slope undetermined.
     problems:
       - orth-least-squares-basics
       - orthp-normal-self-explain
@@ -444,6 +405,6 @@ summary: |
   - Two vectors are orthogonal when their dot product is zero. The projection of $x$ onto the line through $u$ is $p=\frac{u^\top x}{u^\top u}u$, the closest point on that line to $x$, and the leftover $x-p$ is orthogonal to $u$.
   - Vectors are orthonormal when each has length 1 and every pair is orthogonal. A square matrix $Q$ with orthonormal columns is an orthogonal matrix, so $Q^\top Q=I$ and $Q^{-1}=Q^\top$.
   - When $Ax=b$ has no solution, least squares finds the closest $A\hat x$ to $b$. The error $b-A\hat x$ is orthogonal to every column of $A$, which gives the normal equations $A^\top A\hat x=A^\top b$, and $\hat x$ makes the sum of squared errors as small as possible.
-  - The best line is unique when the rank of $A$ equals the number of columns. If all requests arrive at the same time, any line that predicts their mean response time at that point gives the same squared error.
+  - The best line is unique when the rank of $A$ equals the number of columns. If all requests arrive at the same time, any line that predicts their mean delay at that time gives the same sum of squared errors.
 
   **Next:** The eigenvalues and SVD lesson looks for the directions a matrix only stretches, and describes any matrix using two orthogonal matrices and a stretch.
