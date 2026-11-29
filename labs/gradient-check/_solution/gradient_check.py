@@ -32,9 +32,13 @@ def analytic_gradient(name, point):
 
 
 def relative_error(analytic, numeric):
-    analytic, numeric = np.asarray(analytic), np.asarray(numeric)
-    return float(np.linalg.norm(analytic - numeric) /
-                 max(1e-12, np.linalg.norm(analytic) + np.linalg.norm(numeric)))
+    analytic, numeric = np.asarray(analytic, dtype=float), np.asarray(numeric, dtype=float)
+
+    def length(x):
+        return np.sqrt(np.sum(x * x))
+
+    return float(length(analytic - numeric) /
+                 max(1e-12, length(analytic) + length(numeric)))
 
 
 def check_gradient(f, grad, point, eps=1e-5):

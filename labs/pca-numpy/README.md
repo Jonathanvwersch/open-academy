@@ -22,8 +22,15 @@ Upload that file at `/projects/pca-numpy`.
 
 - `centre(X)`: return `(Xc, mean)` with a mean per feature.
 - `covariance(Xc)`: return `Xc.T @ Xc / (n - 1)`. Reject fewer than two rows.
-- `eigen_pca(C)`: use `eigh`; return values descending and matching unit columns.
-- `svd_pca(Xc)`: return squared singular values divided by `n - 1` and right singular vectors as columns.
+- `eigen_pca(C, k=None)`: write power iteration with deflation to return the
+  top `k` eigenvalues in descending order and their matching orthonormal columns.
+  Omit `k` to get the full spectrum; accept integers from zero to the feature
+  count and raise `ValueError` otherwise.
+- `svd_pca(Xc)`: apply your eigensolver to `Xc.T @ Xc` for the leading
+  `min(n, d)` eigenpairs. The unit columns are the right singular vectors,
+  and the square roots of their eigenvalues (clipped at zero for roundoff)
+  are the singular values. Return their squares divided by `n - 1` and
+  the same unit columns.
 - `direction_agreement(V, W)`: absolute dot products of matching unit columns.
   A sign flip gives the same PCA direction. Repeated eigenvalues may also
   rotate their shared space; the public direction comparison uses distinct values.
@@ -38,6 +45,25 @@ Inputs are finite, nonempty two-dimensional arrays with compatible shapes,
 except that projected coordinates may have zero columns. Covariance needs
 at least two rows. You do not need to write general input validation beyond
 the stated row-count and k checks.
+
+## Power iteration with deflation
+
+1. Copy the covariance into a working matrix `R`. For each direction, start
+   with a seeded random vector. Remove its components along previously found
+   unit columns `Q` using `v - Q @ (Q.T @ v)`, then normalise it.
+2. Multiply by `R` and remove the previous directions from the product
+   `w` too. Repeatedly set `v = w / sqrt(sum(w*w))` to amplify the direction
+   with the largest remaining variance. Stop when the residual
+   `w - (v @ w) * v` is small, or when you hit an iteration limit. A tiny
+   product needs no normalisation: keep the current unit vector as a
+   remaining zero-variance direction. Scale the tolerance to the input matrix.
+3. Estimate the current eigenvalue as `lam = v @ R @ v`. Save it with `v`,
+   then subtract `lam * v[:, None] * v[None, :]` from `R` (deflation).
+   This removes that direction's variance so the next iteration can find
+   the next direction. Sort the final eigenpairs together.
+
+Use NumPy for arrays and arithmetic; write the iteration and deflation yourself.
+The public checks use an independent eigensolver in the test code.
 
 ## Inspect the output
 

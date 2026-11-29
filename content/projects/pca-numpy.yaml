@@ -2,7 +2,7 @@ id: pca-numpy
 title: PCA from scratch
 status: authored
 est_hours: 3
-objective: Implement PCA in NumPy, compare covariance eigenvectors with the SVD, and measure how many image details survive compression.
+objective: Implement PCA with power iteration, derive the right singular directions from the data, and measure how many image details survive compression.
 background: |
   Principal component analysis (PCA) finds perpendicular directions along which a collection of vectors varies most. Keeping a few of these directions lets you store each example with fewer coordinates. You will apply it to 160 tiny grayscale images, each stored as a row of 64 pixel values.
 
@@ -34,13 +34,19 @@ tasks:
     md: |
       Implement `covariance(Xc)` using the matrix product described above. Return a symmetric `(d, d)` matrix. Raise `ValueError` for fewer than two rows, since the sample divisor would be zero.
   - id: t-eigen
-    title: Order the principal directions
+    title: Find the principal directions with power iteration
     md: |
-      Implement `eigen_pca(C)` with `np.linalg.eigh`, which handles symmetric matrices. It returns eigenvalues in ascending order and unit eigenvectors as columns. Sort the values largest first and reorder the columns with the same indices. Done means each returned column still satisfies the eigenvector equation for its paired value.
+      Implement `eigen_pca(C, k=None)`. Return the top `k` eigenvalues largest first and their matching unit eigenvectors as columns. By default return all directions. Allow integer `k` from zero through the feature count and raise `ValueError` otherwise. Use NumPy for arrays and arithmetic, and write the eigensolver yourself.
+
+      Copy the covariance to a working matrix `R`. For each component, start with a seeded random vector. Remove its projections onto previously found unit columns `Q` with `v - Q @ (Q.T @ v)`, then normalise. Repeatedly compute `w = R @ v`, remove those same directions from `w`, and set `v = w / sqrt(sum(w*w))`. Each multiply favours the direction with the largest remaining variance.
+
+      Stop when the residual `w - (v @ w) * v` is small relative to the input matrix, or after a fixed iteration limit. If the length of `w` is near zero, keep the current unit vector without dividing. Estimate the eigenvalue with `lam = v @ R @ v`. Save the pair and subtract `lam * v[:, None] * v[None, :]` from `R`. This deflation removes the variance along `v` before you search for the next direction. Done means the returned columns are perpendicular and each satisfies the eigenvector equation for its paired value.
   - id: t-svd
-    title: Compare with the SVD
+    title: Derive the right singular directions
     md: |
-      Implement `svd_pca(Xc)` with `np.linalg.svd(Xc, full_matrices=False)`. Return `s**2 / (n - 1)` and `Vt.T`, where `s` holds singular values and `Vt` holds right singular vectors as rows. Implement `direction_agreement(V, W)` as the absolute dot product of each pair of corresponding unit columns. Compare the leading three directions from both routes. Their agreements should be near one even if a column changes sign. Equal eigenvalues can permit rotations within their shared space; the direction check uses distinct eigenvalues.
+      Implement `svd_pca(Xc)` by applying your eigensolver to `Xc.T @ Xc` for its leading `min(n, d)` eigenpairs. The eigenvectors are right singular vectors, and the square roots of the eigenvalues are the singular values `s`. Clip tiny negative roundoff to zero before taking the square root. Return `s**2 / (n - 1)` and the right singular vectors as columns. Dividing by `n - 1` explains why the returned values match the covariance spectrum.
+
+      Implement `direction_agreement(V, W)` as the absolute dot product of each pair of corresponding unit columns. Compare the leading three directions from both routes. Their agreements should be near one even if a column changes sign. Equal eigenvalues can permit rotations within their shared space; the direction check uses distinct eigenvalues.
   - id: t-project
     title: Keep fewer coordinates
     md: |

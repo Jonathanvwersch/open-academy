@@ -4,7 +4,7 @@ import numpy as np
 
 
 def make_readings(n_train=200, n_held_out=200, seed=22):
-    """Return seeded training and held-out sensor readings in whole centimetres."""
+    """Return seeded training and held-out height predictions in whole centimetres."""
     rng = np.random.default_rng(seed)
     readings = np.round(rng.normal(100.0, 2.0, n_train + n_held_out))
     return readings[:n_train], readings[n_train:]

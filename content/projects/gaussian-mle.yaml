@@ -2,9 +2,9 @@ id: gaussian-mle
 title: Fitting a Gaussian
 status: authored
 est_hours: 3
-objective: "Fit a Gaussian to noisy sensor readings by maximum likelihood, score it on readings it never saw against worse fits, and measure it as a forecast with entropy and cross-entropy."
+objective: "Fit a Gaussian to noisy model predictions by maximum likelihood, compare it with worse fits on held-out data, and score it as a forecast with entropy and cross-entropy."
 background: |
-  A distance sensor is aimed at a wall 100 cm away. Its readings wobble around the true distance with Gaussian noise of standard deviation 2 cm, and it reports whole centimetres. You get 400 of these readings, made by a seeded generator so everyone sees the same numbers. The first 200 are training readings, which you fit. The other 200 are held-out readings, which you only use to score the fit.
+  A synthetic vision benchmark simulates a model estimating the height of the same object across many images. The true height is 100 cm. The model's predictions vary with Gaussian noise of standard deviation 2 cm and are rounded to whole centimetres. A seeded generator makes 400 readings so everyone sees the same numbers. The first 200 are training readings, which you fit. The other 200 are held-out readings, which you only use to score the fit.
 
   In this unit you met each idea on its own: the mean and spread of a list, the bell-shaped density, maximum likelihood, and entropy and cross-entropy in bits. Here you put them together into one small program. You will compute the mean and spread, write the log of the bell's height, add those logs into a log-likelihood, and check that the best bell is the one the formulas give. Then you test the bell on the held-out readings, and finally score it as a forecast of which whole centimetre each reading lands on.
 
@@ -81,7 +81,7 @@ tasks:
   - id: t-forecast
     title: Use the bell as a forecast
     md: |
-      The sensor reports whole centimetres, so each reading lands in one bin: 99, 100, 101 and so on. Implement `bell_forecast(bins, mu, sigma)`. As in the maximum-likelihood lesson, a bin's chance is about the bell's height there times the bin's width of 1 cm. Work out the height at each bin, then divide by their total so the forecast adds up to 1.
+      The predictions are rounded to whole centimetres, so each reading lands in one bin: 99, 100, 101 and so on. Implement `bell_forecast(bins, mu, sigma)`. As in the maximum-likelihood lesson, a bin's chance is about the bell's height there times the bin's width of 1 cm. Work out the height at each bin, then divide by their total so the forecast adds up to 1.
 
       The starter's `bin_fractions` gives the actual fraction of held-out readings in each bin from 90 to 110. The verifier compares that with each bell's forecast using your `cross_entropy`.
 
@@ -156,6 +156,6 @@ metrics:
     }
 reflection: [lab-gauss-front-factor, lab-gauss-held-out-gap, lab-gauss-forecast-gap]
 follow_up:
-  - "Replace one training reading with a misfire of 150 cm and refit. Watch how far the mean and the standard deviation move."
+  - "Replace one training reading with an outlier of 150 cm and refit. Watch how far the mean and the standard deviation move."
   - "Fit with only 5, 20 and 100 training readings and compare how close each fit gets to 100 cm and 2 cm."
   - "Compute the KL divergence of each bell's forecast from the held-out bins and check that it ranks the bells the same way as cross-entropy."

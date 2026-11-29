@@ -35,18 +35,49 @@ def run_checks(model, make_images):
 
     def eigen():
         actual, directions = model.eigen_pca(C)
+        assert partial_and_degenerate_eigenpairs(), "Check k handling and a spectrum with repeated and zero eigenvalues."
         return (np.allclose(actual, values) and np.allclose(directions.T @ directions, np.eye(3))
                 and np.allclose(C @ directions, directions * actual)
                 and np.allclose(np.abs(np.sum(directions * V, axis=0)), 1))
+
+    def partial_and_degenerate_eigenpairs():
+        top, directions = model.eigen_pca(C, k=2)
+        empty, empty_directions = model.eigen_pca(C, k=0)
+        if (top.shape != (2,) or directions.shape != (3, 2)
+                or empty.shape != (0,) or empty_directions.shape != (3, 0)
+                or not np.allclose(top, values[:2])
+                or not np.allclose(np.abs(np.sum(directions * V[:, :2], axis=0)), 1)):
+            return False
+        for bad_k in (-1, 4, 1.5):
+            try:
+                model.eigen_pca(C, k=bad_k)
+            except ValueError:
+                continue
+            return False
+        repeated = np.full((3, 3), -1.) + 3 * np.eye(3)
+        spectrum, basis = model.eigen_pca(repeated)
+        return (np.allclose(spectrum, [3, 3, 0])
+                and np.allclose(basis.T @ basis, np.eye(3))
+                and np.allclose(repeated @ basis, basis * spectrum))
 
     def svd():
         actual, directions = model.svd_pca(Xc)
         agreement = model.direction_agreement(V, directions)
         flipped = model.direction_agreement(V, -V)
         rotated = model.direction_agreement(np.eye(3), np.eye(3)[:, ::-1])
+        assert wide_svd(), "Return only min(n, d) orthonormal columns for wide inputs."
         return (np.allclose(actual, values) and np.allclose(agreement, 1)
                 and np.allclose(np.abs(np.sum(V * directions, axis=0)), 1)
                 and np.allclose(flipped, 1) and np.allclose(rotated, [0, 1, 0]))
+
+    def wide_svd():
+        wide = np.array([[1., 0., -1., 2.], [-1., 0., 1., -2.]])
+        spectrum, basis = model.svd_pca(wide)
+        gram = wide.T @ wide
+        return (spectrum.shape == (2,) and basis.shape == (4, 2)
+                and np.allclose(spectrum, [12, 0])
+                and np.allclose(basis.T @ basis, np.eye(2))
+                and np.allclose(gram @ basis, basis * spectrum))
 
     def projection():
         correct = all(np.allclose(model.project(Xc, V, k), Xc @ V[:, :k]) for k in (0, 1, 3))

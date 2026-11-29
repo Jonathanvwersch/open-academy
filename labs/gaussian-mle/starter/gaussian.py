@@ -7,9 +7,9 @@ import numpy as np
 
 
 def make_readings(n_train=200, n_held_out=200, seed=22):
-    """Return seeded training and held-out sensor readings in whole centimetres.
+    """Return seeded training and held-out height predictions in whole centimetres.
 
-    The sensor is aimed at a wall 100 cm away and its noise has standard
+    The true height is 100 cm and the prediction noise has standard
     deviation 2 cm. Fit on the training readings only.
     """
     rng = np.random.default_rng(seed)

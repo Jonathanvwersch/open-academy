@@ -35,7 +35,7 @@ tasks:
   - id: t-checker
     title: Report relative error
     md: |
-      Implement `relative_error(analytic, numeric)` as `norm(analytic - numeric) / max(1e-12, norm(analytic) + norm(numeric))`, using `np.linalg.norm`. The norm measures vector length. The floor keeps a zero denominator safe. Two zero or empty vectors have error zero. Implement `check_gradient(f, grad, point, eps)` by connecting this function to your numerical gradient. Return the error as a scalar. Correct gradients should have error below `1e-5` on the supplied points. A deliberately reversed gradient should fail.
+      Implement `relative_error(analytic, numeric)` as `norm(analytic - numeric) / max(1e-12, norm(analytic) + norm(numeric))`. Compute each vector length as `np.sqrt(np.sum(x * x))`. The floor keeps a zero denominator safe. Two zero or empty vectors have error zero. Implement `check_gradient(f, grad, point, eps)` by connecting this function to your numerical gradient. Return the error as a scalar. Correct gradients should have error below `1e-5` on the supplied points. A deliberately reversed gradient should fail.
   - id: t-eps
     title: Compare step sizes
     md: |

@@ -23,7 +23,7 @@ def analytic_gradient(name, point):
 
 def relative_error(analytic, numeric):
     """Return ||analytic-numeric|| / max(1e-12, ||analytic||+||numeric||)."""
-    # TODO: Use np.linalg.norm. Two empty vectors have error zero.
+    # TODO: Compute each length as sqrt(sum(x*x)). Two empty vectors have error zero.
     raise NotImplementedError("Implement relative error.")
 
 
