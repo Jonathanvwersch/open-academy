@@ -250,14 +250,14 @@ knowledge_points:
 
       Making the KL penalty smaller can come at a cost. If a coordinate has the same distribution as the prior for every image, its penalty is zero, yet knowing that coordinate tells us nothing about the input. Training can still favour a code with a positive KL penalty if the decoder's reconstruction score improves by more than that penalty.
     worked: |
-      Let's compute the loss of an icon model with an encoder mean of $-2$ and variance $1$. Suppose the sampled estimate of its reconstruction log score is $-3$.
+      To estimate the loss for a stripe image, suppose its encoder gives a mean of $-2$ and variance $1$. With one noise draw of $1$, the code is $-2+1\cdot1=-1$. Suppose the decoder gives the observed stripe a log score of $-3$ at that code. We use that one score to estimate the average over all codes.
 
       1. **Work out the KL penalty.** With variance $1$, the penalty comes entirely from the shifted mean.
          $$K=\tfrac12((-2)^2+1-1-\ln 1)=2$$
-      2. **Turn the score into a loss.** Negate the reconstruction log score and add the penalty.
-         $$-\mathcal L=2-(-3)=5$$
+      2. **Estimate the loss.** Subtract the sampled reconstruction log score from the penalty.
+         $$2-(-3)=5$$
 
-      Here the loss has $2$ points from KL and $3$ from the negative reconstruction score.
+      In this estimate, $2$ comes from the exact KL and $3$ comes from the sampled reconstruction term. A different draw can change the reconstruction term.
     problems:
       [
         vaes-kl-match,
