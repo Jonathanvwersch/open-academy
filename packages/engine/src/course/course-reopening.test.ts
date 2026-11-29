@@ -1,6 +1,6 @@
 import { fileURLToPath } from 'node:url';
 import { expect, it } from 'vitest';
-import type { CourseCatalogPayload, CourseDetailPayload } from '../api/course.js';
+import type { CourseCatalogPayload, CourseDetailPayload, CoursePayload } from '../api/course.js';
 import { createEngine } from '../engine/create-engine.js';
 import { initialMastery } from '../memory/types.js';
 import { memoryStore } from '../store/memory-store.js';
@@ -82,6 +82,19 @@ it.each(['catalog', 'detail'] as const)(
     }
   },
 );
+
+it('reopens a completed enrollment when reading the course payload', async () => {
+  const { course, learner, learnerId, store } = await completedCourseLearner();
+
+  const result = await learner.course({ course: course.id });
+
+  expect(result.status).toBe(200);
+  const payload = result.body as CoursePayload;
+  expect(payload.courses.find(({ id }) => id === course.id)?.active).toBe(true);
+  expect(await store.listEnrollments(learnerId)).toMatchObject([
+    { courseId: course.id, status: 'active', completedAt: null },
+  ]);
+});
 
 it('reopens the course before building the first learn-home plan', async () => {
   const { course, learner, learnerId, store } = await completedCourseLearner();

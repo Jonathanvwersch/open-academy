@@ -21,6 +21,7 @@ export type CourseReadInput = {
 export class CourseReader {
   private settingsPromise: Promise<Settings | undefined> | undefined;
   private enrollmentPromise: Promise<Enrollment[]> | undefined;
+  private reopenCompletedCoursesPromise: Promise<void> | undefined;
   private studyCourseIdsPromise: Promise<string[]> | undefined;
 
   constructor(
@@ -42,7 +43,10 @@ export class CourseReader {
   }
 
   enrollments() {
-    this.enrollmentPromise ??= this.store.listEnrollments(this.input.userId);
+    this.reopenCompletedCoursesPromise ??= this.input.reopenCompletedCourses(this.input.content);
+    this.enrollmentPromise ??= this.reopenCompletedCoursesPromise.then(() =>
+      this.store.listEnrollments(this.input.userId),
+    );
     return this.enrollmentPromise;
   }
 

@@ -23,7 +23,6 @@ export async function getCourseCatalog(
   const { content: index } = input;
   const reader = new CourseReader(store, input);
   const now = input.now();
-  await input.reopenCompletedCourses(index);
   const snapshot = await loadCourseSnapshot(reader, true);
   const activeCourseId = snapshot.studyCourseIds[0] ?? snapshot.activeCourseId;
   const { payload } = snapshot.buildPayload(activeCourseId);
@@ -98,7 +97,6 @@ export async function getCourseDetail(
   const reader = new CourseReader(store, input);
   const course = index.coursesById.get(courseId);
   if (!course) return;
-  await input.reopenCompletedCourses(index);
   const snapshot = await loadCourseSnapshot(reader, true);
   const now = input.now();
   const { payload } = snapshot.buildPayload(courseId);
