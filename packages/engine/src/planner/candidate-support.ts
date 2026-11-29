@@ -153,32 +153,19 @@ export function scoreTerms(terms: PriorityTerms, minutes: number): number {
 }
 
 function goalWeightedUnlockTitles(conceptId: string, content: ContentIndex): string[] {
-  const unlocked = new Set<string>();
-  const frontier = [conceptId];
-  while (frontier.length > 0) {
-    const current = frontier.shift();
-    if (!current) continue;
-    for (const concept of content.concepts) {
-      if (
-        concept.prereqs.some(
-          (prerequisite) => prerequisite.strength === 'hard' && prerequisite.id === current,
-        ) &&
-        !unlocked.has(concept.id)
-      ) {
-        unlocked.add(concept.id);
-        frontier.push(concept.id);
-      }
-    }
-  }
-  return [...unlocked]
-    .map((id) => content.conceptsById.get(id))
-    .filter((concept): concept is IndexedConcept => Boolean(concept?.goal_weight))
+  return goalWeightedUnlockConcepts(conceptId, content)
+    .filter((concept) => concept.goal_weight > 0)
     .sort((left, right) => right.goal_weight - left.goal_weight)
     .slice(0, 2)
     .map((concept) => concept.title);
 }
 
 function goalWeightedUnlocks(conceptId: string, content: ContentIndex): number {
+  return goalWeightedUnlockConcepts(conceptId, content).filter((concept) => concept.goal_weight > 0)
+    .length;
+}
+
+function goalWeightedUnlockConcepts(conceptId: string, content: ContentIndex): IndexedConcept[] {
   const unlocked = new Set<string>();
   const frontier = [conceptId];
   while (frontier.length > 0) {
@@ -200,7 +187,9 @@ function goalWeightedUnlocks(conceptId: string, content: ContentIndex): number {
       }
     }
   }
-  return [...unlocked].filter((id) => (content.conceptsById.get(id)?.goal_weight ?? 0) > 0).length;
+  return [...unlocked]
+    .map((id) => content.conceptsById.get(id))
+    .filter((concept): concept is IndexedConcept => concept !== undefined);
 }
 
 export function recentlySeenExerciseIds(state: SchedulerState, now: Date): Set<string> {
