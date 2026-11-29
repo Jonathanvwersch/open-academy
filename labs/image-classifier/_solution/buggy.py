@@ -9,8 +9,11 @@ globals().update({
 
 
 def evaluate(model, x, y):
-    model.train()
-    logits = model(x).squeeze(1)
-    loss = nn.functional.binary_cross_entropy_with_logits(logits, y)
-    accuracy = ((logits >= 0) == y.bool()).float().mean()
-    return float(loss.detach()), float(accuracy)
+    loss_sum, correct = 0.0, 0
+    for start in range(0, len(x), 32):
+        batch_x, batch_y = x[start:start + 32], y[start:start + 32]
+        logits, _ = model.forward(batch_x, training=True, record_grads=True)
+        loss, _ = binary_loss(logits[:, 0], batch_y)
+        loss_sum += loss * len(batch_x)
+        correct += np.count_nonzero((logits[:, 0] >= 0) == batch_y)
+    return float(loss_sum / len(x)), float(correct / len(x))
