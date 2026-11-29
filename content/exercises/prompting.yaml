@@ -656,7 +656,7 @@ exercises:
     role: core
     difficulty: 3
     est_minutes: 4
-    prompt: "A team wants a pretrained language model to label support tickets as `billing` or `technical` without any training. Explain how to build a few-shot prompt for this, how to choose the label using the model's probabilities, and one weakness they should test for."
+    prompt: "A team wants a pretrained language model to label support tickets as `billing` or `technical` without any training. Explain how to build a few-shot prompt for this, how to choose the label using the model's probabilities, and one weakness they should test for, and how to test for it."
     rubric:
       - id: few-shot
         criterion: Explain that the prompt holds labelled tickets as demonstrations in one format, then the new ticket, ending where its label belongs.
