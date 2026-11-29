@@ -340,7 +340,7 @@ exercises:
     difficulty: 2
     est_minutes: 2
     lesson_only: true
-    prompt: "A pipeline turns original inputs into several scores and then computes one loss from the scores. In your own words, explain what rows and columns of the score Jacobian represent, how to combine it with the loss Jacobian, and what the resulting row represents."
+    prompt: "A pipeline turns original inputs into several scores and then computes one loss from the scores. Use the Jacobian of the scores with respect to the original inputs. Explain what its rows and columns represent, how to combine it with the loss Jacobian, and what the resulting row represents."
     rubric:
       - id: layout
         criterion: "State that each score has a row and each original input has a column."
@@ -354,7 +354,7 @@ exercises:
         criterion: "Explain that the resulting row has one loss rate per original input."
         weight: 1
         required: true
-    exemplar: "The score Jacobian has a row for each score and a column for each original input. Multiply the loss Jacobian on the left by the score Jacobian on the right. The resulting row gives the rate of change of the loss with respect to each original input."
+    exemplar: "The score Jacobian has a row for each score and a column for each original input. Put the loss Jacobian on the left and the Jacobian of scores with respect to the original inputs on the right. The resulting row gives the rate of change of the loss with respect to each original input."
   - id: jac-recall-rows-say
     dimension: conceptual
     type: explain
@@ -404,7 +404,7 @@ exercises:
     est_minutes: 0.5
     prompt: "A program takes inputs $x,y$ in that order and returns scores $u,v$ in that order. Complete the description of row 2, column 1 of the Jacobian. It is the partial derivative of ___ with respect to the first input. Type the score's letter."
     accept: ["v", "score v", "the score v", "$v$"]
-    regex: '^\s*(?:the\s+)?(?:score\s+)?\$?v\$?\s*\.?$'
+    regex: '^\s*(?:the\s+)?(?:score\s+)?(?:v|\$\s*v\s*\$)\s*\.?$'
     solution: "Row 2 belongs to the second score, which is $v$."
   - id: jac-recall-chain-say
     dimension: conceptual
@@ -455,7 +455,7 @@ exercises:
     est_minutes: 0.5
     prompt: "A differentiable program turns inputs into features, then features into scores. At a chosen input, $A$ is the feature Jacobian. At the resulting features, $B$ is the score Jacobian. The full Jacobian is ___. Type the matrix letters in multiplication order, using * for multiplication."
     accept: ["B*A", "BA", "B A", "B × A", "B · A"]
-    regex: '^\s*\$?\s*b\s*(?:\*|×|·|\\times|\\cdot)?\s*a\s*\$?\s*\.?\s*$'
+    regex: '^\s*(?:b\s*(?:\*|×|·|\\times|\\cdot)?\s*a|\$\s*b\s*(?:\*|×|·|\\times|\\cdot)?\s*a\s*\$)\s*\.?\s*$'
     solution: "The full Jacobian is $BA$. The score Jacobian supplies the rows and the feature Jacobian supplies the columns."
   - id: jac-recall-loss-say
     dimension: conceptual

@@ -12,19 +12,19 @@ where_this_fits: |
 
   Covariance measures how two random quantities vary together. Compare each quantity with its own average. Same-side deviations contribute positive products, and opposite-side deviations contribute negative products. The sign depends on whether the positive or negative products contribute more to the average.
 
-  Variance describes how one quantity spreads out, but a model usually works with many quantities at once. To check whether two columns tend to rise or fall together, compare their paired deviations from their averages. Covariance gives that link for one pair, correlation puts it on a scale from $-1$ to $1$, and the covariance matrix holds every pair at once.
+  Variance describes how one quantity spreads out, but a model usually works with many quantities at once. To check whether two columns tend to rise or fall together, compare their paired deviations from their averages. Covariance gives that link for one pair, correlation puts it on a scale from $-1$ to $1$ when both quantities have finite, positive variance, and the covariance matrix holds every pair at once.
 knowledge_points:
   - id: cov-together
     key_prereqs: [probability-basics]
     title: Measure how two quantities vary together
     tldr: |
-      - For each outcome, measure how far each quantity is above or below its average, as a positive or negative number.
+      - For each pair of values, measure how far each quantity is above or below its average, as a positive or negative number.
       - Multiply the two deviations. The product is positive when both are on the same side of their averages.
-      - Covariance is the average of that product, weighted by the chances.
+      - Covariance is the expected value of that product.
     explain: |
       ### Two times for one question
 
-      In probability, a random variable assigns a number to each possible outcome, so it is a function from outcomes to numbers. Suppose an AI assistant answers a question in two stages. It first searches a set of documents for useful text, then writes its reply. Each plotted outcome is a possible pair of times for one answer. The random variable $X$ gives the search time and $Y$ the writing time, both in seconds. The table gives the chance of each pair of values.
+      In probability, a random variable assigns a number to each possible outcome, so it is a function from outcomes to numbers. Suppose an AI assistant answers a question in two stages. It first searches a set of documents for useful text, then writes its reply. Each outcome is a possible pair of times for one answer. The random variable $X$ gives the search time and $Y$ the writing time, both in seconds. The table gives the chance of each pair of values.
 
       | $X$ (s) | $Y$ (s) | Chance |
       |---|---|---|
@@ -33,7 +33,7 @@ knowledge_points:
       | $3$ | $2$ | $0.1$ |
       | $1$ | $4$ | $0.1$ |
 
-      Each quantity has an expected value, the average of its values weighted by their chances, written $E[X]$ for $X$. Here $E[X]=2$ and $E[Y]=3$. In the picture, the green lines cross at those averages. Each label gives an outcome, its chance and its product of deviations. A blue outcome is above both averages or below both, and a red outcome is above one and below the other.
+      Each quantity has an expected value, the average of its values weighted by their chances, written $E[X]$ for $X$. Here $E[X]=2$ and $E[Y]=3$. In the picture, the green lines cross at those averages. Each label gives a pair, its chance and the product of its deviations from the means. A blue outcome is above both averages or below both, and a red outcome is above one and below the other.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" aria-label="Four outcomes plotted with search time across and writing time up. Green lines cross at the averages, 2 seconds and 3 seconds. The blue outcomes (1, 2) and (3, 4) each have chance 0.4 and product of deviations plus 1. The red outcomes (3, 2) and (1, 4) each have chance 0.1 and product minus 1.">
@@ -54,17 +54,22 @@ knowledge_points:
 
       ### The definition
 
-      The **covariance** of two random variables $X$ and $Y$ is the expected value of the product of their deviations from their own expected values. Here a deviation is a value minus its expected value. For data, we used the sample mean instead.
+      A deviation is a value minus its expected value. The **variance** of $X$, written $\operatorname{Var}[X]$, is its expected squared deviation. Assume both variances are finite, so neither expected square is infinite. The **covariance** of $X$ and $Y$ is the expected product of their deviations.
 
       $$\operatorname{Cov}[X,Y]=E\big[(X-E[X])(Y-E[Y])\big]$$
 
-      For each outcome, multiply the signed deviations $X-E[X]$ and $Y-E[Y]$, then weight that product by the outcome's chance. Here all products have magnitude 1, and the positive ones have more probability, so the covariance is positive.
+      In this table, multiply each pair's signed deviations $X-E[X]$ and $Y-E[Y]$, then weight that product by the outcome's chance. Here all products have magnitude 1, and the positive ones have more probability, so the covariance is positive.
 
-      The covariance of $X$ with itself is the expected squared deviation, which is the **variance** $\operatorname{Var}[X]$. The sample variance from descriptive statistics estimates this number from data.
+      Covariance of a variable with itself gives its variance.
 
-      Two facts about expected values give a shortcut. The expected value of a sum is the sum of the expected values, and a constant, such as the fixed number $E[Y]$, can move outside an expected value. Multiplying out the brackets and using both facts leaves the expected product minus the product of the expected values. Here $E[XY]$ weights each outcome's product $XY$ by its chance.
-
-      $$\operatorname{Cov}[X,Y]=E[XY]-E[X]\,E[Y]$$
+      Expectation distributes over a sum, and constants can move outside it. For example, $E[Y]$ is a constant, so averaging $XE[Y]$ gives $E[X]E[Y]$. Expand the two brackets and apply the same rule to each term.
+      $$
+      \begin{aligned}
+      \operatorname{Cov}[X,Y]
+        &=E[XY]-E[X]E[Y]-E[X]E[Y]+E[X]E[Y]\\
+        &=E[XY]-E[X]E[Y].
+      \end{aligned}
+      $$
     worked: |
       Let's find $\operatorname{Cov}[X,Y]$ for the search time $X$ and writing time $Y$ from the table.
 
@@ -164,8 +169,8 @@ knowledge_points:
     title: Rescale covariance to a score from −1 to 1
     tldr: |
       - Covariance changes when we change units, so its size alone is hard to read.
-      - Dividing by both standard deviations gives the correlation, a number from minus one to one.
-      - Correlation only measures how close the pairs are to a straight line, so zero correlation can still hide a link.
+      - With finite, positive variances, dividing by both standard deviations gives a correlation from minus one to one.
+      - Correlation measures linear association on a unit-free scale. Zero correlation can still hide a curved relationship.
     explain: |
       ### Covariance depends on units
 
@@ -177,11 +182,11 @@ knowledge_points:
 
       $$\operatorname{corr}[X,Y]=\frac{\operatorname{Cov}[X,Y]}{\sqrt{\operatorname{Var}[X]\,\operatorname{Var}[Y]}}$$
 
-      For at least two paired observations, the **sample correlation** is $r=s_{xy}/(s_x s_y)$, where $s_x$ and $s_y$ are the sample standard deviations. If a column is constant, its standard deviation is zero and $r$ is undefined. Both kinds of correlation lie between $-1$ and $1$ when defined. At either endpoint the pairs lie on a straight line, rising for $1$ or falling for $-1$. For random variables this holds with probability one. The units cancel in the ratio.
+      For at least two paired observations, the **sample correlation** is $r=s_{xy}/(s_x s_y)$, where $s_x$ and $s_y$ are the sample standard deviations. If a column is constant, its standard deviation is zero and $r$ is undefined. Both kinds of correlation lie between $-1$ and $1$ when defined. At either endpoint the pairs lie on a straight line, rising for $1$ or falling for $-1$. For random variables, the chance of a pair off that line is zero. The units cancel in the ratio.
 
       ### Zero covariance can hide a link
 
-      Two random variables are **independent** when the chance of any event about $X$ and any event about $Y$ both occurring is the product of their separate chances. For variables with finite variances, independence gives $E[XY]=E[X]\,E[Y]$, so their covariance is $0$. The reverse can fail. Let $X$ be $-1$, $0$ or $1$, each with chance $\tfrac13$, and let $Y=X^2$.
+      Two random variables are **independent** when the chance of any event about $X$ and any event about $Y$ both occurring is the product of their separate chances. For variables with finite variances, independence gives $E[XY]=E[X]E[Y]$, so covariance is zero. In a table, each chance for a pair factors into two separate chances. That makes the weighted sum of the products factor into the two weighted averages. The reverse can fail. Let $X$ be $-1$, $0$ or $1$, each with chance $\tfrac13$, and let $Y=X^2$.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 290" aria-label="Three equally likely pairs for X and Y, with Y equal to X squared: (−1, 1), (0, 0) and (1, 1). The green line marks E[Y] = 2/3. The products of deviations are minus 1/3, 0 and plus 1/3, which cancel to a covariance of 0, although Y is fixed once X is known.">
@@ -192,7 +197,8 @@ knowledge_points:
       <circle cx="210" cy="110" r="7" fill="#ef4444"/><circle cx="300" cy="250" r="7"/><circle cx="390" cy="110" r="7" fill="#3b82f6"/>
       <text x="210" y="95" text-anchor="middle" fill="#ef4444">(−1, 1): −1/3</text><text x="390" y="95" text-anchor="middle" fill="#3b82f6">(1, 1): +1/3</text>
       <text x="312" y="242">(0, 0): 0</text>
-      <text x="300" y="280" text-anchor="middle">X</text>
+      <text x="475" y="275" text-anchor="middle">X</text>
+      <text x="286" y="35" text-anchor="end">Y</text>
       </g></svg>
       ```
 
@@ -212,7 +218,7 @@ knowledge_points:
       4. **Change the writing times to milliseconds.** Then $s_{xy}=2000$ and $s_y=2000$. The search times stay in seconds, and the factor of $1000$ cancels.
          $$r=\frac{2000}{2\times2000}=0.5$$
 
-      The correlation is $0.5$ in either set of units. The search and writing times tend to increase together, though the pairs don't all lie on one straight line.
+      The correlation is $0.5$ in either set of units. It is positive because same-side deviation products outweigh opposite-side ones. The writing time can still fall on individual pairs, as it does from $5$ to $3$ seconds when search time goes from $4$ to $6$ seconds.
     problems:
       [
         cov-correlation-basics,
@@ -233,7 +239,7 @@ knowledge_points:
     explain: |
       ### Every pair at once
 
-      The numbers describing a dataset's examples are called features. We can collect their pairwise covariances in a matrix. For $D$ random variables $X_1,\dots,X_D$ with finite variances, the **covariance matrix** is the $D\times D$ matrix with $\operatorname{Cov}[X_i,X_j]$ in row $i$, column $j$.
+      Search time and writing time are two features, numbers describing each answer. We can collect their pairwise covariances in a matrix. For $D$ random variables $X_1,\dots,X_D$ with finite variances, the **covariance matrix** is the $D\times D$ matrix with $\operatorname{Cov}[X_i,X_j]$ in row $i$, column $j$.
 
       - The diagonal entries, where $i=j$, are the variances $\operatorname{Var}[X_i]$, because a variable's covariance with itself is its variance.
       - The other entries, called off-diagonal entries, are the covariances between different variables.
@@ -244,13 +250,13 @@ knowledge_points:
 
       ### One product for the whole matrix
 
-      Put the deviations in a matrix $C$, one row per observation and one column per variable. Then each entry of $C^\top C$ is a column of $C$ dotted with a column of $C$, which is a sum of products of paired deviations. So one matrix product gives every variance and covariance at once.
+      For $n$ paired observations with $n\ge2$, put their deviations in a matrix $C$, with one row per observation and one column per variable. Then each entry of $C^\top C$ is a column of $C$ dotted with a column of $C$, which is a sum of products of paired deviations. So one matrix product gives every variance and covariance at once.
 
       $$S=\frac{1}{n-1}C^\top C$$
 
       ### The spread of a total
 
-      The total time of an answer is $X+Y$, and how much it varies is what a user waiting for a reply notices. The expected value of a sum is the sum of the expected values, so the deviation of the total is $a+b$, with $a=X-E[X]$ and $b=Y-E[Y]$. Squaring gives $a^2+b^2+2ab$. Taking the expected value of each term gives $\operatorname{Var}[X]$, $\operatorname{Var}[Y]$ and twice $\operatorname{Cov}[X,Y]$, which are the two diagonal variances and the same covariance from each off-diagonal position.
+      A user waits for both steps, so we want to know how much the total time $X+Y$ varies. The expected value of a sum is the sum of the expected values, so the deviation of the total is $a+b$, with $a=X-E[X]$ and $b=Y-E[Y]$. Squaring gives $a^2+b^2+2ab$. Taking the expected value of each term gives $\operatorname{Var}[X]$, $\operatorname{Var}[Y]$ and twice $\operatorname{Cov}[X,Y]$, which are the two diagonal variances and the same covariance from each off-diagonal position.
 
       $$\operatorname{Var}[X+Y]=\operatorname{Var}[X]+\operatorname{Var}[Y]+2\operatorname{Cov}[X,Y]$$
 
@@ -283,8 +289,8 @@ knowledge_points:
       ]
 final: cov-explain
 summary: |
-  - The covariance of two random variables is the expected product of their deviations, $\operatorname{Cov}[X,Y]=E[(X-E[X])(Y-E[Y])]=E[XY]-E[X]E[Y]$. It is positive when the positive products outweigh the negative products after weighting by probability.
-  - The sample covariance of $n$ paired observations is $s_{xy}=\frac{1}{n-1}\sum_{i}(x_i-\bar x)(y_i-\bar y)$, keeping each pair together.
+  - For two random variables with finite variances, covariance is the expected product of their deviations, $\operatorname{Cov}[X,Y]=E[(X-E[X])(Y-E[Y])]=E[XY]-E[X]E[Y]$. It is positive when the positive products outweigh the negative products after weighting by probability.
+  - For $n\ge2$ paired observations, the sample covariance is $s_{xy}=\frac{1}{n-1}\sum_{i}(x_i-\bar x)(y_i-\bar y)$, keeping each pair together.
   - With finite, positive variances, correlation divides covariance by both standard deviations and gives a unit-free number from $-1$ to $1$. A constant column has no sample correlation. Independent variables with finite variances have zero covariance, which can also occur for dependent variables.
   - The covariance matrix holds variances on its diagonal and covariances elsewhere, is symmetric, and gives $\operatorname{Var}[X+Y]=\operatorname{Var}[X]+\operatorname{Var}[Y]+2\operatorname{Cov}[X,Y]$.
 

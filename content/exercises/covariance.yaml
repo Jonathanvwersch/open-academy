@@ -55,7 +55,7 @@ exercises:
     difficulty: 1
     target_seconds: 40
     est_minutes: 1
-    prompt: "For two random variables $X$ and $Y$, one possible outcome has $X$ above its expected value $E[X]$ and $Y$ below its expected value $E[Y]$. How does this outcome affect $\\operatorname{Cov}[X,Y]$?"
+    prompt: "For two random variables $X$ and $Y$ with finite variances, an outcome with positive probability has $X$ above its expected value $E[X]$ and $Y$ below its expected value $E[Y]$. How does this outcome affect $\\operatorname{Cov}[X,Y]$?"
     options:
       - id: a
         text: "It pulls the covariance down, because its product of deviations is negative."
@@ -173,7 +173,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 1
-    prompt: "The sample covariance $s_{xy}$ of $n$ paired observations $(x_i,y_i)$ adds terms of the form $(x_i-\\bar x)(y_i-\\bar y)$, where $\\bar x$ and $\\bar y$ are the sample means. What does each term multiply?"
+    prompt: "The sample covariance $s_{xy}$ of $n\\ge2$ paired observations $(x_i,y_i)$ adds terms of the form $(x_i-\\bar x)(y_i-\\bar y)$, where $\\bar x$ and $\\bar y$ are the sample means. What does each term multiply?"
     options:
       - id: a
         text: "The two deviations from the same observation."
@@ -182,7 +182,7 @@ exercises:
       - id: b
         text: "The largest deviation of $x$ with the largest deviation of $y$."
         correct: false
-        feedback: "Matching by size breaks the pairs, which changes the covariance."
+        feedback: "Matching by size can break the original pairs, which can change the covariance."
         category: misunderstood_definition
       - id: c
         text: "Each observation's two values, before subtracting any mean."
@@ -220,7 +220,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 4
-    prompt: "Three prompts sent to a language model have lengths $x$ of $1$, $2$ and $6$ hundred tokens, and the model's replies to them have lengths $y$ of ${{=p}}$, ${{=q}}$ and ${{=r}}$ hundred tokens, in the same order. What is the sample covariance $s_{xy}$, in hundred tokens squared?"
+    prompt: "Three prompts sent to a language model have lengths $x$ of $1$, $2$ and $6$ hundred tokens, and the model's replies to them have lengths $y$ of ${{=p}}$, ${{=q}}$ and ${{=r}}$ hundred tokens, in the same order. The unit of each length is $100$ tokens. What is the sample covariance $s_{xy}$ in that unit squared?"
     params:
       p: { min: 1, max: 6, step: 1 }
       q: { min: 1, max: 6, step: 1 }
@@ -254,21 +254,21 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A spreadsheet holds paired values for $n$ users: hours of app use $x_i$ and number of purchases $y_i$. An analyst sorts the purchases column from smallest to largest without moving the hours column, then computes the sample covariance $s_{xy}$. What is wrong?"
+    prompt: "A spreadsheet holds paired values for $n$ users: hours of app use $x_i$ and number of purchases $y_i$. An analyst sorts the purchases column from smallest to largest without moving the hours column. This moves some purchase counts to different users. The analyst then computes the sample covariance $s_{xy}$. What is wrong?"
     options:
       - id: a
-        text: "Sorting breaks the pairs, so the products no longer use one user's two values."
+        text: "Some products now combine values from two different users."
         correct: true
         feedback: "Covariance depends on which $y$ value goes with which $x$ value."
       - id: b
         text: "Nothing, because sorting doesn't change the sample mean of the purchases."
         correct: false
-        feedback: "The mean stays the same, but the products of paired deviations change."
+        feedback: "The mean stays the same. Some products now combine values from different users."
         category: incorrect_reasoning
       - id: c
         text: "Sorting makes the covariance $0$."
         correct: false
-        feedback: "Sorting doesn't force a covariance of zero. It changes the pairs, and so the covariance."
+        feedback: "Changing the pairs can change the covariance, but it does not force a value of zero."
         category: incorrect_reasoning
     solution: "Each product in $s_{xy}$ must multiply the deviations of the same user. After sorting one column alone, the rows mix different users, so the result no longer measures how hours and purchases vary together."
   - id: cov-sample-negative
@@ -312,20 +312,20 @@ exercises:
     prompt: "The correlation of two random variables $X$ and $Y$ is $-1$. What does that tell us?"
     options:
       - id: a
-        text: "The pairs of values lie exactly on a falling straight line."
+        text: "The pairs lie on a falling straight line with probability one."
         correct: true
         feedback: "A correlation of $\\pm1$ means an exact straight-line link, falling for $-1$."
       - id: b
         text: "$X$ and $Y$ are unrelated."
         correct: false
-        feedback: "A correlation of $-1$ is the strongest possible link. No straight-line link would give $0$."
+        feedback: "A correlation of $-1$ means a perfect negative linear relationship."
         category: misunderstood_definition
       - id: c
         text: "The covariance of $X$ and $Y$ is also $-1$."
         correct: false
         feedback: "The covariance has the same sign but depends on the units, so it can be any negative number."
         category: misunderstood_definition
-    solution: "Correlation lies between $-1$ and $1$ and reaches $-1$ exactly when one variable falls along a straight line as the other rises."
+    solution: "Correlation reaches $-1$ when the pairs lie on a falling straight line with probability one."
   - id: cov-correlation-why
     lesson_only: true
     dimension: conceptual
@@ -376,23 +376,23 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A team records each API request's latency in seconds and its cost in cents, and finds their covariance and correlation. They then change the latency to milliseconds, multiplying every latency by $1000$. What happens?"
+    prompt: "A team records each API request's latency in seconds and its cost in cents, and finds a nonzero sample covariance and a defined sample correlation. They then change the latency to milliseconds, multiplying every latency by $1000$. What happens?"
     options:
       - id: a
         text: "The covariance is multiplied by $1000$ and the correlation stays the same."
         correct: true
-        feedback: "Every latency deviation grows by $1000$, and so does the latency's standard deviation."
+        feedback: "Multiplying the latency by $1000$ multiplies both its deviations and its standard deviation by $1000$."
       - id: b
         text: "Both are multiplied by $1000$."
         correct: false
-        feedback: "Correlation divides by the standard deviations, which also grow by $1000$."
+        feedback: "Both the covariance and the latency standard deviation gain the same factor of $1000$, which cancels in the ratio."
         category: misunderstood_definition
       - id: c
         text: "Neither changes, because the requests are the same."
         correct: false
         feedback: "Covariance is measured in the variables' units, so it changes with them."
         category: misunderstood_definition
-    solution: "Covariance multiplies latency deviations by cost deviations, so it grows by $1000$. Correlation divides by the latency's standard deviation, which also grows by $1000$, so it is unchanged."
+    solution: "Each product of a latency deviation and a cost deviation is multiplied by $1000$, so the covariance is multiplied by $1000$. Correlation divides by the latency's standard deviation, which also grows by $1000$, so it is unchanged."
   - id: cov-correlation-curve
     dimension: conceptual
     type: mc
@@ -408,7 +408,7 @@ exercises:
       - id: b
         text: "$\\operatorname{Cov}[X,Y]=0$, so $X$ and $Y$ are independent."
         correct: false
-        feedback: "Zero covariance only rules out a straight-line link. Here $Y$ depends on $X$ through a curve."
+        feedback: "Here the linear association is zero, but $Y$ still depends on $X$ through a curve."
         category: incorrect_reasoning
       - id: c
         text: "$\\operatorname{Cov}[X,Y]>0$, because $Y$ grows as $X$ moves away from $0$."
@@ -605,7 +605,7 @@ exercises:
       - id: a
         text: "The sample shows little linear association. It could still show a curved relationship."
         correct: true
-        feedback: "Correlation only measures how close the pairs are to a straight line."
+        feedback: "Correlation measures linear association in the sample on a unit-free scale."
       - id: b
         text: "$X$ and $Y$ are independent."
         correct: false
@@ -614,7 +614,7 @@ exercises:
       - id: c
         text: "$Y$ changes very little when $X$ changes, because the covariance must be tiny."
         correct: false
-        feedback: "Correlation is unit-free and measures straightness, not the size of the change."
+        feedback: "The same correlation can occur at different scales of change because it is unit-free."
         category: misunderstood_definition
     solution: "This sample has a measured linear association close to zero. A curved pattern can still be present, and the sample alone doesn't establish the population correlation."
   - id: cov-review-sample
@@ -637,7 +637,7 @@ exercises:
     role: core
     difficulty: 2
     est_minutes: 3
-    prompt: "In a few sentences, explain what the covariance of two quantities measures, why their correlation is easier to compare across datasets, and why a correlation of zero doesn't prove the quantities are independent."
+    prompt: "In a few sentences, explain what the covariance of two random variables with finite, positive variances measures, why their correlation is easier to compare across datasets, and why a correlation of zero doesn't prove the quantities are independent."
     rubric:
       - id: point1
         criterion: "Explain that covariance is the expected product of the deviations from the two means. It is positive when the positive products outweigh the negative ones after weighting by probability."
@@ -648,7 +648,7 @@ exercises:
         weight: 1
         required: true
       - id: point3
-        criterion: "Explain that correlation only measures a straight-line link, so quantities linked by a curve can have zero correlation."
+        criterion: "Explain that correlation measures linear association, so quantities linked by a curve can have zero correlation."
         weight: 1
         required: true
     exemplar: "Covariance is the expected product of the deviations from the two means. Same-side deviations give positive products, and opposite-side deviations give negative ones. Correlation divides covariance by both standard deviations, removing the units and giving a value from minus one to one. A curved relationship can have zero correlation. For example, if X is equally likely to be minus one, zero or one, X determines its square Y even though their covariance is zero."
@@ -659,7 +659,7 @@ exercises:
     knowledge_point: cov-together
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, what is the covariance of two random variables $X$ and $Y$, and what does its sign tell us?"
+    prompt: "In one or two sentences, what is the covariance of two random variables $X$ and $Y$ with finite variances, and what does its sign tell us?"
     rubric:
       - id: point1
         criterion: "State that covariance is the expected product of the deviations of X and Y from their expected values."
@@ -678,7 +678,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 0.5
-    prompt: "Which quantity equals the variance of a random variable $X$?"
+    prompt: "Which quantity always equals the variance of a random variable $X$ with finite variance?"
     options:
       - id: a
         text: "$\\operatorname{Cov}[X,X]$"
@@ -700,7 +700,7 @@ exercises:
     knowledge_point: cov-together
     difficulty: 1
     est_minutes: 0.5
-    prompt: "For random variables $X$ and $Y$, let $m=E[XY]$, $a=E[X]$ and $b=E[Y]$. Write $\\operatorname{Cov}[X,Y]$ in terms of $m$, $a$ and $b$."
+    prompt: "For random variables $X$ and $Y$ with finite variances, let $m=E[XY]$, $a=E[X]$ and $b=E[Y]$. Write $\\operatorname{Cov}[X,Y]$ in terms of $m$, $a$ and $b$."
     answer: "m-a*b"
     variables: { "m": [-10, 10], "a": [-5, 5], "b": [-5, 5] }
     solution: "Covariance is the expected product minus the product of the expected values: $m-ab$."
@@ -711,7 +711,7 @@ exercises:
     knowledge_point: cov-sample
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, how do we compute the sample covariance of $n$ paired observations?"
+    prompt: "In one or two sentences, how do we compute the sample covariance of $n\\ge2$ paired observations?"
     rubric:
       - id: point1
         criterion: "Explain that we multiply each observation's deviations from the two sample means and add the products."
@@ -730,12 +730,12 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 0.5
-    prompt: "Which change to a table of $n$ paired observations $(x_i,y_i)$ can change their sample covariance?"
+    prompt: "Which change to a table of at least two paired observations $(x_i,y_i)$ can change their sample covariance?"
     options:
       - id: a
         text: "Sorting the $y$ column on its own."
         correct: true
-        feedback: "Sorting one column breaks the pairs."
+        feedback: "Sorting one column alone can change which values are paired."
       - id: b
         text: "Reordering whole rows."
         correct: false
@@ -752,9 +752,9 @@ exercises:
     knowledge_point: cov-sample
     difficulty: 1
     est_minutes: 0.5
-    prompt: "For $n$ paired observations, let $P$ be the sum of the products of paired deviations from the two sample means. Write the sample covariance."
+    prompt: "For $n\\ge2$ paired observations, let $P$ be the sum of the products of paired deviations from the two sample means. Write the sample covariance."
     answer: "P/(n-1)"
-    variables: { "P": [-30, 30], "n": [3, 20] }
+    variables: { "P": [-30, 30], "n": { values: [2, 3, 5, 9, 15, 20] } }
     solution: "The sample covariance divides the sum by one less than the count: $P/(n-1)$."
   - id: cov-recall-correlation-say
     dimension: conceptual
@@ -763,7 +763,7 @@ exercises:
     knowledge_point: cov-correlation
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, what is the correlation of two random variables, and what range of values can it take?"
+    prompt: "In one or two sentences, what is the correlation of two random variables with finite, positive variances, and what range of values can it take?"
     rubric:
       - id: point1
         criterion: "State that correlation is the covariance divided by the product of the two standard deviations."
@@ -773,7 +773,7 @@ exercises:
         criterion: "State that it lies between -1 and 1."
         weight: 1
         required: true
-    exemplar: "Correlation is the covariance divided by both standard deviations. It lies between -1 and 1, reaching the ends only when the pairs lie on a straight line."
+    exemplar: "Correlation is the covariance divided by both standard deviations. It lies between -1 and 1, reaching an endpoint only when the pairs lie on a straight line with probability one."
   - id: cov-recall-correlation-contrast
     dimension: conceptual
     type: mc
@@ -804,7 +804,7 @@ exercises:
     knowledge_point: cov-correlation
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Two random variables have covariance $c$ and variances $u$ and $v$. Write their correlation in terms of $c$, $u$ and $v$. Type `sqrt(...)` for a square root."
+    prompt: "Two random variables have covariance $c$ and finite, positive variances $u$ and $v$. Write their correlation in terms of $c$, $u$ and $v$. Type `sqrt(...)` for a square root."
     answer: "c/sqrt(u*v)"
     variables: { "c": [-5, 5], "u": [1, 25], "v": [1, 25] }
     solution: "Divide the covariance by both standard deviations: $c/\\sqrt{uv}$."
@@ -815,7 +815,7 @@ exercises:
     knowledge_point: cov-matrix
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, what does the covariance matrix of $D$ random variables hold, and why is it symmetric?"
+    prompt: "In one or two sentences, what does the covariance matrix of $D$ random variables with finite variances hold, and why is it symmetric?"
     rubric:
       - id: point1
         criterion: "State that entry (i, j) is the covariance of variables i and j, with the variances on the diagonal."
@@ -834,7 +834,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 0.5
-    prompt: "In the covariance matrix of random variables $X_1,\\dots,X_D$, which entry holds $\\operatorname{Cov}[X_2,X_3]$ besides row $2$, column $3$?"
+    prompt: "In the covariance matrix of random variables $X_1,\\dots,X_D$, with $D\\ge3$, row $2$, column $3$ gives the covariance of $X_2$ with $X_3$. Which entry gives that pair in reverse order?"
     options:
       - id: a
         text: "Row $3$, column $2$."
