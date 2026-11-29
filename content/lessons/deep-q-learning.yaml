@@ -290,6 +290,8 @@ knowledge_points:
       3. **Compare the gaps.** With the trained network's target the prediction is still about $0.88$ too high. With the copy's target the gap closes, here exactly to $0$ because of our neat numbers.
          $$5.3-4.418=0.882,\qquad 5.3-5.3=0.$$
 
+      When the same network supplies the prediction and the next-state estimate, a prediction error can feed back into later targets. If repeated updates amplify those errors, the estimates can grow without bound.
+
       If the copy interval is $C$ training steps, after $C$ steps we would copy the trained weights into the target network, so the targets catch up all at once and then hold still again.
     problems:
       - dqn-target-network-basics
