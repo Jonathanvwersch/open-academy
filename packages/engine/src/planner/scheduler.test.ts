@@ -313,6 +313,8 @@ it('ranks a trimmed review by the urgency of its remaining card', () => {
   const topicOrder = review?.reason.topicIds ?? [];
 
   expect(plan.activities.some((activity) => activity.kind === 'multistep')).toBe(true);
+  expect(topicOrder).toContain('linear-models');
+  expect(topicOrder).toContain('derivatives');
   expect(topicOrder.indexOf('linear-models')).toBeLessThan(topicOrder.indexOf('derivatives'));
 });
 
