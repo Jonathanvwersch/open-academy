@@ -25,9 +25,7 @@ knowledge_points:
     explain: |
       ### One score for each class
 
-      **Logits** are the model's real-valued scores before softmax, one for each possible class. In this model each score is a weighted sum of features plus a bias. An image classifier can make three scores from features $x$ read from the image, one each for cat, dog and bird.
-
-      Suppose the scores are 2 for cat, 1 for dog and 0 for bird. They can't be probabilities yet. No probability can exceed 1, and these add up to 3.
+      **Logits** are real-valued scores, one per class. Here each is a weighted sum of image features $x$ plus a bias. Scores of 2 for cat, 1 for dog and 0 for bird aren't probabilities: they add up to 3.
 
       ### Make them positive, then divide by the total
 
@@ -35,7 +33,7 @@ knowledge_points:
 
       $$p_k=\frac{e^{z_k}}{\sum_{j=1}^{K}e^{z_j}}.$$
 
-      Here $K$ is the number of classes, $z_k$ is the score for class $k$, and $p_k$ is its probability. The sum runs over all classes $j$. Read the formula in two moves:
+      For class $k$, $z_k$ is its score and $p_k$ its probability. The sum includes all $K$ classes.
 
       1. **Make the numbers positive.** Raise $e\approx2.72$ to the power of each score. Every result is positive, and the biggest score still gives the biggest result.
       2. **Share out the total.** Divide each result by their total, so the results add up to 1.
@@ -87,20 +85,20 @@ knowledge_points:
       </g></svg>
       ```
 
-      We number the classes cat 1, dog 2 and bird 3. Our scores give cat $0.67$, dog $0.24$ and bird $0.09$, so the model predicts cat.
+      We number the classes cat 1, dog 2 and bird 3. Rounded to two decimal places, the probabilities are $0.67$, $0.24$ and $0.09$, so the model predicts cat.
 
       ### Only the differences between scores matter
 
-      - Adding 1 to every score, giving 3, 2 and 1, keeps the probabilities at $0.67$, $0.24$ and $0.09$. For cat:
+      - Adding 1 to each score multiplies every exponential by $e$, since $e^{z+1}=e^z e$. For cat, with shifted scores 3, 2 and 1:
         $$\begin{aligned}
         \frac{e^3}{e^3+e^2+e^1}&=\frac{e\,e^2}{e(e^2+e^1+1)} &&\text{factor out the shared }e\\
         &=\frac{e^2}{e^2+e^1+1} &&\text{cancel the shared factor}
         \end{aligned}$$
-        The same factor cancels for dog and bird.
+        The same factor cancels for dog and bird. This works for any shared shift: adding $c$ multiplies numerator and denominator by $e^c$.
       - Doubling the differences, giving 4, 2 and 0, makes the model more sure of cat, at about $0.87$, $0.12$ and $0.02$ after rounding.
       - With three equal scores, each class gets $1/3$.
 
-      Be careful not to read a score of 2 as "twice as likely" as a score of 1. Each extra point of difference between two scores multiplies the ratio of their probabilities by $e$. With two classes and scores $z$ and 0 (only differences matter):
+      Be careful not to read a score of 2 as "twice as likely" as a score of 1. In the ratio of two probabilities, the common denominator cancels, leaving $e^{z_1}/e^{z_2}=e^{z_1-z_2}$. An extra point in that difference multiplies the ratio by $e$. With two classes, subtract $z_2$ from both scores. That leaves $z=z_1-z_2$ and $0$ without changing either probability:
       $$
       \begin{aligned}
       p_1&=\frac{e^z}{e^z+1} &&\text{apply softmax}\\
@@ -147,11 +145,11 @@ knowledge_points:
 
       $$L=-\ln p_{\text{true}}$$
 
-      Here $p_{\text{true}}$ is the softmax probability of the class shown in the image. This measures how surprising the true class was under the model. The information theory lesson used bits, $\log_2(1/p_{\text{true}})$. The natural-log loss is $\ln 2$ times the loss in bits, about $0.69$ times as large. We can average it across labelled examples.
+      Here $p_{\text{true}}$ is the softmax probability of the class shown in the image. In information theory we measured surprise in bits, using $\log_2(1/p_{\text{true}})$. Here we use natural logs because their derivatives are simpler. The loss is $\ln 2$ times the loss in bits, about $0.69$ times as large, so the two scales rank predictions the same way. We can average the loss across labelled examples.
 
       ### Three possible true classes
 
-      The red curve shows the loss against the probability given to the true class. With our scores 2, 1 and 0, the loss depends on which animal was in the image:
+      The red curve shows the loss against the probability given to the true class. With our scores 2, 1 and 0, the loss depends on which animal was in the image. Here we show the probabilities to three decimal places instead of two:
 
       - a cat, with probability $0.665$, gives a loss of $0.41$;
       - a dog, with probability $0.245$, gives $1.41$;
@@ -223,11 +221,11 @@ knowledge_points:
     explain: |
       ### Which way should each score move?
 
-      The **gradient** of softmax cross-entropy with respect to the logits is the vector $p-y$, the probability vector minus the label vector. Write the label $y$ with a 1 for the true class and a 0 for every other class. This is called a **one-hot** label. For class $k$, the gradient entry is
+      Write the probabilities as a vector $p$ and the true label as a **one-hot** vector $y$, with a 1 for the true class and zeros elsewhere. The **gradient** of softmax cross-entropy with respect to the logits is $p-y$. For class $k$, its entry is
 
       $$\frac{\partial L}{\partial z_k}=p_k-y_k$$
 
-      The curly $\partial$ reads "the slope of $L$ against $z_k$, with the other scores held still". We can move a score downhill by subtracting its slope times the learning rate $\eta$.
+      The curly $\partial$ asks for the slope against $z_k$ with the other scores held still. To see where it comes from, write the loss as $\ln T-z_{\text{true}}$, where $T=\sum_j e^{z_j}$. The slope of $\ln T$ is the slope of $T$ divided by $T$, which gives $e^{z_k}/T=p_k$. The slope of $z_{\text{true}}$ is 1 if $k$ is the true class and 0 otherwise. That's $y_k$. We move the score downhill by subtracting its slope times the learning rate $\eta$.
 
       ### Every score moves
 
@@ -241,7 +239,7 @@ knowledge_points:
 
       ### From scores to weights
 
-      Each score comes from its own weights and bias, $z_k=w_kx+b_k$. So, just as in logistic regression, the slope for the bias $b_k$ is $p_k-y_k$, and the slope for the weight $w_k$ is $(p_k-y_k)\,x$, because a change in $w_k$ moves $z_k$ by $x$ times as much.
+      Each class has a vector of weights and one bias. Its score is the dot product of the class weights and the image features, plus the bias. The bias $b_k$ changes the score one for one, so its loss slope is $p_k-y_k$. The weight for feature $x_i$ changes the score $x_i$ times as much, so its loss slope is $(p_k-y_k)x_i$.
     worked: |
       Let's take one gradient descent step for the dog, with scores 2, 1 and 0 and a learning rate of $\eta=1$, chosen so the change is easy to see. Real training changes the weights too, but to keep the arithmetic short, we'll change only the three biases. Each score still moves in the same direction as in full training. A bias adds straight onto its score, so each score changes by exactly as much as its bias.
 

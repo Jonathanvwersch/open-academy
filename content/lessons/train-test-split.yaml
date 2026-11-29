@@ -4,15 +4,15 @@ objective: |
   **Goal:** check how well a trained model will do on new examples by holding data out, give the training, validation and test sets their separate jobs, and keep held-out information from leaking into training.
 recap:
   - concept: supervised-learning
-    text: "A supervised model turns an example's inputs, such as a house's size, into a prediction of its target, such as its price. Training picks the parameters that give the smallest average squared error on the training examples."
+    text: "Training uses past house sales to fit a rule for predicting price. A sale's recorded price is its target, and squared error measures how far the prediction misses it."
   - concept: gradient-descent
-    text: "Gradient descent trains a model by stepping its weights and bias downhill on the loss, over and over. We choose the learning rate $\\eta$, the size of each step, before training starts."
+    text: "Gradient descent adjusts weights and bias to reduce the loss on training examples. Before fitting, we choose the learning rate $\\eta$, the factor that scales each update."
 where_this_fits: |
   ### What are training, validation and test sets?
 
-  The training set is the subset used to fit model parameters. The validation set is a separate subset used to compare models or settings. The test set is reserved to estimate how well the chosen model predicts new examples after all choices are made.
+  Start with a pool of examples, such as past sales, and give each sale one job. Use the training set to fit the parameters and the validation set to compare models or settings. Only after those choices are settled do we use the separate test set to estimate performance on new sales.
 
-  Each set has its own job because a model can fit the examples it learns from and still do badly on new ones. A model that memorises past sale prices, for example, can have low training error and still misprice the next house.
+  Imagine a rule that remembers the exact price of every house it saw. It can get every training example right and still guess poorly for a house it hasn't seen. Setting some examples aside makes that weakness visible.
 knowledge_points:
   - id: tts-why-hold-out
     key_prereqs: [supervised-learning, loss-functions]
@@ -23,11 +23,11 @@ knowledge_points:
       - We keep some examples out of training and score the model on them.
       - A validation score lets us compare models on examples they did not train on.
     explain: |
-      ### Two ways to fit four sales
+      ### Compare a fitted line with memorised prices
 
       In the gradient descent lesson, we made a model's average squared error small on the sales it trained on. But we want the model for houses that haven't sold yet. Does a small training error tell us how far off those predictions will be? Let's find out with six past sales, with prices in thousands of pounds.
 
-      We hide two of the sales, the orange ones, and train on the other four, the blue ones. Then we compare two models. The **line model** is $\hat y=3\times\text{size}+50$, the best-fitting line for the four blue sales, found by gradient descent. The **memoriser** stores the four blue prices, and for any other house it copies the price of the blue house closest in size, so 130 m² gets the price of 140 m². Under each house is each model's error, its prediction minus the sale price.
+      We set aside two sales for validation and train on the other four. The diagram shows the training sales in blue and the validation sales in orange. The **line model**, $\hat y=3\times\text{size}+50$, is the line that minimises average squared error on the training sales. The **memoriser** stores their prices. It predicts for a new house by copying the price of the closest one in size. For example, a 130 m² house is closest to the stored 140 m² house. Below each house the diagram shows each model's prediction minus the sale price.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 262" aria-label="Six house sales. Four blue training sales: 60, 80, 100 and 140 square metres, sold for 210, 310, 360 and 460. Two orange validation sales: 110 and 130 square metres, sold for 400 and 420. The line model misses the training houses by 20, 20, 10 and 10, and the validation houses by 20 each. The memoriser is exact on the training houses but misses each validation house by 40.">
@@ -76,11 +76,11 @@ knowledge_points:
       </svg>
       ```
 
-      On the blue houses the memoriser is exactly right, while the line model misses each one by 10 or 20. But on the two hidden houses the memoriser misses by 40, and the line model still misses by only 20. The hidden sales were picked at random, so they stand in for new houses.
+      The memoriser gets every training price right but misses each validation price by 40. The line misses the training prices by 10 or 20 and each validation price by 20. Randomly setting aside sales keeps us from choosing unusually easy examples, though these two sales can only illustrate performance on similar houses.
 
       ### Training error and test error
 
-      A model's **training error** is its average loss on the training set it learned from. Its **test error** is its average loss on the test set, whose examples played no part in fitting or choosing the model. This test error estimates its error on new examples of the same kind.
+      A model's **training error** is its average loss on the examples it fit. Examples are **held out** if we keep them out of that fitting. In this comparison we use the validation sales to choose a model. Its **test error** is the average loss on a separate set that played no part in fitting or choosing it.
 
       Be careful not to read a tiny training error as a sign of a good model. The memoriser's training error is $0$, yet it's the worse model for new houses.
 
@@ -128,7 +128,7 @@ knowledge_points:
 
       Suppose we have 1,000 past sales and three candidate models. Model A uses only a house's size, B uses its size and number of bedrooms, and C uses size, bedrooms and 12 more details, such as the house's age. We could train all three, pick the one with the lowest test error and report that error. Would the reported number still be a fair estimate for new houses?
 
-      Not quite. Say the test set is 150 of the sales. An error measured on 150 houses wobbles, because a different 150 would give a different number. So each score is the model's error on new houses plus some luck, and the lowest of three scores is the one most likely to have had good luck. That means we can't use the same sales both to choose a model and to give its final score.
+      Not quite. Say the test set is 150 sales. A model might score lower on those houses than on another group of 150 because the first group happens to suit it better. Picking the lowest score gives an advantage to whichever model got that kind of lucky break. Use a fresh set for the final score so it can't influence which model wins.
 
       ### A split of 1,000 sales
 
@@ -156,7 +156,7 @@ knowledge_points:
 
       Gradient descent fits each model's weights to the 700 training sales. We compare the models on 150 validation sales and score the final choice on the other 150 sales, so that score played no part in any decision. A 70/15/15 split is one possible choice.
 
-      Be careful not to think that choosing with the test set is harmless just because its sales never trained any weights. Picking a model because it scores well on some sales is a way of fitting to those sales, so a winner's score is likely too low on whichever set did the picking. If we change the model after seeing the test score, the test set has helped choose.
+      Be careful not to choose a model using its test score. A different set of sales would give each model a slightly different average error. When we pick the lowest score, we favour a model whose score may be low partly by chance. A separate test set didn't help the winner get picked, so it gives a fairer final estimate.
     worked: |
       Let's run models A, B and C through the 70/15/15 split.
 
@@ -249,7 +249,7 @@ knowledge_points:
       3. **Compare validation errors and keep the lowest.** No validation sale helped fit any weights, so these errors compare the models on houses they haven't seen.
          $$\text{A}=620,\qquad\text{B}=460,\qquad\text{C}=510$$
 
-      4. **Score B once on the test sales.** The gap between its test and validation errors is roughly how much luck helped B win, plus some wobble from using different houses.
+      4. **Score B once on the test sales.** The new score comes from different houses. The gap doesn't tell us how much chance helped B win on validation.
          $$480-460=20$$
 
       So we use size and bedrooms, even though C fits the training sales best.
@@ -316,13 +316,13 @@ knowledge_points:
       </svg>
       ```
 
-      On the left, one sale was recorded twice by mistake, and the split put one copy in training and the other in test, so the model has already seen that test house's price. On the right, some house sizes are missing. A common fix is to fill each gap with the average size. But if we average over all the houses, the test house's 160 m² pushes the fill value up from 100 to 115. That value is then written into the training data, so a test house has partly shaped the model.
+      On the left, sale 17 was recorded twice. One copy went into training and the other into test, so the model has already seen that price. On the right, the four training houses have sizes 80, 100 and 120 m² and one missing value. The test houses have size 160 m² and one missing value. Using the mean across both sets raises the fill value from 100 to 115. Filling a training gap with that value lets a test house influence the fitted model.
 
       ### Three rules that stop it
 
       1. Remove exact duplicate records, then split, before any processing that works out values from the data, such as an average.
       2. Work out every value the processing needs, such as a fill-in average, from the training set only, then use that same value for the validation and test examples.
-      3. Keep related records together. Two sales of the same house share its details and usually have similar prices, so both go in one set.
+      3. Keep related records together. If a house sells twice, its size and other details can be the same both times. Seeing the first sale in training can make predicting the second artificially easy, so keep both sales in one set.
 
       Be careful not to think that leakage needs test prices. In the fill-value example, only a test house's size leaked, never its price.
     worked: |
@@ -338,6 +338,8 @@ knowledge_points:
          $$\frac{15\times0+135\times500}{150}=\frac{67500}{150}=450$$
 
       The 135 truly unseen sales average 500, the better guide to new houses, but the copies pull the reported error down to 450.
+
+      The point of keeping the three sets separate is to keep model choices from affecting the final estimate. Even after assigning those jobs, check that information hasn't crossed from one set to another.
     problems:
       - tts-leakage-basics
       - ttsp-leakage-self-explain

@@ -16,13 +16,13 @@ exercises:
         }
       - {
           id: b,
-          text: "To provide extra examples for each training update so the model can fit faster.",
+          text: "To give each training update more examples so the model fits faster.",
           correct: false,
           feedback: "Training examples, not held-out test examples, update the model.",
         }
       - {
           id: c,
-          text: "To choose settings and model versions by checking the test score after every training run.",
+          text: "To pick a model or setting by comparing test scores after training.",
           correct: false,
           feedback: "The validation set is used to select hyperparameters.",
         }
@@ -1078,28 +1078,28 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: "In the worked example, why does training error rank the memoriser first while test error ranks the line model first?"
+    prompt: "In the worked example, why does training error rank the memoriser first while validation error ranks the line model first?"
     options:
       - id: a
-        text: "The memoriser stores the training prices, so only the test houses show how it handles houses it hasn't stored."
+        text: "The memoriser stores the training prices. The validation houses show how it handles prices it hasn't stored."
         correct: true
         feedback: "Its training error of 0 comes from storing those exact prices, which says nothing about other houses."
       - id: b
-        text: "The test houses are more expensive, so every model's squared errors are bound to be larger on them."
+        text: "The validation houses are more expensive, so both models must have larger squared errors on them."
         correct: false
         category: incorrect_reasoning
-        feedback: "The line model's test errors stay at 20; the memoriser's grow because it can only copy stored prices."
+        feedback: "The line model misses by 20 on each validation house. The memoriser misses by more because it can only copy stored prices."
       - id: c
         text: "Test error uses a different loss from training error, so the two rankings are not comparable at all."
         correct: false
         category: misunderstood_definition
         feedback: "Both are the same average squared error; only the houses they are computed on differ."
       - id: d
-        text: "Two test houses are too few to average, so the test ranking is a rounding effect and can be ignored."
+        text: "Two validation houses are too few to average, so the difference is a rounding effect."
         correct: false
         category: incorrect_reasoning
         feedback: "Two houses keep the picture small, but the memoriser's misses of 40 are real errors on unseen houses."
-    solution: "The memoriser is exact on training houses only because it stored their prices. The test houses were never stored, so they reveal that it prices new houses badly, while the line model stays within 20."
+    solution: "The memoriser is exact on training houses only because it stored their prices. On the validation houses it can only copy other prices and misses by more than the line model."
   - id: ttsp-splits-self-explain
     lesson_only: true
     dimension: conceptual

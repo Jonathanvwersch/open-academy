@@ -3,13 +3,13 @@ version: 1
 objective: "**Goal:** compute precision and recall from a confusion matrix and choose scores that reveal the mistakes a task cares about."
 recap:
   - concept: train-test-split
-    text: "A model is scored on a held-out test set it never trained on, because training error only measures fit to the training examples. Keep the test set out of model selection too."
+    text: "A test set estimates performance on new examples because none of its examples helped fit or choose the model. An evaluation metric is the score we calculate on those examples."
 where_this_fits: |
   ### What are evaluation metrics?
 
-  An evaluation metric is a number that sums up how well a model's predictions match the correct answers. On a held-out test set, it helps us judge how useful those predictions might be on new examples of the same kind.
+  An evaluation metric scores a model's predictions against known answers. A classification score can count how often labels match. A price score can tell us how close the estimates were even when none was exact.
 
-  A fraud detector is a **classifier**, a model that predicts a category. It flags transactions for review when it predicts fraud. We'll measure how many flags are right and how much fraud the detector catches. For numerical predictions like prices, we'll measure the size of the errors instead.
+  A fraud detector is a **classifier**, a model that predicts a category. It flags transactions for review when it predicts fraud. The test transactions already have confirmed labels, so we can tell how many flags were right and how many cases of fraud went unflagged.
 knowledge_points:
   - id: evm-count
     key_prereqs: [supervised-learning]
@@ -20,13 +20,18 @@ knowledge_points:
       - Accuracy is the fraction of predictions that match their actual labels.
       - When fraud is rare, accuracy can be high even if a detector misses every case.
     explain: |
-      ### Four outcomes in a confusion matrix
+      ### Count each pair of actual and predicted labels
 
-      A **confusion matrix** is a table whose cells count examples for each pair of actual and predicted classes. Here rows give actual classes and columns give predicted classes. Each example adds one count to a single cell.
+      A **confusion matrix** counts examples for each pair of actual and predicted classes. In the table below, rows give actual labels and columns give predictions. With two labels, each of the two rows has two possible columns.
 
-      In binary classification we choose one class as **positive** and the other as **negative**. A **true positive** (TP) is a predicted positive that is actually positive. A **false positive** (FP) is a predicted positive that is actually negative. A **false negative** (FN) is a predicted negative that is actually positive. A **true negative** (TN) is a predicted negative that is actually negative.
+      In **binary classification**, there are two labels. Call the one we want to detect **positive**, and call the other **negative**. Our detector flags predicted fraud (positive) and leaves predicted legitimate transactions unflagged (negative).
 
-      Take 100 test transactions, 10 of which are fraudulent. Fraud is positive. The detector flags six fraudulent transactions and two legitimate ones, so the first column shows six true positives and two false positives.
+      Of 100 test transactions, 10 are fraudulent. The detector flags six and misses four. It flags two of the 90 legitimate transactions and leaves 88 unflagged. Those four counts go in separate cells:
+
+      - A **true positive** (TP) is flagged fraud, an actual positive predicted positive.
+      - A **false negative** (FN) is missed fraud, an actual positive predicted negative.
+      - A **false positive** (FP) is a false alarm, an actual negative predicted positive.
+      - A **true negative** (TN) is an unflagged legitimate transaction, an actual negative predicted negative.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 156" aria-label="Confusion matrix. Columns are Predicted fraud and Predicted legitimate. The Actual fraud row has 6 true positives and 4 false negatives. The Actual legitimate row has 2 false positives and 88 true negatives.">
@@ -42,30 +47,25 @@ knowledge_points:
       </svg>
       ```
 
-      ### One overall score
+      ### Measure the fraction of correct predictions
 
       **Accuracy** is the fraction of all examples whose predicted label matches the actual label. For two classes, the correct cases are true positives and true negatives.
 
       $$\text{accuracy}=\frac{\text{TP}+\text{TN}}{\text{TP}+\text{TN}+\text{FP}+\text{FN}}.$$
 
-      ### When accuracy hides missed cases of fraud
-
-      A detector that always predicts legitimate gets all 90 legitimate transactions right, for an accuracy of 0.90. It catches no fraud. To see what it missed, we need scores that look at the positive class directly.
-
-      Be careful not to read 90% accuracy as catching 90% of cases of fraud. Accuracy includes the many legitimate transactions too.
     worked: |
       Let's score the fraud detector using the four counts in the table.
 
-      1. **Check the total.** Check that the four counts add to all 100 test transactions, so no transaction is missed or counted twice.
+      1. **Find the total.** Each transaction belongs in one cell, so adding the counts gives the number of transactions.
          $$6+4+2+88=100.$$
 
-      2. **Count the transactions the detector gets right.** Both flagged fraudulent transactions and correctly cleared legitimate transactions count.
+      2. **Count the right predictions.** Add the flagged fraud and the legitimate transactions left unflagged.
          $$\text{TP}+\text{TN}=6+88=94.$$
 
       3. **Divide by all test transactions.** Accuracy asks about every test transaction, not just fraudulent ones.
          $$\text{accuracy}=\frac{94}{100}=0.94=94\%.$$
 
-      The score looks high, yet the detector still missed four of the ten cases of fraud.
+      Even at 94%, this detector misses four of the ten cases of fraud. A detector that never raises a flag gets all 90 legitimate transactions right, for an accuracy of 0.90, yet misses every case of fraud. Accuracy alone doesn't tell us how much fraud either detector found.
     problems:
       [
         evm-count-basics,
@@ -78,12 +78,12 @@ knowledge_points:
       ]
   - id: evm-catch
     key_prereqs: [supervised-learning]
-    title: Measure flagged fraud and false alarms
+    title: Measure how often flags are right and how much fraud they catch
 
     tldr: |
       - Precision is the share of flagged transactions that are actually fraudulent.
       - Recall is the share of fraudulent transactions the detector flags.
-      - With several classes, read across each class's row to find its recall.
+      - To find recall for one class, divide its correct count by all examples actually in that class.
       - Which one matters more depends on which mistake costs more, a missed case of fraud or a false alarm.
     explain: |
       ### Of the flagged transactions, how many were fraudulent?
@@ -92,7 +92,7 @@ knowledge_points:
 
       $$\text{precision}=\frac{\text{TP}}{\text{TP}+\text{FP}}.$$
 
-      In the Predicted fraud column, six of the eight flagged transactions are actually fraudulent. Precision asks how often a flag is right; it doesn't tell us how much fraud the detector missed.
+      The denominator counts only transactions in the Predicted fraud column. Missed cases were never flagged, so they don't count against precision.
 
       ### Of the fraudulent transactions, how many did we catch?
 
@@ -100,16 +100,16 @@ knowledge_points:
 
       $$\text{recall}=\frac{\text{TP}}{\text{TP}+\text{FN}}.$$
 
-      In the Actual fraud row, six of the ten fraudulent transactions were flagged and four were missed. Both fractions have true positives on top.
+      The denominator now counts the whole Actual fraud row, including missed cases. Precision and recall count the same correct flags in the numerator, but compare them with different totals.
 
-      With more than two classes, a class's recall is its correct count divided by the whole row total. Suppose an email filter predicts Malware, Phishing or Legitimate. Among eight malware emails, it predicts Malware six times, Phishing once and Legitimate once. Recall for Malware is $6/(6+1+1)=0.75$.
+      **Per-class recall** applies the same rule to each row. Suppose an email filter gives each message one label: Malware for harmful software, Phishing for attempts to trick people into sharing information, or Legitimate. In its Malware row, six emails were labelled correctly, one as Phishing and one as Legitimate. Malware recall is $6/(6+1+1)=0.75$.
 
       ### Flag everything or flag just one
 
       Compare two other detectors on the same 100 transactions:
 
       - **Flag all** flags all 100 transactions.
-      - **Flag one** flags just one transaction, and happens to be right.
+      - **Flag one** makes just one flag, and it happens to be right. Perfect precision on one flag says little about the rest of the batch.
 
       | Detector | Precision | Recall |
       | --- | --- | --- |
@@ -120,19 +120,19 @@ knowledge_points:
 
       ### Which mistakes cost more?
 
-      When missing fraud is costly, favour high recall while checking how many false alarms reviewers can handle. When false alarms are costly, precision matters more. Set the priority before comparing models, and reserve the test set for the final evaluation.
+      When missing fraud is costly, look for high recall. Also check how many flags reviewers can handle: precision is a share, not a count. Decide the priority before scoring so you don't pick whichever metric makes your preferred model look good. Reserve the test set for final evaluation.
 
-      Be careful with a detector that flags nothing. No false alarms might look perfect, but precision is 0/0. Report that it can't be computed because there are no flags. Recall is 0/10 = 0, so it catches nothing. If there are no actually fraudulent transactions, recall can't be computed either.
+      On these 100 transactions, a detector that flags nothing has undefined precision: there are no flags to divide by. Its recall is 0/10 = 0. On a different test set with no fraud at all, recall is undefined because there are no actual positives.
     worked: |
-      Let's compute both scores from the fraud detector's matrix, where TP = 6, FP = 2, FN = 4 and TN = 88.
+      Let's see how using different denominators changes what we learn about the same detector.
 
-      1. **Find precision among the flags.** The six actually fraudulent transactions and two false alarms make eight flagged transactions.
+      1. **Find precision among the flags.** Six correct flags and two false alarms make eight flags.
          $$\text{precision}=\frac{6}{6+2}=\frac{6}{8}=0.75.$$
 
-      2. **Find recall among actually fraudulent transactions.** The six flagged fraudulent transactions and four missed fraudulent transactions make ten actually fraudulent transactions.
+      2. **Find recall among the cases of fraud.** We flagged six and missed four, for ten actual cases.
          $$\text{recall}=\frac{6}{6+4}=\frac{6}{10}=0.60.$$
 
-      So 75% of our detector's flags are right, and it catches 60% of fraudulent transactions. It catches more cases of fraud than Flag one and has fewer false alarms than Flag all. Neither fraction uses the 88 legitimate transactions the detector correctly passed.
+      So 75% of flags are right and the detector finds 60% of the fraud. It catches more fraud than Flag one and flags fewer legitimate transactions than Flag all. Whether two false alarms and four misses are acceptable depends on the costs of both mistakes. Neither fraction counts the 88 legitimate transactions that went unflagged.
     problems:
       [
         evm-catch-basics,
@@ -152,13 +152,13 @@ knowledge_points:
       - When we predict a price, we measure how far each prediction misses.
       - Mean absolute error averages the sizes of the misses.
       - Mean squared error averages the squared misses, so one big miss counts much more.
-      - Its square root puts the score back in thousands of pounds.
+      - Root mean squared error takes the square root of mean squared error, so the score uses the same units as the predictions.
     explain: |
       ### Measure numerical errors
 
-      We count fraud-or-legitimate answers but measure how far predicted numbers miss. Predicting a number is **regression**. A **signed error** is prediction minus actual price, keeping its sign. Negative means the prediction was too low.
+      For categories we count correct predictions. For numbers we measure how far off a prediction was. Predicting a number is **regression**. The **signed error** is the prediction minus the actual price. A negative error means the guess was too low.
 
-      Two models predict four held-out sales. All figures are in thousands of pounds.
+      Two models predict sale prices for the same four held-out houses. Prices and errors are in thousands of pounds.
 
       | House | Actual | A predicts | A error |
       | --- | --- | --- | --- |
@@ -178,11 +178,13 @@ knowledge_points:
 
       ### Average the sizes of the misses
 
-      **Mean absolute error (MAE)** is the mean of the absolute values of the prediction errors. Absolute error is distance from zero, so both +10 and −10 have size 10. Each model's absolute errors total 40.
+      **Mean absolute error (MAE)** averages the sizes of the misses. A guess of +10 and one of −10 both miss by 10. Each model's absolute errors total 40 across four houses, so both average 10.
 
       $$\text{MAE}=\frac{\text{sum of absolute errors}}{\text{number of examples}}.$$
 
-      **Mean squared error (MSE)** averages squared errors. Squaring a number multiplies it by itself. Let's build each model's total:
+      ### Square each miss before averaging
+
+      **Mean squared error (MSE)** averages squared errors. First square each miss and add up the squares.
       $$
       \begin{aligned}
       10^2=(-10)^2&=100 &&\text{square each of A's misses}\\
@@ -197,15 +199,15 @@ knowledge_points:
 
       ### Why take a square root?
 
-      **Root mean squared error (RMSE)** is the square root of the mean of the squared prediction errors. Taking the square root puts the score back in the units of the predictions, here thousands of pounds.
+      **Root mean squared error (RMSE)** is the square root of mean squared error. Squaring the errors also squares their units. The square root undoes that change of units, so the score is in thousands of pounds.
 
       $$\text{RMSE}=\sqrt{\text{MSE}}.$$
 
       A square root is the positive or zero number that squares to the starting number. Lower is better for all three error scores. MSE and RMSE always rank models in the same order because a bigger MSE always has a bigger square root. RMSE is easier to report because it uses the units of the prices.
     worked: |
-      Let's compare A and B on the four house sales above, with errors in thousands of pounds. $\text{MAE}_A$ means MAE for model A. The small letters below MSE and RMSE name the model in the same way.
+      Let's compare A and B on the four sales. A small capital letter below a metric names the model: $\text{MAE}_A$ is model A's MAE. MSE and RMSE use the same notation.
 
-      1. **Average absolute errors.** Ignore signs so underpricing doesn't cancel overpricing.
+      1. **Average absolute errors.** Drop the signs so low guesses can't cancel high ones.
          $$\text{MAE}_A=\frac{10+10+10+10}{4}=10,\qquad\text{MAE}_B=\frac{0+0+0+40}{4}=10.$$
 
       2. **Average squared errors.** Squaring gives B's one large miss more weight.
@@ -214,7 +216,7 @@ knowledge_points:
       3. **Take the square roots.** Now the scores are back in thousands of pounds.
          $$\text{RMSE}_A=\sqrt{100}=10,\qquad\text{RMSE}_B=\sqrt{400}=20.$$
 
-      MAE ties the models. MSE and RMSE both rate A better because it avoids B's large miss. RMSE expresses that difference in thousands of pounds. These error scores describe the test houses. They don't guarantee the error on the next house.
+      Both models have the same MAE. MSE and RMSE rate A better because B has one much bigger miss. B's RMSE of 20 gives that miss extra weight. It doesn't mean a typical prediction missed by 20; three of B's four predictions were exact.
     problems:
       [
         evm-numbers-basics,
@@ -228,8 +230,8 @@ knowledge_points:
 final: evm-explain
 summary: |
   - A confusion matrix counts examples by actual and predicted class. Accuracy is the fraction of all examples classified correctly, so it can hide missed fraud when fraud is rare.
-  - Precision is $\text{TP}/(\text{TP}+\text{FP})$, the genuine share of flags. Recall is $\text{TP}/(\text{TP}+\text{FN})$, the caught share of actually fraudulent transactions.
+  - Precision is $\text{TP}/(\text{TP}+\text{FP})$, the fraction of flags that were right. Recall is $\text{TP}/(\text{TP}+\text{FN})$, the fraction of fraud cases that were flagged.
   - MAE averages absolute errors, while RMSE is $\sqrt{\text{MSE}}$. Both error scores use the units of the thing predicted, such as thousands of pounds, but RMSE emphasises large misses more.
   - Choose metrics to reflect costly mistakes before model selection, and report the chosen model's scores on an untouched test set.
 
-  **Next:** The deep learning course starts with the perceptron, a model that answers yes-or-no questions with a weighted sum of its inputs.
+  **Next:** The deep learning course starts with the perceptron, another classifier to evaluate. It compares a weighted sum of inputs with a cutoff to make a yes-or-no prediction.

@@ -12,7 +12,7 @@ exercises:
           id: a,
           text: "A signed prediction-minus-target difference that lets errors in opposite directions cancel.",
           correct: false,
-          feedback: "Signed errors can cancel, so they are not a non-negative loss.",
+          feedback: "Adding signed errors can hide mistakes when high and low guesses cancel.",
         }
       - {
           id: b,
@@ -28,11 +28,11 @@ exercises:
         }
       - {
           id: d,
-          text: "A non-negative score that grows as a model's predictions move farther from their targets.",
+          text: "A score that measures how poorly a model's predictions match the targets.",
           correct: true,
-          feedback: "A prediction farther from its target receives a larger non-negative error score.",
+          feedback: "A loss compares predictions with targets, and training tries to make the score small.",
         }
-    solution: "A loss is a non-negative score for how far a model's prediction is from the true price."
+    solution: "A loss scores how poorly predictions match their targets. In this lesson, absolute error and squared error measure misses for numerical predictions."
   - id: loss-large-errors-basics
     dimension: conceptual
     type: mc

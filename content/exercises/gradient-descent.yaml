@@ -110,7 +110,7 @@ exercises:
     prompt: In the worked example, why does the step subtract $0.1\times(3,4)$ from $P$ instead of adding it?
     options:
       - id: a
-        text: "$(3,4)$ points uphill, so subtracting it moves to a lower ring: the height falls from $4.25$ to $2.16$."
+        text: "$(3,4)$ points uphill, so subtracting its scaled copy goes downhill. The height falls from $4.25$ to $2.16$."
         correct: true
         feedback: The gradient points the way height rises fastest; going against it lowers the height.
       - id: b
@@ -446,7 +446,7 @@ exercises:
     prompt: In the worked example, why is the weight's slope $-16$ but the bias's slope only $-8$?
     options:
       - id: a
-        text: Both are $2e=-8$ times their input, and the weight's input is $x=2$ while the bias's is always $1$.
+        text: Raising the weight changes the prediction twice as fast as raising the bias, so its slope is twice as large.
         correct: true
         feedback: The error is shared; the input is what scales each slope.
       - id: b

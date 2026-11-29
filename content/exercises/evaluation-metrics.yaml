@@ -65,7 +65,7 @@ exercises:
     prompt: What does a confusion matrix record?
     options:
       - id: a
-        text: Counts of what transactions actually are and what the detector says.
+        text: Counts for each combination of actual and predicted labels.
         correct: true
         feedback: Each cell pairs what transactions actually are with what the detector says.
       - id: b
@@ -91,9 +91,9 @@ exercises:
       - id: a
         text: Only transactions actually fraudulent can count as correct answers.
         correct: false
-        feedback: That would exclude correctly cleared legitimate transactions.
+        feedback: That would exclude legitimate transactions correctly left unflagged.
       - id: b
-        text: Both flagged fraudulent transactions and correctly cleared legitimate transactions are right.
+        text: Flagged fraud and unflagged legitimate transactions both count as correct.
         correct: true
         feedback: Accuracy counts transactions the detector gets right, whether fraudulent or legitimate.
       - id: c
@@ -223,7 +223,7 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: What does recall measure when fraudulent is positive?
+    prompt: What does recall tell us about the cases of fraud?
     options:
       - id: a
         text: The share of flagged transactions that are actually fraudulent.
@@ -544,8 +544,8 @@ exercises:
     est_minutes: 4
     prompt:
       A fraud detector has $94\%$ test accuracy, with 6 true positives, 2 false positives, 4 false
-      negatives and 88 true negatives. Calculate and interpret precision, calculate and interpret recall,
-      and explain why accuracy can be misleading when missed fraud is costly.
+      negatives and 88 true negatives. Calculate precision and recall, and say what each tells you
+      about the detector. Why could its accuracy be misleading when missed fraud is costly?
     rubric:
       - id: scores
         criterion: Calculate precision as $6/8=0.75$, the share of flagged transactions that are actually fraudulent.
@@ -557,7 +557,7 @@ exercises:
         required: true
       - id: cost
         criterion:
-          Explain that the $88$ correctly cleared legitimate transactions make accuracy high even though four of ten cases of fraud
+          Explain that the $88$ correctly unflagged legitimate transactions make accuracy high even though four of ten cases of fraud
           were missed.
         weight: 1
         required: true
