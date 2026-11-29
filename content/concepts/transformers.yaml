@@ -324,6 +324,12 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, implementation, transfer],
       prereqs: [{ id: embeddings }, { id: prompting }],
+      encompassings:
+        [
+          { id: embeddings, weight: 0.10 },
+          { id: prompting, weight: 0.12 },
+          { id: dot-product, weight: 0.10 },
+        ],
       objectives:
         [
           {
