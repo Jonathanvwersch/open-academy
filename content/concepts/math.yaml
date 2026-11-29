@@ -381,8 +381,20 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math]
     prereqs: [{ id: probability-basics }]
-    objectives: [{ text: "Use Bayes' rule to calculate a posterior probability", dimension: math }]
-    status: stub
+    encompassings: [{ id: probability-basics, weight: 0.33 }]
+    objectives:
+      [
+        {
+          text: "Distinguish joint, marginal and conditional distributions",
+          dimension: conceptual,
+        },
+        {
+          text: "Calculate marginal and conditional probabilities from a joint distribution",
+          dimension: math,
+        },
+        { text: "Use Bayes' rule to calculate a posterior probability", dimension: math },
+      ]
+    status: authored
   - id: common-distributions
     title: Common distributions (Bernoulli, binomial, categorical, uniform, Poisson, exponential)
     description: Comparing Bernoulli, binomial, categorical, uniform, Poisson and exponential models.
@@ -391,9 +403,18 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math]
     prereqs: [{ id: probability-basics }, { id: descriptive-statistics }]
+    encompassings:
+      [{ id: probability-basics, weight: 0.08 }, { id: descriptive-statistics, weight: 0.01 }]
     objectives:
-      [{ text: "Choose and calculate probabilities for a common distribution", dimension: math }]
-    status: stub
+      - {
+          text: "Calculate probabilities for categorical distributions, and probabilities, means and variances for Bernoulli, binomial, uniform, Poisson and exponential distributions",
+          dimension: math,
+        }
+      - {
+          text: "Choose the appropriate common distribution for a software or data scenario and recognise when its assumptions fail",
+          dimension: conceptual,
+        }
+    status: authored
   - id: covariance
     title: Covariance, correlation and the covariance matrix
     description: Measuring how variables vary together with covariance and correlation.

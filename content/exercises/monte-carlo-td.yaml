@@ -1,0 +1,1240 @@
+concept: monte-carlo-td
+exercises:
+  # ── Step 1: mc-td-mc-prediction ──────────────────────────────────────────
+  - id: mctd-mc-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: "How does Monte Carlo prediction estimate a state's value $V^\\pi(s)$ without a transition model?"
+    options:
+      - id: a
+        text: By averaging the complete discounted returns observed after visits to state $s$ under policy $\pi$.
+        correct: true
+        feedback: That is the definition of Monte Carlo prediction. Averaging observed returns estimates the expected return without transition probabilities.
+      - id: b
+        text: By averaging only the single immediate reward received right after leaving state $s$.
+        correct: false
+        category: misunderstood_definition
+        feedback: A state value counts all discounted future rewards until the episode ends, so averaging only one step's reward misses everything after it.
+      - id: c
+        text: By weighting every possible next state's value by its known transition probabilities.
+        correct: false
+        category: misunderstood_definition
+        feedback: That is a Bellman backup, which requires a transition model. Monte Carlo prediction learns directly from sampled episodes.
+      - id: d
+        text: By updating $V(s)$ after one step using the current estimate $V(s')$ of the next state.
+        correct: false
+        category: misunderstood_definition
+        feedback: Updating from $V(s')$ after a single step is TD(0) prediction. Monte Carlo waits until the episode finishes to use the complete return.
+    solution: "Monte Carlo prediction runs policy $\\pi$ through complete episodes and averages the observed discounted returns $G_t$ following visits to state $s$."
+
+  - id: mctdp-mc-self-explain
+    lesson_only: true
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In the worked example, why does state $B$ get two different returns ($3$ and $6$) in Episode 2?"
+    options:
+      - id: a
+        text: The first visit to $B$ is one extra step earlier than the second visit, so the final $+12$ reward is discounted one more time.
+        correct: true
+        feedback: "From the second visit, the $+12$ arrives one step later ($0.5 \\times 12 = 6$). From the first visit, it arrives two steps later ($0.5^2 \\times 12 = 3$)."
+      - id: b
+        text: The policy pays a different closing reward on the first visit than on the second visit.
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The closing reward is $+12$ in both cases. The difference comes from an extra factor of $\\gamma = 0.5$ for the extra step."
+      - id: c
+        text: First-visit Monte Carlo halves every return whenever a state repeats in an episode.
+        correct: false
+        category: misunderstood_definition
+        feedback: "First-visit Monte Carlo simply ignores later visits to $B$ in that episode. The value $3$ comes from discounting $6$ by $\\gamma = 0.5$."
+    solution: "Because $\\gamma = 0.5$ and Episode 2 loops from $B$ back to $B$ with reward $0$, the first visit to $B$ is one step further from the $+12$ closing reward, so its return is $0.5 \\times 6 = 3$."
+
+  - id: mctdp-first-vs-every-return
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A data-cleaning workflow has active states $S_1$ and $S_2$ and terminal state $T$, with discount factor $\\gamma = 0.5$. Two completed episodes under policy $\\pi$ are Episode 1 ($S_1 \\xrightarrow{0} S_1 \\xrightarrow{0} S_2 \\xrightarrow{+8} T$) and Episode 2 ($S_1 \\xrightarrow{0} S_2 \\xrightarrow{+8} T$). What is the first-visit Monte Carlo estimate of $V(S_1)$?"
+    answer: 3
+    tolerance:
+      abs: 0.001
+    common_wrong:
+      - answer: 3.333333
+        tolerance:
+          abs: 0.02
+        category: misapplied_technique
+        feedback: "That is the every-visit average $(2 + 4 + 4)/3 \\approx 3.33$. First-visit MC keeps only the first visit to $S_1$ in each episode."
+      - answer: 4
+        category: incorrect_reasoning
+        feedback: "In Episode 1, the first visit to $S_1$ is two steps before $S_2 \\to T$, so its return is $0.5^2 \\times 8 = 2$, which averages with $4$ to give $3$."
+      - answer: 8
+        category: math_error
+        feedback: "Remember to discount the $+8$ reward by $\\gamma = 0.5$ for each intermediate step before averaging."
+    solution: "In Episode 1, the first visit to $S_1$ has return $0 + 0.5(0) + 0.25(8) = 2$. In Episode 2, the first visit to $S_1$ has return $0 + 0.5(8) = 4$. First-visit MC averages those two returns: $(2 + 4)/2 = 3$."
+
+  - id: mctdp-mc-return-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "An automated review pipeline has states $P$ and $Q$ and terminal state $T$, with discount factor $\\gamma = {{=g}}$. Two completed episodes under policy $\\pi$ are Episode 1 ($P \\xrightarrow{0} Q \\xrightarrow{+{{=R}}} T$) and Episode 2 ($P \\xrightarrow{0} P \\xrightarrow{0} Q \\xrightarrow{+{{=R}}} T$). Using every-visit Monte Carlo, what is $V(P)$? Give two decimal places."
+    params:
+      R: { min: 10, max: 30, step: 10 }
+      g: { min: 0.4, max: 0.8, step: 0.2 }
+    constraints:
+      - abs((g*R + g^2*R + g*R)/3 - R) > 0.1
+    answer_expr: "(2 * g * R + g^2 * R) / 3"
+    tolerance:
+      abs: 0.01
+    common_wrong:
+      - answer_expr: "(g * R + g^2 * R) / 2"
+        category: misapplied_technique
+        feedback: "That is the first-visit MC estimate. Every-visit MC includes all three visits to $P$: one in Episode 1 and two in Episode 2."
+      - answer_expr: "R"
+        category: math_error
+        feedback: "The reward $+{{=R}}$ arrives one or two steps after $P$, so it must be discounted by $\\gamma$ or $\\gamma^2$."
+    solution: "The three visits to $P$ have returns ${{=g*R}}$ (Episode 1), ${{=g^2*R}}$ (first visit in Episode 2), and ${{=g*R}}$ (second visit in Episode 2). Their mean is $({{=g*R}} + {{=g^2*R}} + {{=g*R}})/3 = {{=(2*g*R + g^2*R)/3}}$."
+
+  - id: mctdp-mc-episodic-requirement
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "An online cloud autoscaler runs continuously without ever resetting or ending an episode. Why can standard Monte Carlo prediction not be applied directly to it?"
+    options:
+      - id: a
+        text: Monte Carlo prediction needs the complete return $G_t$, which is only known once an episode terminates.
+        correct: true
+        feedback: "Because an episode never ends in a continuing task, the complete return $G_t$ is never finished, so MC cannot wait for it."
+      - id: b
+        text: Monte Carlo prediction requires knowing the server's exact transition probabilities in advance.
+        correct: false
+        category: misunderstood_definition
+        feedback: "Monte Carlo prediction is model-free and needs no transition probabilities. Its limitation here is waiting for episode termination."
+      - id: c
+        text: Monte Carlo prediction only works when every state is visited at most once per run.
+        correct: false
+        category: misunderstood_definition
+        feedback: "Both first-visit and every-visit MC handle repeated visits to a state. The issue is that episodes never end."
+    solution: "Standard Monte Carlo prediction averages complete returns $G_t$ after episodes end, so it requires episodic tasks that always terminate."
+
+  - id: mctdp-mc-reward-mistake
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A student runs two episodes from state $S$ with $\\gamma = 0.5$: $S \\xrightarrow{0} U \\xrightarrow{+10} T$ and $S \\xrightarrow{0} U \\xrightarrow{+6} T$. They compute $V(S) = (0 + 0)/2 = 0$. What went wrong?"
+    options:
+      - id: a
+        text: They averaged the immediate rewards $r_{t+1}$ leaving $S$ instead of the complete discounted returns $G_t$.
+        correct: true
+        feedback: "The returns from $S$ are $0 + 0.5(10) = 5$ and $0 + 0.5(6) = 3$, giving $V(S) = 4$."
+      - id: b
+        text: They used every-visit Monte Carlo when the task required first-visit Monte Carlo.
+        correct: false
+        category: incorrect_reasoning
+        feedback: "State $S$ is visited only once per episode, so first-visit and every-visit MC agree. The error is ignoring future rewards."
+      - id: c
+        text: They forgot to divide by the number of states in each episode.
+        correct: false
+        category: math_error
+        feedback: "Monte Carlo divides by the number of visits to $S$, which is $2$, using each visit's full discounted return."
+    solution: "Monte Carlo prediction averages full discounted returns $G_t$ from $S$ onward ($5$ and $3$, average $4$), while the student averaged only the immediate rewards ($0$ and $0$)."
+
+  - id: mctdp-mc-workflow-transfer
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: "A continuous-integration build system has active states $L$ (lint), $B$ (build), and terminal state $T$ (deploy), with discount factor $\\gamma = 0.5$. Each retry of $B$ pays reward $-2$, passing from $L$ to $B$ pays $0$, and deploying from $B$ to $T$ pays $+10$. Two completed episodes are Episode 1 ($L \\xrightarrow{0} B \\xrightarrow{+10} T$) and Episode 2 ($L \\xrightarrow{0} B \\xrightarrow{-2} B \\xrightarrow{+10} T$). What is the every-visit Monte Carlo estimate of $V(B)$?"
+    answer: 7.67
+    tolerance:
+      abs: 0.01
+    common_wrong:
+      - answer: 6.5
+        category: misapplied_technique
+        feedback: "That is the first-visit MC estimate $(10 + 3)/2 = 6.5$. Every-visit MC includes all three visits to $B$."
+      - answer: 6
+        category: math_error
+        feedback: "Check the first visit to $B$ in Episode 2: its return is $-2 + 0.5 \\times 10 = 3$, so the three returns are $10$, $3$, and $10$."
+    solution: "The returns at the three visits to $B$ are $10$ (Episode 1), $-2 + 0.5(10) = 3$ (first visit in Episode 2), and $10$ (second visit in Episode 2). Their mean is $(10 + 3 + 10)/3 = 23/3 \\approx 7.67$."
+
+  # ── Step 2: mc-td-incremental-mc ─────────────────────────────────────────
+  - id: mctd-inc-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: "Why does constant-$\\alpha$ Monte Carlo replace $1/N(s_t)$ with a fixed step size $0 < \\alpha \\le 1$?"
+    options:
+      - id: a
+        text: To weight recent episodes more heavily so the estimate can track an environment whose rules change over time.
+        correct: true
+        feedback: "A fixed $\\alpha$ keeps moving toward new returns, whereas $1/N(s_t)$ shrinks toward $0$ and freezes old averages."
+      - id: b
+        text: To eliminate the need to wait until the end of an episode before updating $V(s_t)$.
+        correct: false
+        category: misunderstood_definition
+        feedback: "Constant-$\\alpha$ Monte Carlo still uses the complete return $G_t$, so it still waits for the episode to end. TD(0) is what updates after one step."
+      - id: c
+        text: To avoid computing discounted returns $G_t$ from the episode's rewards.
+        correct: false
+        category: misunderstood_definition
+        feedback: "Constant-$\\alpha$ Monte Carlo still uses $G_t$ as its target in $V(s_t) \\leftarrow V(s_t) + \\alpha(G_t - V(s_t))$."
+      - id: d
+        text: To guarantee that $V(s_t)$ equals the exact sample mean of every episode ever seen.
+        correct: false
+        category: misunderstood_definition
+        feedback: "Using $1/N(s_t)$ gives the exact sample mean. A fixed $\\alpha$ puts more weight on recent episodes."
+    solution: "With $1/N(s_t)$, each new episode gets less weight as $N(s_t)$ grows. A fixed $\\alpha$ keeps giving recent returns meaningful weight, which tracks non-stationary environments."
+
+  - id: mctdp-inc-self-explain
+    lesson_only: true
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In the worked example's Python function `mc_update`, why does the loop iterate through `reversed(episode)`?"
+    options:
+      - id: a
+        text: Walking backward from the end of the episode lets us compute each step's return $G_t = r_{t+1} + \gamma G_{t+1}$ in one pass.
+        correct: true
+        feedback: "Starting at $G = 0$ at the end of the episode and applying `g = reward + gamma * g` backward computes every $G_t$ cleanly."
+      - id: b
+        text: Because constant-$\alpha$ Monte Carlo only updates the very last state of an episode.
+        correct: false
+        category: misunderstood_definition
+        feedback: "The loop updates every state in the episode. Iterating in reverse is simply the clean way to accumulate $G_t$."
+      - id: c
+        text: Because Python dictionaries can only be updated in reverse key order.
+        correct: false
+        category: implementation_error
+        feedback: "Dictionaries can be updated in any order; `reversed(episode)` is for computing $G_t$ from the tail of the episode."
+    solution: "Iterating backward lets `g = reward + gamma * g` build each step's discounted return $G_t$ from the end of the episode without nested loops."
+
+  - id: mctdp-inc-mean-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 1
+    est_minutes: 2
+    prompt: "A state $s$ has been visited ${{=n-1}}$ times with current sample-average estimate $V(s) = {{=v}}$. A new episode visits $s$ (bringing the total visit count to $N(s) = {{=n}}$) and observes complete return $G = {{=g}}$. Using the incremental mean update $V(s) \\leftarrow V(s) + \\frac{1}{N(s)}(G - V(s))$, what is the new estimate $V(s)$?"
+    params:
+      v: { min: 2, max: 8, step: 2 }
+      n: { min: 3, max: 5, step: 1 }
+      g: { min: 10, max: 20, step: 2 }
+    constraints:
+      - mod(g - v, n) == 0
+      - g != v
+      - v + (g - v) / n != n
+      - v + (g - v) / n != n - 1
+    answer_expr: "v + (g - v) / n"
+    tolerance:
+      abs: 0.001
+    common_wrong:
+      - answer_expr: "v + (g - v) / (n - 1)"
+        category: math_error
+        feedback: "Divide by the new visit count $N(s) = {{=n}}$, including the episode that just arrived."
+      - answer_expr: "(v + g) / 2"
+        category: misapplied_technique
+        feedback: "Taking $(V(s) + G)/2$ treats the new episode as half of all data instead of weighting it by $1/{{=n}}$."
+    solution: "With $N(s) = {{=n}}$, the update is $V(s) \\leftarrow {{=v}} + \\frac{1}{{{=n}}}({{=g}} - {{=v}}) = {{=v + (g - v)/n}}$."
+
+  - id: mctdp-const-alpha-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "In a task with discount factor $\\gamma = 0.5$, state $A$ currently has estimate $V(A) = {{=v}}$. A new episode runs $A \\xrightarrow{0} B \\xrightarrow{+{{=R}}} T$ (where $T$ is terminal). Using constant-$\\alpha$ Monte Carlo with step size $\\alpha = {{=a}}$, what is the updated value $V(A)$?"
+    params:
+      v: { min: 2, max: 6, step: 2 }
+      R: { min: 12, max: 24, step: 4 }
+      a: { min: 0.2, max: 0.6, step: 0.2 }
+    constraints:
+      - abs(0.5 * R - v) > 0.5
+    answer_expr: "v + a * (0.5 * R - v)"
+    tolerance:
+      abs: 0.001
+    common_wrong:
+      - answer_expr: "v + a * (R - v)"
+        category: math_error
+        feedback: "Remember to discount $+{{=R}}$ by $\\gamma = 0.5$ to get $G_0 = 0 + 0.5 \\times {{=R}} = {{=0.5*R}}$."
+      - answer_expr: "v - a * (0.5 * R - v)"
+        category: math_error
+        feedback: "Add $\\alpha(G_0 - V(A))$ so the estimate moves toward the observed return."
+    solution: "The return from $A$ is $G_0 = 0 + 0.5 \\times {{=R}} = {{=0.5*R}}$. Constant-$\\alpha$ MC updates $V(A) \\leftarrow {{=v}} + {{=a}}({{=0.5*R}} - {{=v}}) = {{=v + a * (0.5 * R - v)}}$."
+
+  - id: mctdp-inc-code-read
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "What number does this plain-Python incremental Monte Carlo script print?"
+    code: |
+      values = {"S1": 2.0, "S2": 6.0}
+      episode = [("S1", 0), ("S2", 10)]
+      gamma = 0.5
+      alpha = 0.25
+
+      g = 0.0
+      for state, reward in reversed(episode):
+          g = reward + gamma * g
+          values[state] = values[state] + alpha * (g - values[state])
+
+      print(values["S1"])
+    answer: 2.75
+    tolerance:
+      abs: 0.001
+    common_wrong:
+      - answer: 4.0
+        category: math_error
+        feedback: "That uses $G = 10$ for `S1`. Walking backward with `gamma = 0.5` gives $G = 10$ at `S2` and $G = 0 + 0.5 \\times 10 = 5$ at `S1`."
+      - answer: 7.0
+        category: incorrect_reasoning
+        feedback: "`7.0` is `values['S2']`, whereas the script prints `values['S1']`."
+    solution: "Walking backward, `S2` gets `g = 10.0` (updating to `7.0`), and `S1` gets `g = 0 + 0.5 * 10.0 = 5.0`. Then `values['S1']` becomes `2.0 + 0.25 * (5.0 - 2.0) = 2.75`."
+
+  - id: mctdp-inc-negative-error
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A state $C$ currently has estimate $V(C) = 8$. A new completed episode visits $C$ and yields complete return $G_t = 2$. Using constant-$\\alpha$ Monte Carlo with step size $\\alpha = 0.25$, what is the updated value $V(C)$?"
+    answer: 6.5
+    tolerance:
+      abs: 0.001
+    common_wrong:
+      - answer: 9.5
+        category: math_error
+        feedback: "Because $G_t = 2$ is smaller than $V(C) = 8$, the error $G_t - V(C) = -6$ is negative, pulling $V(C)$ down to $6.5$."
+      - answer: 2
+        category: misapplied_technique
+        feedback: "That replaces $V(C)$ completely ($\\alpha = 1$). With $\\alpha = 0.25$, $V(C)$ moves only one-quarter of the way toward $2$."
+    solution: "The error is $G_t - V(C) = 2 - 8 = -6$, so $V(C) \\leftarrow 8 + 0.25 \\times (-6) = 8 - 1.5 = 6.5$."
+
+  - id: mctdp-inc-code-complete
+    dimension: implementation
+    type: code_complete
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: "Complete the constant-$\\alpha$ Monte Carlo update expression using `old`, `alpha`, and `g`."
+    code: |
+      def update_value(values, state, g, alpha):
+          old = values.get(state, 0.0)
+          values[state] = ____
+    accept:
+      - "old + alpha * (g - old)"
+      - "old + (g - old) * alpha"
+      - "old - alpha * (old - g)"
+      - "old - (old - g) * alpha"
+      - "(1 - alpha) * old + alpha * g"
+      - "alpha * g + (1 - alpha) * old"
+      - "alpha * (g - old) + old"
+    solution: "Constant-$\\alpha$ Monte Carlo moves `old` by `alpha` times the error `g - old`, written `old + alpha * (g - old)`."
+
+  # ── Step 3: mc-td-td0-update ─────────────────────────────────────────────
+  - id: mctd-td0-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In TD(0) prediction, what is the TD target for a transition from $s_t$ to non-terminal state $s_{t+1}$ with reward $r_{t+1}$ and discount factor $\\gamma$?"
+    options:
+      - id: a
+        text: "$r_{t+1} + \\gamma V(s_{t+1})$, the observed reward plus the discounted current estimate of the next state."
+        correct: true
+        feedback: "TD(0) uses one observed reward and bootstraps from its current estimate $V(s_{t+1})$."
+      - id: b
+        text: "$G_t$, the complete discounted return collected through the end of the episode."
+        correct: false
+        category: misunderstood_definition
+        feedback: "$G_t$ is the Monte Carlo target. TD(0) does not wait for the episode to finish."
+      - id: c
+        text: "$r_{t+1} + \\gamma V(s_{t+1}) - V(s_t)$, the difference between the target and the current estimate."
+        correct: false
+        category: misunderstood_definition
+        feedback: "That is the TD error $\\delta_t$, which subtracts $V(s_t)$ from the TD target."
+      - id: d
+        text: "$V(s_{t+1}) - V(s_t)$, ignoring the reward $r_{t+1}$ and the discount factor $\\gamma$."
+        correct: false
+        category: misunderstood_definition
+        feedback: "The TD target must include the transition reward $r_{t+1}$ and discount $V(s_{t+1})$ by $\\gamma$."
+    solution: "TD(0) forms the one-step TD target $r_{t+1} + \\gamma V(s_{t+1})$ immediately after seeing reward $r_{t+1}$ and next state $s_{t+1}$."
+
+  - id: mctdp-td0-self-explain
+    lesson_only: true
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In the worked example's `td0_step` function, why does `next_v` equal `0.0` when `done` is `True`?"
+    options:
+      - id: a
+        text: Because a terminal state has no future rewards left, so its value $V(s_{t+1})$ is always $0$.
+        correct: true
+        feedback: "With $V(T) = 0$, the TD target on a terminal transition reduces to $r_{t+1} + \\gamma \\times 0 = r_{t+1}$."
+      - id: b
+        text: Because TD(0) skips updating `values[state]` on the final transition of an episode.
+        correct: false
+        category: misunderstood_definition
+        feedback: "TD(0) still updates `values[state]` using `td_error = reward - values[state]`."
+      - id: c
+        text: Because the discount factor $\gamma$ automatically becomes $1$ at the end of an episode.
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The discount factor $\\gamma$ stays fixed; setting `next_v = 0.0` reflects that no rewards follow a terminal state."
+    solution: "When `done` is `True`, `next_state` is terminal and has value $0$, so no future estimate should be bootstrapped."
+
+  - id: mctdp-td-error-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 1
+    est_minutes: 2
+    prompt: "In a task with discount factor $\\gamma = 0.5$, current value estimates are $V(s) = {{=vs}}$ and $V(s') = {{=vnext}}$. The agent transitions from $s$ to non-terminal state $s'$ and receives reward $r = {{=r}}$. What is the TD error $\\delta_t$?"
+    params:
+      vs: { min: 1, max: 5, step: 1 }
+      vnext: { min: 4, max: 12, step: 2 }
+      r: { min: 0, max: 4, step: 1 }
+    constraints:
+      - abs(r + 0.5 * vnext - vs) > 0.1
+      - r + 0.5 * vnext - vs != vs
+      - r + 0.5 * vnext - vs != vnext
+      - r + 0.5 * vnext - vs != r
+    answer_expr: "r + 0.5 * vnext - vs"
+    tolerance:
+      abs: 0.001
+    common_wrong:
+      - answer_expr: "r + 0.5 * vnext"
+        category: misunderstood_definition
+        feedback: "That is the TD target. Subtract the current estimate $V(s) = {{=vs}}$ to get the TD error $\\delta_t$."
+      - answer_expr: "r + vnext - vs"
+        category: math_error
+        feedback: "Remember to multiply $V(s') = {{=vnext}}$ by $\\gamma = 0.5$."
+    solution: "The TD error is $\\delta_t = r + \\gamma V(s') - V(s) = {{=r}} + 0.5({{=vnext}}) - {{=vs}} = {{=r + 0.5 * vnext - vs}}$."
+
+  - id: mctdp-td0-update-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "Current estimates are $V(s) = {{=vs}}$ and $V(s') = {{=vnext}}$, with discount factor $\\gamma = 0.5$ and step size $\\alpha = {{=a}}$. After one transition from $s$ to non-terminal state $s'$ with reward $r = {{=r}}$, what is the new TD(0) estimate $V(s)$?"
+    params:
+      vs: { min: 2, max: 6, step: 2 }
+      vnext: { min: 6, max: 14, step: 2 }
+      r: { min: 0, max: 2, step: 1 }
+      a: { min: 0.2, max: 0.6, step: 0.2 }
+    constraints:
+      - abs(r + 0.5 * vnext - vs) > 0.5
+    answer_expr: "vs + a * (r + 0.5 * vnext - vs)"
+    tolerance:
+      abs: 0.001
+    common_wrong:
+      - answer_expr: "r + 0.5 * vnext"
+        category: misapplied_technique
+        feedback: "That sets $V(s)$ directly to the TD target ($\\alpha = 1$). Move only a fraction $\\alpha = {{=a}}$ of the way from $V(s)$."
+      - answer_expr: "vs + a * (r + vnext - vs)"
+        category: math_error
+        feedback: "Multiply $V(s') = {{=vnext}}$ by the discount factor $\\gamma = 0.5$."
+    solution: "The TD target is ${{=r}} + 0.5({{=vnext}}) = {{=r + 0.5*vnext}}$, so $\\delta_t = {{=r + 0.5*vnext - vs}}$, and $V(s) \\leftarrow {{=vs}} + {{=a}}({{=r + 0.5*vnext - vs}}) = {{=vs + a*(r + 0.5*vnext - vs)}}$."
+
+  - id: mctdp-td0-terminal-value
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "In a support-ticket workflow with $\\gamma = 0.9$ and step size $\\alpha = 0.5$, state $C$ has current estimate $V(C) = 6$. The episode transitions from $C$ to terminal state $T$ with reward $r = 10$. What is the updated TD(0) estimate $V(C)$?"
+    answer: 8
+    tolerance:
+      abs: 0.001
+    common_wrong:
+      - answer: 10
+        category: misapplied_technique
+        feedback: "That replaces $V(C)$ with the TD target $10$ instead of moving by $\\alpha = 0.5$."
+      - answer: 10.7
+        category: incorrect_reasoning
+        feedback: "State $T$ is terminal, so $V(T) = 0$ and the TD target is $10 + 0.9 \\times 0 = 10$."
+    solution: "Because $T$ is terminal, $V(T) = 0$. The TD error is $10 + 0.9(0) - 6 = 4$, so $V(C) \\leftarrow 6 + 0.5(4) = 8$."
+
+  - id: mctdp-td0-debug-bug
+    dimension: implementation
+    type: debug
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "This plain-Python TD(0) update function has a bug on one line. Select the buggy line and the correct fix."
+    code: |
+      def td0_step(values, state, reward, next_state, done, gamma, alpha):
+          next_v = 0.0 if done else values.get(next_state, 0.0)
+          target = reward + next_v
+          td_error = target - values.get(state, 0.0)
+          values[state] = values.get(state, 0.0) + alpha * td_error
+    buggy_line: 3
+    fix_options:
+      - id: a
+        text: "`target = reward + gamma * next_v`"
+        correct: true
+        feedback: "The next-state estimate `next_v` must be multiplied by `gamma` to form the TD target."
+      - id: b
+        text: "`target = gamma * reward + next_v`"
+        correct: false
+        category: math_error
+        feedback: "The immediate reward `reward` is not discounted; `gamma` multiplies `next_v`."
+      - id: c
+        text: "`target = reward + alpha * next_v`"
+        correct: false
+        category: misunderstood_definition
+        feedback: "The step size `alpha` scales the TD error on line 5; `gamma` discounts `next_v` in the TD target."
+    solution: "Line 3 omits the discount factor `gamma` on `next_v`. The TD target is `reward + gamma * next_v`."
+
+  - id: mctdp-td0-code-read
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: "A cache-warming service runs two TD(0) transitions in sequence. What number does this plain-Python script print?"
+    code: |
+      values = {"cold": 0.0, "warm": 4.0}
+      transitions = [
+          ("cold", 1.0, "warm", False),
+          ("warm", 2.0, "cold", False),
+      ]
+      gamma = 0.5
+      alpha = 0.5
+
+      for s, r, s_next, done in transitions:
+          next_v = 0.0 if done else values[s_next]
+          values[s] = values[s] + alpha * (r + gamma * next_v - values[s])
+
+      print(values["warm"])
+    answer: 3.375
+    tolerance:
+      abs: 0.001
+    common_wrong:
+      - answer: 3.0
+        category: implementation_error
+        feedback: "The first transition updates `values['cold']` to `1.5` before the second transition reads it, so the second target uses `1.5`, not `0.0`."
+      - answer: 1.5
+        category: incorrect_reasoning
+        feedback: "`1.5` is the updated `values['cold']`. The script prints `values['warm']`."
+    solution: "First, `cold` updates to `0 + 0.5 * (1 + 0.5 * 4 - 0) = 1.5`. Second, `warm` uses the new `values['cold'] = 1.5`: `4 + 0.5 * (2 + 0.5 * 1.5 - 4) = 4 + 0.5 * (-1.25) = 3.375`."
+
+  # ── Step 4: mc-td-compare-mc-td ──────────────────────────────────────────
+  - id: mctd-cmp-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: "Which statement accurately compares the targets used by Monte Carlo prediction and TD(0) prediction?"
+    options:
+      - id: a
+        text: Monte Carlo uses an unbiased full return that typically has higher noise from many random steps; TD(0) uses a bootstrapped target that typically has lower noise and is generally biased while $V(s_{t+1})$ is inaccurate.
+        correct: true
+        feedback: "That is the core bias-noise trade-off between MC's complete return $G_t$ and TD(0)'s one-step target $r_{t+1} + \\gamma V(s_{t+1})$."
+      - id: b
+        text: TD(0) uses an unbiased full return; Monte Carlo bootstraps from current estimates and is biased by initial values.
+        correct: false
+        category: misunderstood_definition
+        feedback: "That swaps the two methods. Monte Carlo uses the actual full return $G_t$, while TD(0) bootstraps from $V(s_{t+1})$."
+      - id: c
+        text: Both Monte Carlo and TD(0) bootstrap from $V(s_{t+1})$, so neither can be unbiased.
+        correct: false
+        category: misunderstood_definition
+        feedback: "Monte Carlo does not bootstrap at all; its target $G_t$ is an unbiased sample of $V^\\pi(s_t)$."
+      - id: d
+        text: Both methods must wait until an episode ends before computing their target.
+        correct: false
+        category: misunderstood_definition
+        feedback: "Only Monte Carlo waits until the episode ends. TD(0) computes its target after a single transition."
+    solution: "Monte Carlo's target $G_t$ is unbiased but sums many random steps, whereas TD(0)'s bootstrapped target $r_{t+1} + \\gamma V(s_{t+1})$ has less noise but carries bias from any error in $V(s_{t+1})$."
+
+  - id: mctdp-cmp-self-explain
+    lesson_only: true
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In the worked example's eight-episode batch, why does batch TD(0) settle on $V(A) = 0.75$ while batch Monte Carlo settles on $V(A) = 0$?"
+    options:
+      - id: a
+        text: Batch TD(0) uses the Markov structure to link $A \to B$ with $B$'s value $0.75$, while batch Monte Carlo averages only the single return $0$ observed from $A$.
+        correct: true
+        feedback: "TD(0) converges to the certainty-equivalence estimate $0 + 1 \\times V(B) = 0.75$, sharing all eight visits to $B$."
+      - id: b
+        text: Batch TD(0) discards the episode $A \xrightarrow{0} B \xrightarrow{0} T$ as an outlier.
+        correct: false
+        category: incorrect_reasoning
+        feedback: "TD(0) uses that episode! It learns from $A \\to B$ that $A$ leads to $B$, and uses $B \\to T$ as one of the eight visits to $B$."
+      - id: c
+        text: Batch Monte Carlo uses discount factor $\gamma = 0$ on state $A$.
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Both methods use $\\gamma = 1$. Batch MC gets $0$ simply because the one episode starting at $A$ had return $0$."
+    solution: "Batch MC averages only the returns seen from $A$ (giving $0$), whereas batch TD(0) uses the Markov transition $A \\to B$ and $V(B) = 0.75$ to get $V(A) = 0 + 1 \\times 0.75 = 0.75$."
+
+  - id: mctdp-cmp-continuing-task
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: "A database query scheduler runs continuously for weeks with no episode boundary, and its value table must improve online after every request. Which prediction method fits?"
+    options:
+      - id: a
+        text: TD(0) prediction, because it updates after every single transition and works on continuing tasks.
+        correct: true
+        feedback: "TD(0) needs only $(s_t, r_{t+1}, s_{t+1})$ to update, so it handles continuing tasks naturally."
+      - id: b
+        text: First-visit Monte Carlo, because it updates after each transition without bootstrapping.
+        correct: false
+        category: misunderstood_definition
+        feedback: "First-visit Monte Carlo must wait until an episode terminates to compute $G_t$, so it cannot run online on a continuing task."
+      - id: c
+        text: Every-visit Monte Carlo, because repeating states removes the need for episode termination.
+        correct: false
+        category: misunderstood_definition
+        feedback: "Every-visit MC still needs the episode to finish so that each visit's complete return $G_t$ is known."
+    solution: "Because there is no episode boundary and updates must happen online, TD(0) prediction is the right choice."
+
+  - id: mctdp-cmp-bias-noise
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "You initialize every entry of a value table to $V(s) = 100$ on an episodic task whose true state values are all around $0$. On the very first episode, which method's targets are directly biased by that bad initialization?"
+    options:
+      - id: a
+        text: TD(0), because its target $r_{t+1} + \gamma V(s_{t+1})$ directly includes the inaccurate initial estimate $V(s_{t+1}) = 100$.
+        correct: true
+        feedback: "Bootstrapping makes TD(0) sensitive to initial values until those estimates improve."
+      - id: b
+        text: Monte Carlo, because its target $G_t$ is computed from the initial table values $V(s)$.
+        correct: false
+        category: misunderstood_definition
+        feedback: "Monte Carlo's target $G_t$ uses only the actual rewards observed in the episode, never the table values $V$."
+      - id: c
+        text: Neither method, because initial values cancel out of both targets on the first episode.
+        correct: false
+        category: incorrect_reasoning
+        feedback: "In TD(0), $V(s_{t+1}) = 100$ enters the target $r_{t+1} + \\gamma V(s_{t+1})$ directly, biasing the update on non-terminal steps."
+    solution: "TD(0) bootstraps from $V(s_{t+1})$, so poor initial values bias its targets early on. Monte Carlo's target $G_t$ depends only on observed rewards."
+
+  - id: mctdp-cmp-batch-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A fixed batch of $5$ episodes with discount factor $\\gamma = 1$ contains $1$ episode $A \\xrightarrow{{{=rA}}} B \\xrightarrow{0} T$, ${{=k}}$ episodes $B \\xrightarrow{+10} T$, and ${{=4-k}}$ episodes $B \\xrightarrow{0} T$ (where $T$ is terminal). What value $V(A)$ does batch TD(0) converge to?"
+    params:
+      rA: { min: 1, max: 3, step: 1 }
+      k: { min: 1, max: 3, step: 1 }
+    constraints:
+      - rA + 2 * k != 0
+    answer_expr: "rA + 2 * k"
+    tolerance:
+      abs: 0.001
+    common_wrong:
+      - answer_expr: "rA"
+        category: misapplied_technique
+        feedback: "That is the batch Monte Carlo value $V(A) = {{=rA}} + 0 = {{=rA}}$. Batch TD(0) adds $\\gamma V(B) = 1 \\times (10 \\times {{=k}}/5) = {{=2*k}}$."
+      - answer_expr: "2 * k"
+        category: math_error
+        feedback: "Do not forget the reward $r = {{=rA}}$ earned on the transition $A \\to B$."
+    solution: "State $B$ is visited $5$ times ($1$ from $A$ and $4$ starting at $B$), paying $+10$ on ${{=k}}$ visits, so $V_{\\text{TD}}(B) = 10 \\times {{=k}}/5 = {{=2*k}}$. Since $A$ always transitions to $B$ with reward ${{=rA}}$, batch TD(0) gives $V_{\\text{TD}}(A) = {{=rA}} + 1 \\times {{=2*k}} = {{=rA + 2*k}}$."
+
+  - id: mctdp-cmp-non-markov
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A document-ranking system logs only a coarse state label that hides part of the earlier session history, so the Markov property does not hold. Why is Monte Carlo prediction often preferred over TD(0) in this setting?"
+    options:
+      - id: a
+        text: Monte Carlo does not bootstrap from $V(s_{t+1})$, so it does not rely on the Markov property across states.
+        correct: true
+        feedback: "MC averages actual returns from each state label directly, whereas TD(0) relies on the Markov property when bootstrapping."
+      - id: b
+        text: Monte Carlo updates online after every click, which fixes the missing history.
+        correct: false
+        category: misunderstood_definition
+        feedback: "TD(0) is the method that updates online after every step; MC waits for the episode to end."
+      - id: c
+        text: Monte Carlo automatically infers the hidden transition probabilities from the coarse labels.
+        correct: false
+        category: misunderstood_definition
+        feedback: "Monte Carlo is model-free and never estimates transition probabilities."
+    solution: "Because Monte Carlo uses actual returns instead of bootstrapping from $V(s_{t+1})$, it does not depend on the Markov property and stays reliable even when state labels omit history."
+
+  - id: mctdp-cmp-code-compare
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: "This script runs one pass of constant-$\\alpha$ MC and one pass of TD(0) on the same episode from initial estimates `v_mc` and `v_td`. What value does it print for `v_td['A'] - v_mc['A']`?"
+    code: |
+      v_mc = {"A": 0.0, "B": 4.0}
+      v_td = {"A": 0.0, "B": 4.0}
+      # Episode: A --(r=0)--> B --(r=0)--> T
+      gamma = 0.5
+      alpha = 0.5
+
+      # MC update for A (complete return G_0 = 0 + 0.5 * 0 = 0):
+      g0 = 0.0
+      v_mc["A"] = v_mc["A"] + alpha * (g0 - v_mc["A"])
+
+      # TD(0) update for A on transition A --(0)--> B:
+      v_td["A"] = v_td["A"] + alpha * (0.0 + gamma * v_td["B"] - v_td["A"])
+
+      print(v_td["A"] - v_mc["A"])
+    answer: 1.0
+    tolerance:
+      abs: 0.001
+    common_wrong:
+      - answer: 2.0
+        category: math_error
+        feedback: "The TD target is $0 + 0.5 \\times 4 = 2$, and multiplying the TD error by $\\alpha = 0.5$ moves `v_td['A']` to `1.0`."
+      - answer: 0.0
+        category: misunderstood_definition
+        feedback: "Even though the episode's final return is $0$, TD(0) bootstraps from `v_td['B'] = 4.0` on the first transition, so `v_td['A']` rises to `1.0`."
+    solution: "MC sees return `0.0`, leaving `v_mc['A'] = 0.0`. TD(0) bootstraps from `v_td['B'] = 4.0`, giving `v_td['A'] = 0 + 0.5 * (0 + 0.5 * 4 - 0) = 1.0`. Their difference is `1.0`."
+
+  # ── Final Explain Question ───────────────────────────────────────────────
+  - id: mctd-final-explain
+    dimension: conceptual
+    type: explain
+    role: core
+    difficulty: 2
+    est_minutes: 3
+    prompt: "Compare Monte Carlo prediction and TD(0) prediction: (1) what target each method uses and when it updates, (2) what bootstrapping means in TD(0), and (3) one practical trade-off between the two methods."
+    rubric:
+      - id: targets-timing
+        criterion: "Explain that Monte Carlo waits until the episode ends to update toward the complete return $G_t$, while TD(0) updates after a single transition toward $r_{t+1} + \\gamma V(s_{t+1})$."
+        weight: 2
+        required: true
+      - id: bootstrapping
+        criterion: "Explain that bootstrapping means updating a state's value estimate using another current value estimate, $V(s_{t+1})$."
+        weight: 1
+        required: true
+      - id: tradeoff
+        criterion: "State one trade-off between them taught in the lesson, such as MC being unbiased with higher target noise versus TD(0) being biased by current estimates with lower noise, or MC requiring episodic tasks while TD(0) also works on continuing tasks."
+        weight: 1
+        required: true
+      - id: markov-extra
+        criterion: "Mention that TD(0) exploits the Markov property across states (converging to the certainty-equivalence estimate on a fixed batch), while MC does not rely on the Markov property."
+        weight: 1
+        required: false
+    exemplar: "Monte Carlo prediction waits until an episode finishes and updates $V(s_t)$ toward the complete discounted return $G_t$, while TD(0) updates after every single step toward the one-step TD target $r_{t+1} + \\gamma V(s_{t+1})$. TD(0) bootstraps because it updates its estimate $V(s_t)$ using another current estimate $V(s_{t+1})$. A key trade-off is that Monte Carlo targets are unbiased and do not rely on the Markov property, but have higher noise and require episodes that terminate, whereas TD(0) works online on continuing tasks and has lower target noise, but is biased whenever $V(s_{t+1})$ is inaccurate."
+
+  # ── Extra Review Pool Questions (role: review) ───────────────────────────
+  - id: mctdr-conceptual-first-vs-every
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: "In a single episode $A \\to B \\to A \\to C \\to T$, how do first-visit Monte Carlo and every-visit Monte Carlo treat state $A$?"
+    options:
+      - id: a
+        text: First-visit MC records only the return after the first appearance of $A$; every-visit MC records the returns after both appearances of $A$.
+        correct: true
+        feedback: "First-visit counts only the first occurrence of a state per episode, while every-visit counts all occurrences."
+      - id: b
+        text: First-visit MC records only the return after the last appearance of $A$; every-visit MC averages all states in the episode together.
+        correct: false
+        category: misunderstood_definition
+        feedback: "First-visit uses the first appearance (not the last), and every-visit averages returns separately for each state."
+      - id: c
+        text: Both methods ignore state $A$ whenever it appears more than once in the same episode.
+        correct: false
+        category: misunderstood_definition
+        feedback: "Neither method discards the state; they differ only in whether later visits in the same episode are also averaged."
+    solution: "First-visit MC includes only the return following the first visit to $A$ in that episode, while every-visit MC includes the returns following both visits to $A$."
+
+  - id: mctdr-conceptual-batch-ce
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 3
+    est_minutes: 2
+    prompt: "When replaying a fixed batch of episodes from a Markov task until convergence, what value function does batch TD(0) converge to?"
+    options:
+      - id: a
+        text: The certainty-equivalence estimate, the exact value function of the transition and reward frequencies observed in the batch.
+        correct: true
+        feedback: "Batch TD(0) exploits the Markov transitions in the batch to reach the certainty-equivalence estimate."
+      - id: b
+        text: The sample average of observed complete returns for each state separately, ignoring transitions between states.
+        correct: false
+        category: misunderstood_definition
+        feedback: "That is what batch Monte Carlo converges to, which does not link states through observed transitions."
+      - id: c
+        text: Zero for every state that appeared only once in the batch.
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Batch TD(0) still estimates a state's value from its observed reward and the value of the next state it transitions to."
+    solution: "On a fixed batch, batch TD(0) converges to the certainty-equivalence estimate: the exact values of the Markov model estimated from the batch's observed transitions and rewards."
+
+  - id: mctdr-math-td0-fixed
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A query-caching service has current value estimates $V(S_1) = 3$ and $V(S_2) = 8$, with discount factor $\\gamma = 0.5$ and step size $\\alpha = 0.4$. It observes one transition from $S_1$ to non-terminal state $S_2$ with reward $r = 1$. What is the updated TD(0) estimate $V(S_1)$?"
+    answer: 3.8
+    tolerance:
+      abs: 0.001
+    common_wrong:
+      - answer: 5
+        category: misapplied_technique
+        feedback: "That is the TD target $1 + 0.5(8) = 5$. Move $V(S_1)$ by $\\alpha = 0.4$ of the TD error $5 - 3 = 2$."
+      - answer: 5.4
+        category: math_error
+        feedback: "Remember to multiply $V(S_2) = 8$ by $\\gamma = 0.5$ before adding $r = 1$."
+    solution: "The TD target is $1 + 0.5(8) = 5$, so the TD error is $5 - 3 = 2$, and $V(S_1) \\leftarrow 3 + 0.4(2) = 3.8$."
+
+  - id: mctdr-math-const-alpha-fixed
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A recommendation pipeline uses constant-$\\alpha$ Monte Carlo with $\\gamma = 0.5$ and $\\alpha = 0.2$. State $S_0$ currently has estimate $V(S_0) = 5$. A completed episode runs $S_0 \\xrightarrow{2} S_1 \\xrightarrow{16} T$ (where $T$ is terminal). What is the updated value $V(S_0)$?"
+    answer: 6
+    tolerance:
+      abs: 0.001
+    common_wrong:
+      - answer: 7.6
+        category: math_error
+        feedback: "Discount the second reward by $\\gamma = 0.5$: $G_0 = 2 + 0.5(16) = 10$, giving $5 + 0.2(10 - 5) = 6$."
+      - answer: 10
+        category: misapplied_technique
+        feedback: "That sets $V(S_0)$ equal to $G_0 = 10$ instead of taking a step of size $\\alpha = 0.2$."
+    solution: "The complete return from $S_0$ is $G_0 = 2 + 0.5(16) = 10$. Updating with $\\alpha = 0.2$ gives $V(S_0) \\leftarrow 5 + 0.2(10 - 5) = 6$."
+
+  - id: mctdr-math-batch-mc-vs-td
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A fixed batch of $5$ episodes with discount factor $\\gamma = 0.8$ consists of $1$ episode $A \\xrightarrow{2} B \\xrightarrow{0} T$ and $4$ episodes $B \\xrightarrow{+5} T$ (where $T$ is terminal). What value $V(A)$ does batch TD(0) converge to?"
+    answer: 5.2
+    tolerance:
+      abs: 0.001
+    common_wrong:
+      - answer: 2
+        category: misapplied_technique
+        feedback: "That is batch Monte Carlo's value $V(A) = 2$. Batch TD(0) uses $V(B) = 4$ to compute $2 + 0.8 \\times 4 = 5.2$."
+      - answer: 6
+        category: math_error
+        feedback: "Remember to discount $V(B) = 4$ by $\\gamma = 0.8$: $2 + 0.8 \\times 4 = 5.2$."
+    solution: "State $B$ is visited $5$ times ($4$ paying $+5$ and $1$ paying $0$), so $V_{\\text{TD}}(B) = 20/5 = 4$. Since $A$ always moves to $B$ with reward $2$, batch TD(0) gives $V_{\\text{TD}}(A) = 2 + 0.8 \\times 4 = 5.2$."
+
+  - id: mctdr-impl-mc-debug
+    dimension: implementation
+    type: debug
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: "This plain-Python function is supposed to implement first-visit Monte Carlo prediction, keeping only the earliest appearance of each state in `episode`, but it has a bug on one line. Select the buggy line and the correct fix."
+    code: |
+      def first_visit_mc(values, counts, episode, gamma):
+          returns = []
+          g = 0.0
+          for state, reward in reversed(episode):
+              g = reward + gamma * g
+              returns.append((state, g))
+          seen = set()
+          for state, g in returns:
+              if state not in seen:
+                  seen.add(state)
+                  counts[state] = counts.get(state, 0) + 1
+                  old = values.get(state, 0.0)
+                  values[state] = old + (g - old) / counts[state]
+    buggy_line: 8
+    fix_options:
+      - id: a
+        text: "for state, g in reversed(returns):"
+        correct: true
+        feedback: "`returns` was built in reverse episode order, so iterating `reversed(returns)` visits the earliest occurrence of each state first."
+      - id: b
+        text: "for state, g in episode:"
+        correct: false
+        category: implementation_error
+        feedback: "`episode` holds `(state, reward)` pairs, whereas this loop needs the computed `(state, g)` returns."
+      - id: c
+        text: "for state, g in sorted(returns):"
+        correct: false
+        category: implementation_error
+        feedback: "Sorting alphabetically by state name does not preserve chronological order inside the episode."
+    solution: "Because `returns` was appended while walking backward through `episode`, line 8 inspects the last visit first. Iterating `reversed(returns)` restores chronological order so `seen` keeps the first visit."
+
+  - id: mctdr-impl-td0-complete
+    dimension: implementation
+    type: code_complete
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: "Complete the TD error line in this plain-Python TD(0) update using `reward`, `gamma`, `next_v`, and `old`."
+    code: |
+      def td0_step(values, state, reward, next_state, done, gamma, alpha):
+          old = values.get(state, 0.0)
+          next_v = 0.0 if done else values.get(next_state, 0.0)
+          td_error = ____
+          values[state] = old + alpha * td_error
+    accept:
+      - "reward + gamma * next_v - old"
+      - "reward + next_v * gamma - old"
+      - "(reward + gamma * next_v) - old"
+      - "reward - old + gamma * next_v"
+      - "reward - old + next_v * gamma"
+      - "gamma * next_v + reward - old"
+      - "next_v * gamma + reward - old"
+    solution: "The TD error is the TD target minus the current estimate: `reward + gamma * next_v - old`."
+
+  - id: mctdr-impl-td0-trace
+    dimension: implementation
+    type: code_read
+    role: review
+    difficulty: 3
+    est_minutes: 2
+    prompt: "What number does this plain-Python TD(0) script print after a terminal transition?"
+    code: |
+      values = {"review": 4.0, "closed": 99.0}
+      gamma = 0.9
+      alpha = 0.5
+      state, reward, next_state, done = "review", 10.0, "closed", True
+
+      next_v = 0.0 if done else values[next_state]
+      td_error = reward + gamma * next_v - values[state]
+      values[state] = values[state] + alpha * td_error
+
+      print(values["review"])
+    answer: 7.0
+    tolerance:
+      abs: 0.001
+    common_wrong:
+      - answer: 51.55
+        category: implementation_error
+        feedback: "Because `done` is `True`, `next_v` is `0.0` regardless of `values['closed']`."
+      - answer: 10.0
+        category: math_error
+        feedback: "The TD error is `10.0 - 4.0 = 6.0`, and multiplying by `alpha = 0.5` gives `4.0 + 3.0 = 7.0`."
+    solution: "Since `done` is `True`, `next_v` is `0.0`. Thus `td_error = 10.0 + 0 - 4.0 = 6.0`, and `values['review']` updates to `4.0 + 0.5 * 6.0 = 7.0`."
+
+  # ── Recall Questions (3 per step = 12 total) ─────────────────────────────
+  # Step 1 recall
+  - id: mctd-rec-mc-say
+    knowledge_point: mc-td-mc-prediction
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, what is Monte Carlo prediction, and how do first-visit and every-visit Monte Carlo differ?"
+    rubric:
+      - id: mc-def
+        criterion: "Explain that Monte Carlo prediction estimates a state's value V^pi(s) by averaging complete discounted returns observed after visiting state s in finished episodes, without a transition model."
+        weight: 2
+        required: true
+      - id: first-vs-every
+        criterion: "Explain that first-visit MC averages returns only after the first appearance of s in each episode, whereas every-visit MC averages returns after every appearance of s."
+        weight: 1
+        required: true
+      - id: episodic-extra
+        criterion: "Mention that Monte Carlo prediction requires episodic tasks that terminate."
+        weight: 1
+        required: false
+    exemplar: "Monte Carlo prediction is a model-free method that estimates V^pi(s) as the sample average of complete discounted returns following visits to state s across finished episodes. First-visit MC averages only the first visit to s in each episode, while every-visit MC averages all visits to s."
+
+  - id: mctd-rec-mc-contrast
+    knowledge_point: mc-td-mc-prediction
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "An episode passes through state $s$ at step $1$ (return $4$) and again at step $3$ (return $8$). Which Monte Carlo variant records only the return $4$ from this episode?"
+    options:
+      - id: a
+        text: First-visit Monte Carlo
+        correct: true
+        feedback: "First-visit Monte Carlo averages only the return following the first appearance of $s$ in each episode."
+      - id: b
+        text: Every-visit Monte Carlo
+        correct: false
+        category: misunderstood_definition
+        feedback: "Every-visit Monte Carlo includes the returns following all occurrences of $s$ inside the episode."
+      - id: c
+        text: TD(0) prediction
+        correct: false
+        category: misunderstood_definition
+        feedback: "TD(0) updates after every single transition using $r_{t+1} + \\gamma V(s_{t+1})$ rather than averaging episode returns."
+      - id: d
+        text: Constant-$\alpha$ Monte Carlo
+        correct: false
+        category: misunderstood_definition
+        feedback: "Constant-$\\alpha$ chooses the step size $\\alpha$; it can be used with either first-visit or every-visit updates."
+    solution: "First-visit Monte Carlo keeps only the return following the first appearance of $s$ in each episode, whereas every-visit Monte Carlo includes every appearance."
+
+  - id: mctd-rec-mc-cloze
+    knowledge_point: mc-td-mc-prediction
+    dimension: math
+    type: text
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "In Monte Carlo prediction, $V(s)$ is estimated as the sample average of the observed discounted _____ following visits to state $s$ (one word, plural)."
+    accept:
+      - "returns"
+    solution: "Monte Carlo prediction averages the observed discounted returns $G_t$ following visits to state $s$."
+
+  # Step 2 recall
+  - id: mctd-rec-inc-say
+    knowledge_point: mc-td-incremental-mc
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, what does the incremental Monte Carlo update do, and when do you replace $1/N(s_t)$ with a constant step size $\\alpha$?"
+    rubric:
+      - id: inc-def
+        criterion: "Explain that the incremental update nudges the current estimate $V(s_t)$ toward the new return $G_t$ by a fraction of the error $G_t - V(s_t)$, without storing past returns."
+        weight: 2
+        required: true
+      - id: const-alpha
+        criterion: "Explain that a constant step size $\\alpha$ is used when the environment can change over time so recent episodes get more weight."
+        weight: 1
+        required: true
+    exemplar: "Incremental Monte Carlo updates $V(s_t)$ toward the new return $G_t$ by adding a step size times the error $G_t - V(s_t)$, avoiding storing past returns. You replace $1/N(s_t)$ with a constant step size $\\alpha$ when the environment can change over time so recent episodes carry more weight."
+
+  - id: mctd-rec-inc-contrast
+    knowledge_point: mc-td-incremental-mc
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which update gives every observed return seen so far equal weight without storing a list of past returns?"
+    options:
+      - id: a
+        text: Incremental Monte Carlo with step size $1/N(s_t)$
+        correct: true
+        feedback: "Using step size $1/N(s_t)$ matches the exact sample average of all $N(s_t)$ observed returns."
+      - id: b
+        text: Constant-$\alpha$ Monte Carlo with fixed $\alpha = 0.2$
+        correct: false
+        category: misunderstood_definition
+        feedback: "A fixed $\\alpha$ gives more weight to recent returns than to older ones."
+      - id: c
+        text: TD(0) with fixed $\alpha = 0.2$
+        correct: false
+        category: misunderstood_definition
+        feedback: "TD(0) bootstraps from $V(s_{t+1})$ after one step and uses a fixed step size."
+      - id: d
+        text: A Bellman expectation backup
+        correct: false
+        category: misunderstood_definition
+        feedback: "A Bellman backup uses transition probabilities rather than episode returns."
+    solution: "Incremental Monte Carlo with step size $1/N(s_t)$ computes the exact running sample mean of all returns seen so far."
+
+  - id: mctd-rec-inc-formula
+    knowledge_point: mc-td-incremental-mc
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Write the constant-$\\alpha$ Monte Carlo new value for a state with current estimate `v`, step size `a`, and observed return `g`. Use `*` for multiplication."
+    answer: "v + a * (g - v)"
+    variables:
+      v: [-5, 5]
+      a: [0.1, 0.9]
+      g: [-5, 5]
+    common_wrong:
+      - answer: "v + a * (v - g)"
+        category: math_error
+        feedback: "The error is the target return minus the old estimate, `g - v`, so the estimate moves toward `g`."
+      - answer: "v + a * g"
+        category: misunderstood_definition
+        feedback: "Multiply `a` by the error `g - v`, not by `g` alone."
+    solution: "Constant-$\\alpha$ Monte Carlo updates the estimate to `v + a * (g - v)`."
+
+  # Step 3 recall
+  - id: mctd-rec-td0-say
+    knowledge_point: mc-td-td0-update
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, what is TD(0) prediction, and what is the TD error $\\delta_t$?"
+    rubric:
+      - id: td0-def
+        criterion: "Explain that TD(0) updates $V(s_t)$ immediately after one transition toward the bootstrapped TD target $r_{t+1} + \\gamma V(s_{t+1})$."
+        weight: 2
+        required: true
+      - id: td-error-def
+        criterion: "Explain that the TD error $\\delta_t$ is the TD target minus the current estimate: $r_{t+1} + \\gamma V(s_{t+1}) - V(s_t)$."
+        weight: 1
+        required: true
+    exemplar: "TD(0) prediction is a model-free method that updates $V(s_t)$ after a single transition by bootstrapping toward the TD target $r_{t+1} + \\gamma V(s_{t+1})$. The TD error $\\delta_t$ is the difference between that TD target and the current estimate $V(s_t)$."
+
+  - id: mctd-rec-td0-contrast
+    knowledge_point: mc-td-td0-update
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which term describes updating a state's value estimate using another current value estimate $V(s_{t+1})$?"
+    options:
+      - id: a
+        text: Bootstrapping
+        correct: true
+        feedback: "Both TD(0) and Bellman backups bootstrap by updating an estimate from another estimate."
+      - id: b
+        text: First-visit averaging
+        correct: false
+        category: misunderstood_definition
+        feedback: "First-visit Monte Carlo averages complete returns and does not use $V(s_{t+1})$."
+      - id: c
+        text: Discounting
+        correct: false
+        category: misunderstood_definition
+        feedback: "Discounting shrinks future rewards by $\\gamma$ per step; bootstrapping is using $V(s_{t+1})$ inside the update."
+      - id: d
+        text: Certainty equivalence
+        correct: false
+        category: misunderstood_definition
+        feedback: "Certainty equivalence describes the batch TD(0) fixed point, not the general act of updating an estimate from another estimate."
+    solution: "Updating an estimate on the basis of another current estimate is called bootstrapping."
+
+  - id: mctd-rec-td0-formula
+    knowledge_point: mc-td-td0-update
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Write the TD(0) updated value for a state with current estimate `v1`, next-state estimate `v2`, transition reward `r`, discount factor `g`, and step size `a`. Use `*` for multiplication."
+    answer: "v1 + a * (r + g * v2 - v1)"
+    variables:
+      v1: [-5, 5]
+      v2: [-5, 5]
+      r: [-5, 5]
+      g: [0.1, 0.9]
+      a: [0.1, 0.9]
+    common_wrong:
+      - answer: "v1 + a * (r + v2 - v1)"
+        category: math_error
+        feedback: "Multiply the next-state estimate `v2` by the discount factor `g`."
+      - answer: "r + g * v2 - v1"
+        category: misunderstood_definition
+        feedback: "That is only the TD error; the updated value adds `a` times that error to `v1`."
+    solution: "TD(0) updates the value to `v1 + a * (r + g * v2 - v1)`."
+
+  # Step 4 recall
+  - id: mctd-rec-cmp-say
+    knowledge_point: mc-td-compare-mc-td
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, state two key differences between Monte Carlo prediction and TD(0) prediction."
+    rubric:
+      - id: diff-1
+        criterion: "State one valid difference taught in the lesson (such as episode-end vs one-step online updates, episodic-only vs continuing tasks, unbiased high-noise target vs biased lower-noise target, or sample average vs certainty-equivalence batch convergence)."
+        weight: 1
+        required: true
+      - id: diff-2
+        criterion: "State a second distinct difference taught in the lesson."
+        weight: 1
+        required: true
+    exemplar: "Monte Carlo waits until an episode ends and uses an unbiased return target with higher noise, while TD(0) updates online after every step and works on continuing tasks using a bootstrapped target with lower noise that is biased by current estimates."
+
+  - id: mctd-rec-cmp-contrast
+    knowledge_point: mc-td-compare-mc-td
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which prediction method has an unbiased target $G_t$ whose expectation equals $V^\\pi(s_t)$ even when initial table values are far off?"
+    options:
+      - id: a
+        text: Monte Carlo prediction
+        correct: true
+        feedback: "Monte Carlo uses the observed return $G_t$, which does not depend on initial table values."
+      - id: b
+        text: TD(0) prediction
+        correct: false
+        category: misunderstood_definition
+        feedback: "TD(0)'s target $r_{t+1} + \\gamma V(s_{t+1})$ depends on $V(s_{t+1})$, so poor initial values bias it."
+      - id: c
+        text: Batch TD(0)
+        correct: false
+        category: misunderstood_definition
+        feedback: "Batch TD(0) still bootstraps from $V(s_{t+1})$."
+    solution: "Monte Carlo prediction uses actual observed returns $G_t$, so its target is unbiased regardless of initial estimates."
+
+  - id: mctd-rec-cmp-contrast2
+    knowledge_point: mc-td-compare-mc-td
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which prediction method can learn online on continuing tasks that never reach a terminal state?"
+    options:
+      - id: a
+        text: TD(0) prediction
+        correct: true
+        feedback: "TD(0) updates after every single transition, so it does not require episodes to terminate."
+      - id: b
+        text: First-visit Monte Carlo prediction
+        correct: false
+        category: misunderstood_definition
+        feedback: "First-visit MC waits for the episode to end to compute $G_t$."
+      - id: c
+        text: Every-visit Monte Carlo prediction
+        correct: false
+        category: misunderstood_definition
+        feedback: "Every-visit MC also requires completed episodes to compute $G_t$."
+      - id: d
+        text: Constant-$\alpha$ Monte Carlo prediction
+        correct: false
+        category: misunderstood_definition
+        feedback: "Constant-$\\alpha$ MC still uses the complete return $G_t$ after the episode ends."
+    solution: "TD(0) prediction updates from one transition at a time, so it works on continuing tasks that never terminate."
