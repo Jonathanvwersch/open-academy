@@ -1964,3 +1964,28 @@ terms:
   - \bcomplementary slackness\b
   introduced_by:
   - convex-optimization
+- id: gaussian-mixture
+  label: Gaussian mixture model
+  match:
+  - \bGaussian mixtures?\b
+  introduced_by:
+  - gaussian-mixtures
+- id: mixture-responsibility
+  label: component responsibility in a Gaussian mixture
+  match:
+  - \b(component|mixture) responsibilit(y|ies)\b
+  introduced_by:
+  - gaussian-mixtures
+- id: expectation-maximisation
+  label: expectation–maximisation
+  match:
+  - \bexpectation[-– ]maximi[sz]ation\b
+  - \b[EM]-step\b
+  introduced_by:
+  - gaussian-mixtures
+- id: em-log-likelihoods
+  label: expected and observed-data log-likelihoods
+  match:
+  - \b(expected|observed[- ]data) log[- ]likelihood\b
+  introduced_by:
+  - gaussian-mixtures
