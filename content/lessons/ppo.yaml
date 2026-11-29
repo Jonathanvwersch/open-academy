@@ -10,7 +10,7 @@ recap:
 where_this_fits: |
   ### What is PPO?
 
-  **Proximal policy optimization (PPO)** is a policy gradient method that updates a policy several times using the same group of recorded moves. Its training score stops improving for an individual recorded move once the new policy has made that move enough more likely or enough less likely, depending on how well it did. This rule is called clipping. It helps reuse the records without rewarding ever larger changes, but it does not set a hard limit on how much the policy can change.
+  **Proximal policy optimization (PPO)** is a policy gradient method that learns several times from the same recorded moves. Playing more games takes time, so reusing moves helps. PPO stops giving a recorded move extra credit once a good move has become sufficiently more likely or a bad move sufficiently less likely. This is called clipping. It limits what that one record rewards, not what the whole update can do.
 
 knowledge_points:
   - id: ppo-advantage
@@ -23,7 +23,7 @@ knowledge_points:
     explain: |
       ### Train a critic to predict returns
 
-      The **critic** estimates how much discounted reward the current policy can expect from each state. One way to train it is to play a complete episode, compute the sampled return $G_t$ from each step, and update the critic to shrink the squared error $(V(s_t)-G_t)^2$. Over many episodes the goal is to fit the average return from each state.
+      The policy model picks moves. A second model, the **critic**, predicts their policy's state value $V^\pi(s)$ with an estimate $V(s)$. After a complete run, compute return $G_t$ for each step and fit $V$ to those returns by minimizing $(V(s_t)-G_t)^2$. That fits the average return from each state over many runs.
 
       On the four-tile game level, the character starts on tile 1 and can move left or right. Walls block moves at the edges. Reaching the exit on tile 4 gives $+10$ and ends the episode; every other move gives $-1$. With $\gamma=0.9$, suppose the critic predicts $V(1)=5$, $V(2)=7$ and $V(3)=9$. The terminal tile has value $0$.
 
@@ -66,7 +66,7 @@ knowledge_points:
       </svg>
       ```
 
-      PPO uses $\hat A_t$ in place of $G_t-b$. In the picture, right from tile 2 scores $0.1$ and left scores $-3.5$.
+      In PPO, $V(s_t)$ plays the role of the baseline $b$. Instead of waiting for a complete return, the one-step estimate compares the reward plus a predicted continuation with what the critic expected at the starting state.
 
       Be careful: a positive advantage doesn't need a positive reward. Moving right from tile 2 earns $-1$, yet it's better than usual.
     worked: |
@@ -80,7 +80,7 @@ knowledge_points:
 
       3. **Read the signs.** Moving right did slightly better than the critic expected from tile 2, so its advantage is positive. Moving left did much worse, so its advantage is negative.
 
-      With only two actions, both scores push the policy towards moving right on tile 2, because lowering the chance of left raises the chance of right. If both moves are equally likely, the push from the left move is much stronger, because its score is much larger in size. Both moves earned the same reward of $-1$.
+      With two actions, both estimates favor moving right: raise its probability or lower the probability of left.
     problems:
       - ppo-advantage-basics
       - ppoa-worked-self-explain
@@ -99,32 +99,34 @@ knowledge_points:
       - The first trusts guesses that can be off, and the second jumps around between episodes.
       - Generalized advantage estimation (GAE) blends the two, with a setting we choose for the mix.
     explain: |
-      ### Two ways to estimate
+      ### Estimate advantage from one move or a full run
 
       The one-step estimate $\delta_t$ uses the critic's prediction after the first step. This is called **bootstrapping**. Errors in the critic's predictions can make the estimate too high or too low on average. This systematic error is **bias**.
 
-      In a complete episode played by the current policy, the mean of $G_t$, given its state and action, is $Q^\pi(s_t,a_t)$. Subtracting the critic's starting estimate gives mean $Q^\pi(s_t,a_t)-V(s_t)$. This equals the true advantage only if $V(s_t)=V^\pi(s_t)$. Later moves can still add noise. The variance measures how spread out the estimate is across episodes.
+      A second way is to subtract the critic's starting prediction from the observed return of a full run. From the same state and first move, those returns average to $Q^\pi(s_t,a_t)$. The baseline can still be off, but the estimate no longer depends on predictions of later states. The trade-off is that more sampled moves can make the result vary more across runs.
 
       ### Adding up the one-step errors
 
-      **Generalized advantage estimation**, or GAE, blends the two. It was introduced by Schulman and colleagues in 2015, and it's how PPO usually computes its advantages. It adds up the one-step errors from step $t$ on, shrinking each later one by an extra factor $\gamma\lambda$:
+      **Generalized advantage estimation**, or GAE, blends the one-step and full-return estimates. Choose $\lambda$ between $0$ and $1$. Each later error gets another factor of the reward discount $\gamma$ and another factor of $\lambda$.
 
       $$\hat A_t=\delta_t+(\gamma\lambda)\,\delta_{t+1}+(\gamma\lambda)^2\,\delta_{t+2}+\dots$$
 
-      The sum stops at the end of the episode. The number $\lambda$ is between $0$ and $1$, and we choose it.
+      The sum stops when the episode ends.
 
       - With $\lambda=0$, only $\delta_t$ is left, which is the one-step estimate.
       - With $\lambda=1$ in a complete episode, later estimates cancel, leaving $G_t-V(s_t)$. This removes bootstrapping bias. An inaccurate starting baseline still shifts the advantage estimate, but that shift is the same for every action at the state and adds zero to the expected policy gradient.
-      - Intermediate values can reduce variance at the cost of some bootstrapping bias.
+      - Intermediate values put less weight on later sampled rewards, which can reduce variance, but predictions of later states can again introduce bias.
 
       For $\lambda=1$, expand two consecutive errors to see the cancellation:
       $$
       \begin{aligned}
-      \delta_t+\gamma\delta_{t+1}&=r_{t+1}+\gamma V(s_{t+1})-V(s_t)+\gamma[r_{t+2}+\gamma V(s_{t+2})-V(s_{t+1})] &&\text{insert both errors}\\
-      &=r_{t+1}+\gamma r_{t+2}-V(s_t)+\gamma^2V(s_{t+2}) &&\text{cancel the middle value}
+      \delta_t+\gamma\delta_{t+1}
+      &= r_{t+1}-V(s_t)+\gamma V(s_{t+1})\\
+      &\quad+\gamma r_{t+2}-\gamma V(s_{t+1})+\gamma^2 V(s_{t+2})\\
+      &=r_{t+1}+\gamma r_{t+2}-V(s_t)+\gamma^2V(s_{t+2})
       \end{aligned}
       $$
-      Continuing to the terminal state's zero value leaves $G_t-V(s_t)$. For any $\lambda$, split off the first error to compute backwards:
+      Each added error cancels the last remaining next-state prediction and introduces the next one. When the run ends that final prediction is zero. To avoid recomputing the whole sum at each step, start at the end and reuse the estimate for the next step.
       $$
       \begin{aligned}
       \hat A_t&=\delta_t+\gamma\lambda[\delta_{t+1}+\gamma\lambda\delta_{t+2}+\dots] &&\text{factor the later terms}\\
@@ -132,12 +134,10 @@ knowledge_points:
       \end{aligned}
       $$
 
-      In the worked example below, one game episode gives $\hat A_0=0.3$ with $\lambda=0$, about $0.55$ with $\lambda=0.5$, and $1.2$ with $\lambda=1$.
 
 
-      A larger $\lambda$ leans more on sampled rewards. When later rewards are noisy, this can increase variance.
     worked: |
-      Let's compute the GAE for the episode $1\to2\to3\to4$ with $\gamma=0.9$ and $\lambda=0.5$, so $\gamma\lambda=0.45$.
+      Let's estimate the advantage of the right move from tile 1 in the run $1\to2\to3\to4$. Use $\gamma=0.9$ and $\lambda=0.5$, so $\gamma\lambda=0.45$.
 
       1. **Find the first one-step error.** The first move earns $-1$ and goes from tile 1 to tile 2.
          $$\delta_0=-1+0.9\times7-5=0.3.$$
@@ -146,7 +146,7 @@ knowledge_points:
          $$
          \begin{aligned}
          \delta_1&=-1+0.9\times9-7=0.1 &&\text{use tile three's value}\\
-         \delta_2&=10+0.9\times0-9=1 &&\text{no return after the goal}
+         \delta_2&=10+0.9\times0-9=1 &&\text{the exit has value zero}
          \end{aligned}
          $$
 
@@ -156,7 +156,7 @@ knowledge_points:
       4. **Step back once.** We add $0.45$ times the estimate we just found.
          $$\hat A_1=0.1+0.45\times1=0.55.$$
 
-      5. **Step back again.** Weight the next estimate, then add this step's error. Keep exact values until the end.
+      5. **Step back again.** Weight the next estimate, then add this step's error. Use the unrounded result from the previous line.
          $$
          \begin{aligned}
          \hat A_0&=0.3+0.45\times0.55 &&\text{use the next estimate}\\
@@ -176,7 +176,7 @@ knowledge_points:
          \end{aligned}
          $$
 
-      Both ways give $1.2$: at $\lambda=1$ the later estimates cancel, and the starting baseline remains. With $\lambda=0.5$, $\hat A_0$ happens to round to the same $0.55$ as $\hat A_1$.
+      Both ways give $1.2$. At $\lambda=1$, only the critic's starting prediction remains; the later predictions cancel.
     problems:
       - ppo-gae-basics
       - ppog-worked-self-explain
@@ -197,9 +197,9 @@ knowledge_points:
     explain: |
       ### Reusing a batch
 
-      A batch is a set of steps collected under one policy. An on-policy update without correction needs fresh samples after the policy changes. PPO uses several passes over the same batch. Each sample includes a state, the action taken there and its advantage estimate.
+      A batch is a set of moves recorded under one policy. Plain on-policy training uses records from the policy it is currently updating. PPO instead reuses the batch for several gradient updates. Each record includes a state, an action and its advantage estimate.
 
-      The trouble is that after the first step the policy has changed, while the batch came from the old one. We call the policy that collected the batch $\pi_{\theta_\text{old}}$.
+      After the first gradient update, the policy can already differ from the one that played. Write $\pi_\theta$ for the policy with current parameters $\theta$, and $\pi_{\theta_\text{old}}$ for the one that collected the batch.
 
       ### The probability ratio
 
@@ -211,7 +211,7 @@ knowledge_points:
 
       ### The surrogate objective
 
-      PPO's starting point is the **surrogate objective**. Surrogate means stand-in: we climb it in place of the return, which we can't compute directly. It's the batch average of ratio times advantage:
+      We don't know the new policy's true expected return without knowing all possible runs and their chances. Instead, the **surrogate objective** scores the records we have, giving each advantage more weight when its action becomes more likely.
 
       $$L(\theta)=\text{average over the batch of }\rho_t(\theta)\,\hat A_t.$$
 
@@ -228,7 +228,7 @@ knowledge_points:
 
       For an action with a positive advantage, $\rho_t\hat A_t$ keeps growing as the ratio grows, so every pass pushes the probability further. But $\hat A_t$ is a noisy estimate from one batch, made while following the old policy. After many passes the new policy can be far from the old one, and the batch no longer tells us how it behaves. A policy that changes too much in one go can suddenly get much worse, and then it collects worse experience to learn from.
 
-      PPO's clipping removes some of that incentive.
+      The next step removes some of that incentive by giving each record a score that can go flat.
     worked: |
       Let's see which changes the surrogate prefers. Suppose the old policy moves right from tile 3 with probability $0.5$. That move reaches the goal, so with the critic from step 1 its advantage is $\hat A=10+0-9=1$.
 
@@ -284,9 +284,9 @@ knowledge_points:
     explain: |
       ### Clipping the ratio
 
-      The **clip width** $c$ sets a range around $1$. With $c=0.2$ the range is $0.8$ to $1.2$. The PPO paper writes the clip width as $\epsilon$.
+      The **clip width** $c$ controls the range we use to score a ratio. To clip a ratio, replace anything below $1-c$ with $1-c$, and anything above $1+c$ with $1+c$. A ratio inside the range stays unchanged.
 
-      PPO's **clipped objective** takes, for each sample, the smaller of the plain term and the clipped term. The picture below shows what that does.
+      Multiply the original ratio by the advantage for the plain term, and the clipped ratio by the advantage for the clipped term. PPO's **clipped objective** keeps the smaller score for each record.
 
       $$L^\text{CLIP}(\theta)=\text{average of }\min\big(\rho_t\hat A_t,\ \text{clip}(\rho_t,1-c,1+c)\,\hat A_t\big).$$
 
@@ -378,7 +378,11 @@ knowledge_points:
          \end{aligned}
          $$
 
-      In the last case the plain term is the smaller one, so it stays in charge, and its slope still pushes the probability back up.
+      In the last case the plain term is smaller, so it still pushes the good move's probability up. If a bad move with advantage $-3.5$ gets ratio $1.4$, the plain score is $-4.9$ and the clipped score is $-4.2$. The smaller plain score still pushes the bad move down.
+
+      Now imagine that other moves in the same batch share the same policy parameters. They can change those parameters and push a good move's ratio from $1.3$ to $1.4$ even though that move earns no extra credit past $1.2$. The ratio is free to move; only the credit from that one record is capped.
+
+      Put the steps together: collect a batch with the old policy, estimate advantages with the critic, and take several gradient steps on the clipped score. Fit the critic to the observed returns. Collect the next batch with the updated policy.
     problems:
       - ppo-clip-basics
       - ppoc-worked-self-explain
@@ -392,7 +396,7 @@ knowledge_points:
 final: ppo-explain-clipping
 summary: |
   - The advantage scores an action against the usual, $A(s,a)=Q(s,a)-V(s)$. A critic gives the one-step estimate $\hat A_t=\delta_t=r_{t+1}+\gamma V(s_{t+1})-V(s_t)$.
-  - GAE adds up the one-step errors, weighting the error $k$ steps later by $(\gamma\lambda)^k$. $\lambda=0$ gives $\delta_t$, $\lambda=1$ gives $G_t-V(s_t)$, and values in between trade bias for variance.
+  - GAE adds up the one-step errors, giving each successive error one more factor of $\gamma\lambda$. $\lambda=0$ gives $\delta_t$, $\lambda=1$ gives $G_t-V(s_t)$ in a complete run, and values in between trade bias for variance.
   - The ratio $\rho_t(\theta)$ compares the new and old probability of each action, so one batch can be reused for several gradient steps on $\rho_t\hat A_t$.
   - PPO takes the smaller of the plain and clipped terms. A sample's term goes flat beyond the threshold in its favored direction; the update itself can still take ratios outside the clip range.
   - One round of PPO runs the policy to collect a batch, computes advantages with GAE and the critic, takes several passes of gradient ascent on $L^\text{CLIP}$ while training the critic on the returns, and then makes the new policy the old one.
