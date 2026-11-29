@@ -319,7 +319,7 @@ exercises:
     difficulty: 1
     est_minutes: 1
     prompt: |-
-      Complete the missing condition so that the Python function returns an untried model's index before anyone computes UCB scores.
+      The list `counts` holds a nonnegative integer choice count for each model. Complete the condition so the Python function returns the first untried model's index.
     code: |
       def first_untried(counts):
           for arm in range(len(counts)):
@@ -333,6 +333,10 @@ exercises:
         "not counts[arm]",
         "counts[arm] <= 0",
         "0 >= counts[arm]",
+        "counts[arm] < 1",
+        "1 > counts[arm]",
+        "counts[arm] == 0.0",
+        "(counts[arm] == 0)",
       ]
     solution: |-
       An untried model has count zero, so the condition checks the count of the model at index arm.
@@ -375,7 +379,14 @@ exercises:
     code: |
       def log_for_choice(counts, natural_log):
           return natural_log(____)
-    accept: ["sum(counts) + 1", "1 + sum(counts)"]
+    accept:
+      [
+        "sum(counts) + 1",
+        "1 + sum(counts)",
+        "sum(counts, 1)",
+        "sum(counts, start=1)",
+        "(sum(counts) + 1)",
+      ]
     solution: |-
       Summing the counts gives the completed rounds. The log uses the upcoming round, so add one.
   - id: bandits-stale-data
@@ -410,7 +421,7 @@ exercises:
     difficulty: 3
     est_minutes: 1
     prompt: |-
-      A model evaluator wants to compare a UCB choice with a greedy choice from the same record. It has computed estimated rewards in `means` and exploration bonuses in `bonuses`. Complete the greedy choice using `winner`, which returns the index of the highest score.
+      A model evaluator wants to compare a UCB choice with a greedy choice for two models. It has their estimated rewards in `means` and exploration bonuses in `bonuses`. Complete the greedy choice with one call to `winner`, which returns the index of the highest score.
     code: |
       def winner(scores):
           if scores[1] > scores[0]:
@@ -422,7 +433,15 @@ exercises:
           ucb = winner([means[0] + bonuses[0], means[1] + bonuses[1]])
           return greedy, ucb
     accept:
-      ["winner(means)", "winner([means[0], means[1]])", "winner(means[:])", "winner(list(means))"]
+      [
+        "winner(means)",
+        "winner([means[0], means[1]])",
+        "winner((means[0], means[1]))",
+        "winner(means[:])",
+        "winner(list(means))",
+        "winner(tuple(means))",
+        "winner(means.copy())",
+      ]
     solution: |-
       A greedy choice compares the estimated rewards directly, so call winner with means. A UCB choice adds the bonus before comparing scores.
   - id: bandits-estimate-review
@@ -535,7 +554,7 @@ exercises:
     difficulty: 2
     est_minutes: 1
     prompt: |-
-      An app breaks UCB score ties by keeping the earliest model in its list. Complete the comparison that updates the chosen arm only when `score` beats `best_score`.
+      An app breaks UCB score ties by keeping the earliest model in its list. Use a single comparison of `score` and `best_score` to update the chosen arm only when its score improves.
     code: |
       def winner(scores):
           best_arm = 0
@@ -546,7 +565,8 @@ exercises:
                   best_arm = arm
                   best_score = score
           return best_arm
-    accept: ["score > best_score", "best_score < score"]
+    accept:
+      ["score > best_score", "best_score < score", "(score > best_score)", "(best_score < score)"]
     solution: |-
       Use a strict greater-than comparison. A tie then leaves the earlier chosen index in place.
   - id: bandits-explain
