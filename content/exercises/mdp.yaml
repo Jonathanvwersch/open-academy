@@ -535,7 +535,7 @@ exercises:
     role: core
     difficulty: 2
     est_minutes: 4
-    prompt: "You are writing an MDP for a game where the character can move left or right. Each transition gives a fixed reward. Explain what information the state needs to keep so the past adds nothing to your predictions. For a given state and move, describe how to list the possible destinations and their chances and how to record the reward for each."
+    prompt: "You are writing an MDP for a game where the character can move left or right. Each transition gives a fixed reward. Explain what information the state needs to keep so the past adds nothing to your predictions. If a move can have different outcomes, how would the MDP represent where the move can lead and what it pays?"
     rubric:
       - id: state
         criterion:
