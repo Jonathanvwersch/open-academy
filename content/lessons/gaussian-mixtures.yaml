@@ -6,6 +6,8 @@ recap:
     text: A Gaussian density is a bell curve whose mean gives its centre and whose standard deviation gives its spread.
   - concept: maximum-likelihood
     text: For independent continuous observations, add the natural logs of their density heights to score a model by log-likelihood.
+  - concept: bayes-rule
+    text: To update a group's chance after seeing an observation, multiply its starting chance by the chance of that observation within the group. Divide by the overall chance of the observation.
 where_this_fits: |
   ### What is a Gaussian mixture?
 
