@@ -548,7 +548,7 @@ exercises:
       and explain why accuracy can be misleading when missed fraud is costly.
     rubric:
       - id: scores
-        criterion: Calculate precision as $6/8=0.75$, the genuine share of flagged transactions.
+        criterion: Calculate precision as $6/8=0.75$, the share of flagged transactions that are actually fraudulent.
         weight: 1
         required: true
       - id: recall
