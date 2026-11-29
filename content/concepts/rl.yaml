@@ -265,7 +265,11 @@ concepts:
       dimensions: [conceptual, math, implementation],
       prereqs: [{ id: policy-gradients }, { id: monte-carlo-td }],
       encompassings:
-        [{ id: policy-gradients, weight: 0.10 }, { id: value-functions, weight: 0.10 }],
+        [
+          { id: policy-gradients, weight: 0.10 },
+          { id: monte-carlo-td, weight: 0.14 },
+          { id: value-functions, weight: 0.10 },
+        ],
       objectives:
         [
           {
