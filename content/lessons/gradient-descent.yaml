@@ -6,7 +6,7 @@ recap:
   - concept: gradients
     text: "The gradient $\\nabla f$ lists a function's slopes, one for each input. It points the way the function rises fastest, so $-\\nabla f$ points the way it falls fastest."
   - concept: loss-functions
-    text: "A loss scores how poorly predictions match targets. Write $\\hat y$ (y-hat) for the prediction and $y$ for the target. Squared error $(\\hat y-y)^2$ has slope $2(\\hat y-y)$ with respect to the prediction."
+    text: "A loss is one number that scores how poorly predictions match targets. Write $\\hat y$ (y-hat) for the prediction and $y$ for the target. Squared error $(\\hat y-y)^2$ has slope $2(\\hat y-y)$ with respect to the prediction."
   - concept: linear-regression
     text: "A linear model predicts $\\hat y=w\\cdot x+b$. The list $x$ holds the inputs, $w$ holds their weights, and $b$ is the bias."
 where_this_fits: |
