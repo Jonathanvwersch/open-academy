@@ -1,0 +1,282 @@
+concept: k-means
+version: 1
+objective: "**Goal:** Score a clustering, run k-means by hand and in Python, and compare runs from different starting centres."
+recap:
+  - concept: vectors
+    text: "To find the straight-line distance between two vectors, subtract matching coordinates, square the differences, add them and take the square root."
+  - concept: what-is-ml
+    text: "In supervised learning, each training example comes with a known answer for the model to learn to predict."
+where_this_fits: |
+  ### What is k-means clustering?
+
+  **K-means clustering** puts examples given as vectors of measurements into a chosen number of groups. Each example goes in exactly one group, and each group has at least one example. Each group's centre is the average of its vectors, taken one coordinate at a time. The goal is to make the sum of squared straight-line distances from each example to its own centre as small as possible.
+
+  Each group is called a **cluster**. Write an app account with $2$ saved searches and $4$ clicks as $(2,4)$, with searches first and clicks second. You have measurements like these for every account and want to discover groups with similar activity. Learning from examples without known answers is called **unsupervised learning**.
+knowledge_points:
+  - id: km-score-groups
+    title: "Score a proposed grouping"
+    key_prereqs: [vectors, what-is-ml]
+    tldr: |
+      - Start with points already split into groups.
+      - Measure how far each example lies from its group's centre.
+      - Square those distances and add them to score the groups.
+    explain: |
+      ### What goes into the score
+
+      Suppose someone proposes a grouping with $k$ nonempty groups, numbered $1$ to $k$. We can score it before learning how to form the groups. Think of each example as a point with one coordinate per measurement. For accounts at $(2,4)$ and $(4,8)$, the mean is $((2+4)/2,(4+8)/2)=(3,6)$: add matching coordinates and divide each sum by the number of points.
+
+      Write $x_i$ for point number $i$ and $n$ for the number of points. The list $c$ holds the group assignments, so $c_i$ is the group number for point $i$. The list $\mu$ holds the centres in group-number order. To read $\mu_{c_i}$, look up point $i$'s group in $c$, then use that group number to find its centre in $\mu$. If point $1$ belongs to group $2$, the centre you want is $\mu_2$.
+
+      Let $C_j$ be the set of point numbers assigned to group $j$. Write $|C_j|$ for how many numbers it contains, and $i\in C_j$ to say “point number $i$ belongs to that set.”
+
+      ### Add the squared distances
+
+      **Euclidean distance** is straight-line distance. K-means aims to minimise the score below, called **distortion** $J$.
+
+      $$J(c,\mu)=\sum_{i=1}^{n}\|x_i-\mu_{c_i}\|_2^2.$$
+
+      For the account at $(2,4)$ and its centre at $(3,6)$, subtraction gives the difference vector $(-1,-2)$. Its squared L2 norm $\|(-1,-2)\|_2^2$ is the squared Euclidean distance to the centre. Add the squared components, $1+4=5$, and skip the square root. A point twice as far from its centre contributes four times as much, so faraway points can drive the total. If each point stays in its group, the mean gives the lowest score, as we'll see in the next step.
+
+      Let's score two groups of app accounts using just saved-search counts. Dots joined by a dark segment belong to the same group. Each blue cross marks that group's mean.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 376 119" aria-label="Number line of saved searches. One dark segment connects points at 0 and 2, with a cross at their centre, 1. Another connects points at 7 and 15, with a cross at their centre, 11.">
+        <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717" text-anchor="middle">
+          <text x="188" y="17">Saved searches</text>
+          <path d="M24 60H354" stroke="#d4d4d4"/>
+          <path d="M24 60H68M178 60H354" stroke="#737373" stroke-width="2"/>
+          <circle cx="24" cy="60" r="4"/><circle cx="68" cy="60" r="4"/>
+          <circle cx="178" cy="60" r="4"/><circle cx="354" cy="60" r="4"/>
+          <path d="M40 60H52M46 54V66M260 60H272M266 54V66" stroke="#3b82f6" stroke-width="2.5"/>
+          <text x="24" y="87">0</text><text x="68" y="87">2</text>
+          <text x="178" y="87">7</text><text x="354" y="87">15</text>
+          <text x="46" y="42">Centre at 1</text><text x="266" y="42">Centre at 11</text>
+        </g>
+      </svg>
+      ```
+
+    worked: |
+      Let's compute the distortion for the saved-search counts $0,2$ in one group and $7,15$ in the other. The group means are $1$ and $11$.
+
+      1. **Score the first group.** Compare each of its two points with its centre at $1$.
+
+         $$(0-1)^2+(2-1)^2=1+1=2.$$
+
+      2. **Score the second group.** Its two points are each four searches from the centre at $11$.
+
+         $$(7-11)^2+(15-11)^2=16+16=32.$$
+
+      3. **Add both contributions.** Every account gets one term in the distortion.
+
+         $$J=2+32=34.$$
+
+      The second group contributes most of the distortion because its points sit farther from their centre.
+
+      ### Optional: compare points within each group
+
+      Some textbooks score a group by how far its points lie from each other. For **within-cluster variation** $W(C_j)$, choose two point numbers $i$ and $r$ from group $j$, allowing the same number twice. Add the squared distances for all such pairs and divide by the number of points.
+
+      $$W(C_j)=\frac{1}{|C_j|}\sum_{i,r\in C_j}\|x_i-x_r\|_2^2.$$
+
+      In the first group, point $1$ has count $0$ and point $2$ has count $2$. The four pairs of point numbers are $(1,1),(1,2),(2,1),(2,2)$. Their squared distances are $0,4,4,0$, so $W(C_1)=8/2=4$.
+
+      Here's where the factor of two comes from in this example:
+
+      - Measure the counts from their mean $1$. Their differences from the mean are $-1$ and $1$. Subtracting these gives the same gap as subtracting the original counts.
+      - For differences $a$ and $b$ from the mean, use $(a-b)^2=a^2+b^2-2ab$. For the pair $a=-1$ and $b=1$, this gives $(-1)^2+1^2-2(-1)(1)=1+1+2$. The $-2ab$ terms across the four pairs are $-2,2,2,-2$, which cancel.
+      - Each point appears twice in each position, once with itself and once with the other point. Its squared difference from the mean therefore counts four times. Dividing by the group size $2$ leaves twice the group's distortion.
+
+      In general, within-cluster variation is twice the distortion measured from that group's mean. Adding over all groups gives twice the whole distortion, so both totals rank groupings in the same order.
+    problems:
+      [km-score-objective, km-score-why-square, km-score-template, km-score-vector, km-score-labels]
+  - id: km-assign-update
+    title: "Assign points and move centres"
+    key_prereqs: [vectors]
+    tldr: |
+      - Start with a set of centre locations.
+      - Give each point to its nearest centre.
+      - Move each centre to the mean of the points it received.
+    explain: |
+      ### Assign each point to a centre
+
+      With just a list of starting centres, we first need a grouping. One **iteration**, or round, begins by holding the centres still and giving each point to its nearest centre. Squaring keeps distances in the same order, so the smallest squared distance still picks the nearest centre. If two nearest centres tie, pick the earlier one in the list. That choice makes each point's contribution to distortion as small as possible. When every group gets a point, those contributions give the lowest total for these centres. An empty group has no mean. If that happens, you can discard the attempt and try different starting centres.
+
+      ### Move each centre to its mean
+
+      Next, hold the assignments still and replace each centre with its group's mean. Here $\sum_{i\in C_j}$ tells us to add up just the points whose numbers are in group $j$. Divide by the number of points in the group, $|C_j|$.
+
+      $$\mu_j=\frac{1}{|C_j|}\sum_{i\in C_j}x_i.$$
+
+      Why use the mean? For points at $0$ and $2$, a centre at their mean $1$ gives a score of $2$. If we move the centre by any amount $t$, the new score is:
+
+      $$\begin{aligned}
+      (-1-t)^2+(1-t)^2
+        &= (1+2t+t^2)+(1-2t+t^2)\\
+        &= 2+2t^2.
+      \end{aligned}$$
+
+      The terms $2t$ and $-2t$ cancel because $-1+1=0$. This works for any group: differences from the mean sum to zero in each coordinate. Moving away from the mean adds squared terms to the score. Once we have a valid grouping, each assignment or update that keeps the groups nonempty lowers or preserves distortion.
+
+      Use the saved-search counts $0,2,7,15$ again. Choose $0$ and $7$ as the starting centres, in that order. On both lines the dark segments join counts in the same group. The upper line shows the assignments, and the lower line shows the centres after they move to the means of those groups.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 376 186" aria-label="Saved-search counts 0, 2, 7 and 15 on two matching number lines. Top: starting centres 0 and 7 receive points 0 and 2, and 7 and 15 respectively. Bottom: the centres move to 1 and 11 while the points stay put.">
+        <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717" text-anchor="middle">
+          <text x="188" y="18">Assign with centres at 0 and 7</text>
+          <text x="188" y="100">Move centres to 1 and 11</text>
+          <path d="M24 54H354M24 138H354" stroke="#d4d4d4"/>
+          <path d="M24 54H68M178 54H354M24 138H68M178 138H354" stroke="#737373" stroke-width="2"/>
+          <circle cx="24" cy="54" r="4"/><circle cx="68" cy="54" r="4"/>
+          <circle cx="178" cy="54" r="4"/><circle cx="354" cy="54" r="4"/>
+          <circle cx="24" cy="138" r="4"/><circle cx="68" cy="138" r="4"/>
+          <circle cx="178" cy="138" r="4"/><circle cx="354" cy="138" r="4"/>
+          <path d="M18 41H30M24 35V47M172 41H184M178 35V47M40 138H52M46 132V144M260 138H272M266 132V144" stroke="#3b82f6" stroke-width="2.5"/>
+          <text x="24" y="76">0</text><text x="68" y="76">2</text>
+          <text x="178" y="76">7</text><text x="354" y="76">15</text>
+          <text x="24" y="161">0</text><text x="68" y="161">2</text>
+          <text x="178" y="161">7</text><text x="354" y="161">15</text>
+        </g>
+      </svg>
+      ```
+    worked: |
+      Let's run one round on the saved-search counts $0,2,7,15$ with starting centres $0$ and $7$, in that order.
+
+      1. **Assign to the nearest centre.** Compare both squared distances for every account. The smaller value in each row determines the group.
+
+         | Saved searches | Squared distance to $0$ | Squared distance to $7$ | Group |
+         | --- | --- | --- | --- |
+         | $0$ | $0$ | $49$ | first |
+         | $2$ | $4$ | $25$ | first |
+         | $7$ | $49$ | $0$ | second |
+         | $15$ | $225$ | $64$ | second |
+
+      2. **Find the first group's mean.** Its counts are $0$ and $2$.
+
+         $$\frac{0+2}{2}=1.$$
+
+      3. **Find the second group's mean.** Its counts are $7$ and $15$.
+
+         $$\frac{7+15}{2}=11.$$
+
+      The updated centres are $1$ and $11$. Here's the same round in Python.
+
+      Python counts positions from zero, so `groups[0]` holds the counts assigned to `centres[0]`. Use `** 2` to square a difference and `.append()` to add a count to a list.
+
+      ```python
+      counts = [0, 2, 7, 15]
+      centres = [0, 7]
+      groups = [[], []]
+      for count in counts:
+          first = (count - centres[0]) ** 2
+          second = (count - centres[1]) ** 2
+          if first <= second:
+              groups[0].append(count)
+          else:
+              groups[1].append(count)
+
+      new_centres = []
+      for group in groups:
+          new_centres.append(sum(group) / len(group))
+      print(new_centres)
+      # [1.0, 11.0]
+      ```
+
+      The loop visits each count once. Count $2$ has squared distances $4$ and $25$. Since `4 <= 25`, it goes in the first list. An equal pair also takes this branch. If the second distance is smaller, the `else` branch adds the count to the second list. To find a mean, `sum()` adds the group's counts and `len()` counts its entries.
+    problems:
+      [
+        km-update-mean,
+        km-update-why-assign-first,
+        km-update-tie-code,
+        km-update-vector,
+        km-update-code,
+      ]
+  - id: km-compare-runs
+    title: "Try different starting centres"
+    key_prereqs: [vectors]
+    tldr: |
+      - Repeat the two moves until group membership stops changing.
+      - Different starting centres can leave you with different groups.
+      - Try several sets of starting centres and keep the result with the lowest score.
+    explain: |
+      ### Repeat until the groups stay the same
+
+      A **run** is one attempt with a particular set of starting centres. Here's the full procedure.
+
+      1. This starting method needs at least $k$ distinct locations in the data. Choose $k$ observed points with different locations, for example at random, and use them as centres. Each centre starts on a point, so every group gets a point in the first round.
+      2. Assign each point to its nearest current centre, then move each centre to its group's mean. If assignment leaves a group empty, discard that run and try new starting centres. Otherwise repeat until the assignments match the previous round's.
+      3. Repeat from other sets of starting centres and keep the result with the lowest distortion.
+
+      To check for a match in Python, record the index of each point's assigned centre in input order. Use $0$ for the first centre and $1$ for the second. Starting at centres $0,7$, the counts $0,2$ go to the first centre and $7,15$ go to the second, giving `[0, 0, 1, 1]`. Save that list and compare it with the list after the second assignment. If they match, the means will also stay the same, so end the run.
+
+      ### Starting centres can change the result
+
+      Each round lowers or preserves distortion, so we can keep making progress without undoing earlier improvements to the score. A **stable grouping** is one that another round leaves unchanged. It can still have a higher score than another grouping of the same points. On the saved-search counts $0,2,7,15$, start one run at $0,7$ and one at $0,15$.
+
+      Both lines show the final groupings. The dark segments join accounts in the same group, and the blue crosses mark the final centres. The ring at $15$ on the lower line is the only account in its group, at the same location as its centre.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 376 182" aria-label="Two stable groupings of the same saved-search counts. Starting at 0 and 7 produces groups 0, 2 and 7, 15 with centres 1 and 11. Starting at 0 and 15 produces groups 0, 2, 7 and 15 alone with centres 3 and 15.">
+        <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717" text-anchor="middle">
+          <text x="188" y="18">Final groups after starting at 0 and 7</text>
+          <text x="188" y="101">Final groups after starting at 0 and 15</text>
+          <path d="M24 54H354M24 136H354" stroke="#d4d4d4"/>
+          <path d="M24 54H68M178 54H354M24 136H178" stroke="#737373" stroke-width="2"/>
+          <circle cx="24" cy="54" r="4"/><circle cx="68" cy="54" r="4"/>
+          <circle cx="178" cy="54" r="4"/><circle cx="354" cy="54" r="4"/>
+          <circle cx="24" cy="136" r="4"/><circle cx="68" cy="136" r="4"/>
+          <circle cx="178" cy="136" r="4"/><circle cx="354" cy="136" r="7" fill-opacity="0" stroke="#171717" stroke-width="1.5"/>
+          <path d="M40 54H52M46 48V60M260 54H272M266 48V60M84 136H96M90 130V142M350 136H358M354 132V140" stroke="#3b82f6" stroke-width="2.5"/>
+          <text x="46" y="41" fill="#3b82f6">1</text><text x="266" y="41" fill="#3b82f6">11</text>
+          <text x="90" y="123" fill="#3b82f6">3</text><text x="354" y="123" fill="#3b82f6">15</text>
+          <text x="24" y="77">0</text><text x="68" y="77">2</text>
+          <text x="178" y="77">7</text><text x="354" y="77">15</text>
+          <text x="24" y="159">0</text><text x="68" y="159">2</text>
+          <text x="178" y="159">7</text><text x="354" y="159">15</text>
+        </g>
+      </svg>
+      ```
+
+      Be careful when you compare runs. The lowest score you found can still be higher than the best score possible.
+    worked: |
+      Let's compare the two runs on saved-search counts $0,2,7,15$. A **midpoint** lies halfway between two positions. On this number line, a point to the left of the midpoint goes with the left centre, and a point to the right goes with the right centre.
+
+      1. **Reassign after the first update.** Starting at centres $0,7$, one round gives groups $0,2$ and $7,15$, with centres $1,11$. Use their midpoint to find which centre is nearer for each point.
+
+         $$\frac{1+11}{2}=6.$$
+
+         Left of $6$ are $0,2$ and right of $6$ are $7,15$. These are the same groups as before the centres moved, so the run stops with distortion $34$.
+
+      2. **Assign points to centres $0$ and $15$.** Find where the two starting centres are equally far away.
+
+         $$\frac{0+15}{2}=7.5.$$
+
+         The counts $0,2,7$ go left, and $15$ goes right.
+
+      3. **Move the centres.** The right group has one point, so its centre stays at $15$. Average the three points on the left.
+
+         $$\frac{0+2+7}{3}=3.$$
+
+      4. **Check and score the second run.** Find the midpoint between the new centres.
+
+         $$\frac{3+15}{2}=9.$$
+
+         Left of $9$ are $0,2,7$ and right of $9$ is $15$. These match the groups from the first assignment, so the run stops. Compare each point with its group's centre to get distortion.
+
+         $$J=(0-3)^2+(2-3)^2+(7-3)^2+(15-15)^2=26.$$
+
+      We'd keep the second run because its distortion of $26$ is lower than the first run's $34$.
+    problems:
+      [
+        km-runs-choose,
+        km-runs-why-stable,
+        km-runs-stop-code,
+        km-runs-compare-vectors,
+        km-runs-claim,
+      ]
+final: km-explain
+summary: |
+  - K-means seeks to minimise distortion $J(c,\mu)=\sum_{i=1}^{n}\|x_i-\mu_{c_i}\|_2^2$, the total squared distance from each point to its own group centre.
+  - One round assigns every point to its nearest centre and then moves each centre $j$ to its group's mean $\mu_j=\frac{1}{|C_j|}\sum_{i\in C_j}x_i$. Each group needs at least one point for the mean to exist.
+  - When assignments stay the same, the means stay the same too. Compare runs from different initial centres and keep the one with the lowest distortion.
+
+  **Next:** Principal component analysis finds directions that capture variation in numerical data.

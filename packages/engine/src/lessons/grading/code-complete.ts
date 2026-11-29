@@ -2,7 +2,10 @@ import { graded } from './shared.js';
 import type { CodeCompleteExercise, GradeResult } from './types.js';
 
 export function normalizeCode(value: string): string {
-  return value.replace(/['"]/g, '"').replace(/\s+/g, '');
+  return value
+    .replace(/['"]/g, '"')
+    .replace(/\s+/g, ' ')
+    .replace(/(?<!\p{ID_Continue}) | (?!\p{ID_Continue})/gu, '');
 }
 
 export function gradeCodeComplete(exercise: CodeCompleteExercise, answer: unknown): GradeResult {

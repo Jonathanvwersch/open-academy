@@ -6,7 +6,7 @@ exercises:
     role: diagnostic
     difficulty: 2
     est_minutes: 2
-    prompt: Two robots with identical bodies and motors are given exactly the same task on the same corridor floor. They have the same moves available. Which of the following could still differ between them?
+    prompt: Two game agents play a level with identical states and available actions. For every state and action, both games use the same next-state probabilities and the same rule for assigning rewards on each transition. What could still differ between the two agents?
     options:
       - id: a
         text: The rule each agent uses to choose actions
@@ -16,25 +16,25 @@ exercises:
         text: The chances of each next position after a given move from a given spot
         correct: false
         category: misunderstood_definition
-        feedback: From the same spot, a given move has the same chances of reaching each next position for both robots.
+        feedback: The two games share the same next-state probabilities for every state and action.
       - id: c
         text: The reward rule
         correct: false
         category: misunderstood_definition
-        feedback: Both agents receive the same reward for the same outcome.
+        feedback: The two games share the same rule for what reward each transition gives.
       - id: d
         text: The set of actions
         correct: false
         category: misunderstood_definition
         feedback: The available actions are part of the task the agent acts in.
-    solution: The task sets which moves are possible, where they can lead and how they earn points. Each robot can use its own rule to choose a move.
+    solution: The task sets which moves are possible, where they can lead and how they earn points. Each agent can use its own rule to choose a move.
   - id: dx-rl-1b
     dimension: conceptual
     type: mc
     role: diagnostic
     difficulty: 2
     est_minutes: 2
-    prompt: "A robot starts in state $s$, receives move command $a$, and ends in next state $s'$. In many tests on the old floor it stayed put on about 1 in 10 tries. In equally many tests on the new floor it stayed put on about 4 in 10 tries, using the same command from the same starting spot. The robot will now operate only on the new floor. Which part of the Markov decision process should the engineer update to reflect these results?"
+    prompt: "A game agent chooses a move $a$ from state $s$. In tests on an older version of an ice level, the character stayed put on about 1 in 10 tries. In equally many tests on a newer version, it stayed put on about 4 in 10 tries, using the same move from the same starting tile. The rewards for each outcome are unchanged. Which part of the Markov decision process should the developer update to model the newer version?"
     options:
       - id: a
         text: "The transition probabilities $p(s' \\mid s, a)$"
@@ -55,7 +55,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: "It lists the situations an agent can occupy. Transition probabilities describe how often each move leads to them."
-    solution: "Transition probabilities give the chance of each next state $s'$ after action $a$ in state $s$. The tests show that staying in the starting state is more likely on the new floor."
+    solution: "Transition probabilities give the chance of each next state $s'$ after action $a$ in state $s$. The tests show that staying in the starting state is more likely in the newer version."
   - id: mdpp-state-basics
     dimension: conceptual
     type: mc
@@ -65,7 +65,7 @@ exercises:
     prompt: What must a state with the Markov property contain?
     options:
       - id: a
-        text: Enough information to predict the next state and reward probabilities given an action.
+        text: Enough information to predict the probability of each next-state and reward pair given an action.
         correct: true
         feedback: Once the state and action are given, earlier history adds no needed information about those probabilities.
       - id: b
@@ -76,7 +76,7 @@ exercises:
         text: Enough information to list every action and reward from the start of the episode.
         correct: false
         feedback: A sufficient current state can summarise the relevant history without storing the whole episode.
-    solution: A Markov state makes the next-state and reward probabilities depend only on the current state and action.
+    solution: The probability of each next-state and reward pair depends only on the current state and action.
   - id: mdpp-task-why
     lesson_only: true
     dimension: conceptual
@@ -84,66 +84,66 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: In the worked example, why does the left command from cell 1 still produce reward $-1$?
+    prompt: In the worked example, why does the left move from tile 1 still produce reward $-1$?
     options:
       - id: a
-        text: Any command toward a wall is penalised by $-1$, whatever cell the robot is in.
+        text: The wall applies a separate penalty of $-1$ to the move.
         correct: false
         feedback: There is no wall-specific penalty. Every step that doesn't reach the goal gives $-1$.
       - id: b
-        text: The command still uses one time step, and it ends outside the goal cell.
+        text: The move still uses one time step, and it does not reach the exit.
         correct: true
-        feedback: Staying in cell 1 is a nonterminal transition, so the ordinary step reward applies.
+        feedback: Staying in tile 1 is a nonterminal transition, so the ordinary step reward applies.
       - id: c
         text: A left action has a negative reward, while every right action has a positive reward.
         correct: false
-        feedback: Right moves into cells 2 and 3 also give $-1$; the destination decides whether the goal reward applies.
-    solution: A wall move still consumes a step. It does not enter cell 4, so it receives the ordinary reward $-1$.
+        feedback: Right moves into tiles 2 and 3 also give $-1$; the destination decides whether the goal reward applies.
+    solution: A wall move still consumes a step. It does not enter tile 4, so it receives the ordinary reward $-1$.
   - id: mdpp-state-choice
     dimension: conceptual
     type: mc
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: Two runs put a corridor robot in cell 2 after the same number of commands. One robot has a charged battery; the other has an empty battery. The same right command moves the charged robot to cell 3 but leaves the other in cell 2. Which state description distinguishes the situations that matter for movement?
+    prompt: Two runs of a four-tile game level put the character on tile 2 after the same number of moves. Its energy meter is full in one run and empty in the other. The same right move takes the character to tile 3 when the meter is full and leaves it on tile 2 when the meter is empty. Which state description distinguishes the situations that matter for movement?
     options:
       - id: a
-        text: Its current cell and the total number of commands issued.
+        text: Its current tile and the total number of moves taken.
         correct: false
-        feedback: Command count does not tell us the current battery level in this task.
+        feedback: The move count is the same in the two runs, even though their energy levels differ.
       - id: b
-        text: Its most recent reward and its most recent command.
+        text: Its most recent reward and its most recent move.
         correct: false
-        feedback: These may leave both the current cell and battery level unknown.
+        feedback: These may leave both the current tile and energy level unknown.
       - id: c
-        text: Its current cell and its current battery level.
+        text: Its current tile and its current energy level.
         correct: true
-        feedback: Together these contain the information the stated motor rule needs, once the command is supplied.
-    solution: Include both cell and battery level because both affect movement under the same command.
+        feedback: The tile gives the starting position, and the energy level tells us whether the character can move.
+    solution: Include both the tile and the energy level because both affect the next tile for a given move.
   - id: mdpp-wall-state
     dimension: math
     type: numeric
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A robot is in cell 2 of a four-cell corridor numbered 1 to 4 from left to right. Each command moves one cell in that direction; trying to cross a wall leaves it in place. It executes left, left, then right. What is its final cell number?
+    prompt: A game character is on tile 2 of a four-tile level numbered 1 to 4 from left to right. Each move shifts it one tile in that direction unless a wall at the edge of the level blocks it. The agent chooses left, left, then right. What is the character's final tile number?
     answer: 2
     tolerance: { abs: 0 }
-    solution: The states after the three commands are 1, 1 and 2. The second left command meets the wall, so the next state remains 1 before the right move.
+    solution: The states after the three moves are 1, 1 and 2. The second left move meets the wall, so the next state remains 1 before the right move.
   - id: mdpp-reward-meaning
     dimension: conceptual
     type: mc
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: The symbol $r_3$ records one reward in a robot's episode. What does its subscript tell us?
+    prompt: A game labels rewards by their arrival time. What does the subscript in $r_3$ tell us about that reward?
     options:
       - id: a
-        text: The reward is paid before the robot chooses its action at time 2.
+        text: The game gives the reward before the agent chooses its action at time 2.
         correct: false
         feedback: The reward follows the action at time 2 and arrives with state $s_3$.
       - id: b
-        text: The reward is paid after the robot chooses its action at time 2.
+        text: The game gives the reward after the agent chooses its action at time 2.
         correct: true
         feedback: In this notation, action $a_t$ is followed by reward $r_{t+1}$ and state $s_{t+1}$.
       - id: c
@@ -157,42 +157,42 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A four-cell corridor ends the episode as soon as the robot enters cell 4, paying $+10$. A learner says, "Once there, the robot can keep choosing right to collect more tens." Which rule corrects this?
+    prompt: A four-tile game level ends the episode and awards $+10$ as soon as the character enters the exit at tile 4. A learner thinks the agent can keep choosing right to earn more points. What happens when the character reaches the exit?
     options:
       - id: a
-        text: Each right command after arrival is replaced by a left command.
+        text: Each right move after arrival is replaced by a left move.
         correct: false
         feedback: No replacement rule was defined, and the episode has already ended.
       - id: b
-        text: Each right command after arrival receives the ordinary wall reward.
+        text: Each right move after arrival receives the ordinary wall reward.
         correct: false
         feedback: The wall rule governs active steps, but no steps follow arrival at this terminal state.
       - id: c
-        text: Arrival is the last transition, so the episode has no further commands.
+        text: Arrival is the last transition, so the episode has no further moves.
         correct: true
         feedback: A terminal state ends the run; its arrival reward is received once in that episode.
-    solution: Cell 4 is terminal, so the action that enters it is the final action and pays the final reward once.
+    solution: Tile 4 is terminal, so the action that enters it is the final action and pays the final reward once.
   - id: mdpp-coasting-state
     dimension: conceptual
     type: mc
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A robot arm passes the same joint angle moving clockwise on one visit and counterclockwise on another. Angular velocity records how fast and in which direction it moves. A command slows its current motion but does not stop it instantly. Which state description accounts for the different next angles after that command?
+    prompt: In a game, a sliding cursor passes the same position moving left on one visit and right on another. Its velocity records how fast and in which direction it moves. A brake action reduces its speed by half, then the cursor moves for one time step at that new speed and in the same direction. Which state description accounts for the different positions after braking?
     options:
       - id: a
-        text: The current joint angle together with the current angular velocity.
+        text: The current cursor position together with its current velocity.
         correct: true
-        feedback: Those are precisely the two quantities the next-angle rule needs.
+        feedback: The position tells us where the cursor starts, and the velocity tells us how far and in which direction it moves after braking.
       - id: b
-        text: The current joint angle together with the desired final joint angle.
+        text: The current cursor position together with its target position.
         correct: false
-        feedback: A target angle does not identify the arm's current velocity, which affects its next angle.
+        feedback: The cursor's target position leaves its current speed and direction unknown.
       - id: c
-        text: The current joint angle together with the most recent reward received.
+        text: The current cursor position together with its most recent reward.
         correct: false
-        feedback: A reward need not reveal velocity, so two physically different situations may still share this description.
-    solution: Angle locates the arm, and angular velocity describes its motion. Both affect the next angle when the arm keeps moving during a command.
+        feedback: The most recent reward can be the same even when the cursor is moving in different directions.
+    solution: The current position gives the cursor's starting point. Its current velocity gives the speed and direction that the brake action acts on.
   - id: mdpp-transition-basics
     dimension: conceptual
     type: mc
@@ -200,7 +200,7 @@ exercises:
     difficulty: 1
     est_minutes: 1
     prompt: >-
-      In a Markov decision process (MDP), an agent takes action $a$ in state $s$, and the environment determines the next state. If $s'$ is a possible next state, what does $p(s'\mid s,a)$ describe?
+      In a Markov decision process (MDP), an agent takes action $a$ in state $s$. If $s'$ is a possible next state after that action, what does $p(s'\mid s,a)$ describe?
     options:
       - id: a
         text: The chance of choosing action $a$ after arriving in state $s'$.
@@ -229,32 +229,32 @@ exercises:
         correct: true
         feedback: Expected reward is an average over the outcomes of the same state and action.
       - id: b
-        text: It combines the rewards because every command visits both possible next states.
+        text: It combines the rewards because every move visits both possible next states.
         correct: false
-        feedback: One command produces one outcome; the probabilities weight different possible attempts.
+        feedback: One move produces one outcome; the probabilities weight different possible attempts.
       - id: c
         text: It reduces each reward because both branches occur after a delay of one extra step.
         correct: false
         feedback: These factors describe how likely the outcomes are; no delay weighting is being applied.
-    solution: Multiplying by the probability gives each reward its share of the long-run average for attempts from cell 3.
+    solution: Multiplying by the probability gives each reward its share of the long-run average for attempts from tile 3.
   - id: mdpp-transition-tool
     dimension: conceptual
     type: mc
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A command has two outcomes: reward $6$ with probability $0.75$, or reward $-2$ with probability $0.25$. Which expression predicts the average next reward across many attempts?"
+    prompt: "In a game, an action gives $6$ points with probability $0.75$ and costs $2$ points with probability $0.25$. Work out the predicted mean reward per attempt from the same state. Which result do you get?"
     options:
       - id: a
-        text: $(6+(-2))/2$
+        text: $2$ points
         correct: false
         feedback: That gives the two outcomes equal weight even though one is three times as likely.
       - id: b
-        text: $0.75\times6+0.25\times(-2)$
+        text: $4$ points
         correct: true
         feedback: Each outcome contributes its reward times its own probability.
       - id: c
-        text: $0.25\times6+0.75\times(-2)$
+        text: $0$ points
         correct: false
         feedback: That exchanges the success and failure probabilities.
     solution: The expected reward weights each reward by its own probability, giving $0.75\times6+0.25\times(-2)=4$.
@@ -270,7 +270,7 @@ exercises:
       cost: { min: 1, max: 3, step: 2 }
     constraints:
       - "abs((chance / 10) * goal - (1 - chance / 10) * cost - chance) > 0.001"
-    prompt: A four-cell corridor robot is in cell 3. Choosing right reaches terminal cell 4 with probability ${{= chance / 10 }}$ and otherwise stays at 3. Entry to 4 gives reward ${{= goal }}$; staying at 3 gives $-{{= cost }}$. What is the expected reward of this one command? Give an exact decimal.
+    prompt: In a variant of the four-tile game level, the character is on tile 3. Choosing right reaches the exit at tile 4 with probability ${{= chance / 10 }}$ and otherwise leaves the character on tile 3. Entering the exit gives reward ${{= goal }}$; staying put gives $-{{= cost }}$. What is the expected reward of this one move? Give an exact decimal.
     answer_expr: (chance / 10) * goal - (1 - chance / 10) * cost
     tolerance: { abs: 0.001 }
     solution: The failure chance is $1-{{= chance / 10 }}$. The expected reward is ${{= chance / 10 }}\times{{= goal }}+(1-{{= chance / 10 }})\times(-{{= cost }})={{= (chance / 10) * goal - (1 - chance / 10) * cost }}$.
@@ -302,33 +302,33 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: >-
-      A corridor motor obeys a command with probability $0.8$ and otherwise stays in place. The robot is at the left wall in cell 1 and chooses left; a successful command into a wall also stays in place. A learner assigns transition probability $p(1\mid1,\text{left})=0.2$ to staying in cell 1 after that command. What went wrong?
+      On a slippery four-tile game level, a move fails with probability $0.2$, leaving the character in place. The character starts at the left wall on tile 1. The agent chooses left, so even a successful move is blocked by the wall. What did a learner miss when they wrote $p(1\mid1,\text{left})=0.2$ for this move?
     options:
       - id: a
-        text: They counted only motor failure, although motor success has the same destination.
+        text: They counted only the failed move; the wall also stops a successful move.
         correct: true
-        feedback: Both branches end in cell 1, so their probabilities combine to give 1.
+        feedback: Both branches end in tile 1, so their probabilities combine to give 1.
       - id: b
-        text: They counted only motor failure, although motor success would reach cell 2.
+        text: They counted only the failed move; a successful move would reach tile 2.
         correct: false
-        feedback: A successful left command cannot move right into cell 2; it meets the left wall.
+        feedback: A successful left move cannot move right into tile 2; it meets the left wall.
       - id: c
-        text: They counted only motor failure, although wall moves have no next state.
+        text: They counted only the failed move; a successful move into a wall would have no next state.
         correct: false
         feedback: A wall move has a next state equal to the current state.
-    solution: Successful and failed left commands both stay at cell 1, so $p(1\mid1,\text{left})=0.8+0.2=1$.
+    solution: Successful and failed left moves both stay at tile 1, so $p(1\mid1,\text{left})=0.8+0.2=1$.
   - id: mdpp-row-mistake
     dimension: conceptual
     type: mc
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A robot can be in state 1 or state 2. Its model gives transition probabilities $p(1\mid1,\text{right})=0.2$ and $p(2\mid1,\text{right})=0.7$ when the robot tries to move right from state 1. What's wrong with the model for this move?
+    prompt: A two-tile game level has states 1 and 2. Its model gives transition probabilities $p(1\mid1,\text{right})=0.2$ and $p(2\mid1,\text{right})=0.7$ for moving right from tile 1. What's wrong with the model for this move?
     options:
       - id: a
         text: The list should also include the chance of reaching state 2 by moving left.
         correct: false
-        feedback: The listed probabilities cover moving right from state 1. For that starting state and command, they must sum to 1 on their own.
+        feedback: The listed probabilities cover moving right from state 1. For that starting state and move, they must sum to 1 on their own.
       - id: b
         text: The probabilities of the listed destinations add up to less than 1.
         correct: true
@@ -348,7 +348,7 @@ exercises:
       chance: { min: 7, max: 9, step: 2 }
       bonus: { min: 10, max: 16, step: 6 }
       penalty: { min: 2, max: 4, step: 2 }
-    prompt: A delivery task has states waiting, delivered and delayed. A dispatch action from waiting reaches delivered with probability ${{= chance / 10 }}$ and delayed otherwise. Its reward is ${{= bonus }}$ on delivery and $-{{= penalty }}$ on delay. What is its expected next reward from waiting? Give an exact decimal.
+    prompt: A message delivery service has states waiting, delivered and delayed. A send action from waiting reaches delivered with probability ${{= chance / 10 }}$ and delayed otherwise. Its reward is ${{= bonus }}$ on delivery and $-{{= penalty }}$ on delay. What is its expected next reward from waiting? Give an exact decimal.
     answer_expr: (chance / 10) * bonus - (1 - chance / 10) * penalty
     tolerance: { abs: 0.001 }
     solution: The two next states have probabilities ${{= chance / 10 }}$ and $1-{{= chance / 10 }}$. Weighting their rewards gives ${{= chance / 10 }}\times{{= bonus }}+(1-{{= chance / 10 }})\times(-{{= penalty }})={{= (chance / 10) * bonus - (1 - chance / 10) * penalty }}$.
@@ -391,9 +391,9 @@ exercises:
         correct: false
         feedback: This example uses reliable moves; $0.9$ controls how delay changes a reward's weight.
       - id: c
-        text: It is received in the second cell, so the cell number supplies the discount exponent.
+        text: It is received in the second tile, so the tile number supplies the discount exponent.
         correct: false
-        feedback: The goal reward is received in cell 4; the exponent counts extra delay from the first reward.
+        feedback: The goal reward is received in tile 4; the exponent counts extra delay from the first reward.
     solution: The goal reward is third in the reward sequence, two delays beyond the first, so its weight is $\gamma^2=0.81$.
   - id: mdpp-weight-rule
     dimension: conceptual
@@ -401,12 +401,12 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A task uses discount factor $\gamma$. A reward $r$ arrives after the third command from now. Which expression weights that one reward from before the first command?
+    prompt: A task uses discount factor $\gamma$. A reward $r$ arrives after the third move from now. Which expression weights that one reward from before the first move?
     options:
       - id: a
         text: $\gamma^3r$
         correct: false
-        feedback: The reward after the first command has weight 1, so the third reward has only two extra steps of delay.
+        feedback: The reward after the first move has weight 1, so the third reward has only two extra steps of delay.
       - id: b
         text: $\gamma r$
         correct: false
@@ -429,10 +429,10 @@ exercises:
     constraints:
       - "abs((factor / 10)^delay * reward - factor) > 0.001"
       - "abs((factor / 10)^delay * reward - (delay + 1)) > 0.001"
-    prompt: A robot task uses $\gamma={{= factor / 10 }}$. A reward of ${{= reward }}$ arrives after command {{= delay + 1 }} from now. What is its weighted amount from before the next command? Give an exact decimal.
+    prompt: A puzzle game uses $\gamma={{= factor / 10 }}$. A reward of ${{= reward }}$ arrives after move {{= delay + 1 }} from now. What is its weighted amount from before the next move? Give an exact decimal.
     answer_expr: (factor / 10)^delay * reward
     tolerance: { abs: 0.001 }
-    solution: The reward arrives after command {{= delay + 1 }}, so there are {{= delay }} extra steps after the next reward. From before the next command, its weighted amount is ${{= factor / 10 }}^{{= delay }}\times{{= reward }}={{= (factor / 10)^delay * reward }}$.
+    solution: The reward arrives after move {{= delay + 1 }}, so there are {{= delay }} extra steps after the next reward. From before the next move, its weighted amount is ${{= factor / 10 }}^{{= delay }}\times{{= reward }}={{= (factor / 10)^delay * reward }}$.
   - id: mdpp-zero-meaning
     dimension: conceptual
     type: mc
@@ -461,12 +461,12 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: >-
-      A reward arrives after the third command from now. The reward after the first command would have weight $1$. With discount factor $\gamma=0.9$, a learner gives it weight $0.9$ when evaluating it from before the first command. Which timing error caused this?
+      A reward arrives after the third move from now. The reward after the first move would have weight $1$. With discount factor $\gamma=0.9$, a learner gives it weight $0.9$ when evaluating it from before the first move. Which timing error caused this?
     options:
       - id: a
-        text: They included the first command as an extra step of delay.
+        text: They included the first move as an extra step of delay.
         correct: false
-        feedback: Including that command would give three factors of $0.9$, more than the learner used.
+        feedback: Including that move would give three factors of $0.9$, more than the learner used.
       - id: b
         text: They counted only one extra step of delay instead of two.
         correct: true
@@ -489,7 +489,7 @@ exercises:
         correct: false
         feedback: Transition probabilities determine the destinations; discounting controls reward weights.
       - id: b
-        text: Every reward after the next command is given zero weight.
+        text: Every reward after the next move is given zero weight.
         correct: false
         feedback: A discount factor of zero would remove these delayed rewards' weights.
       - id: c
@@ -503,7 +503,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A task specification lists the states, actions, transition probabilities, start and terminal states, and a discount factor. Which additional piece completes the MDP description?
+    prompt: A game's score for a move depends only on the starting tile, the move and the destination. Its specification already lists states, actions, next-state probabilities, start and terminal states, and a discount factor. Which additional piece gives us enough information to specify the MDP?
     options:
       - id: a
         text: A rule assigning an action to choose in each nonterminal state.
@@ -517,7 +517,7 @@ exercises:
         text: A rule assigning the reward received after each possible transition.
         correct: true
         feedback: The reward rule supplies the numerical feedback that transition probabilities alone do not describe.
-    solution: An MDP needs a reward rule as well as states, actions, transition probabilities and a discount factor.
+    solution: For this game, the fixed reward rule and the next-state probabilities together give the joint probabilities of next states and rewards.
   - id: mdpp-charger-weight
     dimension: math
     type: numeric
@@ -525,7 +525,7 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt: >-
-      A charger controller receives a reward of $8$ after its third command. The discount factor is $\gamma=0.5$, and the reward after the first command would have weight $1$. What is the weighted amount of that reward when evaluated from before its first command?
+      A puzzle game gives a bonus reward of $8$ after the third move. The discount factor is $\gamma=0.5$, and the reward after the first move would have weight $1$. What is the weighted amount of that reward when evaluated from before the first move?
     answer: 2
     tolerance: { abs: 0.001 }
     solution: The reward arrives two extra steps beyond the next reward, so its weighted amount is $0.5^2\times8=2$.
@@ -535,12 +535,12 @@ exercises:
     role: core
     difficulty: 2
     est_minutes: 4
-    prompt: "A robot can move left or right. Explain what its state must contain, how to describe where each command can lead, and how rewards are specified."
+    prompt: "You are writing an MDP for a game where the character can move left or right. Each transition gives a fixed reward. Explain what information the state needs to keep so the past adds nothing to your predictions. If a move can have different outcomes, how would the MDP show where the character might land, how likely each destination is, and what reward it earns there?"
     rubric:
       - id: state
         criterion:
-          Choose state information that, together with the action, predicts next-state and reward probabilities
-          without earlier history.
+          Explain that the state and action together must determine the probabilities of each next-state and reward pair
+          without needing earlier history.
         weight: 1
         required: true
       - id: transitions
@@ -550,11 +550,11 @@ exercises:
         weight: 1
         required: true
       - id: rewards
-        criterion: Explain assigning a numeric reward to each transition.
+        criterion: Explain that in this game, each transition has one fixed numeric reward.
         weight: 1
         required: true
-    exemplar: "Record enough state information, such as cell and battery charge, that the current state and action predict outcomes without earlier history. For each state and command, list the possible next states and probabilities adding to $1$. Assign a numeric reward to each transition."
-    solution: "Record enough state information, such as cell and battery charge, that the current state and action predict outcomes without earlier history. For each state and command, list the possible next states and probabilities adding to $1$. Assign a numeric reward to each transition."
+    exemplar: "Include enough information for the current state and action to give the chances of each next-state and reward pair without needing earlier history. This might mean tracking the current tile and the energy level if energy affects movement. For each state and action, give the possible next states and their probabilities, which must add to $1$. Pair each next state with the fixed reward for that transition."
+    solution: "Include enough information for the current state and action to give the chances of each next-state and reward pair without needing earlier history. This might mean tracking the current tile and the energy level if energy affects movement. For each state and action, give the possible next states and their probabilities, which must add to $1$. Pair each next state with the fixed reward for that transition."
   - id: mdpp-recall-task-say
     dimension: conceptual
     type: explain
@@ -565,17 +565,17 @@ exercises:
     prompt: In one or two sentences, what does a state record in a decision task, and when does a state have the Markov property?
     rubric:
       - id: situation
-        criterion: Explain that a state records the current situation, such as which cell the robot is in.
+        criterion: Explain that a state records the current situation, such as which tile the character is on.
         weight: 1
         required: true
       - id: markov
-        criterion: Explain that a state has the Markov property when the current state and action determine the probabilities of the next state and reward without earlier history.
+        criterion: Explain that a state has the Markov property when the current state and action determine the probabilities of each next-state and reward pair without needing earlier history.
         weight: 1
         required: true
       - id: battery
-        criterion: Mention that a state can need extra information, such as the battery level as well as the cell, to predict what happens next.
+        criterion: Mention that a state can need extra information, such as the character's energy level as well as its tile, to predict what happens next.
         weight: 1
-    exemplar: "A state records the current situation, such as the robot's cell. It has the Markov property when the current state and action are enough to give the probabilities of the next state and reward, so the earlier history adds nothing."
+    exemplar: "A state records the current situation, such as the game character's tile. It has the Markov property when the current state and action are enough to give the probability of each next-state and reward pair, so the earlier history adds nothing."
   - id: mdpp-recall-task-contrast
     dimension: conceptual
     type: mc
@@ -633,7 +633,7 @@ exercises:
       - id: deterministic
         criterion: Mention that a deterministic transition has one certain next state, with probability 1.
         weight: 1
-    exemplar: "A transition probability $p(s'\\mid s,a)$ is the chance of landing in next state $s'$ after taking action $a$ in state $s$. For each fixed state and action, these chances over all next states add to 1."
+    exemplar: "A transition probability $p(s'\\mid s,a)$ is the chance of landing in next state $s'$ after taking action $a$ in state $s$, adding up the chances of all rewards that can accompany $s'$. For each fixed state and action, these chances over all next states add to 1."
   - id: mdpp-recall-transitions-contrast
     dimension: conceptual
     type: mc
@@ -641,7 +641,7 @@ exercises:
     knowledge_point: mdp-transitions
     difficulty: 1
     est_minutes: 0.5
-    prompt: "From a fixed starting state, a robot's command can reach the goal for a larger reward or leave it in place for a smaller reward. You know both rewards and both outcome probabilities, and staying put is more likely. Before running any trials, how should you predict the mean reward per try from that state?"
+    prompt: "From a fixed starting tile, a game character can reach the exit for a larger reward or stay put for a smaller reward. You know both rewards and both outcome probabilities, and staying put is more likely. Before running any trials, how should you predict the mean reward per try for this move?"
     options:
       - id: a
         text: "Weight each reward by the probability of its outcome and add the results"
@@ -667,10 +667,10 @@ exercises:
     knowledge_point: mdp-transitions
     difficulty: 2
     est_minutes: 0.5
-    prompt: "A robot in cell 1 issues a command that either moves it to cell 2 for a positive reward or leaves it in cell 1 for a negative reward. Write the command's expected next reward. Use `q` for the chance of reaching cell 2, `g` for the reward in that case, and `c` for the reward for staying put, where `c` is less than zero. Type `*` for multiplication."
+    prompt: "From one fixed starting tile, a move in a game reaches the exit with probability `q` and fixed reward `g`. Its only other outcome is staying on the starting tile for a fixed reward `c`, where `c` is negative. Write the expected reward of this move. Type `*` for multiplication."
     answer: "q*g + (1-q)*c"
     variables: { q: [0.05, 0.95], g: [1, 20], c: [-5, -0.5] }
-    solution: "Weight each reward by its chance and add: $qg+(1-q)c$."
+    solution: "For this fixed state and action, the two next-state probabilities sum to $1$, so staying put has probability $1-q$. Each destination here has one fixed reward, so those same probabilities apply to the two state-and-reward pairs. Weight their rewards and add: $qg+(1-q)c$."
   - id: mdpp-recall-discount-say
     dimension: conceptual
     type: explain
@@ -699,7 +699,7 @@ exercises:
     knowledge_point: mdp-discount
     difficulty: 1
     est_minutes: 0.5
-    prompt: "In an MDP, a robot can postpone a penalty and make it count very little. Which change would make the same penalty count more even if the robot delays it?"
+    prompt: "A game agent postpones a penalty, making it count very little in its evaluation. Which change would make the same penalty count more at the same delay?"
     options:
       - id: a
         text: "Raise the discount factor $\\gamma$"
@@ -710,7 +710,7 @@ exercises:
         correct: false
         feedback: "A smaller discount factor makes the weight fall faster with delay."
       - id: c
-        text: "Change the reward rule $R$"
+        text: "Change the game's reward rule"
         correct: false
         feedback: "The reward rule sets the penalty itself. Here the penalty stays the same and only its weight changes."
       - id: d
@@ -736,17 +736,17 @@ exercises:
     difficulty: 1
     est_minutes: 0.5
     target_seconds: 30
-    prompt: A robot at a junction can go straight or turn. For either command, the next cell is one of cells 1, 2 or 3. With the straight command, it reaches cell 1 with probability $0.2$ and cell 2 with probability $0.3$. With the turn command, it reaches cell 1 with probability $0.1$ and cell 2 with probability $0.7$. What is the probability of reaching cell 3 on the straight command? Give an exact decimal.
+    prompt: At a junction in a maze game, the agent can choose straight or turn. From this junction, either action takes the character to one of three numbered tiles. Choosing straight reaches tile 1 with probability $0.2$ and tile 2 with probability $0.3$. Choosing turn reaches tile 1 with probability $0.1$ and tile 2 with probability $0.7$. What is the probability of reaching tile 3 when the agent chooses straight? Give an exact decimal.
     answer: 0.5
     tolerance: { abs: 0 }
-    solution: For the straight command, the probabilities of reaching cells 1, 2 and 3 add to 1. The chance of reaching cell 3 is $1-0.2-0.3=0.5$.
+    solution: For the straight move, the probabilities of reaching tiles 1, 2 and 3 add to 1. The chance of reaching tile 3 is $1-0.2-0.3=0.5$.
   - id: mdpp-motor-success-from-reward
     dimension: math
     type: numeric
     role: review
     difficulty: 2
     est_minutes: 1
-    prompt: A robot tries a forward command from a fixed starting cell. Its reward is $8$ points if it reaches the goal and $-2$ points if its motor fails and it stays in place. These are the only two outcomes. The expected reward for that one command is $4$ points. What is the probability it reaches the goal on that command? Give an exact decimal.
+    prompt: In an ice puzzle, a move from a fixed starting tile either reaches the exit for $8$ points or fails and leaves the character in place for $-2$ points. The expected reward for the move is $4$ points. What is the probability it reaches the exit? Give an exact decimal.
     answer: 0.6
     tolerance: { abs: 0 }
     solution: If $x$ is the probability of reaching the goal, the expected reward is $8x-2(1-x)=10x-2$. Setting it equal to $4$ gives $x=0.6$.
@@ -756,7 +756,7 @@ exercises:
     role: review
     difficulty: 3
     est_minutes: 2
-    prompt: A warehouse cart receives a penalty of $-4$ points after its first command and a penalty of $-25$ points after its third command. What value of the discount factor $\gamma$ makes the weighted amounts of the two penalties equal when evaluated from just before the first command? Give an exact decimal.
+    prompt: A puzzle game gives penalties of $-4$ points after the first move and $-25$ points after the third move. What value of the discount factor $\gamma$ makes the weighted amounts of the two penalties equal when evaluated from just before the first move? Give an exact decimal.
     answer: 0.4
     tolerance: { abs: 0 }
     solution: The first penalty has weight 1, and the third has weight $\gamma^2$ because it arrives two steps later. Solving $-25\gamma^2=-4$ with $0\le\gamma\le1$ gives $\gamma=0.4$.
