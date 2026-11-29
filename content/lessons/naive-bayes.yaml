@@ -2,6 +2,8 @@ concept: naive-bayes
 version: 1
 objective: "**Goal:** predict a class from binary features by multiplying within-class probabilities, estimate those probabilities from counts, and write the scoring rule in Python."
 recap:
+  - concept: bayes-rule
+    text: "To update a class probability after seeing a clue, multiply the starting probability of the class by the chance of the clue in that class. Divide by the overall chance of seeing the clue."
   - concept: logistic-regression
     text: "When a prediction has exactly two possible answers, their probabilities add to one. If you know one probability, subtract it from one to get the other."
 where_this_fits: |
@@ -66,7 +68,7 @@ knowledge_points:
       ]
   - id: nb-score-classes
     title: "Choose the most likely class"
-    key_prereqs: [probability-basics]
+    key_prereqs: [bayes-rule, probability-basics]
     tldr: |
       - Each class starts with a probability before we look at the email.
       - Multiply that starting probability by the chance of seeing the clues in that class.
@@ -125,7 +127,7 @@ knowledge_points:
     explain: |
       ### Counting labelled emails
 
-      To learn probabilities, use training emails that come with their correct classes. This is **labelled data**. Estimate a class prior by dividing the number of emails in that class by the number of emails overall. To estimate the chance of finding a word in a class, divide the number of emails with the word in that class by the total for that class.
+      To learn probabilities, use training emails that come with their correct classes. This is **labelled data**. Use a training set with at least one email in each class. Estimate a class prior by dividing the number of emails in that class by the number of emails overall. To estimate the chance of finding a word in a class, divide the number of emails with the word in that class by the total for that class.
 
       ### What happens when a count is zero
 
