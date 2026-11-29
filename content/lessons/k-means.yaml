@@ -275,8 +275,8 @@ knowledge_points:
       ]
 final: km-explain
 summary: |
-  - K-means seeks to minimise distortion, the total squared distance from each point to its own group centre.
-  - One round assigns every point to its nearest centre and then moves each centre to its group's mean. Each group needs at least one point for the mean to exist.
+  - K-means seeks to minimise distortion $J(c,\mu)=\sum_{i=1}^{n}\|x_i-\mu_{c_i}\|_2^2$, the total squared distance from each point to its own group centre.
+  - One round assigns every point to its nearest centre and then moves each centre $j$ to its group's mean $\mu_j=\frac{1}{|C_j|}\sum_{i\in C_j}x_i$. Each group needs at least one point for the mean to exist.
   - When assignments stay the same, the means stay the same too. Compare runs from different initial centres and keep the one with the lowest distortion.
 
   **Next:** Principal component analysis finds directions that capture variation in numerical data.
