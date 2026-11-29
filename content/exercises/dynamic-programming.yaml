@@ -38,7 +38,7 @@ exercises:
         correct: false
         feedback: An initial estimate of zero can change. The policy's choice determines whether that entry is used.
       - id: c
-        text: Evaluation uses the reward table without reading any next-state values.
+        text: Evaluation uses only immediate rewards, without reading any next-state values.
         correct: false
         feedback: Evaluation reads the values of the next states the policy can reach. Here Done stays at zero.
     solution: Publishing is the only action taken at Draft under this policy, so only its outcome is used.
@@ -114,11 +114,11 @@ exercises:
     prompt: Which action scores does greedy policy improvement compare after evaluating a fixed policy?
     options:
       - id: a
-        text: The return from each first action followed by the old policy.
+        text: The expected return from taking each action once and then following the old policy.
         correct: true
         feedback: Improvement uses the evaluated policy for the part after the first action.
       - id: b
-        text: The return from each first action followed by the new policy.
+        text: The expected return from taking each action once and then following the new policy.
         correct: false
         feedback: The new policy is what this comparison is being used to choose.
       - id: c
