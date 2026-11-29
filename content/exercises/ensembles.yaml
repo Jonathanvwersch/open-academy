@@ -97,7 +97,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: "Four bagged trees predict 6, 10, 12 and 20 minutes for one database job, respectively. The first and second trees happened to use the same bootstrap sample, but they made different splits when breaking ties. What is the ensemble prediction in minutes?"
+    prompt: "Four bagged trees predict 6, 10, 12 and 20 minutes for one database job, respectively. One training row was used by both of the first two trees. What is the ensemble prediction in minutes?"
     answer: 12
     tolerance: { abs: 0 }
     solution: "Every tree contributes. The mean is $(6+10+12+20)/4=12$ minutes."
@@ -316,7 +316,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: "A forest has eight features and draws two distinct features uniformly for each split. What is the probability that file size is excluded at a given split? Give a fraction or decimal."
+    prompt: "At each split, a forest draws two of its eight features. Every pair is equally likely. What is the probability that file size is excluded at a given split? Give a fraction or decimal."
     answer: 0.75
     tolerance: { abs: 0 }
     solution: "File size is a candidate with probability $2/8$. Its chance of being excluded is $1-2/8=3/4$."
@@ -350,7 +350,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 1
-    prompt: "A forest draws two distinct candidate features uniformly from four at each split. The draws at two different splits are independent. What is the probability that both draws exclude the feature message length? Give a fraction or decimal."
+    prompt: "At each split, a forest draws two of its four features. Every pair is equally likely, and the draws at different splits are independent. What is the probability that neither of two splits draws message length? Give a fraction or decimal."
     answer: 0.25
     tolerance: { abs: 0 }
     solution: "The chance of exclusion is $1-2/4=1/2$ at each split. Multiply the chances to get $1/4$."
@@ -502,7 +502,10 @@ exercises:
     role: core
     difficulty: 1
     est_minutes: 1
-    prompt: "How does bagging build and combine regression trees, what does a random forest change when fitting a split, and what does a new tree learn to predict in squared-error boosting?"
+    prompt: |
+      - How does bagging train regression trees and combine their predictions?
+      - What does a random forest change at each split?
+      - What does the next tree learn to predict in squared-error boosting?
     rubric:
       - id: part-1
         criterion: "Explain that bagging fits a tree on each bootstrap sample and averages the trees' regression predictions."
@@ -677,7 +680,7 @@ exercises:
     role: recall
     difficulty: 1
     est_minutes: 0.5
-    prompt: "At a random forest split there are $p$ total features, and $m$ distinct candidates are drawn uniformly. Type a formula in $p$ and $m$ for the probability that one particular feature is excluded. Use `/` for division."
+    prompt: "At a random forest split there are $p$ total features. The tree draws $m$ distinct candidates, with every set of that size equally likely. Type a formula in $p$ and $m$ for the probability that one particular feature is excluded. Use `/` for division."
     knowledge_point: ens-forest
     answer: "1-m/p"
     variables:
@@ -753,9 +756,9 @@ exercises:
         text: "High variance across training samples."
         correct: true
       - id: b
-        text: "High target noise for this input."
+        text: "Consistent underprediction for this input."
         correct: false
-        feedback: "Sensitivity to training can occur with or without target noise."
+        feedback: "We would need the target to tell whether predictions are usually below it."
       - id: c
         text: "A small average prediction error."
         correct: false
@@ -795,10 +798,10 @@ exercises:
     role: review
     difficulty: 2
     est_minutes: 1
-    prompt: "A bagged regression model ranks file count first by mean decrease in the sum of squared errors. What has the model measured?"
+    prompt: "A bagged regression model uses its trees' splits to measure feature importance and ranks file count first. What does this ranking tell you?"
     options:
       - id: a
-        text: "File count led the features in average training error reduction from their splits."
+        text: "File count's splits gave the largest average reduction in squared training error."
         correct: true
       - id: b
         text: "File count led the features in number of splits across the trees."
@@ -839,7 +842,7 @@ exercises:
     role: review
     difficulty: 3
     est_minutes: 1
-    prompt: "A bagged build-failure classifier uses elapsed test time at the top of almost every tree. Its trees tend to make the same mistakes. What change most directly gives other features a chance at each split?"
+    prompt: "Almost every tree in a bagged build-failure classifier uses elapsed test time for its first split. The trees tend to make the same mistakes. What change most directly gives other features a chance at each split?"
     options:
       - id: a
         text: "Fit more bagged trees with all features eligible."
