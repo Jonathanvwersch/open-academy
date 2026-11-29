@@ -1,0 +1,261 @@
+concept: svm
+version: 1
+objective: |
+  **Goal:** use scores and distances to explain how a linear SVM chooses a boundary, and calculate how a soft margin trades width against training violations.
+recap:
+  - concept: logistic-regression
+    text: "A classifier can start with a score that multiplies each input by its weight, adds the products, and adds a bias. Logistic regression turns that score into a probability with the sigmoid."
+where_this_fits: |
+  ### What is a support vector machine?
+
+  A **support vector machine** (SVM) is a classifier that learns a decision boundary by aiming for a wide gap between two classes. We call the boundary linear if it divides a two-feature plot with a straight line. The predicted class changes across that line.
+
+  Both logistic regression and a linear SVM can use a straight line. The SVM's training rule explicitly rewards a line with more room around it, so an example farther from the line can change more before its prediction flips. If the two classes overlap in the plot, the SVM can still train by counting examples that fall inside the gap toward its loss.
+knowledge_points:
+  - id: svm-score-distance
+    key_prereqs: [logistic-regression, vectors]
+    title: Find the distance to the boundary
+    tldr: |
+      - The decision boundary is where the model's score is zero.
+      - Multiplying the score by the true label tells us whether the input is on the correct side.
+      - Divide that product by the length of the weight vector to get a distance that is positive on the correct side and negative on the wrong side.
+    explain: |
+      ### Which class does the score predict?
+
+      Like logistic regression, a linear SVM begins with a weighted score.
+
+      $$z(\mathbf x)=\mathbf w\cdot\mathbf x+b.$$
+
+      Here $\mathbf x$ is the input vector, $\mathbf w$ holds the weights, and $b$ is the bias. The **decision boundary** is where the score is zero. We predict $-1$ for a negative score and $+1$ otherwise.
+
+      ### From scores to distances
+
+      The **functional margin** uses the score function. Multiply its output by the true label $y$, which is $+1$ or $-1$. If the label and score agree in sign, the product is positive.
+
+      $$m=y\,z(\mathbf x).$$
+
+      For example, label $-1$ and score $-2$ give $(-1)\times(-2)=2$. A negative margin means the point is on the wrong side. A margin of zero puts it on the boundary.
+
+      The **geometric margin** is the shortest distance to the boundary, given the sign of the functional margin. This path is at right angles to the boundary. All-zero weights give a constant score with no separating line. With a nonzero weight vector,
+
+      $$d=\frac{m}{\|\mathbf w\|}.$$
+
+      A move along the boundary leaves the score unchanged, so its dot product with the weights is zero. Its projection onto the weight vector is zero, so the two directions meet at right angles. The shortest path follows the weights or their reverse. One unit along the weights has dot product $\|\mathbf w\|\times1$, so dividing by $\|\mathbf w\|$ converts score units to distance.
+
+      We can double the weights and bias without moving the line. The functional margin and weight length both double, leaving their ratio unchanged. We'll use this freedom to compare lines in the next step.
+
+      ### A line for support tickets
+
+      A support ticket is a request for help. Let $x_1$ count phrases flagged for review, such as “account locked,” and let $x_2$ count replies. Label $+1$ means the ticket needs a specialist, so we escalate it. Label $-1$ means it stays in the standard queue.
+
+      With weights $(2,0)$ and bias $-8$, four flagged phrases give score zero. The reply count has weight zero, so it makes no difference to the score. The diagram marks the shortest path for a ticket with seven flagged phrases and two replies.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 215" aria-label="A ticket that needs escalation has seven flagged phrases and two replies. Moving horizontally to four flagged phrases reaches the vertical decision boundary.">
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
+      <path d="M50 15 V166 H330" fill="#171717" fill-opacity="0" stroke="#737373"/>
+      <path d="M186 38 V166" stroke="#737373" stroke-width="2"/>
+      <path d="M50 102 H186 M288 102 V166" stroke="#d4d4d4" stroke-dasharray="4 4"/>
+      <path d="M186 102 H288 M194 102 V94 H186" fill="#171717" fill-opacity="0" stroke="#f59e0b" stroke-width="2"/>
+      <circle cx="288" cy="102" r="5" fill="#3b82f6"/>
+      <text x="186" y="29" text-anchor="middle">Boundary</text>
+      <text x="288" y="87" text-anchor="middle">Ticket (+1)</text>
+      <text x="237" y="124" text-anchor="middle">Distance</text>
+      <text x="39" y="107" text-anchor="end">2</text>
+      <text x="16" y="82" text-anchor="middle" transform="rotate(-90 16 82)">Thread replies</text>
+      <text x="186" y="184" text-anchor="middle">4</text>
+      <text x="288" y="184" text-anchor="middle">7</text>
+      <text x="190" y="205" text-anchor="middle">Flagged phrases</text>
+      </g>
+      </svg>
+      ```
+    worked: |
+      Let's find the geometric margin for $\mathbf x=(7,2)$, an escalation ticket with true label $y=+1$.
+
+      1. **Find the score.** Each feature contributes its count times its weight.
+
+         $$z(\mathbf x)=2\times7+0\times2-8=6.$$
+
+      2. **Find the functional margin.** The label and score are both positive, as we expect for an escalation ticket on the correct side.
+
+         $$m=(+1)\times6=6.$$
+
+      3. **Convert to distance.** The weight vector $(2,0)$ has length $2$.
+
+         $$d=\frac{6}{2}=3.$$
+
+      The ticket lies on the correct side, three units away along the flagged-phrase axis. For a new ticket with three flagged phrases, the same score rule gives $2\times3-8=-2$, so the model predicts the standard queue.
+    problems:
+      - svm-score-basics
+      - svm-score-self
+      - svm-score-distance-template
+      - svm-score-rescale
+      - svm-score-wrong-side
+      - svm-score-transfer
+  - id: svm-hard-margin
+    key_prereqs: [logistic-regression, vectors]
+    title: Leave the widest gap
+    tldr: |
+      - Several boundaries can get all the training labels right.
+      - The nearest training example sets how much space we can leave on both sides.
+      - The model picks the widest gap that keeps every example on its correct side.
+    explain: |
+      ### Which line leaves more room?
+
+      A **hard-margin SVM** chooses the separating boundary with the largest **margin**, the perpendicular distance to the nearest training example. “Hard” means that every example must be strictly on its correct side. We measure the gap with a band centered on the line so its width reflects the room available on both sides. The nearest point sets how far from the line we can place each edge of that band.
+
+      Tickets at $(1,1)$ and $(2,2)$ stay in the standard queue. Tickets at $(6,2)$ and $(7,3)$ need escalation. The solid line at four flagged phrases separates them. The dashed lines show the edges two units away. If we moved the boundary to three flagged phrases, $(2,2)$ would leave only one unit of room, so the whole band would have to be narrower.
+
+      The **support vectors** of a hard-margin SVM are the training vectors at the gap's edges. Here the vectors are pairs of ticket counts. Rings mark the two that set the size of the gap.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 248" aria-label="Four tickets are plotted by flagged phrases and thread replies. A vertical boundary at four lies midway between dashed margin edges at two and six, where the two ringed support vectors sit.">
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
+      <path d="M50 63 V180 H330" fill="#171717" fill-opacity="0" stroke="#737373"/>
+      <path d="M118 63 V180 M254 63 V180" stroke="#737373" stroke-dasharray="5 4"/>
+      <path d="M186 63 V180" stroke="#737373" stroke-width="2"/>
+      <path d="M118 77 H186 M118 73 V81 M186 73 V81" fill="#171717" fill-opacity="0" stroke="#f59e0b" stroke-width="2"/>
+      <circle cx="84" cy="148" r="5" fill="#ef4444"/>
+      <circle cx="118" cy="116" r="5" fill="#ef4444"/>
+      <circle cx="254" cy="116" r="5" fill="#3b82f6"/>
+      <circle cx="288" cy="84" r="5" fill="#3b82f6"/>
+      <circle cx="118" cy="116" r="10" fill="#171717" fill-opacity="0" stroke="#171717"/>
+      <circle cx="254" cy="116" r="10" fill="#171717" fill-opacity="0" stroke="#171717"/>
+      <text x="118" y="54" text-anchor="middle">Edge</text>
+      <text x="186" y="54" text-anchor="middle">Boundary</text>
+      <text x="254" y="54" text-anchor="middle">Edge</text>
+      <text x="152" y="97" text-anchor="middle">Margin</text>
+      <text x="39" y="121" text-anchor="end">2</text>
+      <text x="16" y="123" text-anchor="middle" transform="rotate(-90 16 123)">Thread replies</text>
+      <text x="118" y="197" text-anchor="middle">2</text>
+      <text x="186" y="197" text-anchor="middle">4</text>
+      <text x="254" y="197" text-anchor="middle">6</text>
+      <text x="190" y="218" text-anchor="middle">Flagged phrases</text>
+      <text x="107" y="22" text-anchor="middle" fill="#ef4444">Standard (−1)</text>
+      <text x="250" y="22" text-anchor="middle" fill="#3b82f6">Escalate (+1)</text>
+      <text x="190" y="240" text-anchor="middle">Rings show the support vectors</text>
+      </g>
+      </svg>
+      ```
+
+      ### A rule for choosing weights
+
+      The same line can have many score scales because we can multiply both the weights and bias by the same positive number. To compare weight lengths fairly, we fix the scale so the nearest ticket has functional margin $1$. Thus $m_i\ge1$ for each training ticket $i$, where $m_i$ is its functional margin.
+
+      That nearest ticket's distance is $1/\|\mathbf w\|$. At this distance on either side, the score differs from zero by exactly $1$, so the edges have scores $+1$ and $-1$. Shorter weights give a wider gap at this scale. Squaring the length and multiplying by one half keep the same order. The requirement $m_i\ge1$ is a **constraint** every candidate must meet.
+
+      $$\text{Minimize } \tfrac12\|\mathbf w\|^2 \quad \text{with } m_i\ge1\text{ for all }i.$$
+
+      ### When no line separates the classes
+
+      Two tickets can have identical features and opposite labels. Their scores must match, so no boundary can put them strictly on opposite sides. The hard-margin requirements cannot both hold. We can handle this case by charging for violations, which is the next step.
+    worked: |
+      Let's find the hard-margin boundary for the four tickets in the diagram.
+
+      1. **Find a limit on the margin.** Join $(2,2)$ and $(6,2)$ with a horizontal segment. It is four units long because the reply counts match. The line must cross this segment to put the tickets on opposite sides. Wherever it crosses, the two distances along the segment add to four, so the smaller is at most two. The shortest path from that ticket to the line can only be as long or shorter.
+
+         $$\frac{6-2}{2}=2.$$
+
+      2. **Try a vertical line halfway between them.** The perpendicular distance to this line is two units for each of those tickets. The other two have one or seven flagged phrases, so each is three units away.
+
+         $$x_1=\frac{2+6}{2}=4.$$
+
+      3. **Give the nearest tickets functional margin one.** A phrase weight of $1/2$ changes the score by one over two units. We give replies weight zero because the line is vertical, and set the bias to $-2$ so four phrases score zero. Then six phrases score $+1$ and two score $-1$.
+
+         $$z(\mathbf x)=\frac{x_1-4}{2}.$$
+
+      No separating line can leave more than two units on both sides. This line leaves exactly two, with the tickets at two and six flagged phrases as its support vectors.
+    problems:
+      - svm-hard-basics
+      - svm-hard-self
+      - svm-hard-gap-template
+      - svm-hard-feasibility
+      - svm-hard-width
+      - svm-hard-transfer
+  - id: svm-soft-margin
+    key_prereqs: [logistic-regression]
+    title: Allow points inside the gap
+    tldr: |
+      - Overlapping classes can make perfect separation impossible.
+      - An example can be on the correct side and still sit inside the gap.
+      - Training can allow this by charging for how far each example falls short of its class's edge.
+      - That cost lets the model trade a wider gap against smaller penalties.
+    explain: |
+      ### A price for falling short
+
+      The **hinge loss** for a training example measures how much its functional margin $m$ falls below $1$. Once $m$ reaches $1$ or more, the loss is zero.
+
+      $$L=\max(0,1-m).$$
+
+      The maximum picks the larger number. The graph bends like a hinge at $m=1$. A ticket reaches its class's edge there, and the loss stops decreasing.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 212" aria-label="The loss falls from two to zero as the functional margin rises from minus one to one. It stays zero from there on.">
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
+      <path d="M49 22 V153 H331" fill="#171717" fill-opacity="0" stroke="#737373"/>
+      <path d="M49 55 H80 M49 104 H155 M80 55 V153 M155 104 V153" fill="#171717" fill-opacity="0" stroke="#d4d4d4" stroke-dasharray="4 4"/>
+      <path d="M80 55 L230 153 H305" fill="#171717" fill-opacity="0" stroke="#10b981" stroke-width="3"/>
+      <text x="39" y="60" text-anchor="end">2</text>
+      <text x="39" y="109" text-anchor="end">1</text>
+      <text x="39" y="158" text-anchor="end">0</text>
+      <text x="80" y="174" text-anchor="middle">−1</text>
+      <text x="155" y="174" text-anchor="middle">0</text>
+      <text x="230" y="174" text-anchor="middle">1</text>
+      <text x="305" y="174" text-anchor="middle">2</text>
+      <text x="190" y="198" text-anchor="middle">Functional margin</text>
+      <text x="14" y="89" text-anchor="middle" transform="rotate(-90 14 89)">Hinge loss</text>
+      </g>
+      </svg>
+      ```
+
+      - A ticket with $m=2$ is beyond its edge and pays zero loss.
+      - A ticket with $m=0.5$ is on the correct side but inside the gap, so it still pays a loss.
+      - A ticket with $m=-1$ is on the wrong side and pays a loss greater than $1$.
+
+      ### Balance gap width against hinge loss
+
+      A **soft-margin SVM** chooses weights $\mathbf w$ and bias $b$ by minimizing a cost with two parts. The first is half the squared weight length. The second is the sum of the training examples' hinge losses $L_i$, multiplied by a positive number $C$ that we set before training. We call this cost the **training objective**.
+
+      $$J=\tfrac12\|\mathbf w\|^2+C\sum_i L_i.$$
+
+      With a nonzero weight vector, each edge is $1/\|\mathbf w\|$ from the boundary, so shorter weights leave a wider gap. A larger $C$ makes shortfalls more costly relative to the weight term. We can try different settings of $C$ and compare their predictions on data held out from training.
+
+    worked: |
+      Add a ticket that should stay in the standard queue, with six flagged phrases and two replies. It has the same features as a ticket for escalation. Let's use the previous score rule $z(\mathbf x)=(x_1-4)/2$ for both tickets.
+
+      1. **Find the shared score.** The two tickets have identical inputs.
+
+         $$z(\mathbf x)=\frac{6-4}{2}=1.$$
+
+      2. **Find the loss on the escalation ticket.** Its label $+1$ times the shared score gives functional margin $1$, so it reaches its own edge.
+
+         $$L_{\text{escalate}}=\max(0,1-(+1)\times1)=0.$$
+
+      3. **Find the loss on the standard ticket.** Its true label is $-1$, so that same score puts it on the wrong side.
+
+         $$L_{\text{standard}}=\max(0,1-(-1)\times1)=2.$$
+
+      4. **Compare with a wider gap.** The first rule has weight $1/2$, so its weight cost is $\tfrac12(1/2)^2=1/8$. The four original tickets reach or pass their edges, so total hinge loss is $2$. Try $z(\mathbf x)=(x_1-5)/4$ instead. The weight falls to $1/4$, with cost $1/32$. The five hinge losses, in the order $(1,1)$, $(2,2)$, the two escalation tickets, and the new ticket, add up to
+
+         $$0+\tfrac14+\tfrac34+\tfrac12+\tfrac54=\tfrac{11}{4}.$$
+
+      | Setting | First rule | Wider rule |
+      | --- | --- | --- |
+      | $C=1/16$ | $1/4$ | $13/64$ |
+      | $C=1/4$ | $5/8$ | $23/32$ |
+
+      For example, the first total in the table is $1/8+(1/16)\times2=1/4$. At that value of $C$, the wider rule wins because of its smaller weight cost. At $C=1/4$, the first rule wins because its hinge loss is smaller.
+    problems:
+      - svm-soft-basics
+      - svm-soft-self
+      - svm-soft-hinge-template
+      - svm-soft-c-tradeoff
+      - svm-soft-inside
+      - svm-soft-transfer
+final: svm-explain-boundary
+summary: |
+  - A linear SVM classifies by the sign of $z(\mathbf x)=\mathbf w\cdot\mathbf x+b$. On labeled data, $m=y\,z(\mathbf x)$ becomes a signed distance when we divide it by $\|\mathbf w\|$.
+  - A hard-margin SVM maximizes the smallest distance to the training examples while separating the classes. In the ticket example, the support vectors sit at the edges of the gap.
+  - A soft-margin SVM minimizes $\tfrac12\|\mathbf w\|^2+C\sum_i L_i$, where each $L_i=\max(0,1-m_i)$ charges for a shortfall below $1$.
+
+  **Next:** In Kernels, we'll see how changing the features can turn a straight boundary into a curved one in the original inputs.

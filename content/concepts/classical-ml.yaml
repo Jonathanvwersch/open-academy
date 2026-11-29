@@ -323,14 +323,28 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math]
     prereqs: [{ id: logistic-regression }, { id: convex-optimization }]
+    encompassings:
+      [
+        { id: logistic-regression, weight: 0.05 },
+        { id: convex-optimization, weight: 0 },
+        { id: vectors, weight: 0.04 },
+      ]
     objectives:
       [
         {
-          text: "Explain how support vectors determine a maximum-margin boundary",
+          text: "Explain how the nearest training examples set a hard-margin boundary",
+          dimension: conceptual,
+        },
+        {
+          text: "Calculate signed margins and hinge losses for a linear classifier",
+          dimension: math,
+        },
+        {
+          text: "Explain how the soft-margin penalty balances width and margin violations",
           dimension: conceptual,
         },
       ]
-    status: stub
+    status: authored
   - id: kernels
     title: Kernels
     description: Comparing examples through inner products in an implicit feature space.

@@ -91,6 +91,25 @@ terms:
   - { id: phi, label: "φ activation", match: ['\\phi', '\\varphi'], introduced_by: [perceptron] }
   - { id: hyperplane, label: "hyperplane", match: ["hyperplane"], introduced_by: [perceptron] }
   - {
+      id: svm-margins,
+      label: "functional and geometric margins",
+      match: ['\b(?:functional|geometric) margins?\b'],
+      introduced_by: [svm],
+    }
+  - {
+      id: svm-support-vectors,
+      label: "support vectors",
+      match: ['\bsupport vectors?\b(?! machines?)'],
+      introduced_by: [svm],
+    }
+  - {
+      id: svm-margin-rules,
+      label: "hard-margin and soft-margin SVMs",
+      match: ['\b(?:hard|soft)-margin SVMs?\b'],
+      introduced_by: [svm],
+    }
+  - { id: hinge-loss, label: "hinge loss", match: ['\bhinge loss(?:es)?\b'], introduced_by: [svm] }
+  - {
       id: sigmoid,
       label: "sigmoid σ",
       match: ["sigmoid"],
