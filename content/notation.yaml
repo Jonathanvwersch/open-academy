@@ -42,6 +42,12 @@ terms:
       match: ['\\det\b'],
       introduced_by: [determinants],
     }
+  - {
+      id: discriminant,
+      label: "quadratic discriminant",
+      match: ['\bdiscriminants?\b'],
+      introduced_by: [eigen-svd],
+    }
   - { id: limit, label: "limit notation", match: ['\\lim'], introduced_by: [derivatives] }
   - {
       id: exp,
