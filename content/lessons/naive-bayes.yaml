@@ -221,6 +221,7 @@ knowledge_points:
           print("inbox")
       else:
           print("tie")
+      # Output: spam
       ```
 
       In `class_score`, each pass through the loop takes the next number from `chances_of_one` and names it `p_present`. This is the chance of finding the current word in that class. The program prints `spam` because its score is higher.
