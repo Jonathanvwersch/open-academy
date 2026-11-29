@@ -1,0 +1,365 @@
+concept: continuous-actions
+version: 1
+objective: |
+  **Goal:** parameterise a continuous-action policy as a Gaussian over real-valued actions, sample actions and compute their log-density, derive and apply the policy-gradient updates for both mean and log standard deviation, and handle multi-dimensional actions and practical limits.
+recap:
+  - concept: policy-gradients
+    text: "Policy gradients update parameters $\\theta$ by gradient ascent, $\\theta_{\\text{new}}=\\theta+\\eta(G-b)\\nabla_\\theta\\ln\\pi_\\theta(a\\mid s)$, where $G$ is the return, $\\eta$ is the learning rate, and $b$ is a baseline that cuts noise."
+  - concept: gaussian-distribution
+    text: "A Gaussian distribution with mean $\\mu$ and standard deviation $\\sigma>0$ has density $f(x)=\\frac{1}{\\sigma\\sqrt{2\\pi}}e^{-(x-\\mu)^2/(2\\sigma^2)}$. Density is curve height, area over an interval gives probability, and $\\sigma$ sets the bell's width."
+where_this_fits: |
+  ### What is a Gaussian policy?
+
+  A Gaussian policy is a stochastic policy $\pi_\theta(a\mid s)$ that maps each state $s$ to a normal probability density over real-valued actions $a$, using a parameterised mean $\mu_\theta(s)$ and a positive standard deviation $\sigma_\theta(s)$.
+
+  In our policy-gradients lesson, the agent chose from a small list of discrete moves and assigned a separate probability to each one. Many software and AI decisions take continuous values instead, such as adjusting a server's request-rate cap, setting a bid amount, or choosing a cache budget. There are infinitely many real numbers, so we cannot list a probability for every action. A Gaussian policy outputs the centre and spread of a bell curve and draws actions from it, giving a smooth density whose logarithm REINFORCE can differentiate.
+knowledge_points:
+  - id: ca-gaussian-policy
+    key_prereqs: [gaussian-distribution, linear-regression, policy-gradients]
+    title: "Turn state features into a bell"
+    tldr: |
+      - A continuous action can be any real number, so a policy outputs a bell curve instead of a list of probabilities.
+      - The policy computes a mean from the state and exponentiates an unconstrained spread parameter so the standard deviation stays positive.
+      - To act, we draw unit normal noise, scale it by the spread, and shift it by the mean.
+    explain: |
+      ### From discrete moves to real numbers
+
+      Suppose our RL agent is a software controller that adjusts a server's request-rate cap each minute based on a scalar load score $x$ (how far traffic exceeds its baseline). A positive action $a$ raises the cap and a negative action $a$ lowers it. Because $a$ can be any real number, the policy cannot list a separate probability for every action.
+
+      Instead, a **Gaussian policy** maps each state $s$ and parameter vector $\theta=(\theta_\mu,\theta_\sigma)$ to a normal probability density over real-valued actions:
+
+      $$\pi_\theta(a\mid s)=\frac{1}{\sigma_\theta(s)\sqrt{2\pi}}\exp\!\left(-\frac{(a-\mu_\theta(s))^2}{2\sigma_\theta(s)^2}\right).$$
+
+      Here $\mu_\theta(s)$ is the mean action and $\sigma_\theta(s)>0$ is the standard deviation. For our server controller, we use a linear mean $\mu_\theta(x)=\theta_\mu x$.
+
+      ### Keeping the spread positive
+
+      Gradient ascent can push a parameter to any real number, including zero or negative values, while a standard deviation must stay strictly positive. So we store the **log standard deviation** $\theta_\sigma$ and recover the spread by exponentiating:
+
+      $$\sigma=e^{\theta_\sigma}.$$
+
+      Every real $\theta_\sigma$ gives $\sigma>0$. Here $\theta_\sigma$ is one shared number across all states. When a controller has several state features in a vector $x_\sigma(s)$ and needs exploration to vary by state, $\theta_\sigma$ can be a matching weight vector, giving $\sigma_\theta(s)=e^{\theta_\sigma^\top x_\sigma(s)}$.
+
+      ### Sampling an action
+
+      To pick an action, we draw a **standard normal** noise value $\varepsilon$ (mean $0$, standard deviation $1$) and scale and shift it:
+
+      $$a=\mu+\sigma\,\varepsilon.$$
+
+      The picture shows two policies at $x=2$ with $\theta_\mu=2$, so both centre at $\mu=4$. The blue curve has $\theta_\sigma=0$ ($\sigma=1$) and the orange curve has $\sigma=2$. With the same draw $\varepsilon=1$, the narrower bell lands at $a=5$ while the wider bell lands at $a=6$. Larger $\sigma$ explores more broadly; smaller $\sigma$ concentrates actions near $\mu$.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290" aria-label="Two Gaussian policy density curves centred at mean 4. The blue curve has standard deviation 1 with peak near 0.40, and the orange curve has standard deviation 2 with peak near 0.20. For noise epsilon equals 1, the blue policy samples action 5 and the orange policy samples action 6.">
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
+      <path d="M60 240 H590 M60 240 V35" stroke="#d4d4d4" stroke-width="1.5"/>
+      <path d="M320 240 V45" stroke="#737373" stroke-dasharray="4 4"/>
+      <path d="M60.0 240.0 L68.7 240.0 L77.3 240.0 L86.0 240.0 L94.7 240.0 L103.3 240.0 L112.0 240.0 L120.7 240.0 L129.3 240.0 L138.0 240.0 L146.7 239.9 L155.3 239.9 L164.0 239.7 L172.7 239.5 L181.3 238.9 L190.0 238.0 L198.7 236.5 L207.3 234.0 L216.0 230.0 L224.7 224.2 L233.3 216.0 L242.0 204.9 L250.7 190.7 L259.3 173.5 L268.0 153.7 L276.7 132.5 L285.3 111.2 L294.0 91.9 L302.7 76.3 L311.3 66.2 L320.0 62.7 L328.7 66.2 L337.3 76.3 L346.0 91.9 L354.7 111.2 L363.3 132.5 L372.0 153.7 L380.7 173.5 L389.3 190.7 L398.0 204.9 L406.7 216.0 L415.3 224.2 L424.0 230.0 L432.7 234.0 L441.3 236.5 L450.0 238.0 L458.7 238.9 L467.3 239.5 L476.0 239.7 L484.7 239.9 L493.3 239.9 L502.0 240.0 L510.7 240.0 L519.3 240.0 L528.0 240.0 L536.7 240.0 L545.3 240.0 L554.0 240.0 L562.7 240.0 L571.3 240.0 L580.0 240.0" fill="#ffffff" fill-opacity="0" stroke="#3b82f6" stroke-width="2.5"/>
+      <path d="M60.0 239.0 L68.7 238.7 L77.3 238.2 L86.0 237.7 L94.7 237.0 L103.3 236.1 L112.0 235.0 L120.7 233.7 L129.3 232.1 L138.0 230.2 L146.7 228.0 L155.3 225.4 L164.0 222.5 L172.7 219.1 L181.3 215.4 L190.0 211.2 L198.7 206.7 L207.3 201.9 L216.0 196.8 L224.7 191.6 L233.3 186.2 L242.0 180.9 L250.7 175.6 L259.3 170.6 L268.0 166.0 L276.7 161.8 L285.3 158.2 L294.0 155.2 L302.7 153.1 L311.3 151.8 L320.0 151.3 L328.7 151.8 L337.3 153.1 L346.0 155.2 L354.7 158.2 L363.3 161.8 L372.0 166.0 L380.7 170.6 L389.3 175.6 L398.0 180.9 L406.7 186.2 L415.3 191.6 L424.0 196.8 L432.7 201.9 L441.3 206.7 L450.0 211.2 L458.7 215.4 L467.3 219.1 L476.0 222.5 L484.7 225.4 L493.3 228.0 L502.0 230.2 L510.7 232.1 L519.3 233.7 L528.0 235.0 L536.7 236.1 L545.3 237.0 L554.0 237.7 L562.7 238.2 L571.3 238.7 L580.0 239.0" fill="#ffffff" fill-opacity="0" stroke="#f59e0b" stroke-width="2.5"/>
+      <circle cx="363.3" cy="132.5" r="4.5" fill="#3b82f6"/>
+      <circle cx="406.7" cy="186.2" r="4.5" fill="#f59e0b"/>
+      <text x="72" y="30">density π(a | s)</text>
+      <text x="320" y="55" text-anchor="middle" fill="#737373">μ = 4</text>
+      <text x="374" y="128" fill="#3b82f6">σ = 1, a = 5 (ε = 1)</text>
+      <text x="418" y="182" fill="#f59e0b">σ = 2, a = 6 (ε = 1)</text>
+      <text x="52" y="67" text-anchor="end" fill="#737373">0.4</text>
+      <text x="52" y="156" text-anchor="end" fill="#737373">0.2</text>
+      <text x="52" y="244" text-anchor="end" fill="#737373">0</text>
+      <text x="60" y="262" text-anchor="middle" fill="#737373">−2</text>
+      <text x="146.7" y="262" text-anchor="middle" fill="#737373">0</text>
+      <text x="233.3" y="262" text-anchor="middle" fill="#737373">2</text>
+      <text x="320" y="262" text-anchor="middle" fill="#737373">4</text>
+      <text x="406.7" y="262" text-anchor="middle" fill="#737373">6</text>
+      <text x="493.3" y="262" text-anchor="middle" fill="#737373">8</text>
+      <text x="580" y="262" text-anchor="middle" fill="#737373">10</text>
+      <text x="320" y="284" text-anchor="middle" fill="#737373">action a</text>
+      </g>
+      </svg>
+      ```
+
+      Be careful not to read $\pi_\theta(a\mid s)$ as a probability. Because it is a density (curve height), it can exceed $1$ when $\sigma$ is very small, while the total area under the curve stays $1$.
+    worked: |
+      Let's sample one action and evaluate its density for our server controller at load score $x=2$, with $\theta_\mu=2$, $\theta_\sigma=0$, and noise draw $\varepsilon=1.5$.
+
+      1. **Compute the mean.** Multiply the state feature by $\theta_\mu$.
+         $$\mu=\theta_\mu x=2\times2=4.$$
+
+      2. **Compute the standard deviation.** Exponentiate the log standard deviation $\theta_\sigma=0$.
+         $$\sigma=e^0=1.$$
+
+      3. **Sample the action.** Shift and scale the standard normal draw $\varepsilon=1.5$.
+         $$a=\mu+\sigma\,\varepsilon=4+1\times1.5=5.5.$$
+
+      4. **Evaluate the Gaussian density at $a=5.5$.** Substitute $a=5.5$, $\mu=4$, and $\sigma=1$ into the density formula.
+         $$\pi_\theta(5.5\mid x=2)=\frac{1}{1\times\sqrt{2\pi}}e^{-(5.5-4)^2/(2\times1^2)}=\frac{e^{-1.125}}{\sqrt{2\pi}}\approx0.13.$$
+
+      The controller samples a rate adjustment of $5.5$, and the policy density at that action is about $0.13$.
+    problems:
+      - ca-policy-basics
+      - ca-policy-self-explain
+      - ca-sample-template
+      - ca-log-std-why
+      - ca-density-gt-one
+      - ca-sample-code-read
+  - id: ca-log-density
+    key_prereqs: [gaussian-distribution, derivatives, maximum-likelihood]
+    title: "Take the log of the density"
+    tldr: |
+      - Policy gradients need the natural log of the policy density, which turns the Gaussian formula into three simple terms.
+      - The first term penalises squared distance from the mean in units of the standard deviation.
+      - For a multi-dimensional action with independent components, the total log-density is the sum of each component's log-density.
+    explain: |
+      ### Turning the Gaussian density into three terms
+
+      In our policy-gradients lesson, every update used $\ln\pi_\theta(a\mid s)$ rather than $\pi_\theta(a\mid s)$ directly. Taking the natural log of a Gaussian density gives the **log-density** and replaces the exponential with a simple quadratic expression.
+
+      Start from $\pi_\theta(a\mid s)=\frac{1}{\sigma\sqrt{2\pi}}\exp\!\left(-\frac{(a-\mu)^2}{2\sigma^2}\right)$. We use the log product and reciprocal rules together with $\ln(e^u)=u$ from our derivatives lesson. Also, because $\sqrt{2\pi}\times\sqrt{2\pi}=2\pi$, the log product rule gives $\ln\sqrt{2\pi}+\ln\sqrt{2\pi}=\ln(2\pi)$, so $\ln\sqrt{2\pi}=\frac{1}{2}\ln(2\pi)$. Putting these moves together:
+      $$
+      \begin{aligned}
+      \ln\pi_\theta(a\mid s)&=\ln\!\left(\frac{1}{\sigma\sqrt{2\pi}}\right)+\ln\!\left(e^{-(a-\mu)^2/(2\sigma^2)}\right)\\
+      &=-\ln\sigma-\ln\sqrt{2\pi}-\frac{(a-\mu)^2}{2\sigma^2}\\
+      &=-\frac{(a-\mu)^2}{2\sigma^2}-\ln\sigma-\frac{1}{2}\ln(2\pi)
+      \end{aligned}
+      $$
+
+      Each term has a clear role. The first term, $-\frac{(a-\mu)^2}{2\sigma^2}$, drops quadratically as $a$ moves away from $\mu$, measured in units of $\sigma$. The second term, $-\ln\sigma$ (which equals $-\theta_\sigma$ when $\sigma=e^{\theta_\sigma}$), lowers the peak height as the bell widens. The third term, $-\frac{1}{2}\ln(2\pi)\approx-0.919$, is a constant that never depends on $\theta$.
+
+      ### Multiple continuous actions at once
+
+      Many software controllers pick several continuous numbers at each step, such as a rate adjustment $a_1$ and a memory budget adjustment $a_2$. A **diagonal Gaussian policy** models an action vector $a=(a_1,\dots,a_k)$ by giving each component $a_j$ its own mean $\mu_j$ and standard deviation $\sigma_j$, drawn independently (it is called diagonal because the components vary independently with no cross-component links).
+
+      Because independent densities multiply, $\pi_\theta(a\mid s)=\pi_\theta(a_1\mid s)\times\dots\times\pi_\theta(a_k\mid s)$, taking the log turns that product into a sum:
+
+      $$\ln\pi_\theta(a\mid s)=\sum_{j=1}^k\left(-\frac{(a_j-\mu_j)^2}{2\sigma_j^2}-\ln\sigma_j-\frac{1}{2}\ln(2\pi)\right).$$
+
+      Be careful not to expect $\ln\pi_\theta(a\mid s)$ to stay negative. For a discrete policy, probabilities are at most $1$ so their logs are at most $0$. A continuous density can exceed $1$ when $\sigma$ is small, which makes its log-density positive.
+    worked: |
+      Let's compute the log-density for a two-component action $a=(5,2)$ when the policy outputs means $\mu=(4,2)$ and standard deviations $\sigma=(1,2)$ (so $\theta_\sigma=(0,\ln 2)$).
+
+      1. **Compute the first component's log-density.** With $a_1=5$, $\mu_1=4$, and $\sigma_1=1$, the squared distance is $(5-4)^2=1$ and $\ln 1=0$.
+         $$\ln\pi_\theta(5\mid s)=-\frac{1}{2\times1^2}-0-\frac{1}{2}\ln(2\pi)\approx-0.5-0.919=-1.419.$$
+
+      2. **Compute the second component's log-density.** With $a_2=2$, $\mu_2=2$, and $\sigma_2=2$, the squared distance is $0$ and $\ln 2\approx0.693$.
+         $$\ln\pi_\theta(2\mid s)=-0-\ln 2-\frac{1}{2}\ln(2\pi)\approx-0.693-0.919=-1.612.$$
+
+      3. **Add the two components.** Because the two components are independent, their log-densities add.
+         $$\ln\pi_\theta((5,2)\mid s)\approx-1.419+(-1.612)=-3.031.$$
+
+      Here is the same calculation in plain Python. The `zip` function pairs matching entries from `actions`, `means`, and `log_stds` so the loop handles one component at a time.
+
+      ```python
+      import math
+
+      def diagonal_gaussian_log_density(actions, means, log_stds):
+          total = 0.0
+          for a_j, mu_j, l_j in zip(actions, means, log_stds):
+              sigma_j = math.exp(l_j)
+              total += -((a_j - mu_j) ** 2) / (2 * sigma_j ** 2) - l_j - 0.5 * math.log(2 * math.pi)
+          return total
+
+      print(round(diagonal_gaussian_log_density([5.0, 2.0], [4.0, 2.0], [0.0, math.log(2.0)]), 3))
+      # -3.031
+      ```
+
+      Both the hand calculation and the Python function give $-3.031$.
+    problems:
+      - ca-log-density-basics
+      - ca-log-density-self-explain
+      - ca-log-density-template
+      - ca-diagonal-sum-template
+      - ca-positive-log-density
+      - ca-log-density-code-complete
+  - id: ca-mean-gradient
+    key_prereqs: [policy-gradients, chain-rule, partial-derivatives]
+    title: "Update the policy mean from reward"
+    tldr: |
+      - Differentiating the Gaussian log-density with respect to the mean gives the signed offset divided by the variance.
+      - Multiplying by the return minus baseline moves the mean toward actions that beat the baseline and away from worse ones.
+      - By the chain rule, we multiply by the mean's gradient with respect to its parameters.
+    explain: |
+      ### Differentiating with respect to the mean
+
+      For continuous actions, the log-derivative trick from our policy-gradients lesson still holds, using the area under the density curve in place of a sum over discrete moves. That means REINFORCE with baseline $b$ still needs $\nabla_\theta\ln\pi_\theta(a\mid s)$.
+
+      To find the gradient with respect to the mean $\mu$, differentiate $\ln\pi_\theta(a\mid s)=-\frac{(a-\mu)^2}{2\sigma^2}-\ln\sigma-\frac{1}{2}\ln(2\pi)$ while holding $\sigma$ fixed. The last two terms do not depend on $\mu$, so their derivatives are zero:
+      $$
+      \begin{aligned}
+      \frac{\partial\ln\pi_\theta(a\mid s)}{\partial\mu}&=-\frac{1}{2\sigma^2}\cdot 2(a-\mu)\cdot(-1) &&\text{apply the chain rule}\\
+      &=\frac{a-\mu}{\sigma^2} &&\text{cancel }2\text{ and minus signs}
+      \end{aligned}
+      $$
+
+      Because $\mu_\theta(s)$ depends on parameters $\theta_\mu$, the chain rule multiplies this result by $\nabla_{\theta_\mu}\mu_\theta(s)$:
+
+      $$\nabla_{\theta_\mu}\ln\pi_\theta(a\mid s)=\frac{a-\mu_\theta(s)}{\sigma^2}\,\nabla_{\theta_\mu}\mu_\theta(s).$$
+
+      Plugging this into REINFORCE with baseline $b$ and learning rate $\eta$ gives the **mean update**:
+
+      $$\theta_{\mu,\text{new}}=\theta_\mu+\eta\,(G-b)\,\frac{a-\mu_\theta(s)}{\sigma^2}\,\nabla_{\theta_\mu}\mu_\theta(s).$$
+
+      ### How three outcomes push the mean
+
+      In our server controller with $\mu_\theta(x)=\theta_\mu x$, we have $\nabla_{\theta_\mu}\mu_\theta(x)=x$. Suppose $x=2$, $\theta_\mu=2$ ($\mu=4$), and $\sigma=2$. Look at three outcomes:
+
+      - $a=6$ and $G-b=+3$: $\frac{a-\mu}{\sigma^2}=+0.5$, so $(G-b)\frac{a-\mu}{\sigma^2}=+1.5$. The update raises $\theta_\mu$, pulling $\mu$ right toward $a=6$.
+      - $a=6$ and $G-b=-3$: $(G-b)\frac{a-\mu}{\sigma^2}=-1.5$. The update lowers $\theta_\mu$, pushing $\mu$ left away from $a=6$.
+      - $a=4$ and $G-b=+3$: $a-\mu=0$, so the gradient is $0$. The action matched the mean, so there is no directional pull.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 275" aria-label="A Gaussian policy bell centred at mean 4 with standard deviation 2 and a sampled action at 6. A green arrow points right from 4 toward 6 when G minus b is positive, and a red arrow points left away from 6 when G minus b is negative.">
+      <defs>
+      <marker id="ca3-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#10b981"/></marker>
+      <marker id="ca3-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#ef4444"/></marker>
+      </defs>
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
+      <path d="M60 230 H590 M60 230 V40" stroke="#d4d4d4" stroke-width="1.5"/>
+      <path d="M320 230 V55" stroke="#737373" stroke-dasharray="4 4"/>
+      <path d="M60.0 228.4 L68.7 227.9 L77.3 227.2 L86.0 226.2 L94.7 225.1 L103.3 223.7 L112.0 221.9 L120.7 219.8 L129.3 217.2 L138.0 214.2 L146.7 210.6 L155.3 206.4 L164.0 201.6 L172.7 196.1 L181.3 190.1 L190.0 183.4 L198.7 176.1 L207.3 168.3 L216.0 160.1 L224.7 151.6 L233.3 142.9 L242.0 134.2 L250.7 125.7 L259.3 117.6 L268.0 110.0 L276.7 103.3 L285.3 97.4 L294.0 92.7 L302.7 89.2 L311.3 87.1 L320.0 86.4 L328.7 87.1 L337.3 89.2 L346.0 92.7 L354.7 97.4 L363.3 103.3 L372.0 110.0 L380.7 117.6 L389.3 125.7 L398.0 134.2 L406.7 142.9 L415.3 151.6 L424.0 160.1 L432.7 168.3 L441.3 176.1 L450.0 183.4 L458.7 190.1 L467.3 196.1 L476.0 201.6 L484.7 206.4 L493.3 210.6 L502.0 214.2 L510.7 217.2 L519.3 219.8 L528.0 221.9 L536.7 223.7 L545.3 225.1 L554.0 226.2 L562.7 227.2 L571.3 227.9 L580.0 228.4" fill="#ffffff" fill-opacity="0" stroke="#3b82f6" stroke-width="2.5"/>
+      <circle cx="406.7" cy="142.9" r="5" fill="#f59e0b"/>
+      <path d="M324 72 H396" stroke="#10b981" stroke-width="3" marker-end="url(#ca3-green)"/>
+      <path d="M316 72 H244" stroke="#ef4444" stroke-width="3" marker-end="url(#ca3-red)"/>
+      <text x="320" y="50" text-anchor="middle" fill="#737373">μ = 4</text>
+      <text x="406" y="64" fill="#10b981">G − b &gt; 0: move μ toward a</text>
+      <text x="234" y="64" text-anchor="end" fill="#ef4444">G − b &lt; 0: move μ away</text>
+      <text x="418" y="138" fill="#f59e0b">sampled a = 6</text>
+      <text x="60" y="252" text-anchor="middle" fill="#737373">−2</text>
+      <text x="146.7" y="252" text-anchor="middle" fill="#737373">0</text>
+      <text x="233.3" y="252" text-anchor="middle" fill="#737373">2</text>
+      <text x="320" y="252" text-anchor="middle" fill="#737373">4</text>
+      <text x="406.7" y="252" text-anchor="middle" fill="#737373">6</text>
+      <text x="493.3" y="252" text-anchor="middle" fill="#737373">8</text>
+      <text x="580" y="252" text-anchor="middle" fill="#737373">10</text>
+      <text x="320" y="270" text-anchor="middle" fill="#737373">action a</text>
+      </g>
+      </svg>
+      ```
+
+      Notice the $1/\sigma^2$ factor. When $\sigma$ is small, the same distance $a-\mu$ is more standard deviations away, so the log-density gradient is larger.
+    worked: |
+      Let's take one REINFORCE-with-baseline step on $\theta_\mu$ for the server controller at $x=2$, starting from $\theta_\mu=2$ with fixed $\sigma=2$, sampled action $a=6$, return $G=15$, baseline $b=11$, and learning rate $\eta=0.1$.
+
+      1. **Find the current mean.** Multiply the state feature by $\theta_\mu$.
+         $$\mu=\theta_\mu x=2\times2=4.$$
+
+      2. **Find the log-density slope with respect to $\mu$.** Divide the offset $a-\mu$ by $\sigma^2$.
+         $$\frac{\partial\ln\pi_\theta(6\mid x=2)}{\partial\mu}=\frac{6-4}{2^2}=\frac{2}{4}=0.5.$$
+
+      3. **Apply the chain rule for $\theta_\mu$.** Since $\mu=\theta_\mu x$, we have $\frac{\partial\mu}{\partial\theta_\mu}=x=2$.
+         $$\nabla_{\theta_\mu}\ln\pi_\theta(6\mid x=2)=0.5\times2=1.$$
+
+      4. **Take the gradient-ascent step.** Multiply $\eta$, $(G-b)=15-11=4$, and the gradient.
+         $$\theta_{\mu,\text{new}}=2+0.1\times4\times1=2.4.$$
+
+      At $x=2$, the updated mean becomes $\mu_{\text{new}}=2.4\times2=4.8$, shifting closer to the successful action $a=6$.
+    problems:
+      - ca-mean-grad-basics
+      - ca-mean-grad-self-explain
+      - ca-mean-grad-template
+      - ca-mean-update-template
+      - ca-mean-zero-grad
+      - ca-mean-grad-debug
+  - id: ca-spread-gradient
+    key_prereqs: [policy-gradients, derivatives, chain-rule]
+    title: "Update the spread and its pitfalls"
+    tldr: |
+      - Differentiating the log-density with respect to the log standard deviation gives the squared distance in standard deviations minus one.
+      - Good actions farther than one standard deviation widen the bell; good actions inside one standard deviation narrow it.
+      - Gaussian policies need safeguards against tiny spread, out-of-range actions, and tasks with two separate good actions.
+    explain: |
+      ### Differentiating with respect to the log standard deviation
+
+      We also want the policy to learn how wide to explore. Because $\theta_\sigma$ is the stored parameter that gradient ascent updates, we substitute $\sigma=e^{\theta_\sigma}$ (so $\sigma^{-2}=e^{-2\theta_\sigma}$ and $\ln\sigma=\theta_\sigma$) into the log-density and differentiate with respect to $\theta_\sigma$:
+      $$
+      \begin{aligned}
+      \ln\pi_\theta(a\mid s)&=-\frac{(a-\mu)^2}{2}e^{-2\theta_\sigma}-\theta_\sigma-\frac{1}{2}\ln(2\pi)\\
+      \frac{\partial\ln\pi_\theta(a\mid s)}{\partial\theta_\sigma}&=-\frac{(a-\mu)^2}{2}(-2e^{-2\theta_\sigma})-1\\
+      &=\frac{(a-\mu)^2}{\sigma^2}-1
+      \end{aligned}
+      $$
+
+      If $\theta_\sigma$ is a weight vector with state features $x_\sigma(s)$, the chain rule multiplies this scalar by $x_\sigma(s)$. As in our Gaussian-distribution lesson, let $z=(a-\mu)/\sigma$ be the action's signed distance from the mean in standard deviations. Then the derivative is simply $z^2-1$.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" aria-label="Plot of z squared minus 1 against distance in standard deviations z from minus 2.4 to 2.4. Between z equals minus 1 and plus 1 the curve is negative, so good returns narrow the spread. Beyond plus or minus 1 the curve is positive, so good returns widen the spread.">
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
+      <rect x="216" y="205" width="208" height="35" fill="#10b981" fill-opacity="0.15"/>
+      <path d="M60 205 H580 M320 250 V40" stroke="#737373" stroke-width="1.5"/>
+      <path d="M216 250 V55 M424 250 V55" stroke="#d4d4d4" stroke-dasharray="4 4"/>
+      <path d="M70.4 62.2 L80.8 76.3 L91.2 89.8 L101.6 102.7 L112.0 115.0 L122.4 126.7 L132.8 137.8 L143.2 148.3 L153.6 158.2 L164.0 167.5 L174.4 176.2 L184.8 184.3 L195.2 191.8 L205.6 198.7 L216.0 205.0 L226.4 210.7 L236.8 215.8 L247.2 220.3 L257.6 224.2 L268.0 227.5 L278.4 230.2 L288.8 232.3 L299.2 233.8 L309.6 234.7 L320.0 235.0 L330.4 234.7 L340.8 233.8 L351.2 232.3 L361.6 230.2 L372.0 227.5 L382.4 224.2 L392.8 220.3 L403.2 215.8 L413.6 210.7 L424.0 205.0 L434.4 198.7 L444.8 191.8 L455.2 184.3 L465.6 176.2 L476.0 167.5 L486.4 158.2 L496.8 148.3 L507.2 137.8 L517.6 126.7 L528.0 115.0 L538.4 102.7 L548.8 89.8 L559.2 76.3 L569.6 62.2" fill="#ffffff" fill-opacity="0" stroke="#3b82f6" stroke-width="2.5"/>
+      <circle cx="216" cy="205" r="4" fill="#171717"/>
+      <circle cx="424" cy="205" r="4" fill="#171717"/>
+      <text x="330" y="34">∂ ln π / ∂ θ_σ = z² − 1</text>
+      <text x="320" y="226" text-anchor="middle" fill="#10b981">|z| &lt; 1: narrow σ</text>
+      <text x="510" y="188" text-anchor="middle" fill="#f59e0b">|z| &gt; 1: widen σ</text>
+      <text x="130" y="188" text-anchor="middle" fill="#f59e0b">|z| &gt; 1: widen σ</text>
+      <text x="112" y="268" text-anchor="middle" fill="#737373">−2</text>
+      <text x="216" y="268" text-anchor="middle" fill="#737373">−1</text>
+      <text x="320" y="268" text-anchor="middle" fill="#737373">0</text>
+      <text x="424" y="268" text-anchor="middle" fill="#737373">1</text>
+      <text x="528" y="268" text-anchor="middle" fill="#737373">2</text>
+      <text x="595" y="209" fill="#737373">z</text>
+      </g>
+      </svg>
+      ```
+
+      The sign splits at $|a-\mu|=\sigma$:
+
+      - If $|a-\mu|>\sigma$ ($z^2-1>0$) and $G-b>0$, gradient ascent raises $\theta_\sigma$, widening $\sigma$ so the policy explores more.
+      - If $|a-\mu|<\sigma$ ($z^2-1<0$) and $G-b>0$, gradient ascent lowers $\theta_\sigma$, narrowing $\sigma$ to concentrate near the mean.
+
+      ### Limitations of Gaussian policies
+
+      Gaussian policies have three practical limits:
+
+      - **Tiny spread:** if $\sigma$ shrinks too close to zero, exploration stops and the $1/\sigma^2$ factor in the mean gradient blows up updates. Practitioners clamp $\theta_\sigma$ above a floor (such as $-2$, keeping $\sigma\ge e^{-2}\approx0.14$).
+      - **Bounded action ranges:** a Gaussian can sample any real number, even outside a valid range $[a_{\min},a_{\max}]$ like $[0,10]$ for a rate cap. Clipping every sample below $0$ to $0$ and above $10$ to $10$ turns the executed distribution into a bell plus two spikes at the endpoints, which no longer matches the raw Gaussian density.
+      - **Single peak:** a Gaussian peaks only at $\mu$. If a load balancer can clear congestion either by shedding traffic ($a=-5$) or by adding a second pool ($a=+5$), while doing nothing ($a=0$) times out, a single bell cannot cover both without peaking over $0$.
+    worked: |
+      Let's update $\theta_\sigma$ from $\theta_\sigma=0$ ($\sigma=1$) with $\mu=4$, $G-b=2$, and $\eta=0.1$ for two sampled actions: a far action $a=6$ and a nearby action $a=4.5$.
+
+      1. **Compute the spread gradient for $a=6$.** Substitute $a=6$, $\mu=4$, and $\sigma=1$.
+         $$\frac{\partial\ln\pi_\theta}{\partial\theta_\sigma}=\frac{(6-4)^2}{1^2}-1=4-1=3.$$
+
+      2. **Update $\theta_\sigma$ for $a=6$.** Multiply $\eta$, $(G-b)$, and the gradient.
+         $$\theta_{\sigma,\text{new}}=0+0.1\times2\times3=0.6,\qquad\sigma_{\text{new}}=e^{0.6}\approx1.82.$$
+
+      3. **Repeat for the nearby action $a=4.5$.** Now $|a-\mu|=0.5<\sigma$, so the gradient is negative.
+         $$\frac{\partial\ln\pi_\theta}{\partial\theta_\sigma}=\frac{(4.5-4)^2}{1^2}-1=0.25-1=-0.75.$$
+
+      4. **Update $\theta_\sigma$ for $a=4.5$.** Adding the negative step narrows the policy.
+         $$\theta_{\sigma,\text{new}}=0+0.1\times2\times(-0.75)=-0.15,\qquad\sigma_{\text{new}}=e^{-0.15}\approx0.86.$$
+
+      Here is a plain Python function that computes both updates in one step. The variable `return_diff` holds $G-b$.
+
+      ```python
+      import math
+
+      def gaussian_policy_step(mu, log_std, action, return_diff, eta):
+          sigma = math.exp(log_std)
+          grad_mu = (action - mu) / (sigma ** 2)
+          grad_log_std = ((action - mu) ** 2) / (sigma ** 2) - 1.0
+          new_mu = mu + eta * return_diff * grad_mu
+          new_log_std = log_std + eta * return_diff * grad_log_std
+          return new_mu, new_log_std
+
+      print(tuple(round(v, 2) for v in gaussian_policy_step(4.0, 0.0, 6.0, 2.0, 0.1)))
+      print(tuple(round(v, 2) for v in gaussian_policy_step(4.0, 0.0, 4.5, 2.0, 0.1)))
+      # (4.4, 0.6)
+      # (4.1, -0.15)
+      ```
+
+      The far-out good action widens the bell to $\sigma\approx1.82$, while the nearby good action narrows it to $\sigma\approx0.86$.
+    problems:
+      - ca-spread-grad-basics
+      - ca-spread-grad-self-explain
+      - ca-spread-grad-template
+      - ca-spread-direction
+      - ca-limits-collapse
+      - ca-step-code-read
+final: ca-explain-gaussian-policy
+summary: |
+  - A Gaussian policy maps each state $s$ to a normal density $\pi_\theta(a\mid s)=\frac{1}{\sigma_\theta(s)\sqrt{2\pi}}\exp\!\left(-\frac{(a-\mu_\theta(s))^2}{2\sigma_\theta(s)^2}\right)$, using $\sigma=e^{\theta_\sigma}$ to keep spread strictly positive and sampling via $a=\mu+\sigma\,\varepsilon$.
+  - Taking the natural log gives $\ln\pi_\theta(a\mid s)=-\frac{(a-\mu)^2}{2\sigma^2}-\ln\sigma-\frac{1}{2}\ln(2\pi)$, and for a multi-dimensional diagonal Gaussian policy the component log-densities add up.
+  - The log-density gradients are $\frac{\partial\ln\pi}{\partial\mu}=\frac{a-\mu}{\sigma^2}$ (pushing $\mu$ toward good actions and away from bad ones) and $\frac{\partial\ln\pi}{\partial\theta_\sigma}=\frac{(a-\mu)^2}{\sigma^2}-1$ (widening $\sigma$ for good far actions and narrowing it for good nearby actions).
+  - In practice, clamp $\theta_\sigma$ above a floor so $\sigma$ does not collapse and blow up $1/\sigma^2$ gradients, watch for boundary mismatch when clipping bounded actions, and remember that a Gaussian has only one peak.
+
+  **Next:** The trust-regions lesson uses these policy log-densities to limit how far each update can move the policy distribution in a single step.
