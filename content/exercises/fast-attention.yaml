@@ -963,7 +963,7 @@ exercises:
         }
       - {
           id: intensity,
-          criterion: "Mention that this raises the arithmetic intensity from at most $d_h/b$ to about $T/b$.",
+          criterion: "Explain that avoiding the score and weight tables raises arithmetic intensity. About $T/b$ is the ideal upper bound if the kernel reads each input once and writes each output once.",
           weight: 1,
           required: false,
         }
