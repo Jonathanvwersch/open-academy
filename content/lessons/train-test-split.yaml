@@ -8,11 +8,11 @@ recap:
   - concept: gradient-descent
     text: "Gradient descent trains a model by stepping its weights and bias downhill on the loss, over and over. We choose the learning rate $\\eta$, the size of each step, before training starts."
 where_this_fits: |
-  ### What are training and test sets?
+  ### What are training, validation and test sets?
 
-  Splitting the data means dividing our examples into separate groups before any training, each with its own job. The model learns from one group, the training set, and the others are kept back so that we can check the model on examples it has never seen.
+  The training set is the subset used to fit model parameters. The validation set is a separate subset used to compare models or settings. The test set is reserved to estimate how well the chosen model predicts new examples after all choices are made.
 
-  Training makes a model's error small on the examples it learns from. But we want good predictions for new examples, such as houses that haven't sold yet, and a model can fit its training examples closely and still do badly on new ones. Training error can't tell these apart. We'll see how to set examples aside, use them to choose between models, and stop them leaking into training.
+  Each set has its own job because a model can fit the examples it learns from and still do badly on new ones. A model that memorises past sale prices, for example, can have low training error and still misprice the next house.
 knowledge_points:
   - id: tts-why-hold-out
     key_prereqs: [supervised-learning, loss-functions]
@@ -80,7 +80,7 @@ knowledge_points:
 
       ### Training error and test error
 
-      A small training error can come from fitting the training examples themselves, so on its own it can't tell us how a model does on anything else. To find out, we keep some examples out of training. The examples a model is trained on are its **training set**, and its average loss on them is its **training error**. A **test set** is a group of examples the model is never trained on. Its average loss on them, the **test error**, estimates its error on new examples of the same kind.
+      A model's **training error** is its average loss on the training set it learned from. Its **test error** is its average loss on the test set, whose examples played no part in fitting or choosing the model. This test error estimates its error on new examples of the same kind.
 
       Be careful not to read a tiny training error as a sign of a good model. The memoriser's training error is $0$, yet it's the worse model for new houses.
 
@@ -122,13 +122,15 @@ knowledge_points:
       - Training examples fit the weights, and validation examples help us choose between models.
       - We score the chosen model once on the test examples after all choices are made.
     explain: |
-      ### Choosing between models
+      ### Three sets, three jobs
+
+      The **training set** supplies the examples that fit each model's parameters. The **validation set** supplies separate examples for comparing the trained models or choosing settings. The **test set** supplies fresh examples to score the final choice without guiding it.
 
       Suppose we have 1,000 past sales and three candidate models. Model A uses only a house's size, B uses its size and number of bedrooms, and C uses size, bedrooms and 12 more details, such as the house's age. We could train all three, pick the one with the lowest test error and report that error. Would the reported number still be a fair estimate for new houses?
 
       Not quite. Say the test set is 150 of the sales. An error measured on 150 houses wobbles, because a different 150 would give a different number. So each score is the model's error on new houses plus some luck, and the lowest of three scores is the one most likely to have had good luck. That means we can't use the same sales both to choose a model and to give its final score.
 
-      ### Three sets, three jobs
+      ### A split of 1,000 sales
 
       So we split the 1,000 sales once, before any training, into three sets.
 
@@ -152,7 +154,7 @@ knowledge_points:
       </svg>
       ```
 
-      Gradient descent fits each model's weights to the 700 training sales. The **validation set** is a group of held-out examples that we use to compare the trained models and choose one. The test set is used once, after every choice has been made, so its score played no part in any decision. A 70/15/15 split is common, not a rule.
+      Gradient descent fits each model's weights to the 700 training sales. We compare the models on 150 validation sales and score the final choice on the other 150 sales, so that score played no part in any decision. A 70/15/15 split is one possible choice.
 
       Be careful not to think that choosing with the test set is harmless just because its sales never trained any weights. Picking a model because it scores well on some sales is a way of fitting to those sales, so a winner's score is likely too low on whichever set did the picking. If we change the model after seeing the test score, the test set has helped choose.
     worked: |
@@ -184,12 +186,12 @@ knowledge_points:
 
     tldr: |
       - Training learns weights and bias, while we choose settings such as the learning rate.
-      - These fixed settings are called hyperparameters, and we train a model for each choice.
+      - These settings are called hyperparameters, and we train a model for each choice.
       - We choose using validation error and save the test set for the final score.
     explain: |
       ### What training learns, and what we choose
 
-      Gradient descent learns a model's weights and bias, which are its **parameters**. But there are things it never changes. We choose the learning rate $\eta$, how many steps to take and which inputs the model uses, all before training starts. A **hyperparameter** is a setting like this, fixed before training, that training itself doesn't change. Models A, B and C differ only in one hyperparameter, their inputs.
+      A **hyperparameter** is a setting for the model or training procedure chosen outside the process that fits the model's parameters. Gradient descent learns the weights and bias. We choose settings such as a learning rate $\eta$, a rule for changing that rate, or which inputs to use. Models A, B and C differ in which inputs we choose for them.
 
       ### Choosing with the validation set
 
@@ -265,13 +267,17 @@ knowledge_points:
     title: "Keep test data out of training"
 
     tldr: |
-      - Test data can sneak into training, for example through a sale recorded twice or an average worked out over all the houses.
-      - This is called leakage, and it makes test scores look better than they should.
+      - Data leakage lets information into training or model selection that should be unavailable there.
+      - Leakage can make test scores look too good, for example when a sale appears in both training and test.
       - We stop it by removing duplicates and splitting first, working out values like averages from the training set only, and keeping related records together.
     explain: |
+      ### What data leakage is
+
+      **Data leakage** occurs when training or model selection uses information that should be unavailable at that stage, or when a model uses information it won't have for a new prediction. Leakage often makes held-out scores look better than they should.
+
       ### Two ways test data sneaks in
 
-      Even if we keep the sets apart and use the test set only once, can test information still reach training? It can, and the picture shows two common ways, in red.
+      Even with separate sets, test information can still reach training. The picture shows two common ways, in red.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" aria-label="Two leaks. Left: sale 17 appears in both the training set and the test set, joined by a red dashed line. Right: training sizes 80, 100, 120 and one missing; test sizes 160 and one missing. The mean of all known sizes is 115 because it includes the test size 160; the mean of training sizes only is 100.">
@@ -312,10 +318,6 @@ knowledge_points:
 
       On the left, one sale was recorded twice by mistake, and the split put one copy in training and the other in test, so the model has already seen that test house's price. On the right, some house sizes are missing. A common fix is to fill each gap with the average size. But if we average over all the houses, the test house's 160 m² pushes the fill value up from 100 to 115. That value is then written into the training data, so a test house has partly shaped the model.
 
-      ### What leakage is
-
-      **Data leakage** is any way that held-out examples shape the model beyond their job, such as validation or test examples changing the training data, or test examples helping choose the model. Leakage usually makes held-out errors look too good.
-
       ### Three rules that stop it
 
       1. Remove exact duplicate records, then split, before any processing that works out values from the data, such as an average.
@@ -348,8 +350,8 @@ knowledge_points:
 final: tts-explain
 summary: |
   - Training error only measures fit to the training examples. Error on a held-out test set estimates error on new examples of the same kind.
-  - Training fits the weights, validation chooses between models, and test scores the chosen model once, because a comparison winner's score is likely a little too good.
-  - Hyperparameters, such as the learning rate or the inputs, are fixed before training and chosen by validation error, not training error.
-  - Data leakage lets held-out examples shape the model. To stop it, remove duplicates and split first, work out processing values from the training set only, and keep related records in one set.
+  - The training set fits model parameters, the validation set guides model or setting choices, and the test set scores the final choice.
+  - Hyperparameters are model or training settings chosen outside parameter fitting. Use validation error to compare candidate settings.
+  - Data leakage lets information reach training, model selection or predictions where it should be unavailable. To prevent leakage across sets, remove duplicates and split first, learn processing values from training only, and keep related records together.
 
   **Next:** Probability basics describes uncertainty in data and model predictions.
