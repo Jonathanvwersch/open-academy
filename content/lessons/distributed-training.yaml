@@ -93,7 +93,7 @@ knowledge_points:
 
       A **collective** is an exchange that a group of workers performs together. To **reduce** values means to combine them. For gradients we add the values for the same parameter. Other reductions can use a rule like keeping the largest value. An **all-reduce** gives every worker the entire combined result.
 
-      Think of the gradient vector as an ordered list. A **slice** is a chunk of consecutive entries. **Reduce-scatter** sums matching entries and gives each worker a different slice of the result. **All-gather** collects the slices in order so everyone gets the whole vector. Together they do what all-reduce does when it uses addition. This step uses both operations so every worker can update its full copy. In the next step, each worker will update only some weights, so it can stop after reduce-scatter and keep just the gradients for those weights.
+      Think of the gradient vector as an ordered list. A **slice** is a chunk of consecutive entries. **Reduce-scatter** sums matching entries and gives each worker a different slice of the result. **All-gather** collects the slices in order so everyone gets the whole vector. Together they do what all-reduce does when it uses addition. This step uses both operations so every worker can update its full copy. The next step shows two ways workers can stop after reduce-scatter and keep just the gradients for the weights they update.
 
       The diagram tracks two gradient entries. The symbol “·” marks an entry the worker does not hold.
 
