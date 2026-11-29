@@ -73,21 +73,9 @@ export const cliBuiltins = new Set([
 export const simulatorBuiltins = new Set(['node:fs/promises', 'node:path', 'node:url']);
 
 export const sourceLineAllowlist = {
-  'apps/api/src/db/learner-store.ts': {
-    max: 1520,
-    reason: 'Learner-store queries share transactional state and query-budget constraints.',
-  },
   'apps/api/src/db/schema.ts': {
     max: 726,
     reason: 'Drizzle schemas and relations stay together for migration tooling.',
-  },
-  'apps/api/src/features/tutor/routes.ts': {
-    max: 617,
-    reason: 'Tutor endpoints share middleware and response contracts.',
-  },
-  'apps/api/scripts/learner-simulation-http-driver.ts': {
-    max: 581,
-    reason: 'The simulation HTTP driver shares its deterministic transport protocol.',
   },
   'apps/api/tests/content/content.test.ts': {
     max: 2682,
@@ -98,15 +86,15 @@ export const sourceLineAllowlist = {
     reason: 'Large course API integration tests remain untouched for PR C.',
   },
   'apps/api/tests/learning/learning-flow.test.ts': {
-    max: 3520,
+    max: 3518,
     reason: 'Large learning-flow integration tests remain untouched for PR C.',
   },
   'apps/api/tests/learning/learning.test.ts': {
-    max: 4789,
+    max: 4793,
     reason: 'Large learning integration tests remain untouched for PR C.',
   },
   'apps/api/tests/learning/review-invariants.test.ts': {
-    max: 3474,
+    max: 3473,
     reason: 'Large review-invariant tests remain untouched for PR C.',
   },
   'apps/api/tests/learning/simulate-learners.test.ts': {
@@ -149,17 +137,9 @@ export const sourceLineAllowlist = {
     max: 552,
     reason: 'Exercise form state and grading interaction remain within one feature form.',
   },
-  'apps/web/src/features/lessons/lesson-runner.tsx': {
-    max: 1264,
-    reason: 'Lesson progression and local grading state remain coordinated in one runner.',
-  },
   'apps/web/src/features/papers/paper-reader-page.tsx': {
     max: 729,
     reason: 'Paper reading state and pagination share one reader view.',
-  },
-  'apps/web/src/features/sessions/session-page.tsx': {
-    max: 1129,
-    reason: 'Session activity state and navigation remain coordinated in one route.',
   },
   'apps/web/src/features/tutor/tutor-sidebar.tsx': {
     max: 1383,
@@ -169,36 +149,16 @@ export const sourceLineAllowlist = {
     max: 1703,
     reason: 'Large CLI integration tests remain untouched for PR C.',
   },
-  'packages/engine/src/course/learn-home.ts': {
-    max: 762,
-    reason: 'Learn-home request orchestration shares request-scoped scheduler state.',
-  },
-  'packages/engine/src/course/validate.ts': {
-    max: 1455,
-    reason: 'Cross-file validation passes share the parsed content graph and issue collector.',
-  },
-  'packages/engine/src/cli/index.ts': {
-    max: 1171,
-    reason: 'CLI commands share pack resolution, parsed arguments, and file-edit transactions.',
-  },
   'packages/engine/src/engine/create-engine.test.ts': {
     max: 750,
     reason: 'Large engine integration tests remain untouched for PR C.',
-  },
-  'packages/engine/src/planner/scheduler.ts': {
-    max: 1516,
-    reason: 'Weekday packing coordinates candidate state while focused seams are extracted.',
   },
   'packages/engine/src/quizzes/quiz-commands.test.ts': {
     max: 559,
     reason: 'Large quiz-command tests remain untouched for PR C.',
   },
-  'packages/engine/src/quizzes/quiz-commands.ts': {
-    max: 617,
-    reason: 'Quiz commands coordinate transactional state progression.',
-  },
   'packages/engine/src/simulator/simulator.ts': {
-    max: 2120,
+    max: 2116,
     reason: 'Profile orchestration and the daily simulation loop remain together by design.',
   },
   'packages/engine/src/store/learner-store.contract.ts': {

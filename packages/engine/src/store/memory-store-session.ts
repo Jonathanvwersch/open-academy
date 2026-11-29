@@ -1,6 +1,6 @@
 import { startOfNextCalendarDay } from '../memory/fsrs.js';
 import { SCHEDULER_CONFIG } from '../planner/config.js';
-import { multistepIdOf } from '../planner/scheduler.js';
+import { multistepIdOf } from '../planner/weekday-multisteps.js';
 import { compareCompletedActivities } from './course-store.js';
 import type { MemoryStoreContext, MemoryStoreMethods } from './memory-store-state.js';
 import { compare, compareAttempts, type Hint } from './memory-store-state.js';

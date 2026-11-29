@@ -1,4 +1,4 @@
-import type { SchedulerState } from '../planner/scheduler.js';
+import type { SchedulerState } from '../planner/types.js';
 import { dueCardKey } from './invariants/review-coverage.js';
 import type { SimulationCardEvidence, SimulationViolationEvidence } from './report-types.js';
 

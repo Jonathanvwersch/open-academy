@@ -1,5 +1,5 @@
 import { XP_PER_REMAINING_TOPIC } from '../progress/xp.js';
-import { SCHEDULER_CONFIG } from './scheduler.js';
+import { SCHEDULER_CONFIG } from './config.js';
 
 export interface ProjectionCourse {
   id: string;

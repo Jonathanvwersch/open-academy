@@ -1,10 +1,7 @@
 import type { ContentIndex } from '../../course/types.js';
 import { isDueToday } from '../../memory/fsrs.js';
-import {
-  explainReviewSelection,
-  type ReviewSelectionExplanation,
-  type SchedulerState,
-} from '../../planner/scheduler.js';
+import { explainReviewSelection } from '../../planner/scheduler.js';
+import type { ReviewSelectionExplanation, SchedulerState } from '../../planner/types.js';
 import type { ProfileRuntime, SimActivity } from '../runtime-types.js';
 import { isReviewActivity } from '../runtime-types.js';
 import { addViolation, markChecked } from './audit-support.js';

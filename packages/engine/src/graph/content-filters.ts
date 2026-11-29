@@ -1,6 +1,7 @@
 import type { ContentIndex } from '../course/types.js';
 import type { MasteryRecord } from '../memory/types.js';
-import { multistepIdOf, type SchedulerState } from '../planner/scheduler.js';
+import type { SchedulerState } from '../planner/types.js';
+import { multistepIdOf } from '../planner/weekday-multisteps.js';
 
 export function filterMasteryRecordsForContent(
   content: ContentIndex,

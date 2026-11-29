@@ -10,7 +10,7 @@ import { readLessonReviewStatus } from '../lessons/run-state.js';
 import { attemptAllowsRetry } from '../memory/retry.js';
 import { withReviewTopics } from '../planner/home-plan.js';
 import { attemptedExerciseIdsByActivity } from '../planner/review-topics.js';
-import type { SessionPreferences } from '../planner/scheduler.js';
+import type { SessionPreferences } from '../planner/session-budget.js';
 import {
   createSession,
   replacePlannedActivities,

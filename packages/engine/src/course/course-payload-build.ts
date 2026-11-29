@@ -12,7 +12,8 @@ import {
   projectReady,
 } from '../graph/prerequisites.js';
 import { hasFullMastery } from '../memory/mastery-level.js';
-import { currentLearnerUnit, type SchedulerState } from '../planner/scheduler.js';
+import { currentLearnerUnit } from '../planner/course-context.js';
+import type { SchedulerState } from '../planner/types.js';
 import type { StoredReviewCard } from '../store/learner-store.js';
 import {
   courseTopicState,
