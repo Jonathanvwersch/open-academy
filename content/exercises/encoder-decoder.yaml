@@ -598,6 +598,9 @@ exercises:
         "QK.T",
         "Q*K.T",
         "Q @ K.T",
+        "(Q @ K.T)",
+        "(Q) @ K.T",
+        "(Q) @ (K.T)",
         "QKᵀ",
         "Q K^T",
         "Q K.T",
@@ -605,7 +608,7 @@ exercises:
         "Q × K.T",
         "QK^\\top",
       ]
-    regex: "^\\s*Q\\s*[*@×·]?\\s*K\\s*(?:\\^\\s*T|\\.\\s*T|ᵀ|\\^\\{T\\})\\s*$"
+    regex: '^\s*Q\s*[*@×·]?\s*(?:K\s*(?:\^\s*T|\.\s*T|ᵀ|\^\{T\})|\(\s*K\s*(?:\^\s*T|\.\s*T|ᵀ|\^\{T\})\s*\))\s*$'
     knowledge_point: "ed-read-separate-input"
   - id: ed-review-task-fit
     dimension: "conceptual"
