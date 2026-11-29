@@ -110,11 +110,7 @@ knowledge_points:
 
       Why is $\frac{1}{2}$ in front of $f''(x_0)$? Differentiate the quadratic term twice: the first derivative of $(x - x_0)^2$ is $2(x - x_0)$, and the second derivative is $2$. Multiplying by $\frac{1}{2}$ cancels that $2$ so that $T_2''(x_0) = f''(x_0)$, matching the value, slope and curvature of $f$ at $x_0$.
 
-      More generally, the degree-$n$ **Taylor polynomial** at $x_0$ is
-
-      $$T_n(x) = \sum_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}(x - x_0)^k,$$
-
-      where $f^{(k)}(x_0)$ is the $k$th derivative at $x_0$ (with $f^{(0)} = f$) and $k!$ (**$k$ factorial**) is $1\cdot 2\cdots k$ (with $0! = 1$). Differentiating $(x - x_0)^k$ $k$ times brings down $k!$, while lower powers differentiate to $0$ and higher powers still contain $(x - x_0)$ and vanish at $x_0$; dividing by $k!$ therefore makes $T_n^{(k)}(x_0) = f^{(k)}(x_0)$. If $f$ is already a polynomial of degree at most $n$, matching its value and first $n$ derivatives at $x_0$ fixes every coefficient, so $T_n(x)$ equals $f(x)$ everywhere.
+      If $f$ is already a quadratic polynomial $ax^2 + bx + c$, matching its value, first derivative and second derivative at $x_0$ fixes all three coefficients, so $T_2(x)$ equals $f(x)$ everywhere. Adding higher powers $(x - x_0)^3, (x - x_0)^4, \dots$ divided by $1\cdot 2\cdot 3 = 6$, $1\cdot 2\cdot 3\cdot 4 = 24$, and so on extends this pattern to match higher derivatives too.
 
       ### Comparing linear and quadratic on $e^x$
 

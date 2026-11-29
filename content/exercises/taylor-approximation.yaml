@@ -250,7 +250,7 @@ exercises:
       - id: b
         text: "It averages the linear approximation and the true function value."
         correct: false
-        feedback: "The factor $1/2 = 1/2!$ comes from differentiating $(x - x_0)^2$ twice."
+        feedback: "The factor $1/2$ comes from differentiating $(x - x_0)^2$ twice, which brings down a factor of $2$."
       - id: c
         text: "It ensures the quadratic term is always smaller than the linear term."
         correct: false
