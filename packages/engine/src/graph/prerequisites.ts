@@ -224,7 +224,10 @@ export function courseUnitPositions(
     }
   };
   course?.units.forEach((unit, unitIndex) => {
-    for (const conceptId of unit.concepts) visit(conceptId, unitIndex + 1, new Set());
+    for (const conceptId of unit.concepts) {
+      if (content.conceptsById.get(conceptId)?.status === 'stub') continue;
+      visit(conceptId, unitIndex + 1, new Set());
+    }
   });
   return positions;
 }

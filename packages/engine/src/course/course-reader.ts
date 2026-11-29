@@ -90,16 +90,35 @@ export class CourseReader {
     const completedCourseIds = payload.courses
       .filter((course) => course.topicsTotal > 0 && course.topicsDone === course.topicsTotal)
       .map((course) => course.id);
-    if (completedCourseIds.length === 0) return;
+    const incompleteCourseIds = payload.courses
+      .filter((course) => course.topicsTotal > 0 && course.topicsDone < course.topicsTotal)
+      .map((course) => course.id);
+    if (completedCourseIds.length === 0 && incompleteCourseIds.length === 0) return;
     const enrollments = await this.enrollments();
+    const reopenCourseIds = incompleteCourseIds.filter((courseId) =>
+      enrollments.some(
+        (enrollment) => enrollment.courseId === courseId && enrollment.status === 'completed',
+      ),
+    );
     const courseIds = completedCourseIds.filter(
       (courseId) =>
         !enrollments.some(
           (enrollment) => enrollment.courseId === courseId && enrollment.status === 'completed',
         ),
     );
-    if (courseIds.length === 0) return;
-    await this.store.writeEnrollments(this.input.userId, { kind: 'complete', courseIds, now });
+    if (reopenCourseIds.length > 0) {
+      await this.store.writeEnrollments(this.input.userId, {
+        kind: 'set_status',
+        courseIds: reopenCourseIds,
+        status: 'active',
+        completedAt: null,
+        ifStatus: 'completed',
+      });
+    }
+    if (courseIds.length > 0) {
+      await this.store.writeEnrollments(this.input.userId, { kind: 'complete', courseIds, now });
+    }
+    if (reopenCourseIds.length === 0 && courseIds.length === 0) return;
     this.enrollmentPromise = undefined;
     this.studyCourseIdsPromise = undefined;
   }

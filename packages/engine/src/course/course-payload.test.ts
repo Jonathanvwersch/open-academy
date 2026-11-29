@@ -217,3 +217,31 @@ it('completes a course when all authored topics are complete despite a stub topi
     }),
   );
 });
+
+it('reactivates a completed course that has an incomplete authored topic', async () => {
+  const course = content.coursesById.get('fixture-course');
+  if (!course) throw new Error('Missing fixture course');
+  const writeEnrollments = vi.fn(async () => {});
+  const store = {
+    listEnrollments: vi.fn(async () => [{ courseId: course.id, status: 'completed' }]),
+    writeEnrollments,
+  } as unknown as CourseStore;
+  const now = new Date('2026-01-01T12:00:00.000Z');
+  const reader = new CourseReader(store, {
+    userId: 'learner',
+    content,
+    timeZone: 'UTC',
+    now: () => now,
+  });
+  const payload = buildCoursePayload(content, course.id, [], [], undefined, undefined, new Set());
+
+  await reader.completePayloadCourses(payload, now);
+
+  expect(writeEnrollments).toHaveBeenCalledWith('learner', {
+    kind: 'set_status',
+    courseIds: [course.id],
+    status: 'active',
+    completedAt: null,
+    ifStatus: 'completed',
+  });
+});

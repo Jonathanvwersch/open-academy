@@ -76,6 +76,7 @@ export function suggestedNextCourses(
           unit.concepts.filter(
             (conceptId) =>
               !completedConceptIds.has(conceptId) &&
+              index.conceptsById.get(conceptId)?.status !== 'stub' &&
               index.conceptsById
                 .get(conceptId)
                 ?.prereqs.some(

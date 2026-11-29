@@ -355,6 +355,8 @@ function homeReads(repo: EngineLearnerRepository) {
     user: () => repo.user(),
     activeSession: (now: Date) => repo.activeSession(now),
     courseEnrollments: () => repo.courseEnrollments(),
+    reopenCompletedCourses: (index: EngineRequest['content']) =>
+      repo.reopenCompletedCoursesWithIncompleteTopics(index),
     session: (id: string) => repo.session(id),
     attemptedExerciseIdsByActivity: (ids: readonly string[]) =>
       repo.attemptedExerciseIdsByActivity(ids),
