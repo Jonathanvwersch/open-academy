@@ -83,7 +83,9 @@ knowledge_points:
 
       ### Choosing the spacing
 
-      Signed INT4 can store negatives. It has $2^4=16$ codes, from $-8$ to $7$. We leave out $-8$ so the grid is **symmetric** around zero. Every positive grid point has a negative partner, so changing a weight's sign leaves its rounding error unchanged in magnitude. For a group whose largest absolute weight is $M>0$, the scale is $s=M/7$.
+      Signed INT4 can store negatives. It has $2^4=16$ codes, from $-8$ to $7$. We leave out $-8$ so the grid is **symmetric** around zero. Every positive grid point has a negative partner, so changing a weight's sign leaves its rounding error unchanged in magnitude. For a group whose largest absolute weight is $M>0$, the scale is
+
+      $$s=M/7.$$
 
       Divide each weight by $s$ and round to its nearest code. When two codes are equally close, pick the even one: $2.5$ rounds to $2$. Multiply the code by $s$ to recover the weight. An all-zero group can use scale 1 and store all zeros.
 
