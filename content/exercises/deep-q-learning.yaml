@@ -754,7 +754,7 @@ exercises:
       for reward, next_max, terminated in batch:
           targets.append(reward + gamma * ____ * next_max)
       print([round(t, 2) for t in targets])
-    accept: ["(1 - terminated)", "(1-terminated)", "(1.0 - terminated)"]
+    accept: ["(1 - terminated)", "(1-terminated)", "(1.0 - terminated)", "(not terminated)", "(terminated == 0)"]
     solution: "Use `(1 - terminated)`. The timeout still bootstraps, giving targets 4.4, 1.25 and 10."
   - id: dqnl-targets-read
     dimension: implementation
