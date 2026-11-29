@@ -3,6 +3,7 @@ import { implicitRepetition } from '@open-academy/engine/internal/memory/implici
 import { ensureReviewCard } from '@open-academy/engine/internal/memory/mastery-service';
 import type { SchedulerState } from '@open-academy/engine/internal/planner/scheduler';
 import { SimulatedApiFailureError } from '@open-academy/engine/internal/simulator/driver';
+import { compressionPlanEvidence } from '@open-academy/engine/internal/simulator/invariants/compression-plan';
 import {
   auditP11DescendantCard,
   auditP15Trace,
@@ -13,6 +14,7 @@ import {
   p28ExpectedInitialDue,
   p28Speed,
 } from '@open-academy/engine/internal/simulator/invariants/quiz';
+import { retryDecisionEvidence } from '@open-academy/engine/internal/simulator/invariants/retry-plan';
 import {
   newActivitiesForReplan,
   p5HasNoWorkWindow,
@@ -51,8 +53,6 @@ import { renderMarkdownReport } from '@open-academy/engine/internal/simulator/re
 import type { InvariantId } from '@open-academy/engine/internal/simulator/report-types';
 import {
   attributeActivityLogs,
-  compressionPlanEvidence,
-  retryDecisionEvidence,
   simulateLearners,
 } from '@open-academy/engine/internal/simulator/simulator';
 import { eq } from 'drizzle-orm';
