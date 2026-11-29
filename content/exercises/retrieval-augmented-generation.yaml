@@ -13,7 +13,7 @@ exercises:
         correct: true
         feedback: "This compares the candidate directly with what the user is searching for."
       - id: "b"
-        text: "The candidate passage vector and its neighboring passage vector."
+        text: "The candidate passage vector and the vector for a different passage."
         correct: false
         feedback: "That measures similarity between passages and leaves out the query."
       - id: "c"
@@ -35,9 +35,9 @@ exercises:
         correct: true
         feedback: "The question stays fixed as the retriever compares different candidates."
       - id: "b"
-        text: "Reusing the question made the two passage vectors have the same length."
+        text: "Reusing the question made the two passage vectors have the same number of entries."
         correct: false
-        feedback: "The encoders determine vector lengths before the scores are computed."
+        feedback: "The encoders determine how many entries each vector has before scoring."
       - id: "c"
         text: "Reusing the question gave every passage the same score."
         correct: false
@@ -81,7 +81,7 @@ exercises:
     role: "practice"
     difficulty: 2
     est_minutes: 1.5
-    prompt: "This retriever uses the search vector query and the vectors stored alongside two documentation names. What name does the code print?"
+    prompt: "This retriever uses the question vector and the vectors stored alongside two documentation names. What name does the code print?"
     code: |
       query = (1, 3)
       passages = [("network", (2, 1)), ("storage", (2, 2))]
@@ -90,8 +90,8 @@ exercises:
           name, vector = passage
           return sum(a * b for a, b in zip(query, vector))
 
-      selected, vector = max(passages, key=score)
-      print(selected)
+      selected = max(passages, key=score)
+      print(selected[0])
     accept:
       - "storage"
     solution: "The query gives network a score of $5$ and storage a score of $8$. The code prints the name associated with the larger score."
@@ -228,7 +228,7 @@ exercises:
     role: "practice"
     difficulty: 3
     est_minutes: 2
-    prompt: "A dot-product RAG system sends one passage to its generator. The question “How do I mute alerts?” has search vector $(2,1)$. Passage A is “Mute alerts on the Alerts page,” with vector $(2,2)$; passage B is “Mute alerts on the Settings page,” with vector $(1,3)$. What should the prompt include along with the question?"
+    prompt: "A dot-product RAG system sends one passage to its generator. The question “How do I mute alerts?” has vector $(2,1)$. Passage A is “Mute alerts on the Alerts page,” with vector $(2,2)$; passage B is “Mute alerts on the Settings page,” with vector $(1,3)$. What should the prompt include along with the question?"
     options:
       - id: "a"
         text: "Only passage B's text."
@@ -253,7 +253,7 @@ exercises:
     role: "practice"
     difficulty: 3
     est_minutes: 2
-    prompt: "A documentation assistant is asked where to rotate an API key. Its prompt includes “Rotate API keys on the Security page.” The assistant replies “Use the Settings page” and names that passage. Where does the trace first show a failure?"
+    prompt: "A documentation assistant is asked where to rotate an API key. Its prompt includes “Rotate API keys on the Security page.” The assistant replies “Use the Settings page” and names that passage. At which stage did the answer go wrong?"
     options:
       - id: "a"
         text: "At retrieval, because search failed to find the key rotation instructions."
@@ -343,7 +343,7 @@ exercises:
       - "sum"
       - "total"
     regex: "^(?:sum|total)\\.?$"
-    solution: "Sum the products of matching entries. Averaging them would divide the score by the vector length."
+    solution: "Sum the products of matching entries. Averaging them would divide the score by the number of entries."
   - id: "rag-use-recall-say"
     dimension: "conceptual"
     type: "explain"
@@ -458,12 +458,14 @@ exercises:
     prompt: "A dot-product retriever uses query for the question vector and stores two passage vectors by name. What passage name does this code print?"
     code: |
       query = (3, 1)
-      vectors = {"setup": (0, 3), "billing": (3, 0)}
+      passages = [("setup", (0, 3)), ("billing", (3, 0))]
 
-      def score(name):
-          return sum(a * b for a, b in zip(query, vectors[name]))
+      def score(passage):
+          name, vector = passage
+          return sum(a * b for a, b in zip(query, vector))
 
-      print(max(vectors, key=score))
+      selected = max(passages, key=score)
+      print(selected[0])
     accept:
       - "billing"
     solution: "Setup scores $3$ while billing scores $9$. The code keeps the name of the higher-scoring passage."
@@ -508,7 +510,7 @@ exercises:
         text: "Return the third-ranked passage on its own."
         correct: false
         feedback: "This would replace the first passage with information about older exports, leaving out the passage about current exports."
-    solution: "Return the top two passages so that the retention statement is included alongside the highest-ranked result."
+    solution: "Return the top two passages so the model receives the passage about when current exports expire."
   - id: "rag-review-assembly"
     dimension: "transfer"
     type: "mc"
