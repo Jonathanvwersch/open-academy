@@ -173,6 +173,39 @@ terms:
       introduced_by: [probability-basics],
     }
   - {
+      id: joint-distribution,
+      label: "joint distribution",
+      match: ['\bjoint distributions?\b'],
+      introduced_by: [bayes-rule],
+    }
+  - {
+      id: marginalisation,
+      label: "marginal distribution and marginalisation",
+      match:
+        ['\bmarginal distributions?\b', '\bmarginali[sz]ation\b', '\bsum rule for probabilities\b'],
+      introduced_by: [bayes-rule],
+    }
+  - {
+      id: conditional-distribution,
+      label: "conditional distribution",
+      match: ['\bconditional distributions?\b'],
+      introduced_by: [bayes-rule],
+    }
+  - {
+      id: bayes-rule,
+      label: "Bayes' rule, prior and posterior probabilities, likelihood, and evidence",
+      match:
+        [
+          '\bBayes[’''] (?:rule|theorem)\b',
+          '\bprior probabilit(?:y|ies)\b',
+          '\bposterior (?:probabilit(?:y|ies)|distributions?)\b',
+          '\blikelihood(?:\*\*)?\s+\$P\(',
+          '\bevidence(?:\*\*)?\s+\$P\(',
+          '\bproduct rule for probabilities\b',
+        ],
+      introduced_by: [bayes-rule],
+    }
+  - {
       id: one-hot-token-vector,
       label: "one-hot vector $u_i$",
       match: ["one-hot vector", '\bu_i\s*E\b'],
