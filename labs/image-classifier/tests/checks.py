@@ -88,15 +88,24 @@ def dropout_scaling(model):
                         dense_bias=np.zeros(1, dtype=np.float32))
     model.params["dense"][0, 0] = 1
     model.dropout_rng = np.random.default_rng(814)
-    x = np.ones((512, 1, 12, 12), dtype=np.float32)
+    x = np.ones((64, 1, 12, 12), dtype=np.float32)
     eval_logits, _ = model.forward(x, training=False, record_grads=False)
     np.testing.assert_array_equal(eval_logits, np.ones((len(x), 1)))
     logits, _ = model.forward(x, training=True, record_grads=False)
     retained = logits != 0
     assert retained.any() and not retained.all(), "Drop some activations and retain others."
-    np.testing.assert_allclose(logits[retained], eval_logits[retained] / (1 - model.dropout),
+    keep = 1 - model.dropout
+    np.testing.assert_allclose(logits[retained], eval_logits[retained] / keep,
                                err_msg="Scale retained activations by 1 / (1 - dropout).")
-    np.testing.assert_allclose(retained.mean(), 1 - model.dropout, atol=0.10, rtol=0,
+
+    model.params["dense"].fill(1)
+    logits, _ = model.forward(x, training=True, record_grads=False)
+    feature_count = model.params["dense"].size
+    retained_counts = logits[:, 0] * keep
+    assert ((retained_counts > 0.5) & (retained_counts < feature_count - 0.5)).any(), (
+        "Dropout must make separate keep decisions across features within an image."
+    )
+    np.testing.assert_allclose(retained_counts.mean() / feature_count, keep, atol=0.10, rtol=0,
                                err_msg="Retain approximately 1 - dropout of the activations.")
 
 
