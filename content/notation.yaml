@@ -169,11 +169,14 @@ terms:
     }
   - {
       id: bayes-rule,
-      label: "Bayes' rule and posterior probability",
+      label: "Bayes' rule, prior and posterior probabilities, likelihood, and evidence",
       match:
         [
           '\bBayes[’''] (?:rule|theorem)\b',
+          '\bprior probabilit(?:y|ies)\b',
           '\bposterior (?:probabilit(?:y|ies)|distributions?)\b',
+          '\blikelihood(?:\*\*)?\s+\$P\(',
+          '\bevidence(?:\*\*)?\s+\$P\(',
           '\bproduct rule for probabilities\b',
         ],
       introduced_by: [bayes-rule],

@@ -186,7 +186,7 @@ knowledge_points:
 
       $$P(X=x\mid Y=y)=\frac{P(Y=y\mid X=x)P(X=x)}{P(Y=y)}.$$
 
-      The **prior** $P(X=x)$ is the chance of that type before seeing the flag. The **likelihood** $P(Y=y\mid X=x)$ is the chance of seeing that flag value if the message is of that type. The **evidence** $P(Y=y)$ is the chance of seeing that flag value across all types. The **posterior** $P(X=x\mid Y=y)$ is the updated chance of that type after seeing the flag value.
+      The **prior probability** $P(X=x)$ is the chance of that type before seeing the flag. The **likelihood** $P(Y=y\mid X=x)$ is the chance of seeing that flag value if the message is of that type. The **evidence** $P(Y=y)$ is the chance of seeing that flag value across all types. The **posterior probability** $P(X=x\mid Y=y)$ is the updated chance of that type after seeing the flag value.
 
       ### Multiply for each route to a flag
 
