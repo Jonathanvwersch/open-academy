@@ -16,7 +16,7 @@ where_this_fits: |
 knowledge_points:
   - id: ptb-tensors
     key_prereqs: [matrices]
-    title: "Store data and parameters as tables"
+    title: "Store a dataset in rows"
     tldr: |
       - A dataset table stores one example per row and one feature per column.
       - Its shape $(n, d)$ records the number of rows $n$ and columns $d$.
@@ -24,7 +24,7 @@ knowledge_points:
     explain: |
       ### Organizing a dataset into rows and columns
 
-      A **table** arranges numbers into rows and columns. Its **shape** $(n, d)$ lists the number of rows $n$ and columns $d$. For machine learning, we put one training example in each row and one input feature in each column, with matching target rows.
+      A **table** arranges numbers into rows and columns. Its **shape** $(n, d)$ lists the number of rows $n$ and columns $d$. We put one training example in each row and one input feature in each column. Each row in our example has one target value.
 
       Let's store a dataset of two examples: inputs $x$ of $1$ and $2$ with targets $y$ of $3$ and $5$. They follow $y=2x+1$, and we'll see whether our training loop discovers weight $2$ and bias $1$ from the data.
 
@@ -37,12 +37,9 @@ knowledge_points:
       <text x="360" y="50" text-anchor="middle" fill="#737373">shape (2,)</text>
       <rect x="160" y="65" width="80" height="100" fill="#ffffff" stroke="#737373" stroke-width="1.5"/>
       <path d="M160 115 H240" stroke="#737373" stroke-width="1.5"/>
-      <rect x="320" y="65" width="80" height="100" fill="#ffffff" stroke="#737373" stroke-width="1.5"/>
-      <path d="M320 115 H400" stroke="#737373" stroke-width="1.5"/>
       <text x="200" y="96" text-anchor="middle">1</text>
       <text x="200" y="146" text-anchor="middle">2</text>
-      <text x="360" y="96" text-anchor="middle">3</text>
-      <text x="360" y="146" text-anchor="middle">5</text>
+      <text x="360" y="120" text-anchor="middle">[3, 5]</text>
       <text x="30" y="96" fill="#737373">example 1</text>
       <text x="30" y="146" fill="#737373">example 2</text>
       </g>
@@ -65,10 +62,10 @@ knowledge_points:
 
       1. **Store the inputs and targets.** Each inner list in `x` is one example row, so `x` has shape `(len(x), len(x[0])) = (2, 1)`. The targets form a flat list `y` with one number per example. All entries use `float`.
 
-      2. **Compute the weighted sum for every row.** For each row of `x`, pair every feature with its matching weight, add the products, and add the bias `b`:
+      2. **Compute the weighted sum for every row.** `zip(w, row)` pairs each weight with its feature. Add the pairwise products, then add the bias `b`.
          $$2\times1+1=3,\qquad 2\times2+1=5.$$
 
-      3. **Run it in plain Python.**
+      3. **Run it in plain Python.** `type(x[0][0]).__name__` gives the name of the first feature's type, `float`.
 
       ```python
       x = [[1.0], [2.0]]       # shape (2, 1): 2 examples, 1 feature
@@ -84,7 +81,7 @@ knowledge_points:
       # [3.0, 5.0]
       ```
 
-      Both predictions match their targets, so the one weight is 2.0 and the bias is 1.0 for this exact fit.
+      Both predictions match their targets. The next step stores the single weight as `w = 2.0` so we can multiply it directly by each row's only feature.
     problems:
       [
         ptb-tensors-basics,
@@ -129,13 +126,13 @@ knowledge_points:
 
       A linear layer from $d_{\text{in}}$ inputs to $d_{\text{out}}$ outputs needs $d_{\text{in}}$ weights for each of its $d_{\text{out}}$ outputs, plus $d_{\text{out}}$ biases. For example, a linear layer with $2$ inputs and $1$ output turns a `(3, 2)` input table (three examples with two features each) into $3$ scalar predictions, one per row.
 
-      The number of examples never changes the parameter sizes: whether you pass $2$ rows or $7$ rows, the function applies the same weights and bias to every row and returns one output row per input row.
+      The number of examples leaves the parameter sizes unchanged. The function applies the same weights and bias to every input row. Our one-output example returns one number per row in a flat list.
 
       Be careful not to confuse the layer's sizes ($d_{\text{in}}$ and $d_{\text{out}}$) with its parameter values. Sizes determine how many weights and biases exist; the parameter values themselves start at chosen or random initial numbers before training adjusts them.
     worked: |
       Let's write a plain-Python forward function for a one-input, one-output linear model, initialize `w = 2.0` and `b = 1.0`, and run it on `x = [[1.0], [2.0]]`.
 
-      1. **Initialize the parameters explicitly.** Before training starts, we set starting values for `w` and `b` directly—no gradient calculation runs during initialization.
+      1. **Set the parameters.** We use the known weight and bias to check the forward function. The assignments store those numbers before any training steps run.
 
       2. **Run the forward pass.** Apply `w * row[0] + b` to every row in `x`.
 
@@ -167,7 +164,7 @@ knowledge_points:
     tldr: |
       - A loss function scores how far predictions are from targets; mean squared error averages the squared errors.
       - The backward step computes each parameter's loss gradient and leaves the parameters unchanged.
-      - The update step moves each parameter against its gradient by the learning rate.
+      - The update step subtracts each parameter's gradient multiplied by the learning rate.
     explain: |
       ### Starting from a wrong guess
 
@@ -177,7 +174,7 @@ knowledge_points:
 
       Start from weight $w=1$ and bias $b=0$ on our dataset $(1, 3)$ and $(2, 5)$. The model predicts $1$ and $2$, giving errors $e_1 = 1-3 = -2$ and $e_2 = 2-5 = -3$, so $L = ((-2)^2 + (-3)^2)/2 = 6.5$.
 
-      One training step splits cleanly into three stages: compute the loss, compute the gradients, and apply the parameter update.
+      Once we have the predictions, we can measure the loss, compute its gradients, and apply the parameter update.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" aria-label="One update in three stages. First the loss is 6.5 with weight 1 and bias 0. A blue arrow labelled compute gradients leads to the second stage, where the gradients -8 and -5 are stored and the weight and bias are unchanged. An orange arrow labelled update parameters leads to the third stage, weight 1.8 and bias 0.5">
@@ -210,7 +207,7 @@ knowledge_points:
 
       $$w_{\text{new}} = w - \eta\,\frac{\partial L}{\partial w},\qquad b_{\text{new}} = b - \eta\,\frac{\partial L}{\partial b}.$$
 
-      Be careful not to mix up computing gradients with updating parameters. Computing gradients only tells you which direction increases the loss; the weights stay at $1$ and $0$ until the update step subtracts $\eta$ times each gradient.
+      Each gradient gives the sign and size of the loss slope for its parameter. The weight stays at $1$ and the bias stays at $0$ until we apply the update.
     worked: |
       Let's work out one update from $w=1$ and $b=0$ with learning rate $\eta=0.1$.
 
@@ -233,7 +230,8 @@ knowledge_points:
 
       ```python
       def mse_loss(preds, targets):
-          return sum((p - y) ** 2 for p, y in zip(preds, targets)) / len(targets)
+          squared_errors = [(p - y) ** 2 for p, y in zip(preds, targets)]
+          return sum(squared_errors) / len(targets)
 
       x = [[1.0], [2.0]]
       y = [3.0, 5.0]
@@ -242,13 +240,17 @@ knowledge_points:
       preds = [w * row[0] + b for row in x]
       loss = mse_loss(preds, y)
 
-      grad_w = sum(2 * (p - yi) * row[0] for p, yi, row in zip(preds, y, x)) / len(x)
+      grad_w = sum(
+          2 * (p - yi) * row[0] for p, yi, row in zip(preds, y, x)
+      ) / len(x)
       grad_b = sum(2 * (p - yi) for p, yi in zip(preds, y)) / len(x)
       print(loss, grad_w, grad_b)       # 6.5 -8.0 -5.0
 
       w -= lr * grad_w
       b -= lr * grad_b
       print(round(w, 2), round(b, 2))   # 1.8 0.5
+      updated_preds = [w * row[0] + b for row in x]
+      print(round(mse_loss(updated_preds, y), 2))  # 0.65
       ```
     problems:
       [
@@ -266,11 +268,11 @@ knowledge_points:
     tldr: |
       - Each update changes the parameters, so the next pass needs fresh predictions and fresh gradients.
       - Each pass predicts, computes the loss, computes fresh gradients, and updates parameters. Clear the old gradients before computing the fresh ones.
-      - Evaluating a model cleanly uses evaluation mode and skips gradient tracking as two separate controls.
+      - A model can switch to evaluation behavior and separately stop recording operations for gradients.
     explain: |
       ### Repeating the five stages
 
-      One update dropped the loss from $6.5$ to $0.65$. To keep fitting the data, we can repeat the update in a `for` loop called a **training loop**. Here are the five operations our loop runs on each pass.
+      One update dropped the loss from $6.5$ to $0.65$. To keep fitting the data, we repeat the update in a **training loop**. Our loop adds each example's contribution to two running totals called gradient accumulators. We clear them before computing the gradients for the next update.
 
       1. **Reset gradient accumulators** (`grad_w = 0.0`, `grad_b = 0.0`) so slopes from the previous pass are cleared.
       2. **Forward pass:** compute fresh predictions with the current parameters.
@@ -278,14 +280,14 @@ knowledge_points:
       4. **Backward pass:** compute each parameter's gradient from the current errors.
       5. **Parameter update:** move each parameter against its gradient.
 
-      Our loop clears gradients at the start. You can also clear them after computing the loss, before the backward pass writes the fresh gradients.
+      Our loop clears gradients at the start. You can also clear them after computing the loss, before the backward pass adds the fresh gradients to the totals.
 
       ### Watching the loss fall
 
-      With learning rate $\eta = 0.1$:
+      We'll run $1000$ passes with learning rate $\eta=0.1$ and compare the first three losses with the loss at the end.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 290" aria-label="Green bars of the loss at the start of passes 1, 2 and 3: 6.5, 0.65 and 0.07. After 1000 passes the weight is 2.00, the bias is 1.00 and the loss is 0.00">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 304" aria-label="Green bars of the loss at the start of passes 1, 2 and 3: 6.5, 0.65 and about 0.07. After 1000 passes the weight rounds to 2.00, the bias to 1.00 and the loss to 0.00">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717">
       <path d="M40 40 V250 H330" stroke="#737373" fill="#ffffff" fill-opacity="0"/>
       <rect x="70" y="50" width="50" height="200" fill="#10b981"/>
@@ -299,7 +301,7 @@ knowledge_points:
       <text x="275" y="270" text-anchor="middle" fill="#737373">3</text>
       <text x="185" y="288" text-anchor="middle" fill="#737373">pass</text>
       <text x="40" y="25">loss at the start of each pass</text>
-      <text x="360" y="150">after 1000 passes:</text>
+      <text x="360" y="150">after 1000 passes (rounded)</text>
       <text x="360" y="175" fill="#737373">weight 2.00, bias 1.00</text>
       <text x="360" y="200" fill="#737373">loss 0.00</text>
       </g>
@@ -308,28 +310,29 @@ knowledge_points:
 
       ### Two common bugs and evaluation mode
 
-      Be careful not to forget resetting gradient accumulators. If an accumulator still holds `-8.0` from pass 1 and pass 2 adds `-2.5`, the loop steps using `-10.5` instead of `-2.5` and overshoots.
+      Be careful to clear the stored gradients before accumulating fresh ones. If `grad_w` still holds `-8.0` from pass 1, adding `-2.5` in pass 2 gives `-10.5`. The loop then adds $1.05$ to the weight when the current gradient calls for a step of $0.25$.
 
       Be careful, too, with the `loss` printed inside the loop: it was computed before the update, so it scores the old parameters. To measure the updated model, run a fresh forward pass and loss calculation.
 
-      Some layers change their behavior between **training mode** and **evaluation mode**. A model might select the mode with a flag such as `training=False`. Turning off gradient tracking is a separate choice. Our linear model uses the same formula in either mode, so the example just runs a new prediction and scores it without calculating gradients.
+      Some layers randomly set values to zero during training and leave them alone in **evaluation mode**. A model might select that mode with a flag such as `training=False`. Turning off gradient tracking is a separate choice. Our linear model uses the same formula in either mode, so we can score fresh predictions without computing gradients.
     worked: |
       Let's run pass 2 by hand from $w=1.8$, $b=0.5$ and $\eta=0.1$, then write the full plain-Python training loop.
 
-      1. **Predict.** Step 3 found predictions $2.3$ and $4.1$, so errors are $-0.7$ and $-0.9$.
+      1. **Predict.** With this weight and bias, the predictions are $2.3$ and $4.1$. The errors are $-0.7$ and $-0.9$.
       2. **Find fresh gradients.** Reset accumulators to $0$, then compute the new slopes:
          $$\frac{\partial L}{\partial w}=\frac{2(-0.7)(1)+2(-0.9)(2)}{2}=-2.5,\qquad\frac{\partial L}{\partial b}=\frac{2(-0.7)+2(-0.9)}{2}=-1.6.$$
       3. **Update.**
          $$w=1.8-0.1(-2.5)=2.05,\qquad b=0.5-0.1(-1.6)=0.66.$$
 
-      Here is the complete training loop in plain Python:
+      Here is the complete loop in plain Python. `predict` does the same calculation as our earlier `forward` function.
 
       ```python
       def predict(x, w, b):
           return [w * row[0] + b for row in x]
 
       def mse_loss(preds, targets):
-          return sum((p - y) ** 2 for p, y in zip(preds, targets)) / len(targets)
+          squared_errors = [(p - y) ** 2 for p, y in zip(preds, targets)]
+          return sum(squared_errors) / len(targets)
 
       x = [[1.0], [2.0]]
       y = [3.0, 5.0]
@@ -374,6 +377,6 @@ summary: |
   - A linear model computes $\hat y = w \cdot x + b$ with the same parameters for every row; feature counts set parameter sizes, while row count sets prediction count.
   - One training step computes the loss, computes gradients without changing parameters, and then updates parameters against their gradients.
   - A training loop repeats the forward pass, loss, backward pass, and update. Clear stored gradients before each backward pass that needs fresh gradients.
-  - When evaluating a model, set evaluation mode (`training=False`) and skip gradient tracking as two separate controls.
+  - For evaluation without gradients, models that distinguish training and evaluation modes let you select evaluation mode and turn off gradient tracking separately.
 
   **Next:** We'll use the same update loop on smaller groups of training examples.
