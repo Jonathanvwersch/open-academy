@@ -10,7 +10,7 @@ where_this_fits: |
 
   A **Markov decision process**, or **MDP**, describes a task in terms of situations (**states**) and available choices (**actions**). For each state and action it gives the chances of landing in each next state and receiving each score, or **reward**, together.
 
-  The **Markov property** means the current state and action give you all the information you need to predict those chances. Knowing the earlier moves and rewards doesn't change them. A discounted MDP also specifies how much later rewards count compared with the next one.
+  The **Markov property** means the current state and action give you all the information you need to predict those chances. The full history of earlier states, actions and rewards doesn't change them. A discounted MDP also specifies how much later rewards count compared with the next one.
 
   An MDP lets you compare choices without trying every run. For example, how likely is a move to reach a game's exit and earn 10 points?
 knowledge_points:
@@ -57,7 +57,7 @@ knowledge_points:
 
       ### Enough information to predict
 
-      A state has the **Markov property** if knowing the moves and rewards that brought us here doesn't change the chances of any next-state and reward pair once we know the current state and action. For instance, whether the character ever bumped into a wall makes no difference to what happens when it moves right from tile 3.
+      A state has the **Markov property** if the entire earlier history, including states, actions and rewards, doesn't change the chances of any next-state and reward pair once we know the current state and action. For instance, whether the character ever bumped into a wall makes no difference to what happens when it moves right from tile 3.
 
       Now suppose a move uses energy, and a character can reach tile 3 with enough energy left to move again or with none. A right move from tile 3 reaches the exit only if the character has energy left. The tile alone no longer has the Markov property. Keeping the tile and energy together in the state lets us predict what happens next.
     worked: |
