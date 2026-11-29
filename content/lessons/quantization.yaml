@@ -375,7 +375,7 @@ knowledge_points:
       \end{aligned}
       $$
 
-      This is the perplexity we'd get by giving the correct next token the same probability as seven others. On the same tokenised text, lower is better.
+      A uniform distribution over exactly eight tokens gives this perplexity if it includes the true next token. On the same tokenised text, lower is better.
 
       ### Tests on real tasks
 
