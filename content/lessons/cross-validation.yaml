@@ -65,7 +65,12 @@ knowledge_points:
 
       By the end, each of the six builds has been used for validation once and for training twice. Be careful to start round 2 with an untrained model. The model from round 1 has already learned from group B, which round 2 needs for validation.
     worked: |
-      The diagram shows which groups to use. Let's turn it into Python that collects the actual builds for each round. The numbers 1 through 6 identify builds. Group A has builds 1 and 2, group B has 3 and 4, and group C has 5 and 6.
+      Let's collect the training and validation builds for round 2, then use Python to do this for every round. Group A has builds 1 and 2, group B has 3 and 4, and group C has 5 and 6.
+
+      1. **Select the validation group.** Round 2 holds out group B, so validation uses builds 3 and 4.
+      2. **Collect the training builds.** Use the other two groups, A and C. Training uses builds 1, 2, 5 and 6.
+
+      In Python, `len(folds)` counts the three groups and `range(3)` gives their list positions 0, 1 and 2. The first loop picks the validation group with `folds[held_out]`. The inner loop uses `i != held_out` to skip that position and `extend` to add each other group's builds to the training list. Each printed line shows the training list first and the validation list second.
 
       ```python
       folds = [[1, 2], [3, 4], [5, 6]]
@@ -76,14 +81,13 @@ knowledge_points:
               if i != held_out:
                   training.extend(folds[i])
           print(training, validation)
+
+      # [3, 4, 5, 6] [1, 2]
+      # [1, 2, 5, 6] [3, 4]
+      # [1, 2, 3, 4] [5, 6]
       ```
 
-      1. **Select the validation group.** List positions start at 0. Here `len(folds)` is 3 and `range(3)` gives 0, 1 and 2. The first loop puts each of those positions in `held_out` in turn. The brackets in `folds[held_out]` fetch the group at that position.
-      2. **Collect the training builds.** Start with an empty `training` list. The inner loop visits every group position `i`. The test `i != held_out` checks whether the two positions differ. When they differ, `extend` adds every build from the group at position `i` to the training list.
-
-      3. **Read the output for round 2.** Group B sits at list position 1, so the second round has `held_out` equal to 1. The `print` call shows `[1, 2, 5, 6] [3, 4]`, with the training list first.
-
-      In round 2, we'd use the first list to train a fresh model and the second to check its predictions. Build 3 is in the validation set for that round and in the training set for the other two.
+      The second line of output matches round 2. Build 3 is in the validation set for that round and in the training set for the other two.
     problems:
       [
         cv-rotate-basics,
