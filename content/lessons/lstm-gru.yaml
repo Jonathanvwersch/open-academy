@@ -5,9 +5,9 @@ objective: |
 where_this_fits: |
   ### What are vanishing gradients, LSTMs and GRUs?
 
-  A gradient is a list of slopes, one for each number a loss depends on. A recurrent network carries numbers called its **state** through a sequence. At each step it uses the previous state and a new input to compute the next state. When the slopes of a late loss with respect to earlier states shrink toward zero over many steps, we call this a **vanishing gradient**.
+  A gradient lists the slopes of a loss with respect to the numbers it depends on. A recurrent network uses its previous **state**, the numbers it carries forward, and a new input to compute its next state. A **vanishing gradient** occurs when loss slopes shrink toward zero as we trace them back through many updates.
 
-  Think of a model that reads support messages one word at a time and predicts their topic, such as billing or technical support. A word like “refund” gives an early clue, but we score the prediction only after the last word. A long short-term memory cell (LSTM) and a gated recurrent unit (GRU) use computed multipliers called gates to help carry clues forward.
+  Think of a model that reads a support message word by word and predicts its topic, such as billing. “Refund” gives an early clue, but we score the prediction after the last word. A long short-term memory cell (LSTM) and a gated recurrent unit (GRU) use multipliers called gates to carry clues forward.
 knowledge_points:
   - id: lstm-gru-gradient-path
     title: Follow a loss slope backwards
@@ -47,7 +47,7 @@ knowledge_points:
       - With $w=1$, the slope stays the same.
       - With $w=2$, each hop doubles the slope.
 
-      A factor with magnitude below one always shrinks the slope's size. With a nonlinear update, the slopes can vary with the input and state, so we multiply the actual slopes at each step.
+      A factor with magnitude below one takes any nonzero slope closer to zero. With a nonlinear update, the slopes can vary with the input and state, so we multiply the actual slopes at each step.
 
       ### From state slopes to weight updates
 
