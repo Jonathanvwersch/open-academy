@@ -36,7 +36,7 @@ knowledge_points:
 
       $$s=q\cdot p.$$
 
-      The dot product multiplies matching entries and adds the products. The encoders are trained for that score, which, unlike cosine similarity, depends on vector length. The retriever orders the scores from highest to lowest. The first $k$ are the **top-$k$** passages, where $k$ is how many to return.
+      The dot product multiplies matching entries and adds the products. The encoders are trained for that score. Unlike cosine similarity, the score depends on each vector's magnitude, the square root of the sum of its squared entries. The retriever orders the scores from highest to lowest. The first $k$ are the **top-$k$** passages, where $k$ is how many to return.
 
       In the diagram, the question vector and stored passage vectors go into scoring. The retriever then looks up the original text of the passage that scored highest.
 
