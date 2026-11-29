@@ -267,6 +267,7 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, implementation, transfer],
       prereqs: [{ id: autoregressive-lm }, { id: pretraining }],
+      encompassings: [{ id: autoregressive-lm, weight: 0.07 }, { id: pretraining, weight: 0.01 }],
       objectives:
         [
           {

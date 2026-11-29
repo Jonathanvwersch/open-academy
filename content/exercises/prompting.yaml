@@ -112,7 +112,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: "A base language model reads a prompt whose last line is `Sentiment:`. Its next-token probabilities are $0.35$ for `negative`, $0.45$ for `positive` and $0.20$ for `The`. Using greedy decoding, which token does it write next? Type the token."
+    prompt: "A base language model reads a prompt whose last line is `Sentiment:`. Its next-token probabilities are $0.35$ for `negative`, $0.45$ for `positive` and $0.15$ for `The`, and every other token shares the remaining $0.05$. Using greedy decoding, which token does it write next? Type the token."
     accept:
       - positive
     solution: Greedy decoding takes the most probable next token. The largest probability is $0.45$, for `positive`.
@@ -158,7 +158,7 @@ exercises:
         text: A prompt that asks the model for several different answers to one input at the same time.
         correct: false
         feedback: The "few" counts solved examples in the prompt, not answers requested.
-    solution: A few-shot prompt places $K$ demonstrations, each a context and its correct completion, before a new context that the model completes.
+    solution: A few-shot prompt places $K$ demonstrations, each an input and its correct output, before a new input that the model completes.
   - id: pr-few-self-explain
     dimension: implementation
     type: mc
@@ -291,12 +291,12 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A data team wants a pretrained language model to turn English questions about one database table into SQL queries, without any training. Which prompt design is few-shot in-context learning?"
+    prompt: "A data team wants a pretrained language model to turn English questions about one database table into SQL, a language for querying database tables, without any training. Which prompt design is few-shot in-context learning?"
     options:
       - id: a
         text: The table's columns, three questions each followed by its SQL, then the new question and `SQL:`.
         correct: true
-        feedback: Three demonstrations come before the new context, and the prompt ends where the SQL belongs.
+        feedback: Three demonstrations come before the new question, and the prompt ends where the SQL belongs.
       - id: b
         text: The table's columns, three new questions each followed by `SQL:`, and no SQL written anywhere.
         correct: false
@@ -305,7 +305,7 @@ exercises:
         text: Three questions each followed by its SQL, used to update the weights before asking the new one.
         correct: false
         feedback: Updating weights is fine-tuning. In-context learning uses the examples only as input.
-    solution: A few-shot prompt gives solved examples as context and completion, then a new context ending where the answer starts. The weights stay fixed.
+    solution: A few-shot prompt gives solved examples as input and output, then a new input ending where the answer starts. The weights stay fixed.
 
   - id: pr-score-basics
     dimension: conceptual
@@ -750,7 +750,10 @@ exercises:
       scores = {}
       for answer, probs in options.items():
           scores[answer] = sum(log(p) for p in probs) / len(probs)
-      print(max(scores, key=scores.get))
+      if scores["yes"] > scores["of course"]:
+          print("yes")
+      else:
+          print("of course")
     accept: ["of course"]
     solution: "The per-token scores are $\\ln0.2\\approx-1.61$ for `yes` and $(\\ln0.5+\\ln0.5)/2\\approx-0.69$ for `of course`. The larger score belongs to `of course`."
   - id: pr-review-date-format
