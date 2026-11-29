@@ -10,9 +10,11 @@ recap:
 where_this_fits: |
   ### What is a loss function?
 
-  A loss function is a rule that turns all of a model's errors into one number, a score for how wrong its predictions are. It's $0$ when every prediction is exact and grows as predictions move away from their targets.
+  A loss function maps a model's predictions and the targets to a single number that scores how poorly the predictions match; training tries to make it small.
 
-  Why does the choice matter? Training makes this score as small as it can, so the loss decides what a good model is. Earlier we squared each error so that opposite misses couldn't cancel. Keeping only each error's size works too, but the two rules disagree about large misses, so they can train different models. Here we'll compute both, see how each reacts to a big miss, and find the best prediction under each for a model that always predicts one number.
+  For distance-based losses like mean squared error (MSE) and mean absolute error (MAE), the loss is $0$ exactly when every prediction equals its target. If one error grows in size while the others stay fixed, both losses increase.
+
+  The choice matters because MSE and MAE react differently to a large miss. For example, they can disagree about the best prediction for a model that always predicts one number. We'll compute both losses and see why they lead to different models.
 knowledge_points:
   - id: loss-measure-misses
     key_prereqs: [supervised-learning, derivatives]
@@ -22,10 +24,11 @@ knowledge_points:
       - If we average errors as they are, misses that are too high and too low cancel out.
       - To stop that, we either drop each error's sign or square it.
       - Averaging the sizes gives the mean absolute error, and averaging the squares gives the mean squared error.
+      - Both of these losses are zero exactly when every prediction matches its target.
     explain: |
       ### Errors that cancel
 
-      A model makes a prediction for each example, and each prediction has an error, the prediction minus the true value. When the model guesses too high the error is positive, and when it guesses too low it's negative. Say a house-price model, with prices in thousands of pounds, misses three houses by $+3$, $+3$ and $-6$. So how do we turn all of these errors into one score?
+      A **loss function** takes predictions and targets and returns one score, called the **loss**. Training tries to make that score small. For a house-price model we can base it on each **error**, the prediction minus its target. The error is positive for a high guess and negative for a low guess. Say the errors are $+3$, $+3$ and $-6$ thousand pounds.
 
       The obvious idea is to average the errors. In the picture, each grey arrow starts at $0$ and shows one error's size and direction. The two misses to the right exactly balance the one to the left, so the average is $0$, as if the model were perfect.
 
@@ -67,7 +70,7 @@ knowledge_points:
 
       ### The two formulas
 
-      Both scores are losses, and they have names. The **mean absolute error (MAE)** averages the error sizes, and the **mean squared error (MSE)** averages the squared errors. Number the examples from $1$ to $n$, and write $\hat y_i$ and $y_i$ for the prediction and true value of example $i$. The $\sum$ sign adds up one term per example, and dividing by $n$ turns the total into an average.
+      The **mean absolute error (MAE)** averages the absolute values of the errors. The **mean squared error (MSE)** averages the squares of the errors. Number the examples from $1$ to $n$, and write $\hat y_i$ and $y_i$ for the prediction and target of example $i$. The $\sum$ sign adds up one term per example, and dividing by $n$ turns the total into an average.
 
       $$\text{MAE}=\frac{1}{n}\sum_{i=1}^{n}|\hat y_i-y_i|$$
 
@@ -75,7 +78,7 @@ knowledge_points:
 
       MAE is in the target's own units, here thousands of pounds. An error of $3$ thousand pounds squares to $9$ squared thousands of pounds, a unit with no everyday meaning, so an MSE can't be compared with a price or an MAE, only with other MSEs.
 
-      Because each error is squared before averaging, a big error counts for much more under MSE than under MAE. The next step shows how much more.
+      Each term in these two losses is nonnegative and is zero only for an exact prediction. So MAE and MSE are both zero exactly when every prediction matches, and both increase if one miss grows and the others stay fixed. The next step shows how squaring makes MSE more sensitive to big misses.
     worked: |
       Let's score the errors $+3$, $+3$ and $-6$ three ways.
 
@@ -337,8 +340,9 @@ knowledge_points:
       - lossp-choose-loss
 final: loss-explain-choice
 summary: |
-  - A loss turns a model's errors into one score. MAE averages the error sizes and MSE averages their squares, so opposite errors can't cancel.
-  - Doubling a miss doubles its absolute error but quadruples its squared error. The squared-error slope $2e$ grows with the miss, while the absolute-error slope is $+1$ or $-1$.
-  - The best constant prediction is the mean under MSE and the median under MAE, so a far-off value moves only the MSE choice.
+  - A loss function maps predictions and targets to one score that training tries to make small.
+  - MAE averages absolute errors; MSE averages squared errors. Both increase as an error grows with the others fixed, and both are zero exactly when all predictions match their targets.
+  - Doubling a miss doubles its absolute error and quadruples its squared error. The squared-error slope $2e$ grows in magnitude with the miss; the absolute-error slope is $+1$ or $-1$ away from zero.
+  - The mean minimises MSE for a constant prediction, and the median minimises MAE. A value already at an extreme can move farther out without shifting the median.
 
   **Next:** Partial derivatives find the loss slope for each of a model's weights, holding the others fixed.

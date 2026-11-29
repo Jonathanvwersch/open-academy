@@ -12,9 +12,9 @@ recap:
 where_this_fits: |
   ### What is gradient descent?
 
-  Gradient descent is a way of finding the lowest point of a function by taking small steps downhill, over and over. It's how most machine-learning models learn: the function is the model's loss, and each step nudges the weights so that the loss gets a little smaller.
+  Gradient descent is an optimization method that seeks to minimise a differentiable function by repeatedly subtracting a positive multiple of its gradient at the current point. For model training, the function is the loss and the point holds the model's parameters. With a suitable step size, each step moves downhill.
 
-  Why do we need it? For a simple curve, or a small linear model, algebra can find the lowest point, and we'll practise on those because they're easy to check. But most models have thousands of weights and no such formula. What we can always work out is the gradient where we're standing, and in the gradients lesson we saw that its opposite points downhill. Gradient descent turns that one fact into a way of reaching the bottom.
+  Why do we need it? For a simple curve, or a small linear model, algebra can find the lowest point. Many models have thousands of weights and no such formula. Gradient descent uses the gradient at the current point to decide where to try next.
 knowledge_points:
   - id: gd-downhill-update
     key_prereqs: [gradients, vectors, partial-derivatives]
@@ -22,10 +22,18 @@ knowledge_points:
 
     tldr: |
       - The gradient points the way the loss rises fastest, so the opposite way goes downhill fastest.
-      - Gradient descent takes a small step that way.
-      - A small positive number called the learning rate sets the size of each step.
-      - Repeating the step from wherever we land keeps lowering the loss.
+      - Gradient descent repeatedly subtracts the current gradient multiplied by the learning rate.
+      - The learning rate is the positive factor that scales the gradient.
+      - A suitable learning rate lets each step lower the loss while the gradient is nonzero.
     explain: |
+      ### The update rule
+
+      **Gradient descent** seeks to minimise a differentiable function $f$ by repeating this update:
+
+      $$\mathbf p_{\text{new}}=\mathbf p-\eta\,\nabla f(\mathbf p).$$
+
+      Here $\mathbf p$ is the current point and $\nabla f(\mathbf p)$ is the gradient there. The **learning rate** $\eta$ is the positive factor that scales the gradient. In model training, $f$ is the loss and $\mathbf p$ holds the model's **parameters**, such as its weights and bias. The update changes all coordinates together.
+
       ### Walking downhill
 
       Imagine the loss as the height of the ground, with one direction for each weight. In the gradients lesson, we found that the gradient points the way the height rises fastest, so the opposite direction, $-\nabla f$, is the steepest way down.
@@ -73,14 +81,6 @@ knowledge_points:
       </g>
       </svg>
       ```
-
-      ### The update rule
-
-      **Gradient descent** takes small steps against the gradient. Here $\mathbf p$ is the point we're starting from. Its two entries give the coordinates in our example. Write one step as
-
-      $$\mathbf p_{\text{new}}=\mathbf p-\eta\,\nabla f(\mathbf p).$$
-
-      The Greek letter $\eta$ (eta) is the **learning rate**, a small positive number that sets the size of the step. On the bowl, $\mathbf p$ was $P$ and $\eta$ was $0.1$. When we train a model, $f$ is its loss and $\mathbf p$ holds its weights and bias, which together are called its **parameters**. One step changes them all at once.
 
       It helps to read the rule one input at a time. If an input's slope is positive, raising that input would raise the height, so the step lowers it. If the slope is negative, the step raises it.
 
@@ -427,7 +427,7 @@ knowledge_points:
 
       ### Getting stuck in a dip
 
-      When the loss stops falling, have we found the lowest point? Not always. Gradient descent only sees the slope where it stands, so it walks into the nearest dip and stops wherever the slope is $0$, even if a deeper dip lies somewhere else.
+      When the loss stops falling, have we found the lowest point? Gradient descent uses the slope where it stands, so it can settle in a shallow dip even if a deeper dip lies elsewhere. Wherever the gradient is $0$, the update leaves the parameters unchanged.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" aria-label="A loss curve with two dips. Gradient descent starts on the right, its orange steps roll into the nearer, shallower dip on the right and stop there, where the slope is 0. The deeper dip on the left, the lowest point, is never reached">
@@ -519,9 +519,9 @@ knowledge_points:
       - gdp-robot-loop
 final: gd-explain-training
 summary: |
-  - Gradient descent finds a low point by stepping against the gradient again and again: $\mathbf p_{\text{new}}=\mathbf p-\eta\,\nabla f(\mathbf p)$.
-  - The learning rate $\eta$ sets the step size. Too small and the loss falls slowly; too large and the steps overshoot until the loss grows, so we watch the loss curve and adjust.
+  - Gradient descent seeks to minimise a function by repeatedly applying the update $\mathbf p_{\text{new}}=\mathbf p-\eta\,\nabla f(\mathbf p)$.
+  - The learning rate $\eta$ is the positive factor that scales the gradient. Too small a rate can make progress slow; too large a rate can make the loss grow.
   - For a linear model with squared error, each weight's slope is twice the error times its input, $2e\,x_j$, and the bias's slope is $2e$. With a batch, we average the slopes over the examples.
-  - A training loop repeats predict, loss, slopes and update, working the slopes out again on every pass, and stops when the loss stops falling, which may be in a dip that isn't the lowest.
+  - A training loop repeats predict, loss, slopes and update, recomputing the slopes every pass. One stopping rule is to stop when the loss barely falls; this can happen even if a lower point exists.
 
   **Next:** The training and evaluation splits lesson checks whether a model trained this way also does well on examples it has never seen.

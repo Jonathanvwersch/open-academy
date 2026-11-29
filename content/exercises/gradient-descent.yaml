@@ -242,31 +242,31 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: A robot arm has adjustable joint angles $\theta_1$ and $\theta_2$, in radians. For the
-      distance error $E$ between the gripper and its target, the current gradient is $\nabla E=(2,-1)$ in
-      that angle order. With learning rate $\eta=0.1$, how should the angles change in one
+    prompt: A spam filter has adjustable weights $\theta_1$ and $\theta_2$. The current gradient
+      of its loss $E$ is $\nabla E=(2,-1)$ in that weight order. With learning rate
+      $\eta=0.1$, how should the weights change in one
       gradient-descent step?
     options:
       - id: a
-        text: $\theta_1$ by $-0.2$ and $\theta_2$ by $+0.1$ radians.
+        text: $\theta_1$ by $-0.2$ and $\theta_2$ by $+0.1$.
         correct: true
-        feedback: "Each angle moves against its own slope: $-0.1\\times2=-0.2$ and $-0.1\\times(-1)=+0.1$."
+        feedback: "Each weight moves against its own slope: $-0.1\\times2=-0.2$ and $-0.1\\times(-1)=+0.1$."
       - id: b
-        text: $\theta_1$ by $+0.2$ and $\theta_2$ by $-0.1$ radians.
+        text: $\theta_1$ by $+0.2$ and $\theta_2$ by $-0.1$.
         correct: false
         category: incorrect_reasoning
-        feedback: That follows the gradient, which increases the error.
+        feedback: That follows the uphill direction instead of the downhill direction.
       - id: c
-        text: Both angles by $-0.1$ radians, because the slopes add to $1$.
+        text: Both weights by $-0.1$, because the slopes add to $1$.
         correct: false
         category: misunderstood_definition
-        feedback: Each angle gets its own slope; adding them loses which joint is which.
+        feedback: The update uses each weight's own slope. Adding the slopes gives the same update to both weights.
       - id: d
         text: Only $\theta_1$, by $-0.2$, because it has the larger slope.
         correct: false
         category: incorrect_reasoning
-        feedback: Gradient descent moves every input at once, each by its own slope.
-    solution: "The update is $-0.1\\times(2,-1)=(-0.2,+0.1)$: turn joint 1 back by $0.2$ radians and joint 2 forward by $0.1$."
+        feedback: Both weights have a nonzero slope, so both change in the update.
+    solution: "The update is $-0.1\\times(2,-1)=(-0.2,+0.1)$: decrease the first weight by $0.2$ and increase the second by $0.1$."
   - id: gdp-step-size-self-explain
     lesson_only: true
     dimension: conceptual
@@ -412,31 +412,30 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt:
-      A drone tunes its altitude controller by gradient descent on its hover error. With learning
-      rate $\eta=0.1$ the error goes $9\to5.8\to3.7\to2.4$. With $\eta=0.6$ it goes $9\to20\to44\to96$.
-      Which rate should it use next?
+    prompt: You train a model to predict server response times using gradient descent. With learning
+      rate $\eta=0.1$ the loss goes $9\to5.8\to3.7\to2.4$. With $\eta=0.6$ it goes $9\to20\to44\to96$.
+      Which rate should you try next?
     options:
       - id: a
-        text: Something between $0.1$ and $0.6$, nearer $0.1$, and check that the error still falls.
+        text: Something between $0.1$ and $0.6$, nearer $0.1$, and check that the loss still falls.
         correct: true
-        feedback: $0.1$ lowers the error and $0.6$ makes it grow. A cautious increase from $0.1$ is worth trying, but keep it only if the error still falls.
+        feedback: $0.1$ lowers the loss and $0.6$ makes it grow. A cautious increase from $0.1$ is worth trying. Keep it only if the loss still falls.
       - id: b
-        text: $0.6$, because it changes the error the most per step.
+        text: $0.6$, because it changes the loss the most per step.
         correct: false
         category: incorrect_reasoning
-        feedback: It changes the error by making it bigger; a growing error means divergence.
+        feedback: At $0.6$, the loss grows quickly each step, so this run shows signs of divergence.
       - id: c
         text: $1.2$, to get through the bad region faster.
         correct: false
         category: incorrect_reasoning
-        feedback: Raising a rate that already diverges makes each overshoot larger.
+        feedback: Raising the rate would make the update from the same point even larger and risks worse overshooting.
       - id: d
         text: $0.01$, because any rate that has ever diverged is unsafe.
         correct: false
         category: incorrect_reasoning
         feedback: $0.1$ already works; going ten times smaller only makes training slower.
-    solution: $\eta=0.1$ falls steadily but slowly, and $\eta=0.6$ grows every step. Try a rate in between, closer to the stable one, and keep it only if the error keeps falling.
+    solution: The loss falls with $\eta=0.1$ and grows with $\eta=0.6$. Try a rate in between, nearer the stable one, and check that the loss still falls.
   - id: gdp-gradient-self-explain
     lesson_only: true
     dimension: conceptual
@@ -762,10 +761,10 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: A robot calibrates its camera with a gradient-descent loop. The loss over passes is $50,\ 30,\ 18,\ 11,\ 10.9,\ 10.89,\ 10.889$. What should it do?
+    prompt: You train a recommendation model in a gradient-descent loop. The loss over passes is $50,\ 30,\ 18,\ 11,\ 10.9,\ 10.89,\ 10.889$. You plan to stop if the latest pass reduces the loss by less than $0.1\%$. What should you do now?
     options:
       - id: a
-        text: "Stop: the loss has almost stopped falling, so more passes will barely help."
+        text: "Stop: the loss fell by less than the stopping threshold on the last pass."
         correct: true
         feedback: The last pass lowers the loss by $0.001$, far less than $0.1\%$ of $10.89$; training has settled.
       - id: b
@@ -1066,10 +1065,10 @@ exercises:
         weight: 1
         required: true
       - id: second
-        criterion: Explain that the positive learning rate sets the size of each step.
+        criterion: Explain that the learning rate is the positive factor multiplying the gradient in the update.
         weight: 1
         required: true
-    exemplar: Gradient descent repeatedly moves the parameters against the gradient. The learning rate is a positive number that scales the step.
+    exemplar: Gradient descent repeatedly subtracts a scaled copy of the gradient at the current parameters. The learning rate is the positive factor that scales that gradient.
   - id: gdp-recall-downhill-contrast
     dimension: conceptual
     type: mc
