@@ -254,7 +254,7 @@ exercises:
       | --- | --- | --- |
       | A | $1/2$ | $1/{{=a}}$ |
       | B | $1/4$ | $1/{{=b}}$ |
-    params: { a: { min: 3, max: 8 }, b: { min: 3, max: 6 } }
+    params: { a: { min: 4, max: 10 }, b: { min: 2, max: 5 } }
     constraints: ["a != 2*b", "2*a != b^2"]
     answer_expr: sqrt(min(2*a,4*b))
     tolerance: { abs: 0.005 }
