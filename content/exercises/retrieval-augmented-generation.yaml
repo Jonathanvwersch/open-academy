@@ -413,7 +413,7 @@ exercises:
     role: "review"
     difficulty: 2
     est_minutes: 1.5
-    prompt: "A dense retriever changes its top-$k$ setting from $k=1$ to $k=2$. The query, collection and scoring rule stay fixed. What changes for this query?"
+    prompt: "A dense retriever returns the $k$ highest-scoring passages, where $k$ is the number of passages to return. It changes $k$ from $1$ to $2$ while keeping the query, collection and scoring rule fixed. How does the set of returned passages change?"
     options:
       - id: "a"
         text: "The first passage is kept and the second-ranked passage is added."
