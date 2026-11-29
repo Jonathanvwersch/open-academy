@@ -8,7 +8,7 @@ terms:
   - {
       id: language-model-tool-call,
       label: "language-model tool call",
-      match: ['\*\*tool call\*\*'],
+      match: ['\btool calls?\b'],
       introduced_by: [tool-use-agents],
     }
   - {
