@@ -1,0 +1,688 @@
+concept: encoder-decoder
+exercises:
+  - id: ed-enc-basics
+    dimension: "conceptual"
+    type: "mc"
+    role: "basics"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In BERT, what does the encoder stack return for a sequence of input tokens?"
+    solution: "BERT's encoder returns one contextual vector for every input token. Later prediction layers can use those vectors for different tasks."
+    options:
+      - id: "a"
+        text: "A contextual vector at every input position"
+        correct: true
+        feedback: "The encoder keeps one vector for each position as its blocks mix information across the input."
+      - id: "b"
+        text: "A single contextual vector shared by every position"
+        correct: false
+        feedback: "BERT has a vector at every input position, even when a prediction layer uses only one of those vectors."
+      - id: "c"
+        text: "A list of vocabulary scores at every position"
+        correct: false
+        feedback: "A prediction layer can take the encoder's vectors and turn them into vocabulary scores."
+      - id: "d"
+        text: "A copy of the input vector at every position"
+        correct: false
+        feedback: "Attention can change a position's vector using information from other tokens."
+  - id: ed-enc-reason
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In the BERT worked example, why can “lends” help the model predict the token at position 2?"
+    solution: "Position 2 can read later input positions. Replacing the middle word with [MASK] leaves that attention rule in place."
+    options:
+      - id: "a"
+        text: "Position 2 can attend to tokens on its right."
+        correct: true
+      - id: "b"
+        text: "Position 2 still reads the original word “bank”."
+        correct: false
+        feedback: "The input has [MASK] at position 2. The word “bank” is the training target."
+      - id: "c"
+        text: "Position 3 supplies the score for the missing word."
+        correct: false
+        feedback: "The prediction uses the vector at the position being predicted."
+      - id: "d"
+        text: "Position 3 carries the original missing word."
+        correct: false
+        feedback: "Position 3 still contains “lends”. The original word at position 2 is the training answer."
+    lesson_only: true
+  - id: ed-enc-unchanged-length
+    dimension: "implementation"
+    type: "numeric"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A BERT encoder receives the tokens “the”, “[MASK]” and “compiled”, one token per position. Each vector entering its first block has width 4. How many numbers are in the full set of vectors leaving its last block?"
+    solution: "The replacement occupies one position. Each block preserves the three positions and all four entries per position, so the output has $3\\times4=12$ entries."
+    answer: 12
+    tolerance: { abs: 0 }
+  - id: ed-enc-mask-transfer
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "In a BERT training input “the [MASK] failed”, a programmer applies a causal mask to the encoder. What new restriction does this put on the vector used to predict the original middle token?"
+    solution: "The vector used for the prediction is at position 2. A causal mask hides positions later than 2, so the prediction loses the clue “failed”."
+    options:
+      - id: "a"
+        text: "It loses access to “failed”."
+        correct: true
+      - id: "b"
+        text: "It loses access to “the”."
+        correct: false
+        feedback: "Position 1 is earlier than the middle query, so a causal mask leaves it readable."
+      - id: "c"
+        text: "It loses access to “[MASK]”."
+        correct: false
+        feedback: "A causal mask lets each position read itself, so the middle position can still read its replacement token."
+      - id: "d"
+        text: "It retains access to all three tokens."
+        correct: false
+        feedback: "The special token and the causal mask do different jobs. The causal mask blocks later positions."
+  - id: ed-enc-pick-layer
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "BERT receives “the [MASK] failed”; the original middle token was “login”. Which vector should the prediction layer use to score “login” as a possible replacement?"
+    solution: "The layer uses the encoder's vector at the changed position to predict the token originally there."
+    options:
+      - id: "a"
+        text: "The encoder vector at “[MASK]”"
+        correct: true
+      - id: "b"
+        text: "The encoder vector at “the”"
+        correct: false
+        feedback: "Using the preceding position to predict the next token is the shifted-target rule for a causal decoder."
+      - id: "c"
+        text: "The encoder vector at “failed”"
+        correct: false
+        feedback: "This token can provide useful context, but the prediction layer reads the vector for the changed position."
+      - id: "d"
+        text: "The input vector looked up for “login”"
+        correct: false
+        feedback: "The original token is the training answer. That token was replaced in the input."
+  - id: ed-enc-tag
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 3
+    est_minutes: 1
+    prompt: "A system reads the whole sentence “Jordan shipped a patch” and assigns a label to “Jordan”. The label depends on the verb that follows. Which change gives the vector for “Jordan” access to this clue?"
+    solution: "Bidirectional self-attention lets the representation of the first word use later words. A label layer can then use that representation."
+    options:
+      - id: "a"
+        text: "Use bidirectional self-attention in the encoder blocks."
+        correct: true
+      - id: "b"
+        text: "Add more blocks that all use causal self-attention."
+        correct: false
+        feedback: "Later tokens remain blocked at every such block, even as the stack gets deeper."
+      - id: "c"
+        text: "Read a larger vector from the input embedding table."
+        correct: false
+        feedback: "A larger initial vector for a word still has no information about the particular words that follow it."
+      - id: "d"
+        text: "Use the first position's vector to predict the following word."
+        correct: false
+        feedback: "Changing the target to the next word still leaves the vector causal if the mask stays in place."
+  - id: ed-dec-basics
+    dimension: "conceptual"
+    type: "mc"
+    role: "basics"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "A GPT-style model has already added several tokens to its prompt. Where does it get the context for its next prediction?"
+    solution: "The prompt and the tokens generated so far occupy a single sequence. The final position can attend to all tokens currently in that sequence."
+    options:
+      - id: "a"
+        text: "From the prompt and generated tokens in one sequence"
+        correct: true
+        feedback: "The generated tokens are appended to the prompt so the next prediction can use both."
+      - id: "b"
+        text: "From the generated tokens in one sequence with the prompt dropped"
+        correct: false
+        feedback: "The prompt is still part of the same sequence and remains available to the model in this example."
+      - id: "c"
+        text: "From a separate encoder that holds the prompt"
+        correct: false
+        feedback: "A separate encoder belongs to an encoder-decoder design."
+      - id: "d"
+        text: "From the prompt in a sequence that ends before any generated token"
+        correct: false
+        feedback: "The model appends each generated token to the sequence it can use on the next step."
+  - id: ed-dec-reason
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In the GPT training example, why can “lends” be the answer for position 2 even when position 2 cannot read it?"
+    solution: "The training target comes from the following position. The mask controls what the position can read when it makes its prediction."
+    options:
+      - id: "a"
+        text: "The mask limits what GPT reads, while the loss checks its prediction."
+        correct: true
+      - id: "b"
+        text: "Softmax restores the answer's attention weight before the prediction."
+        correct: false
+        feedback: "A correctly masked position has zero attention weight after softmax."
+      - id: "c"
+        text: "The answer comes through after one more block with the same mask."
+        correct: false
+        feedback: "The causal rule holds in every block."
+      - id: "d"
+        text: "The model reads the label from the vector at position 2."
+        correct: false
+        feedback: "Position 2 contains “bank”. The training answer is the token at position 3."
+    lesson_only: true
+  - id: ed-dec-input
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A GPT-style decoder gets the prompt “Run tests” and adds “before”. What sequence does it have when predicting its next token?"
+    solution: "Generation appends each newly chosen token to the sequence the decoder already has. The next prediction can use the prompt and the new token."
+    options:
+      - id: "a"
+        text: "“Run tests before” in one sequence"
+        correct: true
+      - id: "b"
+        text: "“before” in one sequence and no other input"
+        correct: false
+        feedback: "The prompt stays in the sequence as more tokens are generated."
+      - id: "c"
+        text: "“Run tests” and “before” in separate encoder and decoder sequences"
+        correct: false
+        feedback: "GPT uses one decoder stack with no separate encoder for the prompt."
+      - id: "d"
+        text: "“Run tests” in one sequence with “before” held out"
+        correct: false
+        feedback: "The last generated token is already available for the next prediction."
+  - id: ed-dec-code-row
+    dimension: "implementation"
+    type: "code_read"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "This Python code marks the positions a GPT query can read. It uses positions numbered from 1. What integer does it print?"
+    solution: "The first list entry is position 1. For a query at position 3 the allowed positions are 1, 2 and 3, so the mask entry for position 4 is 0."
+    code: |
+      position = 3
+      row = [int(source <= position) for source in range(1, 6)]
+      print(row[3])
+    answer: 0
+    tolerance: { abs: 0 }
+  - id: ed-dec-leak
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 3
+    est_minutes: 1
+    prompt: "During GPT-style training on “parse this source file”, position 2 scores its next token. A programmer keeps every attention score finite, setting the scores of forbidden positions to zero before softmax. What can now happen at position 2?"
+    solution: "Softmax gives a finite score of zero positive weight. Position 3 contains the training answer “source”, so its value can leak into the prediction."
+    options:
+      - id: "a"
+        text: "The vector can pick up information from “source”, the answer."
+        correct: true
+      - id: "b"
+        text: "The vector still reads only “parse” and “this”, with the same weights."
+        correct: false
+        feedback: "A zero score gets positive weight from softmax, so forbidden positions can now contribute."
+      - id: "c"
+        text: "The vector can read “file” but still cannot read “source”."
+        correct: false
+        feedback: "Both later positions have finite scores, so both get positive weight."
+      - id: "d"
+        text: "The vector loses access to “parse” because its score is divided by a larger sum."
+        correct: false
+        feedback: "A larger denominator can shrink the weight of an earlier token, but its weight remains positive."
+  - id: ed-dec-template
+    dimension: "implementation"
+    type: "numeric"
+    role: "practice"
+    difficulty: 3
+    est_minutes: 1
+    prompt: "A training script builds a GPT attention grid for {{=n}} tokens. It stores one entry per allowed key position for each of the last {{=r}} decoder queries. How many entries does it store in total?"
+    solution: "Each query at position $t$ can read $t$ keys. The script stores the sum of the integers from {{= n-r+1 }} through {{=n}}, which is {{= r*(2*n-r+1)/2 }}."
+    params: { "n": { "min": 6, "max": 9 }, "r": { "min": 2, "max": 4 } }
+    answer_expr: "r*(2*n-r+1)/2"
+    tolerance: { abs: 0 }
+  - id: ed-cross-basics
+    dimension: "conceptual"
+    type: "mc"
+    role: "basics"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In T5's cross-attention, which side supplies the query and which side supplies the keys and values?"
+    solution: "The decoder supplies the query for the position being updated. The encoder supplies the keys and values for the input positions."
+    options:
+      - id: "a"
+        text: "Decoder query, encoder keys and values"
+        correct: true
+        feedback: "Cross-attention uses the decoder's query to read the encoder's output."
+      - id: "b"
+        text: "Encoder query, decoder keys and values"
+        correct: false
+        feedback: "That would build an encoder-side output using decoder information. T5 updates a decoder position here."
+      - id: "c"
+        text: "Decoder query, decoder keys and values"
+        correct: false
+        feedback: "Those three inputs come from the decoder in self-attention."
+      - id: "d"
+        text: "Encoder query, encoder keys and values"
+        correct: false
+        feedback: "Those three inputs come from the encoder in its self-attention."
+  - id: ed-cross-reason
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In the translation worked example, change only the value for “bank” from 8 to 0. What happens to the attention weights?"
+    solution: "The weights stay the same because the query and keys still give the same scores. Changing a value affects the mixture after softmax."
+    options:
+      - id: "a"
+        text: "All three weights stay the same."
+        correct: true
+      - id: "b"
+        text: "The weight for “bank” becomes zero."
+        correct: false
+        feedback: "A zero value still gets the same weight. Multiplying that value by the weight gives zero in the mixture."
+      - id: "c"
+        text: "All three weights become equal."
+        correct: false
+        feedback: "Equal scores would give equal weights. The scores still favor “bank”."
+      - id: "d"
+        text: "“Bank” and “lends” swap weights."
+        correct: false
+        feedback: "The values enter after softmax. Only the query and keys decide the scores and weights."
+    lesson_only: true
+  - id: ed-cross-code-scores
+    dimension: "implementation"
+    type: "code_read"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "One T5-style decoder position has a query with one component, 3. The two calls below each print the second score of a row. Which integer is the score for cross-attention? The head uses the original Transformer's scaled dot-product rule with one component per key."
+    solution: "Use the source sequence's keys. Its second key is 5, so the scaled score is $3\\times5/\\sqrt{1}=15$."
+    code: |
+      def second_score(keys):
+          scores = [3 * key for key in keys]
+          return scores[1]
+
+      print(second_score([1, 4]))  # Decoder keys
+      print(second_score([2, 5, 1]))  # Encoder keys
+    answer: 15
+    tolerance: { abs: 0 }
+  - id: ed-cross-template
+    dimension: "implementation"
+    type: "numeric"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "One cross-attention head has a single decoder query. Each of its three encoder keys gets the same score. The encoder values have one component each, and in input order the components are {{=a}}, {{=b}} and {{=c}}. What number does this head return? Give an exact number or round to two decimal places."
+    solution: "Softmax gives each source one third of the weight, so the weighted sum is $({{=a}}+{{=b}}+{{=c}})/3$, approximately {{= round((a+b+c)/3,2) }}."
+    params:
+      { "a": { "min": 1, "max": 2 }, "b": { "min": 4, "max": 5 }, "c": { "min": 8, "max": 9 } }
+    constraints: ["a + b + c != 3*b"]
+    answer_expr: "(a+b+c)/3"
+    tolerance: { "abs": 0.0051 }
+  - id: ed-cross-order
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "You add T5-style cross-attention to a Transformer decoder block. The cross-attention query should use what the decoder just read from its own sequence. Where do you insert cross-attention?"
+    solution: "The decoder first mixes information from its own sequence with masked self-attention, then reads the encoder output before its small network processes each position separately."
+    options:
+      - id: "a"
+        text: "Between masked self-attention and the per-position network"
+        correct: true
+      - id: "b"
+        text: "Before masked self-attention in the decoder block"
+        correct: false
+        feedback: "The query should use the result of mixing information from the decoder's own sequence."
+      - id: "c"
+        text: "After the per-position network in the decoder block"
+        correct: false
+        feedback: "The per-position network processes the result after both attention operations."
+      - id: "d"
+        text: "In place of masked self-attention in the decoder block"
+        correct: false
+        feedback: "Replacing self-attention removes the step that mixes information from the decoder's own sequence."
+  - id: ed-cross-code-width
+    dimension: "implementation"
+    type: "code_complete"
+    role: "practice"
+    difficulty: 3
+    est_minutes: 2
+    prompt: "Complete this Python function with one expression. It allocates the cross-attention score grid before any masks are applied. `source_count` is the number of encoder input positions, and `target_count` is the number of decoder positions."
+    solution: "Each decoder query needs one row, and each encoder key needs one column. The list inside the comprehension therefore needs `source_count` entries."
+    code: |
+      def make_scores(source_count, target_count):
+          return [[0] * ____ for _ in range(target_count)]
+    accept: ["source_count", "(source_count)"]
+  - id: ed-cross-source-mask
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 3
+    est_minutes: 1
+    prompt: "A summarizer's T5-style encoder reads a 5-token document. A programmer applies the decoder's causal mask to the cross-attention grid as well. At decoder position 2, which positions does this added mask block directly?"
+    solution: "Cross-attention keys come from the document, so the added mask directly blocks document positions 3 through 5 from decoder position 2."
+    options:
+      - id: "a"
+        text: "Document positions 3 through 5"
+        correct: true
+      - id: "b"
+        text: "Decoder positions 3 through 5"
+        correct: false
+        feedback: "This rule was added to cross-attention, which reads the document. Causal self-attention already handles future output positions."
+      - id: "c"
+        text: "None of the document positions"
+        correct: false
+        feedback: "The normal decoder can read the whole document. The added rule blocks every document key after position 2."
+      - id: "d"
+        text: "Document positions 1 and 2"
+        correct: false
+        feedback: "The added rule blocks positions later than 2, keeping positions 1 and 2 available."
+  - id: ed-architecture-explain
+    dimension: "conceptual"
+    type: "explain"
+    role: "core"
+    difficulty: 3
+    est_minutes: 2
+    prompt: "Describe what each BERT input position can read. Explain how GPT reads one sequence as it generates. For T5, explain what the decoder can read, including where its cross-attention queries, keys and values come from."
+    solution: "BERT gives each input token a vector that can use tokens on both sides. GPT continues a single sequence, reading the current and earlier positions to predict the next token. T5's decoder reads its own sequence causally and reads the encoded input through cross-attention. Its queries come from the decoder and its keys and values come from the encoder."
+    rubric:
+      - id: "r1"
+        criterion: "Say that each BERT input vector can use tokens from both sides."
+        weight: 1
+        required: true
+      - id: "r2"
+        criterion: "Say that GPT continues one sequence and reads the current and earlier positions."
+        weight: 1
+        required: true
+      - id: "r3"
+        criterion: "Say that T5's decoder reads its own sequence causally and can use the full encoded input."
+        weight: 1
+        required: true
+      - id: "r4"
+        criterion: "Give the decoder as the source of T5's cross-attention queries and the encoder as the source of its keys and values."
+        weight: 1
+        required: true
+    exemplar: "BERT gives each input token a vector that can use tokens on both sides. GPT continues a single sequence, reading the current and earlier positions to predict the next token. T5's decoder reads its own sequence causally and reads the encoded input through cross-attention. Its queries come from the decoder and its keys and values come from the encoder."
+  - id: ed-recall-enc-say
+    dimension: "conceptual"
+    type: "explain"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, say what a bidirectional Transformer encoder returns and which input positions can affect one of its returned vectors."
+    solution: "It returns one vector per input token. Each vector can use information from the token itself and from other tokens on both sides in the input."
+    rubric:
+      - id: "r1"
+        criterion: "Say that the encoder returns one vector per input token."
+        weight: 1
+        required: true
+      - id: "r2"
+        criterion: "Say that the vector can use information from its own position and from both sides of it."
+        weight: 1
+        required: true
+    exemplar: "It returns one vector per input token. Each vector can use information from the token itself and from other tokens on both sides in the input."
+    knowledge_point: "ed-read-both-sides"
+  - id: ed-recall-enc-contrast
+    dimension: "conceptual"
+    type: "mc"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "An attention layer lets each query read its own token and all the others in the same input, including tokens to its right. Which attention pattern is this?"
+    solution: "Because the query and the tokens it reads are in one sequence, this is self-attention. Access to both directions makes it bidirectional."
+    options:
+      - id: "a"
+        text: "Bidirectional self-attention"
+        correct: true
+      - id: "b"
+        text: "Causal self-attention"
+        correct: false
+        feedback: "Causal self-attention blocks positions to the right of a query."
+      - id: "c"
+        text: "Encoder-decoder cross-attention"
+        correct: false
+        feedback: "In cross-attention, a query reads information from another sequence."
+    knowledge_point: "ed-read-both-sides"
+  - id: ed-recall-enc-training
+    dimension: "conceptual"
+    type: "mc"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which training task matches BERT's use of an input vector with access to text on both sides of that position?"
+    solution: "Masked language modeling uses a changed input to train BERT to predict original tokens at selected positions. Context on both sides can help."
+    options:
+      - id: "a"
+        text: "Recover an original token at a changed input position."
+        correct: true
+      - id: "b"
+        text: "Predict the following token from a position that can read it."
+        correct: false
+        feedback: "The next token would be visible. GPT-style next-token training uses a causal mask to avoid this."
+      - id: "c"
+        text: "Translate a sentence by generating one new token at a time."
+        correct: false
+        feedback: "Generating a separate output sequence calls for a decoder in an encoder-decoder design."
+    knowledge_point: "ed-read-both-sides"
+  - id: ed-recall-dec-say
+    dimension: "conceptual"
+    type: "explain"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, say how a GPT-style model uses a prompt to generate text and what a position may read."
+    solution: "It uses a single sequence for the prompt and any tokens it adds, predicting a next token from the current sequence. At any position, the causal mask allows access to that token and earlier tokens."
+    rubric:
+      - id: "r1"
+        criterion: "Say that the model predicts one next token at a time in the same sequence as the prompt."
+        weight: 1
+        required: true
+      - id: "r2"
+        criterion: "Say that a position can read itself and earlier positions."
+        weight: 1
+        required: true
+    exemplar: "It uses a single sequence for the prompt and any tokens it adds, predicting a next token from the current sequence. At any position, the causal mask allows access to that token and earlier tokens."
+    knowledge_point: "ed-continue-text"
+  - id: ed-recall-dec-contrast
+    dimension: "conceptual"
+    type: "mc"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which model uses causal self-attention on a single sequence, extending that same sequence with its output?"
+    solution: "A decoder-only model like GPT puts the prompt and generated tokens in the same sequence and extends it one token at a time."
+    options:
+      - id: "a"
+        text: "A GPT-style decoder-only model"
+        correct: true
+      - id: "b"
+        text: "A BERT-style encoder-only model"
+        correct: false
+        feedback: "A bidirectional encoder produces contextual vectors for the input."
+      - id: "c"
+        text: "A T5-style encoder-decoder model"
+        correct: false
+        feedback: "T5 encodes the input in one stack and generates a separate sequence in its decoder."
+    knowledge_point: "ed-continue-text"
+  - id: ed-recall-dec-target
+    dimension: "conceptual"
+    type: "mc"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "During next-token training on “compile the test suite”, which position both sees “the” and has “test” as its target? Assume one word per token and a causal mask."
+    solution: "The position of “the” can see itself. Its target is the word immediately after it, “test”."
+    options:
+      - id: "a"
+        text: "The position of “the”"
+        correct: true
+      - id: "b"
+        text: "The position of “compile”"
+        correct: false
+        feedback: "This position sees only itself and its target is “the”."
+      - id: "c"
+        text: "The position of “test”"
+        correct: false
+        feedback: "Although it can see “the”, the target here is the following token, “suite”."
+    knowledge_point: "ed-continue-text"
+  - id: ed-recall-cross-say
+    dimension: "conceptual"
+    type: "explain"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, define cross-attention in an encoder-decoder by naming the source of its queries and the source of its keys and values."
+    solution: "Cross-attention uses queries from decoder positions. Its keys and values come from the encoder's output for the input sequence."
+    rubric:
+      - id: "r1"
+        criterion: "Name the decoder as the source of queries."
+        weight: 1
+        required: true
+      - id: "r2"
+        criterion: "Name the encoder's output as the source of keys and values."
+        weight: 1
+        required: true
+    exemplar: "Cross-attention uses queries from decoder positions. Its keys and values come from the encoder's output for the input sequence."
+    knowledge_point: "ed-read-separate-input"
+  - id: ed-recall-cross-contrast
+    dimension: "conceptual"
+    type: "mc"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "In T5, which attention operation can make a decoder vector depend on the last source token at the first output position?"
+    solution: "Cross-attention directly connects each decoder position to the encoder output. All source tokens are already available."
+    options:
+      - id: "a"
+        text: "Cross-attention from the decoder to the encoder output"
+        correct: true
+      - id: "b"
+        text: "Causal self-attention inside the decoder"
+        correct: false
+        feedback: "The decoder's own sequence supplies its self-attention inputs."
+      - id: "c"
+        text: "Bidirectional self-attention inside the encoder"
+        correct: false
+        feedback: "This mixes information among the source positions. The decoder receives the result through cross-attention."
+    knowledge_point: "ed-read-separate-input"
+  - id: ed-recall-cross-formula
+    dimension: "implementation"
+    type: "text"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "In scaled dot-product cross-attention, `Q` has decoder queries as rows, `K` has encoder keys as rows, and `V` has encoder values as rows. Which matrix product, before scaling, gives the score grid with decoder positions as rows and encoder positions as columns? Type transpose as `^T` or `.T`."
+    solution: "The score grid is $QK^\\top$. Multiplying a query row by a column of the transposed key matrix compares the query with the corresponding key."
+    accept:
+      [
+        "QK^T",
+        "Q*K^T",
+        "QK.T",
+        "Q*K.T",
+        "Q @ K.T",
+        "QKᵀ",
+        "Q K^T",
+        "Q K.T",
+        "Q × K^T",
+        "Q × K.T",
+        "QK^\\top",
+      ]
+    regex: "^\\s*Q\\s*[*@×·]?\\s*K\\s*(?:\\^\\s*T|\\.\\s*T|ᵀ|\\^\\{T\\})\\s*$"
+    knowledge_point: "ed-read-separate-input"
+  - id: ed-review-task-fit
+    dimension: "conceptual"
+    type: "mc"
+    role: "review"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "An app must replace a marked word in the middle of an existing sentence using the rest of that sentence. Which setup makes predictions directly at the marked position?"
+    solution: "With BERT-style masked language modeling, a prediction layer uses the marked position's vector, which can gather context from the entire sentence."
+    options:
+      - id: "a"
+        text: "A BERT encoder with a prediction layer at the marked position"
+        correct: true
+      - id: "b"
+        text: "A GPT decoder predicting the marked word from its left neighbor"
+        correct: false
+        feedback: "The position to the left cannot use the text to the right of the mark."
+      - id: "c"
+        text: "A T5 decoder reading the input only with its own self-attention"
+        correct: false
+        feedback: "Decoder self-attention reads output positions. Access to the input in T5 comes from cross-attention."
+  - id: ed-review-early-source
+    dimension: "conceptual"
+    type: "mc"
+    role: "review"
+    difficulty: 3
+    est_minutes: 1
+    prompt: "A program translates a five-word input with a T5-style model. It changes the decoder's causal mask but still blocks later output tokens. Which attention path does the first decoder position use to read the fifth input word?"
+    solution: "The full five-word input has been encoded before the decoder reads it. Cross-attention lets that first decoder position use any source position."
+    options:
+      - id: "a"
+        text: "A decoder query reading the fifth encoder key and value"
+        correct: true
+      - id: "b"
+        text: "An encoder query reading the first decoder key and value"
+        correct: false
+        feedback: "That directs decoder information to the encoder, the opposite of the path needed."
+      - id: "c"
+        text: "A decoder query reading the fifth decoder key and value"
+        correct: false
+        feedback: "The fifth decoder position is in the output sequence and is blocked for the first query."
+  - id: ed-review-key-count
+    dimension: "implementation"
+    type: "code_read"
+    role: "review"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "The Python function counts cells in a score grid. The source has 5 input positions and the decoder has 2 positions. Each call prints a count. What integer is the number of cells in the cross-attention grid?"
+    solution: "Cross-attention needs one row per decoder position and one column per source position. The last call prints $2\\times5=10$."
+    code: |
+      def cell_count(rows, columns):
+          return rows * columns
+
+      print(cell_count(2, 2))
+      print(cell_count(5, 5))
+      print(cell_count(2, 5))
+    answer: 10
+    tolerance: { abs: 0 }
+  - id: ed-review-block-scores
+    dimension: "implementation"
+    type: "code_complete"
+    role: "review"
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A GPT training function marks which scores can be used. `t` is the current decoder position and `j` is the position for each key. Both start at zero. Write a comparison that returns `True` exactly when the key can be read."
+    solution: "The mask allows positions up to and including the current position. The comparison is `j <= t`."
+    code: |
+      def readable_keys(scores, t):
+          return [____ for j in range(len(scores))]
+    accept:
+      [
+        "j <= t",
+        "t >= j",
+        "(j <= t)",
+        "(t >= j)",
+        "j < t + 1",
+        "t + 1 > j",
+        "not j > t",
+        "not (j > t)",
+      ]

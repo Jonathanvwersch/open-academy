@@ -215,6 +215,24 @@ terms:
       introduced_by: [causal-masking],
     }
   - {
+      id: bidirectional-self-attention,
+      label: "bidirectional self-attention",
+      match: ['\bbidirectional self.attention\b'],
+      introduced_by: [encoder-decoder],
+    }
+  - {
+      id: masked-language-modeling,
+      label: "masked language modeling",
+      match: ['\bmasked language modell?ing\b'],
+      introduced_by: [encoder-decoder],
+    }
+  - {
+      id: cross-attention,
+      label: "cross-attention",
+      match: ['\bcross.attention\b'],
+      introduced_by: [encoder-decoder],
+    }
+  - {
       id: causal-mask-value,
       label: "causal mask value $m_{tj}$",
       match: ['m_\{tj\}'],
