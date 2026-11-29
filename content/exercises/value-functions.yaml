@@ -35,19 +35,19 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: 'In the worked example, why is the $+10$ multiplied by $0.81$ when we find $V^\pi(1)$?'
+    prompt: 'Starting on tile 1 and always moving right, why do we multiply the $+10$ by $0.81$ when we find $V^\pi(1)$?'
     options:
       - id: a
         text: It arrives two steps after the first reward, so it is shrunk by $\gamma$ twice.
         correct: true
         feedback: 'The factors are $1$, $\gamma$ and $\gamma^2$ for the first, second and third rewards, and $0.9^2=0.81$.'
       - id: b
-        text: The robot reaches cell 4 with probability $0.81$, so the reward is weighted by it.
+        text: The character reaches tile 4 with probability $0.81$, so the reward is weighted by it.
         correct: false
         category: incorrect_reasoning
-        feedback: "Every move works in this corridor, so the robot is sure to reach cell 4. The $0.81$ is the discount, $0.9^2$."
+        feedback: "Every move works in this level, so the character is sure to reach tile 4. The $0.81$ is the discount, $0.9^2$."
       - id: c
-        text: The policy picks right with probability $0.81$ in each of the cells it passes.
+        text: The policy picks right with probability $0.81$ in each of the tiles it passes.
         correct: false
         category: misunderstood_definition
         feedback: '"Always move right" picks right with probability $1$. The $0.81$ comes from $\gamma=0.9$.'
@@ -59,22 +59,22 @@ exercises:
     difficulty: 1
     est_minutes: 1
     prompt: >-
-      A robot moves in a corridor of 4 cells. Reaching cell 4 ends the episode and gives reward $+10$; every other step gives $-1$. Under any policy $\pi$, what is the state value $V^\pi(4)$ of cell 4?
+      On a four-tile game level, a character can move left or right. Reaching tile 4 ends the episode and gives reward $+10$; every other step gives $-1$. Under any policy $\pi$, what is the state value $V^\pi(4)$ of tile 4?
     answer: 0
     tolerance:
       abs: 0.001
     common_wrong:
       - answer: 10
         category: misunderstood_definition
-        feedback: The $+10$ is paid on the step that reaches cell 4. Once the robot is in cell 4 the episode is over, so no reward is left.
-    solution: A value counts the rewards still to come. In cell 4 the episode has ended, so there are none, and $V^\pi(4)=0$.
+        feedback: The $+10$ is paid on the step that reaches tile 4. Once the character is on tile 4 the episode is over, so no reward is left.
+    solution: A value counts the rewards still to come. On tile 4 the episode has ended, so there are none, and $V^\pi(4)=0$.
   - id: vfp-start-value-template
     dimension: math
     type: numeric
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: 'A robot moves in a corridor of 4 cells, numbered 1 to 4 from left to right, and every move works. Reaching cell 4 ends the episode with reward $+{{=R}}$; every other step gives $-1$. The discount is $\gamma={{=g}}$ and the policy always moves right. What is $V^\pi(1)$? Give two decimals.'
+    prompt: 'In a variant of the four-tile game level, the character can move reliably left or right. Reaching tile 4 ends the episode with reward $+{{=R}}$; every other step gives $-1$. The discount is $\gamma={{=g}}$ and the policy always moves right. What is $V^\pi(1)$? Give two decimals.'
     params:
       R: { min: 5, max: 20, step: 5 }
       g: { min: 0.5, max: 0.9, step: 0.1 }
@@ -90,7 +90,7 @@ exercises:
       - answer_expr: "-g - g^2 + g^3 * R"
         category: math_error
         feedback: The first reward is not discounted. The factors are $1$, $\gamma$ and $\gamma^2$.
-    solution: 'From cell 1 the rewards are $-1$, $-1$ and $+{{=R}}$, so $V^\pi(1)=-1+{{=g}}\times(-1)+{{=g^2}}\times{{=R}}={{=-1-g+g^2*R}}$.'
+    solution: 'From tile 1 the rewards are $-1$, $-1$ and $+{{=R}}$, so $V^\pi(1)=-1+{{=g}}\times(-1)+{{=g^2}}\times{{=R}}={{=-1-g+g^2*R}}$.'
   - id: vfp-policy-changes-value
     dimension: conceptual
     type: mc
@@ -98,7 +98,7 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: >-
-      A robot moves in a 4-cell corridor. Reaching cell 4 gives $+10$ and ends the episode; every other step gives $-1$. With discount factor $\gamma=0.9$, cell 1 has value $6.2$ under "always move right" and $-10$ under "always move left". What does this show?
+      On a four-tile game level, a character can move left or right. Reaching tile 4 gives $+10$ and ends the episode; every other step gives $-1$. With discount factor $\gamma=0.9$, tile 1 has value $6.2$ under "always move right" and $-10$ under "always move left". What does this show?
     options:
       - id: a
         text: A state's value depends on the policy that is followed from that state.
@@ -108,12 +108,12 @@ exercises:
         text: One of the two numbers is wrong, because each state has a single value.
         correct: false
         category: misunderstood_definition
-        feedback: '$V^\pi(s)$ belongs to a state and a policy together, so two policies can give the same cell two values.'
+        feedback: '$V^\pi(s)$ belongs to a state and a policy together, so two policies can give the same tile two values.'
       - id: c
-        text: Cell 1 pays a different reward each time the robot leaves it.
+        text: Tile 1 pays a different reward each time the character leaves it.
         correct: false
         category: incorrect_reasoning
-        feedback: Leaving cell 1 always pays $-1$. The difference comes from what the policy does in all the later steps.
+        feedback: Leaving tile 1 always pays $-1$. The difference comes from what the policy does in all the later steps.
     solution: '"Always move right" reaches the $+10$, and "always move left" pays $-1$ forever. The value is the expected return under a policy, so it changes with the policy.'
   - id: vfp-discount-first-reward
     dimension: math
@@ -122,7 +122,7 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt: >-
-      A robot in a 4-cell corridor follows the policy $\pi$ of always moving right, and every move works. From cell 2 it gets $-1$, then $+10$ on reaching cell 4, which ends the episode. With discount factor $\gamma=0.9$, a learner writes the state value as $V^\pi(2)=0.9\times(-1)+0.81\times10=7.2$. What went wrong?
+      A game agent on a four-tile level follows the policy $\pi$ of always moving right, and every move works. From tile 2 it gets $-1$, then $+10$ on reaching tile 4, which ends the episode. With discount factor $\gamma=0.9$, a learner writes the state value as $V^\pi(2)=0.9\times(-1)+0.81\times10=7.2$. What went wrong?
     options:
       - id: a
         text: The first reward should not be discounted, so the value is $-1+0.9\times10=8$.
@@ -199,27 +199,27 @@ exercises:
     prompt: 'In the worked example, why does $Q^\pi(1,\text{left})$ use $V^\pi(1)=6.2$?'
     options:
       - id: a
-        text: Moving into the wall leaves the robot in cell 1, and it follows the policy from there.
+        text: Moving into the wall leaves the character on tile 1, and it follows the policy from there.
         correct: true
-        feedback: The next state is cell 1 again, so the rest of the return is worth $V^\pi(1)$, one step later.
+        feedback: The next state is tile 1 again, so the rest of the return is worth $V^\pi(1)$, one step later.
       - id: b
-        text: The robot keeps moving left after the first step, and cell 1 is where it ends up.
+        text: The agent keeps choosing left after the first step, and tile 1 is where it ends up.
         correct: false
         category: misunderstood_definition
-        feedback: After the first move the robot follows "always move right" again.
+        feedback: After the first move the agent follows "always move right" again.
       - id: c
         text: An action value always uses the value of the state it starts in.
         correct: false
         category: incorrect_reasoning
-        feedback: It uses the value of the next state. Here the next state happens to be cell 1, because of the wall.
-    solution: 'The wall keeps the robot in cell 1, so $Q^\pi(1,\text{left})=-1+0.9\times V^\pi(1)=-1+0.9\times6.2=4.58$.'
+        feedback: It uses the value of the next state. Here the next state happens to be tile 1, because of the wall.
+    solution: 'The wall keeps the character on tile 1, so $Q^\pi(1,\text{left})=-1+0.9\times V^\pi(1)=-1+0.9\times6.2=4.58$.'
   - id: vfp-q-one-step-template
     dimension: math
     type: numeric
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: 'A warehouse robot follows a policy $\pi$. In its current state $s$, the action "pick up" always gives reward ${{=r}}$ and leads to a state $s''$ with $V^\pi(s'')={{=v}}$. With $\gamma=0.9$, what is $Q^\pi(s,\text{pick up})$?'
+    prompt: 'A game agent follows a policy $\pi$. In its current state $s$, the action "collect" always gives reward ${{=r}}$ and leads to a state $s''$ with $V^\pi(s'')={{=v}}$. With $\gamma=0.9$, what is $Q^\pi(s,\text{collect})$?'
     params:
       r: { min: -2, max: 3, step: 1 }
       v: { min: 2, max: 10, step: 2 }
@@ -236,7 +236,7 @@ exercises:
       - answer_expr: "0.9 * (r + v)"
         category: math_error
         feedback: The reward for this step counts in full. Only the next state's value is discounted.
-    solution: '$Q^\pi(s,\text{pick up})=r+\gamma V^\pi(s'')=({{=r}})+0.9\times{{=v}}={{=r+0.9*v}}$.'
+    solution: '$Q^\pi(s,\text{collect})=r+\gamma V^\pi(s'')=({{=r}})+0.9\times{{=v}}={{=r+0.9*v}}$.'
   - id: vfp-v-from-q-template
     dimension: math
     type: numeric
@@ -269,10 +269,10 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: >-
-      A robot in a 4-cell corridor follows policy $\pi$, "always move left", and never reaches the goal, so its state value at cell 3 is $V^\pi(3)=-10$. Moving right from cell 3 reaches the goal, and the value of that action is $Q^\pi(3,\text{right})=10$. What does this tell us?
+      A game agent on a four-tile level follows policy $\pi$, "always move left", and never reaches the goal, so its state value at tile 3 is $V^\pi(3)=-10$. Moving right from tile 3 reaches the goal, and the value of that action is $Q^\pi(3,\text{right})=10$. What does this tell us?
     options:
       - id: a
-        text: Moving right in cell 3 would collect more return than the policy does, so the policy can be improved.
+        text: Moving right on tile 3 would collect more return than the policy does, so the policy can be improved.
         correct: true
         feedback: An action value above the state value means that action beats what the policy currently does there.
       - id: b
@@ -285,7 +285,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: '$V^\pi(3)$ averages the actions the policy takes, and it always moves left, so it stays $-10$.'
-    solution: '$Q^\pi(3,\text{right})=10$ is far above $V^\pi(3)=-10$, so switching to right in cell 3 gives a better return than the policy gets now.'
+    solution: '$Q^\pi(3,\text{right})=10$ is far above $V^\pi(3)=-10$, so switching to right on tile 3 gives a better return than the policy gets now.'
   - id: vfp-q-left-forever
     dimension: math
     type: mc
@@ -293,23 +293,23 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt: >-
-      A robot in a 4-cell corridor follows policy $\pi$, "always move right". Moving left from cell 2 always takes it to cell 1. Reaching cell 4 gives $+10$ and ends the episode; every other step gives $-1$. The discount factor is $\gamma=0.9$ and the state value of cell 1 is $V^\pi(1)=6.2$. A learner says the action value $Q^\pi(2,\text{left})$ is $-10$, because moving left forever never reaches the goal. What went wrong?
+      A game agent on a four-tile level follows policy $\pi$, "always move right". Moving left from tile 2 always takes it to tile 1. Reaching tile 4 gives $+10$ and ends the episode; every other step gives $-1$. The discount factor is $\gamma=0.9$ and the state value of tile 1 is $V^\pi(1)=6.2$. A learner says the action value $Q^\pi(2,\text{left})$ is $-10$, because moving left forever never reaches the goal. What went wrong?
     options:
       - id: a
-        text: After the first move left, the robot follows "always move right" again, so the value is $-1+0.9\times6.2=4.58$.
+        text: After the first move left, the agent follows "always move right" again, so the value is $-1+0.9\times6.2=4.58$.
         correct: true
         feedback: The action value takes the action once and then follows the policy.
       - id: b
-        text: Moving left from cell 2 hits the wall, so the robot stays in cell 2 and the value is $-1+0.9\times8=6.2$.
+        text: Moving left from tile 2 hits the wall, so the character stays on tile 2 and the value is $-1+0.9\times8=6.2$.
         correct: false
         category: incorrect_reasoning
-        feedback: The wall is on the left of cell 1. From cell 2, moving left reaches cell 1.
+        feedback: The wall is on the left of tile 1. From tile 2, moving left reaches tile 1.
       - id: c
         text: Nothing; an action value assumes the agent keeps taking that action, so it is $-10$.
         correct: false
         category: misunderstood_definition
         feedback: That would be the value of a different policy, "always move left".
-    solution: '$Q^\pi(2,\text{left})$ moves left once, to cell 1, and then follows $\pi$, so it is $-1+0.9\times V^\pi(1)=-1+0.9\times6.2=4.58$.'
+    solution: '$Q^\pi(2,\text{left})$ moves left once, to tile 1, and then follows $\pi$, so it is $-1+0.9\times V^\pi(1)=-1+0.9\times6.2=4.58$.'
   - id: vfp-arm-three-actions
     dimension: transfer
     type: numeric
@@ -317,14 +317,14 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt: >-
-      A robot arm in state $s$ follows policy $\pi$, grasping with probability $0.5$, pushing with probability $0.3$ and waiting with probability $0.2$. The action values are $Q^\pi(s,\text{grasp})=6$, $Q^\pi(s,\text{push})=2$ and $Q^\pi(s,\text{wait})=-1$. What is the state value $V^\pi(s)$?
+      In state $s$, a coding agent follows policy $\pi$. It runs tests with probability $0.5$, runs a style check with probability $0.3$ and waits with probability $0.2$. The action values are $Q^\pi(s,\text{test})=6$, $Q^\pi(s,\text{style check})=2$ and $Q^\pi(s,\text{wait})=-1$. What is the state value $V^\pi(s)$?
     answer: 3.4
     tolerance:
       abs: 0.005
     common_wrong:
       - answer: 6
         category: incorrect_reasoning
-        feedback: That is the best action's value. The policy also pushes and waits, so weight every action by its probability.
+        feedback: That is the best action's value. The policy also runs style checks and waits, so weight every action by its probability.
       - answer: 2.3333
         tolerance:
           abs: 0.01
@@ -345,9 +345,9 @@ exercises:
         category: misunderstood_definition
         feedback: The equation adds the reward for the step and discounts the next value, weighting outcomes by their probabilities.
       - id: b
-        text: It is the expected one-step reward plus the discounted value of the next state.
+        text: It is the average of the one-step reward plus the discounted next-state value.
         correct: true
-        feedback: 'That is $V^\pi(s)=E[r+\gamma V^\pi(s'')]$, averaged over the actions and next states.'
+        feedback: 'That is $V^\pi(s)=E[r+\gamma V^\pi(s'')]$, averaged over the policy''s actions and the next-state and reward pairs for each action.'
       - id: c
         text: It is the reward of the best action plus the value of the next state.
         correct: false
@@ -358,7 +358,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: The value also includes the discounted value of where the agent goes next.
-    solution: '$V^\pi(s)=E[r+\gamma V^\pi(s'')]$: one step of reward plus the discounted value of the next state, averaged over what the policy and the moves can do.'
+    solution: '$V^\pi(s)=E[r+\gamma V^\pi(s'')]$ weights actions by their policy probabilities and next-state and reward pairs by their probabilities for each action.'
   - id: vfp-backup-self-explain
     lesson_only: true
     dimension: conceptual
@@ -369,16 +369,16 @@ exercises:
     prompt: In the worked example, why are $7.1$ and $3.5$ weighted by $0.8$ and $0.2$ in step 3?
     options:
       - id: a
-        text: Those are the chances that the policy moves right and left in cell 2.
+        text: Those are the chances that the policy moves right and left on tile 2.
         correct: true
         feedback: The equation averages over the actions, each weighted by $\pi(a\mid s)$.
       - id: b
-        text: Those are the discounts for the two cells, with the further cell shrunk more.
+        text: Those are the discounts for the two tiles, with the further tile shrunk more.
         correct: false
         category: misunderstood_definition
         feedback: 'The discount is $\gamma=0.9$, already applied in steps 1 and 2.'
       - id: c
-        text: Those are the chances that each move works, since the corridor is slippery.
+        text: Those are the chances that each move works, since the level is covered in ice.
         correct: false
         category: incorrect_reasoning
         feedback: In this example every move works. The $0.8$ and $0.2$ come from the policy.
@@ -389,7 +389,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: 'A robot in a corridor follows "always move right", and every move works. The step from cell 1 to cell 2 gives reward $-1$. Cell 2 has value $V^\pi(2)={{=c}}$ and $\gamma={{=g}}$. What is $V^\pi(1)$?'
+    prompt: 'A game agent follows "always move right", and every move works. The step from tile 1 to tile 2 gives reward $-1$. Tile 2 has value $V^\pi(2)={{=c}}$ and $\gamma={{=g}}$. What is $V^\pi(1)$?'
     params:
       c: { min: 4, max: 12, step: 2 }
       g: { min: 0.5, max: 0.9, step: 0.1 }
@@ -402,10 +402,10 @@ exercises:
     common_wrong:
       - answer_expr: "c - 1"
         category: math_error
-        feedback: Cell 2's value comes one step later, so multiply it by $\gamma$.
+        feedback: Tile 2's value comes one step later, so multiply it by $\gamma$.
       - answer_expr: "g * (c - 1)"
         category: math_error
-        feedback: The reward for this step counts in full. Only cell 2's value is discounted.
+        feedback: The reward for this step counts in full. Only tile 2's value is discounted.
     solution: 'One step pays $-1$, then the rest is worth $V^\pi(2)$ one step later: $V^\pi(1)=-1+{{=g}}\times{{=c}}={{=-1+g*c}}$.'
   - id: vfp-backup-policy-template
     dimension: math
@@ -413,7 +413,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 3
-    prompt: 'A robot in a corridor is in cell 2. Its policy moves right, to cell 3, with probability ${{=p}}$, and left, to cell 1, otherwise. Both moves always work and give reward $-1$. The current estimates are $V(1)={{=a}}$ and $V(3)={{=c}}$, and $\gamma=0.9$. What is the new estimate of $V(2)$ after one Bellman backup? Give two decimals.'
+    prompt: 'A game character is on tile 2 of a four-tile level. Its policy moves right, to tile 3, with probability ${{=p}}$, and left, to tile 1, otherwise. Both moves always work and give reward $-1$. The current estimates are $V(1)={{=a}}$ and $V(3)={{=c}}$, and $\gamma=0.9$. What is the new estimate of $V(2)$ after one Bellman backup? Give two decimals.'
     params:
       p: { min: 0.6, max: 0.9, step: 0.1 }
       a: { min: 0, max: 4, step: 2 }
@@ -424,7 +424,7 @@ exercises:
     common_wrong:
       - answer_expr: "p * (c - 1) + (1 - p) * (a - 1)"
         category: math_error
-        feedback: The next cell's estimate comes one step later, so multiply it by $\gamma=0.9$.
+        feedback: The next tile's estimate comes one step later, so multiply it by $\gamma=0.9$.
       - answer_expr: "-1 + 0.9 * c"
         category: incorrect_reasoning
         feedback: That only follows the move right. The policy moves left some of the time, so weight both moves.
@@ -439,23 +439,23 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: >-
-      In a 4-cell corridor, reaching cell 4 gives $+10$ and other steps give $-1$. The policy $\pi$ always moves right, and the discount factor is $\gamma=0.9$. All state-value estimates start at $0$. One Bellman backup gives the estimate $V(2)=-1$, while the true state value is $V^\pi(2)=8$. Why is the estimate so far off?
+      On a four-tile game level, reaching tile 4 gives $+10$ and other steps give $-1$. The policy $\pi$ always moves right, and the discount factor is $\gamma=0.9$. All state-value estimates start at $0$. One Bellman backup gives the estimate $V(2)=-1$, while the true state value is $V^\pi(2)=8$. Why is the estimate so far off?
     options:
       - id: a
-        text: The backup used cell 3's estimate of $0$, which hasn't learned about the $+10$ yet.
+        text: The backup used tile 3's estimate of $0$, which hasn't learned about the $+10$ yet.
         correct: true
-        feedback: A backup is only as good as the estimates it uses. Repeated backups bring the $+10$ back to cell 2.
+        feedback: A backup is only as good as the estimates it uses. Repeated backups bring the $+10$ back to tile 2.
       - id: b
         text: The Bellman equation doesn't hold for this policy, so backups can't find its values.
         correct: false
         category: misunderstood_definition
         feedback: 'The true values do satisfy it: $-1+0.9\times10=8$. The problem is the starting estimates.'
       - id: c
-        text: The backup should have used cell 2's own estimate, since the robot starts there.
+        text: The backup should have used tile 2's own estimate, since the character starts there.
         correct: false
         category: incorrect_reasoning
-        feedback: A backup looks one step ahead, to the state the robot lands in, which is cell 3.
-    solution: 'The backup gave $-1+0.9\times0=-1$ because cell 3 was still estimated at $0$. Once cell 3 is backed up to $10$, the next backup gives $-1+0.9\times10=8$.'
+        feedback: A backup looks one step ahead, to the state the character lands on, which is tile 3.
+    solution: 'The backup gave $-1+0.9\times0=-1$ because tile 3 was still estimated at $0$. Once tile 3 is backed up to $10$, the next backup gives $-1+0.9\times10=8$.'
   - id: vfp-slippery-backup
     dimension: math
     type: numeric
@@ -463,20 +463,20 @@ exercises:
     difficulty: 3
     est_minutes: 3
     prompt: >-
-      A robot in cell 3 of a slippery corridor always moves right. With probability $0.8$ it reaches cell 4, gets $+10$ and ends the episode. Otherwise it stays in cell 3 and gets $-1$. The current state-value estimate is $V(3)=5$ and the discount factor is $\gamma=0.9$. What is the new estimate of $V(3)$ after one Bellman backup?
+      An agent always chooses right for its character on tile 3 of an ice-covered four-tile game level. With probability $0.8$ it reaches tile 4, gets $+10$ and ends the episode. Otherwise it stays on tile 3 and gets $-1$. The current state-value estimate is $V(3)=5$ and the discount factor is $\gamma=0.9$. What is the new estimate of $V(3)$ after one Bellman backup?
     answer: 8.7
     tolerance:
       abs: 0.005
     common_wrong:
       - answer: 8.8
         category: math_error
-        feedback: The estimate for the cell the robot lands in comes one step later, so multiply it by $\gamma=0.9$.
+        feedback: The estimate for the tile the character lands on comes one step later, so multiply it by $\gamma=0.9$.
       - answer: 10
         category: incorrect_reasoning
-        feedback: That ignores the chance that the move fails. Weight both landing cells by their probabilities.
+        feedback: That ignores the chance that the move fails. Weight both landing tiles by their probabilities.
       - answer: 15.9
         category: misunderstood_definition
-        feedback: That treats cell 4 as worth $10$ after the $+10$ is paid. The episode ends there, so its value is $0$.
+        feedback: That treats tile 4 as worth $10$ after the $+10$ is paid. The episode ends there, so its value is $0$.
     solution: 'Success gives $10+0.9\times0=10$ and failure gives $-1+0.9\times5=3.5$. So $V(3)\leftarrow0.8\times10+0.2\times3.5=8+0.7=8.7$.'
   - id: vfp-goal-value-mistake
     dimension: math
@@ -485,23 +485,23 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt: >-
-      A robot in a 4-cell corridor always moves right, and every move works. Reaching cell 4 gives $+10$ and ends the episode. With discount factor $\gamma=0.9$, a learner applies a Bellman backup to the estimate for cell 3 as $V(3)\leftarrow10+0.9\times10=19$. What went wrong?
+      A game agent on a four-tile level always moves right, and every move works. Reaching tile 4 gives $+10$ and ends the episode. With discount factor $\gamma=0.9$, a learner applies a Bellman backup to the estimate for tile 3 as $V(3)\leftarrow10+0.9\times10=19$. What went wrong?
     options:
       - id: a
-        text: The value of cell 4 is $0$, because the episode ends there, so the backup gives $10$.
+        text: The value of tile 4 is $0$, because the episode ends there, so the backup gives $10$.
         correct: true
-        feedback: The $+10$ is paid on the step into cell 4. After that nothing more is collected.
+        feedback: The $+10$ is paid on the step onto tile 4. After that nothing more is collected.
       - id: b
         text: The reward should be discounted too, so the backup gives $0.9\times10+0.9\times10=18$.
         correct: false
         category: misapplied_technique
-        feedback: The reward for the step counts in full, and the real mistake is the value used for cell 4.
+        feedback: The reward for the step counts in full, and the real mistake is the value used for tile 4.
       - id: c
         text: The step should cost $-1$ as well, so the backup gives $-1+10+0.9\times10=18$.
         correct: false
         category: misunderstood_definition
-        feedback: The step into cell 4 pays $+10$ instead of $-1$, and cell 4 is worth $0$.
-    solution: 'Cell 4 ends the episode, so $V(4)=0$ and $V(3)\leftarrow10+0.9\times0=10$. The learner counted the $+10$ twice.'
+        feedback: The step onto tile 4 pays $+10$ instead of $-1$, and tile 4 is worth $0$.
+    solution: 'Tile 4 ends the episode, so $V(4)=0$ and $V(3)\leftarrow10+0.9\times0=10$. The learner counted the $+10$ twice.'
   - id: vfp-arm-retry-backup
     dimension: transfer
     type: numeric
@@ -509,7 +509,7 @@ exercises:
     difficulty: 3
     est_minutes: 3
     prompt: >-
-      A robot arm tries to grasp a part from state $s$. With probability $0.6$ it succeeds, gets reward $5$ and the episode ends. Otherwise it earns $0$ and returns to state $s$. The current state-value estimate is $V(s)=4$, and the discount factor is $\gamma=0.5$. What is the new estimate of $V(s)$ after one Bellman backup?
+      A coding agent has a policy of submitting a patch from state $s$. With probability $0.6$ the patch passes the tests, earning $5$ and ending the episode. Otherwise the agent earns $0$ and returns to state $s$. The current state-value estimate is $V(s)=4$, and the discount factor is $\gamma=0.5$. What is the new estimate of $V(s)$ after one Bellman backup?
     answer: 3.8
     tolerance:
       abs: 0.005
@@ -519,7 +519,7 @@ exercises:
         feedback: The estimate for the state after a failure comes one step later, so multiply it by $\gamma=0.5$.
       - answer: 3
         category: incorrect_reasoning
-        feedback: That only counts success. After a failure the arm can still try again, which is worth the discounted estimate.
+        feedback: That only counts success. After a failure the coding agent can still try again, which is worth the discounted estimate.
     solution: 'Success gives $5+0.5\times0=5$ and failure gives $0+0.5\times4=2$. So $V(s)\leftarrow0.6\times5+0.4\times2=3+0.8=3.8$.'
   - id: vf-bellman-optimality-basics
     dimension: conceptual
@@ -548,7 +548,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: It takes the best policy. Averaging over policies would mix in bad ones.
-    solution: "$V^*(s)$ is the most expected return any policy can get from $s$."
+    solution: "$V^*(s)$ is the highest expected return any policy can get from $s$."
   - id: vfp-sweep-self-explain
     lesson_only: true
     dimension: conceptual
@@ -556,53 +556,53 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: In the worked example, why does the backup for cell 1 keep $6.2$ and drop $-2.71$?
+    prompt: In the worked example, why does the backup for tile 2 keep $8$ and drop $-1.9$?
     options:
       - id: a
         text: The optimality equation keeps the value of the best action, and moving right is worth more.
         correct: true
         feedback: An optimal agent takes its best move, so the backup takes the larger of the two.
       - id: b
-        text: Negative values are dropped, because the robot can always avoid losing reward.
+        text: Negative values are dropped, because the agent can always avoid losing reward.
         correct: false
         category: incorrect_reasoning
         feedback: Values can be negative. The backup simply keeps the larger of the two.
       - id: c
-        text: Moving left is impossible in cell 1, because a wall is in the way.
+        text: Moving left is impossible on tile 2, because the game only allows moves toward the exit.
         correct: false
         category: misunderstood_definition
-        feedback: Moving left is allowed. It just leaves the robot in cell 1, which is worth less.
-    solution: 'The optimality backup takes $\max(6.2,-2.71)=6.2$, the value of the better move, right.'
+        feedback: Moving left is allowed. It takes the character to tile 1, and the backup gives that move a lower value.
+    solution: 'The optimality backup takes $\max(8,-1.9)=8$, the value of the better move, right.'
   - id: vfp-average-or-max
     dimension: conceptual
     type: mc
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: "You want the best possible values for a task. Which backup do you repeat?"
+    prompt: "On tile 2, a game agent chooses right with probability $0.8$ and left with $0.2$. Both moves give reward $-1$. The one-step look-ahead, including the discounted next-tile estimate, is $7.1$ for right and $3.5$ for left. The agent can change which move it chooses. Which backup estimates the value of tile 2 with that freedom?"
     options:
       - id: a
-        text: 'The optimality backup, which takes the largest of $E[r+\gamma V(s'')]$ over the actions.'
+        text: Use the larger look-ahead value, $7.1$.
         correct: true
-        feedback: The max picks the best action at every state, which leads to $V^*$.
+        feedback: The optimality backup chooses the higher look-ahead value, so the agent can choose the move to the right.
       - id: b
-        text: 'The expectation backup, which averages $E[r+\gamma V(s'')]$ over the policy''s actions.'
+        text: Weight the look-ahead values by the current policy to get $6.38$.
         correct: false
         category: misapplied_technique
-        feedback: That finds $V^\pi$ for one policy, which is only the best if the policy already is.
+        feedback: This weights both moves by the old policy probabilities and estimates the value of keeping that policy.
       - id: c
-        text: "A backup that takes the largest one-step reward $r$ over the actions."
+        text: Use the largest immediate reward, $-1$.
         correct: false
         category: incorrect_reasoning
-        feedback: The best action depends on where it leads too, so the backup must include $\gamma V(s')$.
-    solution: The optimality backup takes the max over actions, so repeating it gives $V^*$. The expectation backup gives the values of one fixed policy.
+        feedback: Both immediate rewards are $-1$. The backup also counts the discounted value of the next tile.
+    solution: The optimality backup uses the larger look-ahead value, $7.1$. Under the old policy, the expectation backup would give $0.8\times7.1+0.2\times3.5=6.38$.
   - id: vfp-optimal-backup-template
     dimension: math
     type: numeric
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: 'A robot is in cell 2 of a corridor. Moving left reaches cell 1 and moving right reaches cell 3, and both moves always work and give reward $-1$. The current estimates are $V(1)={{=a}}$ and $V(3)={{=c}}$, and $\gamma=0.9$. What is the new estimate of $V(2)$ after one Bellman optimality backup?'
+    prompt: 'A game character is on tile 2 of a four-tile level. Moving left reaches tile 1 and moving right reaches tile 3, and both moves always work and give reward $-1$. The current estimates are $V(1)={{=a}}$ and $V(3)={{=c}}$, and $\gamma=0.9$. What is the new estimate of $V(2)$ after one Bellman optimality backup?'
     params:
       a: { min: 0, max: 10, step: 2 }
       c: { min: 0, max: 10, step: 2 }
@@ -619,7 +619,7 @@ exercises:
         feedback: That averages the two moves. The optimality backup keeps the better one.
       - answer_expr: "max(a, c) - 1"
         category: math_error
-        feedback: The next cell's estimate comes one step later, so multiply it by $\gamma=0.9$.
+        feedback: The next tile's estimate comes one step later, so multiply it by $\gamma=0.9$.
     solution: 'Left gives $-1+0.9\times{{=a}}={{=-1+0.9*a}}$ and right gives $-1+0.9\times{{=c}}={{=-1+0.9*c}}$. The backup keeps the larger, ${{=-1+0.9*max(a,c)}}$.'
   - id: vfp-slow-spread
     dimension: conceptual
@@ -628,23 +628,23 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: >-
-      In a corridor numbered 1 to 4 from left to right, each move goes to an adjacent cell. Reaching cell 4 gives $+10$ and ends the episode; all other steps give $-1$. The discount factor is $\gamma=0.9$. Value iteration starts every state-value estimate at $0$. Each sweep computes all new values from the previous sweep's estimates. After the first sweep, the estimates are $V(3)=10$ and $V(1)=-1$, even though the optimal state value of cell 1 is $V^*(1)=6.2$. Why?
+      On a four-tile game level numbered 1 to 4 from left to right, each move goes to an adjacent tile. Reaching tile 4 gives $+10$ and ends the episode; all other steps give $-1$. The discount factor is $\gamma=0.9$. Value iteration starts every state-value estimate at $0$. Each sweep computes all new values from the previous sweep's estimates. After the first sweep, the estimates are $V(3)=10$ and $V(1)=-1$, even though the optimal state value of tile 1 is $V^*(1)=6.2$. Why?
     options:
       - id: a
-        text: Each backup looks one step ahead, so the $+10$ moves back only one cell per sweep.
+        text: Each backup looks one step ahead, so the $+10$ moves back only one tile per sweep.
         correct: true
-        feedback: Cell 2 learns about it in sweep 2 and cell 1 in sweep 3.
+        feedback: Tile 2 learns about it in sweep 2 and tile 1 in sweep 3.
       - id: b
-        text: Cell 1 is worth less than $6.2$, and the later sweeps raise it too high.
+        text: Tile 1 is worth less than $6.2$, and the later sweeps raise it too high.
         correct: false
         category: incorrect_reasoning
         feedback: "The values settle at $6.2$, $8$ and $10$, which satisfy the optimality equation, so $V^*(1)=6.2$."
       - id: c
-        text: The first sweep averages the two moves in cell 1, and later sweeps take the max.
+        text: The first sweep averages the two moves on tile 1, and later sweeps take the max.
         correct: false
         category: misunderstood_definition
         feedback: Every sweep of value iteration takes the max. The low estimate comes from the zeros it starts from.
-    solution: 'In sweep 1, cell 2 is still estimated at $0$, so cell 1 gets $-1+0.9\times0=-1$. The $+10$ reaches cell 2 in sweep 2 and cell 1 in sweep 3.'
+    solution: 'In sweep 1, tile 2 is still estimated at $0$, so tile 1 gets $-1+0.9\times0=-1$. The $+10$ reaches tile 2 in sweep 2 and tile 1 in sweep 3.'
   - id: vfp-wall-q-star
     dimension: math
     type: numeric
@@ -652,18 +652,18 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: >-
-      A robot moves in a corridor of 4 cells. Moving into the wall left of cell 1 leaves it in cell 1. Reaching cell 4 gives $+20$ and ends the episode; other steps give $-1$. The discount factor is $\gamma=0.9$, and the optimal state values are $V^*(1)=14.3$, $V^*(2)=17$ and $V^*(3)=20$. What is the optimal action value $Q^*(1,\text{left})$?
+      In a variant of the four-tile game level, entering the exit at tile 4 gives $+20$ and ends the episode. All other moves give $-1$. Moving left into the wall leaves the character on tile 1. The discount factor is $\gamma=0.9$, and the optimal state values are $V^*(1)=14.3$, $V^*(2)=17$ and $V^*(3)=20$. What is the optimal action value $Q^*(1,\text{left})$?
     answer: 11.87
     tolerance:
       abs: 0.005
     common_wrong:
       - answer: 14.3
         category: incorrect_reasoning
-        feedback: That is the value of moving right, to cell 2. Moving left hits the wall and stays in cell 1.
+        feedback: That is the value of moving right, to tile 2. Moving left hits the wall and stays on tile 1.
       - answer: 13.3
         category: math_error
-        feedback: Cell 1's value comes one step later, so multiply it by $\gamma=0.9$.
-    solution: 'The wall keeps the robot in cell 1, so $Q^*(1,\text{left})=-1+0.9\times V^*(1)=-1+0.9\times14.3=11.87$.'
+        feedback: Tile 1's value comes one step later, so multiply it by $\gamma=0.9$.
+    solution: 'The wall keeps the character on tile 1, so $Q^*(1,\text{left})=-1+0.9\times V^*(1)=-1+0.9\times14.3=11.87$.'
   - id: vfp-greedy-reward-mistake
     dimension: conceptual
     type: mc
@@ -671,19 +671,19 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt: >-
-      A robot moves one cell at a time in a corridor numbered 1 to 4 from left to right. Reaching cell 4 gives $+10$ and ends the episode; other steps give $-1$. With discount factor $\gamma=0.9$, a learner says moving left and right from cell 2 are equally good because each gives an immediate reward of $-1$. What went wrong?
+      A character moves one tile at a time on a four-tile game level numbered 1 to 4 from left to right. Reaching tile 4 gives $+10$ and ends the episode; other steps give $-1$. With discount factor $\gamma=0.9$, a learner says moving left and right from tile 2 are equally good because each gives an immediate reward of $-1$. What went wrong?
     options:
       - id: a
         text: 'The learner ignored where each move leads; $Q^*(2,\text{right})=8$ and $Q^*(2,\text{left})=4.58$.'
         correct: true
-        feedback: The best move is the one with the largest $Q^*$, which adds the discounted value of the next cell.
+        feedback: The best move is the one with the largest $Q^*$, which adds the discounted value of the next tile.
       - id: b
-        text: "The rewards differ, because moving right in cell 2 already gives the $+10$."
+        text: "The rewards differ, because moving right on tile 2 already gives the $+10$."
         correct: false
         category: incorrect_reasoning
-        feedback: The $+10$ comes only on the step into cell 4. Moving right from cell 2 gives $-1$.
+        feedback: The $+10$ comes only on the step onto tile 4. Moving right from tile 2 gives $-1$.
       - id: c
-        text: "Nothing; both moves give $-1$, so they really are equally good in cell 2."
+        text: "Nothing; both moves give $-1$, so they really are equally good on tile 2."
         correct: false
         category: misunderstood_definition
         feedback: Moving right lands nearer the goal, and that is worth more, so the moves are not equal.
@@ -695,21 +695,21 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt: >-
-      A drone in state $s$ can land now for reward $2$ and end the episode, or fly on for reward $0$ and always reach state $s'$. The optimal state value of $s'$ is $V^*(s')=5$, and the discount factor is $\gamma=0.9$. What is the optimal state value $V^*(s)$?
+      A game character in state $s$ can exit now for reward $2$ and end the episode, or continue for reward $0$ and always reach state $s'$. The optimal state value of $s'$ is $V^*(s')=5$, and the discount factor is $\gamma=0.9$. What is the optimal state value $V^*(s)$?
     answer: 4.5
     tolerance:
       abs: 0.005
     common_wrong:
       - answer: 2
         category: incorrect_reasoning
-        feedback: Landing has the larger reward, but flying on leads to a valuable state. Compare $r+\gamma V^*(s')$ for both.
+        feedback: Exiting has the larger immediate reward, while continuing leads to a valuable state. Compare $r+\gamma V^*(s')$ for both.
       - answer: 5
         category: math_error
         feedback: The next state's value comes one step later, so multiply it by $\gamma=0.9$.
       - answer: 3.25
         category: misapplied_technique
         feedback: That averages the two actions. The optimal value takes the better one.
-    solution: 'Landing is worth $2$ and flying on is worth $0+0.9\times5=4.5$. The optimal value takes the larger, so $V^*(s)=4.5$.'
+    solution: 'Exiting is worth $2$ and continuing is worth $0+0.9\times5=4.5$. The optimal value takes the larger, so $V^*(s)=4.5$.'
   - id: vf-explain-values
     dimension: conceptual
     type: explain
@@ -728,11 +728,11 @@ exercises:
         required: true
       - id: r2
         criterion:
-          Explain replacing the state's value with expected reward plus discounted current next-state value,
-          averaged over the policy's actions and possible next states.
+          Explain averaging the next reward plus the discounted next-state estimate over the policy's actions
+          and the next-state and reward pairs for each action.
         weight: 1
         required: true
-    exemplar: "The value $V^\\pi(s)$ is expected return from state $s$ while following $\\pi$. The value $Q^\\pi(s,a)$ is expected return after taking action $a$ first and then following $\\pi$. A Bellman expectation backup averages $r+\\gamma V^\\pi(s')$ over the policy's actions and possible next states, using their probabilities and current value estimates."
+    exemplar: "The value $V^\\pi(s)$ is expected return from state $s$ while following $\\pi$. The value $Q^\\pi(s,a)$ is expected return after taking action $a$ first and then following $\\pi$. A Bellman expectation backup averages $r+\\gamma V(s')$ using the current estimates $V(s')$. It weights each action by the policy and each next-state and reward pair by its probability for that action."
   - id: vf-recall-state-value-say
     dimension: conceptual
     type: explain
@@ -747,13 +747,13 @@ exercises:
         weight: 1
         required: true
       - id: policy
-        criterion: Explain that a value belongs to a state and a policy together, so the same cell can be worth a lot under one policy and very little under another.
+        criterion: Explain that a value belongs to a state and a policy together, so the same tile can be worth a lot under one policy and very little under another.
         weight: 1
         required: true
       - id: future
         criterion: Mention that the value counts every reward still to come, so it is different from the next reward.
         weight: 1
-    exemplar: "$V^\\pi(s)$ is the expected return from starting in state $s$ and following $\\pi$ from then on. The policy changes which paths the robot takes, so the same state can have different values under different policies."
+    exemplar: "$V^\\pi(s)$ is the expected return from starting in state $s$ and following $\\pi$ from then on. The policy changes which paths the character takes, so the same state can have different values under different policies."
   - id: vf-recall-state-value-contrast
     dimension: conceptual
     type: mc
@@ -815,7 +815,7 @@ exercises:
     knowledge_point: vf-action-value
     difficulty: 2
     est_minutes: 0.5
-    prompt: "In a corridor of four cells, policy $\\pi$ always moves left, and the discount factor is $0.9$. What does $Q^\\pi(2,\\text{right})$ score?"
+    prompt: "On a four-tile game level, policy $\\pi$ always moves left, and the discount factor is $0.9$. What does $Q^\\pi(2,\\text{right})$ score?"
     options:
       - id: a
         text: "Move right once, then always move left"
@@ -855,7 +855,7 @@ exercises:
     prompt: "In one or two sentences, what does the Bellman expectation equation say about $V^\\pi(s)$, and what is one Bellman backup?"
     rubric:
       - id: equation
-        criterion: Explain that a state's value is the expected reward for one step plus the discounted value of the next state, averaged over the policy's actions and the possible next states.
+        criterion: Explain that a state's value averages the next reward plus the discounted next-state value over the policy's actions and the next-state and reward pairs for each action.
         weight: 1
         required: true
       - id: backup
@@ -863,9 +863,9 @@ exercises:
         weight: 1
         required: true
       - id: converge
-        criterion: Mention that repeating backups for every state brings the estimates to $V^\pi$ when $\gamma<1$.
+        criterion: Mention that in a finite MDP with $\gamma<1$, updating every state from the previous round's estimates brings them to $V^\pi$.
         weight: 1
-    exemplar: "The Bellman expectation equation says $V^\\pi(s)$ is the expected one-step reward plus the discounted value of the next state, averaged over what the policy and moves can do. A Bellman backup puts current estimates into that right-hand side to get a new estimate for one state."
+    exemplar: "The equation averages $r+\\gamma V^\\pi(s')$ over policy actions and the next-state and reward pairs for each action. A Bellman backup uses current value estimates on the right-hand side to get a new estimate for one state."
   - id: vf-recall-bellman-expectation-contrast
     dimension: conceptual
     type: mc
@@ -910,20 +910,20 @@ exercises:
     knowledge_point: vf-bellman-optimality
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, what is the optimal state value $V^*(s)$, and how does the Bellman optimality equation calculate it from the next states?"
+    prompt: "In one or two sentences, what is the optimal state value $V^*(s)$, and how does the Bellman optimality equation use the outcomes of each action?"
     rubric:
       - id: meaning
         criterion: "Explain that $V^*(s)$ is the largest expected return any policy can get from $s$."
         weight: 1
         required: true
       - id: max
-        criterion: "Explain that for each action we average $r+\\gamma V^*(s')$ over the possible outcomes, then take the largest of those action values."
+        criterion: "Explain that for each action we average $r+\\gamma V^*(s')$ over next-state and reward pairs, then take the largest of those averages."
         weight: 1
         required: true
       - id: iteration
         criterion: "Mention that repeating these backups for every state is called value iteration."
         weight: 1
-    exemplar: "$V^*(s)$ is the largest expected return any policy can get from $s$. For each action, average $r+\\gamma V^*(s')$ over its outcomes, then take the largest of those averages."
+    exemplar: "$V^*(s)$ is the largest expected return any policy can get from $s$. For each action, average $r+\\gamma V^*(s')$ over its next-state and reward pairs, then take the largest of those averages."
   - id: vf-recall-bellman-optimality-contrast
     dimension: conceptual
     type: mc
@@ -931,7 +931,7 @@ exercises:
     knowledge_point: vf-bellman-optimality
     difficulty: 2
     est_minutes: 0.5
-    prompt: "You know $V^*$ for every state in a corridor. How can you use it to choose the best next move from cell 2, where each move leads to a known cell?"
+    prompt: "You know $V^*$ for every state in a game level. From tile 2, each move has a known next tile and reward. How can you use this information to choose the next move?"
     options:
       - id: a
         text: "Pick the move with the largest $r+\\gamma V^*(s')$"
@@ -944,7 +944,7 @@ exercises:
       - id: c
         text: "Pick the move with the largest immediate reward $r$"
         correct: false
-        feedback: "The immediate reward misses what the robot can earn after the move."
+        feedback: "The immediate reward misses what the agent can earn after the move."
       - id: d
         text: "Pick the move with the largest $\\pi(a\\mid s)$"
         correct: false

@@ -1,0 +1,267 @@
+concept: decision-trees
+version: 3
+objective: "**Goal:** Follow a tree to make a prediction, score a split by the labels it separates, and decide when a smaller tree predicts better on new data."
+recap:
+  - concept: supervised-learning
+    text: A supervised model uses input features to predict a target. A category target is called a label. To see how well a model predicts on new data, check it on examples with known targets that you kept out of training.
+  - concept: information-theory
+    text: Entropy in bits is the average surprise. Multiply each nonzero probability $p$ by its surprise $-\log_2(p)$ and add the results. A single possible outcome gives zero bits. Two equally likely outcomes give one bit.
+where_this_fits: |
+  ### What is a decision tree?
+
+  A **decision tree** is a prediction model made of connected points called nodes. Each node either tests an input feature or gives a prediction. A **branch** connects a test to the next node for one of its answers. Start with the first test and take the branch that matches the input until you reach a prediction.
+
+  A bug report describes a software problem. A tree can use details from the report to decide whether it needs urgent review. You can see how the model reached its decision by reading the tests it applied to the report.
+knowledge_points:
+  - id: dt-follow-tests
+    title: Follow the tests to predict
+    key_prereqs: [supervised-learning]
+    tldr: |
+      - Start at the first test and follow the branch that matches the input.
+      - Stop when you reach a leaf, which is an endpoint that gives a prediction.
+      - Read the prediction from the leaf at the end of the path.
+    explain: |
+      ### One test at a time
+
+      In a **binary decision tree**, each test sends an input down exactly one of two branches. The starting node is the **root**. A node that has no test and gives a prediction is a **leaf**.
+
+      A **split** is a rule that divides the inputs at a node into two groups. Each split applies the same rule to training reports and new reports. A split on a numerical feature can test whether its value $x$ is at or below a **threshold** $t$. The Yes branch goes left when $x \le t$, including when $x = t$. The No branch goes right when $x > t$.
+
+      Suppose developers attach automated checks to bug reports, such as a test that tries to reproduce the problem. Each check runs as a job that can pass or fail. We use the number of failed jobs to predict whether a report needs Urgent or Routine review.
+
+      ### What the leaf predicts
+
+      A **classification tree** predicts a category. To choose the prediction at each leaf, we follow the tests for the training examples and count the labels of those that reach it. The leaf predicts the most frequent label. In our training set, four Routine reports had no failed jobs, two Urgent reports had two failed jobs, and two Routine reports had four failed jobs. The diagram shows a tree with thresholds of $1$ and $3$. We'll find those thresholds from the training data in the next step.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 222" role="img" aria-label="The root tests whether failed jobs are at most 1. Yes goes to Routine. No leads to a test for at most 3 failed jobs. Yes there goes to Urgent, and no goes to Routine.">
+        <g stroke="#d4d4d4" stroke-width="2" fill="#171717" fill-opacity="0">
+          <path d="M151 45L74 94M216 45L270 94M254 126L185 176M304 126L349 176"/>
+          <rect x="93" y="12" width="166" height="33" rx="6"/>
+          <rect x="200" y="94" width="166" height="32" rx="6"/>
+          <rect x="28" y="94" width="92" height="32" rx="6"/>
+          <rect x="139" y="176" width="92" height="32" rx="6"/>
+          <rect x="303" y="176" width="92" height="32" rx="6"/>
+        </g>
+        <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle" fill="#171717">
+          <text x="176" y="34">Failed jobs ≤ 1?</text>
+          <text x="283" y="115">Failed jobs ≤ 3?</text>
+          <text x="74" y="115">Routine</text>
+          <text x="185" y="197">Urgent</text>
+          <text x="349" y="197">Routine</text>
+          <text x="96" y="65">Yes</text>
+          <text x="258" y="65">No</text>
+          <text x="203" y="147">Yes</text>
+          <text x="341" y="147">No</text>
+        </g>
+      </svg>
+      ```
+
+      A **regression tree** predicts a number. If it uses squared error, the mean of the training targets at a leaf gives the smallest total squared error there. The same tests could help predict review time. If two training reports at a leaf took $6$ and $10$ minutes to review, the leaf predicts $8$ minutes. The two squared errors add to $8$. Predicting $6$ minutes would give a total squared error of $16$.
+    worked: |
+      Let's find what the bug-report tree predicts for a report with $3$ failed jobs.
+
+      1. **Check the first threshold.** The root sends this report right because the failed-job count is above its threshold.
+
+         $$3 > 1$$
+
+      2. **Check the next threshold.** The answer to “at most $3$?” is Yes, so follow that branch to the left.
+
+         $$3 \le 3$$
+
+      The leaf at the end of that path predicts Urgent.
+
+      In Python, `if` checks the first threshold. A `return` ends the function as soon as it reaches a leaf.
+
+      ```python
+      def predict_review(failed_jobs):
+          if failed_jobs <= 1:
+              return "Routine"
+          if failed_jobs <= 3:
+              return "Urgent"
+          return "Routine"
+
+      print(predict_review(3))
+      # Prints Urgent
+      ```
+    problems:
+      - dt-follow-basics
+      - dt-follow-worked
+      - dt-follow-python
+      - dt-follow-mean-template
+      - dt-follow-triage-label
+      - dt-follow-mean
+  - id: dt-score-split
+    title: Find a useful split
+    key_prereqs: [information-theory]
+    tldr: |
+      - A split separates the training examples into two groups.
+      - A group with more of the same label has less uncertainty about its label.
+      - Give each group weight according to its size and pick the split that removes the most uncertainty.
+    explain: |
+      ### How mixed are the labels?
+
+      The bug-report tree tests the number of failed jobs. To choose the first threshold from data, we can compare the label mix of the two groups each possible threshold would give us.
+
+      The **entropy of a node** is the entropy of its training labels. For each label we use its count divided by the total in that node as its probability. A group with only one label has entropy $0$ bits, and a group evenly divided between Routine and Urgent has entropy $1$ bit.
+
+      The table groups eight training reports by their failed-job counts. The first row says four Routine reports had no failures. Since no report had a count between $0$ and $2$, any threshold inside that gap gives the same groups. We need just one representative threshold per gap, so we use the midpoint. That gives two **candidate thresholds** to compare, $1$ and $3$.
+
+      | Failed jobs | Routine | Urgent |
+      | --- | ---: | ---: |
+      | 0 | 4 | 0 |
+      | 2 | 0 | 2 |
+      | 4 | 2 | 0 |
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 328" role="img" aria-label="Two separate candidate splits. At threshold 1 the left group has 4 Routine reports and the right group has 2 Routine and 2 Urgent. At threshold 3 the left group has 4 Routine and 2 Urgent and the right group has 2 Routine.">
+        <g stroke="#d4d4d4" stroke-width="2" fill="#171717" fill-opacity="0">
+          <path d="M174 60L94 105M226 60L306 105M174 220L94 265M226 220L306 265"/>
+          <rect x="111" y="27" width="178" height="33" rx="6"/>
+          <rect x="5" y="105" width="178" height="56" rx="6"/>
+          <rect x="217" y="105" width="178" height="56" rx="6"/>
+          <rect x="111" y="187" width="178" height="33" rx="6"/>
+          <rect x="5" y="265" width="178" height="56" rx="6"/>
+          <rect x="217" y="265" width="178" height="56" rx="6"/>
+        </g>
+        <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle" fill="#171717">
+          <text x="200" y="18" font-weight="600">First candidate</text>
+          <text x="200" y="49">Failed jobs ≤ 1?</text>
+          <text x="110" y="87">Yes</text>
+          <text x="290" y="87">No</text>
+          <text x="94" y="128">4 Routine</text>
+          <text x="94" y="148">0 Urgent</text>
+          <text x="306" y="128">2 Routine</text>
+          <text x="306" y="148">2 Urgent</text>
+          <text x="200" y="178" font-weight="600">Second candidate</text>
+          <text x="200" y="209">Failed jobs ≤ 3?</text>
+          <text x="110" y="247">Yes</text>
+          <text x="290" y="247">No</text>
+          <text x="94" y="288">4 Routine</text>
+          <text x="94" y="308">2 Urgent</text>
+          <text x="306" y="288">2 Routine</text>
+          <text x="306" y="308">0 Urgent</text>
+        </g>
+      </svg>
+      ```
+
+      ### How much uncertainty remains?
+
+      The **entropy after a split** is the average of the two group entropies, weighted by the fractions of reports that go into those groups. Let $n_L$ and $n_R$ be the numbers of training examples in the left and right groups, let $n$ be the total, and let $H_L$ and $H_R$ be the two entropies in bits. Then the entropy after the split is
+
+      $$H_{\text{after}} = \frac{n_L}{n}H_L + \frac{n_R}{n}H_R.$$
+
+      The **information gain** is the decrease in entropy. If $H_{\text{before}}$ is the node's entropy before splitting, then the gain $G$ in bits is
+
+      $$G = H_{\text{before}} - H_{\text{after}}.$$
+
+      Information gain tells us how much a test helps at this node. A gain of zero means it leaves the same average uncertainty we had before. Since both options start with the same entropy, the split that leaves less entropy removes more.
+    worked: |
+      Let's find the information gain for each threshold on the eight bug reports.
+
+      1. **Find the starting entropy.** Six reports are Routine and two are Urgent, so their label proportions are $3/4$ and $1/4$.
+
+         $$H_{\text{before}} = -\frac{3}{4}\log_2\!\left(\frac{3}{4}\right) - \frac{1}{4}\log_2\!\left(\frac{1}{4}\right) \approx 0.81 \text{ bits}$$
+
+      2. **Score the split at $1$.** The four reports on the left have only one label, so their entropy is $0$ bits. The four on the right are evenly divided, so their entropy is $1$ bit.
+
+         $$H_{\text{after}} = \frac{4}{8}\cdot 0 + \frac{4}{8}\cdot 1 = 0.5 \text{ bits}$$
+
+      3. **Score the split at $3$.** The left group has four Routine and two Urgent reports, so we use proportions of $2/3$ and $1/3$. The right group has only Routine reports, so its entropy is zero.
+
+         $$H_L = -\frac{2}{3}\log_2\!\left(\frac{2}{3}\right) - \frac{1}{3}\log_2\!\left(\frac{1}{3}\right) \approx 0.92 \text{ bits}$$
+
+         $$H_{\text{after}} \approx \frac{6}{8}\cdot 0.92 + \frac{2}{8}\cdot 0 = 0.69 \text{ bits}$$
+
+      Subtract each remaining entropy from the starting entropy. The split at $1$ removes about $0.31$ bits. The split at $3$ removes about $0.12$ bits. We choose $1$ because it gives the larger gain.
+
+      The Python function uses the entropies we found by hand. The `round` calls show each gain to two decimal places.
+
+      ```python
+      def information_gain(before, left_count, left_entropy, right_count, right_entropy):
+          total = left_count + right_count
+          after = (left_count * left_entropy + right_count * right_entropy) / total
+          return before - after
+
+      print(round(information_gain(0.81, 4, 0, 4, 1), 2))
+      print(round(information_gain(0.81, 6, 0.92, 2, 0), 2))
+      # Prints 0.31, then 0.12 on the next line
+      ```
+    problems:
+      - dt-split-basics
+      - dt-split-worked
+      - dt-split-entropy-template
+      - dt-split-gain
+      - dt-split-weight-slip
+      - dt-split-choose-feature
+  - id: dt-grow-tree
+    title: Grow and limit the tree
+    key_prereqs: [supervised-learning, information-theory]
+    tldr: |
+      - Choose a split using the examples at the current node.
+      - Look for another split in each group. A limit on the number of tests in a path can stop the search.
+      - A smaller tree can do better on new examples, so compare tree sizes on separate labelled data.
+    explain: |
+      ### Choose a split in each group
+
+      To grow the tree, split the examples at the current node into two groups. Then use the same procedure to split each group. This is called **recursive binary splitting** because the procedure repeats inside each smaller group. The search is **greedy** because it picks the best split for the current node without checking which choice would make the best full tree.
+
+      A **stopping rule** tells the training procedure when to leave a node as a leaf. One such rule limits the **depth** of each node, measured by counting the branches from the root to that node.
+
+      In the bug-report data, splitting at $1$ failed job puts four Routine reports on the left. The right side has two Urgent reports with two failed jobs and two Routine reports with four failed jobs. With a depth limit of two, we can test this group at $3$ failed jobs and separate the labels. Each leaf in the diagram has a single label, so it predicts that label.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 222" role="img" aria-label="After the split at 1 failed job, the left leaf has 4 routine reports. Splitting only the right group at 3 gives a leaf with 2 urgent reports and a leaf with 2 routine reports.">
+        <g stroke="#d4d4d4" stroke-width="2" fill="#171717" fill-opacity="0">
+          <path d="M150 45L77 94M218 45L272 94M254 126L185 176M304 126L349 176"/>
+          <rect x="93" y="12" width="166" height="33" rx="6"/>
+          <rect x="200" y="94" width="166" height="32" rx="6"/>
+          <rect x="22" y="94" width="110" height="32" rx="6"/>
+          <rect x="131" y="176" width="108" height="32" rx="6"/>
+          <rect x="296" y="176" width="103" height="32" rx="6"/>
+        </g>
+        <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle" fill="#171717">
+          <text x="176" y="34">Failed jobs ≤ 1?</text>
+          <text x="283" y="115">Failed jobs ≤ 3?</text>
+          <text x="77" y="115">4 Routine</text>
+          <text x="185" y="197">2 Urgent</text>
+          <text x="348" y="197">2 Routine</text>
+          <text x="94" y="65">Yes</text>
+          <text x="260" y="65">No</text>
+          <text x="203" y="147">Yes</text>
+          <text x="341" y="147">No</text>
+        </g>
+      </svg>
+      ```
+
+      ### Limitations
+
+      The two training reports with two failed jobs were both Urgent. If Routine reports can also have two failed jobs, the extra test may send those reports to the wrong queue. **Tree pruning** makes a tree smaller by replacing a test and everything below it with a single leaf. That leaf uses all the training examples that reached the removed test. If the most frequent labels tie, we need a consistent choice. For this example we'll use Routine.
+
+      A **validation set** is a group of labelled examples kept out of training and used to choose between models. We'll use it to decide whether to keep the deeper bug-report tree or prune its second test. A separate test set can check the chosen tree on data that played no role in either training or selection.
+    worked: |
+      Let's choose between the bug-report tree with just the first split and the tree with both splits. For validation we have five new reports. One Routine report has zero failed jobs, two Routine reports have two failed jobs, one Urgent report has three failed jobs, and one Routine report has four failed jobs.
+
+      1. **Score the smaller tree.** With the second test pruned, the left leaf has only Routine reports. The right leaf saw two Routine and two Urgent reports, so our tie rule also picks Routine there. Only the Urgent validation report is wrong.
+
+         $$\text{Wrong reports} = 1$$
+
+      2. **Score the larger tree.** It predicts Urgent for counts of $2$ or $3$. That gets the Urgent report right and misses the two Routine reports with $2$ failed jobs.
+
+         $$\text{Wrong reports} = 2$$
+
+      The smaller tree makes fewer validation mistakes, so we select it even though the larger tree got every training report right. Since both leaves now give the same prediction, a single Routine leaf would give the same result.
+    problems:
+      - dt-grow-basics
+      - dt-grow-worked
+      - dt-grow-stop
+      - dt-grow-local
+      - dt-grow-prune
+      - dt-grow-validation
+final: dt-explain-whole-tree
+summary: |
+  - Follow each test from the root to a leaf. A classification leaf predicts its most frequent training label, and a squared-error regression leaf predicts its mean training target.
+  - For classification with entropy, the best split has the most information gain, $G = H_{\text{before}} - H_{\text{after}}$, where $H_{\text{after}}$ weights both group entropies by their sizes.
+  - Grow the tree by repeating the split search inside each new group. Limit its size with a stopping rule or by pruning, and use fresh labelled examples to compare tree sizes.
+
+  **Next:** In the next lesson on tree ensembles, we'll see how models such as trees can be combined to make predictions.

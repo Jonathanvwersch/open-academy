@@ -1,0 +1,202 @@
+concept: encoder-decoder
+version: 1
+objective: |
+  **Goal:** Choose among an encoder, a decoder and an encoder-decoder by tracing which tokens each can read, and use Python to mix the encoder values for one cross-attention query.
+recap:
+  - concept: transformer-block
+    text: "A Transformer block uses attention to move information between tokens and then runs a small neural network on each token's vector separately. You can stack blocks because they keep the number and width of the vectors fixed."
+  - concept: causal-masking
+    text: "A causal mask lets each position read itself and earlier positions. Applying it to the scores before softmax gives later positions zero attention weight."
+where_this_fits: |
+  ### What is an encoder-decoder?
+
+  An encoder-decoder is a model with two parts. Its encoder turns the input into a vector for each token. Its decoder uses cross-attention to read those vectors as it writes the output one token at a time.
+
+  BERT, GPT and T5 show how the design changes with the job. BERT uses an encoder on its own to find things like names in a piece of text. GPT uses a decoder on its own to continue the text you give it. T5 uses both parts to read one sequence and write another, such as reading an English sentence and writing its French translation.
+
+knowledge_points:
+  - id: ed-read-both-sides
+    key_prereqs: [transformer-block, causal-masking]
+    title: How an encoder reads both sides of a token
+    tldr: |
+      - Encoder blocks update the vector for each input token.
+      - Each vector can pick up clues from earlier and later tokens.
+      - During training, BERT can replace a word with a blank and learn to fill it in.
+    explain: |
+      ### How an encoder reads a sentence
+
+      A Transformer **encoder** is a stack of blocks that maps a sequence of input tokens to one vector per token. It starts from the tokens' embeddings and updates them. Each encoder position reads the same sequence it belongs to, so its query, keys and values come from that sequence. That's **self-attention**. The encoder uses **bidirectional self-attention**, so each position can read tokens on both sides as well as itself. The vector that leaves the encoder is a **contextual vector** because it can reflect the token itself and the words around it.
+
+      Say BERT reads the short phrase "the bank lends", with one word per token. The word "lends" is a clue that "bank" means a financial institution. In "the bank erodes", the word "erodes" points to the side of a river. We'd miss both clues if we could only look at the words before "bank". The arrows show which positions can send information to its vector.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 126" aria-label="The words the, bank, and lends all send information to the vector for bank. The middle position can read itself and both neighbors.">
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717" text-anchor="middle">
+      <text x="65" y="24">the</text><text x="195" y="24">bank</text><text x="325" y="24">lends</text>
+      <path d="M65 34V59H151V76M195 34V76M325 34V59H239V76M146 69L151 76L156 69M190 69L195 76L200 69M234 69L239 76L244 69" fill="#d4d4d4" fill-opacity="0" stroke="#3b82f6" stroke-width="2"/>
+      <rect x="118" y="80" width="154" height="34" rx="5" fill="#d4d4d4" fill-opacity="0" stroke="#3b82f6"/>
+      <text x="195" y="102">Vector for “bank”</text>
+      </g></svg>
+      ```
+
+      ### Learn from a missing token
+
+      **Masked language modeling** trains a model to fill in tokens at positions chosen at random. For most of those positions, BERT replaces the token with a blank written as `[MASK]`. The blank keeps its own position, so the encoder can build a vector there using clues from both sides. A prediction layer, a small network outside the encoder, turns that vector into scores for tokens in the model's vocabulary, the list of tokens it can predict. A higher score means BERT favors that token. The token that was there before any replacement is the training target.
+
+      BERT's Transformer stack has just an encoder, so we call it **encoder-only**. Filling in blanks teaches the encoder to build vectors that capture clues about a token. We can use those clues for a different job by adding a prediction layer for that job. A code review app might read the full sentence "Jordan reviewed her code" and use the vector for "Jordan" to mark it as a person's name.
+    worked: |
+      Let's trace a BERT training example where "the bank lends" becomes "the [MASK] lends". We want to see which vector is used to predict the missing word.
+
+      1. **Leave a position for the blank.** By replacing "bank", we keep position 2 available for the vector that will help us guess the missing word.
+         $$[\text{the},\ \text{[MASK]},\ \text{lends}]$$
+
+      2. **Look for clues around the blank.** Position 2 can read all three positions. In particular, "lends" can affect the vector at the blank.
+
+      3. **Score replacements at position 2.** The prediction layer uses that vector to score candidates, so a higher score for "bank" than for "server" favors "bank". We compare the prediction with the original token "bank" to train the model.
+
+      The model can use the word on the right as evidence while it learns to predict the word in the middle.
+    problems:
+      - ed-enc-basics
+      - ed-enc-reason
+      - ed-enc-unchanged-length
+      - ed-enc-mask-transfer
+      - ed-enc-pick-layer
+      - ed-enc-tag
+
+  - id: ed-continue-text
+    key_prereqs: [causal-masking]
+    title: Continue text one token at a time
+    tldr: |
+      - A decoder can generate the next token from the tokens it has so far.
+      - GPT adds each new token to the text it started with.
+      - A causal mask keeps later tokens hidden during training.
+    explain: |
+      ### Use the text available so far
+
+      A Transformer **decoder** is a stack of blocks that produces the vectors used to predict the next token. GPT uses a decoder stack on its own, so it's **decoder-only**. We call the starting text its **prompt**. GPT keeps the prompt and the tokens it adds in one sequence.
+
+      Suppose the prompt is "the bank lends". The vector at "lends" has access to all three words, so GPT uses it to score candidates for the next word. If GPT chooses "money", it adds that word and uses the vector at the new last position for its next guess.
+
+      ### Train on the next token
+
+      During training we already have the whole text, so we can make a prediction from each position that has a following token to check it against. In "the bank lends", GPT predicts "bank" from the vector at "the" and "lends" from the vector at "bank". Since "lends" is already present in the text, the causal mask limits which words can send information to "bank" in self-attention.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 126" aria-label="Under the causal mask, the words the and bank send information to the vector for bank. The arrow from lends is blocked.">
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717" text-anchor="middle">
+      <text x="65" y="24">the</text><text x="195" y="24">bank</text><text x="325" y="24">lends</text>
+      <path d="M65 34V59H151V76M195 34V76M146 69L151 76L156 69M190 69L195 76L200 69" fill="#d4d4d4" fill-opacity="0" stroke="#3b82f6" stroke-width="2"/>
+      <path d="M325 34V59H278" fill="#d4d4d4" fill-opacity="0" stroke="#d4d4d4" stroke-width="2"/>
+      <path d="M277 54L267 64M267 54L277 64" stroke="#ef4444" stroke-width="2"/>
+      <rect x="118" y="80" width="154" height="34" rx="5" fill="#d4d4d4" fill-opacity="0" stroke="#3b82f6"/>
+      <text x="195" y="102">Vector for “bank”</text>
+      </g></svg>
+      ```
+
+      Could information about "lends" reach "bank" through an earlier word? The mask applies in every block, so "the" can never read "lends" and pass that clue along. We can use the same rule to tell how many attention scores a position needs. Say we number positions from 1 and look at the row for position $t$ in the score grid. Only keys 1 through $t$ can affect the guess. If we only store scores for those keys, the row needs $t$ entries.
+
+      ### When a label needs later words
+
+      Suppose we use the vector at "bank" to tell whether the word means a financial institution or a river bank. GPT's vector at "bank" can't use the clue "lends". A bidirectional encoder can use that clue when the whole sentence is available. If we gave GPT that same access during next-token training, its vector at "bank" could read the very word we asked it to predict.
+    worked: |
+      Let's look at GPT-style training on the three word tokens "the bank lends". We'll find what position 2 sees and what it is trained to predict.
+
+      1. **Find the readable positions.** The query at position 2 can read positions 1 ("the") and 2 ("bank"), so its row has two usable scores.
+
+      2. **Find the training target.** The next word after position 2 is "lends", so it is the target for the prediction at "bank".
+
+      The mask decides which tokens enter the prediction, so GPT guesses from "the bank". The loss then checks the prediction using the target "lends".
+    problems:
+      - ed-dec-basics
+      - ed-dec-reason
+      - ed-dec-input
+      - ed-dec-code-row
+      - ed-dec-leak
+      - ed-dec-template
+
+  - id: ed-read-separate-input
+    key_prereqs: [transformer-block, causal-masking]
+    title: Read the input while writing the output
+    tldr: |
+      - T5's encoder reads the input and its decoder writes the output as a separate sequence.
+      - With cross-attention, the decoder uses its own tokens to ask for information from the encoder.
+      - A decoder position can read the entire input, along with itself and earlier output tokens.
+    explain: |
+      ### How the decoder reads the source
+
+      **Cross-attention** uses a query from one sequence to read keys and values from another. In an encoder-decoder Transformer such as T5, each decoder position makes a query using its vector after self-attention. At each input position, we multiply the vector from the encoder by one learned matrix to get the key and by another to get the value.
+
+      Suppose T5 is translating "the bank lends" into French and has written "la banque", or "the bank", so far. Treat each word as one token. In a decoder block, causal self-attention reads the French text. Then a query for "banque" can match keys from all three English words and mix their values.
+
+      The blue arrows show how the encoder supplies the English keys and values. The orange arrows show the French side, where we're following just the query for "banque". The decoder block passes the update on to the small network that works on each French position separately.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 188" aria-label="The encoder takes the bank lends and supplies three keys and values to cross-attention. Decoder self-attention reads la banque and supplies the query for banque. Cross-attention outputs a mixture for the decoder position banque.">
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717" text-anchor="middle">
+      <text x="93" y="22">the bank lends</text><text x="297" y="22">la banque</text>
+      <text x="93" y="65">Encoder</text><text x="297" y="65">Decoder self-attention</text>
+      <path d="M93 30V48M89 42L93 48L97 42M93 74V112H128M122 108L128 112L122 116" fill="#d4d4d4" fill-opacity="0" stroke="#3b82f6" stroke-width="2"/>
+      <path d="M297 30V48M293 42L297 48L301 42M297 74V112H262M268 108L262 112L268 116" fill="#d4d4d4" fill-opacity="0" stroke="#f59e0b" stroke-width="2"/>
+      <rect x="128" y="92" width="134" height="40" rx="5" fill="#d4d4d4" fill-opacity="0" stroke="#d4d4d4"/>
+      <text x="195" y="117">Cross-attention</text>
+      <text x="70" y="146">Keys and values</text><text x="306" y="146">Query for “banque”</text>
+      <path d="M195 132V155M191 149L195 155L199 149" fill="#d4d4d4" fill-opacity="0" stroke="#737373" stroke-width="2"/>
+      <text x="195" y="175">Mixture for “banque”</text>
+      </g></svg>
+      ```
+
+      ### Score the input tokens for each query
+
+      To work out the mixture, we'll use the original Transformer's scaled dot-product rule. Stack the decoder queries as rows of $Q$, and the encoder keys as rows of $K$. Multiplying $Q$ by the transpose of $K$ gives one dot product per query–key pair. Put the encoder values in $V$, with one value vector per row in the same order as the keys. Let $d_k$ be the number of components in each query or key vector.
+
+      $$\operatorname{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V.$$
+
+      We scale the dot products to get the scores. Softmax runs across each score row, so the weights for one query add to one. Multiplying by $V$ mixes the encoder values into one output vector for each decoder position.
+
+      The score grid has one row for each French query and one column for each English key. Its shape tells us how much space we need to store it. During training the decoder uses its causal mask to hide later French tokens in self-attention. In cross-attention the whole English input is already available, so every English key can get a weight.
+    worked: |
+      Let's calculate what the decoder at "banque" reads from "the bank lends". We'll pick the query, keys and values ourselves so we can do the maths by hand. Each is a vector with just one number in it. Use $1$ for the query. In English input order, use $0$, $\ln 2$ and $0$ for the keys, and $3$, $8$ and $5$ for the values. We picked $\ln 2$ because $e^{\ln 2}$ is the whole number $2$.
+
+      1. **Score the input keys.** Each dot product multiplies two numbers because there's only one component in each vector. That means $d_k=1$, so scaling divides each dot product by $\sqrt{1}=1$.
+         $$[1\times0,\ 1\times\ln 2,\ 1\times0]=[0,\ln 2,0].$$
+
+      2. **Start softmax by raising $e$ to each score.** This gives positive numbers that we can turn into weights.
+         $$[e^0,e^{\ln 2},e^0]=[1,2,1].$$
+
+      3. **Divide by the total.** The three shares add to $4$, so each attention weight is its share divided by $4$.
+         $$[1/4,2/4,1/4]$$
+
+      4. **Mix the input values.** Each weight goes with the value from the same English position.
+         $$\frac{1}{4}\times3+\frac{2}{4}\times8+\frac{1}{4}\times5=6.$$
+
+      The result, 6, is one number the decoder can use to update its vector at "banque". The numbers in this example show how the mixture works. In a trained model the scores come from the learned query and key vectors, so one head might read mostly "bank" while another picks up "lends". The decoder can use their results together to help predict the next French token.
+
+      Here is the last part in Python. We start from the exponentials we already calculated in step 2. The loop divides each by their total to get its weight, then adds the matching value multiplied by that weight.
+
+      ```python
+      exp_scores = [1, 2, 1]
+      values = [3, 8, 5]
+      total = sum(exp_scores)
+      output = 0.0
+      for i in range(len(values)):
+          weight = exp_scores[i] / total
+          output += weight * values[i]
+      print(output)
+      # Prints 6.0
+      ```
+    problems:
+      - ed-cross-basics
+      - ed-cross-reason
+      - ed-cross-code-scores
+      - ed-cross-template
+      - ed-cross-order
+      - ed-cross-code-width
+      - ed-cross-source-mask
+
+final: ed-architecture-explain
+summary: |
+  - A bidirectional encoder such as BERT makes one contextual vector per input token and can use clues on both sides.
+  - A decoder-only model such as GPT continues one sequence, using causal self-attention so each position reads itself and earlier tokens.
+  - An encoder-decoder such as T5 uses decoder queries and encoder keys and values in cross-attention, so every decoder position can read the full input sequence.
+
+  **Next:** In Autoregressive language modelling, we'll use the probabilities for individual next-token guesses to find the probability of a whole sequence.
