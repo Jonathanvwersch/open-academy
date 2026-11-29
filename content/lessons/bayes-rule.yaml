@@ -1,0 +1,242 @@
+concept: bayes-rule
+version: 1
+objective: |
+  **Goal:** read joint, marginal and conditional distributions for finite discrete variables and use Bayes' rule to update a probability when you observe new information.
+recap:
+  - concept: probability-basics
+    text: "A conditional probability divides the chance that both events happen by the chance of the event you already know happened."
+where_this_fits: |
+  ### What is Bayes' rule?
+
+  Bayes' rule computes the probability of a possibility after an observation, using the chances you started with and how likely each possibility is to produce that observation. A spam filter might flag most spam messages, but it can also flag legitimate mail. When you get a flag, you want to know the chance that the message is spam. To answer that, we'll make a table of chances for pairs of results, add parts of it to get totals, and see how observing one result changes the chances of the other.
+knowledge_points:
+  - id: bayes-joint
+    key_prereqs: [probability-basics]
+    title: Find chances for pairs
+    tldr: |
+      - We can record two values for one outcome.
+      - Each pair has a probability.
+      - Those probabilities together make up the joint distribution.
+    explain: |
+      ### Two values for one message
+
+      A **random variable** is a function that assigns a number to each possible outcome. You already know how a probability distribution describes one variable. If two random variables each take only finitely many values, their **joint distribution** assigns a probability to every pair of possible values. Here the outcome is the message we pick, and we read two numbers from it.
+
+      Imagine choosing one of 100 messages in a test set, with each message equally likely. Let $X$ be 1 for spam and 0 for legitimate mail. Let $Y$ be 1 when the filter flags a message and 0 when it leaves the message alone. The table counts how many messages have each pair of values.
+
+      | Message type | Flagged | Unflagged |
+      | --- | ---: | ---: |
+      | Spam | 18 | 2 |
+      | Legitimate | 12 | 68 |
+
+      ### Turn a cell into a chance
+
+      Write $x$ for a value of $X$ and $y$ for a value of $Y$. The comma in $P(X=x,Y=y)$ means both conditions hold for the same message. Every message belongs to exactly one cell. To turn the count in a cell into its probability, divide by the number of messages we could have picked:
+
+      $$P(X=x,Y=y)=\frac{\text{messages with both values}}{\text{all messages}}.$$
+
+      All four joint probabilities together add to one because the cells cover all messages.
+    worked: |
+      Let's find the probability that the chosen message is spam and the filter flags it.
+
+      1. **Find the pair.** The row for spam and the column for flagged messages meet at a count of 18.
+      2. **Divide by the full count.** The random choice is from all 100 messages.
+         $$P(X=1,Y=1)=\frac{18}{100}=0.18.$$
+
+      A randomly chosen message has a $0.18$ chance of meeting both conditions.
+    problems:
+      [
+        bayes-joint-basics,
+        bayes-joint-why,
+        bayes-joint-cells,
+        bayes-joint-denominator,
+        bayes-joint-missing,
+      ]
+  - id: bayes-marginal
+    key_prereqs: [probability-basics]
+    title: Find chances for one variable
+    tldr: |
+      - Sometimes you only need the chance of one value.
+      - Keep that value fixed and include all values of the other variable.
+      - Add those joint probabilities to get a marginal probability.
+    explain: |
+      ### Keep one value fixed
+
+      Once we have a table of paired chances, we can ask about one variable on its own. A **marginal distribution** gives the probability of each value of one variable, across all values of the other. Imagine choosing a message from the test set and asking how likely it is to be flagged. Both spam and legitimate messages can contribute to that chance.
+
+      Here $Y$ is the flag, with 1 for flagged and 0 for unflagged. Blue shows the two flagged cells. We can combine them because each message is in just one row.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 150" aria-label="Message counts with spam and legitimate rows and flagged and unflagged columns. The two flagged cells, 18 spam and 12 legitimate, are shaded blue. The unflagged counts are 2 spam and 68 legitimate.">
+        <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="17" fill="#171717">
+          <rect x="150" y="45" width="120" height="88" fill="#3b82f6" fill-opacity="0.18"/>
+          <path d="M20 45 H390 M20 89 H390 M20 133 H390 M150 45 V133 M270 45 V133" stroke="#d4d4d4" fill="#171717" fill-opacity="0"/>
+          <text x="210" y="29" text-anchor="middle">Flagged</text>
+          <text x="330" y="29" text-anchor="middle">Unflagged</text>
+          <text x="24" y="73">Spam</text>
+          <text x="24" y="117">Legitimate</text>
+          <g text-anchor="middle">
+            <text x="210" y="73">18</text><text x="330" y="73">2</text>
+            <text x="210" y="117">12</text><text x="330" y="117">68</text>
+          </g>
+        </g>
+      </svg>
+      ```
+
+      ### Add over the other variable
+
+      Let $X$ record message type, with 1 for spam and 0 for legitimate mail. In general, for a fixed value $y$ of $Y$, add the joint probabilities for that value and every possible value of $X$. In our case, $X$ has two values, so there are two terms:
+
+      $$P(Y=y)=P(X=0,Y=y)+P(X=1,Y=y).$$
+
+      This is the **sum rule** for probabilities, and adding out the other variable is called **marginalisation**. We can keep a value of $X$ fixed instead by adding across its row. To get the whole marginal distribution of one variable, do this for each of its values. Their probabilities add to one. Be careful to use only the cells where the value you're keeping stays the same.
+    worked: |
+      Let's find the chance that a message is flagged, starting with the chances for the individual cells.
+
+      1. **Include both message types.** For each type, use the chance that the message is of that type and is flagged.
+         $$P(Y=1)=P(X=0,Y=1)+P(X=1,Y=1).$$
+      2. **Add the two chances.** Of the 100 messages, 18 are flagged spam and 12 are flagged legitimate mail.
+         $$P(Y=1)=0.18+0.12=0.30.$$
+
+      The filter flags $0.30$ of the test set, including both types of message.
+    problems:
+      [
+        bayes-marginal-basics,
+        bayes-marginal-why,
+        bayes-marginal-sum,
+        bayes-marginal-cells,
+        bayes-marginal-complement,
+      ]
+  - id: bayes-conditional
+    key_prereqs: [probability-basics]
+    title: Update chances within a group
+    tldr: |
+      - Knowing a value leaves only the outcomes with that value.
+      - Divide each remaining joint probability by the chance of the known value.
+      - The conditional probabilities in that group add to one.
+    explain: |
+      ### Work within the known group
+
+      In probability basics we used one event to update the chance of another. A **conditional distribution** of one variable given a value of another assigns a probability to every value of the first variable within the group where the second takes that known value.
+
+      Suppose we pick one of the 100 test messages and learn that it was flagged. Let $X$ be the message type, 1 for spam and 0 for legitimate mail, and let $Y$ be the flag, 1 for flagged and 0 for unflagged. The orange outline marks the group we know we're in. All the chance now belongs to this column, and we want the share for each type.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 150" aria-label="An orange outline around the flagged column keeps 18 spam and 12 legitimate messages. The unflagged column is outside the outline and contains 2 spam and 68 legitimate messages.">
+        <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="17" fill="#171717">
+          <rect x="150" y="7" width="120" height="126" rx="4" fill="#171717" fill-opacity="0" stroke="#f59e0b" stroke-width="2"/>
+          <path d="M20 45 H390 M20 89 H390 M20 133 H390" stroke="#d4d4d4" fill="#171717" fill-opacity="0"/>
+          <text x="210" y="32" text-anchor="middle">Flagged</text>
+          <text x="330" y="32" text-anchor="middle" fill="#737373">Unflagged</text>
+          <text x="24" y="73">Spam</text>
+          <text x="24" y="117">Legitimate</text>
+          <g text-anchor="middle">
+            <text x="210" y="73">18</text><text x="330" y="73" fill="#737373">2</text>
+            <text x="210" y="117">12</text><text x="330" y="117" fill="#737373">68</text>
+          </g>
+        </g>
+      </svg>
+      ```
+
+      ### Give the group a total of one
+
+      Write $P(X=x\mid Y=y)$ for the chance that $X$ has value $x$ given that $Y$ has value $y$. To find it, divide the joint probability for the pair by the marginal probability of the known value:
+
+      $$P(X=x\mid Y=y)=\frac{P(X=x,Y=y)}{P(Y=y)}.$$
+
+      The joint probabilities in that column add to $P(Y=y)$. We divide each by that same total, so the conditional probabilities over all values of $X$ add to one.
+
+      Be careful about which value is known. Knowing the filter flagged the message puts you in a column. Knowing the message is spam puts you in a row, so the total you divide by changes.
+
+      ### When the group is empty
+
+      The formula needs $P(Y=y)>0$. If the filter never flags a message, the flagged column has probability zero. The formula would divide by zero, so it gives no conditional distribution for that column. Check that the known value has positive probability before dividing.
+    worked: |
+      Let's find the distribution of message type once we learn that the message was flagged.
+
+      1. **Find the group total.** Both types appear in the flagged column, so we add their joint probabilities.
+         $$P(Y=1)=0.18+0.12=0.30.$$
+      2. **Find the spam share.** Divide the chance of flagged spam by the whole flagged chance.
+         $$P(X=1\mid Y=1)=\frac{0.18}{0.30}=0.6.$$
+      3. **Find the legitimate share.** Now use the flagged legitimate cell and keep the same flagged total.
+         $$P(X=0\mid Y=1)=\frac{0.12}{0.30}=0.4.$$
+
+      Of the flagged messages, 60% are spam and 40% are legitimate.
+    problems:
+      [
+        bayes-conditional-basics,
+        bayes-conditional-why,
+        bayes-conditional-share,
+        bayes-conditional-empty,
+        bayes-conditional-unflagged,
+      ]
+  - id: bayes-update
+    key_prereqs: [probability-basics]
+    title: Work back from an observation
+    tldr: |
+      - You might know how often a filter flags spam.
+      - You might need the chance of spam after seeing a flag.
+      - Bayes' rule finds that chance from the starting probabilities and the flag rates.
+    explain: |
+      ### Find the chance in the other direction
+
+      A table makes it easy to find the chance of spam among flagged messages. What if we only know the share of spam and how often the filter flags each type? **Bayes' rule** gives the conditional probability of a possible value after an observation. Multiply the starting chance of the value by the chance of observing the result given that value, then divide by the overall chance of the observation.
+
+      Let $X$ be 1 for spam and 0 for legitimate mail, and let $Y$ be 1 for flagged and 0 for unflagged. For a type $x$ with $P(X=x)>0$ and a flag value $y$ with $P(Y=y)>0$, the rule is:
+
+      $$P(X=x\mid Y=y)=\frac{P(Y=y\mid X=x)P(X=x)}{P(Y=y)}.$$
+
+      The **prior probability** $P(X=x)$ is the chance of that type before seeing the flag. The **likelihood** $P(Y=y\mid X=x)$ is the chance of seeing that flag value if the message is of that type. The **evidence** $P(Y=y)$ is the chance of seeing that flag value across all types. The **posterior probability** $P(X=x\mid Y=y)$ is the updated chance of that type after seeing the flag value.
+
+      ### Multiply for each route to a flag
+
+      To get the **product rule** for probabilities, swap the roles in the preceding step's conditional probability formula. Now the known value is $X=x$, so the formula gives the chance of $Y=y$ given $X=x$. When $P(X=x)>0$, multiply both sides by $P(X=x)$:
+
+      $$P(X=x,Y=y)=P(Y=y\mid X=x)P(X=x).$$
+
+      This gives the numerator in Bayes' rule. To find the evidence, apply the product rule to each type with positive probability, and add those joint chances. The evidence must be positive for the division to work. In the picture, each blue branch represents one route to a flag. Both bring messages into the orange group.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 150" aria-label="Two routes to the flagged group. The spam branch starts with 20 of 100 messages and flags 18. The legitimate branch starts with 80 of 100 messages and flags 12. The flagged group contains 30 messages in total.">
+        <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" fill="#171717">
+          <text x="18" y="38">20 spam</text>
+          <text x="18" y="122">80 legitimate</text>
+          <text x="135" y="38">18 get flagged</text>
+          <text x="135" y="122">12 get flagged</text>
+          <path d="M139 49 H241 L305 64 M296 58 L305 64 L294 66 M139 101 H241 L305 86 M294 84 L305 86 L296 92" stroke="#3b82f6" stroke-width="2" fill="#171717" fill-opacity="0"/>
+          <rect x="310" y="51" width="111" height="48" rx="5" fill="#171717" fill-opacity="0" stroke="#f59e0b" stroke-width="2"/>
+          <text x="365.5" y="81" text-anchor="middle">30 flagged</text>
+        </g>
+      </svg>
+      ```
+
+      Be careful when a filter flags most spam. A flag can still come from legitimate mail, especially if legitimate messages are common.
+    worked: |
+      Let's use Bayes' rule for the same test set, starting with rates. A fifth of all messages are spam. The filter flags nine tenths of spam and three twentieths of legitimate mail. We want the chance of spam given a flag.
+
+      1. **Find the flagged spam chance.** Apply the flag rate for spam to the spam share.
+         $$P(X=1,Y=1)=\frac{1}{5}\times\frac{9}{10}=0.18.$$
+      2. **Find the flagged legitimate chance.** The other four fifths of messages are legitimate, so use their flag rate.
+         $$P(X=0,Y=1)=\frac{4}{5}\times\frac{3}{20}=0.12.$$
+      3. **Find the evidence.** Add both chances because either route produces a flag.
+         $$P(Y=1)=0.18+0.12=0.30.$$
+      4. **Divide to get the posterior.** Take the share of the flag chance due to spam.
+         $$P(X=1\mid Y=1)=\frac{0.18}{0.30}=\frac{3}{5}.$$
+
+      The flag raises the chance of spam from one fifth to three fifths. Even though spam is less common, its higher flag rate produces more flagged messages in this test set.
+    problems:
+      [
+        bayes-update-basics,
+        bayes-update-why,
+        bayes-update-posterior,
+        bayes-update-evidence,
+        bayes-update-no-flag,
+      ]
+final: bayes-explain
+summary: |
+  - A joint distribution gives the probability $P(X=x,Y=y)$ of each pair of values.
+  - A marginal distribution for $Y$ gives $P(Y=y)$ by adding $P(X=x,Y=y)$ across all values of $x$.
+  - A conditional distribution for $X$ given $Y=y$ assigns each value $x$ the probability $P(X=x,Y=y)/P(Y=y)$, where $P(Y=y)>0$.
+  - When the prior $P(X=x)$ and the evidence $P(Y=y)$ are both positive, Bayes' rule gives $P(X=x\mid Y=y)=P(Y=y\mid X=x)P(X=x)/P(Y=y)$.
+
+  **Next:** Common distributions describe familiar patterns, such as how many times a model succeeds in a fixed number of trials.
