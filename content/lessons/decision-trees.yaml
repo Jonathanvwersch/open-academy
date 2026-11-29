@@ -70,6 +70,20 @@ knowledge_points:
          $$3 \le 3$$
 
       The leaf at the end of that path predicts Urgent.
+
+      In Python, `if` checks the first threshold. A `return` ends the function as soon as it reaches a leaf.
+
+      ```python
+      def predict_review(failed_jobs):
+          if failed_jobs <= 1:
+              return "Routine"
+          if failed_jobs <= 3:
+              return "Urgent"
+          return "Routine"
+
+      print(predict_review(3))
+      # Prints Urgent
+      ```
     problems:
       - dt-follow-basics
       - dt-follow-worked
@@ -160,6 +174,19 @@ knowledge_points:
          $$H_{\text{after}} \approx \frac{6}{8}\cdot 0.92 + \frac{2}{8}\cdot 0 = 0.69 \text{ bits}$$
 
       Subtract each remaining entropy from the starting entropy. The split at $1$ removes about $0.31$ bits. The split at $3$ removes about $0.12$ bits. We choose $1$ because it gives the larger gain.
+
+      The Python function uses the entropies we found by hand. The `round` calls show each gain to two decimal places.
+
+      ```python
+      def information_gain(before, left_count, left_entropy, right_count, right_entropy):
+          total = left_count + right_count
+          after = (left_count * left_entropy + right_count * right_entropy) / total
+          return before - after
+
+      print(round(information_gain(0.81, 4, 0, 4, 1), 2))
+      print(round(information_gain(0.81, 6, 0.92, 2, 0), 2))
+      # Prints 0.31, then 0.12 on the next line
+      ```
     problems:
       - dt-split-basics
       - dt-split-worked
