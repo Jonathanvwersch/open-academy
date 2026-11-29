@@ -210,7 +210,9 @@ export async function getLearnHome(store: CourseStore, input: CourseReadInput) {
     courseRemediationFlags,
   );
   await reader.completePayloadCourses(coursePayload, now);
-  const topics = coursePayload.units.flatMap((unit) => unit.topics);
+  const topics = coursePayload.units
+    .flatMap((unit) => unit.topics)
+    .filter((topic) => index.conceptsById.get(topic.conceptId)?.status !== 'stub');
   const focusedCourseIds = focusSubjectId
     ? studyCourseIds.filter((courseId) => subjectForCourse(index, courseId).id === focusSubjectId)
     : studyCourseIds;

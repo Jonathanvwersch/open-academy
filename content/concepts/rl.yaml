@@ -180,3 +180,173 @@ concepts:
       objectives: [{ text: "Identify reward hacking risks", dimension: transfer }],
       status: authored,
     }
+  - {
+      id: bandits,
+      title: "Multi-armed bandits and UCB",
+      description: "Balancing exploration and reward when actions have unknown payoffs.",
+      difficulty: 2,
+      est_minutes: 25,
+      goal_weight: 2,
+      dimensions: [conceptual, math, implementation],
+      prereqs: [{ id: exploration }],
+      objectives:
+        [{ text: "Choose an action using an upper-confidence-bound score", dimension: math }],
+      status: stub,
+    }
+  - {
+      id: dynamic-programming,
+      title: "Dynamic programming (policy and value iteration)",
+      description: "Solving known decision processes with Bellman backups and repeated updates.",
+      difficulty: 3,
+      est_minutes: 30,
+      goal_weight: 2,
+      dimensions: [conceptual, math, implementation],
+      prereqs: [{ id: value-functions }],
+      objectives:
+        [{ text: "Perform a value-iteration or policy-iteration update", dimension: math }],
+      status: stub,
+    }
+  - {
+      id: monte-carlo-td,
+      title: "Monte Carlo and TD(0) prediction",
+      description: "Estimating value functions from complete returns or bootstrapped temporal differences.",
+      difficulty: 3,
+      est_minutes: 30,
+      goal_weight: 2,
+      dimensions: [conceptual, math, implementation],
+      prereqs: [{ id: value-functions }],
+      objectives:
+        [{ text: "Compare a Monte Carlo return update with a TD(0) update", dimension: math }],
+      status: stub,
+    }
+  - {
+      id: sarsa,
+      title: "SARSA, on- vs off-policy control",
+      description: "Learning action values on-policy with SARSA and contrasting it with off-policy control.",
+      difficulty: 3,
+      est_minutes: 30,
+      goal_weight: 2,
+      dimensions: [conceptual, math, implementation],
+      prereqs: [{ id: monte-carlo-td }, { id: q-learning }],
+      objectives:
+        [{ text: "Compute a SARSA update and identify its next-action target", dimension: math }],
+      status: stub,
+    }
+  - {
+      id: actor-critic,
+      title: "Actor–critic methods",
+      description: "Combining a policy-learning actor with a value-estimating critic.",
+      difficulty: 4,
+      est_minutes: 35,
+      goal_weight: 2,
+      dimensions: [conceptual, math, implementation],
+      prereqs: [{ id: policy-gradients }, { id: monte-carlo-td }],
+      objectives:
+        [
+          {
+            text: "Explain how a critic supplies an advantage estimate to an actor",
+            dimension: conceptual,
+          },
+        ],
+      status: stub,
+    }
+  - {
+      id: continuous-actions,
+      title: "Continuous actions (Gaussian policies)",
+      description: "Representing and sampling continuous actions with a parameterised Gaussian policy.",
+      difficulty: 3,
+      est_minutes: 30,
+      goal_weight: 2,
+      dimensions: [conceptual, math, implementation],
+      prereqs: [{ id: policy-gradients }, { id: gaussian-distribution }],
+      objectives:
+        [{ text: "Compute a likelihood for an action under a Gaussian policy", dimension: math }],
+      status: stub,
+    }
+  - {
+      id: trust-regions,
+      title: "Trust regions and KL limits (TRPO)",
+      description: "Limiting policy updates so a new policy stays close to the previous one.",
+      difficulty: 4,
+      est_minutes: 35,
+      goal_weight: 2,
+      dimensions: [conceptual, math, implementation],
+      prereqs: [{ id: policy-gradients }, { id: information-theory }],
+      objectives:
+        [{ text: "Explain how a KL constraint limits a policy update", dimension: conceptual }],
+      status: stub,
+    }
+  - {
+      id: model-based-rl,
+      title: "Model-based RL and planning (Dyna)",
+      description: "Using a learned environment model to plan and generate additional experience.",
+      difficulty: 4,
+      est_minutes: 30,
+      goal_weight: 2,
+      dimensions: [conceptual, math, implementation],
+      prereqs: [{ id: dynamic-programming }, { id: q-learning }],
+      objectives:
+        [
+          {
+            text: "Trace how a Dyna update combines real and simulated experience",
+            dimension: conceptual,
+          },
+        ],
+      status: stub,
+    }
+  - {
+      id: mcts,
+      title: "Monte Carlo tree search (as in AlphaZero)",
+      description: "Selecting actions by repeatedly expanding and evaluating a search tree.",
+      difficulty: 4,
+      est_minutes: 35,
+      goal_weight: 2,
+      dimensions: [conceptual, math, implementation],
+      prereqs: [{ id: model-based-rl }, { id: bandits }],
+      objectives:
+        [
+          {
+            text: "Explain how tree selection balances estimated value and exploration",
+            dimension: conceptual,
+          },
+        ],
+      status: stub,
+    }
+  - {
+      id: imitation-learning,
+      supplemental: true,
+      title: "Imitation learning (behaviour cloning, DAgger)",
+      description: "Learning a policy from demonstrations and reducing distribution shift with expert relabelling.",
+      difficulty: 3,
+      est_minutes: 30,
+      goal_weight: 2,
+      dimensions: [conceptual, implementation, transfer],
+      prereqs: [{ id: supervised-learning }, { id: policies-returns }],
+      objectives:
+        [
+          {
+            text: "Compare behaviour cloning with DAgger's iterative data collection",
+            dimension: conceptual,
+          },
+        ],
+      status: stub,
+    }
+  - {
+      id: offline-rl,
+      supplemental: true,
+      title: "Offline RL",
+      description: "Learning policies from a fixed dataset while controlling for out-of-distribution actions.",
+      difficulty: 4,
+      est_minutes: 35,
+      goal_weight: 2,
+      dimensions: [conceptual, math, implementation],
+      prereqs: [{ id: q-learning }, { id: imitation-learning }],
+      objectives:
+        [
+          {
+            text: "Explain why an offline policy can fail on actions absent from its dataset",
+            dimension: conceptual,
+          },
+        ],
+      status: stub,
+    }

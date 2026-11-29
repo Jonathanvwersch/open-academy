@@ -15,11 +15,13 @@ export type CourseReadInput = {
   now: () => Date;
   settings?: Settings | null;
   enableFsrsFuzz?: boolean;
+  reopenCompletedCourses: (content: ContentIndex) => Promise<void>;
 };
 
 export class CourseReader {
   private settingsPromise: Promise<Settings | undefined> | undefined;
   private enrollmentPromise: Promise<Enrollment[]> | undefined;
+  private reopenCompletedCoursesPromise: Promise<void> | undefined;
   private studyCourseIdsPromise: Promise<string[]> | undefined;
 
   constructor(
@@ -41,7 +43,10 @@ export class CourseReader {
   }
 
   enrollments() {
-    this.enrollmentPromise ??= this.store.listEnrollments(this.input.userId);
+    this.reopenCompletedCoursesPromise ??= this.input.reopenCompletedCourses(this.input.content);
+    this.enrollmentPromise ??= this.reopenCompletedCoursesPromise.then(() =>
+      this.store.listEnrollments(this.input.userId),
+    );
     return this.enrollmentPromise;
   }
 
@@ -86,7 +91,10 @@ export class CourseReader {
     });
   }
 
-  async completePayloadCourses(payload: ReturnType<typeof buildCoursePayload>, now: Date) {
+  async completePayloadCourses(
+    payload: ReturnType<typeof buildCoursePayload>,
+    now: Date,
+  ): Promise<void> {
     const completedCourseIds = payload.courses
       .filter((course) => course.topicsTotal > 0 && course.topicsDone === course.topicsTotal)
       .map((course) => course.id);

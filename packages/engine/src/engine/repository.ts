@@ -1,5 +1,7 @@
 import { activeStudyCourseIds, studySetBackfill } from '../course/study-set.js';
 import type { ContentIndex } from '../course/types.js';
+import { topicIsComplete } from '../graph/course-status.js';
+import { masteryKey } from '../graph/prerequisites.js';
 import { activePlacementRuns } from '../placement/diagnostic-commands.js';
 import { loadSchedulerState } from '../planner/load-scheduler-state.js';
 import { attemptedExerciseIdsByActivity as groupAttemptedExerciseIdsByActivity } from '../planner/review-topics.js';
@@ -210,6 +212,46 @@ export class EngineLearnerRepository {
       kind: 'complete',
       courseIds,
       now: completedAt,
+    });
+    this.invalidateEnrollmentCaches();
+  }
+
+  async reopenCompletedCoursesWithIncompleteTopics(content: ContentIndex) {
+    const completedCourseIds = (await this.courseEnrollments())
+      .filter(({ status }) => status === 'completed')
+      .map(({ courseId }) => courseId);
+    if (completedCourseIds.length === 0) return;
+    const [mastery, lessonRuns] = await Promise.all([
+      this.store.listMastery(this.userId),
+      this.store.listLessonRuns(this.userId),
+    ]);
+    const masteryByKey = new Map(
+      mastery.map(({ conceptId, dimension, state }) => [masteryKey(conceptId, dimension), state]),
+    );
+    const lessonRunStatuses = new Map(
+      lessonRuns.map(({ conceptId, status }) => [conceptId, status]),
+    );
+    const courseIds = completedCourseIds.filter((courseId) => {
+      const course = content.coursesById.get(courseId);
+      if (!course) return false;
+      return course.units
+        .flatMap(({ concepts }) => concepts)
+        .some((conceptId) => {
+          const concept = content.conceptsById.get(conceptId);
+          if (!concept || concept.status === 'stub') return false;
+          const dimensionStates = concept.dimensions.map(
+            (dimension) => masteryByKey.get(masteryKey(conceptId, dimension)) ?? 'not_assessed',
+          );
+          return !topicIsComplete(lessonRunStatuses.get(conceptId), dimensionStates);
+        });
+    });
+    if (courseIds.length === 0) return;
+    await this.store.writeEnrollments(this.userId, {
+      kind: 'set_status',
+      courseIds,
+      status: 'active',
+      completedAt: null,
+      ifStatus: 'completed',
     });
     this.invalidateEnrollmentCaches();
   }

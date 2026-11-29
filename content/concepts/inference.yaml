@@ -22,6 +22,79 @@ concepts:
       status: authored,
     }
   - {
+      id: kv-cache-compression,
+      title: "Long context and KV-cache compression",
+      description: "Reducing the memory cost of stored attention keys and values for long contexts.",
+      difficulty: 3,
+      est_minutes: 30,
+      goal_weight: 2,
+      dimensions: [conceptual, math, implementation],
+      prereqs: [{ id: kv-cache }, { id: quantization }],
+      objectives:
+        [
+          {
+            text: "Explain how KV-cache compression changes memory use and attention quality",
+            dimension: conceptual,
+          },
+        ],
+      status: stub,
+    }
+  - {
+      id: quantization-methods,
+      title: "Quantisation methods (PTQ vs QAT, group scales, outliers)",
+      description: "Comparing post-training and training-aware quantisation methods for model weights.",
+      difficulty: 3,
+      est_minutes: 30,
+      goal_weight: 2,
+      dimensions: [conceptual, math, implementation],
+      prereqs: [{ id: quantization }],
+      objectives:
+        [
+          {
+            text: "Compare post-training quantisation with quantisation-aware training",
+            dimension: conceptual,
+          },
+        ],
+      status: stub,
+    }
+  - {
+      id: request-scheduling,
+      title: "Request scheduling: admission, preemption, latency targets",
+      description: "Scheduling concurrent generation requests against memory and latency constraints.",
+      difficulty: 3,
+      est_minutes: 30,
+      goal_weight: 2,
+      dimensions: [conceptual, implementation, transfer],
+      prereqs: [{ id: llm-serving }, { id: inference-metrics }],
+      objectives:
+        [
+          {
+            text: "Choose an admission or preemption action from a serving request trace",
+            dimension: implementation,
+          },
+        ],
+      status: stub,
+    }
+  - {
+      id: pruning-distillation,
+      supplemental: true,
+      title: "Pruning and distillation",
+      description: "Reducing a model's size by removing parameters or transferring behaviour to a smaller model.",
+      difficulty: 3,
+      est_minutes: 30,
+      goal_weight: 2,
+      dimensions: [conceptual, implementation, transfer],
+      prereqs: [{ id: inference-metrics }, { id: classification-softmax }],
+      objectives:
+        [
+          {
+            text: "Distinguish pruning from distillation by how each reduces inference cost",
+            dimension: conceptual,
+          },
+        ],
+      status: stub,
+    }
+  - {
       id: prefill-decode,
       title: Prefill and decode,
       description: "How an LLM serves a request: a parallel prefill over the prompt, then decoding one token at a time; greedy, temperature, top-k and top-p sampling.",

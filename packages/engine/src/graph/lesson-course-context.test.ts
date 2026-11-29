@@ -74,6 +74,27 @@ test('Foundations-only membership is ignored', () => {
     lessonCourseContext(content, { conceptId: 'shared', studyCourseIds: ['unrelated'] })?.courseId,
   ).toBe('small');
 });
+test('stub course topics do not add their prerequisites to foundations', () => {
+  const course = {
+    id: 'stub-only',
+    title: 'Stub only',
+    units: [{ title: 'One', concepts: ['stub-topic'] }],
+  } as IndexedCourse;
+  content.courses.push(course);
+  content.coursesById.set(course.id, course);
+  content.conceptsById.set('stub-topic', {
+    id: 'stub-topic',
+    status: 'stub',
+    prereqs: [{ id: 'stub-foundation', strength: 'hard' }],
+  } as IndexedConcept);
+  content.conceptsById.set('stub-foundation', {
+    id: 'stub-foundation',
+    status: 'authored',
+    prereqs: [],
+  } as unknown as IndexedConcept);
+
+  expect(courseFoundationIds(content, course.id).has('stub-foundation')).toBe(false);
+});
 test('unknown concept returns null', () => {
   expect(
     lessonCourseContext(content, { conceptId: 'missing', studyCourseIds: ['large'] }),

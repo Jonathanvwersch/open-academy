@@ -18,9 +18,12 @@ units:
       - positional-encoding
       - transformer-block
       - causal-masking
+      - encoder-decoder
       - autoregressive-lm
+      - perplexity
       - mixture-of-experts
       - pretraining
+      - distributed-training
   - title: Post-training LLMs
     intro: "Adapt a pretrained language model for use as a text assistant. Compare supervised fine-tuning, RLHF and DPO, then see how reinforcement learning with checkable answers can train models on reasoning tasks."
     project: llm-post-training
@@ -38,3 +41,13 @@ units:
       - rl-verifiable-rewards
       - reward-hacking
       - llm-evaluation
+  - title: Using LLMs
+    intro: "Apply language models to real tasks with prompts, retrieval, tool use and additional reasoning at inference time."
+    papers:
+      - gpt-3
+    concepts:
+      - prompting
+      - retrieval-augmented-generation
+      - tool-use-agents
+      - test-time-reasoning
+      - interpretability

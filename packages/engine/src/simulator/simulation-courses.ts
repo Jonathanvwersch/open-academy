@@ -47,7 +47,9 @@ export async function startCourse(
   const placementId = text(placement.id);
   if (!placementId) throw new Error('Placement start did not return a run id');
   const course = content.coursesById.get(courseId);
-  const topics = [...new Set(course?.units.flatMap((unit) => unit.concepts) ?? [])];
+  const topics = [...new Set(course?.units.flatMap((unit) => unit.concepts) ?? [])].filter(
+    (conceptId) => content.conceptsById.get(conceptId)?.status !== 'stub',
+  );
   const knownTopics = new Set(topics.slice(0, Math.ceil(topics.length / 3)));
   const guessedTopics = new Set(
     overplaced ? topics.slice(knownTopics.size, Math.ceil((topics.length * 2) / 3)) : [],

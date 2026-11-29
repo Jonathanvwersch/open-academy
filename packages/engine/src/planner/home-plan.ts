@@ -22,6 +22,7 @@ interface HomeReads {
   user(): Promise<{ prefs: unknown } | undefined>;
   activeSession(now: Date): Promise<Session | undefined>;
   courseEnrollments(): Promise<readonly { courseId: string }[]>;
+  reopenCompletedCourses(content: ContentIndex): Promise<void>;
   session(sessionId: string): Promise<(Session & { activities: Activity[] }) | undefined>;
   attemptedExerciseIdsByActivity(ids: readonly string[]): Promise<Map<string, Set<string>>>;
   completeCourses(ids: readonly string[], now: Date): Promise<void>;
@@ -47,6 +48,7 @@ export async function loadHomePlan(
   timeZone: string,
   tutorEnabled: boolean,
 ) {
+  await repo.reopenCompletedCourses(index);
   const state = filterSchedulerStateForContent(index, await repo.schedulerState(now, index));
   const user = await repo.user();
   const prefs = (user?.prefs ?? {}) as SessionPreferences & { goal?: string };
@@ -136,7 +138,9 @@ export async function loadHomePlan(
   const studyCourses = state.studyCourseIds.flatMap((courseId) => {
     const studyCourse = index.coursesById.get(courseId);
     if (!studyCourse) return [];
-    const topics = studyCourse.units.flatMap((studyUnit) => studyUnit.concepts);
+    const topics = studyCourse.units
+      .flatMap((studyUnit) => studyUnit.concepts)
+      .filter((conceptId) => index.conceptsById.get(conceptId)?.status !== 'stub');
     const topicsDone = topics.filter((conceptId) => {
       const concept = index.conceptsById.get(conceptId);
       if (!concept) return false;

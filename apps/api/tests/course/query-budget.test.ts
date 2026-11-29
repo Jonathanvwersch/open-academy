@@ -37,7 +37,7 @@ test('Course reads review cards without loading attempt history or remediation f
   const response = await app.request('/api/course');
   expect(response.status).toBe(200);
   expect((await response.json()).units.length).toBeGreaterThan(0);
-  expect(statements.length).toBeLessThanOrEqual(9); // Review card metadata adds one bounded read.
+  expect(statements.length).toBeLessThanOrEqual(10); // Course reopening and review card metadata add bounded reads.
   expect(statements.join('\n')).toMatch(/"review_cards"/);
   expect(statements.join('\n')).not.toMatch(/"attempts"|"remediation_flags"/);
 });

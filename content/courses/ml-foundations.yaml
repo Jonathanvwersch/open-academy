@@ -22,6 +22,8 @@ units:
       - chain-rule
       - gradients
       - gradient-descent
+      - normal-equations
+      - feature-engineering
       - train-test-split
   - title: Probability and classification
     intro: "Probability as the language of uncertainty, and using it to classify: the Gaussian, maximum likelihood, logistic regression, cross-entropy and softmax, and how to measure a classifier."
@@ -38,3 +40,32 @@ units:
       - information-theory
       - classification-softmax
       - evaluation-metrics
+      - naive-bayes
+  - title: Generalisation and model selection
+    intro: "Understand how models behave on unseen data, compare their complexity, and select them without overfitting to one split."
+    papers:
+      - domingos-useful-things
+    concepts:
+      - overfitting
+      - regularization
+      - generalization
+      - bias-variance
+      - cross-validation
+  - title: Classical models
+    intro: "Build strong non-neural baselines for classification and prediction, from neighbours and trees to margins and kernels."
+    papers:
+      - generative-vs-discriminative
+    concepts:
+      - knn
+      - decision-trees
+      - ensembles
+      - svm
+      - kernels
+  - title: Unsupervised learning
+    intro: "Find structure in unlabelled data with clustering and low-dimensional representations."
+    papers:
+      - pca-tutorial
+    concepts:
+      - k-means
+      - pca
+      - gaussian-mixtures

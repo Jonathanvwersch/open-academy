@@ -301,7 +301,7 @@ The engine reads and writes mastery and review state through `LearnerStore`. `Co
 
 `CourseStore` adds project and paper progress, completed activities and the evidence for course progress. The engine builds Home, the course catalog and course pages from this state. Home replans the remaining session if a planned lesson no longer meets its prerequisites. Done today gets timed quiz XP from the original run's XP event, not from a retake.
 
-Course reads check whether courses are complete and update enrollments when needed. Starting a specific course from the beginning abandons its active placement test before saving the enrollment. The older active-course start does not abandon placement tests.
+Course reads check whether courses are complete and update enrollments when needed. Stub topics do not count toward course completion. If a completed course gains an incomplete authored topic, the engine reopens it for planning. Starting a specific course from the beginning abandons its active placement test before saving the enrollment. The older active-course start does not abandon placement tests.
 
 A transaction gives the engine a store for that transaction. All its reads and writes use that store. If a transaction throws, its changes roll back. A nested transaction can roll back while the outer transaction continues.
 
