@@ -178,7 +178,7 @@ knowledge_points:
 
       ### Average the sizes of the misses
 
-      **Mean absolute error (MAE)** averages the sizes of the misses. A guess of +10 and one of −10 both miss by 10. Each model's absolute errors total 40 across four houses, so both average 10.
+      **Mean absolute error (MAE)** averages the sizes of the misses. Errors of +10 and −10 both have size 10. Each model's absolute errors total 40 across four houses, so both average 10.
 
       $$\text{MAE}=\frac{\text{sum of absolute errors}}{\text{number of examples}}.$$
 
