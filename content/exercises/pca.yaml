@@ -40,7 +40,7 @@ exercises:
     prompt: In the worked example, the covariance entry for Saturday and Sunday listening came out as $S_{12}=36$. Why does that positive value mean the two features move together?
     options:
       - id: a
-        text: Most products of centred values were positive, so users above their Saturday mean were usually above their Sunday mean too.
+        text: The products of centred values add to a positive total, so users above their Saturday mean were usually above their Sunday mean too.
         correct: true
         feedback: The products $50$, $22$, $50$ and $22$ are all positive, so both features sit on the same side of their means for each user.
       - id: b
@@ -204,7 +204,7 @@ exercises:
     prompt: A data table has been centred. What is its first principal component direction?
     options:
       - id: a
-        text: The unit vector along which the projected scores of the centred examples have the largest variance.
+        text: The unit vector along which the scores of the centred examples have the largest variance.
         correct: true
         feedback: PCA chooses the direction where the data spreads out most, and that direction is the top eigenvector of the covariance matrix.
       - id: b
@@ -213,7 +213,7 @@ exercises:
         category: misunderstood_definition
         feedback: After centring every mean is $0$. PCA looks at spread, and the best direction usually mixes several features.
       - id: c
-        text: The unit vector along which the projected scores have the smallest variance.
+        text: The unit vector along which the scores of the centred examples have the smallest variance.
         correct: false
         category: misunderstood_definition
         feedback: That is the last principal component. The first keeps the most variance.
@@ -432,7 +432,7 @@ exercises:
     prompt: In the worked example, the first user is rebuilt as $(30,40)+(-10)(0.6,0.8)=(24,32)$. Why is the mean $(30,40)$ added back?
     options:
       - id: a
-        text: The score and the component describe the centred data, so the mean must be added to return to minutes listened.
+        text: The score and the component describe the centred data, so adding the mean moves the rebuild back to the original zero point.
         correct: true
         feedback: Centring subtracted $(30,40)$, so the rebuild has to put it back to land near $(20,35)$.
       - id: b

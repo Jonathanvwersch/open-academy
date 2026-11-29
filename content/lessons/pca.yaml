@@ -4,13 +4,13 @@ objective: |
   **Goal:** centre a data table, build its covariance matrix, find its principal components as eigenvectors, project examples onto the leading components and reconstruct them, and use the proportion of variance explained to choose how many components to keep.
 recap:
   - concept: eigen-svd
-    text: "An eigenvector of a square matrix $A$ is a nonzero vector $v$ with $Av=\\lambda v$, and $\\lambda$ is its eigenvalue. A matrix of the form $B^\\top B$ is symmetric and always has a full set of perpendicular unit eigenvectors."
+    text: "An eigenvector of a square matrix $A$ is a nonzero vector $v$ with $Av=\\lambda v$, and $\\lambda$ is its eigenvalue. For any matrix $B$, the matrix $B^\\top B$ is symmetric and always has a full set of perpendicular unit eigenvectors."
 where_this_fits: |
   ### What is principal component analysis?
 
-  Principal component analysis, or PCA, finds new axes for a data table so each example can be described by a few numbers instead of many. The new axes are perpendicular directions, chosen one at a time: the data spreads out most along the first, then the second, and so on.
+  Principal component analysis, or PCA, finds new axes for a data table so each example needs only a few numbers. The axes are perpendicular directions chosen one at a time. The data spreads out most along the first, the second is the best direction perpendicular to the first, and so on.
 
-  Data tables are often wide: an image has thousands of pixel brightness values. Many of those numbers move together, so they carry less information than their count. PCA keeps the directions holding most of the variation, so we can compress the data, plot it in two dimensions, or pass a smaller table to another program. It uses only the feature values, with no answer column to predict, so it is unsupervised.
+  Data tables are often wide. In a table of images, each column is one pixel's brightness. Neighbouring pixels tend to be bright or dark together, so the columns carry less information than their number. PCA keeps the directions holding most of the variation, so we can compress the data or plot it in two dimensions. It needs no answer column, such as a label to predict, so it is unsupervised.
 knowledge_points:
   - id: pca-centre-covariance
     key_prereqs: [descriptive-statistics, matrices, dot-product]
@@ -19,7 +19,7 @@ knowledge_points:
     tldr: |
       - Start by subtracting each feature's mean, so the data sits around the origin.
       - Covariance measures whether two features tend to rise and fall together.
-      - The covariance matrix collects every pair of features in one table, with each feature's variance down the diagonal.
+      - The covariance matrix holds the covariance of every pair of features in one table, with each feature's variance down the diagonal.
     explain: |
       ### Centring the data
 
@@ -27,16 +27,15 @@ knowledge_points:
 
       The first job is to **centre** the data, which means subtracting each column's mean from every entry in that column. The mean of feature $j$ is $\bar x_j=\frac1n\sum_{i=1}^n x_{ij}$, and the centred entry is
       $$c_{ij}=x_{ij}-\bar x_j$$
-      Row $i$ of the centred table is the vector $c_i$.
-      Every centred column has mean $0$, so the cloud of points sits around the origin. PCA describes the data by directions through the origin, which only works once the data sits around it.
+      Row $i$ of the centred table is the vector $c_i$. Picture each row as a point, with one axis per feature. Centring moves this cloud of points to sit around the origin. PCA uses lines through the origin, and without centring the best one would mostly point toward the cloud instead of along its spread.
 
       ### Covariance
 
-      To pick good new axes, we first need to know how the features spread and move together. For two features, we multiply their centred values example by example and average the products. The **covariance** of features $j$ and $k$ is
+      For two features, we multiply their centred values example by example, add the products, and divide by $n-1$. The **covariance** of features $j$ and $k$ is
       $$S_{jk}=\frac{1}{n-1}\sum_{i=1}^{n}c_{ij}\,c_{ik}$$
-      Like the sample variance from the descriptive statistics lesson, it divides by $n-1$, and with $k=j$ it is exactly the sample variance of feature $j$.
+      With $k=j$ it is exactly the sample variance of feature $j$ from the descriptive statistics lesson, which uses the same $n-1$ divisor.
 
-      The sign of the covariance tells us how the features move together. When two features tend to be above their means together and below together, the positive products outweigh the negative ones and the covariance is positive. When one tends to be above while the other is below, the negative products win and it is negative. Otherwise they roughly cancel to near $0$.
+      The sign tells us how the features move together. If they tend to be above their means together and below together, the positive products outweigh the negative ones and the covariance is positive. If one tends to be above while the other is below, it is negative. When neither pattern holds, the products roughly cancel and the covariance is near $0$.
 
       ### The covariance matrix
 
@@ -44,7 +43,7 @@ knowledge_points:
       $$S=\frac{1}{n-1}C^\top C$$
       This works because entry $(j,k)$ of $C^\top C$ is the dot product of centred columns $j$ and $k$, which is the sum of products above. $S$ has the variances on its diagonal, and $S$ is symmetric, because $S_{jk}=S_{kj}$.
 
-      Some textbooks divide by $n$ instead of $n-1$. That scales every entry by the same amount, so it changes none of the axes PCA finds in the next step.
+      Some textbooks divide by $n$ instead. That multiplies $S$ by a number, which scales its eigenvalues but keeps its eigenvectors, and the next step shows that PCA's axes are eigenvectors of $S$.
     worked: |
       Let's build the covariance matrix for a small table. A music app records how many minutes five users listened on Saturday (feature 1) and on Sunday (feature 2). The rows are $(20,35)$, $(28,29)$, $(30,40)$, $(40,45)$ and $(32,51)$.
 
@@ -53,7 +52,7 @@ knowledge_points:
 
       2. **Centre each row.** Subtract $(30,40)$ from every row, which gives $(-10,-5)$, $(-2,-11)$, $(0,0)$, $(10,5)$ and $(2,11)$.
 
-      3. **Average the products.** With $n-1=4$, each entry is a sum of products over the five rows.
+      3. **Average the products.** Each entry adds the products over the five rows and divides by $n-1=4$.
          $$\begin{aligned}
          S_{11}&=\tfrac14\left(100+4+0+100+4\right)=52\\
          S_{22}&=\tfrac14\left(25+121+0+25+121\right)=73\\
@@ -63,9 +62,9 @@ knowledge_points:
       4. **Assemble the matrix.** The covariance is symmetric, so $S_{21}=S_{12}$.
          $$S=\begin{bmatrix}52&36\\36&73\end{bmatrix}$$
 
-      Both variances are large, and the positive covariance says users who listen more than average on Saturday tend to do the same on Sunday.
+      Sunday's variance, $73$, is larger than Saturday's, $52$, so Sunday minutes vary more. The positive covariance says users who listen more than average on Saturday tend to do the same on Sunday.
 
-      The same calculation in plain Python uses lists of rows. `zip(*rows)` passes the rows to `zip` as separate arguments, so it pairs up their entries position by position and gives the columns. `sum(...)` adds up the values it is given. The last line builds row $j$ of `S` from one entry for each $k$.
+      The same calculation in plain Python uses lists of rows. `zip(*rows)` passes the rows to `zip` as separate arguments, so it pairs up their entries position by position and gives the columns. `sum(...)` adds up the values it is given. The line that builds `S` has two loops. The outer one, `for j`, makes each row of `S`, and the inner one, `for k`, makes the entries along row $j$.
 
       ```python
       rows = [[20, 35], [28, 29], [30, 40], [40, 45], [32, 51]]
@@ -93,38 +92,38 @@ knowledge_points:
 
     tldr: |
       - Pick a direction, and each centred example gets one number, its position along that direction.
-      - PCA picks the direction along which those numbers spread out the most.
-      - That direction is the eigenvector of the covariance matrix with the largest eigenvalue, and the spread equals that eigenvalue.
+      - PCA picks the direction along which those numbers have the largest variance.
+      - That direction is the eigenvector of the covariance matrix with the largest eigenvalue, and the variance of the numbers equals that eigenvalue.
     explain: |
       ### Scores along a direction
 
-      Now we can ask which line through the origin the data spreads along most. Take a unit vector $u$ along a line. In the orthogonality lesson, we found that the projection of a vector $x$ onto the line through a unit vector $u$ is $(u^\top x)\,u$. Treating each row as a column vector, $u^\top c_i$ is the dot product of $u$ and $c_i$. Each centred example $c_i$ then has projection $(u^\top c_i)\,u$, so its signed position along the line is its **score** $z_i=u^\top c_i$.
+      Take a unit vector $u$ along a line. The orthogonality lesson showed that the projection of $x$ onto that line is $(u^\top x)\,u$. Writing the row $c_i$ as a column vector with the same numbers, $c_i$ has projection $(u^\top c_i)\,u$, so its signed position along the line is its **score** $z_i=u^\top c_i$.
 
-      Each score is $u_1c_{i1}+\dots+u_pc_{ip}$, so the mean score is the same mix of column means, which is $0$. With two features, expanding the square shows what their sample variance is:
+      Each score mixes the centred columns, which have mean $0$, so the scores have mean $0$ and their sample variance is the sum of the $z_i^2$ divided by $n-1$. With two features, expanding the square writes it using $S$:
       $$\begin{aligned}
       \tfrac{1}{n-1}\textstyle\sum_i z_i^2&=\tfrac{1}{n-1}\textstyle\sum_i\left(u_1c_{i1}+u_2c_{i2}\right)^2 &&\text{definition of } z_i\\
       &=\tfrac{1}{n-1}\textstyle\sum_i\left(u_1^2c_{i1}^2+2u_1u_2c_{i1}c_{i2}+u_2^2c_{i2}^2\right) &&\text{expand the square}\\
       &=u_1^2S_{11}+2u_1u_2S_{12}+u_2^2S_{22} &&\text{average each term}\\
       &=u^\top S u &&\text{written as a matrix product}
       \end{aligned}$$
-      The same holds for any number of features.
+      With $p$ features, every pair $j,k$ gives a term that averages to $u_ju_kS_{jk}$, and together they again make $u^\top Su$.
 
       ### The first principal component
 
-      The **first principal component** direction $v_1$ is the unit vector $u$ that makes the variance of the scores, $u^\top Su$, as large as possible. The scores $z_{i1}=v_1^\top c_i$ are the first principal component scores.
+      The **first principal component** direction $v_1$ is the unit vector $u$ that makes the score variance $u^\top Su$ as large as possible, and $z_{i1}=v_1^\top c_i$ are its scores.
 
-      The SVD lesson used the fact that a symmetric $B^\top B$ has a full set of perpendicular unit eigenvectors, so $S=\frac{1}{n-1}C^\top C$ has them too. Call them $v_1,\dots,v_p$ with eigenvalues $\lambda_1\ge\dots\ge\lambda_p$. These $p$ perpendicular vectors span every vector, so any unit $u$ is a mix $u=a_1v_1+\dots+a_pv_p$. Taking the dot product with $v_m$ cancels every other term, so $a_m=v_m^\top u$.
+      By the SVD lesson's fact, $C^\top C$ has a full set of perpendicular unit eigenvectors. Scaling by $\frac{1}{n-1}$ keeps eigenvectors, so $S=\frac{1}{n-1}C^\top C$ has them too. Call them $v_1,\dots,v_p$ with eigenvalues $\lambda_1\ge\dots\ge\lambda_p$. They span every vector, so any unit $u$ is a mix $u=a_1v_1+\dots+a_pv_p$. Taking the dot product of both sides with $v_m$ leaves only $a_m$, because $v_m^\top v_l=0$ when $l\ne m$ and $v_m^\top v_m=1$. So $a_m=v_m^\top u$.
 
       The pieces $a_mv_m$ are perpendicular, so by Pythagoras $a_1^2+\dots+a_p^2$ is the squared length of $u$, which is $1$.
 
-      Since $Sv_m=\lambda_mv_m$, we get $Su=\lambda_1a_1v_1+\dots+\lambda_pa_pv_p$. In $u^\top Su$, the cross terms $v_m^\top v_l$ with $m\ne l$ are $0$, and each $v_m^\top v_m$ is $1$, so
+      Since $Sv_m=\lambda_mv_m$, we get $Su=\lambda_1a_1v_1+\dots+\lambda_pa_pv_p$. Multiplying by $u^\top=a_1v_1^\top+\dots+a_pv_p^\top$ gives a term for each pair of directions. Terms with two different directions are $0$, and the term with $v_m$ twice is $\lambda_ma_m^2$, so
       $$u^\top Su=\lambda_1a_1^2+\dots+\lambda_pa_p^2\le\lambda_1$$
-      The bound holds because every $\lambda_m\le\lambda_1$ and the $a_m^2$ add up to $1$. It is reached at $u=v_1$, so the best direction is the top eigenvector, and its score variance is $\lambda_1$.
+      It holds because every $\lambda_m\le\lambda_1$ and the $a_m^2$ add up to $1$. Choosing $u=v_1$ gives $a_1=1$ and every other $a_m=0$, so it reaches the bound. The best direction is $v_1$, the eigenvector with the largest eigenvalue, and its score variance is $\lambda_1$.
 
-      The second component is the unit direction perpendicular to $v_1$ with the most variance. Such a direction has $a_1=0$, so the same bound becomes $\lambda_2$, reached at $v_2$. The pattern continues down the list.
+      The second component is the most-variance unit direction perpendicular to $v_1$. Such a direction has $a_1=v_1^\top u=0$, so $u^\top Su\le\lambda_2$, reached at $v_2$. Likewise the third is $v_3$, and so on.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="40 20 370 300" aria-label="Five centred data points at (-10, -5), (-2, -11), (0, 0), (10, 5) and (2, 11) on a grid. A blue line through the origin along the direction (0.6, 0.8) runs through the long axis of the cloud and is labelled first component. A shorter green line along (-0.8, 0.6), perpendicular to it, is labelled second component. The points lie much farther apart along the blue line than along the green one." font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="40 20 370 300" aria-label="Five centred data points at (-10, -5), (-2, -11), (0, 0), (10, 5) and (2, 11) on a grid. A blue line through the origin along the direction (0.6, 0.8) runs through the long axis of the cloud and is labelled first component. A shorter green line along (-0.8, 0.6), perpendicular to it, is labelled second component. The points lie much farther apart along the blue line than along the green one. Saturday runs across and Sunday runs up." font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">
       <line x1="60" y1="170" x2="340" y2="170" stroke="#d4d4d4" stroke-width="1"/>
       <line x1="200" y1="30" x2="200" y2="310" stroke="#d4d4d4" stroke-width="1"/>
       <line x1="110" y1="290" x2="290" y2="50" stroke="#3b82f6" stroke-width="2.5"/>
@@ -135,6 +134,8 @@ knowledge_points:
       <circle cx="300" cy="120" r="5" fill="#171717"/>
       <circle cx="220" cy="60" r="5" fill="#171717"/>
       <text x="296" y="48" fill="#3b82f6">first component</text>
+      <text x="340" y="186" fill="#737373" text-anchor="end">Saturday</text>
+      <text x="194" y="36" fill="#737373" text-anchor="end">Sunday</text>
       <text x="114" y="100" fill="#10b981" text-anchor="middle">second component</text>
       <text x="94" y="240" fill="#737373" text-anchor="middle">(−10, −5)</text>
       <text x="186" y="302" fill="#737373" text-anchor="middle">(−2, −11)</text>
@@ -143,26 +144,26 @@ knowledge_points:
       </svg>
       ```
 
-      Be careful with signs. If $v_1$ is a principal component, so is $-v_1$, which flips every score but not the variance, so two programs can report opposite signs.
+      If $v_1$ is a principal component, so is $-v_1$, which flips every score but not the variance, so programs can report opposite signs.
     worked: |
       Let's find the principal components of the five centred listening rows $(-10,-5)$, $(-2,-11)$, $(0,0)$, $(10,5)$ and $(2,11)$, whose covariance matrix is $S=\begin{bmatrix}52&36\\36&73\end{bmatrix}$.
 
       1. **Find the eigenvalues.** As in the eigenvalues lesson, they solve $(52-\lambda)(73-\lambda)-36^2=0$, which is $\lambda^2-125\lambda+2500=0$.
          $$(\lambda-100)(\lambda-25)=0,\qquad \lambda_1=100,\quad \lambda_2=25$$
 
-      2. **Find the first eigenvector.** The first row of $(S-100I)v=0$ says $-48a+36b=0$, so $b=\tfrac43a$. The direction $(3,4)$ has length $5$, so the unit vector is $v_1=(0.6,0.8)$. Check it by multiplying by $S$.
+      2. **Find the first eigenvector.** Write $v=(a,b)$. The first row of $(S-100I)v=0$ says $-48a+36b=0$, so $b=\tfrac43a$. Taking $a=3$ gives the direction $(3,4)$, which has length $5$, so the unit vector is $v_1=(0.6,0.8)$. Check it by multiplying by $S$.
          $$Sv_1=\begin{bmatrix}52(0.6)+36(0.8)\\36(0.6)+73(0.8)\end{bmatrix}=\begin{bmatrix}60\\80\end{bmatrix}=100\,v_1$$
 
-      3. **Check the second eigenvector.** The unit vector $v_2=(-0.8,0.6)$ is perpendicular to $v_1$.
+      3. **Check the second eigenvector.** In two dimensions, swapping the entries of $v_1$ and flipping one sign gives the unit vector $v_2=(-0.8,0.6)$, which is perpendicular to $v_1$.
          $$Sv_2=\begin{bmatrix}52(-0.8)+36(0.6)\\36(-0.8)+73(0.6)\end{bmatrix}=\begin{bmatrix}-20\\15\end{bmatrix}=25\,v_2$$
          So $v_1$ is the first principal component and $v_2$ the second.
 
-      4. **Compute the first scores.** Each score is $z_{i1}=0.6\,c_{i1}+0.8\,c_{i2}$. For the first row, $0.6(-10)+0.8(-5)=-10$. The five scores are $-10$, $-10$, $0$, $10$ and $10$.
+      4. **Compute the first scores.** Each score is $z_{i1}=0.6\,c_{i1}+0.8\,c_{i2}$. For the first row, $0.6(-10)+0.8(-5)=-10$. The five scores are $-10$, $-10$, $0$, $10$ and $10$. The first two users have different rows but land at the same spot on the line, and so do the last two.
 
       5. **Check their variance.** It should equal $\lambda_1$.
          $$\frac{100+100+0+100+100}{4}=100$$
 
-      Along the Saturday axis alone the variance is $S_{11}=52$, and along the Sunday axis it is $S_{22}=73$. The tilted direction $v_1$ beats both, because it follows both features at once.
+      Along the Saturday axis alone the variance is $S_{11}=52$, and along the Sunday axis it is $S_{22}=73$. The tilted direction $v_1$ beats both. Saturday and Sunday minutes rise together, so the cloud is stretched along a line sloping up, and $v_1$ points along it.
     problems:
       - pca-first-component-basics
       - pcap-first-self-explain
@@ -174,18 +175,18 @@ knowledge_points:
       - pcap-embedding-direction
   - id: pca-project-reconstruct
     key_prereqs: [orthogonality-projections, matrices, eigen-svd]
-    title: "Shrink examples to a few scores and back"
+    title: "Shrink examples to a few scores and rebuild them"
 
     tldr: |
       - Keep the first few components and describe each example by its scores on them.
-      - To go back, add the mean to the scores times their directions.
-      - The average squared error of that rebuild equals the sum of the eigenvalues we dropped.
+      - To rebuild an example, multiply each kept direction by its score, add these up, and add the mean.
+      - The rebuild's squared error, averaged over examples like a variance, equals the sum of the eigenvalues we dropped.
     explain: |
-      ### Keeping $k$ coordinates
+      ### Keeping the first few directions
 
       With all $p$ principal components found, we can keep only the first $k$ of them to describe each example with $k$ numbers instead of $p$. Put $v_1,\dots,v_k$ side by side as the columns of a $p\times k$ matrix $V_k$. The scores of a centred example $c_i$ are
       $$z_i=V_k^\top c_i$$
-      a list of $k$ numbers whose $m$th entry is $z_{im}=v_m^\top c_i$. For the whole table at once, the $n\times k$ score matrix is $CV_k$.
+      a list of $k$ numbers whose $m$th entry is $z_{im}=v_m^\top c_i$. For the whole table at once, $C$ stacks the rows, so the $n\times k$ matrix $CV_k$ has the scores of example $i$ along its row $i$.
 
       A new example is handled the same way, but it must be centred with the means of the original table PCA was run on, since those define the origin of the components.
 
@@ -195,14 +196,14 @@ knowledge_points:
       $$\hat x_i=\bar x+\sum_{m=1}^{k}z_{im}\,v_m$$
       Here $\bar x$ is the vector of feature means.
 
-      How much do we lose? Because $v_1,\dots,v_p$ are perpendicular unit vectors, a centred example splits exactly as $c_i=\sum_{m=1}^{p}z_{im}v_m$, just as $u$ did in the previous step. The rebuild drops the perpendicular pieces with $m>k$, and their squared lengths add, so its squared error is $\sum_{m>k}z_{im}^2$. Averaging $z_{im}^2$ over all examples with the $n-1$ divisor gives the score variance from the previous step, which is $\lambda_m$:
+      How much do we lose? Because $v_1,\dots,v_p$ are perpendicular unit vectors, a centred example splits exactly as $c_i=\sum_{m=1}^{p}z_{im}v_m$, just as $u$ did in the previous step. The rebuild keeps the pieces with $m\le k$, so the error $x_i-\hat x_i$ is the sum of the dropped pieces $z_{im}v_m$ with $m>k$. These are perpendicular with lengths $|z_{im}|$, so by Pythagoras the squared error is $\sum_{m>k}z_{im}^2$. As for a variance, we average squared errors over the examples by adding them and dividing by $n-1$. Averaging $z_{im}^2$ this way gives the score variance from the previous step, which is $\lambda_m$:
       $$\frac{1}{n-1}\sum_{i=1}^{n}\|x_i-\hat x_i\|^2=\lambda_{k+1}+\dots+\lambda_p$$
       Here $\|\cdot\|$ is the length of a vector.
 
-      All mixes of $v_1,\dots,v_k$ form a flat set through the origin, a line when $k=1$ and a plane when $k=2$, called a $k$-dimensional **subspace**. For any $k$ perpendicular unit directions, the same split shows that the variance kept plus the rebuild error is always the total spread of the data. So keeping the largest variance and making the smallest rebuild error are the same goal, and the first $k$ components span the $k$-dimensional subspace closest to the centred data, measured by average squared distance.
+      All mixes of $v_1,\dots,v_k$ form a flat set through the origin, a line when $k=1$ and a plane when $k=2$, called a $k$-dimensional **subspace**. For any $k$ perpendicular unit directions, the same split shows that the variance kept plus the rebuild error is always the total spread of the data. So keeping the largest variance and making the smallest rebuild error are the same goal. No other $k$ perpendicular directions together keep more variance than the first $k$ components, so they span the $k$-dimensional subspace closest to the centred data, the one with the smallest average squared distance from the points to it.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="40 20 370 300" aria-label="The five centred listening points with the blue first-component line through the origin. Orange segments drop from each of the four outer points to the line, meeting it at right angles at (-6, -8) and (6, 8). Two points land on each of those spots, and each orange segment has length 5. The point at the origin already lies on the line." font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="40 20 370 300" aria-label="The five centred listening points with the blue first-component line through the origin. Orange segments drop from each of the four outer points to the line, meeting it at right angles at (-6, -8) and (6, 8). Two points land on each of those spots, and each orange segment has length 5. The point at the origin already lies on the line. Saturday runs across and Sunday runs up." font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">
       <line x1="60" y1="170" x2="340" y2="170" stroke="#d4d4d4" stroke-width="1"/>
       <line x1="200" y1="30" x2="200" y2="310" stroke="#d4d4d4" stroke-width="1"/>
       <line x1="110" y1="290" x2="290" y2="50" stroke="#3b82f6" stroke-width="2.5"/>
@@ -218,9 +219,11 @@ knowledge_points:
       <circle cx="140" cy="250" r="4" fill="#3b82f6"/>
       <circle cx="260" cy="90" r="4" fill="#3b82f6"/>
       <text x="296" y="48" fill="#3b82f6">first component</text>
+      <text x="340" y="186" fill="#737373" text-anchor="end">Saturday</text>
+      <text x="194" y="36" fill="#737373" text-anchor="end">Sunday</text>
       <text x="132" y="272" fill="#3b82f6" text-anchor="end">(−6, −8)</text>
       <text x="270" y="88" fill="#3b82f6" text-anchor="start">(6, 8)</text>
-      <text x="92" y="210" fill="#f59e0b" text-anchor="middle">error 5</text>
+      <text x="92" y="210" fill="#f59e0b" text-anchor="middle">length 5</text>
       </svg>
       ```
     worked: |
@@ -229,18 +232,18 @@ knowledge_points:
       1. **Score the first user.** Their centred row is $(-10,-5)$, and the score is a dot product.
          $$z_{11}=0.6(-10)+0.8(-5)=-10$$
 
-      2. **Rebuild that user.** Multiply $v_1$ by the score, then add the mean.
+      2. **Rebuild their minutes.** Multiply $v_1$ by the score, then add the mean.
          $$\hat x_1=(30,40)+(-10)(0.6,0.8)=(24,32)$$
 
       3. **Measure the error.** The actual row is $(20,35)$, so the difference is $(-4,3)$.
          $$\|x_1-\hat x_1\|^2=(-4)^2+3^2=25$$
 
-      4. **Average over all users.** The other rows give squared errors $25$, $0$, $25$ and $25$ in the same way.
+      4. **Average over all users.** The other rows give squared errors $25$, $0$, $25$ and $25$ in the same way. As for a variance, divide their sum by $n-1=4$.
          $$\frac{25+25+0+25+25}{4}=25=\lambda_2$$
 
-      The picture uses centred coordinates, so the drops land at $\hat x_i-\bar x$, such as $(24,32)-(30,40)=(-6,-8)$. Each orange drop is one of those errors: every drop has length $5$, and the drops are all parallel to $v_2$. One number per user keeps the position along $v_1$ and loses only the smaller spread along $v_2$.
+      The picture uses centred coordinates, so the drops land at $\hat x_i-\bar x$, such as $(24,32)-(30,40)=(-6,-8)$. Each orange drop joins a point to its rebuild. Every drop has length $5$, so its squared length is the $25$ above, and the drops are all parallel to $v_2$. One number per user keeps the position along $v_1$ and loses only the smaller spread along $v_2$.
 
-      In plain Python, the score is a dot product written with `sum` and `zip`, and the rebuild adds the mean back entry by entry.
+      In plain Python, the score is a dot product written with `sum` and `zip`, and the rebuild adds the mean back entry by entry. `round(r, 6)` rounds to six decimal places, which hides tiny floating-point errors in the printed values.
 
       ```python
       means = [30, 40]
@@ -266,27 +269,27 @@ knowledge_points:
     title: "Choose how many components to keep"
 
     tldr: |
-      - The total variance of the data equals the sum of the covariance eigenvalues.
+      - The total variance, the sum of the feature variances, equals the sum of the eigenvalues.
       - Each component's share of that total says how much variation it keeps.
       - Plot those shares and keep components until the extra ones add little.
       - PCA depends on the units of each feature, so features in different units are usually rescaled to the same spread first.
     explain: |
       ### Proportion of variance explained
 
-      Keeping $k$ components loses $\lambda_{k+1}+\dots+\lambda_p$, but we need to compare that loss with something. The **total variance** of the data is the sum of the feature variances, $S_{11}+\dots+S_{pp}$. A centred example splits as $c_i=\sum_m z_{im}v_m$ along perpendicular unit vectors, so $\|c_i\|^2=\sum_m z_{im}^2$. Averaging the left side with the $n-1$ divisor gives $S_{11}+\dots+S_{pp}$, because $\|c_i\|^2=c_{i1}^2+\dots+c_{ip}^2$, and averaging the right side gives $\lambda_1+\dots+\lambda_p$. So
+      Keeping $k$ components loses $\lambda_{k+1}+\dots+\lambda_p$, and we compare that loss with the **total variance**, the sum of the feature variances $S_{11}+\dots+S_{pp}$. A centred example splits as $c_i=\sum_m z_{im}v_m$ along perpendicular unit vectors, so $\|c_i\|^2=\sum_m z_{im}^2$. Average both sides with the $n-1$ divisor. On the left, $\|c_i\|^2=c_{i1}^2+\dots+c_{ip}^2$, which averages to $S_{11}+\dots+S_{pp}$. On the right, each $z_{im}^2$ averages to $\lambda_m$. So
       $$S_{11}+\dots+S_{pp}=\lambda_1+\dots+\lambda_p$$
 
       The **proportion of variance explained** (PVE) by component $m$ is its share of that total:
       $$\text{PVE}_m=\frac{\lambda_m}{\lambda_1+\dots+\lambda_p}$$
-      The PVEs of all $p$ components add up to $1$. The cumulative PVE of the first $k$ components is $\text{PVE}_1+\dots+\text{PVE}_k$, and $1$ minus it is the fraction of variance the rebuild loses.
+      The PVEs of all $p$ components add up to $1$. If every row is the same, the total is $0$ and there is no variance to explain. The cumulative PVE of the first $k$ components is $\text{PVE}_1+\dots+\text{PVE}_k$, and $1$ minus it is the fraction of variance the rebuild loses.
 
       ### Choosing $k$
 
-      A **scree plot** shows $\text{PVE}_m$ against $m$. The values go down from left to right, because the eigenvalues are sorted from largest to smallest. A common rule is to look for an elbow, the point after which each extra component explains little, and keep the components before it. For example, with PVEs $0.70$, $0.12$, $0.08$, $0.06$ and $0.04$, the big drop comes after component 1 and later drops are small, so we keep 1. This rule is a judgement, and there is no single correct $k$. To draw the data in a picture, people keep the first two components.
+      A **scree plot** shows $\text{PVE}_m$ against the component number $m$. The values fall from left to right, as the eigenvalues are sorted. A common rule is to find the elbow, the component where the curve bends and flattens out, and keep the components before it. For example, with PVEs $0.70$, $0.12$, $0.08$, $0.06$ and $0.04$, the big drop is from component 1 to 2 and later drops are small. The elbow is at component 2, so we keep 1. It is a judgement, with no single correct $k$. To draw the data, people keep two.
 
       ### Limitations
 
-      PCA depends on the units of each feature. Suppose a logging system records one feature in seconds and another in milliseconds. Recording a feature in milliseconds instead of seconds makes its values $1000$ times larger and its variance $1000^2$ times larger, which can make the first component point almost entirely along it. When features use different units, the usual fix is to **standardise** them: after centring, divide each column by its sample standard deviation so that every feature has variance $1$. When all features share a unit, such as minutes, you can leave them as they are.
+      PCA depends on the units of each feature. If a logging system records a feature in milliseconds instead of seconds, its values become $1000$ times larger and its variance $1000^2$ times larger, which can make the first component point almost entirely along it. When features use different units, the usual fix is to **standardise** them. After centring, divide each column by its sample standard deviation so that every feature has variance $1$. When all features share a unit, such as minutes, people often leave them as they are, since then a feature with a larger spread really does vary more.
 
       PCA also finds only straight lines and flat subspaces, so it can miss curved structure. Points along a circular arc need only one number, the position along the arc, but no straight line through them captures that.
     worked: |
@@ -298,7 +301,7 @@ knowledge_points:
       2. **Find each PVE.** Divide each eigenvalue by the total.
          $$\text{PVE}_1=\frac{100}{125}=0.8,\qquad \text{PVE}_2=\frac{25}{125}=0.2$$
 
-      3. **Read off the loss.** Keeping one component keeps $80\%$ of the variance. The missing $20\%$ is $25$ out of $125$, the rebuild error from before.
+      3. **Read off the loss.** Keeping one component keeps $80\%$ of the variance. The missing $20\%$ is $\lambda_2=25$ out of $125$, and $25$ is the average squared rebuild error found in the previous step.
 
       In plain Python, the same steps are:
 
@@ -309,7 +312,7 @@ knowledge_points:
       print(pve)  # [0.8, 0.2]
       ```
 
-      Now suppose the Saturday minutes were stored in seconds instead. Every Saturday value is multiplied by $60$, so its variance becomes $52\times60^2=187200$, while Sunday's stays $73$. Their covariance becomes $36\times60=2160$, and the first component works out to about $(0.99993,0.0115)$, almost exactly along Saturday. That comes from the change of units alone. Standardising both features first removes it, because each standardised column has variance $1$ whatever its units.
+      Now suppose the Saturday minutes were stored in seconds instead. Every Saturday value is multiplied by $60$, so its variance becomes $52\times60^2=187200$, while Sunday's stays $73$. Their covariance becomes $36\times60=2160$, and finding the top eigenvector of the new matrix as in the second step gives a first component of about $(0.99993,0.0115)$, almost exactly along Saturday. That comes from the change of units alone. Standardising both features first removes this effect of units, because each standardised column has variance $1$ whatever its units.
     problems:
       - pca-choose-k-basics
       - pcap-choose-self-explain
@@ -325,7 +328,7 @@ final: pca-explain-pipeline
 summary: |
   - Centre the data by subtracting each feature mean. The covariance matrix of the centred $n\times p$ table $C$ is $S=\frac{1}{n-1}C^\top C$; its diagonal holds the feature variances and entry $(j,k)$ is the covariance of features $j$ and $k$.
   - The score of a centred example $c$ along a unit vector $u$ is $u^\top c$, and the scores have variance $u^\top Su$. The principal components are the perpendicular unit eigenvectors $v_1,\dots,v_p$ of $S$, sorted so $\lambda_1\ge\dots\ge\lambda_p$, and the scores on $v_m$ have variance $\lambda_m$. Flipping a component to point the opposite way changes nothing but the signs of its scores.
-  - Keeping $k$ components gives scores $z=V_k^\top c$ and the rebuild $\hat x=\bar x+\sum_{m=1}^{k}z_mv_m$. Its average squared error, with the $n-1$ divisor, is $\lambda_{k+1}+\dots+\lambda_p$.
+  - Keeping $k$ components gives scores $z=V_k^\top c$ and the rebuild $\hat x=\bar x+\sum_{m=1}^{k}z_mv_m$. Its squared error, summed over examples and divided by $n-1$, is $\lambda_{k+1}+\dots+\lambda_p$.
   - The proportion of variance explained by component $m$ is $\lambda_m/(\lambda_1+\dots+\lambda_p)$. A scree plot of these values helps choose $k$, and features in different units are usually standardised first.
 
-  **Next:** PCA compresses data with straight directions chosen from the features alone. Gaussian mixtures also look for structure in unlabelled data, but they model the data as a few clusters, each with its own mean and covariance matrix.
+  **Next:** PCA compresses data with straight directions chosen from the features alone. Gaussian mixtures, a later lesson, also look for structure in data with no answer column. They describe the data as a few groups of nearby points, called clusters, each with its own mean and covariance matrix.
