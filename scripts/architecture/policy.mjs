@@ -169,10 +169,6 @@ export const sourceLineAllowlist = {
     max: 1703,
     reason: 'Large CLI integration tests remain untouched for PR C.',
   },
-  'packages/engine/src/course/learn-home.ts': {
-    max: 762,
-    reason: 'Learn-home request orchestration shares request-scoped scheduler state.',
-  },
   'packages/engine/src/course/validate.ts': {
     max: 1455,
     reason: 'Cross-file validation passes share the parsed content graph and issue collector.',
@@ -192,10 +188,6 @@ export const sourceLineAllowlist = {
   'packages/engine/src/quizzes/quiz-commands.test.ts': {
     max: 559,
     reason: 'Large quiz-command tests remain untouched for PR C.',
-  },
-  'packages/engine/src/quizzes/quiz-commands.ts': {
-    max: 617,
-    reason: 'Quiz commands coordinate transactional state progression.',
   },
   'packages/engine/src/simulator/simulator.ts': {
     max: 2120,
