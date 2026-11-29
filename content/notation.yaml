@@ -694,6 +694,19 @@ terms:
       introduced_by: [descriptive-statistics, ppo, transformer-block],
     }
   - {
+      id: principal-component,
+      label: "principal component",
+      match: ['\bprincipal components?\b'],
+      introduced_by: [pca],
+    }
+  - {
+      id: proportion-of-variance-explained,
+      label: "proportion of variance explained (PVE)",
+      match: ['\bproportions? of variance explained\b', '\bPVE\b'],
+      introduced_by: [pca],
+    }
+  - { id: scree-plot, label: "scree plot", match: ['\bscree plots?\b'], introduced_by: [pca] }
+  - {
       id: standard-error,
       label: "standard error",
       match: ['\bstandard errors?\b'],

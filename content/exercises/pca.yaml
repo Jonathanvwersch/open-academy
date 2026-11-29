@@ -79,7 +79,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: Three users of a shopping app have centred values $-2$, $0$ and $2$ for minutes spent browsing, and $3$, $0$ and $-3$ for number of items bought, in the same order. What is the covariance of the two features?
+    prompt: Three users of a shopping app have centred values $-2$, $0$ and $2$ for minutes spent browsing, and $3$, $0$ and $-3$ for number of items bought, in the same order. What is the sample covariance of the two features?
     options:
       - id: a
         text: $-6$
@@ -94,7 +94,7 @@ exercises:
         text: $-4$
         correct: false
         category: math_error
-        feedback: That divides $-12$ by the number of users, $3$. Covariance divides by one less, $2$.
+        feedback: That divides $-12$ by the number of users, $3$. The sample covariance divides by one less, $2$.
       - id: d
         text: $0$
         correct: false
@@ -107,10 +107,10 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: Three uploads to a video site have centred file sizes $({{=-p}})$, $0$ and ${{=p}}$ gigabytes, and centred upload times $({{=-q}})$, $0$ and ${{=q}}$ minutes, in the same order. What is the covariance of file size and upload time?
+    prompt: Three uploads to a video site have centred file sizes $({{=-p}})$, $0$ and ${{=p}}$ gigabytes, and centred upload times $({{=-q}})$, $0$ and ${{=q}}$ minutes, in the same order. What is the sample covariance of file size and upload time?
     params:
       p:
-        min: 1
+        min: 2
         max: 5
       q:
         min: 2
@@ -147,7 +147,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: A model monitor logs two features for four requests, (prompt length in hundreds of words, response time in seconds), with rows $(11,7)$, $(9,4)$, $(12,6)$ and $(8,3)$. What is the covariance of the two features?
+    prompt: A model monitor logs two features for four requests, (prompt length in hundreds of words, response time in seconds), with rows $(11,7)$, $(9,4)$, $(12,6)$ and $(8,3)$. What is the sample covariance of the two features?
     answer: 3
     tolerance:
       abs: 0.01
@@ -436,10 +436,10 @@ exercises:
         correct: true
         feedback: Centring subtracted $(30,40)$, so the rebuild has to put it back to land near $(20,35)$.
       - id: b
-        text: Adding the mean reduces the rebuild error.
+        text: Adding the mean rescales the component so that it has length $1$.
         correct: false
-        category: incorrect_reasoning
-        feedback: The error $(-4,3)$ is the same in centred and raw units. The mean is added to undo centring.
+        category: misunderstood_definition
+        feedback: The component $(0.6,0.8)$ already has length $1$. The mean is added to undo centring.
       - id: c
         text: The mean is the second principal component.
         correct: false
@@ -687,9 +687,9 @@ exercises:
       d:
         min: 1
         max: 1
-    answer_expr: (a+b)/(a+b+c+d)
+    answer_expr: round((a+b)/(a+b+c+d)*100)/100
     tolerance:
-      abs: 0.005
+      abs: 0.006
     common_wrong:
       - answer_expr: a/(a+b+c+d)
         category: misunderstood_definition
@@ -969,7 +969,7 @@ exercises:
     knowledge_point: pca-first-component
     difficulty: 1
     est_minutes: 0.5
-    prompt: A centred table has two features with variances $p$ and $r$ and covariance $q$. Write the sample variance of the scores along the unit vector $u=(a,b)$ in terms of $a$, $b$, $p$, $q$ and $r$. Use `*` for multiplication.
+    prompt: A centred table has two features with variances $p$ and $r$ and covariance $q$. For any vector $u=(a,b)$, write the sample variance of the scores $u^\top c_i$ in terms of $a$, $b$, $p$, $q$ and $r$. Use `*` for multiplication.
     answer: a^2*p+2*a*b*q+b^2*r
     variables:
       a:
@@ -1075,7 +1075,7 @@ exercises:
         weight: 1
         required: true
       - id: rule
-        criterion: Explain that you plot the proportions in a scree plot and keep the components before the elbow, where extra components add little.
+        criterion: Explain that you keep the first components until they explain enough of the variance, for example by keeping those before the elbow of a scree plot or enough to reach a chosen total share.
         weight: 1
         required: true
     exemplar: It is the component's eigenvalue divided by the sum of all eigenvalues, which is the total variance. Plotting these shares in a scree plot, you keep the components before the elbow, after which each extra one explains little.
@@ -1130,3 +1130,131 @@ exercises:
         category: recall_failure
         feedback: Divide by the total of all the eigenvalues, the total variance.
     solution: $\text{PVE}_1=a/(a+b+c)$.
+  - id: pcap-review-no-labels
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 1
+    est_minutes: 1
+    prompt: A music app stores 300 audio feature values for each song and no other columns. Which task can PCA do with this table alone?
+    options:
+      - id: a
+        text: Describe each song with 10 scores that keep as much of the table's variance as any 10 directions can.
+        correct: true
+        feedback: PCA uses only the feature values, and its first $10$ components keep the most variance any $10$ directions can.
+      - id: b
+        text: Predict how many times each song will be played.
+        correct: false
+        category: misunderstood_definition
+        feedback: Predicting plays needs a column of play counts to learn from. PCA is unsupervised and uses only the feature values.
+      - id: c
+        text: Find the 10 original features that matter most for listeners.
+        correct: false
+        category: misunderstood_definition
+        feedback: Each component mixes all $300$ features, and PCA has no information about listeners. It finds directions of greatest variance.
+      - id: d
+        text: Find a curve that passes through every song.
+        correct: false
+        category: misunderstood_definition
+        feedback: PCA finds only straight lines and flat subspaces, so it cannot follow curved structure.
+    solution: PCA needs only the feature values, and it keeps the $k$ directions of greatest variance, so it can describe each song with $10$ scores.
+  - id: pcap-review-pve-meaning
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 1
+    est_minutes: 1
+    prompt: PCA on a table of 50 app-usage features gives a first component whose proportion of variance explained is $0.6$. What does this mean?
+    options:
+      - id: a
+        text: The first component scores have $60\%$ of the total variance, the sum of the 50 feature variances.
+        correct: true
+        feedback: The PVE is $\lambda_1$ divided by the total variance, so $\lambda_1$ is $60\%$ of the sum of the feature variances.
+      - id: b
+        text: The first component uses $60\%$ of the 50 features.
+        correct: false
+        category: misunderstood_definition
+        feedback: A component can have a nonzero entry for every feature. The PVE measures variance, so it says nothing about how many features are used.
+      - id: c
+        text: $60\%$ of the users are rebuilt with no error from the first component.
+        correct: false
+        category: misunderstood_definition
+        feedback: The PVE is about the variance in the whole table. The other $40\%$ is the average squared rebuild error over all users, spread across them.
+      - id: d
+        text: The first eigenvalue of the covariance matrix is $0.6$.
+        correct: false
+        category: misunderstood_definition
+        feedback: $0.6$ is a share. The eigenvalue is $0.6$ times the total variance.
+    solution: $\text{PVE}_1=\lambda_1/(\lambda_1+\dots+\lambda_{50})=0.6$, so the first scores have $60\%$ of the total variance.
+  - id: pcap-review-recon-error
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 1
+    est_minutes: 1
+    prompt: The sample covariance matrix of a centred 3-feature table of request logs has eigenvalues $9$, $4$ and $2$. PCA keeps the first two components. What is the average squared rebuild error, using the $n-1$ divisor?
+    answer: 2
+    tolerance:
+      abs: 0.001
+    common_wrong:
+      - answer: 13
+        category: misunderstood_definition
+        feedback: $13$ is the variance the two kept components hold. The error is what the dropped component held.
+      - answer: 15
+        category: misunderstood_definition
+        feedback: $15$ is the total variance. The error is only the dropped eigenvalue.
+      - answer: 0.133
+        tolerance:
+          abs: 0.001
+        category: misunderstood_definition
+        feedback: That is the share of variance lost. The question asks for the error itself, the dropped eigenvalue.
+    solution: The average squared rebuild error is the sum of the dropped eigenvalues, which here is just $2$.
+  - id: pcap-review-score
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 1
+    est_minutes: 1
+    prompt: A PCA model of two features of chatbot sessions, (number of messages, minutes long), has feature means $(5,2)$ and first unit component $v_1=(0.8,0.6)$. A new session has values $(10,7)$. What is its first-component score?
+    answer: 7
+    tolerance:
+      abs: 0.001
+    common_wrong:
+      - answer: 12.2
+        tolerance:
+          abs: 0.001
+        category: math_error
+        feedback: That uses the raw values. Subtract the means $(5,2)$ first.
+      - answer: 10
+        category: math_error
+        feedback: That adds the centred values. The score is their dot product with $v_1$.
+    solution: The centred session is $(5,5)$, so its score is $0.8(5)+0.6(5)=7$.
+  - id: pcap-review-score-code
+    dimension: implementation
+    type: code_read
+    role: review
+    difficulty: 1
+    est_minutes: 1
+    prompt: What does this Python code print? `means` holds the feature means and `v1` is the first unit principal component.
+    code: |
+      means = [5, 2]
+      v1 = [0.8, 0.6]
+      x = [10, 7]
+      z = sum((xi - m) * a for xi, m, a in zip(x, means, v1))
+      print(round(z, 2))
+    accept: ["7.0"]
+    solution: The centred values are $5$ and $5$, so the score is $0.8(5)+0.6(5)=7.0$.
+  - id: pcap-review-pve-code
+    dimension: implementation
+    type: code_complete
+    role: review
+    difficulty: 1
+    est_minutes: 1
+    prompt: "`eigenvalues` holds the eigenvalues of a sample covariance matrix. Fill the blank so the code prints each component's proportion of variance explained, `[0.6, 0.3, 0.1]`."
+    code: |
+      eigenvalues = [6, 3, 1]
+      total = ____
+      pve = [lam / total for lam in eigenvalues]
+      print(pve)
+    accept: ["sum(eigenvalues)", "sum(eigenvalues[:])"]
+    solution: The total variance is the sum of the eigenvalues, `sum(eigenvalues)`, which is $10$.
