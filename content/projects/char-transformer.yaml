@@ -2,13 +2,13 @@ id: char-transformer
 title: "Character-level transformer"
 status: authored
 est_hours: 5
-objective: "Implement and train a small decoder-only character-level transformer and sample from it."
+objective: "Write the forward and backward passes for a small character-level transformer, train it and sample from it."
 background: |
   A decoder-only transformer predicts the next token from the tokens we have already seen. Here each token is one character. We will turn a small story into IDs, mix earlier characters with attention, and train a one-block model to predict the next character.
 
   We use 32-character windows, 32 embedding features and four attention heads. The original story in `text.txt` is committed with the code. Training uses the first 90% of characters. Validation loss measures next-character predictions on fixed windows in the final 10%, which training never uses. The story repeats, so validation can contain familiar phrases. It is a small check on held-out positions, and samples may repeat phrases too.
 
-  Work in your own editor. The Academy server reads your results file and never runs your Python code. Run these commands from the repository root. Installing PyTorch from PyPI requires internet once and supports Apple Silicon Macs. Training and verification then run offline on CPU by default.
+  Work in your own editor. Use NumPy for arrays and arithmetic, and write the model, derivatives and optimizer yourself. The Academy server reads your results file. Run these commands from the repository root. Installing NumPy needs internet access once. Training and verification run offline on CPU.
 
   ```bash
   python3 -m venv ~/ct-venv
@@ -20,9 +20,7 @@ background: |
   python3 labs/char-transformer/run.py
   ```
 
-  For a CPU-only build on Linux, you can replace the dependency-install command with `pip install 'torch>=2.2,<3' --index-url https://download.pytorch.org/whl/cpu`.
-
-  Upload `labs/char-transformer/work/results.json` below. The README has shape notes and debugging commands.
+  Upload `labs/char-transformer/work/results.json` below. The README has shapes, derivative formulas and debugging commands.
 prereqs:
   [
     tokenization,
@@ -44,15 +42,17 @@ tasks:
   - id: t-embed
     title: Add token and position vectors
     md: |
-      Implement `embed(ids, tokens, positions)` with the supplied embedding tables. For input shape `(B,T)`, look up each token and add the learned position vector for positions `0` through `T-1`. PyTorch adds the same position table to each batch row.
+      For each ID, look up its token vector and add the learned vector for its position in the window. The same position table is used for every batch row. The result of `embed` has shape `(B,T,32)` in our model.
 
-      The result has shape `(B,T,32)` in our model. Repeating a character at two positions should give different vectors, and both tables must receive gradients.
+      In `embed_backward`, send each output gradient to both vectors that contributed to it. Add gradients from repeated IDs into the same token row, and sum position gradients across the batch.
   - id: t-attention
     title: Mix values using attention
     md: |
       Implement `attention(q,k,v)` for tensors shaped `(B,H,T,D)`. Compute query-key dot products and divide by the square root of `D`. Each row describes one query; its columns describe the keys.
 
-      Apply softmax across the key columns and multiply the weights by `v`. Return both the mixed values and the weights. The values keep shape `(B,H,T,D)`; the weights have shape `(B,H,T,T)`. The next step adds the restriction that makes this safe for next-character prediction.
+      Write softmax by subtracting each row's maximum, exponentiating, and dividing by the row sum. Multiply the resulting weights by `v` and return both the mixed values and the weights. The values keep shape `(B,H,T,D)`; the weights have shape `(B,H,T,T)`.
+
+      In `attention_backward`, work back from the mixed values through the weighted sum, softmax and scaled dot products. Return one gradient each for queries, keys and values.
   - id: t-mask
     title: Hide future characters
     md: |
@@ -64,33 +64,34 @@ tasks:
     md: |
       Implement `split_heads` and `merge_heads`. Split the feature axis of `(B,T,C)` into `(H,C/H)`, then move the head axis before time to get `(B,H,T,C/H)`. Each head receives a contiguous slice of the original features. Reverse these operations when merging.
 
-      Check the actual values as well as the shapes. Splitting and merging a numbered tensor must recover it exactly. The supplied projection layers then turn four head outputs into one vector per character.
+      Write a linear projection and its backward pass. In `multi_head`, project the input to queries, keys and values, split the heads, apply attention, join the heads, and project the result. Reverse that sequence in `multi_head_backward`. Splitting and merging a numbered array should recover it exactly.
   - id: t-block
-    title: Add both residual paths
+    title: Build the block and backpropagate
     md: |
-      Implement `block_forward`. First add `attn(norm1(x))` to `x`. Then normalize that updated state with `norm2`, pass it through `mlp`, and add the result to the updated state.
+      Write layer normalization and its backward pass. Each position gets its own mean and variance across features. Apply a learned scale and bias to the normalized values and return gradients for both. Write the MLP as two linear projections with ReLU in between. In its backward pass, gate the gradient with the sign of the values before ReLU.
 
-      The supplied block contains the projections, layer normalization and a two-layer ReLU MLP. We are done when the output matches these two pre-norm updates and gradients reach the input and the attention parameters.
+      In `block_forward`, normalize the input, apply attention and add its output to the input. Normalize the updated state, apply the MLP and add its output to that state. Save the intermediate arrays you need in the backward pass. In `block_backward`, reverse the two updates and add the gradients from the branches at each residual.
   - id: t-train
     title: Train the tiny decoder
     md: |
-      Keep the supplied module constructors, initialization and training scaffold unchanged. They create one block with width 32, four heads of width 8, and an MLP hidden width of 128. Linear and embedding weights use a normal distribution with mean zero and standard deviation 0.02; linear biases are zero. Layer normalization uses PyTorch defaults, with scale one and bias zero.
+      In `decoder_forward`, wire the embeddings to the block, the final layer norm and the vocabulary projection. In `decoder_backward`, reverse those operations and return one gradient for every parameter. Write mean next-character cross-entropy and its gradient. Use shifted logits to compute the log probability of each target, then average the negative log probabilities over batch and time.
 
-      The scaffold sets one CPU thread and calls `torch.manual_seed(seed)` before constructing the model. Its separate batch generator uses `seed + 1000`. It runs 250 AdamW updates with batch size 16, context length 32, step size 0.003 and weight decay 0.01. Each target window is the input window shifted one character forward. Cross-entropy averages over all batch positions.
+      Write `AdamW.step`. Track moving averages of the gradients and squared gradients, correct their early bias, and apply weight decay separately from the adaptive step. The starter supplies parameter initialization, the text windows and the training loop. It runs 250 updates with batch size 16, context length 32, step size 0.003 and weight decay 0.01.
 
       The split falls at `int(0.9 * len(text))`. Every training input and target stays before that boundary. Validation windows start at offsets 0, 32, 64 and so on within the held-out suffix. We use each complete 32-character input and its shifted target.
 
-      Run `python3 labs/char-transformer/run.py`. The verifier uses seed 7 and compares the same fixed 16 training windows before and after training. We are done when training loss is below 2.1, final training loss divided by initial training loss is below 0.7, and held-out validation loss is below 1.8.
+      Run `python3 labs/verify.py char-transformer` to compare your backward passes with finite differences on small arrays. Then run `python3 labs/char-transformer/run.py` to train and read a sample. The verifier uses seed 7 and compares the same fixed 16 training windows before and after training.
   - id: t-sample
     title: Draw the next character
     md: |
-      Implement `sample_next`. Divide logits by a positive temperature, take softmax across vocabulary entries, and use `torch.multinomial` to draw one ID per row with the supplied generator. Raise `ValueError` for zero or negative temperature. Avoid resetting the generator inside this function.
+      Implement `sample_next`. Scale the logits by dividing by temperature, then take softmax across vocabulary entries. Add the probabilities from left to right and set the last cumulative value to one. Use the supplied generator to draw one uniform number per row. Choose the first ID whose cumulative probability is greater than the draw. Raise `ValueError` for zero or negative temperature.
 
       The supplied `generate` loop keeps the last 32 IDs as context and appends one sampled ID at a time. We are done when a fixed seed reproduces a sample longer than the context, the prompt is preserved, and every ID belongs to the vocabulary. Run the training command again to read a 200-character sample. Compare temperatures 0.5 and 1.0 by calling `generate` in your editor.
 acceptance:
   - "All nine public verifier checks pass."
   - "Attention has the expected values and shapes, future weights are zero, and each row sums to one."
   - "Changing a future input leaves earlier decoder logits unchanged."
+  - "The backward passes agree with finite differences on small NumPy arrays."
   - "Final fixed-batch cross-entropy is below 2.1 and the final-to-initial loss ratio is below 0.7."
   - "Held-out validation cross-entropy is below 1.8 on fixed windows from the final 10% of characters."
   - "Sampling is seeded, respects temperature, preserves the prompt and works beyond the context length."

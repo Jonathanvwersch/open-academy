@@ -71,9 +71,6 @@ test.each(failureCases)(
   },
 );
 
-// PyTorch labs are skipped where torch isn't installed (see each lab's requirements.txt).
-const hasTorch = spawnSync('python3', ['-c', 'import torch']).status === 0;
-
 test.each([
   ['reference', '_solution/pca.py', true, 9],
   ['starter', 'starter/pca.py', false, 0],
@@ -236,6 +233,9 @@ test.each([
     rmSync(directory, { recursive: true, force: true });
   }
 });
+
+// Only image-classifier needs PyTorch (see its requirements.txt).
+const hasTorch = spawnSync('python3', ['-c', 'import torch']).status === 0;
 
 test.skipIf(!hasTorch).each([
   ['reference', '_solution/classifier.py', true],
