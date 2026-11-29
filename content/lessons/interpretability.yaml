@@ -27,7 +27,7 @@ knowledge_points:
 
       The **destination** is the token whose vector the head updates. The **query–key path** computes the attention weights at that destination from its query and the source keys.
 
-      The **output–value path** uses two learned matrices. The value matrix makes a value vector from a source token's vector. The head's output matrix gives that value the same number of entries as the destination vector, so the two can be added. With several heads, each head uses the columns of the shared output matrix that multiply its own entries.
+      The **output–value path** uses two learned matrices. The value matrix makes a value vector from a source token's vector. The head's output matrix gives that value the same number of entries as the destination vector, so the two can be added.
 
       **Linearity of a matrix map** means that adding vectors before multiplying by the matrix gives the same result as multiplying each vector and then adding. Scaling a vector before the matrix gives the same result as scaling after it. So we can apply the head's output matrix to each source value before mixing. That lets us track each source's contribution separately. Call this transformed value for source $j$ its **write vector** $w_j$.
 
