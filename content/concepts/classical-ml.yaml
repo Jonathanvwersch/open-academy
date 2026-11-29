@@ -513,8 +513,35 @@ concepts:
     dimensions: [conceptual, math, implementation]
     prereqs: [{ id: eigen-svd }, { id: covariance }]
     objectives:
-      [{ text: "Project centred data onto its leading principal components", dimension: math }]
-    status: stub
+      [
+        { text: "Centre a data table and compute its sample covariance matrix", dimension: math },
+        {
+          text: "Identify principal components as covariance eigenvectors ordered by the variance they capture",
+          dimension: conceptual,
+        },
+        {
+          text: "Project centred data onto its leading principal components and rebuild it",
+          dimension: math,
+        },
+        {
+          text: "Compute principal component scores and variance explained in plain Python",
+          dimension: implementation,
+        },
+        {
+          text: "Choose how many components to keep from the proportion of variance explained",
+          dimension: conceptual,
+        },
+      ]
+    encompassings:
+      [
+        { id: eigen-svd, weight: 0.03 },
+        { id: covariance, weight: 0 },
+        { id: descriptive-statistics, weight: 0.04 },
+        { id: matrices, weight: 0.04 },
+        { id: dot-product, weight: 0.08 },
+        { id: orthogonality-projections, weight: 0.01 },
+      ]
+    status: authored
   - id: gaussian-mixtures
     supplemental: true
     title: Gaussian mixtures and EM
