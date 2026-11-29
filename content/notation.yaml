@@ -1154,3 +1154,21 @@ terms:
   - zero-shot
   introduced_by:
   - contrastive-learning
+- id: bidirectional-self-attention
+  label: bidirectional self-attention
+  match:
+  - \bbidirectional self.attention\b
+  introduced_by:
+  - encoder-decoder
+- id: masked-language-modeling
+  label: masked language modeling
+  match:
+  - \bmasked language modell?ing\b
+  introduced_by:
+  - encoder-decoder
+- id: cross-attention
+  label: cross-attention
+  match:
+  - \bcross.attention\b
+  introduced_by:
+  - encoder-decoder

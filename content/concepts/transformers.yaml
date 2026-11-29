@@ -218,14 +218,20 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, implementation],
       prereqs: [{ id: transformer-block }, { id: causal-masking }],
+      encompassings:
+        [{ id: transformer-block, weight: 0.03 }, { id: causal-masking, weight: 0.19 }],
       objectives:
         [
           {
-            text: "Choose an encoder, decoder or encoder–decoder design for a task",
+            text: "Choose an encoder, decoder or encoder-decoder by tracing which positions each model can read",
             dimension: conceptual,
           },
+          {
+            text: "Build a cross-attention score row and use its weights to mix the encoder values",
+            dimension: implementation,
+          },
         ],
-      status: stub,
+      status: authored,
     }
   - {
       id: perplexity,
