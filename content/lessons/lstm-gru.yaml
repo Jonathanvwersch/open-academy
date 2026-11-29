@@ -71,7 +71,13 @@ knowledge_points:
 
       ### Clip an update with two weights
 
-      Suppose a separate billing model predicts $3a+4b$ using weights $a$ and $b$. At $a=1/2$ and $b=0$ it gives the same prediction $3/2$, so the squared error against target $1$ again has slope $1$ at the prediction. The two weight slopes are $1\cdot3$ and $1\cdot4$. Their gradient $(3,4)$ has length $5$, so a cap of $1$ scales both entries by $1/5$.
+      Suppose a separate billing model predicts $3a+4b$ using weights $a=1/2$ and $b=0$. Its target is $1$ and the clipping cap is $1$.
+
+      1. **Find the prediction.** Substituting the weights gives $3(1/2)+4(0)=3/2$.
+      2. **Find the loss slope at the prediction.** The squared error has slope $2(3/2-1)=1$.
+      3. **Find the gradient.** Multiply the loss slope by the prediction's slope for each weight to get $(1\cdot3,1\cdot4)=(3,4)$.
+      4. **Find its length.** The gradient has length $\sqrt{3^2+4^2}=5$.
+      5. **Clip to the cap.** Scale both entries by $1/5$ to get $(3/5,4/5)$.
     problems:
       [
         lg-grad-basics,
