@@ -427,12 +427,11 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A top-k filter receives probabilities in token order in `probs`. Complete the key function so `keep` gets the indices of the `k` highest probabilities. Ties keep their original order.
+    prompt: A top-k filter has already sorted token indices by decreasing probability in `order`. Complete `keep` so it contains the indices still eligible when the filter keeps `k` tokens, where $1\le k\le$ the vocabulary size.
     code: |
-      order = sorted(range(len(probs)), key=lambda i: ____, reverse=True)
-      keep = order[:k]
-    accept: ["probs[i]", "(probs[i])", "probs.__getitem__(i)"]
-    solution: Use `probs[i]` to sort each index by its probability. Sorting largest first and taking the first `k` indices selects the candidate set.
+      keep = ____
+    accept: ["order[:k]", "order[0:k]"]
+    solution: The first `k` sorted indices name the eligible tokens. The slice `order[:k]` takes those entries.
   - id: pd-topk-new-setting
     dimension: conceptual
     type: mc
