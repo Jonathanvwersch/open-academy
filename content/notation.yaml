@@ -6,6 +6,18 @@ avoid:
     use: 'write "learning rate" or $\eta$'
 terms:
   - {
+      id: normal-equations,
+      label: "normal equations",
+      match: ['\bnormal equations\b'],
+      introduced_by: [normal-equations, orthogonality-projections],
+    }
+  - {
+      id: design-matrix,
+      label: "design matrix X",
+      match: ['\bdesign matrix\s+\$X\$'],
+      introduced_by: [normal-equations],
+    }
+  - {
       id: python-random-seed,
       label: "Python's random.seed",
       match: ['\brandom\.seed\('],
@@ -53,7 +65,7 @@ terms:
       id: exp,
       label: "e powers",
       match: ['\be\^'],
-      introduced_by: [derivatives, gaussian-distribution],
+      introduced_by: [derivatives, gaussian-distribution, common-distributions],
     }
   - { id: ln, label: "ln", match: ['\\ln\b'], introduced_by: [derivatives] }
   - {
@@ -147,6 +159,39 @@ terms:
       label: "P(A) event-probability notation",
       match: ['\bP\((?:A|B)'],
       introduced_by: [probability-basics],
+    }
+  - {
+      id: joint-distribution,
+      label: "joint distribution",
+      match: ['\bjoint distributions?\b'],
+      introduced_by: [bayes-rule],
+    }
+  - {
+      id: marginalisation,
+      label: "marginal distribution and marginalisation",
+      match:
+        ['\bmarginal distributions?\b', '\bmarginali[sz]ation\b', '\bsum rule for probabilities\b'],
+      introduced_by: [bayes-rule],
+    }
+  - {
+      id: conditional-distribution,
+      label: "conditional distribution",
+      match: ['\bconditional distributions?\b'],
+      introduced_by: [bayes-rule],
+    }
+  - {
+      id: bayes-rule,
+      label: "Bayes' rule, prior and posterior probabilities, likelihood, and evidence",
+      match:
+        [
+          '\bBayes[’''] (?:rule|theorem)\b',
+          '\bprior probabilit(?:y|ies)\b',
+          '\bposterior (?:probabilit(?:y|ies)|distributions?)\b',
+          '\blikelihood(?:\*\*)?\s+\$P\(',
+          '\bevidence(?:\*\*)?\s+\$P\(',
+          '\bproduct rule for probabilities\b',
+        ],
+      introduced_by: [bayes-rule],
     }
   - {
       id: one-hot-token-vector,
@@ -454,7 +499,7 @@ terms:
       id: prediction-residual-vector,
       label: "Prediction residual vector",
       match: ['\bresidual vector\b', '\br\s*=\s*Xw\s*-\s*y\b'],
-      introduced_by: [gradient-descent],
+      introduced_by: [gradient-descent, normal-equations],
     }
   - {
       id: shifted-square-slope,
@@ -790,4 +835,16 @@ terms:
       label: "stronger judge",
       match: ['\bstronger[- ]judge\b'],
       introduced_by: [reward-hacking],
+    }
+  - {
+      id: binomial-coefficient,
+      label: "binomial coefficient \\binom{n}{k}",
+      match: ['\\binom\b'],
+      introduced_by: [common-distributions],
+    }
+  - {
+      id: factorial,
+      label: "factorial n!",
+      match: ['\bfactorial\b', "(?<![a-zA-Z0-9])[nk]!"],
+      introduced_by: [common-distributions],
     }
