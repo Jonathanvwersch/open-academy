@@ -6,6 +6,18 @@ avoid:
     use: 'write "learning rate" or $\eta$'
 terms:
   - {
+      id: retrieval-augmented-generation,
+      label: "Retrieval-augmented generation",
+      match: ['\bretrieval[- ]augmented generation\b', '\bprompt[- ]based RAG\b'],
+      introduced_by: [retrieval-augmented-generation],
+    }
+  - {
+      id: dense-retrieval,
+      label: "Dense retrieval",
+      match: ['\bdense (?:retrieval|retrievers?)\b'],
+      introduced_by: [retrieval-augmented-generation],
+    }
+  - {
       id: python-random-seed,
       label: "Python's random.seed",
       match: ['\brandom\.seed\('],

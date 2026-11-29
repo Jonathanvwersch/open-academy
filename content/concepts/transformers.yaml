@@ -291,8 +291,16 @@ concepts:
             text: "Trace a question through retrieval, context construction and generation",
             dimension: conceptual,
           },
+          {
+            text: "Rank passage embeddings by dot product and assemble the generator prompt",
+            dimension: implementation,
+          },
+          {
+            text: "Distinguish missing evidence from an answer that misuses retrieved evidence",
+            dimension: transfer,
+          },
         ],
-      status: stub,
+      status: authored,
     }
   - {
       id: tool-use-agents,
