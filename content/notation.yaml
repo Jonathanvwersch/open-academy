@@ -303,6 +303,42 @@ terms:
     }
   - { id: ppo-clip-range, label: "PPO clip range", match: ['\bclip range\b'], introduced_by: [ppo] }
   - {
+      id: actor-critic-method,
+      label: "actor–critic method",
+      match: ['\bactor[–-]critic\b'],
+      introduced_by: [actor-critic],
+    }
+  - {
+      id: state-value-td-error,
+      label: "state-value TD error",
+      match: ['\bstate-value TD error\b'],
+      introduced_by: [actor-critic],
+    }
+  - {
+      id: one-step-return,
+      label: "one-step return",
+      match: ['\bone-step return\b'],
+      introduced_by: [actor-critic],
+    }
+  - {
+      id: episode-discount-weight,
+      label: "episode discount weight",
+      match: ['\bepisode discount weight\b'],
+      introduced_by: [actor-critic],
+    }
+  - {
+      id: one-step-td-prediction,
+      label: "TD(0)",
+      match: ['\bTD\(0\)'],
+      introduced_by: [actor-critic],
+    }
+  - {
+      id: n-step-target,
+      label: "n-step target",
+      match: ['\bn[–-]step targets?\b'],
+      introduced_by: [actor-critic],
+    }
+  - {
       id: estimated-advantage,
       label: "estimated advantage $\\hat A$",
       match: ['\\hat\s*A'],

@@ -241,14 +241,24 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, math, implementation],
       prereqs: [{ id: policy-gradients }, { id: monte-carlo-td }],
+      encompassings:
+        [{ id: policy-gradients, weight: 0.10 }, { id: value-functions, weight: 0.10 }],
       objectives:
         [
           {
-            text: "Explain how a critic supplies an advantage estimate to an actor",
+            text: "Explain how the actor and critic use the same one-step feedback",
             dimension: conceptual,
           },
+          {
+            text: "Compute the one-step TD error and the resulting policy update",
+            dimension: math,
+          },
+          {
+            text: "Apply both updates to a tabular critic and scalar actor in Python",
+            dimension: implementation,
+          },
         ],
-      status: stub,
+      status: authored,
     }
   - {
       id: continuous-actions,
