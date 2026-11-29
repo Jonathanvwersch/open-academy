@@ -65,7 +65,7 @@ terms:
       id: exp,
       label: "e powers",
       match: ['\be\^'],
-      introduced_by: [derivatives, gaussian-distribution],
+      introduced_by: [derivatives, gaussian-distribution, common-distributions],
     }
   - { id: ln, label: "ln", match: ['\\ln\b'], introduced_by: [derivatives] }
   - {
@@ -766,4 +766,16 @@ terms:
       label: "stronger judge",
       match: ['\bstronger[- ]judge\b'],
       introduced_by: [reward-hacking],
+    }
+  - {
+      id: binomial-coefficient,
+      label: "binomial coefficient \\binom{n}{k}",
+      match: ['\\binom\b'],
+      introduced_by: [common-distributions],
+    }
+  - {
+      id: factorial,
+      label: "factorial n!",
+      match: ['\bfactorial\b', "(?<![a-zA-Z0-9])[nk]!"],
+      introduced_by: [common-distributions],
     }
