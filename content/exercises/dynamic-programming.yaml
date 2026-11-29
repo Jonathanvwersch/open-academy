@@ -46,7 +46,7 @@ exercises:
     dimension: math
     type: numeric
     role: practice
-    difficulty: 2
+    difficulty: 1
     est_minutes: 2
     prompt: A data pipeline's policy always queues a report for review, earning ${{=r}}$ points and moving it to the Review state. The previous sweep estimates Review at ${{=v}}$ points. The discount factor is $0.5$. What is the updated value estimate, in points, at the state where the report is queued?
     params:
@@ -151,7 +151,7 @@ exercises:
     dimension: math
     type: numeric
     role: practice
-    difficulty: 2
+    difficulty: 1
     est_minutes: 2
     prompt: A data triage agent's current policy ends a ticket for $2$ points. It could instead request a second opinion for ${{=c}}$ points and move to Opinion Ready, worth ${{=v}}$ points under the current policy. The discount factor is $0.5$. By how many points does the one-step score of requesting a second opinion exceed the score of ending the ticket?
     params:
@@ -256,7 +256,7 @@ exercises:
     dimension: math
     type: numeric
     role: practice
-    difficulty: 2
+    difficulty: 3
     est_minutes: 2
     prompt: An AI service can search a small index for ${{=b}}$ points and reach Local Ready, estimated at $12$ points, or search a large index for ${{=r}}$ points and reach Full Context, estimated at ${{=v}}$ points. Both estimates come from the last sweep. The discount factor is $0.5$. What is the updated estimate in points for the choice state after one value-iteration backup?
     params:
@@ -272,7 +272,7 @@ exercises:
     dimension: implementation
     type: code_read
     role: practice
-    difficulty: 2
+    difficulty: 1
     est_minutes: 2
     prompt: A value-iteration sweep for a search system computes the score of ending now or moving to a state with cached results. What number does this code print?
     code: |
