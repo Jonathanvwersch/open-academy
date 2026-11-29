@@ -202,13 +202,19 @@ concepts:
     goal_weight: 3
     dimensions: [transfer, implementation]
     prereqs:
-      [{ id: sgd-minibatch }, { id: overfitting }, { id: pytorch-basics }, { id: regularization }]
+      [
+        { id: sgd-minibatch },
+        { id: generalization },
+        { id: pytorch-basics },
+        { id: regularization },
+      ]
     encompassings:
       [
         { id: sgd-minibatch, weight: 0.07 },
         { id: overfitting, weight: 0.06 },
         { id: pytorch-basics, weight: 0.03 },
         { id: regularization, weight: 0.01 },
+        { id: generalization, weight: 0 },
         { id: gradient-descent, weight: 0.19 },
         { id: loss-functions, weight: 0.12 },
         { id: partial-derivatives, weight: 0.14 },
