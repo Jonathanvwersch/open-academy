@@ -77,14 +77,6 @@ export const sourceLineAllowlist = {
     max: 726,
     reason: 'Drizzle schemas and relations stay together for migration tooling.',
   },
-  'apps/api/src/features/tutor/routes.ts': {
-    max: 617,
-    reason: 'Tutor endpoints share middleware and response contracts.',
-  },
-  'apps/api/scripts/learner-simulation-http-driver.ts': {
-    max: 581,
-    reason: 'The simulation HTTP driver shares its deterministic transport protocol.',
-  },
   'apps/api/tests/content/content.test.ts': {
     max: 2682,
     reason: 'Large content integration tests remain untouched for PR C.',
