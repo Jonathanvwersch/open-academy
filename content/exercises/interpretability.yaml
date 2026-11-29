@@ -437,10 +437,10 @@ exercises:
     difficulty: 2
     est_minutes: 0.5
     knowledge_point: interp-head-write
-    prompt: "Write the first component of a head's output for two sources with attention weights $a$ and $b$. The matching first components of the two source write vectors are $v$ and $w$. Type `*` for multiplication."
-    answer: "a*v+b*w"
-    variables: { a: [0, 1], b: [0, 1], v: [-4, 4], w: [-4, 4] }
-    solution: "Scale each component by its weight, then add."
+    prompt: "A head attends to exactly two sources. The first has attention weight $a$, and the first components of their write vectors are $v$ and $w$, respectively. Write the first component of the head output in terms of $a$, $v$, and $w$. Type `*` for multiplication."
+    answer: "a*v+(1-a)*w"
+    variables: { a: [0, 1], v: [-4, 4], w: [-4, 4] }
+    solution: "The weights add to 1, so the second weight is $1-a$. Scale each component by its weight, then add."
   - id: interp-recall-score-say
     dimension: conceptual
     type: explain
