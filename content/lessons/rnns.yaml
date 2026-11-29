@@ -198,7 +198,7 @@ knowledge_points:
     tldr: |
       - A backward path multiplies one local derivative per link.
       - Many factors can make an early state's loss slope tiny or huge.
-      - Clipping limits large gradients. Truncating cuts off long backward paths.
+      - We can scale down large gradients or save memory by stopping the backward pass at chunk boundaries.
     explain: |
       ### See how loss slopes change with distance
 
