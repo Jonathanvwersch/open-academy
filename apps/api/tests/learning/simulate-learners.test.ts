@@ -8,6 +8,12 @@ import {
   auditP15Trace,
 } from '@open-academy/engine/internal/simulator/invariants/prerequisite-reset';
 import {
+  auditP24Offer,
+  p28ExpectedDue,
+  p28ExpectedInitialDue,
+  p28Speed,
+} from '@open-academy/engine/internal/simulator/invariants/quiz';
+import {
   newActivitiesForReplan,
   p5HasNoWorkWindow,
   p6HasFeasibleOverdueReview,
@@ -45,11 +51,7 @@ import { renderMarkdownReport } from '@open-academy/engine/internal/simulator/re
 import type { InvariantId } from '@open-academy/engine/internal/simulator/report-types';
 import {
   attributeActivityLogs,
-  auditP24Offer,
   compressionPlanEvidence,
-  p28ExpectedDue,
-  p28ExpectedInitialDue,
-  p28Speed,
   retryDecisionEvidence,
   simulateLearners,
 } from '@open-academy/engine/internal/simulator/simulator';
