@@ -1,0 +1,352 @@
+concept: common-distributions
+version: 1
+objective: Choose the right distribution among Bernoulli, categorical, binomial, uniform, Poisson and exponential, and compute probabilities for categorical distributions and probabilities, means and variances for the numerical distributions.
+recap:
+  - concept: probability-basics
+    text: A random variable $X$ assigns a number to each possible outcome. Its expected value $E[X]$ is its probability-weighted average. Independent events multiply, $P(A\text{ and }B)=P(A)P(B)$.
+  - concept: descriptive-statistics
+    text: Sample variance measures spread in data by summing squared distances from the mean and dividing by $n-1$, and standard deviation is its square root.
+where_this_fits: |
+  ### What are common probability distributions?
+
+  A probability distribution is a rule that assigns probabilities to the possible values of a random variable. Named families such as Bernoulli, categorical, binomial, uniform, Poisson and exponential are reusable templates for recurring random processes.
+
+  Instead of building a probability table from scratch for every new problem, you match the process to a family and read off its formula, mean and variance directly. In machine learning and data systems, these six families model binary decisions, multi-class predictions, batch success counts, flat ranges, request arrivals and waiting times.
+knowledge_points:
+  - id: cd-bernoulli-categorical
+    key_prereqs: [probability-basics, descriptive-statistics]
+    title: Model single discrete choices
+    tldr: |
+      - A Bernoulli variable records one yes-or-no trial as 1 for success and 0 for failure.
+      - Its mean is the success probability p and its theoretical variance is p(1-p).
+      - A categorical variable extends this to one choice among m mutually exclusive, exhaustive classes.
+    explain: |
+      ### One yes-or-no trial
+
+      For a discrete random variable $X$, the function that maps each possible value $x$ to its probability $P(X=x)$ is called its **probability mass function**, or **PMF**. Unlike sample variance on data (which divides by $n-1$), the theoretical **variance** $\text{Var}(X)$ of a random variable is the probability-weighted average of $(X-E[X])^2$.
+
+      A **Bernoulli distribution** with parameter $p$ (where $0\le p\le 1$), written $\text{Bern}(p)$, is the distribution of a random variable $X$ taking only two values: $1$ (success) with probability $p$ and $0$ (failure) with probability $1-p$. In compact form (where $\in$ means "is in"):
+
+      $$P(X=x)=p^x(1-p)^{1-x}\quad\text{for }x\in\{0,1\}.$$
+
+      Plugging in $x=1$ gives $p$, and plugging in $x=0$ gives $1-p$. For example, a moderation service outputs $X=1$ if it flags a post as spam and $X=0$ otherwise. By the expected-value rule, $E[X]=1\cdot p+0\cdot(1-p)=p$. Computing the probability-weighted average of $(X-p)^2$ gives $\text{Var}(X)=(1-p)^2p+(0-p)^2(1-p)=p(1-p)$. Notice that $p(1-p)$ peaks at $p=0.5$ (where it equals $0.25$) and drops to $0$ at $p=0$ or $p=1$, because a certain outcome has no spread.
+
+      ### Choosing among several classes
+
+      A **categorical distribution** with parameters $(p_1,p_2,\dots,p_m)$ is a discrete distribution over $m$ **mutually exclusive and exhaustive** outcomes (meaning only one occurs on each draw and they cover every possibility), where each $p_i\ge 0$ and $p_1+p_2+\dots+p_m=1$. On a single draw, outcome $i$ occurs with probability $p_i$.
+
+      For example, a support-ticket classifier (a model that predicts a label) assigns one ticket to billing, technical or general with probabilities $(0.5,0.3,0.2)$. Bernoulli is the $m=2$ special case of categorical, with $p_1=p$ and $p_2=1-p$.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 250" aria-label="Two side-by-side probability bar charts. Left: Bernoulli with p equals 0.7, showing probability 0.3 at 0 and 0.7 at 1. Right: Categorical with probabilities 0.5 for billing, 0.3 for technical, and 0.2 for general.">
+        <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
+          <text x="145" y="26" text-anchor="middle" font-size="15">Bern(0.7)</text>
+          <path d="M40 200 H250" stroke="#737373" stroke-width="1.5"/>
+          <rect x="75" y="140" width="50" height="60" fill="#3b82f6" fill-opacity="0.8"/>
+          <text x="100" y="131" text-anchor="middle" fill="#3b82f6">0.3</text>
+          <text x="100" y="222" text-anchor="middle">0</text>
+          <rect x="165" y="60" width="50" height="140" fill="#3b82f6" fill-opacity="0.8"/>
+          <text x="190" y="51" text-anchor="middle" fill="#3b82f6">0.7</text>
+          <text x="190" y="222" text-anchor="middle">1</text>
+          <text x="145" y="244" text-anchor="middle" fill="#737373">spam flag X</text>
+          <text x="455" y="26" text-anchor="middle" font-size="15">Categorical(0.5, 0.3, 0.2)</text>
+          <path d="M320 200 H590" stroke="#737373" stroke-width="1.5"/>
+          <rect x="340" y="100" width="54" height="100" fill="#10b981" fill-opacity="0.8"/>
+          <text x="367" y="91" text-anchor="middle" fill="#10b981">0.5</text>
+          <text x="367" y="222" text-anchor="middle">billing</text>
+          <rect x="428" y="140" width="54" height="60" fill="#10b981" fill-opacity="0.8"/>
+          <text x="455" y="131" text-anchor="middle" fill="#10b981">0.3</text>
+          <text x="455" y="222" text-anchor="middle">technical</text>
+          <rect x="516" y="160" width="54" height="40" fill="#10b981" fill-opacity="0.8"/>
+          <text x="543" y="151" text-anchor="middle" fill="#10b981">0.2</text>
+          <text x="543" y="222" text-anchor="middle">general</text>
+          <text x="455" y="244" text-anchor="middle" fill="#737373">ticket category</text>
+        </g>
+      </svg>
+      ```
+
+      In machine learning, a binary classifier outputs the parameter $p$ of $\text{Bern}(p)$, and a multi-class classifier outputs the vector $(p_1,\dots,p_m)$ of a categorical distribution.
+    worked: |
+      Let's compute the mean and variance of a spam flag $X$ modelled as $\text{Bern}(0.7)$, and check a three-category ticket classifier.
+
+      1. **Check the Bernoulli probabilities.** Plugging $x=1$ and $x=0$ into $p^x(1-p)^{1-x}$ confirms the two outcomes add to 1.
+         $$P(X=1)=0.7^1\times 0.3^0=0.7$$
+         $$P(X=0)=0.7^0\times 0.3^1=0.3$$
+
+      2. **Compute the Bernoulli mean.** For a Bernoulli variable, the expected value equals $p$.
+         $$E[X]=1\times 0.7+0\times 0.3=0.7$$
+
+      3. **Compute the Bernoulli variance.** Multiply $p$ by $1-p$ to measure the spread of the 0/1 flag.
+         $$\text{Var}(X)=0.7\times(1-0.7)=0.7\times 0.3=0.21$$
+
+      4. **Find a missing categorical probability.** Suppose the ticket classifier assigns $p_1=0.5$ to billing and $p_2=0.3$ to technical. Because the three mutually exclusive and exhaustive probabilities must sum to 1, subtract from 1 to get the general category.
+         $$p_3=1-(0.5+0.3)=0.2$$
+
+      So the spam flag averages $0.7$ per post with variance $0.21$, and the ticket classifier gives a $0.2$ chance to the general category.
+    problems:
+      - cd-bern-basics
+      - cd-bern-why
+      - cd-bern-var-template
+      - cd-cat-missing-template
+      - cd-bern-max-var
+      - cd-cat-multi-event
+  - id: cd-binomial
+    key_prereqs: [probability-basics, descriptive-statistics]
+    title: Count successes across independent trials
+    tldr: |
+      - A binomial variable counts the total successes in a fixed number of independent Bernoulli trials.
+      - Each pattern with k successes has the same probability, and a binomial coefficient counts how many patterns exist.
+      - Its mean is n times p and its variance is n times p times 1 minus p.
+    explain: |
+      ### Adding independent Bernoulli trials
+
+      A **binomial distribution** with parameters $n$ (a positive integer) and $p\in[0,1]$, written $\text{Binom}(n,p)$, is the distribution of the total number of successes $X\in\{0,1,\dots,n\}$ in $n$ independent $\text{Bern}(p)$ trials. Writing each trial as $X_i\in\{0,1\}$, the count is $X=X_1+X_2+\dots+X_n$. For example, if a moderation service checks a batch of $n$ independent posts that each have probability $p$ of being flagged, the total flagged count $X$ follows $\text{Binom}(n,p)$.
+
+      ### Counting the matching sequences
+
+      To find $P(X=k)$, notice that every specific sequence with $k$ successes and $n-k$ failures has the same probability $p^k(1-p)^{n-k}$, because the trials are independent and their probabilities multiply. The number of distinct sequences with $k$ successes in $n$ slots is the **binomial coefficient**, written $\binom{n}{k}$ and read "n choose k":
+
+      $$\binom{n}{k}=\frac{n!}{k!(n-k)!}$$
+
+      Here $n!$ (read "n factorial") is $n\times(n-1)\times\dots\times 1$, with $0!=1$ by definition so that $\binom{n}{0}=1$ and $\binom{n}{n}=1$. Multiplying the sequence count by the per-sequence probability gives the binomial PMF:
+
+      $$P(X=k)=\binom{n}{k}p^k(1-p)^{n-k}\quad\text{for }k=0,1,\dots,n.$$
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 265" aria-label="Bar chart of the Binomial distribution with n equals 4 and p equals 0.5. Probabilities are 0.0625 at k equals 0, 0.25 at 1, 0.375 at 2 highlighted in orange for the worked example, 0.25 at 3, and 0.0625 at 4. The mean is at 2.">
+        <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
+          <text x="300" y="26" text-anchor="middle" font-size="15">Binom(4, 0.5): flagged posts out of 4 (orange = worked example)</text>
+          <path d="M50 205 H550" stroke="#737373" stroke-width="1.5"/>
+          <rect x="75" y="182.5" width="50" height="22.5" fill="#3b82f6" fill-opacity="0.8"/>
+          <text x="100" y="174" text-anchor="middle" fill="#3b82f6">0.0625</text>
+          <text x="100" y="228" text-anchor="middle">0</text>
+          <rect x="175" y="115.0" width="50" height="90.0" fill="#3b82f6" fill-opacity="0.8"/>
+          <text x="200" y="106" text-anchor="middle" fill="#3b82f6">0.25</text>
+          <text x="200" y="228" text-anchor="middle">1</text>
+          <rect x="275" y="70.0" width="50" height="135.0" fill="#f59e0b" fill-opacity="0.85"/>
+          <text x="300" y="61" text-anchor="middle" fill="#f59e0b">0.375</text>
+          <text x="300" y="228" text-anchor="middle">2</text>
+          <rect x="375" y="115.0" width="50" height="90.0" fill="#3b82f6" fill-opacity="0.8"/>
+          <text x="400" y="106" text-anchor="middle" fill="#3b82f6">0.25</text>
+          <text x="400" y="228" text-anchor="middle">3</text>
+          <rect x="475" y="182.5" width="50" height="22.5" fill="#3b82f6" fill-opacity="0.8"/>
+          <text x="500" y="174" text-anchor="middle" fill="#3b82f6">0.0625</text>
+          <text x="500" y="228" text-anchor="middle">4</text>
+          <text x="300" y="254" text-anchor="middle" fill="#737373">number of successes k (mean np = 2)</text>
+        </g>
+      </svg>
+      ```
+
+      ### Mean, variance and limitations
+
+      A general probability rule states that expected values always add ($E[X_1+\dots+X_n]=E[X_1]+\dots+E[X_n]$), and when variables are independent, their variances add too ($\text{Var}(X_1+\dots+X_n)=\text{Var}(X_1)+\dots+\text{Var}(X_n)$). Applying this to $n$ independent $\text{Bern}(p)$ trials gives:
+
+      $$E[X]=np,\qquad \text{Var}(X)=np(1-p).$$
+
+      Before applying $\text{Binom}(n,p)$, check that the trials are independent and share the same $p$. If a shared database outage makes all 10 requests in a batch fail together, the trials are dependent and the binomial formula severely underestimates the chance of 10 failures.
+    worked: |
+      Let's find the probability that exactly $2$ out of $4$ independent posts are flagged when each post has probability $p=0.5$, and then compute the mean and variance of the count $X$.
+
+      1. **Count the sequences with 2 successes.** Use the binomial coefficient with $n=4$ and $k=2$.
+         $$\binom{4}{2}=\frac{4!}{2!\,2!}=\frac{24}{2\times 2}=6$$
+
+      2. **Find the probability of one sequence.** Multiply two success probabilities and two failure probabilities.
+         $$0.5^2\times(1-0.5)^{4-2}=0.25\times 0.25=0.0625$$
+
+      3. **Multiply count by per-sequence probability.** All 6 sequences are mutually exclusive and equally likely.
+         $$P(X=2)=6\times 0.0625=0.375$$
+
+      4. **Compute the mean and variance.** Multiply the single-trial mean $p$ and variance $p(1-p)$ by $n=4$.
+         $$E[X]=4\times 0.5=2,\qquad \text{Var}(X)=4\times 0.5\times 0.5=1$$
+
+      So there is a $37.5\%$ chance of flagging exactly 2 posts, with an expected count of $2$ and standard deviation $\sqrt{1}=1$.
+    problems:
+      - cd-binom-basics
+      - cd-binom-why
+      - cd-binom-pmf-template
+      - cd-binom-mean-var-template
+      - cd-binom-at-least-one
+      - cd-binom-independence-mistake
+  - id: cd-uniform
+    key_prereqs: [probability-basics]
+    title: Spread probability evenly over outcomes
+    tldr: |
+      - A discrete uniform distribution gives equal probability 1/m to each of m outcomes.
+      - A continuous uniform distribution spreads probability at a constant density 1/(b-a) across an interval [a, b].
+      - For any sub-interval inside [a, b], the probability is the fraction of the total width it covers.
+    explain: |
+      ### Equal chances over finite choices
+
+      A **discrete uniform distribution** over $m$ distinct values is a discrete distribution that assigns each value the same probability $1/m$. Use it when there is no reason to favour one option over another. For example, if a load balancer picks one of $4$ servers uniformly at random, each server has probability $1/4=0.25$.
+
+      ### Equal density across a continuous interval
+
+      A **continuous random variable** can take any real value in an interval $[a,b]$ (all numbers from $a$ to $b$ inclusive, with $a<b$), so we cannot list its values in a table. Instead, its **probability density function**, or **PDF**, is a nonnegative function $f(x)$ whose area over any interval gives the probability of landing in that interval, with total area $1$.
+
+      A **continuous uniform distribution** on $[a,b]$, written $\text{Unif}(a,b)$, is a continuous distribution with constant density across $[a,b]$ and zero outside it:
+
+      $$f(x)=\frac{1}{b-a}\quad\text{for }a\le x\le b$$
+      $$f(x)=0\quad\text{otherwise.}$$
+
+      For example, a retry scheduler might draw a delay $X$ from $\text{Unif}(2,6)$ seconds. Because the PDF is a flat rectangle of width $b-a$ and height $1/(b-a)$, its total area is $1$, and for any sub-interval $[c,d]$ inside $[a,b]$, the probability is width times height:
+
+      $$P(c\le X\le d)=\frac{d-c}{b-a}.$$
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 240" aria-label="Continuous uniform density Unif(2, 6) with constant height 0.25 per second. The sub-interval from 3 to 5 is shaded in blue, covering width 2 and area 0.5. A green dashed line marks the mean at 4 seconds.">
+        <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
+          <text x="300" y="26" text-anchor="middle" font-size="15">Unif(2, 6): density f(x) = 1/4 = 0.25 per second</text>
+          <path d="M90 185 H530" stroke="#737373" stroke-width="1.5"/>
+          <path d="M90 55 V185" stroke="#737373" stroke-width="1.5"/>
+          <rect x="240" y="85" width="160" height="100" fill="#3b82f6" fill-opacity="0.25"/>
+          <path d="M160 185 V85 H480 V185" fill="#ffffff" fill-opacity="0" stroke="#3b82f6" stroke-width="3"/>
+          <path d="M320 75 V122 M320 150 V185" stroke="#10b981" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="320" y="68" text-anchor="middle" fill="#10b981">mean = 4</text>
+          <text x="320" y="141" text-anchor="middle" fill="#3b82f6">area = 2/4 = 0.5</text>
+          <text x="82" y="90" text-anchor="end">0.25</text>
+          <text x="82" y="190" text-anchor="end">0</text>
+          <text x="160" y="208" text-anchor="middle">2</text>
+          <text x="240" y="208" text-anchor="middle">3</text>
+          <text x="320" y="208" text-anchor="middle">4</text>
+          <text x="400" y="208" text-anchor="middle">5</text>
+          <text x="480" y="208" text-anchor="middle">6</text>
+          <text x="300" y="232" text-anchor="middle" fill="#737373">retry delay x (seconds)</text>
+        </g>
+      </svg>
+      ```
+
+      ### Centre, spread and common traps
+
+      Standard calculus derivations give the mean (at the midpoint of $[a,b]$) and variance (depending only on the width $b-a$) as stated results:
+
+      $$E[X]=\frac{a+b}{2},\qquad \text{Var}(X)=\frac{(b-a)^2}{12}.$$
+
+      Watch for two traps with continuous densities. First, the probability of hitting one exact number, such as $P(X=4)$, is $0$, because a single point has width $0$. Second, the density $1/(b-a)$ can exceed $1$ on a narrow interval, such as $f(x)=2$ on $[0,0.5]$; it is the area, never the height alone, that must lie in $[0,1]$.
+    worked: |
+      Let's analyse a random retry delay $X$ drawn from $\text{Unif}(2, 6)$ seconds.
+
+      1. **Find the constant density.** Divide $1$ by the total interval width $b-a$.
+         $$f(x)=\frac{1}{6-2}=\frac{1}{4}=0.25\text{ per second}\quad\text{for }2\le x\le 6$$
+
+      2. **Find the probability of landing between 3 and 5 seconds.** Multiply the sub-interval width by the density.
+         $$P(3\le X\le 5)=\frac{5-3}{6-2}=\frac{2}{4}=0.5$$
+
+      3. **Compute the mean.** Take the midpoint of the endpoints $2$ and $6$.
+         $$E[X]=\frac{2+6}{2}=4\text{ seconds}$$
+
+      4. **Compute the variance.** Square the interval width and divide by $12$.
+         $$\text{Var}(X)=\frac{(6-2)^2}{12}=\frac{16}{12}=\frac{4}{3}\approx 1.33\text{ seconds}^2$$
+
+      Half of all retry delays fall between 3 and 5 seconds, centred at 4 seconds with variance $4/3$ seconds squared.
+    problems:
+      - cd-unif-basics
+      - cd-unif-why
+      - cd-unif-prob-template
+      - cd-unif-mean-var-template
+      - cd-unif-height-gt-one
+      - cd-unif-discrete-vs-continuous
+  - id: cd-poisson-exponential
+    key_prereqs: [probability-basics]
+    title: Model arrival counts and waiting times
+    tldr: |
+      - A Poisson distribution counts independent events arriving at a constant average rate lambda in a fixed interval.
+      - Its mean and variance both equal lambda.
+      - An exponential distribution models the continuous waiting time until the next arrival in that same process, with mean 1/lambda.
+      - Waiting time is memoryless: time already spent waiting does not change the distribution of the remaining wait.
+    explain: |
+      ### Counting arrivals in a fixed window
+
+      A **Poisson distribution** with rate parameter $\lambda>0$, written $\text{Pois}(\lambda)$, is a discrete distribution over counts $k=0,1,2,\dots$ with PMF:
+
+      $$P(X=k)=\frac{e^{-\lambda}\lambda^k}{k!}\quad\text{for }k=0,1,2,\dots$$
+
+      Here $e\approx 2.718$ is a fixed mathematical constant (compute $e^{-x}$ with a calculator). In the PMF, $e^{-\lambda}$ keeps the total probability equal to $1$, while $\lambda^k/k!$ peaks near $k\approx\lambda$ and shrinks quickly for large $k$. Use $\text{Pois}(\lambda)$ when independent events arrive at a steady average rate $\lambda$ per window with no fixed trial count $n$, such as API requests per minute. Standard derivations give $E[X]=\lambda$ and $\text{Var}(X)=\lambda$. At rate $\lambda$ per minute, the count in $t$ minutes follows $\text{Pois}(\lambda t)$.
+
+      ### Waiting time until the next arrival
+
+      An **exponential distribution** with rate parameter $\lambda>0$, written $\text{Exp}(\lambda)$, is a continuous distribution on $t\ge 0$ with PDF $f(t)=\lambda e^{-\lambda t}$ (and $0$ for $t<0$). The area under $f$ from $0$ up to time $t$ gives the probability of an arrival within $t$ minutes:
+
+      $$P(T\le t)=1-e^{-\lambda t},\qquad P(T>t)=e^{-\lambda t}\quad\text{for }t\ge 0.$$
+
+      This matches the Poisson arrival stream directly: waiting longer than $t$ minutes happens exactly when $0$ requests arrive in $t$ minutes, which has $\text{Pois}(\lambda t)$ probability $e^{-\lambda t}$. Standard derivations give $E[T]=1/\lambda$ and $\text{Var}(T)=1/\lambda^2$.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" aria-label="Two panels comparing Pois(2) and Exp(2) at rate lambda equals 2 per minute. Left: Pois(2) bar chart for k from 0 to 5, with probabilities 0.135, 0.271, 0.271, 0.180, 0.090, 0.036 and k at least 6 omitted summing to about 0.017. Right: Exp(2) density curve starting at height 2 at t equals 0 and decaying, with the area from 0 to 0.5 minutes shaded in blue showing probability 0.632 and a green dashed line at mean 0.5.">
+        <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#171717">
+          <text x="167" y="26" text-anchor="middle" font-size="14">Pois(2): count in 1 min</text>
+          <path d="M35 210 H305" stroke="#737373" stroke-width="1.5"/>
+          <rect x="44" y="145.0" width="26" height="65.0" fill="#3b82f6" fill-opacity="0.8"/>
+          <text x="57" y="137" text-anchor="middle" fill="#3b82f6">0.135</text>
+          <text x="57" y="230" text-anchor="middle">0</text>
+          <rect x="88" y="80.1" width="26" height="129.9" fill="#3b82f6" fill-opacity="0.8"/>
+          <text x="101" y="72" text-anchor="middle" fill="#3b82f6">0.271</text>
+          <text x="101" y="230" text-anchor="middle">1</text>
+          <rect x="132" y="80.1" width="26" height="129.9" fill="#3b82f6" fill-opacity="0.8"/>
+          <text x="145" y="72" text-anchor="middle" fill="#3b82f6">0.271</text>
+          <text x="145" y="230" text-anchor="middle">2</text>
+          <rect x="176" y="123.4" width="26" height="86.6" fill="#3b82f6" fill-opacity="0.8"/>
+          <text x="189" y="115" text-anchor="middle" fill="#3b82f6">0.180</text>
+          <text x="189" y="230" text-anchor="middle">3</text>
+          <rect x="220" y="166.7" width="26" height="43.3" fill="#3b82f6" fill-opacity="0.8"/>
+          <text x="233" y="159" text-anchor="middle" fill="#3b82f6">0.090</text>
+          <text x="233" y="230" text-anchor="middle">4</text>
+          <rect x="264" y="192.7" width="26" height="17.3" fill="#3b82f6" fill-opacity="0.8"/>
+          <text x="277" y="185" text-anchor="middle" fill="#3b82f6">0.036</text>
+          <text x="277" y="230" text-anchor="middle">5</text>
+          <text x="167" y="254" text-anchor="middle" fill="#737373">requests k (k ≥ 6 omitted, sum ≈ 0.017)</text>
+          <text x="485" y="26" text-anchor="middle" font-size="14">Exp(2): wait until next</text>
+          <path d="M360 55 V210 H620" fill="#ffffff" fill-opacity="0" stroke="#737373" stroke-width="1.5"/>
+          <path d="M360 210 L360.0 70.0 L365.0 83.3 L370.0 95.4 L375.0 106.3 L380.0 116.2 L385.0 125.1 L390.0 133.2 L395.0 140.5 L400.0 147.1 L405.0 153.1 L410.0 158.5 L410.0 210 Z" fill="#3b82f6" fill-opacity="0.25"/>
+          <path d="M360.0 70.0 L365.0 83.3 L370.0 95.4 L375.0 106.3 L380.0 116.2 L385.0 125.1 L390.0 133.2 L395.0 140.5 L400.0 147.1 L405.0 153.1 L410.0 158.5 L415.0 163.4 L420.0 167.8 L425.0 171.8 L430.0 175.5 L435.0 178.8 L440.0 181.7 L445.0 184.4 L450.0 186.9 L455.0 189.1 L460.0 191.1 L465.0 192.9 L470.0 194.5 L475.0 196.0 L480.0 197.3 L485.0 198.5 L490.0 199.6 L495.0 200.6 L500.0 201.5 L505.0 202.3 L510.0 203.0 L515.0 203.7 L520.0 204.3 L525.0 204.8 L530.0 205.3 L535.0 205.8 L540.0 206.2 L545.0 206.5 L550.0 206.9 L555.0 207.2 L560.0 207.4 L565.0 207.7 L570.0 207.9 L575.0 208.1 L580.0 208.3 L585.0 208.4 L590.0 208.6 L595.0 208.7 L600.0 208.8 L605.0 209.0 L610.0 209.1" fill="#ffffff" fill-opacity="0" stroke="#3b82f6" stroke-width="2.5"/>
+          <path d="M410 60 V210" stroke="#10b981" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="417" y="75" fill="#10b981">mean = 0.5</text>
+          <text x="385" y="192" text-anchor="middle" fill="#3b82f6">0.632</text>
+          <text x="353" y="74" text-anchor="end">2</text>
+          <text x="353" y="214" text-anchor="end">0</text>
+          <text x="360" y="230" text-anchor="middle">0</text>
+          <text x="410" y="230" text-anchor="middle">0.5</text>
+          <text x="460" y="230" text-anchor="middle">1</text>
+          <text x="560" y="230" text-anchor="middle">2</text>
+          <text x="485" y="254" text-anchor="middle" fill="#737373">wait time t (minutes)</text>
+        </g>
+      </svg>
+      ```
+
+      ### Memorylessness and limitations
+
+      Using the conditional probability formula $P(A\mid B)=P(A\text{ and }B)/P(B)$ (read "probability of $A$ given $B$") and noting that waiting more than $s+t$ automatically includes waiting more than $s$ (so "$T>s+t$ and $T>s$" is just "$T>s+t$"), $\text{Exp}(\lambda)$ is **memoryless**: for any $s,t>0$,
+
+      $$P(T>s+t\mid T>s)=\frac{P(T>s+t)}{P(T>s)}=\frac{e^{-\lambda(s+t)}}{e^{-\lambda s}}=e^{-\lambda t}=P(T>t).$$
+
+      Having already waited $s$ minutes gives no extra push toward the next arrival; the remaining wait still has mean $1/\lambda$. Keep rate $\lambda$ (arrivals per minute) separate from mean wait $1/\lambda$ (minutes per arrival), and remember that traffic bursts or scheduled cron jobs break the steady, independent arrival assumption.
+    worked: |
+      Suppose requests arrive at an API server as a Poisson process with rate $\lambda=2$ requests per minute. Let $X$ be the count in 1 minute and $T$ be the waiting time until the next request.
+
+      1. **Find the chance of zero requests in 1 minute.** Plug $k=0$ and $\lambda=2$ into the Poisson PMF.
+         $$P(X=0)=\frac{e^{-2}\cdot 2^0}{0!}=e^{-2}\approx 0.135$$
+
+      2. **Find the chance of exactly 2 requests in 1 minute.** Plug $k=2$ and $\lambda=2$ into the Poisson PMF.
+         $$P(X=2)=\frac{e^{-2}\cdot 2^2}{2!}=\frac{4e^{-2}}{2}=2e^{-2}\approx 0.271$$
+
+      3. **Find the mean waiting time.** Take the reciprocal of the rate $\lambda=2$ requests per minute.
+         $$E[T]=\frac{1}{2}=0.5\text{ minutes}$$
+
+      4. **Find the chance of waiting at most 0.5 minutes.** Use $P(T\le t)=1-e^{-\lambda t}$ with $\lambda=2$ and $t=0.5$.
+         $$P(T\le 0.5)=1-e^{-2\times 0.5}=1-e^{-1}\approx 0.632$$
+
+      So about $63.2\%$ of waits are shorter than the $0.5$-minute average, and if you have already waited 1 minute with no request, the expected additional wait is still $0.5$ minutes.
+    problems:
+      - cd-pois-basics
+      - cd-pois-why
+      - cd-pois-pmf-template
+      - cd-exp-prob-template
+      - cd-exp-memoryless
+      - cd-choose-distribution
+final: cd-explain
+summary: |
+  - A $\text{Bern}(p)$ variable models one $0/1$ trial with mean $p$ and variance $p(1-p)$; a categorical distribution extends this to $m$ mutually exclusive and exhaustive outcomes with probabilities summing to $1$.
+  - A $\text{Binom}(n,p)$ variable counts successes in $n$ independent $\text{Bern}(p)$ trials, with PMF $P(X=k)=\binom{n}{k}p^k(1-p)^{n-k}$, mean $np$ and variance $np(1-p)$.
+  - A discrete uniform variable gives $1/m$ to each of $m$ outcomes, while $\text{Unif}(a,b)$ has constant PDF $f(x)=1/(b-a)$ on $[a,b]$, mean $(a+b)/2$ and variance $(b-a)^2/12$.
+  - A $\text{Pois}(\lambda)$ variable counts independent steady-rate arrivals with PMF $e^{-\lambda}\lambda^k/k!$ and mean and variance $\lambda$; the waiting time between arrivals is $\text{Exp}(\lambda)$ with $P(T>t)=e^{-\lambda t}$, mean $1/\lambda$, variance $1/\lambda^2$ and the memoryless property.
+
+  **Next:** In the covariance lesson, we move from one random variable at a time to pairs and vectors of random variables, measuring how two quantities vary together.
