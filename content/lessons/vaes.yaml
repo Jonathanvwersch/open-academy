@@ -99,7 +99,7 @@ knowledge_points:
 
       The **evidence lower bound**, or **ELBO**, is a training score that can never exceed $\ln p(x)$. Here **evidence** means the marginal likelihood $p(x)$. Raising the ELBO raises a floor on $\ln p(x)$. The gap between them can change during training.
 
-      The **reconstruction term** averages the decoder's log-likelihood for the observed image over codes from the encoder. In the toy model a stripe scores $\ln(3/4)$ at code $b$. The exact average weights each code's score by its encoder probability.
+      The **reconstruction term** averages the decoder's log-likelihood for the observed image over codes from the encoder. In the toy model a stripe scores $\ln(3/4)$ at code $b$. With discrete codes the exact average weights each score by its encoder probability.
 
       The **KL term** penalises a difference between the encoder and prior. It discourages relying on codes that generation would rarely use.
 
@@ -185,7 +185,7 @@ knowledge_points:
 
       ### When one bell is too simple
 
-      Suppose two very different sets of codes can produce the same icon. Its true posterior can have two peaks, with a dip between them. An encoder that can give only a single Gaussian bell can't match that shape exactly. Giving it more possible distribution shapes can help it match more closely.
+      Suppose stripes are likely at both ends of the code range and rare in the middle. With enough prior mass near both ends, the true posterior can have two peaks. A single Gaussian has one peak and can't match that shape exactly.
     worked: |
       The icon encoder gives a mean of $2$ and a standard deviation of $3$. We draw $-1$ from the standard Gaussian and use it to work out one code.
 
