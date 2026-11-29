@@ -40,22 +40,22 @@ exercises:
     options:
       - {
           id: zero-witness,
-          text: "To see whether nonzero weights can give a score of zero.",
+          text: "To see whether nonzero weight changes can give a score of zero.",
           correct: true,
         }
       - {
           id: negative-witness,
-          text: "To see whether a negative weight can make the square negative.",
+          text: "To see whether a negative weight change can make the square negative.",
           correct: false,
-          feedback: "The square of any real sum is nonnegative, including when a weight is negative.",
+          feedback: "The square of any real sum is nonnegative, including when one of the weight changes is negative.",
         }
       - {
           id: verify-symmetry,
-          text: "To see whether opposite weights make the matrix symmetric.",
+          text: "To see whether opposite weight changes make the matrix symmetric.",
           correct: false,
-          feedback: "Symmetry compares the entries of the matrix with its transpose. The choice of weights leaves those entries unchanged.",
+          feedback: "Symmetry compares the entries of the matrix with its transpose. The input weight changes leave those entries unchanged.",
         }
-    solution: "The square shows the score is nonnegative for every input. The two opposite nonzero weights give a score of zero, which rules out strict positivity."
+    solution: "The square shows the score is nonnegative for every input. The two opposite weight changes give a score of zero for a nonzero input, which rules out strict positivity."
   - id: pd-form-compute
     dimension: math
     type: numeric

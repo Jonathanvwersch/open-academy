@@ -27,7 +27,7 @@ knowledge_points:
 
       Draw a **unit square** with corners $(0,0)$, $(1,0)$, $(1,1)$ and $(0,1)$. Each side has length 1.
 
-      Try $A=\begin{bmatrix}2&0\\0&4\end{bmatrix}$. It sends the rightward unit vector $(1,0)$ to column 1, $(2,0)$, and the upward unit vector $(0,1)$ to column 2, $(0,4)$. More generally, the output for $(x,y)$ is $x$ times column 1 plus $y$ times column 2. The square's fourth corner is $(1,1)$, so:
+      Try $A=\begin{bmatrix}2&0\\0&4\end{bmatrix}$. It sends the rightward unit vector $(1,0)$ to column 1, $(2,0)$, and the upward unit vector $(0,1)$ to column 2, $(0,4)$. More generally, the output for $(x,y)$ is $x$ times column 1 plus $y$ times column 2. The corner opposite the origin is $(1,1)$, so use one copy of each column.
       $$
       \begin{aligned}
       A\begin{bmatrix}1\\1\end{bmatrix}&=1\begin{bmatrix}2\\0\end{bmatrix}+1\begin{bmatrix}0\\4\end{bmatrix} &&\text{use one copy of each column}\\
@@ -36,7 +36,7 @@ knowledge_points:
       $$
       The origin stays fixed, so we know where all four corners go.
 
-      In the picture, the grey dashed square has area 1. Its blue first edge and orange second edge become the sides of a rectangle, 2 units across and 4 up.
+      In the picture, the grey dashed square has area 1. Its blue first edge and orange second edge become the sides of a rectangle, 2 units across and 4 up. To compare their order, take the shorter turn from the blue arrow to the orange arrow. Right to up is counterclockwise.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 660" aria-label="Three maps of the unit square. First: the first edge goes right 2 and the second goes up 4, making a rectangle of area 8 and keeping their counterclockwise order. Second: the first edge goes left 2 and the second up 4, making area 8 but reversing the order to clockwise. Third: a half-turn sends right to left and up to down; their order stays counterclockwise." font-family="ui-sans-serif, system-ui, sans-serif">
@@ -72,7 +72,7 @@ knowledge_points:
 
       Why does one square tell us about other shapes? A linear transformation treats every part of a grid the same way. Cover a region with tiny squares: each square gets the same area factor, so their combined area does too.
 
-      The sign records **orientation**. Turn from the original rightward edge towards the upward edge: that is counterclockwise. After the map, take the same ordered pair of edges. A positive determinant keeps that counterclockwise order; a negative one reverses it to clockwise.
+      The sign records **orientation**. Start with the counterclockwise order of the edges of the unit square. A positive determinant keeps that order, and a negative one reverses it to clockwise.
 
       Be careful with a negative determinant. The area is positive; the minus sign records the reversed orientation. A positive determinant can still turn vectors: a half-turn sends right to left and up to down while preserving their counterclockwise order.
     worked: |
@@ -148,21 +148,21 @@ knowledge_points:
 
       $$A=\begin{bmatrix}a&b\\c&d\end{bmatrix}$$
 
-      Its determinant comes from two products. Multiply the top-left entry by the bottom-right entry, then subtract the product of the other diagonal:
+      Its determinant comes from two products. Multiply the entries on the **main diagonal**, from top left to bottom right. Subtract the product of the top-right and bottom-left entries.
 
       $$\det(A)=ad-bc$$
 
-      For positive $a,d$ with $b=c=0$, this is width times height. In our picture, the enclosing rectangle has width $a+b$ and height $c+d$. Two matching triangles cover a rectangle with the same base and height. Remove the top and bottom pair, then the side pair:
+      For positive $a,d$ with $b=c=0$, this is width times height. To see how the rule works in the slanted case pictured above, keep the two columns in the same arrangement as the picture. The enclosing rectangle is $a+b$ wide and $c+d$ tall. Each triangle has half the area of a rectangle with the same base and height. Remove the top and bottom pair, then the side pair.
 
       $$
       \begin{aligned}
       \text{enclosing area}&=(a+b)(c+d) &&\text{width times height}\\
-      \text{top and bottom area}&=c(a+b) &&\text{base times height for the pair}\\
-      \text{side area}&=b(c+d) &&\text{base times height for the pair}\\
-      \text{green area}&=(a+b)(c+d)-c(a+b)-b(c+d) &&\text{remove both pairs}\\
-      &=ac+ad+bc+bd-(ac+bc)-(bc+bd) &&\text{expand the products}\\
+      \text{top and bottom}&=c(a+b) &&\text{base times height}\\
+      \text{sides}&=b(c+d) &&\text{base times height}\\
+      \text{green area}&=(a+b)(c+d)-c(a+b)-b(c+d) &&\text{subtract}\\
+      &=ac+ad+bc+bd-(ac+bc)-(bc+bd) &&\text{expand}\\
       &=ad+bc-2bc &&\text{cancel }ac\text{ and }bd\\
-      &=ad-bc &&\text{combine the remaining terms}
+      &=ad-bc &&\text{combine}
       \end{aligned}
       $$
 
@@ -172,7 +172,7 @@ knowledge_points:
 
       ### Which matrices this rule fits
 
-      Determinants belong to square matrices, which have the same number of rows and columns; a $2\times3$ matrix has no determinant. The $ad-bc$ formula works for every $2\times2$ matrix, including negative entries. Larger square matrices also have determinants, but need a different calculation.
+      Determinants belong to square matrices, which have the same number of rows and columns. A $2\times3$ matrix has no determinant. The picture shows one way the transformed square can sit. The $ad-bc$ rule applies in every $2\times2$ case, including when entries are negative or the area is zero. Larger square matrices need a different calculation.
     worked: |
       Let's find the area of the green image of the unit square for $A=\begin{bmatrix}3&1\\1&2\end{bmatrix}$, then check the diagonal rule.
 
@@ -197,7 +197,7 @@ knowledge_points:
       4. **Check from the entries.** The diagonal rule gives the same result, and its positive sign keeps the orientation.
          $$\det(A)=3\times2-1\times1=5$$
 
-      5. **Swap the columns.** This keeps the same parallelogram but reverses the order of its edges, so its determinant becomes negative.
+      5. **Swap the columns.** The corners are still the origin, the two columns, and their sum. The parallelogram stays the same, but its edge order reverses, so its determinant becomes negative.
          $$\det\!\begin{pmatrix}1&3\\2&1\end{pmatrix}=1\times1-3\times2=-5$$
 
       The map multiplies every area by 5. The two-product formula saves us drawing and subtracting the outside pieces each time.
@@ -296,7 +296,7 @@ knowledge_points:
       1. **Calculate its determinant.** Both diagonal products are zero.
          $$\det(C)=2\times0-1\times0=0$$
 
-      2. **Try the first input.** Multiply each row by the entries of $(1,0)$.
+      2. **Try the first input.** Take the dot product of each row with $(1,0)$.
          $$C\begin{bmatrix}1\\0\end{bmatrix}=\begin{bmatrix}2\\0\end{bmatrix}$$
 
       3. **Try a different input.** The input $(0,2)$ reaches exactly the same output.
@@ -327,7 +327,7 @@ knowledge_points:
 
       This replaces row 2 and keeps row 1. Adding a multiple of one row to another leaves the determinant unchanged. In two dimensions this move slides one output coordinate in proportion to the other. The slide keeps the base, perpendicular height and orientation, so the signed area scale stays the same.
 
-      The picture shows a different row addition, adding row 2 to row 1. The rectangle's top slides right while its base stays fixed. Both shapes have base 2 and height 3.
+      The picture starts with a matrix whose output is a rectangle. Add row 2 to row 1 of that matrix. The rectangle's top slides right while its base stays fixed. Both shapes have base 2 and height 3.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 220" aria-label="A rectangle with corners (0,0), (2,0), (2,3), (0,3) becomes a parallelogram with corners (0,0), (2,0), (5,3), (3,3) under (x,y) to (x+y,y). Both have base 2, height 3 and area 6." font-family="ui-sans-serif, system-ui, sans-serif">
@@ -344,11 +344,11 @@ knowledge_points:
       </g></svg>
       ```
 
-      A **row swap**, written $R_1\leftrightarrow R_2$, exchanges two entire rows and flips the determinant's sign. In two dimensions this exchanges the output coordinates. The picture reflects across the line where the coordinates agree, keeping its area and reversing its orientation.
+      A **row swap**, written $R_1\leftrightarrow R_2$, exchanges two entire rows and flips the determinant's sign. In two dimensions this exchanges the output coordinates, reflecting each point across the line where those coordinates agree. This keeps the area and reverses the orientation.
 
       ### Zeros below the diagonal
 
-      The **main diagonal** runs from top left to bottom right. An **upper triangular matrix** has zeros below it; a **lower triangular matrix** has zeros above it. Either determinant is the product of its diagonal entries. In two dimensions, one of the two products in the determinant formula is zero, leaving the diagonal product.
+      An **upper triangular matrix** has zeros below the main diagonal. A **lower triangular matrix** has zeros above it. Either determinant is the product of its diagonal entries. In two dimensions, one of the two products in the determinant formula is zero, leaving the diagonal product. A square matrix with a whole row of zeros has determinant zero because that output coordinate is always zero.
 
       A **pivot** is the first nonzero entry of a row used to clear entries below it. Work left to right, swapping in a nonzero entry when needed. Add multiples of that row to make the entries below its pivot zero. For a square matrix with a pivot in every column, the pivots end up on the diagonal. If no pivot is available in a column, the resulting triangular matrix has a zero diagonal entry and determinant zero.
 

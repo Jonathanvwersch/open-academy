@@ -24,13 +24,13 @@ knowledge_points:
     explain: |
       ### A matrix that changes nothing
 
-      To find the matrix that undoes another, we first need a matrix that leaves every input unchanged. Its main diagonal runs from the top left to the bottom right. As in the matrices lesson, entry $(i,j)$ means the number in row $i$ and column $j$.
+      To find the matrix that undoes another, we first need a matrix that leaves every input unchanged. The main diagonal of a square matrix runs from the top left to the bottom right. As in the matrices lesson, entry $(i,j)$ means the number in row $i$ and column $j$.
 
-      The **identity matrix**, written $I$, is square and has 1s down its main diagonal and 0s everywhere else. Here is the version for two entries. For three entries, use a $3\times3$ grid with the same pattern.
+      The **identity matrix**, written $I$, is square and has 1s down its main diagonal and 0s everywhere else. This $2\times2$ identity acts on vectors with two entries. For vectors with three entries, use a $3\times3$ identity.
 
       $$I=\begin{bmatrix}1&0\\0&1\end{bmatrix}$$
 
-      For example, taking the dot product of a row $(a,b)$ with the first column $(1,0)$ gives $a$, and taking it with $(0,1)$ gives $b$. So $AI$ keeps the same rows. In $IA$, the row $(1,0)$ copies row 1 of $A$ and $(0,1)$ copies row 2.
+      For a $2\times2$ matrix $A$, multiplying a row $(a,b)$ by the columns $(1,0)$ and $(0,1)$ of $I$ gives $a$ and $b$. So $AI$ keeps the same rows. In $IA$, the first row of $I$ copies row 1 of $A$, and the second copies row 2.
 
       $$AI=IA=A$$
 
@@ -44,7 +44,7 @@ knowledge_points:
       &=1 &&\text{subtract the products}
       \end{aligned}
       $$
-      Its nonzero determinant means it can be undone. In the picture, $A$ sends the blue input $(3,2)$ to the green output $(8,5)$, along the orange arrow. The grey arrow goes back.
+      Its nonzero determinant means it can be undone. The **inverse** of $A$, written $A^{-1}$, sends an output of $A$ back to its input. A matrix with an inverse is **invertible**. In the picture, the orange arrow shows $A$ sending $(3,2)$ to $(8,5)$. The grey arrow shows $A^{-1}$ taking $(8,5)$ back to $(3,2)$.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360" aria-label="The matrix A with rows (2, 1) and (1, 1) sends the blue input point (3, 2) to the green output point (8, 5), shown by an orange curved arrow labelled A. A grey curved arrow labelled A inverse goes from the output back to the input." font-family="ui-sans-serif, system-ui, sans-serif">
@@ -63,7 +63,7 @@ knowledge_points:
       </g></svg>
       ```
 
-      Write $y$ for the output $Ax$. The **inverse** of $A$, written $A^{-1}$, sends $y$ back to its input $x$. We call a matrix **invertible** when it has an inverse.
+      Apply $A$ and then $A^{-1}$, and you return to the input. Apply $A^{-1}$ and then $A$, and you return to the output you started with. In either order the product acts as the identity.
 
       $$AA^{-1}=A^{-1}A=I$$
 
@@ -81,7 +81,7 @@ knowledge_points:
       AA^{-1}&=I &&\text{divide by }ad-bc
       \end{aligned}
       $$
-      When $ad-bc=0$, there is no inverse.
+      Reversing the order gives the same matrix, so $A^{-1}A=I$ too. When $ad-bc=0$, there is no inverse.
 
       Be careful not to take $1$ over each entry. The inverse of $\begin{bmatrix}2&1\\1&1\end{bmatrix}$ is not $\begin{bmatrix}0.5&1\\1&1\end{bmatrix}$.
 
@@ -116,6 +116,8 @@ knowledge_points:
          &=\begin{bmatrix}1&0\\0&1\end{bmatrix} &&\text{add the products}
          \end{aligned}
          $$
+         In reverse order, the row-by-column products give the identity too.
+         $$A^{-1}A=\begin{bmatrix}2-1&1-1\\-2+2&-1+2\end{bmatrix}=I$$
 
       4. **Undo the output.** $A^{-1}$ times $(8,5)$ should give back the input.
          $$A^{-1}\begin{bmatrix}8\\5\end{bmatrix}=\begin{bmatrix}8-5\\-8+10\end{bmatrix}=\begin{bmatrix}3\\2\end{bmatrix}$$
@@ -136,16 +138,16 @@ knowledge_points:
     tldr: |
       - Store each equation's numbers and total together in one row.
       - Swap whole rows when needed, then subtract row multiples to remove unknowns.
-      - Solve from the bottom row upwards, putting each known value back into earlier rows.
+      - When every unknown has a pivot, solve from the bottom row upwards.
       - A false equation means there is no shared solution.
     explain: |
       ### Keep each equation in one row
 
-      Each café order gives an equation for the same prices. In a **linear system**, each equation adds up multiples of the unknowns. Write $Ax=b$: $A$ holds the drink counts, $x$ the prices and $b$ the totals. If $A$ has an inverse, multiplying the equation by $A^{-1}$ gives $x=A^{-1}b$.
+      The café orders give $2x_1+x_2=8$ and $x_1+x_2=5$, where $x_1$ is the price of coffee and $x_2$ is the price of tea. In a **linear system**, each equation adds up multiples of the unknowns. Write $Ax=b$, with the drink counts in $A$, the prices in $x$, and the totals $(8,5)$ in $b$. If $A$ is invertible, multiply both sides on the left by $A^{-1}$. Then $A^{-1}Ax=Ix=x$, giving $x=A^{-1}b$. The previous example found $(3,2)$, so coffee costs £3 and tea £2.
 
-      To remove unknowns by subtracting equations, first write their totals next to the matrix. This **augmented matrix**, written $[A\mid b]$, has one row per equation. The vertical bar separates the numbers multiplying the unknowns from the totals.
+      To subtract equations, write their totals next to the matrix. This **augmented matrix**, written $[A\mid b]$, has one row per equation. The bar separates the coefficients, the numbers multiplying the unknowns, from the totals.
 
-      The blue block holds $A$ and the orange column holds $b$. Each horizontal row keeps an equation's numbers and total together.
+      The diagram shows a new system with three equations and three unknowns. The blue block holds its coefficients, $A$, and the orange column holds its totals, $b$.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" aria-label="An augmented matrix with blue coefficient rows (0,2,1), (2,2,0), (4,6,5) and an orange totals column (8,10,44). A vertical bar separates the coefficient matrix A from b. Every horizontal row represents one equation." font-family="ui-sans-serif, system-ui, sans-serif">
@@ -164,9 +166,7 @@ knowledge_points:
 
       **Elimination** subtracts multiples of equations to remove unknowns. Update the total along with the other entries in each row. Row swaps only change the order. We can undo a row subtraction by adding the same multiple back, so the values that solve all the equations stay the same.
 
-      Start at the first unused row and column. Use a nonzero entry as the pivot; if the entry is zero, swap in a row below with a nonzero entry in that column. Clear below each pivot so all entries below the main diagonal are zero. This is **upper triangular** form. Solve the last equation first, then use that value in the row above. This is **back-substitution**.
-
-      Be careful to update the totals too. Changing only $A$ changes the equations.
+      Scan the coefficient columns from left to right. Use a nonzero entry in an unused row as a pivot. If needed, swap it into the first unused row, then clear the entries below it. If the unused rows are all zero in that column, skip the column. For a square system with a pivot for each unknown, the result is **upper triangular**, with zeros below the diagonal. Solve from the last equation upwards. This is **back-substitution**.
 
       ### Recognise a contradiction
 
@@ -179,9 +179,9 @@ knowledge_points:
       $$
       In augmented form, the resulting row is $(0,0\mid-2)$. It states a false equality, so no input satisfies both equations.
 
-      The coefficient matrix is $A=\begin{bmatrix}2&2\\1&1\end{bmatrix}$. Its determinant is $2\times1-2\times1=0$, so it has no inverse. A square matrix with no inverse is called **singular**.
+      The coefficient matrix has determinant $2\times1-2\times1=0$. A square matrix with no inverse is called **singular**. With a first total of $10$ instead of $8$, subtraction gives $0=0$. Both equations then say $x_1+x_2=5$, so any real $x_1$ with $x_2=5-x_1$ is a solution.
     worked: |
-      Let's solve for three unknowns, keeping every right-hand side with its equation:
+      Let's solve for three unknowns, keeping each total with its equation.
 
       $$\begin{aligned}2x_2+x_3&=8\\2x_1+2x_2&=10\\4x_1+6x_2+5x_3&=44\end{aligned}$$
 
@@ -209,7 +209,7 @@ knowledge_points:
       8. **Check the original equations.** Multiply the original matrix by the solution vector.
          $$\begin{bmatrix}0&2&1\\2&2&0\\4&6&5\end{bmatrix}\begin{bmatrix}3\\2\\4\end{bmatrix}=\begin{bmatrix}8\\10\\44\end{bmatrix}$$
 
-      The solution is $(3,2,4)$. The row swap and additions kept all three equations satisfied.
+      The solution is $(3,2,4)$. The row operations changed how we wrote the system while preserving its solutions.
     problems:
       - inv-elimination-basics
       - inv-el-self-explain
@@ -232,7 +232,7 @@ knowledge_points:
     explain: |
       ### Rows become columns
 
-      In the matrices lesson, we swapped rows and columns to make shapes fit. Here we'll see what happens when we do that to a product of two matrices. We'll use the result later to fit a line to data.
+      In the matrices lesson, we swapped rows and columns to make shapes fit. Here we'll use that swap to build a product whose entries match across the main diagonal. Later that product will help us find the slope and intercept of a line that fits data.
 
       The **transpose** of a matrix $A$, written $A^\top$, turns each row of $A$ into a column: row 1 becomes column 1, row 2 becomes column 2, and so on. Writing $A_{ij}$ for the entry of $A$ in row $i$, column $j$:
 
@@ -260,7 +260,7 @@ knowledge_points:
 
       ### Dot products as matrix products
 
-      In matrix maths we write a vector as a column, even when we write it as $(1,2)$ in a sentence. Its transpose $x^\top$ is a matrix with one row. For two vectors with $n$ entries each, $x^\top y$ has shape $(1\times n)(n\times1)$, so its single entry is their dot product. For $x=(1,2)$ and $y=(3,4)$:
+      In matrix maths we write a vector as a column, even when we write it as $(1,2)$ in a sentence. Its transpose $x^\top$ is a matrix with one row. For two vectors with $n$ entries each, the $1\times n$ row $x^\top$ times the $n\times1$ column $y$ gives a $1\times1$ result. That single entry is their dot product. For $x=(1,2)$ and $y=(3,4)$:
       $$
       \begin{aligned}
       x^\top y&=1\times3+2\times4 &&\text{dot the row with the column}\\
