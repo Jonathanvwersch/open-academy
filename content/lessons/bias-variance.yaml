@@ -38,7 +38,7 @@ knowledge_points:
 
       **Observation noise** $\epsilon$ is the test target $y_0$ minus $f(x_0)$. It averages to zero. Assume the noise is independent of the training batch: knowing the batch leaves the chances of the noise values unchanged. Assume the averages below are finite, so we can add them. **Irreducible error** is the noise variance $\operatorname{Var}(\epsilon)$. If we always output $f(x_0)$, only noise contributes to our squared error.
 
-      For **expected test mean squared error (MSE)**, calculate the squared error for each pairing of a fresh target and a fresh fit, then average those errors.
+      For **expected test mean squared error (MSE)**, draw a fresh training set, fit the model and draw a fresh test target. Square the error, then take its long-run average. More likely pairs of training set and target count more in this average.
 
       $$\mathbb E[(y_0-\hat f(x_0))^2]=\operatorname{Var}(\hat f(x_0))+[\operatorname{Bias}(\hat f(x_0))]^2+\operatorname{Var}(\epsilon).$$
 
