@@ -632,13 +632,13 @@ exercises:
         text: "Because $D$'s sigmoid outputs become exact ones on every real example, forcing $G$ to copy the entire dataset."
         correct: false
         category: incorrect_reasoning
-        feedback: "While $D$ is frozen, $D$ does not change at all; the issue is that $G$ maps all $z$ to $D$'s single highest-scoring point."
+        feedback: "While $D$ is frozen, $D$ does not change at all; the issue is that repeated updates push many $z$ inputs toward the same high-scoring output (or a small set of them)."
       - id: c
         text: "Because freezing $D$ blocks gradients from flowing through $D$, so $G$'s parameters stop changing."
         correct: false
         category: incorrect_reasoning
         feedback: "Freezing $D$ keeps $\\theta_d$ fixed while still passing gradients through $D$ to $G$."
-    solution: "If $G$ takes many steps against a fixed $D$, every noise draw $z$ gets mapped to the single output $x$ that $D$ rates most likely to be real, collapsing the generated distribution onto one mode."
+    solution: "If $G$ takes many steps against a fixed $D$, updates push many noise draws $z$ toward whichever output(s) $D$ currently rates most likely to be real, collapsing the generated distribution onto a narrow set of modes."
 
   - id: gan-review-math-1
     dimension: math
