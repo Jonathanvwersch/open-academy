@@ -472,15 +472,15 @@ exercises:
     prompt: When is training a model to minimise the mean squared error the same as maximum likelihood?
     options:
       - id: a
-        text: When prediction errors are independent Gaussian draws with mean zero and a common fixed spread $\sigma$.
+        text: When errors are independent, zero-mean Gaussian draws with one fixed spread.
         correct: true
         feedback: Mean zero puts each bell at the prediction. Independence lets us add the log heights, and the common spread gives each squared error the same weight.
       - id: b
-        text: Always, whatever kind of data the model predicts, including yes-or-no outcomes.
+        text: When the model predicts any kind of outcome, including yes-or-no outcomes.
         correct: false
         feedback: Other kinds of noise, such as coin-like outcomes, give a different loss.
       - id: c
-        text: Only when the model predicts every reading exactly, with all errors 0.
+        text: When every prediction matches its reading exactly, so every error vanishes.
         correct: false
         feedback: The link holds for every set of predictions, not only perfect ones.
     solution:
