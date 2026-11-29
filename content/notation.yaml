@@ -53,7 +53,7 @@ terms:
       id: exp,
       label: "e powers",
       match: ['\be\^'],
-      introduced_by: [derivatives, gaussian-distribution],
+      introduced_by: [derivatives, gaussian-distribution, common-distributions],
     }
   - { id: ln, label: "ln", match: ['\\ln\b'], introduced_by: [derivatives] }
   - {

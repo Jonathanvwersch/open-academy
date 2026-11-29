@@ -1,0 +1,943 @@
+concept: common-distributions
+exercises:
+  # =========================================================================
+  # Step 1: cd-bernoulli-categorical
+  # =========================================================================
+  - id: cd-bern-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 1
+    prompt: Which random variable is modelled by a Bernoulli distribution?
+    options:
+      - id: a
+        text: A single trial whose outcome is recorded as 1 for success or 0 for failure.
+        correct: true
+        feedback: A Bernoulli variable represents one binary outcome with parameter p for success.
+      - id: b
+        text: The total count of successes across ten independent trials.
+        correct: false
+        feedback: A Bernoulli variable models a single 0/1 trial rather than a count across multiple trials.
+      - id: c
+        text: A single draw from five mutually exclusive text categories.
+        correct: false
+        feedback: Choosing among more than two mutually exclusive categories is a categorical variable.
+      - id: d
+        text: A continuous waiting time until the next server request arrives.
+        correct: false
+        feedback: A Bernoulli variable takes only the discrete values 0 and 1, not a continuous waiting time.
+    solution: A Bernoulli random variable takes only the values $0$ and $1$, representing one trial with success probability $p$ and failure probability $1-p$.
+
+  - id: cd-bern-why
+    lesson_only: true
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: In the ticket classifier worked example, why could we find the probability of the general category by subtracting $0.5+0.3$ from $1$?
+    options:
+      - id: a
+        text: The three categories are mutually exclusive and exhaustive, so their probabilities must sum to $1$.
+        correct: true
+        feedback: Every categorical distribution has nonnegative probabilities that sum to 1 across all categories.
+      - id: b
+        text: The remaining category always equals the difference between the largest and smallest given probabilities.
+        correct: false
+        feedback: You subtract the sum of all known category probabilities from 1, not the difference between two categories.
+      - id: c
+        text: The three category probabilities must be averaged to $1/3$, so the third value balances the first two.
+        correct: false
+        feedback: Category probabilities can be unequal; their sum must be 1, not their average.
+    solution: In a categorical distribution, the $m$ categories are mutually exclusive and exhaustive, so $p_1+p_2+\dots+p_m=1$.
+
+  - id: cd-bern-var-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: A moderation filter flags each post independently as spam ($X=1$) with probability $p={{= p/10}}$ and leaves it unflagged ($X=0$) otherwise. What is the variance $\text{Var}(X)$ of this Bernoulli variable? Give your answer as a decimal.
+    params:
+      p:
+        min: 1
+        max: 9
+        step: 1
+    constraints: ["p != 5"]
+    answer_expr: "(p/10)*(1 - p/10)"
+    tolerance: { abs: 0.0005 }
+    common_wrong:
+      - answer_expr: "p/10"
+        category: misunderstood_definition
+        feedback: "$p$ is the mean $E[X]$ of a Bernoulli variable. Its variance is $p(1-p)$."
+      - answer_expr: "1 - p/10"
+        category: misunderstood_definition
+        feedback: "$1-p$ is the failure probability $P(X=0)$. Multiply $p$ by $1-p$ for the variance."
+    solution: For a Bernoulli($p$) random variable, $\text{Var}(X)=p(1-p)={{= p/10}}\times{{= (10-p)/10}}={{= (p/10)*(1-p/10)}}$.
+
+  - id: cd-cat-missing-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 1
+    est_minutes: 2
+    prompt: A document classifier outputs a categorical distribution over three mutually exclusive topics (finance, health, sports). It assigns probability ${{= a/20}}$ to finance and ${{= b/20}}$ to health. What probability must it assign to sports?
+    params:
+      a:
+        min: 3
+        max: 9
+        step: 2
+      b:
+        min: 2
+        max: 8
+        step: 2
+    constraints: ["a + b < 19", "20 - a - b != a", "20 - a - b != b"]
+    answer_expr: "1 - a/20 - b/20"
+    tolerance: { abs: 0.0005 }
+    common_wrong:
+      - answer_expr: "a/20 + b/20"
+        category: math_error
+        feedback: That is the combined probability of finance or health. Subtract it from $1$ to get sports.
+    solution: Categorical probabilities sum to $1$, so $p_{\text{sports}}=1-{{= a/20}}-{{= b/20}}={{= 1 - a/20 - b/20}}$.
+
+  - id: cd-bern-max-var
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: Three binary classifiers output Bernoulli spam probabilities $p=0.1$, $p=0.5$ and $p=0.9$. Which model's 0/1 flag has the largest variance?
+    options:
+      - id: a
+        text: The model with $p=0.5$, because $p(1-p)=0.25$ is largest when both outcomes are equally likely.
+        correct: true
+        feedback: Variance $p(1-p)$ peaks at $p=0.5$ and falls symmetrically toward $0$ at $p=0$ and $p=1$.
+      - id: b
+        text: The model with $p=0.9$, because a larger success probability produces a larger spread.
+        correct: false
+        feedback: At $p=0.9$, the outcome is almost always $1$, so variance is $0.9\times 0.1=0.09$.
+      - id: c
+        text: The model with $p=0.1$, because rare successes create the most variability.
+        correct: false
+        feedback: At $p=0.1$, the outcome is almost always $0$, giving variance $0.1\times 0.9=0.09$.
+      - id: d
+        text: All three have the same variance because every Bernoulli variable takes only values $0$ and $1$.
+        correct: false
+        feedback: The variance $p(1-p)$ depends on $p$ as well as on the values $0$ and $1$.
+    solution: The variance of a Bernoulli($p$) variable is $p(1-p)$. Here $0.5\times 0.5=0.25$, while both $0.1\times 0.9$ and $0.9\times 0.1$ equal $0.09$.
+
+  - id: cd-cat-multi-event
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: "An intent classifier assigns a categorical distribution over four mutually exclusive intents for one query: $0.42$ for search, $0.28$ for summary, $0.18$ for translation and the rest for code. What is the probability that the query is classified as either translation or code?"
+    answer: 0.3
+    tolerance: { abs: 0.0005 }
+    common_wrong:
+      - answer: 0.12
+        category: incomplete_explanation
+        feedback: "$0.12$ is the probability of code alone. Add the $0.18$ probability of translation."
+      - answer: 0.7
+        category: math_error
+        feedback: "$0.7$ is the probability of search or summary, which is the complement of what was asked."
+    solution: First find $p_{\text{code}}=1-(0.42+0.28+0.18)=0.12$. Because the categories are mutually exclusive, $P(\text{translation or code})=0.18+0.12=0.30$ (or directly $1-(0.42+0.28)=0.30$).
+
+  # =========================================================================
+  # Step 2: cd-binomial
+  # =========================================================================
+  - id: cd-binom-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 1
+    prompt: What does a binomial random variable with parameters $n$ and $p$ count?
+    options:
+      - id: a
+        text: Successes across $n$ independent trials with probability $p$ each.
+        correct: true
+        feedback: A $\text{Binom}(n,p)$ variable sums $n$ independent $\text{Bern}(p)$ trials.
+      - id: b
+        text: Trials needed before the first success with probability $p$ occurs.
+        correct: false
+        feedback: A $\text{Binom}(n,p)$ distribution fixes the total number of trials $n$ in advance.
+      - id: c
+        text: Events arriving in a fixed window with no fixed trial count $n$.
+        correct: false
+        feedback: A $\text{Binom}(n,p)$ distribution requires a fixed number of trials $n$.
+      - id: d
+        text: Which single class out of $m$ exclusive options occurs on one draw.
+        correct: false
+        feedback: Choosing one option among $m$ mutually exclusive categories is a categorical distribution.
+    solution: A $\text{Binom}(n,p)$ random variable counts the number of successes $X\in\{0,1,\dots,n\}$ across $n$ independent $\text{Bern}(p)$ trials.
+
+  - id: cd-binom-why
+    lesson_only: true
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: In the 4-post worked example, why did we multiply $0.0625$ by $\binom{4}{2}=6$ to get $P(X=2)$?
+    options:
+      - id: a
+        text: Six distinct sequences of 4 posts have exactly 2 flags, and each sequence has probability $0.0625$.
+        correct: true
+        feedback: Every pattern with 2 successes and 2 failures has probability $p^2(1-p)^2$, and $\binom{4}{2}=6$ counts all such patterns.
+      - id: b
+        text: Multiplying by 6 ensures the expected value $E[X]$ equals $2$.
+        correct: false
+        feedback: The factor $\binom{4}{2}$ counts the ways to place 2 successes among 4 positions.
+      - id: c
+        text: Each of the 4 posts has 6 possible outcomes.
+        correct: false
+        feedback: Each post has only 2 outcomes (flagged or unflagged); 6 is the number of 4-post sequences with 2 flags.
+    solution: One specific pattern of 2 flagged and 2 unflagged posts has probability $0.5^2\times 0.5^2=0.0625$. Because $\binom{4}{2}=6$ distinct patterns produce $X=2$, we multiply by $6$.
+
+  - id: cd-binom-pmf-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    prompt: An automated test suite runs $n=3$ independent checks. Each check passes with probability $p={{= p/10}}$. What is the probability that exactly $k={{= k}}$ checks pass? Give your answer to three decimal places and round only at the end.
+    params:
+      p:
+        min: 2
+        max: 8
+        step: 2
+      k:
+        min: 1
+        max: 2
+        step: 1
+    constraints: ["p != 5"]
+    answer_expr: "3 * (p/10)^k * (1 - p/10)^(3 - k)"
+    tolerance: { abs: 0.0005 }
+    common_wrong:
+      - answer_expr: "(p/10)^k * (1 - p/10)^(3 - k)"
+        category: math_error
+        feedback: That is the probability of one specific sequence. Multiply by $\binom{3}{k}=3$ for all matching sequences.
+    solution: There are $\binom{3}{ {{= k}} }=3$ sequences with ${{= k}}$ passes and ${{= 3-k}}$ failures. Multiplying gives $3\times({{= p/10}})^{{= k}}\times({{= (10-p)/10}})^{{= 3-k}}={{= 3 * (p/10)^k * (1 - p/10)^(3 - k)}}$.
+
+  - id: cd-binom-mean-var-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: A batch of $n={{= n}}$ independent API calls is sent, and each call succeeds with probability $p=0.2$. What is the standard deviation of the number of successful calls?
+    params:
+      n:
+        min: 25
+        max: 100
+        step: 25
+    answer_expr: "sqrt(n * 0.2 * 0.8)"
+    tolerance: { abs: 0.005 }
+    common_wrong:
+      - answer_expr: "n * 0.2 * 0.8"
+        category: misunderstood_definition
+        feedback: "$np(1-p)$ is the variance. Take its square root to get the standard deviation."
+      - answer_expr: "n * 0.2"
+        category: misunderstood_definition
+        feedback: '$np$ is the expected value $E[X]$. Standard deviation is $\sqrt{np(1-p)}$.'
+    solution: The variance is $\text{Var}(X)=np(1-p)={{= n}}\times 0.2\times 0.8={{= n*0.16}}$, so the standard deviation is $\sqrt{ {{= n*0.16}} }={{= sqrt(n*0.16)}}$.
+
+  - id: cd-binom-at-least-one
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: A spam detector runs on $4$ independent messages. Each message has probability $0.2$ of being spam. What is the probability that at least $1$ of the $4$ messages is spam? Give your answer to four decimal places.
+    answer: 0.5904
+    tolerance: { abs: 0.0005 }
+    common_wrong:
+      - answer: 0.4096
+        category: math_error
+        feedback: "$0.4096$ is $P(X=0)$, the probability of zero spam messages. Subtract it from $1$."
+      - answer: 0.8
+        category: misapplied_technique
+        feedback: '$4\times 0.2=0.8$ is the expected count $E[X]$, whereas the chance of at least one spam message is $1-(1-p)^4$.'
+    solution: Use the complement rule with the binomial PMF at $k=0$. $P(X=0)=\binom{4}{0}(0.2)^0(0.8)^4=0.4096$, so $P(X\ge 1)=1-0.4096=0.5904$.
+
+  - id: cd-binom-independence-mistake
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: An engineer models the number of failed jobs out of $20$ queued jobs as $\text{Bin}(20, 0.05)$. All $20$ jobs read from the same database, which goes offline $5\%$ of the time and fails every job when down. What is wrong with using the binomial model here?
+    options:
+      - id: a
+        text: The $20$ trials are dependent because a shared database outage fails all of them together.
+        correct: true
+        feedback: Binomial trials must be independent; shared failures make seeing 20 failures far more likely than $0.05^{20}$.
+      - id: b
+        text: The failure probability $0.05$ is too small for a binomial formula to be valid.
+        correct: false
+        feedback: The binomial PMF is exact for any $p\in[0,1]$ as long as the trials are independent with the same $p$.
+      - id: c
+        text: The number of jobs $n=20$ must be a continuous quantity for the binomial model.
+        correct: false
+        feedback: The binomial parameter $n$ is always a positive integer count of trials.
+      - id: d
+        text: A binomial model requires $p=0.5$ on every trial.
+        correct: false
+        feedback: Any constant probability $p\in[0,1]$ is allowed in a binomial model.
+    solution: The binomial model requires independent trials. Because a single database outage causes all $20$ jobs to fail at once, the trials are strongly dependent.
+
+  # =========================================================================
+  # Step 3: cd-uniform
+  # =========================================================================
+  - id: cd-unif-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 1
+    prompt: For a continuous uniform random variable $X$ on the interval $[a, b]$ with $a<b$, what is its probability density $f(x)$ inside $[a, b]$?
+    options:
+      - id: a
+        text: Constant and equal to $\frac{1}{b-a}$ across $[a, b]$.
+        correct: true
+        feedback: Width $(b-a)$ times constant height $\frac{1}{b-a}$ equals total area $1$.
+      - id: b
+        text: Constant and equal to $\frac{1}{a+b}$ across $[a, b]$.
+        correct: false
+        feedback: Dividing by $a+b$ depends on where the interval sits; the height must be the reciprocal of the width $b-a$.
+      - id: c
+        text: Constant and equal to $1$ everywhere inside $[a, b]$.
+        correct: false
+        feedback: Height $1$ gives total area $b-a$, which equals $1$ only when the width is $1$.
+      - id: d
+        text: Highest at the midpoint $\frac{a+b}{2}$ and falling toward $a$ and $b$.
+        correct: false
+        feedback: A uniform distribution has a flat density across $[a, b]$.
+    solution: The PDF of $\text{Unif}(a,b)$ is $f(x)=\frac{1}{b-a}$ for $a\le x\le b$ and $0$ outside, ensuring total area $(b-a)\cdot\frac{1}{b-a}=1$.
+
+  - id: cd-unif-why
+    lesson_only: true
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: In the retry delay worked example on $[2, 6]$ seconds, why did we divide $5-3$ by $6-2$ to find $P(3\le X\le 5)$?
+    options:
+      - id: a
+        text: With constant density $1/(6-2)$, probability is the sub-interval width times that density.
+        correct: true
+        feedback: Area of the shaded rectangle is width $(5-3)$ times height $\frac{1}{6-2}$.
+      - id: b
+        text: Because $3$, $4$ and $5$ are three integers out of five integers from $2$ to $6$.
+        correct: false
+        feedback: That would treat the continuous delay as a discrete uniform distribution over integers, giving $3/5=0.6$ instead of $0.5$.
+      - id: c
+        text: Because dividing by $6-2$ converts seconds into variance.
+        correct: false
+        feedback: Dividing width $5-3$ by total width $6-2$ gives a unitless probability, whereas variance is $(b-a)^2/12$.
+    solution: "For a continuous uniform variable on $[a,b]$, probability equals the area of a rectangle: sub-interval width $(d-c)$ multiplied by constant height $1/(b-a)$."
+
+  - id: cd-unif-prob-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: A random backoff time $X$ follows a continuous uniform distribution on $[0, {{= b}}]$ seconds. What is the probability $P(X > {{= c}})$ that the backoff exceeds ${{= c}}$ seconds? Give your answer as a decimal.
+    params:
+      b:
+        min: 10
+        max: 20
+        step: 5
+      c:
+        min: 2
+        max: 8
+        step: 2
+    constraints: ["(b - c) / b != c / b"]
+    answer_expr: "(b - c) / b"
+    tolerance: { abs: 0.0005 }
+    common_wrong:
+      - answer_expr: "c / b"
+        category: math_error
+        feedback: '$c/b$ is $P(X\le c)$. Subtract from $1$ (or take width $b-c$) for $P(X>c)$.'
+    solution: The interval above ${{= c}}$ inside $[0, {{= b}}]$ has width ${{= b}}-{{= c}}={{= b-c}}$, so $P(X>{{= c}})=\frac{ {{= b-c}} }{ {{= b}} }={{= (b-c)/b}}$.
+
+  - id: cd-unif-mean-var-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: A random threshold $X$ follows a continuous uniform distribution on $[{{= a}}, {{= a+w}}]$. What is its variance $\text{Var}(X)$?
+    params:
+      a:
+        min: 1
+        max: 5
+        step: 1
+      w:
+        min: 6
+        max: 24
+        step: 6
+    answer_expr: "w^2 / 12"
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer_expr: "w / 12"
+        category: math_error
+        feedback: Square the interval width $b-a$ before dividing by $12$.
+      - answer_expr: "a + w/2"
+        category: misunderstood_definition
+        feedback: "$(a+b)/2$ is the mean of the uniform distribution, while the variance is $(b-a)^2/12$."
+    solution: The width is $b-a={{= w}}$, so $\text{Var}(X)=\frac{(b-a)^2}{12}=\frac{ {{= w}}^2}{12}={{= w^2/12}}$.
+
+  - id: cd-unif-height-gt-one
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: A jitter variable $X$ follows a continuous uniform distribution on $[0, 0.25]$ seconds, so its PDF is $f(x)=4$ on that interval. Is $f(x)=4$ a valid probability density?
+    options:
+      - id: a
+        text: Yes, because a PDF gives probability per unit width, and the total area $0.25\times 4$ equals $1$.
+        correct: true
+        feedback: Density height can exceed $1$ on a narrow interval as long as $f(x)\ge 0$ and the total area is $1$.
+      - id: b
+        text: No, because no probability density function may ever exceed $1$.
+        correct: false
+        feedback: Probabilities (areas) must lie in $[0,1]$, while density heights can exceed $1$.
+      - id: c
+        text: No, because $P(X=0.1)$ would equal $4$, which is impossible.
+        correct: false
+        feedback: For any continuous variable, $P(X=0.1)=0$; the height $4$ is multiplied by an interval width to get a probability.
+    solution: A PDF can exceed $1$ when the interval width is less than $1$. Here the area is $0.25\times 4=1$, so the density is valid.
+
+  - id: cd-unif-discrete-vs-continuous
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: A service picks a server ID $D$ from a discrete uniform distribution on $\{1, 2, 3, 4, 5\}$ and independently picks a continuous delay $C$ from $\text{Unif}(1, 5)$ seconds. What is the difference $P(D=3) - P(C=3)$?
+    answer: 0.2
+    tolerance: { abs: 0.0005 }
+    common_wrong:
+      - answer: 0
+        category: misunderstood_definition
+        feedback: For the continuous variable $C$, $P(C=3)=0$, whereas the discrete variable $D$ puts probability $1/5=0.2$ on $3$.
+      - answer: -0.05
+        category: math_error
+        feedback: "$1/4=0.25$ is the density $f(3)$ of $C$, whereas the probability of hitting the single point $C=3$ is $0$."
+    solution: For the discrete uniform variable on $5$ values, $P(D=3)=1/5=0.2$. For the continuous uniform variable, a single point has width $0$, so $P(C=3)=0$. The difference is $0.2-0=0.2$.
+
+  # =========================================================================
+  # Step 4: cd-poisson-exponential
+  # =========================================================================
+  - id: cd-pois-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 1
+    prompt: For a Poisson random variable $X$ with rate parameter $\lambda>0$, what are its mean $E[X]$ and variance $\text{Var}(X)$?
+    options:
+      - id: a
+        text: Both $E[X]$ and $\text{Var}(X)$ equal $\lambda$.
+        correct: true
+        feedback: A defining property of $\text{Pois}(\lambda)$ is that its mean and variance both equal $\lambda$.
+      - id: b
+        text: $E[X]=1/\lambda$ and $\text{Var}(X)=1/\lambda^2$.
+        correct: false
+        feedback: Those are the mean and variance of an $\text{Exp}(\lambda)$ waiting time.
+      - id: c
+        text: $E[X]=\lambda$ and $\text{Var}(X)=\lambda^2$.
+        correct: false
+        feedback: The variance of a $\text{Pois}(\lambda)$ variable is $\lambda$, so its standard deviation is $\sqrt{\lambda}$.
+      - id: d
+        text: $E[X]=\lambda$ and $\text{Var}(X)=\lambda(1-\lambda)$.
+        correct: false
+        feedback: The $p(1-p)$ formula is for a $\text{Bern}(p)$ variable with $p\in[0,1]$, whereas $\lambda$ can be any positive number.
+    solution: A $\text{Pois}(\lambda)$ distribution has $E[X]=\lambda$ and $\text{Var}(X)=\lambda$.
+
+  - id: cd-pois-why
+    lesson_only: true
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: In step 4 of the API server worked example ($\lambda=2$ requests per minute), why is $P(T\le 0.5)$ equal to $1-e^{-2\times 0.5}$?
+    options:
+      - id: a
+        text: Waiting at most $0.5$ minutes is the complement of waiting longer than $0.5$ minutes, which means $0$ requests arrive in $0.5$ minutes.
+        correct: true
+        feedback: Waiting longer than $0.5$ minutes has $\text{Pois}(2\times 0.5)$ zero-arrival probability $e^{-1}$, so its complement is $1-e^{-1}$.
+      - id: b
+        text: Evaluating the exponential PDF $f(t)=\lambda e^{-\lambda t}$ at $t=0.5$ gives $1-e^{-2\times 0.5}$ directly.
+        correct: false
+        feedback: The PDF at $t=0.5$ is $2e^{-1}$, which is a density height; $P(T\le 0.5)$ is the area $1-e^{-\lambda t}$ from $0$ to $0.5$.
+      - id: c
+        text: Subtracting $e^{-1}$ from $1$ removes the probability of receiving more than $2$ requests in $0.5$ minutes.
+        correct: false
+        feedback: $e^{-1}$ is the probability of $0$ requests in $0.5$ minutes, so $1-e^{-1}$ is the probability of at least $1$ request arriving by $t=0.5$.
+    solution: Waiting at most $0.5$ minutes means at least one request arrives within $0.5$ minutes, which is the complement of zero arrivals in $0.5$ minutes ($e^{-2\times 0.5}$), giving $1-e^{-1}\approx 0.632$.
+
+  - id: cd-pois-pmf-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    prompt: Error events arrive at a logging service according to a Poisson distribution with mean rate $\lambda={{= lam}}$ per minute. What is the probability of observing exactly $k={{= k}}$ error events in one minute? Give your answer to three decimal places and round only at the end.
+    params:
+      lam:
+        min: 1
+        max: 3
+        step: 1
+      k:
+        min: 2
+        max: 3
+        step: 1
+    answer_expr: "exp(-lam) * lam^k / factorial(k)"
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer_expr: "exp(-lam) * lam^k"
+        category: math_error
+        feedback: Divide by $k!$ in the Poisson PMF $e^{-\lambda}\lambda^k / k!$.
+    solution: Using $P(X=k)=\frac{e^{-\lambda}\lambda^k}{k!}$ with $\lambda={{= lam}}$ and $k={{= k}}$ gives $\frac{e^{-{{= lam}}}\cdot {{= lam}}^{{= k}}}{ {{= k}}! }\approx {{= round(exp(-lam)*lam^k/factorial(k), 3)}}$.
+
+  - id: cd-exp-prob-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    prompt: Requests arrive at an inference endpoint at a constant rate of $\lambda={{= lam}}$ requests per minute, so the waiting time $T$ (in minutes) until the next request follows an exponential($\lambda$) distribution. What is the probability $P(T \le {{= t}})$ that the next request arrives within ${{= t}}$ minutes? Give your answer to three decimal places and round only at the end.
+    params:
+      lam:
+        min: 1
+        max: 4
+        step: 1
+      t:
+        min: 0.5
+        max: 1.5
+        step: 0.5
+    answer_expr: "1 - exp(-lam * t)"
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer_expr: "exp(-lam * t)"
+        category: math_error
+        feedback: '$e^{-\lambda t}$ is $P(T>t)$, the chance of waiting longer than $t$. Subtract it from $1$ for $P(T\le t)$.'
+    solution: For $T\sim\text{Exp}(\lambda)$, $P(T\le t)=1-e^{-\lambda t}=1-e^{-{{= lam*t}}}\approx {{= round(1 - exp(-lam*t), 3)}}$.
+
+  - id: cd-exp-memoryless
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: The waiting time $T$ (in minutes) until the next API request follows an exponential distribution with rate $\lambda=0.25$ requests per minute. Suppose $6$ minutes have already passed with no request. What is the expected additional waiting time from now, in minutes?
+    answer: 4
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: 0.25
+        category: misunderstood_definition
+        feedback: '$0.25$ requests per minute is the rate $\lambda$. The mean waiting time is $1/\lambda=4$ minutes.'
+      - answer: 2
+        category: incorrect_reasoning
+        feedback: An exponential wait time is memoryless, so past waiting does not reduce the remaining expected wait.
+    solution: The mean waiting time is $1/\lambda=1/0.25=4$ minutes. By the memoryless property, given $T>6$, the remaining wait $T-6$ still follows $\text{Exp}(0.25)$ with mean $4$ minutes.
+
+  - id: cd-choose-distribution
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: You want to model the number of user sign-ups arriving at a web service during one quiet hour when sign-ups occur independently at an average rate of $12$ per hour, with no fixed upper limit on the count. Which distribution fits best?
+    options:
+      - id: a
+        text: Poisson with $\lambda=12$, because it models unbounded counts of independent steady-rate arrivals in a fixed window.
+        correct: true
+        feedback: Poisson($\lambda$) models counts in a fixed interval when arrivals are independent at constant rate $\lambda$.
+      - id: b
+        text: Exponential with $\lambda=12$, because it models the number of arrivals per hour.
+        correct: false
+        feedback: Exponential models the continuous waiting time between arrivals, while Poisson models the discrete count.
+      - id: c
+        text: Binomial with $n=12$, because there are $12$ sign-ups on average.
+        correct: false
+        feedback: Binomial requires a fixed known number of trials $n$ and a per-trial probability $p$.
+      - id: d
+        text: Continuous uniform on $[0, 12]$, because sign-ups arrive evenly across the hour.
+        correct: false
+        feedback: A count of sign-ups is a discrete integer that can exceed $12$, whereas continuous uniform takes real values in $[0,12]$.
+    solution: Counting independent arrivals in a fixed time window at a steady average rate $\lambda=12$ with no fixed trial cap is the defining setting of $\text{Pois}(12)$.
+
+  # =========================================================================
+  # Recall questions (3 per step: say, contrast, formula)
+  # =========================================================================
+  - id: cd-recall-bern-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: cd-bernoulli-categorical
+    difficulty: 1
+    est_minutes: 1
+    prompt: In one or two sentences, what is a Bernoulli distribution, and how does a categorical distribution generalise it?
+    rubric:
+      - id: bern-def
+        criterion: State that a Bernoulli distribution models a single binary (0 or 1) trial with success probability $p$ and failure probability $1-p$.
+        weight: 1
+        required: true
+      - id: cat-def
+        criterion: State that a categorical distribution extends this to a single choice among $k$ mutually exclusive outcomes whose probabilities are nonnegative and sum to $1$.
+        weight: 1
+        required: true
+    exemplar: A Bernoulli distribution models one trial that outputs $1$ with probability $p$ and $0$ with probability $1-p$. A categorical distribution generalises it to one draw among $k$ mutually exclusive categories whose probabilities are nonnegative and sum to $1$.
+
+  - id: cd-recall-bern-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: cd-bernoulli-categorical
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    prompt: Which distribution models one draw that selects a single class from $5$ mutually exclusive classes with probabilities $(p_1, p_2, p_3, p_4, p_5)$?
+    options:
+      - id: a
+        text: Categorical distribution
+        correct: true
+        feedback: A categorical distribution assigns probabilities summing to $1$ across $k$ mutually exclusive classes on a single draw.
+      - id: b
+        text: Bernoulli distribution
+        correct: false
+        feedback: Bernoulli is restricted to $k=2$ outcomes ($0$ and $1$).
+      - id: c
+        text: Binomial distribution
+        correct: false
+        feedback: Binomial counts successes over $n$ independent binary trials.
+      - id: d
+        text: Discrete uniform distribution
+        correct: false
+        feedback: Discrete uniform requires all $5$ classes to have the same probability $1/5$.
+    solution: A single choice among $5$ mutually exclusive classes with general probabilities summing to $1$ follows a categorical distribution.
+
+  - id: cd-recall-bern-formula
+    dimension: math
+    type: expression
+    role: recall
+    knowledge_point: cd-bernoulli-categorical
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: Write the variance of a Bernoulli random variable with success probability $p$. Type `*` for multiplication.
+    answer: "p*(1-p)"
+    variables: { "p": [0.05, 0.95] }
+    solution: The variance of a Bernoulli($p$) random variable is $p(1-p)$.
+
+  - id: cd-recall-binom-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: cd-binomial
+    difficulty: 1
+    est_minutes: 1
+    prompt: In one or two sentences, what does a binomial($n,p$) distribution model, and what two assumptions must the trials satisfy?
+    rubric:
+      - id: binom-def
+        criterion: State that it models the count of successes in $n$ trials.
+        weight: 1
+        required: true
+      - id: binom-assump
+        criterion: State that the trials must be independent and each must have the same success probability $p$.
+        weight: 1
+        required: true
+    exemplar: A binomial($n,p$) distribution models the total number of successes in $n$ binary trials. The trials must be independent and each must have the same probability $p$ of success.
+
+  - id: cd-recall-binom-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: cd-binomial
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    prompt: Which pair of formulas gives the mean and variance of a binomial($n,p$) random variable?
+    options:
+      - id: a
+        text: Mean $np$ and variance $np(1-p)$
+        correct: true
+        feedback: Summing $n$ independent Bernoulli($p$) variables multiplies both mean $p$ and variance $p(1-p)$ by $n$.
+      - id: b
+        text: Mean $p$ and variance $p(1-p)$
+        correct: false
+        feedback: Those are the mean and variance of a single Bernoulli($p$) trial ($n=1$).
+      - id: c
+        text: Mean $np$ and variance $np$
+        correct: false
+        feedback: Mean equalling variance is the Poisson property; binomial variance includes the factor $(1-p)$.
+      - id: d
+        text: Mean $n/p$ and variance $n/p^2$
+        correct: false
+        feedback: Reciprocals of the rate belong to the exponential distribution, whereas binomial mean is $np$.
+    solution: Adding $n$ independent Bernoulli($p$) variables gives mean $np$ and variance $np(1-p)$.
+
+  - id: cd-recall-binom-formula
+    dimension: math
+    type: expression
+    role: recall
+    knowledge_point: cd-binomial
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: Write the variance of a binomial random variable with $n$ trials and success probability $p$. Type `*` for multiplication.
+    answer: "n*p*(1-p)"
+    variables: { "n": [2, 20], "p": [0.1, 0.9] }
+    solution: The variance of a binomial($n,p$) random variable is $np(1-p)$.
+
+  - id: cd-recall-unif-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: cd-uniform
+    difficulty: 1
+    est_minutes: 1
+    prompt: In one or two sentences, what is a continuous uniform distribution on $[a,b]$, and how do you find the probability of a sub-interval $[c,d]$ inside $[a,b]$?
+    rubric:
+      - id: unif-def
+        criterion: State that it has a constant probability density $1/(b-a)$ across $[a,b]$ and $0$ outside.
+        weight: 1
+        required: true
+      - id: unif-prob
+        criterion: State that the probability of landing in $[c,d]$ is the ratio of widths $(d-c)/(b-a)$ (area under the flat density).
+        weight: 1
+        required: true
+    exemplar: A continuous uniform distribution on $[a,b]$ assigns constant density $1/(b-a)$ across $[a,b]$ and $0$ elsewhere. The probability of landing in a sub-interval $[c,d]$ inside $[a,b]$ is $(d-c)/(b-a)$.
+
+  - id: cd-recall-unif-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: cd-uniform
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    prompt: How does a continuous uniform variable on $[0, 10]$ differ from a discrete uniform variable on $\{0, 1, \dots, 10\}$ when you ask for $P(X=5)$?
+    options:
+      - id: a
+        text: The continuous variable gives $P(X=5)=0$, while the discrete variable gives $P(X=5)=1/11$.
+        correct: true
+        feedback: Continuous probabilities are areas, so a single point has zero width and probability $0$, while discrete uniform puts $1/m$ on each of the $m=11$ values.
+      - id: b
+        text: The continuous variable gives $P(X=5)=1/10$, while the discrete variable gives $P(X=5)=1/11$.
+        correct: false
+        feedback: "$1/10$ is the density height $f(5)$ of the continuous uniform variable, while its point probability is $0$."
+      - id: c
+        text: Both give $P(X=5)=1/10$ because the interval has length $10$.
+        correct: false
+        feedback: 'Neither gives $1/10$: continuous gives $0$ and discrete on $\{0,\dots,10\}$ has $11$ values, giving $1/11$.'
+    solution: For a continuous variable, any exact point has probability $0$; for a discrete uniform variable over $11$ values, each value has probability $1/11$.
+
+  - id: cd-recall-unif-formula
+    dimension: math
+    type: expression
+    role: recall
+    knowledge_point: cd-uniform
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: Write the variance of a continuous uniform random variable on $[a, b]$ in terms of $a$ and $b$. Use `^` for powers.
+    answer: "(b-a)^2/12"
+    variables: { "a": [-5, 0], "b": [1, 10] }
+    solution: The variance of $\text{Unif}(a,b)$ is $(b-a)^2/12$.
+
+  - id: cd-recall-pois-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: cd-poisson-exponential
+    difficulty: 1
+    est_minutes: 1
+    prompt: In one or two sentences, how are the Poisson($\lambda$) and exponential($\lambda$) distributions connected, and what does the memoryless property of the exponential distribution mean?
+    rubric:
+      - id: pois-exp-link
+        criterion: State that Poisson($\lambda$) counts independent arrivals per unit time at rate $\lambda$, while exponential($\lambda$) models the continuous waiting time until the next arrival.
+        weight: 1
+        required: true
+      - id: mem-def
+        criterion: State that memorylessness means time already spent waiting does not change the distribution (or expected value) of the remaining wait.
+        weight: 1
+        required: true
+    exemplar: For independent arrivals at steady rate $\lambda$, Poisson($\lambda$) models the count of arrivals in a unit interval and exponential($\lambda$) models the continuous waiting time until the next arrival. Memorylessness means that having already waited for some time leaves the distribution of the remaining wait unchanged.
+
+  - id: cd-recall-pois-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: cd-poisson-exponential
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    prompt: Events arrive independently at a steady rate $\lambda$ per minute. Which distribution models the continuous time until the next event, and what is its mean?
+    options:
+      - id: a
+        text: Exponential($\lambda$), with mean $1/\lambda$ minutes.
+        correct: true
+        feedback: The waiting time between Poisson arrivals at rate $\lambda$ is exponential with mean $1/\lambda$.
+      - id: b
+        text: Poisson($\lambda$), with mean $\lambda$ minutes.
+        correct: false
+        feedback: Poisson($\lambda$) models the discrete count of events in one minute, with mean $\lambda$ events.
+      - id: c
+        text: Exponential($\lambda$), with mean $\lambda$ minutes.
+        correct: false
+        feedback: A faster arrival rate $\lambda$ produces a shorter average wait $1/\lambda$.
+      - id: d
+        text: Continuous uniform on $[0, 1/\lambda]$, with mean $1/(2\lambda)$ minutes.
+        correct: false
+        feedback: Waiting times in a Poisson process have no upper bound and decay exponentially.
+    solution: Waiting time until the next arrival in a rate-$\lambda$ Poisson process follows $\text{Exp}(\lambda)$ with mean $1/\lambda$.
+
+  - id: cd-recall-pois-formula
+    dimension: math
+    type: expression
+    role: recall
+    knowledge_point: cd-poisson-exponential
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: Write the probability $P(T \le t)$ that an exponential waiting time $T$ with rate $r$ is at most $t$ (for $r>0$ and $t>0$). Use `exp(...)` and `*` for multiplication.
+    answer: "1 - exp(-r*t)"
+    variables: { "r": [0.2, 4], "t": [0.2, 4] }
+    solution: For $T\sim\text{Exp}(r)$, $P(T>t)=e^{-rt}$, so $P(T\le t)=1-e^{-rt}$.
+
+  # =========================================================================
+  # Standalone review questions (role: review, outside lesson)
+  # =========================================================================
+  - id: cd-review-binom-zero
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: A data pipeline runs $5$ independent validation checks, each failing with probability $0.1$. What is the probability that all $5$ checks pass (zero failures)? Give your answer to five decimal places.
+    answer: 0.59049
+    tolerance: { abs: 0.0001 }
+    solution: Zero failures in $5$ independent trials means all $5$ pass with probability $0.9^5=0.59049$.
+
+  - id: cd-review-unif-subinterval
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 1
+    prompt: A continuous uniform random variable $X$ lies on $[4, 12]$. What is the probability $P(6 \le X \le 10)$?
+    answer: 0.5
+    tolerance: { abs: 0.0005 }
+    solution: The sub-interval $[6,10]$ has width $4$ inside total width $12-4=8$, so $P(6\le X\le 10)=4/8=0.5$.
+
+  - id: cd-review-pois-scaled
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: Support requests arrive at a help desk as a Poisson process at rate $1.5$ requests per minute. What is the probability of receiving exactly $0$ requests during a $2$-minute window? Give your answer to three decimal places and round only at the end.
+    answer: 0.05
+    tolerance: { abs: 0.001 }
+    solution: Over $2$ minutes the rate is $\lambda t = 1.5\times 2 = 3$, so $P(N_2=0)=e^{-3}\approx 0.0498$, which rounds to $0.050$.
+
+  - id: cd-review-exp-var
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: The time $T$ (in minutes) until the next job arrives at a queue follows an exponential distribution with rate $\lambda=0.5$ jobs per minute. What is the variance $\text{Var}(T)$, in minutes squared?
+    answer: 4
+    tolerance: { abs: 0.001 }
+    solution: For $\text{Exp}(\lambda)$, $\text{Var}(T)=1/\lambda^2=1/0.5^2=4$ minutes squared.
+
+  - id: cd-review-which-model-cat
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 1
+    prompt: An image classifier assigns one photo to exactly one of $10$ mutually exclusive object classes, outputting a probability for each class. Which distribution models the predicted class of that single photo?
+    options:
+      - id: a
+        text: Categorical distribution over $10$ classes.
+        correct: true
+        feedback: One draw from $k$ mutually exclusive classes with arbitrary probabilities summing to $1$ is a categorical distribution.
+      - id: b
+        text: Binomial distribution with $n=10$.
+        correct: false
+        feedback: Binomial counts how many of $10$ independent yes/no trials succeed.
+      - id: c
+        text: Bernoulli distribution with $p=0.1$.
+        correct: false
+        feedback: Bernoulli only supports $2$ outcomes ($0$ and $1$).
+      - id: d
+        text: Poisson distribution with $\lambda=10$.
+        correct: false
+        feedback: Poisson models unbounded nonnegative integer counts.
+    solution: Selecting one of $10$ mutually exclusive classes with probabilities summing to $1$ is a categorical distribution.
+
+  - id: cd-review-pois-bursty
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: A monitoring team wants to model API requests per minute. Traffic is quiet most of the time, except that a scheduled cron job fires $500$ requests at the top of every hour. Why is a single Poisson($\lambda$) distribution a poor fit here?
+    options:
+      - id: a
+        text: The scheduled bursts violate both steady rate and independent arrivals.
+        correct: true
+        feedback: A Poisson process requires arrivals to occur independently at a constant average rate.
+      - id: b
+        text: A Poisson distribution cannot produce counts above $100$.
+        correct: false
+        feedback: A Poisson variable can take any nonnegative integer value $0,1,2,\dots$.
+      - id: c
+        text: A Poisson distribution only models continuous waiting times.
+        correct: false
+        feedback: Poisson models discrete counts; exponential models continuous waiting times.
+    solution: Scheduled bursts of $500$ requests break the constant-rate and independence assumptions required by a Poisson distribution.
+
+  # =========================================================================
+  # Final explain self-check
+  # =========================================================================
+  - id: cd-explain
+    dimension: conceptual
+    type: explain
+    role: core
+    difficulty: 2
+    est_minutes: 3
+    prompt: Compare the six distributions in this lesson by explaining (1) when to choose Bernoulli, categorical or binomial, (2) what separates a continuous uniform distribution from a discrete uniform distribution, and (3) how Poisson and exponential distributions describe the same arrival process.
+    rubric:
+      - id: discrete-trials
+        criterion: Explain that Bernoulli models one binary (0/1) trial, categorical models one choice among $k$ mutually exclusive classes, and binomial counts successes across $n$ independent Bernoulli($p$) trials.
+        weight: 1
+        required: true
+      - id: uniform-diff
+        criterion: Explain that discrete uniform assigns equal probability $1/m$ to $m$ outcomes, while continuous uniform spreads constant density $1/(b-a)$ over $[a,b]$ so probabilities come from interval areas (and any single point has probability $0$).
+        weight: 1
+        required: true
+      - id: pois-exp-duality
+        criterion: Explain that for independent steady-rate arrivals at rate $\lambda$, Poisson($\lambda$) counts arrivals in a fixed window (mean $\lambda$) while exponential($\lambda$) models the continuous waiting time until the next arrival (mean $1/\lambda$).
+        weight: 1
+        required: true
+      - id: memoryless-extra
+        criterion: Note that the exponential waiting time is memoryless, so time already waited does not change the remaining wait distribution.
+        weight: 0.5
+        required: false
+    exemplar: Use Bernoulli for one yes-or-no trial with success probability $p$, categorical for one draw among $k$ mutually exclusive classes whose probabilities sum to $1$, and binomial for the total number of successes in $n$ independent Bernoulli($p$) trials. A discrete uniform distribution gives equal probability $1/m$ to each of $m$ values, whereas a continuous uniform distribution on $[a,b]$ has constant density $1/(b-a)$ so probabilities are areas over sub-intervals and any single exact value has probability $0$. For independent arrivals at a steady rate $\lambda$, Poisson($\lambda$) models the discrete count in a fixed interval (with mean and variance $\lambda$), and exponential($\lambda$) models the continuous waiting time until the next arrival (with mean $1/\lambda$ and the memoryless property).
