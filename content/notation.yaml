@@ -622,6 +622,12 @@ terms:
       introduced_by: [perplexity, quantization],
     }
   - {
+      id: development-set,
+      label: "Development set",
+      match: ['\bdevelopment[- ]sets?\b', '\bdevelopment data\b'],
+      introduced_by: [perplexity],
+    }
+  - {
       id: held-out-test-text,
       label: "Held-out test text",
       match: ['\bheld[- ]out test text\b', '\btest text is held out\b'],
