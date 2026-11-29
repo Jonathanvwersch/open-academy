@@ -1146,24 +1146,40 @@ function packWeekday(
   const reviewCandidateDetails = candidates
     .map((candidate, index) => ({ candidate, index }))
     .filter(({ candidate }) => candidate.activity.kind === 'review')
-    .map((entry) => {
+    .flatMap((entry) => {
+      const originalExerciseIds = entry.candidate.activity.exerciseIds;
+      const exerciseIds = originalExerciseIds.filter((exerciseId) => {
+        const exercise = content.exercisesById.get(exerciseId);
+        return (
+          !exercise || !multistepReviewDimensions.has(`${exercise.concept}/${exercise.dimension}`)
+        );
+      });
+      if (exerciseIds.length === 0) return [];
+      const keptRatio = exerciseIds.length / originalExerciseIds.length;
+      const candidate =
+        exerciseIds.length === originalExerciseIds.length
+          ? entry.candidate
+          : {
+              ...entry.candidate,
+              activity: {
+                ...entry.candidate.activity,
+                exerciseIds,
+                plannedMinutes: Math.ceil(entry.candidate.activity.plannedMinutes * keptRatio),
+              },
+              adjustedMinutes: Math.ceil(entry.candidate.adjustedMinutes * keptRatio),
+            };
       const dimensions = new Set(
-        entry.candidate.activity.exerciseIds.flatMap((exerciseId) => {
+        candidate.activity.exerciseIds.flatMap((exerciseId) => {
           const dimension = content.exercisesById.get(exerciseId)?.dimension;
           return dimension ? [dimension] : [];
         }),
       );
       const includedCards = state.cards.filter(
         (card) =>
-          card.conceptId === entry.candidate.activity.conceptId &&
+          card.conceptId === candidate.activity.conceptId &&
           dimensions.has(card.dimension) &&
           isDueToday(card.dueAt, now, timezone),
       );
-      const replacedByMultistep =
-        includedCards.length > 0 &&
-        includedCards.every((card) =>
-          multistepReviewDimensions.has(`${card.conceptId}/${card.dimension}`),
-        );
       const earliestDueAt =
         includedCards.length > 0
           ? Math.min(...includedCards.map((card) => Date.parse(card.dueAt)))
@@ -1172,18 +1188,19 @@ function packWeekday(
         includedCards.length > 0
           ? Math.min(...includedCards.map((card) => card.retrievability ?? 0.9))
           : undefined;
-      return {
-        ...entry,
-        replacedByMultistep,
-        earliestDueAt,
-        currentRetrievability,
-        overdue:
-          entry.candidate.remediation === true ||
-          (earliestDueAt !== undefined &&
-            localDateKey(new Date(earliestDueAt), timezone) <= shiftLocalDateKey(localToday, -2)),
-      };
-    })
-    .filter(({ replacedByMultistep }) => !replacedByMultistep);
+      return [
+        {
+          ...entry,
+          candidate,
+          earliestDueAt,
+          currentRetrievability,
+          overdue:
+            entry.candidate.remediation === true ||
+            (earliestDueAt !== undefined &&
+              localDateKey(new Date(earliestDueAt), timezone) <= shiftLocalDateKey(localToday, -2)),
+        },
+      ];
+    });
   const byUrgency = (
     left: (typeof reviewCandidateDetails)[number],
     right: (typeof reviewCandidateDetails)[number],
@@ -1421,7 +1438,6 @@ function packWeekday(
     allReviewDetails.push({
       candidate,
       index: allReviewDetails.length + reviewCandidateDetails.length,
-      replacedByMultistep: false,
       earliestDueAt: undefined,
       currentRetrievability: undefined,
       overdue: false,

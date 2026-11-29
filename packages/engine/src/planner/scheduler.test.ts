@@ -8,6 +8,7 @@ import { parseCourses } from '../course/load.js';
 import type { ContentIndex } from '../course/types.js';
 import { initialMastery } from '../memory/types.js';
 import {
+  buildReviewActivityForConcept,
   explainReviewSelection,
   multistepIdOf,
   planSession,
@@ -216,7 +217,7 @@ it('counts only due cards whose concept and dimension are tested by a multistep 
   expect(plannedMultisteps(content, mismatchedDimensions)).toHaveLength(0);
 });
 
-it('keeps a due review when a multistep covers only another dimension of its concept', () => {
+it('trims a due review to dimensions not tested by a selected multistep', () => {
   const content = parseCourses(fixtureFiles, { validate: true });
   const multistep = content.multisteps[0];
   expect(multistep).toBeDefined();
@@ -229,7 +230,8 @@ it('keeps a due review when a multistep covers only another dimension of its con
     ...baseState,
     cards: [...baseState.cards, { ...derivativesMathCard, dimension: 'conceptual' as const }],
   };
-  const plan = planSession(state, content, new Date('2026-01-01T12:00:00.000Z'), 300);
+  const now = new Date('2026-01-01T12:00:00.000Z');
+  const plan = planSession(state, content, now, 300);
   const review = plan.activities.find(
     (activity) =>
       activity.kind === 'review' &&
@@ -238,9 +240,34 @@ it('keeps a due review when a multistep covers only another dimension of its con
         return exercise?.concept === 'derivatives' && exercise.dimension === 'conceptual';
       }),
   );
+  const fullReview = buildReviewActivityForConcept(
+    state,
+    content,
+    now,
+    'derivatives',
+    state.cards.filter((card) => card.conceptId === 'derivatives'),
+  );
 
   expect(plan.activities.some((activity) => activity.kind === 'multistep')).toBe(true);
   expect(review).toBeDefined();
+  expect(fullReview).toBeDefined();
+  if (review?.kind !== 'review' || fullReview?.kind !== 'review') {
+    throw new Error('Expected reviews for both due derivatives dimensions');
+  }
+  expect(
+    review.exerciseIds.every((id) => content.exercisesById.get(id)?.dimension === 'conceptual'),
+  ).toBe(true);
+  expect(
+    fullReview.exerciseIds.some((id) => content.exercisesById.get(id)?.dimension === 'math'),
+  ).toBe(true);
+  expect(
+    fullReview.exerciseIds.some((id) => content.exercisesById.get(id)?.dimension === 'conceptual'),
+  ).toBe(true);
+  expect(review.plannedMinutes).toBe(
+    Math.ceil(
+      fullReview.plannedMinutes * (review.exerciseIds.length / fullReview.exerciseIds.length),
+    ),
+  );
 });
 
 it('counts multistep minutes against the same review cap as ordinary reviews', () => {
