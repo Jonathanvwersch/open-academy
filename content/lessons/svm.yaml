@@ -4,7 +4,7 @@ objective: |
   **Goal:** use scores and distances to explain how a linear SVM chooses a boundary, and calculate how a soft margin trades width against training violations.
 recap:
   - concept: convex-optimization
-    text: "A convex objective over a convex feasible set has no poor local minima, and Lagrange multipliers turn inequality constraints into a dual optimization problem with complementary slackness."
+    text: "A convex objective over a convex region has no local minimum with a worse value than the global minimum. The squared-weight objective and linear bounds below give an example."
   - concept: logistic-regression
     text: "A classifier can start with a score that multiplies each input by its weight, adds the products, and adds a bias. Logistic regression turns that score into a probability with the sigmoid."
 where_this_fits: |

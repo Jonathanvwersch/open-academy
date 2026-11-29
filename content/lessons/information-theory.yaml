@@ -4,9 +4,9 @@ objective: |
   **Goal:** compute entropy and cross-entropy for small distributions and explain how cross-entropy averages log loss for classification.
 recap:
   - concept: probability-basics
-    text: A distribution lists outcome probabilities between 0 and 1, adding to 1. An expected value is a probability-weighted average. Independent events are events where knowing one happened does not change the chance of the other. Independent chances multiply.
+    text: A distribution gives each outcome a probability. These probabilities sum to 1. An expected value is a probability-weighted average. For two independent events, the chance of both is the product of their chances.
   - concept: derivatives
-    text: "For any base, the logarithm of a product equals the sum of the logarithms: $\\log(ab)=\\log a+\\log b$."
+    text: "For positive numbers $a$ and $b$, the base-two logarithm of their product is the sum of their base-two logarithms, $\\log_2(ab)=\\log_2 a+\\log_2 b$."
 where_this_fits: |
   ### What does information theory measure?
 

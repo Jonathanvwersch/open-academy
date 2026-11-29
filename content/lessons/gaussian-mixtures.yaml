@@ -9,7 +9,7 @@ recap:
   - concept: maximum-likelihood
     text: For independent continuous observations, add the natural logs of their density heights to score a model by log-likelihood.
   - concept: bayes-rule
-    text: To update a group's chance after seeing an observation, multiply its starting chance by the chance of that observation within the group. Divide by the overall chance of the observation.
+    text: For discrete observations, Bayes' rule multiplies the starting chance by the observation's probability in each group, then divides by the total. For continuous scores, we'll use density heights instead of observation probabilities.
 where_this_fits: |
   ### What is a Gaussian mixture?
 

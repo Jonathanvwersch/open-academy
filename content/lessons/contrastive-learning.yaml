@@ -4,9 +4,9 @@ objective: |
   **Goal:** explain how a contrastive loss uses positive and negative pairs to train an encoder without labels, compute the loss for one view, and use a CLIP-style model to classify images by comparing them with text.
 recap:
   - concept: autoencoders
-    text: "An autoencoder is trained to rebuild its own input, so the input is its own target and no labels are needed. Its encoder turns each input into a shorter **latent vector**, also called a representation."
+    text: "An autoencoder learns to rebuild its input without labels. Its encoder turns the input into a **latent vector**, also called a representation."
   - concept: dot-product
-    text: 'The cosine similarity of two vectors is their dot product divided by both lengths, $\cos\theta=\dfrac{u\cdot v}{\|u\|\,\|v\|}$. It runs from $-1$ (opposite directions) through $0$ (perpendicular) to $1$ (same direction), and it ignores how long the vectors are.'
+    text: 'For two nonzero vectors, cosine similarity is their dot product divided by both lengths, $\cos\theta=\dfrac{u\cdot v}{\|u\|\,\|v\|}$. It ranges from $-1$ for opposite directions to $1$ for the same direction.'
   - concept: classification-softmax
     text: 'Softmax turns scores $z_k$ into probabilities $p_k=e^{z_k}/\sum_j e^{z_j}$. Cross-entropy for one example is $-\ln p_y$ for true class $y$. Its gradient with respect to $z_k$ is $p_k-y_k$, where $y_k$ is 1 for the true class and 0 otherwise.'
 where_this_fits: |

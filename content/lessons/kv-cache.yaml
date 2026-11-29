@@ -4,11 +4,11 @@ objective: |
   **Goal:** reuse keys and values while a language model generates text, calculate how much memory they need, and explain when a new prompt can reuse them.
 recap:
   - concept: multi-head-attention
-    text: "Each attention head makes queries, keys and values. A query scores the keys, and softmax turns those scores into weights for mixing the values. Several heads combine their outputs."
+    text: "In standard multi-head attention, each head has its own queries, keys and values. A query scores the keys, and softmax turns those scores into weights for mixing the values."
   - concept: prefill-decode
-    text: "Prefill processes all prompt tokens together, while decode adds one output token at a time; each new token depends on earlier ones."
+    text: "Prefill processes the known prompt, in one pass or in chunks. Ordinary decode keeps extending the reply by feeding each chosen token back into the model."
   - concept: gpu-inference-basics
-    text: "Llama 3 8B has about 8 billion parameters, and at 16-bit precision its weights take about 16 GB of an H100's 80 GB."
+    text: "At 16-bit precision, the weights of Llama 3 8B take about 16 GB. Our H100 SXM has 80 GB of main memory."
 where_this_fits: |
   ### What is a KV cache?
 
