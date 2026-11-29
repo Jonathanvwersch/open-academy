@@ -66,7 +66,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 0.5
-    prompt: "In a network that labels text by topic, the layers of a residual block turn a three-entry feature vector into a two-entry vector. The sum must have two entries and the shortcut must be a learned matrix multiplication. Which matrix shape fits?"
+    prompt: "In a network that labels text by topic, the layers of a residual block turn a three-entry feature vector into a two-entry vector. The shortcut computes $Px$, where $x$ is the three-entry input written as a column vector and $P$ is a learned matrix. The sum must have two entries. What shape must $P$ have?"
     solution: "Each row produces one output entry, so the shortcut needs two rows. Each row takes all three input entries, so it needs three columns."
     options:
       - id: a
