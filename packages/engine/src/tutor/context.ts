@@ -5,7 +5,7 @@ import type {
   TutorPrompt,
   TutorTurn,
 } from '../api/tutor.js';
-import { buildCoursePayload } from '../course/course-payload.js';
+import { buildCoursePayload } from '../course/course-payload-build.js';
 import { onScreenOptions } from '../course/option-order.js';
 import { serializedOptionOrder } from '../course/serialize.js';
 import { instantiateExercise, isTemplate } from '../course/templates.js';

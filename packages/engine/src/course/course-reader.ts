@@ -4,7 +4,7 @@ import { activeSessionForDate, recoverReviewActivities } from '../planner/sessio
 import type { Enrollment, Settings } from '../store/core-store.js';
 import type { CourseStore } from '../store/course-store.js';
 import type { Session } from '../store/session-store.js';
-import type { buildCoursePayload } from './course-payload.js';
+import type { buildCoursePayload } from './course-payload-build.js';
 import { studyCourseIds } from './study-set.js';
 import type { ContentIndex } from './types.js';
 

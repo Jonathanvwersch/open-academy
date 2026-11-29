@@ -54,11 +54,8 @@ import { quizOffer } from '../quizzes/quiz-offer.js';
 import type { CourseStore } from '../store/course-store.js';
 import type { LessonProblem } from '../store/lesson-store.js';
 import type { Activity } from '../store/session-store.js';
-import {
-  buildCoursePayload,
-  courseTopicState,
-  placedOutConceptsFromGrants,
-} from './course-payload.js';
+import { courseTopicState, placedOutConceptsFromGrants } from './course-payload.js';
+import { buildCoursePayload } from './course-payload-build.js';
 import { CourseReader, type CourseReadInput } from './course-reader.js';
 import { replanSessionActivities } from './progress-commands.js';
 

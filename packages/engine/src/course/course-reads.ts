@@ -7,12 +7,12 @@ import { effectiveFocusSubjectId } from '../planner/scheduler.js';
 import type { CourseStore } from '../store/course-store.js';
 import { orderCourseIdsBySubject } from './course-order.js';
 import {
-  buildCoursePayload,
   courseQueueStatus,
   courseTopicState,
   placedOutConceptsFromGrants,
   suggestedNextCourses,
 } from './course-payload.js';
+import { buildCoursePayload } from './course-payload-build.js';
 import { CourseReader, type CourseReadInput } from './course-reader.js';
 import { subjectForCourse } from './index.js';
 
