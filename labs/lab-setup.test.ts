@@ -27,3 +27,26 @@ for (const [project, implementation] of [
     }
   });
 }
+
+test('image-classifier setup preserves the existing classifier submission file', () => {
+  const directory = mkdtempSync(join(tmpdir(), 'academy-lab-setup-'));
+  try {
+    cpSync(resolve('labs/image-classifier/setup.py'), join(directory, 'setup.py'));
+    cpSync(resolve('labs/image-classifier/starter'), join(directory, 'starter'), {
+      recursive: true,
+    });
+    const setup = join(directory, 'setup.py');
+    const work = join(directory, 'work', 'classifier.py');
+    execFileSync('python3', [setup]);
+    expect(readFileSync(work, 'utf8')).toBe(
+      readFileSync(resolve('labs/image-classifier/starter/classifier.py'), 'utf8'),
+    );
+    writeFileSync(work, '# My completed implementation\n');
+    expect(() => execFileSync('python3', [setup], { stdio: 'pipe' })).toThrow(
+      'Refusing to overwrite',
+    );
+    expect(readFileSync(work, 'utf8')).toBe('# My completed implementation\n');
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});

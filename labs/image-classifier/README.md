@@ -1,115 +1,154 @@
 # Image classifier
 
-Train a small CNN on noisy bars, diagnose overfitting, then compare regularisation.
-The project page contains the step-by-step tasks. All images are generated locally.
-No pretrained weights, external datasets, GPU or network access are needed to verify.
+Write a small CNN in NumPy, train it on noisy bars, and measure how regularisation
+changes its validation curve. NumPy handles arrays and arithmetic. You write
+the forward and backward passes, binary cross-entropy and Adam yourself.
+Every image is generated locally. Verification runs on a laptop CPU.
 
 ## Setup
 
-Use Python 3.12 on macOS, Linux or Windows. The standard PyPI dependency works on
-Apple Silicon Macs:
+Use Python 3.12 on macOS, Linux or Windows. From the repository root:
 
 ```bash
 python3 -m pip install -r labs/image-classifier/requirements.txt
 python3 labs/image-classifier/setup.py
-```
-
-Setup copies the starter into `work/classifier.py`. It refuses to overwrite existing
-work. Edit that file, then run from the repository root:
-
-```bash
 python3 labs/verify.py image-classifier
 ```
 
-All models, tensors and shuffled indices use `device="cpu"`. The lab never selects
-CUDA or MPS. Verification uses one CPU thread and normally takes a few seconds.
-Installation needs internet access once. On Linux, a smaller CPU-only wheel is an
-optional alternative to the standard PyPI installation:
+Setup copies the starter to `work/classifier.py` and preserves existing work.
+If you used the earlier PyTorch starter, move your existing `work/classifier.py`
+to `work/classifier-pytorch.py` before rerunning setup to get the NumPy starter.
+Fill the TODOs in that file and rerun the verifier as you go. After installation
+the lab works offline. Use NumPy arrays, indexing, reductions and matrix products
+to implement the algorithms; leave convolution routines and ML libraries out.
 
-```bash
-python3 -m pip install 'torch>=2.2,<3' --index-url https://download.pytorch.org/whl/cpu
+## Data and public functions
+
+`data.py` supplies three independently generated, balanced splits: 96 training,
+400 validation and 400 test images. Images are float32 arrays of shape
+`(N, 1, 12, 12)`; targets are float32 arrays of shape `(N,)`. Class 0
+starts as horizontal bars, and class 1 starts as vertical bars. Each bar is two
+pixels wide and adds 0.8 to a background of Gaussian noise with standard deviation
+0.5. The generator flips one eighth of the labels within each original class.
+These annotation errors preserve class balance.
+
+- `normalize(train, validation, test)`: Compute a scalar mean and population
+  variance from training pixels. Clamp the standard deviation to at least
+  `1e-6`. Scale all three splits with those same values and return three new
+  arrays in the original order.
+- `build_model(seed)`: Use the starter's independent initialization and dropout
+  generators. Initialize the arrays below, then return `CNN(params, dropout_rng)`.
+- `train_epoch(model, x, y, optimizer, batch_size, seed)`: Finish the supplied
+  mini-batch loop. Enable training and cache recording, compute the mean loss
+  gradient, call the model's backward pass, and pass fresh gradients to
+  `optimizer.step(grads)`. Keep the final partial batch; zero images means zero
+  updates.
+- `evaluate(model, x, y)`: Return mean loss and accuracy as Python numbers for
+  nonempty inputs, using logit threshold zero. The starter scores in batches of
+  up to 32. Fix the planted flags so evaluation leaves weights and the dropout
+  stream unchanged.
+- `choose_checkpoint(records)`: Return the index of the first minimum
+  `validation_loss`. Raise `ValueError` if there are no records.
+
+## CNN shapes and backward caches
+
+```text
+(N, 1, 12, 12) -> convolution + ReLU -> (N, 8, 12, 12)
+               -> max pool           -> (N, 8,  6,  6)
+               -> flatten + dropout  -> (N, 288)
+               -> affine             -> (N, 1) raw logits
 ```
 
-## Data and contracts
+| `model.params` key | Float32 shape  | Initialization                                   |
+| ------------------ | -------------- | ------------------------------------------------ |
+| `kernel`           | `(8, 1, 3, 3)` | Gaussian with standard deviation `sqrt(2 / 9)`   |
+| `conv_bias`        | `(8,)`         | zeros                                            |
+| `dense`            | `(288, 1)`     | Gaussian with standard deviation `sqrt(1 / 288)` |
+| `dense_bias`       | `(1,)`         | zeros                                            |
 
-`data.py` uses seed 2026 and returns three independent balanced splits of sizes
-96, 400 and 400. Images are float32 tensors shaped `(N, 1, 12, 12)`. Targets are
-float32 tensors shaped `(N,)`. Class 0 is a horizontal bar; class 1 is vertical.
-Each bar has width two, random position and adds 0.8 to a background of Gaussian
-noise with standard deviation 0.5. These synthetic pixel intensities are unbounded.
-After drawing each split, the generator reverses one eighth of the labels, choosing
-equal numbers from each class. This models annotation mistakes and keeps target
-classes balanced. There are no augmented copies shared between splits.
+- **Convolution:** `conv_forward` takes `(N, C, H, W)`, a kernel of shape
+  `(F, C, 3, 3)` and a bias of shape `(F,)`. Zero-pad by one pixel on each
+  side. Gather nine offsets with slices and match each offset to the
+  corresponding kernel entry in its original order. A patch matrix of shape
+  `(N * H * W, 9 * C)` times a weight matrix of shape `(9 * C, F)` gives
+  the outputs for all positions and filters. Cache what you need for
+  `conv_backward(dout, cache)` to return `(dx, dkernel, dbias)`. Use transpose
+  products for the patch and weight derivatives, sum over positions for bias,
+  and add overlapping contributions back into the padded input before cropping.
+- **Pooling:** `pool_forward` takes `(N, C, H, W)` with even spatial dimensions
+  and returns maxima over disjoint 2×2 windows with stride 2. In a tie, the first
+  entry in row-major order wins. Cache the input shape and winners.
+  `pool_backward(dout, cache)` scatters each output gradient to its winner.
+- **Composition:** `CNN.forward(x, training=..., record_grads=...)` returns
+  `(logits, cache)`. Between flattening and the affine layer, apply inverted
+  dropout during training when `model.dropout > 0`: multiply retained features
+  by `1 / (1 - model.dropout)`. Draw masks from `model.dropout_rng` and keep the
+  same scaled mask for backward. Save the layer caches, ReLU mask, pooled shape
+  and post-dropout features as needed. The three forward functions return
+  `None` in place of a cache when `record_grads=False`.
+- **Backward:** `CNN.backward(dlogits, cache)` takes `(N, 1)` upstream
+  gradients and returns fresh arrays keyed like `model.params`. Work in reverse
+  order: affine, dropout, reshape, pool, ReLU and convolution. ReLU passes the
+  gradient where its input was positive.
 
-- `normalize(train, validation, test)` returns new scaled tensors. Fit one scalar
-  mean and population standard deviation on training pixels. Clamp the standard
-  deviation at `1e-6`. Reuse the same values on validation and test pixels.
-- `build_model(seed)` returns a seeded CNN with one raw logit per image. The
-  starter specifies each layer, so you can focus on tensor shapes and training.
-  Return the model on CPU. The runner sets dropout probability for each experiment.
-- `train_epoch(model, x, y, optimizer, batch_size, seed)` updates the supplied
-  model once per shuffled mini-batch. Clear gradients each time. Use mean binary
-  cross-entropy on logits. A final partial batch still gets an update. An empty
-  batch collection needs no updates.
-- `evaluate(model, x, y)` returns `(loss, accuracy)` as Python numbers for nonempty
-  inputs. Disable dropout and gradient recording. Use threshold zero on logits.
-  Training re-enables dropout at the next epoch.
-- `choose_checkpoint(records)` returns the index of the first smallest
-  `validation_loss`. Raise `ValueError` on empty input. Records include training
-  loss, but only validation loss chooses a checkpoint.
+Use float32 batches for the experiment and preserve input precision in layer
+arithmetic: the verifier uses small float64 fixtures and central finite
+differences to check your gradients, including the composed CNN with a fixed
+dropout mask.
 
-`experiment.py` supplies Adam, checkpoint copies and final test evaluation. The
-baseline uses weight decay 0 and dropout 0. The regularised run uses weight decay
-0.1 and dropout 0.25. Both use initialization seed 7 and the same shuffled
-mini-batches. Each trains for 100 epochs at learning rate 0.01, batch size 32.
-The selected checkpoint across all 200 records is restored before one test score.
-This comparison measures the combined effect of weight decay and dropout. To
-separate their effects, try the follow-up experiment on the project page.
-Changing test scores must never influence checkpoint selection.
+## Loss and optimizer
+
+`binary_loss(logits, y)` takes two shape-`(N,)` arrays. For a positive
+target use `logaddexp(0, -logit)`; for a negative target use
+`logaddexp(0, logit)`. Average over images. The gradient is
+`(sigmoid(logits) - y) / N`. Use a stable sigmoid, for example
+`exp(-logaddexp(0, -logits))`.
+
+The starter allocates `Adam` state. In `step(grads)`, increment the shared step
+counter once. For each parameter, add `weight_decay * param` to its gradient
+before updating the moments. Update `m` and `v` with exponential averages of
+that gradient and its square, using `beta1=0.9` and `beta2=0.999`. Divide each
+moment by its bias factor `1 - beta**t`, then subtract
+`lr * m_hat / (sqrt(v_hat) + eps)` from the parameter in place.
 
 ## Debug and compare
 
-The starter has a planted error in `evaluate`. After filling the other TODOs,
-look at `test_evaluation_mode`. Fix the mode and gradient behavior, then verify
-that repeated evaluation agrees. Explain the symptom and fix in `work/notes.md`.
+In `evaluate`, `training` controls dropout and `record_grads` controls whether
+the forward pass saves a backward cache. Fix both flags and explain why
+changing only cache recording still leaves validation scores random. Record the
+symptom, cause and fix in `work/notes.md`.
 
-The verifier writes `work/history.json` alongside `work/results.json`. Compare
-training and validation loss for both settings in a small plot or table. Record
-each setting's best validation epoch and loss in your notes, along with its final
-training and validation losses. The baseline fits the small training sample and
-its incorrect labels. Its training loss keeps falling after the validation minimum,
-while validation loss rises. Explain why this shows overfitting. For each run,
-subtract its best validation loss from its final validation loss. The regularised
-run has a much smaller rise. Divide its rise by the baseline rise and record this
-ratio. Compare the best validation losses too, then select the checkpoint with
-the lowest validation loss across both runs. Notes and plots are for your own review;
-the automated checks require the overfitting pattern and regularisation benefit.
+`experiment.py` supplies checkpoint copies and final test scoring. It calls
+your Adam class for both settings. The baseline uses weight decay 0 and dropout
+0; the regularised run uses weight decay 0.1 and dropout 0.25. Both start with
+the same weights and batch order. Each trains for 100 epochs at learning rate
+0.01 and batch size 32. The runner restores the checkpoint you choose from both
+runs and scores the test set once.
 
-Upload `work/results.json` on the project page. The verifier exits nonzero on a
-failed check and still writes JSON with helpful messages. It checks normalization,
-architecture, updates, evaluation, checkpoint selection, the controlled comparison
-and held-out performance. The accuracy thresholds are above 0.74 on validation and
-above 0.65 on test; test loss must be below 0.65. The baseline's final validation
-loss must exceed its minimum by more than 0.15, with training loss falling by more
-than half after that minimum. The metric `overfit_rise_ratio` divides the regularised
-rise by the baseline rise and must be below 0.30. There is no minimum improvement
-required in the best validation loss. Either run can supply the selected checkpoint.
+Use `work/history.json` to plot or tabulate both runs. Record their best
+validation epochs and losses, and their final training and validation losses.
+Explain why training loss can fall while validation loss rises. For each run,
+subtract the best validation loss from the final validation loss. Divide the
+regularised rise by the baseline rise and compare the two best validation
+losses. Explain how the results guided checkpoint selection.
 
-These limits have margin across initialization and batch-order seeds 1, 7, 19, 42
-and 91 on CPU. Different PyTorch releases and CPU platforms can produce small
-numerical differences, so the checker focuses on the large reduction in validation
-loss rise. It does not require one regularisation setting to win checkpoint selection.
+Upload `work/results.json` on the project page. The seven checks cover
+normalization, CNN shapes and derivatives, mini-batch updates, evaluation,
+checkpoint selection, regularisation and held-out accuracy. The baseline's
+validation loss must rise by more than 0.15 while training loss falls by more
+than half after the validation minimum. The regularised rise must be less than
+30% of the baseline rise. Validation accuracy must exceed 0.74, test accuracy
+must exceed 0.65, and test loss must be below 0.65.
 
-## Reference and checker proof
+## Reference
 
-`_solution/classifier.py` is a complete reference. Try the tasks before reading it.
-`_solution/buggy.py` keeps the evaluation bug while implementing everything else.
-The TypeScript tests run the reference, untouched starter and buggy variant. You
-can choose an implementation and output path explicitly:
+Try the tasks before reading `_solution/classifier.py`. The TypeScript tests run
+the reference, untouched starter and a reference variant with the evaluation
+bug. To run the reference directly through the dispatcher:
 
 ```bash
 python3 labs/verify.py image-classifier --implementation labs/image-classifier/_solution/classifier.py
 ```
 
-`--seed` changes model initialization and batch ordering for reference robustness
-checks. Dataset seed stays fixed so the split stays comparable.
+`--seed` changes model initialization, dropout and batch ordering. The dataset
+seed stays fixed so the splits stay comparable.
