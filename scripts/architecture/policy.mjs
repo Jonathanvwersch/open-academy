@@ -73,10 +73,6 @@ export const cliBuiltins = new Set([
 export const simulatorBuiltins = new Set(['node:fs/promises', 'node:path', 'node:url']);
 
 export const sourceLineAllowlist = {
-  'apps/api/src/db/learner-store.ts': {
-    max: 1520,
-    reason: 'Learner-store queries share transactional state and query-budget constraints.',
-  },
   'apps/api/src/db/schema.ts': {
     max: 726,
     reason: 'Drizzle schemas and relations stay together for migration tooling.',
