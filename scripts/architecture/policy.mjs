@@ -137,10 +137,6 @@ export const sourceLineAllowlist = {
     max: 1950,
     reason: 'The learner-store contract suite remains untouched for PR C.',
   },
-  'packages/engine/src/store/memory-store.ts': {
-    max: 1763,
-    reason: 'Memory-store operations share transaction-backed state and serialization.',
-  },
   'tests/e2e/app-sidebar.spec.ts': {
     max: 1183,
     reason: 'Large end-to-end specifications remain untouched for PR C.',

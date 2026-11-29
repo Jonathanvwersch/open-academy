@@ -5,7 +5,8 @@ import {
   setImplicitRepetitionTrace,
 } from '../memory/mastery-service.js';
 import { localDateKey } from '../progress/xp.js';
-import { type MemoryLearnerStore, memoryStore } from '../store/memory-store.js';
+import { memoryStore } from '../store/memory-store.js';
+import type { MemoryLearnerStore } from '../store/memory-store-state.js';
 import type { SimulatorAudit, SimulatorFixtures } from './audit.js';
 import {
   type ApiResult,
