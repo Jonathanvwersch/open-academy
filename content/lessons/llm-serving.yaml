@@ -475,7 +475,7 @@ knowledge_points:
       - If both token waits are acceptable, raise throughput with bigger batches or more replicas.
       - If every token gap is too long, try tensor parallelism.
       - If long prompts cause spikes, try chunks or separate prefill GPUs.
-      - If the weights don't fit, split them with tensor or expert parallelism.
+      - If the weights don't fit, use tensor parallelism, or consider expert parallelism if the model has a mixture of experts.
     worked: |
       Suppose the chat assistant promises every user an ITL of at most 10 ms, and prompts of 2,000 tokens arrive often while 32 users are decoding. Let's find a chunk size for chunked prefill that keeps that promise on one H100.
 
