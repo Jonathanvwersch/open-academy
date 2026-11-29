@@ -216,6 +216,7 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, implementation, transfer]
     prereqs: [{ id: linear-regression }, { id: gradient-descent }]
+    encompassings: [{ id: linear-regression, weight: 0.13 }, { id: gradient-descent, weight: 0.02 }]
     objectives:
       - {
           text: "Explain what scaling, one-hot encoding and polynomial features change",
