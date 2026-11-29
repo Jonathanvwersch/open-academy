@@ -118,7 +118,7 @@ knowledge_points:
 
       So far we fitted one weight by trying values, but a real model has several measurements, each with its own weight, and thousands of sales. So what does a computer need to find all those weights by itself?
 
-      First, it needs each house written as numbers. Take a house with an area of 120 m², 3 bedrooms and an age of 20 years. Count area in groups of ten square metres to keep the arithmetic small. There are 12 such groups in 120 m², so we write the list $(12,3,20)$ in area, bedrooms and age order.
+      A **vector** is an ordered list of numbers. To describe a house of 120 m² with 3 bedrooms and an age of 20 years, put area first, then bedrooms, then age. Count area in tens of square metres to keep the arithmetic small: 120 m² is 12 tens, so the vector is $(12,3,20)$.
 
       ### Multiply each measurement by its weight
 
