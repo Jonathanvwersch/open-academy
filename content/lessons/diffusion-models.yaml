@@ -8,9 +8,9 @@ recap:
 where_this_fits: |
   ### What is a diffusion model?
 
-  A **diffusion model** is a generative model that creates new data examples (such as images or audio) resembling a training set. It is built from two sequences of **random vectors** (lists of random numbers, one per pixel or feature) of the same size as the data. A fixed forward process gradually adds Gaussian noise until only standard Gaussian noise remains, and a learned reverse process removes noise one step at a time to turn fresh noise into a new example.
+  A **diffusion model** is a generative model that creates new data examples (such as images or audio) resembling a training set. It uses two sequences of **random vectors** (lists of random numbers, one per pixel or feature) matching the data size: a fixed forward process gradually adds Gaussian noise until pure standard Gaussian noise remains, and a learned reverse process removes noise step by step to turn fresh noise into a new example.
 
-  Generating a detailed image from pure noise in one single pass is hard because a single network has to invent every coarse shape and fine texture at once. Diffusion models break that hard problem into hundreds of tiny denoising steps that each remove a small amount of Gaussian noise.
+  Generating a detailed image from pure noise in one pass is hard because one network must invent every coarse shape and fine texture at once. Diffusion models split that problem into hundreds of tiny denoising steps.
 knowledge_points:
   - id: diff-forward-process
     key_prereqs: [gaussian-distribution, vectors, probability-basics]
