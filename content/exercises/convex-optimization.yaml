@@ -1,0 +1,1027 @@
+concept: convex-optimization
+exercises:
+  # Step 1: convex functions
+  - id: co-convex-function-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 1
+    prompt: "What does it mean for a function $f$ of one input to be convex?"
+    options:
+      - id: a
+        text: "Every straight line joining two points on its graph lies on or above the graph between them."
+        correct: true
+        feedback: "That is the chord definition of a convex function."
+      - id: b
+        text: "Every straight line joining two points on its graph lies on or below the graph between them."
+        correct: false
+        category: misunderstood_definition
+        feedback: "Chords on or below the graph describe a concave function, such as $-x^2$."
+      - id: c
+        text: "Its graph rises from left to right, so its slope is positive at every input."
+        correct: false
+        category: misunderstood_definition
+        feedback: "Convexity is about bending upwards, not rising. The convex function $x^2$ falls for negative $x$."
+      - id: d
+        text: "Its graph has at least one point where the slope is exactly zero."
+        correct: false
+        category: misunderstood_definition
+        feedback: "A zero slope is not required: $e^x$ is convex and its slope is never zero."
+    solution: "A function is convex when, for any two inputs, the chord between their graph points is never below the graph."
+  - id: co-convex-self-explain
+    lesson_only: true
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 2
+    prompt: "In the worked example, why was one failing chord, from $x=-2$ to $y=0$, enough to show that $x^3$ is not convex?"
+    options:
+      - id: a
+        text: "Convexity needs the chord inequality for every pair of inputs, so a single pair that breaks it rules convexity out."
+        correct: true
+        feedback: "The definition says every chord passes, so one failure is a counterexample."
+      - id: b
+        text: "The chord ran from a negative height to zero, and a convex function can never take negative values."
+        correct: false
+        category: misunderstood_definition
+        feedback: "Convex functions can be negative, such as $x^2-4$. The test compares the curve with the chord, not with zero."
+      - id: c
+        text: "The chord lay above the curve at the midpoint, which is the opposite of what a convex function needs."
+        correct: false
+        category: misunderstood_definition
+        feedback: "In the example the chord, at $-4$, was below the curve, at $-1$. A convex function needs the chord on or above."
+      - id: d
+        text: "Any function with a chord that passes would be convex, so one chord decides the answer either way."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "One passing chord proves nothing, because convexity needs all chords to pass."
+    solution: "The definition must hold for every pair of inputs and every $\\theta$. One pair where the curve is above the chord breaks it."
+  - id: co-chord-gap-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "For $f(x)=x^2$, draw the chord between the graph points at the inputs $x={{=a}}$ and $y={{=b}}$. At the midpoint input $\\tfrac{x+y}{2}$, how far is the chord above the curve?"
+    params:
+      a: { min: -3, max: -1, step: 1 }
+      b: { min: 4, max: 6, step: 1 }
+    answer_expr: (a^2 + b^2) / 2 - ((a + b) / 2)^2
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer_expr: (a^2 + b^2) / 2
+        category: math_error
+        feedback: "That is the chord's height. Subtract the curve's height at the midpoint."
+      - answer_expr: ((a + b) / 2)^2
+        category: math_error
+        feedback: "That is the curve's height at the midpoint. The chord's height is the average of the two end heights."
+    solution: "The chord's height is $\\tfrac12(({{=a}})^2+{{=b}}^2)={{=(a^2+b^2)/2}}$, and the curve's height at the midpoint ${{=(a+b)/2}}$ is ${{=((a+b)/2)^2}}$. The gap is ${{=(a^2+b^2)/2-((a+b)/2)^2}}$."
+  - id: co-second-derivative-value
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A model with one weight $w$ has the loss $L(w)=w^4-6w^2$. Find the second derivative $L''(0)$."
+    answer: -12
+    tolerance: { abs: 0.001 }
+    hints: ["Differentiate once with the power rule, then differentiate the result again."]
+    solution: "$L'(w)=4w^3-12w$ and $L''(w)=12w^2-12$, so $L''(0)=-12$. It is negative, so this loss is not convex."
+  - id: co-concave-misconception
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A learner says $f(x)=-x^2$ is convex because its second derivative, $-2$, is the same at every input. What is the right conclusion?"
+    options:
+      - id: a
+        text: "It is not convex: $f''(x)=-2$ is negative, so its chords lie below the graph and it is concave."
+        correct: true
+        feedback: "The test needs $f''(x)\\ge0$. A negative constant means the slope always falls."
+      - id: b
+        text: "It is convex: a second derivative that never changes means the curve bends the same way everywhere."
+        correct: false
+        category: misunderstood_definition
+        feedback: "Bending the same way everywhere is not enough. The bend must be upwards, which needs $f''(x)\\ge0$."
+      - id: c
+        text: "It is convex: it has exactly one point with zero slope, at $x=0$, so it has one optimum."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The point at $x=0$ is a top, not a bottom. One flat point does not make a function convex."
+      - id: d
+        text: "We can't tell, because the second-derivative test only works for functions with positive values."
+        correct: false
+        category: misunderstood_definition
+        feedback: "The test works for any function of one input whose second derivative exists, whatever the sign of its values."
+    solution: "$f''(x)=-2<0$, so $f$ fails the test. Its chords lie below the graph, so $-x^2$ is concave, and its negative $x^2$ is convex."
+  - id: co-sum-of-losses
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A model with one weight $w$ is trained on the loss $L(w)=0.5w^2+(w-3)^2$: a squared error plus a penalty on the size of the weight. Is $L$ convex?"
+    options:
+      - id: a
+        text: "Yes, because both terms are convex and they are added with weights $1$ and $0.5$, which are not negative."
+        correct: true
+        feedback: "A sum of convex functions with weights of $0$ or more is convex."
+      - id: b
+        text: "No, because adding two bowls with different lowest points makes a curve with two dips."
+        correct: false
+        category: misunderstood_definition
+        feedback: "Adding convex functions keeps every chord above the graph, so the sum is still one bowl."
+      - id: c
+        text: "Only if both terms have their lowest point at the same weight $w$."
+        correct: false
+        category: misunderstood_definition
+        feedback: "The terms' lowest points don't need to match. Any sum of convex terms with weights of $0$ or more is convex."
+      - id: d
+        text: "We can't tell without checking every chord of $L$ one by one."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The sum rule, or the second derivative $L''(w)=3\\ge0$, settles it without checking chords."
+    solution: "$(w-3)^2$ and $w^2$ are convex, and adding them with weights $1$ and $0.5$ keeps the sum convex. Indeed $L''(w)=2+1=3\\ge0$."
+  - id: co-which-not-convex
+    dimension: math
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "Each function below is a candidate loss for a model with one weight $w$, allowed to be any real number. Which loss has a chord that dips below its graph somewhere?"
+    options:
+      - id: a
+        text: "$w^3-3w$"
+        correct: true
+        feedback: "Its second derivative is $6w$, which is negative for $w<0$."
+      - id: b
+        text: "$e^w$"
+        correct: false
+        category: math_error
+        feedback: "The second derivative of $e^w$ is $e^w$, which is always positive."
+      - id: c
+        text: "$(w-1)^2+3$"
+        correct: false
+        category: math_error
+        feedback: "Its second derivative is $2$, which is never negative. Adding $3$ only shifts it up."
+      - id: d
+        text: "$w^4$"
+        correct: false
+        category: math_error
+        feedback: "Its second derivative is $12w^2$, which is never negative, even though it is $0$ at $w=0$."
+    solution: "For $w^3-3w$, $f''(w)=6w$, which is negative for $w<0$. The others have second derivatives that are never negative."
+  - id: co-cache-cost
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: "A web service sizes its cache at $n$ gigabytes, for $n>0$. Its daily cost is $C(n)=n+\\dfrac{100}{n}$: memory costs $n$, and slow cache misses cost $\\dfrac{100}{n}$. Find $C''(5)$."
+    answer: 1.6
+    tolerance: { abs: 0.001 }
+    hints:
+      [
+        "Write $\\dfrac{100}{n}$ as $100n^{-1}$ and use the power rule twice; it works for negative powers.",
+      ]
+    solution: "$C'(n)=1-100n^{-2}$ and $C''(n)=200n^{-3}$, so $C''(5)=200/125=1.6$. Since $C''(n)>0$ for every $n>0$, the cost is convex on $n>0$."
+  # Step 2: zero slope is the global minimum
+  - id: co-global-minimum-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 1
+    prompt: "A differentiable convex function $f$ has zero gradient at the point $\\mathbf x$. What can you conclude?"
+    options:
+      - id: a
+        text: "No input gives a lower value than $f(\\mathbf x)$, so $\\mathbf x$ is a global minimum."
+        correct: true
+        feedback: "The tangent at $\\mathbf x$ is flat and lies below the graph, so nothing is lower."
+      - id: b
+        text: "$\\mathbf x$ is lower than nearby points, but another dip elsewhere might be lower."
+        correct: false
+        category: misunderstood_definition
+        feedback: "That can happen on a general loss, but a convex function has no separate, lower dip."
+      - id: c
+        text: "$\\mathbf x$ could be a top or a bottom, so you must compare nearby values."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "A convex function's tangents lie below its graph, so a flat point cannot be a top."
+      - id: d
+        text: "Nothing, until you also check that the second derivative is positive at $\\mathbf x$."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Convexity already guarantees the answer; no extra test at $\\mathbf x$ is needed."
+    solution: "For convex $f$, $f(\\mathbf y)\\ge f(\\mathbf x)+\\nabla f(\\mathbf x)\\cdot(\\mathbf y-\\mathbf x)=f(\\mathbf x)$ when the gradient is zero, so $\\mathbf x$ is a global minimum."
+  - id: co-global-self-explain
+    lesson_only: true
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 2
+    prompt: "In the worked example, the loss $L(w)=w^2+(w-4)^2$ had zero slope at $w=2$. Why could we stop there without checking other weights?"
+    options:
+      - id: a
+        text: "$L$ is convex, so its flat tangent at $w=2$ lies below the whole graph, and no weight gives a loss below $8$."
+        correct: true
+        feedback: "Convexity turns a zero slope into a guarantee about every other weight."
+      - id: b
+        text: "The equation $4w-8=0$ had only one solution, and one flat point is always the lowest point."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "One flat point is not enough on its own: $w^3$ has one flat point and no lowest value. Convexity is what makes it safe."
+      - id: c
+        text: "$L(2)=8$ was lower than $L(0)=16$, and comparing with one other weight is enough."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Beating one other weight doesn't rule out a lower weight somewhere else."
+      - id: d
+        text: "The penalty $w^2$ pulls the weight towards $0$, so the answer had to lie between $0$ and $4$."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "That narrows the range but doesn't show $w=2$ is the lowest point within it."
+    solution: "Because $L$ is convex, the tangent at any point lies below the graph. At $w=2$ that tangent is flat at height $8$, so $L(w)\\ge8$ everywhere."
+  - id: co-tangent-value-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "For $f(x)=x^2$, take the tangent line at the input $x={{=a}}$. What height does this tangent line give at the input ${{=b}}$?"
+    params:
+      a: { min: 1, max: 3, step: 1 }
+      b: { min: -3, max: -1, step: 1 }
+    answer_expr: a^2 + 2 * a * (b - a)
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer_expr: b^2
+        category: misunderstood_definition
+        feedback: "That is the curve's height at ${{=b}}$. The tangent line is $f({{=a}})+f'({{=a}})(x-{{=a}})$."
+      - answer_expr: a^2 + 2 * a * b
+        category: math_error
+        feedback: "Multiply the slope by the change in input, ${{=b}}-{{=a}}$, not by ${{=b}}$."
+    solution: "The tangent is $f({{=a}})+f'({{=a}})(x-{{=a}})$ with $f({{=a}})={{=a^2}}$ and $f'({{=a}})={{=2*a}}$. At ${{=b}}$ it gives ${{=a^2+2*a*(b-a)}}$, below the curve's ${{=b^2}}$."
+  - id: co-penalty-minimiser-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A model with one weight $w$ has the convex loss $L(w)=2w^2+(w-{{=t}})^2$. Which weight $w$ gives the lowest loss?"
+    params:
+      t: { min: 3, max: 15, step: 3 }
+    answer_expr: t / 3
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer_expr: t
+        category: incorrect_reasoning
+        feedback: "That minimises the squared error alone. The penalty $2w^2$ also has a slope."
+      - answer_expr: t / 2
+        category: math_error
+        feedback: "The slope of $2w^2$ is $4w$, not $2w$."
+    solution: "$L'(w)=2(w-{{=t}})+4w=6w-{{=2*t}}$. Setting it to zero gives $w={{=t/3}}$, the global minimum because $L$ is convex."
+  - id: co-two-weight-minimum
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    prompt: "A model with two weights $w_1$ and $w_2$ has the convex loss $L(w_1,w_2)=w_1^2+2w_2^2-4w_1+4w_2$. What is the lowest value $L$ can take?"
+    answer: -6
+    tolerance: { abs: 0.001 }
+    hints: ["Find the gradient and set both components to zero."]
+    solution: "$\\nabla L=(2w_1-4,\\;4w_2+4)$ is zero at $(2,-1)$. Because $L$ is convex this is the global minimum, $L(2,-1)=4+2-8-4=-6$."
+  - id: co-local-not-global
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A model with one weight $w$ is trained by stepping downhill on its loss $L(w)=w^4-4w^2+w$ until it reaches a weight where $L'(w)=0$. A teammate says this must be the lowest possible loss. What is wrong with that claim?"
+    options:
+      - id: a
+        text: "$L$ is not convex, since $L''(w)=12w^2-8$ is negative near $w=0$, so a flat point need not be the global minimum."
+        correct: true
+        feedback: "Zero slope only guarantees the lowest point on a convex function."
+      - id: b
+        text: "Nothing is wrong: a point with zero slope on any differentiable loss is its lowest point."
+        correct: false
+        category: misunderstood_definition
+        feedback: "On a nonconvex loss a flat point can be a top or a higher dip."
+      - id: c
+        text: "Downhill steps never reach zero slope exactly, so the claim only fails because of rounding."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Even an exactly flat point can be a higher dip when the loss isn't convex."
+      - id: d
+        text: "The loss has a $+w$ term, and linear terms stop zero slope from meaning anything."
+        correct: false
+        category: misunderstood_definition
+        feedback: "Linear terms are convex. The problem is the $-4w^2$ term, which makes $L''$ negative near $0$."
+    solution: "$L''(w)=12w^2-8<0$ near $w=0$, so $L$ is not convex. It has two dips, and a flat point in the higher one is not the global minimum."
+  - id: co-tangent-lower-bound
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: "A recommender model has two weights. Its loss $L$ is convex and differentiable. At the weights $(1,1)$, $L(1,1)=5$ and the gradient is $\\nabla L(1,1)=(2,-1)$. What is the largest number that $L(3,2)$ is guaranteed to be at least?"
+    answer: 8
+    tolerance: { abs: 0.001 }
+    hints:
+      [
+        "For a convex differentiable $L$, $L(\\mathbf y)\\ge L(\\mathbf x)+\\nabla L(\\mathbf x)\\cdot(\\mathbf y-\\mathbf x)$.",
+      ]
+    solution: "The change is $(3,2)-(1,1)=(2,1)$, and $\\nabla L\\cdot(2,1)=4-1=3$. So $L(3,2)\\ge5+3=8$."
+  # Step 3: equality constraints
+  - id: co-equality-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 1
+    prompt: "A differentiable function $f$ is minimised over the points where $h(\\mathbf x)=0$, and $\\nabla h$ is not zero there. At the best point, how are $\\nabla f$ and $\\nabla h$ related?"
+    options:
+      - id: a
+        text: "They lie along the same line: $\\nabla f+\\lambda\\nabla h=\\mathbf 0$ for some number $\\lambda$."
+        correct: true
+        feedback: "Both are at right angles to the constraint there, so one is a multiple of the other."
+      - id: b
+        text: "$\\nabla f$ is the zero vector, whatever $\\nabla h$ is."
+        correct: false
+        category: misunderstood_definition
+        feedback: "That is the condition without a constraint. On a constraint, $\\nabla f$ usually isn't zero."
+      - id: c
+        text: "They are at right angles to each other."
+        correct: false
+        category: misunderstood_definition
+        feedback: "Each is at right angles to the constraint, so they lie along the same line as each other."
+      - id: d
+        text: "They have the same length."
+        correct: false
+        category: misunderstood_definition
+        feedback: "Their lengths can differ; the multiplier $\\lambda$ makes up the difference."
+    solution: "At the best point, $\\nabla f$ and $\\nabla h$ are both at right angles to the constraint, so $\\nabla f=-\\lambda\\nabla h$ for some $\\lambda$."
+  - id: co-equality-self-explain
+    lesson_only: true
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 2
+    prompt: "In the worked example, why did we also set $\\partial L/\\partial\\lambda=x+y-2$ to zero, as well as the slopes in $x$ and $y$?"
+    options:
+      - id: a
+        text: "It gives back the constraint, so the answer lies on the line, and it gives a third equation for the three unknowns $x$, $y$ and $\\lambda$."
+        correct: true
+        feedback: "Without it, $x=y=-\\lambda/2$ would be true for every $\\lambda$."
+      - id: b
+        text: "It forces $\\lambda$ to be positive, which a Lagrange multiplier has to be."
+        correct: false
+        category: misunderstood_definition
+        feedback: "For an equality constraint $\\lambda$ can have either sign; here it came out as $-2$."
+      - id: c
+        text: "It makes $\\nabla f$ zero, which is what a lowest point needs."
+        correct: false
+        category: misunderstood_definition
+        feedback: "At $(1,1)$, $\\nabla f=(2,2)$, which isn't zero. The equation keeps us on the line."
+      - id: d
+        text: "It is only a check on the answer, done after $x$ and $y$ were already known."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The first two equations alone leave $\\lambda$ unknown, so we needed this one to find $x$ and $y$."
+    solution: "$\\partial L/\\partial\\lambda=0$ is the constraint $x+y=2$. Together with $2x+\\lambda=0$ and $2y+\\lambda=0$ it fixes $\\lambda=-2$ and $x=y=1$."
+  - id: co-line-minimum-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "Two numbers $x$ and $y$ must satisfy $x+y={{=c}}$. What is the smallest possible value of $x^2+y^2$?"
+    params:
+      c: { min: 4, max: 10, step: 2 }
+    answer_expr: c^2 / 2
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer_expr: c^2 / 4
+        category: math_error
+        feedback: "That is one of the two squares. Add $x^2$ and $y^2$."
+      - answer_expr: c^2
+        category: math_error
+        feedback: "That is $(x+y)^2$. Find $x$ and $y$ first, then add their squares."
+    solution: "The Lagrange conditions $2x+\\lambda=0$ and $2y+\\lambda=0$ give $x=y$, so $x=y={{=c/2}}$ and $x^2+y^2={{=c^2/2}}$."
+  - id: co-compute-split
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    prompt: "A team splits $3$ hours of GPU time between two training jobs, giving $x$ hours to job A and $y$ hours to job B, so $x+y=3$. The delay cost is $x^2+2y^2$. How many hours should job A get to make the cost as small as possible?"
+    answer: 2
+    tolerance: { abs: 0.001 }
+    hints:
+      ["Write the Lagrangian $x^2+2y^2+\\lambda(x+y-3)$ and set its partial derivatives to zero."]
+    solution: "$2x+\\lambda=0$ and $4y+\\lambda=0$ give $x=2y$. With $x+y=3$, $y=1$ and $x=2$, with $\\lambda=-4$."
+  - id: co-equality-sign
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A learner minimises $x^2+y^2$ subject to $x+y=2$ with the Lagrangian $x^2+y^2+\\lambda(x+y-2)$ and gets $\\lambda=-2$ at $(1,1)$. They decide they made a mistake because the multiplier is negative. Are they right?"
+    options:
+      - id: a
+        text: "No: for an equality constraint $\\lambda$ can be positive or negative, and $(1,1)$ is correct."
+        correct: true
+        feedback: "The sign rule $\\lambda\\ge0$ applies only to inequality constraints."
+      - id: b
+        text: "Yes: every Lagrange multiplier must be zero or positive."
+        correct: false
+        category: misunderstood_definition
+        feedback: "That rule is for inequality constraints. For $h=0$, $\\lambda$ can be any number."
+      - id: c
+        text: "Yes: a negative multiplier means the best point is a maximum of $x^2+y^2$ on the line."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "On this line, $x^2+y^2$ has no maximum; it grows without limit. The sign of $\\lambda$ doesn't decide that."
+      - id: d
+        text: "No, but only because $-2$ is the negative of $2$, the value of $f$ at $(1,1)$."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Matching $f(1,1)$ is a coincidence. The sign is allowed because the constraint is an equation."
+    solution: "With an equality constraint, $\\lambda$ has no sign rule. Writing the constraint as $2-x-y=0$ would give $\\lambda=2$ for the same point."
+  - id: co-zero-gradient-mistake
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "To minimise $f(x,y)=x^2+y^2$ subject to $x+y=2$, a learner sets $\\nabla f=(2x,2y)$ to zero and gets $(0,0)$. What went wrong?"
+    options:
+      - id: a
+        text: "$(0,0)$ is not on the line; on a constraint, $\\nabla f$ only has to be a multiple of $\\nabla h$, not zero."
+        correct: true
+        feedback: "The constrained minimum is $(1,1)$, where $\\nabla f=(2,2)$."
+      - id: b
+        text: "Nothing: $(0,0)$ is the lowest point of $f$, so it is also the answer with the constraint."
+        correct: false
+        category: misunderstood_definition
+        feedback: "The answer must satisfy $x+y=2$, and $0+0\\ne2$."
+      - id: c
+        text: "They should have set $\\nabla f$ equal to $\\nabla h=(1,1)$ instead of zero."
+        correct: false
+        category: misapplied_technique
+        feedback: "The gradients only need to be parallel, $\\nabla f=-\\lambda\\nabla h$; here $\\nabla f=2\\nabla h$."
+      - id: d
+        text: "The gradient is wrong: the gradient of $x^2+y^2$ is $(x,y)$."
+        correct: false
+        category: math_error
+        feedback: "The gradient $(2x,2y)$ is right. The mistake is setting it to zero."
+    solution: "Setting $\\nabla f=\\mathbf 0$ ignores the constraint. The Lagrange condition $\\nabla f+\\lambda\\nabla h=\\mathbf 0$ with $x+y=2$ gives $(1,1)$."
+  - id: co-ensemble-weights
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: "A team combines two models into one by mixing their predictions with weights $a$ and $b$, where $a+b=1$. The average squared error of the mixed prediction is $E(a,b)=2a^2+3b^2$. Which weight $a$ makes $E$ as small as possible?"
+    answer: 0.6
+    tolerance: { abs: 0.001 }
+    hints: ["Use the Lagrangian $2a^2+3b^2+\\lambda(a+b-1)$."]
+    solution: "$4a+\\lambda=0$ and $6b+\\lambda=0$ give $4a=6b$. With $a+b=1$, $a=0.6$ and $b=0.4$."
+  # Step 4: inequality constraints
+  - id: co-inequality-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 1
+    prompt: "A function $f$ is minimised subject to $g(\\mathbf x)\\le0$, with Lagrangian $f+\\lambda g$. Which statement about the multiplier $\\lambda$ at the answer is true?"
+    options:
+      - id: a
+        text: "$\\lambda\\ge0$, and $\\lambda=0$ unless the answer is on the edge, where $g=0$."
+        correct: true
+        feedback: "That is the sign rule plus complementary slackness."
+      - id: b
+        text: "$\\lambda$ can be any number, as for an equality constraint."
+        correct: false
+        category: misunderstood_definition
+        feedback: "Either sign is allowed only for an equality constraint. For a limit $g\\le0$, $\\lambda\\ge0$."
+      - id: c
+        text: "$\\lambda>0$ always, because the constraint always affects the answer."
+        correct: false
+        category: misunderstood_definition
+        feedback: "If the lowest point of $f$ already obeys $g<0$, the limit plays no part and $\\lambda=0$."
+      - id: d
+        text: "$\\lambda$ equals the value of $g$ at the answer."
+        correct: false
+        category: misunderstood_definition
+        feedback: "The rule is that the product $\\lambda g$ is zero, not that $\\lambda$ equals $g$."
+    solution: "For $g\\le0$, the multiplier must satisfy $\\lambda\\ge0$ and $\\lambda g(\\mathbf x)=0$, so it is zero unless the constraint is active."
+  - id: co-inequality-self-explain
+    lesson_only: true
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 2
+    prompt: "In the worked example, why was the inactive case, with $\\lambda=0$ and the point $(0,0)$, ruled out?"
+    options:
+      - id: a
+        text: "At $(0,0)$, $g=2>0$, so the point breaks the limit $x+y\\ge2$."
+        correct: true
+        feedback: "The inactive case needs a point that obeys the limit, and $(0,0)$ doesn't."
+      - id: b
+        text: "A multiplier of $0$ is never allowed for an inequality constraint."
+        correct: false
+        category: misunderstood_definition
+        feedback: "$\\lambda=0$ is allowed; it is the right answer whenever the limit is inactive."
+      - id: c
+        text: "At $(0,0)$ the gradient of $f$ is zero, which can't happen at a constrained minimum."
+        correct: false
+        category: misunderstood_definition
+        feedback: "A zero gradient is exactly what the inactive case needs. The problem is that $(0,0)$ is outside the allowed region."
+      - id: d
+        text: "With $\\lambda=0$ the Lagrangian equals $f$, so it can't describe the constraint."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The Lagrangian does equal $f$ then, and that is fine when the limit plays no part. The case fails because $(0,0)$ breaks the limit."
+    solution: "The inactive case gives $(0,0)$, but $g(0,0)=2$ is not $\\le0$. So the constraint must be active, which leads to $(1,1)$ with $\\lambda=2$."
+  - id: co-inactive-case
+    dimension: math
+    type: mc
+    role: practice
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 1
+    prompt: "A model's single weight $w$ is trained to minimise $(w-3)^2$ subject to $w\\le5$, written as $g(w)=w-5\\le0$. Which pair is the answer $w$ and its multiplier $\\lambda$?"
+    options:
+      - id: a
+        text: "$w=3$ and $\\lambda=0$"
+        correct: true
+        feedback: "The lowest point $w=3$ already obeys $w\\le5$, so the limit is inactive."
+      - id: b
+        text: "$w=5$ and $\\lambda=4$"
+        correct: false
+        category: incorrect_reasoning
+        feedback: "That assumes the limit is active. $w=3$ obeys $w\\le5$ and has a lower loss."
+      - id: c
+        text: "$w=5$ and $\\lambda=-4$"
+        correct: false
+        category: incorrect_reasoning
+        feedback: "A negative multiplier breaks the KKT conditions, which shows the edge is not the answer."
+      - id: d
+        text: "$w=3$ and $\\lambda=2$"
+        correct: false
+        category: misunderstood_definition
+        feedback: "At $w=3$, $g=-2<0$, so complementary slackness needs $\\lambda=0$."
+    solution: "The unconstrained minimum is $w=3$, which satisfies $w\\le5$. The limit is inactive, so $\\lambda=0$."
+  - id: co-active-multiplier-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    prompt: "A model's single weight $w$ is trained to minimise $(w-{{=t}})^2$ subject to $w\\le5$, written as $g(w)=w-5\\le0$, with Lagrangian $(w-{{=t}})^2+\\lambda(w-5)$. What is the multiplier $\\lambda$ at the answer?"
+    params:
+      t: { min: 6, max: 9, step: 1 }
+    answer_expr: 2 * (t - 5)
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer_expr: t - 5
+        category: math_error
+        feedback: "The slope of $(w-{{=t}})^2$ is $2(w-{{=t}})$, so keep the factor $2$."
+      - answer_expr: -2 * (t - 5)
+        category: math_error
+        feedback: "Check the sign: $2(w-{{=t}})+\\lambda=0$ at $w=5$ gives $\\lambda=2({{=t}}-5)$."
+    solution: "$w={{=t}}$ breaks $w\\le5$, so the limit is active and $w=5$. Then $2(5-{{=t}})+\\lambda=0$ gives $\\lambda={{=2*(t-5)}}\\ge0$."
+  - id: co-convex-set
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A model's weights must lie in an allowed set. Which allowed set is convex?"
+    options:
+      - id: a
+        text: "All single weights $w$ with $w^2\\le4$"
+        correct: true
+        feedback: "This is the interval from $-2$ to $2$; the line between any two of its points stays inside."
+      - id: b
+        text: "All single weights $w$ with $w^2\\ge4$"
+        correct: false
+        category: misunderstood_definition
+        feedback: "This is two pieces. The line from $-2$ to $2$ passes through $0$, which isn't allowed."
+      - id: c
+        text: "All pairs $(w_1,w_2)$ with $w_1^2+w_2^2=1$"
+        correct: false
+        category: misunderstood_definition
+        feedback: "This is a circle. The line from $(1,0)$ to $(-1,0)$ passes through $(0,0)$, which isn't on it."
+    solution: "$w^2\\le4$ is the interval $-2\\le w\\le2$, and $g(w)=w^2-4$ is convex, so its allowed set $g\\le0$ is convex. The other two sets contain points whose connecting line leaves the set."
+  - id: co-negative-multiplier
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "To minimise $f$ subject to $g(\\mathbf x)\\le0$, a learner assumes the constraint is active, solves $\\nabla f+\\lambda\\nabla g=\\mathbf 0$ with $g=0$ at a point where $\\nabla g$ is not zero, and gets $\\lambda=-3$. What does this tell them?"
+    options:
+      - id: a
+        text: "That edge point is not the minimum: $f$ falls going into the allowed region, so they should try the inactive case."
+        correct: true
+        feedback: "A negative multiplier breaks the KKT conditions."
+      - id: b
+        text: "The point is the minimum, because the multiplier for a constraint can have either sign."
+        correct: false
+        category: misunderstood_definition
+        feedback: "Either sign is allowed only for equality constraints. For $g\\le0$, $\\lambda$ must be $0$ or more."
+      - id: c
+        text: "The point is the minimum, but the constraint should be written as $g\\ge0$ to make $\\lambda$ positive."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Flipping the inequality changes which points are allowed, so it changes the problem."
+      - id: d
+        text: "The function $f$ must not be convex, because convex problems give positive multipliers."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Convex problems can still have a wrong guess about which case holds. The sign says the guess was wrong."
+    solution: "With $\\lambda<0$, $\\nabla f=-\\lambda\\nabla g$ points the same way as $\\nabla g$, so $f$ decreases into the allowed region. The edge point is not the minimum."
+  - id: co-norm-budget
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 4
+    prompt: "A model's two weights $w_1$ and $w_2$ are fitted by minimising $f(w_1,w_2)=(w_1-3)^2+(w_2-4)^2$ subject to a size limit $w_1^2+w_2^2\\le1$, written as $g=w_1^2+w_2^2-1\\le0$. This problem is convex. What is $w_1$ at the answer?"
+    answer: 0.6
+    tolerance: { abs: 0.001 }
+    hints:
+      [
+        "Check whether $(3,4)$ obeys the limit.",
+        "On the edge, $\\nabla f+\\lambda\\nabla g=\\mathbf 0$ gives each $w_i$ as its target divided by $1+\\lambda$.",
+      ]
+    solution: "$(3,4)$ has $3^2+4^2=25>1$, so the limit is active. Setting $\\nabla f+\\lambda\\nabla g=\\mathbf 0$, which is $2(\\mathbf w-(3,4))+2\\lambda\\mathbf w=\\mathbf 0$, gives $\\mathbf w=(3,4)/(1+\\lambda)$; the edge needs $5/(1+\\lambda)=1$, so $\\lambda=4$ and $\\mathbf w=(0.6,0.8)$."
+  # Recall
+  - id: co-recall-convex-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: co-convex-function
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, what does it mean for a function $f$ to be convex?"
+    rubric:
+      - id: point1
+        criterion: "Explain that you take the straight line, the chord, between any two points on the graph."
+        weight: 1
+        required: true
+      - id: point2
+        criterion: "State that for a convex function every such chord lies on or above the graph between its ends."
+        weight: 1
+        required: true
+      - id: extra1
+        criterion: "Mention that for one input, $f''(x)\\ge0$ everywhere shows a function is convex."
+        weight: 1
+        required: false
+    exemplar: "A function is convex when the chord between any two points on its graph lies on or above the graph between them. For one input, a second derivative that is never negative shows this."
+  - id: co-recall-convex-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: co-convex-function
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    prompt: "Which word describes a function whose chords, the straight lines between two points on its graph, all lie on or below the graph?"
+    options:
+      - id: a
+        text: "Concave"
+        correct: true
+        feedback: "Concave is the mirror image of convex: $f$ is concave when $-f$ is convex."
+      - id: b
+        text: "Convex"
+        correct: false
+        category: recall_failure
+        feedback: "A convex function's chords lie on or above the graph."
+      - id: c
+        text: "Constrained"
+        correct: false
+        category: recall_failure
+        feedback: "A constraint is a rule on the inputs, not a shape of the graph."
+      - id: d
+        text: "Differentiable"
+        correct: false
+        category: recall_failure
+        feedback: "Differentiable means the slope exists at each point; it says nothing about chords."
+    solution: "Chords on or below the graph describe a concave function, such as $-x^2$."
+  - id: co-recall-convex-formula
+    dimension: math
+    type: expression
+    role: recall
+    knowledge_point: co-convex-function
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A convex function $f$ satisfies $f(\\theta x+(1-\\theta)y)\\le\\;?$ for $0\\le\\theta\\le1$. Type the right side, writing `t` for $\\theta$, `fx` for $f(x)$ and `fy` for $f(y)$, with `*` for multiplication."
+    answer: "t*fx+(1-t)*fy"
+    variables: { t: [0, 1], fx: [-5, 5], fy: [-5, 5] }
+    solution: "The right side is the chord's height, $\\theta f(x)+(1-\\theta)f(y)$."
+  - id: co-recall-global-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: co-global-minimum
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, why is a point with zero gradient on a differentiable convex function its global minimum?"
+    rubric:
+      - id: point1
+        criterion: "Explain that on a convex function the tangent at any point lies on or below the whole graph."
+        weight: 1
+        required: true
+      - id: point2
+        criterion: "Explain that with zero gradient the tangent is flat at the point's value, so no input gives a lower value."
+        weight: 1
+        required: true
+    exemplar: "On a convex function every tangent lies below the graph. With zero gradient the tangent is flat at $f(\\mathbf x)$, so $f(\\mathbf y)\\ge f(\\mathbf x)$ for every $\\mathbf y$."
+  - id: co-recall-global-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: co-global-minimum
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    prompt: "For a differentiable convex function, which line is guaranteed to lie on or below the whole graph?"
+    options:
+      - id: a
+        text: "The tangent at any point of the graph"
+        correct: true
+        feedback: "$f(y)\\ge f(x)+f'(x)(y-x)$ says each tangent lies below the graph."
+      - id: b
+        text: "The chord between any two points of the graph"
+        correct: false
+        category: recall_failure
+        feedback: "A chord lies on or above the graph between its ends; that is the definition of convex."
+      - id: c
+        text: "The horizontal line through any point of the graph"
+        correct: false
+        category: recall_failure
+        feedback: "Only the horizontal line through the lowest point stays below; others cut the graph."
+      - id: d
+        text: "The line through any point with slope equal to the second derivative there"
+        correct: false
+        category: recall_failure
+        feedback: "The second derivative measures how fast the slope changes, not the tangent's slope."
+    solution: "For a differentiable convex function, every tangent lies on or below the graph."
+  - id: co-recall-global-formula
+    dimension: math
+    type: expression
+    role: recall
+    knowledge_point: co-global-minimum
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A differentiable convex function $f$ of one input satisfies $f(y)\\ge\\;?$ for all inputs $x$ and $y$. Type the right side, writing `fx` for $f(x)$ and `dfx` for $f'(x)$, with `*` for multiplication."
+    answer: "fx+dfx*(y-x)"
+    variables: { fx: [-5, 5], dfx: [-5, 5], x: [-3, 3], y: [-3, 3] }
+    solution: "The right side is the tangent line at $x$, read at $y$: $f(x)+f'(x)(y-x)$."
+  - id: co-recall-lagrange-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: co-equality-constraint
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, to minimise $f$ subject to $h(\\mathbf x)=0$, what is the Lagrangian, and what condition do the gradients meet at the answer?"
+    rubric:
+      - id: point1
+        criterion: "State that the Lagrangian is $f$ plus a multiplier $\\lambda$ times $h$: $L=f+\\lambda h$."
+        weight: 1
+        required: true
+      - id: point2
+        criterion: "State that at the answer $\\nabla f+\\lambda\\nabla h=\\mathbf 0$, so $\\nabla f$ and $\\nabla h$ lie along the same line."
+        weight: 1
+        required: true
+      - id: extra1
+        criterion: "Mention that for an equality constraint $\\lambda$ can be positive or negative."
+        weight: 1
+        required: false
+    exemplar: "The Lagrangian is $L=f+\\lambda h$. At the answer its partial derivatives are zero, so $\\nabla f+\\lambda\\nabla h=\\mathbf 0$ and the two gradients lie along the same line."
+  - id: co-recall-lagrange-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: co-equality-constraint
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    prompt: "For the Lagrangian $L(\\mathbf x,\\lambda)=f(\\mathbf x)+\\lambda h(\\mathbf x)$ of an equality constraint $h(\\mathbf x)=0$, what does setting $\\partial L/\\partial\\lambda=0$ give?"
+    options:
+      - id: a
+        text: "The constraint $h(\\mathbf x)=0$"
+        correct: true
+        feedback: "$\\partial L/\\partial\\lambda=h(\\mathbf x)$, so it keeps the answer on the constraint."
+      - id: b
+        text: "The condition $\\nabla f(\\mathbf x)=\\mathbf 0$"
+        correct: false
+        category: recall_failure
+        feedback: "That is the condition for a minimum with no constraint."
+      - id: c
+        text: "The condition $\\lambda=0$"
+        correct: false
+        category: recall_failure
+        feedback: "$\\lambda=0$ belongs to an inactive inequality constraint."
+      - id: d
+        text: "The condition $\\lambda\\ge0$"
+        correct: false
+        category: recall_failure
+        feedback: "That sign rule is for inequality constraints, not for $\\partial L/\\partial\\lambda$."
+    solution: "Differentiating $f+\\lambda h$ with respect to $\\lambda$ gives $h(\\mathbf x)$, so setting it to zero gives back the constraint."
+  - id: co-recall-lagrange-formula
+    dimension: math
+    type: expression
+    role: recall
+    knowledge_point: co-equality-constraint
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Write the Lagrangian for minimising $x^2+y^2$ subject to $x+y=2$, using the constraint function $h(x,y)=x+y-2$. Use `lam` for the multiplier $\\lambda$, `^` for powers and `*` for multiplication."
+    answer: "x^2+y^2+lam*(x+y-2)"
+    variables: { x: [-3, 3], y: [-3, 3], lam: [-3, 3] }
+    solution: "With $h(x,y)=x+y-2$, the Lagrangian is $x^2+y^2+\\lambda(x+y-2)$."
+  - id: co-recall-kkt-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: co-inequality-constraint
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, when minimising $f$ subject to $g(\\mathbf x)\\le0$, what are the two possible cases for the answer, and what is the multiplier $\\lambda$ in each?"
+    rubric:
+      - id: point1
+        criterion: "Explain the inactive case: the answer is inside the limit, $g<0$, and $\\lambda=0$."
+        weight: 1
+        required: true
+      - id: point2
+        criterion: "Explain the active case: the answer is on the edge, $g=0$, and $\\lambda\\ge0$."
+        weight: 1
+        required: true
+      - id: extra1
+        criterion: "Mention complementary slackness, $\\lambda g(\\mathbf x)=0$, which covers both cases."
+        weight: 1
+        required: false
+    exemplar: "Either the answer is inside the limit, with $g<0$ and $\\lambda=0$, or it is on the edge, with $g=0$ and $\\lambda\\ge0$. Complementary slackness, $\\lambda g=0$, says one of these holds."
+  - id: co-recall-kkt-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: co-inequality-constraint
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    prompt: "For minimising $f$ subject to $g(\\mathbf x)\\le0$ with multiplier $\\lambda$, which KKT condition is called complementary slackness?"
+    options:
+      - id: a
+        text: "$\\lambda g(\\mathbf x)=0$"
+        correct: true
+        feedback: "It says $\\lambda$ is zero unless the constraint is active."
+      - id: b
+        text: "$\\lambda\\ge0$"
+        correct: false
+        category: recall_failure
+        feedback: "That is the sign rule for an inequality multiplier."
+      - id: c
+        text: "$g(\\mathbf x)\\le0$"
+        correct: false
+        category: recall_failure
+        feedback: "That is the constraint itself."
+      - id: d
+        text: "$\\nabla f(\\mathbf x)+\\lambda\\nabla g(\\mathbf x)=\\mathbf 0$"
+        correct: false
+        category: recall_failure
+        feedback: "That is the zero-slope condition on the Lagrangian."
+    solution: "Complementary slackness is $\\lambda g(\\mathbf x)=0$: either $\\lambda=0$ or the constraint is active."
+  - id: co-recall-kkt-formula
+    dimension: math
+    type: expression
+    role: recall
+    knowledge_point: co-inequality-constraint
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "To minimise $f$ subject to $g\\le0$, write the Lagrangian using `f`, `g` and `lam` for the multiplier $\\lambda$, with `*` for multiplication."
+    answer: "f+lam*g"
+    variables: { f: [-5, 5], g: [-5, 5], lam: [0, 3] }
+    solution: "The Lagrangian is $f+\\lambda g$ with $\\lambda\\ge0$."
+  # Review pool extras
+  - id: co-review-restart
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A model's loss $L$ is convex and differentiable in its weights. Training reaches weights where $\\nabla L=\\mathbf 0$. A colleague wants to train again from different starting weights to look for a lower loss. What should you tell them?"
+    options:
+      - id: a
+        text: "No other start can find a lower loss: on a convex loss, zero gradient means the global minimum."
+        correct: true
+        feedback: "With zero gradient, the tangent bound gives $L(\\mathbf v)\\ge L(\\mathbf w)$ for every $\\mathbf v$."
+      - id: b
+        text: "Training again is worth it, because another dip elsewhere may have a lower loss."
+        correct: false
+        category: misunderstood_definition
+        feedback: "A convex loss has no separate, lower dip."
+      - id: c
+        text: "Training again is worth it, because zero gradient could also be a top of the loss."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "A convex function's tangents lie below it, so a flat point can't be a top."
+      - id: d
+        text: "First check the second derivative at those weights to see whether it is a minimum."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Convexity already settles it; no extra test is needed."
+    solution: "For convex $L$, $L(\\mathbf v)\\ge L(\\mathbf w)+\\nabla L(\\mathbf w)\\cdot(\\mathbf v-\\mathbf w)=L(\\mathbf w)$ when $\\nabla L(\\mathbf w)=\\mathbf 0$."
+  - id: co-review-nonconvex-constraint
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A convex loss of two weights $w_1$ and $w_2$ is minimised under one extra rule. Which rule stops this from being a convex optimisation problem?"
+    options:
+      - id: a
+        text: "$w_1^2+w_2^2=1$"
+        correct: true
+        feedback: "An equality constraint must be linear; this one gives a circle, and the line from $(1,0)$ to $(-1,0)$ leaves it."
+      - id: b
+        text: "$w_1^2+w_2^2\\le1$"
+        correct: false
+        category: misunderstood_definition
+        feedback: "$w_1^2+w_2^2-1$ is convex, so the limit $\\le0$ is allowed in a convex problem."
+      - id: c
+        text: "$w_1+w_2=1$"
+        correct: false
+        category: misunderstood_definition
+        feedback: "This equality constraint is linear, which a convex problem allows."
+      - id: d
+        text: "$-w_1\\le0$"
+        correct: false
+        category: misunderstood_definition
+        feedback: "$-w_1$ is linear, so it is convex, and the limit $w_1\\ge0$ is allowed."
+    solution: "A convex problem needs convex inequality functions and linear equality constraints. $w_1^2+w_2^2=1$ is not linear, and the circle it describes is not a convex set."
+  - id: co-review-line-value
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 3
+    prompt: "Two numbers $x$ and $y$ must satisfy $2x+y=5$. What is the smallest possible value of $x^2+y^2$?"
+    answer: 5
+    tolerance: { abs: 0.001 }
+    solution: "With $L=x^2+y^2+\\lambda(2x+y-5)$: $2x+2\\lambda=0$ and $2y+\\lambda=0$ give $x=2y$. Then $5y=5$, so $(x,y)=(2,1)$ and $x^2+y^2=5$."
+  - id: co-review-active-lambda
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 3
+    prompt: "A model's single weight $w$ is trained to minimise $(w-7)^2$ subject to $w\\le4$, using the Lagrangian $(w-7)^2+\\lambda(w-4)$ with $\\lambda\\ge0$. What is $\\lambda$ at the answer?"
+    answer: 6
+    tolerance: { abs: 0.001 }
+    solution: "$w=7$ breaks $w\\le4$, so the limit is active and $w=4$. Then $2(4-7)+\\lambda=0$ gives $\\lambda=6$."
+  # Final
+  - id: co-explain
+    dimension: conceptual
+    type: explain
+    role: core
+    difficulty: 3
+    est_minutes: 5
+    prompt: "A model's loss is $f(x,y)=x^2+y^2$, and its weights must obey $x+y\\ge2$, written as $g(x,y)=2-x-y\\le0$. Explain in your own words: why the lowest point of $f$ with no rule, $(0,0)$, isn't the answer; what condition the gradients meet at the answer instead; and why the point you find is the global minimum."
+    rubric:
+      - id: not-allowed
+        criterion: "Explain that $(0,0)$ breaks the limit, because $g(0,0)=2>0$, so the constraint is active and the answer is on the edge $x+y=2$."
+        weight: 1
+        required: true
+      - id: gradients
+        criterion: "State that at the answer $\\nabla f+\\lambda\\nabla g=\\mathbf 0$ with $\\lambda\\ge0$, so the gradients lie along the same line, pointing opposite ways."
+        weight: 2
+        required: true
+      - id: global
+        criterion: "Explain that $f$ and $g$ are convex, so any point meeting the KKT conditions is a global minimum."
+        weight: 1
+        required: true
+      - id: numbers
+        criterion: "Find the answer $(1,1)$ with $\\lambda=2$."
+        weight: 1
+        required: false
+      - id: slackness
+        criterion: "Mention complementary slackness, $\\lambda g=0$, which allows $\\lambda>0$ only on the edge."
+        weight: 1
+        required: false
+    exemplar: "At $(0,0)$, $g=2>0$, so it breaks the rule and the answer must lie on the edge $x+y=2$. There $\\nabla f+\\lambda\\nabla g=\\mathbf 0$ with $\\lambda\\ge0$: $(2,2)+2(-1,-1)=(0,0)$ at $(1,1)$ with $\\lambda=2$. Because $f$ and $g$ are convex, a point meeting the KKT conditions is a global minimum, so $(1,1)$ is the lowest allowed point."

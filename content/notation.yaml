@@ -1937,3 +1937,30 @@ terms:
   - \bCholesky\b
   introduced_by:
   - positive-definite
+- id: convex-function
+  label: Convex function
+  match:
+  - \bconvex\b
+  - \bconcave\b
+  introduced_by:
+  - convex-optimization
+- id: second-derivative
+  label: Second derivative f''
+  match:
+  - f''
+  - \bsecond derivative\b
+  introduced_by:
+  - convex-optimization
+- id: lagrange-multiplier
+  label: Lagrange multiplier
+  match:
+  - \bLagrang(e|ian)\b
+  introduced_by:
+  - convex-optimization
+- id: kkt-conditions
+  label: KKT conditions
+  match:
+  - \bKKT\b
+  - \bcomplementary slackness\b
+  introduced_by:
+  - convex-optimization
