@@ -21,7 +21,7 @@ knowledge_points:
     tldr: |
       - A model can fit its training examples closely and still predict new examples badly.
       - We keep some examples out of training and score the model on them.
-      - That test score estimates how well it predicts new examples of the same kind.
+      - A validation score lets us compare models on examples they did not train on.
     explain: |
       ### Two ways to fit four sales
 
@@ -30,10 +30,10 @@ knowledge_points:
       We hide two of the sales, the orange ones, and train on the other four, the blue ones. Then we compare two models. The **line model** is $\hat y=3\times\text{size}+50$, the best-fitting line for the four blue sales, found by gradient descent. The **memoriser** stores the four blue prices, and for any other house it copies the price of the blue house closest in size, so 130 m² gets the price of 140 m². Under each house is each model's error, its prediction minus the sale price.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 262" aria-label="Six house sales. Four blue training sales: 60, 80, 100 and 140 square metres, sold for 210, 310, 360 and 460. Two orange test sales: 110 and 130 square metres, sold for 400 and 420. The line model misses the training houses by 20, 20, 10 and 10, and the test houses by 20 each. The memoriser is exact on the training houses but misses each test house by 40.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 262" aria-label="Six house sales. Four blue training sales: 60, 80, 100 and 140 square metres, sold for 210, 310, 360 and 460. Two orange validation sales: 110 and 130 square metres, sold for 400 and 420. The line model misses the training houses by 20, 20, 10 and 10, and the validation houses by 20 each. The memoriser is exact on the training houses but misses each validation house by 40.">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <text x="287" y="26" text-anchor="middle" fill="#3b82f6">training set: the models learn from these</text>
-      <text x="537" y="26" text-anchor="middle" fill="#f59e0b">test set: kept out</text>
+      <text x="537" y="26" text-anchor="middle" fill="#f59e0b">validation set</text>
       <rect x="143.0" y="40" width="64" height="58" rx="4" fill="#3b82f6" fill-opacity="0.12" stroke="#3b82f6" stroke-width="2"/>
       <text x="175" y="64" text-anchor="middle" fill="#171717">60 m²</text>
       <text x="175" y="87" text-anchor="middle" fill="#171717">210</text>
@@ -88,21 +88,21 @@ knowledge_points:
 
       A test error only speaks for new examples like the ones in the test set. Test sales from one town can't vouch for houses in another town, where prices may behave differently.
     worked: |
-      Let's work out both models' training and test errors from the picture, as average squared errors.
+      Let's work out both models' training and validation errors from the picture, as average squared errors.
 
       1. **Average the line model's squared training errors.** We square each of its four training errors and take the mean.
          $$\frac{20^2+(-20)^2+(-10)^2+10^2}{4}=\frac{400+400+100+100}{4}=250$$
 
-      2. **Do the same on its two test houses.** These sales played no part in fitting the line.
+      2. **Do the same on its two validation houses.** These sales played no part in fitting the line.
          $$\frac{(-20)^2+20^2}{2}=\frac{400+400}{2}=400$$
 
       3. **Average the memoriser's squared training errors.** It stored these prices, so every error is $0$.
          $$\frac{0+0+0+0}{4}=0$$
 
-      4. **Do the same on its two test houses.** Here it can only copy the price of the nearest stored house.
+      4. **Do the same on its two validation houses.** Here it can only copy the price of the nearest stored house.
          $$\frac{(-40)^2+40^2}{2}=\frac{1600+1600}{2}=1600$$
 
-      Training error ranks the memoriser first, $0$ against $250$, but test error ranks the line model first, $400$ against $1600$. The line model is the one we'd want for pricing new houses.
+      Training error ranks the memoriser first, $0$ against $250$, but validation error ranks the line model first, $400$ against $1600$. We'd pick the line model on that evidence and then score it on a separate test set for the final estimate.
     problems:
       - tts-why-hold-out-basics
       - ttsp-hold-out-self-explain
