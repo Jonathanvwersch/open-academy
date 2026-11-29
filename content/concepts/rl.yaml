@@ -288,11 +288,26 @@ concepts:
       objectives:
         [
           {
-            text: "Trace how a Dyna update combines real and simulated experience",
+            text: "Distinguish model predictions from action values and explain how stale predictions affect planning",
             dimension: conceptual,
           },
+          {
+            text: "Compute planning targets and Q-value updates from model outcomes",
+            dimension: math,
+          },
+          {
+            text: "Trace the Q-table and model writes in a Dyna-Q step in Python",
+            dimension: implementation,
+          },
         ],
-      status: stub,
+      sources:
+        [
+          {
+            title: "Sutton and Barto, Reinforcement Learning: An Introduction, 2nd ed., sections 8.1–8.3",
+            url: "http://incompleteideas.net/book/the-book-2nd.html",
+          },
+        ],
+      status: authored,
     }
   - {
       id: mcts,

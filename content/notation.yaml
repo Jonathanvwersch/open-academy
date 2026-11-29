@@ -5,6 +5,13 @@ avoid:
   - pattern: '\b[Ll][Rr]\b'
     use: 'write "learning rate" or $\eta$'
 terms:
+  - { id: dyna-q, label: "Dyna-Q", match: ['\bDyna-Q\b'], introduced_by: [model-based-rl] }
+  - {
+      id: rl-outcome-models,
+      label: "sample and distribution models in reinforcement learning",
+      match: ['\b(?:sample|distribution) models?\b'],
+      introduced_by: [model-based-rl],
+    }
   - {
       id: python-random-seed,
       label: "Python's random.seed",
