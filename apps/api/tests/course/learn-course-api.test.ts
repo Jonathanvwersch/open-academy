@@ -38,7 +38,11 @@ import {
   xpEvents,
 } from '../../src/db/schema.js';
 import { fsrsFuzzEnabled } from '../../src/http/engine.js';
-import { hardPrerequisiteAncestors, withStubConcept } from '../content-test-utils.js';
+import {
+  hardPrerequisiteAncestors,
+  hasAuthoredTopicBlockedByStub,
+  withStubConcept,
+} from '../content-test-utils.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
 const userId = '00000000-0000-4000-8000-000000000092';
@@ -1256,17 +1260,9 @@ test('lesson response includes ordered authored prerequisites', async () => {
 });
 
 test('planned Learn tasks and Course numbering are read-only', async () => {
-  await db
-    .update(users)
-    .set({ activeCourseId: content.curriculum?.default_course ?? content.courses[0]?.id ?? null })
-    .where(eq(users.id, userId));
   const courseId = content.curriculum?.default_course ?? content.courses[0]?.id;
   if (!courseId) throw new Error('Missing default course');
-  await db.insert(courseEnrollments).values({
-    userId,
-    courseId,
-    startMethod: 'beginning',
-  });
+  await activateCourse(courseId);
   const before = await rowCounts();
   const learnResponse = await get('/learn');
   expect(learnResponse.status).toBe(200);
@@ -1290,12 +1286,16 @@ test('planned Learn tasks and Course numbering are read-only', async () => {
     prerequisites: expect.any(Array),
   });
   expect(new Set(learn.tasks.map((task: { id: string }) => task.id)).size).toBe(learn.tasks.length);
+  // A course with an authored topic blocked by a stub has no projected finish date.
+  const expectedFinish = hasAuthoredTopicBlockedByStub(content, courseId)
+    ? null
+    : expect.any(String);
   expect(learn.course).toMatchObject({
     percentComplete: expect.any(Number),
     topicsDone: expect.any(Number),
     topicsTotal: expect.any(Number),
-    estimatedFinish: expect.any(String),
-    estimatedFinishAtGoal: expect.any(String),
+    estimatedFinish: expectedFinish,
+    estimatedFinishAtGoal: expectedFinish,
   });
 
   const courseResponse = await get('/course');
