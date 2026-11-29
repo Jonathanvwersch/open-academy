@@ -405,12 +405,12 @@ exercises:
     prompt: An anchor view has cosine similarity ${{= p/10 }}$ with its positive and cosine similarities ${{= q/10 }}$ and $0$ with its two negatives. The loss is $-\ln$ of the positive's softmax probability, computed over the three similarities each divided by a temperature $\tau=0.5$. Use a calculator to find the loss, to 2 decimal places, rounding only at the end.
     params:
       p:
-        min: 5
+        min: 6
         max: 9
         step: 1
       q:
         min: -5
-        max: 3
+        max: 1
         step: 1
     answer_expr: -log(exp(2 * p / 10) / (exp(2 * p / 10) + exp(2 * q / 10) + 1))
     tolerance: { abs: 0.01 }
