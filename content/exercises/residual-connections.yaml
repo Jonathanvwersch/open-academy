@@ -1,0 +1,430 @@
+concept: residual-connections
+exercises:
+  - id: residual-add-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A residual block uses an identity shortcut. Its sum should equal the input vector. What should the layers on the other path return?"
+    solution: "The identity shortcut already supplies the input. Adding a zero correction leaves it unchanged."
+    options:
+      - id: a
+        text: "A copy of the input vector."
+        correct: false
+        feedback: "The shortcut already copies the input. A second copy would double its entries."
+      - id: b
+        text: "A vector of all zeros."
+        correct: true
+        feedback: "Adding zero to each copied entry leaves it unchanged."
+      - id: c
+        text: "The input vector with its signs flipped."
+        correct: false
+        feedback: "This would cancel the input at the sum and leave zeros."
+  - id: residual-add-self-explain
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "In the worked example, why can the layers lower the first feature from $8$ to $5$ by returning $-3$ in the first entry?"
+    solution: "The block adds the two paths entry by entry. The first entry of the copy is $8$, so a correction of $-3$ makes it $5$."
+    options:
+      - id: a
+        text: "The shortcut multiplies the feature by the layers' output."
+        correct: false
+        feedback: "The two contributions meet at a sum, where no multiplication is needed."
+      - id: b
+        text: "The shortcut changes the input to the desired output."
+        correct: false
+        feedback: "The shortcut contributes the unchanged value $8$. The layers supply the change."
+      - id: c
+        text: "The block adds the layers' output to the copied feature."
+        correct: true
+    lesson_only: true
+  - id: residual-add-feature
+    dimension: conceptual
+    type: numeric
+    tolerance: { abs: 0 }
+    role: practice
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A residual block has an identity shortcut. A feature value entering the block is ${{= x}}$, and the layers return a correction of ${{= c}}$ for that feature. What is its value at the block's sum?"
+    solution: "Add the copied feature and the correction: ${{= x}}+({{= c}})={{= x+c}}$."
+    params: { "x": { "min": 5, "max": 9 }, "c": { "min": -3, "max": -1 } }
+    answer_expr: "x + c"
+    common_wrong:
+      - answer_expr: "x - c"
+        category: "misapplied_technique"
+        feedback: "The correction is already signed. Add it to the input."
+      - answer_expr: "c"
+        category: "misunderstood_definition"
+        feedback: "Include the original value carried by the shortcut."
+  - id: residual-add-size
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 0.5
+    prompt: "In a network that labels text by topic, the layers of a residual block turn a three-entry feature vector into a two-entry vector. The shortcut computes $Px$, where $x$ is the three-entry input written as a column vector and $P$ is a learned matrix. The sum must have two entries. What shape must $P$ have?"
+    solution: "Each row produces one output entry, so the shortcut needs two rows. Each row takes all three input entries, so it needs three columns."
+    options:
+      - id: a
+        text: "Two rows and three columns."
+        correct: true
+      - id: b
+        text: "Three rows and two columns."
+        correct: false
+        feedback: "This reverses the sizes: its input would have two entries and its output would have three."
+      - id: c
+        text: "Two rows and two columns."
+        correct: false
+        feedback: "This gives the right output size, but its rows have too few weights for the shortcut input."
+  - id: residual-add-projection
+    dimension: implementation
+    type: code_complete
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A block's Python code projects the two input features in `x` to one value, `projected`. The residual function returns `correction`. Complete the expression for the sum using both named results and one addition."
+    solution: "The shortcut contributes `projected` and the layers contribute `correction`, so add them as `projected + correction`."
+    code: |
+      x = [4, 3]
+      projected = 2 * x[0] - x[1]
+      correction = -2
+      print(____)
+    accept:
+      [
+        "projected + correction",
+        "correction + projected",
+        "(projected + correction)",
+        "(correction + projected)",
+      ]
+  - id: residual-add-layer-chain
+    dimension: implementation
+    type: numeric
+    tolerance: { abs: 0 }
+    role: practice
+    difficulty: 3
+    est_minutes: 1
+    prompt: "A network assigns scores to articles to decide which ones to recommend. One of its residual blocks gets a single feature value of $16$. Its residual function runs the feature through three layers in sequence. Each layer multiplies its own input by $0.5$, with no bias or activation. The shortcut copies the original feature. What value does the block's sum produce?"
+    solution: "The three layers successively yield $8$, $4$ and $2$. Adding the original feature gives $16+2=18$."
+    answer: 18
+    common_wrong:
+      - answer: 24
+        category: "incorrect_reasoning"
+        feedback: "That uses just one layer. Each of the three layers halves the previous value."
+      - answer: 2
+        category: "misunderstood_definition"
+        feedback: "That is the residual function's output. Include the original feature too."
+  - id: residual-slope-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A residual block takes a single number as input. It has an identity shortcut and no operation after the sum. The loss slope arriving at the sum is nonzero, and the residual function has derivative zero at the input. How does the input loss slope compare with the arriving slope?"
+    solution: "The residual function's derivative is zero, so its contribution is zero. The identity shortcut has derivative $1$, so it passes the arriving slope through unchanged."
+    options:
+      - id: a
+        text: "It is zero."
+        correct: false
+        feedback: "The layers contribute zero, but the shortcut still carries the arriving slope."
+      - id: b
+        text: "It is twice the arriving slope."
+        correct: false
+        feedback: "The shortcut alone contributes the arriving slope in this case."
+      - id: c
+        text: "It is equal to the arriving slope."
+        correct: true
+        feedback: "The identity shortcut carries that slope back, and the layers add zero."
+  - id: residual-slope-self-explain
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "In the worked example, why do we add the slope contribution of $-1$ to the shortcut contribution of $3$?"
+    solution: "Changing the input changes both paths. Their loss slope contributions are signed and add at the shared input."
+    options:
+      - id: a
+        text: "The same input affects the loss along both paths."
+        correct: true
+      - id: b
+        text: "The two paths are successive operations on the input."
+        correct: false
+        feedback: "Successive operations multiply slope factors. These two paths run in parallel from the same input."
+      - id: c
+        text: "The two paths describe changes in different inputs."
+        correct: false
+        feedback: "Both slopes describe changes to the same input feature. No separate input feeds the shortcut."
+    lesson_only: true
+  - id: residual-slope-template
+    dimension: conceptual
+    type: numeric
+    tolerance: { abs: 0 }
+    role: practice
+    difficulty: 2
+    est_minutes: 0.5
+    prompt: "A residual block takes a single number as input. It has an identity shortcut and no operation after the sum. The loss slope arriving at the sum is ${{= g}}$. At the current input, the residual function has local derivative ${{= s}}$. What is the loss slope at the block input?"
+    solution: "The shortcut contributes ${{= g}}$ and the layers contribute ${{= g}}\\cdot{{= s}}={{= g*s}}$. Adding them gives ${{= g*(1+s)}}$."
+    params: { "g": { "min": 2, "max": 5 }, "s": { "min": 2, "max": 4 } }
+    answer_expr: "g * (1 + s)"
+    common_wrong:
+      - answer_expr: "g * s"
+        category: "misunderstood_definition"
+        feedback: "That only includes the layers' path. The shortcut contributes the arriving slope too."
+      - answer_expr: "g + s"
+        category: "math_error"
+        feedback: "Multiply the arriving slope by the residual function's derivative to find the layers' contribution."
+  - id: residual-slope-cancel
+    dimension: implementation
+    type: numeric
+    tolerance: { abs: 0 }
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A residual block has an identity shortcut and no operation after the sum. Its layers compute $F(x)=7-x$ for the input number $x$, where $F$ is the residual function. The arriving loss slope at the sum is $4$. What is the loss slope at the block input?"
+    solution: "The derivative of $F$ is $-1$, so the layers contribute $-4$. Adding the shortcut contribution of $4$ gives zero."
+    answer: 0
+    common_wrong:
+      - answer: 4
+        category: "incorrect_reasoning"
+        feedback: "The shortcut passes $4$ back, but the residual function's slope is $-1$ and contributes $-4$."
+      - answer: -4
+        category: "misunderstood_definition"
+        feedback: "That is the layers' contribution. The identity shortcut contributes $4$."
+  - id: residual-slope-complete
+    dimension: implementation
+    type: code_complete
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A residual block takes a single number as input. It has an identity shortcut and no operation after the sum. Complete the Python expression for the layers' contribution to the input loss slope. Use both arguments and one multiplication."
+    solution: "The layers multiply the arriving loss slope by their local derivative, so use `arriving * derivative`."
+    code: |
+      def input_loss_slope(arriving, derivative):
+          # arriving: loss slope at the sum
+          # derivative: local slope of the residual function
+          from_shortcut = arriving
+          from_layers = ____
+          return from_shortcut + from_layers
+    accept:
+      [
+        "arriving * derivative",
+        "derivative * arriving",
+        "(arriving * derivative)",
+        "(derivative * arriving)",
+      ]
+  - id: residual-slope-relu
+    dimension: conceptual
+    type: numeric
+    tolerance: { abs: 0 }
+    role: practice
+    difficulty: 3
+    est_minutes: 0.5
+    prompt: "A network that labels photos uses a residual block that takes one number as input. The block applies ReLU after adding the identity shortcut and the layers' output. The sum entering ReLU is $-3$, the residual function's local derivative is $2$, and the loss slope arriving at the ReLU output is $5$. What is the loss slope at the block input?"
+    solution: "ReLU at a negative input has derivative zero, so zero slope arrives at the sum. Both paths contribute zero to the input loss slope."
+    answer: 0
+    common_wrong:
+      - answer: 15
+        category: "incorrect_reasoning"
+        feedback: "That would be the input slope without the ReLU after the addition. Apply its derivative before following either path."
+      - answer: 5
+        category: "misunderstood_definition"
+        feedback: "A slope from the ReLU output has to pass through the ReLU before it can enter the shortcut."
+  - id: residual-review-correction
+    dimension: conceptual
+    type: numeric
+    tolerance: { abs: 0 }
+    role: review
+    difficulty: 2
+    est_minutes: 0.5
+    prompt: "A residual block uses an identity shortcut and receives one feature value, $9$. The intended value at the sum is $5$. What must the residual function return?"
+    solution: "The desired sum is $5$ and the shortcut supplies $9$. The layers need to supply the difference $5-9=-4$."
+    answer: -4
+    common_wrong:
+      - answer: 4
+        category: "math_error"
+        feedback: "The correction is the target minus the input. The feature needs to decrease."
+      - answer: 5
+        category: "misunderstood_definition"
+        feedback: "The layers supply a change to the copied input. The desired total already includes the input's contribution."
+  - id: residual-review-shrink
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 0.5
+    prompt: "A residual block takes a single number as input. It uses an identity shortcut and does nothing after the sum. Its residual function has a small positive local derivative and the loss slope arriving at the sum is positive. How does the input loss slope compare with the arriving slope?"
+    solution: "The shortcut contributes the full arriving slope. The layers add a small positive contribution, so the total is slightly larger."
+    options:
+      - id: a
+        text: "It is slightly smaller."
+        correct: false
+        feedback: "A small negative derivative could reduce the slope. Here the layers contribute a positive amount."
+      - id: b
+        text: "It is slightly larger."
+        correct: true
+      - id: c
+        text: "It is exactly the same."
+        correct: false
+        feedback: "That would require a zero contribution from the layers. Their positive derivative gives a positive contribution."
+  - id: residual-review-code-add
+    dimension: implementation
+    type: code_read
+    tolerance: { abs: 0 }
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A network that labels text as spam or regular mail uses a residual block with an identity shortcut. The two entries of `x` are input features and the two entries of `delta` are the matching corrections. The code prints the second input feature. What number would it print if we replaced `x` on the last line with the name of the vector at the block's sum?"
+    solution: "The sum is `corrected`. Its second entry pairs the second input, $-3$, with the second correction, $4$, giving $1$."
+    code: |
+      x = [2, -3]
+      delta = [5, 4]
+      corrected = [x[0] + delta[0], x[1] + delta[1]]
+      print(x[1])
+    answer: 1
+  - id: residual-review-two-slopes
+    dimension: implementation
+    type: numeric
+    tolerance: { abs: 0 }
+    role: review
+    difficulty: 3
+    est_minutes: 1
+    prompt: "A network that predicts what images show runs two residual blocks in sequence. Each takes a single number as input, uses an identity shortcut, and does nothing after the sum. At the current inputs, the first block's residual function has derivative $0.5$ and the second's has derivative $-0.5$. The loss slope arriving at the second block's output is $8$. What is the loss slope at the first block's input?"
+    solution: "The second block sends back $8(1-0.5)=4$. That reaches the first block, which sends back $4(1+0.5)=6$."
+    answer: 6
+    common_wrong:
+      - answer: -2
+        category: "misapplied_technique"
+        feedback: "Multiplying just the layers' derivatives leaves out both shortcut contributions."
+      - answer: 12
+        category: "incorrect_reasoning"
+        feedback: "Apply both blocks' slope factors. The second block halves the arriving slope before the first receives it."
+  - id: residual-explain
+    dimension: conceptual
+    type: explain
+    role: core
+    difficulty: 2
+    est_minutes: 1
+    prompt: "Consider a residual block that takes a single number as input. It has an identity shortcut and no operation after the sum. How does the block build its output? What slope does each path send back, and how do you combine those contributions to get the loss slope at the block input?"
+    solution: "The block adds the layers' correction to a copy of the input. To find the input loss slope, add the unchanged arriving slope from the shortcut and the arriving slope times the layers' local derivative."
+    rubric:
+      - id: output
+        criterion: "Explain that the block adds the layers' correction to a copy of the input."
+        weight: 1
+        required: true
+      - id: shortcut
+        criterion: "Explain that the identity shortcut contributes the arriving loss slope unchanged."
+        weight: 1
+        required: true
+      - id: layers
+        criterion: "Explain that the layers contribute the arriving loss slope times their local derivative."
+        weight: 1
+        required: true
+      - id: add
+        criterion: "Explain that the input loss slope is the sum of the two contributions."
+        weight: 1
+        required: true
+    exemplar: "The block adds the layers' correction to a copy of the input. To find the input loss slope, add the unchanged arriving slope from the shortcut and the arriving slope times the layers' local derivative."
+  - id: residual-recall-add-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, what does an identity shortcut send forward, and how does a residual block combine it with the layers' output?"
+    knowledge_point: residual-add-correction
+    rubric:
+      - id: copy
+        criterion: "Explain that the identity shortcut sends a copy of the input around the layers."
+        weight: 1
+        required: true
+      - id: sum
+        criterion: "Explain that the sum adds corresponding entries of the layers' output and the copied input."
+        weight: 1
+        required: true
+    exemplar: "The identity shortcut sends a copy of the input around the layers. The block adds corresponding entries of the layers' output and the copied input."
+  - id: residual-recall-add-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which operation on the shortcut path of a residual block can change a two-entry input into a one-entry output using learned weights?"
+    solution: "A projection shortcut can multiply the input by a matrix with one row and two columns to give a one-entry output."
+    options:
+      - id: a
+        text: "An identity copy."
+        correct: false
+        feedback: "An identity shortcut preserves the two original entries."
+      - id: b
+        text: "An entrywise ReLU."
+        correct: false
+        feedback: "ReLU acts on each entry separately and keeps the number of entries."
+      - id: c
+        text: "A matrix projection."
+        correct: true
+    knowledge_point: residual-add-correction
+  - id: residual-recall-add-formula
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A residual block has an identity shortcut. Its input is the number $x$ and the residual function returns a single number $r$ as the correction. Write the value at the sum in terms of $x$ and $r$. Use `*` for multiplication if needed."
+    solution: "The shortcut supplies $x$ and the layers supply $r$, giving the sum $x+r$."
+    knowledge_point: residual-add-correction
+    answer: "x + r"
+    variables: { "x": [-5, 5], "r": [-5, 5] }
+  - id: residual-recall-slope-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: "A residual block takes a single number as input. It uses an identity shortcut and does nothing after the sum. In one or two sentences, explain how to find the input loss slope. Include how the arriving slope travels on each path."
+    knowledge_point: residual-trace-slope
+    rubric:
+      - id: copy
+        criterion: "Explain that the shortcut carries the arriving loss slope back unchanged."
+        weight: 1
+        required: true
+      - id: sum
+        criterion: "Explain that we add the arriving loss slope times the layers' local derivative to the shortcut contribution."
+        weight: 1
+        required: true
+    exemplar: "The shortcut carries the arriving loss slope back unchanged. We multiply the arriving loss slope by the layers' local derivative and add that contribution to the one from the shortcut."
+  - id: residual-recall-slope-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A residual block takes a single number as input. It has an identity shortcut, an addition and then a ReLU. Which operation can block the loss slope from reaching both paths when the sum is negative?"
+    solution: "The ReLU that receives the negative sum has derivative zero. Zero slope arrives at the addition, so neither path receives a nonzero slope."
+    options:
+      - id: a
+        text: "The identity copy on the shortcut."
+        correct: false
+        feedback: "The identity has derivative $1$, even at a negative input."
+      - id: b
+        text: "The ReLU after the addition."
+        correct: true
+      - id: c
+        text: "The addition of the two paths."
+        correct: false
+        feedback: "Addition passes its arriving slope to both paths because its local derivative for either input is $1$."
+    knowledge_point: residual-trace-slope
+  - id: residual-recall-slope-formula
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A residual block takes a single number as input. It has an identity shortcut and no operation after the sum. The arriving loss slope is $g$, and the residual function has local derivative $s$. Write the input loss slope in terms of $g$ and $s$. Use `*` for multiplication."
+    solution: "The shortcut contributes $g$ and the layers contribute $g$ times $s$. The sum is $g(1+s)$."
+    knowledge_point: residual-trace-slope
+    answer: "g * (1 + s)"
+    variables: { "g": [-5, 5], "s": [-3, 3] }

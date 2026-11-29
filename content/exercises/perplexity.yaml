@@ -1,0 +1,523 @@
+concept: perplexity
+exercises:
+  - id: ppl-score-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: What does a language model's perplexity on a text measure?
+    options:
+      - {
+          id: a,
+          text: How much probability the model gave the observed text per scored token.,
+          correct: true,
+          feedback: Perplexity adjusts the probability of the observed text for the number of tokens scored.,
+        }
+      - {
+          id: b,
+          text: How often the observed next token was the model's most likely choice.,
+          correct: false,
+          feedback: That counts top choices. Perplexity uses the true token's probability even when it was not the top choice.,
+        }
+      - {
+          id: c,
+          text: How much probability the model gave the entire text without adjusting for length.,
+          correct: false,
+          feedback: That is the raw probability of the sequence. Perplexity adjusts for the number of scored tokens.,
+        }
+    solution: Perplexity takes the reciprocal of the sequence probability and adjusts it for the number of scored tokens.
+  - id: ppl-score-self
+    dimension: conceptual
+    type: mc
+    role: practice
+    lesson_only: true
+    difficulty: 1
+    est_minutes: 1
+    prompt: In the worked example, why do we take a square root after finding the reciprocal?
+    options:
+      - {
+          id: a,
+          text: We want the probability of passing the build to account for both possible outcomes.,
+          correct: false,
+          feedback: The root depends on how many positions we score and would be the same with more possible outcomes.,
+        }
+      - {
+          id: b,
+          text: We want a per-token score from a probability that combines two scored tokens.,
+          correct: true,
+        }
+      - {
+          id: c,
+          text: We want to undo the effect of taking two logarithms when finding the probability.,
+          correct: false,
+          feedback: Multiplying token probabilities uses no logarithms. The root accounts for the two multiplied factors.,
+        }
+    solution: We combined two token probabilities, so the square root puts the combined score on a per-token scale.
+  - id: ppl-score-loss
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: An issue-tracker model records losses of $\ln {{=a}}$ and $\ln {{=b}}$ nats for two scored tokens. What is its perplexity on these tokens? Give two decimal places and round only at the end.
+    params: { a: { min: 3, max: 5 }, b: { min: 7, max: 9 } }
+    answer_expr: sqrt(a*b)
+    tolerance: { abs: 0.005 }
+    common_wrong:
+      - {
+          answer_expr: (log(a)+log(b))/2,
+          category: misunderstood_definition,
+          feedback: The mean loss is on the log scale. Exponentiate to get perplexity.,
+        }
+      - {
+          answer_expr: a*b,
+          category: math_error,
+          feedback: Average the two losses before exponentiating. Without the division you get a score for the entire sequence.,
+        }
+    solution: The mean loss is $\ln({{=a}}\times{{=b}})/2$ nats. Raising $e$ to that power gives $\sqrt{{{=a*b}}}\approx{{=round(sqrt(a*b),2)}}$.
+  - id: ppl-score-prefix
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: |
+      A code model scores the continuation `files saved` after the starting token `two`. The table shows probabilities for possible next tokens. What is the perplexity on `files saved`?
+
+      | Tokens read | `files` | `saved` | `failed` |
+      | --- | --- | --- | --- |
+      | `two` | $1/8$ | $1/8$ | $3/4$ |
+      | `two files` | $1/2$ | $1/2$ | $0$ |
+      | `two failed` | $1/4$ | $1/4$ | $1/2$ |
+    answer: 4
+    tolerance: { abs: 0.000001 }
+    solution: Use $1/8$ for `files` after `two` and $1/2$ for `saved` after `two files`. Their product is $1/16$, so the perplexity is $\sqrt{16}=4$.
+  - id: ppl-score-product
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: A language model assigns a three-token continuation probability $1/125$ given its starting text. What is the perplexity on the continuation?
+    answer: 5
+    tolerance: { abs: 0.000001 }
+    solution: Take the reciprocal of the continuation's probability and then the cube root for the three scored tokens. This gives $125^{1/3}=5$.
+  - id: ppl-score-zero
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: An autocomplete model gives the true token probability zero at one scored position and positive probabilities to all other true tokens. How does that position affect perplexity?
+    options:
+      - {
+          id: a,
+          text: It leaves perplexity unchanged because zero adds nothing to the score.,
+          correct: false,
+          feedback: The probabilities multiply. The zero makes the whole sequence probability zero.,
+        }
+      - {
+          id: b,
+          text: It makes perplexity zero because the whole sequence probability is zero.,
+          correct: false,
+          feedback: Perplexity uses the reciprocal of sequence probability before taking the root.,
+        }
+      - {
+          id: c,
+          text: It makes perplexity infinite because the whole sequence probability is zero.,
+          correct: true,
+        }
+    solution: A zero factor gives a zero sequence probability. The reciprocal root grows without bound as that probability goes to zero.
+  - id: ppl-score-bits
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: A support-chat model assigns its three true next tokens probabilities $1/2$, $1/16$ and $1/2$. What is the mean cross-entropy loss in bits?
+    answer: 2
+    tolerance: { abs: 0.000001 }
+    solution: The losses are $-\log_2(1/2)=1$, $-\log_2(1/16)=4$ and $-\log_2(1/2)=1$ bits. Their mean is $(1+4+1)/3=2$ bits.
+  - id: ppl-eval-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: When you evaluate a language model, what is the test set for?
+    options:
+      - {
+          id: a,
+          text: Score the finished model after training and model choices are complete.,
+          correct: true,
+          feedback: This keeps the test data out of training and model choices.,
+        }
+      - {
+          id: b,
+          text: Score alternative models to choose which one to keep before final reporting.,
+          correct: false,
+          feedback: Use the development set for choices and save the test set for the final evaluation.,
+        }
+      - {
+          id: c,
+          text: Score model predictions to adjust the weights before training is complete.,
+          correct: false,
+          feedback: Use the training set to adjust the weights. Save the test set for evaluation.,
+        }
+    solution: The test set measures the finished model's performance on data that did not affect training or model choices.
+  - id: ppl-eval-self
+    dimension: conceptual
+    type: mc
+    role: practice
+    lesson_only: true
+    difficulty: 1
+    est_minutes: 1
+    prompt: Suppose model B scores lower on the full development set. Why do we score it on new logs after choosing it?
+    options:
+      - {
+          id: a,
+          text: The new logs let model B learn from its mistakes before we report its score.,
+          correct: false,
+          feedback: The model has already been trained and chosen. Test logs are used only for evaluation.,
+        }
+      - {
+          id: b,
+          text: The new logs let us count a different number of tokens for each model.,
+          correct: false,
+          feedback: Counting different tokens makes comparisons less reliable. Use the same scoring rules.,
+        }
+      - {
+          id: c,
+          text: The new logs let us report a score on data that didn't influence the choice.,
+          correct: true,
+        }
+    solution: We chose B using the full development set. Separate test logs let us evaluate B on data that did not influence that choice.
+  - id: ppl-eval-tokenizer
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: Two language models score the same test document. Model A scores whole words and model B scores pieces of words. Why can't we directly rank them by per-token perplexity?
+    options:
+      - { id: a, text: They average surprise over different units of text., correct: true }
+      - {
+          id: b,
+          text: They must have used different bases for their logarithms.,
+          correct: false,
+          feedback: Either model can use either log base and get the same perplexity if it uses the matching power.,
+        }
+      - {
+          id: c,
+          text: They need different test documents for their scores to be comparable.,
+          correct: false,
+          feedback: Changing the document adds another difference. A fair comparison uses the same text and scoring units.,
+        }
+    solution: A word and a word piece count as different units, so the models are not averaging over the same prediction targets.
+  - id: ppl-eval-leak
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: A team trains several models on a support archive, then keeps the model with the lowest perplexity on a separate set of tickets. What should the team use for its final estimate of performance on new tickets?
+    options:
+      - {
+          id: a,
+          text: The archive because the winning model was trained before it was selected.,
+          correct: false,
+          feedback: The archive directly shaped the weights and is unsuitable for estimating performance on new tickets.,
+        }
+      - {
+          id: b,
+          text: The selection tickets because none of them was used to train the models.,
+          correct: false,
+          feedback: Those tickets still affected the result by deciding which model to keep.,
+        }
+      - {
+          id: c,
+          text: A fresh set of tickets kept out of training and model choices.,
+          correct: true,
+        }
+    solution: The tickets used to select the model served as development data. Use separate test tickets for the final score.
+  - id: ppl-eval-compare
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: |
+      Two autocomplete models score the continuation `tests passed` after `all`, using the same tokenizer. Which perplexity is lower? Enter the lower value, rounded to two decimal places. Round only at the end.
+
+      | Model | Probability of `tests` after `all` | Probability of `passed` after `all tests` |
+      | --- | --- | --- |
+      | A | $1/2$ | $1/{{=a}}$ |
+      | B | $1/4$ | $1/{{=b}}$ |
+    params: { a: { min: 4, max: 10 }, b: { min: 2, max: 5 } }
+    constraints: ["a != 2*b", "min(2*a,4*b) != 16", "min(2*a,4*b) != b^2"]
+    answer_expr: sqrt(min(2*a,4*b))
+    tolerance: { abs: 0.005 }
+    solution: The continuation probabilities are $1/{{=2*a}}$ for A and $1/{{=4*b}}$ for B. Taking the square root of each reciprocal gives the lower perplexity of ${{=round(sqrt(min(2*a,4*b)),2)}}$.
+  - id: ppl-eval-task
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 1
+    prompt: Two models use the same tokenizer to score the same technical manuals at the same positions. Model A has lower perplexity. The models will be used to answer questions about the manuals. What would measure whether A is better at that job?
+    options:
+      - {
+          id: a,
+          text: Compare the models' perplexities again on a larger set of manuals.,
+          correct: false,
+          feedback: That still measures the probability of observed tokens. It does not measure the quality of answers.,
+        }
+      - {
+          id: b,
+          text: Give both models the same questions and compare how well they answer.,
+          correct: true,
+        }
+      - {
+          id: c,
+          text: Compare the models' mean next-token losses on the original manuals.,
+          correct: false,
+          feedback: On the same text the two scores rank the models in the same order. Neither measures their answers.,
+        }
+    solution: Lower perplexity measures better next-token prediction on the manuals. To find out whether that helps answer questions, evaluate the answers directly.
+  - id: ppl-review-repeated
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: A model assigns every true next token in a four-token error message probability $1/3$. What is its perplexity on those four scored tokens?
+    answer: 3
+    tolerance: { abs: 0.000001 }
+    solution: The message has probability $(1/3)^4$. The fourth root of its reciprocal is $3$.
+  - id: ppl-review-nats
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: A language model scores two tokens of an API response. Its losses are $\ln 3$ and $\ln 12$ nats. What is its perplexity on the two tokens?
+    answer: 6
+    tolerance: { abs: 0.000001 }
+    solution: The mean loss is $(\ln 3+\ln 12)/2=\ln 36/2$. Exponentiating gives $\sqrt{36}=6$.
+  - id: ppl-review-length
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 3
+    est_minutes: 2
+    prompt: A model gives an observed two-token continuation probability $1/25$ given its starting text. It gives an observed four-token continuation probability $1/81$ given different starting text. What is the lower of the two per-token perplexities?
+    answer: 3
+    tolerance: { abs: 0.000001 }
+    solution: The two-token response has perplexity $\sqrt{25}=5$. The four-token response has perplexity $81^{1/4}=3$, which is smaller even though the raw probability is lower.
+  - id: ppl-review-overlap
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: A team finds that its autocomplete test set contains copies of documents in the training set. How should the team estimate perplexity on unseen documents?
+    options:
+      - {
+          id: a,
+          text: Score a new test set with no training or development documents.,
+          correct: true,
+        }
+      - {
+          id: b,
+          text: Score the original test set again without changing the model weights.,
+          correct: false,
+          feedback: The model already learned from copies of those documents during training.,
+        }
+      - {
+          id: c,
+          text: Score the training documents and use their mean loss instead.,
+          correct: false,
+          feedback: Changing the score doesn't make training documents unseen.,
+        }
+    solution: Training on the same text can make its probability artificially high. Measure performance on documents that did not influence the model.
+  - id: ppl-review-targets
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: A model reads `build`. It favors `failed`, but the recorded log continues `passed today`. Which event should be scored at the second position of the continuation when measuring perplexity?
+    options:
+      - {
+          id: a,
+          text: The probability of `today` after `build failed`.,
+          correct: false,
+          feedback: The scoring prefix is taken from the observed log. A model guess does not replace `passed`.,
+        }
+      - { id: b, text: The probability of `today` after `build passed`., correct: true }
+      - {
+          id: c,
+          text: The probability of `passed` after `build`.,
+          correct: false,
+          feedback: That is the first scored event. The second event uses the next position of the recorded continuation.,
+        }
+    solution: Perplexity follows the recorded tokens, so the second scored event is `today` after the actual prefix `build passed`.
+  - id: ppl-recall-score-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: ppl-score-tokens
+    difficulty: 1
+    est_minutes: 1
+    prompt: In one or two sentences, explain how to obtain a continuation's probability from a model's next-token predictions and how to turn it into perplexity.
+    rubric:
+      - {
+          id: product,
+          criterion: Explain that the continuation probability is the product of the probabilities of the true next tokens given their real preceding tokens.,
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: root,
+          criterion: Explain that perplexity takes the root of the reciprocal of that product using the number of scored tokens as the root degree.,
+          weight: 1,
+          required: true,
+        }
+    exemplar: Multiply the probability of each true next token given the real tokens before it. Take the reciprocal of the product and take the root given by the number of scored tokens.
+  - id: ppl-recall-score-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: ppl-score-tokens
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: Two continuations have the same sequence probability strictly between zero and one, but one is longer. Which score indicates a better prediction for the longer continuation?
+    options:
+      - {
+          id: a,
+          text: The sequence probability treats the longer continuation as better.,
+          correct: false,
+          feedback: The two raw probabilities are the same.,
+        }
+      - {
+          id: b,
+          text: The total negative log probability treats the longer continuation as better.,
+          correct: false,
+          feedback: The negative log of the same probability is the same for both; the total does not divide by length.,
+        }
+      - {
+          id: c,
+          text: The per-token perplexity treats the longer continuation as better.,
+          correct: true,
+        }
+    solution: If the same positive surprise is spread over more tokens, the surprise per token and its matching perplexity are smaller.
+  - id: ppl-recall-score-formula
+    dimension: math
+    type: expression
+    role: recall
+    knowledge_point: ppl-score-tokens
+    difficulty: 2
+    est_minutes: 0.5
+    prompt: A model's mean cross-entropy over the scored tokens is $l$ nats. Write the perplexity in terms of $l$. Type `exp(...)` for the natural exponential.
+    answer: exp(l)
+    variables: { l: [0.2, 3] }
+    solution: Raise $e$ to the mean loss in nats, giving $e^l$.
+  - id: ppl-recall-eval-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: ppl-compare-models
+    difficulty: 1
+    est_minutes: 1
+    prompt: In one or two sentences, explain how a team should use its development and test sets when deciding between two language models and reporting a final score.
+    rubric:
+      - {
+          id: dev,
+          criterion: Explain that the team should use the development set to decide which model to keep.,
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: test,
+          criterion: Explain that the final score should come from a separate test set that did not affect training or model choices.,
+          weight: 1,
+          required: true,
+        }
+    exemplar: Compare models on the development set to decide which one to keep. Report the chosen model's score on a separate test set that did not affect training or model choices.
+  - id: ppl-recall-eval-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: ppl-compare-models
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: A team wants to decide which language model version to keep while it is still making changes. What data should it score to make the choice?
+    options:
+      - {
+          id: a,
+          text: The text it reserved for the final test score.,
+          correct: false,
+          feedback: That score would influence selection. Save the test set until models are finalized.,
+        }
+      - { id: b, text: The text it reserved for development comparisons., correct: true }
+      - {
+          id: c,
+          text: The text the models learned from during training.,
+          correct: false,
+          feedback: Training text has already influenced each model's weights. Use separate development text to make this choice.,
+        }
+    solution: Use development data to choose between versions and preserve separate test data to report the result.
+  - id: ppl-recall-eval-units
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: ppl-compare-models
+    difficulty: 2
+    est_minutes: 0.5
+    prompt: Two models use the same tokenizer and score the same text, but one omits the last token of each line from its average. What needs to change for a fair perplexity comparison?
+    options:
+      - { id: a, text: Give both models the same set of positions to score., correct: true }
+      - {
+          id: b,
+          text: Give the models separate documents of the same length.,
+          correct: false,
+          feedback: Different documents change the targets again even when lengths match.,
+        }
+      - {
+          id: c,
+          text: Keep the scores but convert both to a different log base.,
+          correct: false,
+          feedback: Changing log base doesn't make models score identical targets.,
+        }
+    solution: Score the same positions so both numbers measure prediction on the same observed targets.
+  - id: ppl-final
+    dimension: conceptual
+    type: explain
+    role: core
+    difficulty: 2
+    est_minutes: 2
+    prompt: |
+      Two language models will score a set of build logs. One log line reads `tests finished overnight`, with one token per word. Both models are given `tests` as starting text, but one model thinks `failed` is more likely than `finished`.
+
+      Which next-token probabilities should each model use to score this line? In a fair comparison on the full set, what does a lower perplexity mean? What about the scoring setup should match across the two models?
+    rubric:
+      - {
+          id: observed,
+          criterion: Explain that both models score `finished` after `tests` and `overnight` after `tests finished`.,
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: lower,
+          criterion: Explain that lower perplexity means higher probability for the observed text per scored token.,
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: setup,
+          criterion: "Explain that the test text, tokenizer and scored positions should match.",
+          weight: 1,
+          required: true,
+        }
+    exemplar: Both models should score `finished` after `tests` and `overnight` after `tests finished`. A lower perplexity means higher probability for the observed text per scored token. Compare the models on the same test text with the same tokenizer and scored positions.

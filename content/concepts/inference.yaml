@@ -48,14 +48,20 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, math, implementation],
       prereqs: [{ id: quantization }],
+      encompassings: [{ id: quantization, weight: 0.18 }],
       objectives:
         [
           {
             text: "Compare post-training quantisation with quantisation-aware training",
             dimension: conceptual,
           },
+          { text: "Compute group scales and account for their storage cost", dimension: math },
+          {
+            text: "Encode weights with separate scales and identify activation features for higher-precision products",
+            dimension: implementation,
+          },
         ],
-      status: stub,
+      status: authored,
     }
   - {
       id: request-scheduling,
@@ -98,14 +104,37 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, implementation, transfer],
       prereqs: [{ id: inference-metrics }, { id: classification-softmax }],
+      encompassings:
+        [
+          { id: inference-metrics, weight: 0.02 },
+          { id: classification-softmax, weight: 0.07 },
+          { id: mlp-forward-pass, weight: 0.01 },
+          { id: information-theory, weight: 0.01 },
+        ],
       objectives:
         [
           {
             text: "Distinguish pruning from distillation by how each reduces inference cost",
             dimension: conceptual,
           },
+          {
+            text: "Prune a weight matrix by magnitude and compute its sparsity",
+            dimension: implementation,
+          },
+          {
+            text: "Explain why structured and 2:4 pruning run faster while scattered zeros do not",
+            dimension: conceptual,
+          },
+          {
+            text: "Compute temperature-softened soft targets and the distillation loss",
+            dimension: implementation,
+          },
+          {
+            text: "Choose between pruning and distillation for a given serving goal",
+            dimension: transfer,
+          },
         ],
-      status: stub,
+      status: authored,
     }
   - {
       id: prefill-decode,

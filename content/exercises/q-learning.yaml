@@ -27,21 +27,21 @@ exercises:
       What does the Q-table entry $Q(s,a)$ for state $s$ and action $a$ hold?
     options:
       - id: a
-        text: The reward the agent gets for that one move.
+        text: The reward the agent expects to get on that move alone.
         correct: false
         category: misunderstood_definition
         feedback: The reward of the move is only the first part. $Q(s,a)$ also counts the discounted rewards that come after it.
       - id: b
-        text: The return expected after taking action $a$ in state $s$.
+        text: The estimated return from that move and the best choices afterward.
         correct: true
         feedback: $Q(s,a)$ is the expected return, the move's reward plus the discounted rewards that follow.
       - id: c
-        text: The probability that the agent picks action $a$ in state $s$.
+        text: The chance the agent will choose that move in this state.
         correct: false
         category: misunderstood_definition
         feedback: That is the policy $\pi(a\mid s)$. A Q-table holds values, which can be any size and sign.
       - id: d
-        text: The number of times the agent has tried action $a$ in $s$.
+        text: The number of times the agent has tried that move in this state.
         correct: false
         category: misunderstood_definition
         feedback: A Q-table stores how good each action is, not how often it was tried.
@@ -53,36 +53,43 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: In the worked example, why does $Q^*(1,\text{left})$ use the best value of cell 1 itself, $6.2$?
+    prompt: In the worked example, why does $Q^*(1,\text{left})$ use the best value of tile 1 itself, $6.2$?
     options:
       - id: a
-        text: Moving left from cell 1 hits the wall, so the robot stays in cell 1.
+        text: Moving left from tile 1 hits the wall, so the agent stays on tile 1.
         correct: true
-        feedback: The next state after bumping the wall is cell 1, so its best value, $6.2$, goes after the reward.
+        feedback: The next state after bumping the wall is tile 1, so its best value, $6.2$, goes after the reward.
       - id: b
         text: Left is the worse move, so it borrows the value of the better one.
         correct: false
         category: incorrect_reasoning
-        feedback: The formula always uses the best value of the state the move lands in. Here that state happens to be cell 1.
+        feedback: The formula always uses the best value of the state the move lands in. Here that state happens to be tile 1.
       - id: c
-        text: Every episode starts in cell 1, so every move counts cell 1's value.
+        text: Every episode starts on tile 1, so every move counts tile 1's value.
         correct: false
         category: incorrect_reasoning
-        feedback: The start cell plays no part. Moving right from cell 2 uses cell 3's value, for example.
+        feedback: The start tile plays no part. Moving right from tile 2 uses tile 3's value, for example.
       - id: d
-        text: Cell 1 gives a reward of $6.2$ whenever the robot is in it.
+        text: Tile 1 gives a reward of $6.2$ whenever the agent is in it.
         correct: false
         category: misunderstood_definition
-        feedback: Every move except the last gives $-1$. The $6.2$ is a value, the return still to come from cell 1.
-    solution: The best value of a move is its reward plus $\gamma$ times the best value of the state it lands in. Moving left from cell 1 hits the wall and lands back in cell 1, so $Q^*(1,\text{left})=-1+0.9\times6.2=4.58$.
+        feedback: Every move except the last gives $-1$. The $6.2$ is a value, the return still to come from tile 1.
+    solution: The best value of a move is its reward plus $\gamma$ times the best value of the state it lands in. Moving left from tile 1 hits the wall and lands back on tile 1, so $Q^*(1,\text{left})=-1+0.9\times6.2=4.58$.
   - id: qlp-greedy-pick
     dimension: conceptual
     type: mc
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: >-
-      In its current state $s$, a robot's Q-table holds action values $Q(s,\text{up})=3$, $Q(s,\text{down})=-2$ and $Q(s,\text{stay})=5$. Which action does it take if it acts greedily?
+    prompt: |
+      A game agent is on a lift at the middle floor. Here is its Q-table:
+
+      | Floor | Up | Down | Stay |
+      | --- | --- | --- | --- |
+      | Middle | $3$ | $-2$ | $5$ |
+      | Lower | $6$ | $-1$ | $1$ |
+
+      Which action does the agent take if it acts greedily?
     options:
       - id: a
         text: Stay, because its value is the biggest.
@@ -94,11 +101,11 @@ exercises:
         category: misunderstood_definition
         feedback: Values are returns, so bigger is better. Picking the smallest treats them like costs.
       - id: c
-        text: Up, because its value is the only positive one.
+        text: Up, because its value on the lower floor is $6$.
         correct: false
         category: incorrect_reasoning
-        feedback: Stay's value, $5$, is positive too and bigger. Greedy compares the values and takes the largest.
-    solution: Greedy takes the action with the largest value. Of $3$, $-2$ and $5$, the largest is $5$, so the robot stays.
+        feedback: The lower row scores moves from the lower floor. The agent is on the middle floor, where stay has the biggest value.
+    solution: Compare only the values on the current floor. Of $3$, $-2$ and $5$, the largest is $5$, so the agent stays.
   - id: qlp-bellman-template
     dimension: math
     type: numeric
@@ -167,12 +174,12 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: >-
-      A robot moves one cell at a time in a corridor numbered 1 to 4 from left to right. Reaching cell 4 pays $+10$ and ends the episode; any other move pays $-1$. The discount factor is $\gamma=0.9$. Its best values say moving right from cell 2 is worth $8$, but that move only earns $-1$. A learner says the value must be wrong. What is the mistake?
+      A character moves one tile at a time on a four-tile game level numbered 1 to 4 from left to right. Reaching tile 4 pays $+10$ and ends the episode; any other move pays $-1$. The discount factor is $\gamma=0.9$. Its best values say moving right from tile 2 is worth $8$, but that move only earns $-1$. A learner says the value must be wrong. What is the mistake?
     options:
       - id: a
         text: The value also counts the discounted rewards after the move.
         correct: true
-        feedback: "$8=-1+0.9\\times10$: the move's $-1$ plus the discounted value of moving on from cell 3."
+        feedback: "$8=-1+0.9\\times10$: the move's $-1$ plus the discounted value of moving on from tile 3."
       - id: b
         text: The move really earns $+8$, so the reward is wrong.
         correct: false
@@ -190,23 +197,23 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: "A warehouse robot at a junction has the values $Q(\\text{junction},\\text{aisle A})=14$ and $Q(\\text{junction},\\text{aisle B})=15$. Entering aisle A gives reward $-1$ and entering aisle B gives $-3$. Which aisle should a greedy robot enter?"
+    prompt: "A game agent at a maze junction has the values $Q(\\text{junction},\\text{passage A})=14$ and $Q(\\text{junction},\\text{passage B})=15$. Entering passage A gives reward $-1$ and entering passage B gives $-3$. Which passage should a greedy agent enter?"
     options:
       - id: a
-        text: Aisle B, because its value is bigger and already includes the $-3$.
+        text: Passage B, because its value is bigger and already includes the $-3$.
         correct: true
         feedback: An action value already counts that move's own reward, so we compare $15$ with $14$.
       - id: b
-        text: Aisle A, because $14-1=13$ is more than $15-3=12$.
+        text: Passage A, because $14-1=13$ is more than $15-3=12$.
         correct: false
         category: incorrect_reasoning
         feedback: This counts each move's reward twice. The values already include it.
       - id: c
-        text: Aisle A, because entering it costs less right now.
+        text: Passage A, because entering it costs less right now.
         correct: false
         category: incorrect_reasoning
         feedback: Looking only at the next reward ignores everything after it. The values weigh both.
-    solution: Each value already includes the reward for entering the aisle, so the robot just compares the values. $15>14$, so it enters aisle B.
+    solution: Each value already includes the reward for entering the passage, so the agent just compares the values. $15>14$, so it enters passage B.
   - id: ql-update-rule-basics
     dimension: conceptual
     type: mc
@@ -243,22 +250,22 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: In the worked example, why does the second target use $5$ for cell 3, and not $0$?
+    prompt: In the worked example, why does moving from tile 2 to tile 3 in the second run use $5$ for tile 3 rather than $0$?
     options:
       - id: a
-        text: The target takes the larger of cell 3's values, $0$ and $5$.
+        text: The target takes the larger of tile 3's values, $0$ and $5$.
         correct: true
         feedback: The max over the next state's actions picks $Q(3,\text{right})=5$.
       - id: b
-        text: The robot moved right from cell 3 last time, so it uses that move.
+        text: The agent moved right from tile 3 last time, so it uses that move.
         correct: false
         category: incorrect_reasoning
-        feedback: The target uses the max over the next state's actions, whatever the robot did before.
+        feedback: The target uses the max over the next state's actions, whatever the agent did before.
       - id: c
-        text: The TD target always multiplies the next cell's reward by the learning rate.
+        text: The TD target always multiplies the next tile's reward by the learning rate.
         correct: false
         category: misunderstood_definition
-        feedback: The learning rate only sets how far an update moves. The target reads cell 3's values from the table, $0$ and $5$, and takes the larger.
+        feedback: The learning rate only sets how far an update moves. The target reads tile 3's values from the table, $0$ and $5$, and takes the larger.
     solution: The target is $-1+0.9\times\max(Q(3,\text{left}),Q(3,\text{right}))$. After the first episode those were $0$ and $5$, so the max is $5$.
   - id: qlp-update-template
     dimension: math
@@ -335,23 +342,23 @@ exercises:
     difficulty: 2
     est_minutes: 3
     prompt: >-
-      A robot in cell 2 moves right to cell 3 and gets reward $-1$ without ending the episode. Its action values are $Q(2,\text{left})=1$, $Q(2,\text{right})=2$, $Q(3,\text{left})=0$ and $Q(3,\text{right})=6$. The discount factor is $\gamma=0.9$. A learner writes the Q-learning TD target as $-1+0.9\times2=0.8$. What went wrong?
+      The character moves right from tile 2 to tile 3 and earns $-1$. The episode continues. The action values are $Q(2,\text{left})=1$, $Q(2,\text{right})=2$, $Q(3,\text{left})=0$ and $Q(3,\text{right})=6$. The discount factor is $\gamma=0.9$. A learner writes the Q-learning TD target as $-1+0.9\times2=0.8$. What went wrong?
     options:
       - id: a
-        text: They used cell 2's best value; the target uses cell 3's, giving $4.4$.
+        text: They used tile 2's best value; the target uses tile 3's, giving $4.4$.
         correct: true
         feedback: The max is over the state the move lands in, so the target is $-1+0.9\times6=4.4$.
       - id: b
         text: They should have used $Q(3,\text{left})=0$, giving a target of $-1$.
         correct: false
         category: misunderstood_definition
-        feedback: The target takes the largest value in cell 3, which is $6$, not the smallest.
+        feedback: The target takes the largest value on tile 3, which is $6$, not the smallest.
       - id: c
         text: They forgot to add $Q(2,\text{right})$, giving a target of $2.8$.
         correct: false
         category: misunderstood_definition
         feedback: The old value isn't part of the target. It is subtracted later to get the TD error.
-    solution: The target is $r+\gamma\max_{a'}Q(s',a')$ with $s'$ = cell 3, so it is $-1+0.9\times6=4.4$. The learner used the max over cell 2, the state the move left.
+    solution: The target is $r+\gamma\max_{a'}Q(s',a')$ with $s'$ = tile 3, so it is $-1+0.9\times6=4.4$. The learner used the max over tile 2, the state the move left.
   - id: qlp-rate-one
     dimension: conceptual
     type: mc
@@ -383,7 +390,7 @@ exercises:
     difficulty: 3
     est_minutes: 4
     prompt: >-
-      A delivery robot moves along a path B, then C, then the goal, with one action, forward, in each place. Moving into the goal gives $+6$ and ends the episode, and moving from B to C gives $-1$. The robot makes one tabular Q-learning update immediately after each move. All action values start at $0$. The learning rate is $\eta=0.5$ and the discount factor is $\gamma=0.9$. Episode 1 starts in C and moves to the goal. Episode 2 starts in B and moves to C, then to the goal. What is the action value $Q(\text{B},\text{forward})$ at the end of episode 2? Give two decimal places.
+      A game character moves along a path B, then C, then the goal, with one action, forward, in each place. Moving into the goal gives $+6$ and ends the episode, and moving from B to C gives $-1$. The agent makes one tabular Q-learning update immediately after each move. All action values start at $0$. The learning rate is $\eta=0.5$ and the discount factor is $\gamma=0.9$. Episode 1 starts in C and moves to the goal. Episode 2 starts in B and moves to C, then to the goal. What is the action value $Q(\text{B},\text{forward})$ at the end of episode 2? Give two decimal places.
     answer: 0.85
     tolerance:
       abs: 0.005
@@ -411,7 +418,7 @@ exercises:
       - id: a
         text: With probability $\varepsilon$ it picks at random; otherwise it picks the biggest value.
         correct: true
-        feedback: Most moves are greedy, and a small share are random, so every action keeps being tried.
+        feedback: On the random branch, every action available in the current state has a chance of being chosen.
       - id: b
         text: With probability $\varepsilon$ it picks the biggest value; otherwise it picks at random.
         correct: false
@@ -447,11 +454,11 @@ exercises:
         category: incorrect_reasoning
         feedback: Epsilon-greedy doesn't use the size of the values, only which one is biggest.
       - id: c
-        text: The robot always explores, so it moves left whenever right fails.
+        text: The agent always explores, so it moves left whenever right fails.
         correct: false
         category: misunderstood_definition
-        feedback: The robot explores only with probability $0.1$, and moves never fail in this corridor.
-    solution: With probability $0.9$ the robot moves greedily, which is left. With probability $0.1$ it picks at random between two actions, which is left half of that time, $0.05$. So $P(\text{left})=0.95$.
+        feedback: The agent explores only with probability $0.1$, and moves never fail in this game level.
+    solution: With probability $0.9$ the agent moves greedily, which is left. With probability $0.1$ it picks at random between two actions, which is left half of that time, $0.05$. So $P(\text{left})=0.95$.
   - id: qlp-greedy-stuck
     dimension: conceptual
     type: mc
@@ -459,7 +466,7 @@ exercises:
     difficulty: 1
     est_minutes: 2
     prompt: >-
-      A robot learns with tabular Q-learning but always moves greedily. In state $s$, action A always gives reward $+1$ and ends the episode. The robot has tried A once, so its action value is $Q(s,\text{A})=0.5$. It has never tried action B, so $Q(s,\text{B})=0$. Action B is really much better. What happens?
+      A game agent learns with tabular Q-learning and always moves greedily. In state $s$, action A always gives reward $+1$ and ends the episode. The agent has tried A once, so its action value is $Q(s,\text{A})=0.5$. It has never tried action B, so $Q(s,\text{B})=0$. Action B is really much better. What happens?
     options:
       - id: a
         text: It keeps choosing A, so it never learns how good B is.
@@ -546,14 +553,14 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: That describes SARSA, which puts the next action actually taken into its target.
-    solution: Q-learning follows an exploring policy, such as epsilon-greedy, but its target uses the max over next actions. So it learns the values of acting greedily, the best values.
+    solution: The behavior policy can explore while collecting experience. The target uses the greedy next-state value, so the behavior and target policies can differ.
   - id: qlp-vacuum-deploy
     dimension: transfer
     type: mc
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: A robot vacuum finished learning its Q-table with Q-learning. During learning it moved epsilon-greedily, with exploration probability $\varepsilon=0.2$. Now it should collect as much reward as it can. How should it choose its moves?
+    prompt: A game agent has accurately learned its Q-table with Q-learning. During learning it moved epsilon-greedily, with exploration probability $\varepsilon=0.2$. Now it should collect as much reward as it can. How should it choose its moves?
     options:
       - id: a
         text: Greedily, because the table holds the values of acting greedily.
@@ -563,13 +570,13 @@ exercises:
         text: Keep $\varepsilon=0.2$, because the values assume some random moves.
         correct: false
         category: misunderstood_definition
-        feedback: Those would be values for an exploratory policy, and Q-learning's values assume greedy moves after each action. Once training ends, the vacuum can choose the move with the largest learned value.
+        feedback: Those would be values for an exploratory policy, and Q-learning's values assume greedy moves after each action. Once training ends, the agent can choose the move with the largest learned value.
       - id: c
         text: Pick each move with probability in proportion to its value.
         correct: false
         category: incorrect_reasoning
         feedback: Values can be negative, and picking a worse move on purpose loses reward once learning is done.
-    solution: Because Q-learning's target uses the max, its table estimates the values of acting greedily. Once training is over, exploring only costs reward, so the vacuum should act greedily.
+    solution: With accurate optimal action values, the agent can choose the largest value in its current state on every move.
   - id: ql-full-run-basics
     dimension: conceptual
     type: mc
@@ -577,7 +584,7 @@ exercises:
     difficulty: 1
     est_minutes: 1
     prompt: >-
-      In Q-learning with a table, which entries change after the agent makes one move from state $s$ with action $a$?
+      In Q-learning with a table, which entries does the update apply to after the agent takes action $a$ from state $s$?
     options:
       - id: a
         text: Only $Q(s,a)$, the entry for the move just made.
@@ -609,20 +616,20 @@ exercises:
     prompt: In the worked example, why does $Q(2,\text{right})$ rise only from $1.5$ to $3.625$, when its best value is $8$?
     options:
       - id: a
-        text: Its target uses cell 3's guess of $7.5$, which is still too low, and the update moves only halfway.
+        text: Its target uses tile 3's guess of $7.5$, which is still too low, and the update moves only halfway.
         correct: true
         feedback: The target is $-1+0.9\times7.5=5.75$, and the update moves halfway to it.
       - id: b
-        text: Cell 2 is far from the goal, so its updates are always small.
+        text: Tile 2 is far from the goal, so its updates are always small.
         correct: false
         category: incorrect_reasoning
-        feedback: The size of an update is $\eta$ times the gap, wherever the cell is.
+        feedback: The size of an update is $\eta$ times the gap, wherever the tile is.
       - id: c
-        text: The robot explored on that move, so the update was smaller.
+        text: The agent explored on that move, so the update was smaller.
         correct: false
         category: incorrect_reasoning
-        feedback: The robot made the greedy move there, and exploring doesn't shrink updates anyway.
-    solution: The target $-1+0.9\times7.5=5.75$ is built from cell 3's current guess, $7.5$, which is below its best value, $10$. Moving halfway from $1.5$ to $5.75$ gives $3.625$. As cell 3's value rises, cell 2's targets rise too.
+        feedback: The agent made the greedy move there, and exploring doesn't shrink updates anyway.
+    solution: The target $-1+0.9\times7.5=5.75$ is built from tile 3's current guess, $7.5$, which is below its best value, $10$. Moving halfway from $1.5$ to $5.75$ gives $3.625$. As tile 3's value rises, tile 2's targets rise too.
   - id: qlp-move-order
     dimension: implementation
     type: mc
@@ -677,7 +684,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "In a 4-cell corridor, reaching cell 4 ends the episode. Fill in the blank so the update uses the right best next value."
+    prompt: "In a 4-tile game level, reaching tile 4 ends the episode. Fill in the blank so the update uses the right best next value."
     code: |
       best_next = ____ if s2 == 4 else max(Q[(s2, "left")], Q[(s2, "right")])
       Q[(s, a)] += eta * (r + gamma * best_next - Q[(s, a)])
@@ -692,48 +699,48 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A robot moves along a track of 4 cells and in each cell can go left, go right or wait. Reaching the cell at the far end ends the episode. How many entries does its Q-table need?
+    prompt: "A variant of the four-tile game level allows three actions from each nonterminal tile: left, right and wait. Tile 4 is the exit and ends the episode. What is the minimum number of Q-table entries the agent needs to choose actions?"
     answer: 9
     tolerance:
       abs: 0.001
     common_wrong:
       - answer: 12
         category: incorrect_reasoning
-        feedback: The far-end cell ends the episode, so no actions are taken there and it needs no entries.
+        feedback: The far-end tile ends the episode, so no actions are taken there and it needs no entries.
       - answer: 3
         category: misunderstood_definition
         feedback: The table has one entry per state and action, so multiply the 3 states by 3 actions.
-    solution: Of the 4 cells, the far-end one needs no entries, so there are 3 states. With 3 actions each, that is $3\times3=9$ entries.
+    solution: Of the 4 tiles, the far-end one needs no entries, so there are 3 states. With 3 actions each, that is $3\times3=9$ entries.
   - id: qlp-arm-states
     dimension: transfer
     type: mc
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: A robot arm uses the angles reported by its joint sensors as its state. Each angle is measured in degrees to four decimal places. Why might a Q-table be a poor way to learn its action values?
+    prompt: A game agent uses a sliding cursor's position and velocity as its state. Both numbers are measured to four decimal places. Why might a Q-table be a poor way to learn its action values?
     options:
       - id: a
-        text: Even similar angles get separate entries, so most entries get little practice.
+        text: Even similar positions and velocities get separate entries, so most entries get little practice.
         correct: true
         feedback: A table learns each entry only from its own moves, so with so many states, almost no entry gets updated.
       - id: b
-        text: Q-learning needs to know in advance where each move of the arm leads.
+        text: Q-learning needs to know in advance where each cursor move leads.
         correct: false
         category: misunderstood_definition
         feedback: Q-learning learns from experience and never needs to know where moves lead.
       - id: c
-        text: A Q-table can't store negative values, which the arm's rewards need.
+        text: A Q-table can't store negative values, which the game's rewards need.
         correct: false
         category: misunderstood_definition
         feedback: Table entries can be any number, positive or negative.
-    solution: A table needs one entry per state and action, and each entry changes only when that exact move is made. Real-valued joint angles give far too many states to store or revisit, so it helps to predict values for new states from what the agent has already learned.
+    solution: A table needs one entry per state and action. Position and velocity to four decimal places give many distinct states, so most entries may rarely be updated. A predictor can share what it learns across similar states.
   - id: ql-explain-learning
     dimension: conceptual
     type: explain
     role: core
     difficulty: 2
     est_minutes: 4
-    prompt: "A Q-table already holds action values. Explain how to form a target after a move that does not end the episode, how to change the visited entry toward that target, and why random moves help during training."
+    prompt: "A Q-table already holds action values. How do you form a target after a move that doesn't end the episode? How do you update the entry for that move toward the target? Explain why random moves help during training."
     rubric:
       - id: r2
         criterion: Build the nonterminal target as $r+\gamma\max_{a'}Q(s',a')$.
@@ -760,7 +767,7 @@ exercises:
     knowledge_point: ql-q-table
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, what does a Q-table store, and how does a robot act greedily with it?"
+    prompt: "In one or two sentences, what does a Q-table store, and how does an agent act greedily with it?"
     rubric:
       - id: table
         criterion: "Explain that the table holds one estimate $Q(s,a)$ for each available action $a$ in each state $s$."
@@ -773,7 +780,7 @@ exercises:
       - id: reward
         criterion: "Mention that the best action value includes the move's reward and the discounted best value of the state it reaches."
         weight: 1
-    exemplar: "A Q-table stores one estimate for each available action in each state. A greedy robot picks the action with the largest estimate in its current state."
+    exemplar: "A Q-table stores one estimate for each available action in each state. A greedy agent picks the action with the largest estimate in its current state."
   - id: ql-recall-q-table-contrast
     dimension: conceptual
     type: mc
@@ -781,7 +788,7 @@ exercises:
     knowledge_point: ql-q-table
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A maze robot's Q-table holds the best action values. At a fork, state $s$, left is the best first move, but the robot looks up the table entry for turning right. What does that entry measure?"
+    prompt: "A maze game agent's Q-table holds the best action values. At a fork, state $s$, left is the best first move, but the agent looks up the table entry for turning right. What does that entry measure?"
     options:
       - id: a
         text: "The return from going right once, then choosing the best later moves"
@@ -807,7 +814,7 @@ exercises:
     knowledge_point: ql-q-table
     difficulty: 2
     est_minutes: 0.5
-    prompt: "In a corridor with reliable moves, taking action $a$ in state $s$ earns reward $r$ and always lands in the same nonterminal state $s'$. Use $a'$ for an available action in $s'$. Here $Q^*(s,a)$ is the highest expected discounted return when $a$ is the first action in $s$. This return includes the first reward $r$. With discount factor $\\gamma$, fill in the missing term in $Q^*(s,a)=r+\\gamma\\,\\underline{\\quad\\quad}$. Use symbols or words."
+    prompt: "In a game level with reliable moves, taking action $a$ in state $s$ earns reward $r$ and always lands in the same nonterminal state $s'$. Use $a'$ for an available action in $s'$. Here $Q^*(s,a)$ is the highest expected discounted return when $a$ is the first action in $s$. This return includes the first reward $r$. With discount factor $\\gamma$, fill in the missing term in $Q^*(s,a)=r+\\gamma\\,\\underline{\\quad\\quad}$. Use symbols or words."
     accept:
       [
         "max_a' Q*(s',a')",
@@ -874,7 +881,7 @@ exercises:
     knowledge_point: ql-update-rule
     difficulty: 2
     est_minutes: 0.5
-    prompt: "A robot takes action $a$ in state $s$. It earns reward $r$, the episode goes on, and the biggest table value in the new state is $m$. With learning rate $\\eta$ and discount factor $\\gamma$, write the updated table value $Q(s,a)$ for the action it just took. In your expression, type `q` for the old table value, `eta` for $\\eta$, `gamma` for $\\gamma$, and `*` for multiplication."
+    prompt: "An agent takes action $a$ in state $s$. It earns reward $r$, the episode goes on, and the biggest table value in the new state is $m$. With learning rate $\\eta$ and discount factor $\\gamma$, write the updated table value $Q(s,a)$ for the action it just took. In your expression, type `q` for the old table value, `eta` for $\\eta$, `gamma` for $\\gamma$, and `*` for multiplication."
     answer: "q + eta*(r + gamma*m - q)"
     variables: { q: [-5, 5], r: [-5, 10], m: [-5, 10], eta: [0.05, 0.95], gamma: [0.1, 0.95] }
     solution: "$Q(s,a)\\leftarrow q+\\eta\\,(r+\\gamma m-q)$: move a fraction $\\eta$ of the TD error."
@@ -885,20 +892,20 @@ exercises:
     knowledge_point: ql-explore
     difficulty: 1
     est_minutes: 1
-    prompt: In one or two sentences, how does an epsilon-greedy robot choose its moves, and why is Q-learning called off-policy?
+    prompt: In one or two sentences, how does an epsilon-greedy agent choose its moves, and why is Q-learning called off-policy?
     rubric:
       - id: epsilon
-        criterion: Explain that with a small probability $\varepsilon$ the robot picks an action at random, and otherwise it takes the greedy move.
+        criterion: Explain that with a small probability $\varepsilon$ the agent picks an action at random, and otherwise it takes the greedy move.
         weight: 1
         required: true
       - id: off-policy
-        criterion: Explain that the target always uses the max in the next state, so Q-learning learns the values of acting greedily while it follows the epsilon-greedy policy, which is why it is off-policy.
+        criterion: Explain that epsilon-greedy can collect experience while the update uses the greedy next-state value, so the behavior and target policies can differ.
         weight: 1
         required: true
       - id: stuck
         criterion: Mention that always moving greedily can get stuck on a bad early guess, because a move that is never tried is never corrected.
         weight: 1
-    exemplar: "With probability $\\varepsilon$ the robot picks a random action, and otherwise it takes the move with the biggest value. The target still uses $\\max_{a'}Q(s',a')$, so Q-learning learns the values of acting greedily while following epsilon-greedy, which makes it off-policy."
+    exemplar: "With probability $\\varepsilon$ the behavior policy picks uniformly from all available actions; otherwise it chooses a greedy action. Q-learning is off-policy because the target uses the greedy next-state value even when the behavior policy explores."
   - id: ql-recall-explore-contrast
     dimension: conceptual
     type: mc
@@ -906,25 +913,25 @@ exercises:
     knowledge_point: ql-explore
     difficulty: 2
     est_minutes: 0.5
-    prompt: "An epsilon-greedy robot lands in cell 2, where left has a higher Q-value than right. The robot's next random pick is right. Which value goes into the Q-learning target for the move that brought it to cell 2?"
+    prompt: "An epsilon-greedy agent lands on tile 2, where left has a higher Q-value than right. The agent's next random pick is right. Which value goes into the Q-learning target for the move that brought it to tile 2?"
     options:
       - id: a
-        text: "The value of left in cell 2"
+        text: "The value of left on tile 2"
         correct: true
-        feedback: "Q-learning uses the largest next-state value even when the robot takes a different action next."
+        feedback: "Q-learning uses the largest next-state value even when the agent takes a different action next."
       - id: b
-        text: "The value of right in cell 2"
+        text: "The value of right on tile 2"
         correct: false
         feedback: "Using the action actually taken next is what SARSA does. Q-learning uses the largest next-state value."
       - id: c
-        text: "The average of both action values in cell 2"
+        text: "The average of both action values on tile 2"
         correct: false
         feedback: "Averaging gives the value of a policy that picks both actions equally often. Q-learning uses the largest action value."
       - id: d
-        text: "The largest action value in the cell it just left"
+        text: "The largest action value in the tile it just left"
         correct: false
-        feedback: "The value in the target comes from where the robot landed. The old state's entry is the one being updated."
-    solution: "Q-learning uses $r+\\gamma\\max_{a'}Q(2,a')$. In cell 2 the largest action value is for left."
+        feedback: "The value in the target comes from where the character landed. The old state's entry is the one being updated."
+    solution: "Q-learning uses $r+\\gamma\\max_{a'}Q(2,a')$. On tile 2 the largest action value is for left."
   - id: ql-recall-explore-formula
     dimension: math
     type: expression
@@ -932,7 +939,7 @@ exercises:
     knowledge_point: ql-explore
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A robot uses an epsilon-greedy rule. One action has the highest Q-value. With exploration probability $\\varepsilon$, the robot picks at random, giving every available action the same chance, including the best action. Otherwise it picks the best action. What is the probability of taking the best action? Type `k` for the number of available actions, `eps` for $\\varepsilon$, and `/` for division."
+    prompt: "An agent uses an epsilon-greedy rule. One action has the highest Q-value. With exploration probability $\\varepsilon$, the agent picks at random, giving every available action the same chance, including the best action. Otherwise it picks the best action. What is the probability of taking the best action? Type `k` for the number of available actions, `eps` for $\\varepsilon$, and `/` for division."
     answer: "1 - eps + eps/k"
     variables: { "eps": [0.01, 0.5], "k": { "values": [2, 5, 10] } }
     solution: "The greedy branch gives $1-\\varepsilon$, and the random pick lands on the greedy action with probability $\\varepsilon/k$, so the total is $1-\\varepsilon+\\varepsilon/k$."
@@ -990,13 +997,13 @@ exercises:
     prompt: "For a task with finitely many states and actions, rewards between fixed lower and upper limits, and a discount factor $\\gamma$ below 1, what conditions on exploration and the learning rate guarantee that the estimates approach the best action values as Q-learning continues?"
     options:
       - id: a
-        text: "Keep trying all actions in every state and shrink the learning rate at the right speed"
+        text: "Visit each relevant state-action pair infinitely often and use a step-size schedule for each pair whose rates add up without bound but whose squared rates have a finite sum"
         correct: true
-        feedback: "The agent must keep updating the value of every action in every state, and the learning rate must shrink toward zero at the right speed."
+        feedback: "The visit requirement covers each table entry, and both step-size conditions apply separately to the updates of each entry."
       - id: b
         text: "Keep trying all actions in every state and leave the learning rate fixed"
         correct: false
-        feedback: "A fixed rate can work in the corridor. The general result requires the learning rate to shrink toward zero at the right speed."
+        feedback: "The deterministic game illustrates a fixed rate. Its squared rates add up without bound, so it doesn't satisfy the classical conditions."
       - id: c
         text: "Try each action once in every state and gradually shrink the learning rate"
         correct: false
@@ -1005,7 +1012,7 @@ exercises:
         text: "Keep visiting each state greedily and gradually shrink the learning rate"
         correct: false
         feedback: "A greedy policy can leave some actions untried, so visiting each state alone doesn't ensure every entry keeps getting updated."
-    solution: "The agent must keep trying every action in every state, and the learning rate must shrink toward zero at the right speed."
+    solution: "Every relevant state-action pair needs infinitely many visits. Its step sizes must sum to infinity, and their squares must sum to a finite number."
   - id: qlp-epsilon-branch-choice
     dimension: implementation
     type: code_read
@@ -1013,7 +1020,7 @@ exercises:
     difficulty: 1
     est_minutes: 1
     prompt: |
-      A robot is in cell `s` and can move left or right. The Q-table entry `Q[(s, a)]` is the stored value for action `a` in cell `s`. The exploration probability is `eps`.
+      A game character is on tile `s` and can move left or right. The Q-table entry `Q[(s, a)]` is the stored value for action `a` on tile `s`. The exploration probability is `eps`.
 
       For this run, `random.random()` returns 0.65, and `random.choice(actions)` would return "left" if called. What action does the code print? Type the action name.
     code: |
@@ -1029,7 +1036,7 @@ exercises:
           action = max(actions, key=lambda a: Q[(s, a)])
       print(action)
     accept: ["right", '"right"', "'right'"]
-    solution: The draw is above epsilon, so the code chooses the action with the highest stored value in cell 2. Right has the higher value, so it prints right.
+    solution: The draw is above epsilon, so the code chooses the action with the highest stored value on tile 2. Right has the higher value, so it prints right.
   - id: qlp-exploring-target-fix
     dimension: implementation
     type: mc
@@ -1037,7 +1044,7 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt: |
-      A robot in a warehouse can wait or advance. After taking action `a` in state `s`, it receives reward `r` and reaches a nonterminal state `s2`. Its epsilon-greedy policy has chosen `next_action`, which is to wait in `s2`.
+      A game agent can wait or advance. After taking action `a` in state `s`, it receives reward `r` and reaches a nonterminal state `s2`. Its epsilon-greedy policy has chosen `next_action`, which is to wait in `s2`.
 
       The Q-table entry `Q[(s, a)]` is the stored value for action `a` in state `s`. In the update target for that entry, `gamma` is the discount factor and `best_next` is the term for the value of future rewards.
 
@@ -1047,18 +1054,18 @@ exercises:
       target = r + gamma * best_next
       ```
 
-      Which line should replace the assignment to `best_next` to give a Q-learning target while leaving the robot's next action unchanged?
+      Which line should replace the assignment to `best_next` to give a Q-learning target while leaving the agent's next action unchanged?
     options:
       - id: a
         text: '`best_next = max(Q[(s, "wait")], Q[(s, "advance")])`'
         correct: false
-        feedback: This searches the state the robot left. The target uses the values available in the state it reached.
+        feedback: This searches the state the agent left. The target uses the values available in the state it reached.
       - id: b
         text: '`best_next = max(Q[(s2, "wait")], Q[(s2, "advance")])`'
         correct: true
-        feedback: This compares both actions in the state the robot reached.
+        feedback: This compares both actions in the state the agent reached.
       - id: c
         text: "`best_next = max(Q[(s2, a)], Q[(s2, next_action)])`"
         correct: false
         feedback: If the previous and planned actions are both wait, this misses the value of advancing.
-    solution: The Q-learning target uses the highest value available in the next state. The action the robot will actually execute still comes from its epsilon-greedy choice.
+    solution: The Q-learning target uses the highest value available in the next state. The action the agent will actually execute still comes from its epsilon-greedy choice.
