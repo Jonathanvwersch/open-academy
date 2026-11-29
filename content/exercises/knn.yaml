@@ -465,8 +465,8 @@ exercises:
     solution: "The validation error rate is the fraction of mistakes: ${{=m}} / {{=n}} = {{=m / n}}$."
     answer_expr: "m / n"
     params:
-      n: { min: 100, max: 500, step: 100 }
-      m: { min: 5, max: 35, step: 5 }
+      n: { min: 100, max: 300, step: 100 }
+      m: { min: 6, max: 36, step: 6 }
     common_wrong:
       - answer_expr: "1 - m / n"
         category: misunderstood_definition
