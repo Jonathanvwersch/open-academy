@@ -318,7 +318,7 @@ concepts:
     difficulty: 3
     est_minutes: 30
     goal_weight: 2
-    dimensions: [conceptual, implementation, transfer]
+    dimensions: [conceptual, math, implementation, transfer]
     prereqs: [{ id: autoencoders }, { id: dot-product }, { id: classification-softmax }]
     objectives:
       [
@@ -326,8 +326,39 @@ concepts:
           text: "Explain how positive and negative pairs shape a contrastive objective",
           dimension: conceptual,
         },
+        {
+          text: "Compute cosine similarities, temperature-scaled scores and the NT-Xent loss for one anchor",
+          dimension: math,
+        },
+        {
+          text: "Read and fix plain-Python code for cosine similarity and the contrastive loss",
+          dimension: implementation,
+        },
+        {
+          text: "Use a CLIP-style model to classify images by comparing them with text prompts",
+          dimension: transfer,
+        },
       ]
-    status: stub
+    sources:
+      [
+        {
+          title: "Chen et al., A Simple Framework for Contrastive Learning of Visual Representations (SimCLR)",
+          url: "https://arxiv.org/abs/2002.05709",
+        },
+        {
+          title: "Radford et al., Learning Transferable Visual Models From Natural Language Supervision (CLIP)",
+          url: "https://arxiv.org/abs/2103.00020",
+        },
+      ]
+    encompassings:
+      [
+        { id: autoencoders, weight: 0.01 },
+        { id: dot-product, weight: 0.11 },
+        { id: classification-softmax, weight: 0.21 },
+        { id: images-as-tensors, weight: 0.0 },
+        { id: vectors, weight: 0.04 },
+      ]
+    status: authored
   - id: vaes
     title: Variational autoencoders
     description: Learning a probabilistic latent representation with an encoder, decoder and KL term.
