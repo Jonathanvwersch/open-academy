@@ -126,7 +126,7 @@ knowledge_points:
 
       ### The sample covariance
 
-      Write the $n$ pairs as $(x_1,y_1)$ through $(x_n,y_n)$. The **sample covariance** $s_{xy}$ adds the products of paired deviations and divides by $n-1$.
+      Write the $n$ pairs as $(x_1,y_1)$ through $(x_n,y_n)$. With at least two pairs, the **sample covariance** $s_{xy}$ adds the products of paired deviations and divides by $n-1$.
 
       $$s_{xy}=\frac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar x)(y_i-\bar y)$$
 
@@ -177,7 +177,7 @@ knowledge_points:
 
       $$\operatorname{corr}[X,Y]=\frac{\operatorname{Cov}[X,Y]}{\sqrt{\operatorname{Var}[X]\,\operatorname{Var}[Y]}}$$
 
-      For at least two paired observations, the **sample correlation** is $r=s_{xy}/(s_x s_y)$. If either column is constant, its standard deviation is zero and $r$ is undefined. Both kinds of correlation lie between $-1$ and $1$ when defined. At either endpoint the pairs lie on a straight line, rising for $1$ or falling for $-1$. For random variables this holds with probability one. Changing the writing times to milliseconds leaves $r$ unchanged because the units cancel.
+      For at least two paired observations, the **sample correlation** is $r=s_{xy}/(s_x s_y)$, where $s_x$ and $s_y$ are the sample standard deviations. If a column is constant, its standard deviation is zero and $r$ is undefined. Both kinds of correlation lie between $-1$ and $1$ when defined. At either endpoint the pairs lie on a straight line, rising for $1$ or falling for $-1$. For random variables this holds with probability one. The units cancel in the ratio.
 
       ### Zero covariance can hide a link
 
@@ -233,7 +233,7 @@ knowledge_points:
     explain: |
       ### Every pair at once
 
-      In machine learning, each example in a dataset is usually described by many numbers, called features, and every pair of them has a covariance. For $D$ random variables $X_1,\dots,X_D$, the **covariance matrix** is the $D\times D$ matrix whose entry in row $i$ and column $j$, called entry $(i,j)$, is $\operatorname{Cov}[X_i,X_j]$.
+      The numbers describing a dataset's examples are called features. We can collect their pairwise covariances in a matrix. For $D$ random variables $X_1,\dots,X_D$ with finite variances, the **covariance matrix** is the $D\times D$ matrix with $\operatorname{Cov}[X_i,X_j]$ in row $i$, column $j$.
 
       - The diagonal entries, where $i=j$, are the variances $\operatorname{Var}[X_i]$, because a variable's covariance with itself is its variance.
       - The other entries, called off-diagonal entries, are the covariances between different variables.
