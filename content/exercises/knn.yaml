@@ -200,7 +200,7 @@ exercises:
         text: "An odd $k$ guarantees zero training error on the $10{,}000$ transactions."
         correct: false
         category: incorrect_reasoning
-        feedback: "Only $k=1$ gives zero training error (without conflicting duplicates); $k=3$ or $k=5$ can misclassify training points."
+        feedback: "Choosing an odd $k$ like $3$ or $5$ does not guarantee zero training error because a training point's other neighbours can belong to the opposite class."
     solution: "With two classes, an even $k$ like $4$ can produce a $2$-to-$2$ tie in votes. Choosing an odd $k$ prevents vote ties."
 
   # --- Step 2: knn-regression ---
