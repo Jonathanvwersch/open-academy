@@ -641,28 +641,28 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A language model with a BPE tokenizer is asked how many times the letter r appears in "strawberry", and it gets the count wrong. What about tokenization makes this question harder than it looks?
+    prompt: A language model gets the letter r count wrong in "strawberry". Its BPE tokenizer splits the word into `straw` and `berry`. What about this split makes counting letters harder?
     options:
       - id: a
-        text: The word reaches the model as a few token ids, so its letters are never given to it one by one.
+        text: The model receives two token IDs, so it has to recover letter information from each token.
         correct: true
-        feedback: A common word is a few multi-letter tokens, and each id says nothing direct about which letters it holds.
+        feedback: Each ID identifies a chunk of the word. The ID itself gives no letter count for that chunk.
       - id: b
         text: The letter r was dropped from the vocabulary because it is too rare.
         correct: false
         category: misunderstood_definition
-        feedback: Single characters or bytes are always in the starting vocabulary, so no letter is dropped.
+        feedback: Both tokens still contain r. The split changes how the letters are grouped.
       - id: c
         text: The model reads text one character at a time, which takes too long.
         correct: false
         category: misunderstood_definition
-        feedback: With BPE, the model reads tokens that are usually several characters long.
+        feedback: Here the model reads two tokens, each covering several characters.
       - id: d
         text: Token ids are sorted alphabetically, which mixes up the order of the letters.
         correct: false
         category: misunderstood_definition
         feedback: Ids keep the text's order and don't sort anything.
-    solution: A BPE tokenizer turns a common word into a few multi-letter tokens, and the model only sees their ids. To count letters it has to have learned which letters each token holds.
+    solution: The model sees IDs for `straw` and `berry`. To count the r's, it needs letter information about both chunks.
   - id: tok-enc-robot
     dimension: conceptual
     type: numeric
@@ -690,7 +690,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A BPE tokenizer learned to join `a` with `a`, then to join `aa` with `b`. What tokens does it produce for the new word `aaab`?"
+    prompt: "A BPE tokenizer applies each learned merge from left to right. It learned to join `a` with `a`, then to join `aa` with `b`. What tokens does it produce for the new word `aaab`?"
     options:
       - id: a
         text: "`aa a b`"

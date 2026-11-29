@@ -565,6 +565,7 @@ exercises:
     est_minutes: 2
     prompt: "A cursor's offsets are $a=(1,2)$ and $b=(3,-1)$ pixels right and up. Find $3a-b$ to combine three copies of $a$ and the reverse of $b$. Answer as `(horizontal, vertical)`."
     accept: ["(0,7)", "(0, 7)", "0,7", "0, 7", "[0,7]", "[0, 7]"]
+    regex: '^\s*\(\s*[+−-]?0(?:\.0*)?\s*,\s*\+?7(?:\.0*)?\s*\)\s*$'
     hints: ["Compute $3a$ first.", "$3a=(3,6)$. Now subtract each matching entry of $b$."]
     solution: "$3a = (3, 6)$, and $(3, 6) - (3, -1) = (0, 7)$."
   - id: dx-math-1

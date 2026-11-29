@@ -6,7 +6,7 @@ exercises:
     role: core
     difficulty: 3
     est_minutes: 3
-    prompt: "Two models that assign images to categories use the same data split and starting weights. Run A uses weight decay $0$ and dropout rate $0$, with best validation loss $0.54$. Run B uses weight decay $0.1$ and dropout rate $0.25$, which switches off each unit's output on 25% of training steps, with best validation loss $0.48$. Which run would you keep? Explain how weight decay and dropout affect training."
+    prompt: "Two models that assign images to categories use the same data split and starting weights. Run A uses weight decay $0$ and dropout rate $0$, with best validation loss $0.54$. Run B uses weight decay $0.1$ and dropout rate $0.25$, which gives each unit a 25% chance of being switched off during training, with best validation loss $0.48$. Which run would you keep? Explain how weight decay and dropout affect training."
     rubric:
       - id: choice
         criterion: Keep run B because its best validation loss, $0.48$, is lower than $0.54$.
@@ -17,11 +17,11 @@ exercises:
         weight: 0.5
         required: true
       - id: dropout
-        criterion: Explain that because units are switched off at random, the model cannot rely on any one unit and spreads what it learns across units.
+        criterion: Explain that randomly switching off units discourages the model from relying too heavily on individual units.
         weight: 0.5
         required: true
-    exemplar: "I would keep run B because $0.48$ is the lower validation loss. Weight decay shrinks weights, making predictions change more gently. Dropout switches off units at random, so the model cannot rely on any one unit and spreads what it learns across units. Both methods can reduce overfitting."
-    solution: "Keep run B by its lower validation loss. Weight decay shrinks weights, while random dropout prevents the model from relying on one unit and encourages it to spread what it learns across units."
+    exemplar: "I would keep run B because $0.48$ is the lower validation loss. Weight decay pulls weights toward zero. Dropout switches off units at random, which discourages the model from relying too heavily on any one unit."
+    solution: "Keep run B because it has lower validation loss. Weight decay pulls weights toward zero, and dropout discourages overreliance on individual units by switching them off at random."
   - id: rg-penalty-basics
     dimension: conceptual
     type: mc

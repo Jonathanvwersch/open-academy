@@ -705,7 +705,7 @@ exercises:
     prompt: In one or two sentences, what does the entropy of a policy measure, and what does an entropy bonus do?
     rubric:
       - id: entropy
-        criterion: Explain that entropy measures how spread out the policy's action probabilities are in a state, largest when the actions are equally likely and 0 when one is certain.
+        criterion: Explain that entropy measures how spread out the policy's action probabilities are in a state.
         weight: 1
         required: true
       - id: bonus

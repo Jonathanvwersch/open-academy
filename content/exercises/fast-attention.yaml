@@ -193,7 +193,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A different model has attention heads of size 256 and runs at 16-bit. Its attention runs as three kernels that pass the score and weight tables through HBM. For very long prompts, what arithmetic intensity, in FLOPs per byte, does attention approach?"
+    prompt: "A model has attention heads of size 256 and runs at 16-bit. Each of the three attention kernels reads its inputs from HBM once and writes its output there once. Count all query-key pairs and only the FLOPs in the two matrix multiplies. For very long prompts, what arithmetic intensity does attention approach, in FLOPs per byte?"
     answer: 128
     tolerance: { abs: 0.5 }
     common_wrong:
@@ -1131,6 +1131,9 @@ exercises:
       - "\\frac{u}{\\ell}"
       - "u ÷ ℓ"
       - "u over ell"
+      - "(u/ell)"
+      - "(u/ℓ)"
+      - "(u/l)"
     regex: '^\s*\$?\s*(?:o\s*=\s*)?(?:u\s*(?:[/÷]|\s+over)\s*(?:\\?ell|ℓ|l)|\\(?:d|t)?frac\s*\{\s*u\s*\}\s*\{\s*(?:\\?ell|ℓ|l)\s*\})\s*\$?\s*$'
     solution: "Divide $u$, the sum of the values weighted by their score exponentials, by $\\ell$, the sum of those exponentials. The result is $u/\\ell$."
   - id: fa-recall-running-max-say

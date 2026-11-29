@@ -665,6 +665,11 @@ exercises:
       - w - lr * dw
       - w-lr*dw
       - w - dw * lr
+      - w - (lr * dw)
+      - w - (dw * lr)
+      - w + (-lr * dw)
+      - (w - lr * dw)
+      - (w - dw * lr)
     solution: Use `w - lr * dw` to move against the current slope; adding it would move uphill.
   - id: gdp-next-pass
     dimension: math
@@ -703,6 +708,16 @@ exercises:
       - 2*e*x
       - 2 * x * e
       - 2*x*e
+      - e * 2 * x
+      - e * x * 2
+      - x * 2 * e
+      - x * e * 2
+      - 2 * (e * x)
+      - 2 * (x * e)
+      - (2 * e) * x
+      - (2 * x) * e
+      - (2 * e * x)
+      - (2 * x * e)
     solution: "Use `2 * e * x`: twice the error, times the weight's input. The bias's slope is `2 * e`."
   - id: gdp-why-fresh-errors
     dimension: conceptual

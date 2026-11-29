@@ -24,7 +24,7 @@ exercises:
         weight: 1
         required: false
     exemplar: "Head zero should receive $[0,1]$ from the first token and $[4,5]$ from the second. Reshaping cuts each token's feature row into head-width pieces, so reading the direct reshape as batch, head, time, feature gives head zero $[0,1]$ and $[2,3]$. The shape is legal, but the second vector is the first token's other feature group. To fix it, first reshape to $(1,2,2,2)$ interpreted as batch, time, head, feature, then transpose time and head."
-    solution: Head zero needs [0, 1] and [4, 5]. Splitting the feature axis and then transposing puts the two token positions within each head in the correct order.
+    solution: Head zero needs $[0,1]$ and $[4,5]$. The direct reshape has the requested shape and preserves the original order of the values, so head zero gets $[0,1]$ and $[2,3]$ from the first token. Split the feature axis into heads first, then swap the time and head axes.
   - id: mha-heads-basics
     dimension: conceptual
     type: mc

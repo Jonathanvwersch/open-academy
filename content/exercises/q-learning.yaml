@@ -953,14 +953,14 @@ exercises:
     prompt: "In one or two sentences, what does Q-learning repeat on each move, and why can a Q-table fail when there are too many states?"
     rubric:
       - id: loop
-        criterion: "Explain that on each move the agent chooses an action with epsilon-greedy, sees the reward and next state, and updates that move's table entry."
+        criterion: "Explain that on each move the agent chooses and takes an action, sees the reward and next state, and updates that move's table entry."
         weight: 1
         required: true
       - id: table
         criterion: "Explain that a table needs an entry for each state and action and learns for that entry only when that exact move is made, so storing and revisiting entries is hard with very many states."
         weight: 1
         required: true
-    exemplar: "On each move the agent selects an action with epsilon-greedy, sees the reward and next state, and updates that one entry. A Q-table has one entry for each state and action and can't share what it learns across entries, so a huge number of states makes it hard to store and update the entries."
+    exemplar: "On each move the agent chooses and takes an action, sees the reward and next state, and updates that one entry. A Q-table has one entry for each state and action and can't share what it learns across entries, so a huge number of states makes it hard to store and update the entries."
   - id: ql-recall-full-run-contrast
     dimension: conceptual
     type: mc
@@ -1035,6 +1035,7 @@ exercises:
       else:
           action = max(actions, key=lambda a: Q[(s, a)])
       print(action)
+    exact_match: true
     accept: ["right", '"right"', "'right'"]
     solution: The draw is above epsilon, so the code chooses the action with the highest stored value on tile 2. Right has the higher value, so it prints right.
   - id: qlp-exploring-target-fix

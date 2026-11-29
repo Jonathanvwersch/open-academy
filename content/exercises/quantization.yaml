@@ -94,7 +94,7 @@ exercises:
         step: 4
     answer_expr: g / 2 / 3.35
     tolerance:
-      rel: 0.02
+      rel: 0.006
     common_wrong:
       - answer_expr: g / 3.35
         category: math_error
@@ -249,9 +249,9 @@ exercises:
         min: 1
         max: 10
         step: 1
-    answer_expr: m / 127
+    answer_expr: round(m / 127 * 10^(3 - floor(log10(m / 127)))) / 10^(3 - floor(log10(m / 127)))
     tolerance:
-      rel: 0.005
+      abs: 0
     common_wrong:
       - answer_expr: 127 / m
         category: math_error
@@ -628,9 +628,9 @@ exercises:
         min: 1.5
         max: 3
         step: 0.25
-    answer_expr: exp(L)
+    answer_expr: round(exp(L) * 10^(2 - floor(log10(exp(L))))) / 10^(2 - floor(log10(exp(L))))
     tolerance:
-      rel: 0.01
+      abs: 0
     common_wrong:
       - answer_expr: exp(1) * L
         category: math_error

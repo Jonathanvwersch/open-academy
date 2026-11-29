@@ -164,6 +164,7 @@ exercises:
           return i - 1
 
       print(views[partner(3)])
+    exact_match: true
     accept: ["B1"]
     solution: "Index 3 is odd, so `partner(3)` returns $3-1=2$, and `views[2]` is B1. It is the other view of photo B, so it is the positive for view B2."
   - id: clp-audio-pairs
@@ -749,7 +750,7 @@ exercises:
     role: review
     difficulty: 3
     est_minutes: 2
-    prompt: A recipe site has 50,000 dish photos, each with the recipe title the cook wrote. It wants users to type a description and find matching photos, and it plans to train an image encoder and a text encoder contrastively on batches of $N$ photo–title pairs. In one batch, what should a photo's negatives be?
+    prompt: A recipe site has 50,000 dish photos, each with the recipe title the cook wrote. It wants users to type a description and find matching photos, so it trains a CLIP-style model on batches of $N$ photo–title pairs. Which titles does the loss treat as negatives for one photo within a batch?
     options:
       - id: a
         text: The titles of the other $N-1$ photos in the batch

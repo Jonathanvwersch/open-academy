@@ -708,7 +708,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: Matrix $P$ has singular values $10$ and $9$. Matrix $Q$ has singular values $10$ and $0.1$. Which one does its rank-1 copy describe well, and why?
+    prompt: Matrix $P$ has singular values $10$ and $9$. Matrix $Q$ has singular values $10$ and $0.1$. For input vectors of length $1$, which rank-1 copy has the smaller maximum output error, and why?
     options:
       - id: a
         text: $Q$, because the dropped singular value $0.1$ is tiny, so outputs are off by at most $0.1$.
@@ -728,8 +728,8 @@ exercises:
         text: Neither, because a rank-1 copy is exact only for rank-1 matrices.
         correct: false
         category: incorrect_reasoning
-        feedback: It's exact only then, but it can still be close; $Q$'s copy is off by at most $0.1$.
-    solution: The rank-1 copy is off by up to the dropped singular value, $9$ for $P$ and $0.1$ for $Q$, so it describes $Q$ well.
+        feedback: Neither copy matches its original matrix exactly. For unit inputs, $Q$'s copy is off by at most $0.1$.
+    solution: The maximum error over inputs of length $1$ is the dropped singular value. It is $9$ for $P$ and $0.1$ for $Q$, so the copy of $Q$ has the smaller error.
   - id: eigp-piece-entry
     dimension: math
     type: numeric

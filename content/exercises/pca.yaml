@@ -173,25 +173,25 @@ exercises:
     prompt: A web service logs, for each request, the payload size in kilobytes (feature 1) and the response time in milliseconds (feature 2). Their sample covariance matrix is $\begin{bmatrix}9&6\\6&16\end{bmatrix}$. Which statement is correct?
     options:
       - id: a
-        text: Requests with larger payloads than average tend to have longer response times than average.
+        text: The products of the centred payload sizes and response times add to a positive number.
         correct: true
-        feedback: The off-diagonal entry $6$ is positive, so the two centred features tend to have the same sign.
+        feedback: The covariance is the sum of those products divided by the number of requests minus one. Its positive sign shows that the sum is positive.
       - id: b
-        text: Response time depends more strongly on payload size than payload size depends on response time, because $16>9$.
+        text: The covariance of payload size with response time is $9$, but in the other order it is $16$.
         correct: false
         category: misunderstood_definition
-        feedback: The diagonal entries $9$ and $16$ are the two variances. They measure each feature's own spread, and the matrix is symmetric, so neither direction is favoured.
+        feedback: The diagonal entries $9$ and $16$ are variances. Both off-diagonal entries give the same covariance of $6$.
       - id: c
         text: The features tend to move in opposite directions, because the covariance $6$ is smaller than both variances.
         correct: false
         category: incorrect_reasoning
-        feedback: The sign of the covariance gives the direction. A positive value means the features tend to rise together.
+        feedback: The covariance is positive. Products of same-sign deviations contribute more to the sum than products of opposite-sign deviations subtract.
       - id: d
         text: The response time has a variance of $6$, the off-diagonal entry.
         correct: false
         category: misunderstood_definition
         feedback: Variances sit on the diagonal. Response time is feature 2, so its variance is $16$.
-    solution: The diagonal holds the variances $9$ and $16$, and the positive off-diagonal covariance $6$ means larger payloads tend to come with longer response times.
+    solution: The diagonal holds the variances $9$ and $16$. The off-diagonal covariance $6$ is positive, so the sum of products of centred values is positive too.
 
   # Step 2: pca-first-component
   - id: pca-first-component-basics
@@ -704,7 +704,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A scree plot for PCA on a table of 6 user-behaviour features shows the proportions of variance explained $0.50$, $0.30$, $0.08$, $0.06$, $0.04$ and $0.02$ for components 1 to 6. Using the elbow rule, how many components would you keep?
+    prompt: A scree plot for PCA on a table of 6 user-behaviour features shows the proportions of variance explained $0.50$, $0.30$, $0.08$, $0.06$, $0.04$ and $0.02$ for components 1 to 6. Use the elbow rule that keeps the components before the curve bends and flattens. How many components would you keep?
     answer: 2
     tolerance:
       abs: 0.001
@@ -816,7 +816,7 @@ exercises:
       s = (sum((x - m) ** 2 for x in col) / (len(col) - 1)) ** 0.5
       z = [____ for x in col]
       print(z)
-    accept: ["(x - m) / s", "(x-m)/s", "(x - m)/s", "(x-m) / s"]
+    accept: ["(x - m) / s", "(x-m)/s", "(x - m)/s", "(x-m) / s", "((x - m) / s)"]
     solution: Use `(x - m) / s`. Subtracting the mean centres the column, and dividing by the standard deviation gives it variance $1$.
 
   # Final
@@ -1256,5 +1256,12 @@ exercises:
       total = ____
       pve = [lam / total for lam in eigenvalues]
       print(pve)
-    accept: ["sum(eigenvalues)", "sum(eigenvalues[:])", "sum(eigenvalues, 0)"]
+    accept:
+      [
+        "sum(eigenvalues)",
+        "sum(eigenvalues[:])",
+        "sum(eigenvalues, 0)",
+        "sum(eigenvalues, start=0)",
+        "(sum(eigenvalues))",
+      ]
     solution: The total variance is the sum of the eigenvalues, `sum(eigenvalues)`, which is $10$.

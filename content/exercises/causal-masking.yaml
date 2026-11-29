@@ -14,7 +14,7 @@ exercises:
         weight: 1
         required: true
       - id: correction
-        criterion: Describe a method that normalizes using only the allowed scores, such as masking future scores before softmax.
+        criterion: Describe a method that normalizes over the allowed positions, such as masking future scores before softmax or zeroing future weights and dividing each retained weight by their sum.
         weight: 2
         required: true
       - id: causality
@@ -22,7 +22,7 @@ exercises:
         weight: 1
         required: true
     exemplar: Rows with future keys lose part of their weight when those keys are zeroed, so they sum to less than $1$. The final row has no future keys and still sums to $1$. Set future scores to $-\infty$ before softmax and keep the diagonal allowed. The allowed weights then add up to $1$, and each output depends only on its own token and earlier tokens.
-    solution: Add $-\infty$ to future scores before softmax so future weights are $0$ and the allowed weights add up to $1$. Zeroing future weights afterward removes part of the total without sharing it among the allowed positions.
+    solution: Any row with future keys loses some of its softmax weight when those weights are set to zero. The final row has no future keys and still sums to $1$. Set future scores to $-\infty$ before softmax so the allowed weights sum to $1$ and each output depends only on its token and earlier tokens.
   - id: dx-tf-4
     dimension: conceptual
     type: mc

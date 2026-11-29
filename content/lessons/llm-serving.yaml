@@ -336,7 +336,7 @@ knowledge_points:
 
       $$\frac{\text{sharded weight bytes}}{N\times\text{memory bandwidth}}.$$
 
-      The GPUs exchange partial results in every layer. Include the time for those transfers.
+      Some splits require the GPUs to exchange partial results. Include the time for those transfers.
 
       ### Splitting the experts
 

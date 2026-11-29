@@ -249,6 +249,10 @@ exercises:
         "(row[0] * w) + b",
         "b + (w * row[0])",
         "b + (row[0] * w)",
+        "(w * row[0] + b)",
+        "(row[0] * w + b)",
+        "(b + w * row[0])",
+        "(b + row[0] * w)",
       ]
     solution: "Each row has one feature `row[0]`, so `w * row[0] + b` applies the same linear rule to every row."
   - id: ptb-linear-template
@@ -420,7 +424,7 @@ exercises:
 
       print(mse([1.0, 3.0], [3.0, 3.0]))  # 2.0
       print(mse([1.0], [3.0]))  # 4.0
-    accept: ["len(targets)", "len(preds)"]
+    accept: ["len(targets)", "len(preds)", "(len(targets))", "(len(preds))"]
     solution: |
       Mean squared error averages the squared differences by dividing by the number of examples (`len(targets)`).
 
@@ -709,7 +713,7 @@ exercises:
     prompt: "Assume you already have a dataset, initial parameters, a loss function, and a learning rate. Explain one training iteration's five-stage order, the different jobs of gradient computation and the parameter update, and why gradient accumulators must be reset between iterations."
     rubric:
       - id: order
-        criterion: State resetting gradients, running the forward pass, measuring loss, computing gradients, and updating parameters in that order.
+        criterion: State that the forward pass supplies predictions for measuring loss, then gradients are computed before the parameter update. Reset the accumulators at any point before computing this iteration's gradients.
         weight: 1
         required: true
       - id: roles

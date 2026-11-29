@@ -8,21 +8,19 @@ export function gradeText(exercise: TextLikeExercise, answer: unknown): GradeRes
   if (typeof answer !== 'string') {
     return graded(0, 'Enter a text response.');
   }
-  const candidates = [answer];
-  const withoutTrailingPunctuation = answer.replace(/[\s.!。]+$/u, '');
-  if (withoutTrailingPunctuation !== answer) {
-    candidates.push(withoutTrailingPunctuation);
-  }
+  const exact = exercise.exact_match === true;
+  const normalize = exact ? (value: string) => value.trim() : normalizeText;
+  const candidates = exact ? [answer.trim()] : [answer, answer.replace(/[\s.!。]+$/u, '')];
   if (
     candidates.some((candidate) =>
-      exercise.accept.some((accepted) => normalizeText(accepted) === normalizeText(candidate)),
+      exercise.accept.some((accepted) => normalize(accepted) === normalize(candidate)),
     )
   ) {
     return graded(1, 'Correct.');
   }
   if (exercise.regex) {
     try {
-      const pattern = new RegExp(exercise.regex, 'i');
+      const pattern = new RegExp(exercise.regex, exact ? '' : 'i');
       if (candidates.some((candidate) => pattern.test(candidate))) {
         return graded(1, 'Correct.');
       }

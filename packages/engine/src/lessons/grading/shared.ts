@@ -36,7 +36,7 @@ export function parseNumeric(value: unknown): number | undefined {
   if (typeof value !== 'string') {
     return undefined;
   }
-  const normalized = value.trim();
+  const normalized = value.trim().replaceAll('−', '-');
   const numberPattern = '[+-]?(?:(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:e[+-]?\\d+)?)';
   if (!new RegExp(`^${numberPattern}$`, 'i').test(normalized)) {
     const fractionMatch = normalized.match(

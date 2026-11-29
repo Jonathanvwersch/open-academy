@@ -115,6 +115,7 @@ exercises:
     prompt: "A base language model reads a prompt whose last line is `Sentiment:`. Its next-token probabilities are $0.35$ for `negative`, $0.45$ for `positive` and $0.15$ for `The`, and every other token shares the remaining $0.05$. Using greedy decoding, which token does it write next? Type the token."
     accept:
       - positive
+    exact_match: true
     solution: Greedy decoding takes the most probable next token. The largest probability is $0.45$, for `positive`.
   - id: pr-task-ambiguous
     dimension: transfer
@@ -754,6 +755,7 @@ exercises:
           print("yes")
       else:
           print("of course")
+    exact_match: true
     accept: ["of course"]
     solution: "The per-token scores are $\\ln0.2\\approx-1.61$ for `yes` and $(\\ln0.5+\\ln0.5)/2\\approx-0.69$ for `of course`. The larger score belongs to `of course`."
   - id: pr-review-date-format
@@ -929,14 +931,14 @@ exercises:
     prompt: "In one or two sentences, how do you use a language model's probabilities to choose between known candidate answers, and how can you account for different lengths?"
     rubric:
       - id: definition
-        criterion: Explain that each answer is scored by the probability of its tokens after the prompt, the product of next-token probabilities, and the highest is chosen.
+        criterion: Explain that each answer is scored using its tokens' conditional probabilities after the prompt, then the highest-scoring candidate is chosen.
         weight: 1
         required: true
       - id: length
-        criterion: Explain that each extra token multiplies by a number at most one, so the average log probability per token is compared instead.
+        criterion: Explain that using mean log probability per token accounts for length instead of comparing the raw products, which include a factor of at most one for each extra token.
         weight: 1
         required: true
-    exemplar: "Score each answer by the product of its tokens' next-token probabilities after the prompt and pick the highest. Each extra token multiplies by a number at most one, so we compare the average log probability per token to compare candidates per token."
+    exemplar: "Use the conditional probabilities of each answer's tokens after the prompt and pick the highest-scoring answer. When accounting for different lengths, compare the mean log probability per token because each extra factor in a raw product is at most one."
   - id: pr-recall-score-contrast
     dimension: conceptual
     type: mc

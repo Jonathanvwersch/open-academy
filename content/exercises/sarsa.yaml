@@ -331,6 +331,7 @@ exercises:
       Q[(s, a)] += 0.5 * (target - Q[(s, a)])
       s, a = next_state, next_action
       print(a)
+    exact_match: true
     accept: ["Fast"]
     solution: "Fast is worth $6$ when the loop chooses it. The update lowers its value to $3$, but the loop carries the saved choice."
   - id: "sarsa-review-greedy"

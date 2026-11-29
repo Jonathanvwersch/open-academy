@@ -496,7 +496,7 @@ exercises:
       data = []
       for action, state, next_state in log:
           data.append(____)
-    accept: ["(state, action)"]
+    accept: ["(state, action)", "(state, action,)"]
     solution: The input is the current **state** and the target is the expert’s **action** in that state. The resulting state becomes available only after the action.
 
   - id: il-review-update-round

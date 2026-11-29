@@ -92,6 +92,7 @@ exercises:
 
       selected = max(passages, key=score)
       print(selected[0])
+    exact_match: true
     accept:
       - "storage"
     solution: "The query gives network a score of $5$ and storage a score of $8$. The code prints the name associated with the larger score."
@@ -466,6 +467,7 @@ exercises:
 
       selected = max(passages, key=score)
       print(selected[0])
+    exact_match: true
     accept:
       - "billing"
     solution: "Setup scores $3$ while billing scores $9$. The code keeps the name of the higher-scoring passage."

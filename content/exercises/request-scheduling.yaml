@@ -108,6 +108,7 @@ exercises:
 
       print(fits(15))
     accept: ["True"]
+    exact_match: true
     solution: "The 15-token prompt needs two blocks. The comparison includes equality, so the check prints `True`."
   - id: rs-admit-reuse
     dimension: math

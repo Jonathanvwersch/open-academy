@@ -518,7 +518,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 3
-    prompt: A weight matrix is $1024\times1024$. A rank-{{=r}} LoRA change trains what percentage of the number of entries in the matrix? Give your answer as a percentage, to 2 decimal places.
+    prompt: A weight matrix is $1024\times1024$. A rank-{{=r}} LoRA change trains what percentage of the number of entries in the matrix? Round to two decimal places and omit the percent sign.
     params:
       r:
         min: 2

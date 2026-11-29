@@ -807,8 +807,8 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt:
-      One neuron outputs 10, 70, 90, 150 over a batch of four examples. With gain 1 and shift 0,
-      what BatchNorm value corresponds to 150? Ignore the tiny number added in code.
+      During training, one neuron outputs 10, 70, 90, 150 over a batch of four examples. With gain 1
+      and shift 0, what BatchNorm value corresponds to 150? Ignore the tiny number added in code.
     solution:
       The mean is 80 and the squared differences average to 2500, giving standard deviation 50.
       Thus 150 becomes $(150-80)/50=1.4$.
@@ -866,8 +866,9 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt:
-      A batch of two gives one neuron outputs 3 and 100. Another batch gives it 3 and 3.1. With
-      gain 1 and shift 0, how does BatchNorm normalize them? Ignore the tiny number added in code.
+      During training, a batch of two gives one neuron outputs 3 and 100. Another batch gives it 3
+      and 3.1. With gain 1 and shift 0, how does BatchNorm normalize them? Ignore the tiny number
+      added in code.
     solution:
       For two distinct outputs the centred values are opposite halves of their gap, and their
       standard deviation is half that gap. Dividing therefore gives $-1$ and $1$ for both pairs.

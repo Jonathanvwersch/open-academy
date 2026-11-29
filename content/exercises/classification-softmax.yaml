@@ -166,7 +166,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: "A sorter chooses between paper, glass, metal and plastic with scores (2, 0, 0, 0). Use a calculator to find the paper probability to 2 decimal places."
+    prompt: "A sorter uses softmax on the scores (2, 0, 0, 0) for paper, glass, metal and plastic, in that order. Use a calculator to find the paper probability to two decimal places."
     answer: 0.7112345942275938
     tolerance: { abs: 0.005 }
     common_wrong:
@@ -318,7 +318,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: "A four-class digit reader gives digits 0, 1, 2 and 3 scores (2, 0, 1, 0). The true digit is 2. Use a calculator to find the natural-log cross-entropy loss to 2 decimal places."
+    prompt: "A four-class digit reader gives digits 0, 1, 2 and 3 scores (2, 0, 1, 0) and uses softmax to turn them into probabilities. The true digit is 2. Use a calculator to find the natural-log cross-entropy loss to two decimal places."
     answer: 1.4938117090722385
     tolerance: { abs: 0.005 }
     common_wrong:
