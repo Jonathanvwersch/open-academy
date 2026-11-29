@@ -447,11 +447,26 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math]
     prereqs: [{ id: descriptive-statistics }, { id: matrices }]
+    encompassings:
+      [
+        { id: descriptive-statistics, weight: 0.07 },
+        { id: matrices, weight: 0.02 },
+        { id: probability-basics, weight: 0.04 },
+      ]
     objectives:
       [
         {
-          text: "Calculate covariance and interpret entries in a covariance matrix",
+          text: "Calculate the covariance of two random variables from their joint distribution",
+          dimension: math,
+        },
+        {
+          text: "Calculate a sample covariance and a sample correlation from paired data",
+          dimension: math,
+        },
+        { text: "Explain why zero correlation does not imply independence", dimension: conceptual },
+        {
+          text: "Read variances and covariances from a covariance matrix and use them to find the variance of a sum",
           dimension: math,
         },
       ]
-    status: stub
+    status: authored
