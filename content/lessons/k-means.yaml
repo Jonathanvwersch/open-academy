@@ -160,6 +160,8 @@ knowledge_points:
 
       The updated centres are $1$ and $11$. Here's the same round in Python.
 
+      Python counts positions from zero, so `groups[0]` holds the counts assigned to `centres[0]`. Use `** 2` to square a difference and `.append()` to add a count to a list.
+
       ```python
       counts = [0, 2, 7, 15]
       centres = [0, 7]
@@ -179,9 +181,7 @@ knowledge_points:
       # [1.0, 11.0]
       ```
 
-      The list `groups` holds two lists. Python counts positions from zero, so `groups[0]` holds the counts assigned to `centres[0]`.
-
-      The loop visits each count once. For count $2$, `** 2` gives squared distances $4$ and $25$. Since `4 <= 25`, `.append()` adds $2$ to the first list. An equal pair also takes this branch. If the second distance is smaller, the `else` branch adds the count to the second list. To find a mean, `sum()` adds the group's counts and `len()` counts its entries.
+      The loop visits each count once. Count $2$ has squared distances $4$ and $25$. Since `4 <= 25`, it goes in the first list. An equal pair also takes this branch. If the second distance is smaller, the `else` branch adds the count to the second list. To find a mean, `sum()` adds the group's counts and `len()` counts its entries.
     problems:
       [
         km-update-mean,
