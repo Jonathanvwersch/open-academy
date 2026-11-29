@@ -4,9 +4,9 @@ objective: "Trace one tree search iteration and use the root visit counts to cho
 where_this_fits: |
   ### What is Monte Carlo tree search?
 
-  Monte Carlo tree search (MCTS) plans a move by building a tree of possible continuations. Planning means using the rules to try moves before committing to one. “Monte Carlo” refers to averaging results from paths the search tries. A basic search can score a path by playing random moves from its last position to the game's end.
+  Monte Carlo tree search (MCTS) plans a move by building a tree of possible continuations. Planning means using the rules to try moves before committing to one. “Monte Carlo” refers to averaging results from paths the search tries. A basic search scores a path by playing random moves from its last position until play ends.
 
-  AlphaZero learns by playing games against itself. At a new position, its neural network gives a probability for each legal move and estimates the game result. Search uses that estimate in place of playing to the end. It still looks ahead: a promising move may lead to a reply that changes the estimate. We use formulas from its predecessor, AlphaGo Zero, which was built for the board game Go.
+  AlphaZero learns by playing against itself. At a new position, its neural network gives each legal move a probability and estimates the game result. Search uses that estimate in place of playing to the end. It still looks ahead: a promising move may lead to a reply that changes the estimate. We use formulas from its Go-playing predecessor, AlphaGo Zero.
 knowledge_points:
   - id: mcts-grow-tree
     title: Grow a tree of moves
