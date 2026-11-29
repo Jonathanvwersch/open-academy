@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { checkArchitecture } from './check.mjs';
 import { fixture } from './fixture.test-support.mjs';
 
 test('permits feature-owned code, query entry points, aliases, and explicit package exports', () => {
