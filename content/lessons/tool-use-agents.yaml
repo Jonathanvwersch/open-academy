@@ -2,6 +2,8 @@ concept: tool-use-agents
 version: 1
 objective: "**Goal:** Trace how a language model chooses a tool call, how the application returns its result, and how ReAct uses that result to choose another call or answer."
 recap:
+  - concept: prompting
+    text: "Prompting steers a pretrained model with instructions, examples, and structured output formats without changing its weights."
   - concept: sft
     text: "Supervised fine-tuning changes a pretrained model’s weights using example requests paired with desired responses, so it can learn to produce responses in the demonstrated format."
 where_this_fits: |

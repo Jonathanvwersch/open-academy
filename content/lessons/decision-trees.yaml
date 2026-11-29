@@ -264,4 +264,4 @@ summary: |
   - For classification with entropy, the best split has the most information gain, $G = H_{\text{before}} - H_{\text{after}}$, where $H_{\text{after}}$ weights both group entropies by their sizes.
   - Grow the tree by repeating the split search inside each new group. Limit its size with a stopping rule or by pruning, and use fresh labelled examples to compare tree sizes.
 
-  **Next:** In the lesson on bagging, random forests and boosting, we'll see how models such as trees can be combined to make predictions.
+  **Next:** In the next lesson on tree ensembles, we'll see how models such as trees can be combined to make predictions.

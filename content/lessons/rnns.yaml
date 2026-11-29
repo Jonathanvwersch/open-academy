@@ -263,4 +263,4 @@ summary: |
   - A backward path multiplies local derivatives. In the linear one-number case, the factor over $k$ links is $w^k$, so its magnitude can shrink, stay the same or grow with distance.
   - Clipping limits large gradients, and truncated backpropagation saves memory by stopping backward paths at chunk boundaries.
 
-  **Next:** LSTMs and GRUs learn when to keep or change information in their state.
+  **Next:** Gated recurrent cells learn when to keep or change information in their state.

@@ -177,4 +177,4 @@ summary: |
   - Expected test MSE adds squared bias, prediction variance and the variance of fresh, independent, zero-mean noise.
   - Extra flexibility often lowers squared bias and raises prediction variance. Use validation error to compare models fitted on the same training data.
 
-  **Next:** We'll compare models across several choices of held-out examples, a method called cross-validation.
+  **Next:** We'll compare models across several choices of held-out examples, evaluating across multiple held-out folds.
