@@ -804,7 +804,7 @@ exercises:
     knowledge_point: cov-correlation
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Two random variables have covariance $c$ and variances $u$ and $v$. Write their correlation in terms of $c$, $u$ and $v$."
+    prompt: "Two random variables have covariance $c$ and variances $u$ and $v$. Write their correlation in terms of $c$, $u$ and $v$. Type `sqrt(...)` for a square root."
     answer: "c/sqrt(u*v)"
     variables: { "c": [-5, 5], "u": [1, 25], "v": [1, 25] }
     solution: "Divide the covariance by both standard deviations: $c/\\sqrt{uv}$."
