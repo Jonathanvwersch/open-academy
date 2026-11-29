@@ -100,7 +100,7 @@ knowledge_points:
 
       $$f(\mathbf y)\ge f(\mathbf x)\quad\text{for all }\mathbf y.$$
 
-      So $\mathbf x$ is a **global minimum**: no input gives a lower value. For a convex function, solving "slope $=0$" finds the global minimum, not just a point that might be one. A convex function also has no dip higher than another: the chord from a higher dip to a lower one would pass below the higher dip. So any local minimum, a point lower than everything nearby, is a global minimum.
+      So $\mathbf x$ is a **global minimum**: no input gives a lower value. For a convex function whose inputs can take any value, solving "slope $=0$" finds the global minimum, not just a point that might be one. A convex function also has no dip higher than another: the chord from a higher dip to a lower one would pass below the higher dip. So any local minimum, a point lower than everything nearby, is a global minimum.
 
       ### Without convexity
 

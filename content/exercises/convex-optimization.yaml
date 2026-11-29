@@ -152,7 +152,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "Each function below is a candidate loss for a model with one weight $w$, allowed to be any real number. Which one is not convex?"
+    prompt: "Each function below is a candidate loss for a model with one weight $w$, allowed to be any real number. Which loss has a chord that dips below its graph somewhere?"
     options:
       - id: a
         text: "$w^3-3w$"
@@ -406,7 +406,7 @@ exercises:
     est_minutes: 2
     prompt: "Two numbers $x$ and $y$ must satisfy $x+y={{=c}}$. What is the smallest possible value of $x^2+y^2$?"
     params:
-      c: { min: 2, max: 8, step: 2 }
+      c: { min: 4, max: 10, step: 2 }
     answer_expr: c^2 / 2
     tolerance: { abs: 0.001 }
     common_wrong:
@@ -592,7 +592,7 @@ exercises:
     est_minutes: 3
     prompt: "A model's single weight $w$ is trained to minimise $(w-{{=t}})^2$ subject to $w\\le5$, written as $g(w)=w-5\\le0$, with Lagrangian $(w-{{=t}})^2+\\lambda(w-5)$. What is the multiplier $\\lambda$ at the answer?"
     params:
-      t: { min: 6, max: 10, step: 1 }
+      t: { min: 6, max: 9, step: 1 }
     answer_expr: 2 * (t - 5)
     tolerance: { abs: 0.001 }
     common_wrong:
@@ -632,7 +632,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "To minimise $f$ subject to $g(\\mathbf x)\\le0$, a learner assumes the constraint is active, solves $\\nabla f+\\lambda\\nabla g=\\mathbf 0$ with $g=0$, and gets $\\lambda=-3$. What does this tell them?"
+    prompt: "To minimise $f$ subject to $g(\\mathbf x)\\le0$, a learner assumes the constraint is active, solves $\\nabla f+\\lambda\\nabla g=\\mathbf 0$ with $g=0$ at a point where $\\nabla g$ is not zero, and gets $\\lambda=-3$. What does this tell them?"
     options:
       - id: a
         text: "That edge point is not the minimum: $f$ falls going into the allowed region, so they should try the inactive case."
@@ -851,7 +851,7 @@ exercises:
     knowledge_point: co-equality-constraint
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Write the Lagrangian for minimising $x^2+y^2$ subject to $x+y=2$, with the constraint moved to one side so it equals zero. Use `lam` for the multiplier $\\lambda$, `^` for powers and `*` for multiplication."
+    prompt: "Write the Lagrangian for minimising $x^2+y^2$ subject to $x+y=2$, using the constraint function $h(x,y)=x+y-2$. Use `lam` for the multiplier $\\lambda$, `^` for powers and `*` for multiplication."
     answer: "x^2+y^2+lam*(x+y-2)"
     variables: { x: [-3, 3], y: [-3, 3], lam: [-3, 3] }
     solution: "With $h(x,y)=x+y-2$, the Lagrangian is $x^2+y^2+\\lambda(x+y-2)$."
