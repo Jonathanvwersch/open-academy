@@ -382,15 +382,15 @@ knowledge_points:
     explain: |
       ### Online learning, bias, and noise
 
-      Both Monte Carlo and TD(0) estimate $V^\pi(s)$ from experience without a transition model, so how do you choose between them? Two ideas frame the trade-off. First, some tasks never end — we call those **continuing tasks** — whereas episodic tasks always reach a terminal state. Second, a target is **unbiased** if its expected value equals the true $V^\pi(s)$, and **biased** if it is systematically pulled off by an imperfect estimate.
+      Both Monte Carlo and TD(0) estimate $V^\pi(s)$ without a transition model, so how do you choose between them? Two ideas frame the trade-off. **Continuing tasks** never end, whereas episodic tasks always reach a terminal state. A target is **unbiased** if its expected value equals $V^\pi(s)$, and **biased** if an imperfect estimate pulls it off.
 
       | Property | Monte Carlo | TD(0) |
       | --- | --- | --- |
-      | When it updates | End of each episode | After every single step |
-      | Task types | Episodic tasks only | Episodic and continuing tasks |
-      | Target $G_t$ vs $r_{t+1} + \gamma V(s_{t+1})$ | Unbiased (average target equals $V^\pi(s)$), high noise from many random steps | Biased whenever $V(s_{t+1}) \neq V^\pi(s_{t+1})$, lower noise from one random step |
+      | When it updates | End of each episode | After every step |
+      | Task types | Episodic only | Episodic and continuing |
+      | Target | Unbiased, high noise from many random steps | Biased when $V(s_{t+1}) \neq V^\pi(s_{t+1})$, lower noise from one step |
 
-      Because TD(0) bootstraps from $V(s_{t+1})$, poor initial guesses slow it down early on. Monte Carlo never uses $V(s_{t+1})$, so its target stays unbiased even when initial guesses are far off or when the Markov property fails.
+      Because TD(0) bootstraps from $V(s_{t+1})$, poor initial guesses slow it down early on. Monte Carlo never uses $V(s_{t+1})$, so its target stays unbiased even with poor initial guesses or non-Markov states.
 
       ### Batch training on eight short episodes
 
