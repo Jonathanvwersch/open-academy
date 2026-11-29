@@ -10,7 +10,7 @@ exercises:
     prompt: What is a baseline when testing a new model?
     options:
       - id: a
-        text: A reference model fitted on the same training data and scored on the same validation data.
+        text: A reference model whose performance we compare with the new model.
         correct: true
         feedback: Its score gives the new score a reference point.
       - id: b
@@ -22,14 +22,13 @@ exercises:
         text: The test error reported after the final version of the model has been chosen.
         correct: false
         category: incorrect_reasoning
-        feedback: This is a score for the chosen model. A baseline is a second model, fitted and scored on the same data, that the new model is compared with.
+        feedback: This is a score for the chosen model. A baseline is a separate model that supplies a reference score.
       - id: d
         text: The lowest error that any possible model could achieve on these data.
         correct: false
         category: incorrect_reasoning
-        feedback: The best possible error is unknown. A baseline is a real model that we fit and score on the same data as the new model.
-    solution:
-      A baseline is a reference model fitted on the same training data and scored on the same validation data. We
+        feedback: The best possible error is unknown. A baseline is a real comparison model whose score we can measure.
+    solution: A baseline is a model used as a reference for comparison. We
       usually compare with a simple model and the previous best.
   - id: edp-baseline-self-explain
     dimension: conceptual
@@ -267,21 +266,17 @@ exercises:
     knowledge_point: ed-baseline
     rubric:
       - id: r1
-        criterion:
-          Explain that a baseline is a reference model fitted on the same training data and scored
-          on the same validation data as the new model.
+        criterion: Explain that a baseline is a model used as a reference for comparison.
         weight: 1
         required: true
       - id: r2
         criterion: Name the simplest sensible model and the previous best as the two usual baselines.
         weight: 1
         required: true
-    exemplar:
-      A baseline is a reference model fitted on the same training data and scored on the same validation data as a new model. We
+    exemplar: A baseline is a model used as a reference for comparison. We
       usually use the simplest sensible model, such as predicting the mean training value, and the
       previous best.
-    solution:
-      A baseline is a reference model fitted on the same training data and scored on the same validation data as a new model. We
+    solution: A baseline is a model used as a reference for comparison. We
       usually use the simplest sensible model, such as predicting the mean training value, and the
       previous best.
   - id: edp-recall-baseline-contrast
@@ -291,8 +286,7 @@ exercises:
     difficulty: 1
     est_minutes: 0.5
     target_seconds: 30
-    prompt: Which is a reference model fitted on the same training data and scored on the same
-      validation data as a new model?
+    prompt: What do we call a reference model used to compare with a new model?
     knowledge_point: ed-baseline
     options:
       - id: a

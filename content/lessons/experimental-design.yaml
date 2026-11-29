@@ -211,7 +211,7 @@ knowledge_points:
          | age | 405 | 5 |
          | distance | 420 | 20 |
 
-      4. **Rank the parts.** The bigger the rise, the more that input helps.
+      4. **Rank the parts.** The bigger rise suggests that the model relied more on that input in this run.
          Bedrooms has a rise of 35, distance 20 and age 5.
 
       The bedrooms input helps most in this comparison, with the other inputs present. We have only one selected result per model. Could random choices produce a gap of 5? The next step checks that.
@@ -236,7 +236,7 @@ knowledge_points:
     explain: |
       ### The same run, a different score
 
-      Some choices in training are random. The held-out sales were picked at random in the training and evaluation splits lesson. Starting weights can also be chosen at random. A **random seed** is a starting number that fixes these choices. Using the same seed repeats the choices made by the same random number generator. Some computations can still vary. Different seeds may change the choices and scores.
+      Starting weights and the choice of training and validation sales can vary at random. A **random seed** is a starting number for the random number generator. Using the same seed repeats its choices. Some computations can still vary. Different seeds may change the choices and scores.
 
       Keep the 150 test sales aside. Each seed splits the other 850 sales into training and validation sets and chooses starting weights. Within a seed, every model uses the same split and tuning effort. Across seeds, both the split and starting weights change.
 
@@ -332,7 +332,7 @@ knowledge_points:
       - edp-robot-seeds
 final: ed-explain
 summary: |
-  - A baseline is a reference model fitted on the same training data and scored on the same validation data as a new model. Compare with the simplest sensible model and the previous best. Count a win over the previous best as an improvement to check further.
+  - A baseline is a reference model. In our experiment, we fit both baselines and the new model on the same training data and score them on the same validation data. A win over the previous best is an improvement to check further.
   - A controlled experiment changes only the thing being tested. Keep the data split, the training length and the tuning effort the same, choose hyperparameters on the validation set and score the final model once on the test set.
   - An ablation removes one part of a method at a time, keeps everything else the same and measures the change in error, $\text{error without the part}-\text{error of the full model}$.
   - A random seed lets a random number generator repeat its choices. Compare models on matching seeds and examine the size and direction of the score differences within each pair.

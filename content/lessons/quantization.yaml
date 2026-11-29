@@ -60,7 +60,7 @@ knowledge_points:
 
       Assume one request and one full weight read per output token. At the GPU's peak bandwidth, the shortest weight-read time is
 
-      $$\text{time per token}\approx\frac{\text{bytes of weights}}{\text{memory bandwidth}}.$$
+      $$\text{shortest weight read per token}=\frac{\text{bytes of weights}}{\text{peak memory bandwidth}}.$$
 
       At 16 bits, estimate the read time and invert it to find the rate:
 
@@ -151,7 +151,7 @@ knowledge_points:
 
       ### How big is the error?
 
-      For inputs that fit the grid, rounding moves a code by at most half an integer. Multiplying back by $s$ scales that error:
+      For weights within the grid's range, rounding changes the scaled value by at most half a code step. Multiplying back by $s$ scales that error:
 
       $$
       \begin{aligned}
@@ -209,7 +209,7 @@ knowledge_points:
 
       One large number made the step ten times bigger, and with it the largest possible error for every other weight. The error on $0.333$ grew about ten times, from $0.003$ to $0.033$.
 
-      Four bits give 16 signed integers: negative values, zero and positive values from $-8$ through $7$. Using the same symmetric rule, keep $-7$ to $7$ and set $s=\max|x|/7$. That step is about $127/7\approx18$ times larger than INT8's for the same group, and so is the largest error. This is why INT4 almost always uses a separate scale for each small group, such as 128 weights.
+      Four bits give 16 signed integers, from $-8$ through $7$. Using the same symmetric rule, keep $-7$ to $7$ and set $s=\max|x|/7$ for a nonzero group. Both the gap and the half-gap bound on rounding error are about $127/7\approx18$ times as large as for INT8. The actual error depends on where each weight lands. For example, INT4 represents the weights $7$ and $1$ exactly at scale $1$. Smaller groups with separate scales can bring the gaps down.
     problems:
       - qz-int8-scale-basics
       - qzp-int8-self-explain

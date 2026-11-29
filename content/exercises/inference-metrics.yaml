@@ -759,7 +759,7 @@ exercises:
     knowledge_point: infm-batching
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A server decodes a batch of $B$ active requests. Each step takes $t$ seconds and emits one token per request, with no prefill or speculative decoding. Write the total output throughput in tokens per second."
+    prompt: "A server decodes a batch of $B$ active requests. Each step takes $t$ seconds and emits one token per request. Write the total output throughput in tokens per second."
     answer: "B/t"
     variables: { "B": { "values": [2, 16, 128] }, "t": [0.005, 0.08] }
     solution: "Each run produces one token per request, so the server makes $B/t$ tokens per second."

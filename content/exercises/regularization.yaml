@@ -744,7 +744,7 @@ exercises:
       - id: b
         text: L2, because it sets weights that don't help to exactly $0$.
         correct: false
-        feedback: L2 makes weights small but leaves almost all of them nonzero.
+        feedback: L2 pulls weights toward zero. Its pull weakens near zero and lacks L1's sharp corner.
       - id: c
         text: L2, because its pull stays strong on small weights.
         correct: false
@@ -1028,9 +1028,9 @@ exercises:
     prompt: "Which behavior is characteristic of L1 regularization?"
     options:
       - id: a
-        text: "It usually leaves almost all weights small and nonzero."
+        text: "Its pull toward zero weakens as the weights get smaller."
         correct: false
-        feedback: "L2 usually makes weights small while leaving almost all nonzero."
+        feedback: 'The L2 penalty has slope $2\lambda w$, so its pull weakens as $w$ approaches zero.'
       - id: b
         text: "It randomly zeros unit outputs during training only."
         correct: false

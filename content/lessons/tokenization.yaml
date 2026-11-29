@@ -94,7 +94,7 @@ knowledge_points:
 
       4. **Decode a list of ids.** Look up each id in the vocabulary and join the words with single spaces. The ids $(4,3,0,1)$ give "mat", "on", "the" and "cat", so the text is "mat on the cat".
 
-      The same five ids can be reused in any order, so this vocabulary can encode any sentence made only from its five words.
+      The same five ids can be reused in any order. This toy vocabulary encodes text made from those five words separated by single spaces.
     problems:
       - tok-ids-basics
       - tok-ids-self-explain
@@ -247,7 +247,7 @@ knowledge_points:
     tldr: |
       - Once training ends, the vocabulary and merge order stay fixed.
       - Start with the same units used in training and replay the merges in order.
-      - Words never seen in training still get split into smaller pieces, and more merges usually mean fewer tokens per text.
+      - The tokenizer can build a new word from smaller pieces it already knows. More merges can shorten the token list.
     explain: |
       ### Using the merges on new text
 
