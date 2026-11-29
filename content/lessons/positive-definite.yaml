@@ -90,7 +90,9 @@ knowledge_points:
 
       A **basis** is a set of vectors that build every input in exactly one way by scaling and adding. The **spectral theorem** says that every real symmetric matrix has a basis of perpendicular eigenvectors of length one. Its eigenvalues are real, so we can compare them with zero. Length one makes each vector's dot product with itself equal to one. For $B$, divide each input arrow by its length $\sqrt{2}$. Each row adds the input entries, so the output also gets divided by $\sqrt{2}$. The eigenvalue stays the same.
 
-      For a real symmetric two-by-two matrix $A$, call those basis eigenvectors $e_1$ and $e_2$, with eigenvalues $m_1$ and $m_2$. Use multipliers $k_1$ and $k_2$ to build $x$ from them. When you multiply by $A$, you can apply it to each part of the input separately and add the results.
+      For a real symmetric two-by-two matrix $A$, call the basis eigenvectors $e_1$ and $e_2$. Their eigenvalues are $m_1$ and $m_2$.
+
+      Build $x$ using $k_1$ and $k_2$ as multipliers. Apply $A$ to each part of the input separately, then add the results.
       $$\begin{aligned}
       x&=k_1e_1+k_2e_2\\
       Ax&=k_1Ae_1+k_2Ae_2\\
@@ -98,13 +100,16 @@ knowledge_points:
       \end{aligned}$$
       In the dot product, shown by $\cdot$, pair each part of $x$ with each part of $Ax$. Pull the two number multipliers outside each dot product.
       $$\begin{aligned}
-      x\cdot(Ax)&=(k_1e_1+k_2e_2)\cdot(k_1m_1e_1+k_2m_2e_2)\\
+      x\cdot(Ax)&=(k_1e_1+k_2e_2)\cdot{}\\
+                &\quad(k_1m_1e_1+k_2m_2e_2)\\
                 &=(k_1e_1)\cdot(k_1m_1e_1)\\
                 &\quad+(k_1e_1)\cdot(k_2m_2e_2)\\
                 &\quad+(k_2e_2)\cdot(k_1m_1e_1)\\
                 &\quad+(k_2e_2)\cdot(k_2m_2e_2)\\
-                &=k_1^2m_1(e_1\cdot e_1)+k_1k_2m_2(e_1\cdot e_2)\\
-                &\quad+k_2k_1m_1(e_2\cdot e_1)+k_2^2m_2(e_2\cdot e_2)
+                &=k_1^2m_1(e_1\cdot e_1)\\
+                &\quad+k_1k_2m_2(e_1\cdot e_2)\\
+                &\quad+k_2k_1m_1(e_2\cdot e_1)\\
+                &\quad+k_2^2m_2(e_2\cdot e_2)
       \end{aligned}$$
       The two different vectors are perpendicular, so their dot product is zero. Each has length one, so its dot product with itself is one.
       $$x\cdot(Ax)=k_1^2m_1+k_2^2m_2$$
@@ -171,7 +176,8 @@ knowledge_points:
          $$x^\top Cx=9u^2+12uv+5v^2$$
       2. **Find the first square.** Try $(3u+tv)^2$, where $t$ is the number we need to find. Its first term is already $9u^2$. Its two cross terms each give $3tuv$, so together they give $6tuv$. To match $12uv$, use $t=2$.
          $$\begin{aligned}
-         (3u+2v)^2&=9u^2+6uv+6uv+4v^2\\
+         (3u+2v)^2&=9u^2+6uv\\
+                   &\quad+6uv+4v^2\\
                    &=9u^2+12uv+4v^2
          \end{aligned}$$
       3. **Add the missing square.** The score needs $5v^2$, so add one more $v^2$.
