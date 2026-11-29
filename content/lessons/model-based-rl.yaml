@@ -1,0 +1,216 @@
+concept: model-based-rl
+version: 1
+objective: |
+  **Goal:** use a model to predict outcomes, trace how Dyna-Q learns from real actions and predictions, and explain what happens when a prediction is wrong.
+recap:
+  - concept: q-learning
+    text: Q-learning updates one Q-table entry for the current state and chosen action. Move it toward the reward plus the discounted best action value in the next state. If the episode ends, use only the reward.
+where_this_fits: |
+  ### What is model-based reinforcement learning?
+
+  Model-based reinforcement learning uses an **environment model**, which predicts what an action will lead to, to improve how an agent chooses actions. Using those predictions to improve choices is called **planning**. **Dyna-Q** makes the usual Q-learning update after a real action and then makes extra updates from predictions. If a search takes time, for example, the agent can update its estimate for a previous search without running another one.
+knowledge_points:
+  - id: dyna-environment-model
+    key_prereqs: [q-learning]
+    title: Predict what an action does
+    tldr: |
+      - Given a state and action, a model predicts the next state and reward.
+      - A model can give one outcome or describe all the outcomes and their probabilities.
+      - We can use those predictions to improve how the agent chooses actions.
+    explain: |
+      ### From an action to an outcome
+
+      An **environment model** predicts the next state and reward for a given state and action. Suppose you ask a help service how to reset a password. An **agent** is the program that chooses how to answer. Its **environment** is the rest of the service, which includes help articles and a rule that rewards useful answers. A **cache** is a place to save information for reuse. Here it holds excerpts from the help articles. We call the two cache states **cold** (empty) and **warm** (ready to use). The episode starts with your question and ends when the agent sends an answer.
+
+      With a cold cache, the agent can answer immediately or search for excerpts to build the cache. With a warm cache, its only action is serve, which sends an answer using the saved excerpts. Suppose building always warms an empty cache and earns $0$. The model is **deterministic** for this action because it always predicts warm and $0$ when the agent builds from an empty cache.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 112" aria-label="The input pair cold, build feeds into the environment model, which predicts the output pair warm, reward zero.">
+      <defs><marker id="dyna-model-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3b82f6"/></marker></defs>
+      <g fill="#171717" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" text-anchor="middle">
+      <text x="50" y="38">Cold, build</text><text x="175" y="38">Model</text><text x="290" y="38">Warm, reward 0</text>
+      <text x="50" y="85" fill="#737373">State, action</text><text x="290" y="85" fill="#737373">Next state, reward</text>
+      <path d="M92 33 H141" stroke="#3b82f6" stroke-width="2" marker-end="url(#dyna-model-arrow)"/>
+      <path d="M202 33 H232" stroke="#3b82f6" stroke-width="2" marker-end="url(#dyna-model-arrow)"/>
+      </g>
+      </svg>
+      ```
+
+      ### One outcome or a whole list
+
+      Now suppose the search finds useful excerpts half the time. Success warms the cache and failure leaves it cold, both for $0$. A **distribution model** lists both outcomes and gives each a probability of $0.5$, enough to work out an exact average. A **sample model** draws one outcome using those chances, as if the agent had tried the action once.
+
+      ### Use the prediction to choose better
+
+      **Planning** uses a model to improve a policy, the rule for choosing actions. To revise a Q-value, first find a **target** for each outcome. If the next state ends the episode, it is **terminal** and the target is just the reward. If it is **nonterminal**, the episode continues, so add the discounted best action value in that state to the reward.
+
+      Q-learning can move partway toward a target from one outcome. Here we use another method: we know all the outcome probabilities, so we can compute the exact average target and use it as the new estimate. If two outcomes have targets $x$ and $y$ and the first has probability $p$, the average is:
+
+      $$px+(1-p)y.$$
+
+    worked: |
+      Use the search that succeeds half the time. Suppose the Q-table already gives building from cold a value of $1$, answering immediately from cold a value of $2$, and serving from warm a value of $8$. From cold, the agent currently prefers answering immediately.
+
+      Building pays $0$ now in either case. Both cold and warm are nonterminal because the agent still has to send an answer. Use a discount factor of $0.5$.
+
+      1. If building succeeds, the best action it leads to is serve, now valued at $8$.
+         $$0+0.5\times8=4.$$
+      2. If building fails, the cache stays cold, so the agent can try building again or answer immediately. The better of these is answering immediately, valued at $2$.
+         $$0+0.5\times2=1.$$
+      3. The two outcomes are equally likely, so we replace the value of building from cold with their weighted average.
+         $$0.5\times4+0.5\times1=2.5.$$
+
+      Building is now worth $2.5$, higher than the $2$ for answering immediately. If the agent picks the higher value from cold, it builds the cache.
+    problems:
+      [
+        dyna-model-basics,
+        dyna-model-self,
+        dyna-model-sample,
+        dyna-model-expect,
+        dyna-model-terminal,
+        dyna-model-route,
+      ]
+  - id: dyna-real-and-simulated
+    key_prereqs: [q-learning]
+    title: Learn from predicted outcomes
+    tldr: |
+      - One real action updates both the Q-table and the model.
+      - The model can supply more outcomes before the next real action.
+      - We use those outcomes to update the same Q-table again.
+    explain: |
+      ### Learn from real and predicted outcomes
+
+      A **transition** records a state, the action taken there, and the resulting next state and reward. **Dyna-Q** learns a model by storing outcomes from real transitions. It uses the model to make **simulated** transitions, each with one predicted next state and reward. The Q-learning rule is the same for both. With a learning rate of $0.5$, either update moves the Q-value halfway toward its target.
+
+      **Tabular** Dyna-Q uses two tables. In the Q-table, $Q(s,a)$ is the estimate for state $s$ and action $a$. For the model table, go back to the version where a build always succeeds. It holds one outcome per state and action pair. For example, the entry for cold and build stores warm and $0$. A model with random outcomes can keep several possibilities and their chances.
+
+      ### One real action, more updates
+
+      First, the agent takes a real action, sometimes trying a random one as in Q-learning. It updates the Q-table using what happened. In the deterministic tabular version shown here, it also writes the new outcome under that state and action, replacing any old model entry.
+
+      Next, it does $n$ planning updates, where $n$ is a number we set. To make a **planning draw**, it randomly picks a state where it has already tried at least one action, then randomly picks one of the actions it tried there. An untried pair has no model entry to look up. The agent reads a prediction for the chosen pair and updates its Q-value without taking another real action.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 169" aria-label="The real state, action and outcome supply both a direct update to the Q-table and a write to the model. A prediction from the model supplies a planning update to the same Q-table.">
+      <defs><marker id="dyna-flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3b82f6"/></marker></defs>
+      <g fill="#171717" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" text-anchor="middle">
+      <text x="84" y="24">Real transition</text><text x="312" y="24">Q-table</text><text x="84" y="139">Model</text>
+      <text x="84" y="45" fill="#737373">State, action, outcome</text><text x="218" y="36" fill="#737373">Direct update</text>
+      <text x="151" y="91" fill="#737373">Write entry</text><text x="218" y="155" fill="#737373">Planning update</text>
+      <path d="M142 19 H278" stroke="#3b82f6" stroke-width="2" marker-end="url(#dyna-flow-arrow)"/>
+      <path d="M84 55 V118" stroke="#3b82f6" stroke-width="2" marker-end="url(#dyna-flow-arrow)"/>
+      <path d="M116 134 H312" stroke="#3b82f6" stroke-width="2"/>
+      <path d="M312 135 V35" stroke="#3b82f6" stroke-width="2" marker-end="url(#dyna-flow-arrow)"/>
+      </g>
+      </svg>
+      ```
+
+      ### How many planning updates?
+
+      Each real action gives $1+n$ Q-table updates. With $n=0$, Q-values change only on real actions. With planning, the agent can use the prediction that building leads to warm. If serving from warm just earned a reward, the agent can use the higher serve value to update build without searching again. More draws give it more chances to do this, but each takes time before the service can act again.
+    worked: |
+      Suppose both estimates began at $0$ before the agent tried either action. It just built the cache for the first time and recorded the outcome: warm with a reward of $0$. Even after that update, build stays at $0$ because serve, the only action from warm, is still valued at $0$.
+
+      The cache is warm now, and serve is the only action available. It ends the episode and earns $8$. Set $n=1$ so we can trace just one planning update. Use $0.5$ for both the learning rate and the discount factor. An arrow $\leftarrow$ in an update means to write the value on the right into the Q-table entry on the left.
+
+      1. Update the value of serving from warm. The episode ends, so the target is the observed reward.
+         $$Q(\text{warm},\text{serve})\leftarrow 0+0.5\times(8-0)=4.$$
+      2. Record the real outcome for serve so a later planning draw can use it. We use the name `"done"` for the terminal state.
+      3. Suppose the planning draw picks build from cold. The model predicts reward $0$ and next state warm, where serve now has value $4$. That gives build this target:
+         $$0+0.5\times4=2.$$
+      4. Move the value of building from cold halfway toward that target.
+         $$Q(\text{cold},\text{build})\leftarrow 0+0.5\times(2-0)=1.$$
+
+      A Python dictionary lets us look up a value by its **key**. Here each key is a tuple containing the state and action in order, such as `("cold", "build")`. The learning rate is `eta` and the discount factor is `gamma`.
+
+      To match the example, the code looks up build directly rather than choosing at random. The first part of the predicted outcome goes into `next_state` and the second goes into `reward`. Since serve is the only warm action, the key `(next_state, "serve")` gives the best value from warm.
+
+      ```python
+      build = ("cold", "build")
+      serve = ("warm", "serve")
+      q = {build: 0, serve: 0}
+      model = {build: ("warm", 0)}
+      eta, gamma = 0.5, 0.5
+
+      q[serve] = q[serve] + eta * (8 - q[serve])
+      model[serve] = ("done", 8)
+      next_state, reward = model[build]
+      next_pair = (next_state, "serve")
+      target = reward + gamma * q[next_pair]
+      q[build] = q[build] + eta * (target - q[build])
+      print(q[serve], q[build])  # 4.0 1.0
+      ```
+    problems:
+      [
+        dyna-loop-basics,
+        dyna-loop-self,
+        dyna-loop-count,
+        dyna-loop-repeat,
+        dyna-loop-code,
+        dyna-loop-carry,
+      ]
+  - id: dyna-wrong-model
+    key_prereqs: [q-learning]
+    title: When the model is wrong
+    tldr: |
+      - An old prediction can be wrong after the environment changes.
+      - Planning can keep pushing values toward the old prediction.
+      - Trying the action in the real environment gives the model a fresh outcome.
+    explain: |
+      ### Why a prediction can go stale
+
+      A **stale prediction** is a prediction based on experience that no longer matches the environment. Imagine a separate run of the help service with a second action from warm. The agent can serve from the cache as before, or **refresh** by searching for more recent excerpts and answering in one action. Both actions end the episode.
+
+      The last time the agent served from the cache, it earned $2$. Say its estimate was $6$ and that update moved it halfway to $2$, giving $4$. Now the service rewards answers that quote a relevant excerpt. The same cached answer would earn $8$ under the new rule. The agent hasn't tried serve since the change, so its model still predicts a terminal reward of $2$. That is the entire planning target because the episode ends.
+
+      ### Compare a prediction with a real outcome
+
+      Start from the current serve estimate of $4$ and use a learning rate of $0.5$. The blue arrow shows what happens if the next update uses the model: the estimate moves halfway toward $2$, landing at $3$. If the agent instead serves for real next, the green arrow shows how the same starting estimate would move halfway toward $8$, landing at $6$. Repeated planning with the old prediction can pull the estimate even closer to $2$.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 156" aria-label="A number line from 2 to 8 compares two updates starting at 4. The blue planning arrow ends at 3, halfway toward the model reward of 2. The green real-update arrow ends at 6, halfway toward the observed reward of 8.">
+      <defs>
+      <marker id="dyna-stale-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3b82f6"/></marker>
+      <marker id="dyna-real-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#10b981"/></marker>
+      </defs>
+      <g fill="#171717" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" text-anchor="middle">
+      <path d="M40 92 H310 M40 92 v6 M85 92 v6 M130 92 v6 M220 92 v6 M310 92 v6" stroke="#737373"/>
+      <path d="M130 76 H85" stroke="#3b82f6" stroke-width="2" marker-end="url(#dyna-stale-arrow)"/>
+      <path d="M130 54 H220" stroke="#10b981" stroke-width="2" marker-end="url(#dyna-real-arrow)"/>
+      <text x="94" y="65">Planning</text><text x="175" y="43">Real update</text>
+      <text x="40" y="115">2</text><text x="85" y="115">3</text><text x="130" y="115">4</text><text x="220" y="115">6</text><text x="310" y="115">8</text>
+      <text x="53" y="140" fill="#737373">Old reward</text><text x="297" y="140" fill="#737373">New reward</text>
+      </g>
+      </svg>
+      ```
+
+      ### What a real trial changes
+
+      Suppose refresh is valued at $5$. That looks better than serve at $4$, so an agent that always picks the higher value may miss the reward change. A random action can give it another chance to serve. After a real trial, Dyna-Q stores the observed outcome, so later planning draws of serve use the new reward.
+    worked: |
+      Suppose planning happens first and takes the serve estimate down to $3$. The agent then serves for real and receives the new terminal reward of $8$. This time the real update starts at $3$. Keep the learning rate at $0.5$.
+
+      1. The real outcome moves the value halfway from $3$ toward $8$.
+         $$Q(\text{warm},\text{serve})\leftarrow3+0.5\times(8-3)=5.5.$$
+      2. The agent overwrites the model reward with $8$. If the next planning draw picks serving from warm, the target is now $8$ too.
+         $$Q(\text{warm},\text{serve})\leftarrow5.5+0.5\times(8-5.5)=6.75.$$
+
+      Each further draw of this pair cuts the remaining gap to $8$ in half, so the estimate approaches $8$ as long as the prediction stays the same.
+    problems:
+      [
+        dyna-stale-basics,
+        dyna-stale-self,
+        dyna-stale-trace,
+        dyna-stale-target,
+        dyna-stale-refresh,
+        dyna-stale-discover,
+        dyna-stale-repeat,
+      ]
+final: dyna-final
+summary: |
+  - An environment model predicts the next state and reward for a given state and action.
+  - With a distribution model, two outcomes with targets $x$ and $y$ have weighted average $px+(1-p)y$ if the first has probability $p$.
+  - Dyna-Q records real outcomes in its model and updates a shared Q-table $1+n$ times per real step when it does $n$ planning updates.
+  - More planning updates can spread value without more real moves, but a stale model can keep pushing values toward a wrong target.
+
+  **Next:** Monte Carlo tree search also plans with predicted outcomes, but looks ahead along sequences of actions to compare what to do next.

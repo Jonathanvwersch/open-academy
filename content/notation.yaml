@@ -1720,3 +1720,23 @@ terms:
   - \bpositive[ -]semidefinite\b
   introduced_by:
   - kernels
+- id: dyna-q
+  label: Dyna-Q
+  match:
+  - \bDyna-Q\b
+  introduced_by:
+  - model-based-rl
+- id: rl-environment-model
+  label: environment model in reinforcement learning
+  match:
+  - \benvironment models?\b
+  introduced_by:
+  - model-based-rl
+- id: rl-outcome-models
+  label: sample and distribution models in reinforcement learning
+  match:
+  - \bsample models?\b
+  - \b(?:a|the|its|this|that) (?:\*\*)?distribution model\b
+  - \bdistribution models\b(?!\s+(?:a|an|the|one|this|that|these|those|its|their|each|every)\b)
+  introduced_by:
+  - model-based-rl
