@@ -808,10 +808,10 @@ exercises:
         weight: 1
         required: true
       - id: criterion-3
-        criterion: "Explain that the GRU update gate sets the old-state share and leaves the complementary share for the candidate."
+        criterion: "Explain that the GRU update gate sets the share of the old state carried directly into the new hidden state."
         weight: 1
         required: true
     exemplar: |
-      The chain rule multiplies the state-to-state slopes, so many factors smaller than one in magnitude can make the training signal tiny. On the LSTM's direct cell path those factors are the forget gates, which can stay close to one over several steps. In the GRU convention with the update gate as the old-state share, the candidate gets the remaining share.
+      The chain rule multiplies the state-to-state slopes, so many factors smaller than one in magnitude can make the training signal tiny. On the LSTM's direct cell path those factors are the forget gates, which can stay close to one over several steps. In this GRU convention, the update gate multiplies the old state on its direct route to the new hidden state.
     solution: |
       A product of small slopes can fade. The LSTM can keep its direct cell slope near one, and the GRU has a gate for the direct old-state share.
