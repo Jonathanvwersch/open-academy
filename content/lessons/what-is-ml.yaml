@@ -142,7 +142,7 @@ knowledge_points:
 
       **Training** is fitting a model to data. Here the computer repeatedly updates the weights to make the loss small.
 
-      The computer needs to know which way to move each weight. It looks at how a small change to a weight affects the loss. Once training finishes, we score houses it never saw. That tells us whether the rule works beyond the sales used to choose its weights.
+      Gradient descent updates each weight using its derivative, the slope that tells us how a small change to that weight affects the loss. Once training finishes, we score houses it never saw. That tells us whether the rule works beyond the sales used to choose its weights.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 470" aria-label="The seven steps of the house-price model in Machine Learning Foundations, from numbers and the weighted sum through matrices, loss, derivatives and gradient descent to test houses">
