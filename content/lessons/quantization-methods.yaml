@@ -20,13 +20,13 @@ knowledge_points:
     explain: |
       ### Converting a trained model
 
-      **Post-training quantisation (PTQ)** converts a trained model to a lower-precision format without another training run. One approach rounds weights to the nearest point on a grid of values the codes can recover. Other approaches run sample inputs called **calibration examples** through the model. For instance, they can measure how large activations get and choose a scale that covers those values, with wider gaps to reach larger values.
+      **Post-training quantisation (PTQ)** converts a trained model to a lower-precision format without another training run. One approach rounds each weight to the nearest value on the grid. Calibration-based PTQ runs sample inputs called **calibration examples** through the model. For instance, we can measure how large activations get. If they reach twice as far from zero, doubling the scale lets the same codes cover that range, but the gaps between grid points double too.
 
-      A layer adds contributions from several weights, so nearest rounding can move the sum away from the original output. **GPTQ** is a weight-only PTQ method for GPT (generative pre-trained transformer) models. It tries to keep the sum of squared output differences small across calibration inputs. As GPTQ fixes weights to grid points, it adjusts weights it hasn't rounded yet to offset the change in the outputs.
+      Rounding errors can add up in a layer when several products shift in the same direction. **GPTQ** is a weight-only PTQ method for GPT (generative pre-trained transformer) models. It tries to keep the sum of squared output differences small across calibration inputs. It rounds weights one column at a time, keeping those choices and adjusting weights in later columns to offset the change in output.
 
       ### Training with rounding
 
-      **Quantisation-aware training (QAT)** includes the effects of the intended quantisation in predictions during training. We can do it from scratch or continue training an existing model. One way to mimic the converted model is to round and recover the weights for each prediction. Training still updates floating-point weights, which can hold fractional values. A common shortcut passes the gradient through rounding as if rounding left its input unchanged. After training, we store weights in the chosen lower-precision format for inference.
+      **Quantisation-aware training (QAT)** trains the model using predictions that reflect how it will be quantised. For example, predictions use approximate weights recovered from rounded codes. Training still updates the original floating-point weights. Rounding has zero slope between jumps, so a small change in a weight would give zero gradient through that operation. A common shortcut treats rounding as having slope $1$ during backpropagation, so the gradient can still reach the weight. After training, we store the weights in the chosen lower-precision format.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 158" aria-label="PTQ trains the model, then converts and tests it. QAT includes simulated rounding during training, then converts and tests the model.">
@@ -43,9 +43,9 @@ knowledge_points:
 
       ### Choose a method and test the converted model
 
-      If we already have a model and can't afford another training run, we can try PTQ first. QAT takes extra training time and data, but it gives the model a chance to adapt to rounding. To see what either method costs in accuracy, compare the share of correct answers from the original and converted models on the same examples kept aside for testing. For instance, if the scores are 90% and 84%, subtract them to get an accuracy drop of 6 percentage points.
+      PTQ saves another training run. QAT gives the model a chance to adapt to rounding. Compare the share of correct answers on the same examples kept aside for testing. If that accuracy goes from 90% to 84%, the difference is 6 percentage points. A relative percent drop divides that difference by the starting 90%.
     worked: |
-      Let's see why a PTQ method might compare layer outputs. A language model layer has a calculation that multiplies two input values by their weights and adds the products. For one calibration input the values are $(1,2)$, with original weights $(0.6,0.6)$. Our grid contains the integers. We'll compare nearest rounding with one alternative that changes just the first weight's code, to see whether it gives an output closer to the original.
+      Let's see how changing a weight we haven't rounded yet can help. A language model layer multiplies two input values by their weights and adds the products. For one calibration input the values are $(1,2)$, with original weights $(0.6,0.6)$. Our grid contains the integers.
 
       1. **Compute the original output.** This is the output we want to preserve.
          $$0.6\cdot 1+0.6\cdot 2=1.8.$$
@@ -53,15 +53,13 @@ knowledge_points:
       2. **Try the nearest weights.** Rounding each weight independently gives $(1,1)$.
          $$1\cdot 1+1\cdot 2=3.$$
 
-      3. **Try moving the first weight down one grid point.** The pair $(0,1)$ lowers the rounded output from $3$ to $2$.
+      3. **Round the second weight first, then adjust the first.** Moving the second weight from $0.6$ to $1$ adds $2\cdot0.4=0.8$ to the output. The first input is $1$, so we can cancel that change by subtracting $0.8$ from its weight. The adjusted weight is $-0.2$, which rounds to $0$ when we store it.
          $$0\cdot 1+1\cdot 2=2.$$
 
       4. **Compare the squared differences.** The second pair gives a closer output.
          $$(2-1.8)^2=0.04 < (3-1.8)^2=1.44.$$
 
-      The second pair works better on this input. A change that helps here could hurt on another input, so GPTQ scores the squared differences across its calibration inputs together. This example compares two outcomes; it doesn't run GPTQ's sequence of adjustments.
-
-      In this step's Python question, we'll simulate rounding a weight. Python's `round()` breaks exact ties toward the even integer, so $2.5$ becomes $2$ and $3.5$ becomes $4$.
+      We chose an order and cancelled the change on one input to illustrate the idea. GPTQ works across a whole layer and balances the squared differences across its calibration inputs. Once we know when to round, we can decide which weights should share a grid.
     problems:
       [
         qzm-training-basics,
@@ -73,7 +71,7 @@ knowledge_points:
       ]
   - id: qzm-groups
     key_prereqs: [quantization]
-    title: "Give each group its scale"
+    title: "Give each weight group its scale"
     tldr: |
       - One large weight can widen the gaps on a grid shared by many weights.
       - With more groups, each group chooses its own scale and large weights affect fewer neighbours.
@@ -81,9 +79,15 @@ knowledge_points:
     explain: |
       ### A scale for each block of weights
 
-      **Group-wise quantisation** splits values into groups, with a separate scale for each group. For example, we can split each row of a weight matrix into blocks of neighbouring weights. In this example the groups all use the same integer codes, and the scale sets the gap between recovered values in each group. We can choose group scales when we convert a trained model with PTQ, as in grouped GPTQ, or simulate those scales during QAT.
+      **Group-wise quantisation** splits values into groups, with a separate scale for each group. For example, split a weight matrix into blocks of neighbouring weights. Each block can use the same range of codes with a different gap between recovered values. GPTQ can set these scales when it converts the model. During QAT, we can instead simulate rounding with those scales.
 
-      Take a row of four weights, $(7,2,1.75,0.25)$. The first pair reaches $7$, and the second only needs to reach $1.75$. With one scale for the entire row, the largest weight sets the spacing for all four values. With a scale for each pair, the second pair can use a grid with smaller gaps.
+      ### Choosing the spacing
+
+      Signed INT4 can store negatives. It has $2^4=16$ codes, from $-8$ to $7$. We leave out $-8$ so the grid is **symmetric** around zero. Every positive grid point has a negative partner, so changing a weight's sign leaves its rounding error unchanged in magnitude. For a group whose largest absolute weight is $M>0$, the scale is $s=M/7$.
+
+      Divide each weight by $s$ and round to its nearest code. When two codes are equally close, pick the even one: $2.5$ rounds to $2$. Multiply the code by $s$ to recover the weight. An all-zero group can use scale 1 and store all zeros.
+
+      Take four weights, $(7,2,1.75,0.25)$. One scale for all four gives $7/7=1$. With a scale per pair, the second pair only needs to reach $1.75$, giving a finer scale of $1.75/7=0.25$.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 166" aria-label="A row of weights 7, 2, 1.75 and 0.25 is shown twice. One scale of 1 covers all four weights in the first layout. In the second, the first two weights share scale 1 and the last two share scale 0.25.">
@@ -99,17 +103,9 @@ knowledge_points:
       </svg>
       ```
 
-      ### Choosing the spacing
-
-      A signed integer format can represent negative numbers. Signed INT4 uses its $2^4=16$ codes for eight negative numbers ($-8$ to $-1$) and eight nonnegative numbers ($0$ to $7$). We make the grid **symmetric** by leaving $-8$ unused, so each positive point has a matching negative point and we treat opposite weights alike. For a group with largest absolute weight $M>0$, its scale $s$ is
-
-      $$s=M/7.$$
-
-      For each weight $w$ in that group, divide by $s$ and round to the nearest integer code $q$. Use the same tie rule as Python: if $w/s=2.5$, store $2$, so the recovered weight is $2s$. Recover any approximate weight by multiplying its code by $s$. An all-zero group can use scale 1 and store all zeros.
-
       ### What extra scales cost
 
-      A group with a smaller maximum magnitude gets a finer grid. An unusually large weight still widens the grid for the other weights in its own group. Splitting groups also increases scale storage. If a scale takes two bytes, one scale costs two bytes and two scales cost four bytes for the same four weight codes. On a real model we can compare group sizes by checking the total bytes and testing the resulting model's answers.
+      Four INT4 codes take two bytes. With two-byte scales, splitting those four weights into two groups doubles the scale storage from two bytes to four. Models use bigger groups to spread that cost: the GPTQ paper tested groups of 128 and 1,024 weights, for example. Compare group sizes by checking total bytes and testing the model's answers.
     worked: |
       Let's encode the row $(7,2,1.75,0.25)$ using one scale for the row and then one scale per pair.
 
@@ -158,17 +154,17 @@ knowledge_points:
     explain: |
       ### When one large input widens the grid
 
-      Grouping helps when some weights are much bigger than the rest. A similar problem occurs with **activation outliers**: values much larger in magnitude than most other inputs to the same layer. Dettmers and colleagues found that in large language models these unusually large values tend to recur in a few input positions. A **feature** here is one position in the input vector. If each row of the input matrix contains the values for one token, a column holds the same feature across all those tokens.
+      After choosing which weights share a scale, we face the same choice for layer inputs. **Activation outliers** are values much larger in magnitude than most other inputs to the same layer. A **feature** is one entry in each token's input vector. If each row holds one token's inputs, each column holds one feature across tokens.
 
       Symmetric INT8 uses codes from $-127$ to $127$. With one scale, a large input can widen the grid so much that a smaller input rounds to zero.
 
       ### Split the products by feature
 
-      A **mixed-precision decomposition** splits one calculation into parts computed at different precisions, then combines the parts. We call each part a **path**. Dettmers and colleagues proposed **LLM.int8()** to run trained language models with most products in INT8. Like the PTQ methods in step 1, it can be used without another training run.
+      The authors of **LLM.int8()**, a method that quantises weights and activations after training, found that outliers recur in a few feature columns across tokens. Their method splits the products into two **paths**: most use INT8, and the rest use FP16. This is a **mixed-precision decomposition**: calculate each part at its own precision, then combine the results.
 
-      LLM.int8() marks a feature if any value in its activation column exceeds the magnitude cutoff. Think of the weight matrix as having one row for each output and one column for each input feature. The FP16 path takes the marked activation column and the matching weight column. The INT8 path quantises the remaining activations and weights before multiplying them. Scale the INT8 result back and add it to the FP16 result to get the full output.
+      Choose a magnitude cutoff. LLM.int8() marks a feature if any value in its activation column is farther from zero than that cutoff. Use one input feature per weight row and one output per weight column. The FP16 path takes each marked activation column and its matching weight row. On the INT8 path, use a separate scale for each remaining activation row and each remaining weight column.
 
-      If the INT8 products sum to $p$ for one output, and their activation and weight scales are $s$ and $t$, the recovered contribution is
+      Suppose the integer products for one token and output sum to $p$. Each activation code needs its row scale $s$, and each weight code needs its column scale $t$. Every product therefore picks up both factors. Rescale the sum as shown below, then add the FP16 result.
 
       $$p\cdot s\cdot t.$$
 
@@ -189,9 +185,9 @@ knowledge_points:
 
       ### Where the split helps
 
-      An FP16 value takes twice as many bits to store as an INT8 value. A lower cutoff can send more features to FP16. A higher cutoff can leave large values on the INT8 path, where they widen the grid. When we try a cutoff, we can check how well the model still answers and how much of the calculation each path has to do.
+      A lower cutoff can send more features to FP16, which needs twice as many bits per value as INT8. A higher cutoff can leave large values on the INT8 path, where they widen the grid. The paper used $6$ as its cutoff. In the example below, we use $100$ to separate our two values.
     worked: |
-      Let's compare one shared activation scale with a split for the input $(1270,4)$ and weights $(2,1)$ using a cutoff of $100$. Before rounding anything, the layer gives $2\cdot1270+1\cdot4=2544$. That's the output we want to preserve. For the shared-scale comparison, round the activations only and multiply the recovered values by the original weights.
+      Let's compare one shared activation scale with a split for the input $(1270,4)$ and weights $(2,1)$ using a cutoff of $100$. Before rounding anything, the layer gives $2\cdot1270+1\cdot4=2544$. To isolate the error from sharing the activation scale, first round only the activations and leave the weights unchanged.
 
       1. **Try one activation scale.** The largest input sets the INT8 scale at $1270/127=10$. The input $4$ is closer to zero than to $10$, so its code is $0$ and it contributes zero.
          $$2\cdot 1270+1\cdot 0=2540.$$
@@ -199,10 +195,10 @@ knowledge_points:
       2. **Find the high-precision contribution.** The first feature's activation exceeds the cutoff, so its product uses FP16.
          $$2\cdot 1270=2540.$$
 
-      3. **Recover the other contribution.** The only activation left is $4$, and the only weight left is $1$. Each sets the largest magnitude for its own INT8 scale, so the scales are $4/127$ and $1/127$. Both get code $127$. To recover the activation we multiply its code by $4/127$. To recover the weight we multiply its code by $1/127$. Their product therefore picks up both scale factors. If there are several products with these same scales, we can multiply the sum by both factors once.
+      3. **Recover the other contribution.** The only activation left is $4$, so its scale is $4/127$. The only weight left is $1$, so its scale is $1/127$. Both land on code $127$. Multiply their integer product by both scales.
          $$(127\cdot 127)\cdot (4/127)\cdot (1/127)=4.$$
 
-      4. **Add the two results.** The small feature contributes $4$, and the sum matches the original output.
+      4. **Add the two results.** In this example the sum matches the original output. Each INT8 group has just one value, so that value lands exactly on its grid. With more values, rounding can still change the result.
          $$2540+4=2544.$$
 
       The Python function below checks one activation column at a time. Python's `any()` returns true as soon as one row has a value whose magnitude exceeds the cutoff in that column. Here we only have one input row.

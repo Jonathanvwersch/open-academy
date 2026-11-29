@@ -73,7 +73,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "This training prediction simulates weight rounding before it calculates a loss. What squared loss does the code print for the given feature and target?"
+    prompt: "This training prediction simulates weight rounding before it calculates a loss. Python's `round()` uses the nearest integer, choosing the even one on an exact tie. What squared loss does the code print for the given feature and target?"
     code: |
       weight, scale = 1.25, 0.5
       feature, target = 3, 2
