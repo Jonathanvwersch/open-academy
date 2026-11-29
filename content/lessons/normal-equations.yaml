@@ -1,0 +1,211 @@
+concept: normal-equations
+version: 1
+objective: |
+  **Goal:** derive the normal equations from the slopes of squared loss, solve them for a linear model's parameters and tell when those parameters are unique.
+recap:
+  - concept: linear-regression
+    text: "A linear regression model multiplies each input by its weight and adds the results and a bias. A matrix with one example per row lets us make all the predictions at once."
+  - concept: inverses-linear-systems
+    text: "A square linear system with an invertible coefficient matrix has exactly one solution. You can solve it by elimination or by multiplying both sides by the inverse."
+  - concept: gradients
+    text: "The gradient lists one slope for each input, holding the others fixed. At a smooth minimum where the inputs can vary freely, all those slopes are zero."
+where_this_fits: |
+  ### What are the normal equations?
+
+  The **normal equations** are a system of linear equations whose solutions are the weights and bias that minimise the sum of squared prediction errors in linear regression.
+
+  Change one weight and many predictions move at once. A trial fit would need to score every training example, and there are infinitely many possible weights to try. The normal equations account for all those changes in one system, so we can solve for the best fit directly.
+knowledge_points:
+  - id: ne-stack-predictions
+    key_prereqs: [linear-regression, matrices, supervised-learning]
+    title: Put predictions in one vector
+    tldr: |
+      - Give each training example a row of its own.
+      - A column of ones lets the same bias enter every prediction.
+      - Square the gap from each prediction to its target and add up the squares.
+    explain: |
+      ### One row for each example
+
+      The **design matrix** $X$ puts one example in each row and one feature in each column. If the model has a bias, put a column of ones first. The parameter vector $\theta$ (theta) lists one weight for each column in that order, with the bias for the column of ones. The dot product of each row with $\theta$ gives one prediction. Write $\hat y$ (y hat) for the vector of predictions.
+
+      $$\hat y=X\theta.$$
+
+      ### How far the predictions miss
+
+      The target vector $y$ follows the same row order as $X$. A **residual** is the prediction minus its target. For example $i$ that is $r_i=\hat y_i-y_i$. The **residual vector** collects these differences as $r=X\theta-y$.
+
+      **Ordinary least squares**, or **least squares**, chooses the parameters with the smallest sum of squared residuals. We can compare fits using the mean or half the sum. Both scale the total by the same positive factor for every set of parameters, so they agree on the best fit.
+
+      Write $J(\theta)$ for the loss at parameters $\theta$. We use half the sum because the derivative of $\tfrac12 z^2$ with respect to a number $z$ is just $z$. The transpose $r^\top$ makes the column of residuals into a row. For two examples, the product of the row $[r_1,r_2]$ and the matching column is $r_1r_1+r_2r_2$.
+
+      $$J(\theta)=\tfrac12\sum_i r_i^2=\tfrac12r^\top r.$$
+
+      ### Gaps in a latency prediction
+
+      Suppose a web service takes $1$, $5$ and $3$ milliseconds to answer requests of size $1$, $2$ and $3$ kilobytes, respectively. Measure each size relative to $2$ kilobytes to get inputs $x=-1$, $0$ and $1$. This makes $x=0$ the middle request, where the bias alone gives the prediction.
+
+      As a first guess, try the line $b+wx$ with bias $b=2$ and weight $w=1$. It gets the two outer targets exactly. At the middle request it predicts $2$ milliseconds against a target of $5$. The diagram marks this gap in red. The residual there is $2-5=-3$ milliseconds.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 218" role="img" aria-label="Latency versus request size relative to 2 kB. Green targets at inputs minus one, zero and one have latencies 1, 5 and 3. The blue trial line predicts 1, 2 and 3. The red gap at the middle input runs from the prediction 2 up to its target 5." font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">
+        <path d="M54 28V159M54 159H240 M54 49H210 M54 93H210 M54 115H210 M54 137H210" stroke="#d4d4d4"/>
+        <line x1="90" y1="137" x2="210" y2="93" stroke="#3b82f6" stroke-width="2.5"/>
+        <line x1="150" y1="49" x2="150" y2="115" stroke="#ef4444" stroke-width="2.5"/>
+        <circle cx="90" cy="137" r="4" fill="#10b981"/>
+        <circle cx="150" cy="49" r="4" fill="#10b981"/>
+        <circle cx="210" cy="93" r="4" fill="#10b981"/>
+        <circle cx="150" cy="115" r="4" fill="#3b82f6"/>
+        <g fill="#171717">
+          <text x="34" y="18">Latency (ms)</text>
+          <text x="41" y="53">5</text><text x="41" y="97">3</text><text x="41" y="119">2</text><text x="41" y="141">1</text>
+          <text x="90" y="178" text-anchor="middle">−1</text><text x="150" y="178" text-anchor="middle">0</text><text x="210" y="178" text-anchor="middle">1</text>
+          <text x="65" y="201">Request size relative to 2 kB</text>
+          <text x="160" y="43">Target</text><text x="158" y="77">Gap</text><text x="171" y="122">Trial line</text>
+          <text x="251" y="55" fill="#047857">● Targets</text>
+        </g>
+      </svg>
+      ```
+    worked: |
+      Let's score the trial latency model with bias $b=2$ and weight $w=1$ on the three requests.
+
+      1. **Build the matrix.** We pair each input with a one so that the bias enters every prediction.
+
+         $$X=\begin{bmatrix}1&-1\\1&0\\1&1\end{bmatrix},\qquad y=\begin{bmatrix}1\\5\\3\end{bmatrix}.$$
+
+      2. **Find the residuals.** Multiply each row by the parameter vector, then subtract the target in that row.
+
+         $$r=X\begin{bmatrix}2\\1\end{bmatrix}-y=\begin{bmatrix}1\\2\\3\end{bmatrix}-\begin{bmatrix}1\\5\\3\end{bmatrix}=\begin{bmatrix}0\\-3\\0\end{bmatrix}.$$
+
+      3. **Calculate the loss.** The first and last predictions hit their targets, so only the middle miss contributes.
+
+         $$J(\theta)=\tfrac12\bigl(0^2+(-3)^2+0^2\bigr)=\tfrac92.$$
+
+      That gives us one number to compare with the loss of any other trial line on these requests.
+    problems:
+      - ne-matrix-basics
+      - ne-matrix-ones
+      - ne-loss-template
+      - ne-loss-fixed
+      - ne-matrix-double-bias
+      - ne-loss-token-rate
+  - id: ne-zero-loss-slopes
+    key_prereqs: [gradients, partial-derivatives, inverses-linear-systems]
+    title: Derive the equations from the loss slopes
+    tldr: |
+      - Each parameter has its own loss slope.
+      - To find that slope, multiply each residual by the matching input for that parameter and add.
+      - Setting all the slopes to zero gives a system of linear equations for the best fit.
+    explain: |
+      ### What changing one parameter does
+
+      Each loss slope tells us how the loss changes when we move one parameter. In prediction $i$, the $j$th parameter $\theta_j$ contributes $X_{ij}\theta_j$, where $X_{ij}$ is the entry in row $i$, column $j$. A small change $h$ to $\theta_j$ adds $hX_{ij}$ to the residual $r_i$. In the square, multiplying the two terms gives the cross term twice, and the half cancels that $2$.
+
+      $$\tfrac12(r_i+hX_{ij})^2=\tfrac12r_i^2+h\,r_iX_{ij}+\tfrac12h^2X_{ij}^2.$$
+
+      The constant has zero slope. The square term has derivative $hX_{ij}^2$, which is zero at $h=0$. So only $r_iX_{ij}$ contributes to the slope there. Add over examples to get the partial derivative for $\theta_j$.
+
+      ### One equation per parameter
+
+      Transposing $X$ turns its columns into rows. The dot product of each row with $r$ gives one slope in the gradient $\nabla J$. At a minimum every slope is zero.
+
+      A row dotted with a difference gives the difference of two dot products. For example, $2(u-v)+3(s-t)=(2u+3s)-(2v+3t)$. Grouping a chain of matrix products leaves the terms the same, so $X^\top(X\theta)$ equals $(X^\top X)\theta$.
+
+      $$
+      \begin{aligned}
+      \nabla J(\theta)&=X^\top(X\theta-y),\\
+      0&=X^\top(X\theta)-X^\top y,\\
+      (X^\top X)\theta&=X^\top y.
+      \end{aligned}
+      $$
+
+      The last line gives the **normal equations**. Each column must have zero dot product with the residuals. For the bias column, this says the residuals add to zero. Positive and negative misses can cancel.
+
+      ### Why zero slopes give a minimum
+
+      Let $\theta_*$ (theta star) be a solution of the normal equations. The star on $r_*$ means the residual vector at that solution. Change just parameter $j$ by $h$. The same square expansion, summed over all examples, gives this change in loss.
+
+      $$h\sum_i r_{*,i}X_{ij}+\tfrac12\sum_i(hX_{ij})^2.$$
+
+      The first sum is slope $j$, which is zero. For several parameter changes, use a vector $d$ whose entries $d_j$ are the individual changes. The cross terms add up to the sum of each $d_j$ times slope $j$, again zero. Only half the sum of squared prediction changes remains, so no change can lower the loss.
+    worked: |
+      Let's check the slopes for the trial latency model. Its design matrix has a column of ones for the bias and a column with entries $-1$, $0$ and $1$ for the weight. Its residuals are $0$, $-3$ and $0$.
+
+      1. **Find the bias slope.** The bias column contains only ones, so multiply each residual by one before adding.
+
+         $$\frac{\partial J}{\partial b}=1(0)+1(-3)+1(0)=-3.$$
+
+      2. **Find the weight slope.** Changing the weight moves each prediction in proportion to its input, so the middle miss contributes zero to this slope.
+
+         $$\frac{\partial J}{\partial w}=(-1)(0)+0(-3)+1(0)=0.$$
+
+      Raising the bias a little lowers the loss because the bias slope is negative. These parameters do not solve the normal equations.
+    problems:
+      - ne-equations-basics
+      - ne-equations-middle-miss
+      - ne-slope-template
+      - ne-slope-fixed
+      - ne-equations-sum-trap
+      - ne-slope-token-rate
+  - id: ne-solve-and-check
+    key_prereqs: [inverses-linear-systems, matrices]
+    title: Solve for the best-fitting parameters
+    tldr: |
+      - Build a square system from the training inputs and targets.
+      - Solve it directly to find the best parameters.
+      - If a change to the parameters leaves every prediction the same, several parameter sets can fit equally well.
+    explain: |
+      ### Build and solve the equations
+
+      The normal equations have one row and one column in $X^\top X$ for each parameter, so the coefficient matrix is square. Its first row holds the dot products of column one of $X$ with every column of $X$. Repeat for the other rows. The dot products of those same columns with the targets give $X^\top y$.
+
+      If $X^\top X$ is invertible, we can solve the system by elimination or write its unique solution $\theta_*$ by multiplying by the inverse.
+
+      $$\theta_*=(X^\top X)^{-1}X^\top y.$$
+
+      This is a **closed-form solution**, a formula that gives the fitted parameters directly from the training inputs and targets.
+
+      ### When the best fit is unique
+
+      At a solution, the change in loss is half the sum of squared prediction changes. Two sets of parameters give the same minimum loss only if they make identical predictions. With $d$ the difference between the parameter vectors, those predictions differ by $Xd$.
+
+      Suppose we copy the request-size column. Adding $1$ to one copy's weight and subtracting $1$ from the other's leaves each prediction unchanged. Drop one copy and give the other the sum of the two weights to keep the fit.
+
+      A square matrix is invertible exactly when it sends only the zero vector to zero. If $Xd=0$, multiplying that zero vector by $X^\top$ gives $X^\top Xd=0$. To see why the reverse holds, start from $X^\top Xd=0$ and multiply by $d^\top$ on the left. Transposing a product reverses the order, so the resulting zero is $(Xd)^\top(Xd)$. Every square in this sum must be zero, giving $Xd=0$. Thus $X^\top X$ has an inverse exactly when every nonzero parameter change affects a prediction.
+    worked: |
+      Let's fit the latency model for input values $-1$, $0$ and $1$ and measured latencies $1$, $5$ and $3$ milliseconds. Use $\theta_*=(b_*,w_*)$ for the fitted bias and weight, in that order.
+
+      1. **Build both sides of the system.** For the matrix we need the number of requests, the sum of the inputs and the sum of their squares. For the right-hand side we need the sum of the targets and their dot product with the inputs.
+
+         $$
+         \begin{aligned}
+         X^\top X&=\begin{bmatrix}1+1+1&-1+0+1\\-1+0+1&(-1)^2+0^2+1^2\end{bmatrix}
+           =\begin{bmatrix}3&0\\0&2\end{bmatrix},\\
+         X^\top y&=\begin{bmatrix}1+5+3\\(-1)(1)+0(5)+1(3)\end{bmatrix}
+           =\begin{bmatrix}9\\2\end{bmatrix}.
+         \end{aligned}
+         $$
+
+      2. **Solve for the parameters.** The sum of the inputs is zero, so the equations are $3b_*=9$ and $2w_*=2$. Each equation fixes its own parameter, giving just one solution.
+
+         $$b_*=\frac{9}{3}=3,\qquad w_*=\frac{2}{2}=1.$$
+
+      3. **Score the fitted line.** On the original inputs, the fitted line predicts $2$, $3$ and $4$ milliseconds. Subtract the targets and square the differences.
+
+         $$J(\theta_*)=\tfrac12\bigl(1^2+(-2)^2+1^2\bigr)=3.$$
+
+      The fitted line lowers the trial loss from $\tfrac92$ to $3$ by spreading the misses across the three requests.
+    problems:
+      - ne-solve-basics
+      - ne-solve-zero-entry
+      - ne-solve-template
+      - ne-solve-elimination
+      - ne-solve-duplicate
+      - ne-solve-redundant-score
+final: ne-explain-fit
+summary: |
+  - The design matrix $X$ has one row per example, with a column of ones for the bias, so $X\theta$ gives the predictions.
+  - Least squares minimises half the sum of squared residuals, where the residual vector is $r=X\theta-y$.
+  - Setting the gradient $X^\top r$ to zero gives the normal equations $X^\top X\theta=X^\top y$, and every solution minimises the loss.
+  - If $X^\top X$ is invertible, the unique best fit is $\theta_*=(X^\top X)^{-1}X^\top y$. Repeated columns let the same fit come from different weights.
+
+  **Next:** Feature engineering looks at how we prepare the columns a model learns from.

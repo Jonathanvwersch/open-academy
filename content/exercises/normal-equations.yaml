@@ -1,0 +1,732 @@
+concept: normal-equations
+exercises:
+  - id: ne-matrix-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: >-
+      A model predicts $\hat y=b+wx$ from one feature $x$, with bias $b$ and weight $w$. If the parameter
+      vector has $b$ first, what row should the design matrix use for one example?
+    options:
+      - id: a
+        text: '$[x,\,1]$'
+        correct: false
+        feedback: "That row multiplies the bias by the feature and the weight by one."
+      - id: b
+        text: '$[1,\,x]$'
+        correct: true
+        feedback: The first entry multiplies the bias and the second multiplies the feature weight.
+      - id: c
+        text: '$[0,\,x]$'
+        correct: false
+        feedback: "Multiplying the bias by zero would discard it."
+    solution: 'The row $[1,\,x]$ gives $1b+xw$, with the constant bias included in every prediction.'
+  - id: ne-matrix-ones
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 0.5
+    lesson_only: true
+    prompt: "Why did the worked example put a one in the first column of every row?"
+    options:
+      - id: a
+        text: "To include the bias once in each prediction."
+        correct: true
+      - id: b
+        text: "To add one millisecond to each prediction."
+        correct: false
+        feedback: "The entry multiplies the bias, which is two milliseconds in this example."
+      - id: c
+        text: "To apply the feature weight in each prediction."
+        correct: false
+        feedback: "The request-size entry is the multiplier for the feature weight."
+    solution: >-
+      The dot product multiplies the bias by one and adds it to that row's weighted feature.
+  - id: ne-loss-template
+    dimension: math
+    type: numeric
+    tolerance: { abs: 0.000001 }
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: >-
+      An API model predicts latency $\hat y=b+wx$ in milliseconds from request-size feature $x$. Its bias is
+      $b=5$ and weight is $w={{=a}}$. At inputs $1$ and $2$, the targets are $2$ and $4$ milliseconds,
+      respectively. What is the half-sum squared loss?
+    params:
+      a:
+        min: 3
+        max: 7
+        step: 1
+    answer_expr: "((a+3)^2+(2*a+1)^2)/2"
+    common_wrong:
+      - answer_expr: "(a+3)^2+(2*a+1)^2"
+        category: math_error
+        feedback: "That is the sum of squares. Multiply it by one half for this loss."
+    solution: >-
+      The residuals are ${{=a+3}}$ and ${{=2*a+1}}$. Half the sum of their squares is
+      ${{=((a+3)^2+(2*a+1)^2)/2}}$.
+  - id: ne-loss-fixed
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: >-
+      A model predicts response time $\hat y=b+wx$ in milliseconds from feature $x$, with bias $b=4$ and weight
+      $w=2$. At inputs $-2$ and $1$, the observed times are $1$ and $3$ milliseconds, respectively. What is its
+      half-sum squared loss?
+    answer: 5
+    tolerance: { abs: 0.000001 }
+    solution: >-
+      The predictions are $0$ and $6$, giving residuals $-1$ and $3$. Half the sum of their squares is
+      $\tfrac12(1+9)=5$.
+  - id: ne-matrix-double-bias
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: >-
+      A model's design matrix $X$ has one column of ones and one feature column. The parameter vector $\theta$
+      contains the bias $b$ followed by the feature weight. A developer computes $X\theta$ and then adds $b$ to
+      every entry. What do the resulting entries represent?
+    options:
+      - id: a
+        text: "The predictions with the feature contribution counted twice."
+        correct: false
+        feedback: "The feature column appears once in each dot product."
+      - id: b
+        text: "The predictions with their sign reversed."
+        correct: false
+        feedback: "Adding a bias shifts predictions by a constant. Reversing signs would negate them."
+      - id: c
+        text: "The predictions with the bias counted twice."
+        correct: true
+    solution: >-
+      Each entry of $X\theta$ already includes the bias from the column of ones. Adding $b$ again counts it
+      twice.
+  - id: ne-loss-token-rate
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: >-
+      A model predicts the number of requests an API handles per second as $\hat y=b+w_1x_1+w_2x_2$. Its
+      bias is $b=2$, and its weights are $w_1=3$ and $w_2=-1$. Two runs have feature pairs $(x_1,x_2)$ of
+      $(1,0)$ and $(3,1)$ and observed rates of $4$ and $8$ in the same units, respectively. What is its
+      half-sum squared loss?
+    answer: 2.5
+    tolerance: { abs: 0.000001 }
+    solution: >-
+      The predicted rates are $5$ and $10$, so the residuals are $1$ and $2$. The loss is $\tfrac12(1+4)=2.5$.
+  - id: ne-equations-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: >-
+      In ordinary least squares, $X$ is the design matrix and $\theta$ is the parameter vector. What does
+      satisfying the normal equations guarantee?
+    options:
+      - id: a
+        text: "Every row of $X$ predicts its target exactly."
+        correct: false
+        feedback: "Individual residuals can be nonzero even when all the loss slopes are zero."
+      - id: b
+        text: 'Every parameter in $\theta$ has zero loss slope.'
+        correct: true
+        feedback: A solution makes every entry of the loss gradient zero.
+      - id: c
+        text: "Every pair of columns in $X$ has zero dot product."
+        correct: false
+        feedback: >-
+          The normal equations concern dot products between columns and residuals. Column pairs may have nonzero
+          dot products.
+    solution: "The normal equations require the entire loss gradient to be zero."
+  - id: ne-equations-middle-miss
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 0.5
+    lesson_only: true
+    prompt: >-
+      Why did the middle request contribute to the bias slope but contribute zero to the weight slope in the
+      worked example?
+    options:
+      - id: a
+        text: "Its residual was zero and its request-size input was nonzero."
+        correct: false
+        feedback: >-
+          The middle request missed by three milliseconds, and its input relative to the baseline was zero.
+      - id: b
+        text: "Its target was zero and its bias entry was one."
+        correct: false
+        feedback: >-
+          The middle target was five milliseconds. A slope uses the residual, which includes the prediction.
+      - id: c
+        text: "Its request-size input was zero and its bias entry was one."
+        correct: true
+    solution: >-
+      The same nonzero residual is multiplied by the entry for each parameter. The bias entry is one and the
+      feature entry is zero.
+  - id: ne-slope-template
+    dimension: math
+    type: numeric
+    tolerance: { abs: 0.000001 }
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: >-
+      A model predicts $\hat y=b+wx$ from feature $x$ with bias $b=1$ and weight $w=2$. At inputs $-1$ and $2$,
+      the targets are $3$ and ${{=t}}$, respectively. What is the slope of the half-sum squared loss with
+      respect to $w$?
+    params:
+      t:
+        min: 8
+        max: 11
+        step: 1
+    answer_expr: "14 - 2*t"
+    common_wrong:
+      - answer_expr: "2*t - 14"
+        category: math_error
+        feedback: >-
+          This uses target minus prediction. Use prediction minus target when calculating the gradient.
+    solution: >-
+      The residuals are $-4$ and ${{=5-t}}$. Their dot product with the input column is
+      $(-1)(-4)+2({{=5-t}})={{=14-2*t}}$.
+  - id: ne-slope-fixed
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: >-
+      A model predicts $\hat y=b+wx$ from feature $x$, with bias $b=3$ and weight $w=2$. Its targets are $2$,
+      $4$ and $8$ at inputs $-1$, $1$ and $3$, respectively. What is the slope of the half-sum squared loss
+      with respect to $b$?
+    answer: 1
+    tolerance: { abs: 0.000001 }
+    solution: >-
+      The predictions are $1$, $5$ and $9$. Each bias entry is one, so add the residuals to get $(-1)+1+1=1$.
+  - id: ne-equations-sum-trap
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: >-
+      A linear model predicts $\hat y=b+wx$ with a bias $b$ and weight $w$. At feature values $x=-1$ and $x=1$,
+      its residuals are $-2$ and $2$, respectively. Which conclusion follows about its half-sum squared loss?
+    options:
+      - id: a
+        text: "The bias slope is zero and the weight slope is positive."
+        correct: true
+      - id: b
+        text: "Both slopes are zero because the residuals sum to zero."
+        correct: false
+        feedback: >-
+          The residual sum gives the bias slope. For the weight slope, multiply by the feature values first.
+      - id: c
+        text: "The weight slope is zero and the bias slope is positive."
+        correct: false
+        feedback: >-
+          The weight slope uses the feature-weighted sum. The bias slope uses the plain sum, which is zero.
+    solution: "The bias slope is $(-2)+2=0$, while the weight slope is $(-1)(-2)+(1)(2)=4$."
+  - id: ne-slope-token-rate
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: >-
+      A model predicts an API's requests per second as $\hat y=w_1x_1+w_2x_2$, using weights $w_1=3$ and $w_2=1$ and no
+      bias. The feature pairs $(x_1,x_2)$ are $(1,0)$, $(2,-1)$ and $(0,2)$, with targets $2$, $7$ and $3$
+      requests per second, respectively. What is the slope of the half-sum squared loss with respect to $w_1$?
+    answer: -3
+    tolerance: { abs: 0.000001 }
+    solution: >-
+      The predictions are $3$, $5$ and $2$, so the residuals are $1$, $-2$ and $-1$. Dot them with the first
+      feature column to get $1(1)+2(-2)+0(-1)=-3$.
+  - id: ne-solve-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: >-
+      For ordinary least squares with design matrix $X$, when does the normal-equation coefficient matrix
+      $X^\top X$ have an inverse?
+    options:
+      - id: a
+        text: "When some parameters make every prediction equal its target."
+        correct: false
+        feedback: >-
+          An exact fit can still have redundant columns, and an invertible system can fit noisy data.
+      - id: b
+        text: "When every pair of feature columns has a nonzero dot product."
+        correct: false
+        feedback: >-
+          Two columns can have a zero dot product and still contribute different information to the fit.
+      - id: c
+        text: "When every nonzero parameter change alters at least one prediction."
+        correct: true
+        feedback: The coefficient matrix is invertible exactly when every nonzero change alters a prediction.
+    solution: >-
+      A parameter change $d$ with $Xd=0$ also gives $X^\top Xd=0$. The inverse exists exactly when only the
+      zero change does this.
+  - id: ne-solve-zero-entry
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 0.5
+    lesson_only: true
+    prompt: >-
+      Why did the worked example's coefficient matrix $X^\top X$ have zeros off the diagonal?
+    options:
+      - id: a
+        text: "The request-size column had a zero in its middle row."
+        correct: false
+        feedback: "The middle product is zero, but the outside products also need to cancel."
+      - id: b
+        text: "The request-size column dotted with the bias column gave zero."
+        correct: true
+      - id: c
+        text: "The request-size column dotted with the latency targets gave zero."
+        correct: false
+        feedback: "That dot product belongs in the right-hand vector and was two."
+    solution: >-
+      The off-diagonal entries dot the bias column with the feature column. The sum $(-1)+0+1$ is zero.
+  - id: ne-solve-template
+    dimension: math
+    type: numeric
+    tolerance: { abs: 0.000001 }
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: >-
+      A least-squares model predicts $\hat y=b+wx$ from input $x$, with bias $b$ and weight $w$. At inputs
+      $-1$, $0$ and $1$, the targets are $2$, $7$ and ${{=t}}$, respectively. What is the fitted weight $w$?
+    params:
+      t:
+        min: 8
+        max: 12
+        step: 1
+    answer_expr: "(t - 2)/2"
+    common_wrong:
+      - answer_expr: "t - 2"
+        category: math_error
+        feedback: >-
+          The target dot product is the right side of the weight equation. Divide by the feature column's dot
+          product with itself.
+    solution: >-
+      The feature column sums to zero, so the bias drops out of the weight equation. That equation is
+      $2w=(-1)(2)+0(7)+1({{=t}})={{=t-2}}$, giving $w={{=(t-2)/2}}$.
+  - id: ne-solve-elimination
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: >-
+      A least-squares model predicts latency $\hat y=b+wx$ in milliseconds, with bias $b$, weight $w$ and
+      feature $x$. At inputs $0$, $1$ and $2$, the targets are $2$, $4$ and $9$ milliseconds, respectively.
+      What is the fitted weight $w$?
+    answer: 3.5
+    tolerance: { abs: 0.000001 }
+    solution: >-
+      The two normal equations are $3b+3w=15$ and $3b+5w=22$. Subtract the first from the second to get $2w=7$,
+      so $w=3.5$.
+  - id: ne-solve-duplicate
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: >-
+      A least-squares model uses a bias and two feature columns with exactly the same values. How do the fitted
+      predictions change if one copy is dropped and the model is refitted on the same examples?
+    options:
+      - id: a
+        text: "They stay the same because one weight can absorb the sum of the two weights."
+        correct: true
+      - id: b
+        text: "They shift by a constant because dropping a copy changes the fitted bias."
+        correct: false
+        feedback: >-
+          The bias column stays, and one feature weight can replace the combined effect of both copies.
+      - id: c
+        text: "They move closer to the targets because the system has fewer unknowns."
+        correct: false
+        feedback: "Fewer unknowns simplify the fit here. They leave the available predictions unchanged."
+    solution: >-
+      The two copies contribute their common feature value times the sum of their weights. A single copy can
+      represent the same predictions.
+  - id: ne-solve-redundant-score
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: >-
+      A model predicts an evaluation score as $\hat y=b+w_1x+w_2x$, because two logged features have the same
+      value $x$. Here $b$ is the bias, and $w_1$ and $w_2$ are the two feature weights. At inputs $-1$, $0$ and
+      $1$, the observed scores are $3$, $1$ and $8$, respectively. If a least-squares fit has $w_1=-1$, what is
+      $w_2$?
+    answer: 3.5
+    tolerance: { abs: 0.000001 }
+    solution: >-
+      Use one combined weight $w_1+w_2$. The feature column sums to zero, so its normal equation is
+      $2(w_1+w_2)=(-1)(3)+0(1)+1(8)=5$, giving a combined weight of $2.5$ and $w_2=3.5$.
+  - id: ne-review-order
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: >-
+      A developer writes the observed targets in a different order from the rows of the design matrix $X$ and
+      uses that vector $y$ in the normal equations. What does the resulting fit minimise?
+    options:
+      - id: a
+        text: "Squared gaps between each prediction and the target at its new row position."
+        correct: true
+      - id: b
+        text: "Squared gaps between each prediction and its original target."
+        correct: false
+        feedback: "The loss pairs entries by row. It has no way to recover the original order."
+      - id: c
+        text: "Squared gaps between each prediction and the average target."
+        correct: false
+        feedback: >-
+          The loss uses the target at each position. Averaging would replace every entry with the same number.
+    solution: >-
+      The fit uses the pairs in $X\theta-y$, where $\theta$ holds the fitted parameters. Rearranging the
+      targets changes which pair each residual uses.
+  - id: ne-review-flat-direction
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: >-
+      With design matrix $X$, a least-squares model has a best parameter vector $\theta_*$. A nonzero change
+      $d$ gives $Xd=0$. What happens if we use $\theta_*+d$?
+    options:
+      - id: a
+        text: "The loss increases because the parameter vector has changed."
+        correct: false
+        feedback: "The loss depends on the predictions and targets, both of which are unchanged."
+      - id: b
+        text: "The loss falls because the change follows a zero loss slope."
+        correct: false
+        feedback: "Here all predictions remain the same, so there is no drop."
+      - id: c
+        text: "The loss stays minimal because every prediction is unchanged."
+        correct: true
+    solution: >-
+      The difference between the prediction vectors is $Xd=0$, so every residual and the total loss stay the
+      same.
+  - id: ne-review-bias-only
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: >-
+      A baseline model predicts the same score $b$ for every example, with $b$ as its only parameter. The
+      training scores are $2$, $5$, $9$ and $12$. What prediction $b$ minimises the sum of squared prediction
+      errors?
+    answer: 7
+    tolerance: { abs: 0.000001 }
+    solution: >-
+      The design matrix has a single column of ones, so the normal equation is $4b=2+5+9+12=28$. The best
+      constant is $b=7$.
+  - id: ne-review-loss-change
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 3
+    est_minutes: 3
+    prompt: >-
+      A least-squares model has minimum half-sum squared loss $4$ on two training examples. Changing its
+      parameters raises the first prediction by $2$ and lowers the second by $4$. What is the new half-sum
+      squared loss?
+    answer: 14
+    tolerance: { abs: 0.000001 }
+    solution: >-
+      At the minimum, the dot product between the residuals and the prediction changes vanishes. The new loss
+      is $4+\tfrac12(2^2+(-4)^2)=14$.
+  - id: ne-explain-fit
+    dimension: conceptual
+    type: explain
+    role: core
+    difficulty: 2
+    est_minutes: 3
+    prompt: >-
+      For a linear model with design matrix $X$, parameter vector $\theta$ and target vector $y$, explain what
+      least squares makes smallest, how the normal equations follow from the loss slopes, and when their
+      solution is unique.
+    rubric:
+      - id: loss
+        criterion: >-
+          Explain that least squares minimises the sum of squared prediction residuals, or half that sum.
+        weight: 1
+        required: true
+      - id: gradient
+        criterion: >-
+          Write the half-sum loss gradient as $X^\top(X\theta-y)$ and set it to zero to get $X^\top X\theta=X^\top
+          y$.
+        weight: 1
+        required: true
+      - id: uniqueness
+        criterion: >-
+          State that the solution is unique when $X^\top X$ is invertible or, equivalently, when every nonzero
+          parameter change alters at least one prediction.
+        weight: 1
+        required: true
+    exemplar: >-
+      Least squares makes the sum of squared differences between predictions and targets as small as possible.
+      Its half-sum squared loss has gradient $X^\top(X\theta-y)$, so setting the slopes to zero gives $X^\top
+      X\theta=X^\top y$. The solution is unique when $X^\top X$ has an inverse.
+    solution: >-
+      Least squares makes the sum of squared differences between predictions and targets as small as possible.
+      Its half-sum squared loss has gradient $X^\top(X\theta-y)$, so setting the slopes to zero gives $X^\top
+      X\theta=X^\top y$. The solution is unique when $X^\top X$ has an inverse.
+  - id: ne-recall-matrix-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: ne-stack-predictions
+    difficulty: 1
+    est_minutes: 1
+    prompt: >-
+      In one or two sentences, what does a row of the design matrix represent in linear regression, and how
+      does that row account for a fitted bias?
+    rubric:
+      - id: row
+        criterion: "Explain that the row contains the feature values for one training example."
+        weight: 1
+        required: true
+      - id: bias
+        criterion: "Explain that the row contains a one to multiply the bias."
+        weight: 1
+        required: true
+    exemplar: >-
+      Each row contains the feature values for one training example. A one in the bias column lets the same
+      bias enter that example's prediction.
+    solution: >-
+      Each row contains the feature values for one training example. A one in the bias column lets the same
+      bias enter that example's prediction.
+  - id: ne-recall-matrix-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: ne-stack-predictions
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: >-
+      For linear regression with design matrix $X$, parameter vector $\theta$ and target vector $y$, what does
+      the vector $X\theta-y$ contain?
+    options:
+      - id: a
+        text: "One loss slope per parameter."
+        correct: false
+        feedback: "A slope combines residuals across examples using a column of the design matrix."
+      - id: b
+        text: "One squared error per example."
+        correct: false
+        feedback: "Squared errors come from squaring the entries after subtraction."
+      - id: c
+        text: "One signed prediction error per example."
+        correct: true
+    solution: >-
+      Each entry of $X\theta$ is a prediction, so subtracting the matching entry of $y$ gives a signed
+      residual.
+  - id: ne-recall-matrix-formula
+    dimension: math
+    type: text
+    role: recall
+    knowledge_point: ne-stack-predictions
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: >-
+      Let $X$ be the design matrix, $\theta$ the parameter vector and $y$ the vector of observed targets.
+      Complete the residual vector $r=\underline{\qquad}-y$. You may type theta in place of the Greek letter.
+    accept:
+      - "X theta"
+      - "Xtheta"
+      - "X*theta"
+      - "Xθ"
+      - "X θ"
+      - "X*θ"
+      - "X @ theta"
+      - "X @ θ"
+      - 'X\theta'
+    regex: '^\s*x\s*(?:\*|@|·|\\cdot)?\s*\\?(?:theta|θ)\s*$'
+    solution: 'The product $X\theta$ gives the predictions, from which we subtract $y$.'
+  - id: ne-recall-equations-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: ne-zero-loss-slopes
+    difficulty: 1
+    est_minutes: 1
+    prompt: >-
+      In one or two sentences, how does a design-matrix column give a loss slope in least squares, and what
+      value must each slope take at a best fit?
+    rubric:
+      - id: dot
+        criterion: >-
+          Explain that each parameter's loss slope is the dot product of its design-matrix column and the residual
+          vector.
+        weight: 1
+        required: true
+      - id: zero
+        criterion: "State that every loss slope is zero at a best fit."
+        weight: 1
+        required: true
+    exemplar: >-
+      Dot each design-matrix column with the residual vector to get the corresponding parameter's loss slope.
+      Every one of those slopes is zero at a best fit.
+    solution: >-
+      Dot each design-matrix column with the residual vector to get the corresponding parameter's loss slope.
+      Every one of those slopes is zero at a best fit.
+  - id: ne-recall-equations-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: ne-zero-loss-slopes
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: >-
+      A linear regression model makes some nonzero training residuals. Which observation is enough to establish
+      that its parameters minimise squared loss?
+    options:
+      - id: a
+        text: "Every column, including the bias column, has zero dot product with the residuals."
+        correct: true
+      - id: b
+        text: "The bias slope is zero, and some of the feature weights are also zero."
+        correct: false
+        feedback: "A weight's value says nothing about whether its loss slope is zero."
+      - id: c
+        text: "The largest positive and negative residuals have the same magnitude."
+        correct: false
+        feedback: >-
+          That compares two residuals. The minimum condition uses dot products with all columns.
+    solution: >-
+      A zero gradient is sufficient for this squared loss. Any parameter change then increases the loss by half
+      the sum of squared prediction changes or leaves it the same.
+  - id: ne-recall-equations-formula
+    dimension: math
+    type: text
+    role: recall
+    knowledge_point: ne-zero-loss-slopes
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: >-
+      Let $X$ be the design matrix, $\theta$ the parameter vector and $y$ the targets. Complete the normal
+      equations $X^\top X\theta=\underline{\qquad}$. Use T or the word transpose for a transpose.
+    accept:
+      - "X^T y"
+      - "X^Ty"
+      - "X^T*y"
+      - "Xᵀy"
+      - "Xᵀ y"
+      - "X transpose times y"
+      - "transpose(X)y"
+      - "transpose(X)*y"
+      - "X.T @ y"
+      - 'X^\top y'
+      - 'X^{\top}y'
+    regex: '^\s*(?:x\s*\^\s*\{?\s*\\?(?:t|top)\s*\}?\s*(?:\*|@|·|\\cdot)?\s*y|x\s*ᵀ\s*\*?\s*y|x\s*\.\s*t\s*@\s*y|transpose\s*\(\s*x\s*\)\s*(?:\*|@|·)?\s*y)\s*$'
+    solution: 'Setting $X^\top(X\theta-y)$ to zero gives $X^\top X\theta=X^\top y$.'
+  - id: ne-recall-solve-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: ne-solve-and-check
+    difficulty: 1
+    est_minutes: 1
+    prompt: >-
+      In one or two sentences, when can a parameter change leave all predictions unchanged, and what does a
+      nonzero such change mean for uniqueness of a least-squares fit?
+    rubric:
+      - id: zero
+        criterion: >-
+          State that a change $d$ leaves all predictions unchanged when $Xd=0$, with $X$ the design matrix.
+        weight: 1
+        required: true
+      - id: unique
+        criterion: >-
+          Explain that adding such a nonzero change to a best fit gives different parameters with the same minimum
+          loss.
+        weight: 1
+        required: true
+    exemplar: >-
+      A change $d$ leaves all predictions unchanged if $Xd=0$, where $X$ is the design matrix. If $d$ is
+      nonzero, adding it to any best fit gives different parameters with the same minimum loss.
+    solution: >-
+      A change $d$ leaves all predictions unchanged if $Xd=0$, where $X$ is the design matrix. If $d$ is
+      nonzero, adding it to any best fit gives different parameters with the same minimum loss.
+  - id: ne-recall-solve-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: ne-solve-and-check
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: >-
+      A least-squares model with design matrix $X$ has more training examples than parameters. Which condition
+      still means $X^\top X$ has no inverse?
+    options:
+      - id: a
+        text: "Two training examples have identical feature rows."
+        correct: false
+        feedback: >-
+          Two repeated rows may limit information, but the other rows can still distinguish every parameter.
+      - id: b
+        text: "Two columns of the design matrix are identical."
+        correct: true
+      - id: c
+        text: "Two targets in the training data have the same value."
+        correct: false
+        feedback: "Target values do not appear in the coefficient matrix."
+    solution: >-
+      With two identical columns, adding to one weight and subtracting the same amount from the other makes
+      $Xd=0$ for a nonzero parameter change $d$.
+  - id: ne-recall-solve-formula
+    dimension: math
+    type: text
+    role: recall
+    knowledge_point: ne-solve-and-check
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: >-
+      Let $X$ be the design matrix and $y$ the targets. When the inverse exists, which matrix goes inside the
+      parentheses in the fitted parameter vector $\theta_*=(\underline{\qquad})^{-1}X^\top y$? Use T or the
+      word transpose for a transpose.
+    accept:
+      - "X^T X"
+      - "X^TX"
+      - "X^T*X"
+      - "XᵀX"
+      - "Xᵀ X"
+      - "X transpose times X"
+      - "transpose(X)X"
+      - "transpose(X)*X"
+      - "X.T @ X"
+      - 'X^\top X'
+      - 'X^{\top}X'
+    regex: '^\s*(?:x\s*\^\s*\{?\s*\\?(?:t|top)\s*\}?\s*(?:\*|@|·|\\cdot)?\s*x|x\s*ᵀ\s*\*?\s*x|x\s*\.\s*t\s*@\s*x|transpose\s*\(\s*x\s*\)\s*(?:\*|@|·)?\s*x)\s*$'
+    solution: >-
+      The coefficient matrix of the normal equations is $X^\top X$, so its inverse isolates the parameter
+      vector.
