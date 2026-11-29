@@ -52,19 +52,19 @@ def run_checks(model, make_images):
         agreement = model.direction_agreement(V, directions)
         flipped = model.direction_agreement(V, -V)
         rotated = model.direction_agreement(np.eye(3), np.eye(3)[:, ::-1])
-        assert wide_svd(), "Return only min(n, d) orthonormal columns for wide inputs."
+        assert wide_svd(), "Return min(n, d) orthonormal columns and scale squared singular values by 1 / (n - 1)."
         return (np.allclose(actual, values) and np.allclose(agreement, 1)
                 and np.allclose(np.abs(np.sum(V * directions, axis=0)), 1)
                 and np.allclose(flipped, 1) and np.allclose(rotated, [0, 1, 0]))
 
     def wide_svd():
-        wide = np.array([[1., 0., -1., 2.], [-1., 0., 1., -2.]])
+        wide = np.array([[1., 0., -1., 2.], [-1., 0., 1., -2.], [0., 0., 0., 0.]])
         spectrum, basis = model.svd_pca(wide)
-        gram = wide.T @ wide
-        return (spectrum.shape == (2,) and basis.shape == (4, 2)
-                and np.allclose(spectrum, [12, 0])
-                and np.allclose(basis.T @ basis, np.eye(2))
-                and np.allclose(gram @ basis, basis * spectrum))
+        sample_covariance = wide.T @ wide / (len(wide) - 1)
+        return (spectrum.shape == (3,) and basis.shape == (4, 3)
+                and np.allclose(spectrum, [6, 0, 0])
+                and np.allclose(basis.T @ basis, np.eye(3))
+                and np.allclose(sample_covariance @ basis, basis * spectrum))
 
     def projection():
         correct = all(np.allclose(model.project(Xc, V, k), Xc @ V[:, :k]) for k in (0, 1, 3))
