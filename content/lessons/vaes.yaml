@@ -28,7 +28,7 @@ knowledge_points:
     explain: |
       ### Which codes could explain an image?
 
-      Like an ordinary autoencoder, a VAE can go from an image to a code and back. Its encoder describes how likely different codes are for the image. Its decoder describes how likely different images are for a code. Let's call an observed image $x$ and any possible **latent code** $z$. We call the code latent, or hidden, because the training data contain only the images.
+      The encoder describes how likely different codes are for an image. The decoder describes how likely different images are for a code. Call the observed image $x$ and a possible **latent code** $z$. The code is latent, or hidden, because the training data contain only the images.
 
       We use $p$ for distributions that describe how the model generates data or follow from that process. We use $q$ for the encoder's approximation. For a variable with separate possible values, called a **discrete** variable, these functions give a probability for each value. For a continuous variable, they give a density, the height of the probability curve. A bar means “given,” so $p(x\mid z)$ describes images given a code.
 
@@ -179,7 +179,7 @@ knowledge_points:
 
       ### Change the encoder while keeping the draw fixed
 
-      Suppose we want to see how changing the encoder's mean changes the decoder's score. Keep one draw of $\epsilon$ fixed while we compare the two means. If the mean increases by $0.1$, the code increases by $0.1$ for that draw. The formula connects changes in the encoder's output to changes in the code, which in turn affect the decoder's score. Training uses this connection to work out how to adjust the encoder.
+      Keep one draw of $\epsilon$ fixed and increase the encoder's mean by $0.1$. The code increases by $0.1$ for that draw, and the decoder's score can change as a result. Training uses this path from the encoder to the score to work out how to adjust the encoder.
 
       To estimate the average reconstruction term, use fresh draws of $\epsilon$, calculate the decoder's log score for each resulting code and average those scores. More independent draws give a more stable estimate of the average. In Python, `**` raises a number to a power, so `variance ** 0.5` takes the square root.
 
