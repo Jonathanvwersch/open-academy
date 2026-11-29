@@ -480,7 +480,7 @@ exercises:
       - id: "c"
         text: "Translate a sentence by generating one new token at a time."
         correct: false
-        feedback: "Generating a separate output sequence calls for a decoder in an encoder-decoder design."
+        feedback: "Token-by-token translation is a generation task. BERT uses both sides of a changed input position to recover the original token."
     knowledge_point: "ed-read-both-sides"
   - id: ed-recall-dec-say
     dimension: "conceptual"
