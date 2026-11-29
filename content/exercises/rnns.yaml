@@ -235,7 +235,7 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A recurrent network passes a loss slope backward through many links, each with a local derivative of one half. What happens as the path gets longer?"
+    prompt: "A recurrent network starts with a nonzero loss slope and passes it backward through many links, each with a local derivative of one half. What happens as the path gets longer?"
     options:
       - {
           id: shrink,
