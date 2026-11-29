@@ -29,7 +29,7 @@ knowledge_points:
 
       Follow one query head of the language model Llama 3 8B on an H100 server GPU. The prompt has $T=1{,}000$ tokens. The query, key and value matrices $Q$, $K$ and $V$ each have $T$ rows and the same width, $d_h=128$. So the key width $d_k$ in the score formula is $d_h$ here.
 
-      A **kernel** is a program the GPU runs across many compute units. Kernels pass results through the GPU's main memory, HBM. A **cache hit** means a faster on-chip copy supplies the read instead. We assume no hits to count the traffic when each intermediate table takes a full HBM write and read.
+      A **kernel** is a program the GPU runs across many compute units. Kernels can share results through global memory. A **cache hit** serves the read from an on-chip copy rather than main memory (HBM). We assume no hits to count the traffic when each intermediate table takes a full HBM write and read.
 
       Standard attention here uses three kernels. The first finds the score table $S$, with $s_{tj}$ in row $t$, column $j$. The second applies softmax to each row of $S$ to give the weight table $P$, which holds the weights $a_{tj}$. The third multiplies $P$ by $V$ to give the outputs $O$, one row per token.
 
