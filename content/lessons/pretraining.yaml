@@ -4,7 +4,7 @@ objective: |
   **Goal:** describe the stages of an LLM training pipeline, from collecting and cleaning text through pretraining to post-training, and estimate what a pretraining run costs and how its loss improves with scale.
 recap:
   - concept: autoregressive-lm
-    text: "A language model predicts each token from the ones before it, $p(x_{t+1}\\mid x_1,\\dots,x_t)$, and adds the cross-entropy loss $-\\ln p$ of the true next token at every position."
+    text: "An autoregressive language model predicts the next token from the ones before it. The loss is the negative natural log of the probability the model gave the true next token."
   - concept: tokenization
     text: "A token is a short piece of text, such as a word or part of one, and a tokenizer splits text into tokens."
   - concept: backpropagation

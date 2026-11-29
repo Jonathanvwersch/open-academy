@@ -4,9 +4,9 @@ objective: |
   **Goal:** Explain how a fixed log can mislead Q-learning, choose actions supported by the log, and estimate the return of a new policy in a one-decision task.
 recap:
   - concept: imitation-learning
-    text: "Behaviour cloning fits a policy to recorded expert actions. When the learned policy runs, its choices can lead to states that were rare or absent in the demonstrations."
+    text: "Behaviour cloning fits a policy to recorded actions. The demonstrations in the imitation lesson came from an expert. Choices made by the learned policy can lead to states the recordings rarely cover."
   - concept: q-learning
-    text: "A Q-learning target adds the reward we just saw to the discounted highest action value at the next state."
+    text: "A Q-learning target starts with the reward. If the next state is nonterminal, add its highest action value times the discount."
 where_this_fits: |
   ### What is offline RL?
 

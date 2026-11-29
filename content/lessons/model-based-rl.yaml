@@ -4,9 +4,9 @@ objective: |
   **Goal:** use a model to predict outcomes, trace how Dyna-Q learns from real actions and predictions, and explain what happens when a prediction is wrong.
 recap:
   - concept: dynamic-programming
-    text: "Dynamic programming computes exact value functions and optimal policies when the transition probabilities and rewards are known, via Bellman backups in policy and value iteration."
+    text: "When outcome probabilities and rewards are known, a Bellman backup averages each outcome's reward plus its discounted next-state value. Repeating backups can approximate a policy's values."
   - concept: q-learning
-    text: Q-learning updates one Q-table entry for the current state and chosen action. Move it toward the reward plus the discounted best action value in the next state. If the episode ends, use only the reward.
+    text: Q-learning updates the entry for the action just taken. Its target is the reward plus the discounted best value in the next state. Use only the reward when that state is terminal.
 where_this_fits: |
   ### What is model-based reinforcement learning?
 

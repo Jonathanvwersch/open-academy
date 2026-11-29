@@ -6,7 +6,7 @@ recap:
   - concept: sft
     text: "In supervised fine-tuning, a language model learns to reply like an assistant from responses that people wrote."
   - concept: logistic-regression
-    text: "The sigmoid $\\sigma(z)=1/(1+e^{-z})$ turns a score $z$ into a probability $p$. The loss for an outcome that happened is $-\\ln p$. Its slope against the score is $p-y$, where $y$ is the label, $1$ or $0$."
+    text: "At score $z$, the sigmoid gives label 1 probability $p$ and label 0 probability $1-p$. The loss is the negative natural log of the observed label's probability. Its slope against $z$ is $p-y$ for label $y$."
 where_this_fits: |
   ### What is a reward model?
 

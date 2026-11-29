@@ -4,9 +4,9 @@ objective: |
   **Goal:** explain draft-and-check decoding, estimate its speed-up, and explain how its acceptance rule preserves the target model's output distribution.
 recap:
   - concept: prefill-decode
-    text: "Prefill processes all prompt tokens in one pass, while decode produces one token per pass, and each new token depends on the tokens before it."
+    text: "Prefill processes the known prompt. Ordinary decode uses one pass per later token, feeding the last choice into the next pass."
   - concept: arithmetic-intensity
-    text: "Arithmetic intensity is FLOPs per byte moved. Decoding one token has low intensity, so the GPU waits on memory, and processing several tokens in one pass reuses each weight read for more FLOPs."
+    text: "Arithmetic intensity is FLOPs per byte moved. In our single-request example, reading weights limits one-token decode. Processing several tokens in one pass reuses each weight read for more FLOPs."
   - concept: kv-cache
     text: "A KV cache stores the keys and values of every token the model has processed, so each pass only processes new tokens. A newly chosen token enters the cache only when it's fed back in on a later pass."
 where_this_fits: |
