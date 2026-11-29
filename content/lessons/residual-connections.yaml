@@ -8,31 +8,29 @@ recap:
   - concept: weight-init-normalization
     text: "In a chain of one-neuron layers that multiply by the same weight, that factor acts again at every layer. When its size is below one, both values and loss slopes can shrink towards zero."
   - concept: convolutions
-    text: "A convolution slides the same small grid of weights across its input and takes a weighted sum at each position."
+    text: "A convolution uses the same weights at each image position. The two-path design in this lesson also works with convolutional layers."
 where_this_fits: |
   ### What is a residual connection?
 
-  A residual connection combines the output of a group of layers with a copy or a transformed copy of their input by adding corresponding entries. Think of the layers as making an edit to a value that the connection carries forward.
+  A residual connection adds the output of a group of layers to a value sent around them. In the simplest case, the same input goes both through the layers and straight to the addition. The layers can then learn how much to change the input.
 
-  He and colleagues found that adding more layers to their image classifiers could make training error go up, even though layers that copy their inputs would leave a good prediction unchanged. With a residual connection, keeping an input unchanged can be as simple as learning a zero edit.
+  Kaiming He and his coauthors studied networks that predict what an image shows. Some deeper networks made more mistakes on their training images. That was surprising: if the extra layers copied their inputs, the deeper network could match the shallower one's predictions. Their design, called a residual network or ResNet, gives the input a path around those layers.
 knowledge_points:
   - id: residual-add-correction
     key_prereqs: [weight-init-normalization]
-    title: Add a correction to the input
+    title: Copy the input and add
     tldr: |
       - Send the input along two paths and add the results entry by entry.
-      - Copy the input on one path so the layers on the other path can learn a correction.
-      - If the paths have different output sizes, change the size of the copy before adding.
+      - A shortcut can copy the input while the layers learn how much to change it.
+      - If the paths have different output sizes, resize the shortcut's result before adding.
     explain: |
-      ### Two paths to one sum
+      ### Add the two paths
 
-      A **residual block** is a group of layers paired with a **shortcut**, a path that carries the input around those layers. The layers together compute a function $F$, called the **residual function**. An **identity shortcut** copies the input $x$ unchanged, so the sum $y$ is
+      A **residual block** is a group of layers paired with a **shortcut**, a path that sends the input around those layers. The layers compute a function $F$. An **identity shortcut** copies the input $x$ unchanged, so the sum $y$ is
 
       $$y=x+F(x).$$
 
-      Let's look at the value of the sum itself. Some blocks, including the original ResNet blocks, apply ReLU after adding.
-
-      Imagine part of a classifier starts with a feature value of $6$, a number that describes one aspect of its input. Both paths receive that same number. If the layers return $-2$, the sum is $4$.
+      Imagine a network that predicts what an image shows. An earlier layer sends this block a **feature**, a number that describes something about the image. In the diagram, both paths get the feature value $6$. The shortcut sends $6$ straight to the addition. The layers send $-2$, so the sum is $4$.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 150" aria-label="Input 6 follows two paths. The blue shortcut brings 6 to the plus sign. The green path through the layers brings negative 2. The sum is 4.">
@@ -56,27 +54,27 @@ knowledge_points:
 
       ### What the layers need to learn
 
-      Suppose $H$ is the function we want the sum to compute. For the sum to equal $H(x)$, the layers need to supply the difference $H(x)-x$. That's the correction to the input.
+      Imagine a function $H$ that gives the sum we would like the trained block to produce for each input. We use $H$ to describe the goal; training adjusts the layers using the network's loss. Since the shortcut already supplies $x$, the layers need to supply the difference $H(x)-x$. That difference is the **residual**, and $F$ is called the **residual function** because it learns that correction.
 
       - To keep the feature at $6$, the layers return $0$.
       - To lower it from $6$ to $4$, the layers return $-2$.
 
-      Be careful when a layer returns zero. The copy still reaches the sum, so a zero correction keeps the input.
+      Be careful about reading a zero correction as a zero output. The shortcut still contributes its copy, so the sum keeps the input.
 
       ### When the paths have different sizes
 
       For vectors, we add corresponding entries, so both paths need the same number of entries. If the layers turn two features into one, we can't add the original two-entry input to that single output.
 
-      A **projection shortcut** uses a learned weight matrix $P$ to change the input to the needed size. The sum is then $y=Px+F(x)$. In the two-to-one case, a matrix with one row and two columns gives a one-entry vector, ready to add.
+      In a **projection shortcut**, the word projection refers to a matrix that can produce a whole vector of the needed size. Write $P$ for that matrix. Its entries are weights adjusted during training, just like the weights in the layers. The sum is $y=Px+F(x)$. For two input entries and one output entry, $P$ has one row and two columns.
     worked: |
-      Let's find the sum for the classifier feature $x=6$ when the layers produce the correction $F(x)=-2$.
+      Let's use two image features instead of one. The input vector is $x=(8,3)$ and the layers return $F(x)=(-3,0)$.
 
-      1. **Follow the shortcut.** The identity shortcut copies the feature, so its contribution is $6$.
-      2. **Add the two contributions.** The layers' correction changes the copied value by $-2$.
+      1. **Follow the shortcut.** The identity shortcut copies both entries, so it contributes $(8,3)$.
+      2. **Add matching entries.** Each correction changes its own feature.
 
-         $$y=6+(-2)=4.$$
+         $$y=(8+(-3),\,3+0)=(5,3).$$
 
-      The sum keeps the original value as its starting point and applies the correction to it.
+      The block can lower one feature while leaving the other alone.
     problems:
       [
         residual-add-basics,
@@ -96,16 +94,16 @@ knowledge_points:
     explain: |
       ### The loss slope has two contributions
 
-      In backpropagation we can track how changing the classifier feature affects the loss. For a scalar input $x$ and an identity shortcut, let $y=x+F(x)$ be the output, with no operation after the sum in this block. Let $L$ be the loss and $g$ the arriving slope $dL/dy$. Where $F$ has a derivative $F'(x)$, the loss slope at the input is
+      Let's follow a loss slope back through a block with an identity shortcut. Use a **scalar** input $x$, which means it is a single number. The block outputs the sum $y=x+F(x)$ and does nothing after it. Write $L$ for the loss and $g=dL/dy$ for the slope that arrives at the sum. If the layers have a local slope $F'(x)$ there, the loss slope at the input is
 
       $$\frac{dL}{dx}=g+gF'(x).$$
 
-      The copy changes one for one with its input, so its local derivative is $1$ and its contribution is $g$. The layers contribute $g$ times their local derivative $F'(x)$. Both paths start at the same input, so we add their contributions there.
+      The shortcut is a direct path around the layers. It copies the input, so its local derivative is $1$ and it contributes $g$. The layers contribute $g$ times their local derivative $F'(x)$.
 
-      The diagram shows how the arriving slope reaches both paths. At the addition, each path receives the same slope because the derivative of the sum with respect to either of its two terms is $1$.
+      Read the diagram right to left. At the forward sum $y$, both paths receive $g$ because the sum has derivative $1$ for each term. The plus sign on the left adds the two loss slope contributions at $x$.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 150" aria-label="The arriving loss slope g splits into a blue path that multiplies by 1 and a green path that multiplies by F prime of x. Both arrows point back to the input, where the contributions g and g times F prime of x add.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 150" aria-label="Read from right to left. At output y, the arriving loss slope g equals dL/dy. The blue shortcut multiplies it by 1 and the green path through the layers multiplies it by F prime of x. The plus sign at input x adds those slope contributions to give dL/dx.">
       <g fill="#171717" fill-opacity="0" stroke-width="2">
       <path d="M307 75 V40 H114 V60 M109 55 L114 60 L119 55" stroke="#3b82f6"/>
       <path d="M307 75 V116 H114 V90 M109 95 L114 90 L119 95" stroke="#10b981"/>
@@ -113,24 +111,35 @@ knowledge_points:
       <circle cx="114" cy="75" r="15" stroke="#737373"/>
       </g>
       <g fill="#171717" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle">
-      <text x="48" y="80">Input slope</text>
+      <text x="48" y="70">At input x</text>
+      <text x="48" y="91">dL/dx</text>
       <text x="114" y="80">+</text>
       <text x="210" y="30">Shortcut: g × 1</text>
       <text x="210" y="137">Layers: g × F′(x)</text>
-      <text x="380" y="80">Arriving g</text>
+      <text x="382" y="70">At output y</text>
+      <text x="382" y="91">g = dL/dy</text>
       </g>
       </svg>
       ```
 
-      ### When the copy helps
+      ### What happens across many blocks
 
-      Remember how a plain chain can keep multiplying the loss slope by factors below $1$. If the residual function is locally flat, its contribution is zero, but the shortcut still sends the arriving slope back unchanged. If its derivative is close to zero, the combined factor $1+F'(x)$ is close to $1$ for this block.
+      Factor out the arriving slope to see what each block multiplies it by.
+
+      $$g+gF'(x)=g\bigl(1+F'(x)\bigr).$$
+
+      If the residual function is **locally flat**, its derivative at that input is zero. The layers contribute nothing to the slope and the block's factor is $1$.
+
+      - In a **plain chain**, layers feed one into the next without shortcuts. If three layers each multiply the slope by $1/2$, only $1/8$ of the arriving slope gets back to the start.
+      - In a chain of three residual blocks with locally flat residual functions at their inputs, the factors are all $1$. The slope gets back unchanged.
+
+      This helps explain how shortcuts can make deep networks easier to train. Factors close to $1$ can help a slope survive more blocks, but their product can still shrink.
 
       ### When the slope can still vanish
 
-      Be careful about expecting every residual block to preserve the loss slope. If $F'(x)=-1$, the two contributions cancel exactly. An operation after the sum also matters. For instance, if the original ResNet's ReLU receives a negative sum, its local derivative is zero, so no loss slope reaches either path from that ReLU. One design puts the activation inside the layers and leaves the sum as the block output, keeping the direct path free of that extra multiplier.
+      Be careful about expecting the shortcut to guarantee a nonzero slope. If $F'(x)=-1$, the contributions cancel. If the block applies ReLU after the sum, as in the original ResNet, a negative sum gives a zero ReLU derivative. Neither path then receives a slope from that ReLU. A later ResNet design moves the activation inside the layers, leaving the shortcut free of that extra multiplier.
     worked: |
-      Let's find the loss slope at the classifier feature $x=6$. Suppose the layers use $F(x)=-x/3$, so the sum is still $y=4$. The arriving loss slope is $g=3$, and the block has no operation after the sum.
+      Let's go back to the image feature $x=6$ in the diagram from step 1. Choose $F(x)=-x/3$ because it gives the same correction of $-2$ there and a simple slope to work with. The arriving loss slope is $g=3$, and the sum is the block's output.
 
       1. **Follow the copy.** A change in the input changes the copy by the same amount, so this path contributes
 
@@ -157,7 +166,7 @@ knowledge_points:
 final: residual-explain
 summary: |
   - An identity shortcut copies the input, so the sum $y=x+F(x)$ uses the layers' output as a correction.
-  - When the two paths have different output sizes, a projection can give the shortcut the needed size, yielding $y=Px+F(x)$.
+  - When the two paths have different output sizes, use a matrix $P$ to make the shortcut fit. The sum is $y=Px+F(x)$.
   - For a scalar identity shortcut with no operation after the sum, an arriving loss slope $g$ gives $dL/dx=g+gF'(x)$.
 
-  **Next:** In autoencoders, you'll learn how a network can recover its input from a smaller set of features.
+  **Next:** Here we kept a copy of the input available to the block. In autoencoders, you'll see how a network can recover an input from a smaller set of features.

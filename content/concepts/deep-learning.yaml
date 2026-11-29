@@ -277,6 +277,8 @@ concepts:
         { id: weight-init-normalization },
         { id: convolutions, strength: soft },
       ]
+    encompassings:
+      [{ id: backpropagation, weight: 0.13 }, { id: weight-init-normalization, weight: 0.01 }]
     objectives:
       [
         {
