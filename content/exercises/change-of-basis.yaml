@@ -1,0 +1,838 @@
+concept: change-of-basis
+exercises:
+  - id: cob-basis-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 1
+    prompt: What two properties must an ordered list of vectors have to be a basis of $\mathbb{R}^n$?
+    options:
+      - id: a
+        text: The vectors are linearly independent and span all of $\mathbb{R}^n$.
+        correct: true
+        feedback: Spanning guarantees every vector can be built, and independence guarantees the combination is unique.
+      - id: b
+        text: The vectors all have length $1$ and point along the standard axes.
+        correct: false
+        category: misunderstood_definition
+        feedback: Basis vectors do not need length $1$ and do not need to lie along the standard axes.
+      - id: c
+        text: The vectors span $\mathbb{R}^n$, even if one vector is a combination of the others.
+        correct: false
+        category: misunderstood_definition
+        feedback: A spanning list with a redundant vector is dependent, so coordinates would not be unique.
+      - id: d
+        text: The vectors are linearly independent, even if they only reach a line inside $\mathbb{R}^n$.
+        correct: false
+        category: misunderstood_definition
+        feedback: Independent vectors that fail to span $\mathbb{R}^n$ cannot represent every vector in the space.
+    solution: A basis of $\mathbb{R}^n$ is an ordered list of vectors that is linearly independent and spans $\mathbb{R}^n$.
+  - id: cobp-basis-self-explain
+    dimension: conceptual
+    type: mc
+    role: practice
+    lesson_only: true
+    difficulty: 1
+    est_minutes: 1
+    prompt: In the worked example, why did we check that $\det\begin{bmatrix}1&1\\1&-1\end{bmatrix}=-2\neq 0$ before finding the coordinates of $x=(4,2)$?
+    options:
+      - id: a
+        text: A nonzero determinant shows the two columns are independent and span $\mathbb{R}^2$, so they form a basis with unique coordinates.
+        correct: true
+        feedback: For two vectors in $\mathbb{R}^2$, a nonzero determinant guarantees full rank, so every vector has one coordinate pair.
+      - id: b
+        text: A negative determinant guarantees that both coordinates of $x$ will be positive integers.
+        correct: false
+        category: incorrect_reasoning
+        feedback: The sign of the determinant records orientation, not whether coordinates are positive integers.
+      - id: c
+        text: We only needed the determinant to divide the components of $x=(4,2)$ by $-2$.
+        correct: false
+        category: misapplied_technique
+        feedback: Dividing $(4,2)$ by $-2$ gives $(-2,-1)$, which is not the coordinate vector $[x]_B=(3,1)$.
+    solution: A $2\times 2$ matrix with nonzero determinant has two linearly independent columns that span $\mathbb{R}^2$, which confirms the two vectors form a basis.
+  - id: cobp-rebuild-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 2
+    prompt: "In $\\mathbb{R}^2$, an ordered basis is $B=((1,1),(1,-1))$. A vector $x$ has coordinates $[x]_B=({{= a }},{{= b }})$. What is the first component of $x$ in standard coordinates?"
+    params:
+      a: { min: 2, max: 6 }
+      b: { min: 1, max: 5 }
+    constraints: ["a > b", "a != 2*b"]
+    answer_expr: a + b
+    tolerance: { abs: 0 }
+    common_wrong:
+      - answer_expr: a - b
+        category: misapplied_technique
+        feedback: "That is the second standard component of $x$. The first component adds the weighted first entries ${{= a }}(1) + {{= b }}(1) = {{= a+b }}$."
+    solution: "Rebuild $x={{= a }}(1,1)+{{= b }}(1,-1)=({{= a+b }},{{= a-b }})$, so the first component is ${{= a+b }}$."
+  - id: cobp-is-basis-2d
+    dimension: math
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: Which ordered pair of vectors forms a basis of $\mathbb{R}^2$?
+    options:
+      - id: a
+        text: "$b_1=(2,4)$ and $b_2=(3,6)$"
+        correct: false
+        category: misunderstood_definition
+        feedback: Since $b_2=1.5b_1$, the two vectors lie on one line and have determinant $0$.
+      - id: b
+        text: "$b_1=(1,2)$ and $b_2=(2,5)$"
+        correct: true
+        feedback: The determinant is $1\times 5-2\times 2=1\neq 0$, so the two vectors are independent and span $\mathbb{R}^2$.
+      - id: c
+        text: "$b_1=(0,0)$ and $b_2=(1,0)$"
+        correct: false
+        category: misunderstood_definition
+        feedback: A list containing the zero vector is linearly dependent and spans at most a line.
+      - id: d
+        text: "$b_1=(1,-2)$ and $b_2=(-2,4)$"
+        correct: false
+        category: misunderstood_definition
+        feedback: Here $b_2=-2b_1$, so the vectors are linearly dependent and do not span $\mathbb{R}^2$.
+    solution: Checking the $2\times 2$ determinant for $(1,2)$ and $(2,5)$ gives $1\times 5-2\times 2=1\neq 0$, so they are linearly independent and span $\mathbb{R}^2$.
+  - id: cobp-find-coord-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "In $\\mathbb{R}^2$, an ordered basis is $B=((1,2),(0,1))$. A vector has standard coordinates $x=({{= u }},{{= v }})$. What is the second coordinate of $x$ in basis $B$?"
+    params:
+      u: { min: 2, max: 5 }
+      v: { min: 1, max: 9 }
+    constraints: ["v != 2*u", "v - 2*u != u", "v - 2*u != 0"]
+    answer_expr: v - 2*u
+    tolerance: { abs: 0 }
+    common_wrong:
+      - answer_expr: v
+        category: misapplied_technique
+        feedback: The first basis vector contributes $2({{= u }})={{= 2*u }}$ to the second component, so subtract ${{= 2*u }}$ from ${{= v }}$.
+      - answer_expr: v + 2*u
+        category: math_error
+        feedback: In $2\alpha_1+\alpha_2={{= v }}$, subtract $2\alpha_1$ rather than adding it.
+    solution: "Matching components of $\\alpha_1(1,2)+\\alpha_2(0,1)=({{= u }},{{= v }})$ gives $\\alpha_1={{= u }}$ and $2\\alpha_1+\\alpha_2={{= v }}$, so $\\alpha_2={{= v }}-2({{= u }})={{= v-2*u }}$."
+  - id: cobp-order-swap
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: A vector $x$ in $\mathbb{R}^2$ has coordinate vector $[x]_B=(5,2)$ in the ordered basis $B=(b_1,b_2)$. If we reverse the basis order to $B'=(b_2,b_1)$, what happens to $x$ and its coordinate vector?
+    options:
+      - id: a
+        text: The vector $x$ stays unchanged, and its coordinate vector becomes $[x]_{B'}=(2,5)$.
+        correct: true
+        feedback: Since $x=5b_1+2b_2=2b_2+5b_1$, the vector stays the same while the two coordinates swap places.
+      - id: b
+        text: The vector $x$ moves to a new point, and its coordinate vector stays $(5,2)$.
+        correct: false
+        category: misunderstood_definition
+        feedback: Changing or reordering a basis changes the coordinate representation of $x$, not the vector itself.
+      - id: c
+        text: Both $x$ and its coordinate vector stay unchanged, because $B$ and $B'$ contain the same vectors.
+        correct: false
+        category: misunderstood_definition
+        feedback: Coordinates depend on the order of the basis vectors, so swapping $b_1$ and $b_2$ swaps the coordinates.
+      - id: d
+        text: The coordinate vector becomes $[x]_{B'}=(-5,-2)$ because the orientation flipped.
+        correct: false
+        category: incorrect_reasoning
+        feedback: Swapping the basis vectors swaps which coefficient comes first; it does not negate the coefficients.
+    solution: Writing $x=5b_1+2b_2$ with $b_2$ first gives $x=2b_2+5b_1$, so $x$ is unchanged and $[x]_{B'}=(2,5)$.
+  - id: cobp-subspace-dim
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: Can an ordered list of three nonzero vectors in $\mathbb{R}^2$ ever form a basis of $\mathbb{R}^2$?
+    options:
+      - id: a
+        text: No, because $\mathbb{R}^2$ has dimension $2$, so any three vectors in $\mathbb{R}^2$ are linearly dependent.
+        correct: true
+        feedback: Three vectors with two components can have at most two pivots, so at least one is a combination of the others.
+      - id: b
+        text: Yes, as long as no two of the three vectors are scalar multiples of each other.
+        correct: false
+        category: misunderstood_definition
+        feedback: Pairwise non-parallel vectors in $\mathbb{R}^2$ are still linearly dependent because the third can be built from the first two.
+      - id: c
+        text: Yes, because adding a third vector guarantees the list spans $\mathbb{R}^2$.
+        correct: false
+        category: misunderstood_definition
+        feedback: Spanning alone is not enough for a basis; the list must also be linearly independent.
+    solution: Every basis of $\mathbb{R}^2$ has exactly $2$ vectors. Three vectors in $\mathbb{R}^2$ are always linearly dependent, so coordinates would not be unique.
+  - id: cobp-feature-basis
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: A ranking model represents a document by the 2D feature vector $x=(10,4)$ in standard coordinates. A data team switches to the ordered basis $B=((1,1),(1,-1))$. What is the first coordinate of $x$ in basis $B$?
+    answer: 7
+    tolerance: { abs: 0 }
+    common_wrong:
+      - answer: 3
+        category: misapplied_technique
+        feedback: That is the second coordinate $\alpha_2$. The first coordinate is $\alpha_1=(10+4)/2=7$.
+      - answer: 14
+        category: math_error
+        feedback: Adding the two component equations gives $2\alpha_1=14$, so divide by $2$ to get $\alpha_1=7$.
+    solution: From $\alpha_1+\alpha_2=10$ and $\alpha_1-\alpha_2=4$, adding gives $2\alpha_1=14$, so $\alpha_1=7$ (and $\alpha_2=3$).
+  - id: cob-convert-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 1
+    prompt: For an ordered basis $B=(b_1,\dots,b_n)$ of $\mathbb{R}^n$, how is the basis matrix $P_B$ formed and what does multiplying by $P_B$ do?
+    options:
+      - id: a
+        text: Its columns are $b_1,\dots,b_n$ in standard coordinates, and $x=P_B[x]_B$ converts $B$-coordinates to standard coordinates.
+        correct: true
+        feedback: Multiplying $P_B$ by $[x]_B$ takes the linear combination of its columns, rebuilding $x$ in standard coordinates.
+      - id: b
+        text: Its columns are $b_1,\dots,b_n$ in standard coordinates, and $[x]_B=P_Bx$ converts standard coordinates to $B$-coordinates.
+        correct: false
+        category: misapplied_technique
+        feedback: Multiplying by $P_B$ goes from $B$-coordinates to standard coordinates; converting standard to $B$ uses $P_B^{-1}$.
+      - id: c
+        text: Its rows are $b_1,\dots,b_n$ in standard coordinates, and $x=P_B[x]_B$ converts $B$-coordinates to standard coordinates.
+        correct: false
+        category: misunderstood_definition
+        feedback: Matrix-vector multiplication combines columns, not rows, so the basis vectors go into the columns of $P_B$.
+      - id: d
+        text: Its columns are $1$ over each entry of $b_1,\dots,b_n$, and it converts standard coordinates to $B$-coordinates.
+        correct: false
+        category: misunderstood_definition
+        feedback: Taking $1$ over each entry does not invert a matrix or change basis.
+    solution: Placing $b_1,\dots,b_n$ as the columns of $P_B$ means $P_B[x]_B=\alpha_1 b_1+\dots+\alpha_n b_n=x$, converting $B$-coordinates to standard coordinates.
+  - id: cobp-convert-self-explain
+    dimension: conceptual
+    type: mc
+    role: practice
+    lesson_only: true
+    difficulty: 1
+    est_minutes: 1
+    prompt: In step 4 of the worked example, why did we multiply $y=(1,3)$ by $P_C^{-1}$ instead of $P_C$?
+    options:
+      - id: a
+        text: Because $y=(1,3)$ is in standard coordinates, and $P_C^{-1}$ is the matrix that converts standard coordinates into $C$-coordinates.
+        correct: true
+        feedback: $P_C$ goes from $C$-coordinates to standard coordinates, so $P_C^{-1}$ goes from standard coordinates to $C$-coordinates.
+      - id: b
+        text: Because $P_C$ is not a square matrix and cannot multiply a two-entry vector.
+        correct: false
+        category: incorrect_reasoning
+        feedback: $P_C$ is a $2\times 2$ square matrix, so both $P_C$ and $P_C^{-1}$ can multiply $y$.
+      - id: c
+        text: Because multiplying by $P_C$ would cancel $P_B$ and return $[y]_B$.
+        correct: false
+        category: incorrect_reasoning
+        feedback: $P_B^{-1}$ undoes $P_B$, whereas $P_C$ belongs to the new basis $C$.
+    solution: Since $y=(1,3)$ is already in standard coordinates, converting it into $C$-coordinates requires $P_C^{-1}$.
+  - id: cobp-to-std-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 2
+    prompt: "In $\\mathbb{R}^2$, an ordered basis $B$ has basis matrix $P_B=\\begin{bmatrix}2&1\\\\1&1\\end{bmatrix}$. A vector $x$ has $B$-coordinates $[x]_B=({{= u }},{{= v }})$. What is the first entry of $x$ in standard coordinates?"
+    params:
+      u: { min: 1, max: 5 }
+      v: { min: 1, max: 5 }
+    constraints: ["u != v"]
+    answer_expr: 2*u + v
+    tolerance: { abs: 0 }
+    common_wrong:
+      - answer_expr: u + v
+        category: misapplied_technique
+        feedback: That is the second entry of $x$. The first entry uses row 1 of $P_B$, which is $(2,1)$.
+      - answer_expr: u + 2*v
+        category: math_error
+        feedback: Row 1 of $P_B$ is $(2,1)$, so multiply ${{= u }}$ by $2$ and ${{= v }}$ by $1$.
+    solution: "Compute $x=P_B[x]_B=\\begin{bmatrix}2&1\\\\1&1\\end{bmatrix}\\begin{bmatrix}{{= u }}\\\\{{= v }}\\end{bmatrix}=\\begin{bmatrix}{{= 2*u+v }}\\\\{{= u+v }}\\end{bmatrix}$, so the first entry is ${{= 2*u+v }}$."
+  - id: cobp-to-basis-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    prompt: "In $\\mathbb{R}^2$, an ordered basis is $B=((2,1),(1,1))$. A vector has standard coordinates $x=({{= s }},{{= t }})$. What is the first coordinate of $x$ in basis $B$?"
+    params:
+      s: { min: 5, max: 9 }
+      t: { min: 1, max: 4 }
+    constraints: ["s - t != t", "s - t != 2*t - s"]
+    answer_expr: s - t
+    tolerance: { abs: 0 }
+    common_wrong:
+      - answer_expr: 2*s + t
+        category: misapplied_technique
+        feedback: You multiplied by $P_B$ instead of $P_B^{-1}$. Invert $P_B$ first to go from standard coordinates to $B$-coordinates.
+      - answer_expr: 2*t - s
+        category: misapplied_technique
+        feedback: That is the second coordinate of $[x]_B$. The first row of $P_B^{-1}$ is $(1,-1)$.
+    solution: "The basis matrix is $P_B=\\begin{bmatrix}2&1\\\\1&1\\end{bmatrix}$ with $\\det(P_B)=1$, so $P_B^{-1}=\\begin{bmatrix}1&-1\\\\-1&2\\end{bmatrix}$. The first coordinate is $1({{= s }})-1({{= t }})={{= s-t }}$."
+  - id: cobp-direction-mistake
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: To find the coordinates $[x]_B$ of a standard vector $x=(5,3)$ in the ordered basis $B=((2,1),(1,1))$, a learner forms $P_B=\begin{bmatrix}2&1\\1&1\end{bmatrix}$ and computes $P_Bx=(13,8)$. What went wrong?
+    options:
+      - id: a
+        text: Multiplying by $P_B$ converts $B$-coordinates to standard coordinates; converting standard coordinates to $B$-coordinates requires $P_B^{-1}x$.
+        correct: true
+        feedback: Since $x=P_B[x]_B$, solving for $[x]_B$ multiplies $x$ on the left by $P_B^{-1}$.
+      - id: b
+        text: The basis vectors should have been placed in the rows of $P_B$ instead of the columns.
+        correct: false
+        category: misunderstood_definition
+        feedback: Placing the basis vectors in the columns of $P_B$ is right; the mistake was not inverting $P_B$.
+      - id: c
+        text: The matrix $P_B$ has no inverse, so $(5,3)$ cannot be written in basis $B$.
+        correct: false
+        category: incorrect_reasoning
+        feedback: Here $\det(P_B)=2\times 1-1\times 1=1\neq 0$, so $P_B$ is invertible.
+      - id: d
+        text: The learner should have multiplied on the right as $x^\top P_B$ instead.
+        correct: false
+        category: misapplied_technique
+        feedback: Multiplying on the right with $x^\top$ still fails to invert $P_B$.
+    solution: The matrix $P_B$ maps $B$-coordinates to standard coordinates. To go from standard coordinates $x$ to $[x]_B$, compute $P_B^{-1}x=(2,1)$.
+  - id: cobp-between-two-bases
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: In $\mathbb{R}^2$, consider two ordered bases $B=((1,1),(1,0))$ and $C=((1,0),(1,1))$. A vector has $B$-coordinates $[x]_B=(3,2)$. What is its first coordinate in basis $C$?
+    answer: 2
+    tolerance: { abs: 0 }
+    common_wrong:
+      - answer: 5
+        category: incomplete_explanation
+        feedback: $(5,3)$ is the vector in standard coordinates. Multiply by $P_C^{-1}$ to finish converting to basis $C$.
+      - answer: 8
+        category: misapplied_technique
+        feedback: You multiplied standard coordinates by $P_C$ instead of $P_C^{-1}$.
+    solution: First convert to standard coordinates, $x=P_B(3,2)=3(1,1)+2(1,0)=(5,3)$. Then invert $P_C=\begin{bmatrix}1&1\\0&1\end{bmatrix}$ to get $P_C^{-1}=\begin{bmatrix}1&-1\\0&1\end{bmatrix}$, so $[x]_C=P_C^{-1}(5,3)=(2,3)$, with first coordinate $2$.
+  - id: cobp-column-meaning
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: Let $P_B$ and $P_C$ be the basis matrices for two ordered bases $B=(b_1,\dots,b_n)$ and $C$ of $\mathbb{R}^n$. In the matrix $S=P_C^{-1}P_B$ that converts $B$-coordinates directly to $C$-coordinates, what is the $j$th column of $S$?
+    options:
+      - id: a
+        text: The coordinate vector $[b_j]_C$ of the $j$th basis vector of $B$ written in basis $C$.
+        correct: true
+        feedback: Multiplying $S$ by the $j$th standard coordinate vector $(0,\dots,1,\dots,0)$ gives column $j$ of $S$, which is $[b_j]_C$.
+      - id: b
+        text: The vector $b_j$ written in standard coordinates.
+        correct: false
+        category: misunderstood_definition
+        feedback: That is column $j$ of $P_B$, before multiplying on the left by $P_C^{-1}$.
+      - id: c
+        text: The coordinate vector $[c_j]_B$ of the $j$th basis vector of $C$ written in basis $B$.
+        correct: false
+        category: misapplied_technique
+        feedback: That is column $j$ of the inverse matrix $S^{-1}=P_B^{-1}P_C$, which converts from $C$ to $B$.
+    solution: Column $j$ of $P_B$ is $b_j$ in standard coordinates, and multiplying it by $P_C^{-1}$ converts $b_j$ into its $C$-coordinate vector $[b_j]_C$.
+  - id: cobp-embedding-recalibration
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: A recommendation system stores user-preference vectors in $\mathbb{R}^2$ using the ordered basis $B=((2,0),(1,1))$. An update switches to the ordered basis $C=((1,0),(0,2))$. If a user vector has coordinates $[u]_B=(2,4)$, what is its second coordinate in basis $C$?
+    answer: 2
+    tolerance: { abs: 0 }
+    common_wrong:
+      - answer: 4
+        category: incomplete_explanation
+        feedback: That is the second standard coordinate of $u=(8,4)$. Apply $P_C^{-1}$ to convert into basis $C$.
+      - answer: 8
+        category: misapplied_technique
+        feedback: You either gave the first coordinate of $[u]_C=(8,2)$ or multiplied by $P_C$ instead of $P_C^{-1}$.
+    solution: Convert to standard coordinates first, $u=2(2,0)+4(1,1)=(8,4)$. Since $P_C=\begin{bmatrix}1&0\\0&2\end{bmatrix}$, $P_C^{-1}=\begin{bmatrix}1&0\\0&0.5\end{bmatrix}$, giving $[u]_C=(8,2)$ and second coordinate $2$.
+  - id: cob-matrix-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 1
+    prompt: A linear transformation on $\mathbb{R}^n$ has matrix $A$ in the standard basis. If $P$ is the basis matrix for an ordered basis $B$, which matrix represents the same transformation in $B$-coordinates?
+    options:
+      - id: a
+        text: "$\tilde A = P^{-1} A P$"
+        correct: true
+        feedback: Reading right to left, $P$ converts input to standard coordinates, $A$ applies the transformation, and $P^{-1}$ converts the output back to $B$-coordinates.
+      - id: b
+        text: "$\tilde A = P A P^{-1}$"
+        correct: false
+        category: misapplied_technique
+        feedback: That converts the opposite way, from a $B$-basis matrix back to the standard basis.
+      - id: c
+        text: "$\tilde A = A P$"
+        correct: false
+        category: misapplied_technique
+        feedback: Multiplying by $AP$ produces the output in standard coordinates instead of converting it back to $B$-coordinates.
+      - id: d
+        text: "$\tilde A = P^{-1} A$"
+        correct: false
+        category: misapplied_technique
+        feedback: Multiplying by $P^{-1}A$ expects a standard-coordinate input instead of a $B$-coordinate input.
+    solution: To act on $[x]_B$ and return $[Ax]_B$, first convert to standard coordinates with $P$, apply $A$, then convert back with $P^{-1}$, giving $\tilde A=P^{-1}AP$.
+  - id: cobp-matrix-self-explain
+    dimension: conceptual
+    type: mc
+    role: practice
+    lesson_only: true
+    difficulty: 1
+    est_minutes: 1
+    prompt: In step 3 of the worked example, why do we multiply $AP$ on the left by $P^{-1}$?
+    options:
+      - id: a
+        text: Because $AP[x]_B$ is the output in standard coordinates, and $P^{-1}$ converts that output back into $B$-coordinates.
+        correct: true
+        feedback: Left-multiplying by $P^{-1}$ finishes the loop so both input and output are in basis $B$.
+      - id: b
+        text: Because $P^{-1}$ cancels $P$ and leaves $A$ unchanged.
+        correct: false
+        category: incorrect_reasoning
+        feedback: Because $A$ sits between $P^{-1}$ and $P$, they do not sit next to each other and do not cancel; $P^{-1}AP$ usually differs from $A$.
+      - id: c
+        text: Because $AP$ is not invertible until we multiply it by $P^{-1}$.
+        correct: false
+        category: incorrect_reasoning
+        feedback: We multiply by $P^{-1}$ to change the output's coordinate system, not to make $AP$ invertible.
+    solution: Multiplying $[x]_B$ by $AP$ gives the output $Ax$ in standard coordinates, so multiplying on the left by $P^{-1}$ converts that output back into $B$-coordinates.
+  - id: cobp-similarity-diag-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    prompt: "In $\\mathbb{R}^2$, a linear transformation has standard matrix $A=\\begin{bmatrix}{{= a }}&{{= b }}\\\\{{= b }}&{{= a }}\\end{bmatrix}$. Using the ordered basis $B=((1,1),(1,-1))$ with basis matrix $P=\\begin{bmatrix}1&1\\\\1&-1\\end{bmatrix}$, what is the top-left entry of its matrix $\\tilde A$ in basis $B$?"
+    params:
+      a: { min: 3, max: 7 }
+      b: { min: 1, max: 4 }
+    constraints: ["a > b"]
+    answer_expr: a + b
+    tolerance: { abs: 0 }
+    common_wrong:
+      - answer_expr: a - b
+        category: misapplied_technique
+        feedback: That is the bottom-right entry of $\tilde A$. The top-left entry corresponds to $b_1=(1,1)$ and equals ${{= a }}+{{= b }}={{= a+b }}$.
+      - answer_expr: 2*(a + b)
+        category: math_error
+        feedback: Remember the factor of $1/2$ in $P^{-1}=\frac{1}{2}\begin{bmatrix}1&1\\1&-1\end{bmatrix}$.
+    solution: "Compute $AP=\\begin{bmatrix}{{= a+b }}&{{= a-b }}\\\\{{= a+b }}&{{= b-a }}\\end{bmatrix}$, then multiply by $P^{-1}=\\frac{1}{2}\\begin{bmatrix}1&1\\\\1&-1\\end{bmatrix}$ to get $\\tilde A=\\begin{bmatrix}{{= a+b }}&0\\\\0&{{= a-b }}\\end{bmatrix}$. The top-left entry is ${{= a+b }}$."
+  - id: cobp-reverse-formula
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    prompt: In $\mathbb{R}^2$, a linear transformation has matrix $\tilde A=\begin{bmatrix}4&0\\0&2\end{bmatrix}$ in the ordered basis $B=((1,1),(1,-1))$, whose basis matrix is $P=\begin{bmatrix}1&1\\1&-1\end{bmatrix}$. What is the top-left entry of its matrix $A$ in the standard basis?
+    answer: 3
+    tolerance: { abs: 0 }
+    common_wrong:
+      - answer: 6
+        category: math_error
+        feedback: Remember the factor of $1/2$ in $P^{-1}=\frac{1}{2}\begin{bmatrix}1&1\\1&-1\end{bmatrix}$.
+      - answer: 1
+        category: misapplied_technique
+        feedback: That is the off-diagonal entry of $A=\begin{bmatrix}3&1\\1&3\end{bmatrix}$. The top-left entry is $3$.
+    solution: Use $A=P\tilde A P^{-1}$. Here $P\tilde A=\begin{bmatrix}4&2\\4&-2\end{bmatrix}$, and multiplying by $P^{-1}=\frac{1}{2}\begin{bmatrix}1&1\\1&-1\end{bmatrix}$ gives $A=\begin{bmatrix}3&1\\1&3\end{bmatrix}$, whose top-left entry is $3$.
+  - id: cobp-wrong-order-mistake
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: To rewrite a standard-basis matrix $A$ in a new ordered basis $B$ with basis matrix $P$, a learner computes $\tilde A=PAP^{-1}$. What is wrong with this formula?
+    options:
+      - id: a
+        text: Reading right to left, $P^{-1}$ expects a standard-coordinate input, so $PAP^{-1}$ converts from $B$-matrix to standard matrix instead of standard to $B$.
+        correct: true
+        feedback: For a $B$-coordinate input $[x]_B$, the rightmost matrix must be $P$, giving $\tilde A=P^{-1}AP$.
+      - id: b
+        text: You have to put parentheses around $AP^{-1}$ because grouping a three-matrix product differently changes the result.
+        correct: false
+        category: incorrect_reasoning
+        feedback: Matrix products can be grouped either way; the error is swapping $P$ and $P^{-1}$.
+      - id: c
+        text: Only diagonal matrices can be rewritten with $P$ and $P^{-1}$.
+        correct: false
+        category: misunderstood_definition
+        feedback: Any square matrix $A$ can be rewritten in basis $B$ via $P^{-1}AP$.
+    solution: Reading right to left, converting a $B$-coordinate input $[x]_B$ to standard coordinates requires $P$ on the right, then $A$, then $P^{-1}$ on the left, so $\tilde A=P^{-1}AP$.
+  - id: cobp-two-basis-transform
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: A linear transformation has matrix $A$ in standard coordinates. We switch the input space to an ordered basis with basis matrix $S$, and the output space to a different ordered basis with basis matrix $T$. Which product gives the transformation's matrix in these new bases?
+    options:
+      - id: a
+        text: "$T^{-1} A S$"
+        correct: true
+        feedback: Reading right to left, $S$ converts input to standard coordinates, $A$ applies the transformation, and $T^{-1}$ converts output to the output basis.
+      - id: b
+        text: "$S^{-1} A T$"
+        correct: false
+        category: misapplied_technique
+        feedback: That swaps the input and output bases; the input basis matrix $S$ must act first on the right.
+      - id: c
+        text: "$T A S^{-1}$"
+        correct: false
+        category: misapplied_technique
+        feedback: Both $S$ and $T$ are inverted on the wrong sides; $S$ converts input to standard and $T^{-1}$ converts output from standard.
+      - id: d
+        text: "$A S T^{-1}$"
+        correct: false
+        category: misapplied_technique
+        feedback: $T^{-1}$ must act after $A$ on the left to convert the output, not before $A$ on the right.
+    solution: First multiply the new input coordinates by $S$ to reach standard coordinates, apply $A$, and then multiply on the left by $T^{-1}$ to reach the new output coordinates, giving $T^{-1}AS$.
+  - id: cobp-repeated-step-ai
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: A linear feature-update layer applies $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ on every pass. In the ordered basis $B=((1,1),(1,-1))$, the same layer has diagonal matrix $\tilde A=\begin{bmatrix}3&0\\0&1\end{bmatrix}$. Starting from $[x]_B=(2,5)$, what is the first coordinate in basis $B$ after two passes of the layer?
+    answer: 18
+    tolerance: { abs: 0 }
+    common_wrong:
+      - answer: 6
+        category: incomplete_explanation
+        feedback: That is the first coordinate after one pass ($3\times 2=6$). Apply $\tilde A$ a second time to get $18$.
+      - answer: 12
+        category: math_error
+        feedback: Two passes multiply the first coordinate by $3^2=9$, not by $2\times 3=6$.
+    solution: Each pass multiplies the first $B$-coordinate by $3$, so two passes multiply it by $3^2=9$, giving $9\times 2=18$.
+  - id: cobr-unique-coords-reason
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: Why does every vector $x$ in $\mathbb{R}^n$ have at most one coordinate vector with respect to a basis $B=(b_1,\dots,b_n)$?
+    options:
+      - id: a
+        text: Because the basis vectors are linearly independent, so no combination can be traded for another without changing the vector.
+        correct: true
+        feedback: Linear independence ensures that the system $P_B[x]_B=x$ has at most one solution.
+      - id: b
+        text: Because the basis vectors span $\mathbb{R}^n$.
+        correct: false
+        category: misunderstood_definition
+        feedback: Spanning guarantees at least one coordinate vector exists; linear independence guarantees uniqueness.
+      - id: c
+        text: Because every basis vector has the same length.
+        correct: false
+        category: misunderstood_definition
+        feedback: Basis vectors can have different lengths and still give unique coordinates.
+    solution: Spanning guarantees that at least one linear combination builds $x$, while linear independence guarantees that no second combination can build the same $x$.
+  - id: cobr-similar-meaning
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: Two $n\times n$ matrices $A$ and $\tilde A$ satisfy $\tilde A=P^{-1}AP$ for an invertible matrix $P$. What does this tell you about $A$ and $\tilde A$?
+    options:
+      - id: a
+        text: They are similar matrices representing the same linear transformation in two different bases.
+        correct: true
+        feedback: $P$ translates coordinates between the two bases while the underlying linear transformation stays identical.
+      - id: b
+        text: They have the exact same entries in every row and column.
+        correct: false
+        category: misunderstood_definition
+        feedback: Changing basis usually changes the entries of a matrix, for example turning a matrix with nonzero off-diagonal entries into a diagonal one.
+      - id: c
+        text: One matrix is the inverse of the other.
+        correct: false
+        category: misunderstood_definition
+        feedback: $\tilde A=P^{-1}AP$ does not make $\tilde A=A^{-1}$; both represent the same forward transformation.
+    solution: Matrices related by $\tilde A=P^{-1}AP$ for an invertible $P$ are similar, meaning they represent the same linear transformation in two different coordinate systems.
+  - id: cobr-find-std-from-basis
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 2
+    prompt: In $\mathbb{R}^2$, an ordered basis is $B=((2,1),(0,3))$. A vector $x$ has coordinates $[x]_B=(4,-1)$. What is the second component of $x$ in standard coordinates?
+    answer: 1
+    tolerance: { abs: 0 }
+    common_wrong:
+      - answer: 8
+        category: misapplied_technique
+        feedback: That is the first component of $x=(8,1)$. Compute the second component as $4\times 1+(-1)\times 3=1$.
+      - answer: 7
+        category: math_error
+        feedback: Notice the second coordinate is $-1$, so subtract $3$ from $4$ rather than adding it.
+    solution: Compute $x=4(2,1)+(-1)(0,3)=(8,4)+(0,-3)=(8,1)$, so the second component is $1$.
+  - id: cobr-compute-diag-entry
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 3
+    est_minutes: 3
+    prompt: In $\mathbb{R}^2$, a linear transformation has standard matrix $A=\begin{bmatrix}5&1\\1&5\end{bmatrix}$. Using the ordered basis $B=((1,1),(1,-1))$ with basis matrix $P=\begin{bmatrix}1&1\\1&-1\end{bmatrix}$, what is the bottom-right entry of $\tilde A=P^{-1}AP$?
+    answer: 4
+    tolerance: { abs: 0 }
+    common_wrong:
+      - answer: 6
+        category: misapplied_technique
+        feedback: That is the top-left entry of $\tilde A=\begin{bmatrix}6&0\\0&4\end{bmatrix}$. The bottom-right entry is $4$.
+      - answer: 8
+        category: math_error
+        feedback: Remember the factor of $1/2$ in $P^{-1}=\frac{1}{2}\begin{bmatrix}1&1\\1&-1\end{bmatrix}$.
+    solution: Compute $AP=\begin{bmatrix}6&4\\6&-4\end{bmatrix}$ and multiply on the left by $P^{-1}=\frac{1}{2}\begin{bmatrix}1&1\\1&-1\end{bmatrix}$ to get $\tilde A=\begin{bmatrix}6&0\\0&4\end{bmatrix}$, with bottom-right entry $4$.
+  - id: cob-recall-basis-explain
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: cob-basis-coordinates
+    difficulty: 1
+    est_minutes: 1
+    prompt: In one or two sentences, what is a basis of $\mathbb{R}^n$, and what are a vector's coordinates in that basis?
+    rubric:
+      - id: basis-def
+        criterion: Explain that a basis of $\mathbb{R}^n$ is an ordered list of linearly independent vectors that span $\mathbb{R}^n$.
+        weight: 1
+        required: true
+      - id: coords-def
+        criterion: Explain that a vector's coordinates in that basis are the unique linear combination amounts that build the vector from the basis vectors.
+        weight: 1
+        required: true
+      - id: dim-extra
+        criterion: Mention that every basis of $\mathbb{R}^n$ has $n$ vectors, which is the dimension of the space.
+        weight: 1
+        required: false
+    exemplar: A basis of $\mathbb{R}^n$ is an ordered list of linearly independent vectors that span the whole space (always $n$ vectors, the dimension). A vector's coordinates in that basis are the unique combination amounts $\alpha_1,\dots,\alpha_n$ such that $x=\alpha_1 b_1+\dots+\alpha_n b_n$.
+    solution: A basis is an ordered list of linearly independent vectors spanning $\mathbb{R}^n$, and a vector's coordinates are the unique combination amounts that rebuild it from those basis vectors.
+  - id: cob-recall-basis-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: cob-basis-coordinates
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    prompt: Which term names an ordered list of vectors that is both linearly independent and spans the whole space?
+    options:
+      - id: a
+        text: Basis
+        correct: true
+        feedback: A basis combines spanning and linear independence so every vector has unique coordinates.
+      - id: b
+        text: Span
+        correct: false
+        category: misunderstood_definition
+        feedback: Span is the set of all linear combinations of a list of vectors, not the independent list itself.
+      - id: c
+        text: Column space
+        correct: false
+        category: misunderstood_definition
+        feedback: The column space is the span of a matrix's columns, even when those columns are dependent.
+      - id: d
+        text: Coordinate vector
+        correct: false
+        category: misunderstood_definition
+        feedback: A coordinate vector holds the combination amounts for one specific vector in a chosen basis.
+    solution: A basis is an ordered list of linearly independent vectors that span the whole space.
+  - id: cob-recall-basis-formula
+    dimension: math
+    type: expression
+    role: recall
+    knowledge_point: cob-basis-coordinates
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: A vector $x$ in $\mathbb{R}^2$ has coordinates $(a,b)$ in an ordered basis $B=(b_1,b_2)$, where $u_1$ is the first component of $b_1$ and $v_1$ is the first component of $b_2$. Type the expression for the first standard component of $x$ using `a`, `b`, `u1`, `v1`, and `*` for multiplication.
+    answer: a*u1 + b*v1
+    variables:
+      a: [-4, 4]
+      b: [-4, 4]
+      u1: [-4, 4]
+      v1: [-4, 4]
+    common_wrong:
+      - answer: a*v1 + b*u1
+        category: misapplied_technique
+        feedback: The first coordinate $a$ multiplies $b_1$ (whose first entry is $u_1$), and $b$ multiplies $b_2$ (whose first entry is $v_1$).
+    solution: Since $x=ab_1+bb_2$, its first standard component is `a*u1 + b*v1`.
+  - id: cob-recall-convert-explain
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: cob-coordinate-conversion
+    difficulty: 1
+    est_minutes: 1
+    prompt: In one or two sentences, how is the change-of-basis matrix $P_B$ built, and how do $P_B$ and $P_B^{-1}$ convert coordinates?
+    rubric:
+      - id: columns-def
+        criterion: Explain that $P_B$ is formed by putting the basis vectors of $B$ (in standard coordinates) as its columns.
+        weight: 1
+        required: true
+      - id: direction-def
+        criterion: Explain that multiplying by $P_B$ converts $B$-coordinates to standard coordinates ($x=P_B[x]_B$) and multiplying by $P_B^{-1}$ converts standard coordinates to $B$-coordinates ($[x]_B=P_B^{-1}x$).
+        weight: 1
+        required: true
+      - id: invertible-extra
+        criterion: Mention that $P_B$ is always invertible because its columns form a basis (full rank).
+        weight: 1
+        required: false
+    exemplar: The change-of-basis matrix $P_B$ places the basis vectors of $B$ as its columns in standard coordinates, which makes it square and invertible. Multiplying by $P_B$ converts $B$-coordinates to standard coordinates ($x=P_B[x]_B$), and multiplying by $P_B^{-1}$ converts standard coordinates back to $B$-coordinates ($[x]_B=P_B^{-1}x$).
+    solution: Place the basis vectors as the columns of $P_B$; then $x=P_B[x]_B$ goes from $B$ to standard coordinates and $[x]_B=P_B^{-1}x$ goes back.
+  - id: cob-recall-convert-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: cob-coordinate-conversion
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    prompt: Given basis matrices $P_B$ and $P_C$ for two ordered bases $B$ and $C$ of $\mathbb{R}^n$, which expression converts a vector's coordinates from basis $B$ to basis $C$?
+    options:
+      - id: a
+        text: "$P_C^{-1} P_B [x]_B$"
+        correct: true
+        feedback: $P_B$ converts $B$-coordinates to standard coordinates, and $P_C^{-1}$ then converts standard coordinates to $C$-coordinates.
+      - id: b
+        text: "$P_B^{-1} P_C [x]_B$"
+        correct: false
+        category: misapplied_technique
+        feedback: $P_B^{-1}P_C$ converts in the reverse direction, from basis $C$ to basis $B$.
+      - id: c
+        text: "$P_C P_B^{-1} [x]_B$"
+        correct: false
+        category: misapplied_technique
+        feedback: That applies the inverse to the starting basis $B$ instead of the destination basis $C$.
+      - id: d
+        text: "$P_B [x]_B$"
+        correct: false
+        category: incomplete_explanation
+        feedback: $P_B[x]_B$ only converts $B$-coordinates to standard coordinates and does not finish converting to $C$.
+    solution: Convert $[x]_B$ to standard coordinates with $P_B$, then to $C$-coordinates with $P_C^{-1}$, giving $P_C^{-1}P_B[x]_B$.
+  - id: cob-recall-convert-formula
+    dimension: math
+    type: text
+    role: recall
+    knowledge_point: cob-coordinate-conversion
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Using the basis matrix $P$ for an ordered basis $B$, fill in the missing factor that converts a standard-coordinate vector $x$ into $B$-coordinates in $[x]_B = \\underline{\\quad\\quad}\\,x$."
+    accept: ["P^-1", "P^{-1}", "P⁻¹", "P^(-1)"]
+    regex: "^\\s*P\\s*(?:\\^\\s*(?:\\{\\s*[-−]\\s*1\\s*\\}|\\(\\s*[-−]\\s*1\\s*\\)|[-−]\\s*1)|⁻¹)\\s*$"
+    solution: Since $x=P[x]_B$, multiplying on the left by $P^{-1}$ gives $[x]_B=P^{-1}x$.
+  - id: cob-recall-matrix-explain
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: cob-matrix-basis-change
+    difficulty: 1
+    est_minutes: 1
+    prompt: In one or two sentences, what does it mean for two square matrices $A$ and $\tilde A$ to be similar, and how are they linked by a basis matrix $P$?
+    rubric:
+      - id: similar-meaning
+        criterion: Explain that similar matrices represent the same linear transformation in two different bases.
+        weight: 1
+        required: true
+      - id: similar-formula
+        criterion: State that they satisfy $\tilde A=P^{-1}AP$ for an invertible basis matrix $P$.
+        weight: 1
+        required: true
+      - id: loop-extra
+        criterion: Explain the right-to-left order of $P$, $A$, and $P^{-1}$ (convert input to standard, apply $A$, convert output back).
+        weight: 1
+        required: false
+    exemplar: Two square matrices $A$ and $\tilde A$ are similar when they represent the same linear transformation in two different bases, related by $\tilde A=P^{-1}AP$ for an invertible basis matrix $P$. Reading right to left, $P$ converts an input to standard coordinates, $A$ applies the transformation, and $P^{-1}$ converts the output back to the new basis.
+    solution: Similar matrices satisfy $\tilde A=P^{-1}AP$ for an invertible $P$ and represent the same linear transformation in two different bases.
+  - id: cob-recall-matrix-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: cob-matrix-basis-change
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    prompt: A linear transformation has matrix $A$ in the standard basis. Inputs are written in an ordered basis $B$ (basis matrix $S$) and outputs are written in a different ordered basis $C$ (basis matrix $T$). Which expression gives the transformation matrix from $B$-coordinates to $C$-coordinates?
+    options:
+      - id: a
+        text: "$T^{-1} A S$"
+        correct: true
+        feedback: Reading right to left, $S$ converts a $B$-input to standard coordinates, $A$ applies the transformation, and $T^{-1}$ converts the output to $C$-coordinates.
+      - id: b
+        text: "$S^{-1} A T$"
+        correct: false
+        category: misapplied_technique
+        feedback: $S^{-1}AT$ swaps the input and output bases, mapping $C$-coordinates to $B$-coordinates instead.
+      - id: c
+        text: "$T A S^{-1}$"
+        correct: false
+        category: misapplied_technique
+        feedback: $S$ converts $B$-coordinates to standard coordinates (not $S^{-1}$), and $T^{-1}$ converts standard coordinates to $C$-coordinates (not $T$).
+      - id: d
+        text: "$S A T^{-1}$"
+        correct: false
+        category: misapplied_technique
+        feedback: Neither factor matches the direction; $S$ should act on the input on the right and $T^{-1}$ on the output on the left.
+    solution: Reading right to left, $S$ converts the input from $B$-coordinates to standard coordinates, $A$ applies the transformation, and $T^{-1}$ converts the output to $C$-coordinates, giving $T^{-1}AS$.
+  - id: cob-recall-matrix-formula
+    dimension: math
+    type: text
+    role: recall
+    knowledge_point: cob-matrix-basis-change
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "For a standard-basis matrix $A$ and basis matrix $P$, fill in the missing left factor in the change-of-basis formula $\\tilde A = \\underline{\\quad\\quad}\\,A P$."
+    accept: ["P^-1", "P^{-1}", "P⁻¹", "P^(-1)"]
+    regex: "^\\s*P\\s*(?:\\^\\s*(?:\\{\\s*[-−]\\s*1\\s*\\}|\\(\\s*[-−]\\s*1\\s*\\)|[-−]\\s*1)|⁻¹)\\s*$"
+    solution: The change-of-basis formula is $\tilde A=P^{-1}AP$, so the missing left factor is $P^{-1}$.
+  - id: cob-explain-summary
+    dimension: conceptual
+    type: explain
+    role: core
+    difficulty: 2
+    est_minutes: 3
+    prompt: Suppose a linear transformation has matrix $A$ in the standard basis, and we switch to an ordered basis $B=(b_1,\dots,b_n)$ with basis matrix $P$. Explain (1) why every vector has unique coordinates in $B$, (2) how $P$ and $P^{-1}$ convert coordinates, and (3) why the transformation has matrix $\tilde A=P^{-1}AP$ in basis $B$.
+    rubric:
+      - id: unique-coords
+        criterion: Explain that $B$ spans $\mathbb{R}^n$ so every vector can be built from it, and is linearly independent so the combination amounts (coordinates) are unique.
+        weight: 1
+        required: true
+      - id: convert-coords
+        criterion: Explain that $P$ (whose columns are the basis vectors) converts $B$-coordinates to standard coordinates ($x=P[x]_B$) and $P^{-1}$ converts standard coordinates back to $B$-coordinates ($[x]_B=P^{-1}x$).
+        weight: 1
+        required: true
+      - id: transform-loop
+        criterion: Explain that reading $\tilde A=P^{-1}AP$ right to left converts $[x]_B$ to standard coordinates with $P$, applies $A$, and converts the output back to basis $B$ with $P^{-1}$.
+        weight: 1
+        required: true
+      - id: diagonal-benefit
+        criterion: Mention that a well-chosen basis can make $\tilde A$ diagonal so each coordinate scales separately.
+        weight: 1
+        required: false
+    exemplar: "Because a basis $B$ spans $\\mathbb{R}^n$, every vector can be written as a linear combination of its vectors, and because $B$ is linearly independent, those combination amounts (the coordinates $[x]_B$) are unique. Stacking the basis vectors as the columns of $P$ gives $x=P[x]_B$ to convert from $B$ to standard coordinates, and its inverse gives $[x]_B=P^{-1}x$ to convert back. To apply $A$ in basis $B$, we read $\\tilde A=P^{-1}AP$ right to left: convert the input to standard coordinates with $P$, apply $A$, and convert the output back to $B$-coordinates with $P^{-1}$; in a well-chosen basis, $\\tilde A$ can even become diagonal."
+    solution: Spanning gives existence of coordinates and independence gives uniqueness; $P$ converts $B$ to standard and $P^{-1}$ converts back; $\tilde A=P^{-1}AP$ converts input to standard, applies $A$, and converts output back to $B$.
