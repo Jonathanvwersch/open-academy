@@ -363,9 +363,28 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math]
     prereqs: [{ id: gradients }, { id: taylor-approximation }]
+    encompassings:
+      [
+        { id: derivatives, weight: 0.11 },
+        { id: gradients, weight: 0.08 },
+        { id: partial-derivatives, weight: 0.06 },
+        { id: taylor-approximation, weight: 0 },
+      ]
     objectives:
-      [{ text: "Apply a Lagrange multiplier condition to a constrained optimum", dimension: math }]
-    status: stub
+      - {
+          text: "Decide whether a function is convex from its chords or second derivative",
+          dimension: conceptual,
+        }
+      - {
+          text: "Explain why a zero gradient on a convex function is a global minimum",
+          dimension: conceptual,
+        }
+      - { text: "Apply a Lagrange multiplier condition to a constrained optimum", dimension: math }
+      - {
+          text: "Use the KKT conditions to solve a problem with an inequality constraint",
+          dimension: math,
+        }
+    status: authored
   - id: bayes-rule
     title: Joint, marginal and conditional distributions; Bayes' rule
     description: Relating joint, marginal and conditional probabilities to update beliefs.

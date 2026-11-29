@@ -1,0 +1,262 @@
+concept: convex-optimization
+version: 1
+objective: |
+  **Goal:** recognise convex functions, use the fact that a zero slope on a convex function is its lowest point, and find a constrained minimum with Lagrange multipliers, for both equality and inequality constraints.
+recap:
+  - concept: gradients
+    text: "The gradient $\\nabla f$ lists one partial derivative per input and points steepest uphill. The slope in a unit direction $\\mathbf u$ is $\\nabla f\\cdot\\mathbf u$, which is $0$ at right angles to a nonzero gradient. At a minimum the gradient is zero."
+where_this_fits: |-
+  ### What is convex optimisation?
+
+  Convex optimisation is finding the lowest value of a bowl-shaped function, sometimes while the inputs must obey rules called constraints.
+
+  Training a model means making its loss, a number that measures how wrong its predictions are, as small as possible. Setting the slope to zero finds flat points, but on a general loss a flat point can be a top, or a dip that is higher than another dip. For bowl-shaped losses, a flat point is always the lowest point. Many training problems also come with rules, such as weights that must add up to $1$ or stay below a size limit. Then the lowest point we can use usually isn't flat at all. Lagrange multipliers turn those problems back into "solve for zero slope".
+knowledge_points:
+  - id: co-convex-function
+    key_prereqs: [derivatives]
+    title: Spot a bowl-shaped function
+    tldr: |
+      - Draw a straight line between any two points on a graph.
+      - If every such line sits on or above the graph, the function is convex.
+      - For one input, a second derivative that is never negative proves it.
+    explain: |-
+      ### Lines between two points
+
+      We want a way to tell, from a formula, that a function has no false bottoms. Picture the graph of $f(x)=x^2$ and pick two points on it. The straight line joining them is called a **chord**. On $x^2$, every chord lies above the curve between its ends. A curve with two dips fails this: a chord from one dip to the other passes under the bump in the middle.
+
+      ### The definition
+
+      A function $f$ is **convex** if, for any two inputs $x$ and $y$ and any number $\theta$ (theta) with $0\le\theta\le1$,
+
+      $$f(\theta x+(1-\theta)y)\le\theta f(x)+(1-\theta)f(y).$$
+
+      As $\theta$ goes from $1$ to $0$, the input $\theta x+(1-\theta)y$ moves from $x$ to $y$. The left side is the height of the curve there, and the right side is the height of the chord above the same input. So the definition says every chord lies on or above the graph. For $\theta=\tfrac12$ the input is the midpoint $\tfrac{x+y}{2}$, and the chord's height is the average of $f(x)$ and $f(y)$. If the inequality always goes the other way, so chords lie on or below the graph, $f$ is **concave**: $f$ is concave exactly when $-f$ is convex.
+
+      In the picture, the chord from $(0,0)$ to $(2,4)$ is at height $2$ above $x=1$, while the curve is at height $1$.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 350" aria-label="The curve f(x) = x squared, drawn from x = -1.5 to 2.5. An orange chord joins the graph points (0, 0) and (2, 4). Halfway along, at x = 1, the chord is at height 2 and the curve is at height 1, so the chord lies above the curve."><g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717"><path d="M60 298 H600 M260 340 V15" stroke="#737373"/><path d="M80 199 L86 205.5 L92 211.8 L98 217.8 L104 223.6 L110 229.2 L116 234.6 L122 239.8 L128 244.8 L134 249.5 L140 254 L146 258.3 L152 262.4 L158 266.2 L164 269.8 L170 273.2 L176 276.4 L182 279.4 L188 282.2 L194 284.7 L200 287 L206 289.1 L212 291 L218 292.6 L224 294 L230 295.2 L236 296.2 L242 297 L248 297.6 L254 297.9 L260 298 L266 297.9 L272 297.6 L278 297 L284 296.2 L290 295.2 L296 294 L302 292.6 L308 291 L314 289.1 L320 287 L326 284.7 L332 282.2 L338 279.4 L344 276.4 L350 273.2 L356 269.8 L362 266.2 L368 262.4 L374 258.3 L380 254 L386 249.5 L392 244.8 L398 239.8 L404 234.6 L410 229.2 L416 223.6 L422 217.8 L428 211.8 L434 205.5 L440 199 L446 192.3 L452 185.4 L458 178.2 L464 170.8 L470 163.2 L476 155.4 L482 147.4 L488 139.2 L494 130.7 L500 122 L506 113.1 L512 104 L518 94.6 L524 85 L530 75.2 L536 65.2 L542 55 L548 44.6 L554 33.9 L560 23" fill="#171717" fill-opacity="0" stroke="#171717" stroke-width="2.5"/><path d="M260 298 L500 122" stroke="#f59e0b" stroke-width="2.5"/><path d="M380 210 V254" stroke="#737373" stroke-dasharray="5 4"/><circle cx="260" cy="298" r="4.5" fill="#171717"/><circle cx="500" cy="122" r="4.5" fill="#171717"/><circle cx="380" cy="210" r="4.5" fill="#f59e0b"/><circle cx="380" cy="254" r="4.5" fill="#171717"/><text x="270" y="318">(0, 0)</text><text x="512" y="127">(2, 4)</text><text x="220" y="200" fill="#f59e0b">chord: height 2</text><text x="392" y="272">curve: height 1</text><text x="85" y="40">f(x) = x²</text><text x="605" y="303">x</text></g></svg>
+      ```
+
+      ### A test using the second derivative
+
+      Checking every chord is impossible by hand, so we use slopes. The **second derivative** $f''(x)$ is the derivative of $f'(x)$: it measures how fast the slope changes. If $f$ has one input and $f''(x)\ge0$ for every $x$, the slope never decreases, and $f$ is convex. For $x^2$, $f''(x)=2$.
+
+      Convexity survives adding: a sum of convex functions, each multiplied by a number that is $0$ or more, is convex. A linear function such as $3w+1$ is convex too, because its chords lie on its graph. So a squared error such as $(w-4)^2$ plus a penalty $w^2$, which grows as the weight gets bigger, is convex.
+
+      Be careful not to stop at one passing chord. Convexity needs every chord to pass, so one failing chord is enough to rule it out.
+    worked: |-
+      Let's test whether $f(x)=x^3$ is convex, first with one chord and then with the second derivative.
+
+      1. **Pick two inputs and the midpoint.** Take $x=-2$, $y=0$ and $\theta=\tfrac12$, so the midpoint input is $-1$.
+         $$\theta x+(1-\theta)y=\tfrac12(-2)+\tfrac12(0)=-1$$
+
+      2. **Find the curve's height at the midpoint.** This is the left side of the definition.
+         $$f(-1)=(-1)^3=-1$$
+
+      3. **Find the chord's height there.** This is the right side: the average of the two end heights.
+         $$\tfrac12 f(-2)+\tfrac12 f(0)=\tfrac12(-8)+\tfrac12(0)=-4$$
+
+      4. **Compare.** The curve, at $-1$, is above the chord, at $-4$. The inequality $-1\le-4$ is false, so $x^3$ is not convex.
+
+      5. **Confirm with the second derivative.** Differentiate twice with the power rule.
+         $$f'(x)=3x^2,\qquad f''(x)=6x$$
+
+      For negative $x$, $f''(x)=6x$ is negative, so the slope is falling there and the test fails too. For $x^2$ the same chord gives curve height $1$ and chord height $4$, which passes, and $f''(x)=2$ never goes negative.
+    problems:
+      - co-convex-function-basics
+      - co-convex-self-explain
+      - co-chord-gap-template
+      - co-second-derivative-value
+      - co-concave-misconception
+      - co-sum-of-losses
+      - co-which-not-convex
+      - co-cache-cost
+  - id: co-global-minimum
+    key_prereqs: [derivatives, gradients]
+    title: Find the lowest point of a bowl
+    tldr: |
+      - On a convex function, every tangent line lies below the graph.
+      - Where the tangent is flat, nothing on the graph can be lower.
+      - So on a convex function, zero slope means the lowest value anywhere.
+    explain: |-
+      ### Tangents stay underneath
+
+      Now we use convexity to say where the lowest point is. The tangent at $x$ passes through $(x,f(x))$ with slope $f'(x)$, so at another input $y$ its height is $f(x)+f'(x)(y-x)$. For a differentiable convex function of one input, every tangent lies on or below the whole graph:
+
+      $$f(y)\ge f(x)+f'(x)(y-x)\quad\text{for all }x\text{ and }y.$$
+
+      The right side is the tangent line at $x$, read at the input $y$. In the picture, the tangent to $x^2$ at $(1,1)$ is $y=2x-1$, and it never rises above the curve.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 350" aria-label="The curve f(x) = x squared with its green tangent line y = 2x - 1 at the point (1, 1). The tangent touches the curve only at (1, 1) and lies below the curve everywhere else; for example at x = -1 the tangent is at -3 and the curve is at 1."><g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717"><path d="M60 199.5 H600 M260 340 V10" stroke="#737373"/><path d="M80 134.2 L86 138.5 L92 142.7 L98 146.6 L104 150.5 L110 154.2 L116 157.7 L122 161.1 L128 164.4 L134 167.5 L140 170.5 L146 173.3 L152 176 L158 178.5 L164 180.9 L170 183.2 L176 185.3 L182 187.2 L188 189.1 L194 190.7 L200 192.2 L206 193.6 L212 194.9 L218 195.9 L224 196.9 L230 197.7 L236 198.3 L242 198.8 L248 199.2 L254 199.4 L260 199.5 L266 199.4 L272 199.2 L278 198.8 L284 198.3 L290 197.7 L296 196.9 L302 195.9 L308 194.9 L314 193.6 L320 192.2 L326 190.7 L332 189.1 L338 187.2 L344 185.3 L350 183.2 L356 180.9 L362 178.5 L368 176 L374 173.3 L380 170.5 L386 167.5 L392 164.4 L398 161.1 L404 157.7 L410 154.2 L416 150.5 L422 146.6 L428 142.7 L434 138.5 L440 134.2 L446 129.8 L452 125.3 L458 120.5 L464 115.7 L470 110.7 L476 105.5 L482 100.2 L488 94.8 L494 89.2 L500 83.5 L506 77.6 L512 71.6 L518 65.4 L524 59.1 L530 52.7 L536 46.1 L542 39.3 L548 32.5 L554 25.4 L560 18.2" fill="#171717" fill-opacity="0" stroke="#171717" stroke-width="2.5"/><path d="M80 315.5 L560 83.5" stroke="#10b981" stroke-width="2.5"/><path d="M140 170.5 V286.5" stroke="#737373" stroke-dasharray="5 4"/><circle cx="380" cy="170.5" r="4.5" fill="#171717"/><circle cx="140" cy="170.5" r="4.5" fill="#171717"/><circle cx="140" cy="286.5" r="4.5" fill="#10b981"/><text x="392" y="188.5">(1, 1)</text><text x="70" y="192.5">curve: 1</text><text x="152" y="291.5" fill="#10b981">tangent: -3</text><text x="428" y="228.5" fill="#10b981">tangent: y = 2x - 1</text><text x="85" y="30">f(x) = x²</text><text x="605" y="204.5">x</text></g></svg>
+      ```
+
+      With several inputs, the same fact uses the gradient, and the dot product replaces the product of the slope and the change:
+
+      $$f(\mathbf y)\ge f(\mathbf x)+\nabla f(\mathbf x)\cdot(\mathbf y-\mathbf x).$$
+
+      The converse also holds: a differentiable function whose tangents all stay below its graph is convex.
+
+      ### Why zero slope means the lowest point
+
+      Suppose $\nabla f(\mathbf x)=\mathbf 0$ at some point $\mathbf x$. The dot product term is then $0$ for every $\mathbf y$, so the inequality becomes
+
+      $$f(\mathbf y)\ge f(\mathbf x)\quad\text{for all }\mathbf y.$$
+
+      So $\mathbf x$ is a **global minimum**: no input gives a lower value. For a convex function, solving "slope $=0$" is a complete method, not just a list of candidates. For the same reason, any local minimum of a convex function, a point lower than everything nearby, is a global minimum.
+
+      ### Without convexity
+
+      Be careful not to use this on every loss. On a loss with two dips, stepping downhill again and again can stop at a point with zero gradient in the higher dip, and the tangent there is not below the rest of the graph. A zero slope only guarantees the lowest point when the function is convex.
+    worked: |-
+      Let's train a model with one weight $w$, whose loss is a squared error plus a penalty on the weight, $L(w)=w^2+(w-4)^2$.
+
+      1. **Check that the loss is convex.** Each term is a square, and a sum of convex functions is convex. The second derivative agrees.
+         $$L'(w)=2(w-4)+2w=4w-8,\qquad L''(w)=4\ge0$$
+
+      2. **Solve for zero slope.** Set the derivative to zero and solve.
+         $$4w-8=0,\qquad\text{so}\qquad w=2$$
+
+      3. **Find the lowest loss.** Substitute $w=2$.
+         $$L(2)=(2-4)^2+2^2=8$$
+
+      4. **See a tangent below the graph.** At $w=0$, $L(0)=16$ and $L'(0)=-8$, so the tangent there is $16-8w$. At $w=2$ it gives $0$, which is below the true loss of $8$.
+         $$16-8(2)=0\le8$$
+
+      Because $L$ is convex and its slope is zero at $w=2$, the loss $8$ is the lowest possible. We don't need to check any other weight.
+    problems:
+      - co-global-minimum-basics
+      - co-global-self-explain
+      - co-tangent-value-template
+      - co-penalty-minimiser-template
+      - co-two-weight-minimum
+      - co-local-not-global
+      - co-tangent-lower-bound
+  - id: co-equality-constraint
+    key_prereqs: [gradients, partial-derivatives]
+    title: Find the lowest point on a line
+    tldr: |
+      - Sometimes the inputs must satisfy an equation, such as weights that add to a fixed total.
+      - At the best point on that equation, the two gradients point along the same line.
+      - Adding a multiple of the constraint to the function turns this into solving for zero slope.
+    explain: |-
+      ### A rule the inputs must follow
+
+      So far the inputs could be anything. Often they must satisfy an equation, called an **equality constraint**, written $h(\mathbf x)=0$. For example, take the bowl $f(x,y)=x^2+y^2$ and require $x+y=2$, so $h(x,y)=x+y-2$. The lowest point of the bowl, $(0,0)$, is not on that line, so we look for the lowest point among the points on the line.
+
+      ### Where the ring touches the line
+
+      Look at the contour map. Each ring joins points of equal $f$. Walking along the line, $f$ falls while the line cuts through smaller rings, then rises again. The best point is where the line just touches a ring, at $(1,1)$ on the ring $f=2$.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" aria-label="Grey rings join points of equal height of f(x, y) = x squared plus y squared, at heights 1, 2 and 4, centred on (0, 0). The black line x + y = 2 touches the height-2 ring at (1, 1). There the blue gradient of f, (2, 2), is at right angles to the line. The grey gradient of h, (1, 1), drawn at (2, 0), points the same way."><defs><marker id="m3b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3b82f6"/></marker><marker id="m3g" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#737373"/></marker></defs><g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717"><path d="M60 279 H412 M156 375 V23" stroke="#737373"/><circle cx="156" cy="279" r="80" fill="#171717" fill-opacity="0" stroke="#d4d4d4" stroke-width="1.5"/><circle cx="156" cy="279" r="113.1" fill="#171717" fill-opacity="0" stroke="#d4d4d4" stroke-width="1.5"/><circle cx="156" cy="279" r="160" fill="#171717" fill-opacity="0" stroke="#d4d4d4" stroke-width="1.5"/><path d="M60 23 L412 375" stroke="#171717" stroke-width="2.5"/><path d="M236 199 L300 135" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#m3b)"/><path d="M316 279 L348 247" stroke="#737373" stroke-width="2.5" marker-end="url(#m3g)"/><text x="356" y="252" fill="#737373">∇h = (1, 1)</text><text x="450" y="60">line: x + y = 2</text><circle cx="236" cy="199" r="4.5" fill="#171717"/><circle cx="156" cy="279" r="4.5" fill="#737373"/><text x="250" y="204">(1, 1)</text><text x="308" y="135" fill="#3b82f6">∇f = (2, 2)</text><text x="81" y="301" fill="#737373">(0, 0)</text><text x="450" y="90" fill="#737373">rings: x² + y² = 1, 2, 4</text><text x="417" y="284">x</text><text x="162" y="35">y</text></g></svg>
+      ```
+
+      Along a ring $f$ doesn't change, so its slope along the ring is $0$. A slope $\nabla f\cdot\mathbf u$ is $0$ only at right angles to the gradient, so $\nabla f$ is at right angles to the ring. Where the ring and the line touch, $\nabla f$ is also at right angles to the line. By the same argument, $\nabla h$ is at right angles to the line, because $h$ stays $0$ along it. So, as long as $\nabla h$ isn't zero, $\nabla f$ and $\nabla h$ lie along the same line, and one is a number times the other. That number $\lambda$ (lambda), called a **Lagrange multiplier**, makes
+
+      $$\nabla f+\lambda\nabla h=\mathbf 0.$$
+
+      Notice that $\nabla f$ is not zero at the best point. It only has to be at right angles to the line.
+
+      ### The Lagrangian
+
+      The **Lagrangian** adds $\lambda$ times the constraint to the function:
+
+      $$L(\mathbf x,\lambda)=f(\mathbf x)+\lambda h(\mathbf x).$$
+
+      Setting each partial derivative of $L$ with respect to the inputs to zero gives $\nabla f+\lambda\nabla h=\mathbf 0$. Setting $\partial L/\partial\lambda=0$ gives back $h(\mathbf x)=0$. With two inputs that's three equations for three unknowns: $x$, $y$ and $\lambda$. For an equality constraint, $\lambda$ can be positive or negative.
+
+      When $f$ is convex and $h$ is linear, meaning a sum of inputs times fixed numbers plus a constant, as here, the point these equations give is the lowest point on the constraint.
+    worked: |-
+      Let's find the lowest value of $f(x,y)=x^2+y^2$ on the line $x+y=2$.
+
+      1. **Write the Lagrangian.** Move everything in the constraint to one side, $h(x,y)=x+y-2$, and add $\lambda$ times it.
+         $$L(x,y,\lambda)=x^2+y^2+\lambda(x+y-2)$$
+
+      2. **Set the slope in $x$ to zero.** Hold $y$ and $\lambda$ fixed.
+         $$\frac{\partial L}{\partial x}=2x+\lambda=0$$
+
+      3. **Set the slope in $y$ to zero.**
+         $$\frac{\partial L}{\partial y}=2y+\lambda=0$$
+
+      4. **Set the slope in $\lambda$ to zero.** This gives back the constraint, so the answer stays on the line.
+         $$\frac{\partial L}{\partial\lambda}=x+y-2=0$$
+
+      5. **Solve.** Steps 2 and 3 give $x=y=-\lambda/2$. Substituting into step 4 gives $-\lambda=2$.
+         $$\lambda=-2,\qquad x=y=1,\qquad f(1,1)=2$$
+
+      Check the picture: $\nabla f(1,1)=(2,2)$ and $\nabla h=(1,1)$, so $\nabla f+\lambda\nabla h=(2,2)-2(1,1)=(0,0)$. The multiplier is negative here, which is fine for an equality constraint.
+    problems:
+      - co-equality-basics
+      - co-equality-self-explain
+      - co-line-minimum-template
+      - co-compute-split
+      - co-equality-sign
+      - co-zero-gradient-mistake
+      - co-ensemble-weights
+  - id: co-inequality-constraint
+    key_prereqs: [gradients]
+    title: Find the lowest point within a limit
+    tldr: |
+      - Some rules are limits, such as a weight that must stay below a size.
+      - Either the best point is inside the limit and the rule doesn't matter, or it sits on the edge.
+      - On the edge, the multiplier must be zero or positive, and inside it must be zero.
+    explain: |-
+      ### A limit instead of an equation
+
+      Often the rule is a limit: we minimise $f(\mathbf x)$ subject to $g(\mathbf x)\le0$, an **inequality constraint**. For example, $f(x,y)=x^2+y^2$ with $x+y\ge2$, written as $g(x,y)=2-x-y\le0$. The Lagrangian has the same form, $L(\mathbf x,\lambda)=f(\mathbf x)+\lambda g(\mathbf x)$, but now $\lambda\ge0$.
+
+      ### Inside or on the edge
+
+      There are two cases.
+
+      - **Inactive:** the lowest point of $f$ already satisfies $g<0$. The limit plays no part, so $\lambda=0$ and $\nabla f=\mathbf 0$.
+      - **Active:** the best point is on the edge, $g=0$. Then it's an equality constraint, and $\nabla f+\lambda\nabla g=\mathbf 0$ with $\lambda\ge0$.
+
+      Both cases are covered by $\lambda g(\mathbf x)=0$, called **complementary slackness**: either $\lambda=0$ or the constraint is active. Together with $g\le0$, $\lambda\ge0$ and $\nabla f+\lambda\nabla g=\mathbf 0$, these are the **KKT conditions**, named after Karush, Kuhn and Tucker.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" aria-label="The green shaded side of the line x + y = 2 is the allowed region x + y at least 2; (0, 0) is outside it. Grey rings are levels 1, 2 and 4 of f(x, y) = x squared plus y squared. At (1, 1) the blue gradient of f, (2, 2), points into the allowed region and the grey gradient of g, (-1, -1), points out of it, the opposite way."><defs><marker id="m4b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3b82f6"/></marker><marker id="m4g" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#737373"/></marker></defs><g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717"><path d="M60 23 L412 375 L412 23 Z" fill="#10b981" fill-opacity="0.12"/><path d="M60 279 H412 M156 375 V23" stroke="#737373"/><circle cx="156" cy="279" r="80" fill="#171717" fill-opacity="0" stroke="#d4d4d4" stroke-width="1.5"/><circle cx="156" cy="279" r="113.1" fill="#171717" fill-opacity="0" stroke="#d4d4d4" stroke-width="1.5"/><circle cx="156" cy="279" r="160" fill="#171717" fill-opacity="0" stroke="#d4d4d4" stroke-width="1.5"/><path d="M60 23 L412 375" stroke="#171717" stroke-width="2.5"/><path d="M236 199 L300 135" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#m4b)"/><path d="M236 199 L204 231" stroke="#737373" stroke-width="2.5" marker-end="url(#m4g)"/><text x="174" y="253" fill="#737373">∇g = (-1, -1)</text><text x="450" y="60" fill="#10b981">allowed: x + y ≥ 2</text><circle cx="236" cy="199" r="4.5" fill="#171717"/><circle cx="156" cy="279" r="4.5" fill="#737373"/><text x="250" y="204">(1, 1)</text><text x="308" y="135" fill="#3b82f6">∇f = (2, 2)</text><text x="81" y="301" fill="#737373">(0, 0)</text><text x="450" y="90" fill="#737373">rings: x² + y² = 1, 2, 4</text><text x="417" y="284">x</text><text x="162" y="35">y</text></g></svg>
+      ```
+
+      The sign of $\lambda$ has a meaning. With $\lambda>0$, $\nabla f=-\lambda\nabla g$, so $f$ rises into the allowed region, where $g$ falls. Moving into the region makes $f$ bigger, so the only ways downhill leave the region, and the edge really stops us. In the picture, $\nabla f=(2,2)$ points into the allowed side and $\nabla g=(-1,-1)$ points out.
+
+      ### When the answer is guaranteed
+
+      A set is **convex** if the straight line between any two of its points stays in the set. When $g$ is convex, the allowed points $g(\mathbf x)\le0$ form a convex set. An equality constraint that isn't linear can break this: $w_1^2+w_2^2=1$ is a circle, and the line from $(1,0)$ to $(-1,0)$ leaves it. If $f$ and every $g$ are convex and every equality constraint is linear, the problem is a **convex optimisation problem**, and any point meeting the KKT conditions is a global minimum. Training a support vector machine, a classifier we'll meet later, is a problem of this kind.
+
+      Be careful with a negative multiplier on an edge. It means $f$ falls into the allowed region, so that point isn't the minimum.
+    worked: |-
+      Let's minimise $f(x,y)=x^2+y^2$ subject to $x+y\ge2$, written as $g(x,y)=2-x-y\le0$.
+
+      1. **Try the inactive case.** With $\lambda=0$ we need $\nabla f=(2x,2y)=(0,0)$, so the point is $(0,0)$. Check the limit there.
+         $$g(0,0)=2-0-0=2>0$$
+         That breaks $g\le0$, so this case is ruled out and the constraint must be active.
+
+      2. **Write the slope conditions for the active case.** The gradient of $g$ is $(-1,-1)$.
+         $$\nabla f+\lambda\nabla g=(2x-\lambda,\;2y-\lambda)=(0,0)$$
+
+      3. **Add the edge equation.** Active means $g=0$, so $x+y=2$.
+         $$x=y=\frac{\lambda}{2},\qquad\frac{\lambda}{2}+\frac{\lambda}{2}=2$$
+
+      4. **Solve and check the sign.** The multiplier must not be negative.
+         $$\lambda=2\ge0,\qquad x=y=1,\qquad f(1,1)=2$$
+
+      All the KKT conditions hold, and $f$ and $g$ are convex, so $(1,1)$ is the global minimum. With the limit $x+y\ge-2$ instead, $(0,0)$ would satisfy it, the constraint would be inactive, and the answer would be $(0,0)$ with $\lambda=0$.
+    problems:
+      - co-inequality-basics
+      - co-inequality-self-explain
+      - co-inactive-case
+      - co-active-multiplier-template
+      - co-convex-set
+      - co-negative-multiplier
+      - co-norm-budget
+final: co-explain
+summary: |-
+  - A function is convex when every chord lies on or above its graph: $f(\theta x+(1-\theta)y)\le\theta f(x)+(1-\theta)f(y)$ for $0\le\theta\le1$. For one input, $f''(x)\ge0$ everywhere shows it.
+  - On a differentiable convex function, every tangent lies below the graph, $f(\mathbf y)\ge f(\mathbf x)+\nabla f(\mathbf x)\cdot(\mathbf y-\mathbf x)$, so a point with zero gradient is a global minimum.
+  - To minimise $f$ subject to $h(\mathbf x)=0$, set the partial derivatives of the Lagrangian $L=f+\lambda h$ to zero; at the answer $\nabla f+\lambda\nabla h=\mathbf 0$, and $\lambda$ can have either sign.
+  - For $g(\mathbf x)\le0$, the KKT conditions add $\lambda\ge0$ and $\lambda g(\mathbf x)=0$. For a convex problem, a point meeting them is a global minimum.
+
+  **Next:** Support vector machines use these conditions to train a classifier, where the multipliers pick out the training points that matter.
