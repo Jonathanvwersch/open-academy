@@ -709,22 +709,22 @@ exercises:
     role: recall
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A model makes three attempts capped at 40 generated tokens each. Two attempts finish below the cap. How do the total tokens generated and the maximum allowed compare?"
+    prompt: "A service increases the number of attempts it makes per prompt and keeps the generated-token cap per attempt unchanged. What can it conclude before any replies are generated?"
     options:
-      - { id: a, text: "The total generated is below the maximum allowed.", correct: true }
+      - { id: a, text: "The maximum total number of generated tokens increases.", correct: true }
       - {
           id: b,
-          text: "The total generated equals the maximum allowed.",
+          text: "The actual total number of generated tokens must increase.",
           correct: false,
-          feedback: "That would require all three attempts to use their full allowance.",
+          feedback: "The new replies could finish early. The number of attempts and the cap determine the maximum, without telling us the actual total.",
         }
       - {
           id: c,
-          text: "The total generated exceeds the maximum allowed.",
+          text: "The maximum total number of generated tokens stays unchanged.",
           correct: false,
-          feedback: "An attempt cannot generate more than its cap, and two stopped earlier.",
+          feedback: "Every extra attempt adds another full cap to the maximum total.",
         }
-    solution: "Three caps of 40 allow up to 120 tokens. Finishing below any cap makes the total generated smaller."
+    solution: "The maximum total is the number of attempts times the cap per attempt. Raising the number of attempts raises that maximum, even though the actual total depends on when the replies finish."
   - id: ttr-final
     dimension: conceptual
     type: explain
