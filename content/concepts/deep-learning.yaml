@@ -310,14 +310,23 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math, implementation]
     prereqs: [{ id: mlp-forward-pass }, { id: backpropagation }]
+    encompassings: [{ id: mlp-forward-pass, weight: 0.2 }, { id: backpropagation, weight: 0.18 }]
     objectives:
       [
         {
-          text: "Trace a recurrent network's state and gradients across a short sequence",
+          text: "Explain how a recurrent network carries information forward and shares parameters across a sequence.",
+          dimension: conceptual,
+        },
+        {
+          text: "Compute a shared weight's loss slope and track how slopes grow or shrink through time.",
+          dimension: math,
+        },
+        {
+          text: "Trace Python code that updates the state and accumulates the weight's loss slope.",
           dimension: implementation,
         },
       ]
-    status: stub
+    status: authored
   - id: lstm-gru
     title: Vanishing gradients, LSTMs and GRUs
     description: How gated recurrent units preserve useful information over long sequences.
