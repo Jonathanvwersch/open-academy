@@ -332,7 +332,7 @@ knowledge_points:
       4. **Time one decode step for each.** Each decode step reads all the weights once. That's 4 GB for INT4 and 8 GB for FP8. For INT4 we again leave out the cost of turning the weights back into 16 bits.
          $$\frac{4\times10^9}{3.35\times10^{12}}\approx1.2\text{ ms},\qquad\frac{8\times10^9}{3.35\times10^{12}}\approx2.4\text{ ms}$$
 
-      FP8 saves 8 ms on prefill, which gives the first reply token. INT4 saves about 1.2 ms on each subsequent decode step. In this estimate, about seven decode steps repay the 8 ms, so INT4 is faster from eight reply tokens onward. FP8 can win for long prompts with short outputs, such as assigning a label to a document.
+      FP8 saves 8 ms on prefill, before the first reply token is chosen. INT4 saves about 1.2 ms on each subsequent decode step. In this estimate, about seven decode steps repay the 8 ms, so INT4 is faster from eight reply tokens onward. FP8 can win for long prompts with short outputs, such as assigning a label to a document.
     problems:
       - qz-formats-basics
       - qzp-formats-self-explain

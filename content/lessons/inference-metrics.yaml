@@ -208,7 +208,7 @@ knowledge_points:
 
       ### Throughput and each user's wait
 
-      The read took 4.8 ms on the H100 example. To illustrate how both reading and maths can set the pace, switch to a toy server and time only reply generation. Each run makes one token per user, so its duration is their ITL.
+      The H100 example gives a minimum read time of about 4.8 ms at peak bandwidth. To see how reading and maths can set the pace, switch to a toy server that times only reply generation. Each run makes one token per user, so its duration is their ITL.
 
       | $B$ | Time per run (ITL) | Each user's tokens/s | Throughput (tokens/s) |
       | --- | --- | --- | --- |

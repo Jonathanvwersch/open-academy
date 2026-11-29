@@ -66,7 +66,7 @@ knowledge_points:
 
       ### The two halves as formulas
 
-      An **autoencoder** is a network made of an encoder, which maps an input of $n$ numbers into a latent vector of $k$ numbers, and a decoder, which maps that latent vector back into $n$ numbers. When $k<n$, it is called an **undercomplete autoencoder**, because the narrower middle prevents simply copying every input straight through. (Other variants can use $k\ge n$ by adding extra training constraints, though this lesson focuses on $k<n$.) Let's give each half one layer with no activation $\phi$, so each outputs its weighted sums plus biases directly, which keeps the arithmetic simple:
+      An **autoencoder** is a network made of an encoder, which maps an input of $n$ numbers into a latent vector of $k$ numbers, and a decoder, which maps that latent vector back into $n$ numbers. An **undercomplete autoencoder** has $k<n$, so it has too few entries to give every input number its own slot. Other variants can use $k\ge n$ and add training constraints. Give each half one layer with no activation $\phi$, so each outputs its weighted sums plus biases directly:
 
       $$z=W_ex+b_e$$
 
@@ -195,7 +195,7 @@ knowledge_points:
       4. **Square and add.** Squaring stops the two misses cancelling.
          $$E=(-0.2)^2+0.2^2+0^2+0^2=0.08$$
 
-      The stripe image had $E=0$, so this larger error shows that the uneven image fits our weights' pattern less well. This is how image anomaly detection can work. Flag a picture when its reconstruction error is much higher than for the usual images.
+      The stripe image had $E=0$, so this larger error shows that the uneven image fits our weights' pattern less well. An image detector can flag a picture when its reconstruction error is much higher than the errors it sees on ordinary pictures.
     problems:
       - ae-reconstruction-basics
       - aep-recon-self-explain
