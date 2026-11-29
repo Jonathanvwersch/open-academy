@@ -421,7 +421,7 @@ exercises:
     difficulty: 3
     est_minutes: 1
     prompt: |-
-      A model evaluator wants to compare a UCB choice with a greedy choice for two models. It has their estimated rewards in `means` and exploration bonuses in `bonuses`. Complete the greedy choice with one call to `winner`, which returns the index of the highest score.
+      A model evaluator wants to compare a UCB choice with a greedy choice for two models. The Python lists `means` and `bonuses` hold their estimated rewards and exploration bonuses. Complete the greedy choice with one call to `winner`, which returns the index of the highest score.
     code: |
       def winner(scores):
           if scores[1] > scores[0]:
