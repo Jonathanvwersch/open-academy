@@ -188,6 +188,7 @@ function goalWeightedUnlocks(conceptId: string, content: ContentIndex): number {
     }
     for (const concept of content.concepts) {
       if (
+        concept.status !== 'stub' &&
         concept.prereqs.some(
           (prerequisite) => prerequisite.strength === 'hard' && prerequisite.id === current,
         )
