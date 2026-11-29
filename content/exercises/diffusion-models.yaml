@@ -249,6 +249,8 @@ exercises:
       - "running * (1 - beta_t)"
       - "(1.0 - beta_t) * running"
       - "(1 - beta_t) * running"
+      - "running - running * beta_t"
+      - "running - beta_t * running"
     solution: At each step, $\alpha_t = 1 - \beta_t$, and $\bar\alpha_t = \bar\alpha_{t-1} \cdot \alpha_t$, so we update `running = running * (1.0 - beta_t)`.
 
   - id: diff-jump-large-t
@@ -687,6 +689,14 @@ exercises:
     accept:
       - "(x - noi * eh) / sig"
       - "(x - eh * noi) / sig"
+      - "(1.0 / sig) * (x - noi * eh)"
+      - "(1 / sig) * (x - noi * eh)"
+      - "(1.0 / sig) * (x - eh * noi)"
+      - "(1 / sig) * (x - eh * noi)"
+      - "x / sig - (noi * eh) / sig"
+      - "x / sig - noi * eh / sig"
+      - "x / sig - (eh * noi) / sig"
+      - "x / sig - eh * noi / sig"
     solution: Rearranging $x_t = \sqrt{\bar\alpha_t}\, x_0 + \sqrt{1-\bar\alpha_t}\, \epsilon$ gives $\hat x_0 = (x_t - \sqrt{1-\bar\alpha_t}\,\hat\epsilon) / \sqrt{\bar\alpha_t}$, which is `(x - noi * eh) / sig`.
 
   - id: diff-rev-conceptual-1
