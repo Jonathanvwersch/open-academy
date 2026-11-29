@@ -307,6 +307,13 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, implementation, transfer]
     prereqs: [{ id: decision-trees }, { id: bias-variance }]
+    encompassings:
+      [
+        { id: descriptive-statistics, weight: 0.05 },
+        { id: loss-functions, weight: 0.01 },
+        { id: probability-basics, weight: 0.04 },
+        { id: overfitting, weight: 0.01 },
+      ]
     objectives:
       [
         {
