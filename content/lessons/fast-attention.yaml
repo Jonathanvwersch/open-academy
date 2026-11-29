@@ -12,7 +12,7 @@ recap:
 where_this_fits: |
   ### What is a fast attention kernel?
 
-  A fast attention kernel is a GPU program that computes all of attention in one go. FlashAttention is one example: it works through blocks of keys, keeping only the current scores and running totals in on-chip memory.
+  A fast attention kernel computes the attention output in a single GPU program. FlashAttention is one example: it works through blocks of keys, keeping only the current scores and running totals in on-chip memory.
 
   As GPUs for inference showed, a GPU keeps its data in a large main memory, HBM, which is slower to reach than its small on-chip memory. And as Memory-bound vs compute-bound showed, an operation doing fewer FLOPs per byte moved than the GPU's ops:byte ratio spends its time waiting on memory. Attention on a long prompt makes a score for every pair of tokens, and moving those scores through HBM makes it slow.
 knowledge_points:
@@ -71,7 +71,7 @@ knowledge_points:
 
       ### Longer prompts stay memory-bound
 
-      To find $S$, take each query's dot product with each key. Each dot product has $d_h$ terms, about one multiply and one add per term. The product $PV$ has $Td_h$ outputs with $T$ terms each, so costs about the same. Softmax needs only a few operations per score, so we leave it out of the FLOP estimate. When $T$ is much bigger than $d_h$, the tables dominate the bytes:
+      To find $S$, take each query's dot product with each key. For $T^2$ dot products with $d_h$ terms each, counting a multiply and add per term gives about $2T^2d_h$ FLOPs. The product $PV$ has $Td_h$ outputs with $T$ terms each, so costs about the same. We omit the smaller softmax cost here. When $T$ is much bigger than $d_h$, the tables dominate the bytes:
 
       $$
       \begin{aligned}
@@ -153,11 +153,11 @@ knowledge_points:
       $$
       \begin{aligned}
       \text{query block bytes}&=128\times128\times2=32{,}768 &&\text{two bytes per entry}\\
-      \text{total bytes}&\approx5\times32{,}768\approx164{,}000 &&\text{allow space for five blocks}
+      \text{total bytes}&\approx5\times32{,}768\approx164{,}000 &&\text{allow for five blocks}
       \end{aligned}
       $$
 
-      This fits. Our prompt needs eight query blocks, though the picture shows only four. Other SMs handle the other blocks and heads.
+      The five blocks hold queries, keys, values, scores and output. They fit. The 1,000 query rows fill seven 128-row blocks and part of an eighth. The picture shows only four blocks. Other SMs handle the other blocks and heads.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" aria-label="Left, HBM holds Q, K, V and O for one head, each split into four blocks of rows. Right, the on-chip memory of one SM holds query block 1, loaded once, key block 2 and value block 2, brought in one block at a time, the scores for this pair of blocks, and the running output, which is written once to block 1 of O">
@@ -356,9 +356,9 @@ knowledge_points:
       \text{total}&=0.512+4.096=4.608\text{ MB}.
       \end{aligned}$$
 
-      Bigger query blocks can reduce rereads if they still fit on chip. The $T\times T$ tables stay off HBM.
+      Bigger query blocks can reduce rereads if they still fit on chip. The kernel also avoids writing the full score and weight tables to HBM.
 
-      The matrix multiplies still cost $4T^2d_h$ FLOPs in this model. At fixed head width, doubling the prompt quadruples that work. Actual time depends on memory traffic, the hardware and how well the kernel uses it. For finite scores, subtracting the running maximum keeps every exponential at most one. The sums can still overflow or round, depending on the number format.
+      The matrix multiplies still cost $4T^2d_h$ FLOPs in this model. At fixed head width, doubling the prompt quadruples that work. Actual time depends on memory traffic, the hardware and how well the kernel uses it. For finite scores, subtracting the running maximum keeps every exponential at most one. Even when each exponential fits, a sum of many terms may still overflow in its accumulator.
     worked: |
       Let's run the four keys again, with scores $0$, $0$, $1$ and $1$ and values $1$, $3$, $2$ and $4$, this time keeping a running largest score $m$.
 

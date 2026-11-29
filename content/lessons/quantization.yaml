@@ -168,7 +168,7 @@ knowledge_points:
       1. **Find the scale.** The largest size in the group is $1.27$.
          $$s=1.27/127=0.01$$
 
-      2. **Divide and round.** We divide each weight by $s$ and round to the nearest whole number. None is outside $[-127,127]$, so clamping changes nothing.
+      2. **Divide and round.** We divide each weight by $s$ and round to the nearest whole number. None is outside $[-127,127]$, so clipping changes nothing.
          $$x/s=(127,\,-51.4,\,0.6,\,33.3)\;\Rightarrow\;q=(127,\,-51,\,1,\,33)$$
 
       3. **Dequantise.** We multiply each integer by $s$.
@@ -228,8 +228,6 @@ knowledge_points:
       - Using fewer bits for both inputs can speed up multiplication, while the running sum can keep more bits.
     explain: |
       ### Two kinds of format
-
-      Floating point and integer formats store numbers differently.
 
       A floating-point number stores a sign, an exponent and a mantissa. In binary, the exponent picks a power of two and the mantissa supplies the significant digits. For example, $1.5\times2^3=12$. More exponent bits widen the range. More mantissa bits give finer steps.
 
@@ -308,7 +306,7 @@ knowledge_points:
       </svg>
       ```
 
-      FP16 and BF16 both use 2 bytes. BF16 spends 8 bits on the exponent, like FP32, so it covers a similar range but has fewer representable values within it. FP16 spends 5 bits on the exponent, limiting its range. The one-byte FP8 format E4M3 gets its name from 4 exponent and 3 mantissa bits. These choices affect which values can be stored.
+      FP16 and BF16 both use 2 bytes. BF16 spends 8 bits on the exponent, like FP32, so it covers a similar range but has fewer representable values within it. FP16 spends 5 bits on the exponent, limiting its range. The one-byte FP8 format E4M3 gets its name from 4 exponent and 3 mantissa bits.
 
       Floating point can represent small and large numbers in the same group because each number has its own exponent. With integer codes, one large value can set the scale and leave small values rounding to zero. Finding a good scale is easier for fixed weights than for activations that change with each prompt.
 
@@ -320,7 +318,7 @@ knowledge_points:
 
       A server can choose an activation scale from the maximum magnitude in the current group of activation values, or estimate a scale in advance from activations on sample text. If a scale estimated in advance is too small for a new activation, clipping moves its rounded integer back to the nearest endpoint. FP8 formats and rounding rules can handle out-of-range values differently.
     worked: |
-      The assistant gets a prompt of 1,000 tokens and then writes a reply one token at a time, with one request at a time. Let's compare two common choices on this GPU: INT4 weight-only, which gives the smallest weights, and FP8 weight-and-activation, which gives faster maths. We round the H100 to 1,000 TFLOP/s of 16-bit maths and 2,000 TFLOP/s of FP8 maths.
+      The assistant gets a prompt of 1,000 tokens and then writes a reply one token at a time, with one request at a time. Compare INT4 weight-only for smaller weights with FP8 weights and activations for faster arithmetic. Using TFLOP/s for trillions of floating-point operations per second, round the H100 to 1,000 TFLOP/s of 16-bit maths and 2,000 TFLOP/s of FP8 maths.
 
       1. **Count the prefill maths.** For each token, the weight matrices use each weight in one multiplication and one addition. Count each floating-point operation, or FLOP. These matrix multiplies make up most of the work.
          $$2\times8\times10^9\times1000=1.6\times10^{13}\text{ FLOPs}$$
@@ -379,9 +377,9 @@ knowledge_points:
 
       ### Tests on real tasks
 
-      A similar loss can hide worse coding answers. Use the same problems for both models so their difference is measured on the same tasks. Record $+1$ if only the original solves it, $-1$ if only the quantised model solves it, or $0$ if both succeed or both fail. Each value subtracts the new model's success indicator from the original's, so its mean is the accuracy drop. For $n$ independent problems, sum the squared deviations from the mean and divide by $n-1$ to estimate variance because the data also estimated the mean. Take its square root for the standard deviation, then divide by $\sqrt{n}$ for the standard error.
+      A similar loss can hide worse answers on tasks users care about. Use the same problems for both models so their difference is measured on the same tasks. Record $+1$ if only the original solves it, $-1$ if only the quantised model solves it, or $0$ if both succeed or both fail. Score a solve as 1 and a miss as 0. Each difference subtracts the new model's score from the original's, so the mean is the accuracy drop. For $n$ independent problems, sum the squared deviations from the mean and divide by $n-1$ to estimate variance because the data also estimated the mean. Take its square root for the standard deviation, then divide by $\sqrt{n}$ for the standard error.
 
-      If both checks show only a small drop that is acceptable for the product, we ship the quantised model. If a task gets clearly worse, we can try a finer scale, such as one per row or per group, or keep some layers at 16 bits. Some layers are more sensitive to rounding. Quantise one at a time to see which hurts the score most.
+      If both drops are acceptable, we ship the quantised model. If a task gets clearly worse, we can try a finer scale, such as one per row or per group, or keep some layers at 16 bits. Some layers are more sensitive to rounding. Quantise one layer at a time to see which hurts the score most.
     worked: |
       We quantise the assistant's Llama 3 8B to INT4 and test both models. On the same held-out text, their average losses are $2.00$ and $2.08$. On 500 independently sampled maths problems, both solve 310, only the original solves 90, only INT4 solves 50, and neither solves 50. These numbers are made up for practice.
 
@@ -411,7 +409,7 @@ knowledge_points:
       - qzp-quality-luck-template
 final: qz-explain
 summary: |
-  - Quantisation maps numbers to a limited set of values. Raw weight bytes set a weights-only bandwidth ceiling; actual speed also depends on other traffic and computation.
+  - Quantisation maps numbers to a limited set of values. Weight bytes bound the speed in the weight-read model. Real waits also include other reads and maths.
   - In our symmetric INT8 scheme, divide the largest absolute weight by 127 to get the scale. Divide, round and clamp to $[-127,127]$ to store each code, then multiply by the scale to recover an approximation. An all-zero group can use scale 1.
   - Weight-only quantisation changes the weight format. Quantising both weights and activations can speed up supported multiplies while the sum of products uses a wider format.
   - We check quality by comparing the quantised and 16-bit models on held-out loss or perplexity, $e^{\text{loss}}$, and on the real tasks users care about.

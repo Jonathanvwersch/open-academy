@@ -12,7 +12,7 @@ where_this_fits: |
 
   We'll check whether the weights fit and how memory speed limits decoding for a chat assistant that runs the 8-billion-parameter model Llama 3 8B on one NVIDIA H100 SXM GPU. That tells us whether one GPU is enough and how quickly it can serve a reply.
 
-  Once a model fits, its arithmetic intensity tells us how much maths it does for each byte moved. The GPU's ops:byte ratio divides its peak operations per second by its memory bandwidth in bytes per second. Below that ratio, reading data takes longer than the arithmetic.
+  Once a model fits, its arithmetic intensity tells us how much maths it does for each byte moved. The GPU's ops:byte ratio divides its peak operations per second by the number of bytes it can read per second. Below that ratio, reading data takes longer than the arithmetic.
 knowledge_points:
   - id: gib-model-memory
     key_prereqs: [arithmetic-intensity]
@@ -34,7 +34,7 @@ knowledge_points:
       | FP8 and INT8 | 8 | 1 |
       | INT4 | 4 | 0.5 |
 
-      FP (floating-point) formats can represent fractions. BF16 and FP16 both use 2 bytes. BF16 covers a wider range, but can store fewer distinct values between 1 and 2. INT formats store whole numbers. INT4 stores two 4-bit integers in each byte. During quantization, an integer plus a scale can approximate a fractional weight.
+      FP (floating-point) formats can represent fractions. BF16 and FP16 both use 2 bytes. BF16 covers a wider range, but can store fewer distinct values between 1 and 2. INT formats store whole numbers. INT4 stores two 4-bit integers in each byte. In quantization, a stored integer times a shared scale can approximate a fractional weight.
 
       ### Memory for the weights
 
@@ -71,7 +71,7 @@ knowledge_points:
       </svg>
       ```
 
-      - All three sizes of the 8B model are under 80 GB, so it fits at each.
+      - The 8B model's weights fit in 80 GB in all three formats.
       - For the 70-billion-parameter model, compare its weights with the H100's capacity:
         $$\begin{aligned}
         \text{BF16 memory}&=70\times10^9\times2\text{ bytes}=140\text{ GB} &&\text{too large for one H100}\\
@@ -174,7 +174,7 @@ knowledge_points:
 
       $$\text{time}=\frac{\text{bytes moved}}{\text{memory bandwidth}}.$$
 
-      A kernel can read one block of weights from HBM into SRAM and reuse that block before loading the next. This saves reads even when the full model is too large for SRAM.
+      A kernel can load a block of weights into SRAM and multiply it by several token vectors. This reads the block from HBM once instead of once per token vector.
 
       Be careful not to mix up memory size and bandwidth. The 80 GB says how much fits, and the 3.35 TB/s says how fast it can be read.
     worked: |
@@ -212,7 +212,7 @@ knowledge_points:
 
       A chat model writes its reply by **decoding**. Each pass through the model makes one new token, and the next pass needs that token. To find the bottleneck, compare decode's **arithmetic intensity** $I$ with the GPU's **ops:byte ratio**. The H100's ratio is $1{,}000\times10^{12}/(3.35\times10^{12})\approx300$ FLOPs per byte. When $I$ is below that ratio, the operation is memory-bound, so memory sets its speed.
 
-      Each pass multiplies one token's vector by every weight matrix. A $(1\times k)$ vector times a $(k\times n)$ matrix costs $2kn$ FLOPs, a multiply and an add per weight. Almost all parameters sit in these matrices, so one token costs about 2 FLOPs per parameter, and nearly every weight must be read from HBM.
+      Each pass multiplies one token's vector by every weight matrix. A matrix with $k$ inputs and $n$ outputs uses about $2kn$ FLOPs per token: one multiply and one add per weight. Almost all parameters sit in these matrices, so one token costs about 2 FLOPs per parameter, and nearly every weight must be read from HBM.
 
       ### Reading time and maths time
 
@@ -273,7 +273,7 @@ knowledge_points:
       </svg>
       ```
 
-      ### Limitations
+      ### Limits of the decode estimate
 
       These speeds are upper limits. Each conversation also reads its saved keys and values, and starting each kernel takes a little time, so real systems decode more slowly.
     worked: |

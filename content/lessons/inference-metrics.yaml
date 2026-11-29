@@ -10,7 +10,7 @@ where_this_fits: |
 
   Inference means running a trained model to answer requests. Inference metrics are the numbers that say how fast it does that. They tell us how long a user waits before the reply starts, how quickly the rest appears, and how many tokens the server writes per second for all its users together.
 
-  A reply can feel slow because it takes long to start or because it then trickles in. The first wait includes reading the prompt; later gaps include choosing each next token. Serving more users at once can raise the total number of tokens sent per second while slowing each reply, so we measure both.
+  A reply can feel slow because it takes long to start or because it then trickles in. The first wait includes processing the user's input. After that, each gap includes choosing one new token. Serving more users at once can raise the total number of tokens sent per second while slowing each reply, so we measure both.
 knowledge_points:
   - id: infm-one-request
     key_prereqs: []
@@ -19,7 +19,7 @@ knowledge_points:
     tldr: |
       - A reply takes time to start and then arrives one token at a time.
       - When at least two tokens arrive, the average gap tells us how quickly the reply appears.
-      - In a trace that ends at the last token, the total wait is the first wait plus any gaps that follow.
+      - If the request finishes with the last token, the total wait is the first wait plus any gaps that follow.
     explain: |
       ### Following one request
 
@@ -64,17 +64,17 @@ knowledge_points:
 
       **End-to-end latency** is the time from sending the request to its completion. Here the last token marks completion. If the server signals that the request is done separately, that signal can arrive later. For $N\ge 2$ in this trace,
 
-      $$\text{end-to-end latency}=\text{TTFT}+(N-1)\times\text{ITL}.$$
+      $$\text{end-to-end latency}=\text{TTFT}+(N-1)\times\text{average ITL}.$
 
-      Five tokens have four gaps between them. The separate wait for the first token is TTFT. If a one-token reply completes when that token arrives, end-to-end latency equals TTFT.
+      Five tokens have four gaps between them. TTFT measures the wait before any of those gaps. If a one-token reply completes when that token arrives, end-to-end latency equals TTFT.
 
       ### Tokens per second for one user
 
-      The **post-first-token rate** is the number of later tokens divided by the elapsed time from the first to the last token. The elapsed time must be greater than zero before we can divide by it. The resulting rate is the reciprocal of average ITL in seconds. One token every 20 ms gives 50 tokens per second:
+      The **post-first-token rate** is the number of tokens after the first divided by the elapsed time from the first to the last token. The elapsed time must be greater than zero before we can divide by it. The resulting rate is the reciprocal of average ITL in seconds. One token every 20 ms gives 50 tokens per second:
 
       $$\text{tokens/s}=\frac{1}{\text{ITL}}.$$
     worked: |
-      Let's calculate TTFT, total latency, average ITL and the post-first-token rate for a longer reply. The user sends a message at 0 s. The first token arrives at 0.30 s and the 101st and last at 2.30 s.
+      Let's calculate TTFT, end-to-end latency, average ITL and the post-first-token rate for a longer reply. The user sends a message at 0 s. The first token arrives at 0.30 s and the 101st and last at 2.30 s.
 
       1. **Read off the time to first token.** It's the arrival time of the first token, measured from when the request was sent.
          $$\text{TTFT}=0.30\ \text{s}$$
@@ -241,7 +241,7 @@ knowledge_points:
 
       Sharing weight reads can raise throughput. On this server, larger batches lengthen each run, so each user waits longer between tokens. Once the maths takes most of each run, throughput can reach a plateau: doing twice as much maths takes twice as long. From 32 to 64 the run time doubles, so throughput stays at 1,600 tokens/s.
 
-      Teams pick the batch with the most throughput that still meets their targets for each user, and the smaller one if two tie.
+      For this example, pick the batch with the most throughput that meets the user's target. If two tie, choose the smaller batch to keep the shorter wait.
     worked: |
       Let's choose a batch size for the made-up server in the table. The team wants every user to see at least 40 tokens/s. Among the batch sizes that manage that, it wants the one with the most throughput.
 

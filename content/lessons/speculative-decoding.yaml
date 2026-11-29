@@ -37,7 +37,7 @@ knowledge_points:
 
       Both models use **greedy decoding** here, choosing their most probable token. In one **round**, the draft guesses $k$ tokens in sequence, then the target checks them in one pass. The last token of the reply was chosen by the previous pass but hasn't been processed as input yet, so it has no cache entry. The check processes that token plus the $k$ guesses.
 
-      At the last text position, the target predicts a token to compare with guess 1. It uses the input at each guess position to predict the following token. Its prediction after the last guess is the **bonus token** if all guesses pass. Causal attention lets each check see only its prefix. We keep guesses only up to the first mismatch, use the target's correction there, and discard all later guesses. The cache keeps only the last text token and the accepted guesses from this pass, since the correction or bonus becomes an input next round.
+      At the last confirmed token, the target predicts a token to compare with guess 1. It uses the input at each guess position to predict the following token. Its prediction after the last guess is the **bonus token** if all guesses pass. Causal attention limits each check to its prefix. We keep guesses only up to the first mismatch, use the target's correction there, and discard all later guesses. Of this pass's new cache entries, we keep the last confirmed token and the accepted guesses, since the correction or bonus becomes an input next round.
 
       Suppose the reply so far ends "The capital of France is", and the target chose "is" on its previous pass. Treat each word or punctuation mark in the draft "Paris . It is" as one token.
 
@@ -73,7 +73,7 @@ knowledge_points:
       3. **Find how many tokens survive.** The draft proposes "Paris", ".", "It", "is". Because the target agrees twice and then chooses "The", we keep two guesses and add that correction.
          $$\text{output}=\text{Paris . The}.$$
 
-      4. **Add up the time for the round.** Add four passes at the draft's rate and one check at the target's rate to get the cost of those three output tokens.
+      4. **Add up the time for the round.** Add four passes at the draft's pass time and one at the target's check time to get the cost of those three output tokens.
          $$4t_d+t\approx6.7\text{ ms}.$$
 
       5. **Compare with ordinary decoding.** Without drafting, we would need a separate target pass for each token, so we multiply its pass time by three.
@@ -144,7 +144,7 @@ knowledge_points:
 
       ### Limitations
 
-      The batch size $B$ is the number of users' requests in one pass. At $B=64$, ordinary decode processes 64 positions. Checking four guesses each processes $64\times5=320$. That's 320 FLOPs per weight byte in our model, above the GPU's ops:byte ratio of about 300. The larger check is compute-bound in this estimate, so it takes longer than the memory-bound ordinary step.
+      The batch size $B$ is the number of users' requests in one pass. At $B=64$, ordinary decode processes 64 positions. Checking four guesses needs five input positions per sequence, or $64\times5=320$ positions in total. That's 320 FLOPs per weight byte in our model, above the GPU's ops:byte ratio of about 300. The larger check is compute-bound in this estimate, so it takes longer than the memory-bound ordinary step.
     worked: |
       Let's estimate the average time per output token for the Llama 3 8B example with $\alpha=0.8$, $k=4$ and $c=0.1$.
 
@@ -185,7 +185,7 @@ knowledge_points:
 
       When our assistant samples, the target assigns each possible next token a probability. Those probabilities make up its **next-token distribution**. We want drafting to save time without changing those chances, or the assistant could give different kinds of replies.
 
-      Write $p(x)$ for the target's probability of token $x$, and $q(x)$ for the draft's, given the same text. The green part of each pair of bars is as long as the shorter bar. It shows the probability that the draft proposes that token and the target accepts it.
+      Write $p(x)$ for the target's probability of token $x$, and $q(x)$ for the draft's, given the same prefix at the position being checked. The green part of each pair of bars is as long as the shorter bar. It shows the probability that the draft proposes that token and the target accepts it.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" aria-label="Target and draft probability bars for A, B, C. A has target 0.6 and draft 0.3, B has target 0.3 and draft 0.5, C has target 0.1 and draft 0.2. Green overlaps are 0.3, 0.3, 0.1.">
@@ -209,7 +209,7 @@ knowledge_points:
 
       $$q(x)\min(1,p(x)/q(x))=\min(p(x),q(x)).$$
 
-      Add the accepted probability over all vocabulary tokens $x$ to get the overall chance of accepting a guess.
+      Add the accepted probability over all vocabulary tokens $x$ to get the overall chance of accepting a guess at this prefix.
 
       $$\alpha=\sum_x\min(p(x),q(x)).$$
 
@@ -221,7 +221,7 @@ knowledge_points:
       &=p(x).
       \end{aligned}$$
 
-      If $\alpha=1$, we never need a replacement. If all $k$ guesses pass, we draw a bonus from the target. If the draft-and-check rule gives the same token chances after every prefix, it also gives every complete reply the same chance as the target alone.
+      If $\alpha=1$, we never need a replacement. If all $k$ guesses pass, we draw the bonus from the target's distribution after the last accepted guess. If the draft-and-check rule gives the same token chances after every prefix, it also gives every complete reply the same chance as the target alone.
 
       ### How greedy checking fits this rule
 
@@ -234,9 +234,9 @@ knowledge_points:
 
       2. **Find each token's chance of being drafted and accepted.** A token must first be drafted and then accepted, so we multiply those chances. Sum the results to find acceptance, then subtract from one to find rejection.
          $$\begin{aligned}
-         (0.3\times1,0.5\times0.6,0.2\times0.5)&=(0.3,0.3,0.1) &&\text{multiply proposal and acceptance chances}\\
+         (0.3\times1,0.5\times0.6,0.2\times0.5)&=(0.3,0.3,0.1) &&\text{proposal × acceptance}\\
          \alpha&=0.3+0.3+0.1=0.7 &&\text{add accepted probabilities}\\
-         1-\alpha&=1-0.7=0.3 &&\text{find the rejection probability}
+         1-\alpha&=1-0.7=0.3 &&\text{rejection}
          \end{aligned}$$
 
       3. **Choose a replacement when a guess fails.** Take the positive target-minus-draft differences to see where acceptance fell short. Only A has any leftover. Divide by the total leftover, 0.3, so A has probability 1 given that we rejected.
@@ -313,7 +313,7 @@ final: sd-explain-final
 summary: |
   - With a separate draft model, a round costs $k$ draft passes and one target pass and gives between 1 and $k+1$ tokens.
   - With independent acceptance rate $\alpha$ and draft-to-target pass-time ratio $c$, expected tokens are $E=1+\alpha+\cdots+\alpha^k$ and speed-up is $E/(kc+1)$. Long drafts and large batches can reduce the gain.
-  - Accepting a proposal $x$ with probability $\min(1,p(x)/q(x))$ and replacing rejections from the leftover probabilities $\max(0,p-q)$ scaled to sum to one preserves the target distribution.
+  - Accepting a proposal $x$ with probability $\min(1,p(x)/q(x))$ and replacing rejections from the leftover probabilities $\max(0,p(x)-q(x))$ scaled to sum to one preserves the target distribution.
   - Guesses can come from a separate model, extra output heads, predicted internal vectors or an earlier matching phrase, and the target checks which guesses to keep, stopping at the first rejection.
 
   **Next:** The Serving LLMs lesson explores batching many users' requests on one GPU and arranging inference work to meet latency goals.

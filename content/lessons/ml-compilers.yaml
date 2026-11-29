@@ -86,7 +86,7 @@ knowledge_points:
       4. **Count what our eager model writes to HBM.** Each primitive has its own kernel here, so the exp kernel writes its 3 results, the sum kernel writes 1 number and the divide kernel writes 3. For this comparison, count writes only. In this model each intermediate write also causes a later read. The sum and divide kernels also read the exponentials back, and the divide reads the sum.
          $$3+1+3=7\text{ numbers}.$$
 
-      Only the last 3 of those numbers are the answer we want. With the whole graph recorded, the compiler can see all three primitives together. A fused kernel can run all three operations on this small row without writing intermediate results to HBM. That kernel reads the row once, keeps the exponentials on chip, adds them up there, divides, and writes only the 3 results, instead of 7.
+      Only the last 3 of those numbers are the answer we want. With the whole graph recorded, the compiler can see all three primitives together. One kernel can run all three operations on this small row without writing intermediate results to HBM. That kernel reads the row once, keeps the exponentials on chip, adds them up there, divides, and writes only the 3 results, instead of 7.
     problems:
       - mlc-record-graph-basics
       - mlcp-lower-self-explain
@@ -246,7 +246,7 @@ knowledge_points:
 
       ### Keeping every version
 
-      An **e-graph** keeps every version it finds. It sorts expressions into groups, called e-classes, where everything in a group has the same value. The arrows point from an operation to the groups for its inputs. An operation node can take any expression from each input group. Rules add nodes, or merge two groups shown to be equal, and never delete anything.
+      An **e-graph** keeps every version it finds. It sorts expressions into groups where everything in a group has the same value. The arrows point from an operation to the groups for its inputs. An operation node can take any expression from each input group. Rules add nodes, or merge two groups shown to be equal, and never delete anything.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" aria-label="An e-graph for (a times 2) divided by 2. Dashed boxes are groups of equal values. The top group holds a divide node, with arrows to a middle group and to the group holding 2. The middle group holds two nodes, a times 2 and a plus a. The times node points to the groups for a and for 2; the plus node points twice to the group for a. So the divide node stands for both (a times 2) divided by 2 and (a plus a) divided by 2">
@@ -276,7 +276,7 @@ knowledge_points:
 
       The top node stands for both versions. One operation node can stand for many versions. If a two-input operation can use any of $p$ forms for its first input and $q$ for its second, it represents $p\times q$ combinations. A group that refers to itself can stand for infinitely many forms, like $a$, $a\times1$ and $(a\times1)\times1$.
 
-      **Equality saturation** is reached when another round of applying the rules finds no new expressions or merges. A compiler may stop earlier at a size or time limit. In either case, **extraction** uses the cost model to pick the cheapest version found in the top group.
+      **Equality saturation** is reached when another round of applying the rules finds no new expressions or merges. A compiler may stop earlier at a size or time limit. In either case, **extraction** uses the cost model to pick the cheapest version found in the group for the whole expression.
     worked: |
       Let's run the e-graph on $(a\times2)\div2$ with our made-up costs: 1 for an addition, 2 for a multiplication and 4 for a division.
 
@@ -303,7 +303,7 @@ knowledge_points:
 
       The greedy compiler stopped at a cost of 5, while the e-graph found $a$, which costs nothing, because it never threw away $a\times2$.
 
-      Real compilers must follow the number format's rules for rounding and for results too large to store. In 16-bit floating point (FP16), the largest finite number is 65,504. In $(40000\times2)\div2$ rounded to FP16 after each operation, the product rounds to infinity. Dividing that by 2 still gives infinity, so replacing the calculation with $40000$ changes the result. A compiler can make changes like this only if its settings allow different numerical results. The same care applies when moving the division in attention.
+      Real compilers must follow the number format's rules for rounding and for results too large to store. In 16-bit floating point (FP16), the largest finite number is 65,504. In $(40000\times2)\div2$ rounded to FP16 after each operation, the product exceeds that limit and rounds to infinity. This is an example of overflow. Dividing that by 2 still gives infinity, so replacing the calculation with $40000$ changes the result. A compiler can make changes like this only if its settings allow different numerical results. The same care applies when moving the division in attention.
     problems:
       - mlc-egraph-basics
       - mlcp-egraph-self-explain
