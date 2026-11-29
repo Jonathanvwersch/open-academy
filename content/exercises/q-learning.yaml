@@ -27,21 +27,21 @@ exercises:
       What does the Q-table entry $Q(s,a)$ for state $s$ and action $a$ hold?
     options:
       - id: a
-        text: The reward the agent gets for that one move.
+        text: The reward the agent expects to get on that move alone.
         correct: false
         category: misunderstood_definition
         feedback: The reward of the move is only the first part. $Q(s,a)$ also counts the discounted rewards that come after it.
       - id: b
-        text: The return the agent expects from taking action $a$ in state $s$ and making the best choices afterward.
+        text: The estimated return from that move and the best choices afterward.
         correct: true
         feedback: $Q(s,a)$ is the expected return, the move's reward plus the discounted rewards that follow.
       - id: c
-        text: The probability that the agent picks action $a$ in state $s$.
+        text: The chance the agent will choose that move in this state.
         correct: false
         category: misunderstood_definition
         feedback: That is the policy $\pi(a\mid s)$. A Q-table holds values, which can be any size and sign.
       - id: d
-        text: The number of times the agent has tried action $a$ in $s$.
+        text: The number of times the agent has tried that move in this state.
         correct: false
         category: misunderstood_definition
         feedback: A Q-table stores how good each action is, not how often it was tried.
