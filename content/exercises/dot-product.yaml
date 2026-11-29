@@ -591,19 +591,19 @@ exercises:
     target_seconds: 30
     est_minutes: 2
     prompt: "Two documents have word-count vectors $(1,1)$ and $(10,10)$ for the same two words. Their cosine similarity is one. What does that establish?"
-    solution: "Both vectors point in the same direction because the second is a positive multiple of the first. Their lengths are different."
+    solution: "The two counted words occur in the same proportions. The second document has ten times as many occurrences of each word, so its vector is ten times as long."
     options:
       - {
           id: a,
-          text: "They have the same heading but different travel distances.",
+          text: "They have the same proportions for the two words but different counts.",
           correct: true,
-          feedback: "One is ten times longer, so their endpoints differ.",
+          feedback: "Each count in the second document is ten times the matching count in the first.",
         }
       - {
           id: b,
-          text: "They represent exactly the same movement.",
+          text: "They have exactly the same count for each word.",
           correct: false,
-          feedback: "Cosine similarity ignores their different lengths.",
+          feedback: "Cosine similarity ignores the size of the counts when they scale together.",
         }
       - {
           id: c,
