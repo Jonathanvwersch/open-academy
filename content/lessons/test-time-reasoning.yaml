@@ -41,6 +41,8 @@ knowledge_points:
 
       **Chain-of-thought prompting** gives the model solved examples that show the working before the final answer. Each solved example is called a **demonstration**. When the model starts its reply, these examples are part of the text it uses to predict the next token, so it can follow the same pattern on a new question.
 
+      A prompt can also ask for steps without a demonstration by appending “Let's think step by step” to the question ([Kojima et al., 2022](https://arxiv.org/abs/2205.11916)).
+
       In the demonstration, the `Working:` line shows the steps, and the `Answer:` line gives the result. A program can use the second label to find the number.
     worked: |
       Let's use a different question to show the format while leaving the 60-row question for the model to solve. The demonstration starts with 36 rows, drops 6 duplicates, and divides the remaining rows among 3 files.
