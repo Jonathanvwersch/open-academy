@@ -40,7 +40,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: In the worked example, what changes if `[[1.0], [2.0]]` is replaced by `[1.0, 2.0]`?
+    prompt: In the worked example, the inputs are `[[1.0], [2.0]]`. How would storing the same values as `[1.0, 2.0]` change their shape?
     options:
       - id: a
         text: The shape changes from `(2, 1)` to `(2,)`, removing the explicit feature-column axis.
@@ -82,8 +82,8 @@ exercises:
     est_minutes: 2
     params:
       x:
-        min: 2
-        max: 4
+        min: 4
+        max: 6
       w:
         min: 2
         max: 3
@@ -233,7 +233,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: "Fill the blank to compute the linear prediction for each one-feature row in `x`."
+    prompt: "Fill the blank with the linear prediction for each row. Use `row[0]` to read the feature."
     code: |
       def forward(x, w, b):
           return [____ for row in x]
@@ -417,7 +417,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: "Fill the blank to compute the mean squared error for any nonempty list of predictions and its matching targets."
+    prompt: "Fill the blank to compute the mean squared error for any nonempty list of predictions and its matching targets. Use one built-in function call on either input list."
     code: |
       def mse(preds, targets):
           return sum((p - y) ** 2 for p, y in zip(preds, targets)) / ____
@@ -578,7 +578,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: "Fill the blank to reset `grad_w` and `grad_b` to zero before accumulating this iteration's gradients."
+    prompt: "Fill the blank to reset `grad_w` and `grad_b` before accumulating fresh gradients. Use one assignment statement and the same spelling of zero (`0` or `0.0`) for both."
     code: |
       x, y = [1.0], [3.0]
       w, b, lr = 1.0, 0.0, 0.125
@@ -601,6 +601,22 @@ exercises:
         "grad_w = grad_b = 0",
         "grad_b = grad_w = 0.0",
         "grad_b = grad_w = 0",
+        "grad_w = grad_b = (0.0)",
+        "grad_w = grad_b = (0)",
+        "grad_b = grad_w = (0.0)",
+        "grad_b = grad_w = (0)",
+        "(grad_w, grad_b) = (0.0, 0.0)",
+        "(grad_b, grad_w) = (0.0, 0.0)",
+        "grad_w, grad_b = (0.0, 0.0)",
+        "grad_b, grad_w = (0.0, 0.0)",
+        "(grad_w, grad_b) = 0.0, 0.0",
+        "(grad_b, grad_w) = 0.0, 0.0",
+        "(grad_w, grad_b) = (0, 0)",
+        "(grad_b, grad_w) = (0, 0)",
+        "grad_w, grad_b = (0, 0)",
+        "grad_b, grad_w = (0, 0)",
+        "(grad_w, grad_b) = 0, 0",
+        "(grad_b, grad_w) = 0, 0",
       ]
     solution: "Resetting `grad_w, grad_b = 0.0, 0.0` clears the leftover slopes so this update uses only the current gradients. The new prediction is 2."
   - id: ptb-loop-template
@@ -639,7 +655,7 @@ exercises:
           id: b,
           text: "It is $-2$, because the new gradient replaces the old one.",
           correct: false,
-          feedback: "Replacement requires resetting first; `+=` adds rather than replaces.",
+          feedback: "With `+=`, the old value stays in the sum. A direct assignment such as `grad_w = -2` would replace it.",
         }
       - {
           id: c,
@@ -881,7 +897,7 @@ exercises:
         criterion: "State that the update step moves each parameter against its slope, scaled by the learning rate."
         weight: 1
         required: true
-    exemplar: "The backward step computes each parameter's loss gradient while leaving the parameters unchanged. The update step subtracts the learning rate times each gradient to move the parameters downhill."
+    exemplar: "The backward step computes each parameter's loss slope while leaving the parameters unchanged. The update step subtracts the learning rate times each slope from its parameter."
   - id: ptb-recall-update-contrast
     dimension: conceptual
     type: mc
@@ -925,14 +941,14 @@ exercises:
     prompt: "In one or two sentences, why does a training loop make new predictions on every iteration, and why does it reset gradient accumulators before computing the new gradients?"
     rubric:
       - id: fresh
-        criterion: "Explain that the last update changed the parameters, so new predictions and slopes depend on the new parameter values."
+        criterion: "Explain that predictions and slopes depend on the current parameters, which the previous update can change."
         weight: 1
         required: true
       - id: clear
         criterion: "Explain that accumulating adds to stored gradients, so resetting keeps earlier slopes out of the new update."
         weight: 1
         required: true
-    exemplar: "Each update changes the parameters, so the loop predicts with the new values and finds fresh slopes. Because accumulating adds to stored gradients, the loop resets them first to keep old slopes out of the new update."
+    exemplar: "The previous update can change the parameters, so the loop uses the current values to predict and find fresh slopes. Because accumulating adds to stored gradients, the loop resets them first to keep old slopes out of the new update."
   - id: ptb-recall-loop-contrast
     dimension: conceptual
     type: mc

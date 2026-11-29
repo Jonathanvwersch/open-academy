@@ -266,7 +266,7 @@ knowledge_points:
     key_prereqs: [gradient-descent, autodiff, loss-functions]
     title: "Repeat the update in a training loop"
     tldr: |
-      - Each update changes the parameters, so the next pass needs fresh predictions and fresh gradients.
+      - An update can change the parameters, so the next pass computes predictions and gradients from the current values.
       - Each pass predicts, computes the loss, computes fresh gradients, and updates parameters. Clear the old gradients before computing the fresh ones.
       - A model can switch to evaluation behavior and separately stop recording operations for gradients.
     explain: |

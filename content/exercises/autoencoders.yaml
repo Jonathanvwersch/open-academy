@@ -166,7 +166,7 @@ exercises:
       - id: c
         text: The latent vector, as long as possible
         correct: false
-        feedback: The latent vector is the short middle, and the output is the rebuilt input.
+        feedback: The latent vector goes into the decoder, which returns the rebuilt input.
     solution: An autoencoder is trained to rebuild its input, so the input is its own target and no labels are needed.
   - id: aep-recon-self-explain
     lesson_only: true
@@ -460,8 +460,8 @@ exercises:
       - id: c
         text: $16\times784$
         correct: false
-        feedback: That's the input batch; the encoder shrinks each row to $32$ numbers.
-    solution: Each of the $16$ rows is one image, and the encoder turns each row's $784$ numbers into $32$, giving $16\times32$.
+        feedback: This would give each row $784$ entries. The question gives a latent size of $32$.
+    solution: There is one row per image and one column per latent entry, so the shape is $16\times32$.
   - id: aep-params-vs-pixels
     dimension: conceptual
     type: numeric
@@ -533,7 +533,7 @@ exercises:
     est_minutes: 2
     prompt:
       In the worked example, which rule measures straight-line distance from $z_A=(0.8,0.2)$ to
-      $z_C=(0.5,0.6)$?
+      $z_C=(0.5,0.6)$? The bars in $|x|$ mean absolute value, the distance of $x$ from zero.
     options:
       - id: a
         text: $\sqrt{(0.5-0.8)^2+(0.6-0.2)^2}$
@@ -715,11 +715,11 @@ exercises:
         weight: 1
         required: true
       - id: bottleneck
-        criterion: Explain that a latent vector as long as the input could pass every pixel straight through, while a short one encourages the network to keep the patterns that matter for rebuilding the image.
+        criterion: Explain that a short latent vector encourages the network to keep patterns that matter for rebuilding the image.
         weight: 1
         required: true
     exemplar: The encoder turns each image into a latent vector of $256$ numbers, and the decoder rebuilds the image from that vector. Training compares the rebuilt image with the image itself, squaring and adding the pixel differences, and nudges the weights to make that error small, so the images are their own targets and need no labels. An image flattens to $64\times64\times3=12{,}288$ numbers, so the compression factor is $12{,}288/256=48$. A latent vector as long as the input could copy each pixel straight through without needing to find patterns; squeezing through $256$ numbers encourages it to keep the patterns that matter for rebuilding the image.
-    solution: The autoencoder uses each image as its own training target and learns to reconstruct it. The image has $12{,}288$ values, so $256$ entries compress by a factor of $48$ and encourage the encoder to capture shared pixel patterns.
+    solution: The encoder maps the image to $256$ numbers and the decoder uses them to rebuild the image. The input image is the target for reconstruction loss, so no labels are needed. The image has $64\times64\times3=12{,}288$ values. The length ratio is $12{,}288/256=48$, and the short vector encourages the encoder to keep patterns that help the decoder rebuild the image.
   - id: ae-recall-encode-say
     dimension: conceptual
     type: explain
@@ -750,7 +750,7 @@ exercises:
       - id: a
         text: "The values in the encoder’s weight matrix."
         correct: false
-        feedback: "The encoder shares its weights across images. It uses them to produce a different vector for each image."
+        feedback: "The encoder shares its weights across images. It applies those weights to each image to produce a latent vector. Different images can produce the same vector."
       - id: b
         text: "The values in the flattened input image."
         correct: false
@@ -777,8 +777,13 @@ exercises:
         "encoded vector",
         "encoder output",
         "output of the encoder",
+        "output from the encoder",
+        "the encoder's latent vector",
+        "the encoder’s latent vector",
+        "encoder's latent vector",
+        "encoder’s latent vector",
       ]
-    regex: "^\\s*(?:(?=\\$[\\s\\S]*\\$\\s*$)|(?=\\x60[\\s\\S]*\\x60\\s*$)|(?=\\\\\\([\\s\\S]*\\\\\\)\\s*$)|(?!\\$|\\x60|\\\\\\()(?![\\s\\S]*(?:\\$|\\x60|\\\\\\))\\s*$))(?:\\$|\\x60|\\\\\\()?\\s*(?:z|\\(\\s*z\\s*\\)|\\\\(?:mathbf|boldsymbol|vec)\\s*(?:\\{\\s*z\\s*\\}|z)|(?:(?:the|an?)\\s+)?(?:latent\\s+(?:vector|representation|code|values)|encoded\\s+(?:vector|representation|image)|encoder(?:[’\\x27]s)?\\s+output(?:\\s+vector)?|output(?:\\s+vector)?\\s+of\\s+the\\s+encoder))\\s*(?:\\$|\\x60|\\\\\\))?\\s*$"
+    regex: "^\\s*(?:(?=\\$[\\s\\S]*\\$\\s*$)|(?=\\x60[\\s\\S]*\\x60\\s*$)|(?=\\\\\\([\\s\\S]*\\\\\\)\\s*$)|(?!\\$|\\x60|\\\\\\()(?![\\s\\S]*(?:\\$|\\x60|\\\\\\))\\s*$))(?:\\$|\\x60|\\\\\\()?\\s*(?:z|\\(\\s*z\\s*\\)|\\\\(?:mathbf|boldsymbol|vec)\\s*(?:\\{\\s*z\\s*\\}|z)|(?:(?:the|an?)\\s+)?(?:latent\\s+(?:vector|representation|code|values)|encoded\\s+(?:vector|representation|image)|encoder(?:[’\\x27]s)?\\s+output(?:\\s+vector)?|encoder[’\\x27]s\\s+latent\\s+vector|output(?:\\s+vector)?\\s+(?:of|from)\\s+the\\s+encoder))\\s*(?:\\$|\\x60|\\\\\\))?\\s*$"
     solution: "The decoder reads the latent vector $z$, giving $\\hat x=W_dz+b_d$."
   - id: ae-recall-error-say
     dimension: conceptual
@@ -827,7 +832,7 @@ exercises:
     knowledge_point: ae-reconstruction
     difficulty: 1
     est_minutes: 0.5
-    prompt: "An image has two pixel values $x_1$ and $x_2$. Its reconstruction has values $\\hat x_1$ and $\\hat x_2$ in the same positions. Write the total squared reconstruction error $E$ for this image. Type `x_1`, `x_2`, `xhat_1` and `xhat_2`."
+    prompt: "An image has two pixel values $x_1$ and $x_2$. Its reconstruction has values $\\hat x_1$ and $\\hat x_2$ in the same positions. Write the total squared reconstruction error $E$ for this image. Type `x_1`, `x_2`, `xhat_1` and `xhat_2`. Use `^2` to square."
     answer: "(xhat_1-x_1)^2+(xhat_2-x_2)^2"
     variables: { "x_1": [0, 1], "x_2": [0, 1], "xhat_1": [0, 1], "xhat_2": [0, 1] }
     solution: "Square each pixel’s difference and add the results to get $(\\hat x_1-x_1)^2+(\\hat x_2-x_2)^2$."
@@ -889,17 +894,17 @@ exercises:
     knowledge_point: ae-latent-space
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, what is a point in latent space, and how can distance between points help compare images in an autoencoder trained on stripes?"
+    prompt: "An autoencoder for stripe images stores one brightness per row in its latent vector. In one or two sentences, what does a point in latent space represent, and what does a small distance between two points tell you about their images?"
     rubric:
       - id: point0
         criterion: "Explain that a point is one image’s latent vector, with one axis for each latent number."
         weight: 1
         required: true
       - id: point1
-        criterion: "Explain that in the stripe example, images with similar row brightnesses have nearby points, so distance gives a quick comparison."
+        criterion: "Explain that nearby points have similar brightnesses in their corresponding rows for this representation."
         weight: 1
         required: true
-    exemplar: "A point in latent space is one image’s latent vector, with one axis for each latent number. In the stripe autoencoder, images with similar row brightnesses have points close together, so their distance helps compare them."
+    exemplar: "A point in latent space is one image's latent vector, with one axis for each latent number. A small distance means both corresponding row brightnesses are close, because the coordinates are the row brightnesses."
   - id: ae-recall-latent-contrast
     dimension: conceptual
     type: mc
@@ -929,7 +934,7 @@ exercises:
     knowledge_point: ae-latent-space
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Two latent vectors are $(a,b)$ and $(c,d)$. Write their straight-line distance. Type `sqrt(...)` for a square root."
+    prompt: "Two latent vectors are $(a,b)$ and $(c,d)$. Write their straight-line distance. Use `^2` to square and `sqrt(...)` for a square root."
     answer: "sqrt((a-c)^2+(b-d)^2)"
     variables: { "a": [-2, 2], "b": [-2, 2], "c": [-2, 2], "d": [-2, 2] }
     solution: "Square matching-coordinate differences, add and take the square root: $\\sqrt{(a-c)^2+(b-d)^2}$."
