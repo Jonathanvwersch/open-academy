@@ -19,7 +19,7 @@ exercises:
         category: misunderstood_definition
         feedback: That is exploiting, which uses what the agent already knows.
       - id: c
-        text: To change the rewards the environment gives, so that good actions are easier to find.
+        text: To change the rewards the game gives, so that good actions are easier to find.
         correct: false
         category: misunderstood_definition
         feedback: The agent can't change the rewards. It can only choose which actions to take.
@@ -400,7 +400,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: In the worked example, why does policy Y win once the bonus is added, even though its expected return is lower?
+    prompt: In the worked example, why does policy Y win once the bonus is added, even though its estimated expected return is lower?
     options:
       - id: a
         text: Its bonus, $0.5\times0.33$, is $0.135$ more than X's, which outweighs the $0.09$ of return it gives up.

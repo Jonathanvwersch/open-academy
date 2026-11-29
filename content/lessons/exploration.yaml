@@ -8,7 +8,7 @@ recap:
 where_this_fits: |
   ### What is the exploration problem?
 
-  An agent that learns from rewards keeps choosing between two things. It can **exploit**, by taking the action that has paid best so far. Or it can **explore**, by trying another action to find out what it really pays. The exploration problem is deciding how much of each to do.
+  An agent faces two ways to choose actions. It can **exploit** by picking the action with the highest estimated average reward, or **explore** by making a choice to learn more. A random choice can still land on the action that looks best. The exploration problem is deciding how often to learn more rather than trust the current estimates.
 
   It matters because an agent only learns about the actions it takes. If it always exploits, one unlucky reward can turn it away from a good action for ever. Exploring too often means giving up chances to earn more reward from actions already known to work well.
 
@@ -19,9 +19,9 @@ knowledge_points:
     tldr: |
       - An agent learns about an action by trying it and recording its rewards.
       - One unlucky result can make a good action look poor.
-      - An agent that always trusts the current best estimate never tries that action again.
+      - An agent that always picks the action with the best average so far may never retry the one that looked bad.
     explain: |
-      ### A slot machine with two arms
+      ### A slot-machine game with two buttons
 
       Imagine one slot-machine game with two buttons, A and B. In the maths of these games each choice is called an **arm**, and a pull means pressing its button. Each pull pays a reward straight away.
 
@@ -52,26 +52,15 @@ knowledge_points:
 
       ### Exploiting and exploring
 
-      An agent that always takes the action with the best estimate is called **greedy**. Trying B again may cost a point now, but it can reveal that B pays better in the long run. That choice between using what the agent knows and finding out more is the **exploration–exploitation trade-off**.
+      An agent that always takes the action with the best estimate is called **greedy**. Pulling B instead of taking A's certain point risks earning nothing, but gives more evidence about B's average. That choice between using what the agent knows and finding out more is the **exploration–exploitation trade-off**.
 
-      Be careful not to think that trying every action once is enough exploring. One pull gives one random reward. Arm B's single $0$ said very little about its average, and a greedy agent never checks it again.
+      One pull of a button with random payouts tells you little about its average. B's single $0$ is just one outcome. A greedy agent never checks it again.
     worked: |
       Let's work out what that one unlucky pull costs the greedy agent over its next 100 pulls. Arm A always pays $1$, and arm B pays $4$ with probability $0.5$ and $0$ otherwise.
 
-      1. **Find each arm's true average.** An arm's true average is what it pays per pull in the long run, so we multiply each reward by its probability and add.
-         $$\text{A: }1\times1=1$$
-         $$\text{B: }4\times0.5+0\times0.5=2$$
-
-      2. **Find the estimates after one pull each.** Each estimate is the average of the rewards that arm has paid, and each arm has been pulled once.
-         $$\text{A: }\frac{1}{1}=1,\qquad\text{B: }\frac{0}{1}=0$$
-
-      3. **Pick the greedy arm.** The greedy agent pulls the arm with the higher estimate. It never pulls B again, so B's estimate never changes and A stays the choice.
-         $$1>0,\ \text{so it pulls A every time}$$
-
-      4. **Compare 100 pulls of each arm.** Arm A gives $1$ per pull. An agent that always pulled B would get $2$ per pull on average.
-         $$100\times1=100,\qquad 100\times2=200$$
-
-      So the greedy agent expects $100$ less reward than it could have had, all because of one unlucky pull of arm B.
+      The greedy agent's estimates are $1$ for A and $0$ for B, so it pulls A every time. An agent that instead always pulled B would get its true average of $2$ per pull.
+      $$100\times1=100\quad\text{for always A},\qquad 100\times2=200\quad\text{for always B}.$$
+      Sticking with A instead of B for all 100 pulls costs $100$ in expected reward, not something one extra pull of B could recover.
     problems:
       - xpl-trap-basics
       - xpl-trap-self-explain
@@ -84,18 +73,18 @@ knowledge_points:
     key_prereqs: [probability-basics, policies-returns]
     title: "Pick a random action some of the time"
     tldr: |
-      - Epsilon-greedy usually takes the best-looking action, but now and then picks one at random.
+      - Pick at random with probability epsilon. Otherwise pick the best-looking action.
       - The random pick can also land on the best-looking action, which adds a little to its chance.
       - Random picks give every action a chance in states the agent visits.
-      - If rules stay fixed, explore more early and use what you learn later.
+      - If rules stay fixed, random picks can become less frequent after the agent has gathered evidence.
     explain: |
       ### Explore at random, now and then
 
-      The greedy agent got stuck because it never pulled arm B again. We can make it pull a random arm occasionally. With probability $\varepsilon$ (the Greek letter epsilon) it explores, picking randomly with each action equally likely. Otherwise, with probability $1-\varepsilon$, it exploits and takes the action with the best estimate. This rule is called **epsilon-greedy**, and $\varepsilon$ is the **exploration rate**, a number between $0$ and $1$ that we choose. The random pick sometimes lands on the best-looking action anyway. It still counts as exploring, because the agent ignored its estimates.
+      The greedy agent got stuck because it never pulled B again. With probability $\varepsilon$ (epsilon), let it explore by giving each action the same chance. Otherwise, it picks the best estimate and breaks ties with a fixed rule, such as preferring A. This is **epsilon-greedy**, and $\varepsilon$ is the **exploration rate**. Even picking the best action counts as exploring when it happens at random.
 
       ### The chance of each action
 
-      The tree shows the slot machine from before, with $\varepsilon=0.1$, and arm A still has the best estimate. The blue branch exploits and always pulls A. The orange branch explores and pulls A or B with equal chance.
+      In the tree, the agent explores on $0.1$ of all picks. Half of those picks go to each button, so each orange endpoint has probability $0.1\times0.5=0.05$ from the start of the tree. The blue path goes straight to A.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" aria-label="Probability tree for epsilon-greedy on the slot machine with epsilon 0.1, while arm A has the best estimate. Before each pull, the blue exploit branch, probability 0.9, pulls arm A. The orange explore branch, probability 0.1, picks an arm at random: arm A with probability 0.05 and arm B with probability 0.05. In total arm A is pulled with probability 0.95 and arm B with probability 0.05">
@@ -119,13 +108,13 @@ knowledge_points:
       </svg>
       ```
 
-      In general, with $k$ actions, the random pick splits $\varepsilon$ evenly, so each action gets $\varepsilon/k$ from it. The best-looking action also gets the whole exploit branch. So the best-looking action and each other action have probabilities
+      With $k$ actions, first choose randomly with chance $\varepsilon$, then pick a particular action with chance $1/k$. Multiply those chances. The action selected when exploiting also gets the full chance $1-\varepsilon$ of that route:
 
       $$\pi(\text{best})=1-\varepsilon+\frac{\varepsilon}{k},\qquad\pi(\text{other})=\frac{\varepsilon}{k}.$$
 
       Be careful here. It's tempting to give the best-looking action a probability of just $1-\varepsilon$. But the random pick can land on it too, which adds $\varepsilon/k$ and gives arm A $0.95$.
 
-      In a game with four tiles in a row, keep an estimate for left and right on each tile. Tile 1 is the far-left tile. Choosing left there bumps a wall, but it still counts as an action. Suppose right has the better estimate and the agent picks randomly $20\%$ of the time. Each move gets half of those random picks, but only right gets the other $80\%$ of picks.
+      To see how the rule depends on state, put a character on tile 1 at the left end of a four-tile game. It can choose left, hitting a wall and staying put, or right, moving to tile 2. Suppose right has the better estimate here and the agent chooses randomly $20\%$ of the time.
       $$
       \begin{aligned}
       \pi(\text{left}\mid\text{tile }1)&=0.2/2=0.1 &&\text{half the random picks}\\
@@ -135,24 +124,20 @@ knowledge_points:
 
       ### Choosing epsilon
 
-      With $\varepsilon=0$ the agent is greedy and can get stuck. With $\varepsilon=1$ it acts entirely at random. An exploration **schedule** sets how $\varepsilon$ changes as the agent learns. If the game rules stay fixed, start with more random picks to learn what works, then rely on those estimates more often. If the game changes, keep exploring enough to notice.
+      With $\varepsilon=0$ the agent can get stuck. With $\varepsilon=1$ it acts entirely at random. An exploration **schedule** sets how $\varepsilon$ changes during training. When rules stay fixed you can start with more random picks and lower their frequency after gathering evidence. If B's payout rule changes, occasional pulls of B can uncover a change the agent would otherwise miss.
     worked: |
-      Let's find how much reward per pull the epsilon-greedy agent can expect on the slot machine, with $\varepsilon=0.1$. Arm A pays $1$ on average and arm B pays $2$, and at first arm A has the best estimate, after the unlucky pull of B.
+      Using $\varepsilon=0.1$, compare what the agent expects to earn before and after B looks better. The true averages are $1$ for A and $2$ for B. After the unlucky first pull of B, A has the higher estimate.
 
-      1. **Find each arm's chance while A looks best.** A gets the exploit branch plus half of the random picks, and B gets the other half.
-         $$\pi(\text{A})=1-0.1+\frac{0.1}{2}=0.95$$
-         $$\pi(\text{B})=\frac{0.1}{2}=0.05$$
-
-      2. **Find the expected reward per pull.** Each arm's average reward counts in proportion to how often it's pulled, so we multiply each average by its chance and add.
+      1. **Score a pull while A looks best.** Use the tree's probabilities, $0.95$ for A and $0.05$ for B. Multiply by the true averages to see what this rule actually earns, not what the agent estimates.
          $$0.95\times1+0.05\times2=1.05$$
 
-      3. **Switch when B looks better.** B is still pulled about once in every 20 pulls while A looks best. The switch could come on the very next B pull: one $0$ and one $4$ give an estimate of $2$. More unlucky pulls could delay it, so there is no fixed waiting time. Once B looks better, the chances swap.
+      2. **Switch when B looks better.** If B pays $4$ the next time it's pulled, its estimate becomes $(0+4)/2=2$ and overtakes A. That is one possible outcome, not a fixed waiting time. Once B has the better estimate, the chances swap.
          $$\pi(\text{B})=0.95,\qquad\pi(\text{A})=0.05$$
 
-      4. **Find the expected reward per pull again.** We use the same rule with the new chances.
+      3. **Score a pull while B looks best.** Use the same true averages with the new chances.
          $$0.95\times2+0.05\times1=1.95$$
 
-      The greedy agent from before, after its unlucky pull of B, was stuck at $1$ per pull. The epsilon-greedy agent reaches $1.95$, close to the best possible $2$, and the missing $0.05$ is what it pays for still exploring on some pulls.
+      Whenever B looks best, the expected reward is $1.95$ per pull. It's $0.05$ short of always choosing B because the random choice sometimes picks A. The estimates can still change as more rewards arrive.
     problems:
       - xpl-eps-basics
       - xpl-eps-self-explain
@@ -164,19 +149,19 @@ knowledge_points:
       - xpl-eps-headlines
   - id: xpl-entropy-bonus
     key_prereqs: [policies-returns, probability-basics]
-    title: "Reward policies for keeping their options open"
+    title: "Give a higher training score to less certain choices"
     tldr: |
-      - Some agents learn their action probabilities directly, and they can pile all the probability on one action too early.
+      - If training changes the probabilities of choices, a lucky early action can become too likely.
       - Entropy measures how spread out the action probabilities are in one state.
-      - Compute entropy separately at each step's state, then average those numbers for the bonus.
+      - Average the entropy across visits and add a share of it to the score the agent trains on.
     explain: |
-      ### Agents that learn their probabilities
+      ### Learning the chances of actions
 
-      Epsilon-greedy adds random picks to a rule that uses action estimates. If the agent instead learns the action probabilities themselves from rewards, it can encourage exploration by giving higher scores to policies that keep several actions likely.
+      Epsilon-greedy uses estimated rewards plus random picks to decide what to do. Another approach adjusts the action probabilities themselves during training. For example, if A looks good, training might change its chance from half to almost certain. To keep other actions in play, include a score for how spread out those chances are.
 
-      ### How spread out a policy is
+      ### How spread out the action probabilities are
 
-      **Policy entropy** measures how spread out the action probabilities are at one state. It's largest when all actions are equally likely and zero when one is certain. For now we'll use the entropy numbers in the chart rather than calculate them. Which distribution has the most uncertainty about what the agent will do?
+      **Policy entropy** is a number that measures how hard the action is to predict in one state. It is largest when all actions are equally likely and zero when one is certain. Use the supplied scores in the chart to compare the policies.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" aria-label="Three policies over two actions A and B, drawn as blue probability bars. Probabilities 0.5 and 0.5 have entropy 0.69, the largest. Probabilities 0.9 and 0.1 have entropy 0.33. Probabilities 0.99 and 0.01 have entropy 0.06, close to 0">
@@ -190,19 +175,19 @@ knowledge_points:
 
       ### The entropy bonus
 
-      The **objective** is the score training tries to increase. An **entropy bonus** adds to that score by rewarding spread-out choices. Multiply the average policy entropy at the visited states by a weight $\beta$ and add the result to the expected return.
+      An **objective** is the score we try to raise when training. An **entropy bonus** is an extra term in that score, not a change to the game's rewards. Use $\beta$ (beta) to set how much of the average entropy to add.
 
-      $$\text{expected return}+\beta\times\text{average statewise entropy}$$
+      $$\text{expected return}+\beta\times\text{average entropy per visit}$$
 
-      For each step the agent takes, compute entropy at the state it acts from. Then average those numbers, counting a state every time the agent visits it. For example, entropy $0$ on two visits and $0.69$ on one visit gives $(0+0+0.69)/3=0.23$. This is not the entropy of all the action choices pooled together. A larger $\beta$ gives this visit-by-visit average more weight.
+      To see why it matters where a choice happens, suppose on two visits to tile 1 the policy always chooses right there. On a visit to tile 2 it gives left and right equal chances. Use the chart scores: the three visits have entropy $0$, $0$ and $0.69$, giving $(0+0+0.69)/3=0.23$. If a policy always chooses left on one tile and right on another, both entropies are zero, even if its moves are evenly split overall. Average the per-visit scores, not the moves.
     worked: |
-      Let's score two candidate policies for the slot machine. Each run is one pull, so the return is that pull's reward. Suppose every observed A pull has paid $1$ and every observed B pull has paid $0$. The candidates are X, which pulls A with chance $0.99$, and Y, which pulls A with chance $0.9$. Use $\beta=0.5$ to make the bonus easy to see.
+      Return to our slot machine and score just the next pull under each policy. Pretend we're the learner, with an estimated reward of $1$ for A and $0$ for B so far. X has chances $(0.99,0.01)$ for A and B, and Y has $(0.9,0.1)$. Use $\beta=0.5$.
 
       1. **Estimate each expected return.** Use $1$ for A and $0$ for B, the averages seen so far. These are estimates, not the machine's true average rewards.
          $$\text{X: }0.99\times1+0.01\times0=0.99$$
          $$\text{Y: }0.9\times1+0.1\times0=0.9$$
 
-      2. **Read off each policy's entropy.** These are the rounded values from the chart.
+      2. **Read off each policy's entropy.** Match X to the chart's $0.99$ and $0.01$ bars, and Y to $0.9$ and $0.1$.
          $$\text{X: }0.06,\qquad\text{Y: }0.33$$
 
       3. **Add the bonus.** Each objective is the expected return plus $\beta$ times the entropy.
@@ -217,9 +202,9 @@ knowledge_points:
       \text{bonus gained}&=0.5\times0.27=0.135 &&\text{apply the bonus weight}
       \end{aligned}
       $$
-      With the bonus, policy Y scores higher. So the agent keeps pulling arm B one time in ten, which gives it the chance to find out that B pays $4$ half the time. Training would keep adjusting the probabilities after this, but the bonus has stopped it from settling on pulling A almost every time.
+      With the bonus, Y wins this comparison. While using Y, the agent tries B on one in ten pulls on average and can eventually gather better evidence about B. The bonus favors this change; it doesn't lock the policy into Y.
 
-      Random choices alone can still struggle when the first reward needs a long, exact sequence of moves.
+      Random choices can still be slow to find rare rewards. In a puzzle that pays only after ten correct button presses in a row, occasional random presses may break the sequence more often than they uncover it.
     problems:
       - xpl-ent-basics
       - xpl-ent-self-explain
@@ -230,9 +215,9 @@ knowledge_points:
       - xpl-ent-sparse-reward
 final: xpl-explain-problem
 summary: |
-  - An agent only learns about the actions it takes. Exploiting takes the action with the best estimate, and exploring tries another one to improve its estimate. A greedy agent never explores, so one unlucky reward can trap it on a worse action for ever.
+  - An agent learns about actions by trying them. Exploiting uses the best current estimate. Exploring makes choices to gather more evidence, even if a random pick lands on the best-looking action.
   - Epsilon-greedy explores with probability $\varepsilon$ by picking an action at random. With $k$ actions, the best-looking action has probability $1-\varepsilon+\varepsilon/k$ and each other action has $\varepsilon/k$.
   - Agents often start with a large $\varepsilon$ and lower it as their estimates improve. Exploring usually costs some reward now, in exchange for better choices later.
-  - For the entropy bonus, compute entropy for the action probabilities at each step's state, then average, including repeat visits. Multiply that average by $\beta$ and add it to the score training tries to increase.
+  - For the entropy bonus, use one entropy score for each visit, including repeats. Multiply their average by $\beta$ and add it to the training objective.
 
-  **Next:** The deep Q-learning lesson trains an agent with a neural network, which explores with epsilon-greedy while it learns.
+  **Next:** See how Q-learning can keep exploring with epsilon-greedy even when the game is too big for a table.
