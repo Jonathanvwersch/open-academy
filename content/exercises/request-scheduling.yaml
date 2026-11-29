@@ -110,7 +110,7 @@ exercises:
     accept: ["True"]
     solution: "The 15-token prompt needs two blocks. The comparison includes equality, so the check prints `True`."
   - id: rs-admit-reuse
-    dimension: transfer
+    dimension: math
     type: mc
     role: practice
     difficulty: 2
@@ -402,7 +402,7 @@ exercises:
     tolerance: { abs: 0 }
     solution: "A averages 50 ms per gap and B takes 160 ms to start. C starts at 120 ms and averages 40 ms per gap, so only C passes."
   - id: rs-target-overlap
-    dimension: transfer
+    dimension: math
     type: mc
     role: practice
     difficulty: 2
@@ -448,7 +448,7 @@ exercises:
         feedback: "A smaller part can fit into the current step without doing all 80 ms of work at once."
     solution: "Process part of the prompt alongside the ongoing replies, then process the rest across later steps. This spreads out the prompt work rather than placing it all in one step."
   - id: rs-target-select
-    dimension: transfer
+    dimension: math
     type: mc
     role: practice
     difficulty: 3
@@ -719,7 +719,7 @@ exercises:
         feedback: "The remaining replies can keep running while the paused reply waits for space."
     solution: "The model stops using the paused reply's cache until that reply runs again. The server can free the whole allocation and restore or rebuild it before resuming."
   - id: rs-review-prompt
-    dimension: implementation
+    dimension: math
     type: numeric
     role: review
     difficulty: 2
@@ -729,7 +729,7 @@ exercises:
     tolerance: { abs: 0 }
     solution: "The prompt needs six blocks after rounding up. Of the eight initially free blocks, two remain."
   - id: rs-review-swap
-    dimension: implementation
+    dimension: math
     type: numeric
     role: review
     difficulty: 2
