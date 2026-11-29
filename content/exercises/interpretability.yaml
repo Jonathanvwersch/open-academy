@@ -65,7 +65,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "At a token in a code model, the head gives the two sources weights $0.25$ and $0.75$. Their write vectors in source order are $({{=4*p}},0)$ and $({{=4*q}},4)$. What is the first component of the head output?"
+    prompt: "A model predicting the next token in a line of code has a head that gives two sources weights $0.25$ and $0.75$. Their write vectors in source order are $({{=4*p}},0)$ and $({{=4*q}},4)$. What is the first component of the head output?"
     params: { p: { min: 2, max: 4 }, q: { min: 5, max: 6 } }
     answer_expr: "p+3*q"
     tolerance: { abs: 0.001 }
@@ -96,7 +96,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A head at a support-ticket token has weights $0.5$, $0.25$, and $0.25$. The matching write vectors are $(2,4)$, $(6,0)$, and $(-2,12)$. What is the second component of the head output?"
+    prompt: "While a model reads a customer support message, a head gives three source tokens weights $0.5$, $0.25$, and $0.25$. The matching write vectors are $(2,4)$, $(6,0)$, and $(-2,12)$. What is the second component of the head output?"
     answer: 5
     tolerance: { abs: 0.001 }
     solution: "The second components contribute $0.5(4)$, $0.25(0)$, and $0.25(12)$. Their sum is $5$."
@@ -120,7 +120,7 @@ exercises:
         text: "The dot product of the head output with the candidate's score vector."
         correct: true
         feedback: "Reading the head output alone isolates its contribution to this score."
-    solution: "The linear readout gives the head term when applied to the head's write alone."
+    solution: "The linear readout gives the head term when applied to the head output alone."
   - id: interp-score-self
     dimension: conceptual
     type: mc
@@ -138,7 +138,7 @@ exercises:
         correct: false
         feedback: "The dot product uses the France score vector. Attention weights were used earlier to compute the head output."
       - id: c
-        text: "The same output norm is needed so both vectors have equal length."
+        text: "The same score vector makes both vectors have equal length."
         correct: false
         feedback: "The dot product reads a score without making the vectors equal in length."
     solution: "The France score vector gives a linear readout, so it reads each term of the sum in the same way."
@@ -165,7 +165,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A toy autocomplete model has input vector $(1,2)$ and a head output of $({{=p}},-2)$ at the last token. That head is the only addition before a linear readout. The score vector for a semicolon is $(2,1)$. What is the semicolon's full logit?"
+    prompt: "A toy model predicts the next token in a line of code. At the last input token, its vector is $(1,2)$ and the head adds $({{=p}},-2)$. That head is the only addition before a linear readout. The score vector for a semicolon is $(2,1)$. What is the semicolon's full logit?"
     params: { p: { min: 3, max: 6 } }
     answer_expr: "2*(p+1)"
     tolerance: { abs: 0.001 }
@@ -176,27 +176,27 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: 'A head writes a nonzero vector just before a linear readout. For the candidate "yes", the logit read from that write alone is zero. Which conclusion follows?'
+    prompt: 'A head adds a nonzero vector just before a linear readout. For the candidate "yes", the logit read from the head output alone is zero. Which conclusion follows?'
     options:
       - id: a
         text: 'The full "yes" logit is zero.'
         correct: false
         feedback: "The input token vector can contribute to the full logit."
       - id: b
-        text: 'The write contributes zero directly to the "yes" logit.'
+        text: 'The head contributes zero directly to the "yes" logit.'
         correct: true
       - id: c
-        text: "The write contributes zero directly to every candidate's logit."
+        text: "The head contributes zero directly to every candidate's logit."
         correct: false
-        feedback: "Different candidates can read the same write with different score vectors."
-    solution: 'The dot product for "yes" is zero, which tells us only about this write''s contribution to this candidate.'
+        feedback: "Different candidates can read the same head output with different score vectors."
+    solution: 'The dot product for "yes" is zero, which tells us only about the head output''s contribution to this candidate.'
   - id: interp-score-transfer
     dimension: transfer
     type: numeric
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A code model has input vector $(2,1)$ and one head adds $(1,-3)$ before the final linear readout. The score vector for a closing bracket is $(-2,-1)$ and for a comma it is $(1,3)$. What is the comma's full logit minus the closing bracket's full logit?"
+    prompt: "A model predicts the next token in a line of code. At the last token, the input vector is $(2,1)$ and one head adds $(1,-3)$ before the final linear readout. The score vector for a closing bracket is $(-2,-1)$ and for a comma it is $(1,3)$. What is the comma's full logit minus the closing bracket's full logit?"
     answer: 1
     tolerance: { abs: 0.001 }
     solution: "The final vector is $(3,-2)$. The comma logit is $-3$ and the bracket logit is $-4$, so the difference is $1$."
@@ -267,7 +267,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A code model adds a head output of $({{=p}},-1)$ to an input vector $(2,1)$, then applies a linear readout. Its score vectors are $(3,1)$ for the target token and $(1,1)$ for the rival. How much does the target-minus-rival logit gap fall when the head output is set to zero?"
+    prompt: "A model predicting the next token in a line of code adds a head output of $({{=p}},-1)$ to the last token's input vector $(2,1)$, then applies a linear readout. Its score vectors are $(3,1)$ for the target token and $(1,1)$ for the rival. How much does the target-minus-rival logit gap fall when the head output is set to zero?"
     params: { p: { min: 3, max: 6 } }
     answer_expr: "2*p"
     tolerance: { abs: 0.001 }
@@ -298,7 +298,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A model scores two suggested tags by dotting their score vectors with the final vector. The token starts at $(3,1)$ and a head adds $(-2,4)$. The score vectors for the target and rival tags are $(2,1)$ and $(0,2)$. What is the target-minus-rival gap after zeroing that head?"
+    prompt: "A model scores two possible labels for a customer support message by dotting their score vectors with the final token vector. The token starts at $(3,1)$ and a head adds $(-2,4)$. The score vectors for the target and rival labels are $(2,1)$ and $(0,2)$. What is the target-minus-rival gap after zeroing that head?"
     answer: 5
     tolerance: { abs: 0.001 }
     solution: "With the head zeroed, the final vector is $(3,1)$. The target and rival scores are $7$ and $2$, for a gap of $5$."
@@ -355,7 +355,7 @@ exercises:
       print(h[0] * u[0] + h[1] * u[1])
     answer: 12
     tolerance: { abs: 0.001 }
-    solution: "The code reads the head write alone. Its dot product is $(-3)(-2)+2(3)=12$."
+    solution: "The code reads the head output alone. Its dot product is $(-3)(-2)+2(3)=12$."
   - id: interp-review-weight-code
     dimension: implementation
     type: code_read
@@ -387,7 +387,7 @@ exercises:
     role: review
     difficulty: 3
     est_minutes: 2
-    prompt: "A retrieval model gives a target and rival logit of $7$ and $4$ on a test input. Zeroing one head changes them to $8$ and $9$, respectively. By how much does the target-minus-rival gap fall?"
+    prompt: "A model ranks documents for a search query. It gives the target and rival documents logits of $7$ and $4$, respectively. Zeroing one head changes them to $8$ and $9$, respectively. By how much does the target-minus-rival gap fall?"
     answer: 4
     tolerance: { abs: 0.001 }
     solution: "The original gap is $3$ and the ablated gap is $-1$. The drop is $3-(-1)=4$."
@@ -458,7 +458,7 @@ exercises:
         criterion: "State to take their dot product."
         weight: 1
         required: true
-    exemplar: "Use the head's write and the candidate's score vector. The dot product of these two vectors gives the head's direct contribution."
+    exemplar: "Use the head output and the candidate's score vector. The dot product of these two vectors gives the head's direct contribution."
   - id: interp-recall-score-contrast
     dimension: conceptual
     type: mc
@@ -474,7 +474,7 @@ exercises:
       - id: b
         text: "The candidate's score vector dotted with the head output"
         correct: false
-        feedback: "This dot product measures the write's direct contribution."
+        feedback: "This dot product measures the head output's direct contribution."
       - id: c
         text: "The candidate's score vector dotted with the final token vector"
         correct: false
@@ -501,14 +501,14 @@ exercises:
     prompt: "How do you run a zero ablation on a specified head's output, and what do you keep fixed compared with the original run?"
     rubric:
       - id: r1
-        criterion: "State that the head output is replaced by a zero vector of the same width."
+        criterion: "State that the head output is replaced by a zero vector with the same number of entries."
         weight: 1
         required: true
       - id: r2
         criterion: "State that the prompt and model parameters stay fixed."
         weight: 1
         required: true
-    exemplar: "Run with the same prompt and parameters, but replace the head's output with a zero vector of the same width."
+    exemplar: "Run with the same prompt and parameters, but replace the head's output with a zero vector with the same number of entries."
   - id: interp-recall-test-contrast
     dimension: conceptual
     type: mc
@@ -554,11 +554,11 @@ exercises:
         weight: 1
         required: true
       - id: r2
-        criterion: "Describe replacing the head output with a zero vector of the same width while keeping the prompt and model parameters fixed."
+        criterion: "Describe replacing the head output with a zero vector with the same number of entries while keeping the prompt and model parameters fixed."
         weight: 1
         required: true
       - id: r3
         criterion: "Explain that the head helped the target against the rival on this prompt, and that the target still beats the rival without the head's output."
         weight: 1
         required: true
-    exemplar: "Dot the head's output with the candidate's score vector to read its direct contribution. Rerun with the same prompt and parameters, replacing the head output with a zero vector of the same width. The head helped the target against the rival on this prompt, and the target still beats the rival when the head is zeroed."
+    exemplar: "Dot the head's output with the candidate's score vector to read its direct contribution. Rerun with the same prompt and parameters, replacing the head output with a zero vector with the same number of entries. The head helped the target against the rival on this prompt, and the target still beats the rival when the head is zeroed."

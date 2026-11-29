@@ -18,6 +18,24 @@ terms:
       introduced_by: [interpretability],
     }
   - {
+      id: matrix-map-linearity,
+      label: "linearity of a matrix map",
+      match: ['\blinearity of (?:a )?matrix map'],
+      introduced_by: [interpretability],
+    }
+  - {
+      id: dot-product-distributivity,
+      label: "dot-product distributivity",
+      match: ['\bdot[ -]product (?:distributivity|distributes over addition)\b'],
+      introduced_by: [interpretability],
+    }
+  - {
+      id: attention-only-transformer,
+      label: "attention-only transformer",
+      match: ['\battention[ -]only transformer'],
+      introduced_by: [interpretability],
+    }
+  - {
       id: residual-stream,
       label: "residual stream",
       match: ['\bresidual stream\b'],

@@ -340,6 +340,7 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, implementation, transfer],
       prereqs: [{ id: transformer-block }, { id: attention }],
+      encompassings: [{ id: transformer-block, weight: 0.18 }, { id: attention, weight: 0.09 }],
       objectives:
         [
           {
