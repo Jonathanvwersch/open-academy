@@ -189,9 +189,17 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, math, implementation],
       prereqs: [{ id: exploration }],
+      encompassings: [{ id: exploration, weight: 0.14 }],
       objectives:
-        [{ text: "Choose an action using an upper-confidence-bound score", dimension: math }],
-      status: stub,
+        [
+          { text: "Identify which rewards a stationary bandit reveals", dimension: conceptual },
+          { text: "Calculate an arm's sample average and UCB score", dimension: math },
+          {
+            text: "Implement UCB selection and update the chosen arm's record",
+            dimension: implementation,
+          },
+        ],
+      status: authored,
     }
   - {
       id: dynamic-programming,
