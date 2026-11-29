@@ -192,7 +192,7 @@ knowledge_points:
     explain: |
       A **run** is one attempt with a particular set of starting centres. Here's the full procedure.
 
-      1. Choose $k$ different locations from the data, for example at random. At least one point sits at each starting centre, so every group gets a point in the first round.
+      1. This starting method needs at least $k$ distinct locations in the data. Choose $k$ observed points with different locations, for example at random, and use them as centres. Each centre starts on a point, so every group gets a point in the first round.
       2. Assign each point to its nearest current centre, then move each centre to its group's mean. If assignment leaves a group empty, discard that run and try new starting centres. Otherwise repeat until the assignments match the previous round's.
       3. Repeat from other sets of starting centres and keep the result with the lowest distortion.
 
