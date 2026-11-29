@@ -13,7 +13,7 @@ where_this_fits: |
 
   A **Gaussian mixture** is a probability density formed by adding scaled Gaussian densities. The scale of each bell is its **mixture weight**, the chance of picking that bell when the model draws a value. These chances add to one.
 
-  A text model might score unrelated articles near zero and articles about the same story near four. A single bell can make middling scores look typical. A mixture can show that these scores are unusual, so we know which pairs to check by hand. We'll fit one using **expectation–maximisation (EM)**, which alternates between estimating where the scores came from and refitting the bells.
+  Suppose a text model gives each pair of articles a number that measures how similar they are. Unrelated articles might score near zero and articles about the same story near four. We want to estimate the density of those scores. A single bell can make middling scores look typical even when they are rare. To fit a mixture, we'll use **expectation–maximisation (EM)**: estimate each bell's chance of producing each score, then use those chances to refit the bells. Repeat these two steps.
 knowledge_points:
   - id: gmm-density
     key_prereqs: [gaussian-distribution]
@@ -27,13 +27,11 @@ knowledge_points:
 
       A **Gaussian mixture model** adds Gaussian densities with nonnegative weights that sum to one. Each bell is called a **component**.
 
-      We can describe how the scores arise even though the text model itself doesn't pick a bell. Imagine picking a kind of pair, such as two unrelated articles, then drawing its score from that group's bell. When we see only the score, the group it came from is a **hidden variable**.
+      In our probability model, first pick a kind of pair, such as two unrelated articles, then draw its score from that group's bell. When we see only the score, the kind of pair is a **hidden variable**.
 
       ### Two bells for document similarity
 
-      On this score scale, a negative number just means a weaker match than zero. The bell for unrelated articles has mean $0$ and weight $1/4$. The bell for the same story has mean $4$ and weight $3/4$. Both standard deviations are $1$.
-
-      The dashed curves already include the weights. At $2$, the original bells would have the same height, about $0.054$, because their centres are equally far away. The blue dashed curve shows one quarter of that height at $2$ and the orange one shows three quarters.
+      The bell for unrelated articles has mean $0$ and weight $1/4$. The bell for the same story has mean $4$ and weight $3/4$. Both standard deviations are $1$. Here's what the weighted bells look like.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" aria-label="The blue and orange dashed curves are the weighted Gaussians centred at scores 0 and 4. The solid black curve adds their heights at every score, with a taller peak near 4.">
@@ -51,7 +49,9 @@ knowledge_points:
       </svg>
       ```
 
-      Each original bell has area one, so its weighted area equals its weight. The areas add to one. A probability is the area over a range of scores. A single exact score has zero width and therefore zero probability.
+      The dashed curves already include the weights. At $2$, the original bells would have the same height, about $0.054$, because their centres are equally far away. The blue dashed curve shows one quarter of that height and the orange one shows three quarters.
+
+      Each original bell has area one, so its weighted area equals its weight. The areas add to one. Use the area over a range of scores to find the probability of that range.
 
       ### Write the mixture as a formula
 
@@ -80,7 +80,7 @@ knowledge_points:
       ]
   - id: gmm-responsibility
     key_prereqs: [bayes-rule, k-means]
-    title: Update chances using the score
+    title: Update each bell's chance
     tldr: |
       - Once you see a score, you can update the chance that each bell produced it.
       - Divide each weighted height by their total to get those updated chances.
@@ -88,21 +88,21 @@ knowledge_points:
     explain: |
       ### From a score to a component probability
 
-      An exact score has zero probability, so start with the chance that bell $k$ produced a score in a narrow interval around $x$. As that interval shrinks, the chance approaches $r_k(x)$, the **component responsibility** for bell $k$ at score $x$.
+      A single exact score has zero width, so its probability is zero. Look only at scores in a narrow interval around $x$ and ask what share of those scores came from bell $k$. As the interval shrinks, that share approaches $r_k(x)$, the **component responsibility** for bell $k$ at score $x$.
       $$r_k(x)=\frac{w_k g_k(x)}{p(x)}.$$
-      Think of $p(x)$ as the total height of the bells after weighting. To find the first bell's share, divide its weighted height by that total. You can do this for every bell, so the resulting chances add to one.
+      The chances add to one because the weighted heights in their numerators add to the common denominator $p(x)$.
 
-      Computing these chances for every score with the current bells is the **expectation step**, or **E-step**. This is the first half of **expectation–maximisation (EM)**, a fitting method that alternates between finding those chances and using them to refit the bells.
+      Finding these chances for every score is the **expectation step**, or **E-step**, of EM. In the first round, use the starting weights, centres and spreads.
 
       ### Why dividing by the total works
 
-      **Bayes' rule** tells us how to update a chance after seeing evidence. Here the evidence is that the score landed in a narrow interval around $x$. Each bell's area inside it is roughly its weighted height times the interval's width. Divide bell $k$'s area by the total area there: this is the share of scores in the interval that came from bell $k$. The widths cancel. Shrinking the interval gives the ratio above.
+      **Bayes' rule** says to divide bell $k$'s area in that interval by the total area there. Each area is roughly its weighted height times the interval's width. The widths cancel, and the approximation becomes exact in the limit.
 
-      ### One group or several chances
+      ### Pick one group or share credit
 
-      A **hard assignment** picks one group. For comparison, **k-means** tells us to pick the nearest centre, so with centres at $0$ and $4$ it puts score $1$ in group 1. We'll only use that assignment rule as a contrast. A **soft assignment** keeps a chance for each bell, even if most of the chance goes to one.
+      A **hard assignment** picks one group. **K-means** groups scores around centres by assigning each score to its nearest centre and updating the centres. Its assignment rule puts score $1$ in group 1 when the centres are $0$ and $4$. A mixture gives a **soft assignment**: it keeps a chance for each bell.
 
-      To code the division in Python, put the weighted heights for one score in a list called `parts`. Divide each entry by `sum(parts)`, the total height.
+      We'll use the same division in Python. Store the weighted heights in order in a list called `parts`. Then `sum(parts)` adds them, giving the denominator for every bell.
     worked: |
       How likely is the first bell to have produced similarity score $1$? The model starts with means $0$ and $4$, standard deviations $1$, and weights $1/4$ and $3/4$.
 
@@ -135,32 +135,34 @@ knowledge_points:
       - Divide that count by the number of scores to get the new weight.
       - Use the same shares to average scores and then squared distances from the new centre.
     explain: |
-      ### Use the chances to refit
+      ### Keep the shares fixed while refitting
 
-      The **maximisation step**, or **M-step**, refits the weights, means and variances. Freeze the E-step's responsibilities so we can compare candidate bells using the same shares.
+      The **maximisation step**, or **M-step**, refits weights, means and variances. Keep the E-step shares fixed, even as the parameters change.
 
-      Call the $i$th observed score $x_i$. If bell $k$ made it, its log score would be $\ln(w_k g_k(x_i))$: multiply the chance of picking that bell by its height at the score. We don't know the bell, so we average these possible log scores with the fixed responsibilities $r_{ik}$. Across the $N$ scores, this gives the **expected log-likelihood**, the quantity the M-step maximises:
+      Write $x_i$ for observed score $i$ and $r_{ik}=r_k(x_i)$ for bell $k$'s share of it. If we knew the bell, the density of picking that bell and drawing the score would be $w_k g_k(x_i)$. Since we don't, average the logs of these joint densities using the fixed shares. Sum over all $N$ scores to get the **expected log-likelihood**, which the M-step maximises. Step 4 shows why this helps the fit.
       $$\sum_{i=1}^{N}\sum_{k=1}^{K}r_{ik}\ln(w_k g_k(x_i)).$$
 
       ### Count each bell's share of the data
 
       The **effective count** $C_k$ is how many scores bell $k$ gets credit for after we add its responsibilities.
       $$C_k=\sum_{i=1}^N r_{ik}.$$
-      Each bell's weight contributes $C_k\ln w_k$ to the objective, with slope $C_k/w_k$. If two slopes differ, shifting a little weight toward the steeper one helps. At the best fit the slopes match, so the weights are proportional to the counts. The counts sum to $N$.
+      Splitting the log shows that only $C_k\ln w_k$ changes with weight $w_k$. If the slopes $C_k/w_k$ differ, moving weight toward the steeper one helps. So the slopes match at the best fit, making weights proportional to counts. Each score contributes one unit across the counts, so they sum to $N$.
       $$w_k^{\rm new}=\frac{C_k}{N}.$$
 
       ### Find the new centre and spread
 
-      For a bell that gets some credit, minimise the weighted sum of squared distances. Its slope is twice the sum of the weighted deviations from the scores. At zero slope, the positive and negative deviations balance, giving the weighted mean.
+      At fixed variance, the centre appears only in the Gaussian exponent. Maximising the expected log-likelihood therefore means minimising the weighted squared distances. The slope in $\mu_k$ is $2\sum_i r_{ik}(\mu_k-x_i)$. Set it to zero to get the weighted mean:
       $$\mu_k^{\rm new}=\frac{\sum_{i=1}^N r_{ik}x_i}{C_k}.$$
-      Equal positive responsibilities give the ordinary mean. Keep the new centre fixed and call the variance $v=\sigma_k^2$. Write $S$ for the weighted sum of squared distances from the new centre. In the Gaussian log terms, the height factor contributes $-C_k\ln(v)/2$ and the distance penalty contributes $-S/(2v)$. Their slopes balance when $C_k/v=S/v^2$, so the new variance is
+      Equal positive shares give the ordinary mean. Now fix the new centre. Let $v=\sigma_k^2$ and let $S$ be the weighted sum of squared distances. Taking logs turns the Gaussian's $1/\sqrt v$ into $-\ln(v)/2$. The exponent supplies the other term. Together the terms that depend on $v$ are
+      $$-\frac{C_k\ln v}{2}-\frac{S}{2v}.$$
+      Set their total slope in $v$ to zero: $-C_k/(2v)+S/(2v^2)=0$. Solving gives
       $$(\sigma_k^2)^{\rm new}=\frac{\sum_{i=1}^N r_{ik}(x_i-\mu_k^{\rm new})^2}{C_k}.$$
 
-      The balance uses the full count, with no need to subtract one. If the update gives zero variance, as with identical scores, stop before the next E-step.
+      The likelihood calculation gives the full count in the denominator. If the variance becomes zero, stop: a Gaussian density needs positive variance.
 
-      In Python, take a bell's column of E-step probabilities as `shares`. Loop with `for score, share in zip(scores, shares):` so each score uses its own share.
+      In Python, put one bell's responsibilities in a list called `shares`, in score order. The function `zip(scores, shares)` pairs each score with its share.
     worked: |
-      Let's fit two independent similarity scores, $0$ and $4$. For this example, start the bells at those scores with equal weights so that each starts out favoured at its own centre. To get simple responsibilities, choose the variance so the farther bell is one third as high. Its squared distance is $16$, so a variance of $8/\ln 3$ makes its exponent $-\ln 3$. The nearer bell has exponent zero. Bell 1 gets responsibilities $3/4$ at $0$ and $1/4$ at $4$.
+      Let's fit two independent similarity scores, $0$ and $4$. Keep the centres from the previous example but start with equal weights and variance $8/\ln 3$. At score $0$, bell 1 is at its peak and bell 2 is four units away. Its exponent is $-16/(2(8/\ln 3))=-\ln 3$, so its height is a third of bell 1's. The shares are $1/(1+1/3)=3/4$ and $1/4$. At score $4$ the bells swap roles.
 
       1. **Add the shares.** We need the effective count to see how much of the data this bell explains.
          $$C_1=\tfrac34+\tfrac14=1.$$
@@ -195,7 +197,7 @@ knowledge_points:
     explain: |
       ### Repeat two updates
 
-      Before fitting, check that the smallest and largest scores differ. A single score or several identical scores give zero variance in the refit. Start with guesses for the centres, positive variances and positive weights that add to one.
+      If the smallest and largest scores are equal, don't start: the first refit would give zero variance. Otherwise, guess the centres, positive variances and positive weights that add to one.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 116" aria-label="The E-step finds responsibilities and passes them to the M-step, which refits the bells. The next E-step uses those updated parameters.">
@@ -212,23 +214,21 @@ knowledge_points:
 
       ### Check whether the fit improves
 
-      Use the expected log-likelihood to choose the next parameters and the **observed-data log-likelihood** $\ell$ to judge the whole fit. We know each independent score $x_i$, so take the natural log of its total mixture height $p(x_i)$ without guessing its bell. Add the logs for the $N$ scores.
+      The M-step averages the possible log densities using the old shares. To judge the whole model, instead add the bell contributions first and then take the log. Summing these logs across the $N$ independent scores gives the **observed-data log-likelihood** $\ell$:
       $$\ell=\sum_{i=1}^{N}\ln p(x_i).$$
-      In Python, if `log_heights` holds one such log per score, the fit scores `sum(log_heights)`.
+      ### Why log-likelihood doesn't fall
 
-      ### Why the score doesn't fall
-
-      Divide each candidate weighted height by its fixed responsibility. Averaging these ratios by responsibility cancels the division and gives $p(x_i)$. The log of an average is at least the average of the logs. Add these average logs across scores to get a **lower bound** on $\ell$:
+      For any proposed model, divide each weighted height $w_k g_k(x_i)$ by its old share $r_{ik}$. Multiply each ratio by that same share and add: the shares cancel, leaving $p(x_i)$. The log curve bends down, so the log of a weighted average is at least the weighted average of the logs (Jensen's inequality). Sum the latter over scores to get a **lower bound** on $\ell$:
       $$\sum_{i=1}^{N}\sum_{k=1}^{K}r_{ik}\ln\frac{w_k g_k(x_i)}{r_{ik}}.$$
-      Before the refit, the E-step formula makes each ratio at $x_i$ equal $p(x_i)$, so the bound equals $\ell$. Split the log of the ratio: the bound is the expected log-likelihood plus the sum of the terms $-r_{ik}\ln r_{ik}$. Those terms stay fixed in the M-step. Maximising the expected log-likelihood cannot lower the bound, so the new score cannot fall.
+      Before refitting, the E-step makes all the ratios at $x_i$ equal to $p(x_i)$, so the bound equals $\ell$. The bound adds terms $-r_{ik}\ln r_{ik}$ to the expected log-likelihood. Those terms stay fixed. An exact M-step can only raise or keep the bound, and the new $\ell$ is still at least that bound.
 
       This assumes exact responsibilities and a refit that maximises the expected log-likelihood within the model. Stop when the gain in one round falls below a small cutoff you choose.
 
       ### Limitations
 
-      A run can stop at a fit that small changes to its parameters can't improve. The **global maximum**, if one exists, is the best score across all allowed parameter settings. Try several starting guesses and compare their final scores.
+      A run can stop where small changes don't help, even if other parameters give a higher log-likelihood. Try several starting guesses and compare their final log-likelihoods. A **global maximum** is the highest possible log-likelihood, but there may be no finite highest value.
 
-      A shrinking bell can crowd around one observation. Halving its standard deviation doubles its peak without changing its area. If other bells give the remaining scores fixed positive heights, the likelihood can grow without bound. Try restarting the shrinking bell at a random score with a wider spread, such as the standard deviation of all the scores. That prevents an immediate spike. A restart is outside EM, so the score may drop.
+      A bell centred on one observed score gets taller and narrower as its standard deviation shrinks. Halving it doubles the peak. If other bells give the remaining scores fixed positive heights, the likelihood can grow without bound. To restart, choose a random observed score as the centre and reset the bell's standard deviation to the standard deviation of all the scores. This is outside EM, so log-likelihood may drop.
     worked: |
       Let's check the two-score refit at scores $0$ and $4$. The starting bells had equal weights, centres $0$ and $4$, and variance $8/\ln 3$. They now have equal weights, centres $1$ and $3$, and variance $3$. Both models are symmetric about score $2$, so within each model the two observed scores have the same density.
 
@@ -243,7 +243,9 @@ knowledge_points:
 
       The new bells put more density at the two scores. We can now use those bells to start another E-step.
 
-      Here's the same E-step and M-step in Python. Since the starting bells have the same spread, we can drop their common height factor in the E-step: it cancels when we divide by the total. A list comprehension makes one entry per bell, and `zip` pairs each score with its responsibility.
+      Here's the parameter update in Python. Equal starting spreads give a common height factor in the numerator and denominator of each responsibility, so it cancels.
+
+      Square brackets store a list. In `[part / total for part in parts]`, the expression before `for` makes one entry per item. Use `append` to add a row, `sum` to add a list's values, and `zip` to pair two lists in order. The expression `range(len(centres))` visits each bell's index, starting at zero. The call to `round` rounds only the printed numbers.
 
       ```python
       scores = [0, 4]
@@ -288,4 +290,4 @@ summary: |
   - An M-step uses the responsibilities as fractional counts and weights to update the mixture weights, means and variances.
   - Calculating the responsibilities exactly and maximising the M-step objective cannot lower the observed-data log-likelihood, but the fit can depend on the starting guess.
 
-  **Next:** In Python, run one E-step and one M-step on the two example scores. Compare the log-likelihood before and after the refit, and check that your results match the worked example.
+  **Next:** Change the starting variance in the Python example to $3$ and run it again. Compare the new centres with the ones in the worked example.
