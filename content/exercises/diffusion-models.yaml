@@ -187,7 +187,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 3
-    prompt: A two-step diffusion noise schedule has variances $\beta_1 = {{= b1}}$ and $\beta_2 = {{= b2}}$. What is the cumulative signal product $\bar\alpha_2 = (1 - \beta_1)(1 - \beta_2)$? Give an exact decimal.
+    prompt: A two-step diffusion noise schedule has variances $\beta_1 = {{= b1}}$ and $\beta_2 = {{= b2}}$. What is the cumulative signal product $\bar\alpha_2$? Give an exact decimal.
     params:
       b1: { min: 0.1, max: 0.4, step: 0.1 }
       b2: { min: 0.1, max: 0.4, step: 0.1 }
@@ -211,7 +211,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 3
-    prompt: For a single pixel value $x_0 = {{= x0}}$, suppose at step $t$ the cumulative signal product is $\bar\alpha_t = 0.64$ and the standard Gaussian noise draw is $\epsilon = {{= eps}}$. Using the closed-form jump $x_t = \sqrt{\bar\alpha_t}\, x_0 + \sqrt{1 - \bar\alpha_t}\, \epsilon$, what is $x_t$?
+    prompt: For a single pixel value $x_0 = {{= x0}}$, suppose at step $t$ the cumulative signal product is $\bar\alpha_t = 0.64$ and the standard Gaussian noise draw is $\epsilon = {{= eps}}$. What is the noisy value $x_t$ produced by the closed-form jump?
     params:
       x0: { min: -2, max: 2, step: 0.5 }
       eps: { min: -2, max: 2, step: 0.5 }
@@ -323,7 +323,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 3
-    prompt: For a 2-entry training example at step $t$, the true standard Gaussian noise vector is $\epsilon = ({{= e1}}, {{= e2}})$ and the network predicts $\hat\epsilon = ({{= p1}}, {{= p2}})$. What is the simplified diffusion loss $L_{\text{simple}} = \|\epsilon - \hat\epsilon\|^2$?
+    prompt: For a 2-entry training example at step $t$, the true standard Gaussian noise vector is $\epsilon = ({{= e1}}, {{= e2}})$ and the network predicts $\hat\epsilon = ({{= p1}}, {{= p2}})$. What is the simplified diffusion loss $L_{\text{simple}}$?
     params:
       e1: { min: -1, max: 1, step: 0.5 }
       e2: { min: -1, max: 1, step: 0.5 }
@@ -334,6 +334,10 @@ exercises:
       - "e2 != p2"
       - "abs(((e1 - p1)^2 + (e2 - p2)^2) - (abs(e1 - p1) + abs(e2 - p2))) > 0.01"
       - "abs(((e1 - p1)^2 + (e2 - p2)^2) - (((e1 - p1)^2 + (e2 - p2)^2) / 2)) > 0.01"
+      - "abs(((e1 - p1)^2 + (e2 - p2)^2) - e1) > 0.01"
+      - "abs(((e1 - p1)^2 + (e2 - p2)^2) - e2) > 0.01"
+      - "abs(((e1 - p1)^2 + (e2 - p2)^2) - p1) > 0.01"
+      - "abs(((e1 - p1)^2 + (e2 - p2)^2) - p2) > 0.01"
     answer_expr: "(e1 - p1)^2 + (e2 - p2)^2"
     tolerance: { abs: 0.001 }
     common_wrong:
@@ -351,7 +355,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: At step $t$ with cumulative signal product $\bar\alpha_t = 0.64$, a single noisy pixel is $x_t = {{= xt}}$ and the network predicts noise $\hat\epsilon = {{= eh}}$. What is the implied clean pixel estimate $\hat x_0 = (x_t - \sqrt{1 - \bar\alpha_t}\,\hat\epsilon) / \sqrt{\bar\alpha_t}$?
+    prompt: At step $t$ with cumulative signal product $\bar\alpha_t = 0.64$, a single noisy pixel is $x_t = {{= xt}}$ and the network predicts noise $\hat\epsilon = {{= eh}}$. What is the implied clean pixel estimate $\hat x_0$?
     params:
       xt: { min: -1.2, max: 1.2, step: 0.4 }
       eh: { min: -1.0, max: 1.0, step: 0.5 }
@@ -472,7 +476,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 3
-    prompt: In one reverse diffusion step on a single pixel value $x_t = {{= xt}}$, the schedule has $\beta_t = 0.36$ ($\alpha_t = 0.64$) and $\bar\alpha_t = 0.36$, and the network predicts noise $\hat\epsilon = {{= eh}}$. What is the reverse step mean $\mu_\theta(x_t, t) = \frac{1}{\sqrt{\alpha_t}}\left(x_t - \frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\,\hat\epsilon\right)$? Give an exact decimal.
+    prompt: In one reverse diffusion step on a single pixel value $x_t = {{= xt}}$, the schedule has $\beta_t = 0.36$ ($\alpha_t = 0.64$) and $\bar\alpha_t = 0.36$, and the network predicts noise $\hat\epsilon = {{= eh}}$. What is the reverse step mean $\mu_\theta(x_t, t)$? Give an exact decimal.
     params:
       xt: { min: -1.6, max: 1.6, step: 0.4 }
       eh: { min: -1.6, max: 1.6, step: 0.8 }
