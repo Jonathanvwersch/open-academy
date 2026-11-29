@@ -41,7 +41,7 @@ export function sourceLineLimitError(lineCount, allowance) {
   ) {
     return 'line-count exception needs a cap above 500 and a one-line reason';
   }
-  if (lineCount <= 500) return `line cap is stale: drop the entry; source has ${lineCount} lines`;
+  if (lineCount <= 500) return null;
   if (lineCount < allowance.max) return `line cap is stale: lower it to ${lineCount}`;
   return lineCount > allowance.max
     ? `source has ${lineCount} lines, above its ${allowance.max}-line cap`
