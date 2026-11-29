@@ -270,11 +270,23 @@ concepts:
       objectives:
         [
           {
+            text: "Distinguish zero-shot, one-shot and few-shot prompts and explain why in-context learning changes no weights",
+            dimension: conceptual,
+          },
+          {
             text: "Design a prompt that uses examples to communicate a task and output format",
             dimension: implementation,
           },
+          {
+            text: "Choose among candidate answers by comparing their token probabilities, correcting for answer length",
+            dimension: implementation,
+          },
+          {
+            text: "Identify the weaknesses of prompting in a new setting and test a prompt on held-out examples",
+            dimension: transfer,
+          },
         ],
-      status: stub,
+      status: authored,
     }
   - {
       id: retrieval-augmented-generation,

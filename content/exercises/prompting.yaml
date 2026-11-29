@@ -1,0 +1,1031 @@
+concept: prompting
+exercises:
+  - id: pr-task-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: What does it mean to prompt a pretrained language model to do a task?
+    options:
+      - id: a
+        text: Write the task into its input text so that its continuation is the answer.
+        correct: true
+        feedback: The task is specified in the text the model reads, and the model's continuation gives the answer.
+      - id: b
+        text: Train it further on labelled examples so that its weights fit the task.
+        correct: false
+        feedback: That describes further training. A prompt is only input text, and reading it changes no weights.
+      - id: c
+        text: Add a new output layer to it and train that layer on examples of the task.
+        correct: false
+        feedback: Adding and training a layer changes the model. Prompting keeps the model as it is and changes only its input.
+    solution: Prompting puts the task into the text the model reads. The model continues that text, and the continuation is the answer.
+  - id: pr-task-self-explain
+    dimension: conceptual
+    type: mc
+    role: practice
+    lesson_only: true
+    difficulty: 1
+    est_minutes: 1
+    prompt: Why does the worked example's prompt end immediately after `Sentiment:`?
+    options:
+      - id: a
+        text: So the next tokens the model predicts sit where the label belongs.
+        correct: true
+        feedback: The model continues from the end of the prompt, so ending at the label slot makes the label the next thing it writes.
+      - id: b
+        text: So the model knows the prompt is finished and can update its weights.
+        correct: false
+        feedback: Reading a prompt never updates weights. The ending decides what the model writes next.
+      - id: c
+        text: So the model reads the colon as an instruction to stop after one token.
+        correct: false
+        feedback: The colon does not set a length limit. Ending there makes a label the natural continuation.
+    solution: A base model continues text from where it stops. Ending right after `Sentiment:` puts the label slot next, so the first predicted token is the label.
+  - id: pr-task-zero-shot-identify
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: "A developer gives a base language model a prompt of two lines, `Translate English to French:` and then `cheese =>`, and lets it continue. Which description fits this prompt?"
+    options:
+      - id: a
+        text: A zero-shot prompt, with an instruction and a new input but no solved examples.
+        correct: true
+        feedback: The prompt describes the task in words and gives one input to complete, with no solved examples.
+      - id: b
+        text: A training example, with an input and target used to update the model's weights.
+        correct: false
+        feedback: Nothing here is used as a training target. The model only reads the text and continues it.
+      - id: c
+        text: A pretraining window, with tokens cut from the stream of cleaned training text.
+        correct: false
+        feedback: Pretraining windows are training data. This text is a prompt the trained model reads and continues.
+    solution: The first line is a natural-language instruction and the second is the new input. With no solved examples, it is a zero-shot prompt.
+  - id: pr-task-where-to-end
+    dimension: implementation
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "You want a base language model to give the capital city of Japan by continuing a two-line prompt. Which two lines should the prompt contain?"
+    options:
+      - id: a
+        text: "`Country: Japan` and then `Capital:`"
+        correct: true
+        feedback: The prompt ends at the empty answer slot, so the capital is the natural continuation.
+      - id: b
+        text: "`Capital:` and then `Country: Japan`"
+        correct: false
+        feedback: The model continues from the end of the text, which here is the country line. The answer slot must come last.
+      - id: c
+        text: "`Country: Japan` and then `Capital: Tokyo`"
+        correct: false
+        feedback: This prompt already contains the answer, so the model has nothing left to supply for this input.
+    solution: The model continues from where the prompt stops. Put the input first and end on the empty `Capital:` slot.
+  - id: pr-task-weights-change
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A team sends $1000$ prompts, each with a different instruction, to the same pretrained language model and reads each continuation. What happens to the model's weights over these $1000$ requests?"
+    options:
+      - id: a
+        text: They stay the same, because each prompt only changes the input the model reads.
+        correct: true
+        feedback: Reading a prompt runs the model forward. No loss is computed and no weight is updated.
+      - id: b
+        text: They change a little after each prompt, so later prompts benefit from earlier ones.
+        correct: false
+        feedback: That would require computing a loss and updating weights, which reading a prompt does not do.
+      - id: c
+        text: They are reset to new values for each instruction, so each task starts fresh.
+        correct: false
+        feedback: The same trained weights are used for every prompt. Only the input text differs.
+    solution: Prompting only changes the input. The model runs forward on each prompt with the same weights, so after $1000$ prompts its weights are unchanged.
+  - id: pr-task-greedy
+    dimension: implementation
+    type: text
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A base language model reads a prompt whose last line is `Sentiment:`. Its next-token probabilities are $0.35$ for `negative`, $0.45$ for `positive` and $0.20$ for `The`. Using greedy decoding, which token does it write next? Type the token."
+    accept:
+      - positive
+    solution: Greedy decoding takes the most probable next token. The largest probability is $0.45$, for `positive`.
+  - id: pr-task-ambiguous
+    dimension: transfer
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A software team wants a base language model to turn three bug reports into a table with columns `id` and `severity`. Their zero-shot prompt is the instruction `Summarise these bug reports:` followed by the reports. The model writes a paragraph. What is the most likely cause?"
+    options:
+      - id: a
+        text: The instruction never shows or states the table format the team wanted.
+        correct: true
+        feedback: A zero-shot prompt carries only what its words say. Nothing here specifies a table with those columns.
+      - id: b
+        text: An earlier prompt changed the model's weights towards writing paragraphs.
+        correct: false
+        feedback: Prompts don't change weights, so earlier requests can't affect this one.
+      - id: c
+        text: A zero-shot prompt can only make the model write a single line of text.
+        correct: false
+        feedback: A zero-shot prompt has no length limit of this kind. The problem is that the format was never communicated.
+    solution: Without examples, the instruction must describe everything. `Summarise` says nothing about a table or its columns, so a paragraph is a reasonable continuation.
+
+  - id: pr-few-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: What is a few-shot prompt?
+    options:
+      - id: a
+        text: A prompt with several solved examples of a task, followed by a new input to complete.
+        correct: true
+        feedback: The solved examples are demonstrations, and the model completes the new input after them.
+      - id: b
+        text: A short training run that updates the weights using a few labelled examples of a task.
+        correct: false
+        feedback: A few-shot prompt is input text. It changes no weights.
+      - id: c
+        text: A prompt that asks the model for several different answers to one input at the same time.
+        correct: false
+        feedback: The "few" counts solved examples in the prompt, not answers requested.
+    solution: A few-shot prompt places $K$ demonstrations, each a context and its correct completion, before a new context that the model completes.
+  - id: pr-few-self-explain
+    dimension: implementation
+    type: mc
+    role: practice
+    lesson_only: true
+    difficulty: 1
+    est_minutes: 1
+    prompt: Why does the worked example subtract the answer's $1$ token from the $64$-token window before counting demonstrations?
+    options:
+      - id: a
+        text: The tokens the model writes must also fit inside the context window.
+        correct: true
+        feedback: The answer is added to the input as it is written, so it needs room in the window too.
+      - id: b
+        text: The answer is copied into every demonstration before the model reads them.
+        correct: false
+        feedback: Demonstrations hold their own completions. The answer belongs to the new input only.
+      - id: c
+        text: Each answer token reserves one weight that the model must update.
+        correct: false
+        feedback: No weights are updated while prompting. The subtraction is about space in the input.
+    solution: The prompt and the generated answer must fit together, so $I+Kd+q+a\le n_{\text{ctx}}$ includes $a$.
+  - id: pr-few-count-k
+    dimension: conceptual
+    type: numeric
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: "A prompt for a language model has five lines: `Translate English to French:`, `sea otter => loutre de mer`, `peppermint => menthe poivrée`, `plush girafe => girafe peluche` and `cheese =>`. How many demonstrations $K$ does it contain?"
+    answer: 3
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: 4
+        category: misunderstood_definition
+        feedback: The last line has no completion. It is the new input the model must complete.
+      - answer: 5
+        category: misunderstood_definition
+        feedback: The instruction and the new input are not demonstrations. A demonstration is a context with its correct completion.
+    solution: Three lines pair an English context with its French completion. The first line is the instruction and `cheese =>` is the new input, so $K=3$.
+  - id: pr-few-budget-template
+    dimension: implementation
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A language model's context window holds {{= i + q + a + k*d + r }} tokens. A few-shot prompt has a {{=i}}-token instruction, demonstrations of {{=d}} tokens each and a {{=q}}-token new input, and the model's answer will take {{=a}} tokens. What is the largest whole number of demonstrations that fits?"
+    params:
+      k: { min: 2, max: 9, step: 1 }
+      d: { min: 8, max: 14, step: 2 }
+      i: { min: 6, max: 12, step: 2 }
+      q: { min: 16, max: 30, step: 2 }
+      a: { min: 1, max: 4, step: 1 }
+      r: { min: 1, max: 5, step: 1 }
+    answer_expr: k
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer_expr: floor((k*d + r + q) / d)
+        category: incorrect_reasoning
+        feedback: That leaves out the new input. The new input must fit in the window too.
+      - answer_expr: (k*d + r) / d
+        category: math_error
+        feedback: Only whole demonstrations fit. Round the quotient down.
+    solution: "Subtract everything else from the window, $ {{= i + q + a + k*d + r }}-{{=i}}-{{=q}}-{{=a}}={{= k*d + r }}$, then divide by {{=d}} and round down to get {{=k}}."
+  - id: pr-few-icl-vs-training
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A team has $50$ labelled support tickets. Plan A puts $5$ of them, with labels, into a prompt for a pretrained language model. Plan B trains that model on all $50$ with a cross-entropy loss and gradient descent. Which statement is correct?"
+    options:
+      - id: a
+        text: Only Plan B changes the weights; Plan A changes only the input the model reads.
+        correct: true
+        feedback: Gradient descent updates weights from the loss. In-context learning runs the model forward with no update.
+      - id: b
+        text: Both plans change the weights, but Plan A changes far fewer of them.
+        correct: false
+        feedback: Plan A computes no loss and no gradient, so it changes no weights at all.
+      - id: c
+        text: Only Plan A changes the weights, because its examples go through the model.
+        correct: false
+        feedback: Running examples through the model is a forward pass. Weights change only when a loss gradient is used to update them.
+    solution: Training computes a loss and moves the weights against its gradient. A few-shot prompt is only read, so Plan A is in-context learning with no weight change.
+  - id: pr-few-format
+    dimension: implementation
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "You are writing a few-shot prompt for a language model and want each answer to be a single number with nothing after it. Which change best communicates this?"
+    options:
+      - id: a
+        text: Make every demonstration's completion a single number with nothing after it.
+        correct: true
+        feedback: Demonstrations show the format, so the natural continuation copies their form.
+      - id: b
+        text: Give every demonstration a completion that explains the number in a full sentence.
+        correct: false
+        feedback: Sentences in the demonstrations encourage sentences in the answer.
+      - id: c
+        text: Move every demonstration after the new question so the model reads them last.
+        correct: false
+        feedback: The model continues from the end of the prompt, so the new question must come last.
+    solution: The model copies the pattern of the demonstrations. If each completion is just a number, a number alone is the natural continuation.
+  - id: pr-few-persist
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A language model labels reviews correctly when given a few-shot prompt. The next request sends a new review with no demonstrations. What does the model keep from the earlier prompt?"
+    options:
+      - id: a
+        text: Nothing, because no weights changed, so the demonstrations must be sent again.
+        correct: true
+        feedback: In-context learning lasts only while the demonstrations are in the input.
+      - id: b
+        text: The demonstrations' labels, which were written into its weights while it read them.
+        correct: false
+        feedback: Reading a prompt is a forward pass. Nothing is written into the weights.
+      - id: c
+        text: The task itself, but only for requests that arrive within a few minutes.
+        correct: false
+        feedback: There is no memory between separate requests. Only the current input matters.
+    solution: In-context learning uses the demonstrations in the current input with no weight update. A new prompt without them gets none of their effect.
+  - id: pr-few-sql
+    dimension: transfer
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A data team wants a pretrained language model to turn English questions about one database table into SQL queries, without any training. Which prompt design is few-shot in-context learning?"
+    options:
+      - id: a
+        text: The table's columns, three questions each followed by its SQL, then the new question and `SQL:`.
+        correct: true
+        feedback: Three demonstrations come before the new context, and the prompt ends where the SQL belongs.
+      - id: b
+        text: The table's columns, three new questions each followed by `SQL:`, and no SQL written anywhere.
+        correct: false
+        feedback: Without completions these are not demonstrations, so the prompt shows no solved examples.
+      - id: c
+        text: Three questions each followed by its SQL, used to update the weights before asking the new one.
+        correct: false
+        feedback: Updating weights is fine-tuning. In-context learning uses the examples only as input.
+    solution: A few-shot prompt gives solved examples as context and completion, then a new context ending where the answer starts. The weights stay fixed.
+
+  - id: pr-score-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: "A prompt has a known list of possible answers. How does scoring the options with a language model choose one?"
+    options:
+      - id: a
+        text: It finds the probability of each answer's tokens after the prompt and picks the most probable.
+        correct: true
+        feedback: Each candidate is scored as a continuation of the prompt, and the most probable one is chosen.
+      - id: b
+        text: It lets the model write freely and picks the option that shares the most words with the output.
+        correct: false
+        feedback: Scoring never needs free text. It asks for each listed answer's probability directly.
+      - id: c
+        text: It trains the model briefly on each option and keeps the option with the lower final loss.
+        correct: false
+        feedback: Scoring is done with fixed weights. No training happens.
+    solution: Place each candidate after the prompt, find the probability the model gives its tokens, and choose the highest-scoring answer.
+  - id: pr-score-self-explain
+    dimension: implementation
+    type: mc
+    role: practice
+    lesson_only: true
+    difficulty: 1
+    est_minutes: 1
+    prompt: Why does the worked example compare per-token scores instead of the products $0.25$ and $0.2$?
+    options:
+      - id: a
+        text: The product shrinks with each extra token, which favours the one-token answer.
+        correct: true
+        feedback: Averaging over the tokens removes the penalty that comes only from length.
+      - id: b
+        text: The logarithms are positive, so they are easier to compare than probabilities.
+        correct: false
+        feedback: Logarithms of probabilities below one are negative. The reason is the length penalty.
+      - id: c
+        text: The per-token scores of all the answers always add up to exactly one.
+        correct: false
+        feedback: Per-token scores are averages of logarithms and need not add to one.
+    solution: Every factor is at most one, so "not great" is penalised for having two tokens. The per-token score averages over tokens and picks it.
+  - id: pr-score-label-words
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: "A few-shot prompt asks a language model whether each statement is true, and the answer is chosen by scoring two label words. Which pair of label words is the better choice?"
+    options:
+      - id: a
+        text: "`True` and `False`, because their meanings fit the task."
+        correct: true
+        feedback: Labels with meaning are words the model has met in text, so they relate to the task.
+      - id: b
+        text: "`0` and `1`, because numbers are shorter than words."
+        correct: false
+        feedback: Shortness doesn't help. Arbitrary codes carry no meaning that fits the task.
+      - id: c
+        text: "`A` and `B`, because single letters are easy to compare."
+        correct: false
+        feedback: Single letters are arbitrary codes here and carry no meaning that fits the task.
+    solution: Label words with meaning, such as `True` and `False`, connect to text the model has seen. The GPT-3 paper used such names instead of 0 and 1.
+  - id: pr-score-product-template
+    dimension: implementation
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "After a prompt, a language model gives the token `not` probability {{=a/10}}. After the prompt followed by `not`, it gives the token `sure` probability {{=b/10}}. What is the probability of the two-token answer `not sure`?"
+    params:
+      a: { min: 2, max: 9, step: 1 }
+      b: { min: 2, max: 9, step: 1 }
+    answer_expr: a * b / 100
+    tolerance: { abs: 0.0001 }
+    common_wrong:
+      - answer_expr: (a + b) / 10
+        category: misunderstood_definition
+        feedback: Probabilities of tokens in a row multiply. Adding them can even give more than one.
+      - answer_expr: (a + b) / 20
+        category: misapplied_technique
+        feedback: That averages the probabilities. The probability of both tokens is their product.
+    solution: "Multiply the next-token probabilities: ${{=a/10}}\\times{{=b/10}}={{=a*b/100}}$."
+  - id: pr-score-rules-disagree
+    dimension: implementation
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A language model scores two candidate answers after a prompt. Answer A is one token with probability $0.3$. Answer B is two tokens with next-token probabilities $0.6$ and then $0.4$. Which answer has the higher product of probabilities, and which has the higher average natural log probability per token?"
+    options:
+      - id: a
+        text: A has the higher product, and B has the higher average.
+        correct: true
+        feedback: The products are $0.3$ and $0.24$, and the averages are about $-1.20$ and $-0.71$.
+      - id: b
+        text: A has the higher product, and A has the higher average.
+        correct: false
+        feedback: B's average is $(\ln0.6+\ln0.4)/2\approx-0.71$, which is above $\ln0.3\approx-1.20$.
+      - id: c
+        text: B has the higher product, and B has the higher average.
+        correct: false
+        feedback: B's product is $0.6\times0.4=0.24$, which is below $0.3$.
+      - id: d
+        text: B has the higher product, and A has the higher average.
+        correct: false
+        feedback: Both comparisons are reversed. Compute $0.24$ against $0.3$, then $-0.71$ against $-1.20$.
+    solution: "Products: $0.3$ against $0.6\\times0.4=0.24$, so A. Averages: $\\ln0.3\\approx-1.20$ against $(\\ln0.6+\\ln0.4)/2\\approx-0.71$, so B."
+  - id: pr-score-average-template
+    dimension: implementation
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A candidate answer has two tokens. After the prompt, a language model gives its first token probability {{=a/10}}, and then its second token probability {{=b/10}}. What is the answer's per-token score, the average natural logarithm of its token probabilities? Give two decimal places."
+    params:
+      a: { min: 2, max: 9, step: 1 }
+      b: { min: 2, max: 9, step: 1 }
+    constraints: ["abs(a - b) >= 3"]
+    answer_expr: (log(a/10) + log(b/10)) / 2
+    tolerance: { abs: 0.006 }
+    common_wrong:
+      - answer_expr: log(a/10) + log(b/10)
+        category: misunderstood_definition
+        feedback: That is the log of the whole product. Divide by the two tokens to get the per-token score.
+      - answer_expr: log((a + b) / 20)
+        category: math_error
+        feedback: That takes the log of the averaged probabilities. Take each token's log first, then average.
+    solution: "$s=(\\ln{{=a/10}}+\\ln{{=b/10}})/2\\approx{{=round((log(a/10)+log(b/10))/2*100)/100}}$."
+  - id: pr-score-no-fit
+    dimension: transfer
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A help desk routes tickets by scoring two label words, `billing` and `shipping`, after a few-shot prompt, and choosing the higher-scoring one. A ticket about a forgotten password arrives. What does the system output?"
+    options:
+      - id: a
+        text: Whichever of `billing` or `shipping` scores higher, because one listed option always wins.
+        correct: true
+        feedback: Scoring ranks only the listed options, so it gives one of them even when neither fits.
+      - id: b
+        text: No label at all, because neither option's probability is above one half.
+        correct: false
+        feedback: Choosing the higher score has no threshold. One of the options is always chosen.
+      - id: c
+        text: A new label written by the model, such as `password`, because neither option fits.
+        correct: false
+        feedback: Scoring never lets the model write new text. It can only choose among the listed answers.
+    solution: Option scoring compares the listed answers and returns the best one. To catch tickets that fit neither, the system would need another option or a separate check.
+  - id: pr-score-code-names
+    dimension: transfer
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A code assistant scores two possible function names after a prompt: `sort_items`, which the tokenizer splits into three tokens, and `sort`, a single token. Why could comparing the raw products of token probabilities be misleading?"
+    options:
+      - id: a
+        text: The three-token name multiplies three numbers at most one, so its length pulls it down.
+        correct: true
+        feedback: More factors at most one give a smaller product, whatever the fit. The per-token score corrects for this.
+      - id: b
+        text: The one-token name gets three times its probability, because it is shorter.
+        correct: false
+        feedback: Nothing triples a one-token answer's probability. The longer answer's product shrinks.
+      - id: c
+        text: Products are only valid for answers that are written in plain English words.
+        correct: false
+        feedback: The product rule holds for any tokens. The problem is the extra factors from extra tokens.
+    solution: Each extra token adds a factor at most one, so longer names score lower even when they fit well. Averaging log probabilities per token removes that bias.
+
+  - id: pr-limits-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: Which of these is a known weakness of few-shot prompting?
+    options:
+      - id: a
+        text: Accuracy can change when the same demonstrations are put in a different order.
+        correct: true
+        feedback: Prompting is sensitive to the order of examples, even when the examples are the same.
+      - id: b
+        text: Each prompt permanently changes the weights, so the model forgets earlier tasks.
+        correct: false
+        feedback: Prompts change no weights, so they cannot make the model forget anything.
+      - id: c
+        text: The model needs thousands of labelled examples before it can give any answer.
+        correct: false
+        feedback: Few-shot prompting uses only a handful of examples. Thousands are typical for fine-tuning.
+    solution: Results are sensitive to wording and to the order of the demonstrations, so a prompt should be tested before it is trusted.
+  - id: pr-limits-self-explain
+    dimension: conceptual
+    type: mc
+    role: practice
+    lesson_only: true
+    difficulty: 1
+    est_minutes: 1
+    prompt: Why does the worked example multiply the $500$-token prompt by $1000$ reviews?
+    options:
+      - id: a
+        text: The model reads the whole prompt again for every prediction.
+        correct: true
+        feedback: Each review needs its own run with the full prompt in front of it.
+      - id: b
+        text: The prompt grows by $500$ tokens after each review is labelled.
+        correct: false
+        feedback: The prompt stays the same size. It is the number of times it is read that grows.
+      - id: c
+        text: Each review is copied into all of the demonstrations in the prompt.
+        correct: false
+        feedback: The review appears once, as the new input. The demonstrations stay as they are.
+    solution: Every prediction is a separate run over the full prompt, so the prompt's $500$ tokens are read $1000$ times.
+  - id: pr-limits-cost-template
+    dimension: implementation
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A team labels {{=n}} customer messages with a language model. Each request contains the same {{=p}}-token few-shot prompt, demonstrations included, followed by one message of {{=m}} tokens. Ignoring the answers, how many input tokens does the model read in total?"
+    params:
+      n: { min: 100, max: 900, step: 100 }
+      p: { min: 200, max: 800, step: 100 }
+      m: { min: 20, max: 60, step: 10 }
+    answer_expr: n * (p + m)
+    tolerance: { abs: 0.5 }
+    common_wrong:
+      - answer_expr: p + n * m
+        category: misunderstood_definition
+        feedback: That counts the prompt once. The model reads the whole prompt again for every message.
+      - answer_expr: n * p
+        category: incorrect_reasoning
+        feedback: That leaves out the messages themselves, which are read too.
+    solution: "Each request reads {{=p}} + {{=m}} = {{=p+m}} tokens, and there are {{=n}} requests: ${{=n}}\\times{{=p+m}}={{=n*(p+m)}}$."
+  - id: pr-limits-same-examples
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A developer chooses $8$ labelled reviews as demonstrations for a sentiment prompt, then reports the prompt's accuracy measured on those same $8$ reviews. What is wrong with this measurement?"
+    options:
+      - id: a
+        text: The model sees their labels in the prompt, so it says little about new reviews.
+        correct: true
+        feedback: Accuracy should be measured on labelled examples kept out of the prompt, like held-out test text.
+      - id: b
+        text: Nothing, because demonstrations are the most reliable examples to test on.
+        correct: false
+        feedback: The answers are in the prompt, so this tests copying. Use labelled examples kept out of it.
+      - id: c
+        text: Accuracy should be measured on the instruction alone, with no reviews at all.
+        correct: false
+        feedback: Accuracy needs labelled inputs to check against. They just must be kept out of the prompt.
+    solution: Testing on the demonstrations is like testing on training text. Keep some labelled reviews out of the prompt and measure accuracy on those.
+  - id: pr-limits-contamination
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A pretrained language model scores very highly on a public quiz dataset in a few-shot test. Later, web pages containing those quiz questions and their answers are found in its pretraining text. Why does this matter?"
+    options:
+      - id: a
+        text: The model may have seen the answers, so the score can overstate its ability.
+        correct: true
+        feedback: Test questions that leaked into pretraining are no longer held out, so scores look better than they are.
+      - id: b
+        text: Pretraining text has no effect on few-shot scores, so it does not matter.
+        correct: false
+        feedback: The base model's knowledge comes from pretraining, so seen answers can raise the score.
+      - id: c
+        text: The few-shot test must have changed the model's weights during scoring.
+        correct: false
+        feedback: Few-shot testing changes no weights. The issue is what the model saw in pretraining.
+    solution: This is contamination. The questions were not held out, so the high score may reflect memory of the answers rather than skill on new questions.
+  - id: pr-limits-random-labels
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "In a study, a language model's few-shot demonstrations are given randomly chosen labels, yet its accuracy on new inputs stays reasonable. What does this suggest about in-context learning?"
+    options:
+      - id: a
+        text: It is unclear what the model takes from demonstrations; the input-label pairs alone don't explain it.
+        correct: true
+        feedback: If correct labels were all that mattered, random labels would ruin accuracy. They didn't.
+      - id: b
+        text: The model updated its weights to undo the random labels before answering the new inputs.
+        correct: false
+        feedback: In-context learning involves no weight updates, so nothing can be undone that way.
+      - id: c
+        text: Demonstrations have no effect on the model at all, so they can always be removed safely.
+        correct: false
+        feedback: Few-shot prompts often beat zero-shot ones, so demonstrations do have an effect.
+    solution: Reasonable accuracy with random labels shows the model is not simply learning the mapping in the demonstrations. What it uses from them is not fully understood.
+  - id: pr-limits-order-fix
+    dimension: transfer
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A code-review tool uses a few-shot prompt with $4$ demonstrations to flag risky code changes. Swapping two demonstrations drops its accuracy on held-out code changes from $80\\%$ to $65\\%$. What is the best response?"
+    options:
+      - id: a
+        text: Compare several orders on held-out examples and keep the order that does best.
+        correct: true
+        feedback: Order is a known sensitivity, so it is treated as a choice to measure.
+      - id: b
+        text: Conclude the model is broken, because example order cannot affect a prompt.
+        correct: false
+        feedback: Sensitivity to example order is a known property of prompting.
+      - id: c
+        text: Remove every demonstration, because zero-shot prompts are never sensitive.
+        correct: false
+        feedback: Prompts are also sensitive to wording, and dropping the examples loses the format they show.
+    solution: Results depend on example order, so measure several orders on labelled examples kept out of the prompt and use the best.
+  - id: pr-limits-choose
+    dimension: transfer
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A team must sort $2$ million server log lines into $4$ categories. They have $50{,}000$ labelled log lines and a pretrained model with a $2048$-token context window. Which approach fits best?"
+    options:
+      - id: a
+        text: Fine-tune on the labelled lines, since prompting re-reads the prompt for every line and usually does worse.
+        correct: true
+        feedback: With plenty of labelled data and many predictions, fine-tuning is usually the better choice.
+      - id: b
+        text: Put all $50{,}000$ labelled lines into one few-shot prompt, so the model sees every example.
+        correct: false
+        feedback: That many lines can't fit in a $2048$-token window.
+      - id: c
+        text: Use a zero-shot prompt, because labelled examples cannot improve a pretrained model.
+        correct: false
+        feedback: Labelled examples can improve it, through demonstrations or through fine-tuning.
+    solution: The context window caps the demonstrations, the prompt is re-read $2$ million times, and prompting generally performs worse than fine-tuning. With $50{,}000$ labels, fine-tune.
+
+  - id: pr-explain-prompt
+    dimension: conceptual
+    type: explain
+    role: core
+    difficulty: 3
+    est_minutes: 4
+    prompt: "A team wants a pretrained language model to label support tickets as `billing` or `technical` without any training. Explain how to build a few-shot prompt for this, how to choose the label using the model's probabilities, and one weakness they should test for."
+    rubric:
+      - id: few-shot
+        criterion: Explain that the prompt holds labelled tickets as demonstrations in one format, then the new ticket, ending where its label belongs.
+        weight: 1
+        required: true
+      - id: scoring
+        criterion: Explain that each label is scored by the probability of its tokens after the prompt, the product of next-token probabilities or the per-token score, and the higher one is chosen.
+        weight: 1
+        required: true
+      - id: weakness
+        criterion: Name one weakness, such as sensitivity to wording or example order, and say to measure accuracy on labelled tickets kept out of the prompt.
+        weight: 1
+        required: true
+      - id: no-update
+        criterion: Mention that the weights do not change, so this is in-context learning.
+        weight: 0.25
+        required: false
+    exemplar: "Write a few labelled tickets as demonstrations, each as `Ticket: ...` then `Label: billing` or `Label: technical`, and end with the new ticket followed by `Label:`. The model's weights do not change, so this is in-context learning. For each label, find the probability of its tokens after the prompt, multiplying next-token probabilities, or use the per-token score if lengths differ, and choose the higher one. Results can change with wording or the order of the demonstrations, so measure accuracy on labelled tickets kept out of the prompt."
+    solution: "Write a few labelled tickets as demonstrations, each as `Ticket: ...` then `Label: billing` or `Label: technical`, and end with the new ticket followed by `Label:`. The model's weights do not change, so this is in-context learning. For each label, find the probability of its tokens after the prompt, multiplying next-token probabilities, or use the per-token score if lengths differ, and choose the higher one. Results can change with wording or the order of the demonstrations, so measure accuracy on labelled tickets kept out of the prompt."
+
+  - id: pr-review-icl-when
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A pretrained language model completes a new example correctly after reading three demonstrations in its prompt. When does it make use of those demonstrations?"
+    options:
+      - id: a
+        text: During the forward pass, while it reads the prompt to predict the next tokens.
+        correct: true
+        feedback: In-context learning happens as the model reads its input, with no gradient step.
+      - id: b
+        text: During a backward pass, when it computes gradients from the demonstrations.
+        correct: false
+        feedback: No loss or gradient is computed during prompting, so there is no backward pass.
+      - id: c
+        text: During pretraining, when the demonstrations were added to its training text.
+        correct: false
+        feedback: The demonstrations arrive in the prompt after training. They are read at that moment.
+    solution: In-context learning occurs during the forward pass over the prompt. The weights are fixed and no gradients are computed.
+  - id: pr-review-gpt3-scale
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: "For the largest GPT-3 model on the TriviaQA quiz questions, accuracy was $64.3\\%$ zero-shot, $68.0\\%$ one-shot and $71.2\\%$ few-shot. What do these numbers show?"
+    options:
+      - id: a
+        text: Adding demonstrations to the prompt raised accuracy without any weight updates.
+        correct: true
+        feedback: The same weights were used in all three settings. Only the number of demonstrations changed.
+      - id: b
+        text: Each setting trained the model further, and more training raised accuracy.
+        correct: false
+        feedback: Zero-shot, one-shot and few-shot all use fixed weights. They differ only in the prompt.
+      - id: c
+        text: The instruction was removed in the few-shot setting, which raised accuracy.
+        correct: false
+        feedback: The difference between the settings is the number of demonstrations, not removing an instruction.
+    solution: The three settings differ only in how many demonstrations the prompt holds. Accuracy rose from $64.3\%$ to $71.2\%$ with the weights unchanged.
+  - id: pr-review-prompt-code
+    dimension: implementation
+    type: code_read
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: "This Python code builds a few-shot prompt for a language model. What does it print?"
+    code: |
+      examples = [("2 + 2", "4"), ("3 + 5", "8")]
+      lines = []
+      for question, answer in examples:
+          lines.append(f"Q: {question}\nA: {answer}")
+      lines.append("Q: 6 + 1\nA:")
+      prompt = "\n".join(lines)
+      print(len(prompt.split("\n")))
+    accept: ["6"]
+    solution: "Each demonstration adds two lines and the new input adds two more, so the prompt has $2+2+2=6$ lines. Splitting on `\\n` gives $6$ pieces."
+  - id: pr-review-score-code
+    dimension: implementation
+    type: code_read
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: "This Python code scores candidate answers for a language model's prompt. What does it print?"
+    code: |
+      from math import log
+
+      options = {"yes": [0.2], "of course": [0.5, 0.5]}
+      scores = {}
+      for answer, probs in options.items():
+          scores[answer] = sum(log(p) for p in probs) / len(probs)
+      print(max(scores, key=scores.get))
+    accept: ["of course"]
+    solution: "The per-token scores are $\\ln0.2\\approx-1.61$ for `yes` and $(\\ln0.5+\\ln0.5)/2\\approx-0.69$ for `of course`. The larger score belongs to `of course`."
+  - id: pr-review-date-format
+    dimension: transfer
+    type: mc
+    role: review
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A data pipeline asks a pretrained language model, with a zero-shot prompt, to rewrite dates such as `3 April 2024` in the form `2024-04-03`. The outputs come back in several different formats. What change is most likely to help?"
+    options:
+      - id: a
+        text: Add a few demonstrations, each a date followed by its rewrite in the exact target form.
+        correct: true
+        feedback: Demonstrations show the format, which a zero-shot instruction often cannot pin down.
+      - id: b
+        text: Send the same zero-shot prompt again for each date until the format looks right.
+        correct: false
+        feedback: Repeating the prompt doesn't add information about the format.
+      - id: c
+        text: Remove the instruction and send only the dates, so the model is less distracted.
+        correct: false
+        feedback: Without the instruction or examples, the model has no way to know the task.
+    solution: A few-shot prompt whose completions are all in `2024-04-03` form shows the format directly, so the natural continuation follows it.
+  - id: pr-review-classify-email
+    dimension: transfer
+    type: mc
+    role: review
+    difficulty: 3
+    est_minutes: 2
+    prompt: "An email tool sorts messages as `spam` or `not spam` by scoring both answers after a few-shot prompt. `spam` is one token and `not spam` is two. Every message comes out as `spam`, including obvious personal emails. What is the most likely cause?"
+    options:
+      - id: a
+        text: It compares raw products, which penalise the two-token answer for its length.
+        correct: true
+        feedback: An extra factor at most one pushes the longer answer down. The per-token score corrects for this.
+      - id: b
+        text: The prompt changed the weights towards spam after reading the demonstrations.
+        correct: false
+        feedback: Prompts change no weights. The bias comes from how the answers are compared.
+      - id: c
+        text: Scoring answers only works when every answer is exactly two tokens long.
+        correct: false
+        feedback: Scoring works for any lengths. The comparison just needs to account for length.
+    solution: Multiplying more probabilities at most one gives a smaller product, so `not spam` loses on length. Compare per-token scores instead.
+
+  - id: pr-recall-task-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: pr-task-in-prompt
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, what is a zero-shot prompt, and what happens to a language model's weights when it reads one?"
+    rubric:
+      - id: definition
+        criterion: Explain that a zero-shot prompt gives an instruction describing the task and the new input, with no solved examples.
+        weight: 1
+        required: true
+      - id: weights
+        criterion: Explain that reading the prompt changes no weights.
+        weight: 1
+        required: true
+    exemplar: "A zero-shot prompt gives an instruction describing the task and the new input, with no solved examples. The model only reads it, so its weights do not change."
+  - id: pr-recall-task-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: pr-task-in-prompt
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which of these describes a zero-shot prompt for a language model?"
+    options:
+      - id: a
+        text: An instruction and a new input, with no solved examples.
+        correct: true
+        feedback: The task is described only in words.
+      - id: b
+        text: An instruction, solved examples, then a new input.
+        correct: false
+        feedback: Solved examples make it a few-shot prompt.
+      - id: c
+        text: Cleaned text used to update the weights by next-token prediction.
+        correct: false
+        feedback: That is pretraining data, used for training.
+    solution: A zero-shot prompt describes the task in words and gives the input, with no solved examples.
+  - id: pr-recall-task-contrast2
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: pr-task-in-prompt
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "You give a base language model a task in its prompt. Where should the prompt text stop?"
+    options:
+      - id: a
+        text: Right where the answer should begin.
+        correct: true
+        feedback: The model continues from the end, so the answer comes next.
+      - id: b
+        text: Right after a sample answer to the input.
+        correct: false
+        feedback: Then the input is already answered and nothing is left to supply.
+      - id: c
+        text: Right after the instruction, before the input.
+        correct: false
+        feedback: Then the model continues the instruction and never sees the input.
+    solution: A base model continues the text from where it ends, so the prompt stops at the answer slot.
+  - id: pr-recall-few-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: pr-few-shot
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, what is in-context learning, and how does it differ from fine-tuning in what happens to the weights?"
+    rubric:
+      - id: definition
+        criterion: Explain that the model does a task by following the instruction or demonstrations in its input, while reading the prompt.
+        weight: 1
+        required: true
+      - id: weights
+        criterion: Explain that in-context learning updates no weights, while fine-tuning updates them.
+        weight: 1
+        required: true
+    exemplar: "In-context learning is when a model does a task by following the instruction or demonstrations in its prompt as it reads it. No weights change, while fine-tuning updates the weights."
+  - id: pr-recall-few-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: pr-few-shot
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which approach uses a few labelled examples of a task without changing the model's weights?"
+    options:
+      - id: a
+        text: Few-shot prompting
+        correct: true
+        feedback: The examples go into the input as demonstrations.
+      - id: b
+        text: Fine-tuning
+        correct: false
+        feedback: Fine-tuning updates the weights on labelled examples.
+      - id: c
+        text: Pretraining
+        correct: false
+        feedback: Pretraining updates the weights on large amounts of unlabelled text.
+    solution: Few-shot prompting puts labelled examples in the prompt and leaves the weights unchanged.
+  - id: pr-recall-few-formula
+    dimension: math
+    type: text
+    role: recall
+    knowledge_point: pr-few-shot
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A few-shot prompt has an instruction of $I$ tokens, $K$ demonstrations of $d$ tokens each and a new input of $q$ tokens, and the answer takes $a$ tokens. The total $I+Kd+q+a$ must be at most what quantity? Answer in words."
+    accept:
+      - context window
+      - the context window
+      - context window size
+      - context length
+      - context size
+      - n_ctx
+      - nctx
+    regex: '^\s*(?:the\s+)?(?:(?:size|length)\s+of\s+the\s+)?(?:model''?s\s+)?(?:context[ -]+(?:window|length|size)(?:[ -]+(?:size|length))?|n_?\{?ctx\}?|maximum\s+number\s+of\s+(?:input\s+)?tokens)\s*(?:\(\s*n_?\{?ctx\}?\s*\))?\s*[.]?\s*$'
+    solution: "The prompt and the answer must fit in the context window: $I+Kd+q+a\\le n_{\\text{ctx}}$."
+  - id: pr-recall-score-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: pr-score-options
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, how do you use a language model's probabilities to choose between known candidate answers, and why do longer answers need a correction?"
+    rubric:
+      - id: definition
+        criterion: Explain that each answer is scored by the probability of its tokens after the prompt, the product of next-token probabilities, and the highest is chosen.
+        weight: 1
+        required: true
+      - id: length
+        criterion: Explain that each extra token multiplies by a number at most one, so the average log probability per token is compared instead.
+        weight: 1
+        required: true
+    exemplar: "Score each answer by the product of its tokens' next-token probabilities after the prompt and pick the highest. Each extra token multiplies by a number at most one, so we compare the average log probability per token to avoid penalising long answers."
+  - id: pr-recall-score-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: pr-score-options
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which score compares candidate answers of different lengths without penalising the longer ones?"
+    options:
+      - id: a
+        text: The average natural log probability per token
+        correct: true
+        feedback: Dividing by the number of tokens removes the length penalty.
+      - id: b
+        text: The product of the tokens' probabilities
+        correct: false
+        feedback: The product shrinks with every extra token.
+      - id: c
+        text: The probability of only the first token
+        correct: false
+        feedback: That ignores every later token of the answer.
+    solution: The per-token score averages the tokens' log probabilities, so length alone does not lower it.
+  - id: pr-recall-score-formula
+    dimension: math
+    type: expression
+    role: recall
+    knowledge_point: pr-score-options
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A candidate answer has two tokens. After the prompt, a language model gives the first token probability $p$, and then the second token probability $q$. Write the answer's per-token score. Type `ln(...)` for the natural logarithm."
+    answer: "(log(p)+log(q))/2"
+    variables: { "p": [0.05, 0.95], "q": [0.05, 0.95] }
+    solution: "Average the two log probabilities: $s=(\\ln p+\\ln q)/2$."
+  - id: pr-recall-limits-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: pr-limits
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, name one weakness of few-shot prompting and say how to check a prompt before relying on it."
+    rubric:
+      - id: weakness
+        criterion: Name a weakness, such as sensitivity to wording or example order, re-reading the prompt for every prediction, or usually performing worse than fine-tuning.
+        weight: 1
+        required: true
+      - id: check
+        criterion: Explain that accuracy should be measured on labelled examples kept out of the prompt.
+        weight: 1
+        required: true
+    exemplar: "Its results can change with the wording or the order of the demonstrations. Measure accuracy on labelled examples kept out of the prompt before relying on it."
+  - id: pr-recall-limits-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: pr-limits
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A prompt's accuracy changes when the same demonstrations are put in a different order. Which weakness of prompting is this?"
+    options:
+      - id: a
+        text: Sensitivity to example order
+        correct: true
+        feedback: Only the order changed, yet the results changed.
+      - id: b
+        text: The context window limit
+        correct: false
+        feedback: That limits how many demonstrations fit, not their order.
+      - id: c
+        text: Cost of re-reading the prompt
+        correct: false
+        feedback: That is about how often the prompt is read, not its order.
+    solution: Changing only the order of the same demonstrations and getting different results is sensitivity to example order.
+  - id: pr-recall-limits-contrast2
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: pr-limits
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which weakness makes few-shot prompting expensive when a team must label millions of items?"
+    options:
+      - id: a
+        text: The whole prompt is read again for every prediction.
+        correct: true
+        feedback: The prompt's tokens are paid for on every item.
+      - id: b
+        text: Results change with the order of the examples.
+        correct: false
+        feedback: That affects accuracy, not how much reading is done.
+      - id: c
+        text: Benchmark questions can leak into pretraining text.
+        correct: false
+        feedback: That is contamination, which affects how scores are read.
+    solution: Every prediction needs a run over the full prompt, so the cost of the prompt grows with the number of items.
