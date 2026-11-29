@@ -17,16 +17,16 @@ knowledge_points:
     title: "Measure how good each state is"
     tldr: |
       - A state's value is the return we expect if the agent starts there and follows its policy.
-      - It counts the rewards still to come, including a bonus at the exit.
-      - The same tile can be worth a lot under one policy and very little under another.
+      - It counts the rewards still to come, even when they are more than one move away.
+      - The same state can be worth a lot under one policy and very little under another.
     explain: |
       ### Returns from different starting tiles
 
-      The **state value** $V^\pi(s)$ is the expected return when the agent starts in state $s$ and follows policy $\pi$. If there are several possible runs, the value weights each run's return by its chance.
+      The **state value** $V^\pi(s)$ is the expected return when the agent starts in state $s$ and follows policy $\pi$. The raised $\pi$ names the policy; it isn't a power. If there are several possible runs, the value weights each run's return by its chance.
 
       A game agent controls a character on a level of four tiles numbered 1 to 4 from left to right. The character starts on tile 1 and can move left or right. Moving into a wall leaves the character in place and still costs a point. Entering tile 4 earns $+10$ and ends the run, or episode. Every other move gives $-1$. We'll use $\gamma=0.9$.
 
-      Each tile is a state. We'll start with the simplest policy, "always move right". When a policy always picks one action, we just write that action, so here $\pi(s)=\text{right}$. That's the same as $\pi(\text{right}\mid s)=1$.
+      Each tile is a state. Use the policy "always move right", which picks right with probability $1$ on every non-exit tile.
 
       ### Adding up the reward to come
 
@@ -74,7 +74,7 @@ knowledge_points:
 
       ### Write the expected return
 
-      With $s_t$ as the state at time $t$, we can write the state value as
+      The same value applies whenever the agent is in state $s$, because the game and policy use the same rules each time. To write the return from any turn $t$, use $G_t$ instead of the starting return $G_0$. Write the state at that turn as $s_t$:
 
       $$V^\pi(s)=E\big[G_t \mid s_t=s\big].$$
 
@@ -92,18 +92,19 @@ knowledge_points:
       $$
       So tiles 1 to 3 are worth $-10$.
 
-      On tile 2 either move gives $-1$. The value under "always move right" is $8$ because it counts the $+10$ that's coming too.
     worked: |
       Let's work out a value when more than one run is possible. The policy goes right at tile 3 with chance $0.75$ and left with chance $0.25$, even on a repeat visit. At the other tiles it always goes right. Group the runs by their first move.
 
       1. **Start with the right branch.** It ends the run immediately with return $10$.
-      2. **Follow the left branch.** A left and then a right earn $-1$ each and bring us back to tile 3 with the same value $v$. Those two steps make the left branch worth $-1-0.9+0.9^2v$.
+      2. **Follow the left branch.** Call the value of tile 3 under this policy $v=V^\pi(3)$. A left and then a right earn $-1$ each before returning to tile 3. From there the policy plays by the same rules again, so the remaining return averages to $v$. It begins two steps later, so its contribution is $0.9^2v$.
       3. **Weight the branches.** This calculation only includes runs that start on tile 3. That's what the condition $s_t=3$ means.
          $$
          \begin{aligned}
-         v&=0.75(10)+0.25(-1-0.9+0.81v)\\
-         &=7.025+0.2025v\\
-         v&=7.025/0.7975\approx8.81.
+         v&=0.75(10)+0.25(-1-0.9+0.81v) &&\text{weight both branches}\\
+         &=7.5-0.475+0.2025v &&\text{multiply}\\
+         &=7.025+0.2025v &&\text{add the constants}\\
+         0.7975v&=7.025 &&\text{subtract }0.2025v\\
+         v&=7.025/0.7975\approx8.81 &&\text{divide}.
          \end{aligned}
          $$
     problems:
@@ -211,27 +212,25 @@ knowledge_points:
       - We weight each action by the policy and each next-state and reward pair by its chance.
       - Using guesses for the next states gives a new guess for this one, a Bellman backup.
     explain: |
-      ### The Bellman expectation equation
-
-      The **Bellman expectation equation** says that a state's value under a policy is the expected sum of the next reward and the discounted value of the next state:
-
-      $$V^\pi(s)=E_{a\sim\pi(\cdot\mid s)}\!\left[E_{(s',r)\sim p(\cdot,\cdot\mid s,a)}\big[r+\gamma V^\pi(s')\big]\right].$$
-
-      Read $a\sim\pi(\cdot\mid s)$ as "pick an action using the policy at $s$." The dot stands for the action we haven't picked yet. Inside that average, $(s',r)\sim p(\cdot,\cdot\mid s,a)$ says to use the game's chances of each next-state and reward pair for that move. Two rewards at the same destination would still be two different outcomes.
-
       ### One step plus the rest
 
-      After the first reward, every remaining reward has one more factor of $\gamma$ than it has in $G_{t+1}$. That gives $G_t=r_{t+1}+\gamma G_{t+1}$. Start on tile 2 and always move right. The first move costs $-1$. From the new tile, the next move earns $10$:
+      After the first reward, every later reward has one extra factor of $\gamma$ compared with the return as of the next turn. So $G_t=r_{t+1}+\gamma G_{t+1}$. If that move takes you to $s'$ and pays $r$, the remaining return averages to $V^\pi(s')$. For example, always moving right from tile 2 pays $-1$ and takes you to tile 3, where the remaining return is $10$:
 
       $$V^\pi(2)=-1+0.9\times10=8.$$
 
-      Now give tile 1 an ice patch: moving right reaches tile 2 with chance $0.8$ and slips in place with chance $0.2$. The action is the same in both cases. Both outcomes earn $-1$, but get different next values.
+      ### The Bellman expectation equation
+
+      When outcomes aren't certain, average $r+\gamma V^\pi(s')$ over the game's next-state and reward pairs for each move. If the same exit sometimes pays $10$ and sometimes $12$, count both pairs. Then average those results using the policy's action probabilities. This is the **Bellman expectation equation**.
+
+      Write $\operatorname{avg}_{s',r\mid s,a}$ for the first average, using the game's chances given $s$ and $a$. Write $\operatorname{avg}_{a\mid s}$ for the second, using the policy's chances given $s$:
+
+      $$V^\pi(s)=\operatorname{avg}_{a\mid s}\left[\operatorname{avg}_{s',r\mid s,a}\big[r+\gamma V^\pi(s')\big]\right].$$
 
       ### One Bellman backup
 
-      Instead of listing every run, we can start with guesses $V(s)$ for the state values. A **Bellman backup** uses the one-step equation above with the guesses for next-state values to update the current state's guess. It uses the game's known probabilities and rewards. With finitely many states and actions and $\gamma<1$, each round updates every state using the previous round's guesses. The largest gap from a true value shrinks to at most $\gamma$ times the previous round's largest gap, even if an individual guess gets worse.
+      A **Bellman backup** uses the equation with guesses $V(s)$ for the next-state values to update the current state's guess. It uses the game's known probabilities and rewards.
 
-      The picture goes back to the level where moves always work. Now $0.8$ is the policy's chance of choosing right, not the game's chance of a move succeeding.
+      In the picture, moves always work. The policy picks right from tile 2 with chance $0.8$, and left with chance $0.2$.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="40 10 560 260" aria-label="A backup for tile 2. From the tile 2 box at the top, an orange arrow goes down to tile 3, labelled right, probability 0.8, reward minus 1, where the current estimate is V of 3 equals 9. A blue arrow goes down to tile 1, labelled left, probability 0.2, reward minus 1, where the current estimate is V of 1 equals 5">
@@ -264,7 +263,7 @@ knowledge_points:
       2. **Look one step ahead to the left.** Moving left pays $-1$ and lands on tile 1.
          $$-1+0.9\times5=3.5.$$
 
-      3. **Average with the policy's probabilities.** The equation averages over the actions, weighted by how often the policy picks each one.
+      3. **Average with the policy's probabilities.** Weight each result by how often the policy picks that move. The arrow $\leftarrow$ means “replace with”.
          $$
          \begin{aligned}
          V(2)&\leftarrow0.8\times7.1+0.2\times3.5 &&\text{weight each action's return}\\
@@ -273,9 +272,10 @@ knowledge_points:
          \end{aligned}
          $$
 
-      The symbol $\leftarrow$ means "replace with". Repeat the whole round until changes are small enough for the precision you need. Tile 4 stays at zero: the backup for a right move from 3 uses $10+0.9(0)=10$.
+      Repeat the round, using the previous round's guesses for every calculation. With finitely many states and actions and $\gamma<1$, the guesses approach the true values: the average of next-state errors can't exceed the largest error, and the discount multiplies it by a number below one. Keep tile 4 at zero because no further rewards come after the exit.
 
-      On ice, keep $V(1)=5$ and suppose $V(2)=8$. One backup for always choosing right on tile 1 averages the two game outcomes rather than two policy choices: $0.8(-1+0.9\times8)+0.2(-1+0.9\times5)=5.66$.
+      Now try averaging game outcomes rather than choices. On an icy version of tile 1 the agent always chooses right, but the character reaches tile 2 with chance $0.8$ and stays in place otherwise. Either outcome pays $-1$. With guesses $V(1)=5$ and $V(2)=8$, the backup is
+      $$V(1)\leftarrow 0.8(-1+0.9\times8)+0.2(-1+0.9\times5)=5.66.$$
     problems:
       - vf-bellman-expectation-basics
       - vfp-backup-self-explain
@@ -295,21 +295,21 @@ knowledge_points:
     explain: |
       ### Compare the expected returns
 
-      The **optimal state value** $V^*(s)$ is the highest expected return across policies starting from $s$. A policy attaining that value is optimal from $s$. The **optimal action value** $Q^*(s,a)$ takes $a$ in $s$ first, then earns the highest expected return it can from there.
+      The **optimal state value** $V^*(s)$ is the highest expected return across policies starting from $s$. A policy is optimal from $s$ if it gets that return on average. The **optimal action value** $Q^*(s,a)$ is the best expected return you can get if you take $a$ in $s$ first.
 
       ### The Bellman optimality equation
 
-      In the **Bellman optimality equation**, $\max_a$ means to pick the largest result across the available actions.
+      Once the first move leads to $s'$, the best remaining return averages to $V^*(s')$. Average over the game's possible outcomes for each first move. Then pick the largest average instead of averaging across moves. In this **Bellman optimality equation**, $\max_a$ means “pick the largest result across actions”.
 
-      $$V^*(s)=\max_a E_{(s',r)\sim p(\cdot,\cdot\mid s,a)}\big[r+\gamma V^*(s')\big].$$
+      $$V^*(s)=\max_a\operatorname{avg}_{s',r\mid s,a}\big[r+\gamma V^*(s')\big].$$
 
-      For each fixed action $a$, the expectation averages over the next-state and reward pairs. Then $\max_a$ picks the largest of those averages. On the four-tile level without ice, each move gives one known pair, so
+      On the four-tile level without ice, each move gives one known pair, so
 
       $$Q^*(s,a)=r+\gamma V^*(s').$$
 
       ### Backups that spread the reward
 
-      One **sweep** applies the optimality backup to every tile using the previous sweep's estimates. Tile 4 stays at $0$, because the episode ends there. With $\gamma=0.9$ and all other estimates starting at $0$, we get:
+      Using guesses for the next-state values in that equation is an **optimality backup**. One **sweep** updates every tile using the previous estimates. Tile 4 stays at $0$, because the episode ends there. With $\gamma=0.9$ and all other estimates starting at $0$, we get:
 
       | Sweep | $V(1)$ | $V(2)$ | $V(3)$ |
       | --- | --- | --- | --- |
@@ -327,13 +327,13 @@ knowledge_points:
       V(1)&=-1+0.9\times(-1)=-1.9 &&\text{sweep two: use tile two's old estimate}
       \end{aligned}
       $$
-      Each sweep carries the $+10$ one tile further back. After sweep 3 nothing changes, so these are $V^*$. Always moving right attains those values at every start. No other policy can beat those values, so always moving right is optimal.
+      Each sweep carries the $+10$ one tile further back. Even picking the largest action score cannot change the estimate by more than the largest error in those scores. So the same discount argument as before shrinks the largest error each sweep. Once the estimates stop changing exactly, they must equal $V^*$; moving right from any starting tile earns those values.
 
       Repeating sweeps like this is called **value iteration**.
 
       ### Reading off the best move
 
-      With $V^*$ known, pick the largest $Q^*$. On tile 2:
+      The state value tells you the best score, but not which move gets it. Calculate $Q^*$ for each move to include its immediate reward and destination. On tile 2:
       $$
       \begin{aligned}
       Q^*(2,\text{right})&=-1+0.9\times10=8 &&\text{use tile three's value}\\
