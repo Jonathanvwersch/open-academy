@@ -473,8 +473,8 @@ exercises:
     est_minutes: 3
     prompt: >-
       For a linear model with design matrix $X$, parameter vector $\theta$ and target vector $y$, explain what
-      least squares makes smallest, how the normal equations follow from the loss slopes, and when their
-      solution is unique.
+      least squares makes smallest. Write the gradient of the half-sum squared loss, use it to get the normal
+      equations and state when their solution is unique.
     rubric:
       - id: loss
         criterion: >-
