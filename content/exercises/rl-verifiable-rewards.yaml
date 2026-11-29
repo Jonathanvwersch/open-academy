@@ -587,7 +587,7 @@ exercises:
       [
         {
           "id": "a",
-          "text": "The squared distances must be divided by m before the square root.",
+          "text": "Add the squared distances and divide their sum by the group size before taking the square root.",
           "correct": true,
           "feedback": "Their average is 0.25, giving standard deviation 0.5.",
         },
@@ -613,7 +613,7 @@ exercises:
           "feedback": "Advantages divide distances by the standard deviation.",
         },
       ]
-    solution: "The learner omitted division by G=4. The standard deviation is $\\sqrt{1/4}=0.5$, giving advantages $\\pm1$."
+    solution: "The learner omitted division by the group size, 4. The standard deviation is $\\sqrt{1/4}=0.5$, giving advantages $\\pm1$."
   - id: "rlvr3-reinforce-step"
     dimension: "math"
     type: "numeric"
