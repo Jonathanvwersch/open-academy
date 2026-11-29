@@ -2,7 +2,7 @@
 
 Open Academy is an engine for building adaptive courses in the style of [Math Academy](https://www.mathacademy.com). It is heavily based on Math Academy's methods, which are described in their [pedagogy page](https://www.mathacademy.com/pedagogy) and in the book _The Math Academy Way_, and it works for any subject.
 
-You describe a subject as a graph of topics and write the lessons and questions in YAML using AI through the CLI or manually. The engine decides what each learner should study today, grades their answers, and schedules reviews so they keep what they learned. You can build your own web app, mobile app or CLI on top of it.
+You describe a subject as a graph of topics and write the lessons and questions in YAML, either by hand or with an AI coding agent, and check them with the `academy` CLI. The engine decides what each learner should study today, grades their answers, and schedules reviews so they keep what they learned. You can build your own web app, mobile app or CLI on top of it.
 
 The repo also includes a sample web app, a sample API and a full AI course, so you can see the whole thing working. There's a demo at [open-academy-demo.vercel.app](https://open-academy-demo.vercel.app).
 
