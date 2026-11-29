@@ -472,9 +472,9 @@ exercises:
     prompt: When is training a model to minimise the mean squared error the same as maximum likelihood?
     options:
       - id: a
-        text: When the errors are independent Gaussian draws with a common fixed spread $\sigma$.
+        text: When prediction errors are independent Gaussian draws with mean zero and a common fixed spread $\sigma$.
         correct: true
-        feedback: Independence lets us add the log heights, and the common spread makes each squared error count equally.
+        feedback: Mean zero puts each bell at the prediction. Independence lets us add the log heights, and the common spread gives each squared error the same weight.
       - id: b
         text: Always, whatever kind of data the model predicts, including yes-or-no outcomes.
         correct: false
@@ -484,8 +484,8 @@ exercises:
         correct: false
         feedback: The link holds for every set of predictions, not only perfect ones.
     solution:
-      With independent Gaussian errors of common fixed spread, the log-likelihood falls exactly as the sum of squared
-      errors grows, so the lowest MSE gives the highest likelihood.
+      With independent, zero-mean Gaussian errors of common fixed spread, the log-likelihood falls as the sum of
+      squared errors grows, so the lowest MSE gives the highest likelihood.
   - id: mle-mse-why
     lesson_only: true
     dimension: conceptual
@@ -587,7 +587,7 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: >-
-      On the same 10 readings, two models assume independent Gaussian errors with the same fixed standard deviation $\sigma$. Model P has mean squared error 2.4 and model Q has mean squared error 1.8. Which model has the higher likelihood?
+      On the same 10 readings, two models assume independent, zero-mean Gaussian errors with the same fixed standard deviation $\sigma$. Model P has mean squared error 2.4 and model Q has mean squared error 1.8. Which model has the higher likelihood?
     options:
       - id: a
         text: Q, because lower MSE means a smaller sum of squared errors to subtract.
@@ -611,7 +611,7 @@ exercises:
     difficulty: 3
     est_minutes: 4
     prompt: >-
-      Two models predict unrounded response times, with independent Gaussian errors across requests of standard deviation $\sigma=0.5$ ms. On four test requests, model A's errors are $0.5,-0.5,0,1$ ms and model B's are $1,1,-1,0$ ms. How much higher is A's natural-log likelihood than B's?
+      Two models predict unrounded response times, with independent, zero-mean Gaussian errors across requests of standard deviation $\sigma=0.5$ ms. On four test requests, model A's errors are $0.5,-0.5,0,1$ ms and model B's are $1,1,-1,0$ ms. How much higher is A's natural-log likelihood than B's?
     answer: 3
     tolerance:
       abs: 0.005
@@ -623,7 +623,7 @@ exercises:
     role: core
     difficulty: 3
     est_minutes: 5
-    prompt: "For exact continuous observations that are independent given the model parameters, explain what the likelihood of a guess for the model's unknown numbers is, how maximum likelihood chooses a guess, and why independent Gaussian errors with a common fixed standard deviation $\\sigma$ leads to minimising MSE."
+    prompt: "For exact continuous observations that are independent given the model parameters, explain what the likelihood of a guess for the model's unknown numbers is, how maximum likelihood chooses a guess, and why assuming independent, zero-mean Gaussian errors with a common fixed standard deviation $\\sigma$ leads to minimising MSE."
     rubric:
       - id: likelihood
         criterion:
@@ -641,8 +641,8 @@ exercises:
           so maximising it minimises MSE.
         weight: 1
         required: true
-    exemplar: "For exact continuous observations that are independent given the model parameters, likelihood multiplies their density heights for the guessed model numbers. Maximum likelihood chooses the guess making that product largest. With independent Gaussian errors of common fixed $\\sigma$, log-likelihood is a constant minus the sum of squared errors over $2\\sigma^2$, so maximising it minimises MSE."
-    solution: "For exact continuous observations that are independent given the model parameters, likelihood multiplies their density heights for the guessed model numbers. Maximum likelihood chooses the guess making that product largest. With independent Gaussian errors of common fixed $\\sigma$, log-likelihood is a constant minus the sum of squared errors over $2\\sigma^2$, so maximising it minimises MSE."
+    exemplar: "For exact continuous observations that are independent given the model parameters, likelihood multiplies their density heights for the guessed model numbers. Maximum likelihood chooses the guess making that product largest. With independent, zero-mean Gaussian errors of common fixed $\\sigma$, log-likelihood is a constant minus the sum of squared errors over $2\\sigma^2$, so maximising it minimises MSE."
+    solution: "For exact continuous observations that are independent given the model parameters, likelihood multiplies their density heights for the guessed model numbers. Maximum likelihood chooses the guess making that product largest. With independent, zero-mean Gaussian errors of common fixed $\\sigma$, log-likelihood is a constant minus the sum of squared errors over $2\\sigma^2$, so maximising it minimises MSE."
   - id: lab-gauss-front-factor
     dimension: transfer
     type: mc

@@ -1,7 +1,7 @@
 concept: maximum-likelihood
 version: 1
 objective: "**Goal:** choose a model's unknown numbers by maximum likelihood, making the observed
-  data as probable as possible, and show that with Gaussian noise this means minimising the mean
+  data as probable as possible, and show that with independent, zero-mean Gaussian noise of common fixed spread this means minimising the mean
   squared error."
 recap:
   - concept: probability-basics
@@ -220,7 +220,7 @@ knowledge_points:
     tldr: |
       - A prediction error is the measured value minus the prediction.
       - Mean squared error is the average of those errors after squaring each one.
-      - With independent Gaussian errors of one fixed spread, the lowest mean squared error gives the highest likelihood.
+      - With independent, zero-mean Gaussian errors of one fixed spread, the lowest mean squared error gives the highest likelihood.
     explain: |
       ### From one centre to many predictions
 
@@ -276,6 +276,6 @@ summary: |
   - Likelihood scores each set of model settings on the same observations. For coin flips it is the chance of the sequence. For independent exact measurements it is the product of the density heights. Maximum likelihood picks the settings with the highest score.
   - Logs turn the product over independent readings into a sum, $\ln(ab)=\ln a+\ln b$, without moving the best guess. We often minimise the negative log-likelihood $-\ln L$ instead.
   - For independent Gaussian readings with fixed spread, divide the sum of squared distances by $2\sigma^2$ and subtract the result from a constant to get the log-likelihood. The readings' mean makes that sum smallest.
-  - With independent Gaussian errors of one fixed spread, the settings with the lowest mean squared error also give the highest likelihood. For rounded readings, use the probabilities of the recorded intervals.
+  - With independent, zero-mean Gaussian errors of one fixed spread, the settings with the lowest mean squared error also give the highest likelihood. For rounded readings, use the probabilities of the recorded intervals.
 
   **Next:** Later in the course you'll see how a language model scores a whole text. At each position it gives the word that actually follows a probability based on the earlier words. Multiplying those chances scores the whole text, and maximum likelihood fits the model to raise that score on the texts it learns from.
