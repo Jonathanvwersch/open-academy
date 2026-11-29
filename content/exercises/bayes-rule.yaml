@@ -378,7 +378,7 @@ exercises:
     role: "core"
     difficulty: 2
     est_minutes: 1
-    prompt: "You know the overall chance a message is spam and the filter's flag rates for spam and legitimate mail. Explain how to find the joint chance for each message type and a flag, the overall chance of a flag, and the chance a flagged message is spam. State when the division in the last step is possible."
+    prompt: "You know the overall chance a message is spam and the filter's flag rates for spam and legitimate mail. Explain how to find the joint chance for each message type and a flag, the overall chance of a flag, and then the chance a flagged message is spam."
     rubric:
       - id: point1
         criterion: "Explain that for each type you multiply its prior probability by its flag rate to get its joint probability with a flag."
@@ -389,7 +389,7 @@ exercises:
         weight: 1
         required: true
       - id: point3
-        criterion: "Explain that the chance of spam given a flag is the flagged-spam joint chance divided by the positive overall flag chance."
+        criterion: "Explain that the chance of spam given a flag is the flagged-spam joint chance divided by the overall flag chance."
         weight: 1
         required: true
     exemplar: "Multiply each type's starting probability by its flag rate to get its joint chance with a flag. Add those two chances to get the overall flag chance. If that total is positive, divide the flagged-spam joint chance by the total to get the chance of spam given a flag."
