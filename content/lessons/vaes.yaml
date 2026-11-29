@@ -4,7 +4,7 @@ objective: |
   **Goal:** explain how a variational autoencoder reconstructs and generates data, and compute its training score and Gaussian latent samples.
 recap:
   - concept: autoencoders
-    text: An encoder maps an input to a latent code, a shorter representation that a decoder uses to rebuild the input.
+    text: An autoencoder's encoder maps an input to a latent representation. Its decoder uses that representation to rebuild the input. In an undercomplete autoencoder, the representation has fewer entries than the input.
   - concept: maximum-likelihood
     text: Maximum likelihood chooses the model settings that make the observed data most likely. The same settings give the highest log-likelihood.
   - concept: information-theory

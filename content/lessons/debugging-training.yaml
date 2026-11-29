@@ -13,7 +13,7 @@ recap:
       Low training error with much higher or rising validation error suggests overfitting. A flexible
       model can follow its training examples so closely that it copies them.
   - concept: pytorch-basics
-    text: "For a fresh gradient, clear old gradients before the backward pass. The forward pass predicts, and the optimizer updates parameters after backpropagation. For evaluation, set evaluation mode and turn off gradient tracking separately."
+    text: "The forward pass predicts, and the update step applies the gradients computed by backpropagation. When gradients accumulate, clear old gradients before computing fresh ones. Evaluation mode and gradient tracking are separate controls."
   - concept: regularization
     text: "Dropout randomly sets some units' outputs to zero during training. It is switched off for evaluation."
 where_this_fits: |-
