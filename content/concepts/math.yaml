@@ -317,8 +317,22 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math]
     prereqs: [{ id: rank-span }]
-    objectives: [{ text: "Change a vector's coordinates between two bases", dimension: math }]
-    status: stub
+    encompassings:
+      - { id: rank-span, weight: 0.11 }
+      - { id: vectors, weight: 0.05 }
+      - { id: determinants, weight: 0.07 }
+      - { id: inverses-linear-systems, weight: 0.18 }
+      - { id: matrices, weight: 0.14 }
+    objectives:
+      - {
+          text: "Explain what a basis is and why every vector has unique coordinates in it",
+          dimension: conceptual,
+        }
+      - {
+          text: "Convert a vector's coordinates and a transformation matrix between bases",
+          dimension: math,
+        }
+    status: authored
   - id: positive-definite
     title: Symmetric and positive (semi)definite matrices
     description: Recognising matrix properties through symmetry, quadratic forms and eigenvalues.
@@ -343,8 +357,19 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math]
     prereqs: [{ id: chain-rule }, { id: gradients }, { id: matrices }]
-    objectives: [{ text: "Compute a Jacobian and apply the matrix chain rule", dimension: math }]
-    status: stub
+    encompassings:
+      - { id: chain-rule, weight: 0.15 }
+      - { id: gradients, weight: 0.02 }
+      - { id: matrices, weight: 0.13 }
+      - { id: partial-derivatives, weight: 0.15 }
+    objectives:
+      - {
+          text: "Explain what a Jacobian's rows, columns and entries represent",
+          dimension: conceptual,
+        }
+      - { text: "Compute a Jacobian from partial derivatives at a given input", dimension: math }
+      - { text: "Multiply stage Jacobians in order to find score and loss rates", dimension: math }
+    status: authored
   - id: taylor-approximation
     title: Linear and quadratic approximation (Taylor)
     description: Approximating a smooth function near a point with its derivatives.
@@ -353,8 +378,25 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math]
     prereqs: [{ id: derivatives }, { id: gradients }]
-    objectives: [{ text: "Build a first- or second-order Taylor approximation", dimension: math }]
-    status: stub
+    encompassings:
+      - { id: derivatives, weight: 0.12 }
+      - { id: gradients, weight: 0.05 }
+      - { id: dot-product, weight: 0.08 }
+      - { id: partial-derivatives, weight: 0.07 }
+    objectives:
+      - {
+          text: "Build a first-order (linear) Taylor approximation of a one-variable or multivariable function near a point",
+          dimension: math,
+        }
+      - {
+          text: "Build a second-order (quadratic) Taylor approximation using second derivatives and second partial derivatives",
+          dimension: math,
+        }
+      - {
+          text: "Explain why local approximations lose accuracy far from the expansion point and how curvature improves them",
+          dimension: conceptual,
+        }
+    status: authored
   - id: convex-optimization
     title: Convexity and constrained optimisation (Lagrange multipliers)
     description: Using convexity and constraints to reason about optimisation solutions.
@@ -374,8 +416,20 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math]
     prereqs: [{ id: probability-basics }]
-    objectives: [{ text: "Use Bayes' rule to calculate a posterior probability", dimension: math }]
-    status: stub
+    encompassings: [{ id: probability-basics, weight: 0.33 }]
+    objectives:
+      [
+        {
+          text: "Distinguish joint, marginal and conditional distributions",
+          dimension: conceptual,
+        },
+        {
+          text: "Calculate marginal and conditional probabilities from a joint distribution",
+          dimension: math,
+        },
+        { text: "Use Bayes' rule to calculate a posterior probability", dimension: math },
+      ]
+    status: authored
   - id: common-distributions
     title: Common distributions (Bernoulli, binomial, categorical, uniform, Poisson, exponential)
     description: Comparing Bernoulli, binomial, categorical, uniform, Poisson and exponential models.
@@ -384,9 +438,18 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math]
     prereqs: [{ id: probability-basics }, { id: descriptive-statistics }]
+    encompassings:
+      [{ id: probability-basics, weight: 0.08 }, { id: descriptive-statistics, weight: 0.01 }]
     objectives:
-      [{ text: "Choose and calculate probabilities for a common distribution", dimension: math }]
-    status: stub
+      - {
+          text: "Calculate probabilities for categorical distributions, and probabilities, means and variances for Bernoulli, binomial, uniform, Poisson and exponential distributions",
+          dimension: math,
+        }
+      - {
+          text: "Choose the appropriate common distribution for a software or data scenario and recognise when its assumptions fail",
+          dimension: conceptual,
+        }
+    status: authored
   - id: covariance
     title: Covariance, correlation and the covariance matrix
     description: Measuring how variables vary together with covariance and correlation.
@@ -395,11 +458,26 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math]
     prereqs: [{ id: descriptive-statistics }, { id: matrices }]
+    encompassings:
+      [
+        { id: descriptive-statistics, weight: 0.07 },
+        { id: matrices, weight: 0.02 },
+        { id: probability-basics, weight: 0.04 },
+      ]
     objectives:
       [
         {
-          text: "Calculate covariance and interpret entries in a covariance matrix",
+          text: "Calculate the covariance of two random variables from their joint distribution",
+          dimension: math,
+        },
+        {
+          text: "Calculate a sample covariance and a sample correlation from paired data",
+          dimension: math,
+        },
+        { text: "Explain why zero correlation does not imply independence", dimension: conceptual },
+        {
+          text: "Read variances and covariances from a covariance matrix and use them to find the variance of a sum",
           dimension: math,
         },
       ]
-    status: stub
+    status: authored

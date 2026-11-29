@@ -6,7 +6,7 @@ recap:
   - concept: gradient-descent
     text: "Gradient descent lowers a loss by stepping the parameters against its gradient again and again, $w_{\\text{new}}=w-\\eta\\,\\nabla L$, where $w$ holds the parameters. The learning rate $\\eta$ is a small positive number that sets the size of each step."
   - concept: policies-returns
-    text: "Policy $\\pi(a\\mid s)$ gives the chance of action $a$ in state $s$. Return $G_t$ adds discounted rewards. Independent chances multiply, as in probability basics. For $0\\leq\\gamma<1$, the weights sum to $1+\\gamma+\\gamma^2+\\dots=1/(1-\\gamma)$."
+    text: "Policy $\\pi(a\\mid s)$ gives the chance of action $a$ in state $s$. Return $G_t$ adds future rewards with weights $1,\\gamma,\\gamma^2,\\dots$. For $\\gamma<1$ these weights add to $1/(1-\\gamma)$."
   - concept: chain-rule
     text: "The chain rule multiplies the slopes along a calculation. Since $\\ln x$ has slope $1/x$, $\\nabla_\\theta\\ln f(\\theta)=\\nabla_\\theta f(\\theta)/f(\\theta)$ for positive $f$."
   - concept: maximum-likelihood
@@ -14,9 +14,9 @@ recap:
 where_this_fits: |
   ### What is a policy gradient method?
 
-  A policy gradient method improves a policy a little after each episode. The policy has adjustable numbers, its parameters $\theta$, and we nudge them so that actions that led to high returns become more likely.
+  A **policy gradient method** updates a policy's parameters $\theta$ using the gradient of its expected return. When the gradient is nonzero, a small step along it increases expected return.
 
-  Why is this useful? Gradient descent needs a formula to take the slope of, but a policy's average return depends on a world whose rules the agent doesn't know. This lesson estimates that slope from played episodes. The method, REINFORCE, leads on to PPO, a method used to fine-tune chat models.
+  A policy's average return depends on game rules the agent may not know. This lesson shows how to estimate which direction to try by playing the game and observing rewards instead.
 knowledge_points:
   - id: pg-score
     key_prereqs: [probability-basics, gradient-descent, policies-returns]
@@ -24,26 +24,26 @@ knowledge_points:
     tldr: |
       - We score a policy by its average return over many episodes.
       - The policy has adjustable numbers that set how likely each action is.
-      - Nudging those numbers uphill on the score, called gradient ascent, improves the policy.
-      - The robot doesn't know the world's rules, so it has to estimate the uphill direction from episodes it plays.
+      - A small step along the true slope raises the average return.
+      - A single episode may give a misleading estimate of that slope.
     explain: |
-      ### A robot that picks a direction
+      ### A game agent that picks a direction
 
-      Let's set up the example we'll use. A robot sits in a corridor of 4 cells, numbered 1 to 4 from left to right, and starts in cell 1. Each step it moves left or right, and moving into a wall leaves it where it is. Every step gives reward $-1$, except the step that reaches cell 4, which gives $+10$ and ends the episode. We use $\gamma=0.9$.
+      A game agent controls a character on four tiles numbered 1 to 4 from left to right. It starts on tile 1 and chooses left or right. A move into a wall leaves it on the same tile. Reaching the exit on tile 4 gives $+10$ and ends the episode; every other move gives $-1$. We use $\gamma=0.9$.
 
-      Our policy has one parameter, $\theta$. The policy ignores which cell the robot is in, and in every cell it moves right with probability
+      Our policy uses one adjustable number, $\theta$. It uses the same rule on each tile before the exit, like tossing the same biased coin for every move. It chooses right with probability
 
       $$p=\pi_\theta(\text{right}\mid s)=\frac{e^\theta}{e^\theta+1},$$
 
-      and left otherwise. This is a common way to turn any number into a probability. At $\theta=0$ this is $0.5$, at $\theta=2$ it's about $0.88$, and at $\theta=-2$ it's about $0.12$. So raising $\theta$ makes right more likely, and the formula always gives a probability between $0$ and $1$.
+      and left otherwise. We can change $\theta$ by adding any number, without the resulting chance ever falling outside $0$ and $1$. Raising $\theta$ from $-2$ to $0$ to $2$ takes the chance from about $0.12$ to $0.5$ to $0.88$.
 
       ### The score of a policy
 
-      The policy's actions are random, so each episode can turn out differently. We score the policy by its **expected return** from the start,
+      The policy's actions are random, so each episode can turn out differently. Score the policy by its **expected return** from the start. Take each possible return $G_0$ and average it using the episode's chance under the policy.
 
-      $$J(\theta)=E[G_0],$$
+      $$J(\theta)=E[G_0].$$
 
-      where $E$ stands for expected value. This averages $G_0$ over many episodes played with $\pi_\theta$. The picture shows $J$ for every $\theta$. On the left the robot rarely goes right or reaches the goal, so its run of $-1$ rewards is very long. Its discounted total approaches the endless sum $-1/(1-0.9)=-10$ from policies and returns. On the right, it rises towards $6.2$, the return of going straight right.
+      A low $\theta$ makes runs long, so the return starts to resemble a loss of $1$ on every move forever. The discount weights in the recap then give $-1/(1-0.9)=-10$. A high $\theta$ makes the three-right run more likely and brings the average close to $6.2$. In the picture, follow the curve right to see how the score increases as $\theta$ increases.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" aria-label="The score J of theta, the expected return, plotted for theta from minus 4 to 4. The curve rises from about minus 10 on the left towards 6.2 on the right, shown as a dashed line. At theta equals 0 the score is about minus 1.42, and an orange arrow climbs the curve to the right, because raising theta raises J">
@@ -70,16 +70,14 @@ knowledge_points:
 
       ### Climbing the score
 
-      We want $J$ as large as possible, so we turn gradient descent around and step along the gradient. This is **gradient ascent**. For our one-number parameter $\theta$, $\nabla_\theta$ means take the slope with respect to $\theta$:
+      We want $J$ as large as possible, so we turn gradient descent around and step along the gradient. This is **gradient ascent**. With one parameter, $\nabla_\theta J(\theta)$ is just the slope of the score as we change $\theta$.
 
       $$\theta_{\text{new}}=\theta+\eta\,\nabla_\theta J(\theta).$$
 
-      Here $\eta$ is the learning rate, which reinforcement-learning books often write as $\alpha$.
-
-      But $J$ depends on which episodes happen, and that depends on the world's rules. We know the corridor's rules, which lets us check our answers, but a real robot in a real building isn't told them, so it can't write $J$ as a formula and differentiate it. All it can do is play episodes. The next step shows how to get the slope from them.
+      See how the first few episodes contribute to the exact score in the example. Then we'll find a way to estimate its slope without knowing every episode's chance and return.
 
     worked: |
-      Let's work out how likely two episodes are at $\theta=0$, and what each one returns.
+      Let's work out how the two shortest episodes contribute to the plotted score at $\theta=0$. A policy subscript such as $\pi_0$ names the parameter value, not the time.
 
       1. **Find the policy's probabilities.** We put $\theta=0$ into the formula, using $e^0=1$.
          $$\pi_0(\text{right}\mid s)=\frac{1}{1+1}=0.5,\qquad\pi_0(\text{left}\mid s)=0.5.$$
@@ -87,10 +85,10 @@ knowledge_points:
       2. **Find how likely right, right, right is.** The policy picks each action on its own and the moves always succeed, so we multiply the three chances, using the independent-events rule from probability basics.
          $$0.5\times0.5\times0.5=0.125.$$
 
-      3. **Find its return.** The first two moves give $-1$ each and the third reaches cell 4, so the rewards are $-1$, $-1$ and $+10$.
+      3. **Find its return.** The first two moves give $-1$ each and the third reaches tile 4, so the rewards are $-1$, $-1$ and $+10$.
          $$G_0=-1+0.9\times(-1)+0.9^2\times10=6.2.$$
 
-      4. **Find how likely left, right, right, right is.** This is the only episode with four moves. Its first move bumps into the wall and leaves the robot in cell 1, then three rights reach cell 4.
+      4. **Find how likely left, right, right, right is.** The first left move hits the wall on tile 1 and doesn't take us farther from the exit. A left move on tile 2 or 3 would undo progress and require another right move, so that run couldn't finish in four moves.
          $$0.5^4=0.0625.$$
 
       5. **Find its return.** Now there are three rewards of $-1$ before the $+10$.
@@ -104,7 +102,15 @@ knowledge_points:
       &\approx1.06 &&\text{add and round}
       \end{aligned}
       $$
-      The many longer episodes that wander left pull the total down to about $-1.42$.
+      To include the longer runs too, let $v_1,v_2,v_3$ be the expected returns starting on the three tiles. With half a chance of either move and discount $0.9$, each choice gives its immediate reward plus its discounted remainder:
+      $$
+      \begin{aligned}
+      v_1&=-1+0.45(v_1+v_2) &&\text{stay or move to tile 2}\\
+      v_2&=-1+0.45(v_1+v_3) &&\text{move to tile 1 or 3}\\
+      v_3&=4.5+0.45v_2 &&\text{average }-1\text{ and }10;\text{ only left continues}.
+      \end{aligned}
+      $$
+      Substituting the last equation into the second gives $0.7975v_2=1.025+0.45v_1$. Use this in the first equation to get $J(0)=v_1\approx-1.42$, the value in the chart.
     problems:
       - pg-score-basics
       - pgp-score-self-explain
@@ -120,12 +126,12 @@ knowledge_points:
     tldr: |
       - We need the score's slope, but the agent can only try actions.
       - A trick with logs rewrites that slope as an average over the actions the policy actually picks.
-      - Each try gives an estimate: its reward times the slope of the log of its probability.
+      - Each try gives an estimate by multiplying its reward by the slope of its log probability.
       - One estimate can point the wrong way, but their average is the true slope.
     explain: |
       ### One choice, then stop
 
-      How can we get the slope from played episodes? Let's leave the corridor for a moment and take the simplest case, where the agent makes one choice and the episode ends. A slot machine has two arms. Arm A always pays $1$ and arm B always pays $3$, but the agent isn't told this. Its policy pulls B with probability $p=\pi_\theta(B)=e^\theta/(e^\theta+1)$ and A otherwise. The expected payout is each payout times its chance,
+      How can we get the slope from played episodes? Take a slot machine where every episode is one pull from the same starting state. A always pays $1$ and B always pays $3$, but the agent isn't told this. Since there is only one state, write $\pi_\theta(B)$ without a state argument. It pulls B with probability $p=e^\theta/(e^\theta+1)$ and A otherwise. Weight each payout by its chance:
 
       $$J(\theta)=3\,\pi_\theta(B)+1\,\pi_\theta(A),$$
 
@@ -133,11 +139,11 @@ knowledge_points:
 
       $$\nabla_\theta J=3\,\nabla_\theta\pi_\theta(B)+1\,\nabla_\theta\pi_\theta(A).$$
 
-      We can't estimate this by pulling arms. Averaging what we see over many pulls estimates a sum whose terms are weighted by how often each arm is pulled. Here each term is weighted by the slope of a probability.
+      The slope formula uses both payouts, but a pull only reveals one. We need each observed payout to contribute on its own, in a form we can average by how often each arm is pulled.
 
       ### The log-derivative trick
 
-      The natural log $\ln x$ has slope $1/x$. The chain-rule lesson tells us to multiply this by the slope of $\pi$, giving $\nabla_\theta\ln\pi=(\nabla_\theta\pi)/\pi$. Rearranging gives the **log-derivative trick**:
+      For any chosen arm $a$, the chain rule gives the slope of its log probability by dividing the slope of $\pi_\theta(a)$ by $\pi_\theta(a)$ itself. Multiply both sides by that probability to get the **log-derivative trick**:
 
       $$\nabla_\theta\pi_\theta(a)=\pi_\theta(a)\,\nabla_\theta\ln\pi_\theta(a).$$
 
@@ -145,30 +151,12 @@ knowledge_points:
 
       $$\nabla_\theta J=3\,\pi_\theta(B)\,\nabla_\theta\ln\pi_\theta(B)+1\,\pi_\theta(A)\,\nabla_\theta\ln\pi_\theta(A).$$
 
-      Now each term is weighted by its own probability, so this is an expected value:
+      The whole return $G$ here is just the observed payout, $3$ for B or $1$ for A. The two terms above are the two possible values of $G\,\nabla_\theta\ln\pi_\theta(a)$ multiplied by their chances. That's the expected value
 
       $$\nabla_\theta J=E\big[G\,\nabla_\theta\ln\pi_\theta(a)\big],$$
 
       where $a$ is the arm we pull and $G$ is its payout, the whole return of this one-step episode. One pull gives the estimate $G\,\nabla_\theta\ln\pi_\theta(a)$, and over many pulls these estimates average out to the true slope.
 
-      ### Two pulls at θ = 0
-
-      For our policy, $\nabla_\theta\ln\pi_\theta(B)=1-p$ and $\nabla_\theta\ln\pi_\theta(A)=-p$, as the worked example shows. At $\theta=0$, $p=0.5$, so:
-
-      - pulling B gives the estimate $3\times0.5=1.5$;
-      - pulling A gives $1\times(-0.5)=-0.5$.
-
-      Each happens half the time, so the estimates average $0.5$. Check against the payout formula directly:
-      $$
-      \begin{aligned}
-      J&=3p+(1-p) &&\text{weight both payouts}\\
-      &=1+2p &&\text{collect terms}\\
-      \nabla_\theta J&=2p(1-p) &&\text{use the slope of }p\\
-      &=2\times0.5\times0.5=0.5 &&\text{evaluate at zero}
-      \end{aligned}
-      $$
-
-      Be careful not to trust a single pull. Pulling A gives $-0.5$, which says to lower $\theta$, even though raising it helps. Only the average of many estimates points the right way.
     worked: |
       Let's find $\nabla_\theta\ln\pi_\theta$ for both arms, with $p=e^\theta/(e^\theta+1)$, and then the two estimates at $\theta=0$.
 
@@ -181,7 +169,7 @@ knowledge_points:
          \end{aligned}
          $$
 
-      2. **Write it with $p$.** Split the fraction into two factors. Their numerators add to the common denominator, so the second factor is $1-p$.
+      2. **Write it with $p$.** Split the denominator into two equal factors. The first fraction is $p$. The second is $1-p$ because subtracting $e^\theta/(e^\theta+1)$ from $1$ leaves $1/(e^\theta+1)$.
          $$
          \begin{aligned}
          \nabla_\theta p&=\frac{e^\theta}{e^\theta+1}\frac{1}{e^\theta+1} &&\text{split the denominator}\\
@@ -190,7 +178,7 @@ knowledge_points:
          \end{aligned}
          $$
 
-      3. **Divide by the probability for arm B.** The trick, divided by $\pi$, says $\nabla_\theta\ln\pi=\nabla_\theta\pi/\pi$, and $\pi_\theta(B)=p$.
+      3. **Divide by the probability for arm B.** The log derivative is the probability's derivative divided by the probability itself. For B that means dividing by $p$.
          $$\nabla_\theta\ln\pi_\theta(B)=\frac{p(1-p)}{p}=1-p.$$
 
       4. **Do the same for arm A.** Its probability $1-p$ has slope $-p(1-p)$, so we divide that by $1-p$.
@@ -199,7 +187,7 @@ knowledge_points:
       5. **Average the two estimates at $\theta=0$.** Each arm is pulled with probability $0.5$, and each estimate is the payout times that arm's $\nabla_\theta\ln\pi_\theta$.
          $$0.5\times(3\times0.5)+0.5\times(1\times(-0.5))=0.5.$$
 
-      The average of the estimates is $0.5$, the true slope, even though the agent never needed to know the payouts in advance.
+      Check the average against the exact score, $J=3p+(1-p)=1+2p$. Its slope at $\theta=0$ is $2p(1-p)=0.5$. A single pull of A would give $-0.5$, pointing the wrong way. The learner only needs the payout it sees, and over many pulls the estimates average to the true slope.
     problems:
       - pg-log-trick-basics
       - pgp-trick-self-explain
@@ -213,47 +201,48 @@ knowledge_points:
     key_prereqs: [maximum-likelihood, gradient-descent, mdp]
     title: "Learn from whole episodes"
     tldr: |
-      - An episode's chance is the policy's chance for each action times the world's chance for each move.
-      - The world's chances don't depend on the policy's numbers, so they drop out when we take the slope.
-      - That gives REINFORCE: play an episode, then make its actions more likely if the return was good and less likely if it was bad.
+      - The chance of a recorded episode combines the start, action choices and game outcomes.
+      - The start and outcome rules are fixed, so only action probabilities contribute to the log-probability gradient.
+      - To learn from the episode, multiply that gradient by the return you observed.
     explain: |
       ### From one choice to an episode
 
-      In the corridor, the robot makes several choices before the episode ends. We'll use the same trick on whole episodes. We write an episode as $\tau$ (tau), the list of states and actions it went through, $s_0,a_0,s_1,a_1,\dots$. The episode's probability multiplies the policy's chance of each action by the world's chance of each move:
+      A **rollout** $\tau$ is a record of one episode, $s_0,a_0,r_1,s_1,\dots,s_T$, ending after $T$ moves. For its probability, multiply the chance $\mu(s_0)$ of starting at $s_0$ by the chance of each action and then its outcome. Write $p_{\mathrm{game}}(s',r\mid s,a)$ for the game's chance of that next state and reward, not the policy's chance of choosing right.
 
-      $$P(\tau)=\pi_\theta(a_0\mid s_0)\,p(s_1\mid s_0,a_0)\,\pi_\theta(a_1\mid s_1)\,p(s_2\mid s_1,a_1)\cdots$$
+      $$P_\theta(\tau)=\mu(s_0)\,\pi_\theta(a_0\mid s_0)\,p_{\mathrm{game}}(s_1,r_1\mid s_0,a_0)\cdots\pi_\theta(a_{T-1}\mid s_{T-1})\,p_{\mathrm{game}}(s_T,r_T\mid s_{T-1},a_{T-1}).$$
 
-      Here $p(s'\mid s,a)$ is the probability that action $a$ in state $s$ leads to state $s'$. This $p$ belongs to the world and is a different thing from the policy's chance $p$ of moving right. In our corridor it is always $1$ or $0$, because moves always succeed.
+      In our four-tile level, the start and each move's outcome are certain, so the recorded start and outcomes all have chance $1$.
 
-      ### The world drops out
+      ### Only the action probabilities depend on the policy
 
-      The episode ends at step $T$, so the last action is $a_{T-1}$. As in maximum likelihood, $\ln(ab)=\ln a+\ln b$ turns products into sums. The world's terms don't depend on $\theta$:
+      For records with positive probability, taking logs turns the factors into a sum. We leave out impossible records because we can't take the log of zero. Only the policy terms depend on $\theta$.
       $$
       \begin{aligned}
-      \ln P(\tau)&=\sum_{t=0}^{T-1}\big[\ln\pi_\theta(a_t\mid s_t)+\ln p(s_{t+1}\mid s_t,a_t)\big] &&\text{take the log}\\
-      \nabla_\theta\ln P(\tau)&=\sum_{t=0}^{T-1}\nabla_\theta\ln\pi_\theta(a_t\mid s_t) &&\text{world terms have zero slope}
+      \ln P_\theta(\tau)&=\ln\mu(s_0)+\sum_{t=0}^{T-1}\big[\ln\pi_\theta(a_t\mid s_t)+\ln p_{\mathrm{game}}(s_{t+1},r_{t+1}\mid s_t,a_t)\big]\\
+      \nabla_\theta\ln P_\theta(\tau)&=\sum_{t=0}^{T-1}\nabla_\theta\ln\pi_\theta(a_t\mid s_t).
       \end{aligned}
       $$
-      Repeat the slot-machine argument with episodes in place of arms. $\sum_\tau$ means add the term for every possible episode $\tau$:
+      Repeat the slot-machine argument with episodes in place of arms. For one fixed record the rewards, and thus the return, don't change with $\theta$. Only that record's probability changes. Summing each term with its probability gives the expected value.
       $$
       \begin{aligned}
-      J&=\sum_\tau G_0\,P(\tau) &&\text{weight each episode's return}\\
-      \nabla_\theta J&=\sum_\tau G_0\,\nabla_\theta P(\tau) &&\text{only the probabilities depend on }\theta\\
-      &=\sum_\tau G_0 P(\tau)\,\nabla_\theta\ln P(\tau) &&\text{apply the log trick}\\
-      &=E\Big[G_0\sum_{t=0}^{T-1}\nabla_\theta\ln\pi_\theta(a_t\mid s_t)\Big] &&\text{average the policy slopes}
+      J&=\sum_\tau G_0\,P_\theta(\tau) &&\text{weight each episode's return}\\
+      \nabla_\theta J&=\sum_\tau G_0\,\nabla_\theta P_\theta(\tau) &&\text{the fixed rollout gives a fixed return}\\
+      &=\sum_\tau G_0 P_\theta(\tau)\,\nabla_\theta\ln P_\theta(\tau) &&\text{apply the log trick}\\
+      &=E\big[G_0\,\nabla_\theta\ln P_\theta(\tau)\big] &&\text{average over recorded episodes}\\
+      &=E\Big[G_0\sum_{t=0}^{T-1}\nabla_\theta\ln\pi_\theta(a_t\mid s_t)\Big] &&\text{substitute the action slopes}
       \end{aligned}
       $$
 
-      So the robot never needs to know the world's rules. **REINFORCE**, published by Ronald Williams in 1992, plays one episode with $\pi_\theta$ and takes one gradient-ascent step with this estimate:
+      **REINFORCE** is a training algorithm that estimates this average using played episodes. For one episode, multiply its observed return by the sum of its actions' log slopes. You don't need the game's probabilities to do this.
 
       $$\theta_{\text{new}}=\theta+\eta\,G_0\sum_{t=0}^{T-1}\nabla_\theta\ln\pi_\theta(a_t\mid s_t).$$
 
-      ### What the update does
+      ### Which rewards count for a choice?
 
-      Each action the robot took becomes more likely when $G_0$ is positive, and less likely when it's negative, by an amount scaled by the return. Every action in the episode is weighted by the same $G_0$, even though an action can't change the rewards that came before it. Over many episodes, those extra pushes cancel on average. The picture shows the episode right, right, right at $\theta=0$.
+      The whole-episode update uses the same return for each move. But a choice can't affect rewards that have already arrived. The **reward-to-go** version instead weights the choice at time $t$ by $\gamma^tG_t$: $G_t$ starts at that move, and $\gamma^t$ keeps the weights measured from the episode's start. Removing earlier rewards doesn't change the average update because the action's average log slope at the current state is zero. The next step shows why.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" aria-label="The corridor of cells 1 to 4. The robot starts in cell 1 and moves right three times, with rewards minus 1, minus 1 and plus 10. Under each move, its log-probability slope is 0.5. The return is 6.2 and the sum of the slopes is 1.5">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" aria-label="A four-tile game level. The character starts on tile 1 and moves right three times, with rewards minus 1, minus 1 and plus 10. Under each move, its log-probability slope is 0.5. The return is 6.2 and the sum of the slopes is 1.5">
       <defs><marker id="pg3-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#f59e0b"/></marker></defs>
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <rect x="60" y="80" width="120" height="60" fill="#ffffff" stroke="#737373" stroke-width="1.5"/>
@@ -272,11 +261,11 @@ knowledge_points:
       </svg>
       ```
 
-      Be careful with the sign. We want $J$ to rise, so the update adds the step. Subtracting it, as gradient descent does, would make good episodes less likely.
+      Add the estimated step because we want the score to rise. A particular episode can still give the wrong direction, just as pulling A did in the one-pull example.
     worked: |
       Let's take one REINFORCE step from $\theta=0$ after the episode right, right, right, with a learning rate of $\eta=0.1$.
 
-      1. **Find each action's slope.** At $\theta=0$ the policy moves right with probability $p=0.5$, and for a right move $\nabla_\theta\ln\pi_\theta=1-p$.
+      1. **Find each action's slope.** Right has the same probability formula as arm B in the slot-machine example, so its log slope is again $1-p$. At $\theta=0$ the probability $p$ is $0.5$.
          $$\nabla_\theta\ln\pi_\theta(\text{right}\mid s)=1-0.5=0.5.$$
 
       2. **Add them up.** The episode has three right moves, so there are three equal terms.
@@ -288,10 +277,10 @@ knowledge_points:
       4. **Take the step.** We add $\eta$ times the return times the sum.
          $$\theta_{\text{new}}=0+0.1\times6.2\times1.5=0.93.$$
 
-      5. **Check the new policy.** We put $\theta=0.93$ into the policy's formula and round to two decimal places.
+      5. **Check the new policy.** The subscript in $\pi_{0.93}$ is the new parameter, not the time. Put it into the policy formula and round to two decimal places.
          $$\pi_{0.93}(\text{right}\mid s)=\frac{e^{0.93}}{e^{0.93}+1}\approx0.72.$$
 
-      After one good episode, the chance of moving right rose from $0.5$ to about $0.72$ in every cell.
+      After one good episode, the chance of moving right rose from $0.5$ to about $0.72$ on every tile.
     problems:
       - pg-reinforce-basics
       - pgp-reinforce-self-explain
@@ -303,7 +292,7 @@ knowledge_points:
       - pgp-clumsy-action
   - id: pg-baseline
     key_prereqs: [probability-basics, policies-returns, gradient-descent]
-    title: "Compare each return with a typical one"
+    title: "Steady the estimate by subtracting an average return"
     tldr: |
       - Single estimates can be far off, even when their average is right.
       - A baseline is a typical return that we subtract from each return, so we ask whether it went better or worse than usual.
@@ -311,7 +300,7 @@ knowledge_points:
     explain: |
       ### Noisy estimates
 
-      REINFORCE's estimate is right on average, but one episode can be far off, so learning takes many episodes. Suppose arm A pays $11$ and arm B pays $13$, with the same policy, pulling B with probability $p$. At $\theta=0$:
+      Add $10$ to each payout in the same machine. A now pays $11$ and B pays $13$. At $\theta=0$ the arms have equal chances, but their log slopes still have opposite signs. Multiplying them by large payouts gives large steps in opposite directions.
       $$
       \begin{aligned}
       \text{B estimate}&=13\times0.5=6.5 &&\text{weight B's slope}\\
@@ -319,7 +308,7 @@ knowledge_points:
       \text{average}&=0.5(6.5)+0.5(-5.5)=0.5 &&\text{weight both equally}
       \end{aligned}
       $$
-      Each estimate is more than ten times the average, and they disagree about which way to move. We call this spread noise. Even positive returns can give opposing estimates.
+      This big spread is **noise** in the estimate. A single pull may send the policy much farther than the true slope warrants, or in the wrong direction.
 
       ### Subtracting a baseline
 
@@ -327,14 +316,14 @@ knowledge_points:
 
       $$\theta_{\text{new}}=\theta+\eta\,(G-b)\,\nabla_\theta\ln\pi_\theta(a).$$
 
-      For whole episodes, $G_0-b$ multiplies the sum of slopes. Use $b=12$, the average payout at $\theta=0$:
+      For a whole episode this replaces the $G_0$ multiplying the sum of log slopes in the previous step. For the machine, take the average payout $b=0.5(11)+0.5(13)=12$.
       $$
       \begin{aligned}
       \text{B estimate}&=(13-12)\times0.5=0.5 &&\text{subtract the baseline for B}\\
       \text{A estimate}&=(11-12)\times(-0.5)=0.5 &&\text{subtract the baseline for A}
       \end{aligned}
       $$
-      Every pull now gives the true slope. Here the baseline removes noise completely; usually it only shrinks it.
+      In this example both pulls give the exact slope once we subtract the baseline. Usually the estimates still vary, but a good baseline makes them vary less.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" aria-label="Bars of the one-pull slope estimates at theta 0 for arms paying 11 and 13. With no baseline, pulling B gives 6.5 and pulling A gives minus 5.5. With baseline 12, both give 0.5. A green dashed line marks the true slope 0.5">
@@ -356,20 +345,21 @@ knowledge_points:
 
       ### Why the average stays the same
 
-      The part we subtracted averages to zero. $\sum_a$ means add the term for every action $a$. Use the trick backwards:
+      The part we subtracted averages to zero. Multiply each log derivative by its action probability to get back the derivative of that probability.
       $$
       \begin{aligned}
       E\big[b\,\nabla_\theta\ln\pi_\theta(a)\big]&=b\sum_a\pi_\theta(a)\,\nabla_\theta\ln\pi_\theta(a) &&\text{write the average as a sum}\\
       &=b\sum_a\nabla_\theta\pi_\theta(a) &&\text{reverse the log trick}\\
+      &=b\nabla_\theta\sum_a\pi_\theta(a) &&\text{the slope of a sum is the sum of slopes}\\
       &=b\nabla_\theta 1=0 &&\text{probabilities sum to one}
       \end{aligned}
       $$
 
-      The last sum is $0$ because the probabilities always add up to $1$, so their changes cancel. Any number that doesn't depend on the action keeps the average right. A baseline near the typical return, kept up to date as the policy learns, usually cuts the noise, and $G-b$ then says whether things went better or worse than usual. A badly chosen baseline can add noise.
+      For an average based on data, use returns from earlier episodes and fix the baseline before the new action. A badly chosen baseline can add noise; the worked example compares two.
 
       ### Limitations
 
-      Even with a baseline, REINFORCE needs many episodes. Its average is over the episodes the current policy plays. So it only holds for episodes played with the current $\theta$, and after every update the old episodes are thrown away. And one step that's too big can wreck a good policy, for example by making the robot almost never move right.
+      Plain REINFORCE is **on-policy**: gather runs from the policy whose slope you're estimating. After an update, three right moves might happen more often. If you just average the old episodes, the three-right episode contributes as often as before, not as often as the new calculation requires. Use fresh runs unless you correct for the changed probabilities.
     worked: |
       Let's compare a good baseline and a bad one on the slot machine, where arm A pays $11$, arm B pays $13$ and $\theta=0$, so the policy pulls B with probability $p=0.5$.
 
@@ -406,9 +396,9 @@ knowledge_points:
       - pgp-reply-baseline
 final: pg-explain-reinforce
 summary: |
-  - A policy gradient method gives the policy parameters $\theta$ and climbs its expected return $J(\theta)=E[G_0]$ by gradient ascent, $\theta_{\text{new}}=\theta+\eta\,\nabla_\theta J(\theta)$.
+  - A policy gradient method adjusts the parameters $\theta$ to raise the policy's expected return $J(\theta)=E[G_0]$. With the true slope, the ascent step is $\theta_{\text{new}}=\theta+\eta\,\nabla_\theta J(\theta)$.
   - The log-derivative trick, $\nabla_\theta\pi_\theta(a)=\pi_\theta(a)\,\nabla_\theta\ln\pi_\theta(a)$, turns the slope into an average, $\nabla_\theta J=E[G\,\nabla_\theta\ln\pi_\theta(a)]$, which we can estimate from played episodes.
-  - REINFORCE plays an episode and steps $\theta_{\text{new}}=\theta+\eta\,G_0\sum_t\nabla_\theta\ln\pi_\theta(a_t\mid s_t)$. The world's transition probabilities drop out, so the agent never needs to know them.
+  - Whole-episode REINFORCE multiplies the observed return by the sum of the action log slopes: $\theta_{\text{new}}=\theta+\eta\,G_0\sum_t\nabla_\theta\ln\pi_\theta(a_t\mid s_t)$. The other terms drop out because start and outcome probabilities do not depend on the policy's parameters.
   - Subtracting a baseline $b$ from the return leaves the average estimate unchanged, because $E[\nabla_\theta\ln\pi_\theta(a)]=0$, and a baseline near the typical return usually makes each estimate less noisy.
 
-  **Next:** The PPO lesson builds on these estimates and limits how far each update can move the policy, so one big step can't wreck it.
+  **Next:** PPO trains on the same collected moves several times. It limits the credit any one record gives for changing an action's probability, not the size of the update itself.

@@ -1,33 +1,33 @@
 concept: simulation-for-rl
 version: 1
 objective: |
-  **Goal:** Write a loop that starts a run and applies actions until the task ends or reaches its limit on steps. Explain why many copies run at once and why a way of choosing actions that works in simulation can fail on a real robot.
+  **Goal:** Write a simulator loop that distinguishes termination from truncation, collect moves from several copies, and compare a policy's returns across game settings.
 recap:
   - concept: mdp
-    text: "A Markov decision process (MDP) describes states $s$, actions $a$, next-state chances $p(s'\\mid s,a)$ and rewards $r_{t+1}$. From probability basics, independent chances multiply. Add the chances of distinct sequences that give the same result."
+    text: "An MDP gives the chances of each next state and reward given the current state and action. Multiply independent probabilities to find the chance they all happen, and add the probabilities of mutually exclusive ways to get the same result."
 where_this_fits: |
   ### What is a simulation environment?
 
-  A simulation environment puts an MDP into a program for an agent to interact with. It takes the agent's action and says what happens next.
+  A **simulation environment** runs the rules of a task. For each action it picks an outcome according to those rules. It updates its internal state, such as the position of a game piece, and reports a reward and an **observation**, the information the agent can see.
 
-  It's useful because learning by trial and error can take thousands of tries. Real robots are slow, wear out and break. A simulator runs fast, restarts instantly and runs many copies at once. We'll write the loop that drives a simulator, run copies of it and see what fails on real robots.
+  An agent can practice in a local copy of a game before playing elsewhere. We'll run a simple game in Python, use several copies to gather practice moves, and compare the same policies before and after a rule changes.
 knowledge_points:
   - id: sim-reset-step
     key_prereqs: [mdp, probability-basics]
-    title: "Start the task and take one step"
+    title: "Start the game and make one move"
     tldr: |
-      - A simulation environment is a program that plays the world for the agent.
-      - Reset starts a new try, and step applies one action and reports the next state, the reward and whether the try is over.
-      - After a try ends, call reset before stepping again.
+      - A simulator runs the rules of a task for the agent.
+      - In Python, `reset()` starts a run. The function `step(action)` applies the action and reports what happened.
+      - Start a new run before taking another action after an ending.
     explain: |
-      ### The corridor as a program
+      ### The four-tile level
 
-      Our example is a corridor of 4 cells, numbered 1 to 4. The robot starts in cell 1 and moves left or right; walls keep it in place. Reaching cell 4 gives $+10$ and ends the task. Every other step gives $-1$, so the robot does best by reaching cell 4 quickly.
+      A game agent controls a character on four tiles numbered 1 to 4 from left to right. It starts on tile 1 and can move left or right. Walls block movement at the edges. Reaching the exit on tile 4 gives $+10$ and ends the episode; every other step gives $-1$.
 
-      One run is an **episode**. Reaching a **terminal state**, like cell 4, ends the task itself.
+      One run is an **episode**. A **terminal state**, like tile 4, is a state that the game rules say ends the episode.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" aria-label="Top: a corridor of four cells numbered 1 to 4, with the robot as a green dot in cell 1, the start. Cell 4 is marked plus 10, episode ends, and every other step gives minus 1. Bottom: an agent box and an environment box. A blue arrow from the agent to the environment is labelled step with an action. A blue arrow back is labelled next state, reward and whether the episode ended. A note says reset puts the robot in cell 1 and returns state 1">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" aria-label="Top: a level of four tiles numbered 1 to 4, with the character as a green dot on tile 1, the start. Tile 4 is marked plus 10, episode ends, and every other step gives minus 1. Bottom: an agent box and an environment box. A blue arrow from the agent to the environment is labelled step with an action. A blue arrow back is labelled observation, reward and two flags. A note says reset puts the character on tile 1 and reports tile 1">
       <defs><marker id="sim1-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3b82f6"/></marker></defs>
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <rect x="80" y="30" width="120" height="70" fill="#ffffff" stroke="#737373" stroke-width="1.5"/>
@@ -46,22 +46,24 @@ knowledge_points:
       <path d="M192 188 H446" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#sim1-blue)"/>
       <path d="M448 222 H194" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#sim1-blue)"/>
       <text x="320" y="180" text-anchor="middle" fill="#3b82f6">step(action)</text>
-      <text x="320" y="242" text-anchor="middle" fill="#3b82f6">next state, reward, ended?</text>
-      <text x="320" y="282" text-anchor="middle" fill="#737373">reset() puts the robot in cell 1 and returns state 1</text>
+      <text x="320" y="242" text-anchor="middle" fill="#3b82f6">observation, reward, two flags</text>
+      <text x="320" y="282" text-anchor="middle" fill="#737373">reset() puts the character on tile 1 and reports tile 1</text>
       </g>
       </svg>
       ```
 
-      - **reset** starts a new try. It puts the robot back in cell 1 and returns that state.
-      - **step** applies one action. It moves the robot, then returns the next state, the reward for that step and whether the task has ended.
+      In Python, parentheses call a function. Its return value is the result it hands back.
 
-      A **simulation environment** holds the task's current state. Inside step it follows the MDP: it finds the next state $s'$ from $p(s'\mid s,a)$ and works out the reward $r$. In this corridor each move has one result with probability 1.
+      - `reset()` starts a new episode and returns its first observation, here tile 1.
+      - `step(action)` applies one move. It returns the new observation, reward, and whether the game's own ending was reached (`terminated`) or an outside cap stopped the run first (`truncated`).
+
+      In an MDP, use the current state and action to choose a next state and reward together. An **observation** is the part of the state the agent can see. Here it sees the tile number, the whole game state. Imagine instead a maze that stores the whole map but only shows the tiles next to the piece. Its observation would reveal only part of that state.
 
       ### When a move can fail
 
-      Suppose the floor is slippery: a move works with probability $0.8$, otherwise the robot stays put. Step draws a random number from 0 to 1 and moves only if it is below $0.8$. A move away from a wall now has two possible next states, so identical actions can give different episodes. A computer's random numbers follow a fixed rule that starts from a **seed**. The same seed gives the same numbers and repeats a run, which helps find bugs.
+      Imagine an ice version where a move succeeds 80 percent of the time. Draw a number uniformly between 0 and 1. Move if it's below $0.8$; otherwise slip and stay put. A random number generator supplies these numbers. A **seed** is its starting input. To reproduce a run, use the same rules, starting conditions, seed and actions. Draw all random numbers from that seeded generator.
 
-      Fresh random draws are independent, so multiply chances along a sequence, as in probability basics. Add chances for different sequences with the same result. If a move works with probability $u$, one slip and one success can happen in two orders:
+      Does the ice simulator slip as often as intended? Compare the measured frequency with the chance predicted by its rules. With success chance $u=0.8$, exactly one slip in two independent attempts can happen in two orders:
       $$
       \begin{aligned}
       P(\text{slip then success})&=(1-u)u &&\text{multiply the first order's chances}\\
@@ -71,31 +73,31 @@ knowledge_points:
       \end{aligned}
       $$
 
-      The same method works with more steps. One slip in three attempts gives three orders: it can come first, second or third. Each order has a slip and two successes, so each has chance $(1-u)u^2$. Adding all three gives $3(1-u)u^2$.
-
-      After an episode ends, call reset. Calling step again may raise an error.
+      When either ending flag is true, call `reset()` before taking another action.
     worked: |
-      Let's run one episode by hand in the corridor where moves always work, with the actions left, right, right, right.
+      Let's run one episode by hand in the level where moves always work, with the actions left, right, right, right.
 
-      1. **Start the episode.** reset puts the robot in its start cell and returns that state.
+      1. **Start the episode.** Reset places the piece on tile 1 and returns that observation.
          $$s=1$$
 
-      2. **Step left.** The robot is against the left wall, so it stays put and the step costs $-1$.
+      2. **Step left.** The character is against the left wall, so it stays put and the step costs $-1$.
          $$s'=1,\quad r=-1,\quad\text{not ended}$$
 
-      3. **Step right.** The robot moves into cell 2.
+      3. **Step right.** The character moves into tile 2.
          $$s'=2,\quad r=-1,\quad\text{not ended}$$
 
-      4. **Step right.** The robot moves into cell 3.
+      4. **Step right.** The character moves into tile 3.
          $$s'=3,\quad r=-1,\quad\text{not ended}$$
 
-      5. **Step right.** The robot reaches cell 4, a terminal state, so it gets $+10$ and the episode ends.
+      5. **Step right.** The character reaches tile 4, a terminal state, so it gets $+10$ and the episode ends.
          $$s'=4,\quad r=+10,\quad\text{ended}$$
 
       6. **Add up the rewards.** The episode's total reward is the sum of the rewards from every step.
          $$-1-1-1+10=7$$
 
       The episode took 4 steps and earned 7. Moving right on every step would have earned 8, because it skips the wasted bump into the wall.
+
+      For a second check of the ice simulator, repeat the calculation for exactly one slip in three independent attempts. The slip can come first, second or third. Each order has chance $(1-u)u^2$, so the result is $3(1-u)u^2$.
     problems:
       - sim-reset-step-basics
       - sim-reset-self-explain
@@ -111,21 +113,21 @@ knowledge_points:
     tldr: |
       - To run an episode, we call reset once, then pick and apply one action at a time.
       - The loop stops when the task ends or when a time limit cuts it short.
-      - Step reports these two endings separately, because only a time-limit stop could have been followed by more reward.
+      - Termination means the game ended. Truncation means the recording stopped while the game could still continue.
     explain: |
       ### The loop
 
-      We can now restart the corridor and take a step in it. To run whole episodes, the agent also needs a rule for choosing an action in each state. Reinforcement learning calls this rule a **policy**. Later lessons are about finding good policies, so here we'll use simple fixed ones, such as "always move right".
+      We can now restart the level and take a step in it. To run whole episodes, the agent also needs a rule for choosing an action in each state. Reinforcement learning calls this rule a **policy**. Later lessons are about finding good policies, so here we'll use simple fixed ones, such as "always move right".
 
-      Running an episode always follows the same pattern, shown in the picture. We call reset once. Then we repeat three things until the episode ends. The policy picks an action from the current state, step applies it, and we add the reward and carry on from the next state.
+      Running an episode starts with a call to `reset()`. The policy picks an action using the first observation. The loop calls `step(action)`, adds the reward, and uses the new observation to pick again unless the episode ended.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" aria-label="Flowchart of the interaction loop. reset leads to the policy picking an action, which leads to step returning the next state and reward. Then a check asks whether the episode has ended. If yes, the episode is over. If no, an arrow goes back to the policy picking the next action">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" aria-label="Flowchart of the interaction loop. reset leads to the policy picking an action, which leads to step returning the next observation and reward. Then a check asks whether the episode has ended. If yes, the episode is over. If no, an arrow goes back to the policy picking the next action">
       <defs><marker id="sim2-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#737373"/></marker></defs>
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <rect x="20" y="40" width="130" height="44" rx="8" fill="#ffffff" stroke="#737373" stroke-width="1.5"/><text x="85" y="67" text-anchor="middle">reset()</text>
       <rect x="200" y="40" width="170" height="44" rx="8" fill="#ffffff" stroke="#737373" stroke-width="1.5"/><text x="285" y="67" text-anchor="middle">policy picks action</text>
-      <rect x="420" y="40" width="200" height="44" rx="8" fill="#ffffff" stroke="#737373" stroke-width="1.5"/><text x="520" y="67" text-anchor="middle">step: state, reward</text>
+      <rect x="420" y="40" width="200" height="44" rx="8" fill="#ffffff" stroke="#737373" stroke-width="1.5"/><text x="520" y="67" text-anchor="middle">step: observation, reward</text>
       <rect x="420" y="150" width="200" height="44" rx="8" fill="#ffffff" stroke="#737373" stroke-width="1.5"/><text x="520" y="177" text-anchor="middle">episode ended?</text>
       <rect x="420" y="260" width="200" height="44" rx="8" fill="#ffffff" stroke="#737373" stroke-width="1.5"/><text x="520" y="287" text-anchor="middle">episode over</text>
       <path d="M150 62 H196" stroke="#737373" stroke-width="2" marker-end="url(#sim2-muted)"/>
@@ -139,80 +141,82 @@ knowledge_points:
       </svg>
       ```
 
-      This pattern is called the **interaction loop**. Putting the agent through episodes and using the results to improve its policy is called **training**. Methods differ in how they improve the policy from the rewards.
+      This is the **interaction loop**. Run it repeatedly to gather the moves and rewards an agent uses to improve its policy during **training**.
 
       ### Two ways an episode can end
 
-      What if the robot never reaches cell 4? With the policy "always move left", it bumps into the left wall forever, and the loop would never stop. So an environment also sets a **time limit**, the largest number of steps in one episode. Our corridor stops an episode after 5 steps.
+      An always-left policy could bump into the wall indefinitely. To avoid recording moves forever, we stop after five steps even if the game would let the character keep going. This is an **external cap**, a limit imposed outside the rules of the game.
 
       That gives two different endings, and step reports each one with its own **flag**, a value that is either true or false.
 
-      - **terminated** is true when the robot reaches a terminal state, so the task itself is over.
-      - **truncated** is true when the time limit cuts the episode short. The task isn't over, so the state where it stopped isn't a terminal state.
+      - **terminated** is true when the task reaches a terminal state, such as the exit.
+      - **truncated** is true when the external cap stops the run before the character reaches a terminal state.
 
-      The loop stops when either flag is true. The difference matters when an agent learns. A robot stopped by the time limit in cell 3 was one step from $+10$, so more reward could still have followed. A robot in cell 4 has nothing more to collect. Later lessons estimate how much reward is still to come from a state, and they use the flags to tell these cases apart.
+      Stop recording moves when either flag is true. They differ when training a value predictor. The reward on entry to the exit is the final reward, so there is nothing left to predict. If an outside cap stops you on tile 3, the exit reward is still ahead. Use the agent's current estimate of future rewards from tile 3, not the estimate from the restarted tile 1. Using a prediction for the part you haven't played is called **bootstrapping**.
 
-      Be careful not to stop the loop on terminated alone. With a policy that never reaches cell 4, that loop runs forever.
+      In a different game, suppose the game's own rules say the episode ends when its countdown runs out. Include time left alongside the tile in that game's state, and report zero time left as termination. In our original game, stopping only on `terminated` would let an always-left policy run forever.
     worked: |
-      Let's run two episodes in the corridor with its 5-step time limit, one with the policy "always move right" and one with "always move left".
+      Let's run two episodes with the five-step cap: one with the policy "always move right" and one with "always move left".
 
-      1. **Always right.** After reset puts the robot in cell 1, it moves to cells 2, 3 and 4, with rewards $-1$, $-1$ and $+10$. Cell 4 is terminal, so step says terminated after 3 steps.
+      1. **Always right.** After reset puts the character on tile 1, it moves to tiles 2, 3 and 4, with rewards $-1$, $-1$ and $+10$. Tile 4 is terminal, so step says terminated after 3 steps.
          $$\text{total}=-1-1+10=8$$
 
-      2. **Always left.** The robot bumps into the left wall on every step and stays in cell 1, each time for $-1$. It never reaches cell 4, so on step 5 the time limit makes step say truncated.
+      2. **Always left.** Each move bumps the wall on tile 1 for $-1$. The exit is never reached, so on step 5 the external cap makes `step` report `truncated`.
          $$\text{total}=5\times(-1)=-5$$
 
-      Here are the same two episodes in Python. Some pieces of Python may be new.
+      Try left, left, right, right, right as a third check. The game reaches its own ending exactly at the cap: `terminated` is true and `truncated` is false. Here are the first two episodes in Python.
 
-      - `class Corridor` groups the corridor's data, `self.cell` and the step count `self.steps`, with its two functions `reset` and `step`. Inside them, `self` means "this corridor".
-      - `self.steps += 1` adds 1 to the step count.
-      - `min(self.cell + 1, 4)` and `max(self.cell - 1, 1)` keep the robot between the walls, since `min` picks the smaller number and `max` the larger.
+      - `class GameLevel` groups the level's data, `self.tile` and the step count `self.steps`, with its two functions `reset` and `step`. Inside them, `self` means "this level".
+      - `def` names a function and its inputs. `if` runs code only when a condition is true; `else` handles the other case. `==` tests equality. `not in` checks whether the action is missing from the list of choices, and `raise ValueError` stops with an error message if so.
+      - `min(self.tile + 1, 4)` and `max(self.tile - 1, 1)` keep the character between the walls, since `min` picks the smaller number and `max` the larger.
       - `10 if terminated else -1` gives 10 when `terminated` is true and $-1$ otherwise.
-      - `and not terminated` stops both flags being true at once, so reaching cell 4 on the fifth step sets only terminated. Gymnasium, a Python library for running environments, can add a step limit with a separate piece of code. It can set truncated on the last allowed step even when the environment sets terminated on that same step.
+      - `self.steps += 1` adds 1 to the step count.
       - `return` can hand back several values, and `a, b = ...` unpacks them into separate names.
-      - `run_episode` takes the environment `env` and a policy, which is a function from a state to an action. These two policies ignore the state. `while True` repeats until a `return` leaves the function, handing back the total reward, the step count `env.steps` and whether the episode terminated. Our `step` doesn't check for a finished episode, so `run_episode` must stop.
-      - `env = Corridor()` makes one corridor, and `run_episode` calls its reset.
+      - `run_episode` takes the environment `env` and a policy function that reads an observation and chooses an action. These two policies always choose the same move. The `return` inside `while True` leaves the function when either flag is true, so the loop can't step a finished episode.
+      - `env = GameLevel()` makes one level, and `run_episode` calls its reset.
 
       ```python
-      class Corridor:
+      class GameLevel:
           def reset(self):
-              self.cell, self.steps = 1, 0
-              return self.cell
+              self.tile, self.steps = 1, 0
+              return self.tile
 
           def step(self, action):
+              if action not in ("left", "right"):
+                  raise ValueError("choose left or right")
               self.steps += 1
               if action == "right":
-                  self.cell = min(self.cell + 1, 4)
+                  self.tile = min(self.tile + 1, 4)
               else:
-                  self.cell = max(self.cell - 1, 1)
-              terminated = self.cell == 4
+                  self.tile = max(self.tile - 1, 1)
+              terminated = self.tile == 4
               reward = 10 if terminated else -1
               truncated = self.steps >= 5 and not terminated
-              return self.cell, reward, terminated, truncated
+              return self.tile, reward, terminated, truncated
 
       def run_episode(env, policy):
-          state = env.reset()
+          observation = env.reset()
           total = 0
           while True:
-              action = policy(state)
-              state, reward, terminated, truncated = env.step(action)
+              action = policy(observation)
+              result = env.step(action)
+              observation, reward, terminated, truncated = result
               total += reward
               if terminated or truncated:
                   return total, env.steps, terminated
 
-      def always_right(state):
+      def always_right(observation):
           return "right"
 
-      def always_left(state):
+      def always_left(observation):
           return "left"
 
-      env = Corridor()
+      env = GameLevel()
       print(run_episode(env, always_right))
       print(run_episode(env, always_left))
       # prints (8, 3, True), then (-5, 5, False)
       ```
 
-      Real projects usually get environments from a library, a package of ready-made code. A common one is Gymnasium, the maintained successor to the Gym library that OpenAI released in 2016. It uses the same names for reset, step, terminated and truncated. Its step also returns a fifth value, `info`, a dictionary (a set of named values) with extra details such as values for debugging, and its reset returns the start state together with `info`.
     problems:
       - sim-loop-basics
       - sim-loop-self-explain
@@ -226,28 +230,28 @@ knowledge_points:
     key_prereqs: [mdp]
     title: "Run many copies of the simulator at once"
     tldr: |
-      - Running many simulator copies together gives the agent more steps to learn from each second.
+      - A batched call advances several independent copies using one action per copy.
       - Each copy takes its own action and reports its own result.
       - Finished copies restart separately, so the others can keep running.
     explain: |
-      ### Why one copy is slow
+      ### How several copies collect moves faster
 
-      Training can take millions of steps, but one simulator can leave most processor cores idle. A core is one part of a processor that runs instructions. A policy can pick left or right by chance. Two copies in the same cell can then take different actions.
+      A **transition** records one move: the old observation, action, reward and observation reached. A program with several processing units can run separate games at the same time. That helps if assigning the work and gathering the results takes less time than the program saves.
 
-      ### Many corridors side by side
+      ### Many levels side by side
 
-      A **vectorised environment** runs $N$ copies side by side. Each active copy gets one action per call. A process is a running program that the computer can schedule on a core. Gymnasium's `AsyncVectorEnv` runs each copy in a separate process, allowing the computer to work on copies at the same time. Reset returns $N$ start states; step returns a next state, reward, terminated flag and truncated flag for each copy.
+      A **vectorised environment** handles an ordered list of actions in one call instead of stepping a single game. Each action goes to its own simulator copy. Each copy tracks its own game state and random draws.
 
       The loop checks the ending flags for each copy. Finished copies restart while the others carry on.
 
-      A **transition** records one step: the state, the action, the reward and the next state. These records are the **experience** the agent learns from. More transitions per second give it more to learn from in the same time.
+      Store each copy's ending flags so a learner can tell whether to predict more reward after the final move.
 
-      Gymnasium can automatically reset a finished copy. In **same-call reset mode**, the copy restarts in the call that ends its episode, so each call gives $N$ transitions. In Gymnasium's default **next-step reset mode**, the following call resets the copy and ignores its action. That copy produces no transition on the reset call.
+      Call the group of copies a **batch**. In one design, a copy that finishes a move is reset before that same call returns. If the move lands on tile 4, save 4 in the move's record but give tile 1 to the policy for its next decision. This produces one move per copy per call. In a delayed-reset design, the next call resets that copy instead of applying its action, so that call produces no new move for that copy.
 
-      The picture shows two copies of the corridor over four calls. Normally all copies share one policy, but here they differ so their episodes end at different times. In copy A the policy always moves right, and in copy B it always moves left.
+      The picture shows two copies of the level over four calls. Normally all copies share one policy, but here they differ so their episodes end at different times. In copy A the policy always moves right, and in copy B it always moves left.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" aria-label="A grid with two rows, copy A always moving right and copy B always moving left, and five columns, the start and calls 1 to 4. Copy A goes from cell 1 to 2 to 3, and on call 3 it reaches cell 4, earns plus 10, and is reset at once, so step returns cell 1, shown in green. On call 4 it is in cell 2. Copy B stays in cell 1 with reward minus 1 on every call. Below: 4 calls times 2 copies gives 8 transitions">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" aria-label="A grid with two rows, copy A always moving right and copy B always moving left, and five columns, the start and calls 1 to 4. Copy A goes from tile 1 to 2 to 3, and on call 3 it reaches tile 4, earns plus 10, and is reset at once, so the next policy input is tile 1, shown in green. On call 4 it is in tile 2. Copy B stays on tile 1 with reward minus 1 on every call. Below: 4 calls times 2 copies gives 8 transitions">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <text x="160" y="40" text-anchor="middle" fill="#737373">start</text>
       <text x="260" y="40" text-anchor="middle" fill="#737373">call 1</text>
@@ -266,17 +270,17 @@ knowledge_points:
       <rect x="315" y="135" width="90" height="60" fill="#ffffff" stroke="#d4d4d4"/>
       <rect x="415" y="135" width="90" height="60" fill="#ffffff" stroke="#d4d4d4"/>
       <rect x="515" y="135" width="90" height="60" fill="#ffffff" stroke="#d4d4d4"/>
-      <text x="160" y="90" text-anchor="middle">cell 1</text>
-      <text x="260" y="82" text-anchor="middle">cell 2</text><text x="260" y="102" text-anchor="middle" fill="#737373">−1</text>
-      <text x="360" y="82" text-anchor="middle">cell 3</text><text x="360" y="102" text-anchor="middle" fill="#737373">−1</text>
-      <text x="460" y="80" text-anchor="middle" fill="#10b981">cell 4, +10</text><text x="460" y="100" text-anchor="middle" fill="#10b981">now cell 1</text>
-      <text x="560" y="82" text-anchor="middle">cell 2</text><text x="560" y="102" text-anchor="middle" fill="#737373">−1</text>
-      <text x="160" y="170" text-anchor="middle">cell 1</text>
-      <text x="260" y="162" text-anchor="middle">cell 1</text><text x="260" y="182" text-anchor="middle" fill="#737373">−1</text>
-      <text x="360" y="162" text-anchor="middle">cell 1</text><text x="360" y="182" text-anchor="middle" fill="#737373">−1</text>
-      <text x="460" y="162" text-anchor="middle">cell 1</text><text x="460" y="182" text-anchor="middle" fill="#737373">−1</text>
-      <text x="560" y="162" text-anchor="middle">cell 1</text><text x="560" y="182" text-anchor="middle" fill="#737373">−1</text>
-      <text x="460" y="228" text-anchor="middle" fill="#10b981">reached cell 4, so A restarts</text>
+      <text x="160" y="90" text-anchor="middle">tile 1</text>
+      <text x="260" y="82" text-anchor="middle">tile 2</text><text x="260" y="102" text-anchor="middle" fill="#737373">−1</text>
+      <text x="360" y="82" text-anchor="middle">tile 3</text><text x="360" y="102" text-anchor="middle" fill="#737373">−1</text>
+      <text x="460" y="80" text-anchor="middle" fill="#10b981">tile 4, +10</text><text x="460" y="100" text-anchor="middle" fill="#10b981">now tile 1</text>
+      <text x="560" y="82" text-anchor="middle">tile 2</text><text x="560" y="102" text-anchor="middle" fill="#737373">−1</text>
+      <text x="160" y="170" text-anchor="middle">tile 1</text>
+      <text x="260" y="162" text-anchor="middle">tile 1</text><text x="260" y="182" text-anchor="middle" fill="#737373">−1</text>
+      <text x="360" y="162" text-anchor="middle">tile 1</text><text x="360" y="182" text-anchor="middle" fill="#737373">−1</text>
+      <text x="460" y="162" text-anchor="middle">tile 1</text><text x="460" y="182" text-anchor="middle" fill="#737373">−1</text>
+      <text x="560" y="162" text-anchor="middle">tile 1</text><text x="560" y="182" text-anchor="middle" fill="#737373">−1</text>
+      <text x="460" y="228" text-anchor="middle" fill="#10b981">reached tile 4, so A restarts</text>
       <text x="320" y="258" text-anchor="middle" fill="#737373">4 calls × 2 copies = 8 transitions</text>
       </g>
       </svg>
@@ -286,27 +290,29 @@ knowledge_points:
 
       A vectorised environment resets each finished copy alone and keeps stepping the others.
 
-      The picture uses same-call resets. When copy A reaches terminal cell 4, step returns cell 1, the start state of its new episode. The transition for that move still needs cell 4. Gymnasium calls what the agent sees an **observation**. Here it is the cell number. Gymnasium stores the final observation, cell 4, under the key `"final_obs"` in the extra information dictionary `info`.
+      In the picture, copy A reaches tile 4 on call 3 while copy B stays in its own episode.
     worked: |
-      Let's follow the two copies call by call. Each corridor has a 5-step time limit, copy A always moves right and copy B always moves left.
+      Let's follow the two copies with the five-step cap. Copy A always moves right and copy B always moves left.
 
-      1. **Reset both.** The vectorised reset returns one start state for each copy.
-         $$\text{states }(1,1)$$
+      1. **Reset both.** The vectorised reset returns one first observation for each copy.
+         $$\text{observations }(1,1)$$
 
-      2. **Call 1 with the actions (right, left).** A moves to cell 2, and B bumps the wall and stays in cell 1.
-         $$\text{states }(2,1),\quad\text{rewards }(-1,-1)$$
+      2. **Call 1 with the actions (right, left).** A moves to tile 2, and B bumps the wall and stays on tile 1.
+         $$\text{observations }(2,1),\quad\text{rewards }(-1,-1)$$
 
-      3. **Call 2 with (right, left) again.** A moves to cell 3, and B stays put again.
-         $$\text{states }(3,1),\quad\text{rewards }(-1,-1)$$
+      3. **Call 2 with (right, left) again.** A moves to tile 3, and B stays put again.
+         $$\text{observations }(3,1),\quad\text{rewards }(-1,-1)$$
 
-      4. **Call 3, same actions.** A reaches cell 4 for $+10$, so its terminated flag is true and it's reset straight away to cell 1. B stays put.
-         $$\begin{aligned}\text{states }&(1,1)\\\text{rewards }&(+10,-1)\\\text{terminated }&(\text{true},\text{false})\end{aligned}$$
+      4. **Call 3, same actions.** A reaches tile 4 for $+10$, so its terminated flag is true and it's reset straight away to tile 1. B stays put.
+         $$\begin{aligned}\text{observations reached }&(4,1)\\\text{next policy inputs }&(1,1)\\\text{rewards }&(+10,-1)\\\text{terminated }&(\text{true},\text{false})\end{aligned}$$
 
-      5. **Call 4, same actions.** A starts its second episode by moving to cell 2. B has now taken 4 steps.
-         $$\text{states }(2,1),\quad\text{rewards }(-1,-1)$$
+      5. **Call 4, same actions.** A starts its second episode by moving to tile 2. B has now taken 4 steps.
+         $$\text{observations }(2,1),\quad\text{rewards }(-1,-1)$$
 
-      6. **Count what we collected.** The same-call reset mode gave one transition per copy on each call. With Gymnasium's default next-step mode, the call after a copy finishes only resets it, so that entry is left out of experience. For A on call 3, the transition records cell 4 as the next state, because that's where the move led.
+      6. **Count the transitions.** Both copies applied an action on each call.
          $$4\times2=8\text{ transitions}$$
+
+      For comparison, if A's reset were delayed to call 4, that call would record only B's action. The batch would record $7$ transitions instead of $8$.
 
       After four calls, only A's first episode has finished. B's episode will be truncated on call 5, when it reaches the time limit.
     problems:
@@ -319,22 +325,22 @@ knowledge_points:
       - sim-walker-fall
   - id: sim-to-real
     key_prereqs: [probability-basics, mdp]
-    title: "Move from the simulator to a real robot"
+    title: "Test what happens when a game rule changes"
     tldr: |
-      - No simulator matches the real world exactly, so a policy that scores best in simulation can fail on a real robot.
-      - Domain randomisation changes the simulator's uncertain settings at random on every reset.
-      - A policy trained across all those settings learns actions that still work when the real world is one of them.
+      - A policy can score lower on levels or settings that differ from training.
+      - Domain randomisation samples training settings at reset.
+      - Optimizing average return across settings gives no guarantee for any one setting.
     explain: |
-      ### No simulator is exact
+      ### The train/test environment gap
 
-      A simulator may get **friction** wrong, which is how much the floor resists sliding. It can also get masses, delays or sensor readings wrong. For example, a real camera may add random speckles to an image. Random changes like those speckles are called **noise**. The drop in performance when a policy trained in simulation runs on the real robot is called the **sim-to-real gap**.
+      A **train/test environment gap** occurs when a policy scores worse after a rule changes. For example, an agent that usually jumps across a hurdle might struggle if jumps sometimes fail. First let an agent learn and choose its policy with some rules. Then keep the policy fixed and measure how it does under rules you didn't train it on.
 
-      ### A jump that works only in the simulator
+      ### A jump with different success rates
 
-      To see the gap, we give the corridor robot a third action, a **jump** that moves it two cells to the right. Like a move, it gives $-1$, or $+10$ if it lands in cell 4. Moves left and right still always work. In the simulator the jump always works too. On the real floor it works only half the time, and otherwise the robot falls over. A fall gives $-10$ for that step and ends the episode, with terminated set to true.
+      Add a jump from tile 1 to tile 3. A success costs $-1$, and a right move into the exit pays $+10$. On failure the piece stays on tile 1, the run ends and the jump pays $-10$. Compare games that differ only in this setting: how often the jump works. In the first comparison, it always works during training but works half the time at test.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" aria-label="The four-cell corridor. Green arrows below the cells walk from 1 to 2 to 3 to 4, total 8. An orange arc above jumps from cell 1 to cell 3 and is followed by one step right, total 9 in the simulator. A red note says that on the real floor the jump works half the time, and otherwise the robot falls, which ends the episode with minus 10">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" aria-label="The four-tile level. Green arrows below the tiles walk from 1 to 2 to 3 to 4, total 8. An orange arc above jumps from tile 1 to tile 3 and is followed by one step right, total 9 in training. A red note says that on the test setting the jump works half the time, and otherwise the jump fails, which ends the episode with minus 10">
       <defs><marker id="sim4-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#10b981"/></marker><marker id="sim4-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#f59e0b"/></marker></defs>
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <rect x="80" y="110" width="120" height="70" fill="#ffffff" stroke="#737373" stroke-width="1.5"/>
@@ -344,37 +350,37 @@ knowledge_points:
       <text x="140" y="150" text-anchor="middle">1</text><text x="260" y="150" text-anchor="middle">2</text><text x="380" y="150" text-anchor="middle">3</text><text x="500" y="150" text-anchor="middle">4</text>
       <path d="M140 105 Q260 15 374 103" stroke="#f59e0b" stroke-width="2.5" fill="#ffffff" fill-opacity="0" marker-end="url(#sim4-amber)"/>
       <path d="M392 102 Q440 70 492 102" stroke="#f59e0b" stroke-width="2.5" fill="#ffffff" fill-opacity="0" marker-end="url(#sim4-amber)"/>
-      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="260" y="44" text-anchor="middle" fill="#f59e0b">jump, then right: total 9 in the simulator</text>
+      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="260" y="44" text-anchor="middle" fill="#f59e0b">jump, then right: total 9 in training</text>
       <path d="M150 200 H246" stroke="#10b981" stroke-width="2.5" marker-end="url(#sim4-green)"/>
       <path d="M270 200 H366" stroke="#10b981" stroke-width="2.5" marker-end="url(#sim4-green)"/>
       <path d="M390 200 H486" stroke="#10b981" stroke-width="2.5" marker-end="url(#sim4-green)"/>
       <text x="320" y="230" text-anchor="middle" fill="#10b981">walk right three times: total 8 everywhere</text>
-      <text x="320" y="270" text-anchor="middle" fill="#ef4444">real floor: the jump works half the time;</text>
-      <text x="320" y="290" text-anchor="middle" fill="#ef4444">otherwise the robot falls, −10, episode ends</text>
+      <text x="320" y="270" text-anchor="middle" fill="#ef4444">test setting: the jump works half the time;</text>
+      <text x="320" y="290" text-anchor="middle" fill="#ef4444">otherwise the jump fails, −10, episode ends</text>
       </g>
       </svg>
       ```
 
-      In the simulator, jumping then stepping right earns $-1+10=9$, beating walking's $8$. An agent that learns to jump there falls half the time on the real floor. Be careful: the best simulated score doesn't prove the robot is ready.
+      Jumping then moving right earns $9$ in training, ahead of walking's $8$. The same fixed jump policy can fail on the test setting.
 
-      ### Closing the gap
+      ### Vary training and test separately
 
-      A common fix is **domain randomisation**. At every reset, the simulator draws uncertain settings from a range, such as the jump's chance of working. The policy learns to do well across the range. If it includes the real conditions, the real world is one more variation. In 2018, OpenAI trained a robot hand this way in simulation to turn a cube, then ran the policy on the real hand.
+      Instead of training under a single rule, **domain randomisation** samples a rule at reset, such as how often a jump succeeds. With no discount, add up the rewards in a run to get its return. Maximizing average return across sampled rules favors a policy with a high average, not necessarily one that works well under every rule.
 
-      Other fixes are measuring the real robot to set the simulator, and practising briefly on the real robot at the end. Choose a range that covers plausible real-world conditions. In conditions outside the training range, the policy might work poorly on the real robot. A policy that copes with everything can be more cautious than it needs to be in any one setting, like our robot walking even on a floor where the jump would work.
+      To test a rule the agent hasn't learned from, leave it out of training. Look at each rule's score as well as their average.
     worked: |
       Let's compare the two policies, jumping and walking, using the expected value. That's the average total reward over many episodes. Each outcome is weighted by its probability, so an outcome that happens half the time counts for half.
 
-      1. **In the simulator.** The jump always works, so jumping then stepping right earns more than walking, which takes three steps.
+      1. **In the training setting.** The jump always works, so jumping then stepping right earns more than walking, which takes three steps.
          $$\begin{aligned}\text{jump: }&-1+10=9\\\text{walk: }&-1-1+10=8\end{aligned}$$
 
-      2. **Jumping on the real floor.** Half the time the jump works and the episode earns 9. Half the time the robot falls and earns $-10$.
+      2. **Jumping in the test setting.** Half the time the jump works and the episode earns $9$. The policy jumps first, so on failure the $-10$ jump reward is the entire return. A different run with a wall bump before a failed jump would still get $-10$ for the jump, but the return would be $-1-10=-11$.
          $$0.5\times9+0.5\times(-10)=-0.5$$
 
-      3. **Walking on the real floor.** Moves left and right work on the real floor exactly as in the simulator.
+      3. **Walking in the test setting.** Moves left and right work the same way as in training.
          $$-1-1+10=8$$
 
-      4. **Jumping under each randomised setting.** With domain randomisation, each reset draws the jump's chance of working from $0.5$, $0.75$ and $1$, each equally likely, and the agent isn't told which was drawn, so it can't jump only when the jump is safe. A jump that works earns 9 and a fall earns $-10$.
+      4. **Start a separate comparison with randomised training.** Add an intermediate success chance of $0.75$ alongside $0.5$ and $1$. Draw one of the three equally often at reset. Walking still earns $8$ for each rule. Jumping earns $9$ if the jump works and $-10$ if it fails; calculate its average separately under each rule.
          $$
          \begin{aligned}
          0.5\times9+0.5\times(-10)&=-0.5 &&\text{success chance one half}\\
@@ -383,12 +389,12 @@ knowledge_points:
          \end{aligned}
          $$
 
-      5. **Average over the settings.** Two chances are at work. The reset picks a floor, then on that floor the jump works or fails. Each row above already covers the second chance, so we only need to average over the floors. Each comes up a third of the time, so jumping's expected total is the average of the three.
+      5. **Average over the settings.** Two chances are at work. The reset picks a setting, then on that setting the jump works or fails. Each row above already covers the second chance, so we only need to average over the settings. Each comes up a third of the time, so jumping's expected total is the average of the three.
          $$\frac{-0.5+4.25+9}{3}=4.25$$
 
-         This matches the middle row because jumping's total rises evenly with the chance, and the three chances average to $0.75$.
+         Walking still takes three right moves in all three settings, so its total is $8$ every time.
 
-      In the randomised simulator jumping is worth $4.25$ on average and walking is worth $8$, so the agent learns to walk, which is also the right choice on the real floor.
+      If training scores each fixed policy by its average over all three rules, walking wins, $8$ versus $4.25$. But on the rule where the jump always succeeds, walking loses $8$ to $9$. A better average doesn't make it better under every rule.
     problems:
       - sim-gap-basics
       - sim-gap-self-explain
@@ -400,9 +406,9 @@ knowledge_points:
       - sim-drone-camera
 final: sim-explain-loop
 summary: |
-  - A simulation environment is an MDP written as code. reset starts an episode and returns the start state, and step applies one action and returns the next state, the reward and whether the episode has ended.
-  - The interaction loop calls reset once, then repeats "the policy picks an action, step applies it, add up the reward" until step says terminated (a terminal state was reached) or truncated (the time limit cut the episode short).
-  - With same-call resets, a vectorised environment gives $N$ transitions per call. In Gymnasium's default next-step mode, the call after a copy finishes only resets it, so that entry is left out of experience while the other copies carry on.
-  - A policy trained in simulation can do worse on the real robot, which is the sim-to-real gap. Domain randomisation, matching the simulator to measurements and brief practice on the real robot help close it.
+  - A simulator samples outcomes. `reset()` returns the first observation. `step(action)` returns the observation reached, reward, and two ending flags. An observation can reveal only part of the internal state.
+  - After termination there are no rewards left. After truncation the agent can use its current prediction of future rewards from the last observation. If a countdown is part of the game's rules, include the time left in the state and treat zero as terminal.
+  - One call can step several independent copies. When a copy ends, record where the action landed and give the policy the fresh observation from the reset.
+  - A policy can score differently on new game settings. Training with random settings favors a higher average total reward across them. Test individual settings to see where the policy struggles.
 
-  **Next:** The sim-to-real lesson looks more closely at these fixes and how they're used on real robots.
+  **Next:** Compare a random policy with two trained policies in the game-agent project. The board stays fixed, but testing uses random seeds left out of training to vary starting tiles and action draws.
