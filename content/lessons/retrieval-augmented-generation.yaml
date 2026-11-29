@@ -8,40 +8,41 @@ recap:
 where_this_fits: |
   ### What is retrieval-augmented generation?
 
-  **Retrieval-augmented generation** (RAG) is a method for generating an answer from the user's input and text retrieved from a collection outside the language model. The system searches the collection for **passages**, or short pieces of text, to give to the model. Think of it as giving the model the right pages to read before asking it to answer.
+  **Retrieval-augmented generation** (RAG) is a method in which a language model generates an answer from the user's question and text found by searching a separate collection. Think of it as giving the model the right pages to read before asking it to answer.
 
-  Suppose an app moves a button after the model was trained. An answer based on what the model learned in training might still send you to the old page. With RAG, the system can search the updated help guide and show the model where the button is now without changing what the model learned during training.
+  Suppose a developer wants to save a copy of the logs that record what happened when an app ran a task. After the model was trained, the app moved its log export button from Settings to Runs. A RAG system can search the updated help guide stored by the app and include the new directions in the text it sends the model, without retraining it.
 knowledge_points:
   - id: rag-find-passages
     key_prereqs: [dot-product]
     title: Find text for a question
     tldr: |
-      - A search system can represent the question and each piece of text with a vector.
-      - It compares the vectors to give each piece of text a score.
-      - It returns the text with the highest scores.
+      - Turn the question and sections of the help guide into vectors.
+      - Compare the vectors to find the text that best matches the question.
     explain: |
       ### From text to vectors
 
-      A **retriever** searches a collection for **passages**, or short pieces of text. The input it searches for is the **query**. Here that's the whole question.
+      Back in the app's help guide, let's search for "How do I save job logs?" A **retriever** takes a search input, called the **query**, and looks for short sections of text called **passages**. Our query is the developer's whole question.
 
-      A software job is a task. Each attempt is a run, and its logs record what happened. A developer asks, "How do I save job logs?" In the updated guide, passage A says "Export job logs from the Runs page." Passage B says "Set job retries on the Jobs page." A retry runs a failed job again.
+      The app calls each task a job and lists its attempts on the Runs page. Passage A says "Export job logs from the Runs page." The guide also explains how to retry a job after it fails. That's passage B: "Set job retries on the Jobs page."
 
-      A **text encoder** is a function that takes a piece of text and returns one vector, its **embedding**. It can start with a vector per token and combine information from the tokens into a vector for the whole text. Since exporting logs saves a copy, an encoder can learn to give those phrases vectors that score well together.
+      A **text encoder** turns a piece of text into one vector. We call it an **embedding** of the whole text, rather than of a single token. For example, a transformer can add a special token that gathers information from the other tokens through attention. Its final vector then represents the text.
 
-      We can use one encoder for queries and a separate **passage encoder** for the collection. They produce vectors with the same number of entries. We store the passage vectors next to their text in advance so we only have to encode the question when it arrives.
+      A **passage encoder** can process each passage on its own. We store each vector with its text in advance, so when a question arrives the **query encoder** only has to encode the question.
 
-      ### From vectors back to text
+      ### Choose passages to return
 
-      **Dense retrieval** searches using embeddings whose entries typically contain learned numbers, with few zeros. A match can score well even without sharing words. Let $q$ be the question vector and $p$ the vector for one passage. The score $s$ for that passage is
+      **Dense retrieval** compares learned embeddings rather than relying on shared words. They're called dense because most entries can be nonzero, unlike a word-count vector that has zeros for all the words absent from a passage.
+
+      A **score** is a number that tells us how well a passage matches the question according to the retriever. Here we compare the vectors directly with a dot product, without rescaling them first. Let $q$ be the question vector and $p$ the passage vector. The passage's score $s$ is
 
       $$s=q\cdot p.$$
 
-      The dot product multiplies matching entries and adds the products. The encoders are trained for that score. Unlike cosine similarity, the score depends on each vector's magnitude, the square root of the sum of its squared entries. The retriever orders the scores from highest to lowest. The first $k$ are the **top-$k$** passages, where $k$ is how many to return.
+      The dot product multiplies corresponding entries and adds the products, so the vectors need the same number of entries. It uses their magnitudes, or lengths, whereas cosine similarity divides those out. Encoders can learn from examples to give matching pairs, such as "save job logs" and "export job logs", higher dot products.
 
-      In the diagram, the question vector and stored passage vectors go into scoring. The retriever then looks up the original text of the passage that scored highest.
+      The retriever orders passages from highest score to lowest. It looks up the text of the first $k$ passages in that order, called the **top-$k$**, where $k$ is the number to return.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 234" aria-label="The question is encoded into a query vector. Passage text is encoded in advance. The vectors go into dot-product scoring, and then the retriever looks up the text with the highest score.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 234" aria-label="The question is encoded into a query vector. Passage text is encoded in advance. The vectors go into dot-product scoring, and the retriever looks up the text of the top-k passages.">
       <defs><marker id="rag-find-link" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#737373"/></marker></defs>
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717" text-anchor="middle">
       <rect x="7" y="8" width="156" height="34" rx="4" fill="#3b82f6" fill-opacity="0.12" stroke="#3b82f6"/>
@@ -55,7 +56,7 @@ knowledge_points:
       <rect x="92" y="126" width="156" height="34" rx="4" fill="#737373" fill-opacity="0.12" stroke="#737373"/>
       <text x="170" y="148">Dot-product scores</text>
       <rect x="79" y="188" width="182" height="34" rx="4" fill="#10b981" fill-opacity="0.12" stroke="#10b981"/>
-      <text x="170" y="210">Look up top passage</text>
+      <text x="170" y="210">Look up top-k text</text>
       <path d="M85 42 V63" fill="#737373" fill-opacity="0" stroke="#737373" stroke-width="1.5" marker-end="url(#rag-find-link)"/>
       <path d="M255 42 V63" fill="#737373" fill-opacity="0" stroke="#737373" stroke-width="1.5" marker-end="url(#rag-find-link)"/>
       <path d="M85 98 L140 125" fill="#737373" fill-opacity="0" stroke="#737373" stroke-width="1.5" marker-end="url(#rag-find-link)"/>
@@ -64,10 +65,8 @@ knowledge_points:
       </g>
       </svg>
       ```
-
-      Be careful with the score. If passage B were all we had, it would rank first, but its advice about retries still would not tell us where to export logs.
     worked: |
-      Let's retrieve one passage about saving job logs. In these made-up vectors, think of the first entry as how much the text is about saving logs and the second as how much it is about jobs in general. The question vector is $q=(2,1)$, passage A has vector $p_A=(3,0)$ and passage B has vector $p_B=(1,2)$. We give A the larger first entry because it deals directly with saving logs. Real encoders do not have to attach such clear meanings to individual entries.
+      Let's rank both passages for the developer's question. In these made-up vectors, the first entry stands for saving logs and the second for jobs in general. We use $q=(2,1)$ to show the question is more about saving logs than about jobs. Passage A has $p_A=(3,0)$ because saving logs is its main subject. Passage B has $p_B=(1,2)$ because it's mainly about jobs. Real embeddings need not have a clear meaning for each entry.
 
       1. **Score passage A.** We multiply the entries that describe the same thing so A gets credit for matching the question about logs.
 
@@ -77,9 +76,9 @@ knowledge_points:
 
          $$q\cdot p_B=2\times1+1\times2=4.$$
 
-      3. **Return the highest-ranked text.** We want one passage, so we return A because $6$ is higher than $4$. Its text is "Export job logs from the Runs page."
+      3. **Pick how many to return.** With $k=1$, return only A: "Export job logs from the Runs page." With $k=2$, return both A and B in that order. B is the second result, but it still doesn't tell us how to save the logs.
 
-      Here's the same search in Python. Inside `score`, `text, vector = passage` assigns the two parts of a passage to separate names. `zip` pairs the matching entries of the two vectors. The expression inside `sum` multiplies one pair at a time, so `sum` can add the products. Finally, `key=score` tells `max` to choose the passage with the largest score. We print the first item of that pair, the text.
+      Here's the $k=1$ search in Python. The list stores each passage as a pair: its text and its vector. The `score` function takes that pair apart, uses `zip` to line up the vector entries, and adds their products with `sum`. The argument `key=score` tells `max` to pick the pair with the largest score. We print only its text, the first item.
 
       ```python
       query = (2, 1)
@@ -113,12 +112,12 @@ knowledge_points:
     explain: |
       ### What goes into the model
 
-      The **prompt** is the text we give a language model as input. In **prompt assembly**, we put the question and the retrieved passages into that input. We can also include an **instruction** that tells the model what to do, such as to answer from the passages or say when they don't contain the answer. The model can use that instruction to decide what to write. We call the model that writes the answer the **generator**.
+      The **prompt** is the text the language model reads before writing its answer. An **instruction** is a direction to the model within that text. For example, "Use only the supplied passage" can steer the model toward answering from the guide rather than from memory. **Prompt assembly** is putting the question, selected text, and any instructions together. The model that writes the answer is the **generator**.
 
-      In this system, the search score chooses the passage. The model gets the passage text, not the score. In the diagram, it reads "Export job logs from the Runs page" alongside "How do I save job logs?" The new guide can steer the answer toward the Runs page, even if the button used to be on the Settings page. We can give the model that information without changing the numbers it learned during training.
+      For the log export question, we need the search scores to pick passage A, but the model needs the words in A to tell the developer where to go. The diagram shows what happens when we pass the question and A's text to the model.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 246" aria-label="The question and the text of passage A both enter the prompt. The language model reads that prompt and can answer using the Runs page instruction in passage A.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 246" aria-label="The question and the text of passage A both enter the prompt. The language model reads that prompt and can answer using the directions in passage A.">
       <defs><marker id="rag-use-link" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#737373"/></marker></defs>
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717" text-anchor="middle">
       <rect x="7" y="8" width="156" height="34" rx="4" fill="#3b82f6" fill-opacity="0.12" stroke="#3b82f6"/>
@@ -139,17 +138,17 @@ knowledge_points:
       </svg>
       ```
 
-      ### When the answer has no evidence
+      ### Check what went wrong
 
-      A passage provides **evidence** for an answer when what it says backs up the answer. Passage A supports "Use the Runs page" because that's the page it names. If the answer is wrong, check the stages in order:
+      A passage provides **evidence** for an answer if it backs up what the answer says. Passage A supports "Use the Runs page" because that's the page it names. To find where an unsupported answer went wrong, follow the text through retrieval, prompt assembly, and generation.
 
-      - If retrieval returns only B about retries, it left out the instructions for exporting logs. Asking the retriever for more passages can help when A is in the collection.
-      - If retrieval returns A but A is missing from the prompt, fix prompt assembly.
-      - If A is in the prompt and the model says "Use the Settings page", the generator got it wrong. A language model can still produce a familiar answer learned from earlier text, even when the prompt says otherwise.
+      - **Retrieval:** Suppose a different retriever ranks B before A. With $k=1$, it returns only B, which doesn't say how to save logs. Raising $k$ to $2$ brings A back too.
+      - **Prompt assembly:** Suppose the search returns A, but a bug sends only the question to the model. The passage was lost when building the prompt, not during search.
+      - **Generation:** If the prompt includes A but the model says "Use the Settings page," it may be repeating the old directions it saw during training rather than using the prompt.
 
       A **citation** names the passage an answer draws on. We can ask the model to cite the passage it used, then read that passage to check whether it actually supports the answer.
     worked: |
-      Let's build the prompt for the job logs question and check a possible answer against it.
+      Let's build the prompt for the job logs question and check two possible replies.
 
       1. **Keep the question.** We include "How do I save job logs?" so the model knows what the developer wants to find out.
       2. **Add the text and an instruction.** Paste in the passage that the retriever returned. Tell the model what to do if that passage doesn't answer the question.
@@ -161,7 +160,7 @@ knowledge_points:
          say that the passage doesn't say. Name the passage if you use it.
          ```
 
-      3. **Check a possible reply.** Suppose the model writes "Export them from the Runs page (passage A)." Look up the cited passage to check that it really names the Runs page.
+      3. **Check the replies against the cited text.** "Export them from the Runs page (passage A)" matches the guide. "Export them from the Settings page (passage A)" cites the same passage, but A says Runs, not Settings. A citation helps us find the evidence. It doesn't guarantee the answer matches it.
     problems:
       - rag-use-basics
       - rag-use-self-explain
