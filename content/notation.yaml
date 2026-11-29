@@ -258,6 +258,7 @@ terms:
     introduced_by:
       - bayes-rule
       - vaes
+      - mcts
   - id: one-hot-token-vector
     label: one-hot vector $u_i$
     match:
@@ -445,6 +446,7 @@ terms:
       - \\hat\s*A
     introduced_by:
       - ppo
+      - trust-regions
   - id: policy-probability
     label: policy probability $\pi(a\mid s)$
     match:
@@ -1208,9 +1210,11 @@ terms:
     label: Behaviour cloning
     match:
       - \bbehaviou?r(?:al)?[ -]cloning\b
+      - \bbehaviou?r cloning\b
     introduced_by:
       - what-is-ml
       - imitation-learning
+      - offline-rl
   - id: state-distribution-shift
     label: State distribution shift
     match:
@@ -1236,6 +1240,7 @@ terms:
     introduced_by:
       - imitation-learning
       - policy-gradients
+      - mcts
   - id: dagger
     label: DAgger
     match:
@@ -1528,3 +1533,470 @@ terms:
       - soft targets?\b
     introduced_by:
       - pruning-distillation
+  - id: retrieval-augmented-generation
+    label: Retrieval-augmented generation
+    match:
+      - \bretrieval[- ]augmented generation\b
+      - (?<![\w-])RAG(?![\w-])
+    introduced_by:
+      - retrieval-augmented-generation
+  - id: dense-retrieval
+    label: Dense retrieval
+    match:
+      - \bdense (?:retrieval|retrievers?)\b
+    introduced_by:
+      - retrieval-augmented-generation
+  - id: behaviour-policy
+    label: Behaviour policy
+    match:
+      - \bbehaviou?r policy\b
+    introduced_by:
+      - offline-rl
+      - q-learning
+      - sarsa
+  - id: distribution-shift
+    label: Distribution shift
+    match:
+      - \bdistribution shifts?\b
+    introduced_by:
+      - generalization
+      - offline-rl
+      - imitation-learning
+  - id: offline-policy-constraint
+    label: Policy constraint
+    match:
+      - \bpolicy constraints?\b
+    introduced_by:
+      - offline-rl
+  - id: batch-constrained-q-learning
+    label: Batch-constrained Q-learning (BCQ)
+    match:
+      - \bbatch-constrained Q-learning\b
+    introduced_by:
+      - offline-rl
+  - id: conservative-q-learning
+    label: Conservative Q-learning (CQL)
+    match:
+      - \bconservative Q-learning\b
+    introduced_by:
+      - offline-rl
+  - id: bootstrapping-error-accumulation-reduction
+    label: Bootstrapping Error Accumulation Reduction (BEAR)
+    match:
+      - \bbootstrapping error accumulation reduction\b
+    introduced_by:
+      - offline-rl
+  - id: off-policy-evaluation
+    label: Off-policy evaluation
+    match:
+      - \boff-policy evaluation\b
+    introduced_by:
+      - offline-rl
+  - id: importance-sampling
+    label: Importance sampling
+    match:
+      - \bimportance[- ]sampling\b
+    introduced_by:
+      - offline-rl
+  - id: on-policy-control
+    label: on-policy control
+    match:
+      - \bon-policy\b
+    introduced_by:
+      - sarsa
+      - policy-gradients
+      - ppo
+  - id: chain-of-thought
+    label: chain of thought
+    match:
+      - \bchain[- ]of[- ]thought\b
+    introduced_by:
+      - test-time-reasoning
+  - id: self-consistency
+    label: self-consistency
+    match:
+      - \bself[- ]consistency\b
+    introduced_by:
+      - test-time-reasoning
+  - id: generation-budget
+    label: generation budget
+    match:
+      - \bgeneration budget\b
+    introduced_by:
+      - test-time-reasoning
+  - id: verifier-guided-selection
+    label: verifier-guided selection
+    match:
+      - \bverifier[- ]guided selection\b
+    introduced_by:
+      - test-time-reasoning
+  - id: mechanistic-interpretability
+    label: mechanistic interpretability
+    match:
+      - \bmechanistic interpretability\b
+    introduced_by:
+      - interpretability
+  - id: attention-circuit-paths
+    label: query–key and output–value paths
+    match:
+      - \bquery[–-]key path\b
+      - \boutput[–-]value path\b
+    introduced_by:
+      - interpretability
+  - id: matrix-map-linearity
+    label: linearity of a matrix map
+    match:
+      - \blinearity of (?:a )?matrix map
+    introduced_by:
+      - interpretability
+  - id: dot-product-distributivity
+    label: dot-product distributivity
+    match:
+      - \bdot[ -]product (?:distributivity|distributes over addition)\b
+    introduced_by:
+      - interpretability
+  - id: attention-only-transformer
+    label: attention-only transformer
+    match:
+      - \battention[ -]only transformer
+    introduced_by:
+      - interpretability
+  - id: residual-stream
+    label: residual stream
+    match:
+      - \bresidual stream\b
+    introduced_by:
+      - interpretability
+  - id: unembedding
+    label: unembedding
+    match:
+      - \bunembedding\b
+    introduced_by:
+      - interpretability
+  - id: zero-ablation
+    label: zero ablation
+    match:
+      - \bzero[ -]ablat(?:ion|e|ed|ing)\b
+    introduced_by:
+      - interpretability
+  - id: logit-gap
+    label: logit gap
+    match:
+      - \blogit gap\b
+    introduced_by:
+      - interpretability
+  - id: kernel-feature-map
+    label: feature map ψ for a kernel
+    match:
+      - \bfeature map\b\**\s+\$\\psi\b
+    introduced_by:
+      - kernels
+  - id: kernel-trick
+    label: kernel trick
+    match:
+      - \bkernel trick\b
+    introduced_by:
+      - kernels
+  - id: linear-kernel
+    label: linear kernel
+    match:
+      - \blinear kernels?\b
+    introduced_by:
+      - kernels
+  - id: quadratic-polynomial-kernel
+    label: quadratic polynomial kernel
+    match:
+      - \bquadratic (?:polynomial )?kernels?\b
+    introduced_by:
+      - kernels
+  - id: gaussian-kernel
+    label: Gaussian or RBF kernel
+    match:
+      - \b(?:Gaussian|RBF) kernels?\b
+      - \bradial basis function \(RBF\) kernels?\b
+    introduced_by:
+      - kernels
+  - id: kernel-matrix
+    label: kernel matrix or Gram matrix
+    match:
+      - \b(?:kernel|Gram) matri(?:x|ces)\b
+    introduced_by:
+      - kernels
+  - id: positive-semidefinite
+    label: positive semidefinite matrix test
+    match:
+      - \bpositive[ -]semidefinite\b
+    introduced_by:
+      - kernels
+      - positive-definite
+  - id: dyna-q
+    label: Dyna-Q
+    match:
+      - \bDyna-Q\b
+    introduced_by:
+      - model-based-rl
+  - id: rl-environment-model
+    label: environment model in reinforcement learning
+    match:
+      - \benvironment models?\b
+    introduced_by:
+      - model-based-rl
+  - id: rl-outcome-models
+    label: sample and distribution models in reinforcement learning
+    match:
+      - \bsample models?\b
+      - \b(?:a|the|its|this|that) (?:\*\*)?distribution model\b
+      - \bdistribution models\b(?!\s+(?:a|an|the|one|this|that|these|those|its|their|each|every)\b)
+    introduced_by:
+      - model-based-rl
+  - id: svm-margins
+    label: functional and geometric margins
+    match:
+      - \b(?:functional|geometric) margins?\b
+    introduced_by:
+      - svm
+  - id: svm-support-vectors
+    label: support vectors
+    match:
+      - \bsupport vectors?\b(?! machines?)
+    introduced_by:
+      - svm
+  - id: svm-margin-rules
+    label: hard-margin and soft-margin SVMs
+    match:
+      - \b(?:hard|soft)-margin SVMs?\b
+    introduced_by:
+      - svm
+  - id: hinge-loss
+    label: hinge loss
+    match:
+      - \bhinge loss(?:es)?\b
+    introduced_by:
+      - svm
+  - id: puct
+    label: PUCT
+    match:
+      - \bPUCT\b
+    introduced_by:
+      - mcts
+  - id: principal-component
+    label: principal component
+    match:
+      - \bprincipal components?\b
+    introduced_by:
+      - pca
+  - id: proportion-of-variance-explained
+    label: proportion of variance explained (PVE)
+    match:
+      - \bproportions? of variance explained\b
+      - \bPVE\b
+    introduced_by:
+      - pca
+  - id: scree-plot
+    label: scree plot
+    match:
+      - \bscree plots?\b
+    introduced_by:
+      - pca
+  - id: request-admission
+    label: request admission and the prompt-fit rule
+    match:
+      - \b(?:request admission|prompt[- ]fit rule)\b
+    introduced_by:
+      - request-scheduling
+  - id: request-preemption
+    label: preemption in LLM serving
+    match:
+      - \bpreempt(?:ion|s|ed|ing)?\b
+    introduced_by:
+      - request-scheduling
+  - id: service-level-objective
+    label: service-level objective (SLO)
+    match:
+      - \b(?:service[- ]level objectives?|SLOs?)\b
+    introduced_by:
+      - request-scheduling
+  - id: surrogate-objective
+    label: surrogate objective
+    match:
+      - \bsurrogate objective\b
+    introduced_by:
+      - ppo
+      - trust-regions
+  - id: trpo-trust-region
+    label: trust region policy optimization
+    match:
+      - \btrust[- ]region\b
+      - \bTRPO\b
+    introduced_by:
+      - trust-regions
+  - id: backtracking-line-search
+    label: backtracking line search
+    match:
+      - \bbacktracking line search\b
+    introduced_by:
+      - trust-regions
+  - id: kv-cache-compression
+    label: KV-cache compression
+    match:
+      - \bKV[- ]cache compression\b
+    introduced_by:
+      - kv-cache-compression
+  - id: kv-cache-quantization
+    label: KV-cache quantisation
+    match:
+      - \bKV[- ]cache quanti[sz]ation\b
+    introduced_by:
+      - kv-cache-compression
+  - id: grouped-query-attention
+    label: grouped-query attention
+    match:
+      - \bgrouped[- ]query attention\b
+      - \bGQA\b
+    introduced_by:
+      - kv-cache
+  - id: gqa-uptraining
+    label: GQA uptraining
+    match:
+      - \buptraining\b
+    introduced_by:
+      - kv-cache-compression
+  - id: attention-sink
+    label: attention sink
+    match:
+      - \battention sinks?\b
+    introduced_by:
+      - kv-cache-compression
+  - id: sliding-window-attention
+    label: sliding window for attention
+    match:
+      - \bsliding[- ]window( attention| cache)?\b
+    introduced_by:
+      - kv-cache-compression
+  - id: streamingllm
+    label: StreamingLLM
+    match:
+      - \bStreamingLLM\b
+    introduced_by:
+      - kv-cache-compression
+  - id: actor-critic-method
+    label: actor–critic method
+    match:
+      - \bactor[–-]critic\b
+    introduced_by:
+      - actor-critic
+  - id: state-value-td-error
+    label: state-value TD error
+    match:
+      - \bstate-value TD error\b
+    introduced_by:
+      - actor-critic
+  - id: one-step-return
+    label: one-step return
+    match:
+      - \bone-step return\b
+    introduced_by:
+      - actor-critic
+  - id: episode-discount-weight
+    label: episode discount weight
+    match:
+      - \bepisode discount weight\b
+    introduced_by:
+      - actor-critic
+  - id: one-step-td-prediction
+    label: TD(0)
+    match:
+      - \bTD\(0\)
+    introduced_by:
+      - monte-carlo-td
+  - id: n-step-target
+    label: n-step target
+    match:
+      - \bn[–-]step targets?\b
+    introduced_by:
+      - actor-critic
+  - id: quadratic-form
+    label: quadratic form
+    match:
+      - \bquadratic forms?\b
+    introduced_by:
+      - positive-definite
+  - id: positive-definiteness
+    label: positive definiteness
+    match:
+      - \bpositive[ -]definite(?:ness)?\b
+    introduced_by:
+      - positive-definite
+  - id: positive-semidefiniteness
+    label: positive semidefiniteness
+    match:
+      - \bpositive[ -]semidefinite(?:ness)?\b
+    introduced_by:
+      - positive-definite
+      - kernels
+  - id: spectral-theorem
+    label: spectral theorem
+    match:
+      - \bspectral theorem\b
+    introduced_by:
+      - positive-definite
+  - id: cholesky
+    label: Cholesky factorization
+    match:
+      - \bCholesky\b
+    introduced_by:
+      - positive-definite
+  - id: convex-function
+    label: Convex function
+    match:
+      - \bconvex\b
+      - \bconcave\b
+    introduced_by:
+      - convex-optimization
+  - id: second-derivative
+    label: Second derivative f''
+    match:
+      - f''
+      - \bsecond derivative\b
+    introduced_by:
+      - convex-optimization
+      - taylor-approximation
+      - gans
+  - id: lagrange-multiplier
+    label: Lagrange multiplier
+    match:
+      - \bLagrang(e|ian)\b
+    introduced_by:
+      - convex-optimization
+  - id: kkt-conditions
+    label: KKT conditions
+    match:
+      - \bKKT\b
+      - \bcomplementary slackness\b
+    introduced_by:
+      - convex-optimization
+  - id: gaussian-mixture
+    label: Gaussian mixture model
+    match:
+      - \bGaussian mixtures?\b
+    introduced_by:
+      - gaussian-mixtures
+  - id: mixture-responsibility
+    label: component responsibility in a Gaussian mixture
+    match:
+      - \b(component|mixture) responsibilit(y|ies)\b
+    introduced_by:
+      - gaussian-mixtures
+  - id: expectation-maximisation
+    label: expectation–maximisation
+    match:
+      - \bexpectation[-– ]maximi[sz]ation\b
+      - \b[EM]-step\b
+    introduced_by:
+      - gaussian-mixtures
+  - id: em-log-likelihoods
+    label: expected and observed-data log-likelihoods
+    match:
+      - \b(expected|observed[- ]data) log[- ]likelihood\b
+    introduced_by:
+      - gaussian-mixtures

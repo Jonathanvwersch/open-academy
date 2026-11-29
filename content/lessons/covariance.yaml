@@ -287,4 +287,4 @@ summary: |
   - Correlation divides covariance by both standard deviations, giving a unit-free number from $-1$ to $1$. Independent variables have zero covariance, but zero covariance doesn't mean independence.
   - The covariance matrix holds variances on its diagonal and covariances elsewhere, is symmetric, and gives $\operatorname{Var}[X+Y]=\operatorname{Var}[X]+\operatorname{Var}[Y]+2\operatorname{Cov}[X,Y]$.
 
-  **Next:** Principal component analysis uses the covariance matrix to find the directions in which data spreads out most.
+  **Next:** Variance-maximizing projection uses the covariance matrix to find the directions in which data spreads out most.

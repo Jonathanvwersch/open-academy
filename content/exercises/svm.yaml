@@ -1,0 +1,612 @@
+concept: svm
+exercises:
+  - id: "svm-score-basics"
+    dimension: "conceptual"
+    type: "mc"
+    role: "basics"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "What makes the geometric margin of a labeled example negative?"
+    options:
+      - id: "a"
+        text: "The example has a negative score."
+        correct: false
+        feedback: "A negative score can be correct when the true label is negative."
+      - id: "b"
+        text: "The example lies on the wrong side."
+        correct: true
+        feedback: "The geometric margin is negative on the side opposite the true label."
+      - id: "c"
+        text: "The example sits on the decision boundary."
+        correct: false
+        feedback: "A point with score zero has geometric margin zero."
+    solution: "The geometric margin is negative on the side opposite the true label."
+  - id: "svm-score-self"
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In the worked example, why do we divide the escalation ticket's functional margin of $6$ by $2$?"
+    lesson_only: true
+    options:
+      - id: "a"
+        text: "Two is the number of features used to score the ticket."
+        correct: false
+        feedback: "The feature count does not tell us how fast the score changes with distance."
+      - id: "b"
+        text: "Two is the score change per unit perpendicular to the boundary."
+        correct: true
+        feedback: "The weight length is $2$, so the score changes by $2$ per unit perpendicular to the boundary. The distance is $6/2=3$."
+      - id: "c"
+        text: "Two is the ticket's count of replies in the thread."
+        correct: false
+        feedback: "The reply count is an input, and its weight is zero in this example."
+    solution: "The weight length is $2$, so the score changes by $2$ per unit perpendicular to the boundary. The distance is $6/2=3$."
+  - id: "svm-score-distance-template"
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1.5
+    prompt: 'A linear SVM uses input vector $\mathbf x=(x_1,x_2)$ with score $z(\mathbf x)=3x_1+4x_2-24$. A training example has features $({{=a}},{{=b}})$ and true label $+1$. What is its geometric margin?'
+    params:
+      a:
+        min: 4
+        max: 6
+        step: 1
+      b:
+        min: 5
+        max: 7
+        step: 1
+    answer_expr: "(3*a+4*b-24)/5"
+    tolerance:
+      abs: 0.001
+    common_wrong:
+      - answer_expr: "3*a+4*b-24"
+        category: "math_error"
+        feedback: "That is the functional margin. Divide by the length of the weight vector."
+      - answer_expr: "(3*a+4*b-24)/7"
+        category: "math_error"
+        feedback: 'Adding the weights gives $7$. Their length is $\sqrt{3^2+4^2}=5$.'
+    solution: 'Its score is $3\times{{=a}}+4\times{{=b}}-24={{=3*a+4*b-24}}$. The label is $+1$ and the weights $(3,4)$ have length $5$, giving a geometric margin of ${{=(3*a+4*b-24)/5}}$.'
+  - id: "svm-score-rescale"
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A team triples all the weights and the bias of a linear SVM. How does the geometric margin of a labeled example change?"
+    options:
+      - id: "a"
+        text: "It triples because the score triples."
+        correct: false
+        feedback: "The weight length triples as well, so the factors cancel."
+      - id: "b"
+        text: "It stays the same because both parts of the ratio triple."
+        correct: true
+        feedback: "The functional margin and weight length both triple, so their ratio stays the same."
+      - id: "c"
+        text: "It drops to one third because the weight length triples."
+        correct: false
+        feedback: "The score in the numerator triples as well."
+    solution: "The functional margin and weight length both triple, so their ratio stays the same."
+  - id: "svm-score-wrong-side"
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1.5
+    prompt: "A linear SVM gives a document score $z(x)=4x-10$ from feature $x$, the number of matched phrases. A document with $3$ matched phrases has true label $-1$. What is its geometric margin?"
+    answer: -0.5
+    tolerance:
+      abs: 0.001
+    solution: 'The score is $4\times3-10=2$, so the functional margin is $(-1)\times2=-2$. Dividing by the weight length $4$ gives $-0.5$.'
+  - id: "svm-score-transfer"
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 3
+    est_minutes: 1
+    prompt: "Two linear SVMs both classify a labeled image correctly. Model A gives it functional margin $6$ with weight length $4$. Model B gives it functional margin $4$ with weight length $2$. For which model would a smaller input change reach the decision boundary?"
+    options:
+      - id: "a"
+        text: "Model A, because its geometric margin is smaller."
+        correct: true
+        feedback: "The geometric margins are $6/4=1.5$ and $4/2=2$. The shorter path reaches Model A's boundary."
+      - id: "b"
+        text: "Model B, because its functional margin is smaller."
+        correct: false
+        feedback: "The functional margin depends on weight length, so compare geometric margins."
+      - id: "c"
+        text: "Either model, because both predicted the correct label."
+        correct: false
+        feedback: "A correct label tells us the side of the boundary. The distance can still differ."
+    solution: "The geometric margins are $6/4=1.5$ and $4/2=2$. The shorter path reaches Model A's boundary."
+  - id: "svm-hard-basics"
+    dimension: "conceptual"
+    type: "mc"
+    role: "basics"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "A line separates two classes. Which distance determines its hard margin?"
+    options:
+      - id: "a"
+        text: "The average distance to the boundary."
+        correct: false
+        feedback: "Distant points can raise the mean without changing the closest distance."
+      - id: "b"
+        text: "The distance to the farthest training point."
+        correct: false
+        feedback: "The farthest point leaves room to spare."
+      - id: "c"
+        text: "The distance to the nearest training point."
+        correct: true
+        feedback: "The margin is the smallest perpendicular distance from the separating line to any training point."
+    solution: "The margin is the smallest perpendicular distance from the separating line to any training point."
+  - id: "svm-hard-self"
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In the worked example, the two ringed tickets have the same reply count. Why does their horizontal separation limit the best possible margin?"
+    lesson_only: true
+    options:
+      - id: "a"
+        text: "Any separating line crosses the segment joining those tickets."
+        correct: true
+        feedback: "Any separating line crosses their segment. At least one ticket is at most half the segment length from that crossing, and the perpendicular distance is at most that large."
+      - id: "b"
+        text: "Any separating line must run vertically between those tickets."
+        correct: false
+        feedback: "A slanted line can also separate them. It still crosses their segment."
+      - id: "c"
+        text: "Any separating line must pass through one of those tickets."
+        correct: false
+        feedback: "A separating line puts the two tickets strictly on opposite sides."
+    solution: "Any separating line crosses their segment. At least one ticket is at most half the segment length from that crossing, and the perpendicular distance is at most that large."
+  - id: "svm-hard-gap-template"
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1.5
+    prompt: "A classifier uses one feature, the count of shared words. Standard matches have counts $0$ and ${{=a}}$ and label $-1$. Near-duplicates have counts ${{=b}}$ and $16$ and label $+1$. What geometric margin does a trained hard-margin SVM achieve, in feature units?"
+    params:
+      a:
+        min: 1
+        max: 3
+        step: 1
+      b:
+        min: 10
+        max: 12
+        step: 1
+    answer_expr: "(b-a)/2"
+    tolerance:
+      abs: 0.001
+    common_wrong:
+      - answer_expr: "b-a"
+        category: "math_error"
+        feedback: "This is the entire separation between the two nearest opposing examples. The boundary is midway between them."
+      - answer_expr: "8"
+        category: "math_error"
+        feedback: "The outermost counts leave spare room. Use the nearest examples on opposite sides."
+    solution: "The closest opposing counts are ${{=a}}$ and ${{=b}}$. The best boundary splits that gap equally, so the margin is $({{=b}}-{{=a}})/2={{=(b-a)/2}}$."
+  - id: "svm-hard-feasibility"
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A candidate hard-margin SVM uses score $z=0.5x-2$, where $x$ is the count of matching phrases. A document with $x=3$ has true label $-1$. What does this tell you about the candidate?"
+    options:
+      - id: "a"
+        text: "It satisfies the margin requirement because its prediction is correct."
+        correct: false
+        feedback: "A correct label gives a positive functional margin, which can still be short of one."
+      - id: "b"
+        text: "It fails the margin requirement because the score is too close to zero."
+        correct: true
+        feedback: 'The score is $0.5\times3-2=-0.5$, so the functional margin is $0.5$. This is below $1$ even though the prediction is correct.'
+      - id: "c"
+        text: "It fails the margin requirement because its prediction is wrong."
+        correct: false
+        feedback: "The score is negative, so the candidate predicts the true label."
+    solution: 'The score is $0.5\times3-2=-0.5$, so the functional margin is $0.5$. This is below $1$ even though the prediction is correct.'
+  - id: "svm-hard-width"
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1.5
+    prompt: 'A trained hard-margin SVM uses weights $\mathbf w=(0,0.25)$ and bias $b=-2$. What is the perpendicular distance in feature units from its boundary to its positive margin edge?'
+    answer: 4
+    tolerance:
+      abs: 0.001
+    solution: 'The positive margin edge is at score $+1$. Its distance from score zero is $1/\|\mathbf w\|=1/0.25=4$.'
+  - id: "svm-hard-transfer"
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 3
+    est_minutes: 1
+    prompt: "Two images have identical features. One is labeled indoor and the other outdoor. What happens to the hard-margin SVM's training requirements?"
+    options:
+      - id: "a"
+        text: "They cannot both be satisfied, since the examples get the same score."
+        correct: true
+        feedback: "The model gives one score to a given feature vector. The examples need scores of opposite signs to satisfy their requirements."
+      - id: "b"
+        text: "They can both be satisfied by moving the boundary through the examples."
+        correct: false
+        feedback: "Both examples would get score zero, below the required margin of one."
+      - id: "c"
+        text: "They can both be satisfied by scaling all the weights and the bias."
+        correct: false
+        feedback: "Scaling leaves the two scores equal, but the two labels require opposite signs."
+    solution: "The model gives one score to a given feature vector. The examples need scores of opposite signs to satisfy their requirements."
+  - id: "svm-soft-basics"
+    dimension: "conceptual"
+    type: "mc"
+    role: "basics"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "A training example lies on the correct side of a soft-margin SVM's decision boundary. When can it still have positive hinge loss?"
+    options:
+      - id: "a"
+        text: "When it sits beyond its margin edge."
+        correct: false
+        feedback: "Reaching or passing the example's edge gives zero hinge loss."
+      - id: "b"
+        text: "When it sits between the boundary and its margin edge."
+        correct: true
+        feedback: "The example can be correctly classified with a functional margin between zero and one. The shortfall below one still costs something."
+      - id: "c"
+        text: "When it sits exactly on its margin edge."
+        correct: false
+        feedback: "The edge is where the shortfall first reaches zero."
+    solution: "The example can be correctly classified with a functional margin between zero and one. The shortfall below one still costs something."
+  - id: "svm-soft-self"
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In the worked example, why do the tickets with matching features pay different hinge losses?"
+    lesson_only: true
+    options:
+      - id: "a"
+        text: "The model assigns a different bias to each of those tickets."
+        correct: false
+        feedback: "Both tickets use the same score formula and bias."
+      - id: "b"
+        text: "The model changes the feature weights after checking the labels."
+        correct: false
+        feedback: "The features and weights are identical for both tickets."
+      - id: "c"
+        text: "Their opposite true labels give them different functional margins."
+        correct: true
+        feedback: "The shared score is $+1$. Multiplying by opposite labels gives different functional margins and different hinge losses."
+    solution: "The shared score is $+1$. Multiplying by opposite labels gives different functional margins and different hinge losses."
+  - id: "svm-soft-hinge-template"
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1.5
+    prompt: "A linear SVM scores a product description as $z(x)=2x-{{=b}}$, where $x$ is the number of matching phrases. One description with ${{=a}}$ matches has true label $-1$. What is its hinge loss?"
+    params:
+      a:
+        min: 4
+        max: 6
+        step: 1
+      b:
+        min: 1
+        max: 3
+        step: 1
+    answer_expr: "1+2*a-b"
+    tolerance:
+      abs: 0.001
+    common_wrong:
+      - answer_expr: "0"
+        category: "math_error"
+        feedback: "A positive score predicts the positive class. This description has a negative label, so it incurs a loss."
+      - answer_expr: "2*a-b"
+        category: "math_error"
+        feedback: "That is the raw score. The shortfall is one minus the functional margin."
+    solution: 'The score is $2\times{{=a}}-{{=b}}={{=2*a-b}}$. The functional margin is $-({{=2*a-b}})$, so the hinge loss is $1+{{=2*a-b}}={{=1+2*a-b}}$.'
+  - id: "svm-soft-c-tradeoff"
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A team increases the positive setting $C$ when training a soft-margin SVM. What becomes more expensive relative to the squared-weight term?"
+    options:
+      - id: "a"
+        text: "Adding another feature weight to the model."
+        correct: false
+        feedback: "The squared-weight term uses the weight length and has a fixed coefficient."
+      - id: "b"
+        text: "Moving an example farther past its own margin edge."
+        correct: false
+        feedback: "The hinge loss remains zero beyond that edge for any positive value of $C$."
+      - id: "c"
+        text: "Increasing the total shortfall below the required margin."
+        correct: true
+        feedback: "The objective multiplies total hinge loss by $C$, so a larger value charges more for the same shortfalls."
+    solution: "The objective multiplies total hinge loss by $C$, so a larger value charges more for the same shortfalls."
+  - id: "svm-soft-inside"
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1.5
+    prompt: "A linear SVM assigns a transcript score $z=-0.25$. The transcript's true label is $-1$. What is its hinge loss?"
+    answer: 0.75
+    tolerance:
+      abs: 0.001
+    solution: 'Its functional margin is $(-1)\times(-0.25)=0.25$. The positive shortfall from one is $1-0.25=0.75$.'
+  - id: "svm-soft-transfer"
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 3
+    est_minutes: 1
+    prompt: "Two candidate soft-margin SVMs make the same number of training mistakes. Model A has a greater weight length and less total hinge loss than Model B. Which candidate does raising the penalty setting $C$ favor more than before?"
+    options:
+      - id: "a"
+        text: "Model B, because the weight term gets more influence."
+        correct: false
+        feedback: "Only the hinge-loss term is multiplied by $C$."
+      - id: "b"
+        text: "Model A, because the hinge-loss term gets more influence."
+        correct: true
+        feedback: "Model A has lower hinge loss. A larger $C$ gives this difference more influence in the training cost."
+      - id: "c"
+        text: "Neither, because the mistake counts get equal penalties."
+        correct: false
+        feedback: "Hinge loss also includes some correct predictions and depends on the size of each shortfall."
+    solution: "Model A has lower hinge loss. A larger $C$ gives this difference more influence in the training cost."
+  - id: "svm-score-review"
+    dimension: "conceptual"
+    type: "mc"
+    role: "review"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "One linear SVM gives two correctly classified documents functional margins $3$ and $6$, respectively. How do their distances to the boundary compare?"
+    options:
+      - id: "a"
+        text: "The second is twice as far from the boundary."
+        correct: true
+        feedback: "Both distances use the same weight length in the denominator, so doubling the functional margin doubles the distance."
+      - id: "b"
+        text: "The second is half as far from the boundary."
+        correct: false
+        feedback: "For equal weight length, the distance increases with the functional margin."
+      - id: "c"
+        text: "The two are equally far from the boundary."
+        correct: false
+        feedback: "Correctness tells us the side of the boundary. The margin's size gives more information."
+    solution: "Both distances use the same weight length in the denominator, so doubling the functional margin doubles the distance."
+  - id: "svm-hard-review"
+    dimension: "math"
+    type: "numeric"
+    role: "review"
+    difficulty: 2
+    est_minutes: 1.5
+    prompt: "A trained hard-margin SVM for snippets uses $z(x)=wx+b$ with one input feature $x$, weight $w=0.5$ and bias $b=-3$. How far apart are its two margin edges, in feature units?"
+    answer: 4
+    tolerance:
+      abs: 0.001
+    solution: "The edges run from score $-1$ to score $+1$. The score rises by $0.5$ per feature unit, so two points of score take $2/0.5=4$ units."
+  - id: "svm-hard-review-support"
+    dimension: "conceptual"
+    type: "mc"
+    role: "review"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A trained hard-margin SVM separates two groups of text. Which added example lets the current boundary keep its margin and still leave the widest gap?"
+    options:
+      - id: "a"
+        text: "A correct-side example closer to the boundary than its margin edge."
+        correct: false
+        feedback: "That example narrows the available margin for this boundary."
+      - id: "b"
+        text: "An example beyond its own margin edge."
+        correct: true
+        feedback: "The boundary still meets every requirement. Any candidate with a larger margin would also have beaten it on the original training set."
+      - id: "c"
+        text: "An example exactly on the decision boundary."
+        correct: false
+        feedback: "This boundary would give the new example score zero and fail its requirement."
+    solution: "The boundary still meets every requirement. Any candidate with a larger margin would also have beaten it on the original training set."
+  - id: "svm-soft-review"
+    dimension: "math"
+    type: "numeric"
+    role: "review"
+    difficulty: 3
+    est_minutes: 1.5
+    prompt: "A soft-margin SVM gives three tickets scores $-2$, $0.5$, and $1.5$, respectively. The true labels in that order are $-1$, $+1$, and $-1$. What is their total hinge loss?"
+    answer: 3
+    tolerance:
+      abs: 0.001
+    solution: "Their functional margins are $2$, $0.5$, and $-1.5$. Their losses sum to $0+0.5+2.5=3$."
+  - id: "svm-explain-boundary"
+    dimension: "conceptual"
+    type: "explain"
+    role: "core"
+    difficulty: 2
+    est_minutes: 2
+    prompt: "Explain what a hard-margin SVM maximizes, why its nearest training points matter, and how a soft-margin SVM can train when no line separates the classes."
+    rubric:
+      - id: "first"
+        criterion: "Say that a hard-margin SVM maximizes the smallest perpendicular distance to the training points while separating their classes."
+        weight: 1
+        required: true
+      - id: "second"
+        criterion: "Explain that the nearest training points set the edges of the gap and are the support vectors in the hard-margin example."
+        weight: 1
+        required: true
+      - id: "third"
+        criterion: "Explain that a soft-margin SVM allows shortfalls and trades their hinge loss against the squared-weight term."
+        weight: 1
+        required: true
+    exemplar: "A hard-margin SVM separates the two classes and maximizes the distance to the closest training examples. The nearest examples set the edges of the gap and are the support vectors in the hard-margin example. A soft-margin SVM can allow shortfalls because it trades the hinge loss they incur against the squared-weight term."
+  - id: "svm-score-recall-say"
+    dimension: "conceptual"
+    type: "explain"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "What is the geometric margin of a labeled example? Say what its size measures and which side has a positive sign."
+    knowledge_point: "svm-score-distance"
+    rubric:
+      - id: "first"
+        criterion: "Say that its size is the perpendicular distance from the example to the decision boundary."
+        weight: 1
+        required: true
+      - id: "second"
+        criterion: "Say that its sign is positive on the side matching the true label."
+        weight: 1
+        required: true
+    exemplar: "It measures perpendicular distance to the boundary. The sign is positive on the side matching the true label."
+  - id: "svm-score-recall-contrast"
+    dimension: "conceptual"
+    type: "mc"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which quantity can change after positive rescaling of all the weights and the bias of a linear SVM?"
+    knowledge_point: "svm-score-distance"
+    options:
+      - id: "a"
+        text: "The position of the decision boundary."
+        correct: false
+        feedback: "All the same inputs still give score zero."
+      - id: "b"
+        text: "The geometric margin of a labeled example."
+        correct: false
+        feedback: "Its functional margin and the weight length scale together."
+      - id: "c"
+        text: "The functional margin of a labeled example."
+        correct: true
+        feedback: "The functional margin scales because the score scales and the true label stays fixed."
+    solution: "The functional margin scales because the score scales and the true label stays fixed."
+  - id: "svm-score-recall-formula"
+    dimension: "math"
+    type: "expression"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Write the geometric margin of a labeled example using its functional margin $m$ and weight length $r$. Type `/` for division."
+    knowledge_point: "svm-score-distance"
+    answer: "m/r"
+    variables:
+      m: [-6, 6]
+      r: [1, 4]
+    solution: "Divide the functional margin $m$ by the weight length $r$ to get the geometric margin."
+  - id: "svm-hard-recall-say"
+    dimension: "conceptual"
+    type: "explain"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, what two requirements describe the boundary a hard-margin SVM chooses?"
+    knowledge_point: "svm-hard-margin"
+    rubric:
+      - id: "first"
+        criterion: "Say that the boundary puts all training points on the side matching their labels."
+        weight: 1
+        required: true
+      - id: "second"
+        criterion: "Say that it maximizes the smallest perpendicular distance to a training point."
+        weight: 1
+        required: true
+    exemplar: "The boundary puts each training point on the side matching its label. Of the boundaries that do this, it maximizes the smallest perpendicular distance to a training point."
+  - id: "svm-hard-recall-contrast"
+    dimension: "conceptual"
+    type: "mc"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "What distinguishes the soft-margin training rule from the hard-margin rule?"
+    knowledge_point: "svm-hard-margin"
+    options:
+      - id: "a"
+        text: "It assigns different scores to examples with identical features."
+        correct: false
+        feedback: "The score depends on the features and parameters in both models."
+      - id: "b"
+        text: "It can pay a cost for a point that falls short of its margin edge."
+        correct: true
+        feedback: "A hard-margin SVM requires every training example to reach its margin edge. A soft-margin SVM can pay hinge loss for a shortfall."
+      - id: "c"
+        text: "It turns the score into a probability to check for violations."
+        correct: false
+        feedback: "A linear SVM uses the score and label directly to measure margin."
+    solution: "A hard-margin SVM requires every training example to reach its margin edge. A soft-margin SVM can pay hinge loss for a shortfall."
+  - id: "svm-hard-recall-formula"
+    dimension: "math"
+    type: "text"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "In the hard-margin training rule, let $m_i$ be the functional margin of training example $i$. Type the smallest allowed value of $m_i$."
+    knowledge_point: "svm-hard-margin"
+    accept: ["1", "+1", "1.0", "+1.0", "one", "positive one"]
+    regex: '^\s*(?:\+?\s*1(?:\.0+)?|(?:positive\s+)?one)\s*$'
+    solution: 'Each training example must satisfy $m_i\ge1$, so the smallest permitted value is $1$.'
+  - id: "svm-soft-recall-say"
+    dimension: "conceptual"
+    type: "explain"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, what do the two terms of the linear soft-margin SVM training objective charge for?"
+    knowledge_point: "svm-soft-margin"
+    rubric:
+      - id: "first"
+        criterion: "Say that one term charges half the squared length of the weight vector."
+        weight: 1
+        required: true
+      - id: "second"
+        criterion: "Say that the other term charges a positive multiple of the total hinge loss from examples falling short of their edges."
+        weight: 1
+        required: true
+    exemplar: "One term is half the squared weight length. The other charges a positive multiple of the sum of the examples' hinge losses for falling short of their margin edges."
+  - id: "svm-soft-recall-contrast"
+    dimension: "conceptual"
+    type: "mc"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which training loss can reach zero for a correctly classified binary example with a finite score?"
+    knowledge_point: "svm-soft-margin"
+    options:
+      - id: "a"
+        text: "Binary cross-entropy after the logistic sigmoid."
+        correct: false
+        feedback: "For a finite score the true class probability is below one, so its negative logarithm is positive."
+      - id: "b"
+        text: "Hinge loss for a soft-margin SVM."
+        correct: true
+        feedback: "Hinge loss reaches zero at functional margin one and stays at zero beyond it."
+      - id: "c"
+        text: "Both losses once the score has the correct sign."
+        correct: false
+        feedback: "A finite score never gives probability one in logistic regression, and hinge loss also requires a large enough functional margin."
+    solution: "Hinge loss reaches zero at functional margin one and stays at zero beyond it."
+  - id: "svm-soft-recall-formula"
+    dimension: "math"
+    type: "expression"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Write the hinge loss for one training example in terms of its functional margin $m$. Use `max(...)` for the larger of its arguments and type `*` for multiplication."
+    knowledge_point: "svm-soft-margin"
+    answer: "max(0,1-m)"
+    variables:
+      m: [-3, 3]
+    solution: 'The hinge loss is $\max(0,1-m)$, the positive part of the shortfall from one.'

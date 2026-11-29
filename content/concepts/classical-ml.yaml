@@ -423,14 +423,28 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math]
     prereqs: [{ id: logistic-regression }, { id: convex-optimization }]
+    encompassings:
+      [
+        { id: logistic-regression, weight: 0.05 },
+        { id: convex-optimization, weight: 0 },
+        { id: vectors, weight: 0.04 },
+      ]
     objectives:
       [
         {
-          text: "Explain how support vectors determine a maximum-margin boundary",
+          text: "Explain how the nearest training examples set a hard-margin boundary",
+          dimension: conceptual,
+        },
+        {
+          text: "Calculate signed margins and hinge losses for a linear classifier",
+          dimension: math,
+        },
+        {
+          text: "Explain how the soft-margin penalty balances width and margin violations",
           dimension: conceptual,
         },
       ]
-    status: stub
+    status: authored
   - id: kernels
     title: Kernels
     description: Comparing examples through inner products in an implicit feature space.
@@ -439,14 +453,32 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math]
     prereqs: [{ id: svm }]
-    objectives:
+    encompassings:
       [
-        {
-          text: "Use a kernel to express a nonlinear similarity without explicit features",
-          dimension: conceptual,
-        },
+        { id: svm, weight: 0 },
+        { id: dot-product, weight: 0.13 },
+        { id: vectors, weight: 0.08 },
+        { id: matrices, weight: 0.07 },
       ]
-    status: stub
+    objectives:
+      - {
+          text: "Explain how a kernel computes an inner product in a feature space",
+          dimension: conceptual,
+        }
+      - {
+          text: "Compute polynomial and Gaussian kernel values and use them in a classifier score",
+          dimension: math,
+        }
+      - {
+          text: "Rule out invalid kernels using symmetry and the nonnegative matrix test",
+          dimension: math,
+        }
+    sources:
+      - title: "Stanford CS229, Chapter 5: Kernel methods"
+        url: https://cs229.stanford.edu/notes2022fall/main_notes.pdf
+      - title: "An Introduction to Statistical Learning, §9.3: Support Vector Machines"
+        url: https://www.statlearning.com/s/ISLR-Seventh-Printing.pdf
+    status: authored
   - id: k-means
     title: k-means clustering
     description: Partitioning unlabelled examples into clusters by alternating assignments and centres.
@@ -481,8 +513,35 @@ concepts:
     dimensions: [conceptual, math, implementation]
     prereqs: [{ id: eigen-svd }, { id: covariance }]
     objectives:
-      [{ text: "Project centred data onto its leading principal components", dimension: math }]
-    status: stub
+      [
+        { text: "Centre a data table and compute its sample covariance matrix", dimension: math },
+        {
+          text: "Identify principal components as covariance eigenvectors ordered by the variance they capture",
+          dimension: conceptual,
+        },
+        {
+          text: "Project centred data onto its leading principal components and rebuild it",
+          dimension: math,
+        },
+        {
+          text: "Compute principal component scores and variance explained in plain Python",
+          dimension: implementation,
+        },
+        {
+          text: "Choose how many components to keep from the proportion of variance explained",
+          dimension: conceptual,
+        },
+      ]
+    encompassings:
+      [
+        { id: eigen-svd, weight: 0.03 },
+        { id: covariance, weight: 0 },
+        { id: descriptive-statistics, weight: 0.04 },
+        { id: matrices, weight: 0.04 },
+        { id: dot-product, weight: 0.08 },
+        { id: orthogonality-projections, weight: 0.01 },
+      ]
+    status: authored
   - id: gaussian-mixtures
     supplemental: true
     title: Gaussian mixtures and EM
@@ -498,11 +557,26 @@ concepts:
         { id: maximum-likelihood },
         { id: bayes-rule },
       ]
+    encompassings:
+      [
+        { id: k-means, weight: 0 },
+        { id: gaussian-distribution, weight: 0.06 },
+        { id: maximum-likelihood, weight: 0.05 },
+        { id: bayes-rule, weight: 0.20 },
+      ]
     objectives:
       [
         {
-          text: "Describe the expectation and maximisation steps for a Gaussian mixture",
+          text: "Explain how a Gaussian mixture models unlabelled scores and how EM refits it",
           dimension: conceptual,
         },
+        {
+          text: "Compute mixture densities, responsibilities and one-dimensional EM updates",
+          dimension: math,
+        },
+        {
+          text: "Implement the density, responsibility, refit and scoring calculations in Python",
+          dimension: implementation,
+        },
       ]
-    status: stub
+    status: authored

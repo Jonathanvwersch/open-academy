@@ -30,14 +30,23 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, math, implementation],
       prereqs: [{ id: kv-cache }, { id: quantization }],
+      encompassings: [{ id: kv-cache, weight: 0.15 }, { id: quantization, weight: 0.07 }],
       objectives:
         [
           {
-            text: "Explain how KV-cache compression changes memory use and attention quality",
+            text: "Explain what sharing heads, quantising entries and keeping fewer tokens change about the cache",
             dimension: conceptual,
           },
+          {
+            text: "Calculate cache size and token capacity before and after compression",
+            dimension: math,
+          },
+          {
+            text: "Use plain Python to estimate cache capacity and identify the token positions to retain",
+            dimension: implementation,
+          },
         ],
-      status: stub,
+      status: authored,
     }
   - {
       id: quantization-methods,
@@ -70,16 +79,29 @@ concepts:
       difficulty: 3,
       est_minutes: 30,
       goal_weight: 2,
-      dimensions: [conceptual, implementation, transfer],
+      dimensions: [conceptual, implementation, math, transfer],
       prereqs: [{ id: llm-serving }, { id: inference-metrics }],
+      encompassings: [{ id: llm-serving, weight: 0.16 }, { id: inference-metrics, weight: 0.06 }],
       objectives:
         [
           {
-            text: "Choose an admission or preemption action from a serving request trace",
+            text: "Explain when a waiting prompt can join the batch and how a paused reply recovers its cache",
+            dimension: conceptual,
+          },
+          {
+            text: "Trace cache block allocations to decide which requests can start, continue or resume",
             dimension: implementation,
           },
+          {
+            text: "Calculate the percentage of measured requests that meet both latency limits",
+            dimension: math,
+          },
+          {
+            text: "Compare scheduling policies by the fraction of requests meeting both latency limits",
+            dimension: transfer,
+          },
         ],
-      status: stub,
+      status: authored,
     }
   - {
       id: pruning-distillation,

@@ -1,0 +1,647 @@
+concept: actor-critic
+exercises:
+  - id: ac-one-step-basics
+    type: mc
+    role: basics
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 1
+    prompt: In one-step actor–critic, what does the critic's prediction at the starting state represent?
+    options:
+      - {
+          id: a,
+          text: The expected return under the current policy from that state.,
+          correct: true,
+          feedback: The critic averages over outcomes under the current policy.,
+        }
+      - {
+          id: b,
+          text: The expected return if it always starts by taking the sampled action in that state.,
+          correct: false,
+          feedback: That expectation is an action value. The starting prediction averages over the policy's choices.,
+        }
+      - {
+          id: c,
+          text: The observed return from the rest of this episode.,
+          correct: false,
+          feedback: A state-value prediction averages over possible outcomes. A full observed return is one sample.,
+        }
+    solution: The starting state's value is the expected return if we follow the current policy from there. It gives the comparison a baseline.
+  - id: ac-one-step-self
+    type: mc
+    role: practice
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 1
+    lesson_only: true
+    prompt: Why does the target change if the task ends at its deadline just after the test earns the same reward?
+    options:
+      - {
+          id: a,
+          text: The discount is applied to the immediate reward for that choice.,
+          correct: false,
+          feedback: The reward just earned always counts in full in a one-step target.,
+        }
+      - { id: b, text: The episode is over and contributes zero future value., correct: true }
+      - {
+          id: c,
+          text: The starting value is replaced with the value of the final state.,
+          correct: false,
+          feedback: The starting value remains the baseline. Only the next value changes.,
+        }
+    solution: At the end there are no further rewards, so the target uses the received reward alone.
+  - id: ac-one-step-terminal
+    type: numeric
+    role: practice
+    dimension: math
+    difficulty: 1
+    est_minutes: 1
+    prompt: An agent arranging search results predicts a return of $5$ before its final choice. The choice earns reward $2$ and ends the episode. The discount factor is $0.5$. What is the state-value TD error on this transition?
+    answer: -3
+    tolerance: { abs: 0.000001 }
+    solution: The terminal state contributes zero to the target. The gap is $2-5=-3$.
+  - id: ac-one-step-template
+    type: numeric
+    role: practice
+    dimension: math
+    difficulty: 2
+    est_minutes: 1
+    prompt: An agent editing a query predicts a return of ${{= v }}$ before the edit. The edit earns reward ${{= r }}$ and leads to a nonterminal state with predicted return ${{= n }}$. The discount factor is $0.5$. What is the state-value TD error?
+    params:
+      r: { min: 1, max: 3 }
+      n: { min: 12, max: 16, step: 2 }
+      v: { min: 12, max: 14 }
+    answer_expr: r + 0.5 * n - v
+    tolerance: { abs: 0.000001 }
+    solution: The one-step target is ${{= r + 0.5 * n }}$. Subtracting the starting prediction gives ${{= r + 0.5 * n - v }}$.
+  - id: ac-one-step-bias
+    type: mc
+    role: practice
+    dimension: conceptual
+    difficulty: 2
+    est_minutes: 1
+    prompt: A search agent's critic is accurate at the starting state but overvalues every possible next state of a filter. The discount factor is positive. How do the TD errors for this filter compare on average with those computed using exact state values?
+    options:
+      - {
+          id: a,
+          text: They are lower because the predicted continuation is subtracted.,
+          correct: false,
+          feedback: The continuation belongs to the target and is added after discounting. The starting prediction is subtracted.,
+        }
+      - {
+          id: b,
+          text: They are unchanged because the starting value is accurate.,
+          correct: false,
+          feedback: An accurate baseline does not cancel errors in the next state's value.,
+        }
+      - { id: c, text: They are higher because the predicted continuation is added., correct: true }
+    solution: The next prediction is discounted and added to the reward. If it is too high and the starting value is accurate, the TD error is too high.
+  - id: ac-one-step-transfer
+    type: numeric
+    role: practice
+    dimension: math
+    difficulty: 3
+    est_minutes: 2
+    prompt: A support chatbot asks for a detail and earns reward $1$. The choice ends the conversation with probability $0.5$, and otherwise leads to a nonterminal state with predicted return $12$. The starting state's predicted return is $3$ and the discount factor is $0.5$. What is the average state-value TD error over the two possible outcomes?
+    answer: 1
+    tolerance: { abs: 0.000001 }
+    solution: Ending gives $1-3=-2$, whereas continuing gives $1+0.5\times12-3=4$. The two gaps are equally likely, so the average is $(-2+4)/2=1$.
+  - id: ac-policy-basics
+    type: mc
+    role: basics
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 1
+    prompt: An actor gets a negative TD error. The episode discount weight is positive and the gradient of the sampled action's log probability is nonzero. In which direction does the one-step actor update move?
+    options:
+      - {
+          id: a,
+          text: Along the gradient of the sampled action's log probability.,
+          correct: false,
+          feedback: A positive gap takes a step along that gradient.,
+        }
+      - {
+          id: b,
+          text: Against the gradient of the sampled action's log probability.,
+          correct: true,
+          feedback: A negative gap reverses the gradient.,
+        }
+      - {
+          id: c,
+          text: Against the gradient of the critic's starting prediction.,
+          correct: false,
+          feedback: The actor moves the parameters that control action probabilities.,
+        }
+    solution: Multiplying the sampled action's log-probability gradient by a negative weight reverses its direction.
+  - id: ac-policy-self
+    type: mc
+    role: practice
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 1
+    lesson_only: true
+    prompt: Why do we apply the discount once for the episode weight in step 1 of the worked example?
+    options:
+      - {
+          id: a,
+          text: The test is the first choice with a positive reward.,
+          correct: false,
+          feedback: Episode weighting depends on position in the episode regardless of past rewards.,
+        }
+      - {
+          id: b,
+          text: The test leaves one state value for the critic to read.,
+          correct: false,
+          feedback: Discounting a next-state prediction is separate from the episode weight.,
+        }
+      - { id: c, text: The test comes one choice after the start of the episode., correct: true }
+    solution: The first choice has weight $1$. One previous choice multiplies that weight by the discount once.
+  - id: ac-policy-zero
+    type: numeric
+    role: practice
+    dimension: math
+    difficulty: 1
+    est_minutes: 1
+    prompt: A search agent chooses a filter as its first action. Its episode uses discount factor $1$. Its actor parameter starts at $2$, the sampled filter's log-probability slope is $-0.5$, the TD error is $0$, and the actor learning rate is $0.25$. What is the new actor parameter?
+    answer: 2
+    tolerance: { abs: 0.000001 }
+    solution: Zero TD error gives the slope zero weight. No change is added to the old parameter of $2$.
+  - id: ac-policy-template
+    type: numeric
+    role: practice
+    dimension: math
+    difficulty: 2
+    est_minutes: 1
+    prompt: On its second choice in a search session, an actor picks a query rewrite. Its policy parameter starts at ${{= p }}$, the chosen action's log-probability slope is $0.5$, and the TD error is ${{= d }}$. The discount factor is $0.5$ and the actor learning rate is $0.5$. What is the parameter after this update?
+    params:
+      p: { min: 1, max: 3 }
+      d: { min: 2, max: 6, step: 2 }
+    answer_expr: p + 0.125 * d
+    tolerance: { abs: 0.000001 }
+    common_wrong:
+      - {
+          answer_expr: p + 0.25 * d,
+          category: math_error,
+          feedback: The second choice is weighted by the discount factor once.,
+        }
+    solution: The second choice has episode weight $0.5$. Scale the slope by the rate, that weight and the TD error, then add the change to get ${{= p + 0.125 * d }}$.
+  - id: ac-policy-negative-slope
+    type: mc
+    role: practice
+    dimension: conceptual
+    difficulty: 2
+    est_minutes: 1
+    prompt: An actor picks a reply. The slope of that reply's log probability with respect to the actor's only parameter is negative. The TD error and episode discount weight are positive. With a small enough positive learning rate, what happens to the parameter and the sampled reply's probability in the same state?
+    options:
+      - { id: a, text: The parameter falls and the probability rises., correct: true }
+      - {
+          id: b,
+          text: The parameter rises and the probability falls.,
+          correct: false,
+          feedback: Positive feedback takes a step along the slope. That slope is negative here.,
+        }
+      - {
+          id: c,
+          text: The parameter falls and the probability falls.,
+          correct: false,
+          feedback: A negative slope means a small decrease in the parameter raises the probability locally.,
+        }
+    solution: Positive feedback keeps the negative sign of the slope, so the parameter falls. The slope says that this raises the sampled reply's probability locally.
+  - id: ac-policy-transfer
+    type: numeric
+    role: practice
+    dimension: math
+    difficulty: 3
+    est_minutes: 2
+    prompt: On the third choice in an episodic dialogue, an actor samples a reply with probability $0.5$. The derivative of this probability with respect to the only actor parameter is $0.25$. The old parameter is $1$, the TD error is $-4$, and the discount factor and actor learning rate are both $0.5$. What is the new actor parameter?
+    answer: 0.75
+    tolerance: { abs: 0.000001 }
+    solution: Dividing the probability slope by the probability gives the log-probability slope $0.25/0.5=0.5$. The third choice has weight $0.5^2=0.25$, so the new parameter is $1+0.5\times0.25\times(-4)\times0.5=0.75$.
+  - id: ac-value-basics
+    type: mc
+    role: basics
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 1
+    prompt: A code-review assistant requests feedback on a patch. The response arrives, and the assistant can now act on it. The TD error for the request is positive. With a positive learning rate, how does the one-step prediction update change the tabular critic's values?
+    options:
+      - {
+          id: a,
+          text: It raises the next state's entry and leaves other entries alone.,
+          correct: false,
+          feedback: The next state helps supply the target. The prediction being corrected was made at the start.,
+        }
+      - {
+          id: b,
+          text: It lowers the starting state's entry and leaves other entries alone.,
+          correct: false,
+          feedback: A positive gap means the target is above the old prediction.,
+        }
+      - {
+          id: c,
+          text: It raises the starting state's entry and leaves other entries alone.,
+          correct: true,
+          feedback: A positive gap raises the starting prediction.,
+        }
+    solution: A tabular critic adds a positive multiple of the TD error to the starting state's entry.
+  - id: ac-value-self
+    type: mc
+    role: practice
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 1
+    lesson_only: true
+    prompt: Why does the actor use the gap from before the critic changed its prediction for awaiting a test?
+    options:
+      - {
+          id: a,
+          text: The two updates use the same comparison made from the old values.,
+          correct: true,
+        }
+      - {
+          id: b,
+          text: The critic changes an entry that was absent from the comparison.,
+          correct: false,
+          feedback: The critic changes the starting entry. That entry supplied the baseline.,
+        }
+      - {
+          id: c,
+          text: The actor uses the target alone and skips the comparison.,
+          correct: false,
+          feedback: The actor's gap is the target minus the old prediction.,
+        }
+    solution: The actor needs the gap that judged the test against the original prediction. Recalculating it would use a baseline that already reflects the test result.
+  - id: ac-value-place
+    type: code_read
+    role: practice
+    dimension: implementation
+    difficulty: 1
+    est_minutes: 1
+    prompt: This code updates a tabular critic after a query edit. The session continues in the next state. What number does it print?
+    code: |
+      values = {"edit": 6, "check": 4}
+      reward, gamma, critic_rate = 2, 0.5, 0.25
+      delta = reward + gamma * values["check"] - values["edit"]
+      values["edit"] += critic_rate * delta
+      print(values["edit"])
+    answer: 5.5
+    tolerance: { abs: 0.000001 }
+    solution: The target is $2+0.5\times4=4$. The update adds a quarter of the gap of $-2$ to the old value of $6$, giving $5.5$.
+  - id: ac-value-shared-gap
+    type: debug
+    role: practice
+    dimension: implementation
+    difficulty: 2
+    est_minutes: 2
+    prompt: This code should update an actor and a tabular critic on one nonterminal transition. The current and next predictions are $4$ and $8$, the reward is $2$, and the discount and critic learning rate are both $0.5$. The episode weight, actor learning rate and log-probability slope are positive. Select the incorrect line and its replacement.
+    code: |
+      target = reward + gamma * values[next_state]
+      delta = target - values[state]
+      values[state] += critic_rate * delta
+      theta += actor_rate * weight * (target - values[state]) * slope
+    buggy_line: 4
+    fix_options:
+      - {
+          id: a,
+          text: "`theta += actor_rate * weight * (target - values[next_state]) * slope`",
+          correct: false,
+          feedback: The baseline is the old starting value. The next value is already included in the target.,
+        }
+      - { id: b, text: "`theta += actor_rate * weight * delta * slope`", correct: true }
+      - {
+          id: c,
+          text: "`theta += actor_rate * weight * target * slope`",
+          correct: false,
+          feedback: Using the target alone drops the starting-state baseline.,
+        }
+    solution: The actor should reuse `delta`, which was computed before the critic changed the starting prediction.
+  - id: ac-value-log-slope
+    type: numeric
+    role: practice
+    dimension: implementation
+    difficulty: 2
+    est_minutes: 2
+    prompt: A dialogue agent sampled a reply with probability $0.25$. The derivative of this probability with respect to the actor's only parameter is $-0.125$. The actor update in Python adds `actor_rate * weight * delta * slope` to that parameter, using its learning rate, episode weight and TD error. What number should the caller pass as `slope`?
+    answer: -0.5
+    tolerance: { abs: 0.000001 }
+    solution: The actor uses the slope of the sampled reply's log probability. The log-derivative rule gives $-0.125/0.25=-0.5$.
+  - id: ac-value-transfer
+    type: code_read
+    role: practice
+    dimension: implementation
+    difficulty: 3
+    est_minutes: 2
+    prompt: A streaming recommender picks a card and returns to the same nonterminal state. The code supplies the slope of the sampled card's log probability and the current episode weight. What actor parameter does it print?
+    code: |
+      values = {"feed": 4}
+      state, next_state = "feed", "feed"
+      reward, gamma = 1, 0.5
+      theta, slope, weight = 2, -0.5, 0.5
+      actor_rate, critic_rate = 0.5, 0.5
+      delta = reward + gamma * values[next_state] - values[state]
+      values[state] += critic_rate * delta
+      theta += actor_rate * weight * delta * slope
+      print(theta)
+    answer: 2.125
+    tolerance: { abs: 0.000001 }
+    solution: Both reads use the old value of $4$, so the gap is $1+0.5\times4-4=-1$. The actor adds $0.5\times0.5\times(-1)\times(-0.5)=0.125$ to $2$.
+  - id: ac-final
+    type: explain
+    role: core
+    dimension: conceptual
+    difficulty: 3
+    est_minutes: 2
+    prompt: Explain how one transition produces a TD error, and how the tabular critic and the actor each use that error.
+    rubric:
+      - {
+          id: gap,
+          criterion: Explain that the error is the reward plus the discounted next prediction minus the old starting prediction.,
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: critic,
+          criterion: Explain that the critic adds its learning rate times the error to the starting prediction.,
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: actor,
+          criterion: Explain that the actor uses the same error to scale the sampled action's log-probability gradient.,
+          weight: 1,
+          required: true,
+        }
+    exemplar: Add the reward to the discounted prediction for the next state, then subtract the old prediction for the starting state. The critic adds its learning rate times this error to the starting entry. The actor uses the same error to scale the gradient of the sampled action's log probability, together with its rate and the episode discount weight.
+    solution: Both updates use the gap between the one-step target and the old starting prediction. The critic changes that prediction and the actor changes the policy.
+  - id: ac-review-limit
+    type: mc
+    role: review
+    dimension: conceptual
+    difficulty: 3
+    est_minutes: 1
+    prompt: Early in a search agent's training, its next-state predictions are systematically inaccurate. Which change lets the actor use more observed rewards at the cost of waiting longer for feedback?
+    options:
+      - { id: a, text: Rely on the prediction after several observed rewards., correct: true }
+      - {
+          id: b,
+          text: Use the next prediction and raise the critic's learning rate.,
+          correct: false,
+          feedback: A larger rate changes how much the critic moves. The target still observes just one reward.,
+        }
+      - {
+          id: c,
+          text: Use the next prediction and raise the discount factor.,
+          correct: false,
+          feedback: A larger discount gives more weight to the prediction. It does not give the estimate another observed reward.,
+        }
+    solution: Waiting for more rewards puts more observed rewards in the target and delays reliance on the value prediction.
+  - id: ac-review-ending
+    type: mc
+    role: review
+    dimension: conceptual
+    difficulty: 2
+    est_minutes: 1
+    prompt: A model gets a positive TD error on its final action in an episode with discount factor $1$. Assuming a nonzero log-probability gradient and small positive learning rates, which pair of changes follows from separate actor and tabular critic updates?
+    options:
+      - {
+          id: a,
+          text: Raise the sampled action's probability and raise the terminal state's value.,
+          correct: false,
+          feedback: The terminal state contributes zero future value. The critic updates the starting state.,
+        }
+      - {
+          id: b,
+          text: Raise the sampled action's probability and raise the starting state's value.,
+          correct: true,
+        }
+      - {
+          id: c,
+          text: Lower the sampled action's probability and raise the starting state's value.,
+          correct: false,
+          feedback: A positive error moves along the sampled action's log-probability gradient.,
+        }
+    solution: The gap is positive, so the critic raises the starting prediction and the actor steps toward the sampled action.
+  - id: ac-review-sign
+    type: numeric
+    role: review
+    dimension: math
+    difficulty: 2
+    est_minutes: 1
+    prompt: On its first choice in a chat episode with discount factor $1$, an actor samples a reply. Its log-probability slope with respect to the actor's only parameter is $-0.5$. The TD error is $-2$ and the actor learning rate is $0.5$. What change is added to the parameter?
+    answer: 0.5
+    tolerance: { abs: 0.000001 }
+    solution: The negative gap reverses the negative slope. The change is $0.5\times(-2)\times(-0.5)=0.5$.
+  - id: ac-review-target
+    type: numeric
+    role: review
+    dimension: math
+    difficulty: 2
+    est_minutes: 1
+    prompt: A compiler-tuning agent's action earns reward $-1$ and reaches a nonterminal state with predicted return $8$. The starting prediction is $5$ and the discount is $0.25$. What is the state-value TD error?
+    answer: -4
+    tolerance: { abs: 0.000001 }
+    solution: The target is $-1+0.25\times8=1$. Subtracting the old prediction gives $1-5=-4$.
+  - id: ac-review-terminal-code
+    type: code_read
+    role: review
+    dimension: implementation
+    difficulty: 2
+    est_minutes: 1
+    prompt: A search session ends after this transition. The critic has a stored prediction for the terminal state. What starting-state prediction does this code print?
+    code: |
+      values = {"ask": 8, "done": 6}
+      ended, reward, gamma = True, 2, 0.5
+      next_value = 0 if ended else values["done"]
+      delta = reward + gamma * next_value - values["ask"]
+      values["ask"] += 0.5 * delta
+      print(values["ask"])
+    answer: 5
+    tolerance: { abs: 0.000001 }
+    solution: The end of the session makes the next value zero. The gap is $2-8=-6$, and the old prediction drops by half of $6$, to $5$.
+  - id: ac-review-weight-code
+    type: code_read
+    role: review
+    dimension: implementation
+    difficulty: 2
+    est_minutes: 1
+    prompt: An episodic text editor runs this actor-only update after each of two transitions. The first edit leaves the session running and the second ends it. Each pair holds the TD error followed by the sampled edit's log-probability slope. What parameter does the code print?
+    code: |
+      theta, weight, gamma, rate = 1, 1, 0.5, 0.5
+      for delta, slope in [(2, 0.5), (-4, 0.5)]:
+          theta += rate * weight * delta * slope
+          weight *= gamma
+      print(theta)
+    answer: 1
+    tolerance: { abs: 0.000001 }
+    solution: The first update adds $0.5$ with weight $1$. The second update subtracts $0.5$ with weight $0.5$, bringing the parameter back to $1$.
+  - id: ac-recall-gap-words
+    type: explain
+    role: recall
+    knowledge_point: ac-one-step
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 1
+    prompt: In one-step actor–critic, what goes into the one-step return and what prediction do you compare it with to get the TD error?
+    rubric:
+      - {
+          id: return,
+          criterion: Explain that the one-step return adds the observed reward to the discounted prediction for the next state.,
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: gap,
+          criterion: Explain that the current state's predicted return is subtracted from the one-step return.,
+          weight: 1,
+          required: true,
+        }
+    exemplar: Add the observed reward to the discounted prediction at the state reached. Subtract the starting state's prediction from that sum to get the TD error.
+    solution: The next prediction is part of the target. The starting prediction is the baseline.
+  - id: ac-recall-gap-contrast
+    type: mc
+    role: recall
+    knowledge_point: ac-one-step
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: Which quantity compares the observed reward and predicted continuation for a choice with the typical return predicted before the choice?
+    options:
+      - {
+          id: a,
+          text: The full observed return with a state baseline subtracted.,
+          correct: false,
+          feedback: This compares the entire recorded reward sequence with the baseline.,
+        }
+      - { id: b, text: The one-step return with a state baseline subtracted., correct: true }
+      - {
+          id: c,
+          text: The one-step return with its immediate reward subtracted.,
+          correct: false,
+          feedback: This keeps just the discounted continuation and skips the comparison with the baseline.,
+        }
+    solution: The TD error subtracts the starting prediction from a target made up of the observed reward and the discounted next prediction.
+  - id: ac-recall-gap-formula
+    type: expression
+    role: recall
+    knowledge_point: ac-one-step
+    dimension: math
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: Give the one-step state-value TD error for a nonterminal transition with reward $r$, discount factor $g$, starting prediction $v$, and next-state prediction $n$. Type `*` for multiplication.
+    answer: r + g * n - v
+    variables: { r: [-4, 4], g: [0.1, 1], v: [-6, 6], n: [-6, 6] }
+    solution: Add the discounted next value to the reward, then subtract the starting prediction.
+  - id: ac-recall-actor-words
+    type: explain
+    role: recall
+    knowledge_point: ac-policy-update
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 1
+    prompt: What gradient does the one-step actor use? When the episode weight is positive, how does the sign of the TD error affect the direction of its update?
+    rubric:
+      - {
+          id: slope,
+          criterion: Name the gradient of the sampled action's log probability with respect to the actor parameters.,
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: sign,
+          criterion: "Explain that a positive error moves along the gradient, a negative error moves against it, and a zero error gives no change.",
+          weight: 1,
+          required: true,
+        }
+    exemplar: The actor uses the gradient of the sampled action's log probability with respect to its parameters. It steps along that gradient for a positive gap, against it for a negative gap, and leaves the parameters alone for a zero gap.
+    solution: The gap scales the gradient of the sampled action's log probability and determines the direction of the step.
+  - id: ac-recall-actor-contrast
+    type: mc
+    role: recall
+    knowledge_point: ac-policy-update
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: In one-step actor–critic, which quantity in the actor update depends only on how far into the episode the choice occurs and on the discount factor?
+    options:
+      - {
+          id: a,
+          text: The policy's log-probability gradient.,
+          correct: false,
+          feedback: That gradient depends on which action the policy sampled and on the parameters.,
+        }
+      - {
+          id: b,
+          text: The critic's one-step feedback signal.,
+          correct: false,
+          feedback: The gap depends on the reward and on value predictions.,
+        }
+      - { id: c, text: The episode discount weight., correct: true }
+    solution: The episode discount weight starts at one and gains a factor of the discount for each choice already made.
+  - id: ac-recall-actor-formula
+    type: expression
+    role: recall
+    knowledge_point: ac-policy-update
+    dimension: math
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: Give the new scalar actor parameter in a one-step episodic update. The old parameter is $p$, the learning rate is $a$, the episode discount weight is $i$, the TD error is $d$, and the sampled action's log-probability slope is $l$. Type `*` for multiplication.
+    answer: p + a * i * d * l
+    variables: { p: [-3, 3], a: [0.1, 1], i: [0.1, 1], d: [-6, 6], l: [-2, 2] }
+    solution: Add the sampled action's slope multiplied by the rate, episode weight and gap.
+  - id: ac-recall-critic-words
+    type: explain
+    role: recall
+    knowledge_point: ac-value-update
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 1
+    prompt: Which prediction does a tabular critic update after a transition? How does it use the TD error and its learning rate to change that prediction?
+    rubric:
+      - {
+          id: entry,
+          criterion: Identify the prediction for the state where the transition began.,
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: step,
+          criterion: Explain that the update adds the critic's learning rate times the TD error.,
+          weight: 1,
+          required: true,
+        }
+    exemplar: The critic changes the starting state's prediction. It adds the TD error multiplied by its own learning rate, moving the prediction toward the target for rates up to one.
+    solution: Add the critic's learning rate times the gap to the table entry for the starting state.
+  - id: ac-recall-critic-contrast
+    type: mc
+    role: recall
+    knowledge_point: ac-value-update
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: In a one-step tabular actor–critic update, which baseline should the actor use when updating on the same transition as the critic?
+    options:
+      - { id: a, text: The starting state's prediction from before the update., correct: true }
+      - {
+          id: b,
+          text: The starting state's prediction from after the update.,
+          correct: false,
+          feedback: Recomputing the gap would compare the same target with an already changed prediction.,
+        }
+      - {
+          id: c,
+          text: The next state's prediction from before the update.,
+          correct: false,
+          feedback: The next prediction goes into the one-step target.,
+        }
+    solution: Both updates use the gap computed from the values as they were before learning from the transition.
+  - id: ac-recall-critic-formula
+    type: expression
+    role: recall
+    knowledge_point: ac-value-update
+    dimension: math
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: Give the updated starting prediction for a one-step tabular critic with old prediction $v$, critic learning rate $b$, and TD error $d$. Type `*` for multiplication.
+    answer: v + b * d
+    variables: { v: [-6, 6], b: [0.1, 1], d: [-6, 6] }
+    solution: Add the gap multiplied by the critic's own learning rate to the old starting value.

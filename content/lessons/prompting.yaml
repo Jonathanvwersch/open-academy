@@ -315,4 +315,4 @@ summary: |
   - To choose among known answers, compute each answer's probability as the product of its tokens' next-token probabilities. Because that favours short answers, compare the per-token score $s=\frac{1}{m}\sum_{j}\ln p(y_j\mid x,y_1,\dots,y_{j-1})$ instead.
   - Prompt results can change with wording and example order, the prompt is re-read for every prediction, and prompting usually performs worse than fine-tuning, so measure prompts on held-out labelled examples and watch for benchmark contamination.
 
-  **Next:** Retrieval-augmented generation puts relevant documents into the prompt so that the model can answer from information it never saw in training.
+  **Next:** Document retrieval puts relevant documents into the prompt so that the model can answer from information it never saw in training.

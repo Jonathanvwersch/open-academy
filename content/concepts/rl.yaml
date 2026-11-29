@@ -273,9 +273,29 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, math, implementation],
       prereqs: [{ id: monte-carlo-td }, { id: q-learning }],
+      confused_with: [q-learning],
+      encompassings:
+        [
+          { id: monte-carlo-td, weight: 0.15 },
+          { id: q-learning, weight: 0.20 },
+          { id: probability-basics, weight: 0.02 },
+        ],
       objectives:
-        [{ text: "Compute a SARSA update and identify its next-action target", dimension: math }],
-      status: stub,
+        [
+          {
+            text: "Distinguish the policies that SARSA and Q-learning learn about",
+            dimension: conceptual,
+          },
+          {
+            text: "Compute SARSA updates for continuing and terminal transitions",
+            dimension: math,
+          },
+          {
+            text: "Trace a SARSA loop that carries the selected action into the next step",
+            dimension: implementation,
+          },
+        ],
+      status: authored,
     }
   - {
       id: actor-critic,
@@ -286,14 +306,28 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, math, implementation],
       prereqs: [{ id: policy-gradients }, { id: monte-carlo-td }],
+      encompassings:
+        [
+          { id: policy-gradients, weight: 0.10 },
+          { id: monte-carlo-td, weight: 0.14 },
+          { id: value-functions, weight: 0.10 },
+        ],
       objectives:
         [
           {
-            text: "Explain how a critic supplies an advantage estimate to an actor",
+            text: "Explain how the actor and critic use the same one-step feedback",
             dimension: conceptual,
           },
+          {
+            text: "Compute the one-step TD error and the resulting policy update",
+            dimension: math,
+          },
+          {
+            text: "Apply both updates to a tabular critic and scalar actor in Python",
+            dimension: implementation,
+          },
         ],
-      status: stub,
+      status: authored,
     }
   - {
       id: continuous-actions,
@@ -304,9 +338,32 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, math, implementation],
       prereqs: [{ id: policy-gradients }, { id: gaussian-distribution }],
+      encompassings:
+        [
+          { id: policy-gradients, weight: 0.18 },
+          { id: gaussian-distribution, weight: 0.11 },
+          { id: linear-regression, weight: 0.04 },
+          { id: derivatives, weight: 0.03 },
+          { id: maximum-likelihood, weight: 0.02 },
+          { id: chain-rule, weight: 0.06 },
+          { id: partial-derivatives, weight: 0.03 },
+        ],
       objectives:
-        [{ text: "Compute a likelihood for an action under a Gaussian policy", dimension: math }],
-      status: stub,
+        [
+          {
+            text: "Parameterise a Gaussian policy over continuous actions with a mean and log standard deviation, and sample actions from it",
+            dimension: conceptual,
+          },
+          {
+            text: "Compute the log-density of a Gaussian or diagonal Gaussian policy and derive its gradients with respect to the mean and log standard deviation",
+            dimension: math,
+          },
+          {
+            text: "Implement Gaussian log-density and policy-gradient parameter updates in plain Python",
+            dimension: implementation,
+          },
+        ],
+      status: authored,
     }
   - {
       id: trust-regions,
@@ -317,9 +374,25 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, math, implementation],
       prereqs: [{ id: policy-gradients }, { id: information-theory }],
+      encompassings:
+        [
+          { id: policy-gradients, weight: 0.02 },
+          { id: information-theory, weight: 0.09 },
+          { id: policies-returns, weight: 0.07 },
+        ],
       objectives:
-        [{ text: "Explain how a KL constraint limits a policy update", dimension: conceptual }],
-      status: stub,
+        [
+          {
+            text: "Explain how a mean KL constraint limits a policy update",
+            dimension: conceptual,
+          },
+          { text: "Compute a surrogate score using old-policy data", dimension: math },
+          {
+            text: "Implement the acceptance checks for a backtracking line search",
+            dimension: implementation,
+          },
+        ],
+      status: authored,
     }
   - {
       id: model-based-rl,
@@ -330,14 +403,30 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, math, implementation],
       prereqs: [{ id: dynamic-programming }, { id: q-learning }],
+      encompassings: [{ id: dynamic-programming, weight: 0 }, { id: q-learning, weight: 0.16 }],
       objectives:
         [
           {
-            text: "Trace how a Dyna update combines real and simulated experience",
+            text: "Distinguish model predictions from action values and explain how stale predictions affect planning",
             dimension: conceptual,
           },
+          {
+            text: "Compute planning targets and Q-value updates from model outcomes",
+            dimension: math,
+          },
+          {
+            text: "Trace the Q-table and model writes in a Dyna-Q step in Python",
+            dimension: implementation,
+          },
         ],
-      status: stub,
+      sources:
+        [
+          {
+            title: "Sutton and Barto, Reinforcement Learning: An Introduction, 2nd ed., sections 8.1–8.3",
+            url: "http://incompleteideas.net/book/the-book-2nd.html",
+          },
+        ],
+      status: authored,
     }
   - {
       id: mcts,
@@ -348,14 +437,31 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, math, implementation],
       prereqs: [{ id: model-based-rl }, { id: bandits }],
+      encompassings:
+        [
+          { id: model-based-rl, weight: 0.08 },
+          { id: bandits, weight: 0.12 },
+          { id: mdp, weight: 0.04 },
+          { id: exploration, weight: 0.03 },
+          { id: value-functions, weight: 0 },
+          { id: policies-returns, weight: 0.04 },
+        ],
       objectives:
         [
           {
-            text: "Explain how tree selection balances estimated value and exploration",
+            text: "Explain how selection, expansion, evaluation and backup guide later searches",
             dimension: conceptual,
           },
+          {
+            text: "Calculate a PUCT score, a backed-up action value or a move probability from visit counts",
+            dimension: math,
+          },
+          {
+            text: "Trace Python code that follows a game tree, scores its edges or updates its statistics",
+            dimension: implementation,
+          },
         ],
-      status: stub,
+      status: authored,
     }
   - {
       id: imitation-learning,
@@ -396,12 +502,21 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, math, implementation],
       prereqs: [{ id: q-learning }, { id: imitation-learning }],
+      encompassings: [{ id: q-learning, weight: 0.12 }, { id: imitation-learning, weight: 0.10 }],
       objectives:
         [
           {
-            text: "Explain why an offline policy can fail on actions absent from its dataset",
+            text: "Explain how action and state distribution shift affect learning and deployment from a fixed log",
             dimension: conceptual,
           },
+          {
+            text: "Compute ordinary and log-constrained Q-learning targets and estimate a one-decision policy's return by importance sampling",
+            dimension: math,
+          },
+          {
+            text: "Trace Python code that restricts next-state choices or reweights logged rewards",
+            dimension: implementation,
+          },
         ],
-      status: stub,
+      status: authored,
     }

@@ -341,14 +341,21 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math]
     prereqs: [{ id: eigen-svd }]
+    encompassings: [{ id: eigen-svd, weight: 0.09 }, { id: matrices, weight: 0.25 }]
     objectives:
-      [
-        {
-          text: "Classify a symmetric matrix using its quadratic form and eigenvalues",
+      - {
+          text: "Explain symmetry and the quadratic form tests for positive definiteness and positive semidefiniteness",
+          dimension: conceptual,
+        }
+      - {
+          text: "Classify a real symmetric matrix using its quadratic form or eigenvalues",
           dimension: math,
-        },
-      ]
-    status: stub
+        }
+      - {
+          text: "Find the lower-triangular Cholesky factor of a two-by-two positive definite matrix",
+          dimension: math,
+        }
+    status: authored
   - id: jacobians
     title: Jacobians and the matrix chain rule
     description: Using Jacobian matrices to differentiate vector-valued functions and compositions.
@@ -405,9 +412,28 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math]
     prereqs: [{ id: gradients }, { id: taylor-approximation }]
+    encompassings:
+      [
+        { id: derivatives, weight: 0.11 },
+        { id: gradients, weight: 0.08 },
+        { id: partial-derivatives, weight: 0.06 },
+        { id: taylor-approximation, weight: 0 },
+      ]
     objectives:
-      [{ text: "Apply a Lagrange multiplier condition to a constrained optimum", dimension: math }]
-    status: stub
+      - {
+          text: "Decide whether a function is convex from its chords or second derivative",
+          dimension: conceptual,
+        }
+      - {
+          text: "Explain why a zero gradient on a convex function is a global minimum",
+          dimension: conceptual,
+        }
+      - { text: "Apply a Lagrange multiplier condition to a constrained optimum", dimension: math }
+      - {
+          text: "Use the KKT conditions to solve a problem with an inequality constraint",
+          dimension: math,
+        }
+    status: authored
   - id: bayes-rule
     title: Joint, marginal and conditional distributions; Bayes' rule
     description: Relating joint, marginal and conditional probabilities to update beliefs.

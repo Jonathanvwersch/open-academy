@@ -324,14 +324,28 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, implementation, transfer],
       prereqs: [{ id: embeddings }, { id: prompting }],
+      encompassings:
+        [
+          { id: embeddings, weight: 0.10 },
+          { id: prompting, weight: 0.12 },
+          { id: dot-product, weight: 0.10 },
+        ],
       objectives:
         [
           {
             text: "Trace a question through retrieval, context construction and generation",
             dimension: conceptual,
           },
+          {
+            text: "Rank passage embeddings by dot product and assemble the generator prompt",
+            dimension: implementation,
+          },
+          {
+            text: "Distinguish missing evidence from an answer that misuses retrieved evidence",
+            dimension: transfer,
+          },
         ],
-      status: stub,
+      status: authored,
     }
   - {
       id: tool-use-agents,
@@ -369,14 +383,23 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, implementation, transfer],
       prereqs: [{ id: prompting }, { id: rl-verifiable-rewards }],
+      encompassings: [{ id: prompting, weight: 0 }, { id: rl-verifiable-rewards, weight: 0.08 }],
       objectives:
         [
           {
-            text: "Compare chain of thought and self-consistency as test-time strategies",
+            text: "Explain how a worked demonstration prompts intermediate reasoning steps before a final answer",
             dimension: conceptual,
           },
+          {
+            text: "Extract and tally final answers from several sampled replies",
+            dimension: implementation,
+          },
+          {
+            text: "Choose how to allocate a generation budget and use a checker to select a passing reply",
+            dimension: transfer,
+          },
         ],
-      status: stub,
+      status: authored,
     }
   - {
       id: interpretability,
@@ -386,14 +409,27 @@ concepts:
       difficulty: 4,
       est_minutes: 30,
       goal_weight: 2,
-      dimensions: [conceptual, implementation, transfer],
+      dimensions: [conceptual, math, implementation, transfer],
       prereqs: [{ id: transformer-block }, { id: attention }],
+      encompassings: [{ id: transformer-block, weight: 0.17 }, { id: attention, weight: 0.1 }],
       objectives:
         [
           {
-            text: "Describe one method for probing internal model representations",
+            text: "Explain how attention weights and source write vectors determine a head's output.",
             dimension: conceptual,
           },
+          {
+            text: "Use attention weights, score vectors, and logit gaps to calculate a head's contribution.",
+            dimension: math,
+          },
+          {
+            text: "Compute a head's direct contribution to a candidate logit in a toy transformer with a linear readout.",
+            dimension: implementation,
+          },
+          {
+            text: "Compare logit gaps before and after zero ablation and explain what the change shows on the tested input.",
+            dimension: transfer,
+          },
         ],
-      status: stub,
+      status: authored,
     }

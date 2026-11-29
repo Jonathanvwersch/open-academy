@@ -1,0 +1,656 @@
+concept: model-based-rl
+exercises:
+  - id: dyna-model-basics
+    type: mc
+    role: basics
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 1
+    prompt: "An agent can search help articles before it sends an answer. Given the agent's current state and its choice to search, what does an environment model predict?"
+    options:
+      - {
+          id: a,
+          text: "The next state and immediate reward",
+          correct: true,
+          feedback: "The model predicts the immediate result of the chosen action.",
+        }
+      - {
+          id: "b",
+          text: "The next action and its selection probability",
+          correct: false,
+          feedback: "A policy selects actions. The model predicts the outcome of the action supplied to it.",
+        }
+      - {
+          id: "c",
+          text: "The current action and its discounted return",
+          correct: false,
+          feedback: "An action value estimates return over time. The model predicts an immediate outcome.",
+        }
+    solution: "The model predicts the immediate outcome of the specified action."
+  - id: dyna-model-self
+    type: mc
+    role: practice
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In the cache example, why does the planning target for building need the value of the cold state?"
+    lesson_only: true
+    options:
+      - {
+          id: "a",
+          text: "The agent picks the build action while the cache is still cold.",
+          correct: false,
+          feedback: "The starting state identifies the entry being updated. The next state supplies the value inside the target.",
+        }
+      - {
+          id: "b",
+          text: "Both possible outcomes of building have the same reward.",
+          correct: false,
+          feedback: "Equal rewards leave room for different next states and their values.",
+        }
+      - {
+          id: "c",
+          text: "Building can leave the cache cold, with actions still available.",
+          correct: true,
+        }
+    solution: "Building can leave the cache cold, and the episode continues there."
+  - id: dyna-model-sample
+    type: code_complete
+    role: practice
+    dimension: implementation
+    difficulty: 2
+    est_minutes: 2
+    prompt: "Complete the lookup so this job scheduler's deterministic model returns the outcome for the supplied state and action. Type the full lookup expression."
+    code: |
+      model = {("queued", "run"): ("done", 5),
+               ("queued", "wait"): ("queued", 0)}
+
+      def predict(state, action):
+          return ____
+    accept:
+      [
+        "model[state, action]",
+        "model[(state, action)]",
+        "model[state, action,]",
+        "model[(state, action,)]",
+      ]
+    solution: "The input key is the pair of the current state and chosen action. Its entry contains the predicted next state and reward."
+  - id: dyna-model-expect
+    type: numeric
+    role: practice
+    dimension: math
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A data pipeline agent can retry a job. Its distribution model predicts an equal chance of reaching ready with reward ${{=bonus}}$ or waiting with reward $0$. Neither outcome ends the episode. The best current action values in ready and waiting are ${{=ready}}$ and $2$, respectively, and the discount factor is $0.5$. What target does the distribution model give for retrying? Give an exact number."
+    params: { bonus: { min: 2, max: 4, step: 2 }, ready: { min: 10, max: 14, step: 2 } }
+    answer_expr: "0.5 * (bonus + 0.5 * ready) + 0.5"
+    tolerance: { abs: 0 }
+    solution: "The ready target is ${{= bonus + 0.5 * ready}}$ and the waiting target is $1$. Their equally weighted average is ${{= 0.5 * (bonus + 0.5 * ready) + 0.5}}$."
+  - id: dyna-model-terminal
+    type: numeric
+    role: practice
+    dimension: math
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A document agent can submit an answer. Its distribution model gives probability $0.25$ to a reward of $12$ that ends the episode, and probability $0.75$ to a reward of $0$ that leaves the episode running in review. The best current action value in review is $8$ and the discount factor is $0.5$. What average target does the model give for submitting? Give an exact number."
+    answer: 6
+    tolerance: { abs: 0 }
+    solution: "The terminal target is $12$ and the review target is $4$. The weighted average is $0.25\\times12+0.75\\times4=6$."
+  - id: dyna-model-route
+    type: mc
+    role: practice
+    dimension: conceptual
+    difficulty: 3
+    est_minutes: 1
+    prompt: "A serving agent can send a query to a local or remote model. The remote option earns a reward of $10$ with probability $0.25$ and $2$ otherwise. The local option always earns $5$. Both actions end the episode. Which explanation identifies the greater target under these distribution models?"
+    options:
+      - {
+          id: "a",
+          text: "Remote, because its best possible reward exceeds the local reward.",
+          correct: false,
+          feedback: "The reward of $10$ occurs only a quarter of the time. The target averages over both outcomes.",
+        }
+      - {
+          id: "b",
+          text: "Local, because its reward exceeds the probability-weighted remote reward.",
+          correct: true,
+        }
+      - {
+          id: "c",
+          text: "Remote, because the midpoint of its rewards exceeds the local reward.",
+          correct: false,
+          feedback: "The midpoint gives the outcomes equal weight, but the lower reward is three times as likely.",
+        }
+    solution: "The remote target is $0.25\\times10+0.75\\times2=4$, so the local target of $5$ is greater."
+  - id: dyna-loop-basics
+    type: mc
+    role: basics
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In tabular Dyna-Q, which two jobs use the outcome of a real action immediately?"
+    options:
+      - {
+          id: "a",
+          text: "Update one Q-value and store the outcome in the model.",
+          correct: true,
+          feedback: "The real transition supplies both a direct update and a model entry.",
+        }
+      - {
+          id: "b",
+          text: "Update one Q-value and store that value as the model reward.",
+          correct: false,
+          feedback: "The model stores the observed reward and next state. The Q-value stays in its own table.",
+        }
+      - {
+          id: "c",
+          text: "Store the outcome and leave the Q-values to the planning updates.",
+          correct: false,
+          feedback: "The real outcome updates a Q-value even if there is no planning.",
+        }
+    solution: "The observed outcome goes into the model and is also used directly by the Q-learning update."
+  - id: dyna-loop-self
+    type: mc
+    role: practice
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In the cache example, why can sending an answer once improve the value of building during the planning update?"
+    lesson_only: true
+    options:
+      - {
+          id: "a",
+          text: "The simulated build reaches warm, where the stored build reward has risen.",
+          correct: false,
+          feedback: "The reward for building is still $0$. The action available in warm has gained value.",
+        }
+      - {
+          id: "b",
+          text: "The simulated build reaches warm, where the real serve has raised the action value.",
+          correct: true,
+        }
+      - {
+          id: "c",
+          text: "The real serve starts in warm, so it updates the action that originally led there.",
+          correct: false,
+          feedback: "The direct update changes the value of serving. The later planning update changes the value of building.",
+        }
+    solution: "The planning update for building uses the current value of serving, which the real action just raised."
+  - id: dyna-loop-count
+    type: numeric
+    role: practice
+    dimension: math
+    difficulty: 1
+    est_minutes: 2
+    prompt: "A query-routing agent takes {{=moves}} real actions using Dyna-Q and completes {{=draws}} planning updates per real action. How many Q-table updates does it make in total?"
+    params: { moves: { min: 3, max: 6 }, draws: { min: 2, max: 4 } }
+    answer_expr: "moves * (1 + draws)"
+    tolerance: { abs: 0 }
+    solution: "There is one direct update and {{=draws}} planning updates per move, so {{=moves}} moves give {{= moves * (1 + draws)}} updates."
+  - id: dyna-loop-repeat
+    type: numeric
+    role: practice
+    dimension: math
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A coding agent has a current value of $4$ for submitting from the ready state. The real submission earns a reward of $12$ and ends the episode. Its only planning draw then selects submitting from ready too. What is the value of submitting after both Dyna-Q updates at learning rate $0.5$? Give an exact number."
+    answer: 10
+    tolerance: { abs: 0 }
+    solution: "The direct update moves the value halfway from $4$ to $12$, giving $8$. The planning update uses the stored reward of $12$, so it moves from $8$ to $10$."
+  - id: dyna-loop-code
+    type: code_read
+    role: practice
+    dimension: implementation
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A validation agent just chose publish in checked, earned reward $8$ and ended its episode. Its direct update is already done. What number should the Dyna-Q planning update leave in `q[draw]` for the draw shown? Here `q` stores action values, `draw` is the pair picked for planning, and publish is the only action in checked. The learning rate and discount factor are both $0.5$."
+    code: |
+      model = {("draft", "check"): ("checked", 0),
+               ("checked", "publish"): ("done", 8)}
+      q = {("draft", "check"): 0, ("checked", "publish"): 4}
+      draw = ("draft", "check")
+    answer: 1
+    tolerance: { abs: 0 }
+    solution: "The prediction leads to checked for reward $0$, and the only action there has value $4$, giving a target of $2$. The draw's value moves halfway from $0$ to $2$."
+  - id: dyna-loop-carry
+    type: numeric
+    role: practice
+    dimension: math
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A code-assistant agent submits a test suite from checked, earns $12$ and ends its episode. It updates the value of submitting from $0$ at learning rate $0.5$. Next, Dyna-Q draws the pair (draft, test) once and uses the same learning rate. The model predicts reward $3$ and a transition to checked, where submitting is the only action. The value of testing from draft is $2$ and the discount factor is $0.5$. What is the updated value of testing from draft? Give an exact number."
+    answer: 4
+    tolerance: { abs: 0 }
+    solution: "Submitting's new value is $6$, so the target for testing is $3+0.5\\times6=6$. Testing's value moves halfway from $2$ to $6$, giving $4$."
+  - id: dyna-stale-basics
+    type: mc
+    role: basics
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 1
+    prompt: "An answer agent can send a reply and end the episode in one action. Its model still predicts a high reward for this action, but the real reward has fallen. What do repeated Dyna-Q planning updates for sending a reply do before another real try?"
+    options:
+      - {
+          id: "a",
+          text: "Move the value toward the new reward in the environment.",
+          correct: false,
+          feedback: "The model has no observation of the new reward yet. Every planning draw for this action still supplies the old reward.",
+        }
+      - {
+          id: "b",
+          text: "Move the model reward toward the reply action's current Q-value.",
+          correct: false,
+          feedback: "Planning changes Q-values. Model learning changes predictions from real observations.",
+        }
+      - {
+          id: c,
+          text: "Move the value toward the old reward in the model.",
+          correct: true,
+          feedback: "The stale model still supplies the old terminal reward as the planning target.",
+        }
+    solution: "The model supplies the old reward as the target on every draw of this pair."
+  - id: dyna-stale-self
+    type: mc
+    role: practice
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 1
+    prompt: "After the model was refreshed in the worked example, why was the new planning target exactly $8$?"
+    lesson_only: true
+    options:
+      - {
+          id: "a",
+          text: "The predicted reward is $8$, and serving ends the episode.",
+          correct: true,
+        }
+      - {
+          id: "b",
+          text: "The direct update put $8$ in the Q-table, and planning reads it back.",
+          correct: false,
+          feedback: "The learning rate moved the value only part of the way. Planning reads the stored reward as the target here.",
+        }
+      - {
+          id: "c",
+          text: "The model predicts $8$ of future value after serving ends the episode.",
+          correct: false,
+          feedback: "An episode that has ended offers no future action value. The $8$ is the immediate predicted reward.",
+        }
+    solution: "The real observation refreshed the model. The planning draw uses that stored reward because the predicted outcome ends the episode."
+  - id: dyna-stale-trace
+    type: numeric
+    role: practice
+    dimension: math
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A job-caching agent's model predicts a reward of $2$ for loading a saved result and ending the episode. The real reward has risen to $10$, but the agent has made no real attempt since the change. The current value of loading is $6$. What is its value after one planning update for loading at learning rate $0.5$? Give an exact number."
+    answer: 4
+    tolerance: { abs: 0 }
+    solution: "The model supplies the old reward of $2$ as the terminal target. Moving halfway from $6$ to $2$ gives $4$."
+  - id: dyna-stale-target
+    type: numeric
+    role: practice
+    dimension: math
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A data agent's model predicts that reusing an output earns $4$ and ends the episode. That action now earns $0$ and leads to a repair state where the episode continues. The agent tries it once for real and refreshes its model. The best current action value in repair is $2$ and the discount factor is $0.5$. What target does the next planning draw for reusing the output use? Give an exact number."
+    answer: 1
+    tolerance: { abs: 0 }
+    solution: "The fresh model predicts reward $0$ and a transition to repair. Its target is $0+0.5\\times2=1$."
+  - id: dyna-stale-refresh
+    type: code_read
+    role: practice
+    dimension: implementation
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A service agent has two old model entries. It has just tried search from queued and observed the tuple `observed`, with the next state first and the reward second. After the deterministic model learns from this one observation, what reward will a planning draw of `pair` get from the model?"
+    code: |
+      pair = ("queued", "search")
+      model = {pair: ("done", 3), ("retry", "search"): ("done", 8)}
+      observed = ("retry", 0)
+    answer: 0
+    tolerance: { abs: 0 }
+    solution: "The real observation replaces the entry keyed by `pair`. Its new reward is $0$; the entry for searching from retry belongs to a different pair."
+  - id: dyna-stale-discover
+    type: mc
+    role: practice
+    dimension: conceptual
+    difficulty: 3
+    est_minutes: 1
+    prompt: "A service agent can finish a job with a local index or a new index. Its deterministic model predicts terminal rewards of $3$ and $1$, respectively, and each action's value equals its predicted reward. The new index now earns $6$, but the agent always chooses the higher current value. What lets it discover this improvement?"
+    options:
+      - {
+          id: "a",
+          text: "Plan more with the new index using the same model entry.",
+          correct: false,
+          feedback: "These draws still use the old reward of $1$, so they cannot reveal the change.",
+        }
+      - { id: "b", text: "Try the new index in the service and record the outcome.", correct: true }
+      - {
+          id: "c",
+          text: "Try the local index in the service and record the outcome.",
+          correct: false,
+          feedback: "That observation only tests the local index. It gives the agent no evidence about the other action.",
+        }
+    solution: "The agent needs a real observation of the neglected action. It can then plan with its refreshed model."
+  - id: dyna-stale-repeat
+    type: numeric
+    role: practice
+    dimension: math
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A document-search agent can return a cached result and end the episode. Its model predicts reward ${{=old_reward}}$ for that outcome. The real reward has risen to $14$, but the agent has not returned a cached result since the change. The current action value is ${{=start}}$. Before another real action, Dyna-Q draws this same state and action for two planning updates with a learning rate of $0.5$. What is the action value after those updates? Give an exact number."
+    params: { old_reward: { min: 2, max: 4, step: 2 }, start: { min: 8, max: 12, step: 2 } }
+    answer_expr: "(start + 3 * old_reward) / 4"
+    tolerance: { abs: 0 }
+    solution: "The model predicts that the episode ends, so both updates use the old reward of ${{=old_reward}}$ as the target. The first update moves the estimate halfway to that target, giving ${{= (start + old_reward) / 2}}$. The second moves the result halfway again and gives ${{= (start + 3 * old_reward) / 4}}$."
+  - id: dyna-review-single-draw
+    type: mc
+    role: review
+    dimension: conceptual
+    difficulty: 2
+    est_minutes: 2
+    prompt: 'A scheduling agent''s environment model returns `("ready", 3)` on one call for retrying a queued job. The tuple gives one next state and reward drawn from the model. What can that one call establish about the model''s predicted outcomes?'
+    options:
+      - {
+          id: "a",
+          text: "The model gives this outcome probability one.",
+          correct: false,
+          feedback: "A single draw from a model with many possible outcomes still returns one pair.",
+        }
+      - {
+          id: "b",
+          text: "The model can generate this outcome when asked about that action.",
+          correct: true,
+        }
+      - {
+          id: "c",
+          text: "The pair contains the average reward across all next states.",
+          correct: false,
+          feedback: "The returned reward belongs to this draw. A distribution model would be needed to compute an exact average across outcomes.",
+        }
+    solution: "A sample exhibits one possible next state and reward. Other outcomes can also have positive probability."
+  - id: dyna-review-seen-pair
+    type: mc
+    role: review
+    dimension: conceptual
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A tabular Dyna-Q agent has actually called a small model from the quiet state and a large model from the busy state. Which pair can the agent draw in planning using the basic deterministic model?"
+    options:
+      - {
+          id: "a",
+          text: "Busy and call the small model.",
+          correct: false,
+          feedback: "Both names have been seen, but that action has only been tried in quiet.",
+        }
+      - {
+          id: "b",
+          text: "Quiet and call the large model.",
+          correct: false,
+          feedback: "The large model has only been tried in busy, so the combination has no stored prediction.",
+        }
+      - { id: "c", text: "Quiet and call the small model.", correct: true }
+    solution: "Planning samples a state and an action already tried together in that state."
+  - id: dyna-review-weighted
+    type: numeric
+    role: review
+    dimension: math
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A request agent's model predicts probability $0.75$ of succeeding with a reward of $8$ and probability $0.25$ of failing with a reward of $0$. Success and failure both end the episode. What average planning target does the distribution model give for that action? Give an exact number."
+    answer: 6
+    tolerance: { abs: 0 }
+    solution: "Both targets are immediate rewards because the episode ends. Weight the rewards by their predicted probabilities to obtain $0.75\\times8+0.25\\times0=6$."
+  - id: dyna-review-stale
+    type: numeric
+    role: review
+    dimension: math
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A serving agent currently values running a local model at $2$. Its model predicts that the action ends the episode for reward $10$, but a real try now ends it for $6$. Dyna-Q completes the direct update and refreshes the model, then draws that same pair for one planning update. What is the final value at learning rate $0.5$? Give an exact number."
+    answer: 5
+    tolerance: { abs: 0 }
+    solution: "The direct update moves the value halfway from $2$ to $6$, making it $4$. The refreshed model then supplies $6$ again, so planning moves it halfway from $4$ to $6$, making it $5$."
+  - id: dyna-review-model-key
+    type: code_read
+    role: review
+    dimension: implementation
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A training agent just tried resume from paused and got `observed`, with the next state first and the reward second. It has completed the direct Q-update. After it runs the code below, what reward will planning get from the model for resuming from paused?"
+    code: |
+      model = {("paused", "resume"): ("running", 3)}
+      observed = ("running", 7)
+      model["running", "resume"] = observed
+    answer: 3
+    tolerance: { abs: 0 }
+    solution: "The code stores the outcome under the next state, running. Looking up resume from paused still gives the old reward of $3$."
+  - id: dyna-review-q-code
+    type: code_read
+    role: review
+    dimension: implementation
+    difficulty: 3
+    est_minutes: 2
+    prompt: "This Dyna-Q code runs just after a real action has finished. Here `q` stores action values and `model` stores pairs of next state and reward. The draw's predicted next state is nonterminal and its only action is shown in the code. What number is printed?"
+    code: |
+      model = {("new", "verify"): ("checked", 2)}
+      q = {("new", "verify"): 2, ("checked", "send"): 8}
+      draw = ("new", "verify")
+      next_state, reward = model[draw]
+      target = reward + 0.5 * q[next_state, "send"]
+      q[draw] += 0.5 * (target - q[draw])
+      print(q[draw])
+    answer: 4
+    tolerance: { abs: 0 }
+    solution: "The model gives reward $2$, and half the next state's best value adds $4$ to the target. The update moves the starting value of $2$ halfway to the target of $6$."
+  - id: dyna-model-recall-say
+    type: explain
+    role: recall
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, what do you supply to an environment model, and what does it predict?"
+    knowledge_point: dyna-environment-model
+    rubric:
+      - {
+          id: "input",
+          criterion: "Name the current state and the action as the inputs.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: "output",
+          criterion: "Name the next state and the associated reward as the predicted outcome.",
+          weight: 1,
+          required: true,
+        }
+    exemplar: "You give it the current state and a particular action. It predicts the next state and the reward for that outcome."
+    solution: "You give it the current state and a particular action. It predicts the next state and the reward for that outcome."
+  - id: dyna-model-recall-contrast
+    type: mc
+    role: recall
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A planning program needs to compute an exact probability-weighted target for submitting a report that can have several outcomes. Which source gives it all the predictions needed for that calculation?"
+    knowledge_point: dyna-environment-model
+    options:
+      - {
+          id: "a",
+          text: "A sample model queried once for submitting",
+          correct: false,
+          feedback: "A sample model gives one possible outcome per call.",
+        }
+      - { id: "b", text: "A distribution model queried for submitting", correct: true }
+      - {
+          id: "c",
+          text: "An action-value table entry for submitting",
+          correct: false,
+          feedback: "The table holds one estimate of discounted return for that action. It does not describe the possible outcomes.",
+        }
+    solution: "A distribution model gives joint next-state and reward outcomes with their probabilities."
+  - id: dyna-model-recall-formula
+    type: expression
+    role: recall
+    dimension: math
+    difficulty: 2
+    est_minutes: 0.5
+    prompt: "An action has two possible outcomes. Its model assigns probability $p$ to the first and the remaining probability to the second. The first outcome has already been given target $x$ and the second target $y$. Write the action's average target using `p`, `x` and `y`. Type `*` for multiplication."
+    knowledge_point: dyna-environment-model
+    answer: "p*x+(1-p)*y"
+    variables: { p: [0, 1], x: [1, 9], y: [1, 9] }
+    solution: "The second outcome has probability $1-p$. The two weighted targets add to $px+(1-p)y$."
+  - id: dyna-loop-recall-say
+    type: explain
+    role: recall
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In Dyna-Q, where does the outcome used in the direct update come from, and where do the outcomes used in the planning updates come from?"
+    knowledge_point: dyna-real-and-simulated
+    rubric:
+      - {
+          id: "direct",
+          criterion: "Explain that the direct update uses the result of a real action in the environment.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: "plan",
+          criterion: "Explain that the planning updates use predictions from the learned model.",
+          weight: 1,
+          required: true,
+        }
+    exemplar: "The direct update uses an outcome observed after taking an action in the environment. Planning uses outcomes predicted by the learned environment model."
+    solution: "The direct update uses an outcome observed after taking an action in the environment. Planning uses outcomes predicted by the learned environment model."
+  - id: dyna-loop-recall-contrast
+    type: mc
+    role: recall
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which job in Dyna-Q still occurs when the agent sets the number of planning updates per real action to zero?"
+    knowledge_point: dyna-real-and-simulated
+    options:
+      - { id: "a", text: "Applying Q-learning to the latest real outcome", correct: true }
+      - {
+          id: "b",
+          text: "Applying Q-learning to the most recent prediction",
+          correct: false,
+          feedback: "That would be a planning update, so it requires a positive number of planning draws.",
+        }
+      - {
+          id: "c",
+          text: "Using a predicted reward to refresh the model",
+          correct: false,
+          feedback: "The model is refreshed from real observations. Predictions supply targets during planning.",
+        }
+    solution: "The direct Q-learning update and the model write still happen on the real step; the planning loop is skipped."
+  - id: dyna-loop-recall-formula
+    type: expression
+    role: recall
+    dimension: math
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A Dyna-Q agent completes $n$ planning updates after a single real action. Write the total number of Q-table updates for that action as an expression in `n`."
+    knowledge_point: dyna-real-and-simulated
+    answer: "n+1"
+    variables: { n: [0, 12] }
+    solution: "The real action produces one direct update, and each planning update gives one more."
+  - id: dyna-stale-recall-say
+    type: explain
+    role: recall
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 1
+    prompt: "Why can Dyna-Q planning keep using a wrong outcome after a service changes, and what gives the deterministic model the evidence to correct it?"
+    knowledge_point: dyna-wrong-model
+    rubric:
+      - {
+          id: "old",
+          criterion: "Explain that planning continues to use the stale outcome stored for the state and action.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: "observe",
+          criterion: "Explain that a new real observation of that state and action can replace the prediction.",
+          weight: 1,
+          required: true,
+        }
+    exemplar: "Planning uses the model's stored outcome for the pair, which can stay stale after the service changes. Trying the same state and action in the real service supplies a fresh outcome to store."
+    solution: "Planning uses the model's stored outcome for the pair, which can stay stale after the service changes. Trying the same state and action in the real service supplies a fresh outcome to store."
+  - id: dyna-stale-recall-contrast
+    type: mc
+    role: recall
+    dimension: conceptual
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A change increases the reward for one action, but the agent never takes it in the service. Why does the model still predict the old reward for that action?"
+    knowledge_point: dyna-wrong-model
+    options:
+      - {
+          id: "a",
+          text: "The action's value has not stopped changing.",
+          correct: false,
+          feedback: "Even a stable Q-value cannot correct the model; planning takes the model's prediction as input.",
+        }
+      - { id: "b", text: "The agent has not observed the action since the change.", correct: true }
+      - {
+          id: "c",
+          text: "The agent has not planned from that action since the change.",
+          correct: false,
+          feedback: "Planning draws would still use the old prediction. Drawing from the model cannot reveal a change outside it.",
+        }
+    solution: "The deterministic table changes the prediction only on fresh real experience of that state and action."
+  - id: dyna-stale-recall-source
+    type: mc
+    role: recall
+    dimension: conceptual
+    difficulty: 2
+    est_minutes: 0.5
+    prompt: "A summarisation agent's current value for an action is $4$. Its model predicts a terminal reward of $2$, but a real trial at the same state and action returns a terminal reward of $6$. At that moment, before writing the new model entry, how would the targets from the two sources compare?"
+    knowledge_point: dyna-wrong-model
+    options:
+      - {
+          id: "a",
+          text: "The real target is lower than the model target.",
+          correct: false,
+          feedback: "This swaps the rewards. The real outcome pays more than the old model prediction.",
+        }
+      - {
+          id: "b",
+          text: "The real target equals the model target.",
+          correct: false,
+          feedback: "The action's value is between the two rewards, but the estimate is not the target. Each source provides its own terminal reward.",
+        }
+      - { id: "c", text: "The real target is higher than the model target.", correct: true }
+    solution: "A planning draw at that moment reads the old reward of $2$. The direct update reads the fresh reward of $6$."
+  - id: dyna-final
+    type: explain
+    role: core
+    dimension: conceptual
+    difficulty: 3
+    est_minutes: 2
+    prompt: "How does a real outcome affect both tables in Dyna-Q, how do planning outcomes affect the Q-table, and what can go wrong if the model is stale?"
+    rubric:
+      - {
+          id: "real",
+          criterion: "Explain that a real outcome updates the action's Q-value and stores the observed next state and reward in the model.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: "plan",
+          criterion: "Explain that planning uses a model prediction to apply the same Q-learning rule to the shared Q-table.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: "stale",
+          criterion: "Explain that stale predictions can keep moving Q-values toward incorrect targets.",
+          weight: 1,
+          required: true,
+        }
+    exemplar: "A real outcome directly updates the value of the action and gives the model a fresh next state and reward for that pair. In planning, a model prediction supplies an outcome for the same Q-learning rule. If the model is stale, these planning updates can keep moving values toward targets based on outcomes that no longer happen."
+    solution: "A real outcome directly updates the value of the action and gives the model a fresh next state and reward for that pair. In planning, a model prediction supplies an outcome for the same Q-learning rule. If the model is stale, these planning updates can keep moving values toward targets based on outcomes that no longer happen."

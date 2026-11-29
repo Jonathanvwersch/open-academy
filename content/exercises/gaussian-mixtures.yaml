@@ -1,0 +1,749 @@
+concept: gaussian-mixtures
+exercises:
+  - id: "gmm-density-basics"
+    dimension: "conceptual"
+    type: "mc"
+    role: "basics"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "What does a component’s mixture weight tell us before we see a similarity score?"
+    solution: "A mixture first selects a bell by its weight, then draws a score from that bell."
+    options:
+      - id: "a"
+        text: "How high the bell is at its own centre."
+        correct: false
+        feedback: "The peak height is set by the Gaussian spread."
+      - id: "b"
+        text: "How often that bell is selected to draw a score."
+        correct: true
+        feedback: "The component is drawn with that probability before the score is generated."
+      - id: "c"
+        text: "How often the score equals the centre of the bell."
+        correct: false
+        feedback: "A single exact score has zero probability for a continuous bell."
+  - id: "gmm-density-why"
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "Why does the similarity-score mixture’s height at score $2$ equal the common unweighted height in the worked example?"
+    solution: "The two bells have the same unweighted height there. Each weighted contribution is a fraction of that height, and the fractions add to one."
+    lesson_only: true
+    options:
+      - id: "a"
+        text: "The mixture gives both bells the same weight."
+        correct: false
+        feedback: "The weights are one quarter and three quarters."
+      - id: "b"
+        text: "The mixture takes the larger weighted height there."
+        correct: false
+        feedback: "Add both weighted heights at every score."
+      - id: "c"
+        text: "The two fractions of the common height add to the whole height."
+        correct: true
+  - id: "gmm-density-template"
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 2
+    prompt: "An AI score model mixes two Gaussians. Component 1 has weight $0.3$. At a particular score, the unweighted density heights for components 1 and 2 are ${{= a/100 }}$ and ${{= b/100 }}$. What is the mixture density at that score? Give three decimal places; round only at the end."
+    solution: "Component 2 has weight $0.7$. Add the weighted heights $0.3\\times {{= a/100 }}$ and $0.7\\times {{= b/100 }}$ to get ${{= (3*a+7*b)/1000 }}$."
+    answer_expr: "(3*a+7*b)/1000"
+    tolerance: { abs: 0.0005 }
+    params:
+      a:
+        min: 18
+        max: 24
+        step: 2
+      b:
+        min: 8
+        max: 12
+        step: 2
+  - id: "gmm-density-peak"
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A model of numerical scores has Gaussian components with means $0$ and $2$, and both have standard deviation $1$. The second Gaussian has mixture weight $0.75$. What is the total mixture density at score $0$? Give three decimal places; round only at the end."
+    solution: "The Gaussian heights are $1/\\sqrt{2\\pi}$ and $e^{-2}/\\sqrt{2\\pi}$. Weight them by $0.25$ and $0.75$ respectively, then add to get about $0.140$."
+    answer: 0.14
+    tolerance:
+      abs: 0.0005
+  - id: "gmm-density-area"
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A dashboard plots the two weighted component curves of a valid Gaussian mixture. What are the areas under those curves?"
+    solution: "Each original Gaussian has area one. Scaling a curve by its weight scales its area by that weight."
+    options:
+      - id: "a"
+        text: "The component weights."
+        correct: true
+      - id: "b"
+        text: "The component standard deviations."
+        correct: false
+        feedback: "The component standard deviation controls spread; each unweighted curve has area one."
+      - id: "c"
+        text: "The component peak heights."
+        correct: false
+        feedback: "A peak height is taken at a single score. Area depends on the entire curve."
+  - id: "gmm-density-code"
+    dimension: "implementation"
+    type: "code_complete"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 2
+    prompt: "Complete the update that adds the current Gaussian component’s contribution. Here `total` holds the mixture density so far, `height` is the component’s unweighted density at one score, and `weight` is its mixture weight."
+    solution: "A single contribution is the product of the component weight and its unweighted height. Add that product to the accumulated density."
+    code: "total = total + ____"
+    accept: ["weight * height", "height * weight", "(weight * height)", "(height * weight)"]
+  - id: "gmm-resp-basics"
+    dimension: "conceptual"
+    type: "mc"
+    role: "basics"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "A model gives one component responsibility $0.8$ for a particular score. What does $0.8$ describe?"
+    solution: "A responsibility is the probability of a component given the observed score and the current mixture."
+    options:
+      - id: "a"
+        text: "The probability of choosing that component before any score is seen."
+        correct: false
+        feedback: "That probability is its mixture weight."
+      - id: "b"
+        text: "The Gaussian density of the score within that component."
+        correct: false
+        feedback: "That is just the unweighted Gaussian height."
+      - id: "c"
+        text: "The probability that the component produced the score we saw."
+        correct: true
+        feedback: "A responsibility updates the component probability using the observed score."
+  - id: "gmm-resp-why"
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "Why is the first bell more likely to have produced score $1$ in the worked example, even though it starts with a smaller mixture weight?"
+    solution: "Its larger height at score $1$ more than makes up for its smaller weight, so it has the larger weighted height."
+    lesson_only: true
+    options:
+      - id: "a"
+        text: "Its weight times its height is greater than the second bell’s."
+        correct: true
+      - id: "b"
+        text: "Its weight times its height is equal to the second bell’s."
+        correct: false
+        feedback: "Equal weighted heights give equal responsibilities."
+      - id: "c"
+        text: "Its unweighted height is greater, whatever the weights are."
+        correct: false
+        feedback: "A higher unweighted height may still give a smaller contribution if its mixture weight is small enough."
+  - id: "gmm-resp-template"
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A similarity-score model mixes two Gaussians. Before seeing a score, it picks component 1 with probability $0.25$. For the score just observed, components 1 and 2 have unweighted heights ${{= a/100 }}$ and ${{= b/100 }}$. What is the responsibility of component 1? Round only at the end to three decimal places."
+    solution: "Weight the heights by $0.25$ and $0.75$, then divide the first weighted height by their sum. The result is ${{= a/(a+3*b) }}$ before rounding to three places."
+    answer_expr: "a/(a+3*b)"
+    params:
+      a:
+        min: 20
+        max: 26
+        step: 2
+      b:
+        min: 10
+        max: 14
+        step: 2
+    tolerance:
+      abs: 0.00050001
+  - id: "gmm-resp-rare"
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 3
+    est_minutes: 2
+    prompt: "An anomaly model mixes two Gaussian components. The rare component has weight $0.1$. At a particular score its Gaussian height is $0.27$ and the other Gaussian height is $0.01$. What is the probability the rare component produced this score under the model?"
+    solution: "The rare bell contributes $0.027$, and the other contributes $0.009$. Divide $0.027$ by their total $0.036$ to get $0.75$."
+    answer: 0.75
+    tolerance: { abs: 0.000001 }
+  - id: "gmm-resp-hard"
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A document has score $3$. Two groups have centres at scores $0$ and $4$, respectively. A Gaussian mixture gives the document responsibilities $0.55$ and $0.45$ for those groups. Which pair describes a k-means assignment and the mixture’s soft assignment?"
+    solution: "Score $3$ is closer to $4$, so k-means assigns it to group 2. The mixture keeps both probabilities."
+    options:
+      - id: "a"
+        text: "k-means chooses group 1; the mixture keeps both probabilities."
+        correct: false
+        feedback: "k-means compares distances to the centres. Group 2 is nearer."
+      - id: "b"
+        text: "k-means chooses group 2; the mixture keeps both probabilities."
+        correct: true
+      - id: "c"
+        text: "k-means chooses group 2; the mixture chooses group 1."
+        correct: false
+        feedback: "Choosing only the component with the larger responsibility discards the soft assignment."
+  - id: "gmm-resp-code"
+    dimension: "implementation"
+    type: "code_read"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 2
+    prompt: "What value is stored in `second`, the responsibility of component 2? `parts` lists the three weighted density heights for one observed score in component order."
+    solution: "The total height is $0.5$. The second contribution is $0.25$, giving a responsibility of $0.5$."
+    code: |
+      parts = [0.05, 0.25, 0.20]
+      second = parts[1] / sum(parts)
+    answer: 0.5
+    tolerance: { abs: 0.000001 }
+  - id: "gmm-fit-basics"
+    dimension: "conceptual"
+    type: "mc"
+    role: "basics"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "Which values stay fixed during a mixture’s M-step?"
+    solution: "The M-step uses a single set of responsibilities to refit weights, means and variances."
+    options:
+      - id: "a"
+        text: "The mixture weights."
+        correct: false
+        feedback: "The weights are recalculated from effective counts."
+      - id: "b"
+        text: "The component responsibilities."
+        correct: true
+        feedback: "These probabilities serve as fixed weights during the refit."
+      - id: "c"
+        text: "The component centre positions."
+        correct: false
+        feedback: "The centres are recalculated as weighted averages."
+  - id: "gmm-fit-why"
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "Why does the worked example divide by $1$ when finding the first bell’s new centre, even though we observed two scores?"
+    solution: "The denominator for the new mean is the sum of this bell’s responsibilities. That sum is one in the example."
+    lesson_only: true
+    options:
+      - id: "a"
+        text: "One score is recorded for each Gaussian component."
+        correct: false
+        feedback: "Both scores enter the update for this bell."
+      - id: "b"
+        text: "Only the score nearer the new centre enters the refit."
+        correct: false
+        feedback: "Both scores have positive responsibility for this bell."
+      - id: "c"
+        text: "The two responsibility shares for this bell add to one."
+        correct: true
+  - id: "gmm-fit-template"
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A similarity-score model has observed scores $0$ and ${{= b }}$. One component has responsibility $0.75$ for the first score and ${{= a/8 }}$ for the second. What is its updated mean? Give three decimal places; round only at the end."
+    solution: "The weighted score sum is ${{= b }}\\times {{= a/8 }}$. Divide by the effective count $0.75+{{= a/8 }}$ to get ${{= b*a/(6+a) }}$ before rounding to three places."
+    answer_expr: "b*a/(6+a)"
+    params:
+      a:
+        min: 2
+        max: 3
+        step: 1
+      b:
+        min: 8
+        max: 12
+        step: 2
+    tolerance:
+      abs: 0.00050001
+  - id: "gmm-fit-var"
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 3
+    est_minutes: 2
+    prompt: "One Gaussian component has responsibilities $0.25$ and $0.75$ for two scores, $2$ and $6$, respectively. Its updated mean is $5$ and its previous mean was $4$. What is its updated variance?"
+    solution: "Square both distances from the updated mean and average with the responsibilities: $[0.25(2-5)^2+0.75(6-5)^2]/(0.25+0.75)=3$."
+    answer: 3
+    tolerance: { abs: 0.000001 }
+  - id: "gmm-fit-count"
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 2
+    prompt: "For three model scores, a single Gaussian component has responsibilities $0.25$, $0.5$ and $0.15$. What is that component’s new mixture weight?"
+    solution: "Its effective count is $0.9$ across three observations. The new weight is $0.9/3=0.3$."
+    answer: 0.3
+    tolerance: { abs: 0.000001 }
+  - id: "gmm-fit-equal"
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "The first mixture component has responsibility $0.3$ for each of three independent scores: $1$, $3$ and $8$. A separate model uses one Gaussian with fixed spread, fitted by maximum likelihood to the same three scores. What centre do the two fits agree on for that component and the single Gaussian?"
+    solution: "With equal positive responsibilities the weighted average reduces to the ordinary mean. That is also the maximum-likelihood centre of the single Gaussian, giving $(1+3+8)/3=4$."
+    answer: 4
+    tolerance: { abs: 0.000001 }
+  - id: "gmm-fit-code"
+    dimension: "implementation"
+    type: "code_complete"
+    role: "practice"
+    difficulty: 3
+    est_minutes: 2
+    prompt: "Fill the expression that gives a Gaussian component’s updated variance from its weighted squared distances. `scores` and `shares` are aligned lists, `mean` is the updated mean and `count` is the positive sum of that component’s responsibilities. The code stops with an error if the update has zero variance."
+    solution: "Sum the squared distances weighted by responsibility, then divide by the effective count. The distances use the new mean."
+    code: |
+      total = 0
+      for score, share in zip(scores, shares):
+          total += share * (score - mean) ** 2
+      variance = ____
+      if variance == 0:
+          raise ValueError("The updated variance must be positive.")
+    accept: ["total / count", "(total / count)"]
+  - id: "gmm-cycle-basics"
+    dimension: "conceptual"
+    type: "mc"
+    role: "basics"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "A mixture has just updated its weights, means and variances. What does the next E-step use to calculate responsibilities?"
+    solution: "The E-step calculates responsibilities afresh using the new parameters for every observation."
+    options:
+      - id: "a"
+        text: "The newly updated weights, means and variances."
+        correct: true
+        feedback: "The next responsibilities use the mixture just produced by the M-step."
+      - id: "b"
+        text: "The starting weights, means and variances."
+        correct: false
+        feedback: "The starting parameters were used on the first E-step."
+      - id: "c"
+        text: "The last responsibilities with no new density evaluations."
+        correct: false
+        feedback: "Old responsibilities correspond to the old parameters."
+  - id: "gmm-cycle-why"
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "Why does the worked example add two logs even though both scores have the same mixture height within each fit?"
+    solution: "There are two independent observations. Each contributes its own log height, even if the heights are equal."
+    lesson_only: true
+    options:
+      - id: "a"
+        text: "Both logs are needed because there are two Gaussian bells."
+        correct: false
+        feedback: "Each log uses the total mixture height, including both bells."
+      - id: "b"
+        text: "Both observations count, even when their mixture heights are the same."
+        correct: true
+      - id: "c"
+        text: "One log is for each fit, so the two logs compare old and new."
+        correct: false
+        feedback: "The two logs score the two observations within a single fit."
+  - id: "gmm-cycle-template"
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 2
+    prompt: "Two independent AI scores have natural logs of their mixture heights of $(-{{= a }})$ and $(-2)$ before a refit and $(-1)$ and $(-{{= b }})$ after it. How much did their total log-likelihood increase?"
+    solution: "The old score is $(-{{= a }})+(-2)$ and the new score is $(-1)+(-{{= b }})$. Subtracting old from new gives ${{= a+1-b }}$."
+    answer_expr: "a+1-b"
+    tolerance: { abs: 0.000001 }
+    params:
+      a:
+        min: 9
+        max: 12
+        step: 1
+      b:
+        min: 3
+        max: 5
+        step: 1
+  - id: "gmm-cycle-log"
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 3
+    est_minutes: 2
+    prompt: "At two independent observations, a mixture has density heights $e^{-2}$ and $e^{-4}$. Here $e$ is the base of the natural logarithm. What is their observed-data log-likelihood, using natural logs?"
+    solution: "Take one natural log per height and add them. The log-likelihood is $(-2)+(-4)=-6$."
+    answer: -6
+    tolerance: { abs: 0.000001 }
+  - id: "gmm-cycle-collapse"
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 3
+    est_minutes: 2
+    prompt: "An EM run places one Gaussian’s centre on a single training score. Its positive mixture weight stays fixed and its variance keeps shrinking. What can happen to the training log-likelihood if another bell explains the remaining scores?"
+    solution: "The shrinking bell gets arbitrarily tall at its centre. With the remaining scores still receiving positive density, the training log-likelihood can grow without bound."
+    options:
+      - id: "a"
+        text: "It can grow without a finite upper bound."
+        correct: true
+      - id: "b"
+        text: "It must fall because the bell covers less area."
+        correct: false
+        feedback: "The Gaussian’s total area stays one; its height at the training score grows."
+      - id: "c"
+        text: "It is capped at zero because all density heights are at most one."
+        correct: false
+        feedback: "A density height can exceed one; area, not height, is normalised."
+  - id: "gmm-cycle-code"
+    dimension: "implementation"
+    type: "code_read"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 2
+    prompt: "What value does `gain` store? `old` and `new` hold natural logs of the mixture heights of three independent AI scores before and after an EM update."
+    solution: "The totals before and after are $-9$ and $-7$. Their difference is $2$."
+    code: |
+      old = [-2, -4, -3]
+      new = [-1, -4, -2]
+      gain = sum(new) - sum(old)
+    answer: 2
+    tolerance: { abs: 0.000001 }
+  - id: "gmm-review-duplicates"
+    dimension: "conceptual"
+    type: "mc"
+    role: "review"
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A Gaussian mixture has two components with identical means and identical positive variances. If we redistribute their weights while keeping the sum of their weights fixed, what stays unchanged?"
+    solution: "The equal heights factor out of the sum of the two contributions. Their combined density, and therefore the whole mixture density, stays the same."
+    options:
+      - id: "a"
+        text: "The responsibility of each of the two components."
+        correct: false
+        feedback: "Changing the weights usually changes their individual share of the same total."
+      - id: "b"
+        text: "The density curve of the full mixture."
+        correct: true
+      - id: "c"
+        text: "The weighted density height of each individual component."
+        correct: false
+        feedback: "Each individual weighted height changes with its mixture weight."
+  - id: "gmm-review-restart"
+    dimension: "conceptual"
+    type: "mc"
+    role: "review"
+    difficulty: 3
+    est_minutes: 2
+    prompt: "Two EM fits of the same Gaussian mixture family start from different parameters on the same training data. Both stop with tiny gains, but their final log-likelihoods differ. Which statement follows?"
+    solution: "A small gain only says the current run is making little progress. The higher final score is better by the training criterion."
+    options:
+      - id: "a"
+        text: "The lower-scoring run must have used hard assignments."
+        correct: false
+        feedback: "Exact EM can give different final scores because the starting parameters differ."
+      - id: "b"
+        text: "The higher-scoring run is guaranteed to be the global maximum."
+        correct: false
+        feedback: "Even the better of two fits can be beaten by another starting point."
+      - id: "c"
+        text: "The higher-scoring fit explains the training data better by the likelihood criterion."
+        correct: true
+  - id: "gmm-review-split"
+    dimension: "math"
+    type: "numeric"
+    role: "review"
+    difficulty: 2
+    est_minutes: 2
+    prompt: "At one language-model score, three Gaussian components have weighted density heights $0.12$, $0.08$ and $0.04$, in that order. What probability does the model assign to the score coming from component 1 or component 3? Give an answer to three decimal places, rounding only at the end."
+    solution: "Divide the combined contribution $0.16$ by the total $0.24$. The result rounds to $0.667$."
+    answer: 0.667
+    tolerance:
+      abs: 0.0005
+  - id: "gmm-review-centre"
+    dimension: "math"
+    type: "numeric"
+    role: "review"
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A Gaussian component has mean $4$ before an M-step. It has responsibilities $0.25$, $0.5$ and $0.25$ for scores $2$, $8$ and $10$, respectively. By how many score units does its mean increase?"
+    solution: "The effective count is one and the weighted centre is $0.25(2)+0.5(8)+0.25(10)=7$. The mean increases by $7-4=3$."
+    answer: 3
+    tolerance: { abs: 0.000001 }
+  - id: "gmm-review-weight-code"
+    dimension: "implementation"
+    type: "code_read"
+    role: "review"
+    difficulty: 2
+    est_minutes: 2
+    prompt: "What value does `weight` store? `shares` contains one component’s responsibilities for four observed document scores."
+    solution: "The component explains $2.5$ scores’ worth. Divide by the four scores to get $0.625$."
+    code: |
+      shares = [0.25, 0.5, 1.0, 0.75]
+      weight = sum(shares) / len(shares)
+    answer: 0.625
+    tolerance: { abs: 0.000001 }
+  - id: "gmm-review-normalize-code"
+    dimension: "implementation"
+    type: "code_complete"
+    role: "review"
+    difficulty: 3
+    est_minutes: 2
+    prompt: "Fill the expression for `total` used to compute the first component’s responsibility. `weights` holds mixture weights and `heights` holds the corresponding unweighted Gaussian heights at one score. Use `parts` in your answer."
+    solution: "The denominator is the sum of all component contributions. Each entry in `parts` already includes a mixture weight."
+    code: |
+      parts = []
+      for weight, height in zip(weights, heights):
+          parts.append(weight * height)
+      total = ____
+      first = parts[0] / total
+    accept: ["sum(parts)", "sum(parts, 0)", "sum(parts, start=0)", "(sum(parts))"]
+  - id: "gmm-density-say"
+    dimension: "conceptual"
+    type: "explain"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, define a Gaussian mixture density. Say how the component densities are combined and what the mixture weights must satisfy."
+    solution: "A Gaussian mixture density adds Gaussian density heights at the same score, each multiplied by its mixture weight. The weights are nonnegative and sum to one."
+    knowledge_point: "gmm-density"
+    rubric:
+      - id: "point-1"
+        criterion: "Explain that the mixture adds weighted Gaussian densities at the same score."
+        weight: 1
+        required: true
+      - id: "point-2"
+        criterion: "State that the weights are nonnegative and sum to one."
+        weight: 1
+        required: true
+    exemplar: "A Gaussian mixture density adds Gaussian density heights at the same score, each multiplied by its mixture weight. The weights are nonnegative and sum to one."
+  - id: "gmm-density-contrast"
+    dimension: "conceptual"
+    type: "mc"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A Gaussian mixture plot shows one black curve built by combining all the components. Which quantity is its height at one observed score?"
+    solution: "The mixture density is the total of the weighted Gaussian heights at that score."
+    knowledge_point: "gmm-density"
+    options:
+      - id: "a"
+        text: "The density contributed by the highest component alone."
+        correct: false
+        feedback: "Every component contributes, even if another component is higher."
+      - id: "b"
+        text: "The sum of the weighted Gaussian heights at the score."
+        correct: true
+      - id: "c"
+        text: "The chance that the score came from the most likely component."
+        correct: false
+        feedback: "That is the responsibility for one component, found by dividing by the total height."
+  - id: "gmm-density-formula"
+    dimension: "math"
+    type: "expression"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "At a score, the first and second Gaussian densities are `a` and `b`. The first component’s weight is `w` in a two-component mixture. Type the mixture density using `a`, `b` and `w`. Use `*` for multiplication."
+    solution: "The other weight is `1-w`. Multiply both heights by their respective weights and add."
+    knowledge_point: "gmm-density"
+    answer: "w*a+(1-w)*b"
+    variables:
+      a: [0.01, 0.7]
+      b: [0.01, 0.7]
+      w: [0.05, 0.95]
+  - id: "gmm-resp-say"
+    dimension: "conceptual"
+    type: "explain"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, say what a component’s responsibility means and how to calculate it at an observed score."
+    solution: "It is the probability that the component generated the score, given that score and the current model. Divide the component’s mixture-weighted height by the total mixture height at the score."
+    knowledge_point: "gmm-responsibility"
+    rubric:
+      - id: "point-1"
+        criterion: "State that it is the component probability after observing the score under the current model."
+        weight: 1
+        required: true
+      - id: "point-2"
+        criterion: "Explain that the weighted height is divided by the total mixture height at the same score."
+        weight: 1
+        required: true
+    exemplar: "It is the probability that the component generated the score, given that score and the current model. Divide the component’s mixture-weighted height by the total mixture height at the score."
+  - id: "gmm-resp-contrast"
+    dimension: "conceptual"
+    type: "mc"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "After observing a score, which quantity makes one component’s weighted height comparable with the other components as a probability that the component produced the score?"
+    solution: "The responsibility divides the component’s density contribution by the total to make a probability."
+    knowledge_point: "gmm-responsibility"
+    options:
+      - id: "a"
+        text: "The component’s mixture weight."
+        correct: false
+        feedback: "That weight gives the chance before we see the score."
+      - id: "b"
+        text: "The component’s effective count."
+        correct: false
+        feedback: "That count adds responsibilities over the dataset."
+      - id: "c"
+        text: "The component’s responsibility."
+        correct: true
+  - id: "gmm-resp-formula"
+    dimension: "math"
+    type: "expression"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "At a score, `a` and `b` are the weighted density heights from components 1 and 2 of a two-component mixture. Type the responsibility of component 2 using `a` and `b`. Use `*` for multiplication if needed."
+    solution: "Divide component 2’s weighted height by the sum of the two weighted heights."
+    knowledge_point: "gmm-responsibility"
+    answer: "b/(a+b)"
+    variables:
+      a: [0.001, 0.8]
+      b: [0.001, 0.8]
+  - id: "gmm-fit-say"
+    dimension: "conceptual"
+    type: "explain"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, define the M-step for a Gaussian mixture. Say what stays fixed and which parameters are chosen."
+    solution: "The M-step holds the responsibilities fixed. It chooses weights, means and variances that maximise the expected log-likelihood, averaging over component choices using those responsibilities."
+    knowledge_point: "gmm-refit"
+    rubric:
+      - id: "point-1"
+        criterion: "State that responsibilities stay fixed in the M-step."
+        weight: 1
+        required: true
+      - id: "point-2"
+        criterion: "Identify weights, means and variances as the parameters chosen to maximise the expected log-likelihood."
+        weight: 1
+        required: true
+    exemplar: "The M-step holds the responsibilities fixed. It chooses weights, means and variances that maximise the expected log-likelihood, averaging over component choices using those responsibilities."
+  - id: "gmm-fit-contrast"
+    dimension: "conceptual"
+    type: "mc"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "In a Gaussian mixture fit, what does adding one component’s responsibilities across all observations produce?"
+    solution: "Summing down one component’s column of responsibilities gives its effective count."
+    knowledge_point: "gmm-refit"
+    options:
+      - id: "a"
+        text: "Its new variance."
+        correct: false
+        feedback: "Variance also uses the squared distances and divides by the effective count."
+      - id: "b"
+        text: "Its total effective count."
+        correct: true
+      - id: "c"
+        text: "Its new mixture weight."
+        correct: false
+        feedback: "To obtain a mixture weight, divide this sum by the number of observations."
+  - id: "gmm-fit-formula"
+    dimension: "math"
+    type: "expression"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "For two observed scores `x` and `y`, a Gaussian component has fixed responsibilities `a` and `b` in the same order. Type the updated mean using `x`, `y`, `a` and `b`. Use `*` for multiplication."
+    solution: "Each score enters weighted by its responsibility. Divide their weighted sum by the sum of the responsibilities."
+    knowledge_point: "gmm-refit"
+    answer: "(a*x+b*y)/(a+b)"
+    variables:
+      x: [-5, 5]
+      y: [-5, 5]
+      a: [0.01, 0.99]
+      b: [0.01, 0.99]
+  - id: "gmm-cycle-say"
+    dimension: "conceptual"
+    type: "explain"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, describe the two calculations of one EM round for a Gaussian mixture. Say what each calculation gets from the other."
+    solution: "The E-step calculates responsibilities for each observation using the current mixture weights, means and variances. The M-step uses those fixed responsibilities to refit the weights, means and variances for the next E-step."
+    knowledge_point: "gmm-cycle"
+    rubric:
+      - id: "point-1"
+        criterion: "Explain that the E-step uses the current parameters to calculate responsibilities for each observation."
+        weight: 1
+        required: true
+      - id: "point-2"
+        criterion: "Explain that the M-step uses those fixed responsibilities to refit the parameters for the next round."
+        weight: 1
+        required: true
+    exemplar: "The E-step calculates responsibilities for each observation using the current mixture weights, means and variances. The M-step uses those fixed responsibilities to refit the weights, means and variances for the next E-step."
+  - id: "gmm-cycle-contrast"
+    dimension: "conceptual"
+    type: "mc"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "When deciding whether to stop fitting a Gaussian mixture, which quantity can you compare between EM rounds to see if the fit is still improving?"
+    solution: "Compare the observed-data log-likelihood after successive rounds. Each score contributes the natural log of its total mixture density."
+    knowledge_point: "gmm-cycle"
+    options:
+      - id: "a"
+        text: "The sum of the observed-data log-likelihood and all effective counts."
+        correct: false
+        feedback: "The effective counts sum to the number of observations, so they do not belong to the score."
+      - id: "b"
+        text: "The natural log of the mixture density of the highest-scoring observation."
+        correct: false
+        feedback: "The overall score uses every observation, not just one."
+      - id: "c"
+        text: "The observed-data log-likelihood of the entire dataset."
+        correct: true
+  - id: "gmm-cycle-formula"
+    dimension: "math"
+    type: "expression"
+    role: "recall"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A mixture gives two independent observed scores total density heights `p` and `q`, respectively. Type the log-likelihood of both observations using `p` and `q`. Use `log(...)` for the natural log, and `*` for multiplication if needed."
+    solution: "Each independent score contributes the natural log of its total mixture height. Add the two log heights."
+    knowledge_point: "gmm-cycle"
+    answer: "log(p)+log(q)"
+    variables:
+      p: [0.005, 1.5]
+      q: [0.005, 1.5]
+  - id: "gmm-final"
+    dimension: "conceptual"
+    type: "explain"
+    role: "core"
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A team wants to fit two Gaussian bells to document similarity scores without group labels. In a few sentences, explain how the model gives a score its density, what the E-step computes and how the M-step uses that result."
+    solution: "At each score the model adds the two Gaussian heights after multiplying them by their mixture weights. The E-step divides each contribution by that total to find the probability that the corresponding bell produced the score. The M-step keeps these probabilities fixed and uses them as fractional counts and averaging weights to refit the weights, means and variances."
+    lesson_only: true
+    rubric:
+      - id: "point-1"
+        criterion: "Explain that the mixture density adds Gaussian heights multiplied by their respective weights."
+        weight: 1
+        required: true
+      - id: "point-2"
+        criterion: "Explain that the E-step divides each contribution by the total mixture height to get a responsibility."
+        weight: 1
+        required: true
+      - id: "point-3"
+        criterion: "Explain that the M-step treats fixed responsibilities as fractional counts and weights to refit weights, means and variances."
+        weight: 1
+        required: true
+    exemplar: "At each score the model adds the two Gaussian heights after multiplying them by their mixture weights. The E-step divides each contribution by that total to find the probability that the corresponding bell produced the score. The M-step keeps these probabilities fixed and uses them as fractional counts and averaging weights to refit the weights, means and variances."
