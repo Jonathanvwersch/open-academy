@@ -4,6 +4,10 @@ import { ensureReviewCard } from '@open-academy/engine/internal/memory/mastery-s
 import type { SchedulerState } from '@open-academy/engine/internal/planner/scheduler';
 import { SimulatedApiFailureError } from '@open-academy/engine/internal/simulator/driver';
 import {
+  auditP11DescendantCard,
+  auditP15Trace,
+} from '@open-academy/engine/internal/simulator/invariants/prerequisite-reset';
+import {
   newActivitiesForReplan,
   p5HasNoWorkWindow,
   p6HasFeasibleOverdueReview,
@@ -41,8 +45,6 @@ import { renderMarkdownReport } from '@open-academy/engine/internal/simulator/re
 import type { InvariantId } from '@open-academy/engine/internal/simulator/report-types';
 import {
   attributeActivityLogs,
-  auditP11DescendantCard,
-  auditP15Trace,
   auditP24Offer,
   compressionPlanEvidence,
   p28ExpectedDue,
