@@ -31,9 +31,11 @@ jobs:
         shell: bash
         run: |
           python3 -m venv .venv
-          .venv/bin/python -m pip install 'torch>=2.2,<3' --index-url https://download.pytorch.org/whl/cpu
+          image_requirements=labs/image-classifier/requirements.txt
+          .venv/bin/python -m pip install -r "$image_requirements" --index-url https://download.pytorch.org/whl/cpu
           requirements=()
           for requirements_file in labs/*/requirements.txt; do
+            if [[ "$requirements_file" == "$image_requirements" ]]; then continue; fi
             requirements+=(-r "$requirements_file")
           done
           .venv/bin/python -m pip install "${requirements[@]}"
