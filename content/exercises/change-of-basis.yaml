@@ -70,7 +70,7 @@ exercises:
     common_wrong:
       - answer_expr: a - b
         category: misapplied_technique
-        feedback: That is the second standard component of $x$. The first component adds the first entries of $b_1$ and $b_2$.
+        feedback: "That is the second standard component of $x$. The first component adds the weighted first entries ${{= a }}(1) + {{= b }}(1) = {{= a+b }}$."
     solution: "Rebuild $x={{= a }}(1,1)+{{= b }}(1,-1)=({{= a+b }},{{= a-b }})$, so the first component is ${{= a+b }}$."
   - id: cobp-is-basis-2d
     dimension: math
