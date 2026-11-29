@@ -6,6 +6,8 @@ recap:
   - concept: gaussian-distribution
     text: "A Gaussian distribution is a bell-shaped density fixed by its mean $\\mu$ and standard deviation $\\sigma$ (variance $\\sigma^2$). A standard Gaussian has mean $0$ and variance $1$."
 where_this_fits: |
+  ### What is a diffusion model?
+
   A **diffusion model** is a generative model that creates new data examples (such as images or audio) resembling a training set. It is built from two sequences of **random vectors** (lists of random numbers, one per pixel or feature) of the same size as the data. A fixed forward process gradually adds Gaussian noise until only standard Gaussian noise remains, and a learned reverse process removes noise one step at a time to turn fresh noise into a new example.
 
   Generating a detailed image from pure noise in one single pass is hard because a single network has to invent every coarse shape and fine texture at once. Diffusion models break that hard problem into hundreds of tiny denoising steps that each remove a small amount of Gaussian noise.
@@ -14,10 +16,10 @@ knowledge_points:
     key_prereqs: [gaussian-distribution, vectors, probability-basics]
     title: Add Gaussian noise step by step
     tldr: |
-      - The forward process corrupts a clean vector over $T$ fixed Gaussian noise steps.
-      - Each step scales the previous vector by $\sqrt{1 - \beta_t}$ and adds noise scaled by $\sqrt{\beta_t}$.
-      - Square roots keep squared factors summing to $1$, preserving unit variance.
-      - Larger $\beta_t$ removes more signal; real models use tiny steps over $T = 1000$.
+      - The forward process corrupts clean data over many fixed Gaussian noise steps.
+      - Each step shrinks the previous vector slightly and adds a small amount of fresh Gaussian noise.
+      - Square-root weights keep unit variance steady across hundreds of steps.
+      - A fixed noise schedule sets how much signal each step replaces.
     explain: |
       ### Turning data into noise
 
@@ -114,10 +116,10 @@ knowledge_points:
     key_prereqs: [gaussian-distribution, probability-basics]
     title: Jump directly to any step t
     tldr: |
-      - Define $\alpha_t = 1 - \beta_t$ and the cumulative product $\bar\alpha_t = \alpha_1 \alpha_2 \cdots \alpha_t$.
-      - Substituting steps gives one formula: $x_t = \sqrt{\bar\alpha_t}\, x_0 + \sqrt{1 - \bar\alpha_t}\, \epsilon$.
-      - Training can jump directly from $x_0$ to any step $x_t$ with one noise draw.
-      - As $t$ approaches $T$, $\bar\alpha_t$ shrinks toward $0$ and $x_t$ becomes nearly pure noise.
+      - Multiplying each step's signal-retention factor gives the total signal kept up to any step.
+      - Substituting forward steps yields one direct jump from clean data to any noise level.
+      - Training can sample any step in one calculation using a single Gaussian noise draw.
+      - At large steps, retained signal shrinks near zero and the result is almost pure noise.
     explain: |
       ### Why we need a shortcut
 
@@ -379,6 +381,9 @@ knowledge_points:
       - diff-reverse-limitation
 final: diff-final-explain
 summary: |
-  **Key idea:** A diffusion model pairs a fixed, variance-preserving Gaussian forward process (with a closed-form jump $x_t = \sqrt{\bar\alpha_t}\,x_0 + \sqrt{1-\bar\alpha_t}\,\epsilon$) with a neural network trained by squared error to predict the added noise $\epsilon$, and generates new data by stepping backward from pure Gaussian noise.
+  - **Forward process:** each fixed step scales the previous vector by $\sqrt{1 - \beta_t}$ and adds $\sqrt{\beta_t}\,\epsilon_t$, preserving unit variance.
+  - **Closed-form jump:** cumulative product $\bar\alpha_t = \alpha_1 \cdots \alpha_t$ jumps directly from $x_0$ to $x_t = \sqrt{\bar\alpha_t}\,x_0 + \sqrt{1 - \bar\alpha_t}\,\epsilon$ with one noise draw.
+  - **Noise prediction:** one network $\epsilon_\theta(x_t, t)$ is trained with squared error $L_{\text{simple}} = \|\epsilon - \epsilon_\theta(x_t, t)\|^2$ to predict the unscaled added noise $\epsilon$.
+  - **Reverse sampling:** starting from pure Gaussian noise $x_T$, each step removes scaled predicted noise and adds $\sigma_t z$ for $t > 1$ (with $z = 0$ at $t = 1$), making standard sampling sequential and slow.
 
   **Next:** With diffusion models in place, you have the core mechanics behind modern image and audio generators, including faster reverse-sampling methods and latent diffusion models.
