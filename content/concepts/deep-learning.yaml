@@ -345,11 +345,28 @@ concepts:
     objectives:
       [
         {
-          text: "Explain the reconstruction and KL terms in a variational autoencoder",
+          text: "Distinguish the encoder, decoder and prior when reconstructing an input or generating data",
           dimension: conceptual,
         },
+        { text: "Explain the ELBO and its gap to the exact log-likelihood", dimension: conceptual },
+        {
+          text: "Compute a Gaussian code draw, its KL penalty to a standard Gaussian prior, and the negative ELBO",
+          dimension: math,
+        },
+        {
+          text: "Implement a Gaussian code draw and the VAE loss in plain Python",
+          dimension: implementation,
+        },
       ]
-    status: stub
+    encompassings:
+      [
+        { id: autoencoders, weight: 0.01 },
+        { id: maximum-likelihood, weight: 0.02 },
+        { id: information-theory, weight: 0.02 },
+        { id: gaussian-distribution, weight: 0.03 },
+        { id: probability-basics, weight: 0.04 },
+      ]
+    status: authored
   - id: gans
     supplemental: true
     title: Generative adversarial networks
