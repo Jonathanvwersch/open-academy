@@ -72,7 +72,8 @@ knowledge_points:
       n, p = len(rows), len(rows[0])
       means = [sum(col) / n for col in zip(*rows)]
       centred = [[x - m for x, m in zip(row, means)] for row in rows]
-      S = [[sum(r[j] * r[k] for r in centred) / (n - 1) for k in range(p)]
+      S = [[sum(r[j] * r[k] for r in centred) / (n - 1)
+            for k in range(p)]
            for j in range(p)]
       # prints [[52.0, 36.0], [36.0, 73.0]]
       print(S)
@@ -138,7 +139,7 @@ knowledge_points:
       <text x="94" y="240" fill="#737373" text-anchor="middle">(−10, −5)</text>
       <text x="186" y="302" fill="#737373" text-anchor="middle">(−2, −11)</text>
       <text x="310" y="142" fill="#737373" text-anchor="middle">(10, 5)</text>
-      <text x="236" y="80" fill="#737373" text-anchor="start">(2, 11)</text>
+      <text x="220" y="46" fill="#737373" text-anchor="middle">(2, 11)</text>
       </svg>
       ```
 
@@ -156,9 +157,9 @@ knowledge_points:
          $$Sv_2=\begin{bmatrix}52(-0.8)+36(0.6)\\36(-0.8)+73(0.6)\end{bmatrix}=\begin{bmatrix}-20\\15\end{bmatrix}=25\,v_2$$
          So $v_1$ is the first principal component and $v_2$ the second.
 
-      3. **Compute the first scores.** Each score is $z_{i1}=0.6\,c_{i1}+0.8\,c_{i2}$. For the first row, $0.6(-10)+0.8(-5)=-10$. The five scores are $-10$, $-10$, $0$, $10$ and $10$.
+      4. **Compute the first scores.** Each score is $z_{i1}=0.6\,c_{i1}+0.8\,c_{i2}$. For the first row, $0.6(-10)+0.8(-5)=-10$. The five scores are $-10$, $-10$, $0$, $10$ and $10$.
 
-      4. **Check their variance.** It should equal $\lambda_1$.
+      5. **Check their variance.** It should equal $\lambda_1$.
          $$\frac{100+100+0+100+100}{4}=100$$
 
       Along the Saturday axis alone the variance is $S_{11}=52$, and along the Sunday axis it is $S_{22}=73$. The tilted direction $v_1$ beats both, because it follows both features at once.
