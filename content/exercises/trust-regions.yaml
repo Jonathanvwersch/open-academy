@@ -124,7 +124,7 @@ exercises:
     role: "practice"
     difficulty: 1
     est_minutes: 1
-    prompt: "A game agent's batch contains one attack. The old probability of attacking was ${{=p}}$ and the candidate probability is ${{=q}}$. The attack's advantage estimate is ${{=a}}$ points. What is the candidate's surrogate score for this batch, in points?"
+    prompt: "A game agent's batch has one visit, on which it attacked. The old probability of attacking was ${{=p}}$ and the candidate probability is ${{=q}}$. The attack's advantage estimate is ${{=a}}$ points. What is the candidate's surrogate score for this batch, in points?"
     params:
       p: { min: 0.2, max: 0.25, step: 0.05 }
       q: { min: 0.4, max: 0.5, step: 0.1 }
