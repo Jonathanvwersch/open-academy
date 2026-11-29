@@ -69,7 +69,7 @@ exercises:
       s: { min: 2, max: 6, step: 1 }
       x0: { min: 1, max: 4, step: 1 }
       dx: { min: 1, max: 3, step: 1 }
-    constraints: ["s != f0"]
+    constraints: ["s != f0", "10 * f0 + s * dx != 10 * x0"]
     prompt: "A differentiable function $f(x)$ satisfies $f({{= x0 }}) = {{= f0 }}$ and $f'({{= x0 }}) = {{= s }}$. Use the first-order Taylor approximation at $x_0 = {{= x0 }}$ to estimate $f({{= x0 + dx * 0.1 }})$."
     answer_expr: "f0 + s * dx * 0.1"
     tolerance: { abs: 0.001 }
@@ -425,7 +425,7 @@ exercises:
       gy: { min: 1, max: 5, step: 1 }
       dx: { min: 1, max: 3, step: 1 }
       dy: { min: 1, max: 3, step: 1 }
-    constraints: ["gx != gy"]
+    constraints: ["gx != gy", "gx * dx != gy * dy"]
     prompt: "At $\\mathbf{x}_0 = (1, 2)$, a differentiable function $f(x, y)$ has value $f(1, 2) = {{= f0 }}$ and gradient $\\nabla f(1, 2) = ({{= gx }}, {{= gy }})$. Use the first-order Taylor approximation at $(1, 2)$ to estimate $f({{= 1 + dx * 0.1 }}, {{= 2 - dy * 0.1 }})$."
     answer_expr: "f0 + gx * dx * 0.1 - gy * dy * 0.1"
     tolerance: { abs: 0.001 }
@@ -728,7 +728,7 @@ exercises:
       - id: a
         text: "$T_1(x, y)$ predicts a constant height $f(x_0, y_0)$ in every direction, so you need the second-order partial derivatives (the Hessian) to see how the surface bends."
         correct: true
-        feedback: "When $\\nabla f = (0, 0)$, the linear term vanishes and the quadratic curvature terms determine local shape."
+        feedback: "When $\\nabla f = (0, 0)$, the linear term vanishes, so the quadratic curvature terms (when nonzero) determine the local shape."
       - id: b
         text: "$T_1(x, y)$ predicts the height drops in every direction, so no higher derivatives are needed."
         correct: false
@@ -740,7 +740,7 @@ exercises:
       - id: d
         text: "$T_1(x, y)$ predicts a minimum automatically, because a zero gradient always means upward curvature."
         correct: false
-        feedback: "A zero gradient can occur at a minimum, a maximum, or a flat point that rises in some directions and falls in others; second partials distinguish them."
+        feedback: "A zero gradient can occur at a minimum, a maximum, or a flat point that rises in some directions and falls in others; nonzero second partials help distinguish them."
     solution: "When $\\nabla f(x_0, y_0) = (0, 0)$, $T_1(x, y) = f(x_0, y_0)$ is flat, so the second-order Taylor terms are needed to capture local bending."
 
   - id: ta-rev-math-1
@@ -801,7 +801,7 @@ exercises:
         weight: 1
         required: true
       - id: quadratic
-        criterion: "Explain that the second-order approximation adds quadratic displacement terms weighted by half the second-order partial derivatives (the Hessian), capturing local curvature so the approximation follows how the surface bends."
+        criterion: "Explain that the second-order approximation adds quadratic displacement terms weighted by half the double sum of second-order partial derivatives (the Hessian, where equal mixed partials combine to cancel the $1/2$), capturing local curvature so the approximation follows how the surface bends."
         weight: 1
         required: true
       - id: scaling
@@ -828,14 +828,14 @@ exercises:
     prompt: "In one or two sentences, what is the first-order Taylor polynomial of a differentiable function $f(x)$ at an expansion point $x_0$, and when is it accurate?"
     rubric:
       - id: def
-        criterion: "State that it is the degree-1 polynomial (tangent line) matching the function's value $f(x_0)$ and slope $f'(x_0)$ at $x_0$."
+        criterion: "State that it is the polynomial of degree at most 1 (tangent line) matching the function's value $f(x_0)$ and slope $f'(x_0)$ at $x_0$."
         weight: 1
         required: true
       - id: local
-        criterion: "State that it is accurate locally for inputs close to $x_0$ and loses accuracy as $|x - x_0|$ grows and the curve bends away."
+        criterion: "State that it is accurate locally for inputs close to $x_0$ and typically loses accuracy far from $x_0$ as the curve bends away."
         weight: 1
         required: true
-    exemplar: "The first-order Taylor polynomial at $x_0$ is the straight tangent line $T_1(x) = f(x_0) + f'(x_0)(x - x_0)$ that matches the function's value and slope at $x_0$. It is accurate for inputs close to $x_0$, and its error grows as $|x - x_0|$ increases and the curve bends away."
+    exemplar: "The first-order Taylor polynomial at $x_0$ is the straight tangent line $T_1(x) = f(x_0) + f'(x_0)(x - x_0)$ that matches the function's value and slope at $x_0$. It is accurate for inputs close to $x_0$, and typically loses accuracy far from $x_0$ as the curve bends away."
 
   - id: ta-recall-linear-1d-contrast
     knowledge_point: ta-linear-1d
@@ -845,16 +845,16 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 0.5
-    prompt: "Which of these approximates a smooth one-variable curve near $x_0$ using a straight line that matches its value and slope at $x_0$?"
+    prompt: "Which of these approximates a smooth one-variable curve near $x_0$ using only its value $f(x_0)$ and first derivative $f'(x_0)$?"
     options:
       - id: a
         text: "The first-order Taylor polynomial $T_1(x)$."
         correct: true
-        feedback: "$T_1(x) = f(x_0) + f'(x_0)(x - x_0)$ is the tangent-line approximation at $x_0$."
+        feedback: "$T_1(x) = f(x_0) + f'(x_0)(x - x_0)$ uses only the value and first derivative at $x_0$."
       - id: b
         text: "The second-order Taylor polynomial $T_2(x)$."
         correct: false
-        feedback: "$T_2(x)$ adds a squared curvature term, so its graph is a parabola rather than a straight line."
+        feedback: "$T_2(x)$ also includes the second-derivative term $\\frac{1}{2}f''(x_0)(x - x_0)^2$, so in general it captures curvature rather than using only the first derivative."
       - id: c
         text: "The derivative $f'(x_0)$ alone."
         correct: false
@@ -899,7 +899,7 @@ exercises:
     prompt: "In one or two sentences, what is the second-order Taylor polynomial $T_2(x)$ at $x_0$, and what role does $f''(x_0)$ play?"
     rubric:
       - id: def
-        criterion: "State that $T_2(x)$ is the degree-2 polynomial matching $f(x_0)$, $f'(x_0)$, and $f''(x_0)$ at $x_0$ (with a factor of $1/2$ on the quadratic term)."
+        criterion: "State that $T_2(x)$ is the polynomial of degree at most 2 matching $f(x_0)$, $f'(x_0)$, and $f''(x_0)$ at $x_0$ (with a factor of $1/2$ on the quadratic term)."
         weight: 1
         required: true
       - id: curvature
