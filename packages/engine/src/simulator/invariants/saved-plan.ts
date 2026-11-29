@@ -11,7 +11,11 @@ import {
   type SchedulerState,
 } from '../../planner/scheduler.js';
 import { emptyViolationEvidence, schedulerCardEvidence } from '../evidence.js';
-import type { SimulationPlanEvidence, SimulationRetryDecisionEvidence } from '../report-types.js';
+import type {
+  SimulationLessonRunEvidence,
+  SimulationPlanEvidence,
+  SimulationRetryDecisionEvidence,
+} from '../report-types.js';
 import { isReviewActivity, type ProfileRuntime, type SimActivity } from '../runtime-types.js';
 import { addViolation, markChecked } from './audit-support.js';
 import { checkProjectReadiness } from './course-page.js';

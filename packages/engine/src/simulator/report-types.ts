@@ -46,7 +46,7 @@ export type CheckedInvariantId =
   | 'P23'
   | 'P28'
   | QuizInvariant;
-type CheckedInvariantCounts = Record<CheckedInvariantId, number>;
+export type CheckedInvariantCounts = Record<CheckedInvariantId, number>;
 
 export interface SimulationViolation {
   profile: SimulationProfile;

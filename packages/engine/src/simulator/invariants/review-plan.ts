@@ -12,8 +12,10 @@ import {
   type SchedulerState,
 } from '../../planner/scheduler.js';
 import type { SimulationProfile } from '../profiles.js';
+import { isScriptedScenarioProfile } from '../profiles.js';
 import type { DailySimulationStats } from '../report-types.js';
 import { isReviewActivity, type SimActivity } from '../runtime-types.js';
+import { localDayOrdinal } from './review-coverage.js';
 
 export function p13HasEmptyPlanViolation(
   activityCount: number,

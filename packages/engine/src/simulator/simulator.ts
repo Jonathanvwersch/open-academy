@@ -1,6 +1,6 @@
 import { Rating, State } from 'ts-fsrs';
 import type { CourseCatalogPayload, CoursePayload, LearnPayload } from '../api/course.js';
-import type { SessionPayload, TodayPayload } from '../api/sessions.js';
+import type { SessionActivity, SessionPayload, TodayPayload } from '../api/sessions.js';
 import type { ContentEdge, ContentIndex } from '../course/types.js';
 import { topicIsComplete } from '../graph/course-status.js';
 import { buildEncompassingIndex } from '../graph/encompassing.js';
@@ -36,15 +36,17 @@ import {
   isDone,
   offerProject,
 } from './invariants/course-page.js';
-import { checkedInvariantIds } from './invariants/identifiers.js';
+import { checkedInvariantIds, invariants } from './invariants/identifiers.js';
 import {
   auditP11DescendantCard,
   auditP15Trace,
   type P15TraceEvent,
+  p15CardIdentity,
 } from './invariants/prerequisite-reset.js';
 import { auditQuizOffer, P28Audit } from './invariants/quiz.js';
-import { dueCardKey } from './invariants/review-coverage.js';
+import { dueCardKey, dueTopicsCoveredByForAudit } from './invariants/review-coverage.js';
 import {
+  newActivitiesForReplan,
   p5HasNoWorkWindow,
   p6HasFeasibleOverdueReview,
   scenarioCourseFilterSkipReason,
@@ -60,6 +62,7 @@ import {
 import { isScriptedScenarioProfile, type SimulationProfile } from './profiles.js';
 import { readProgress } from './reads.js';
 import type {
+  CheckedInvariantCounts,
   DailySimulationStats,
   GapLessonTimeline,
   InvariantId,
@@ -67,6 +70,7 @@ import type {
   LearnerSimulationReport,
   ProfileSimulationReport,
   RemediationSimulationReport,
+  SimulatedSessionOffer,
   SimulationViolation,
 } from './report-types.js';
 import {

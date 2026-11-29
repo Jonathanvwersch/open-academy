@@ -1,8 +1,13 @@
 import type { Card } from 'ts-fsrs';
 import { Rating, State } from 'ts-fsrs';
 import type { EncompassingIndex } from '../../graph/encompassing.js';
+import {
+  bringWeakestPrerequisiteCardDueNow,
+  canBringPrerequisiteDueNow,
+} from '../../lessons/prerequisite-review.js';
 import { implicitRepetition } from '../../memory/implicit-repetition.js';
 import type { ImplicitRepetitionTraceEvent } from '../../memory/mastery-service.js';
+import type { ProfileSimulationReport } from '../report-types.js';
 
 export interface P11CardSnapshot {
   id: string;
@@ -88,7 +93,7 @@ export interface P15CardSnapshot {
   suspendedAt?: Date | null;
 }
 
-function p15CardIdentity(card: P15CardSnapshot): string {
+export function p15CardIdentity(card: P15CardSnapshot): string {
   return `${card.conceptId}/${card.dimension ?? 'unknown'}`;
 }
 

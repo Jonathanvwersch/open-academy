@@ -1,3 +1,4 @@
+import { masteryKey } from '../graph/prerequisites.js';
 import type { SimulatorAudit } from './audit.js';
 import type { LearnerProgress } from './runtime-types.js';
 
