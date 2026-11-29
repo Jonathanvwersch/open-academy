@@ -380,7 +380,7 @@ exercises:
       expert = {"ambiguous": "review", "clean": "keep"}
       rows = [("clean", "keep")]
       rows.append((state, ____))
-    accept: ["expert[state]", "expert['ambiguous']"]
+    accept: ["expert[state]", "expert['ambiguous']", "expert.get(state)", "expert.get('ambiguous')"]
     solution: The learner visited **ambiguous**, so that is the input. Look up what the expert would do there to get **review**, the target for the new row.
 
   - id: il-dagger-count-template
