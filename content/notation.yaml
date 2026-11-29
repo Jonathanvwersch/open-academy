@@ -755,3 +755,28 @@ terms:
       match: ['\bstronger[- ]judge\b'],
       introduced_by: [reward-hacking],
     }
+  - {
+      id: post-training-quantization,
+      label: "post-training quantisation (PTQ)",
+      match: ['\bpost[- ]training quanti[sz]ation\b', '\bPTQ\b'],
+      introduced_by: [quantization-methods],
+    }
+  - {
+      id: quantization-aware-training,
+      label: "quantisation-aware training (QAT)",
+      match: ['\bquanti[sz]ation[- ]aware training\b', '\bQAT\b'],
+      introduced_by: [quantization-methods],
+    }
+  - {
+      id: group-wise-quantization,
+      label: "group-wise quantisation",
+      match: ['\bgroup[- ]wise (?:weight )?quanti[sz]ation\b'],
+      introduced_by: [quantization-methods],
+    }
+  - { id: gptq, label: "GPTQ", match: ['\bGPTQ\b'], introduced_by: [quantization-methods] }
+  - {
+      id: llm-int8,
+      label: "LLM.int8()",
+      match: ['\bLLM\.int8\b', '\bmixed[- ]precision decomposition\b'],
+      introduced_by: [quantization-methods],
+    }

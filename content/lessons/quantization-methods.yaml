@@ -1,0 +1,236 @@
+concept: quantization-methods
+version: 1
+objective: |
+  **Goal:** choose when to quantise a model, compute and apply group scales, and split a layer's calculation to handle unusually large activations.
+recap:
+  - concept: quantization
+    text: A group of numbers can share one scale. Divide by the scale and round to get integer codes, then multiply by the scale to recover approximate values. A large value in the group can make its grid coarser.
+where_this_fits: |
+  ### What are quantisation methods?
+
+  A model quantisation method specifies how to map the model's weights or activations to a limited set of representable values. Activations are the numbers flowing from one layer to the next. The smaller formats can save memory, but the rounding can change what the model predicts. We can make choices about when the model sees that rounding, which values share a scale, and which values need finer treatment. These choices help us keep the model useful at a lower bit count.
+knowledge_points:
+  - id: qzm-training
+    key_prereqs: [quantization]
+    title: "Choose when to quantise"
+    tldr: |
+      - You can convert a trained model without sending it back through training.
+      - You can also train with simulated rounding so the model has a chance to adapt.
+      - Test the converted model on examples kept aside for evaluation.
+    explain: |
+      ### Converting a trained model
+
+      We can already turn weights into integer codes. The next choice is whether the model should experience that rounding during training.
+
+      **Post-training quantisation (PTQ)** converts a trained model to a lower-precision representation without running another model training phase. A simple version rounds weights to the nearest point on a grid, the set of values that can be recovered from the codes. Other versions use **calibration examples**, sample inputs used to make choices during conversion. They can run those examples through the trained model to estimate an activation range or see how weight rounding changes a layer's outputs.
+
+      One PTQ method for language models is called **GPTQ**. It quantises only the weights and uses calibration inputs to keep the new layer outputs close to the original ones by reducing the sum of squared differences between them. As it quantises weights, it can adjust weights that have yet to be quantised to compensate for the change. A layer output depends on several weights together, so rounding each weight to its individually closest grid point can give a worse layer output.
+
+      ### Training with rounding
+
+      **Quantisation-aware training (QAT)** includes the effects of the intended quantisation in the model's predictions during training. We can do this when training a model from scratch or when continuing to train an existing model. In a common simulation, we keep floating-point weights for training updates. For each prediction we round and then recover approximate weights from the grid, so the loss measures what the model does with those approximations. After training we convert the model for use.
+
+      Recall that Python's `round()` breaks exact ties toward the even integer, so $2.5$ becomes $2$ and $3.5$ becomes $4$.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 158" aria-label="PTQ trains the model, then converts and tests it. QAT includes simulated rounding during training, then converts and tests the model.">
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717" text-anchor="middle">
+      <text x="32" y="43">PTQ</text><text x="32" y="119">QAT</text>
+      <g fill="#d4d4d4" stroke="#3b82f6"><rect x="66" y="12" width="176" height="54" rx="5"/><rect x="66" y="88" width="176" height="54" rx="5"/></g>
+      <text x="154" y="43">Train the model</text><text x="154" y="110">Train with simulated</text><text x="154" y="130">rounding</text>
+      <path d="M248 39h28m-6-5 6 5-6 5m-22 71h28m-6-5 6 5-6 5" fill="#737373" stroke="#737373"/>
+      <g fill="#d4d4d4" stroke="#10b981"><rect x="282" y="12" width="185" height="54" rx="5"/><rect x="282" y="88" width="185" height="54" rx="5"/></g>
+      <text x="374" y="43">Convert and test</text><text x="374" y="119">Convert and test</text>
+      </g>
+      </svg>
+      ```
+
+      ### When conversion falls short
+
+      PTQ is an option when we have a trained model and cannot afford another training run. Its conversion can still leave errors that hurt the model's answers. QAT lets the model adapt to rounding, at the cost of training time and data. Either way, check the converted model against the original on the same held-out examples, which we keep separate from training and calibration. If the share of correct answers falls from 90% to 84%, we say accuracy fell by 6 percentage points.
+    worked: |
+      Let's see why a PTQ method might compare layer outputs. A layer in a text classifier multiplies two input features by their weights and adds the products. For one calibration input the features are $(1,2)$, with original weights $(0.6,0.6)$. The weight grid contains the integers, and we're comparing only two candidate weight pairs. This is a toy comparison of GPTQ's objective.
+
+      1. **Compute the original output.** This is the output we want to preserve.
+         $$0.6\cdot 1+0.6\cdot 2=1.8.$$
+
+      2. **Try the nearest weights.** Rounding each weight independently gives $(1,1)$.
+         $$1\cdot 1+1\cdot 2=3.$$
+
+      3. **Try a different pair.** The pair $(0,1)$ moves the output down by a whole unit.
+         $$0\cdot 1+1\cdot 2=2.$$
+
+      4. **Compare the squared differences.** The second pair gives a closer output.
+         $$(2-1.8)^2=0.04 < (3-1.8)^2=1.44.$$
+
+      Both weights individually round to $1$, yet moving the first weight to $0$ preserves more of the layer's output on this input. Calibration inputs tell us which such changes help.
+    problems:
+      [
+        qzm-training-basics,
+        qzm-training-self,
+        qzm-training-quality,
+        qzm-training-score,
+        qzm-training-code,
+        qzm-training-budget,
+      ]
+  - id: qzm-groups
+    key_prereqs: [quantization]
+    title: "Give each group its scale"
+    tldr: |
+      - One large weight can widen the gaps on a grid shared by many weights.
+      - With more groups, each group chooses its own scale and large weights affect fewer neighbours.
+      - We have to store a scale for every group.
+    explain: |
+      ### A scale for each block of weights
+
+      **Group-wise quantisation** partitions values into groups and lets each group share its own quantisation settings. For example, we can split each row of a weight matrix into blocks of neighbouring weights. Each block uses the same set of integer codes, but its own scale tells us how far apart the recovered values are.
+
+      Take a row of four text classifier weights. In the first pair the largest weight is $7$; in the second pair it's $1.75$. With one scale for the entire row, the first pair's large weight sets the spacing for all four values. With a scale for each pair, the second pair can use a grid with smaller gaps.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 166" aria-label="A row of weights 7, 2, 1.75 and 0.25 is shown twice. One scale of 1 covers all four weights in the first layout. In the second, the first two weights share scale 1 and the last two share scale 0.25.">
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" text-anchor="middle" fill="#171717">
+      <text x="240" y="25">One scale: 1</text>
+      <rect x="48" y="36" width="384" height="32" rx="4" fill="#d4d4d4" stroke="#3b82f6"/>
+      <text x="96" y="58">7</text><text x="192" y="58">2</text><text x="288" y="58">1.75</text><text x="384" y="58">0.25</text>
+      <text x="144" y="108">First scale: 1</text><text x="336" y="108">Second scale: 0.25</text>
+      <rect x="48" y="119" width="190" height="32" rx="4" fill="#d4d4d4" stroke="#3b82f6"/>
+      <rect x="242" y="119" width="190" height="32" rx="4" fill="#d4d4d4" stroke="#10b981"/>
+      <text x="96" y="141">7</text><text x="192" y="141">2</text><text x="288" y="141">1.75</text><text x="384" y="141">0.25</text>
+      </g>
+      </svg>
+      ```
+
+      ### Choosing the spacing
+
+      Signed INT4 uses its $2^4=16$ codes for eight negative numbers ($-8$ to $-1$) and eight nonnegative numbers ($0$ to $7$), so we leave $-8$ unused to make the grid reach equally far in both directions from zero. For a group with largest absolute weight $M>0$, its scale $s$ is
+
+      $$s=M/7.$$
+
+      For each weight $w$ in that group, divide by $s$ and round to the nearest integer code $q$, with ties going to the even code. Recover the approximate weight by multiplying $q$ by the same $s$. An all-zero group can use scale 1 and store all zeros. Recall that symmetric INT8 uses codes from $-127$ to $127$, so its scale for a nonzero group is $M/127$.
+
+      ### What extra scales cost
+
+      A group with a smaller maximum magnitude gets a finer grid. An unusually large weight still widens the grid for the other weights in its own group. Splitting groups also increases scale storage. For instance, two groups need two scales for the same four codes. On a real model we can compare group sizes by checking the total bytes and testing the resulting model's answers.
+    worked: |
+      Let's encode the row $(7,2,1.75,0.25)$ using one scale for the row and then one scale per pair.
+
+      1. **Find the row's scale.** The largest weight sets the spacing for all four codes.
+         $$s=7/7=1.$$
+
+      2. **Recover the smallest weight with one scale.** Dividing by the scale and rounding gives code $0$.
+         $$0\cdot 1=0.$$
+
+      3. **Find the second pair's scale.** The first pair keeps scale $1$. The second pair only needs to reach $1.75$.
+         $$s=1.75/7=0.25.$$
+
+      4. **Recover the smallest weight with two scales.** It is one step on the second pair's grid, so it gets code $1$.
+         $$1\cdot 0.25=0.25.$$
+
+      The second pair's finer grid keeps the smallest weight. Here's the same rule in Python. Each call handles one group, returning its scale and its integer codes.
+
+      ```python
+      def encode_group(weights):
+          largest = max(abs(w) for w in weights)
+          scale = largest / 7 if largest else 1
+          codes = [round(w / scale) for w in weights]
+          return scale, codes
+
+      whole = [7, 2, 1.75, 0.25]
+      print(encode_group(whole))      # (1.0, [7, 2, 2, 0])
+      print(encode_group(whole[:2]))  # (1.0, [7, 2])
+      print(encode_group(whole[2:]))  # (0.25, [7, 1])
+      ```
+    problems:
+      [
+        qzm-groups-basics,
+        qzm-groups-self,
+        qzm-groups-template,
+        qzm-groups-code,
+        qzm-groups-complete,
+        qzm-groups-storage,
+      ]
+  - id: qzm-split
+    key_prereqs: [quantization]
+    title: "Handle unusually large layer inputs"
+    tldr: |
+      - A very large layer input can make smaller inputs round to zero.
+      - We can do the products involving unusually large inputs at higher precision.
+      - The layer adds those products to the recovered result from the other inputs.
+    explain: |
+      ### Find the feature that widens the grid
+
+      Grouping can shrink the ranges of weights. We also have to handle **activation outliers**, activation values much larger in magnitude than most others in the same calculation. A **feature** here is a position in the input vector. In a matrix with one input per row, each column is one feature.
+
+      Suppose a classifier layer receives two activations, $1270$ and $4$. If we share one symmetric INT8 scale across both, its grid has gaps of $10$. The smaller activation lies closer to zero than to the next grid point. A large activation can therefore affect how well we represent even an unrelated feature.
+
+      ### Split the products by feature
+
+      A **mixed-precision decomposition** splits one calculation into parts computed at different precisions, then combines the parts. LLM.int8() marks a feature for higher-precision multiplication if any activation in that feature exceeds a chosen magnitude threshold. For each marked feature, the FP16 path takes that column of activations and the weights that multiply that feature, one weight for each layer output. The INT8 path quantises the remaining activations and weights before multiplying them. After rescaling the integer results, LLM.int8() adds the FP16 contribution. The output still includes contributions from both sets of features.
+
+      If the INT8 products sum to $p$ for one output, and their activation and weight scales are $s$ and $t$, the recovered contribution is
+
+      $$p\cdot s\cdot t.$$
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 168" aria-label="With a threshold of 100, activation 1270 and weight 2 go to the FP16 path. Activation 4 and weight 1 go to the INT8 path. The two paths' contributions are added after rescaling the integer result.">
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" text-anchor="middle" fill="#171717">
+      <rect x="14" y="9" width="210" height="64" rx="5" fill="#d4d4d4" stroke="#3b82f6"/>
+      <rect x="256" y="9" width="210" height="64" rx="5" fill="#d4d4d4" stroke="#10b981"/>
+      <text x="119" y="34">Activation 1270, weight 2</text><text x="119" y="57">FP16 products</text>
+      <text x="361" y="34">Activation 4, weight 1</text><text x="361" y="57">INT8 products, then rescale</text>
+      <path d="M119 78v25h115v17h-1v-16H118V78zM361 78v26H247v16h-1v-17h114V78z" fill="#737373"/>
+      <path d="m229 114 5 7 5-7zm12 0 5 7 5-7z" fill="#737373"/>
+      <rect x="115" y="126" width="250" height="32" rx="5" fill="#d4d4d4"/>
+      <text x="240" y="147">Add the two contributions</text>
+      </g>
+      </svg>
+      ```
+
+      ### Where the split helps
+
+      With a cutoff of $100$ in our example, the large activation goes to the FP16 path, and the smaller activation gets a scale based only on the remaining input. The small activation can then contribute to the result. The cutoff here is for illustration. If we set it lower, more features may need the higher-precision path; if we set it higher, some large values may still widen the INT8 grid. When we try a cutoff, we can check how well the model still answers and how much of the calculation each path has to do.
+    worked: |
+      Let's compare one shared activation scale with a split for the input $(1270,4)$ and weights $(2,1)$. We use threshold $100$. In the shared-scale calculation we focus on the change to the activations and use the original weights.
+
+      1. **Try one activation scale.** With an INT8 scale of $10$, code $0$ represents the second activation. It contributes zero to the result.
+         $$2\cdot 1270+1\cdot 0=2540.$$
+
+      2. **Find the high-precision contribution.** The first feature's activation exceeds the cutoff, so its product uses FP16.
+         $$2\cdot 1270=2540.$$
+
+      3. **Recover the other contribution.** The only activation left is $4$, and the only weight left is $1$. Each sets the largest magnitude for its own INT8 scale, so the scales are $4/127$ and $1/127$. Both get code $127$. Multiply the integer product by both scales to put it back in the layer's output units.
+         $$(127\cdot 127)\cdot (4/127)\cdot (1/127)=4.$$
+
+      4. **Add the two results.** The small feature now contributes to the output.
+         $$2540+4=2544.$$
+
+      To find the features for the FP16 path, the code checks a whole column at a time. Here we only have one input row.
+
+      ```python
+      def outlier_columns(rows, cutoff):
+          return [
+              j
+              for j in range(len(rows[0]))
+              if any(abs(row[j]) > cutoff for row in rows)
+          ]
+
+      print(outlier_columns([[1270, 4]], 100))  # [0]
+      ```
+    problems:
+      [
+        qzm-split-basics,
+        qzm-split-self,
+        qzm-split-template,
+        qzm-split-code,
+        qzm-split-complete,
+        qzm-split-shared,
+      ]
+final: qzm-final
+summary: |
+  - PTQ converts a trained model without another training phase, while QAT includes the effects of quantisation during training.
+  - GPTQ uses calibration inputs to choose quantised weights that keep layer outputs close to their original values.
+  - Group-wise quantisation gives each group its own grid spacing. With symmetric 4-bit codes from $-7$ to $7$, a nonzero group with largest absolute weight $M$ uses scale $M/7$.
+  - LLM.int8() multiplies the marked activation columns by the weights for those features in FP16, then adds their contribution to the rescaled result from the INT8 products.
+
+  **Next:** speculative decoding speeds up generation by drafting several tokens and checking them together in the larger model.

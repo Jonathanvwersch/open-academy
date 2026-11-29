@@ -1,0 +1,592 @@
+concept: quantization-methods
+exercises:
+  - id: qzm-training-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: "A team continues training a text model. The model predicts using weights recovered from integer codes, while training updates the floating-point weights. Which method is this?"
+    options:
+      - id: a
+        text: "Quantisation-aware training"
+        correct: true
+        feedback: "The rounding affects predictions during training."
+      - id: b
+        text: "Calibration-based post-training quantisation"
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Calibration inputs can guide conversion after training; here the loss guides training updates."
+      - id: c
+        text: "Nearest-rounding post-training quantisation"
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Nearest rounding after training keeps the fitting phase separate from rounding."
+    solution: "The training predictions already include the rounding that the converted model will see."
+  - id: qzm-training-self
+    dimension: conceptual
+    type: mc
+    role: practice
+    lesson_only: true
+    difficulty: 1
+    est_minutes: 1
+    prompt: "Why did we compare the two candidate weight pairs by their layer outputs in the worked example?"
+    options:
+      - id: a
+        text: "We want the candidates to preserve what the layer computes on the sample input."
+        correct: true
+        feedback: "The layer's output depends on both weights and their input values."
+      - id: b
+        text: "We want the candidates to preserve the range of the layer's original weights."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The scores measure output differences; they do not compare weight ranges."
+      - id: c
+        text: "We want the candidates to use as few different weight codes as possible."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Repeating a code does not tell us how close the prediction was."
+    solution: "The squared differences compare how far each candidate output lands from the original output on the calibration input."
+  - id: qzm-training-quality
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A team can spend at most 3 hours on conversion or extra training. On the same 50 held-out prompts, the original model succeeds on 45. PTQ takes 1 hour and succeeds on 42; QAT takes 6 hours and succeeds on 44. Among conversions within the time budget, what is the smallest accuracy drop in percentage points? Give a positive number."
+    answer: 6
+    tolerance: { abs: 0.000001 }
+    solution: "PTQ fits the time budget. It loses $45-42=3$ successes out of 50, a drop of 6 percentage points."
+  - id: qzm-training-score
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A linear text scoring layer adds the products of its two input features and their weights. One calibration input has features $(2,3)$. The original weights are $(0.5,1)$, and a candidate quantised pair is $(1,1)$. What squared layer-output error does this candidate get on that input?"
+    answer: 1
+    tolerance: { abs: 0.000001 }
+    solution: "The original and candidate outputs are $4$ and $5$. The squared difference is $(5-4)^2=1$."
+  - id: qzm-training-code
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "This training prediction simulates weight rounding before it calculates a loss. What squared loss does the code print for the given feature and target?"
+    code: |
+      weight, scale = 1.25, 0.5
+      feature, target = 3, 2
+      rounded_weight = round(weight / scale) * scale
+      prediction = feature * rounded_weight
+      print((prediction - target) ** 2)
+    answer: 1
+    tolerance: { abs: 0.000001 }
+    solution: "The division gives $2.5$, which rounds to the even integer $2$. The recovered weight is $1$, so the squared loss is $(3-2)^2=1$."
+  - id: qzm-training-budget
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 1
+    prompt: "A summariser already passes its task tests. Nearest rounding after training causes too many missed facts. The team can run sample prompts through the model but cannot afford another training phase. Which plan uses the samples to address the rounding problem within that constraint?"
+    options:
+      - id: a
+        text: "Choose integer weights by comparing the original and converted layer outputs on the samples."
+        correct: true
+        feedback: "A calibration-based PTQ method can choose codes by looking at layer outputs."
+      - id: b
+        text: "Fine-tune the original weights on the samples with simulated rounding in the predictions."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "This lets weights adapt but requires another training phase."
+      - id: c
+        text: "Select the nearest code for each weight again, then measure task accuracy on the samples."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Measuring the result does not change the code choices that caused the problem."
+    solution: "Compare layer outputs during conversion, as in GPTQ. Keep separate held-out examples for checking task quality."
+  - id: qzm-groups-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: "Why can dividing a weight row into groups improve the representation of its small weights?"
+    options:
+      - id: a
+        text: "A group's largest magnitude can be smaller than the largest magnitude in the whole row."
+        correct: true
+        feedback: "A smaller local maximum permits a finer grid with the same number of codes."
+      - id: b
+        text: "A smaller group can assign all available codes separately to each weight in that group."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "All weights in a group still use the same code grid."
+      - id: c
+        text: "A group with fewer weights can represent a wider range for the same scale."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The endpoints are set by the scale and the code limits; the number of weights does not change them."
+    solution: "Each group's maximum sets its own scale, so a large weight does not widen the grids for other groups."
+  - id: qzm-groups-self
+    dimension: conceptual
+    type: mc
+    role: practice
+    lesson_only: true
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In the worked example, why did the smallest weight get code $1$ when we used two scales?"
+    options:
+      - id: a
+        text: "Its group's scale equalled that weight, placing it one grid step from zero."
+        correct: true
+        feedback: "Dividing by its local scale puts it exactly at code $1$."
+      - id: b
+        text: "Its group's maximum equalled that weight, placing it at the end of the grid."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The largest weight in the second pair was $1.75$, at code $7$."
+      - id: c
+        text: "Adding a second scale gave that weight one extra bit for its code."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Both layouts still use four bits per code."
+    solution: "The group uses scale $0.25$, so the weight $0.25$ lies one step above zero."
+  - id: qzm-groups-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A model row has two groups of weights, $(-14,2)$ and $({{= peak }},0.8)$. Use the maximum-magnitude symmetric scheme with integer codes from $-7$ to $7$. After encoding and recovering weight $0.8$ with its own group's scale, what value do you get?"
+    params: { peak: { min: 2.1, max: 4.9, step: 1.4 } }
+    answer_expr: "round(5.6 / peak) * peak / 7"
+    tolerance: { abs: 0.000001 }
+    solution: "The second group's scale is ${{= peak }}/7={{= peak / 7 }}$. Weight $0.8$ gets code ${{= round(5.6 / peak) }}$, so the recovered value is ${{= round(5.6 / peak) * peak / 7 }}$."
+  - id: qzm-groups-code
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "The groups below each have their own symmetric quantisation scale. What integer code does this Python snippet print?"
+    code: |
+      groups = [[14, 3], [7, 3]]
+      group = groups[1]
+      scale = max(abs(w) for w in group) / 7
+      print(round(group[1] / scale))
+    answer: 3
+    tolerance: { abs: 0.000001 }
+    solution: "The selected group is the second one, whose scale is $7/7=1$. Its second weight therefore gets code $3$."
+  - id: qzm-groups-complete
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A text model stores two adjacent groups with separate scales and symmetric codes. Here `divmod(index, 2)` returns the whole-number quotient and remainder when dividing the index by 2. What approximate weight does the following reader return?"
+    code: |
+      groups = [[7, 2], [14, 3]]
+      scales = [max(abs(w) for w in group) / 7 for group in groups]
+      codes = [[round(w / s) for w in group] for group, s in zip(groups, scales)]
+      index = 3
+      group_id, offset = divmod(index, 2)
+      print(codes[group_id][offset] * scales[group_id])
+    answer: 4
+    tolerance: { abs: 0.000001 }
+    solution: "Index 3 selects the second weight in the second group. Its scale is $2$ and its code is $2$, so the reader returns $4$."
+  - id: qzm-groups-storage
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A classifier row has 32 weights. Its first format stores 8-bit codes with one scale for the whole row. Its second stores 4-bit codes with one scale per 4 weights. Each scale takes 2 bytes in either format. A byte is 8 bits. How many bytes does the second format save, counting both codes and scales?"
+    answer: 2
+    tolerance: { abs: 0.000001 }
+    solution: "The first format takes $32+2=34$ bytes. The second takes $16+8\\cdot 2=32$ bytes, saving 2 bytes."
+  - id: qzm-split-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: "A layer uses LLM.int8(). One activation in its input matrix exceeds the magnitude cutoff for its feature. What does the layer do with that feature?"
+    options:
+      - id: a
+        text: "It uses FP16 for the feature's activation column and the matching weights."
+        correct: true
+        feedback: "The high-precision products include all entries of the selected feature."
+      - id: b
+        text: "It uses FP16 for the offending input row and every weight in the layer."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Routing follows the feature column, even if the cutoff was crossed in only one row."
+      - id: c
+        text: "It uses FP16 for the feature's activations and keeps its matching weights on the INT8 path."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The method multiplies the selected activations with the selected weights in FP16."
+    solution: "A magnitude above the cutoff selects the whole feature column and its corresponding weights for FP16 products."
+  - id: qzm-split-self
+    dimension: conceptual
+    type: mc
+    role: practice
+    lesson_only: true
+    difficulty: 1
+    est_minutes: 1
+    prompt: "Why could the smaller activation contribute to the output after the split in the worked example?"
+    options:
+      - id: a
+        text: "It set the scale for the remaining activations after the large activation moved to the other path."
+        correct: true
+        feedback: "It was the only activation left in that group, so its own magnitude set the range."
+      - id: b
+        text: "The large activation set the same scale while the small activation switched to FP16."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The small activation stayed on the INT8 path with a new scale."
+      - id: c
+        text: "The two activations shared a scale computed from their average magnitude."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The split removed the large activation from that grid; it did not average them."
+    solution: "The INT8 scale only has to cover the smaller activation, so the code can recover its value."
+  - id: qzm-split-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A layer multiplies each activation by its matching weight and adds the products. Its inputs are $({{= peak }},3.25)$ and weights $(0.5,4)$. Using one shared activation scale from the largest magnitude with symmetric codes from $-127$ to $127$, how large is the absolute error in the layer output? Use the original weights in both calculations."
+    params: { peak: { min: 508, max: 762, step: 127 } }
+    answer_expr: "4 * abs(round(3.25 / (peak / 127)) * (peak / 127) - 3.25)"
+    tolerance: { abs: 0.000001 }
+    solution: "The large activation recovers exactly. The scale is ${{= peak / 127 }}$, so the smaller input recovers as ${{= round(3.25 / (peak / 127)) * (peak / 127) }}$ and its weight multiplies the absolute change by $4$."
+  - id: qzm-split-code
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "Each row is one input to a layer. This code counts the feature columns routed to FP16. What does it print?"
+    code: |
+      rows = [[6, 0, -7], [5, 8, 1], [9, 2, 0]]
+      cutoff = 7
+      columns = [j for j in range(len(rows[0]))
+                 if any(abs(row[j]) > cutoff for row in rows)]
+      print(len(columns))
+    answer: 2
+    tolerance: { abs: 0.000001 }
+    solution: "The first and second columns cross the cutoff because of $9$ and $8$. The magnitude $7$ equals the cutoff, so the third column stays on the INT8 path."
+  - id: qzm-split-complete
+    dimension: implementation
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 1
+    prompt: "A summariser's layer takes a list `rows` of equally long input rows. The routing code scans one column `j` at a time. Which condition selects column `j` for higher precision at positive cutoff `cutoff`?"
+    options:
+      - id: a
+        text: "`any(abs(row[j]) > cutoff for row in rows)`"
+        correct: true
+        feedback: "One crossing, in either direction, selects the column."
+      - id: b
+        text: "`all(abs(row[j]) > cutoff for row in rows)`"
+        correct: false
+        category: incorrect_reasoning
+        feedback: "This would require every row to cross the cutoff."
+      - id: c
+        text: "`any(row[j] > cutoff for row in rows)`"
+        correct: false
+        category: incorrect_reasoning
+        feedback: "A large negative value would escape detection."
+    solution: "Look down the column for at least one value whose magnitude exceeds the cutoff."
+  - id: qzm-split-shared
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A text model's layer gets activations $(1270,6)$ and matching weights $(0.5,2)$. It adds the two products. The baseline quantises both activations with one maximum-magnitude symmetric INT8 scale and leaves weights unchanged. The split sends the first feature to FP16 and gives the second its own INT8 scale; with these weights both split products are exact. Which output is larger, and by how much? Give output from split minus output from baseline as a signed number."
+    answer: -8
+    tolerance: { abs: 0.000001 }
+    solution: "The shared activation scale is $10$, so the second activation recovers as $10$ instead of $6$. The first product stays the same, and the split changes the second product by $2(6-10)=-8$."
+  - id: qzm-recall-training-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: qzm-training
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In two sentences, explain when PTQ changes the model's representation and when QAT exposes the model to quantisation effects."
+    rubric:
+      - id: point-1
+        criterion: "Explain that PTQ converts the trained model without another training phase."
+        weight: 1
+        required: true
+      - id: point-2
+        criterion: "Explain that QAT includes quantisation effects in predictions during training."
+        weight: 1
+        required: true
+    exemplar: "PTQ converts a trained model without another training run. QAT exposes the model to quantisation effects while it is still learning."
+  - id: qzm-recall-training-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: qzm-training
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which method can adjust the remaining weights to compensate as it quantises a trained layer using sample inputs?"
+    options:
+      - id: a
+        text: "GPTQ"
+        correct: true
+        feedback: "It chooses quantised weights by trying to preserve layer outputs on sample inputs."
+      - id: b
+        text: "Nearest rounding after training"
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Nearest rounding on its own chooses each closest code without adjusting other weights."
+      - id: c
+        text: "LLM.int8() decomposition"
+        correct: false
+        category: incorrect_reasoning
+        feedback: "This separates contributions by activation magnitude for the layer calculation."
+    solution: "GPTQ can compensate for the effect on layer outputs by adjusting weights that have yet to be quantised."
+  - id: qzm-recall-training-formula
+    dimension: math
+    type: expression
+    role: recall
+    knowledge_point: qzm-training
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "For one calibration input, a layer gives original output $y$ and output $\\hat y$ with quantised weights. Write the squared layer-output error. Type the two outputs as `y` and `q`, respectively, and use `^` for a power."
+    answer: "(y-q)^2"
+    variables: { "y": [-5, 5], "q": [-5, 5] }
+    solution: "Take the difference between the two outputs and square it."
+  - id: qzm-recall-groups-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: qzm-groups
+    difficulty: 1
+    est_minutes: 1
+    prompt: "What is group-wise weight quantisation? In a sentence or two, say how the weights are organised and what weights in a group share."
+    rubric:
+      - id: point-1
+        criterion: "Explain that the weights are divided into groups, for example blocks within a row."
+        weight: 1
+        required: true
+      - id: point-2
+        criterion: "Explain that weights within a group share their own quantisation settings, such as a scale."
+        weight: 1
+        required: true
+    exemplar: "The weights are partitioned into groups. A group shares a scale that determines its grid spacing."
+  - id: qzm-recall-groups-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: qzm-groups
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Two adjacent blocks of weights have different ranges. Which arrangement lets each block set its own spacing while keeping the same code limits?"
+    options:
+      - id: a
+        text: "Use a separate scale per block with one shared code range."
+        correct: true
+        feedback: "Each block's scale controls its own grid."
+      - id: b
+        text: "Use one matrix-wide scale with one shared code range."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "One scale gives every block the same spacing."
+      - id: c
+        text: "Use one matrix-wide scale with smaller code limits in the smaller block."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Smaller code limits shorten the range, but the grid points stay the same distance apart."
+    solution: "Separate scales let blocks have different grid spacing without changing which integer codes are available."
+  - id: qzm-recall-groups-formula
+    dimension: math
+    type: expression
+    role: recall
+    knowledge_point: qzm-groups
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A nonzero weight group has maximum absolute weight $M$. Write the maximum-magnitude scale for symmetric 4-bit codes from $-7$ to $7$. Type the maximum magnitude as `M`."
+    answer: "M/7"
+    variables: { "M": [0.5, 28] }
+    solution: "The scale is the largest magnitude divided by the largest positive code, $7$."
+  - id: qzm-recall-split-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: qzm-split
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, explain how LLM.int8() selects a feature for FP16 products and what it does with the two paths' contributions."
+    rubric:
+      - id: point-1
+        criterion: "Explain that a feature is selected if any activation in it exceeds the magnitude cutoff."
+        weight: 1
+        required: true
+      - id: point-2
+        criterion: "Explain that the FP16 contribution is added to the rescaled INT8 contribution."
+        weight: 1
+        required: true
+    exemplar: "A feature goes to FP16 if any of its activations exceeds the magnitude cutoff. The layer adds the FP16 products' contribution to the rescaled INT8 result."
+  - id: qzm-recall-split-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: qzm-split
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which change creates two paths with different multiplication formats within one layer calculation?"
+    options:
+      - id: a
+        text: "Route large-magnitude activation features and matching weights to FP16."
+        correct: true
+        feedback: "The remaining features are used in the INT8 products."
+      - id: b
+        text: "Give each small block of weights its own INT8 scale."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Scales change grid spacing; the multiplication format can stay the same."
+      - id: c
+        text: "Calibrate a single INT8 activation grid with representative inputs."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Calibration can choose one grid that is still shared by all the inputs."
+    solution: "The selected features and corresponding weights take the higher-precision path in mixed-precision decomposition."
+  - id: qzm-recall-split-formula
+    dimension: math
+    type: expression
+    role: recall
+    knowledge_point: qzm-split
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "An INT8 dot product of integer codes gives $p$. The activation codes use scale $s$ and the weight codes use scale $t$. Write the recovered contribution using `p`, `s` and `t`. Type `*` for multiplication."
+    answer: "p*s*t"
+    variables: { "p": [-500, 500], "s": [0.01, 3], "t": [0.01, 3] }
+    solution: "Each activation and each weight brings one scale into the product, so multiply the integer sum by both."
+  - id: qzm-review-calibration
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A team chooses activation ranges on a set of prompts during conversion. What should it use to estimate how much accuracy the converter lost?"
+    options:
+      - id: a
+        text: "A different set of prompts given to both the original and converted models."
+        correct: true
+        feedback: "Held-out inputs measure the change on cases that did not guide conversion."
+      - id: b
+        text: "The same conversion prompts given to both the original and converted models."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The range choices were already tuned using those prompts."
+      - id: c
+        text: "A different set of prompts for each of the original and converted models."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Different prompts can hide the effect of conversion behind differences in prompt difficulty."
+    solution: "Hold the evaluation inputs fixed across models and separate from the samples used to set the ranges."
+  - id: qzm-review-threshold
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A model currently routes an activation feature to FP16 if any magnitude exceeds $12$. To reduce the number of high-precision features on the same input, the team is trying cutoffs of $8$ and $20$. Which could reduce the number, and what risk should the team check?"
+    options:
+      - id: a
+        text: "Cutoff $20$ could leave large values on the INT8 grid and make its spacing wider."
+        correct: true
+        feedback: "Raising the threshold can leave more features on the INT8 path."
+      - id: b
+        text: "Cutoff $8$ could leave large values on the INT8 grid and make its spacing wider."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Lowering the cutoff makes it easier to qualify for FP16."
+      - id: c
+        text: "Cutoff $20$ could send more values to FP16 and increase that path's share of work."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The set of magnitudes above the cutoff can only stay the same or shrink."
+    solution: "Raising the cutoff can keep more features on the INT8 path, where unusually large values can widen its grid."
+  - id: qzm-review-group-loss
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A text classifier stores two groups of weights, $(-7,2)$ and $(-3.5,1.25)$. It uses maximum-magnitude scales with symmetric 4-bit codes. It rounds ties to even. What is the absolute error in the recovered weight $1.25$?"
+    answer: 0.25
+    tolerance: { abs: 0.000001 }
+    solution: "The second group's scale is $3.5/7=0.5$. Dividing by the scale gives $2.5$, which rounds to $2$, so the recovered weight is $1$."
+  - id: qzm-review-output
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A classifier layer separates a high-precision contribution of $-3$ from a second path. The second path multiplies integer codes and sums them to $120$. All activations in that path use scale $0.5$, and all weights in it use scale $0.1$. What output does the layer return after recovering the INT8 contribution and combining the paths?"
+    answer: 3
+    tolerance: { abs: 0.000001 }
+    solution: "The recovered contribution is $120\\cdot 0.5\\cdot 0.1=6$. Adding the other contribution gives $6+(-3)=3$."
+  - id: qzm-review-zero
+    dimension: implementation
+    type: code_read
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A text model's weight reader stores a scale for each group. What value does the code print for this group?"
+    code: |
+      weights = [0, 0, 0, 0]
+      largest = max(abs(w) for w in weights)
+      scale = largest / 7 if largest else 1
+      print(scale)
+    answer: 1
+    tolerance: { abs: 0.000001 }
+    solution: "The maximum magnitude is zero, so the reader uses the fallback scale $1$."
+  - id: qzm-review-feature
+    dimension: implementation
+    type: code_read
+    role: review
+    difficulty: 3
+    est_minutes: 2
+    prompt: "Each inner list is one input row to a layer. This code counts how many activations are routed to FP16. What does it print?"
+    code: |
+      rows = [[1, 4, 2], [-9, 3, 1], [0, -8, 3]]
+      cutoff = 7
+      columns = [j for j in range(len(rows[0]))
+                 if any(abs(row[j]) > cutoff for row in rows)]
+      print(len(rows) * len(columns))
+    answer: 6
+    tolerance: { abs: 0.000001 }
+    solution: "The first and second columns cross the cutoff. Both columns go to FP16 in all three rows, so six activations are routed there."
+  - id: qzm-final
+    dimension: conceptual
+    type: explain
+    role: core
+    difficulty: 1
+    est_minutes: 3
+    prompt: "In a few sentences, explain what makes PTQ and QAT different, why a separate scale can help small weights, and how LLM.int8() handles a feature whose activation exceeds the cutoff in magnitude."
+    rubric:
+      - id: point-1
+        criterion: "Explain that PTQ converts a trained model and QAT includes quantisation effects in training predictions."
+        weight: 1
+        required: true
+      - id: point-2
+        criterion: "Explain that a group without a large weight can use a finer scale for its small weights."
+        weight: 1
+        required: true
+      - id: point-3
+        criterion: "Explain that the outlier feature and its corresponding weights use FP16 products, whose contribution is added to the rescaled INT8 contribution."
+        weight: 1
+        required: true
+    exemplar: "PTQ converts a trained model without another training phase. QAT lets rounding affect predictions while the model learns. A group with a smaller largest magnitude can use a finer scale, so small weights outside an outlier's group are represented more closely. LLM.int8() uses FP16 products for the selected feature and its matching weights, then adds their contribution to the rescaled INT8 result."
