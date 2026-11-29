@@ -219,7 +219,8 @@ knowledge_points:
 final: cv-explain-workflow
 summary: |
   - In $k$-fold cross-validation, each fold is held out once. Every round fits a fresh model on the other folds.
-  - The cross-validation error is the average of the validation errors. Leave-one-out gives each example its own fold.
+  - The cross-validation error is the average of the fold errors $E_1$ through $E_k$, so $\mathrm{CV}(k) = (E_1 + E_2 + \cdots + E_k)/k$.
+  - Leave-one-out cross-validation gives each example its own fold.
   - Use the same folds and error measure to compare candidates. Fit the chosen candidate again on all the examples in the folds and score it on the separate test set.
 
   **Next:** Try predicting a new build's duration from past builds with similar numbers of changed files. Cross-validation can help decide how many past builds to use for each prediction.
