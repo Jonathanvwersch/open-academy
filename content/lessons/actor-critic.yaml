@@ -41,13 +41,14 @@ knowledge_points:
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 156" aria-label="The critic predicts a return of 4 while the assistant is awaiting a test. Testing the changed function reveals a failure and earns reward 2. The critic predicts 8 from the resulting state. Add half of 8 to 2 and compare with 4.">
+      <rect width="360" height="156" rx="8" fill="#d4d4d4"/>
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#171717">
-      <rect x="6" y="16" width="110" height="62" rx="6" fill="#d4d4d4" fill-opacity="0.18" stroke="#d4d4d4"/>
-      <rect x="244" y="16" width="110" height="62" rx="6" fill="#d4d4d4" fill-opacity="0.18" stroke="#d4d4d4"/>
-      <text x="61" y="40">Awaiting test</text><text x="61" y="62" fill="#3b82f6">Value 4</text>
-      <text x="299" y="40">Failure found</text><text x="299" y="62" fill="#3b82f6">Value 8</text>
-      <path d="M116 56 H244" stroke="#f59e0b" stroke-width="2"/>
-      <path d="M244 56 l-9 -5 v10 Z" fill="#f59e0b"/>
+      <rect x="6" y="16" width="110" height="62" rx="6" fill="#d4d4d4" stroke="#737373"/>
+      <rect x="244" y="16" width="110" height="62" rx="6" fill="#d4d4d4" stroke="#737373"/>
+      <text x="61" y="40">Awaiting test</text><text x="61" y="62">Value 4</text>
+      <text x="299" y="40">Failure found</text><text x="299" y="62">Value 8</text>
+      <path d="M116 56 H244" stroke="#737373" stroke-width="2"/>
+      <path d="M244 56 l-9 -5 v10 Z" fill="#737373"/>
       <text x="180" y="43">Reward 2</text>
       <text x="180" y="111">One-step return: 2 + 0.5 × 8</text>
       <text x="180" y="140">Subtract the starting value of 4.</text>
@@ -109,10 +110,11 @@ knowledge_points:
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 112" aria-label="For the example's positive log-probability slope, a negative TD error moves left, a zero TD error stays at the old parameter, and a positive TD error moves right.">
+      <rect width="360" height="112" rx="8" fill="#d4d4d4"/>
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#171717">
-      <path d="M30 46 H330" stroke="#d4d4d4" stroke-width="2"/>
-      <path d="M180 46 H74 M180 46 H286" stroke="#f59e0b" stroke-width="3"/>
-      <path d="M74 46 l10 -5 v10 Z M286 46 l-10 -5 v10 Z" fill="#f59e0b"/>
+      <path d="M30 46 H330" stroke="#737373" stroke-width="2"/>
+      <path d="M180 46 H74 M180 46 H286" stroke="#171717" stroke-width="3"/>
+      <path d="M74 46 l10 -5 v10 Z M286 46 l-10 -5 v10 Z" fill="#171717"/>
       <circle cx="180" cy="46" r="5" fill="#171717"/>
       <text x="180" y="25">Old parameter</text>
       <text x="74" y="77" font-size="13">Negative TD error</text><text x="180" y="77" font-size="13">Zero TD error</text><text x="286" y="77" font-size="13">Positive TD error</text>
@@ -164,13 +166,14 @@ knowledge_points:
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 128" aria-label="Both updates use the TD error of 2. The critic scales it by its rate. The actor scales it by its rate, the episode weight and the slope.">
+      <rect width="360" height="128" rx="8" fill="#d4d4d4"/>
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" text-anchor="middle" fill="#171717">
-      <rect x="71" y="6" width="218" height="32" rx="6" fill="#d4d4d4" fill-opacity="0.18" stroke="#d4d4d4"/>
+      <rect x="71" y="6" width="218" height="32" rx="6" fill="#d4d4d4" stroke="#737373"/>
       <text x="180" y="27">TD error from old values: 2</text>
       <path d="M180 38 V55 H87 V77 M180 55 H273 V77" stroke="#737373" stroke-width="2" fill="#737373" fill-opacity="0"/>
       <path d="M87 78 l-5 -8 h10 Z M273 78 l-5 -8 h10 Z" fill="#737373"/>
-      <rect x="5" y="78" width="164" height="43" rx="6" fill="#d4d4d4" fill-opacity="0.18" stroke="#3b82f6"/>
-      <rect x="191" y="78" width="164" height="43" rx="6" fill="#d4d4d4" fill-opacity="0.18" stroke="#f59e0b"/>
+      <rect x="5" y="78" width="164" height="43" rx="6" fill="#d4d4d4" stroke="#737373"/>
+      <rect x="191" y="78" width="164" height="43" rx="6" fill="#d4d4d4" stroke="#737373"/>
       <text x="87" y="95">Critic: multiply by</text><text x="87" y="112">its learning rate</text>
       <text x="273" y="95">Actor: multiply by rate,</text><text x="273" y="112">weight and slope</text>
       </g>
