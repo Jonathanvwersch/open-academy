@@ -15,8 +15,10 @@ units:
       - determinants
       - inverses-linear-systems
       - rank-span
+      - change-of-basis
       - orthogonality-projections
       - eigen-svd
+      - positive-definite
   - title: Calculus
     project: gradient-check
     intro: "Derivatives, partial derivatives, the chain rule and gradients: the tools that tell a model which way to change."
@@ -27,6 +29,9 @@ units:
       - partial-derivatives
       - chain-rule
       - gradients
+      - jacobians
+      - taylor-approximation
+      - convex-optimization
   - title: Probability and statistics
     intro: "Probability, the Gaussian, statistics, maximum likelihood and information theory: the language of uncertainty that losses are built on."
     project: gaussian-mle
@@ -38,3 +43,11 @@ units:
       - gaussian-distribution
       - maximum-likelihood
       - information-theory
+  - title: Probability
+    intro: "Extend the probability toolkit with common distributions, covariance and Bayesian updating."
+    papers:
+      - shannon-1948
+    concepts:
+      - bayes-rule
+      - common-distributions
+      - covariance

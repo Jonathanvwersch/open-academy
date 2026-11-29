@@ -18,7 +18,7 @@ units:
       - autodiff
       - pytorch-basics
   - title: Deep learning practice
-    intro: "Training deep networks that work: minibatches and Adam, initialisation and normalisation, overfitting and regularisation, debugging and fair experiments, then convolutional networks and autoencoders for images."
+    intro: "Training deep networks that work: minibatches and Adam, initialisation and normalisation, debugging and fair experiments, then convolutional networks and autoencoders for images."
     project: image-classifier
     papers:
       - adam
@@ -29,11 +29,25 @@ units:
       - sgd-minibatch
       - momentum-adam
       - weight-init-normalization
-      - overfitting
-      - regularization
-      - generalization
       - debugging-training
       - experimental-design
       - images-as-tensors
       - convolutions
+      - residual-connections
       - autoencoders
+  - title: Sequence models
+    intro: "Model ordered data by carrying state across time, then learn how gates help recurrent networks retain useful information."
+    papers:
+      - baydin-autodiff-survey
+    concepts:
+      - rnns
+      - lstm-gru
+  - title: Representations and generative models
+    intro: "Learn representations from data and explore models that generate new examples."
+    papers:
+      - pytorch-paper
+    concepts:
+      - contrastive-learning
+      - vaes
+      - gans
+      - diffusion-models

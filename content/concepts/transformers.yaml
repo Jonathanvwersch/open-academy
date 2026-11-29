@@ -209,3 +209,143 @@ concepts:
         [{ text: "Describe the stages of an LLM training pipeline", dimension: conceptual }],
       status: authored,
     }
+  - {
+      id: encoder-decoder,
+      title: "Encoders, decoders and cross-attention (BERT, GPT, T5)",
+      description: "Comparing encoder, decoder and encoder–decoder language models and their attention patterns.",
+      difficulty: 3,
+      est_minutes: 30,
+      goal_weight: 2,
+      dimensions: [conceptual, implementation],
+      prereqs: [{ id: transformer-block }, { id: causal-masking }],
+      objectives:
+        [
+          {
+            text: "Choose an encoder, decoder or encoder–decoder design for a task",
+            dimension: conceptual,
+          },
+        ],
+      status: stub,
+    }
+  - {
+      id: perplexity,
+      title: "Perplexity and held-out evaluation",
+      description: "Evaluating next-token predictions with held-out likelihood and perplexity.",
+      difficulty: 3,
+      est_minutes: 25,
+      goal_weight: 2,
+      dimensions: [conceptual, math],
+      prereqs: [{ id: autoregressive-lm }, { id: information-theory }],
+      objectives:
+        [{ text: "Calculate perplexity from held-out token probabilities", dimension: math }],
+      status: stub,
+    }
+  - {
+      id: distributed-training,
+      title: "Training at scale: memory and parallelism",
+      description: "Distributing model training across devices while managing memory and communication.",
+      difficulty: 4,
+      est_minutes: 35,
+      goal_weight: 2,
+      dimensions: [conceptual, implementation],
+      prereqs: [{ id: pretraining }, { id: momentum-adam }],
+      objectives:
+        [
+          {
+            text: "Compare data, tensor and pipeline parallelism by what each partitions",
+            dimension: conceptual,
+          },
+        ],
+      status: stub,
+    }
+  - {
+      id: prompting,
+      title: "Prompting and in-context learning",
+      description: "Steering a pretrained model with instructions and examples in its context.",
+      difficulty: 2,
+      est_minutes: 25,
+      goal_weight: 2,
+      dimensions: [conceptual, implementation, transfer],
+      prereqs: [{ id: autoregressive-lm }, { id: pretraining }],
+      objectives:
+        [
+          {
+            text: "Design a prompt that uses examples to communicate a task and output format",
+            dimension: implementation,
+          },
+        ],
+      status: stub,
+    }
+  - {
+      id: retrieval-augmented-generation,
+      title: "Retrieval-augmented generation",
+      description: "Grounding a generated response in relevant passages retrieved from an external collection.",
+      difficulty: 3,
+      est_minutes: 30,
+      goal_weight: 2,
+      dimensions: [conceptual, implementation, transfer],
+      prereqs: [{ id: embeddings }, { id: prompting }],
+      objectives:
+        [
+          {
+            text: "Trace a question through retrieval, context construction and generation",
+            dimension: conceptual,
+          },
+        ],
+      status: stub,
+    }
+  - {
+      id: tool-use-agents,
+      title: "Tool use and agents",
+      description: "Connecting model decisions to tools through structured actions and observations.",
+      difficulty: 3,
+      est_minutes: 30,
+      goal_weight: 2,
+      dimensions: [conceptual, implementation, transfer],
+      prereqs: [{ id: prompting }, { id: sft }],
+      objectives:
+        [
+          {
+            text: "Trace an agent turn from tool selection through observation to response",
+            dimension: conceptual,
+          },
+        ],
+      status: stub,
+    }
+  - {
+      id: test-time-reasoning,
+      title: "Test-time reasoning (chain of thought, self-consistency, more compute at inference)",
+      description: "Using extra inference-time computation to improve a model's answer to a problem.",
+      difficulty: 3,
+      est_minutes: 30,
+      goal_weight: 2,
+      dimensions: [conceptual, implementation, transfer],
+      prereqs: [{ id: prompting }, { id: rl-verifiable-rewards }],
+      objectives:
+        [
+          {
+            text: "Compare chain of thought and self-consistency as test-time strategies",
+            dimension: conceptual,
+          },
+        ],
+      status: stub,
+    }
+  - {
+      id: interpretability,
+      supplemental: true,
+      title: "Interpretability",
+      description: "Investigating how internal representations and attention relate to model behaviour.",
+      difficulty: 4,
+      est_minutes: 30,
+      goal_weight: 2,
+      dimensions: [conceptual, implementation, transfer],
+      prereqs: [{ id: transformer-block }, { id: attention }],
+      objectives:
+        [
+          {
+            text: "Describe one method for probing internal model representations",
+            dimension: conceptual,
+          },
+        ],
+      status: stub,
+    }

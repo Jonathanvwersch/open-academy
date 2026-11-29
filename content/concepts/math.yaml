@@ -309,3 +309,97 @@ concepts:
       - { text: "Find the eigenvalues of a 2×2 matrix", dimension: math }
       - { text: "Explain SVD as rotate, stretch, rotate", dimension: conceptual }
     status: authored
+  - id: change-of-basis
+    title: Basis and change of basis
+    description: Expressing the same vector with coordinates in different bases.
+    difficulty: 3
+    est_minutes: 25
+    goal_weight: 2
+    dimensions: [conceptual, math]
+    prereqs: [{ id: rank-span }]
+    objectives: [{ text: "Change a vector's coordinates between two bases", dimension: math }]
+    status: stub
+  - id: positive-definite
+    title: Symmetric and positive (semi)definite matrices
+    description: Recognising matrix properties through symmetry, quadratic forms and eigenvalues.
+    difficulty: 3
+    est_minutes: 30
+    goal_weight: 2
+    dimensions: [conceptual, math]
+    prereqs: [{ id: eigen-svd }]
+    objectives:
+      [
+        {
+          text: "Classify a symmetric matrix using its quadratic form and eigenvalues",
+          dimension: math,
+        },
+      ]
+    status: stub
+  - id: jacobians
+    title: Jacobians and the matrix chain rule
+    description: Using Jacobian matrices to differentiate vector-valued functions and compositions.
+    difficulty: 4
+    est_minutes: 35
+    goal_weight: 2
+    dimensions: [conceptual, math]
+    prereqs: [{ id: chain-rule }, { id: gradients }, { id: matrices }]
+    objectives: [{ text: "Compute a Jacobian and apply the matrix chain rule", dimension: math }]
+    status: stub
+  - id: taylor-approximation
+    title: Linear and quadratic approximation (Taylor)
+    description: Approximating a smooth function near a point with its derivatives.
+    difficulty: 3
+    est_minutes: 25
+    goal_weight: 2
+    dimensions: [conceptual, math]
+    prereqs: [{ id: derivatives }, { id: gradients }]
+    objectives: [{ text: "Build a first- or second-order Taylor approximation", dimension: math }]
+    status: stub
+  - id: convex-optimization
+    title: Convexity and constrained optimisation (Lagrange multipliers)
+    description: Using convexity and constraints to reason about optimisation solutions.
+    difficulty: 4
+    est_minutes: 35
+    goal_weight: 2
+    dimensions: [conceptual, math]
+    prereqs: [{ id: gradients }, { id: taylor-approximation }]
+    objectives:
+      [{ text: "Apply a Lagrange multiplier condition to a constrained optimum", dimension: math }]
+    status: stub
+  - id: bayes-rule
+    title: Joint, marginal and conditional distributions; Bayes' rule
+    description: Relating joint, marginal and conditional probabilities to update beliefs.
+    difficulty: 2
+    est_minutes: 25
+    goal_weight: 2
+    dimensions: [conceptual, math]
+    prereqs: [{ id: probability-basics }]
+    objectives: [{ text: "Use Bayes' rule to calculate a posterior probability", dimension: math }]
+    status: stub
+  - id: common-distributions
+    title: Common distributions (Bernoulli, binomial, categorical, uniform, Poisson, exponential)
+    description: Comparing Bernoulli, binomial, categorical, uniform, Poisson and exponential models.
+    difficulty: 3
+    est_minutes: 30
+    goal_weight: 2
+    dimensions: [conceptual, math]
+    prereqs: [{ id: probability-basics }, { id: descriptive-statistics }]
+    objectives:
+      [{ text: "Choose and calculate probabilities for a common distribution", dimension: math }]
+    status: stub
+  - id: covariance
+    title: Covariance, correlation and the covariance matrix
+    description: Measuring how variables vary together with covariance and correlation.
+    difficulty: 3
+    est_minutes: 25
+    goal_weight: 2
+    dimensions: [conceptual, math]
+    prereqs: [{ id: descriptive-statistics }, { id: matrices }]
+    objectives:
+      [
+        {
+          text: "Calculate covariance and interpret entries in a covariance matrix",
+          dimension: math,
+        },
+      ]
+    status: stub

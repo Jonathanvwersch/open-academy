@@ -234,7 +234,6 @@ concepts:
     status: authored
   - {
       id: autoencoders,
-      supplemental: true,
       title: "Autoencoders and latent representations",
       description: "Compressing an input into a short latent vector and reconstructing it; the latent space that world models and policies predict in.",
       difficulty: 3,
@@ -262,3 +261,122 @@ concepts:
         ],
       status: authored,
     }
+  - id: residual-connections
+    title: Residual connections
+    description: Learning a residual correction through a skip connection in a deep network.
+    difficulty: 3
+    est_minutes: 25
+    goal_weight: 2
+    dimensions: [conceptual, implementation]
+    prereqs:
+      [
+        { id: backpropagation },
+        { id: weight-init-normalization },
+        { id: convolutions, strength: soft },
+      ]
+    objectives:
+      [
+        {
+          text: "Explain how an identity skip connection changes a layer's input and gradient path",
+          dimension: conceptual,
+        },
+      ]
+    status: stub
+  - id: rnns
+    title: Recurrent networks and backprop through time
+    description: Reusing a recurrent state across sequence steps and differentiating through time.
+    difficulty: 3
+    est_minutes: 30
+    goal_weight: 2
+    dimensions: [conceptual, math, implementation]
+    prereqs: [{ id: mlp-forward-pass }, { id: backpropagation }]
+    objectives:
+      [
+        {
+          text: "Trace a recurrent network's state and gradients across a short sequence",
+          dimension: implementation,
+        },
+      ]
+    status: stub
+  - id: lstm-gru
+    title: Vanishing gradients, LSTMs and GRUs
+    description: How gated recurrent units preserve useful information over long sequences.
+    difficulty: 3
+    est_minutes: 30
+    goal_weight: 2
+    dimensions: [conceptual, math, implementation]
+    prereqs: [{ id: rnns }]
+    objectives:
+      [{ text: "Explain how an LSTM or GRU gate controls information flow", dimension: conceptual }]
+    status: stub
+  - id: contrastive-learning
+    title: Contrastive and self-supervised learning
+    description: Learning representations by bringing related views together and separating negatives.
+    difficulty: 3
+    est_minutes: 30
+    goal_weight: 2
+    dimensions: [conceptual, implementation, transfer]
+    prereqs: [{ id: autoencoders }, { id: dot-product }, { id: classification-softmax }]
+    objectives:
+      [
+        {
+          text: "Explain how positive and negative pairs shape a contrastive objective",
+          dimension: conceptual,
+        },
+      ]
+    status: stub
+  - id: vaes
+    title: Variational autoencoders
+    description: Learning a probabilistic latent representation with an encoder, decoder and KL term.
+    difficulty: 4
+    est_minutes: 35
+    goal_weight: 2
+    dimensions: [conceptual, math, implementation]
+    prereqs:
+      [
+        { id: autoencoders },
+        { id: maximum-likelihood },
+        { id: information-theory },
+        { id: gaussian-distribution },
+      ]
+    objectives:
+      [
+        {
+          text: "Explain the reconstruction and KL terms in a variational autoencoder",
+          dimension: conceptual,
+        },
+      ]
+    status: stub
+  - id: gans
+    supplemental: true
+    title: Generative adversarial networks
+    description: Training a generator and discriminator in an adversarial game.
+    difficulty: 3
+    est_minutes: 30
+    goal_weight: 2
+    dimensions: [conceptual, math, implementation]
+    prereqs: [{ id: mlp-forward-pass }, { id: logistic-regression }, { id: backpropagation }]
+    objectives:
+      [
+        {
+          text: "Describe the competing objectives of a GAN's generator and discriminator",
+          dimension: conceptual,
+        },
+      ]
+    status: stub
+  - id: diffusion-models
+    title: Diffusion models
+    description: Learning to reverse a gradual noising process to generate data.
+    difficulty: 4
+    est_minutes: 35
+    goal_weight: 2
+    dimensions: [conceptual, math, implementation]
+    prereqs: [{ id: vaes }, { id: gaussian-distribution }]
+    objectives:
+      [
+        {
+          text: "Explain the forward noising and learned reverse process of a diffusion model",
+          dimension: conceptual,
+        },
+      ]
+    status: stub

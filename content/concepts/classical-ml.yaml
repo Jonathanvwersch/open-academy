@@ -197,3 +197,197 @@ concepts:
     objectives:
       - { text: "Compute precision and recall from a confusion matrix", dimension: math }
     status: authored
+  - id: normal-equations
+    title: Closed-form least squares (normal equations)
+    description: Solving linear regression directly with the normal equations.
+    difficulty: 3
+    est_minutes: 30
+    goal_weight: 2
+    dimensions: [conceptual, math]
+    prereqs: [{ id: linear-regression }, { id: inverses-linear-systems }, { id: gradients }]
+    objectives:
+      [{ text: "Derive and apply the normal equations for least squares", dimension: math }]
+    status: stub
+  - id: feature-engineering
+    title: "Features: scaling, one-hot encoding, polynomial features"
+    description: Transforming raw columns into useful model inputs.
+    difficulty: 2
+    est_minutes: 25
+    goal_weight: 2
+    dimensions: [conceptual, implementation, transfer]
+    prereqs: [{ id: linear-regression }, { id: gradient-descent }]
+    objectives:
+      [
+        {
+          text: "Choose and apply scaling, encoding or polynomial features for a task",
+          dimension: implementation,
+        },
+      ]
+    status: stub
+  - id: naive-bayes
+    title: Naive Bayes
+    description: Classifying with Bayes' rule and a conditional-independence assumption.
+    difficulty: 3
+    est_minutes: 30
+    goal_weight: 2
+    dimensions: [conceptual, math, implementation]
+    prereqs: [{ id: bayes-rule }, { id: logistic-regression, strength: soft }]
+    objectives:
+      [{ text: "Compute a Naive Bayes classification from feature likelihoods", dimension: math }]
+    status: stub
+  - id: bias-variance
+    title: Bias–variance trade-off
+    description: Understanding how model complexity changes error on new data.
+    difficulty: 3
+    est_minutes: 25
+    goal_weight: 2
+    dimensions: [conceptual, math, transfer]
+    prereqs: [{ id: overfitting }, { id: descriptive-statistics }]
+    objectives:
+      [
+        {
+          text: "Explain how bias and variance contribute to prediction error",
+          dimension: conceptual,
+        },
+      ]
+    status: stub
+  - id: cross-validation
+    title: Cross-validation
+    description: Estimating generalisation while selecting models with repeated data splits.
+    difficulty: 2
+    est_minutes: 25
+    goal_weight: 2
+    dimensions: [conceptual, implementation]
+    prereqs: [{ id: train-test-split }, { id: overfitting }]
+    objectives:
+      [
+        {
+          text: "Use a cross-validation split to compare candidate models",
+          dimension: implementation,
+        },
+      ]
+    status: stub
+  - id: knn
+    title: k-nearest neighbours
+    description: Predicting from nearby training examples under a chosen distance.
+    difficulty: 2
+    est_minutes: 25
+    goal_weight: 2
+    dimensions: [conceptual, math, implementation]
+    prereqs: [{ id: vectors }, { id: supervised-learning }, { id: train-test-split }]
+    objectives:
+      [
+        {
+          text: "Make a k-nearest-neighbours prediction and explain the role of k",
+          dimension: conceptual,
+        },
+      ]
+    status: stub
+  - id: decision-trees
+    title: Decision trees
+    description: Building interpretable prediction rules by splitting on informative features.
+    difficulty: 2
+    est_minutes: 30
+    goal_weight: 2
+    dimensions: [conceptual, implementation]
+    prereqs: [{ id: supervised-learning }, { id: information-theory }]
+    objectives:
+      [
+        {
+          text: "Choose an information-based split and trace a tree prediction",
+          dimension: implementation,
+        },
+      ]
+    status: stub
+  - id: ensembles
+    title: Bagging, random forests and boosting
+    description: Combining models to improve accuracy and control variance.
+    difficulty: 3
+    est_minutes: 30
+    goal_weight: 2
+    dimensions: [conceptual, implementation, transfer]
+    prereqs: [{ id: decision-trees }, { id: bias-variance }]
+    objectives:
+      [
+        {
+          text: "Distinguish bagging, random forests and boosting by how they combine models",
+          dimension: conceptual,
+        },
+      ]
+    status: stub
+  - id: svm
+    title: Support vector machines
+    description: Finding a separating boundary with a maximum margin.
+    difficulty: 3
+    est_minutes: 30
+    goal_weight: 2
+    dimensions: [conceptual, math]
+    prereqs: [{ id: logistic-regression }, { id: convex-optimization }]
+    objectives:
+      [
+        {
+          text: "Explain how support vectors determine a maximum-margin boundary",
+          dimension: conceptual,
+        },
+      ]
+    status: stub
+  - id: kernels
+    title: Kernels
+    description: Comparing examples through inner products in an implicit feature space.
+    difficulty: 3
+    est_minutes: 25
+    goal_weight: 2
+    dimensions: [conceptual, math]
+    prereqs: [{ id: svm }]
+    objectives:
+      [
+        {
+          text: "Use a kernel to express a nonlinear similarity without explicit features",
+          dimension: conceptual,
+        },
+      ]
+    status: stub
+  - id: k-means
+    title: k-means clustering
+    description: Partitioning unlabelled examples into clusters by alternating assignments and centres.
+    difficulty: 2
+    est_minutes: 30
+    goal_weight: 2
+    dimensions: [conceptual, math, implementation]
+    prereqs: [{ id: vectors }, { id: what-is-ml }]
+    objectives: [{ text: "Perform one assignment-and-update step of k-means", dimension: math }]
+    status: stub
+  - id: pca
+    title: Principal component analysis
+    description: Finding orthogonal directions that capture the most variation in data.
+    difficulty: 3
+    est_minutes: 30
+    goal_weight: 2
+    dimensions: [conceptual, math, implementation]
+    prereqs: [{ id: eigen-svd }, { id: covariance }]
+    objectives:
+      [{ text: "Project centred data onto its leading principal components", dimension: math }]
+    status: stub
+  - id: gaussian-mixtures
+    supplemental: true
+    title: Gaussian mixtures and EM
+    description: Modelling clusters as Gaussian components and fitting them with expectation–maximisation.
+    difficulty: 4
+    est_minutes: 35
+    goal_weight: 2
+    dimensions: [conceptual, math, implementation]
+    prereqs:
+      [
+        { id: k-means },
+        { id: gaussian-distribution },
+        { id: maximum-likelihood },
+        { id: bayes-rule },
+      ]
+    objectives:
+      [
+        {
+          text: "Describe the expectation and maximisation steps for a Gaussian mixture",
+          dimension: conceptual,
+        },
+      ]
+    status: stub
