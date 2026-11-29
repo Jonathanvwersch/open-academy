@@ -1090,10 +1090,10 @@ exercises:
         category: incorrect_reasoning
         feedback: "The line model misses by 20 on each validation house. The memoriser misses by more because it can only copy stored prices."
       - id: c
-        text: "Test error uses a different loss from training error, so the two rankings are not comparable at all."
+        text: "Validation error uses a different loss from training error, so the two rankings aren't comparable."
         correct: false
         category: misunderstood_definition
-        feedback: "Both are the same average squared error; only the houses they are computed on differ."
+        feedback: "Training and validation both use mean squared error, calculated on different houses."
       - id: d
         text: "Two validation houses are too few to average, so the difference is a rounding effect."
         correct: false
