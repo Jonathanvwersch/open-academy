@@ -5,7 +5,7 @@ recap:
   - concept: probability-basics
     text: A random variable $X$ assigns a number to each possible outcome. Its expected value $E[X]$ is its probability-weighted average. Independent events multiply, $P(A\text{ and }B)=P(A)P(B)$.
   - concept: descriptive-statistics
-    text: Sample variance measures spread in data by averaging squared distances from the mean, and standard deviation is its square root.
+    text: Sample variance measures spread in data by summing squared distances from the mean and dividing by $n-1$, and standard deviation is its square root.
 where_this_fits: |
   ### What are common probability distributions?
 
