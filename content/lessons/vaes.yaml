@@ -97,11 +97,11 @@ knowledge_points:
     explain: |
       ### The evidence lower bound
 
-      The **evidence lower bound**, or **ELBO**, is a training score that can never exceed the model's log-likelihood for the observed input. Here **evidence** means the marginal likelihood $p(x)$. Optimising the ELBO raises a floor on $\ln p(x)$. The gap can change during training, so the ELBO alone doesn't tell us how much $\ln p(x)$ changed.
+      The **evidence lower bound**, or **ELBO**, is a training score that can never exceed $\ln p(x)$. Here **evidence** means the marginal likelihood $p(x)$. Raising the ELBO raises a floor on $\ln p(x)$. The gap between them can change during training.
 
-      The **reconstruction term** is the average decoder log score for the observed image when codes come from the encoder. For each code, read off the decoder likelihood of the image you started with and take its natural log. In the toy model, a stripe scores $\ln(3/4)$ at code $b$. For discrete codes the exact average weights each log score by the encoder's probability of that code. Later we'll estimate this average by drawing codes.
+      The **reconstruction term** averages the decoder's log-likelihood for the observed image over codes from the encoder. In the toy model a stripe scores $\ln(3/4)$ at code $b$. The exact average weights each code's score by its encoder probability.
 
-      The **KL term** subtracts a penalty when the encoder's distribution differs from the prior. This discourages the encoder from relying only on codes that would rarely be drawn when generating a fresh image.
+      The **KL term** penalises a difference between the encoder and prior. It discourages relying on codes that generation would rarely use.
 
       Write the whole bound as $\mathcal L(x)$. The $\mathbb E$ means an average. The subscript $z\sim q(z\mid x)$ says which distribution supplies the codes for that average.
 
@@ -124,7 +124,7 @@ knowledge_points:
       3. Average over $z$ from the encoder. The first two logs average to the KL to the prior. The next log averages to the reconstruction term with a minus sign. The image stays fixed, so $\ln p(x)$ comes out of the average. This leaves the log-likelihood minus the ELBO. Rearrange to get
          $$\ln p(x)=\mathcal L(x)+\mathrm{KL}(q(z\mid x)\Vert p(z\mid x))$$
 
-      The KL to the true posterior is nonnegative. The bound reaches $\ln p(x)$ when the encoder distribution matches the true posterior and this KL is zero.
+      This KL is nonnegative. When the encoder matches the true posterior, the KL is zero and the bound reaches $\ln p(x)$.
     worked: |
       Let's compare two settings of a VAE that uses a continuous code for its images. For the same stripe, suppose setting A gives an average decoder log score of $-2$ and setting B gives $-3$. Their encoder distributions differ from the prior by KL penalties of $3$ and $1$, respectively.
 
