@@ -6,13 +6,11 @@ import {
   canBringPrerequisiteDueNow,
 } from '../lessons/prerequisite-review.js';
 import { updateActivityAndAdvance } from '../planner/activity-advance.js';
+import { adjustedMinutesForLearnerPace } from '../planner/minute-budget.js';
+import { buildReviewActivityForConcept } from '../planner/review-candidates.js';
+import { interleaveReviewExercises } from '../planner/review-compression.js';
 import { reviewActivityReason } from '../planner/review-topics.js';
-import {
-  adjustedMinutesForLearnerPace,
-  buildReviewActivityForConcept,
-  interleaveReviewExercises,
-  type SchedulerState,
-} from '../planner/scheduler.js';
+import type { SchedulerState } from '../planner/types.js';
 import type { Attempt } from '../store/core-store.js';
 import type { FlowStore } from '../store/flow-store.js';
 import type { PlacementReviewStore } from '../store/placement-review-store.js';

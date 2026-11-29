@@ -13,13 +13,9 @@ import {
   startOfNextCalendarDay,
 } from '../memory/fsrs.js';
 import { initialMastery } from '../memory/types.js';
-import {
-  explainReviewSelection,
-  explainReviewSelectionForReplan,
-  type PlannedActivity,
-  SCHEDULER_CONFIG,
-  type SchedulerState,
-} from '../planner/scheduler.js';
+import { SCHEDULER_CONFIG } from '../planner/config.js';
+import { explainReviewSelection, explainReviewSelectionForReplan } from '../planner/scheduler.js';
+import type { PlannedActivity, SchedulerState } from '../planner/types.js';
 import { processActivity } from './activity-actions.js';
 import type { AuditReviewCardInsert, SimulatorAudit, SimulatorFixtures } from './audit.js';
 import { answerForProfile, decisionRandom, recordOutcome } from './decisions.js';

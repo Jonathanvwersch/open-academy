@@ -1,7 +1,7 @@
 import { courseFoundationIds } from '../graph/prerequisites.js';
+import { isLearnableConcept } from '../planner/course-context.js';
 import { courseTopicAttribution, type ProjectionCourse } from '../planner/finish-projection.js';
-import type { PlannedActivity } from '../planner/scheduler.js';
-import { isLearnableConcept } from '../planner/scheduler.js';
+import type { PlannedActivity } from '../planner/types.js';
 import type { Activity } from '../store/session-store.js';
 import { orderCourseIdsBySubject } from './course-order.js';
 import type { courseTopicState } from './course-payload.js';

@@ -10,12 +10,10 @@ import { initialMastery } from '../memory/types.js';
 import {
   buildRemedialReviewActivityForConcept,
   buildReviewActivityForConcept,
-  explainReviewSelection,
-  multistepIdOf,
-  planSession,
-  replan,
-  type SchedulerState,
-} from './scheduler.js';
+} from './review-candidates.js';
+import { explainReviewSelection, planSession, replan } from './scheduler.js';
+import type { SchedulerState } from './types.js';
+import { multistepIdOf } from './weekday-multisteps.js';
 
 const fixtureDirectory = fileURLToPath(
   new URL('../../../../tests/fixtures/content', import.meta.url),

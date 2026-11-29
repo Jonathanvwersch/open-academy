@@ -11,15 +11,11 @@ import { localDateKey, sessionKindForDate } from '../progress/xp.js';
 import { quizOffer } from '../quizzes/quiz-offer.js';
 import type { FlowStore } from '../store/flow-store.js';
 import type { Activity, Session } from '../store/session-store.js';
+import { currentLearnerUnit } from './course-context.js';
 import { reviewTopicsForActivity } from './review-topics.js';
-import {
-  currentLearnerUnit,
-  type PlannedActivity,
-  planSession,
-  type SchedulerState,
-  type SessionPreferences,
-  sessionBudget,
-} from './scheduler.js';
+import { planSession } from './scheduler.js';
+import { type SessionPreferences, sessionBudget } from './session-budget.js';
+import type { PlannedActivity, SchedulerState } from './types.js';
 
 interface HomeReads {
   schedulerState(now: Date, content: ContentIndex): Promise<SchedulerState>;

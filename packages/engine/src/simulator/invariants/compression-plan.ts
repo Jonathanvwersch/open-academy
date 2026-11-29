@@ -1,6 +1,6 @@
 import type { ContentIndex } from '../../course/types.js';
 import { isDueToday } from '../../memory/fsrs.js';
-import type { SchedulerState } from '../../planner/scheduler.js';
+import type { SchedulerState } from '../../planner/types.js';
 import type { SimulatorAudit } from '../audit.js';
 import type { ProfileRuntime, SimActivity } from '../runtime-types.js';
 import { isReviewActivity } from '../runtime-types.js';

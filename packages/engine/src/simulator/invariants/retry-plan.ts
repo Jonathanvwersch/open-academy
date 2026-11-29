@@ -1,11 +1,8 @@
 import type { ContentIndex } from '../../course/types.js';
 import { isDueToday } from '../../memory/fsrs.js';
-import {
-  adjustedMinutesForLearnerPace,
-  lessonRetryOverdue,
-  type ReviewSelectionExplanation,
-  type SchedulerState,
-} from '../../planner/scheduler.js';
+import { lessonRetryOverdue } from '../../planner/course-context.js';
+import { adjustedMinutesForLearnerPace } from '../../planner/minute-budget.js';
+import type { ReviewSelectionExplanation, SchedulerState } from '../../planner/types.js';
 import type { SimulationRetryDecisionEvidence } from '../report-types.js';
 import { isReviewActivity, type SimActivity } from '../runtime-types.js';
 import {
