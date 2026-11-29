@@ -958,7 +958,7 @@ exercises:
     prompt: "In one or two sentences, how does changing $k$ affect a k-NN model, and how do we choose $k$?"
     rubric:
       - id: smoothness
-        criterion: "Explain that small $k$ gives a jagged, locally sensitive boundary (with $0$ training error at $k=1$) while very large $k$ over-smooths and loses local patterns."
+        criterion: "Explain that small $k$ gives a jagged, locally sensitive boundary while very large $k$ over-smooths and loses local patterns."
         weight: 1
         required: true
       - id: validation-choice
