@@ -28,10 +28,10 @@ const codePattern = /\.(?:[cm]?js|tsx?)$/;
 const testPattern = /(?:\.test\.|\.spec\.|\/tests\/|^tests\/)/;
 
 export function sourceLineLimitError(lineCount, allowance) {
-  if (lineCount <= 500) return null;
-  if (!allowance) {
-    return `source has ${lineCount} lines; split it below 500 or document an exception`;
-  }
+  if (!allowance)
+    return lineCount <= 500
+      ? null
+      : `source has ${lineCount} lines; split it below 500 or document an exception`;
   if (
     !Number.isInteger(allowance.max) ||
     allowance.max <= 500 ||
@@ -41,6 +41,8 @@ export function sourceLineLimitError(lineCount, allowance) {
   ) {
     return 'line-count exception needs a cap above 500 and a one-line reason';
   }
+  if (lineCount <= 500) return `line cap is stale: drop the entry; source has ${lineCount} lines`;
+  if (lineCount < allowance.max) return `line cap is stale: lower it to ${lineCount}`;
   return lineCount > allowance.max
     ? `source has ${lineCount} lines, above its ${allowance.max}-line cap`
     : null;
@@ -419,7 +421,7 @@ export function checkArchitecture(root = fileURLToPath(new URL('../../', import.
       if (lineCount === undefined) {
         report(file, 'line-count exception does not match a source file');
       } else if (lineCount <= 500) {
-        report(file, `line-count exception is stale; source now has ${lineCount} lines`);
+        report(file, `line cap is stale: drop the entry; source has ${lineCount} lines`);
       }
     }
   }
