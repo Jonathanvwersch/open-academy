@@ -184,7 +184,7 @@ knowledge_points:
     explain: |
       ### Why training alternates
 
-      During training we only have samples, not formulas for $p_{\text{data}}(x)$ and $p_g(x)$, so we cannot plug into $D^*_G(x)$ directly. Training $D$ all the way to convergence after every single generator update would also be far too slow. Instead, the standard GAN training loop (Goodfellow et al., 2014) alternates two phases, using **gradient ascent** (adding $+\eta\nabla$ to increase a score) for $D$ and gradient descent (subtracting $-\eta\nabla$ to decrease a loss) for $G$:
+      During training we only have samples, not formulas for $p_{\text{data}}(x)$ and $p_g(x)$, so we cannot plug into $D^*_G(x)$ directly. Training $D$ all the way to convergence after every single generator update would also be far too slow. Instead, the standard GAN training loop (Goodfellow et al., 2014) alternates two phases, using **gradient ascent** (adding $\eta\nabla$ to increase a score) for $D$ and gradient descent (subtracting $\eta\nabla$ to decrease a loss) for $G$:
 
       1. **Discriminator phase ($k$ steps, with $k=1$ in the original experiments).** Keep $\theta_g$ unchanged, draw $m$ real examples and $m$ noise inputs, and replace $\theta_d$ by stepping uphill on $\hat V(D,G)$ (the same as gradient descent on $-\hat V$):
          $$\theta_d \leftarrow \theta_d + \eta\,\nabla_{\theta_d}\frac{1}{m}\sum_{i=1}^{m}\left[\ln D(x^{(i)}) + \ln(1 - D(G(z^{(i)})))\right].$$
