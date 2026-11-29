@@ -253,7 +253,7 @@ knowledge_points:
       $$
       \begin{aligned}
       \text{length}&=\sqrt{25} &&\text{take the square root}\\
-      &=5\text{ metres} &&\text{work out the root}
+      &=5\text{ pixels} &&\text{work out the root}
       \end{aligned}
       $$
 
@@ -302,7 +302,7 @@ knowledge_points:
 
       The symbol $\sum_{i=1}^{n}$, read "the sum from $i=1$ to $n$", means we add up the term after it for every $i$ from $1$ to $n$. The square root undoes the squaring, so the answer is in pixels.
 
-      Be careful not to add the components instead. For $(3,4)$, that gives the $7$-metre route along the grid.
+      Be careful not to add the components instead. For $(3,4)$, that gives the $7$-pixel route along the grid.
 
       ### The distance between two points
 
@@ -311,7 +311,7 @@ knowledge_points:
       \begin{aligned}
       q-p&=(4-1,\;5-1) &&\text{subtract the coordinates}\\
       &=(3,4) &&\text{find the move}\\
-      \|q-p\|_2&=5\text{ metres} &&\text{use the length above}
+      \|q-p\|_2&=5\text{ pixels} &&\text{use the length above}
       \end{aligned}
       $$
       In general, the **Euclidean distance** between two points is the length of the move that joins them, $\|q-p\|_2$.
@@ -337,7 +337,7 @@ knowledge_points:
       2. **Add the squares.** Their sum is the square of the straight-line length.
          $$9+16=25$$
 
-      3. **Take the square root.** This undoes the squaring and gives a length in metres.
+      3. **Take the square root.** This undoes the squaring and gives a length in pixels.
          $$\|(3,4)\|_2=\sqrt{25}=5$$
 
       4. **Find the move between the two points.** The distance between points is the length of the move that joins them, so we subtract first.
