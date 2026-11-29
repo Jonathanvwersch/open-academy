@@ -26,19 +26,19 @@ knowledge_points:
 
       A browser can take different times to load a page of fixed size $x_0$. Write $y_0$ for one test target and $f(x_0)$ for the **true average target** across tests. Imagine fitting the same way on equally sized training sets. The hat in $\hat f(x_0)$ marks a fitted prediction.
 
-      **Bias** is the mean prediction minus the true average target. Linear regression also uses the word bias for its added constant. The brackets after $\mathbb E$ contain what we average. Here we average predictions across training sets.
+      **Bias** is mean prediction minus true average target. Linear regression also calls its added constant bias. Here $\mathbb E$ averages predictions across training sets.
 
       $$\operatorname{Bias}(\hat f(x_0))=\mathbb E[\hat f(x_0)]-f(x_0).$$
 
-      **Variance** $\operatorname{Var}$ is the long-run average of squared distances from a quantity's mean. For **prediction variance**, that mean is $m=\mathbb E[\hat f(x_0)]$. Divide by the number of possible predictions when they're equally likely. The one-less divisor belongs to sample variance, which estimates this quantity.
+      **Variance** $\operatorname{Var}$ is the average squared distance from a quantity's mean. For **prediction variance**, use $m=\mathbb E[\hat f(x_0)]$. For equally likely outcomes, divide by their count. The one-less divisor belongs to sample variance, which estimates this quantity.
 
       $$\operatorname{Var}(\hat f(x_0))=\mathbb E[(\hat f(x_0)-m)^2].$$
 
       ### Add the three sources of test error
 
-      **Observation noise** $\epsilon$ is $y_0-f(x_0)$, so it averages to zero. Assume it is independent of training. Knowing the training set leaves the chances of noise values unchanged. Assume squared predictions and squared noise have finite averages so the total error is finite. **Irreducible error** is $\operatorname{Var}(\epsilon)$, which remains if we predict $f(x_0)$.
+      **Observation noise** $\epsilon$ is $y_0-f(x_0)$, so it averages to zero. Assume it is independent of training: knowing the training set leaves the chances of noise values unchanged. We assume squared predictions and squared noise have finite averages so the total error is finite. **Irreducible error** is the noise variance $\operatorname{Var}(\epsilon)$, which remains if we predict $f(x_0)$.
 
-      For **expected test mean squared error (MSE)**, average the squared error over fresh training sets and test targets. Weight each pair by its probability. The three-part sum is a **decomposition**.
+      For **expected test mean squared error (MSE)**, fit on a fresh training set and test on a fresh target. Average squared errors, weighting each pair by its probability. The three-part sum is a **decomposition**.
 
       $$\mathbb E[(y_0-\hat f(x_0))^2]=\operatorname{Var}(\hat f(x_0))+[\operatorname{Bias}(\hat f(x_0))]^2+\operatorname{Var}(\epsilon).$$
 
@@ -60,11 +60,11 @@ knowledge_points:
       \mathbb E[(\epsilon-b-d)^2]&=\mathbb E[\epsilon^2]+b^2+\mathbb E[d^2].
       \end{aligned}$$
 
-      The two averages of squares are noise variance and prediction variance.
+      The zero means make these averages of squares the two variances.
 
       ### Compare two predictions of load time
 
-      Two equally likely training sets give predictions of 6 and 10 milliseconds at page size $x_0$. Their mean is 8 milliseconds. The true average target is 10 milliseconds.
+      Fit a model on either of two equally likely sets of page sizes and load times. At $x_0$ it predicts 6 or 10 milliseconds, averaging 8. The true average target is 10 milliseconds.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 124" aria-label="Load time in milliseconds. The equally likely predictions are 6 and 10. Their mean is 8, and the true average target is 10.">
@@ -139,9 +139,9 @@ knowledge_points:
 
       ### Compare fits on held-out pages
 
-      The decomposition shows what can change when we fit on different training sets. In practice we usually have one set. Train both models on it so they see the same examples. Then use enough held-out pages to cover the sizes you expect to see. With only a few pages, one model might win by chance.
+      The decomposition shows what can change when we fit on different training sets. In practice we usually have one set and can't measure the spread across fits directly. Train both models on the same examples. Then use enough held-out pages to cover the sizes you expect to see. With only a few pages, one model might win by chance.
 
-      Choose the model with the lowest validation MSE. That score estimates error on fresh pages for the model you actually fitted. Expected test MSE also averages over models fitted on fresh training sets.
+      For each fit, average its squared errors on the held-out pages to get its validation MSE. Choose the model with the lowest score. That score estimates error on fresh pages for the fit you have. Expected test MSE also averages over fits on fresh training sets.
     worked: |
       Let's compare a straight line with two levels of flexibility for the curves in the sketch. The smooth curve bends a little and the sharply bending curve can respond more to the training data. We've made up the numbers to show how the parts add at one page size. As in the first example, noise variance is 1 for every model. All entries are in squared milliseconds.
 
