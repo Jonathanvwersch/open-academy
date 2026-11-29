@@ -255,7 +255,7 @@ exercises:
       | A | $1/2$ | $1/{{=a}}$ |
       | B | $1/4$ | $1/{{=b}}$ |
     params: { a: { min: 4, max: 10 }, b: { min: 2, max: 5 } }
-    constraints: ["a != 2*b", "2*a != b^2"]
+    constraints: ["a != 2*b", "min(2*a,4*b) != 16", "min(2*a,4*b) != b^2"]
     answer_expr: sqrt(min(2*a,4*b))
     tolerance: { abs: 0.005 }
     solution: The continuation probabilities are $1/{{=2*a}}$ for A and $1/{{=4*b}}$ for B. Taking the square root of each reciprocal gives the lower perplexity of ${{=round(sqrt(min(2*a,4*b)),2)}}$.
