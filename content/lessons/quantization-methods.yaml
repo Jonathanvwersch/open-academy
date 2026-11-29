@@ -205,7 +205,7 @@ knowledge_points:
       4. **Add the two results.** The small feature now contributes to the output.
          $$2540+4=2544.$$
 
-      To find the features for the FP16 path, the code checks a whole column at a time. Here we only have one input row.
+      The Python function below checks one activation column at a time. Python's `any()` returns true as soon as one row has a value whose magnitude exceeds the cutoff in that column. Here we only have one input row.
 
       ```python
       def outlier_columns(rows, cutoff):
