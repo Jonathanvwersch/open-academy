@@ -314,7 +314,7 @@ knowledge_points:
 
       ### Does bootstrapping converge?
 
-      Learning a guess from another guess sounds risky, yet for any fixed policy $\pi$, tabular TD(0) converges to the true values $V^\pi(s)$. For a small fixed $\alpha$, the average value estimate settles on $V^\pi(s)$, even though individual updates still bounce around slightly. If $\alpha$ shrinks gradually toward $0$ across updates, the estimates settle on $V^\pi(s)$ with certainty.
+      Learning a guess from another guess sounds risky, yet for any fixed policy $\pi$, tabular TD(0) converges to the true values $V^\pi(s)$. For a small fixed $\alpha$, the average value estimate settles on $V^\pi(s)$, even though individual updates still bounce around slightly. If $\alpha$ shrinks gradually toward $0$ slowly enough across updates — for example, like $1/n$ rather than dropping off so fast that early errors can never be erased — the estimates settle on $V^\pi(s)$ with certainty.
 
       Be careful with the timing of $\delta_t$. Although $\delta_t$ measures the error in $V(s_t)$, you can only compute it at step $t + 1$, after $r_{t+1}$ and $s_{t+1}$ arrive.
     worked: |
