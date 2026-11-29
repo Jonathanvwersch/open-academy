@@ -801,7 +801,7 @@ exercises:
         weight: 1
         required: true
       - id: quadratic
-        criterion: "Explain that the second-order approximation adds quadratic displacement terms weighted by half the double sum of second-order partial derivatives (the Hessian, where equal mixed partials combine to cancel the $1/2$), capturing local curvature so the approximation follows how the surface bends."
+        criterion: "Explain that the second-order approximation adds quadratic displacement terms built from the second-order partial derivatives (the Hessian, scaled by $1/2$ in the double sum), capturing local curvature so the approximation follows how the surface bends."
         weight: 1
         required: true
       - id: scaling
