@@ -581,8 +581,8 @@ exercises:
     difficulty: 1
     est_minutes: 1
     prompt: >-
-      In one or two sentences, how does a design-matrix column give a loss slope in least squares, and what
-      value must each slope take at a best fit?
+      In one or two sentences, how does a design-matrix column give the slope of the half-sum squared loss
+      for its parameter, and what value must each slope take at a best fit?
     rubric:
       - id: dot
         criterion: >-
