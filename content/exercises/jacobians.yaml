@@ -1,0 +1,512 @@
+concept: jacobians
+exercises:
+  - id: jac-rows-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    prompt: "What does one row of a Jacobian collect?"
+    options:
+      - id: a
+        text: "The rates of every output with respect to one input"
+        correct: false
+        feedback: "That is a column, since the input stays the same down a column."
+      - id: b
+        text: "The rates of one output with respect to every input"
+        correct: true
+        feedback: Each input gets its own entry in the row for that output.
+      - id: c
+        text: "The values of one output at several input points"
+        correct: false
+        feedback: "All entries are rates measured at the same input point."
+    solution: "A row holds the gradient of one output, so it has one rate for each input."
+  - id: jac-rows-self
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    lesson_only: true
+    prompt: "In the worked example, why is the right entry of the middle row zero?"
+    options:
+      - id: a
+        text: "The middle output stays fixed when the second input varies."
+        correct: true
+      - id: b
+        text: "The middle output stays fixed when the first input varies."
+        correct: false
+        feedback: "The middle output is the square of the first input, so varying that input can change it."
+      - id: c
+        text: "The middle output has value zero at the chosen input."
+        correct: false
+        feedback: "The middle output is one there. The entry records a slope."
+    solution: "The middle output is the square of the first input. Its slope in the second input is zero because the formula has no second input."
+  - id: jac-rows-compute
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1.5
+    prompt: "A feature program has inputs $x,y$ and returns the vector $g(x,y)=(x+y,x^2y)$. At input $(x,y)=({{=a}},{{=b}})$, what is row 2, column 1 of its Jacobian?"
+    answer_expr: "2*a*b"
+    tolerance: { abs: 0.001 }
+    params:
+      a: { min: 2, max: 4, step: 1 }
+      b: { min: 5, max: 7, step: 1 }
+    common_wrong:
+      - answer_expr: "a^2"
+        category: misunderstood_definition
+        feedback: "That is the second output's derivative in the second input. Column 1 uses the first input."
+    solution: 'Row 2 belongs to the second output $x^2y$. Its first entry is the derivative in $x$, so $2xy=2\cdot{{=a}}\cdot{{=b}}={{=2*a*b}}$.'
+  - id: jac-rows-swap
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A model takes three input numbers and returns two scores. A learner puts the gradient of each score in a separate column, keeping both the scores and the inputs in order. How should they fix their array to get the Jacobian?"
+    options:
+      - id: a
+        text: "Reverse the order of the columns."
+        correct: false
+        feedback: "Reordering leaves a column for each score. The Jacobian needs a row for each score."
+      - id: b
+        text: "Reverse the order of the rows."
+        correct: false
+        feedback: "Reordering leaves a row for each input. The Jacobian needs a column for each input."
+      - id: c
+        text: "Swap rows with columns by transposing."
+        correct: true
+    solution: "Transposing makes each score's column into its row in the Jacobian."
+  - id: jac-rows-table
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 1.5
+    prompt: 'A feature program has inputs $x,y$ and returns the table $\begin{pmatrix}x+y&x^2y\\y^2&2x\end{pmatrix}$. It lists the outputs down the first column of the table, then down the second column. At input $(x,y)=(4,3)$, what is row 3, column 2 of the Jacobian for that output list?'
+    answer: 16
+    tolerance: { abs: 0.001 }
+    solution: "The third listed output is $x^2y$ and input 2 is $y$. The derivative in $y$ is $x^2$, which gives $4^2=16$."
+  - id: jac-chain-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    prompt: "A program turns inputs into features and then turns those features into scores. At the values passed through the program, how do you combine the feature Jacobian and the score Jacobian to get the full Jacobian?"
+    options:
+      - id: a
+        text: "Multiply the feature Jacobian by the score Jacobian."
+        correct: false
+        feedback: "This reverses the order. The row for a final score comes from the score Jacobian."
+      - id: b
+        text: "Add the feature Jacobian and the score Jacobian."
+        correct: false
+        feedback: "The rates along each route multiply. You add the resulting products across routes."
+      - id: c
+        text: "Multiply the score Jacobian by the feature Jacobian."
+        correct: true
+        feedback: The later stage supplies the rows for the final scores.
+    solution: "The score Jacobian goes on the left, so each final score's row can meet each original input's column."
+  - id: jac-chain-self
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    lesson_only: true
+    prompt: "In the worked example, why did we calculate the feature values before building the score Jacobian?"
+    options:
+      - id: a
+        text: "The feature values are where the score slopes are measured."
+        correct: true
+      - id: b
+        text: "The feature values are where the feature slopes are measured."
+        correct: false
+        feedback: "The feature stage takes the original inputs, so its slopes are measured there."
+      - id: c
+        text: "The feature values are the score slopes themselves."
+        correct: false
+        feedback: "The feature values are inputs. Score slopes come from differentiating the score formulas."
+    solution: "A stage's slopes are measured at its own input. The inputs to the score stage are the three features."
+  - id: jac-chain-compute
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1.5
+    prompt: "A program takes inputs $x,y$, makes features $u=x+y$ and $v=2x$, and returns scores $s=uv$ and $t=v$. What is the rate of change of score $s$ with respect to input $x$ at $(x,y)=({{=a}},1)$?"
+    answer_expr: "4*a+2"
+    tolerance: { abs: 0.001 }
+    params:
+      a: { min: 2, max: 6, step: 1 }
+    common_wrong:
+      - answer_expr: "2*a"
+        category: misunderstood_definition
+        feedback: "That counts the route through the first feature only. The second feature changes with the input too."
+    solution: 'The slopes of $s$ in $u,v$ are $v,u$, and the slopes of $u,v$ in $x$ are $1,2$. Adding the route contributions gives ${{=2*a}}\cdot1+{{=a+1}}\cdot2={{=4*a+2}}$.'
+  - id: jac-chain-reverse
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A program turns two inputs into two features, then into two scores. A learner multiplies the feature Jacobian by the score Jacobian and gets a two-by-two matrix. What should they check before treating it as the full Jacobian?"
+    options:
+      - id: a
+        text: "The left matrix should supply rows for final scores."
+        correct: true
+      - id: b
+        text: "The left matrix should supply rows for original inputs."
+        correct: false
+        feedback: "Original inputs index columns in the full Jacobian, and those come from the right matrix."
+      - id: c
+        text: "The left matrix should supply rows for intermediate features."
+        correct: false
+        feedback: "That is the order the learner used. Features are summed over inside the product."
+    solution: "Both orders fit by shape here. The score Jacobian belongs on the left because its rows correspond to final scores."
+  - id: jac-chain-transfer
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 1.5
+    prompt: 'A ranking program takes three inputs and produces two features. At a given input, the first stage has Jacobian $\begin{pmatrix}1&0&2\\3&1&-1\end{pmatrix}$. At the resulting features, the stage that gives two ranking scores has Jacobian $\begin{pmatrix}2&1\\-1&4\end{pmatrix}$. What is the second score''s rate of change with respect to the third original input?'
+    answer: -6
+    tolerance: { abs: 0.001 }
+    solution: 'Take score row 2 from the second stage and input column 3 from the first stage. Their product sum is $(-1)\cdot2+4\cdot(-1)=-6$.'
+  - id: jac-loss-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    prompt: "A model computes several predictions and uses them to produce one loss. What does the full Jacobian of that loss with respect to the original inputs contain?"
+    options:
+      - id: a
+        text: "One row of loss rates, one entry for each prediction"
+        correct: false
+        feedback: "That is the Jacobian of the loss with respect to the predictions."
+      - id: b
+        text: "One row of loss rates, one entry for each input"
+        correct: true
+        feedback: The single loss is the output, and each original input has its own rate.
+      - id: c
+        text: "One row of prediction rates for each prediction"
+        correct: false
+        feedback: "That describes the prediction Jacobian. The model has a single loss output."
+    solution: "The full loss Jacobian has one row for the loss and a column for every original input."
+  - id: jac-loss-self
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    lesson_only: true
+    prompt: "In the worked example, why did we add two products to get the loss rate in the first input?"
+    options:
+      - id: a
+        text: "The loss can change through either of the two scores."
+        correct: true
+      - id: b
+        text: "Both original inputs change when the first input increases."
+        correct: false
+        feedback: "A partial derivative in the first input holds the second input fixed."
+      - id: c
+        text: "The two targets change along with the predictions."
+        correct: false
+        feedback: "The targets stay fixed when we differentiate the prediction gaps."
+    solution: "There are two routes from the first input to the loss, one through each score. Each product gives one route's contribution."
+  - id: jac-loss-compute
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1.5
+    prompt: "At a given input a model predicts scores $s={{=a}}$ and $t={{=b}}$. Their rates with respect to one input $x$ are $2$ and $3$, respectively. For target scores $1$ and $2$, the loss is $L=(s-1)^2+(t-2)^2$. What is the rate of change of $L$ with respect to $x$ there?"
+    answer_expr: "4*(a-1)+6*(b-2)"
+    tolerance: { abs: 0.001 }
+    params:
+      a: { min: 3, max: 5, step: 1 }
+      b: { min: 4, max: 6, step: 1 }
+    common_wrong:
+      - answer_expr: "2*(a-1)+2*(b-2)"
+        category: misunderstood_definition
+        feedback: "These are loss rates in the scores. Multiply each by the corresponding score rate in the input."
+    solution: 'The score gaps are ${{=a-1}}$ and ${{=b-2}}$. Double each gap, multiply by its score rate, then add to get ${{=2*(a-1)}}\cdot2+{{=2*(b-2)}}\cdot3={{=4*(a-1)+6*(b-2)}}$.'
+  - id: jac-loss-sign
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A model uses scores $s$ and $t$ to compute its loss. At one input, increasing input $x$ alone raises both scores. Through score $s$ the contribution to the loss rate in $x$ is $3$; through score $t$ it is $-5$. What happens to the loss for a small increase in $x$?"
+    options:
+      - id: a
+        text: "It rises because both predictions rise."
+        correct: false
+        feedback: "A score can rise while its contribution makes the loss fall."
+      - id: b
+        text: "It stays level because the routes have opposite signs."
+        correct: false
+        feedback: "Opposite signs cancel only when the magnitudes match."
+      - id: c
+        text: "It falls because the negative route is stronger."
+        correct: true
+    solution: "The loss rate is $3+(-5)=-2$. A negative rate means a sufficiently small increase in the input lowers the loss."
+  - id: jac-loss-transfer
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 1.5
+    prompt: 'A recommendation model takes inputs $x,y$ and produces ranking scores $s,t$. At the input being checked, its score Jacobian is $\begin{pmatrix}1&2\\3&-1\end{pmatrix}$ and its scores are $(s,t)=(2,4)$. For target scores $(5,3)$, the loss is $L=(s-5)^2+(t-3)^2$. What is the loss rate with respect to $y$ at that input?'
+    answer: -14
+    tolerance: { abs: 0.001 }
+    solution: 'The loss row in score order is $(-6,2)$. Multiply it by the second column of the score Jacobian to get $(-6)\cdot2+2\cdot(-1)=-14$.'
+  - id: jac-review-columns
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    prompt: "A program converts a list of settings into a list of prediction scores. A developer varies one setting and wants the rates of all the scores at the current input. Which part of the Jacobian gives those rates?"
+    options:
+      - id: a
+        text: "The column for the setting"
+        correct: true
+      - id: b
+        text: "The row for the setting"
+        correct: false
+        feedback: "Rows correspond to the program's outputs, which are its scores."
+      - id: c
+        text: "The diagonal of the Jacobian"
+        correct: false
+        feedback: "A diagonal changes both the input and the output index together."
+    solution: "The setting identifies one input column. The entries down it give a rate for every score."
+  - id: jac-review-point
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A data pipeline turns measurements into features and then turns the features into predictions. The original measurements change. At which values should a developer evaluate the prediction stage's Jacobian for the new run?"
+    options:
+      - id: a
+        text: "The new prediction values"
+        correct: false
+        feedback: "These are outputs of the prediction stage. Its Jacobian is evaluated at that stage's inputs."
+      - id: b
+        text: "The new measurement values"
+        correct: false
+        feedback: "The measurements are the inputs to the feature stage."
+      - id: c
+        text: "The new feature values"
+        correct: true
+    solution: "The prediction stage receives features. Its Jacobian must be measured at the features generated by the new measurements."
+  - id: jac-review-row
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 1.5
+    prompt: "A data transform takes inputs $x,y$ and returns the feature vector $g(x,y)=(3y,x^2+xy)$. What is row 2, column 1 of its Jacobian at input $(x,y)=(2,3)$?"
+    answer: 7
+    tolerance: { abs: 0.001 }
+    solution: 'The second output has partial derivative $2x+y$ in $x$. At the given input this is $2\cdot2+3=7$.'
+  - id: jac-review-product
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 1.5
+    prompt: 'Two data transforms run in sequence. At the values passed through them, the first has Jacobian $A=\begin{pmatrix}1&2\\0&3\end{pmatrix}$ and the second has Jacobian $B=\begin{pmatrix}2&-1\\1&1\end{pmatrix}$. What is row 2, column 2 of the Jacobian for the two transforms together?'
+    answer: 5
+    tolerance: { abs: 0.001 }
+    solution: 'The product is $BA$. Row 2 of $B$ dotted with column 2 of $A$ gives $1\cdot2+1\cdot3=5$.'
+  - id: jac-explain
+    dimension: conceptual
+    type: explain
+    role: core
+    difficulty: 2
+    est_minutes: 2
+    lesson_only: true
+    prompt: "A pipeline turns original inputs into several scores and then computes one loss from the scores. In your own words, explain what rows and columns of the score Jacobian represent, how to combine it with the loss Jacobian, and what the resulting row represents."
+    rubric:
+      - id: layout
+        criterion: "State that each score has a row and each original input has a column."
+        weight: 1
+        required: true
+      - id: order
+        criterion: "State that the loss Jacobian goes on the left of the score Jacobian in the product."
+        weight: 1
+        required: true
+      - id: result
+        criterion: "Explain that the resulting row has one loss rate per original input."
+        weight: 1
+        required: true
+    exemplar: "The score Jacobian has a row for each score and a column for each original input. Multiply the loss Jacobian on the left by the score Jacobian on the right. The resulting row gives the rate of change of the loss with respect to each original input."
+  - id: jac-recall-rows-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    knowledge_point: jac-collect-rates
+    prompt: "In one or two sentences, what kind of entries does a Jacobian hold, and how are they arranged?"
+    rubric:
+      - id: entries
+        criterion: "State that the entries are first partial derivatives at the same input point."
+        weight: 1
+        required: true
+      - id: layout
+        criterion: "State that the Jacobian has one row per output and one column per input."
+        weight: 1
+        required: true
+    exemplar: "A Jacobian collects first partial derivatives at the same input point. Rows are indexed by outputs and columns by inputs."
+  - id: jac-recall-rows-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    knowledge_point: jac-collect-rates
+    prompt: "A classifier returns several scores. Which object keeps the input slopes of all those scores together without combining the scores?"
+    options:
+      - id: a
+        text: "The gradient of the first score"
+        correct: false
+        feedback: "That gradient only tracks one score and would supply one row."
+      - id: b
+        text: "The Jacobian of the score function"
+        correct: true
+      - id: c
+        text: "The gradient of the sum of the scores"
+        correct: false
+        feedback: "A sum combines scores into one output and loses the separate rates."
+    solution: "The score Jacobian stacks one gradient per score, so it keeps all their rates separate."
+  - id: jac-recall-rows-formula
+    dimension: math
+    type: text
+    role: recall
+    knowledge_point: jac-collect-rates
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A program takes inputs $x,y$ in that order and returns scores $u,v$ in that order. Complete the description of row 2, column 1 of the Jacobian. It is the partial derivative of ___ with respect to the first input. Type the score's letter."
+    accept: ["v", "score v", "the score v", "$v$"]
+    regex: '^\s*(?:the\s+)?(?:score\s+)?\$?v\$?\s*\.?$'
+    solution: "Row 2 belongs to the second score, which is $v$."
+  - id: jac-recall-chain-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    knowledge_point: jac-compose-rates
+    prompt: "In a differentiable two-stage program, in what order do the stages' Jacobians multiply to give the full Jacobian, and where do you evaluate the later stage's Jacobian?"
+    rubric:
+      - id: order
+        criterion: "State that the later stage's Jacobian multiplies the earlier stage's Jacobian from the left."
+        weight: 1
+        required: true
+      - id: point
+        criterion: "State that the later stage's Jacobian is evaluated at the earlier stage's output."
+        weight: 1
+        required: true
+    exemplar: "The later stage's Jacobian goes on the left and the earlier stage's goes on the right. Evaluate the later one at the output of the earlier stage."
+  - id: jac-recall-chain-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    knowledge_point: jac-compose-rates
+    prompt: "A program maps two measurements to three features and then maps those features to four scores. Which array gives the rates of all the final scores in the original measurements?"
+    options:
+      - id: a
+        text: "The four-by-three score-stage Jacobian"
+        correct: false
+        feedback: "This measures derivatives with respect to features. We want rates with respect to the measurements."
+      - id: b
+        text: "The three-by-two feature-stage Jacobian"
+        correct: false
+        feedback: "This measures how the features change. We want to know how the scores change."
+      - id: c
+        text: "The four-by-two combined-stage Jacobian"
+        correct: true
+    solution: "The combined Jacobian has a row for each of the four scores and a column for each of the two measurements."
+  - id: jac-recall-chain-formula
+    dimension: math
+    type: text
+    role: recall
+    knowledge_point: jac-compose-rates
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A differentiable pipeline applies a feature stage and then a score stage. At the values passed through it, call the feature-stage Jacobian $A$ and the score-stage Jacobian $B$. Complete the product for the whole pipeline. Its Jacobian is ___ times the feature-stage Jacobian. Type the missing matrix's letter."
+    accept: ["B", "matrix B", "score-stage Jacobian", "$B$"]
+    regex: '^\s*(?:(?:the\s+)?matrix\s+)?\$?b\$?\s*\.?$|^\s*(?:the\s+)?score[- ]stage(?:''s)?\s+jacobian\s*\.?$'
+    solution: "The later stage supplies the left factor, which is $B$."
+  - id: jac-recall-loss-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    knowledge_point: jac-error-rates
+    prompt: "When a model compares prediction scores with fixed targets by adding the squared gaps, how do you get each entry of the loss Jacobian with respect to the scores, and why does that Jacobian have one row?"
+    rubric:
+      - id: entry
+        criterion: "State that each entry is twice the difference between the prediction score and its target."
+        weight: 1
+        required: true
+      - id: row
+        criterion: "State that the loss has one output, so there is one row."
+        weight: 1
+        required: true
+    exemplar: "Each entry doubles the corresponding prediction gap, which is the score minus its target. The loss is a single output, so the Jacobian has a single row."
+  - id: jac-recall-loss-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    knowledge_point: jac-error-rates
+    prompt: "A model uses several original inputs to produce several scores and uses those scores to compute one loss. Which object gives every original input's rate of change of the loss?"
+    options:
+      - id: a
+        text: "The loss gradient with respect to the original inputs"
+        correct: true
+      - id: b
+        text: "The loss gradient with respect to the scores"
+        correct: false
+        feedback: "That has one entry per score. The question asks for one per original input."
+      - id: c
+        text: "The score Jacobian with respect to the original inputs"
+        correct: false
+        feedback: "That gives score rates. The loss gradient includes the effect of the scores on the loss too."
+    solution: "The requested rates are the partial derivatives of one output, the loss, with respect to the original inputs."
+  - id: jac-recall-loss-formula
+    dimension: math
+    type: expression
+    role: recall
+    knowledge_point: jac-error-rates
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A pair of prediction scores $s,t$ is compared with fixed target scores $a,b$, respectively, by adding the squared gaps. Write the partial derivative of the loss with respect to $t$ in terms of its score and target. Type * for multiplication."
+    answer: "2*(t-b)"
+    variables:
+      t: [-3, 5]
+      b: [-3, 5]
+    solution: "The first gap stays fixed as $t$ changes. Differentiating the square of the second gap gives $2(t-b)$."

@@ -63,6 +63,7 @@ terms:
       introduced_by: [partial-derivatives],
     }
   - { id: nabla, label: "∇ gradient", match: ['\\nabla'], introduced_by: [gradients] }
+  - { id: jacobian, label: "Jacobian", match: ['\bJacobians?\b'], introduced_by: [jacobians] }
   - {
       id: composition,
       label: "∘ composition",
