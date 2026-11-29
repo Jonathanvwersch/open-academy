@@ -124,7 +124,7 @@ exercises:
         feedback: |-
           The new spread changes the size of a step on the input scale.
   - id: fe-scale-weight-update
-    dimension: transfer
+    dimension: math
     role: practice
     difficulty: 3
     est_minutes: 1.5
@@ -265,7 +265,7 @@ exercises:
     tolerance:
       abs: 0
   - id: fe-poly-basics
-    dimension: conceptual
+    dimension: math
     role: basics
     difficulty: 1
     est_minutes: 0.5
@@ -384,7 +384,7 @@ exercises:
         feedback: |-
           This feature grows by the same amount per extra output word at every input length.
   - id: fe-poly-effect
-    dimension: transfer
+    dimension: math
     role: practice
     difficulty: 3
     est_minutes: 1.5
@@ -397,7 +397,7 @@ exercises:
     tolerance:
       abs: 0
   - id: fe-scale-meaning-review
-    dimension: conceptual
+    dimension: math
     role: review
     difficulty: 1
     est_minutes: 0.5
@@ -451,7 +451,7 @@ exercises:
         feedback: |-
           They all have zero for that group.
   - id: fe-scale-rows-review
-    dimension: implementation
+    dimension: math
     role: review
     difficulty: 2
     est_minutes: 1

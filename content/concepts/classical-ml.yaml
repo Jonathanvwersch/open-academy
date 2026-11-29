@@ -240,7 +240,7 @@ concepts:
     difficulty: 2
     est_minutes: 25
     goal_weight: 2
-    dimensions: [conceptual, implementation, transfer]
+    dimensions: [conceptual, math, implementation, transfer]
     prereqs: [{ id: linear-regression }, { id: gradient-descent }]
     encompassings: [{ id: linear-regression, weight: 0.13 }, { id: gradient-descent, weight: 0.02 }]
     objectives:
@@ -249,7 +249,11 @@ concepts:
           dimension: conceptual,
         }
       - {
-          text: "Compute standardized values, encode categories and build powers and products",
+          text: "Compute and interpret standardized values and polynomial predictions",
+          dimension: math,
+        }
+      - {
+          text: "Build numerical features and encode categories in code",
           dimension: implementation,
         }
       - {
