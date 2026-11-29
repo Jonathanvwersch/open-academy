@@ -23,6 +23,7 @@ import {
 
 const builtins = new Set(builtinModules.flatMap((name) => [name, `node:${name}`]));
 const skipped = new Set(['node_modules', 'dist', '.git', '.tanstack', '.vite', '__pycache__']);
+const generatedDirectories = new Set(['apps/api/dist-vercel']);
 const codePattern = /\.(?:[cm]?js|tsx?)$/;
 const testPattern = /(?:\.test\.|\.spec\.|\/tests\/|^tests\/)/;
 
@@ -45,11 +46,16 @@ export function sourceLineLimitError(lineCount, allowance) {
     : null;
 }
 
-function files(directory) {
+function files(directory, root) {
   if (!existsSync(directory)) return [];
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const name = path.join(directory, entry.name);
-    return entry.isDirectory() ? (skipped.has(entry.name) ? [] : files(name)) : [name];
+    const relative = path.relative(root, name).split(path.sep).join('/');
+    return entry.isDirectory()
+      ? skipped.has(entry.name) || generatedDirectories.has(relative)
+        ? []
+        : files(name, root)
+      : [name];
   });
 }
 
@@ -152,7 +158,7 @@ export function checkArchitecture(root = fileURLToPath(new URL('../../', import.
   const resolvers = new Map();
   const report = (file, message) => errors.push(`${file}: ${message}`);
   const allFiles = ['apps', 'packages', 'scripts', 'api', 'tests', 'labs'].flatMap((folder) =>
-    files(path.join(root, folder)),
+    files(path.join(root, folder), root),
   );
   const lineCounts = new Map();
   if (existsSync(path.join(root, 'src')))
