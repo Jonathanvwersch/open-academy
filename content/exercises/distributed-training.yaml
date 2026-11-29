@@ -141,7 +141,7 @@ exercises:
     lesson_only: true
     options:
       - id: a
-        text: Each worker's loss averages the same number of terms.
+        text: Each worker scores the same number of tokens.
         correct: true
         feedback: The two local means cover equally many loss terms, so the full mean is the average of those two means. The gradients combine in the same way.
       - id: b
@@ -274,17 +274,17 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A text-model job has ${{= s }}$ million bytes of unsharded model state. It uses ZeRO stage 3 on ${{= p }}$ workers with equal shards. How many million bytes of model state does each worker store between uses? Exclude temporarily gathered values and activations.
+    prompt: A text-model job has ${{= s }}$ million bytes of unsharded model state. It uses ZeRO stage 3 on ${{= k }}$ workers with equal shards. How many million bytes of model state does each worker store when no full layer has been assembled? Exclude activations.
     params:
       s:
         min: 72
         max: 120
         step: 24
-      p:
+      k:
         min: 2
         max: 4
         step: 1
-    answer_expr: s/p
+    answer_expr: s/k
     common_wrong:
       - answer_expr: s
         category: incorrect_reasoning
@@ -418,9 +418,9 @@ exercises:
     code: |-
       stages = 3
       microbatches = 5
-      idle = stages - 1
+      idle_slots = stages - 1
       slots = microbatches
-      print(round(100 * idle / slots, 2))
+      print(round(100 * idle_slots / slots, 2))
     answer: 28.57
     tolerance:
       abs: 0.000001
@@ -557,22 +557,22 @@ exercises:
     role: core
     difficulty: 3
     est_minutes: 2
-    prompt: A language model's batch is too slow on one worker. Later the model grows so its state no longer fits on one worker. Explain how replicated data parallelism splits the work and combines gradients, why adding replicas leaves the memory problem, and how fully sharded data parallelism stores and uses working weights.
+    prompt: One worker takes too long to process a language model's batch. Later the model grows until its state no longer fits in one worker's memory. Explain how replicated data parallelism splits the work and combines gradients, why adding workers with full copies leaves the memory problem, and how fully sharded data parallelism stores and uses working weights.
     rubric:
       - id: part-1
         criterion: Describe giving different examples to workers with full models and combining gradients before updating.
         weight: 1
         required: true
       - id: part-2
-        criterion: State that every replica still stores the full model state.
+        criterion: State that every worker still stores the full model state.
         weight: 1
         required: true
       - id: part-3
         criterion: Describe keeping working weights in shards and gathering the full layer when it needs to run.
         weight: 1
         required: true
-    exemplar: Replicated data parallelism gives each worker different examples and a full model. The workers combine gradients before updating to keep their models in sync. Each replica still stores the full model state. Fully sharded data parallelism stores working weights in shards and temporarily gathers the full layer when it needs to run.
-    solution: Replicated data parallelism gives each worker different examples and a full model. The workers combine gradients before updating to keep their models in sync. Each replica still stores the full model state. Fully sharded data parallelism stores working weights in shards and temporarily gathers the full layer when it needs to run.
+    exemplar: Replicated data parallelism gives each worker different examples and a full model. The workers combine gradients before updating to keep their models in sync. Each worker still stores the full model state. Fully sharded data parallelism stores working weights in shards and temporarily gathers the full layer when it needs to run.
+    solution: Replicated data parallelism gives each worker different examples and a full model. The workers combine gradients before updating to keep their models in sync. Each worker still stores the full model state. Fully sharded data parallelism stores working weights in shards and temporarily gathers the full layer when it needs to run.
   - id: dt-memory-say
     dimension: conceptual
     type: explain
@@ -656,7 +656,7 @@ exercises:
     role: recall
     difficulty: 1
     est_minutes: 0.5
-    prompt: Workers hold disjoint slices of an already-summed gradient vector. Which collective gives every worker the complete vector?
+    prompt: Each worker holds a different portion of a gradient vector that has already been summed. Which collective gives every worker the complete vector?
     knowledge_point: dt-data
     options:
       - id: a
@@ -736,14 +736,14 @@ exercises:
     role: recall
     difficulty: 1
     est_minutes: 0.5
-    prompt: A job has $S$ bytes of unsharded model state. ZeRO stage 3 splits it evenly among $p$ workers. Give the expression for the model-state bytes stored per worker between uses. Type * for multiplication if needed.
+    prompt: A job has $S$ bytes of unsharded model state. ZeRO stage 3 splits it evenly among $k$ workers. Give the expression for the model-state bytes stored per worker when no full layer has been assembled. Type * for multiplication if needed.
     knowledge_point: dt-shard
-    answer: S/p
+    answer: S/k
     variables:
       S:
         - 40
         - 160
-      p:
+      k:
         - 2
         - 8
     solution: Stage 3 divides all the stored model state, so each worker keeps one share.
