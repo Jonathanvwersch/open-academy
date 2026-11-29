@@ -673,21 +673,21 @@ exercises:
     role: "recall"
     difficulty: 1
     est_minutes: 0.5
-    prompt: "AlphaZero expands a leaf with two legal moves. Its network assigns the first move a higher probability than the second. Where does that difference enter the search?"
-    solution: "Expansion gives the first new edge a larger prior than the second. The network estimates the result separately."
+    prompt: "In a two-player zero-sum game, Red moves, then Blue replies, and Red has the next turn at the search leaf. The leaf estimate favors Red. During backup, how does the sign of the score recorded for Red's move compare with the sign for Blue's reply?"
+    solution: "Red's move gets a positive score because the estimate favors Red. Blue's reply gets a negative score because the same estimate disfavors Blue."
     options:
       - id: "a"
-        text: "The first new edge starts with a larger visit count."
+        text: "Both scores are positive."
         correct: false
-        feedback: "Neither new edge has been followed yet, so both counts start at zero."
+        feedback: "A result that favors Red has a negative score for Blue."
       - id: "b"
-        text: "The first new edge starts with a larger prior probability."
+        text: "Red's score is positive and Blue's is negative."
         correct: true
-        feedback: "Future trials use those priors when computing the bonus for each move."
+        feedback: "Each edge records the score from the viewpoint of its mover."
       - id: "c"
-        text: "The first new edge starts with a larger mean action value."
+        text: "Red's score is negative and Blue's is positive."
         correct: false
-        feedback: "Both new edges start with mean zero. The network's separate result estimate is backed up along the path already taken."
+        feedback: "Blue's reply leads into the leaf, but the estimate is favorable for Red."
     knowledge_point: "mcts-back-up"
   - id: "mcts-recall-backup-formula"
     type: "expression"
