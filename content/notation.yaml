@@ -817,7 +817,7 @@ terms:
   - id: principal-component
     label: principal component
     match:
-      - \bprincipal components?\b
+      - \bprincipal components?\b(?! analysis)
     introduced_by:
       - pca
   - id: proportion-of-variance-explained
