@@ -1,0 +1,147 @@
+concept: positive-definite
+version: 1
+objective: |
+  **Goal:** classify real symmetric matrices by their quadratic forms and eigenvalues, and find a Cholesky factor for a two-by-two positive definite matrix.
+recap:
+  - concept: eigen-svd
+    text: "An eigenvector is a nonzero vector whose matrix output is a multiple of itself. The multiplier is its eigenvalue."
+where_this_fits: |
+  ### What are positive definite matrices?
+
+  A square matrix is symmetric when entries on opposite sides of its main diagonal match. A real symmetric matrix is positive definite if the dot product of every nonzero input with its own matrix output is strictly positive. It is positive semidefinite if that dot product is always zero or positive.
+
+  Think of the dot product as a score you give a vector of feature weights in a model. In some models you want that score to stay nonnegative for every choice of weights. The matrix gives you a way to check that guarantee and to see whether any nonzero weights can still score zero.
+knowledge_points:
+  - id: pd-score-input
+    key_prereqs: [matrices]
+    title: Score a vector with a matrix
+    tldr: |
+      - A symmetric matrix matches entries across its main diagonal.
+      - Multiply the matrix by an input vector and take the dot product with the input.
+      - Positive definite means every nonzero input scores above zero.
+      - Positive semidefinite allows a score of zero.
+    explain: |
+      ### Read the matching entries
+
+      A real square matrix $A$ is **symmetric** if it equals its transpose $A^\top$, the matrix with rows and columns swapped. So an entry in row 1, column 2 must match the entry in row 2, column 1. The main diagonal runs from the top left to the bottom right, and its entries stay in place when you transpose.
+
+      ### Check the score for every input
+
+      The **quadratic form** of $A$ is the scalar function $q$ given by
+      $$q(x)=x^\top A x.$$
+      Here $x$ is a real column vector with one entry per column of $A$. First compute the output $Ax$, then dot it with $x$. The zero vector always scores zero. For symmetric $A$, the matrix is **positive definite** when $q(x)>0$ for every nonzero $x$, and **positive semidefinite** when $q(x)\ge 0$ for every $x$. Every positive definite matrix is therefore positive semidefinite. We'll say *semidefinite only* when the matrix gives zero for at least one nonzero input and never gives a negative score.
+
+      For a model with two feature weights, imagine that the score is the square of their sum. It can be positive when the weights reinforce each other and zero when they cancel. In the worked example, both of those scores will come from the same matrix.
+
+      Be careful when checking only the input vectors along the axes. The scores there only use diagonal entries. For example, with one weight zero, the product of the two weights is zero, so interactions between the weights can go unnoticed. One negative score rules out both kinds of positivity.
+    worked: |
+      Let's score two feature weights using the symmetric matrix $B=\begin{bmatrix}1&1\\1&1\end{bmatrix}$ and see which positivity guarantee it gives.
+
+      1. **Multiply by the matrix.** Write the two weights as the entries $u$ and $v$ of the column vector $x$. Each row of $B$ adds them.
+         $$Bx=\begin{bmatrix}u+v\\u+v\end{bmatrix}$$
+      2. **Take the dot product.** Both entries of the output equal the sum of the weights, so we can factor that sum out.
+         $$x^\top Bx=u(u+v)+v(u+v)=(u+v)^2$$
+      3. **Try two choices.** Compare the score when the weights agree with the score when they cancel.
+         $$q\!\left(\begin{bmatrix}1\\1\end{bmatrix}\right)=4,\qquad q\!\left(\begin{bmatrix}1\\-1\end{bmatrix}\right)=0$$
+
+      The square gives a nonnegative score for every input. The nonzero input with weights $1$ and $-1$ gives zero, so $B$ is semidefinite only.
+    problems: [pd-form-basics, pd-form-self, pd-form-compute, pd-form-axis-error, pd-form-witness]
+  - id: pd-check-eigenvalues
+    key_prereqs: [eigen-svd]
+    title: Check the signs of eigenvalues
+    tldr: |
+      - A symmetric matrix has perpendicular eigenvector directions that span the input space.
+      - Each eigenvalue gives the score of an eigenvector of length one.
+      - All positive eigenvalues give positive definite; all nonnegative eigenvalues give positive semidefinite.
+    explain: |
+      ### Score one eigenvector at a time
+
+      For a real symmetric matrix $A$, the **spectral theorem** says that all its eigenvalues are real and that there is a basis of eigenvectors of length one, perpendicular to one another. A basis lets us write any input as a sum of multiples of these vectors.
+
+      The matrix $B$ from the feature-weight example, with every entry equal to $1$, has one eigenvector direction along equal weights and another along opposite weights. Adding the weights doubles the input along the first line and sends the input to zero along the second. The arrows show the two input directions picked out by $B$.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 200" aria-label="The two perpendicular eigenvector directions of B. On the equal weights line the input (1, 1) doubles. On the opposite weights line the input (1, minus 1) goes to zero.">
+        <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
+          <path d="M20 100 H360 M105 185 V15" stroke="#d4d4d4"/>
+          <path d="M35 170 L180 25 M35 30 L180 175" stroke="#737373" stroke-dasharray="4 4"/>
+          <path d="M105 100 L145 60 M105 100 L145 140" stroke="#3b82f6" stroke-width="2"/>
+          <path d="M134 64 L145 60 L141 71 Z M141 129 L145 140 L134 136 Z" fill="#3b82f6"/>
+          <text x="159" y="55">(1, 1) doubles</text>
+          <text x="159" y="143">(1, −1) goes to zero</text>
+          <text x="220" y="93" fill="#737373">first feature weight</text>
+          <text x="111" y="18" fill="#737373">second feature weight</text>
+        </g>
+      </svg>
+      ```
+
+      ### Put the directions together
+
+      Let $v_i$ be the $i$th eigenvector in the basis, $\lambda_i$ its eigenvalue, and $c_i$ the amount of $v_i$ in the input $x$. The index $i$ runs from $1$ to the number $n$ of vectors in the basis.
+
+      1. **Write the input in the basis.** Every input has this form because the eigenvectors span the space.
+         $$x=\sum_{i=1}^n c_i v_i$$
+      2. **Multiply by the matrix.** Each eigenvector keeps its line and gets multiplied by its own eigenvalue.
+         $$Ax=\sum_{i=1}^n \lambda_i c_i v_i$$
+      3. **Dot the two vectors.** Dot products between different basis vectors vanish because they are perpendicular. Each vector dotted with itself gives $1$.
+         $$x^\top Ax=\sum_{i=1}^n\lambda_i c_i^2$$
+
+      A symmetric matrix is positive definite exactly when all its eigenvalues are positive, and positive semidefinite exactly when all are nonnegative. To see why the signs are necessary, choose an input equal to a single basis vector. Then its score is exactly its eigenvalue. To see why the signs are enough, each squared amount is nonnegative, and a nonzero input has at least one strictly positive squared amount.
+    worked: |
+      Let's classify $B$ and see what changes when we add $1$ to both diagonal entries to get $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$.
+
+      1. **Check the two directions for $B$.** Multiply the equal-weights input and the opposite-weights input. Their outputs are multiples of the original vectors.
+         $$B\begin{bmatrix}1\\1\end{bmatrix}=2\begin{bmatrix}1\\1\end{bmatrix},\qquad B\begin{bmatrix}1\\-1\end{bmatrix}=0\begin{bmatrix}1\\-1\end{bmatrix}$$
+      2. **Check the same directions for $A$.** Adding $1$ to both diagonal entries adds the input itself to each output.
+         $$A\begin{bmatrix}1\\1\end{bmatrix}=3\begin{bmatrix}1\\1\end{bmatrix},\qquad A\begin{bmatrix}1\\-1\end{bmatrix}=1\begin{bmatrix}1\\-1\end{bmatrix}$$
+      3. **Compare the signs.** The two directions are independent and span the plane, so we have all the eigenvalues of each matrix. For $B$ they are $2$ and $0$, so it is semidefinite only. For $A$ they are $3$ and $1$, so it is positive definite.
+    problems:
+      [pd-eigen-basics, pd-eigen-self, pd-eigen-smallest, pd-eigen-classify, pd-eigen-similarity]
+  - id: pd-find-factor
+    key_prereqs: [matrices]
+    title: Write a matrix as factors
+    tldr: |
+      - A positive definite matrix is the product of a factor and its transpose.
+      - The factor is triangular: it has zeros above its diagonal and positive numbers along it.
+      - You can find its entries by matching the entries of the product.
+    explain: |
+      ### A factor and its transpose
+
+      The **Cholesky factor** of a real symmetric positive definite matrix $A$ is the unique matrix $L$ with zeros above its main diagonal and positive numbers along it that satisfies
+      $$A=LL^\top.$$
+      Lower-triangular means every entry above the main diagonal is zero. The **Cholesky decomposition** is this way of writing $A$ as a product. It plays a role a little like a square root: the two factors use the same entries, with the second factor transposed.
+
+      ### Match the entries in order
+
+      For a two-by-two factor, call the upper left entry $p$, the lower left entry $r$, and the lower right entry $s$. Multiplying by the transpose gives
+      $$\begin{bmatrix}p&0\\r&s\end{bmatrix}\begin{bmatrix}p&r\\0&s\end{bmatrix}
+      =\begin{bmatrix}p^2&pr\\pr&r^2+s^2\end{bmatrix}.$$
+      Write $a_{ij}$ for the entry of $A$ in row $i$, column $j$. The upper left entry $a_{11}$ gives $p$ by a positive square root. The off-diagonal entry $a_{21}$ then gives $r$ by division by $p$. Finally the lower right entry $a_{22}$ gives $s$ by taking the positive square root of what is left after subtracting $r^2$.
+
+      ### When a positive diagonal is impossible
+
+      The same test fails for the semidefinite-only matrix $B$ with all entries equal to $1$. Matching the first two entries gives $p=1$ and $r=1$. Matching the last entry would force $s=0$. A zero diagonal entry goes against the positive-diagonal requirement.
+
+      This is a general limit. If $A=LL^\top$, its score on $x$ is the sum of squares of the entries of $L^\top x$:
+      $$x^\top A x=(L^\top x)^\top(L^\top x).$$
+      When the triangular factor has a positive diagonal, solving $L^\top x=0$ from the bottom row upwards forces every entry of $x$ to be zero. So such a factor gives strictly positive scores on nonzero inputs. If $A$ has a zero eigenvalue, a nonzero eigenvector scores zero, so the factor is impossible.
+    worked: |
+      Let's find the Cholesky factor of $C=\begin{bmatrix}9&6\\6&5\end{bmatrix}$, another matrix you could use to score two feature weights.
+
+      1. **Find the first diagonal entry.** We want the positive value whose square gives the upper left entry.
+         $$p=\sqrt{9}=3$$
+      2. **Find the lower left entry.** The lower left entry of the product is $pr$, so divide $6$ by $p$.
+         $$r=\frac{6}{3}=2$$
+      3. **Find the last diagonal entry.** The lower right entry includes $r^2$, so subtract that contribution before taking the positive square root.
+         $$s=\sqrt{5-2^2}=1$$
+
+      That gives $L=\begin{bmatrix}3&0\\2&1\end{bmatrix}$. Its diagonal is positive, and the matching entries give $C=LL^\top$.
+    problems: [pd-factor-basics, pd-factor-self, pd-factor-last, pd-factor-rebuild, pd-factor-zero]
+final: pd-connect
+summary: |
+  - A symmetric matrix equals its transpose, so entries across the main diagonal match.
+  - For a real symmetric matrix, the quadratic form $x^\top Ax$ is strictly positive for every nonzero $x$ when the matrix is positive definite, and nonnegative for every $x$ when it is positive semidefinite.
+  - The eigenvalues of a real symmetric matrix give the scores on its eigenvectors of length one, so the matrix is positive definite exactly when they are all positive and positive semidefinite exactly when they are all nonnegative.
+  - A real symmetric positive definite matrix has a Cholesky decomposition $A=LL^\top$, where $L$ is lower-triangular and has positive diagonal entries.
+
+  **Next:** In calculus, you'll use derivatives to measure how a function's score changes when you change its input.

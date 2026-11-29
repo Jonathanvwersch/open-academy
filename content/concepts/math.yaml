@@ -328,13 +328,19 @@ concepts:
     dimensions: [conceptual, math]
     prereqs: [{ id: eigen-svd }]
     objectives:
-      [
-        {
-          text: "Classify a symmetric matrix using its quadratic form and eigenvalues",
+      - {
+          text: "Explain symmetry and the quadratic form tests for positive definiteness and positive semidefiniteness",
+          dimension: conceptual,
+        }
+      - {
+          text: "Classify a real symmetric matrix using its quadratic form or eigenvalues",
           dimension: math,
-        },
-      ]
-    status: stub
+        }
+      - {
+          text: "Find the lower-triangular Cholesky factor of a two-by-two positive definite matrix",
+          dimension: math,
+        }
+    status: authored
   - id: jacobians
     title: Jacobians and the matrix chain rule
     description: Using Jacobian matrices to differentiate vector-valued functions and compositions.
