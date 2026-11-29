@@ -83,13 +83,9 @@ concepts:
       est_minutes: 30,
       goal_weight: 2,
       dimensions: [conceptual, math],
-      prereqs: [{ id: arithmetic-intensity }, { id: pytorch-basics }],
+      prereqs: [{ id: arithmetic-intensity }],
       encompassings:
-        [
-          { id: arithmetic-intensity, weight: 0.16 },
-          { id: pytorch-basics, weight: 0 },
-          { id: inference-metrics, weight: 0.07 },
-        ],
+        [{ id: arithmetic-intensity, weight: 0.16 }, { id: inference-metrics, weight: 0.07 }],
       objectives:
         [
           { text: "Estimate a model's memory at fp32, fp16 and int8", dimension: math },

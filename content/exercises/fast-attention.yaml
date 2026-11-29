@@ -6,13 +6,13 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: Standard attention runs as three kernels. Why do the score and weight tables travel through HBM?
+    prompt: In a three-kernel attention traffic model with no cache hits, why do the score and weight tables travel through HBM?
     options:
       - {
           id: a,
           text: "Each kernel writes its result to HBM so that the next kernel can read it.",
           correct: true,
-          feedback: "On-chip memory is cleared when a kernel ends, so results pass between kernels through HBM.",
+          feedback: "Private temporary storage belongs to one kernel. In this traffic model the kernels exchange results through HBM.",
         }
       - {
           id: b,
@@ -26,16 +26,16 @@ exercises:
           text: "HBM is faster than on-chip memory, so results are kept there to save time.",
           correct: false,
           category: misunderstood_definition,
-          feedback: "On-chip memory is the fast one. HBM is used because on-chip memory is cleared when a kernel ends.",
+          feedback: "Private temporary storage is fast but cannot pass results between these kernels. The model counts HBM reads and writes.",
         }
       - {
           id: d,
           text: "Softmax can only read its inputs from HBM, never from on-chip memory.",
           correct: false,
           category: incorrect_reasoning,
-          feedback: "A fused kernel does softmax on chip. The trip happens because separate kernels can't share on-chip memory.",
+          feedback: "A fused kernel does softmax on chip. Separate kernels cannot share private temporary storage.",
         }
-    solution: When a kernel ends, its on-chip memory is cleared, so the first kernel writes the scores to HBM and the second reads them back. The same happens to the weights between the second and third kernels.
+    solution: The first kernel writes scores to global memory for the second kernel. This model counts a full HBM write and read for each table. The same happens to the weights between the second and third kernels.
   - id: fa-std-self-explain
     lesson_only: true
     dimension: conceptual
@@ -311,7 +311,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "An attention head has head size {{=d}} and the prompt has {{=T}} tokens. How many times more HBM traffic does three-kernel attention, which passes the score and weight tables through HBM, move than the least a fused kernel needs?"
+    prompt: "An attention head has head size {{=d}} and the prompt has {{=T}} tokens. What is the ratio of three-kernel HBM traffic, with full writes and reads of the score and weight tables, to the minimum fused HBM traffic?"
     params:
       T: { min: 512, max: 4096, step: 512 }
       d: { min: 64, max: 128, step: 64 }
@@ -548,7 +548,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A kernel splits one query's keys into two blocks of equal size. It applies softmax separately within each block, forms each block's weighted sum of values, and outputs the average of the two results. What goes wrong?
+    prompt: A kernel splits one query's keys into two blocks of equal size. It applies softmax separately within each block, forms each block's weighted sum of values, and outputs the average of the two results. Why can this give the wrong answer?
     options:
       - {
           id: a,
@@ -587,12 +587,12 @@ exercises:
     prompt:
       For one query, a kernel processes one block of attention keys at a time. It keeps a running total
       $\ell$ of the unnormalized weights (score exponentials) and a running sum $u$ of the value vectors
-      multiplied by those weights, then outputs $u/\ell$. How does its output compare with applying
+      multiplied by those weights, then outputs $u/\ell$. In exact arithmetic, how does its output compare with applying
       softmax to all scores for the same query at once and mixing the values, as in three-kernel attention?
     options:
       - {
           id: a,
-          text: "It is the same, apart from tiny differences from rounding the arithmetic.",
+          text: "It is the same for any partition of the keys.",
           correct: true,
           feedback: "It does the same additions in a different order.",
         }
@@ -601,7 +601,7 @@ exercises:
           text: "It is an approximation that gets better as the blocks get bigger.",
           correct: false,
           category: misunderstood_definition,
-          feedback: "Online softmax is exact for any block size.",
+          feedback: "In exact arithmetic, block size does not change either sum.",
         }
       - {
           id: c,
@@ -617,7 +617,7 @@ exercises:
           category: incorrect_reasoning,
           feedback: "The two sums give the same result for any scores.",
         }
-    solution: The output is the same sum of exponential-weighted values divided by the same total, added up in a different order, so only rounding in the last digits can differ.
+    solution: In exact arithmetic, both methods divide the same exponential-weighted value sum by the same exponential sum.
   - id: fa-online-direct
     dimension: math
     type: numeric
@@ -645,34 +645,34 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A sensor has logged a billion readings, far more than fit in memory, and they are stored in chunks of different sizes. You want their mean, reading one chunk at a time. What should you keep between chunks?
+    prompt: A classifier has logged a billion logits in files of different sizes, far more than fit in memory. You want their mean, reading one file at a time. What should you keep between files?
     options:
       - {
           id: a,
-          text: "A running sum of the readings and a running count of them.",
+          text: "A running sum of the logits and a running count of them.",
           correct: true,
           feedback: "Divide the sum by the count once at the end, like u over ℓ.",
         }
       - {
           id: b,
-          text: "Each chunk's mean, then the average of those means at the end.",
+          text: "Each file's mean, then the average of those means at the end.",
           correct: false,
           category: incorrect_reasoning,
-          feedback: "With chunks of different sizes, averaging means gives small chunks too much say.",
+          feedback: "With files of different sizes, averaging means gives small files too much weight.",
         }
       - {
           id: c,
-          text: "Only the latest chunk's mean, since it has the newest readings.",
+          text: "Only the latest file's mean, since it has the newest logits.",
           correct: false,
           category: incorrect_reasoning,
-          feedback: "The mean covers every reading, so earlier chunks must count too.",
+          feedback: "The mean covers every logit, so earlier files must count too.",
         }
       - {
           id: d,
-          text: "Every reading, since a mean needs all values at the same time.",
+          text: "Every logit, since a mean needs all values at the same time.",
           correct: false,
           category: incorrect_reasoning,
-          feedback: "A mean is a sum divided by a count, and both can be added up chunk by chunk.",
+          feedback: "A mean is a sum divided by a count, and both can be added up file by file.",
         }
     solution: A mean is a sum divided by a count, both of which add up chunk by chunk, so keep the running sum and count and divide once at the end.
   - id: fa-max-basics
@@ -929,7 +929,7 @@ exercises:
     role: core
     difficulty: 3
     est_minutes: 5
-    prompt: Explain why a fused attention kernel moves far less data to and from HBM than three-kernel attention, and how it can add up softmax one block of keys at a time and still give the same output, apart from rounding.
+    prompt: Explain why a fused attention kernel moves far less data to and from HBM than three-kernel attention, and how it can add up softmax one block of keys at a time and still evaluate the same expression in exact arithmetic.
     rubric:
       - {
           id: tables,
@@ -963,11 +963,11 @@ exercises:
         }
       - {
           id: intensity,
-          criterion: "Mention that this raises the arithmetic intensity from at most $d_h/b$ to about $T/b$.",
+          criterion: "Explain that avoiding the score and weight tables raises arithmetic intensity. About $T/b$ is the ideal upper bound if the kernel reads each input once and writes each output once.",
           weight: 1,
           required: false,
         }
-    exemplar: Three-kernel attention writes the T by T score table to HBM, reads it back to apply softmax, writes the weight table, and reads that back to mix the values, so for long prompts those tables are most of the traffic. A fused kernel keeps the scores in on-chip memory, so it only reads Q, K and V and writes O. It brings the keys and values in a block at a time and keeps two running sums for each query, the sum of the exponentials of the scores and the sum of the values each multiplied by its exponential. Every weight divides by the same total, so after the last block one division gives exactly the softmax output, apart from rounding. To stop the exponentials overflowing, it also subtracts a running largest score and rescales both sums when that score grows.
+    exemplar: Three-kernel attention writes the T by T score table to HBM, reads it back to apply softmax, writes the weight table, and reads that back to mix the values, so for long prompts those tables are most of the traffic. A fused kernel keeps the scores in on-chip memory, so it can avoid writing the score and weight tables even if it must reread key and value blocks. It brings the keys and values in a block at a time and keeps two running sums for each query, the sum of the exponentials of the scores and the sum of the values each multiplied by its exponential. Every weight divides by the same total, so after the last block one division gives the dense attention output in exact arithmetic. To stop the exponentials overflowing, it also subtracts a running largest score and rescales both sums when that score grows.
   - id: fa-recall-standard-traffic-say
     dimension: conceptual
     type: explain
@@ -975,7 +975,7 @@ exercises:
     knowledge_point: fa-standard-traffic
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, what are the two intermediate tables in standard attention, and why do they dominate memory traffic for long prompts?"
+    prompt: "In a three-kernel attention model that counts a full HBM write and read per intermediate, name the two intermediate tables and explain why they dominate traffic for long prompts."
     rubric:
       - id: tables
         criterion: "Name the score table and the softmax weight table."
@@ -1100,7 +1100,7 @@ exercises:
     knowledge_point: fa-online-softmax
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A kernel works through one query's keys in blocks. Which method gives the same output as softmax over the whole row?"
+    prompt: "A kernel works through one query's keys in blocks. Which method gives the same result as softmax over the whole row in exact arithmetic?"
     options:
       - id: a
         text: "Average the blocks' separate softmax outputs"
@@ -1122,7 +1122,7 @@ exercises:
     knowledge_point: fa-online-softmax
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Fill in the blank for online softmax after the last key block: $o=\\underline{\\qquad}$. Give the expression in terms of the two running totals, using the symbols for those totals."
+    prompt: "Fill in the blank for online softmax after the last key block: $o=\\underline{\\qquad}$. Use $u$ for the sum of exponential-weighted values and $\\ell$ for the sum of score exponentials."
     accept:
       - "u/ell"
       - "u/l"

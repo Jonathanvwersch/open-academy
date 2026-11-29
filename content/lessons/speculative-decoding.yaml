@@ -14,11 +14,11 @@ where_this_fits: |
 
   Speculative decoding lets a small, fast draft model guess several next tokens, then lets the larger target model check those guesses together. It keeps the guesses that pass the check and supplies a correction when one fails.
 
-  This can make a chat assistant answer faster. Ordinary decoding waits for each new token before starting the next expensive model pass. Checking several guesses together lets us get more tokens from each target pass. We'll follow an assistant serving Llama 3 8B on one NVIDIA H100 SXM, a data-centre GPU whose memory bandwidth and maths rate set our timings, and work out when drafting pays for itself.
+  Ordinary decoding waits for each new token before starting the next expensive model pass. Checking several guesses together lets us get more tokens from one pass of the target, the model whose replies we want. We'll estimate when that pays off for the 8-billion-parameter Llama 3 8B model on an H100 GPU.
 knowledge_points:
   - id: sd-draft-check
     key_prereqs: [kv-cache, arithmetic-intensity, tokenization]
-    title: Draft tokens, then check them together
+    title: Guess several tokens and compare them with the target
 
     tldr: |
       - A small, fast draft model guesses the next few tokens.
@@ -33,13 +33,13 @@ knowledge_points:
 
       ### Checking a short guess
 
-      Our chat assistant serves Llama 3 8B on one H100 SXM, with 16 GB of 16-bit weights. Suppose a 0.8-billion-parameter draft has 1.6 GB of weights. They share a tokenizer and vocabulary, so tokens mean the same thing to both.
+      Our target has 16 GB of 16-bit weights. Suppose we pair it with a smaller language model with 1.6 GB of weights. Both models use the same tokenizer and vocabulary, so their tokens mean the same thing.
 
-      Both models use **greedy decoding** here, choosing their most probable token. The $k$ draft passes run one after the other, and then the target checks. The target keeps a KV cache, which ends just before the last token of the text, because the previous pass chose that token and it hasn't been fed back in. So the check processes that token plus the $k$ guesses.
+      Both models use **greedy decoding** here, choosing their most probable token. In one **round**, the draft guesses $k$ tokens in sequence, then the target checks them in one pass. The last token of the reply was chosen by the previous pass but hasn't been processed as input yet, so it has no cache entry. The check processes that token plus the $k$ guesses.
 
-      At the last token of the text, the target predicts the first guess. At each draft position, it predicts the next token. Its last prediction is a **bonus token**, an extra output if every guess passes. These are $k+1$ predictions. The causal mask hides later tokens, so each check uses only preceding text. We keep matches until the first mismatch, then use the target's correction and discard later guesses because their prefix is wrong. Afterwards, the cache keeps entries for the last text token and the kept guesses. The correction or bonus enters next round.
+      At the last confirmed token, the target predicts a token to compare with guess 1. It uses the input at each guess position to predict the following token. Its prediction after the last guess is the **bonus token** if all guesses pass. Causal attention limits each check to its prefix. We keep guesses only up to the first mismatch, use the target's correction there, and discard all later guesses. Of this pass's new cache entries, we keep the last confirmed token and the accepted guesses, since the correction or bonus becomes an input next round.
 
-      Suppose the reply so far ends "The capital of France is", and the target chose "is" on its previous pass. The draft guesses "Paris . It is". Words and punctuation represent tokens here.
+      Suppose the reply so far ends "The capital of France is", and the target chose "is" on its previous pass. Treat each word or punctuation mark in the draft "Paris . It is" as one token.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" aria-label="Four draft tokens Paris, period, It, is. Target choices Paris, period, The, is. The first two match; the third fails. The fourth is discarded even though it matches. Output is Paris, period, The.">
@@ -54,18 +54,16 @@ knowledge_points:
 
       The third fails, so the output ends with the target's "The". Its later "is" followed the wrong prefix, so we ignore it, and no bonus appears.
 
-      If you've met top-k sampling, its $k$ is unrelated to draft length.
+      ### Read the target weights once for all checks
 
-      ### Sharing the weight read
-
-      We choose $k=4$ as a typical short draft. Checking five positions, $k+1$, can cost about one ordinary pass, as we'll calculate below.
+      With a four-token draft, $k=4$, the target reads its weights once for all five positions. If those reads take longer than the maths, checking can cost about as much as one ordinary pass.
     worked: |
       Let's time the pictured round after "The capital of France is", using our 1.6 GB draft and 16 GB target. We'll estimate each pass from its weight read, keep unrounded times along the way, and round final times to one decimal place.
 
-      1. **Check how much maths the pass needs.** Each weight contributes a multiply and an add, giving 2 FLOPs per token, and takes 2 bytes at 16-bit precision. For $n$ positions, we therefore do $2n/2=n$ FLOPs per byte of weights. We also read stored values for earlier tokens, but short text has few such values compared with billions of weights. With five positions the weight-only intensity is 5 FLOPs per byte. Llama 3 8B has about $8\times10^9$ parameters. The H100's 16-bit maths rate is about 990 TFLOP/s, meaning $990\times10^{12}$ operations per second, which we round to 1,000 TFLOP/s. We multiply seconds by 1000 to express the result in milliseconds.
+      1. **Check how much maths the pass needs.** At $n$ positions, one multiply and one add per position give $2n$ FLOPs per weight. Each weight takes 2 bytes in the shared read, giving $n$ FLOPs per weight byte. For five positions and 8 billion weights, divide their total work by the H100 SXM's rounded compute rate of $1{,}000\times10^{12}$ FLOP/s. Convert to milliseconds so we can compare with the read time.
          $$\text{maths time}=\frac{2\times8\times10^9\times5}{1000\times10^{12}}\times1000=0.08\text{ ms}$$
 
-      2. **Compare maths with reading weights.** The H100's memory bandwidth is 3.35 TB/s, so reading 16 GB takes about 4.8 ms. Here GB means $10^9$ bytes and TB means $10^{12}$ bytes. Dividing the rounded maths rate by bandwidth gives the GPU's **ops:byte ratio**, about $1000/3.35\approx300$ FLOPs per byte. This is the threshold because below it reading bytes takes longer than doing the maths. Our intensity of 5 is far below it. The draft is also memory-bound at batch size one, so we estimate target pass time $t$ and draft pass time $t_d$ from their weight reads. We call $c$ the draft's time as a fraction of the target's, which the next lesson step uses:
+      2. **Compare maths with reading weights.** The H100 SXM's memory bandwidth is 3.35 TB/s, so reading 16 GB takes about 4.8 ms. Here GB means $10^9$ bytes and TB means $10^{12}$ bytes. Dividing the rounded maths rate by bandwidth gives the GPU's **ops:byte ratio**, about $1000/3.35\approx300$ FLOPs per byte. Our 5 FLOPs per byte is far below that threshold, so the weight read takes longer. The draft is also memory-bound at batch size one, so we estimate target pass time $t$ and draft pass time $t_d$ from their weight reads. Let $c$ be the draft time divided by the target time.
          $$\begin{aligned}
          t&=\frac{16\times10^9}{3.35\times10^{12}}\times1000\approx4.7761\text{ ms} &&\text{time the target's weight read}\\
          c&=1.6/16=0.1 &&\text{compare draft and target weight bytes}\\
@@ -75,7 +73,7 @@ knowledge_points:
       3. **Find how many tokens survive.** The draft proposes "Paris", ".", "It", "is". Because the target agrees twice and then chooses "The", we keep two guesses and add that correction.
          $$\text{output}=\text{Paris . The}.$$
 
-      4. **Add up the time for the round.** The four draft passes run before the target check, so we add all five pass times for those three output tokens.
+      4. **Add up the time for the round.** Add four passes at the draft's pass time and one at the target's check time to get the cost of those three output tokens.
          $$4t_d+t\approx6.7\text{ ms}.$$
 
       5. **Compare with ordinary decoding.** Without drafting, we would need a separate target pass for each token, so we multiply its pass time by three.
@@ -97,7 +95,7 @@ knowledge_points:
       ]
   - id: sd-expected-speed
     key_prereqs: [probability-basics, prefill-decode, arithmetic-intensity]
-    title: Work out the expected speed-up
+    title: Estimate speed from the average tokens per round
 
     tldr: |
       - A guess only counts if every guess before it was right too.
@@ -106,29 +104,30 @@ knowledge_points:
     explain: |
       ### How many guesses survive?
 
-      A draft-and-check **round** produces at least one token, even if its first guess fails. Across many rounds and texts, $\alpha$ (alpha) measures how often a draft guess passes. For this estimate, assume that chance stays constant and acceptances are independent.
+      Let $\alpha$ be the chance a guess passes, assuming it is the same at each position even after earlier guesses pass.
 
-      We start with two guesses as the smallest case showing an intermediate rejection. Rejecting the first gives one token, with chance $1-\alpha$. Accepting one then rejecting gives two, with chance $\alpha(1-\alpha)$. Accepting both gives three, including the bonus, with chance $\alpha^2$.
+      Two guesses give three cases. Rejecting the first gives one token, with chance $1-\alpha$. Accepting one then rejecting gives two, with chance $\alpha(1-\alpha)$. Accepting both gives three, including the bonus, with chance $\alpha^2$.
 
       ### Average tokens and time
 
-      In the Probability basics lesson, we met the **expected value**, an average weighted by outcome probabilities. Multiplying each outcome's token count by its chance gives
+      The **expected value** weights each token count by its probability.
 
       $$1(1-\alpha)+2\alpha(1-\alpha)+3\alpha^2=1+\alpha+\alpha^2.$$
 
-      Guess $j$ contributes one token if guesses 1 through $j$ all pass, and zero otherwise. Its average contribution is therefore $\alpha^j$. Averages add, so adding these contributions and the guaranteed token gives
+      Guess $j$ contributes one token if guesses 1 through $j$ all pass, and zero otherwise. Its average contribution is therefore $\alpha^j$. Let $E$ be the expected tokens per round: add the guesses' average contributions and one correction or bonus. To cancel the middle terms, subtract $\alpha E$ from $E$.
 
       $$
       \begin{aligned}
       E&=1+\alpha+\cdots+\alpha^k &&\text{add the guaranteed token and surviving guesses}\\
+      \alpha E&=\alpha+\alpha^2+\cdots+\alpha^{k+1} \\
       (1-\alpha)E&=1-\alpha^{k+1} &&\text{subtract the series multiplied by }\alpha\\
       E&=\frac{1-\alpha^{k+1}}{1-\alpha} &&\text{divide by }1-\alpha\text{ when }\alpha\ne1
       \end{aligned}
       $$
 
-      The fraction computes $E$ for any $k$ without adding terms. At $\alpha=1$, it divides by zero, but the sum gives $k+1$. This estimate follows the speculative decoding paper by Leviathan et al. (2023).
+      The fraction computes $E$ for any $k$ without adding each term. At $\alpha=1$, every guess passes, so use the sum, which gives $k+1$.
 
-      Our draft's pass takes $c=0.1$ of a target pass. In target-pass units, drafting costs $kc$ and checking costs 1. Ordinary decoding takes $E$ passes on average for those tokens, so **speed-up** is
+      Our draft's pass takes $c=0.1$ of a target pass. In target-pass units, drafting costs $kc$. Assume a check costs the same as a one-token pass because both are limited by one weight read. Ordinary decoding takes $E$ passes on average for those tokens, so **speed-up** is
 
       $$S=\frac{E}{kc+1}.$$
 
@@ -145,9 +144,9 @@ knowledge_points:
 
       ### Limitations
 
-      Servers batch users' requests into one pass. For $B=64$, ordinary decoding processes one position per user, or 64 positions. Checking $k=4$ drafts processes $64\times5=320$. Above roughly 300 FLOPs per byte, maths takes longer than reading weights, making checking cost more than an ordinary batched pass. Real acceptance also varies with text, so gains need measurement.
+      The batch size $B$ is the number of users' requests in one pass. At $B=64$, ordinary decode processes 64 positions. Checking four guesses needs five input positions per sequence, or $64\times5=320$ positions in total. That's 320 FLOPs per weight byte in our model, above the GPU's ops:byte ratio of about 300. The larger check is compute-bound in this estimate, so it takes longer than the memory-bound ordinary step.
     worked: |
-      Let's estimate the average time per output token for our assistant with $\alpha=0.8$, $k=4$ and $c=0.1$.
+      Let's estimate the average time per output token for the Llama 3 8B example with $\alpha=0.8$, $k=4$ and $c=0.1$.
 
       1. **Work out the average token count.** We always get one token. Each further token requires another guess to pass, so its contribution is the chance that all guesses up to it pass.
          $$E=1+0.8+0.64+0.512+0.4096=3.3616.$$
@@ -158,7 +157,7 @@ knowledge_points:
       3. **Compare with ordinary decoding.** Producing that average token count ordinarily would take 3.3616 target passes, so we divide by the round's cost to find the speed-up.
          $$S=\frac{3.3616}{1.4}\approx2.40.$$
 
-      4. **Find the time per token.** We use target time $t\approx4.7761$ ms from step 1 of the lesson. Multiplying by 1.4 gives round time, then dividing by expected tokens gives the average time per token across many rounds.
+      4. **Find the time per token.** Use the target's 16 GB weight-read estimate, $t\approx4.7761$ ms. Multiply by 1.4 for the round time, then divide by the expected token count.
          $$\frac{1.4\times4.7761}{3.3616}\approx2.0\text{ ms per token}.$$
 
       The round takes about 6.7 ms and averages about 3.36 tokens. Over many rounds, that gives about 2.0 ms per token instead of 4.8 ms under these assumptions.
@@ -175,18 +174,18 @@ knowledge_points:
       ]
   - id: sd-exact-sampling
     key_prereqs: [probability-basics, prefill-decode]
-    title: Match the target's probabilities when sampling
+    title: Keep the same token chances when sampling
 
     tldr: |
       - When the big model picks tokens at random, there's no single right token to compare a guess against.
       - So we accept each guess with a chance based on how the two models' probabilities compare.
-      - When a guess is rejected, we pick a replacement so that every token comes out exactly as often as the big model alone would choose it.
+      - Accepted guesses and replacements together match the big model's next-token probabilities at that prefix.
     explain: |
       ### Drawing tokens at random
 
-      When our assistant samples, there is no single token the target "wants". So we need an acceptance rule that keeps each token's chance of coming out equal to the target's probability. Keeping all those chances preserves its **output distribution**.
+      When our assistant samples, the target assigns each possible next token a probability. Those probabilities make up its **next-token distribution**. We want drafting to save time without changing those chances, or the assistant could give different kinds of replies.
 
-      Write $p(x)$ for the target's probability of token $x$, and $q(x)$ for the draft's, given the same text. Temperature controls how concentrated the probabilities are before sampling, and we use the resulting probabilities here. Green shows the overlap (the smaller bar), which will be each token's chance of being both drafted and accepted.
+      Write $p(x)$ for the target's probability of token $x$, and $q(x)$ for the draft's, given the same prefix at the position being checked. The green part of each pair of bars is as long as the shorter bar. It shows the probability that the draft proposes that token and the target accepts it.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" aria-label="Target and draft probability bars for A, B, C. A has target 0.6 and draft 0.3, B has target 0.3 and draft 0.5, C has target 0.1 and draft 0.2. Green overlaps are 0.3, 0.3, 0.1.">
@@ -200,29 +199,33 @@ knowledge_points:
       </g></svg>
       ```
 
-      ### Accepting and filling the leftover
+      ### Accepting a guess or drawing a replacement
 
-      We want accepted proposals to supply no more than each token's target probability. After drawing $x$ from $q$, we therefore accept it with probability
+      Accepted guesses should supply as much of $p(x)$ as possible without exceeding it. If the draft proposes $x$ more often than the target does, keep the fraction $p(x)/q(x)$ of those proposals. Otherwise keep them all. So after drawing $x$ from $q$, the acceptance threshold is
 
       $$\min(1,p(x)/q(x)).$$
 
-      We do this by drawing a random number uniformly between 0 and 1 and accepting if it falls below that threshold. If the draft proposes $x$ more often than the target would, accepting only the fraction $p(x)/q(x)$ reduces its frequency to the target's. Otherwise, we keep every proposal of $x$. Proposed tokens have $q(x)>0$, so the division is defined. Multiplying the proposal and acceptance chances gives
+      Draw a number uniformly between 0 and 1 and accept if it falls below the threshold. A token with $q(x)=0$ can't be proposed, so we never divide by zero. Multiplying the proposal and acceptance chances gives
 
       $$q(x)\min(1,p(x)/q(x))=\min(p(x),q(x)).$$
 
-      Adding over tokens gives the chance a guess passes.
+      Add the accepted probability over all vocabulary tokens $x$ to get the overall chance of accepting a guess at this prefix.
 
       $$\alpha=\sum_x\min(p(x),q(x)).$$
 
-      This is the acceptance chance from step 2 of the lesson, approximated as constant there. On rejection, we stop checking and sample a replacement. Each token's **leftover** is its probability still missing after acceptance, $\max(0,p(x)-q(x))$. These leftovers sum to $1-\alpha$ because the target sums to 1 and acceptance supplies $\alpha$. We divide by that sum to turn leftovers into replacement probabilities. Combining both ways of producing $x$ gives
+      On rejection, draw from what acceptance didn't supply. A token's **leftover** is its missing target probability, $\max(0,p(x)-q(x))$. The leftovers sum to $1-\alpha$ because the target sums to 1 and acceptance supplies $\alpha$. Divide by that sum to get replacement probabilities. When $\alpha<1$, multiply the replacement chance by the chance of rejection. This cancels the denominator, restoring exactly the target probability.
 
-      $$\min(p(x),q(x))+(1-\alpha)\frac{\max(0,p(x)-q(x))}{1-\alpha}=p(x).$$
+      $$\begin{aligned}
+      \min(p(x),q(x))+(1-\alpha)\frac{\max(0,p(x)-q(x))}{1-\alpha}
+      &=\min(p(x),q(x))+\max(0,p(x)-q(x))\\
+      &=p(x).
+      \end{aligned}$$
 
-      When $\alpha=1$, rejection never happens, so no replacement is needed. If all $k$ drafts pass, we sample a bonus from the target. Repeating the rule preserves probabilities over complete outputs, as shown by Leviathan et al. (2023) and Chen et al. (2023).
+      If $\alpha=1$, we never need a replacement. If all $k$ guesses pass, we draw the bonus from the target's distribution after the last accepted guess. If the draft-and-check rule gives the same token chances after every prefix, it also gives every complete reply the same chance as the target alone.
 
-      ### Keeping the target's probabilities
+      ### How greedy checking fits this rule
 
-      Greedy checking follows this rule when each model gives its top token probability one, so matches pass and mismatches are replaced. With sampling, a worse draft gives a smaller speed-up and can be slower than plain decoding if most guesses fail. The correction still preserves the target's distribution.
+      In greedy checking, both models give their top token probability 1. If they pick the same one, $p(x)/q(x)=1$. If they disagree, the ratio is 0 and the target's token gets all the leftover probability. With sampling, frequent rejections can erase the speed-up.
     worked: |
       Let's check the tiny A, B, C vocabulary from the picture, with target $p=(0.6,0.3,0.1)$ and draft $q=(0.3,0.5,0.2)$.
 
@@ -231,12 +234,12 @@ knowledge_points:
 
       2. **Find each token's chance of being drafted and accepted.** A token must first be drafted and then accepted, so we multiply those chances. Sum the results to find acceptance, then subtract from one to find rejection.
          $$\begin{aligned}
-         (0.3\times1,0.5\times0.6,0.2\times0.5)&=(0.3,0.3,0.1) &&\text{multiply proposal and acceptance chances}\\
+         (0.3\times1,0.5\times0.6,0.2\times0.5)&=(0.3,0.3,0.1) &&\text{proposal × acceptance}\\
          \alpha&=0.3+0.3+0.1=0.7 &&\text{add accepted probabilities}\\
-         1-\alpha&=1-0.7=0.3 &&\text{find the rejection probability}
+         1-\alpha&=1-0.7=0.3 &&\text{rejection}
          \end{aligned}$$
 
-      3. **Choose a replacement when a guess fails.** We take positive target-minus-draft differences because they show where accepted drafts fell short. Only A has any leftover, so normalising makes A certain on rejection.
+      3. **Choose a replacement when a guess fails.** Take the positive target-minus-draft differences to see where acceptance fell short. Only A has any leftover. Divide by the total leftover, 0.3, so A has probability 1 given that we rejected.
          $$(\max(0,0.6-0.3),\max(0,0.3-0.5),\max(0,0.1-0.2))=(0.3,0,0).$$
 
       4. **Add the two ways a token can appear.** Rejection happens with probability 0.3 and always supplies A, so we add that probability to what acceptance already supplied.
@@ -258,34 +261,34 @@ knowledge_points:
       ]
   - id: sd-guess-sources
     key_prereqs: [autoregressive-lm]
-    title: Other ways to make the guesses
+    title: Make guesses without a separate full model
 
     tldr: |
       - A separate draft model needs its own memory and its own time.
       - Guesses can come more cheaply from extra prediction parts added to the big model, or from copying text seen earlier.
-      - The big model checks these guesses the same way, so its output keeps the same probabilities.
+      - Exact verification uses the probabilities that actually produced the guesses.
     explain: |
       ### Paying for a separate draft
 
-      Our assistant's small draft needs its own weights in memory and its own sequential passes. Can we make guesses more cheaply? We can reuse the target's work or look through text we already have, then let the target check those guesses too.
+      A separate model needs its own weights and passes. Extra predictors can instead guess from the target's hidden values, and a text lookup can copy earlier tokens without running a draft model.
 
       ### Adding prediction heads
 
-      An **output head** turns a model's final internal vector into token scores. With **Medusa**, the method from Cai et al. (2024), we could add heads to our Llama 3 8B. Picture several heads reading the final internal vector at each computed position, each guessing a different future position. In that same pass, ordinary target predictions check guesses from the previous round while the extra heads propose new ones. New heads start untrained, so they must learn to predict. Training only these heads takes less work than updating the whole model and leaves the original model unchanged.
+      An **output head** turns a model's final internal vector into token scores. **Medusa** (Cai et al., 2024) adds heads that read that vector and guess different future positions. The head for two tokens ahead can guess directly from that vector. Medusa also offers a faster acceptance rule that can change the output probabilities. We can train just the new heads and leave the original model unchanged.
 
-      With **EAGLE**, the method from Li et al. (2024), our assistant could instead use a one-layer draft network. It takes the target's internal vectors and token embeddings to predict the final internal vector at the next position, just before the output layer. The target's output head turns that vector into token scores. Feeding the predicted vector back into the draft network with the chosen token's embedding lets it predict another position.
+      **EAGLE** uses a small draft network to predict the vector that the target's final layer would produce. It takes the previous final-layer vector and the embedding of the chosen token. The target's output head turns that vector into token scores. Feeding the predicted vector back into the draft network with the chosen token's embedding lets it predict another position.
 
       ### Looking up an earlier phrase
 
       An **n-gram** is a run of $n$ consecutive tokens. N-gram speculation searches the prompt and text generated so far for an earlier occurrence of the last few tokens. It proposes whatever followed that occurrence, so it needs no draft model. This cheap lookup helps with copying documents or editing code. If fresh writing offers no useful match, the target generates normally.
 
-      Suppose our assistant's prompt contains `return total + tax ;` and its answer ends in `return total`. Lookup proposes `+ tax ;`. Here words and symbols are tokens. If the target wants `+ fee ;`, it keeps `+`, corrects `tax` to `fee`, and discards the draft's semicolon.
+      Lookups can save work even if the copied continuation is only partly right. The worked example shows where the target stops copying and corrects it.
 
-      Whatever produces the guesses, checking them with the sampling lesson step's rule preserves the target's distribution. Medusa's paper also offers a faster acceptance rule that gives up this guarantee. Lookup proposes only the copied token, giving it draft probability 1 and acceptance chance $p(x)$.
+      The acceptance rule in the previous step still works if $q$ describes how we actually guess. Lookup always proposes the copied token $x$, so $q(x)=1$ and its acceptance chance is $p(x)/1=p(x)$. If rejected, draw from the target's other tokens after rescaling their probabilities to sum to one.
     worked: |
       Let's follow the code-edit lookup using greedy checking, as in the first lesson step. The prompt contains `return total + tax ;`, and the answer so far ends with `return total`. Treat words and symbols as tokens.
 
-      1. **Find the answer's ending in the prompt.** One token may match too often, while longer endings rarely match, so two tokens are our simple choice for this small example. We search for "return total". The arrow points from those search tokens to the matching phrase in the prompt.
+      1. **Find the answer's ending in the prompt.** One token may match too often, while longer endings rarely match, so two tokens are our simple choice for this small example. Search for "return total" in the prompt.
          $$\text{return total}\longrightarrow\text{return total + tax ;}$$
 
       2. **Copy the tokens that followed it.** Because the earlier phrase continues with three more tokens, we can propose those without running a draft model.
@@ -308,9 +311,9 @@ knowledge_points:
       ]
 final: sd-explain-final
 summary: |
-  - A speculative-decoding round gives between 1 and $k+1$ tokens for the cost of $k$ draft passes and one target pass.
+  - With a separate draft model, a round costs $k$ draft passes and one target pass and gives between 1 and $k+1$ tokens.
   - With independent acceptance rate $\alpha$ and draft-to-target pass-time ratio $c$, expected tokens are $E=1+\alpha+\cdots+\alpha^k$ and speed-up is $E/(kc+1)$. Long drafts and large batches can reduce the gain.
-  - Accepting a proposal $x$ with probability $\min(1,p(x)/q(x))$ and replacing rejections from normalised $\max(0,p-q)$ preserves the target distribution.
-  - Guesses can come from a separate model, extra output heads, predicted internal vectors or an earlier matching phrase, and the target still checks every guess.
+  - Accepting a proposal $x$ with probability $\min(1,p(x)/q(x))$ and replacing rejections from the leftover probabilities $\max(0,p(x)-q(x))$ scaled to sum to one preserves the target distribution.
+  - Guesses can come from a separate model, extra output heads, predicted internal vectors or an earlier matching phrase, and the target checks which guesses to keep, stopping at the first rejection.
 
   **Next:** The Serving LLMs lesson explores batching many users' requests on one GPU and arranging inference work to meet latency goals.

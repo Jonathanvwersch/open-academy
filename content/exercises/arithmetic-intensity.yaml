@@ -212,16 +212,16 @@ exercises:
     difficulty: 2
     est_minutes: 2
     params:
-      i: { min: 2, max: 4 }
+      i: { min: 6, max: 18, step: 3 }
       w: { min: 10, max: 20, step: 5 }
     prompt: "A toy device has peak compute rate 200 FLOP/s and bandwidth {{=w}} bytes/s. An operation has intensity {{=i}} FLOPs per byte. What is its roofline rate ceiling, in FLOP/s?"
     answer_expr: min(200, i*w)
     tolerance: { abs: 0.000001 }
     common_wrong:
-      - answer_expr: "200"
+      - answer_expr: "max(200, i*w)"
         category: misapplied_technique
-        feedback: Compare the compute ceiling with the rate supported by memory at this intensity.
-    solution: 'Memory supports ${{=i}}\times{{=w}}={{=i*w}}$ FLOP/s, which is below 200 FLOP/s, so the ceiling is ${{=i*w}}$ FLOP/s.'
+        feedback: The lower of the two rates is the ceiling; the GPU must respect both limits.
+    solution: 'Memory supports ${{=i}}\times{{=w}}={{=i*w}}$ FLOP/s. The smaller of this rate and 200 FLOP/s is ${{=min(200, i*w)}}$ FLOP/s.'
   - id: aip-compute-rate
     dimension: math
     type: numeric
@@ -305,7 +305,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A robot's vision operation does 480 FLOPs and transfers 80 bytes. Its toy processor peaks at 300 FLOP/s and transfers up to 40 bytes/s. What is the operation's roofline ceiling in FLOP/s?
+    prompt: A matrix operation in a toy text classifier does 480 FLOPs and transfers 80 bytes. Its toy processor peaks at 300 FLOP/s and transfers up to 40 bytes/s. What is the operation's roofline ceiling in FLOP/s?
     answer: 240
     tolerance: { abs: 0.000001 }
     solution: 'Intensity is $480/80=6$ FLOPs per byte, so memory supports $6\times40=240$ FLOP/s. This is below 300 FLOP/s, making 240 FLOP/s the ceiling.'
@@ -374,7 +374,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A 512-row prefill product has intensity 409.6 FLOPs per byte under its traffic assumptions. A GPU's ops:byte ratio is about 300 FLOPs per byte. Which ceiling limits this product in the roofline model?
+    prompt: A 512-row prefill product does 409.6 billion FLOPs and moves 1 GB. The GPU peaks at 900 TFLOP/s and 3 TB/s, with 1 TFLOP = $10^{12}$ FLOPs and 1 TB = $10^{12}$ bytes. Which ceiling limits this product in the roofline model?
     options:
       - id: a
         text: Memory bandwidth sets the lower ceiling.
@@ -388,7 +388,7 @@ exercises:
         text: Peak compute sets the lower ceiling.
         correct: true
         feedback: This intensity lies above the hardware's meeting point.
-    solution: Since 409.6 exceeds about 300 FLOPs per byte, the model predicts a compute-bound product.
+    solution: Intensity is $409.6/1=409.6$ FLOPs per byte, while the GPU's ceilings meet at $900/3=300$ FLOPs per byte. Peak compute is the lower ceiling.
   - id: aip-decode-batch
     dimension: conceptual
     type: mc

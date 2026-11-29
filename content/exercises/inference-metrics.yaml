@@ -63,23 +63,23 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: A voice assistant starts speaking as soon as the language model gives it the first word of its reply. Users complain about the silence before it starts talking. Which measurement should the team look at first?
+    prompt: A chat client displays each output token as soon as it arrives. Users report a long wait before anything appears. Which measurement should the team look at first?
     options:
       - id: a
         text: The time to first token, from the request to the first output token.
         correct: true
-        feedback: The silence lasts until the first token arrives, which is exactly the TTFT.
+        feedback: TTFT measures the wait until the client receives the first output token.
       - id: b
         text: The inter-token latency, the gap between consecutive output tokens.
         correct: false
         category: misapplied_technique
-        feedback: ITL measures the gaps after the first token arrives. TTFT measures the initial silence.
+        feedback: ITL measures the gaps after the first token arrives. TTFT measures the initial wait.
       - id: c
         text: The server's throughput, its total output tokens per second for all users.
         correct: false
         category: misapplied_technique
         feedback: Throughput counts tokens for everyone together and doesn't measure one user's wait.
-    solution: The silence before speaking is the wait for the first token, so the TTFT is the measurement to look at.
+    solution: The complaint is about the wait for the first token, which is what TTFT measures.
   - id: infm-e2e-template
     dimension: math
     type: numeric
@@ -331,12 +331,12 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: A team wants to promise that replies start within 1 second for almost every request, about 99 in 100. Which number from its logs should it check against 1 second?
+    prompt: A team wants to check whether at least 99% of requests in its logs started streaming within 1 second. Which nearest-rank metric should it compare with 1 second?
     options:
       - id: a
         text: The p99 time to first token.
         correct: true
-        feedback: p99 is the time that 99% of requests are at or below, which is exactly the promise.
+        feedback: At least 99% of the recorded requests are at or below their nearest-rank p99.
       - id: b
         text: The mean time to first token.
         correct: false
@@ -351,8 +351,8 @@ exercises:
         text: The p99 inter-token latency.
         correct: false
         category: misapplied_technique
-        feedback: The promise is about when replies start, which is the TTFT. ITL measures the gaps after that.
-    solution: The promise covers 99 in 100 requests and is about when the reply starts, so check that the p99 TTFT is at most 1 s.
+        feedback: The constraint is about when replies start, which is the TTFT. ITL measures the gaps after that.
+    solution: If the nearest-rank p99 TTFT is at most 1 s, at least 99% of the recorded replies started within 1 s.
   - id: infm-mean-vs-tail
     dimension: conceptual
     type: mc
@@ -382,7 +382,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A robot asks a vision model what to do next and must get each answer within 100 ms, every time. Over 1,000 calls, the answer times had nearest-rank p50 of 30 ms and p99 of 120 ms. Did these calls meet the requirement?
+    prompt: A spam-scoring API must return a score within 100 ms for every call. Over 1,000 calls, the answer times had nearest-rank p50 of 30 ms and p99 of 120 ms. Did these calls meet the requirement?
     options:
       - id: a
         text: No. At least 11 recorded calls took 120 ms or longer, exceeding the 100 ms deadline.
@@ -499,24 +499,24 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A server's time per run grows from 12.5 ms to 20 ms when its batch size goes from 8 to 32, with every sequence writing. What happens?
+    prompt: A server emits one token per active sequence per decode step. Its step time rises from 12.5 ms to 20 ms as its active batch grows from 8 to 32. Which way do total throughput and the rate for one user change?
     options:
       - id: a
-        text: Throughput rises from 640 to 1,600 tokens/s, and each user's speed falls from 80 to 50 tokens/s.
+        text: Total throughput rises; the per-user rate falls.
         correct: true
         feedback: "Throughput is $8/0.0125=640$ and then $32/0.02=1600$. Each user sees $1/0.0125=80$ and then $1/0.02=50$."
       - id: b
-        text: Throughput rises from 640 to 1,600 tokens/s, and each user's speed stays at 80 tokens/s.
+        text: Total throughput rises; the per-user rate stays the same.
         correct: false
         category: incorrect_reasoning
         feedback: Each user gets one token per run, and the runs got longer, so each user slows down.
       - id: c
-        text: Throughput falls from 80 to 50 tokens/s, because each run takes longer.
+        text: Total throughput falls; the per-user rate falls.
         correct: false
         category: misunderstood_definition
         feedback: 80 and 50 tokens/s are each user's speed. Throughput counts all the sequences together.
       - id: d
-        text: Throughput and each user's speed both rise, because the GPU is used better.
+        text: Total throughput rises; the per-user rate rises.
         correct: false
         category: incorrect_reasoning
         feedback: Longer runs mean longer gaps between each user's tokens, so their speed falls.
@@ -657,7 +657,7 @@ exercises:
     knowledge_point: infm-one-request
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A reply has $N$ output tokens. Its time to first token is $t$ and its average inter-token latency is $g$, both in seconds. Write its end-to-end latency in seconds."
+    prompt: "A reply has $N$ individually timed output tokens, with $N\\ge2$, and completes at the last token. Its time to first token is $t$ and average inter-token latency is $g$, both in seconds. Write its end-to-end latency in seconds."
     answer: "t+(N-1)*g"
     variables: { "N": { "values": [2, 10, 120] }, "t": [0.1, 0.8], "g": [0.01, 0.08] }
     solution: "The total is $t+(N-1)g$. The first token arrives after $t$, and there are $N-1$ gaps after it."
@@ -759,7 +759,7 @@ exercises:
     knowledge_point: infm-batching
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A server runs a batch of $B$ requests, and each run takes $t$ seconds. Write the server's total output throughput in tokens per second."
+    prompt: "A server decodes a batch of $B$ active requests. Each step takes $t$ seconds and emits one token per request, with no prefill or speculative decoding. Write the total output throughput in tokens per second."
     answer: "B/t"
     variables: { "B": { "values": [2, 16, 128] }, "t": [0.005, 0.08] }
     solution: "Each run produces one token per request, so the server makes $B/t$ tokens per second."

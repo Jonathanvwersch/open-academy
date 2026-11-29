@@ -394,7 +394,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: At batch size 64 and draft length 4, a check processes about 320 positions. A GPU's ops:byte ratio is about 300. What happens to the assumption that checking costs about one ordinary decode pass?
+    prompt: At batch size 64 and draft length 4, a check processes about 320 positions. It uses 16-bit weights, with one multiply-add per position per weight and one shared full weight read. Ignore all other traffic. The GPU's ops:byte ratio is about 300. What happens to the assumption that checking costs about one ordinary decode pass?
     options:
       - {
           id: a,
@@ -1087,7 +1087,7 @@ exercises:
     knowledge_point: sd-guess-sources
     difficulty: 1
     est_minutes: 0.5
-    prompt: "N-gram lookup always proposes the copied token $x$ at this position. Fill in the blank under exact speculative sampling: the probability of accepting that proposal is $\\underline{\\qquad}$. Use the usual probability notation or words."
+    prompt: "N-gram lookup always proposes the copied token $x$ at this position. Fill in the blank under exact speculative sampling: the probability of accepting that proposal is $\\underline{\\qquad}$. Let $p(x)$ be the target's probability for the copied token at this prefix. Give the acceptance probability in terms of $p(x)$ or in words."
     accept:
       - "p(x)"
       - "p"

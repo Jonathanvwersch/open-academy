@@ -10,7 +10,7 @@ where_this_fits: |
 
   Inference means running a trained model to answer requests. Inference metrics are the numbers that say how fast it does that. They tell us how long a user waits before the reply starts, how quickly the rest appears, and how many tokens the server writes per second for all its users together.
 
-  Why do we need them? A reply can feel slow because it takes long to start or because it then trickles in, and these have different causes and fixes. Users care about their own wait, while whoever pays for the computer chips that run the model cares about how many users they serve. Serving more users at once can improve throughput while making replies slower, so we need numbers for both sides.
+  A reply can feel slow because it takes long to start or because it then trickles in. The first wait includes processing the user's input. After that, each gap includes choosing one new token. Serving more users at once can raise the total number of tokens sent per second while slowing each reply, so we measure both.
 knowledge_points:
   - id: infm-one-request
     key_prereqs: []
@@ -18,16 +18,14 @@ knowledge_points:
 
     tldr: |
       - A reply takes time to start and then arrives one token at a time.
-      - The gaps between tokens tell us how quickly the reply appears.
-      - The total wait is the first wait plus all the gaps that follow.
+      - When at least two tokens arrive, the average gap tells us how quickly the reply appears.
+      - If the request finishes with the last token, the total wait is the first wait plus any gaps that follow.
     explain: |
       ### Following one request
 
-      Our example in this course is a chat assistant that runs the Llama 3 8B model. It has about 8 billion parameters, the learned numbers inside it. It runs on one NVIDIA H100 SXM GPU, a chip built for the maths that models do.
+      A user sends a message at time 0. The model reads the prompt and chooses the first token, then runs again for each later token. Sending the reply as tokens are generated is called **streaming**.
 
-      A user sends a message at time 0. Before anything appears, the server has to run the model over the whole prompt and choose the first token. This first run usually takes much longer than each later token. After that, as we saw in the autoregressive language models lesson, each new token needs another run of the model, so the reply arrives one token at a time. Chat apps usually show each token as soon as it's made, which is called **streaming**.
-
-      To measure this, we record a **request trace**, a log of when each event happened. The picture shows a made-up trace for a short reply of 5 tokens. The first token arrives at 250 ms, and the others follow every 20 ms.
+      To measure this, we record a **request trace**, a log of when each event happened. We timestamp individual output tokens as they arrive. A server may send several tokens in one message. Timing those messages measures gaps between deliveries, which may differ from gaps between tokens. In the picture, the first token arrives at 250 ms and the next four follow at 20 ms intervals.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 215" aria-label="A timeline in milliseconds for one reply of 5 tokens. The request is sent at 0 ms and the tokens arrive at 250, 270, 290, 310 and 330 ms. An orange bracket from 0 to 250 ms marks the time to first token, 250 ms. A blue bracket from 250 to 270 ms marks one inter-token latency, 20 ms. A black bracket below the timeline from 0 to 330 ms marks the end-to-end latency, 330 ms">
@@ -60,25 +58,25 @@ knowledge_points:
 
       ### Three waits we measure
 
-      Latency just means a waiting time. We measure three of them.
-
       **Time to first token (TTFT)** is the time from sending the request until the first output token arrives. Here it's 250 ms, shown by the orange bracket.
 
-      **Inter-token latency (ITL)** is the gap between two consecutive output tokens. Here every gap is 20 ms, shown by the blue bracket. In real traces the gaps vary a little, so we report their average. We take the time from the first token to the last and divide it by the number of gaps.
+      **Inter-token latency (ITL)** is the gap between two consecutive output tokens. For a reply with $N\ge 2$ tokens, average ITL is $(t_N-t_1)/(N-1)$, where $t_1$ and $t_N$ are the first and last arrival times. Here each gap is 20 ms, as the blue bracket shows. A one-token reply has no inter-token gap.
 
-      **End-to-end latency** is the time from sending the request until the last token arrives. A reply of $N$ tokens has its first token and then $N-1$ gaps, so
+      **End-to-end latency** is the time from sending the request to its completion. Here the last token marks completion. If the server signals that the request is done separately, that signal can arrive later. For $N\ge 2$ in this trace,
 
-      $$\text{end-to-end latency}=\text{TTFT}+(N-1)\times\text{ITL}.$$
+      $$
+      \text{end-to-end latency}=\text{TTFT}+(N-1)\times\text{average ITL}.
+      $$
 
-      Be careful to count the gaps. Five tokens have only four gaps between them. The wait before the first token is already counted in the TTFT, so it isn't a gap.
+      Five tokens have four gaps between them. TTFT measures the wait before any of those gaps. If a one-token reply completes when that token arrives, end-to-end latency equals TTFT.
 
       ### Tokens per second for one user
 
-      Once the reply starts, how fast does it appear? One token every 20 ms is 50 tokens per second (tokens/s). So a user's **tokens per second** while the reply streams is one divided by the ITL, with the ITL in seconds:
+      The **post-first-token rate** is the number of tokens after the first divided by the elapsed time from the first to the last token. The elapsed time must be greater than zero before we can divide by it. The resulting rate is the reciprocal of average ITL in seconds. One token every 20 ms gives 50 tokens per second:
 
       $$\text{tokens/s}=\frac{1}{\text{ITL}}.$$
     worked: |
-      Let's read the four numbers off a longer made-up trace from our chat assistant. The user sends a message at 0 s. The first output token arrives at 0.30 s, and the 101st and last token arrives at 2.30 s.
+      Let's calculate TTFT, end-to-end latency, average ITL and the post-first-token rate for a longer reply. The user sends a message at 0 s. The first token arrives at 0.30 s and the 101st and last at 2.30 s.
 
       1. **Read off the time to first token.** It's the arrival time of the first token, measured from when the request was sent.
          $$\text{TTFT}=0.30\ \text{s}$$
@@ -110,7 +108,7 @@ knowledge_points:
     tldr: |
       - Users wait different lengths of time, and a few very slow waits can pull the average up.
       - Sorting the waits from fastest to slowest lets us read off a typical wait and a slow one.
-      - A percentile such as p90 is the wait that 90 out of every 100 users stayed at or under.
+      - The 90th-percentile wait, or p90, is a cutoff. At least 90% of the measured requests finished waiting by then.
     explain: |
       ### Many requests, many different waits
 
@@ -146,13 +144,13 @@ knowledge_points:
 
       ### Percentiles
 
-      In our list, 9 of the 10 users waited 400 ms or less, so the 90th percentile, written **p90**, is 400 ms. A **percentile** is a value at a chosen position in the sorted times. **p50** describes a typical wait, and **p99** describes the slow end. The slowest few requests are called the **tail**.
+      A **percentile** is a value at a chosen position in the sorted times. The 90th percentile, written **p90**, is 400 ms here. Nine of the ten requests waited that long or less. **p50** describes a typical wait, and **p99** describes the slow end. We call the slowest few requests the **tail**.
 
-      We'll use the nearest-rank rule. Sort the $n$ values from fastest to slowest. The $p$th percentile is the value at position $p\times n/100$, rounded up to a whole number. At least $p$% of the values are at or below it, and at most $(100-p)$% are strictly above it. Ties can put many requests exactly at that value, but still at most $(100-p)$% are strictly above it.
+      We'll use nearest rank because it picks an observed wait. Sort the $n$ waits, count positions from 1, then round $p\times n/100$ up to find the position of the $p$th percentile. At least $p$% of waits are at or below that cutoff, including any ties.
 
       ### Why the tail matters
 
-      A fast typical reply can coexist with much slower replies. Percentiles help expose those waits. A percentile describes only the requests you recorded, and future requests can go differently. Service operators often set latency targets such as "p90 TTFT under 500 ms". Measuring p99 well needs hundreds of requests or more.
+      A fast typical reply can coexist with much slower replies. The team running a server can set a target such as "p90 TTFT under 500 ms". With fewer than 100 observations, nearest-rank p99 is just the maximum. Measure many more requests to check whether a slow wait is typical of the tail.
     worked: |
       Let's summarise the ten times to first token from our chat assistant, sorted from fastest to slowest in milliseconds: 180, 190, 200, 200, 210, 220, 230, 250, 400 and 1200.
 
@@ -185,7 +183,7 @@ knowledge_points:
     tldr: |
       - Batching runs several users' replies together, so the model's weights are read from memory once for all of them.
       - That makes more tokens per second in total, but each run can take longer, so each user waits longer between tokens.
-      - Teams pick the batch size with the most tokens in total that still keeps every user's reply fast enough.
+      - Pick the batch size with the highest throughput that still meets the reply-speed target.
     explain: |
       ### Throughput
 
@@ -195,9 +193,9 @@ knowledge_points:
 
       ### Why a batch is cheap
 
-      Why doesn't a run with $B$ sequences take $B$ times as long? The model's parameters, called weights, live in the GPU's main memory. They're too big for the chip's on-chip storage, so each run reads all 8 billion of them again. Then it does maths with them for each sequence.
+      Consider a chat model with 8 billion weights. The weights sit in the GPU's main memory because they won't all fit on the chip. Each run reads them once and uses them in each sequence's calculations.
 
-      Each weight uses 2 bytes (16 bits). The H100's main memory delivers about 3.35 TB, or 3,350 GB, per second. With 1 GB equal to $10^9$ bytes and 1 TB equal to $10^{12}$ bytes, estimate one read's time:
+      Each weight uses 2 bytes (16 bits). An H100 SXM GPU can read about 3.35 TB, or 3,350 GB, per second. With 1 GB equal to $10^9$ bytes and 1 TB equal to $10^{12}$ bytes, estimate one read's time:
 
       $$
       \begin{aligned}
@@ -206,11 +204,11 @@ knowledge_points:
       \end{aligned}
       $$
 
-      The maths grows with $B$, but the read is the same for any batch. For our assistant, the read is still most of each run even with 64 sequences.
+      In this model, a larger batch still reads the weights once. It uses them to do a separate set of matrix calculations for each sequence.
 
       ### Throughput and each user's wait
 
-      The table below uses a made-up server whose maths is much slower, so its maths catches up with the read. These are the runs after the first token, so each run's time is each user's ITL.
+      The read took 4.8 ms on the H100 example. To illustrate how both reading and maths can set the pace, switch to a toy server and time only reply generation. Each run makes one token per user, so its duration is their ITL.
 
       | $B$ | Time per run (ITL) | Each user's tokens/s | Throughput (tokens/s) |
       | --- | --- | --- | --- |
@@ -243,9 +241,9 @@ knowledge_points:
 
       $$\text{throughput}=\frac{B}{\text{ITL}}.$$
 
-      Sharing weight reads can raise throughput. Larger batches can also lengthen each run, and so each user's ITL, as on this server. Once the maths takes most of each run, throughput can level off, or saturate. From 32 to 64 the run time doubles, so throughput stays at 1,600 tokens/s.
+      Sharing weight reads can raise throughput. On this server, larger batches lengthen each run, so each user waits longer between tokens. Once the maths takes most of each run, throughput can reach a plateau: doing twice as much maths takes twice as long. From 32 to 64 the run time doubles, so throughput stays at 1,600 tokens/s.
 
-      Teams pick the batch with the most throughput that still meets their targets for each user, and the smaller one if two tie.
+      For this example, pick the batch with the most throughput that meets the user's target. If two tie, choose the smaller batch to keep the shorter wait.
     worked: |
       Let's choose a batch size for the made-up server in the table. The team wants every user to see at least 40 tokens/s. Among the batch sizes that manage that, it wants the one with the most throughput.
 
@@ -255,7 +253,7 @@ knowledge_points:
          &=25\ \text{ms} &&\text{convert to milliseconds}
          \end{aligned}$$
 
-      2. **Check each user's tokens per second.** A user gets one token per run, so invert each run time in seconds.
+      2. **Check which runs meet the limit.** Only the 40 ms run exceeds 25 ms. To see the same check in tokens per second, invert each run time in seconds.
          $$\begin{aligned}
          B=1:&\quad1/0.01=100\ \text{tokens/s} &&\text{keep this batch}\\
          B=8:&\quad1/0.0125=80\ \text{tokens/s} &&\text{keep this batch}\\
@@ -273,7 +271,7 @@ knowledge_points:
       4. **Compare with serving one user.** Choose $B=32$ and divide its throughput by that of $B=1$.
          $$1600/100=16\qquad\text{times the throughput}.$$
 
-      Each user pays for this in waiting time. Suppose the TTFT is 0.3 s at both sizes. Compare the total waits for a 101-token reply:
+      To isolate the effect of slower later tokens, hold TTFT at 0.3 s in this example. Compare the total waits for a 101-token reply:
       $$
       \begin{aligned}
       \text{gaps}&=101-1=100 &&\text{count gaps after the first token}\\
@@ -293,8 +291,9 @@ knowledge_points:
 final: infm-explain-final
 summary: |
   - Time to first token (TTFT) is the wait from sending a request until the first output token arrives, and inter-token latency (ITL) is the gap between consecutive output tokens.
-  - A reply of $N$ tokens has end-to-end latency $\text{TTFT}+(N-1)\times\text{ITL}$, and while it streams, the user sees $1/\text{ITL}$ tokens per second.
+  - If you time $N\ge2$ tokens individually, divide the time from first to last by the $N-1$ gaps to find average ITL. When that time is positive, taking the reciprocal of the average in seconds gives the post-first-token rate.
+  - If completion coincides with the last token, end-to-end latency is TTFT plus all the later gaps. A one-token reply has no inter-token interval, so in that case the total is just TTFT.
   - With nearest rank, at least 50%, 90% and 99% of requests are at or below p50, p90 and p99 respectively. At most 1% are strictly above p99, and ties can put many requests exactly at it. Percentiles help reveal slow waits that the mean can hide.
-  - Batching gives every sequence in a batch its next token in one run, so throughput is $B/\text{ITL}$. Sharing weight reads can improve throughput before saturation, but gains can plateau. Larger batches can lengthen runs and slow each user's stream, as they do on the made-up server.
+  - Batching gives every sequence in a batch its next token in one run, so throughput is $B/\text{ITL}$. Sharing weight reads can improve throughput until it plateaus. Larger batches can lengthen runs and slow each user's stream, as they do on the made-up server.
 
   **Next:** The prefill and decode lesson splits a request into its two phases, reading the prompt and writing tokens one at a time, and shows which one sets the TTFT and which sets the ITL.

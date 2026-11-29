@@ -412,7 +412,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: A robot's decoder has 2 layers, 2 key-value heads per layer and 4 numbers per key or value vector, with 2 bytes per number. Exactly 6,400 bytes are reserved for stored cache data after leaving room for everything else. What is the maximum total number of processed tokens that fit?
+    prompt: A tiny text-completion decoder has 2 layers, 2 key-value heads per layer and 4 numbers per key or value vector, with 2 bytes per number. Exactly 6,400 bytes are reserved for stored cache data after leaving room for everything else. What is the maximum total number of processed tokens that fit?
     answer: 100
     tolerance: { abs: 0 }
     solution: One token takes 2 × 2 × 2 × 4 × 2 = 64 bytes. The reserved cache budget fits 6,400 / 64 = 100 tokens in total.
@@ -783,7 +783,7 @@ exercises:
     knowledge_point: kvc-prefix
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A new prompt matches an old prompt exactly. The server saved only the keys and values. What is the least prompt work it can do and still get the next-token scores?"
+    prompt: "A new prompt matches a saved prompt end to end. This toy decoder saved reusable keys and values at every position but saved no next-token scores or final hidden states. Which strategy reuses the cache and recovers the scores without reprocessing the earlier positions?"
     options:
       - id: a
         text: "Read the scores straight from the saved values."

@@ -11,7 +11,7 @@ exercises:
       - id: a
         text: The model keeps all its weights, and each one is stored in 1 byte in place of 2.
         correct: true
-        feedback: Every weight is still there. Each takes half the bytes, so the weights take half the memory.
+        feedback: Each raw weight takes half the bytes. Scale storage adds overhead.
       - id: b
         text: The model drops half of its weights, so it has half as many parameters as before.
         correct: false
@@ -21,13 +21,13 @@ exercises:
         text: The model's maths becomes twice as fast, so reading the prompt takes half as long.
         correct: false
         category: incorrect_reasoning
-        feedback: Storing weights in INT8 halves the bytes read. Faster maths needs the maths itself to run in 8 bits.
+        feedback: Storing weights in INT8 reduces weight traffic. Multiply speed depends on the format the kernel uses as input.
       - id: d
         text: The model gives exactly the same answers, because 8 bits can hold every 16-bit value.
         correct: false
         category: misunderstood_definition
-        feedback: 8 bits hold far fewer values than 16 bits, so each weight is rounded and answers can change.
-    solution: Every weight is kept, and each is stored in 1 byte in place of 2, so the weights take half the memory.
+        feedback: Some weights can land exactly on the new grid. Others move, and answers can change.
+    solution: Each weight gets a 1-byte code in place of its 2-byte value. This halves raw weight storage before counting scales.
   - id: qzp-memory-self-explain
     lesson_only: true
     dimension: conceptual
@@ -35,7 +35,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: In the worked example, why is the INT4 decode speed about four times the 16-bit speed of about 209 tokens per second?
+    prompt: In the worked example, why is the weights-only decode ceiling for INT4 about four times the 16-bit ceiling of 209 tokens per second?
     options:
       - id: a
         text: The INT4 weights take 4 GB, a quarter of 16 GB, and each token needs one full read of them.
@@ -56,7 +56,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: The model keeps all its layers and weights. Only the bytes per weight change.
-    solution: Each decoded token needs one full read of the weights, and INT4 weights take 4 GB in place of 16 GB, so the time per token is a quarter and the speed four times higher.
+    solution: In this model one token needs a full weight read. At the same bandwidth, 4 GB takes a quarter as long to read as 16 GB, so the weights-only ceiling is four times as high.
   - id: qzp-memory-template
     dimension: math
     type: numeric
@@ -109,7 +109,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A team stores Llama 3 8B's weights as INT8. The GPU turns each weight back into a 16-bit number before multiplying. Replies now come out faster, but long prompts take as long to read as before. Why?
+    prompt: A team profiles Llama 3 8B. Matrix multiplications limit long-prompt prefill, while weight reads limit single-request decode. The team stores weights in INT8 and converts them back to 16 bits on chip before multiplying. If conversion cost is negligible, why can this improve decode more than prefill?
     options:
       - id: a
         text: Prefill time is set by the maths speed, which is still 16-bit, while decode time is set by reading the weights, which halved.
@@ -130,7 +130,7 @@ exercises:
         correct: false
         category: incorrect_reasoning
         feedback: Prefill multiplies activations by the weights. Its time is set by how fast that maths runs.
-    solution: Prefill does many multiplications for each weight it reads, so it is limited by the GPU's maths speed, which is still 16-bit. Decode reads every weight per token, so halving the bytes speeds it up.
+    solution: Prefill uses the same multiplies, which already set its pace. Decode is weight-read-bound here, so halving the weight bytes can shorten its steps.
   - id: qzp-fit-gpu
     dimension: math
     type: numeric
@@ -186,7 +186,7 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: In symmetric INT8 quantisation, how is the scale $s$ chosen for a group that contains at least one nonzero weight?
+    prompt: A group contains at least one nonzero weight. In a symmetric INT8 scheme that maps the largest absolute weight to an endpoint of $[-127,127]$, how is the scale $s$ chosen?
     options:
       - id: a
         text: It is the size of the weight farthest from zero divided by 127, so that weight reaches one end of the integer range.
@@ -243,7 +243,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: "The largest weight in a matrix, by size, is {{=m}}. What INT8 scale $s$ should the matrix use? Give 4 significant figures, counting from the first digit that isn't zero. For example, 0.0123468 becomes 0.01235."
+    prompt: "The largest absolute weight in a matrix is {{=m}}. A symmetric INT8 scheme maps that magnitude to integer magnitude 127. What scale $s$ should it use? Give 4 significant figures, counting from the first digit that isn't zero. For example, 0.0123468 becomes 0.01235."
     params:
       m:
         min: 1
@@ -266,7 +266,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A weight matrix uses the INT8 scale $s=0.03$. Which integer $q$ is stored for the weight $x={{= a / 100 }}$?"
+    prompt: "A signed symmetric INT8 scheme uses scale $s=0.03$. It rounds the scaled weight to the nearest integer, with ties to even, then clamps to $[-127,127]$. Which integer $q$ is stored for the weight $x={{= a / 100 }}$?"
     params:
       a:
         min: 11
@@ -310,10 +310,10 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: Two rows of a weight matrix each get their own INT8 scale. Row A's largest size is $0.5$. Row B is the same except for one outlier of $50$. Both rows hold a weight of $0.2$. What happens to that weight in each row?
+    prompt: Two rows use separate symmetric INT8 scales. Each maps its largest absolute weight to integer magnitude 127 and rounds to nearest, with ties to even. The largest absolute weights are $0.5$ in row A and $50$ in row B. Both contain $0.2$. Which comparison is correct after dequantising that weight?
     options:
       - id: a
-        text: In row A it comes back within about $0.002$ of $0.2$. In row B it comes back as about $0.39$.
+        text: It has a larger reconstruction error in row B, where the grid is coarser.
         correct: true
         feedback: Row B's scale is $50/127\approx0.39$, so $0.2/0.39\approx0.51$ rounds to 1 and dequantises to about $0.39$.
       - id: b
@@ -339,14 +339,12 @@ exercises:
     difficulty: 3
     est_minutes: 3
     prompt: |
-      This PyTorch code is meant to quantise the weights in tensor `x` to INT8 using scale `s`, but every entry in the output tensor `q` is 0. What is the bug?
+      This Python code is meant to produce the symmetric INT8 codes for the weights in `x`, but every entry in `q` is 0. What is the bug?
 
       ```python
-      import torch
-
-      x = torch.tensor([1.27, -0.514, 0.006, 0.333])
-      s = x.abs().max() / 127
-      q = torch.clamp(torch.round(x * s), -127, 127).to(torch.int8)
+      x = [1.27, -0.514, 0.006, 0.333]
+      s = max(abs(weight) for weight in x) / 127
+      q = [max(-127, min(127, round(weight * s))) for weight in x]
       ```
     options:
       - id: a
@@ -364,11 +362,11 @@ exercises:
         category: misunderstood_definition
         feedback: With that scale most values would be clamped. The scale uses the largest size.
       - id: d
-        text: It rounds too early. It should convert to `torch.int8` before calling `torch.round`.
+        text: It rounds too early. It should truncate each weight to an integer before scaling.
         correct: false
         category: implementation_error
-        feedback: Rounding before converting is right. The values were already near 0 before the conversion.
-    solution: The line should use `torch.round(x / s)`. Multiplying by $s=0.01$ makes every value at most $0.0127$ in size, and those all round to 0.
+        feedback: Truncating before scaling throws away fractional values. Round the scaled weights.
+    solution: Use `round(weight / s)`. Multiplying by $s=0.01$ gives magnitudes at most $0.0127$, which all round to 0.
   - id: qz-formats-basics
     dimension: conceptual
     type: mc
@@ -378,14 +376,14 @@ exercises:
     prompt: What is weight-only quantisation?
     options:
       - id: a
-        text: The weights are stored in a low-bit format, and the activations and the maths stay at 16 bits.
+        text: The weights are quantised and the activations keep their original format.
         correct: true
-        feedback: The GPU reads small weights, turns them back into 16-bit numbers inside the chip, and multiplies at 16 bits.
+        feedback: One kernel might read INT4 weights and convert them before multiplying by 16-bit activations.
       - id: b
-        text: The weights and the activations are both stored in 8 bits, and the GPU does 8-bit maths.
+        text: The weights and the activations are both quantised before multiplying.
         correct: false
         category: misunderstood_definition
-        feedback: That is weight-and-activation quantisation. Weight-only leaves the activations at 16 bits.
+        feedback: That is weight-and-activation quantisation. Weight-only leaves the activation format unchanged.
       - id: c
         text: The activations are stored in a low-bit format, and the weights stay at 16 bits.
         correct: false
@@ -396,7 +394,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: Quantisation keeps every weight and stores each one with fewer bits.
-    solution: The weights are stored in a low-bit format such as INT8 or INT4, while the activations and the maths stay at 16 bits.
+    solution: Weight-only quantisation changes the weights' representation and leaves the activations in their original format.
   - id: qzp-formats-self-explain
     lesson_only: true
     dimension: conceptual
@@ -453,7 +451,7 @@ exercises:
         correct: false
         category: incorrect_reasoning
         feedback: They split their 16 bits differently. FP16 has 5 exponent bits and reaches 65,504, while BF16 has 8.
-    solution: BF16 has 8 exponent bits, like FP32, so it reaches about $3.4\times10^{38}$. FP16 has only 5 exponent bits and overflows above 65,504.
+    solution: BF16 has 8 exponent bits, like FP32, so it reaches about $3.4\times10^{38}$. FP16 has 5 exponent bits and its largest finite value is 65,504.
   - id: qzp-prefill-template
     dimension: math
     type: numeric
@@ -483,10 +481,10 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A service summarises long documents on an H100 GPU. Prompts are about 20,000 tokens and replies about 20 tokens, so most of the time goes on prefill. Which quantisation is most likely to cut the time per request?
+    prompt: A service summarises 20,000-token documents in about 20 tokens on an H100. Profiling shows that 16-bit multiplies during prefill dominate request time. The weight-only kernels convert their weights back to 16 bits before multiplying. Which format change can speed up the bottleneck?
     options:
       - id: a
-        text: FP8 weight-and-activation quantisation, because faster 8-bit maths speeds up a prefill limited by maths.
+        text: FP8 weight-and-activation quantisation, because the GPU can multiply FP8 inputs faster.
         correct: true
         feedback: Prefill is limited by the maths rate, and FP8 maths runs at about twice the 16-bit rate on the H100.
       - id: b
@@ -503,8 +501,8 @@ exercises:
         text: None, because quantisation only ever speeds up decode and never prefill.
         correct: false
         category: incorrect_reasoning
-        feedback: Weight-and-activation quantisation lets the GPU use its faster 8-bit maths, which helps prefill.
-    solution: Prefill is limited by maths speed. FP8 weight-and-activation quantisation lets the GPU do 8-bit maths at about twice the 16-bit rate, so it cuts the prefill time. Weight-only formats keep 16-bit maths.
+        feedback: A kernel that multiplies FP8 inputs can improve a compute-bound prefill.
+    solution: On an H100, a supported kernel can multiply FP8 inputs at about twice the 16-bit peak rate, even with a wider accumulator. The weight-only kernels in this question keep the same multiply format.
   - id: qzp-calibration
     dimension: conceptual
     type: mc
@@ -539,10 +537,10 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: 'An engineer says: "Our big-batch job is limited by the GPU''s maths speed. We switched to INT4 weight-only quantisation, so it will run about four times faster." What is wrong?'
+    prompt: 'An engineer says: "Our big-batch job is limited by 16-bit multiplies. We will store weights in INT4 and convert them back to 16 bits before multiplying, so the job will run about four times faster." What is wrong?'
     options:
       - id: a
-        text: Weight-only quantisation keeps 16-bit maths, so a job limited by maths speed gains little.
+        text: The same 16-bit multiplies still set the pace, so fewer weight reads can save little.
         correct: true
         feedback: Smaller weights cut reading time. A maths-limited job needs faster maths, such as FP8 weight-and-activation quantisation.
       - id: b
@@ -559,8 +557,8 @@ exercises:
         text: INT4 makes the job four times slower, because 4-bit maths is slower than 16-bit maths.
         correct: false
         category: misunderstood_definition
-        feedback: With weight-only quantisation the maths is still 16-bit, so its speed stays about the same.
-    solution: The job is limited by maths speed, and weight-only quantisation still does 16-bit maths. Its smaller weights only cut the reading time, so the job gains little.
+        feedback: In this kernel the multiplies still have 16-bit inputs, so using smaller weights leaves the compute limit unchanged.
+    solution: The new kernel uses the same multiply format and work. Smaller weights reduce the read time, but the multiplies were already limiting this job.
   - id: qz-quality-basics
     dimension: conceptual
     type: mc
@@ -789,7 +787,7 @@ exercises:
     role: core
     difficulty: 3
     est_minutes: 5
-    prompt: "You want to serve Llama 3 8B with INT8 weights. Explain how to quantise one weight matrix to INT8 with a single scale, including when all its weights are zero. Why does this speed up decoding for one request at a time? How would you check the quantised model's quality?"
+    prompt: "You want to serve Llama 3 8B with INT8 weights. Explain how to use one symmetric scale for a weight matrix, including when every weight is zero. Why can this speed up single-request decode when weight reads are the bottleneck? How would you check quality?"
     rubric:
       - id: scale
         criterion: If any weight is nonzero, set the scale to the size of the weight farthest from zero divided by 127. If every weight is zero, use a positive scale such as 1 and store zeros.
@@ -800,14 +798,14 @@ exercises:
         weight: 1
         required: true
       - id: speed
-        criterion: Decoding reads every weight for each token, so 1 byte per weight in place of 2 halves the bytes read and makes decode faster.
+        criterion: Explain that 1 byte per weight instead of 2 halves the raw bytes read for weights, which can speed up weight-read-bound decoding.
         weight: 1
         required: true
       - id: quality
         criterion: Compare the quantised and 16-bit models on held-out loss or perplexity and on real tasks users care about.
         weight: 1
         required: true
-    exemplar: "Divide the size of the weight farthest from zero by 127 to get the scale. Divide each weight by that scale, round it, then clamp it to the range from $-127$ to $127$. To dequantise, multiply the integer by the scale. If every weight is zero, use scale 1 and store zeros. For one request, decoding reads every weight from memory for each token. One byte per weight halves the bytes read compared with 16-bit weights, so decoding is faster. To check quality, run both the 16-bit and INT8 models on the same held-out text and compare their loss or perplexity, and also compare their scores on real tasks the users care about."
+    exemplar: "Divide the largest absolute weight by 127 for the scale. Divide each weight by the scale, round to nearest with ties to even, and clamp to $[-127,127]$. Multiply the stored code by the scale to recover an approximate weight. If every weight is zero, use scale 1 and store zeros. One byte per weight instead of two halves the weight bytes read per step, which can speed up weight-read-bound decode. Compare both models on the same held-out text using loss or perplexity, and on the tasks users care about."
   - id: qzp-recall-memory-speed-say
     dimension: conceptual
     type: explain
@@ -815,17 +813,17 @@ exercises:
     knowledge_point: qz-memory-speed
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, why can storing weights in fewer bits speed up single-request decode, and what other benefit does it bring to the GPU's memory budget?"
+    prompt: "In one or two sentences, why can storing weights in fewer bits speed up single-request decode when weight reads are the bottleneck, and what other benefit does it bring to the GPU's memory budget?"
     rubric:
       - id: decode
-        criterion: "Explain that each decode step reads the weights, so fewer weight bytes shorten the read that limits single-request decode."
+        criterion: "Explain that fewer weight bytes shorten the weight read at the same bandwidth, which can speed up a decode step that is limited by that read."
         weight: 1
         required: true
       - id: space
         criterion: "Explain that smaller weights leave more GPU memory for the other numbers stored by requests."
         weight: 1
         required: true
-    exemplar: "A single-request decode step spends most of its time reading weights, so fewer bytes make that read shorter. The smaller weights also leave more room for the other data requests must store."
+    exemplar: "With weight reads as the bottleneck, fewer weight bytes make the read shorter at the same bandwidth and can speed up decode. The smaller weights also leave room for other data that requests store."
   - id: qzp-recall-memory-speed-contrast
     dimension: conceptual
     type: mc
@@ -833,7 +831,7 @@ exercises:
     knowledge_point: qz-memory-speed
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A GPU serves one request at a time and gets a long prompt. The model's weights now take half the space, but the GPU does maths at the old rate. Which part of the request benefits most from the smaller weights?"
+    prompt: "For one request, profiling shows prefill is limited by arithmetic and decode by weight reads. The weights now take half the space. The kernel's arithmetic and bandwidth stay the same, and conversion costs are negligible. Which part benefits most?"
     options:
       - id: a
         text: "Prefill for the long prompt"
@@ -917,17 +915,17 @@ exercises:
     knowledge_point: qz-formats
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, what changes in the inputs and in the maths when a GPU uses 8-bit weight-and-activation quantisation?"
+    prompt: "In one or two sentences, which inputs use 8-bit formats in 8-bit weight-and-activation quantisation, and what does that imply about accumulation precision?"
     rubric:
       - id: inputs
         criterion: "Explain that both matrix multiply inputs, weights and activations, use an 8-bit format."
         weight: 1
         required: true
       - id: maths
-        criterion: "State that the GPU does the matrix multiply using 8-bit maths."
+        criterion: "State that the accumulator can use a wider format even with 8-bit inputs."
         weight: 1
         required: true
-    exemplar: "Both weights and activations use an 8-bit format. The GPU then does 8-bit maths in the matrix multiply."
+    exemplar: "Both weights and activations use 8-bit formats as inputs to the multiply. The accumulator that sums the products can use a wider format, such as FP32."
   - id: qzp-recall-formats-contrast
     dimension: conceptual
     type: mc
@@ -1113,7 +1111,7 @@ exercises:
     role: review
     difficulty: 2
     est_minutes: 1
-    prompt: A GPU program uses weight-only INT8 quantisation for a model with FP16 (16-bit floating-point) activations. Which sequence does it use for a matrix multiply?
+    prompt: A GPU kernel stores weights in INT8 but multiplies with FP16 (16-bit floating-point) inputs. Activations are already FP16. Which sequence correctly uses the stored weights in a matrix multiply?
     options:
       - id: a
         text: Read INT8 weights from main memory, apply their scales in on-chip memory to get FP16 weights, then multiply by the FP16 activations.
