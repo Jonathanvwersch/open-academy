@@ -140,7 +140,7 @@ knowledge_points:
     title: Decide what to do next
     key_prereqs: [sft]
     tldr: |
-      - ReAct mixes short written plans with tool calls and their results.
+      - ReAct is a method that mixes short written plans with tool calls and their results.
       - After a result arrives, the model can keep its plan or change the next call.
       - Answer when the evidence supports the answer, and report when it is still missing.
     explain: |
