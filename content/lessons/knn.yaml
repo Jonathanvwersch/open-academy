@@ -260,7 +260,7 @@ knowledge_points:
 
       - **Small $k$ (such as $k=1$):** When we score k-NN on the training set itself, each training point $x_i$ sits at distance $0$ from itself, so it is always its own closest neighbour. That gives a training error rate of $0$ whenever no two identical inputs have different labels. Yet the decision boundary bends around single unusual training examples, which often hurts accuracy on new data.
       - **Moderate $k$:** Averaging or voting across several neighbours smooths out single unusual examples while keeping the overall trend in each region, giving lower validation error.
-      - **Very large $k$ (up to $k=n$):** The neighbourhood grows so wide that local patterns disappear. At $k=n$, every query gets the same prediction: the overall majority class or the overall mean target.
+      - **Very large $k$ (up to $k=n$):** The neighbourhood grows so wide that local patterns disappear. At $k=n$, every query gets the same prediction: the overall majority class (when one class leads) or the overall mean target.
 
       ### Choosing k with a validation set
 
