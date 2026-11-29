@@ -1,0 +1,960 @@
+concept: gans
+exercises:
+  - id: gan-two-networks-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 2
+    prompt: "In a generative adversarial network (GAN), what are the jobs of the generator $G$ and the discriminator $D$?"
+    options:
+      - id: a
+        text: "$G$ maps a random noise vector to a synthetic sample, and $D$ outputs the probability that a sample is real."
+        correct: true
+        feedback: "Correct: $G$ turns noise into synthetic samples, while $D$ scores how likely any sample is to come from the real data."
+      - id: b
+        text: "$G$ predicts a class label for a real sample, and $D$ compresses that sample into a shorter summary vector."
+        correct: false
+        category: misunderstood_definition
+        feedback: "Predicting class labels is a standard classifier's job, and compressing inputs is a compressor's job. In a GAN, $G$ produces synthetic samples from random noise and $D$ scores whether a sample is real."
+      - id: c
+        text: "$G$ reads real training samples and adds random noise to them, and $D$ removes the noise to recover the original input."
+        correct: false
+        category: misunderstood_definition
+        feedback: "$G$ never takes real training samples as input; it maps a random noise draw to a synthetic sample."
+      - id: d
+        text: "$G$ outputs the exact probability density of a real sample, and $D$ generates synthetic samples from that density."
+        correct: false
+        category: misunderstood_definition
+        feedback: "This swaps the two networks and claims $G$ outputs a density. $G$ generates samples and $D$ estimates whether a sample is real."
+    solution: "The generator $G(z;\\theta_g)$ maps a random noise vector $z$ to a synthetic sample, and the discriminator $D(x;\\theta_d)$ outputs the estimated probability in $(0,1)$ that a sample $x$ came from the real data."
+
+  - id: gan-two-networks-self-explain
+    lesson_only: true
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 2
+    prompt: "In the worked example with $G(z)=3z+2$ and $D(x)=\\sigma(x-5)$, why does $D(G(1))$ equal $0.5$?"
+    options:
+      - id: a
+        text: "Because $G(1)=5$, which gives discriminator score $5-5=0$, and $\\sigma(0)=0.5$."
+        correct: true
+        feedback: "Correct: the generated value $5$ lands on the discriminator's zero-score point, where the sigmoid equals $0.5$."
+      - id: b
+        text: "Because the noise input is $z=1$, and the discriminator always outputs half of $z$."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "$D$ reads the generated sample $G(z)=5$, rather than reading $z$ directly. At $z=0$, $D(G(0))\\approx 0.05$."
+      - id: c
+        text: "Because a discriminator must output $0.5$ on every generated sample before training starts."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "On the next draw $z=0$, the same discriminator outputs $\\sigma(-3)\\approx 0.05$."
+    solution: "Passing $z=1$ through $G$ gives $G(1)=3(1)+2=5$, and passing $5$ into $D$ gives score $5-5=0$, whose sigmoid is $\\sigma(0)=0.5$."
+
+  - id: gan-two-networks-forward-fixed
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 1
+    est_minutes: 2
+    prompt: "A one-dimensional GAN has generator $G(z)=3z-1$ and discriminator $D(x)=\\sigma(2x-4)$, where $\\sigma(s)=1/(1+e^{-s})$. For a noise draw $z=1$, what is the discriminator probability $D(G(z))$?"
+    answer: 0.5
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: 2
+        category: misapplied_technique
+        feedback: "2 is the generated sample $G(1)$. Pass $x=2$ through $D(x)=\\sigma(2x-4)$ to get the probability."
+      - answer: 0
+        category: misapplied_technique
+        feedback: "0 is the pre-sigmoid score $2(2)-4$. Apply the sigmoid $\\sigma(0)=0.5$."
+    solution: "First compute $G(1)=3(1)-1=2$. Then compute the discriminator score $2(2)-4=0$, giving $D(2)=\\sigma(0)=0.5$."
+
+  - id: gan-two-networks-forward-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    prompt: "A one-dimensional GAN has generator $G(z)={{= wg }}z+{{= bg }}$ and discriminator $D(x)=\\sigma({{= wd }}x-3)$. For a noise draw $z=2$, what is the discriminator's pre-sigmoid score $s={{= wd }}G(z)-3$?"
+    params:
+      wg: { min: 2, max: 4, step: 1 }
+      bg: { min: 1, max: 3, step: 1 }
+      wd: { min: 2, max: 3, step: 1 }
+    answer_expr: "wd * (2 * wg + bg) - 3"
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer_expr: "wd * (2 * wg) + bg - 3"
+        category: math_error
+        feedback: "Multiply the entire generated value $G(2)={{= 2 * wg + bg }}$ by ${{= wd }}$, including the generator bias ${{= bg }}$."
+      - answer_expr: "2 * wg + bg"
+        category: misapplied_technique
+        feedback: "{{= 2 * wg + bg }} is the generated sample $G(2)$. Multiply it by ${{= wd }}$ and subtract $3$ to get the discriminator score."
+    solution: "First compute $G(2)={{= wg }}\\times 2+{{= bg }}={{= 2 * wg + bg }}$. Then substitute into the discriminator score: ${{= wd }}\\times {{= 2 * wg + bg }}-3={{= wd * (2 * wg + bg) - 3 }}$."
+
+  - id: gan-two-networks-mistake
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A developer builds a GAN for synthetic tabular records by passing real training records directly into the generator $G$ as its input and training $G$ to copy them. What is wrong with this setup?"
+    options:
+      - id: a
+        text: "A GAN generator must map random noise $z\\sim p_z$ to synthetic samples, learning from $D$'s gradients while never reading real records directly."
+        correct: true
+        feedback: "Correct: $G$ takes random noise so it can sample new data, and only $D$ inspects the real training records."
+      - id: b
+        text: "The generator must take both a real record and a binary label as input so it can compute binary cross-entropy."
+        correct: false
+        category: misunderstood_definition
+        feedback: "The discriminator computes binary cross-entropy on real and generated samples; the generator takes only random noise $z$."
+      - id: c
+        text: "The discriminator must take random noise $z$ directly so it can compare $z$ with the real training records."
+        correct: false
+        category: misunderstood_definition
+        feedback: "$D$ operates in the data space on real samples $x$ and generated samples $G(z)$, whereas $G$ maps noise $z$ into that data space."
+    solution: "In a GAN, only the discriminator sees real training data; the generator maps random noise $z\\sim p_z$ to synthetic samples and learns solely from gradients passed back through $D$."
+
+  - id: gan-two-networks-code-read
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: "What number does this plain-Python GAN forward pass print?"
+    code: |
+      import math
+
+      def sigmoid(s):
+          return 1.0 / (1.0 + math.exp(-s))
+
+      def generator(z, w_g, b_g):
+          return w_g * z + b_g
+
+      def discriminator(x, w_d, b_d):
+          return sigmoid(w_d * x + b_d)
+
+      x_fake = generator(2.0, 1.5, 1.0)
+      prob = discriminator(x_fake, 0.5, -2.0)
+      print(prob)
+    answer: 0.5
+    tolerance: { abs: 0.001 }
+    solution: "`generator(2.0, 1.5, 1.0)` returns `1.5 * 2.0 + 1.0 = 4.0`. Then `discriminator(4.0, 0.5, -2.0)` computes score `0.5 * 4.0 - 2.0 = 0.0`, and `sigmoid(0.0)` returns `0.5`."
+
+  - id: gan-minimax-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 2
+    prompt: "In the GAN minimax game $\\min_G \\max_D V(D,G) = \\mathbb{E}_{x\\sim p_{\\text{data}}}[\\ln D(x)] + \\mathbb{E}_{z\\sim p_z}[\\ln(1-D(G(z)))]$, what are $D$ and $G$ each trying to achieve?"
+    options:
+      - id: a
+        text: "$D$ maximizes $V$ by pushing $D(x)$ towards $1$ and $D(G(z))$ towards $0$, while $G$ minimizes $V$ by pushing $D(G(z))$ towards $1$."
+        correct: true
+        feedback: "Correct: $D$ maximizes $V$ to separate real from generated samples, and $G$ minimizes $V$ to make $D$ assign high probability to $G(z)$."
+      - id: b
+        text: "Both $D$ and $G$ maximize $V$ so that $D(x)$ and $D(G(z))$ both move towards $1$."
+        correct: false
+        category: misunderstood_definition
+        feedback: "The game is minimax: $D$ maximizes $V$, while $G$ minimizes $V$."
+      - id: c
+        text: "$D$ minimizes $V$ by pushing $D(x)$ towards $0$, while $G$ maximizes $V$ by pushing $D(G(z))$ towards $0$."
+        correct: false
+        category: misunderstood_definition
+        feedback: "Both directions are reversed: $D$ maximizes $V$ with $D(x)\\to 1$, and $G$ minimizes $V$ with $D(G(z))\\to 1$."
+      - id: d
+        text: "$G$ adjusts both terms of $V$ to push $D(x)$ towards $0$ and $D(G(z))$ towards $1$."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "$G$ does not appear in the first term $\\mathbb{E}_{x\\sim p_{\\text{data}}}[\\ln D(x)]$; it affects only the second term."
+    solution: "In $\\min_G \\max_D V(D,G)$, $D$ maximizes $V$ by assigning high probability to real data and low probability to generated samples, while $G$ minimizes the second term by pushing $D(G(z))$ towards $1$."
+
+  - id: gan-minimax-self-explain
+    lesson_only: true
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 2
+    prompt: "In the worked example, why is the optimal discriminator output $D^*_G(x)=0.75$ when $p_{\\text{data}}(x)=0.6$ and $p_g(x)=0.2$?"
+    options:
+      - id: a
+        text: "Because $D^*_G(x)=\\frac{p_{\\text{data}}(x)}{p_{\\text{data}}(x)+p_g(x)}=\\frac{0.6}{0.6+0.2}=0.75$, reflecting that real data is three times as likely as generated data at $x$."
+        correct: true
+        feedback: "Correct: the optimal discriminator equals the real density divided by the sum of real and generated densities."
+      - id: b
+        text: "Because $D^*_G(x)$ subtracts $p_g(x)$ from $1$ and averages it with $p_{\\text{data}}(x)$."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Averaging $0.6$ and $0.8$ gives $0.7$, whereas the optimal formula is the ratio $p_{\\text{data}}(x)/(p_{\\text{data}}(x)+p_g(x))=0.75$."
+      - id: c
+        text: "Because $D^*_G(x)$ always adds $p_{\\text{data}}(x)$ and $p_g(x)$ and subtracts $0.05$."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "$D^*_G(x)$ is the normalized ratio $p_{\\text{data}}(x)/(p_{\\text{data}}(x)+p_g(x))$ obtained by setting the derivative of $a\\ln d + b\\ln(1-d)$ to zero."
+    solution: "Setting the derivative of $p_{\\text{data}}(x)\\ln d + p_g(x)\\ln(1-d)$ to zero yields $D^*_G(x)=\\frac{p_{\\text{data}}(x)}{p_{\\text{data}}(x)+p_g(x)}=\\frac{0.6}{0.8}=0.75$."
+
+  - id: gan-minimax-optimal-d-fixed
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 1
+    est_minutes: 2
+    prompt: "For a fixed generator $G$, a data point $x$ has real density $p_{\\text{data}}(x)=0.3$ and generated density $p_g(x)=0.7$. What is the optimal discriminator probability $D^*_G(x)$?"
+    answer: 0.3
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: 0.7
+        category: misapplied_technique
+        feedback: "0.7 puts $p_g(x)$ in the numerator instead of $p_{\\text{data}}(x)$."
+      - answer: 0.429
+        category: math_error
+        feedback: "Divide by the sum $p_{\\text{data}}(x)+p_g(x)=1.0$, rather than dividing $p_{\\text{data}}(x)$ by $p_g(x)$."
+    solution: "Substitute into $D^*_G(x)=\\frac{p_{\\text{data}}(x)}{p_{\\text{data}}(x)+p_g(x)}=\\frac{0.3}{0.3+0.7}=0.3$."
+
+  - id: gan-minimax-optimal-d-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    prompt: "For a fixed generator $G$, a data point $x$ has real density $p_{\\text{data}}(x)={{= a / 10 }}$ and generated density $p_g(x)={{= b / 10 }}$. What is the optimal discriminator probability $D^*_G(x)$?"
+    params:
+      a: { min: 1, max: 4, step: 1 }
+      b: { min: 1, max: 4, step: 1 }
+    constraints: ["a != b", "(a + b == 4) or (a + b == 5)"]
+    answer_expr: "a / (a + b)"
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer_expr: "b / (a + b)"
+        category: misapplied_technique
+        feedback: "Put $p_{\\text{data}}(x)$ in the numerator: $D^*_G(x)=p_{\\text{data}}(x)/(p_{\\text{data}}(x)+p_g(x))$."
+    solution: "Compute $D^*_G(x)=\\frac{{{= a / 10 }}}{{{= a / 10 }}+{{= b / 10 }}}=\\frac{{{= a }}}{{{= a + b }}}={{= a / (a + b) }}$."
+
+  - id: gan-minimax-value-fixed
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    prompt: "On a batch of one real sample $x$ and one generated sample $G(z)$, the discriminator outputs $D(x)=0.5$ and $D(G(z))=0.5$. What is the batch minimax value $\\hat V(D,G)=\\ln D(x)+\\ln(1-D(G(z)))$, rounded to two decimal places? (Use the natural logarithm $\\ln$.)"
+    answer: -1.39
+    tolerance: { abs: 0.01 }
+    common_wrong:
+      - answer: 1.39
+        category: math_error
+        feedback: "Check the sign: $\\ln(0.5)\\approx -0.693$ is negative, so the sum of two negative logarithms is $-1.39$."
+      - answer: -0.69
+        category: math_error
+        feedback: "$-0.69$ is only one term $\\ln(0.5)$. Add both $\\ln D(x)$ and $\\ln(1-D(G(z)))$."
+    solution: "Both terms equal $\\ln(0.5)=-\\ln 2\\approx -0.693$, so $\\hat V(D,G)=2\\ln(0.5)=-\\ln 4\\approx -1.39$."
+
+  - id: gan-minimax-mistake
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A student says: 'At the GAN global equilibrium where $p_g = p_{\\text{data}}$, the generator's samples look completely real, so the optimal discriminator outputs $D^*_G(x)=1$ everywhere.' What is wrong with this reasoning?"
+    options:
+      - id: a
+        text: "When $p_g(x)=p_{\\text{data}}(x)$ everywhere, real and generated samples are indistinguishable, so $D^*_G(x)=\\frac{p_{\\text{data}}(x)}{2p_{\\text{data}}(x)}=0.5$ everywhere."
+        correct: true
+        feedback: "Correct: an optimal discriminator cannot tell equal distributions apart, so it outputs $0.5$ everywhere."
+      - id: b
+        text: "At equilibrium, the optimal discriminator outputs $D^*_G(x)=0$ everywhere because it learns to reject every sample."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Outputting $0$ everywhere would give $\\ln D(x)\\to -\\infty$ on real samples. The optimal value is $0.5$."
+      - id: c
+        text: "At equilibrium, $D^*_G(x)$ outputs $1$ on real samples and $0$ on generated samples because $D$ is optimal."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "When $p_g = p_{\\text{data}}$, the same value $x$ is equally likely to come from either source, so no function of $x$ can separate them."
+    solution: "At $p_g=p_{\\text{data}}$, substituting into $D^*_G(x)=\\frac{p_{\\text{data}}(x)}{p_{\\text{data}}(x)+p_g(x)}$ gives $0.5$ everywhere; the discriminator can do no better than a fair coin flip."
+
+  - id: gan-alternating-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 2
+    prompt: "How does the standard GAN training loop (Goodfellow et al., 2014) train the discriminator $D$ and generator $G$ in practice?"
+    options:
+      - id: a
+        text: "It alternates $k$ gradient-ascent steps on $D$ (with $G$ frozen) and $1$ gradient-descent step on $G$ (with $D$'s weights frozen)."
+        correct: true
+        feedback: "Correct: alternating $k$ ascent steps on $D$ with $1$ descent step on $G$ avoids solving $\\max_D$ to completion every iteration."
+      - id: b
+        text: "It trains $G$ to completion first with random labels, then trains $D$ once on the finished generator."
+        correct: false
+        category: misunderstood_definition
+        feedback: "$G$ needs $D$'s gradients to learn, so both networks must be updated in alternating phases."
+      - id: c
+        text: "It updates both $D$ and $G$ by gradient descent on the exact same value $V(D,G)$ in one combined step."
+        correct: false
+        category: misunderstood_definition
+        feedback: "$D$ maximizes $V$ (gradient ascent on $V$, or descent on $-V$), whereas $G$ minimizes $V$ (gradient descent)."
+      - id: d
+        text: "It freezes $D$'s layers and blocks gradients from passing through $D$ during the generator update."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Although $D$'s parameters are not updated during the $G$ step, gradients must still backpropagate through $D$ to reach $G$."
+    solution: "The standard GAN training loop alternates $k$ gradient-ascent steps on $\\theta_d$ (holding $\\theta_g$ fixed) with $1$ gradient-descent step on $\\theta_g$ (holding $\\theta_d$ fixed while backpropagating through $D$)."
+
+  - id: gan-alternating-self-explain
+    lesson_only: true
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 2
+    prompt: "In the worked example, why does the generator gradient $\\partial L_G/\\partial b_g$ still multiply by the discriminator weight $w_d=1$ even though $D$ is frozen?"
+    options:
+      - id: a
+        text: "Because $L_G$ reaches $b_g$ through $D$'s score $s=w_d\\tilde x+b_d$, so the chain rule multiplies by the local derivative $\\partial s/\\partial \\tilde x=w_d$."
+        correct: true
+        feedback: "Correct: freezing $D$ leaves $w_d$ unchanged, while backpropagation still passes slopes through $D$ using $w_d$."
+      - id: b
+        text: "Because the generator step also updates $w_d$ at the same time as $b_g$."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "$w_d$ stays fixed at $1$ during the generator step; only $b_g$ is updated."
+      - id: c
+        text: "Because $w_d$ is the learning rate $\\eta$ used in the generator update."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The learning rate is $\\eta=0.5$; $w_d=1$ is the discriminator's weight."
+    solution: "Freezing $D$ means $\\theta_d$ is not updated, while the chain rule still propagates $\\partial L_G/\\partial s$ through $\\partial s/\\partial \\tilde x=w_d$ to compute $\\partial L_G/\\partial b_g$."
+
+  - id: gan-alternating-g-grad-fixed
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    prompt: "A one-dimensional GAN has generator $G(z)=z+b_g$ and frozen discriminator $D(x)=\\sigma(2x-2)$. At noise $z=0$ and generator bias $b_g=1$, we have $\\tilde x=G(0)=1$, score $s=0$, and $D(1)=0.5$. For the minimax generator loss $L_G=\\ln(1-D(G(z)))$, what is the gradient $\\partial L_G/\\partial b_g$?"
+    answer: -1
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: 1
+        category: math_error
+        feedback: "Check the sign: $\\partial L_G/\\partial s = -D(\\tilde x) = -0.5$, so multiplying by $w_d=2$ gives $-1$."
+      - answer: -0.5
+        category: misapplied_technique
+        feedback: "$-0.5$ is $\\partial L_G/\\partial s$. Multiply by the discriminator's local derivative $\\partial s/\\partial \\tilde x = 2$."
+    solution: "By backpropagation, $\\frac{\\partial L_G}{\\partial b_g}=\\frac{\\partial L_G}{\\partial s}\\cdot\\frac{\\partial s}{\\partial \\tilde x}\\cdot\\frac{\\partial \\tilde x}{\\partial b_g}=(-0.5)(2)(1)=-1$."
+
+  - id: gan-alternating-g-grad-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    prompt: "A one-dimensional GAN has generator $G(z)=z+b_g$ with current bias $b_g={{= b }}$ and frozen discriminator $D(x)=\\sigma({{= w }}x+b_d)$. On a noise draw where $D(G(z))=0.5$, we take one gradient-descent step on the minimax loss $L_G=\\ln(1-D(G(z)))$ with learning rate $\\eta=0.5$. What is the new value of $b_g$?"
+    params:
+      w: { min: 2, max: 5, step: 1 }
+      b: { min: 1, max: 3, step: 1 }
+    constraints: ["b + 0.25 * w != w"]
+    answer_expr: "b + 0.25 * w"
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer_expr: "b - 0.25 * w"
+        category: math_error
+        feedback: "Since $\\partial L_G/\\partial b_g = -0.5\\times {{= w }}$ is negative, subtracting $\\eta$ times a negative slope increases $b_g$."
+      - answer_expr: "b + 0.5 * w"
+        category: math_error
+        feedback: "Multiply by both $D(G(z))=0.5$ and the learning rate $\\eta=0.5$, which together give $0.25\\times {{= w }}$."
+    solution: "The gradient is $\\partial L_G/\\partial b_g=(-0.5)({{= w }})(1)=-{{= 0.5 * w }}$. Gradient descent gives $b_g={{= b }}-0.5(-{{= 0.5 * w }})={{= b + 0.25 * w }}$."
+
+  - id: gan-alternating-debug
+    dimension: implementation
+    type: debug
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    prompt: "This plain-Python function should perform one discriminator ascent step on $V=\\ln D(x_{\\text{real}})+\\ln(1-D(x_{\\text{fake}}))$ followed by one generator descent step on $L_G=\\ln(1-D(G(z)))$. Find the buggy line and choose the fix."
+    code: |
+      def step(x_real, z, b_g, w_d, b_d, eta, sigmoid):
+          x_fake = z + b_g
+          d_real = sigmoid(w_d * x_real + b_d)
+          d_fake = sigmoid(w_d * x_fake + b_d)
+          w_d = w_d - eta * ((1.0 - d_real) * x_real - d_fake * x_fake)
+          b_d = b_d + eta * ((1.0 - d_real) - d_fake)
+          d_fake_new = sigmoid(w_d * x_fake + b_d)
+          b_g = b_g - eta * ((-d_fake_new) * w_d)
+          return b_g, w_d, b_d
+    buggy_line: 5
+    fix_options:
+      - id: a
+        text: "`w_d = w_d + eta * ((1.0 - d_real) * x_real - d_fake * x_fake)`"
+        correct: true
+        feedback: "Correct: the discriminator maximizes $V$, so it must add $\\eta$ times $\\partial V/\\partial w_d$."
+      - id: b
+        text: "`w_d = w_d - eta * (d_real * x_real - (1.0 - d_fake) * x_fake)`"
+        correct: false
+        category: implementation_error
+        feedback: "This uses the wrong score slopes and still subtracts instead of ascending $V$."
+      - id: c
+        text: "`w_d = w_d + eta * (d_fake * x_fake)`"
+        correct: false
+        category: implementation_error
+        feedback: "This drops the real-sample gradient term $(1 - d_{\\text{real}})x_{\\text{real}}$ and flips the sign on the fake term."
+    solution: "Line 5 subtracts $\\eta\\,\\partial V/\\partial w_d$ instead of adding it. Because $D$ maximizes $V$, line 5 must use `+` to ascend the gradient."
+
+  - id: gan-alternating-code-complete
+    dimension: implementation
+    type: code_complete
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: "Complete the blank to compute the minimax generator gradient `d_loss_d_bg` for $G(z)=z+b_g$, $D(x)=\\sigma(w_d x+b_d)$, and $L_G=\\ln(1-D(G(z)))$, using variables `d_fake` and `w_d`."
+    code: |
+      def update_generator(b_g, w_d, d_fake, eta):
+          d_loss_d_bg = ____
+          return b_g - eta * d_loss_d_bg
+    accept:
+      - "-d_fake * w_d"
+      - "(-d_fake) * w_d"
+      - "-w_d * d_fake"
+      - "-(d_fake * w_d)"
+      - "w_d * (-d_fake)"
+    solution: "The score slope of $\\ln(1-\\sigma(s))$ is `-d_fake`, and multiplying by the discriminator's local derivative `w_d` gives `-d_fake * w_d`."
+
+  - id: gan-failures-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 2
+    prompt: "Why is the generator usually trained with the non-saturating loss $-\\ln D(G(z))$ instead of the minimax loss $\\ln(1-D(G(z)))$?"
+    options:
+      - id: a
+        text: "When $D(G(z))$ is close to $0$ early in training, $\\ln(1-D(G(z)))$ has a near-zero gradient, whereas $-\\ln D(G(z))$ gives a strong gradient with the same equilibrium."
+        correct: true
+        feedback: "Correct: the non-saturating loss prevents vanishing generator gradients when $D$ easily rejects $G$'s samples."
+      - id: b
+        text: "Because $-\\ln D(G(z))$ eliminates the discriminator so the generator can train directly on real labels."
+        correct: false
+        category: misunderstood_definition
+        feedback: "The discriminator is still trained identically; only the generator's objective changes."
+      - id: c
+        text: "Because $\\ln(1-D(G(z)))$ has an infinitely steep slope when $D(G(z))$ is near $0$, causing parameter updates to explode."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Near $D(G(z))=0$, $\\ln(1-D(G(z)))$ is nearly flat with slope $-D(G(z))\\approx 0$; it is $-\\ln D(G(z))$ that stays steep there."
+      - id: d
+        text: "Because $-\\ln D(G(z))$ changes the equilibrium so the optimal discriminator outputs $1$ everywhere."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Both generator losses share the same equilibrium where $p_g=p_{\\text{data}}$ and $D^*_G(x)=0.5$."
+    solution: "Early in training, $D(G(z))\\approx 0$, so the minimax loss $\\ln(1-\\sigma(s))$ has score slope $-D(G(z))\\approx 0$. The non-saturating loss $-\\ln\\sigma(s)$ has slope $-(1-D(G(z)))\\approx -1$, providing a strong learning signal."
+
+  - id: gan-failures-self-explain
+    lesson_only: true
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 2
+    prompt: "In the worked example, why do the minimax loss and the non-saturating loss produce the exact same score slope $-0.5$ at $s=0$?"
+    options:
+      - id: a
+        text: "Because at $s=0$, $d=\\sigma(0)=0.5$, so $-d=-0.5$ and $-(1-d)=-0.5$ are equal."
+        correct: true
+        feedback: "Correct: when $d=0.5$, both $-d$ and $-(1-d)$ evaluate to $-0.5$."
+      - id: b
+        text: "Because the two loss functions are identical for every discriminator score $s$."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "At $s=-4$, their slopes are $-0.018$ and $-0.982$, which differ by more than a factor of 50."
+      - id: c
+        text: "Because the sigmoid derivative is zero at $s=0$."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "At $s=0$, the sigmoid is at its steepest point, where both losses have score slope $-0.5$."
+    solution: "At $s=0$, $d=\\sigma(0)=0.5$, so the minimax slope $-d=-0.5$ and the non-saturating slope $-(1-d)=-0.5$ match."
+
+  - id: gan-failures-slope-fixed
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 1
+    est_minutes: 2
+    prompt: "For a generated sample, the discriminator outputs probability $d=D(G(z))=\\sigma(s)=0.1$. What is the score slope $\\partial L_{\\text{ns}}/\\partial s$ of the non-saturating generator loss $L_{\\text{ns}}=-\\ln\\sigma(s)$?"
+    answer: -0.9
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: -0.1
+        category: misapplied_technique
+        feedback: "$-0.1$ is the minimax slope $-d$. The non-saturating slope is $-(1-d)=-0.9$."
+      - answer: 0.9
+        category: math_error
+        feedback: "Check the sign: increasing the score $s$ lowers $-\\ln\\sigma(s)$, so the slope is negative, $-0.9$."
+    solution: "The non-saturating loss $L_{\\text{ns}}=-\\ln\\sigma(s)$ has score slope $-(1-d)=-(1-0.1)=-0.9$."
+
+  - id: gan-failures-slope-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    prompt: "A one-dimensional GAN has generator $G(z)=z+b_g$ and frozen discriminator $D(x)=\\sigma({{= w }}x+b_d)$. On a generated sample where $D(G(z))={{= p / 10 }}$, what is the generator gradient $\\partial L_{\\text{ns}}/\\partial b_g$ under the non-saturating loss $L_{\\text{ns}}=-\\ln D(G(z))$?"
+    params:
+      p: { min: 1, max: 4, step: 1 }
+      w: { min: 2, max: 4, step: 1 }
+    answer_expr: "-(1 - p / 10) * w"
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer_expr: "-(p / 10) * w"
+        category: misapplied_technique
+        feedback: "$-{{= (p / 10) * w }}$ uses the minimax slope $-d$. For the non-saturating loss, use $-(1-d)$."
+      - answer_expr: "(1 - p / 10) * w"
+        category: math_error
+        feedback: "The score slope of $-\\ln\\sigma(s)$ is negative, $-(1-d)$, so the product with ${{= w }}$ is negative."
+    solution: "The score slope is $-(1-{{= p / 10 }})=-{{= 1 - p / 10 }}$. Multiplying by $w_d={{= w }}$ gives $\\partial L_{\\text{ns}}/\\partial b_g=-{{= (1 - p / 10) * w }}$."
+
+  - id: gan-failures-mode-collapse
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A GAN trained on a dataset of synthetic application-log vectors with five distinct clusters outputs realistic vectors that all fall inside a single cluster, regardless of the random noise input $z$. What training failure is this?"
+    options:
+      - id: a
+        text: "Mode collapse: the generator maps many different noise inputs to a single region and misses the rest of the data distribution."
+        correct: true
+        feedback: "Correct: collapsing many $z$ values onto one or a few modes is mode collapse."
+      - id: b
+        text: "Global equilibrium: the generator has matched $p_{\\text{data}}$ and $D$ outputs $0.5$ everywhere."
+        correct: false
+        category: misunderstood_definition
+        feedback: "At global equilibrium, $p_g$ matches all five clusters of $p_{\\text{data}}$, not just one."
+      - id: c
+        text: "Exact density estimation: the generator is outputting $p_g(x)$ directly instead of sampling."
+        correct: false
+        category: misunderstood_definition
+        feedback: "GANs do not output an explicit density $p_g(x)$; producing only one cluster is mode collapse."
+    solution: "When a generator maps many noise draws $z$ to the same output or a single cluster and fails to cover the diversity of $p_{\\text{data}}$, the failure is called mode collapse."
+
+  - id: gan-failures-code-read
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: "What updated value of `b_g` does this plain-Python non-saturating generator step print?"
+    code: |
+      b_g = 1.0
+      w_d = 2.0
+      eta = 0.5
+      d_fake = 0.2
+
+      grad_b_g = -(1.0 - d_fake) * w_d
+      b_g = b_g - eta * grad_b_g
+      print(round(b_g, 2))
+    answer: 1.8
+    tolerance: { abs: 0.001 }
+    solution: "The non-saturating gradient is `-(1.0 - 0.2) * 2.0 = -1.6`. Subtracting `0.5 * (-1.6) = -0.8` from `1.0` gives `1.8`."
+
+  - id: gans-explain
+    dimension: conceptual
+    type: explain
+    role: core
+    difficulty: 3
+    est_minutes: 4
+    prompt: "In your own words, explain (1) the roles of the generator and discriminator in a GAN, (2) what the optimal discriminator outputs at equilibrium when $p_g = p_{\\text{data}}$, and (3) why training usually replaces the minimax generator loss $\\ln(1-D(G(z)))$ with $-\\ln D(G(z))$."
+    rubric:
+      - id: roles
+        criterion: "Explain that the generator maps random noise to synthetic samples while the discriminator estimates the probability that a sample is real."
+        weight: 1
+        required: true
+      - id: equilibrium
+        criterion: "State that when $p_g = p_{\\text{data}}$, the optimal discriminator outputs $1/2$ (or $0.5$) everywhere because real and generated samples are indistinguishable."
+        weight: 1
+        required: true
+      - id: nonsaturating
+        criterion: "Explain that early in training when $D(G(z))\\approx 0$, the minimax loss $\\ln(1-D(G(z)))$ has a near-zero gradient, whereas $-\\ln D(G(z))$ keeps a strong gradient with the same equilibrium."
+        weight: 1
+        required: true
+      - id: mode-collapse
+        criterion: "Mention mode collapse as a training failure where the generator maps many noise inputs to the same few outputs."
+        weight: 0.5
+        required: false
+    exemplar: "A GAN trains two competing networks: the generator $G$ maps a random noise vector $z$ to a synthetic sample $G(z)$, and the discriminator $D$ estimates the probability in $(0,1)$ that a sample came from the real data. For a fixed generator, the optimal discriminator is $D^*_G(x)=p_{\\text{data}}(x)/(p_{\\text{data}}(x)+p_g(x))$, so at equilibrium when $p_g=p_{\\text{data}}$ it outputs $0.5$ everywhere because real and generated samples cannot be told apart. Early in training, $D$ easily rejects generated samples so $D(G(z))\\approx 0$, making the minimax generator loss $\\ln(1-D(G(z)))$ nearly flat with a vanishing gradient; switching to the non-saturating loss $-\\ln D(G(z))$ gives a strong gradient when $G$ is losing while keeping the same equilibrium. Keeping $G$ and $D$ synchronized also helps prevent mode collapse, where $G$ maps many noise inputs to the same few outputs."
+
+  - id: gan-review-conceptual-1
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: "After training a standard GAN on a dataset of synthetic feature vectors, an engineer wants to query the model for the exact probability density $p_g(x)$ of a new vector $x$. Can a standard GAN return $p_g(x)$ directly?"
+    options:
+      - id: a
+        text: "No: a standard GAN can draw synthetic samples $G(z)$ from $p_g$, while it has no explicit formula to evaluate $p_g(x)$ directly."
+        correct: true
+        feedback: "Correct: Goodfellow et al. highlight that a standard GAN defines $p_g$ implicitly through sampling and has no explicit density formula."
+      - id: b
+        text: "Yes: the discriminator output $D(x)$ equals the exact probability density $p_g(x)$."
+        correct: false
+        category: misunderstood_definition
+        feedback: "$D(x)$ estimates $p_{\\text{data}}(x)/(p_{\\text{data}}(x)+p_g(x))$, which is a classification probability rather than the density $p_g(x)$."
+      - id: c
+        text: "Yes: evaluating the generator $G(x)$ on the vector $x$ returns its density $p_g(x)$."
+        correct: false
+        category: misunderstood_definition
+        feedback: "$G$ takes a noise vector $z$ and outputs a synthetic sample, rather than taking a sample $x$ and returning a density."
+    solution: "A standard GAN represents $p_g$ implicitly by passing noise $z\\sim p_z$ through $G$: it can generate samples easily, while it provides no explicit formula for $p_g(x)$."
+
+  - id: gan-review-conceptual-2
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 3
+    est_minutes: 2
+    prompt: "Why can updating the generator $G$ many times in a row while holding the discriminator $D$ fixed trigger mode collapse?"
+    options:
+      - id: a
+        text: "$G$ pushes every noise input $z$ towards whichever single point $x$ currently has the highest $D(x)$, losing diversity."
+        correct: true
+        feedback: "Correct: optimizing $G$ against a fixed $D$ drives all $z$ to the single best-scoring point for that $D$."
+      - id: b
+        text: "Because $D$'s sigmoid outputs become exact ones on every real example, forcing $G$ to copy the entire dataset."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "While $D$ is frozen, $D$ does not change at all; the issue is that $G$ maps all $z$ to $D$'s single highest-scoring point."
+      - id: c
+        text: "Because freezing $D$ blocks gradients from flowing through $D$, so $G$'s parameters stop changing."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Freezing $D$ keeps $\\theta_d$ fixed while still passing gradients through $D$ to $G$."
+    solution: "If $G$ takes many steps against a fixed $D$, every noise draw $z$ gets mapped to the single output $x$ that $D$ rates most likely to be real, collapsing the generated distribution onto one mode."
+
+  - id: gan-review-math-1
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: "At a point $x$ in data space, the real data density is $p_{\\text{data}}(x)=0.2$ and a fixed generator's density is $p_g(x)=0.6$. What is the optimal discriminator output $D^*_G(x)$?"
+    answer: 0.25
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: 0.75
+        category: misapplied_technique
+        feedback: "0.75 puts $p_g(x)$ in the numerator. Put $p_{\\text{data}}(x)$ in the numerator: $0.2/(0.2+0.6)=0.25$."
+      - answer: 0.333
+        category: math_error
+        feedback: "Divide by the sum $p_{\\text{data}}(x)+p_g(x)=0.8$, rather than dividing $0.2$ by $0.6$."
+    solution: "Substitute into $D^*_G(x)=\\frac{p_{\\text{data}}(x)}{p_{\\text{data}}(x)+p_g(x)}=\\frac{0.2}{0.2+0.6}=\\frac{0.2}{0.8}=0.25$."
+
+  - id: gan-review-math-2
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 3
+    est_minutes: 3
+    prompt: "A one-dimensional discriminator $D(x)=\\sigma(w_d x+b_d)$ scores one real sample $x_{\\text{real}}=3$ with $D(3)=0.5$ and one generated sample $x_{\\text{fake}}=1$ with $D(1)=0.5$. For the minimax value $V=\\ln D(x_{\\text{real}})+\\ln(1-D(x_{\\text{fake}}))$, what is the gradient $\\partial V/\\partial w_d$?"
+    answer: 1
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: 2
+        category: math_error
+        feedback: "The generated sample's score slope is $-D(1)=-0.5$ (negative), so subtract $0.5\\times 1$ from $0.5\\times 3$."
+      - answer: -1
+        category: math_error
+        feedback: "Check the sign: $V$ has positive slope $1-D(x_{\\text{real}})=0.5$ on the real sample and negative slope $-D(x_{\\text{fake}})=-0.5$ on the generated sample."
+    solution: "Compute $\\frac{\\partial V}{\\partial w_d}=(1-D(3))\\cdot 3 - D(1)\\cdot 1 = (0.5)(3) - (0.5)(1) = 1.5 - 0.5 = 1$."
+
+  - id: gan-review-impl-1
+    dimension: implementation
+    type: code_read
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: "What number does this plain-Python function print for the last pair of densities?"
+    code: |
+      def optimal_d(p_data, p_g):
+          return p_data / (p_data + p_g)
+
+      pairs = [(0.6, 0.2), (0.3, 0.3), (0.1, 0.4)]
+      results = [round(optimal_d(pd, pg), 2) for pd, pg in pairs]
+      print(results[-1])
+    answer: 0.2
+    tolerance: { abs: 0.001 }
+    solution: "For the last pair `(0.1, 0.4)`, `optimal_d(0.1, 0.4)` computes `0.1 / (0.1 + 0.4) = 0.2`."
+
+  - id: gan-review-impl-2
+    dimension: implementation
+    type: debug
+    role: review
+    difficulty: 3
+    est_minutes: 3
+    prompt: "This plain-Python function is supposed to take one generator descent step using the non-saturating loss $L_{\\text{ns}}=-\\ln D(G(z))$ for $G(z)=z+b_g$ and $D(x)=\\sigma(w_d x+b_d)$. Find the buggy line and choose the fix."
+    code: |
+      def nonsat_generator_step(z, b_g, w_d, b_d, eta, sigmoid):
+          x_fake = z + b_g
+          d_fake = sigmoid(w_d * x_fake + b_d)
+          score_slope = -d_fake
+          grad_b_g = score_slope * w_d
+          return b_g - eta * grad_b_g
+    buggy_line: 4
+    fix_options:
+      - id: a
+        text: "`score_slope = -(1.0 - d_fake)`"
+        correct: true
+        feedback: "Correct: the non-saturating loss $-\\ln\\sigma(s)$ has score slope $-(1-d_{\\text{fake}})$, whereas `-d_fake` is the minimax loss slope."
+      - id: b
+        text: "`score_slope = 1.0 - d_fake`"
+        correct: false
+        category: implementation_error
+        feedback: "Missing minus sign: raising $s$ lowers $-\\ln\\sigma(s)$, so the slope is negative."
+      - id: c
+        text: "`score_slope = -1.0 / d_fake`"
+        correct: false
+        category: implementation_error
+        feedback: "`-1.0 / d_fake` is the derivative with respect to probability $d$, not the score slope $-(1 - d)$ with respect to $s$."
+    solution: "Line 4 uses `-d_fake`, which is the minimax loss score slope. For the non-saturating loss $-\\ln\\sigma(s)$, the score slope is `-(1.0 - d_fake)`."
+
+  - id: gan-recall-two-networks-say
+    knowledge_point: gan-two-networks
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, what are the generator $G$ and discriminator $D$ in a GAN?"
+    rubric:
+      - id: generator-def
+        criterion: "State that the generator $G$ maps a random noise vector $z$ to a synthetic data sample $G(z)$."
+        weight: 1
+        required: true
+      - id: discriminator-def
+        criterion: "State that the discriminator $D$ outputs the estimated probability that a sample came from the real data."
+        weight: 1
+        required: true
+    exemplar: "The generator $G$ is a differentiable neural network that maps a random noise vector $z$ to a synthetic data sample $G(z)$. The discriminator $D$ is a binary classifier that takes a sample and outputs the probability in $(0,1)$ that it came from the real dataset."
+
+  - id: gan-recall-two-networks-contrast
+    knowledge_point: gan-two-networks
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which component takes a random noise vector $z\\sim p_z$ as input and outputs a synthetic sample in data space?"
+    options:
+      - id: a
+        text: "The GAN generator $G$"
+        correct: true
+        feedback: "Correct: $G$ maps noise $z$ to a synthetic sample $G(z)$."
+      - id: b
+        text: "The GAN discriminator $D$"
+        correct: false
+        category: recall_failure
+        feedback: "$D$ takes a data-space sample $x$ or $G(z)$ and outputs a probability in $(0,1)$."
+      - id: c
+        text: "A logistic regression classifier"
+        correct: false
+        category: recall_failure
+        feedback: "Logistic regression predicts the probability of label $1$ from data features; it does not map noise to samples."
+    solution: "The generator $G(z;\\theta_g)$ maps a random noise vector $z$ to a synthetic sample in data space."
+
+  - id: gan-recall-two-networks-contrast-2
+    knowledge_point: gan-two-networks
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which component of a GAN directly reads real training samples during training?"
+    options:
+      - id: a
+        text: "Only the discriminator $D$"
+        correct: true
+        feedback: "Correct: $D$ scores real and generated samples, while $G$ receives only noise $z$ and learns from gradients passed back through $D$."
+      - id: b
+        text: "Only the generator $G$"
+        correct: false
+        category: recall_failure
+        feedback: "$G$ never takes real training samples as input; it takes random noise $z$."
+      - id: c
+        text: "Both $G$ and $D$ take real training samples as their forward input"
+        correct: false
+        category: recall_failure
+        feedback: "Only $D$ receives real samples as input; $G$ receives random noise $z$."
+    solution: "Only the discriminator $D$ reads real training samples; the generator $G$ reads only random noise $z$."
+
+  - id: gan-recall-minimax-say
+    knowledge_point: gan-minimax-game
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, what is the optimal discriminator $D^*_G(x)$ for a fixed generator $G$, and what value does it take when $p_g = p_{\\text{data}}$?"
+    rubric:
+      - id: opt-d-ratio
+        criterion: "State that $D^*_G(x)=p_{\\text{data}}(x)/(p_{\\text{data}}(x)+p_g(x))$."
+        weight: 1
+        required: true
+      - id: opt-d-half
+        criterion: "State that when $p_g = p_{\\text{data}}$, $D^*_G(x)=1/2$ (or $0.5$) everywhere."
+        weight: 1
+        required: true
+    exemplar: "For a fixed generator $G$, the optimal discriminator is $D^*_G(x)=p_{\\text{data}}(x)/(p_{\\text{data}}(x)+p_g(x))$. When $p_g=p_{\\text{data}}$ everywhere, $D^*_G(x)=1/2$ everywhere."
+
+  - id: gan-recall-minimax-contrast
+    knowledge_point: gan-minimax-game
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "At the GAN global equilibrium $p_g = p_{\\text{data}}$ with the optimal discriminator $D^*_G(x)=1/2$, what is the value of $V(D^*_G, G)$?"
+    options:
+      - id: a
+        text: "$-\\ln 4$"
+        correct: true
+        feedback: "Correct: $\\ln(1/2)+\\ln(1/2)=-\\ln 2 - \\ln 2 = -\\ln 4$."
+      - id: b
+        text: "$0$"
+        correct: false
+        category: recall_failure
+        feedback: "$V=0$ would require $D(x)=1$ on real data and $D(G(z))=0$ on generated data, which means $D$ perfectly separates them."
+      - id: c
+        text: "$-\\ln 2$"
+        correct: false
+        category: recall_failure
+        feedback: "$-\\ln 2$ is only one of the two terms; adding both $\\ln(1/2)$ terms gives $-\\ln 4$."
+    solution: "Substituting $D^*_G(x)=1/2$ into both terms gives $\\ln(1/2)+\\ln(1/2)=-\\ln 4$."
+
+  - id: gan-recall-minimax-formula
+    knowledge_point: gan-minimax-game
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Write the optimal discriminator formula $D^*_G(x)$ in terms of `a` (for $p_{\\text{data}}(x)$) and `b` (for $p_g(x)$)."
+    answer: "a / (a + b)"
+    variables: { a: [0.1, 2.0], b: [0.1, 2.0] }
+    solution: "Setting the derivative of $a\\ln d+b\\ln(1-d)$ to zero yields $a/(a+b)$."
+
+  - id: gan-recall-alternating-say
+    knowledge_point: gan-alternating-training
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, describe the two alternating phases of the standard GAN training loop."
+    rubric:
+      - id: d-phase
+        criterion: "State that the discriminator takes $k$ gradient-ascent steps on $V$ (or descent on $-V$) with the generator held fixed."
+        weight: 1
+        required: true
+      - id: g-phase
+        criterion: "State that the generator takes $1$ gradient-descent step with the discriminator's weights held fixed while gradients backpropagate through $D$."
+        weight: 1
+        required: true
+    exemplar: "Training alternates $k$ gradient-ascent steps on the discriminator's parameters with the generator frozen, and $1$ gradient-descent step on the generator's parameters with the discriminator's weights frozen while gradients backpropagate through $D$."
+
+  - id: gan-recall-alternating-contrast
+    knowledge_point: gan-alternating-training
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "During the generator update phase of GAN training, what happens to the discriminator $D$?"
+    options:
+      - id: a
+        text: "$D$'s parameters stay fixed, while gradients still backpropagate through $D$'s layers to $G$."
+        correct: true
+        feedback: "Correct: $G$ learns from the slopes passed back through $D$, while $\\theta_d$ is not updated."
+      - id: b
+        text: "$D$'s parameters are updated by gradient ascent in the same step."
+        correct: false
+        category: recall_failure
+        feedback: "$D$ is updated in its own separate phase before the generator step."
+      - id: c
+        text: "$D$ is removed from the computational graph so no gradients pass through it."
+        correct: false
+        category: recall_failure
+        feedback: "Blocking gradients through $D$ would leave $G$ with zero gradient."
+    solution: "During the generator phase, $\\theta_d$ is held fixed while backpropagation passes slopes through $D$ into $\\theta_g$."
+
+  - id: gan-recall-alternating-formula
+    knowledge_point: gan-alternating-training
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "For $G(z)=z+b_g$, frozen $D(x)=\\sigma(w x + b_d)$, and minimax generator loss $L_G=\\ln(1-D(G(z)))$, write $\\partial L_G/\\partial b_g$ in terms of `d` (for $D(G(z))$) and `w`. Use `*` for multiplication."
+    answer: "-d * w"
+    variables: { d: [0.1, 0.9], w: [-3.0, 3.0] }
+    solution: "Multiply the score slope `-d` by the discriminator's local derivative `w` and $\\partial G/\\partial b_g=1$ to get `-d * w`."
+
+  - id: gan-recall-failures-say
+    knowledge_point: gan-training-failures
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, what is mode collapse in a GAN?"
+    rubric:
+      - id: collapse-many-to-few
+        criterion: "State that the generator maps many different noise inputs $z$ to the same output or a small set of outputs."
+        weight: 1
+        required: true
+      - id: collapse-diversity
+        criterion: "State that the generator fails to cover the diversity of the real data distribution $p_{\\text{data}}$."
+        weight: 1
+        required: true
+    exemplar: "Mode collapse is a training failure in which the generator maps many different noise inputs $z$ to the same output (or a few outputs), failing to cover the full diversity of the real data distribution $p_{\\text{data}}$."
+
+  - id: gan-recall-failures-contrast
+    knowledge_point: gan-training-failures
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which generator loss avoids vanishing gradients early in training when $D(G(z))$ is close to $0$?"
+    options:
+      - id: a
+        text: "The non-saturating loss $-\\ln D(G(z))$"
+        correct: true
+        feedback: "Correct: its score slope $-(1-D(G(z)))$ stays near $-1$ when $D(G(z))\\approx 0$."
+      - id: b
+        text: "The minimax generator loss $\\ln(1-D(G(z)))$"
+        correct: false
+        category: recall_failure
+        feedback: "The minimax loss has score slope $-D(G(z))\\approx 0$ when $D(G(z))\\approx 0$, which is what causes vanishing gradients."
+      - id: c
+        text: "Mean squared error on the noise vector $z$"
+        correct: false
+        category: recall_failure
+        feedback: "The generator is trained through $D(G(z))$, not by comparing its output to the noise vector $z$."
+    solution: "Minimizing $-\\ln D(G(z))$ (equivalently maximizing $\\ln D(G(z))$) keeps a strong gradient when $D(G(z))\\approx 0$."
+
+  - id: gan-recall-failures-formula
+    knowledge_point: gan-training-failures
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Write the non-saturating generator loss to minimize for a single generated sample in terms of `d` (for $D(G(z))$). Use `log(...)` for the natural logarithm."
+    answer: "-log(d)"
+    variables: { d: [0.05, 0.95] }
+    solution: "The non-saturating generator loss is $-\\ln D(G(z))$, written `-log(d)`."
