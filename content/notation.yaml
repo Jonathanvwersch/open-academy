@@ -6,6 +6,42 @@ avoid:
     use: 'write "learning rate" or $\eta$'
 terms:
   - {
+      id: mechanistic-interpretability,
+      label: "mechanistic interpretability",
+      match: ['\bmechanistic interpretability\b'],
+      introduced_by: [interpretability],
+    }
+  - {
+      id: attention-circuit-paths,
+      label: "query–key and output–value paths",
+      match: ['\bquery[–-]key path\b', '\boutput[–-]value path\b'],
+      introduced_by: [interpretability],
+    }
+  - {
+      id: residual-stream,
+      label: "residual stream",
+      match: ['\bresidual stream\b'],
+      introduced_by: [interpretability],
+    }
+  - {
+      id: unembedding,
+      label: "unembedding",
+      match: ['\bunembedding\b'],
+      introduced_by: [interpretability],
+    }
+  - {
+      id: zero-ablation,
+      label: "zero ablation",
+      match: ['\bzero[ -]ablat(?:ion|e|ed|ing)\b'],
+      introduced_by: [interpretability],
+    }
+  - {
+      id: logit-gap,
+      label: "logit gap",
+      match: ['\blogit gap\b'],
+      introduced_by: [interpretability],
+    }
+  - {
       id: python-random-seed,
       label: "Python's random.seed",
       match: ['\brandom\.seed\('],

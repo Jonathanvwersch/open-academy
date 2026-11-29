@@ -343,9 +343,17 @@ concepts:
       objectives:
         [
           {
-            text: "Describe one method for probing internal model representations",
+            text: "Explain how attention weights and source write vectors determine a head's output.",
             dimension: conceptual,
           },
+          {
+            text: "Compute a head's direct contribution to a candidate logit in a toy transformer with a linear readout.",
+            dimension: implementation,
+          },
+          {
+            text: "Compare logit gaps before and after zero ablation and explain what the change shows on the tested input.",
+            dimension: transfer,
+          },
         ],
-      status: stub,
+      status: authored,
     }

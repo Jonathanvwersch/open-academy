@@ -1,0 +1,564 @@
+concept: interpretability
+exercises:
+  - id: interp-write-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: "For an attention head at one destination, what does the attention weight of a source tell you?"
+    options:
+      - id: a
+        text: "The total change to the destination vector"
+        correct: false
+        feedback: "The total comes from mixing the write vectors of all sources."
+      - id: b
+        text: "The multiplier on that source's write vector"
+        correct: true
+        feedback: "The weight sets the share of that source's write vector passed to the destination."
+      - id: c
+        text: "The direction of that source's write vector"
+        correct: false
+        feedback: "The source's write vector supplies the direction. A weight is the amount of that vector to include."
+    solution: "Each attention weight scales the matching source's write vector."
+  - id: interp-write-self
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    lesson_only: true
+    prompt: 'In the worked example, why does "in" account for all of the head output''s second component?'
+    options:
+      - id: a
+        text: "Its write vector is the only one with a nonzero second component."
+        correct: true
+      - id: b
+        text: "Its attention weight applies only to the second component."
+        correct: false
+        feedback: "An attention weight multiplies every component of the source's write vector."
+      - id: c
+        text: "Its second component uses Paris's unused share of the weight."
+        correct: false
+        feedback: "Each source's share is applied to its own vector. Paris's weighted second component is zero."
+    solution: 'Paris''s second component is zero, so only the weighted vector for "in" contributes there.'
+  - id: interp-write-code
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "These Python lists give two source weights and the first component of each source's write vector, in the same order. What first component does the code print for the head output?"
+    code: |
+      weights = [0.25, 0.75]
+      first = [8, -4]
+      out = 0
+      for i in range(2):
+          out += weights[i] * first[i]
+      print(out)
+    answer: -1
+    tolerance: { abs: 0.001 }
+    solution: "The source contributions are $0.25(8)=2$ and $0.75(-4)=-3$. Adding them gives $-1$."
+  - id: interp-write-template
+    dimension: transfer
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "At a token in a code model, the head gives the two sources weights $0.25$ and $0.75$. Their write vectors in source order are $({{=4*p}},0)$ and $({{=4*q}},4)$. What is the first component of the head output?"
+    params: { p: { min: 2, max: 4 }, q: { min: 5, max: 6 } }
+    answer_expr: "p+3*q"
+    tolerance: { abs: 0.001 }
+    solution: "Scale each first component by its weight and add: $0.25({{=4*p}})+0.75({{=4*q}})={{=p+3*q}}$."
+  - id: interp-write-reverse
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "An attention head mixes two source write vectors that point in opposite directions and have equal length. Which weight pattern makes the head output zero?"
+    options:
+      - id: a
+        text: "Both sources have the same weight."
+        correct: true
+      - id: b
+        text: "The earlier source has the larger weight."
+        correct: false
+        feedback: "Scaling the earlier vector more leaves an output pointing in that vector's direction."
+      - id: c
+        text: "The later source has the larger weight."
+        correct: false
+        feedback: "Scaling the later vector more leaves an output pointing in that vector's direction."
+    solution: "Equal weights preserve the equal lengths, so the two opposite vectors sum to zero."
+  - id: interp-write-transfer
+    dimension: transfer
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A head at a support-ticket token has weights $0.5$, $0.25$, and $0.25$. The matching write vectors are $(2,4)$, $(6,0)$, and $(-2,12)$. What is the second component of the head output?"
+    answer: 5
+    tolerance: { abs: 0.001 }
+    solution: "The second components contribute $0.5(4)$, $0.25(0)$, and $0.25(12)$. Their sum is $5$."
+  - id: interp-score-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: "A head adds a vector to a token's representation right before a linear output transformation with no bias. What measures the head's direct contribution to one candidate's logit?"
+    options:
+      - id: a
+        text: "The dot product of the head output with the input token vector."
+        correct: false
+        feedback: "This compares the head output to the input token vector. The candidate's score vector defines how to read the logit."
+      - id: b
+        text: "The dot product of the full token vector with the candidate's score vector."
+        correct: false
+        feedback: "This includes the input token's contribution as well as the head's."
+      - id: c
+        text: "The dot product of the head output with the candidate's score vector."
+        correct: true
+        feedback: "Reading the head output alone isolates its contribution to this score."
+    solution: "The linear readout gives the head term when applied to the head's write alone."
+  - id: interp-score-self
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    lesson_only: true
+    prompt: "In the worked calculation of the France logit, why do we dot the original input vector and the head output with the same vector?"
+    options:
+      - id: a
+        text: "The same candidate's score is being read from both parts of the sum."
+        correct: true
+      - id: b
+        text: "The same destination position gives both vectors the same attention weight."
+        correct: false
+        feedback: "The dot product uses the France score vector. Attention weights were used earlier to compute the head output."
+      - id: c
+        text: "The same output norm is needed so both vectors have equal length."
+        correct: false
+        feedback: "The dot product reads a score without making the vectors equal in length."
+    solution: "The France score vector gives a linear readout, so it reads each term of the sum in the same way."
+  - id: interp-score-code
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "In this toy language model, `x` is the input vector, `head` is the head output and `u` is the score vector for a candidate. What logit does the code print?"
+    code: |
+      x = [2, 1]
+      head = [-1, 3]
+      u = [3, -2]
+      first = x[0] + head[0]
+      second = x[1] + head[1]
+      print(u[0] * first + u[1] * second)
+    answer: -5
+    tolerance: { abs: 0.001 }
+    solution: "The residual addition gives $(1,4)$. Its dot product with the score vector is $3(1)-2(4)=-5$."
+  - id: interp-score-template
+    dimension: transfer
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A toy autocomplete model has input vector $(1,2)$ and a head output of $({{=p}},-2)$ at the last token. That head is the only addition before a linear readout. The score vector for a semicolon is $(2,1)$. What is the semicolon's full logit?"
+    params: { p: { min: 3, max: 6 } }
+    answer_expr: "2*(p+1)"
+    tolerance: { abs: 0.001 }
+    solution: "After the residual addition, the token vector is $({{=p+1}},0)$. Dotting with the score vector gives ${{=2*(p+1)}}$."
+  - id: interp-score-zero
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: 'A head writes a nonzero vector just before a linear readout. For the candidate "yes", the logit read from that write alone is zero. Which conclusion follows?'
+    options:
+      - id: a
+        text: 'The full "yes" logit is zero.'
+        correct: false
+        feedback: "The input token vector can contribute to the full logit."
+      - id: b
+        text: 'The write contributes zero directly to the "yes" logit.'
+        correct: true
+      - id: c
+        text: "The write contributes zero directly to every candidate's logit."
+        correct: false
+        feedback: "Different candidates can read the same write with different score vectors."
+    solution: 'The dot product for "yes" is zero, which tells us only about this write''s contribution to this candidate.'
+  - id: interp-score-transfer
+    dimension: transfer
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A code model has input vector $(2,1)$ and one head adds $(1,-3)$ before the final linear readout. The score vector for a closing bracket is $(-2,-1)$ and for a comma it is $(1,3)$. What is the comma's full logit minus the closing bracket's full logit?"
+    answer: 1
+    tolerance: { abs: 0.001 }
+    solution: "The final vector is $(3,-2)$. The comma logit is $-3$ and the bracket logit is $-4$, so the difference is $1$."
+  - id: interp-test-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: "Which comparison tests the effect of zeroing a head's output on the logit gap for one prompt?"
+    options:
+      - id: a
+        text: "Compare two different prompts with the head unchanged in both runs."
+        correct: false
+        feedback: "This changes the input, which gives no isolated test of zeroing the head."
+      - id: b
+        text: "Compare the same prompt with the target score vector zeroed in one run."
+        correct: false
+        feedback: "This changes the readout for one token but leaves the head output in place."
+      - id: c
+        text: "Compare the same prompt with the head output zeroed in one run."
+        correct: true
+        feedback: "The prompt stays fixed, and the second run changes the head's output before reading the scores."
+    solution: "Keeping the prompt and parameters fixed isolates the chosen change to the head's output."
+  - id: interp-test-self
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    lesson_only: true
+    prompt: "Why does the worked example still include the original input vector in the run with the head set to zero?"
+    options:
+      - id: a
+        text: "The head is removed from the sum while the residual connection still carries the input."
+        correct: true
+      - id: b
+        text: "The input must be added back to preserve the original logits."
+        correct: false
+        feedback: "The original input stays in the sum, but the logits can change when the head is zeroed."
+      - id: c
+        text: "The input must stand in for the head output when the head is zeroed."
+        correct: false
+        feedback: "The replacement is a zero vector. The input vector reaches the sum on its own path."
+    solution: "The intervention changes the head's output and leaves the input's residual path in place."
+  - id: interp-test-code
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "This function gives the logit gap between two candidates after a toy transformer adds a head output to its fixed input. What gap drop does this zero-ablation test print?"
+    code: |
+      def gap(head):
+          first = 2 + head[0]
+          second = 1 + head[1]
+          target = 2 * first + second
+          rival = first - second
+          return target - rival
+
+      print(gap((3, 1)) - gap((0, 0)))
+    answer: 5
+    tolerance: { abs: 0.001 }
+    solution: "The original final vector $(5,2)$ gives a gap of $9$. The ablated vector $(2,1)$ gives a gap of $4$, for a drop of $5$."
+  - id: interp-test-template
+    dimension: transfer
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A code model adds a head output of $({{=p}},-1)$ to an input vector $(2,1)$, then applies a linear readout. Its score vectors are $(3,1)$ for the target token and $(1,1)$ for the rival. How much does the target-minus-rival logit gap fall when the head output is set to zero?"
+    params: { p: { min: 3, max: 6 } }
+    answer_expr: "2*p"
+    tolerance: { abs: 0.001 }
+    solution: "The score vectors differ by $(2,0)$, so the gap is twice the first component of the final vector. Zeroing the head removes ${{=p}}$ from that component, dropping the gap by ${{=2*p}}$."
+  - id: interp-test-rise
+    dimension: transfer
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "On a fixed prompt, a target-minus-rival logit gap goes from $-2$ to $-1$ when a head is zeroed. What did the intervention do on this prompt?"
+    options:
+      - id: a
+        text: "It moved the target farther behind the rival."
+        correct: false
+        feedback: "The gap moved closer to zero, so the target is closer to the rival."
+      - id: b
+        text: "It moved the target closer to the rival while leaving it behind."
+        correct: true
+      - id: c
+        text: "It moved the target ahead of the rival."
+        correct: false
+        feedback: "The ablated gap is still negative, so the target remains behind."
+    solution: "The gap rose by $1$, but it stayed negative."
+  - id: interp-test-transfer
+    dimension: transfer
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A model scores two suggested tags by dotting their score vectors with the final vector. The token starts at $(3,1)$ and a head adds $(-2,4)$. The score vectors for the target and rival tags are $(2,1)$ and $(0,2)$. What is the target-minus-rival gap after zeroing that head?"
+    answer: 5
+    tolerance: { abs: 0.001 }
+    solution: "With the head zeroed, the final vector is $(3,1)$. The target and rival scores are $7$ and $2$, for a gap of $5$."
+  - id: interp-review-weights
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: "Two source tokens have equal attention weights at a destination. What else would guarantee that each source makes the same vector contribution to that head's output?"
+    options:
+      - id: a
+        text: "The two source write vectors are equal."
+        correct: true
+      - id: b
+        text: "The two source write vectors have equal lengths."
+        correct: false
+        feedback: "Equal lengths do not fix direction, so the source contributions can still point different ways."
+      - id: c
+        text: "The two source query–key scores are equal."
+        correct: false
+        feedback: "Matching query–key scores explains equal weights. The values being mixed can differ."
+    solution: "Equal vectors scaled by equal weights remain equal."
+  - id: interp-review-keep-input
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A head raises a target logit in a direct, linear readout. Which observation would show that the head is unnecessary for the target to beat a specific rival on this input?"
+    options:
+      - id: a
+        text: "The target logit stays positive with the head zeroed."
+        correct: false
+        feedback: "A positive target logit can be below the rival's logit."
+      - id: b
+        text: "The target stays above the rival with the head zeroed."
+        correct: true
+      - id: c
+        text: "The original target logit is higher than the original rival logit."
+        correct: false
+        feedback: "That establishes the original ranking but leaves open what happens without the head."
+    solution: "A positive target-minus-rival gap in the ablated run shows the head was unnecessary for that pairwise result on this input."
+  - id: interp-review-split-code
+    dimension: implementation
+    type: code_read
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: "The input token vector is `[4, 1]`, the head writes `h`, and `u` is the candidate's score vector. This Python code measures the head's direct contribution in the final linear readout. What does it print?"
+    code: |
+      h = [-3, 2]
+      u = [-2, 3]
+      print(h[0] * u[0] + h[1] * u[1])
+    answer: 12
+    tolerance: { abs: 0.001 }
+    solution: "The code reads the head write alone. Its dot product is $(-3)(-2)+2(3)=12$."
+  - id: interp-review-weight-code
+    dimension: implementation
+    type: code_read
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: "At one destination, the head mixes first components from two source writes using the weights in the code. What first component does this implementation print?"
+    code: |
+      weights = [0.5, 0.5]
+      first = [-6, 2]
+      mixed = weights[0] * first[0] + weights[1] * first[1]
+      print(mixed)
+    answer: -2
+    tolerance: { abs: 0.001 }
+    solution: "The first components contribute $-3$ and $1$, giving $-2$."
+  - id: interp-review-head-only
+    dimension: transfer
+    type: numeric
+    role: review
+    difficulty: 3
+    est_minutes: 2
+    prompt: 'Before a final linear readout, a language model adds an attention head output $(2,-1)$ to an input vector $(3,4)$. The score vector for the candidate "return" is $(-1,2)$. By how much does the head change this logit? Give a positive number for a rise and a negative number for a fall.'
+    answer: -4
+    tolerance: { abs: 0.001 }
+    solution: "Read the head output alone with the score vector. The logit change is $(-1)(2)+2(-1)=-4$."
+  - id: interp-review-gap-drop
+    dimension: transfer
+    type: numeric
+    role: review
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A retrieval model gives a target and rival logit of $7$ and $4$ on a test input. Zeroing one head changes them to $8$ and $9$, respectively. By how much does the target-minus-rival gap fall?"
+    answer: 4
+    tolerance: { abs: 0.001 }
+    solution: "The original gap is $3$ and the ablated gap is $-1$. The drop is $3-(-1)=4$."
+  - id: interp-recall-write-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    knowledge_point: interp-head-write
+    prompt: "What does the query–key path provide to an attention head, and how does the head combine that with its source write vectors?"
+    rubric:
+      - id: r1
+        criterion: "State that the query–key path computes the attention weights from queries and keys."
+        weight: 1
+        required: true
+      - id: r2
+        criterion: "Explain that the head scales each source write vector by its matching attention weight and adds the results."
+        weight: 1
+        required: true
+    exemplar: "The query–key path computes attention weights from queries and keys. The head multiplies each source write vector by its weight and adds the resulting vectors."
+  - id: interp-recall-write-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    knowledge_point: interp-head-write
+    prompt: "Which part of an attention head transforms a source vector into the vector the head could write at a destination?"
+    options:
+      - id: a
+        text: "The query–key path"
+        correct: false
+        feedback: "This path determines the weights that scale writes."
+      - id: b
+        text: "The output–value path"
+        correct: true
+      - id: c
+        text: "The residual connection"
+        correct: false
+        feedback: "This adds the head's completed output to the existing vector at the destination."
+    solution: "The output–value path applies the value and output transformations to form the source write vector."
+  - id: interp-recall-write-formula
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 2
+    est_minutes: 0.5
+    knowledge_point: interp-head-write
+    prompt: "Write the first component of a head's output for two sources with attention weights $a$ and $b$. The matching first components of the two source write vectors are $v$ and $w$. Type `*` for multiplication."
+    answer: "a*v+b*w"
+    variables: { a: [0, 1], b: [0, 1], v: [-4, 4], w: [-4, 4] }
+    solution: "Scale each component by its weight, then add."
+  - id: interp-recall-score-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    knowledge_point: interp-read-score
+    prompt: "For a linear output transformation with no final normalization, what two vectors determine a head's direct contribution to one candidate logit, and how do you combine them?"
+    rubric:
+      - id: r1
+        criterion: "Name the head output vector and the candidate's score vector."
+        weight: 1
+        required: true
+      - id: r2
+        criterion: "State to take their dot product."
+        weight: 1
+        required: true
+    exemplar: "Use the head's write and the candidate's score vector. The dot product of these two vectors gives the head's direct contribution."
+  - id: interp-recall-score-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    knowledge_point: interp-read-score
+    prompt: "A head adds to the input token vector just before a linear unembedding. Which value gives the logit contribution along the path that bypasses the head?"
+    options:
+      - id: a
+        text: "The candidate's score vector dotted with the input token vector"
+        correct: true
+      - id: b
+        text: "The candidate's score vector dotted with the head output"
+        correct: false
+        feedback: "This dot product measures the write's direct contribution."
+      - id: c
+        text: "The candidate's score vector dotted with the final token vector"
+        correct: false
+        feedback: "This dot product includes both paths."
+    solution: "The bypass path carries the unmodified input, so its contribution comes from reading that vector alone."
+  - id: interp-recall-score-formula
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 2
+    est_minutes: 0.5
+    knowledge_point: interp-read-score
+    prompt: "A head writes the vector $(a,b)$ and a candidate has score vector $(c,d)$. Write the head's direct contribution to the candidate logit under a linear readout. Type `*` for multiplication."
+    answer: "a*c+b*d"
+    variables: { a: [-4, 4], b: [-4, 4], c: [-4, 4], d: [-4, 4] }
+    solution: "Read the head output by taking its dot product with the candidate's score vector."
+  - id: interp-recall-test-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    knowledge_point: interp-test-head
+    prompt: "How do you run a zero ablation on a specified head's output, and what do you keep fixed compared with the original run?"
+    rubric:
+      - id: r1
+        criterion: "State that the head output is replaced by a zero vector of the same width."
+        weight: 1
+        required: true
+      - id: r2
+        criterion: "State that the prompt and model parameters stay fixed."
+        weight: 1
+        required: true
+    exemplar: "Run with the same prompt and parameters, but replace the head's output with a zero vector of the same width."
+  - id: interp-recall-test-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    knowledge_point: interp-test-head
+    prompt: "Which operation is zero ablation of an attention head's output?"
+    options:
+      - id: a
+        text: "Change one source token so the head reads a different sequence."
+        correct: false
+        feedback: "That changes the prompt, which the ablation keeps fixed."
+      - id: b
+        text: "Set the head's whole write vector to zero during the run."
+        correct: true
+      - id: c
+        text: "Set the target token's score to zero after the model runs."
+        correct: false
+        feedback: "That changes the answer read from the model while leaving its internal computation untouched."
+    solution: "The intervention replaces the head's internal output, then runs the remaining computation."
+  - id: interp-recall-test-formula
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 2
+    est_minutes: 0.5
+    knowledge_point: interp-test-head
+    prompt: "Let $t$ be a target logit and $r$ a rival logit. Write the target-over-rival logit gap."
+    answer: "t-r"
+    variables: { t: [-6, 6], r: [-6, 6] }
+    solution: "Subtract the rival's logit from the target's logit."
+  - id: interp-final
+    dimension: conceptual
+    type: explain
+    role: core
+    difficulty: 3
+    est_minutes: 3
+    prompt: "In a toy transformer with a linear readout and no final normalization, explain how to measure a head's direct contribution to one candidate logit, how to zero-ablate the head, and what it means if the target's gap over a rival shrinks but stays positive."
+    rubric:
+      - id: r1
+        criterion: "Explain that the direct contribution is the dot product of the head's output and the candidate's score vector."
+        weight: 1
+        required: true
+      - id: r2
+        criterion: "Describe replacing the head output with a zero vector of the same width while keeping the prompt and model parameters fixed."
+        weight: 1
+        required: true
+      - id: r3
+        criterion: "Explain that the head helped the target against the rival on this prompt, and that the target still beats the rival without the head's output."
+        weight: 1
+        required: true
+    exemplar: "Dot the head's output with the candidate's score vector to read its direct contribution. Rerun with the same prompt and parameters, replacing the head output with a zero vector of the same width. The head helped the target against the rival on this prompt, and the target still beats the rival when the head is zeroed."
