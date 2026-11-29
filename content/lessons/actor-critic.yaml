@@ -57,7 +57,7 @@ knowledge_points:
 
       ### What the TD error tells us
 
-      An action's **advantage** is its action value minus the starting state's value. It measures how much better that action is than choosing according to the policy. Imagine repeating the same action from the same state. With exact state values, the targets average to its action value across possible rewards and next states. Subtracting the starting value then gives the advantage on average. Learned values can skew this estimate: overpredicting the next state's value makes the TD error too high.
+      An action's **advantage** is its action value minus the starting state's value. It measures how much better that action is than choosing according to the policy. Imagine repeating the same action from the same state. With exact state values, the targets average to its action value across possible rewards and next states. Subtracting the starting value then gives the advantage on average. If the starting prediction is accurate, overpredicting the next state's value makes the TD error too high when the discount is positive.
     worked: |
       Let's judge the test of the changed function using the predictions of $4$ while awaiting a test choice and $8$ after finding the failure.
 
