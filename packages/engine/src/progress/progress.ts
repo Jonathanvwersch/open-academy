@@ -153,11 +153,11 @@ export function buildProgressSubjects(
     for (const conceptId of conceptIds) {
       const concept = content.conceptsById.get(conceptId);
       if (!concept) continue;
-      if (topicState(concept).status === 'complete') topicsDone += 1;
       if (concept.status === 'stub') {
         lessonsComingSoon += 1;
         continue;
       }
+      if (topicState(concept).status === 'complete') topicsDone += 1;
       const bestState = concept.dimensions
         .map(
           (dimension) =>
@@ -173,7 +173,8 @@ export function buildProgressSubjects(
       id: course.id,
       title: course.title,
       topicsDone,
-      topicsTotal: conceptIds.length,
+      topicsTotal: conceptIds.filter((id) => content.conceptsById.get(id)?.status !== 'stub')
+        .length,
       masteryCounts,
       lessonsComingSoon,
     });

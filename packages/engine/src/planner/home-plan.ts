@@ -140,7 +140,9 @@ export async function loadHomePlan(
   const studyCourses = state.studyCourseIds.flatMap((courseId) => {
     const studyCourse = index.coursesById.get(courseId);
     if (!studyCourse) return [];
-    const topics = studyCourse.units.flatMap((studyUnit) => studyUnit.concepts);
+    const topics = studyCourse.units
+      .flatMap((studyUnit) => studyUnit.concepts)
+      .filter((conceptId) => index.conceptsById.get(conceptId)?.status !== 'stub');
     const topicsDone = topics.filter((conceptId) => {
       const concept = index.conceptsById.get(conceptId);
       if (!concept) return false;

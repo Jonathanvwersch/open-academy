@@ -319,13 +319,15 @@ test('mixed placement credits placed-out topics, creates reviews, and keeps unkn
     placementEvents.some((event) => event.conceptId === 'vectors' && event.dimension === 'math'),
   ).toBe(false);
   const results = await (await get(`/placement/${id}/results`)).json();
-  expect(results.topicsTotal).toBe(9);
   expect(results.topicsDone).toBeGreaterThan(0);
   expect(results.placedOut.length).toBeGreaterThan(0);
   const fixtureCourse = content.coursesById.get('fixture-course');
   if (!fixtureCourse) throw new Error('Missing fixture course');
   const known = new Set(state.known);
   const unitConceptIds = [...new Set(fixtureCourse.units.flatMap((unit) => unit.concepts))];
+  expect(results.topicsTotal).toBe(
+    unitConceptIds.filter((id) => content.conceptsById.get(id)?.status !== 'stub').length,
+  );
   expect(results.placedOut).toEqual(
     unitConceptIds.flatMap((conceptId) => {
       if (!known.has(conceptId)) return [];

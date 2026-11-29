@@ -305,11 +305,12 @@ export async function placementResults(
   );
   const movedBack = state.known.filter((id) => grants.get(id) === 'withdrawn');
   const topicIds = course.units.flatMap(({ concepts }) => concepts);
+  const progressTopicIds = topicIds.filter((id) => content.conceptsById.get(id)?.status !== 'stub');
   const masteryByKey = new Map(
     mastery.map((row) => [masteryKey(row.conceptId, row.dimension), row.state]),
   );
   const runByConcept = new Map(lessonRuns.map(({ conceptId, status }) => [conceptId, status]));
-  const topicsDone = topicIds.filter((id) => {
+  const topicsDone = progressTopicIds.filter((id) => {
     const concept = content.conceptsById.get(id);
     return (
       concept &&
@@ -356,7 +357,7 @@ export async function placementResults(
       .filter(({ id }) => known.has(id))
       .map(({ title }) => title),
     movedBack: movedBack.map((id) => content.conceptsById.get(id)?.title ?? id),
-    topicsTotal: topicIds.length,
+    topicsTotal: progressTopicIds.length,
     topicsDone,
     firstTopic: firstTopic ? (content.conceptsById.get(firstTopic)?.title ?? firstTopic) : null,
   };

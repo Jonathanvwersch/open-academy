@@ -1,10 +1,12 @@
 import { fileURLToPath } from 'node:url';
-import { beforeAll, expect, it } from 'vitest';
+import { beforeAll, expect, it, vi } from 'vitest';
 import { MAXIMUM_INTERVAL_DAYS, newReviewCard } from '../memory/fsrs.js';
 import { initialMastery } from '../memory/types.js';
+import type { CourseStore } from '../store/course-store.js';
 import type { StoredReviewCard } from '../store/learner-store.js';
 import type { LessonRun } from '../store/lesson-store.js';
 import { buildCoursePayload } from './course-payload-build.js';
+import { CourseReader } from './course-reader.js';
 import { loadContentFromDirectory } from './load.js';
 import type { Dimension } from './schemas.js';
 import type { ContentIndex } from './types.js';
@@ -170,4 +172,48 @@ it('shows retained as proficient for an incomplete topic', () => {
     status: 'in_progress',
     mastery: 'Proficient',
   });
+});
+
+it('completes a course when all authored topics are complete despite a stub topic', async () => {
+  const course = content.coursesById.get('fixture-course');
+  if (!course) throw new Error('Missing fixture course');
+  expect(content.conceptsById.get('matrix-products')?.status).toBe('stub');
+  const authoredTopicIds = course.units
+    .flatMap((unit) => unit.concepts)
+    .filter((conceptId) => content.conceptsById.get(conceptId)?.status !== 'stub');
+  const runs = authoredTopicIds.map(
+    (conceptId) => ({ conceptId, status: 'completed' }) as LessonRun,
+  );
+  const payload = buildCoursePayload(content, course.id, [], runs, undefined, undefined, new Set());
+  const progress = payload.courses.find(({ id }) => id === course.id);
+  const writeEnrollments = vi.fn(async () => {});
+  const store = {
+    listEnrollments: vi.fn(async () => []),
+    writeEnrollments,
+  } as unknown as CourseStore;
+  const now = new Date('2026-01-01T12:00:00.000Z');
+  const reader = new CourseReader(store, {
+    userId: 'learner',
+    content,
+    timeZone: 'UTC',
+    now: () => now,
+  });
+
+  expect(progress).toMatchObject({
+    topicsDone: authoredTopicIds.length,
+    topicsTotal: authoredTopicIds.length,
+  });
+  expect(payload.units.flatMap((unit) => unit.topics.map((topic) => topic.conceptId))).toContain(
+    'matrix-products',
+  );
+  await reader.completePayloadCourses(payload, now);
+
+  expect(writeEnrollments).toHaveBeenCalledWith(
+    'learner',
+    expect.objectContaining({
+      kind: 'complete',
+      courseIds: expect.arrayContaining([course.id]),
+      now,
+    }),
+  );
 });

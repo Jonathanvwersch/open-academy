@@ -885,7 +885,11 @@ test('learners can switch to a listed course', async () => {
   expect(learnPayload.course).toMatchObject({
     title: 'Reinforcement Learning',
     topicsTotal: coursePayload.units.reduce(
-      (total: number, unit: { topics: unknown[] }) => total + unit.topics.length,
+      (total: number, unit: { topics: Array<{ conceptId: string }> }) =>
+        total +
+        unit.topics.filter(
+          ({ conceptId }) => content.conceptsById.get(conceptId)?.status !== 'stub',
+        ).length,
       0,
     ),
   });

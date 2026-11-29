@@ -199,12 +199,15 @@ export function buildCoursePayload(
       remediationFlags,
       reviewCardsByConcept,
     ).flatMap((unit) => unit.topics);
+    const progressTopics = topics.filter(
+      (topic) => index.conceptsById.get(topic.conceptId)?.status !== 'stub',
+    );
     return {
       id: course.id,
       title: course.title,
       description: course.description,
-      topicsDone: topics.filter(done).length,
-      topicsTotal: topics.length,
+      topicsDone: progressTopics.filter(done).length,
+      topicsTotal: progressTopics.length,
       active: course.id === resolvedCourseId,
       started: startedCourseIds.has(course.id),
     };

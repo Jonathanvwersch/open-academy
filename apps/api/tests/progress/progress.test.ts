@@ -220,6 +220,9 @@ describe('buildProgressSubjects', () => {
     const authoredCount = scopedCourse.units
       .flatMap((unit) => unit.concepts)
       .filter((id) => scopedContent.conceptsById.get(id)?.status === 'authored').length;
+    const progressTopicCount = scopedCourse.units
+      .flatMap((unit) => unit.concepts)
+      .filter((id) => scopedContent.conceptsById.get(id)?.status !== 'stub').length;
     expect(subjects.map(({ id, title }) => ({ id, title }))).toEqual([
       {
         id: subjectForCourse(content, course.id).id,
@@ -229,7 +232,7 @@ describe('buildProgressSubjects', () => {
     expect(row).toMatchObject({
       id: course.id,
       topicsDone: 1,
-      topicsTotal: scopedCourse.units.flatMap((unit) => unit.concepts).length,
+      topicsTotal: progressTopicCount,
       lessonsComingSoon: 1,
       masteryCounts: {
         retained: 1,
