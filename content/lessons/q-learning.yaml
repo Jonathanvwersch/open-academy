@@ -14,7 +14,7 @@ where_this_fits: |
 knowledge_points:
   - id: ql-q-table
     key_prereqs: [value-functions, mdp]
-    title: "Score each move on each tile"
+    title: "Estimate the return for each move"
     tldr: |
       - Q-learning keeps a table with one number for each move in each state.
       - Each estimate is for the expected return from taking that move and acting optimally afterward.
@@ -22,9 +22,9 @@ knowledge_points:
     explain: |
       ### A game agent on a four-tile level
 
-      A **Q-table** holds one estimate $Q(s,a)$ for each available action $a$ in each state $s$. Q-learning uses it to estimate the optimal action values $Q^*(s,a)$.
+      A **Q-table** holds one estimate $Q(s,a)$ of the return we expect after making move $a$ in state $s$ and acting optimally afterward. The true optimal value is $Q^*(s,a)$.
 
-      A game agent controls a character on a level of four tiles numbered 1 to 4 from left to right. The character starts on tile 1 and can move left or right. A wall blocks movement at the edge. Entering the exit at tile 4 ends the episode and gives $+10$; every other move gives $-1$.
+      A game agent moves a character left or right on four tiles numbered 1 to 4 from left to right. Each run, or episode, starts at tile 1. A left move into the wall leaves the character there. Entering tile 4 pays $+10$ and ends the run. Until then every move costs $1$. The discount factor is $\gamma=0.9$.
 
       ### One number for each state and action
 
@@ -59,33 +59,33 @@ knowledge_points:
 
       ### Choosing from the table
 
-      In each state the agent takes the action with the biggest value, which is called acting **greedily**. Here right, in orange, wins in every tile.
+      Acting **greedily** means picking the action with the largest current estimate, breaking ties by any fixed rule. With the diagram's optimal values the agent would pick right from each nonterminal tile.
 
       ### Where the values come from
 
-      In this level each move has one known outcome. Let $r$ be its reward, $s'$ its next state, and $a'$ a possible action there. Then
+      Each move here has one outcome: reward $r$ and next state $s'$. The notation $\max_{a'}$ picks the largest value among the actions $a'$ available there.
 
       $$Q^*(s,a)=r+\gamma\max_{a'}Q^*(s',a').$$
 
-      Here $\max_{a'}$ means the largest value over actions in $s'$. On entering the exit, there are no further rewards and the next-state term is zero. In a task with random outcomes, the optimal action value averages this one-step expression over the move's possible next-state and reward pairs.
+      At the exit there are no further rewards, so the next-state term is zero.
 
-      Be careful not to read $Q$ as the reward of one move. Moving right from tile 2 earns only $-1$, but it is worth $8$, because $Q$ counts what comes after.
+      A value counts the first reward and everything after it. Moving right from tile 2 gives $-1$ now and $10$ on the next move, for an optimal value of $-1+0.9(10)=8$.
     worked: |
-      Let's work out the best values of the game level, with $\gamma=0.9$. We start next to the goal, because nothing comes after the goal, and then move left one tile at a time.
+      Let's check the picture using the discount $0.9$. Walking straight to the exit is best from each tile: any detour adds penalties and discounts the same exit reward for longer. We'll calculate the values starting by the exit and working back.
 
       1. **Start next to the goal.** Moving right from tile 3 reaches the goal for $+10$, and nothing comes after it.
          $$Q^*(3,\text{right})=10+0.9\times0=10.$$
 
-      2. **Step back to tile 2.** Moving right gives $-1$ and lands on tile 3, where the best value is $10$.
+      2. **Calculate the value on tile 2.** Moving right gives $-1$ and lands on tile 3, where the best value is $10$.
          $$Q^*(2,\text{right})=-1+0.9\times10=8.$$
 
-      3. **Step back to tile 1.** Moving right gives $-1$ and lands on tile 2, where the best value is $8$.
+      3. **Calculate the value on tile 1.** Moving right gives $-1$ and lands on tile 2, where the best value is $8$.
          $$Q^*(1,\text{right})=-1+0.9\times8=6.2.$$
 
       4. **Try left on tile 1.** Moving left bumps into the wall, gives $-1$ and leaves the character on tile 1. Its best move there is right, worth $6.2$ from step 3, because bumping the wall again only wastes a step.
          $$Q^*(1,\text{left})=-1+0.9\times6.2=4.58.$$
 
-      On tile 1, right is worth $6.2$ and left only $4.58$, so the greedy choice there is right, as the picture shows. Apply the same rule to the remaining left moves:
+      To value a left move from tile 2, use tile 1's best continuation of $6.2$. From tile 3, use tile 2's best continuation of $8$.
       $$
       \begin{aligned}
       Q^*(2,\text{left})&=-1+0.9\times6.2=4.58 &&\text{land on tile one}\\
@@ -111,27 +111,27 @@ knowledge_points:
     explain: |
       ### Learning from one move
 
-      The agent doesn't know the best values when it starts, so its table begins at $0$ everywhere. Each time it moves, it sees its reward $r$ and the state $s'$ it lands in, and it can read its own current guesses for $s'$ from the table. That's enough to improve the one entry $Q(s,a)$ for the move it just made.
+      Start with guesses; we'll use $0$ for every entry. Each move supplies a reward $r$ and the state $s'$ the character reaches. Use those observations to update $Q(s,a)$ for the move just made. One update can take a guess further from its true value.
 
-      ### The target: a better guess
+      ### Set a target for the move you just made
 
-      The **TD target** uses the observed reward and next state, along with the table's current guesses for the best action in that state:
+      The **TD target** adds the reward just earned to the discounted value of the largest action estimate at the next state.
 
       $$r+\gamma\max_{a'}Q(s',a').$$
 
-      TD stands for temporal difference, because the target mixes a real reward with the table's guess for one step later in time. If the move ends the episode, the target is just $r$.
+      If the move ends the episode, the target is just $r$.
 
       ### Moving part of the way
 
-      The target comes from a single move and from guesses that may still be wrong, so we don't jump all the way to it. We call the gap the **TD error**,
+      The **TD error** is the target minus the current estimate. TD stands for temporal difference: the target uses a reward and a prediction one step later. The error can be negative.
 
       $$\delta=r+\gamma\max_{a'}Q(s',a')-Q(s,a),$$
 
-      and we move the entry a fraction of that gap:
+      In the update, $\leftarrow$ means "replace with". The **learning rate** $\eta$ (eta) sets what fraction of the error to add to the estimate.
 
       $$Q(s,a)\leftarrow Q(s,a)+\eta\,\delta.$$
 
-      The symbol $\leftarrow$ means "replace with". The Greek letter $\eta$ (eta) is the **learning rate**, a number between $0$ and $1$ that sets how far each update goes. Reinforcement learning books often write it $\alpha$. With $\eta=0.5$, each update closes half the gap.
+      With $\eta=0.5$, the estimate moves halfway toward the target. The picture shows the first update of $Q(3,\text{right})$.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" aria-label="A number line from 0 to 10. The old value Q(3, right) is 0, shown as a grey dot at 0. The TD target is 10, a green dot at 10. With learning rate 0.5, an orange arrow moves the value halfway, to an orange dot at 5, the new value">
@@ -161,7 +161,7 @@ knowledge_points:
 
       ### The reward spreads back along the game level
 
-      Only the entry for the move just made changes. The next time the agent moves right from tile 2, it lands on tile 3, where $Q(3,\text{right})$ is now $5$, so part of the goal's reward reaches tile 2. Over many episodes the reward spreads back along the game level.
+      The next right move from tile 2 still pays $-1$. But its target now includes tile 3's estimate of $5$. Over many visits, the estimates for moves farther from the exit begin to reflect the exit reward.
 
       Be careful to take the max over the actions of $s'$, the state the character landed in, and not of $s$, the state it just left.
     worked: |
@@ -173,10 +173,10 @@ knowledge_points:
       2. **Update the move into the goal.** From tile 3 it earns $+10$ and the episode ends, so the target is just $10$.
          $$Q(3,\text{right})\leftarrow0+0.5\times(10-0)=5.$$
 
-      3. **Build tile 2's target in episode 2.** The agent moves right from tile 2 again and lands on tile 3, where the larger of $Q(3,\text{left})=0$ and $Q(3,\text{right})=5$ is $5$.
+      3. **Build tile 2's target in episode 2.** The game restarts at tile 1. The first right move updates tile 1 again; we'll calculate that update in the next step. The second right move lands on tile 3, where the larger estimate is now $5$.
          $$\text{target}=-1+0.9\times5=3.5.$$
 
-      4. **Update $Q(2,\text{right})$.** Find the TD error and move half of it.
+      4. **Update $Q(2,\text{right})$.** Subtract the old estimate from the target, then add half that difference to the old estimate.
          $$
          \begin{aligned}
          \delta&=3.5-(-0.5)=4 &&\text{target minus old value}\\
@@ -230,28 +230,28 @@ knowledge_points:
       <text x="20" y="220" fill="#f59e0b">after one try</text>
       <text x="200" y="200">Q(1, right) = 0</text>
       <text x="200" y="220" fill="#737373">never tried</text>
-      <text x="620" y="170" text-anchor="end" fill="#737373">never found</text>
+      <text x="620" y="170" text-anchor="end" fill="#737373">missed if left wins the tie</text>
       </g>
       </svg>
       ```
 
       Now left looks better than right, so a greedy agent goes left every time. $Q(1,\text{left})$ climbs toward $1$, and the agent never learns that right is really worth $6.2$, the same as without the side exit, because it never tries it.
 
-      ### Epsilon-greedy
+      ### Sometimes choose a move at random
 
-      The usual fix is **epsilon-greedy**. On each move, with a small probability $\varepsilon$ (epsilon), such as $0.1$, the agent picks an action at random from all of them. Otherwise it moves greedily. The random pick can land on the greedy action too, so with $k$ actions,
+      The usual fix is **epsilon-greedy**. With probability $\varepsilon$ (epsilon), the agent picks uniformly from the $k$ available moves on this tile. Otherwise it picks the move with the highest estimate, using the same tie rule each time. The random choice can also land on that move.
 
       $$P(\text{greedy action})=1-\varepsilon+\frac{\varepsilon}{k}.$$
 
-      A positive $\varepsilon$ gives every available action a chance whenever the agent visits its state. It doesn't guarantee visits to states the agent hasn't reached. Here an exploratory move right from tile 1 lets the character continue toward tile 4.
+      A positive $\varepsilon$ gives every available action a chance whenever the agent visits its state. It cannot reach a tile walled off from the start.
 
       ### Learning the best values while exploring
 
-      The **behavior policy** chooses actions to collect experience. The **target policy** is the rule whose actions the update uses to estimate future return. Q-learning is **off-policy**: the target uses $\max_{a'}Q(s',a')$, the greedy choice, while the behavior policy can be epsilon-greedy. The samples still need to cover the state-action pairs the table is meant to learn.
+      The **behavior policy** picks the move the character actually makes. The **target policy** is the rule we use to value what could happen next. Q-learning always uses the greedy estimate $\max_{a'}Q(s',a')$ for that target, even if the behavior policy actually picks a random move next. Using a different policy for the target is called learning **off-policy**.
 
-      Be careful not to put the value of the next move the agent actually makes into the target. A related method called SARSA does that. It learns the values of the epsilon-greedy policy it follows, which can be lower than the best values when future random moves cost reward.
+      The actual moves still need to try each pair repeatedly. The next step explains why.
     worked: |
-      Let's return to the game level without the side exit and continue the example from Step 2. Episode 2 also updated two other entries. Each closes half the gap to its target:
+      Back in the original level, left from tile 1 hits a wall; there's no side exit. In the previous worked example, the agent took three right moves in run 2. Here are the other two updates from that run.
       $$
       \begin{aligned}
       Q(1,\text{right})&\leftarrow-0.5+0.5(-1-(-0.5))=-0.75 &&\text{the target is }-1\\
@@ -260,13 +260,13 @@ knowledge_points:
       $$
       So the table holds $Q(1,\text{right})=-0.75$, $Q(2,\text{right})=1.5$ and $Q(3,\text{right})=7.5$, and every left value is still $0$. From episode 3 on, the agent moves epsilon-greedily with $\varepsilon=0.1$, and still $\eta=0.5$ and $\gamma=0.9$.
 
-      1. **Find the chance of the greedy move.** On tile 1, left has the bigger value, $0$ against $-0.75$, because so far right has only cost rewards of $-1$. The agent picks left greedily with probability $0.9$, and its random pick, made with probability $0.1$, lands on left half the time.
+      1. **Find the chance of the greedy move.** On tile 1, the current estimate for left is $0$. The right estimate is $-0.75$ because both earlier updates used a target of $-1$, before tile 2 had a positive estimate. The agent chooses left on the greedy branch and on half the random picks.
          $$P(\text{left})=0.9+0.1\times\tfrac12=0.95.$$
 
       2. **Find the chance of exploring right.** Right only happens through the random pick.
          $$P(\text{right})=0.1\times\tfrac12=0.05.$$
 
-      3. **Build a target while exploring.** Say the random pick sends the character right. It earns $-1$ and lands on tile 2, where $Q(2,\text{left})=0$ and $Q(2,\text{right})=1.5$. The target uses the larger value, $1.5$, even though the move just made was random.
+      3. **Build a target while exploring.** Say the random pick sends the character right. It earns $-1$ and lands on tile 2, where $Q(2,\text{left})=0$ and $Q(2,\text{right})=1.5$. The target uses $1.5$ even if the next random pick on tile 2 turns out to be left.
          $$\text{target}=-1+0.9\times1.5=0.35.$$
 
       4. **Update $Q(1,\text{right})$.** It was $-0.75$. Find the error, then move half of it.
@@ -291,7 +291,7 @@ knowledge_points:
     title: "Run Q-learning on the game level"
     tldr: |
       - Q-learning repeats three things: pick a move, see what happens, and update that move's value.
-      - Classical convergence requires infinitely many visits to every relevant state-action pair and a step-size schedule for each pair.
+      - To approach the best values, keep trying every state and move, with learning rates that shrink at the right speed.
       - With many states, a table has too many separate entries to learn efficiently.
     explain: |
       ### The whole algorithm
@@ -300,36 +300,32 @@ knowledge_points:
 
       1. Set every entry of the Q-table to $0$.
       2. Start an episode on tile 1.
-      3. Choose a move with epsilon-greedy, make it, and see the reward $r$ and the new state $s'$.
-      4. Update $Q(s,a)\leftarrow Q(s,a)+\eta\,\delta$, using the TD target from $r$ and $s'$.
-      5. Make $s'$ the current state. If the episode has ended, go back to step 2, otherwise go back to step 3.
+      3. Use the epsilon-greedy rule to pick $a$. Make that move and observe reward $r$ and next state $s'$.
+      4. Start the target with $r$. Add $\gamma\max_{a'}Q(s',a')$ only if $s'$ isn't the exit. Add $\eta$ times the target minus old estimate to $Q(s,a)$.
+      5. Continue from $s'$ or restart at tile 1 if the game ended, until the planned training runs are done.
 
       After learning, the agent picks the move with the biggest value in its tile.
 
-      ### What the table ends up as
+      ### Keep visiting every pair and shrink its learning rate
 
-      The 500-episode worked example uses the game level without the side exit, with $\eta=0.5$, $\varepsilon=0.1$, $\gamma=0.9$ and a fixed sequence of random draws. In that run, right ends up worth $6.2$, $8$ and $10$ on tiles 1, 2 and 3, and left ends up worth $4.58$, $4.58$ and $6.2$, rounded to 2 decimals. Once right is greedy, left values change only through exploration, so they settle last.
-
-      ### When the estimates approach the best values
-
-      The classical tabular result gives convergence to the optimal values with probability one in a finite MDP with bounded rewards and $\gamma<1$. Every relevant state-action pair must be visited infinitely often. For each pair, let $\alpha_n$ be the learning rate on its $n$th update. The rates must add up without bound, while their squares add up to a finite number:
+      The classical guarantee says the estimates approach the optimal values with probability one as training continues without end. It applies in a finite MDP with bounded rewards and $\gamma<1$ if every nonterminal state-action pair gets infinitely many updates. Here there are six pairs, left and right on tiles 1, 2 and 3. The exit has none. Let $\eta_n$ be a pair's learning rate on its own $n$th update.
 
       $$
-      \alpha_1+\alpha_2+\cdots=\infty,\qquad
-      \alpha_1^2+\alpha_2^2+\cdots<\infty.
+      \eta_1+\eta_2+\cdots=\infty,\qquad
+      \eta_1^2+\eta_2^2+\cdots<\infty.
       $$
 
-      This lets updates keep correcting earlier estimates while their sensitivity to individual outcomes fades. The fixed rate $0.5$ illustrates learning on this deterministic level. It doesn't meet the general step-size conditions.
+      The first rule leaves enough total room to correct old estimates. The second limits the combined effect of random outcomes by bounding the sum of the squared update weights.
 
       ### Limitations: one table entry per state and action
 
-      A sliding cursor game whose state stores the cursor's exact position and velocity has far more than six entries. Even a tiny change gives another state. A table can update an entry only when the agent tries that exact state and action.
+      Imagine a puck you steer left and right toward an exit. If the state keeps its exact position and speed, even a tiny change gives another state. A table only updates a pair when it sees that exact state and move.
 
-      Deep Q-learning uses a program that learns to predict action values, even in states it hasn't seen before. Researchers used this approach to play video games using the images on the screen (Mnih and colleagues, 2013).
+      Deep Q-learning shares a prediction rule across states instead of keeping separate numbers for each one. That lets it make estimates for states it hasn't seen.
     worked: |
-      Let's finish the third episode from the example of exploring the game level. The agent is on tile 2, where $Q(2,\text{left})=0$ and $Q(2,\text{right})=1.5$, and tile 3 holds $Q(3,\text{left})=0$ and $Q(3,\text{right})=7.5$. We use $\eta=0.5$ and $\gamma=0.9$.
+      In the preceding worked example, a random right move took the character to tile 2 in run 3. On tile 2, left is worth $0$ and right $1.5$; on tile 3, left is worth $0$ and right $7.5$. Use $\eta=0.5$ and $\gamma=0.9$.
 
-      1. **Choose on tile 2.** Right, $1.5$, beats left, $0$, so the greedy move is right. Say the agent makes it.
+      1. **Choose on tile 2.** Right has the higher estimate. Suppose the agent takes the greedy branch and chooses right.
 
       2. **Move from tile 2 to tile 3.** Use tile 3's current guess, $7.5$, to build the target, then move halfway toward it.
          $$
@@ -340,10 +336,12 @@ knowledge_points:
          \end{aligned}
          $$
 
-      3. **Move from tile 3 to the goal.** Right is greedy again. The episode ends, so the target is just the reward, $10$.
+      3. **Move from tile 3 to the goal.** Suppose the agent picks the greedy branch again and moves right. The game ends, so the target is just the reward, $10$.
          $$Q(3,\text{right})\leftarrow7.5+0.5\times(10-7.5)=8.75.$$
 
-      After three episodes, right is worth $-0.2$, $3.625$ and $8.75$ on tiles 1, 2 and 3, still short of the best values $6.2$, $8$ and $10$. Tile 2's target used tile 3's guess of $7.5$, which is still too low, so tile 2 keeps improving as tile 3 does.
+      After three episodes, right is worth $-0.2$, $3.625$ and $8.75$ on tiles 1, 2 and 3. Tile 2's target still used $7.5$ for tile 3. The next right move from tile 2 will use $8.75$ instead.
+
+      The finite run below is a demonstration, not a stopping rule. Each move always has the same outcome here, so a fixed rate of $0.5$ can work without chasing noisy rewards. For the general guarantee, try $1,1/2,1/3,\ldots$ separately for each pair. The rates add up without bound, while their squares $1,1/4,1/9,\ldots$ have a finite sum. The fixed rate fails the squares condition.
 
       Here is the whole algorithm in Python, running 500 episodes. `Q` is a dictionary that maps a (tile, action) pair to its value, and the line that builds it makes one entry, set to $0$, for each pair. `def step(s, a)` defines a function that returns the next tile and the reward for a move. `random.random()` gives a number between $0$ and $1$, so it is below `eps` with probability $\varepsilon$, and `random.choice` picks an action at random. `lambda b: Q[(s, b)]` is a small unnamed function that gives the value of action `b`. So `max(..., key=...)` picks the action whose value is biggest. `eta` is the learning rate. The `while` loop runs one episode, and `+=` adds to a value.
 
@@ -392,6 +390,6 @@ summary: |
   - A Q-table stores one value $Q(s,a)$ for each available action in each state. Acting greedily means taking the action with the largest current estimate.
   - After each move, Q-learning builds the TD target $r+\gamma\max_{a'}Q(s',a')$, or just $r$ if the episode ended, and updates $Q(s,a)\leftarrow Q(s,a)+\eta\,\delta$, where $\delta$ is the target minus the old value.
   - Positive $\varepsilon$ gives every available action a chance in states the agent visits. The behavior policy collects experience; Q-learning uses a greedy target and is off-policy.
-  - In a finite, discounted MDP with bounded rewards, the classical result needs infinitely many updates of every relevant state-action pair, with the rates for each pair summing to infinity and their squares summing to a finite number.
+  - In a finite discounted MDP with bounded rewards, the estimates approach the optimal values if every nonterminal state-action pair gets infinitely many updates and its learning rates sum to infinity but their squares sum to a finite number. A finite run is only a demonstration.
 
   **Next:** The exploration lesson looks at how much an agent should explore. Deep Q-learning shows how to predict action values when there are too many states for a table.

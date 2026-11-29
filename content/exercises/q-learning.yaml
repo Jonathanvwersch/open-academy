@@ -32,7 +32,7 @@ exercises:
         category: misunderstood_definition
         feedback: The reward of the move is only the first part. $Q(s,a)$ also counts the discounted rewards that come after it.
       - id: b
-        text: The return expected after taking action $a$ in state $s$.
+        text: The return the agent expects from taking action $a$ in state $s$ and making the best choices afterward.
         correct: true
         feedback: $Q(s,a)$ is the expected return, the move's reward plus the discounted rewards that follow.
       - id: c
@@ -250,7 +250,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: In the worked example, why does the second target use $5$ for tile 3, and not $0$?
+    prompt: In the worked example, why does moving from tile 2 to tile 3 in the second run use $5$ for tile 3 rather than $0$?
     options:
       - id: a
         text: The target takes the larger of tile 3's values, $0$ and $5$.
@@ -584,7 +584,7 @@ exercises:
     difficulty: 1
     est_minutes: 1
     prompt: >-
-      In Q-learning with a table, which entries change after the agent makes one move from state $s$ with action $a$?
+      In Q-learning with a table, which entries does the update apply to after the agent takes action $a$ from state $s$?
     options:
       - id: a
         text: Only $Q(s,a)$, the entry for the move just made.
@@ -740,7 +740,7 @@ exercises:
     role: core
     difficulty: 2
     est_minutes: 4
-    prompt: "A Q-table already holds action values. Explain how to form a target after a move that does not end the episode, how to change the visited entry toward that target, and why random moves help during training."
+    prompt: "A Q-table already holds action values. How do you form a target after a move that doesn't end the episode? How do you update the entry for that move toward the target? Explain why random moves help during training."
     rubric:
       - id: r2
         criterion: Build the nonterminal target as $r+\gamma\max_{a'}Q(s',a')$.
