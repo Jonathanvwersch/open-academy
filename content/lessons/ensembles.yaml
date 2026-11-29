@@ -228,7 +228,7 @@ knowledge_points:
 
       $$\hat f_{\mathrm{new}}(x)=\hat f(x)+\lambda T(x).$$
 
-      Adding a correction to the prediction leaves that much less to correct. For row $i$, subtract its own scaled correction from $r_i$:
+      Adding a fraction of a leaf's mean residual lowers the leaf's total squared error when that mean is nonzero, but can worsen an individual prediction. For row $i$, subtract its own scaled correction from $r_i$:
 
       $$r_{i,\mathrm{new}}=r_i-\lambda T(x_i).$$
 
