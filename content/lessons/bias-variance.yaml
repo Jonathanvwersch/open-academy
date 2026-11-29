@@ -143,7 +143,7 @@ knowledge_points:
 
       For each fit, average its squared errors on the held-out pages to get its validation MSE. Choose the model with the lowest score. That score estimates error on fresh pages for the fit you have. Expected test MSE also averages over fits on fresh training sets.
     worked: |
-      Let's compare a straight line with two levels of flexibility for the curves in the sketch. The smooth curve bends a little and the sharply bending curve can respond more to the training data. We've made up the numbers to show how the parts add at one page size. As in the first example, noise variance is 1 for every model. All entries are in squared milliseconds.
+      The sketch compared a straight model with one flexible model, each fitted on two training sets. Now compare three models: a straight line, a smooth curve and a curve that can bend more sharply. We've made up the numbers to show how the parts add at one page size. As in the first example, noise variance is 1 for every model. All entries are in squared milliseconds.
 
       | Model | Squared bias | Prediction variance |
       | --- | ---: | ---: |
