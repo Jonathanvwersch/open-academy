@@ -66,6 +66,7 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, implementation, transfer],
       prereqs: [{ id: llm-serving }, { id: inference-metrics }],
+      encompassings: [{ id: llm-serving, weight: 0.16 }, { id: inference-metrics, weight: 0.05 }],
       objectives:
         [
           {
