@@ -1,0 +1,232 @@
+concept: interpretability
+version: 3
+objective: "**Goal:** Trace an attention head's contribution to a token score and test how changing an internal output affects a prediction."
+recap:
+  - concept: transformer-block
+    text: A residual connection adds a sublayer's output to its input, so the token vector carries information from both paths.
+  - concept: attention
+    text: Query and key vectors determine how much weight each source gets, and a weighted sum of value vectors carries information from those sources.
+where_this_fits: |
+  ### What is mechanistic interpretability?
+
+  **Mechanistic interpretability** is the study of how a model's internal computations produce its behaviour. Knowing that a language model predicts "France" after "Paris is in" tells us what it expects to see next. It leaves open which parts of the model helped it make that prediction.
+
+  To see how we can investigate that question, we'll follow one attention head through a tiny transformer. We'll measure what the head adds to a token's score, then run the model with the head's output set to zero to see what changes.
+knowledge_points:
+  - id: interp-head-write
+    key_prereqs: [attention]
+    title: Follow what a head adds
+    tldr: |
+      - An attention weight sets how much of a source's vector to mix in.
+      - The head uses learned weights to turn each source value into a vector it can add.
+      - A source with a large attention weight can still add very little.
+    explain: |
+      ### Where to look and what to add
+
+      The **destination** is the token whose vector the head updates. The **query–key path** computes the attention weights at that destination from its query and the source keys.
+
+      Mechanistic interpretability traces both parts of the computation: the query–key path gives the weights, and the **output–value path** determines what each source can add. The value matrix makes a value vector from each source token. The head normally mixes the values using the weights, then applies its output matrix so the result has the same number of entries as the destination vector.
+
+      **Linearity of a matrix map** means that adding vectors before multiplying by the matrix gives the same result as multiplying each vector and then adding. Scaling a vector before the matrix gives the same result as scaling after it. So we can apply the head's output matrix to each source value before mixing. That lets us track each source's contribution separately. Call this transformed value for source $j$ its **write vector** $w_j$.
+
+      ### Mix the vectors
+
+      The head output $h$ at one destination is the sum of the source write vectors, each multiplied by its attention weight $a_j$, where $j$ runs over the sources:
+
+      $$h = \sum_j a_j w_j.$$
+
+      Our toy attention-only transformer has no MLP sublayer, one head, no biases, and no normalization. For "Paris is in", we predict at the last token, "in", which can attend to itself. To keep the arithmetic short, we leave "is" out before scoring, so softmax would give positive weights to both allowed sources, "Paris" and "in". We choose their weights and write vectors by hand. The diagram pairs each green weight with its blue write vector.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 172" aria-label="“Paris” has weight 0.75 and write vector (4, 0). “in” has weight 0.25 and write vector (0, −4). Multiply each vector by its weight and then add to get the head output (3, −1).">
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717" text-anchor="middle">
+      <text x="85" y="22">Paris</text><text x="255" y="22">in</text>
+      <text x="85" y="47" fill="#10b981">0.75</text><text x="255" y="47" fill="#10b981">0.25</text>
+      <text x="85" y="69">×</text><text x="255" y="69">×</text>
+      <text x="85" y="91" fill="#3b82f6">(4, 0)</text><text x="255" y="91" fill="#3b82f6">(0, −4)</text>
+      <path d="M85 103 V115 H255 V103 M170 115 V124" stroke="#737373" fill="#d4d4d4" fill-opacity="0"/>
+      <text x="170" y="141">+</text><text x="170" y="163">Head output: (3, −1)</text>
+      </g></svg>
+      ```
+
+      ### Why a big weight can add little
+
+      Be careful when using a large weight to explain what the head did. A source with weight $0.75$ can add nothing if its write vector is zero. A source with weight $0.25$ can still pass along a signal if its write vector is large. The weight controls the size of the share, and the write vector controls what that share contains.
+    worked: |
+      Let's work out the head's output for the two sources in "Paris is in".
+
+      1. **Scale the write vector for "Paris".** The head includes three quarters of this source's vector.
+
+         $$0.75(4,0)=(3,0).$$
+
+      2. **Scale the write vector for "in".** The head includes one quarter of this source's vector.
+
+         $$0.25(0,-4)=(0,-1).$$
+
+      3. **Add the two shares.** Both sources contribute to the vector the head adds at the destination.
+
+         $$h=(3,0)+(0,-1)=(3,-1).$$
+
+      "Paris" accounts for the first component, and "in" accounts for the second.
+    problems:
+      - interp-write-basics
+      - interp-write-self
+      - interp-write-code
+      - interp-write-template
+      - interp-write-reverse
+      - interp-write-transfer
+      - interp-write-recover-weight
+  - id: interp-read-score
+    key_prereqs: [transformer-block]
+    title: Trace a candidate's score
+    tldr: |
+      - The head adds its output to the token vector.
+      - The model reads a score for each candidate token from the resulting vector.
+      - If the model scores by taking a dot product, the input vector and the head output each contribute their own score.
+    explain: |
+      ### Read a score from the sum
+
+      The **residual stream** carries each token's vector through the model. Each sublayer adds its output to that vector. In our one-layer example, we use the toy embedding $x=(1,2)$ as the input for "in", with no separate position vector. The final vector at "in" is $x$ plus the head output $h$.
+
+      The **unembedding** is the model's final readout matrix. It gives one score, or logit, per possible next token before softmax. Each row is that candidate's **score vector**, which we call $u$. We dot it with the final token vector to get the candidate's logit $z$. The diagram shows how the sum is scored for France using its row $(1,1)$.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 150" aria-label="The input token vector (1, 2) and the head output (3, −1) add to (4, 1). The readout dots that sum with the France score vector (1, 1), giving score 5.">
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717" text-anchor="middle">
+      <text x="85" y="22">Input: (1, 2)</text><text x="255" y="22" fill="#3b82f6">Head: (3, −1)</text>
+      <path d="M85 31 V47 H255 V31 M170 47 V55" stroke="#737373" fill="#d4d4d4" fill-opacity="0"/>
+      <text x="170" y="73">+</text><text x="170" y="99">Sum: (4, 1)</text>
+      <text x="170" y="130">Dot with (1, 1) for France: 5</text>
+      </g></svg>
+      ```
+
+      The dot product distributes over addition. Each entry of $u$ multiplies a sum of two entries, one from $x$ and one from $h$. Multiplying out and grouping the products by vector gives two separate dot products:
+
+      $$
+      \begin{aligned}
+      z &= u\cdot(x+h)\\
+        &= u\cdot x+u\cdot h.
+      \end{aligned}
+      $$
+
+      ### Read the sign for a candidate
+
+      The term $u\cdot h$ is the head's direct contribution to this logit in our linear readout. A positive contribution raises the score, and a negative one lowers it. If the head's output is at right angles to the score vector, their dot product is zero even though the head's output can be nonzero.
+
+      ### Limitations
+
+      Some models apply LayerNorm after the last block, before scoring. That step rescales the combined vector, so the two dot products above no longer add up to the full score. In our toy model, $u\cdot h$ measures what the head adds directly at the readout. In a deeper model, that term would miss changes to what later layers add when they use the head's output.
+    worked: |
+      Let's find the France logit for "Paris is in". The toy model gives the last token the input vector $x=(1,2)$, adds the head output $h=(3,-1)$, and scores France with $u=(1,1)$.
+
+      1. **Read the input.** This is the part of the France logit we get down the path that bypasses the head.
+
+         $$u\cdot x=1\times1+1\times2=3.$$
+
+      2. **Score the head output.** Using the same score vector isolates what the head adds to this logit.
+
+         $$u\cdot h=1\times3+1\times(-1)=2.$$
+
+      3. **Add the scores.** The linear readout makes these contributions add up to the full logit.
+
+         $$z=3+2=5.$$
+
+      The head raises the France logit by $2$. For Spain, a rival answer, the score vector is $(-1,1)$. The same head output lowers Spain's logit:
+
+      $$(-1)\times3+1\times(-1)=-4.$$
+    problems:
+      - interp-score-basics
+      - interp-score-self
+      - interp-score-code
+      - interp-score-template
+      - interp-score-zero
+      - interp-score-transfer
+      - interp-score-compare-direct
+  - id: interp-test-head
+    key_prereqs: [transformer-block]
+    title: Test what a head changes
+    tldr: |
+      - An intervention changes a value inside the model while it runs.
+      - We can set a head's output to zero and check how the scores change.
+      - The result tells us what the change did on the input we tested.
+    explain: |
+      ### Change one value inside the model
+
+      An **intervention** sets an internal value to something different during a run and lets the rest of the computation proceed from that change. In **zero ablation** we replace the chosen output with zero. Here we'll replace the head output with a zero vector with the same number of entries, keep the prompt and model parameters fixed, and compute the scores again.
+
+      ### Compare a pair of candidates
+
+      The **logit gap** $g$ between a target and a rival is the target logit $z_t$ minus the rival logit $z_r$:
+
+      $$g=z_t-z_r.$$
+
+      A positive gap puts the target ahead of the rival. Subtract the gap after ablation from the original gap to find how much the gap fell. A negative result means the gap rose instead. For "Paris is in", we'll use France as the target and Spain as the rival. The diagram shows the same score vectors used in both runs and the gap each run produces.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 188" aria-label="Both runs use input vector (1, 2) and the same score vectors: (1, 1) for France and (−1, 1) for Spain. The original run adds head output (3, −1) to get (4, 1), giving a gap of 8. The ablated run adds (0, 0) to get (1, 2), giving a gap of 2.">
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717" text-anchor="middle">
+      <text x="85" y="24">Original run</text><text x="255" y="24">Ablated run</text>
+      <text x="85" y="52">Input: (1, 2)</text><text x="255" y="52">Input: (1, 2)</text>
+      <text x="85" y="78" fill="#3b82f6">+ (3, −1)</text><text x="255" y="78" fill="#3b82f6">+ (0, 0)</text>
+      <path d="M22 89 H148 M192 89 H318" stroke="#737373"/>
+      <text x="85" y="114">Sum: (4, 1)</text><text x="255" y="114">Sum: (1, 2)</text>
+      <text x="170" y="143">Score vectors: France (1, 1), Spain (−1, 1)</text>
+      <text x="85" y="174">Gap: 8</text><text x="255" y="174">Gap: 2</text>
+      </g></svg>
+      ```
+
+      ### Limitations
+
+      The score gap can shrink while France still beats Spain, so the head can help France without being necessary for France to beat Spain. Even if the gap stays the same, the head may still affect other tokens' scores.
+
+      Our result is for this prompt with the head output set to zero. In a larger model, an unusual input to later layers can change what they do in ways that don't reflect the head's usual role. Researchers can check other prompts or try replacing the head's output with its average across a set of reference prompts.
+    worked: |
+      Let's measure how much the France-over-Spain gap falls if we zero the head. The prompt is "Paris is in" and the score vectors are $(1,1)$ for France and $(-1,1)$ for Spain.
+
+      1. **Get the original gap.** The original final vector is $(4,1)$. Read each score and subtract Spain's from France's.
+
+         $$g_{\text{original}}=(1\times4+1\times1)-((-1)\times4+1\times1)=8.$$
+
+      2. **Get the ablated gap.** With the head output zeroed, the final vector is the input $(1,2)$.
+
+         $$g_{\text{ablated}}=(1+2)-(-1+2)=2.$$
+
+      3. **Compare the gaps.** Subtract the ablated gap from the original gap to get the drop.
+
+         $$8-2=6.$$
+
+      The head helped France against Spain, and France still beats Spain after the intervention.
+
+      In Python, the function `gap` adds the head output to the input and scores the result for both candidates. In `dot`, `left[0]` and `left[1]` pick the first and second entries of the left vector.
+
+      ```python
+      x = (1, 2)
+      france_u = (1, 1)
+      spain_u = (-1, 1)
+
+      def dot(left, right):
+          return left[0] * right[0] + left[1] * right[1]
+
+      def gap(head):
+          final = (x[0] + head[0], x[1] + head[1])
+          return dot(france_u, final) - dot(spain_u, final)
+
+      original = gap((3, -1))
+      ablated = gap((0, 0))
+      print(original - ablated)  # 6
+      ```
+    problems:
+      - interp-test-basics
+      - interp-test-self
+      - interp-test-code
+      - interp-test-template
+      - interp-test-rise
+      - interp-test-transfer
+      - interp-test-recover-rival
+final: interp-final
+summary: |
+  - A head's output is the sum of source write vectors scaled by their attention weights: $h=\sum_j a_j w_j$.
+  - With a linear readout, a candidate's logit is the sum of the input's contribution and the head's contribution: $z=u\cdot x+u\cdot h$.
+  - Zero ablation replaces the head's output with zero, then compares the original and ablated logit gaps on the same input.
+
+  **Next:** When you investigate another model prediction, use both the attention weights and write vectors to choose a path to inspect, then test it by changing an internal output.

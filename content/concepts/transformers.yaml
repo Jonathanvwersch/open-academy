@@ -403,14 +403,27 @@ concepts:
       difficulty: 4,
       est_minutes: 30,
       goal_weight: 2,
-      dimensions: [conceptual, implementation, transfer],
+      dimensions: [conceptual, math, implementation, transfer],
       prereqs: [{ id: transformer-block }, { id: attention }],
+      encompassings: [{ id: transformer-block, weight: 0.17 }, { id: attention, weight: 0.1 }],
       objectives:
         [
           {
-            text: "Describe one method for probing internal model representations",
+            text: "Explain how attention weights and source write vectors determine a head's output.",
             dimension: conceptual,
           },
+          {
+            text: "Use attention weights, score vectors, and logit gaps to calculate a head's contribution.",
+            dimension: math,
+          },
+          {
+            text: "Compute a head's direct contribution to a candidate logit in a toy transformer with a linear readout.",
+            dimension: implementation,
+          },
+          {
+            text: "Compare logit gaps before and after zero ablation and explain what the change shows on the tested input.",
+            dimension: transfer,
+          },
         ],
-      status: stub,
+      status: authored,
     }
