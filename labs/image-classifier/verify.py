@@ -22,6 +22,8 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT / "work/results.json")
     parser.add_argument("--seed", type=int, default=7)
     args = parser.parse_args()
+    if args.seed < 0:
+        parser.error("--seed must be non-negative")
     suite = load(ROOT / "tests/checks.py", "image_checks")
     try:
         candidate = load(args.implementation.resolve(), "image_candidate")

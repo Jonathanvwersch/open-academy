@@ -297,6 +297,24 @@ test.each([
   30_000,
 );
 
+test('image classifier rejects a negative seed before writing verifier results', () => {
+  const directory = mkdtempSync(join(tmpdir(), 'academy-lab-image-'));
+  try {
+    const output = join(directory, 'results.json');
+    const run = spawnSync(
+      'python3',
+      [nnVerifier, 'image-classifier', '--seed', '-1', '--output', output],
+      { encoding: 'utf8' },
+    );
+    expect(run.error).toBeUndefined();
+    expect(run.status).toBe(2);
+    expect(run.stderr).toContain('--seed must be non-negative');
+    expect(() => readFileSync(output, 'utf8')).toThrow(/ENOENT/);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
 test('reference linear regression solution passes deterministic verifier checks', () => {
   const directory = mkdtempSync(join(tmpdir(), 'academy-lab-'));
   try {
