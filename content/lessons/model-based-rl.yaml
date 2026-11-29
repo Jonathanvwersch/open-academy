@@ -209,7 +209,7 @@ knowledge_points:
 final: dyna-final
 summary: |
   - An environment model predicts the next state and reward for a given state and action.
-  - A distribution model gives you the probabilities you need to average the targets for all possible outcomes.
+  - With a distribution model, two outcomes with targets $x$ and $y$ have weighted average $px+(1-p)y$ if the first has probability $p$.
   - Dyna-Q records real outcomes in its model and updates a shared Q-table $1+n$ times per real step when it does $n$ planning updates.
   - More planning updates can spread value without more real moves, but a stale model can keep pushing values toward a wrong target.
 
