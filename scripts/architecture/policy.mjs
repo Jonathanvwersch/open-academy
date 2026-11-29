@@ -117,33 +117,9 @@ export const sourceLineAllowlist = {
     max: 1531,
     reason: 'Large tutor integration tests remain untouched for PR C.',
   },
-  'apps/web/src/app/app-shell.tsx': {
-    max: 650,
-    reason: 'Application shell composition remains in its single route boundary.',
-  },
   'apps/web/src/components/ui/sidebar.tsx': {
     max: 553,
     reason: 'The shared sidebar implementation keeps its stateful accessibility behavior together.',
-  },
-  'apps/web/src/features/course/course-page.tsx': {
-    max: 630,
-    reason: 'Course-page rendering composes one route-owned content projection.',
-  },
-  'apps/web/src/features/course/learn-page.tsx': {
-    max: 517,
-    reason: 'Learn-page layout composes one route-owned activity surface.',
-  },
-  'apps/web/src/features/exercises/exercise-form.tsx': {
-    max: 552,
-    reason: 'Exercise form state and grading interaction remain within one feature form.',
-  },
-  'apps/web/src/features/papers/paper-reader-page.tsx': {
-    max: 729,
-    reason: 'Paper reading state and pagination share one reader view.',
-  },
-  'apps/web/src/features/tutor/tutor-sidebar.tsx': {
-    max: 1383,
-    reason: 'Tutor interactions share the sidebar conversation and lesson state.',
   },
   'packages/engine/src/cli/index.test.ts': {
     max: 1703,
@@ -157,17 +133,9 @@ export const sourceLineAllowlist = {
     max: 559,
     reason: 'Large quiz-command tests remain untouched for PR C.',
   },
-  'packages/engine/src/simulator/simulator.ts': {
-    max: 2118,
-    reason: 'Profile orchestration and the daily simulation loop remain together by design.',
-  },
   'packages/engine/src/store/learner-store.contract.ts': {
     max: 1950,
     reason: 'The learner-store contract suite remains untouched for PR C.',
-  },
-  'packages/engine/src/store/memory-store.ts': {
-    max: 1763,
-    reason: 'Memory-store operations share transaction-backed state and serialization.',
   },
   'tests/e2e/app-sidebar.spec.ts': {
     max: 1183,

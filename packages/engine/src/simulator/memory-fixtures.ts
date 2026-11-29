@@ -1,6 +1,6 @@
 import { EngineLearnerRepository } from '../engine/repository.js';
 import type { MasteryRecord } from '../memory/types.js';
-import type { MemoryLearnerStore } from '../store/memory-store.js';
+import type { MemoryLearnerStore } from '../store/memory-store-state.js';
 import type { SimulatorFixtures } from './audit.js';
 
 /** Writes scripted starting states into a fresh memory store. */

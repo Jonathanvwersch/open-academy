@@ -2,6 +2,7 @@ import { newReviewCard, scheduleReview } from '@open-academy/engine/internal/mem
 import { implicitRepetition } from '@open-academy/engine/internal/memory/implicit-repetition';
 import { ensureReviewCard } from '@open-academy/engine/internal/memory/mastery-service';
 import type { SchedulerState } from '@open-academy/engine/internal/planner/types';
+import { attributeActivityLogs } from '@open-academy/engine/internal/simulator/activity-metrics';
 import { SimulatedApiFailureError } from '@open-academy/engine/internal/simulator/driver';
 import { compressionPlanEvidence } from '@open-academy/engine/internal/simulator/invariants/compression-plan';
 import {
@@ -51,13 +52,12 @@ import {
 import type { SimulationProfile } from '@open-academy/engine/internal/simulator/profiles';
 import { renderMarkdownReport } from '@open-academy/engine/internal/simulator/report';
 import type { InvariantId } from '@open-academy/engine/internal/simulator/report-types';
-import {
-  attributeActivityLogs,
-  simulateLearners,
-} from '@open-academy/engine/internal/simulator/simulator';
+import { simulateLearners } from '@open-academy/engine/internal/simulator/simulator';
+
 import { eq } from 'drizzle-orm';
 import { type Card, Rating, State } from 'ts-fsrs';
 import { afterAll, expect, test } from 'vitest';
+
 import { httpPostgresDriver } from '../../scripts/learner-simulation-http-driver.js';
 import { env } from '../../src/config.js';
 import { loadContent } from '../../src/content/load.js';

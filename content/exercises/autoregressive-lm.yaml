@@ -185,7 +185,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A robot's command model uses a vocabulary of $N=1000$ tokens and runs over a command of 4 tokens, predicting the next token at every position. How many probabilities does it produce in total?
+    prompt: An email subject completer uses a vocabulary of $N=1000$ tokens and runs over a 4-token subject prefix, predicting the next token at every position. How many probabilities does it produce in total?
     answer: 4000
     tolerance:
       abs: 0.5
@@ -385,18 +385,18 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A training batch for a robot's command model holds 8 commands, each 101 tokens long. How many next-token predictions are scored in the batch?
+    prompt: "A training batch holds 8 independent support replies, each exactly 101 tokens long. Only tokens within the same reply are used as next-token targets, with no additional targets. How many next-token predictions are scored in the batch?"
     answer: 800
     tolerance:
       abs: 0.5
     common_wrong:
       - answer: 808
         category: incorrect_reasoning
-        feedback: The last token of each command has no next token, so each command gives $101-1$ targets.
+        feedback: The last token of each reply has no next token, so each reply gives $101-1$ targets.
       - answer: 8
         category: misunderstood_definition
-        feedback: Every position in a command is trained, so each command gives many examples.
-    solution: Each command of 101 tokens gives $100$ targets, so the batch scores $8\times100=800$ predictions.
+        feedback: Each reply contributes one target per token after its first token.
+    solution: Each reply of 101 tokens gives $100$ targets, so the batch scores $8\times100=800$ predictions.
   - id: alm-gen-basics
     dimension: conceptual
     type: mc
@@ -616,25 +616,25 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A robot's command model gets a prompt of 5 tokens and uses autoregressive generation until the text is 12 tokens long. How many runs of the model are needed after receiving the prompt?
+    prompt: "A story generator receives a 5-token prompt. It samples tokens autoregressively until the prompt and continuation total 12 tokens, then stops without a separate end token. Starting with the computation on the prompt, how many next-token forward computations does it need?"
     answer: 7
     tolerance:
       abs: 0.5
     common_wrong:
       - answer: 12
         category: incorrect_reasoning
-        feedback: The 5 prompt tokens are given, so only the new tokens need runs.
+        feedback: The 5 prompt tokens are given. The computation on that prefix yields one new token.
       - answer: 1
         category: misunderstood_definition
-        feedback: Each new token needs the one before it, so each takes its own run.
-    solution: It must write $12-5=7$ new tokens, and each needs a run because it depends on the token chosen before it.
+        feedback: After the first prediction, extend the prefix before predicting again.
+    solution: "The model emits $12-5=7$ tokens. Count the computation on the prompt for the first new token and one on each extended prefix for the next six."
   - id: alm-gen-uniform-intervals
     dimension: math
     type: numeric
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A model samples one token for a music track. Tokens for drum sounds occupy $0.1\\le u<0.4$ and $0.7\\le u<0.9$ on the sampling line. The other intervals belong to other instruments. What is the probability that a uniform draw picks a drum sound? Give a decimal."
+    prompt: "A model samples one token for a music track. Tokens for drum sounds occupy $0.1\\le u<0.4$ and $0.7\\le u<0.9$ on the sampling line. The model draws $u$ uniformly from $[0,1)$. What is the probability of picking a drum sound? Give a decimal."
     answer: 0.5
     tolerance: { abs: 0.001 }
     common_wrong:
@@ -816,7 +816,7 @@ exercises:
     knowledge_point: alm-sampling
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Why does generation need another model run after choosing each token?"
+    prompt: "When generation continues, why does the next prediction need a new forward computation?"
     options:
       - id: a
         text: "Its next input includes the token just chosen."

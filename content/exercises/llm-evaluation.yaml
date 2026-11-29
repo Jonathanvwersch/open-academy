@@ -148,21 +148,21 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: An assistant scores highly on an uncontaminated reading benchmark. A team wants to use it to write robot-control code. What should the team do next?
+    prompt: An assistant scores highly on an uncontaminated reading benchmark. A team wants to use it to generate SQL for a helpdesk database. What should the team do next?
     options:
       - id: a
         text: Treat the reading score as sufficient because both uses involve producing text.
         correct: false
         feedback: Different text tasks can require very different abilities and checks.
       - id: b
-        text: Check that the reading questions mention robots, then use their score to decide whether it can write robot-control code.
+        text: Check that the reading questions mention helpdesk tickets, then use their score to decide whether it can write correct queries.
         correct: false
-        feedback: Shared subject matter does not make reading comprehension a test of code-writing ability or control errors.
+        feedback: Shared subject matter does not make reading comprehension a test of SQL correctness.
       - id: c
-        text: Evaluate representative code-writing tasks with checks for the mistakes that matter.
+        text: Evaluate representative SQL tasks with checks on the query results.
         correct: true
         feedback: Evaluate tasks that reflect how the assistant will be used.
-    solution: A clean test can still measure a different ability from the one needed in use. Add code-writing tasks and checks for the errors that matter.
+    solution: A clean test can still measure a different ability from the one needed in use. Test queries on representative data and check their results against expected outputs.
   - id: lev-pairwise-basics
     dimension: conceptual
     type: mc

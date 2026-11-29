@@ -12,7 +12,7 @@ recap:
 where_this_fits: |
   ### What is pretraining?
 
-  Pretraining is the first and biggest stage of training a large language model, or LLM. We train the model to predict the next token across an enormous amount of text.
+  Pretraining is the initial training stage that produces a base model for later use or adaptation. Here the base model learns to continue text by predicting each token from the tokens before it. Its layers are dense, meaning they use the same weight matrices for every token. In masked-token pretraining, a model instead predicts hidden tokens using the surrounding text.
 
   Text needs no labels, because each next token is its own answer, and predicting it well teaches the model grammar, facts and patterns of reasoning. This lesson follows a model from raw text to an assistant and estimates what pretraining costs.
 knowledge_points:
@@ -105,13 +105,13 @@ knowledge_points:
     key_prereqs: [backpropagation, matrices]
     title: "Estimate the cost of a training run"
     tldr: |
-      - Training does about six arithmetic steps for every parameter, for every token it reads.
+      - For a dense model like ours, count about six arithmetic operations per parameter per training token.
       - Multiplying six by the number of parameters and the number of tokens gives the total work.
       - Dividing that work by the hardware's speed estimates how long training takes.
     explain: |
       ### Counting operations
 
-      Once we have the data, how much computing does training take? We measure it in **floating-point operations**, or FLOPs. Floating-point numbers are numbers with a decimal point, the kind the weights are stored as, and one FLOP is a single addition or multiplication of two of them.
+      A **floating-point format** represents a number using a significand (the digits that give its precision) and an exponent (the power of a fixed base that scales it). For example, in base 10, $1.25\times10^2$ represents the whole number $125$. A **FLOP** counts one floating-point operation. We count a multiplication and an addition as two operations, even if the hardware performs them together.
 
       Almost every parameter is a matrix weight. As in the matrices lesson, using each weight multiplies it by one number and adds the product to a total. Backpropagation uses the chain rule to find slopes working backwards. At each weight, one multiply-and-add finds its own loss slope and another passes a slope to the preceding layer, so earlier weights can get their slopes too. Count this work per parameter per token:
       $$
@@ -128,13 +128,13 @@ knowledge_points:
 
       $$C\approx6PD,$$
 
-      where $P$ is the number of parameters, $D$ is the number of training tokens, and $6$ is the FLOPs per parameter per token. The formula leaves out the work attention does comparing tokens with each other, which grows with the window length and is small next to the weight multiplications unless windows are very long.
+      where $P$ is the number of parameters and $D$ is the number of training tokens. This estimates the main weight operations for the forward and backward passes of this dense language model. Attention between tokens, embedding operations and updates to the weights add costs the estimate does not model separately. If a model runs only some of its expert networks per token, count only those networks for that token.
 
       The numbers get big, so we write them with powers of ten. $10^6$ is a $1$ followed by six zeros, a million, and the raised $6$ is called the exponent. A small model with $P=10^6$ parameters trained on $D=2\times10^7$ tokens needs $1.2\times10^{14}$ FLOPs. GPT-3, with $175$ billion parameters trained on $300$ billion tokens, needs about $3.15\times10^{23}$ FLOPs.
 
       ### What that means in time
 
-      Training runs on GPUs, the chips built to do many multiplications at once. Suppose one GPU can do $10^{14}$ FLOPs every second. The small model then trains in about a second, but GPT-3 would take about $100$ years, which is why large runs share the work across thousands of GPUs.
+      Training runs on GPUs, the chips built to do many multiplications at once. Suppose one GPU can do $10^{14}$ FLOPs every second. The small model then trains in about a second, but GPT-3 would take about $100$ years, which is why large runs share the work across thousands of GPUs. If each GPU sustains the same rate, their rates add.
 
       Be careful not to read compute as model size. If we double the training tokens, the compute doubles, even though the model stays the same size.
     worked: |
@@ -216,7 +216,7 @@ knowledge_points:
 
       ### Scaling laws
 
-      A **scaling law** is a formula that predicts a model's loss from the compute, parameters or data used to train it. The one in the picture is
+      A **scaling law** is a formula fitted to measurements that describes how loss changes with training compute, model size or training data, for the setup and range studied. The one in the picture is
 
       $$L=L_0\times0.9^{k},$$
 
@@ -224,11 +224,11 @@ knowledge_points:
 
       ### Splitting the budget
 
-      For a fixed budget $C\approx6PD$, should we build a bigger model or train it on more tokens? In 2022, Hoffmann and colleagues at DeepMind found that at any budget the lowest loss comes at about $20$ training tokens per parameter. Their Chinchilla model had $70$ billion parameters and $1.4$ trillion tokens. It beat their earlier $280$-billion-parameter Gopher model on most tests, using about the same compute.
+      A **compute-optimal allocation** is a choice of model size and training token count that minimizes loss for a fixed training budget within the setup being studied. In Hoffmann and colleagues' study, the Chinchilla model trained $70$ billion parameters on $1.4$ trillion tokens, about $20$ tokens per parameter. For a $1$-billion-parameter model, two fits in the same study estimated about $20$ and $27$ tokens per parameter for their respective compute budgets.
 
-      Scaling laws predict only the loss, though. Which skills a model will have at a given loss is much harder to forecast. Many recent models are trained far past $20$ tokens per parameter, because a smaller model needs fewer FLOPs every time it answers a user.
+      Those estimates depend on the models, data and training method. A team may choose a smaller model and train it on more tokens to spend less compute each time it serves a reply. That decision balances training and serving costs.
     worked: |
-      Let's plan a run with a budget of $C=1.2\times10^{16}$ FLOPs, splitting it at $20$ tokens per parameter.
+      Let's plan a run with a budget of $C=1.2\times10^{16}$ FLOPs. Use $20$ tokens per parameter as the planning assumption.
 
       1. **Write the tokens in terms of the parameters.** Twenty tokens per parameter means
          $$D=20P.$$
@@ -328,9 +328,9 @@ knowledge_points:
       - ptp-robot-pipeline
 final: pt-explain-pipeline
 summary: |
-  - Pretraining trains a language model to predict the next token over a huge stream of web text, books and code that has been filtered, deduplicated, tokenized and cut into windows of $T$ tokens, each giving $T-1$ predictions.
-  - Training a model with $P$ parameters on $D$ tokens takes about $C\approx6PD$ FLOPs, $2$ per parameter per token for the forward pass and about $4$ more for the slopes.
-  - Scaling laws find that the loss falls smoothly with compute, by about the same factor for every tenfold increase, and a fixed budget gives the lowest loss at roughly $20$ tokens per parameter.
+  - For the causal decoder in this lesson, pretraining predicts the next token on cleaned text split into windows. A window of $T$ tokens supplies $T-1$ next-token targets within that window.
+  - For a dense decoder, $C\approx6PD$ FLOPs estimates the dominant weight operations for $P$ parameters and $D$ training tokens. Count about $2$ per parameter per token for the forward pass and $4$ for the backward pass.
+  - Scaling laws fit loss to measurements of compute, model size or token count. Chinchilla used about $20$ training tokens per parameter. The best allocation depends on the training setup and budget.
   - The LLM training pipeline runs data, tokenizer, pretraining and post-training, with evaluation alongside. Pretraining gives a base model that continues text, and post-training turns it into an assistant.
 
   **Next:** The supervised fine-tuning lesson takes a pretrained base model and trains it on example conversations so that it answers questions and follows instructions.

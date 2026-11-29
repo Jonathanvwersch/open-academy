@@ -191,8 +191,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt:
-      A robot policy starts with a sensor token vector $(3,-4)$ and passes it through two residual
+    prompt: A text model starts with a token vector $(3,-4)$ and passes it through two residual
       sublayers in a row. The first sublayer returns a vector $(2,1)$ before the residual sum. The second
       returns $(-1,5)$ before its residual sum. What is the token vector's second entry after both
       residual sums?
@@ -369,7 +368,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: 'A robot policy has a sensor token with vector $(2,-1)$. Attention reads two value vectors $(4,0)$ and $(0,8)$ with weights $0.5$ each and returns their weighted sum. After adding the attention shortcut to obtain $u$, the MLP returns $(\max(u_1,0),-\max(u_2,0))$. What is the first entry after the MLP shortcut is added?'
+    prompt: 'A headline completion model has a token with vector $(2,-1)$. Attention reads two value vectors $(4,0)$ and $(0,8)$ with weights $0.5$ each and returns their weighted sum. After adding the attention shortcut to obtain $u$, the MLP returns $(\max(u_1,0),-\max(u_2,0))$. What is the first entry after the MLP shortcut is added?'
     answer: 8
     tolerance: { abs: 0.000001 }
     solution: Attention returns $(2,4)$, so its shortcut gives $u=(4,3)$. The MLP returns $(4,-3)$, and the second sum gives $(8,0)$.
@@ -437,7 +436,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: "LayerNorm receives the token vector $({{= m-7}},{{= m-1}},{{= m+1}},{{= m+7}})$. What is its mean before normalization?"
+    prompt: "A pre-norm block receives two token vectors, $({{= m+1}},{{= m+2}},{{= m+5}},{{= m+8}})$ and $({{= m-6}},{{= m-3}},{{= m+2}},{{= m+7}})$. What mean does LayerNorm subtract when it centres the second token?"
     params:
       m: { min: -5, max: 6, step: 1 }
     constraints: ["m != 0"]
@@ -449,7 +448,12 @@ exercises:
           category: math_error,
           feedback: "Divide the sum by the number of entries to obtain the mean.",
         }
-    solution: "The four entries sum to ${{= 4*m}}$, so their mean is ${{= 4*m}}/4={{= m}}$."
+      - {
+          answer_expr: m+2,
+          category: misunderstood_definition,
+          feedback: "That averages over both tokens. LayerNorm computes a separate mean across the features of each token.",
+        }
+    solution: "LayerNorm centres each token separately. The second token's four entries sum to ${{= 4*m}}$, so the subtracted mean is ${{= 4*m}}/4={{= m}}$."
   - id: tbp-prenorm-std
     dimension: math
     type: numeric
@@ -544,7 +548,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A robot policy transformer reads sensor and action tokens through a deep stack. Why can a pre-norm layout ease training compared with post-norm at initialization?
+    prompt: A document transformer reads text tokens through a deep stack. Why can a pre-norm layout ease training compared with post-norm at initialization?
     options:
       - {
           id: a,
@@ -731,7 +735,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A robot policy reads ten sensor and action tokens of width $d=8$ through three standard pre-norm transformer blocks, each with its own weights. Each block's MLP has hidden width $4d$, every attention and MLP weight matrix has a bias, and both LayerNorms learn a gain and a shift. How many parameters do the three blocks have together, excluding embeddings, the final LayerNorm and the output layer?
+    prompt: 'A chat model reads ten tokens of width $d=8$ through three pre-norm transformer blocks with separate weights. Each block has four $d\times d$ attention projections and a two-layer MLP with widths $d$, $4d$ and $d$. Each projection and MLP layer has one bias per output, and each of the two LayerNorms learns a gain and a shift per feature. How many parameters do the three blocks have together, excluding embeddings, the final LayerNorm and the output layer?'
     answer: 2616
     tolerance: { abs: 0.000001 }
     common_wrong:

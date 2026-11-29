@@ -200,38 +200,28 @@ exercises:
     role: "practice"
     difficulty: 3
     est_minutes: 2
-    prompt: "A robot policy is trained to put a cup on a shelf. Which reward signal is a verifiable reward?"
+    prompt: "A model must write exactly three lines, each beginning with a dash and a space. Which rule gives a verifiable reward for both requirements?"
     options:
-      [
-        {
-          "id": "a",
-          "text": "A camera program gives 1 if the cup ends on the shelf and 0 otherwise.",
-          "correct": true,
-          "feedback": "A program checks the outcome against the task goal, so this reward is verifiable.",
-        },
-        {
-          "id": "b",
-          "text": "A learned reward model scores how much people would like the arm's motion.",
-          "correct": false,
-          "category": "incorrect_reasoning",
-          "feedback": "A learned reward model predicts preferences. It does not check the goal.",
-        },
-        {
-          "id": "c",
-          "text": "A person watches every attempt and rates how smooth it looked.",
-          "correct": false,
-          "category": "incorrect_reasoning",
-          "feedback": "A human rating is a judgement. A program does not compute it.",
-        },
-        {
-          "id": "d",
-          "text": "A KL penalty measures how far the policy moved from its reference.",
-          "correct": false,
-          "category": "incorrect_reasoning",
-          "feedback": "A KL penalty limits policy drift and does not check where the cup ends.",
-        },
-      ]
-    solution: "Only the camera program checks the outcome against the goal and gives 1 or 0, so it is the verifiable reward."
+      - id: a
+        text: "Split the reply into lines. Check that there are three and that each begins with a dash and a space."
+        correct: true
+        feedback: "Counting the lines checks the length. Checking the start of each line checks the format."
+      - id: b
+        text: "Give full reward if every line begins with a dash and a space."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Four correctly formatted lines would also pass this rule."
+      - id: c
+        text: "Give full reward if there are three dashes in the reply."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Three dashes could occur in the middle of a single line."
+      - id: d
+        text: "Give full reward if a learned reward model scores the reply above a threshold."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "A learned score can be high even when the reply has the wrong number of lines or uses a different format."
+    solution: "A checker splits the reply into lines and gives 1 only when the line count is three and each line starts with a dash and a space."
   - id: "rlvr-reward-code-basics"
     dimension: "conceptual"
     type: "mc"
@@ -475,7 +465,7 @@ exercises:
       [
         {
           "id": "a",
-          "text": "The population standard deviation divides by the group size G=4.",
+          "text": "The population standard deviation divides by the group size m=4.",
           "correct": true,
           "feedback": "All four answers are included in this population calculation.",
         },
@@ -484,7 +474,7 @@ exercises:
           "text": "The sample standard deviation always divides by exactly 4.",
           "correct": false,
           "category": "incorrect_reasoning",
-          "feedback": "A sample calculation would divide by G-1.",
+          "feedback": "A sample calculation would divide by m-1.",
         },
         {
           "id": "c",
@@ -597,7 +587,7 @@ exercises:
       [
         {
           "id": "a",
-          "text": "The squared distances must be divided by G before the square root.",
+          "text": "Take the mean of the squared distances before taking the square root.",
           "correct": true,
           "feedback": "Their average is 0.25, giving standard deviation 0.5.",
         },
@@ -623,7 +613,7 @@ exercises:
           "feedback": "Advantages divide distances by the standard deviation.",
         },
       ]
-    solution: "The learner omitted division by G=4. The standard deviation is $\\sqrt{1/4}=0.5$, giving advantages $\\pm1$."
+    solution: "The learner omitted division by the group size, 4. The standard deviation is $\\sqrt{1/4}=0.5$, giving advantages $\\pm1$."
   - id: "rlvr3-reinforce-step"
     dimension: "math"
     type: "numeric"
@@ -894,7 +884,7 @@ exercises:
     role: "practice"
     difficulty: 3
     est_minutes: 2
-    prompt: "A robot tries the same task four times. A sensor gives rewards $1,1,1,0$. Find the failed attempt's group-relative advantage to 2 decimal places. Use population standard deviation and round only at the end."
+    prompt: "A language model answers one arithmetic problem four times. An answer checker gives rewards $1,1,1,0$. Find the failed reply’s group-relative advantage to 2 decimal places. Use population standard deviation and round only at the end."
     answer: -1.73
     tolerance: { "abs": 0.006 }
     common_wrong:
@@ -1325,8 +1315,8 @@ exercises:
           "required": true,
         },
       ]
-    exemplar: "The policy writes a group of answers to each prompt. A checker compares final answers with the reference or runs code tests to give rewards. GRPO subtracts the group mean from each reward and divides by the population standard deviation. Every token gets its answer's advantage in the clipped update. The checker supplies rewards directly, so no learned reward model is needed."
-    solution: "A checker compares final answers with the reference or runs code tests, supplying rewards directly without a learned reward model. GRPO subtracts the group mean from each reward and divides by the population standard deviation. Every token gets its answer's advantage in the clipped update."
+    exemplar: "The policy writes a group of answers to each prompt. A checker compares final answers with the reference or runs code tests to give rewards. When the rewards vary, GRPO subtracts the group mean from each reward and divides by the population standard deviation. In this outcome-supervised update, every token gets its answer's advantage. The checker supplies rewards directly, so no learned reward model is needed."
+    solution: "A checker compares final answers with the reference or runs code tests, supplying rewards directly without a learned reward model. With varying rewards, GRPO subtracts the group mean from each reward and divides by the population standard deviation. In outcome-supervised GRPO, every token gets its answer's advantage in the clipped update."
   - id: rlvr2-test-text-match
     dimension: implementation
     type: mc

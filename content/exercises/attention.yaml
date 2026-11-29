@@ -144,7 +144,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: "A robot compares a query $q=(2,-2,0,0)$ with two object keys $k_1=(1,1,0,0)$ and $k_2=(0,2,0,0)$ using scaled attention scores. How much larger is the first object's score than the second's?"
+    prompt: "A retrieval model compares a query $q=(2,-2,0,0)$ with two document keys $k_1=(1,1,0,0)$ and $k_2=(0,2,0,0)$ using scaled attention scores. How much larger is the first document's score than the second's?"
     answer: 2
     tolerance: { abs: 0.001 }
     common_wrong:
@@ -284,22 +284,22 @@ exercises:
     difficulty: 3
     est_minutes: 3
     prompt:
-      A robot compares two object keys. In first-object, second-object order, one query gives scaled
-      scores $(1,0)$ and another gives $(0,2)$. Which pair lists the weight on the first object for the
+      A model compares keys for two text snippets. In snippet 1, snippet 2 order, one query gives scaled
+      scores $(1,0)$ and another gives $(0,2)$. Which pair lists the weight on the first snippet for the
       first query, then for the second query?
     options:
       - {
           id: a,
           text: "About $(0.73,0.88)$.",
           correct: false,
-          feedback: "0.88 is the second object's weight for scores (0,2), not the first object's.",
+          feedback: "0.88 is the second snippet's weight for scores (0,2), not the first snippet's.",
         }
       - { id: b, text: "About $(0.73,0.12)$.", correct: true }
       - {
           id: c,
           text: "About $(0.27,0.12)$.",
           correct: false,
-          feedback: "For scores (1,0), the first object has the larger score and gets about 0.73.",
+          feedback: "For scores (1,0), the first snippet has the larger score and gets about 0.73.",
         }
       - {
           id: d,
@@ -446,7 +446,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: "A robot uses attention weights $(0.2,0.3,0.5)$ to mix three two-component sensor values $(10,0)$, $(0,10)$ and $(4,4)$. What is the second component of the mixed value?"
+    prompt: "A text model uses attention weights $(0.2,0.3,0.5)$ to mix three two-component value vectors from three context tokens, $(10,0)$, $(0,10)$ and $(4,4)$. What is the second component of the mixed value?"
     answer: 5
     tolerance: { abs: 0.001 }
     solution: Use the second component from each source with its matching weight. The result is $0.2\times0+0.3\times10+0.5\times4=5$.

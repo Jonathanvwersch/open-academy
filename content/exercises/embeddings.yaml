@@ -623,14 +623,14 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: "A robot uses command tokens stop, left, right with IDs 1, 2, 3. Their table $E$ has rows $(0,1),(2,1),(1,2)$. It receives left then stop. Which input grid does lookup produce, and how many entries are added if a fourth command is added at the same width?"
+    prompt: "A text editor uses command tokens copy, cut, paste with IDs 1, 2, 3. Their table $E$ has rows $(0,1),(2,1),(1,2)$. It receives cut then copy. Which input grid does lookup produce, and how many entries are added if a fourth command is added at the same width?"
     options:
       - {
           id: a,
           text: "Rows $(0,1),(2,1)$; two additional entries.",
           correct: false,
           category: incorrect_reasoning,
-          feedback: "Command order is left then stop, so select rows 2 then 1.",
+          feedback: "Command order is cut then copy, so select rows 2 then 1.",
         }
       - {
           id: b,
@@ -641,7 +641,7 @@ exercises:
         }
       - { id: c, text: "Rows $(2,1),(0,1)$; two additional entries.", correct: true }
     hints: ["Look up IDs in command order, then count entries in one new row."]
-    solution: Left selects row 2 and stop selects row 1, giving rows $(2,1),(0,1)$. One new command adds two entries.
+    solution: Cut selects row 2 and copy selects row 1, giving rows $(2,1),(0,1)$. One new command adds two entries.
   - id: emb-explain-lookup
     dimension: conceptual
     type: explain
