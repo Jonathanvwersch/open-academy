@@ -40,7 +40,7 @@ exercises:
     prompt: In the worked example, the covariance entry for Saturday and Sunday listening came out as $S_{12}=36$. Why does that positive value mean the two features move together?
     options:
       - id: a
-        text: The products of centred values add to a positive total, so users above their Saturday mean were usually above their Sunday mean too.
+        text: Every nonzero product of centred values is positive, so each user sits on the same side of both means.
         correct: true
         feedback: The products $50$, $22$, $50$ and $22$ are all positive, so both features sit on the same side of their means for each user.
       - id: b
