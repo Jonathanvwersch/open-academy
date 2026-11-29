@@ -277,14 +277,14 @@ knowledge_points:
 
       ### The singular value decomposition
 
-      In symbols, the SVD writes a matrix as three moves. A turn may include a mirror flip, a reflection across a line:
+      The SVD factors an $m$-row, $n$-column matrix into two square orthogonal matrices and one $m$-by-$n$ diagonal matrix:
       $$A=USV^\top$$
-      $V$ has the perpendicular length-$1$ input directions as columns, so $V^\top$ dots the input with them. The diagonal entries of $S$ are the **singular values**, the stretches $s_1\ge s_2\ge0$. $U$ has the perpendicular length-$1$ output directions as columns. Here $e_i$ is the $i$th unit vector along an axis. For each input direction $v_i$, the three moves are:
+      $V$ has $n$ perpendicular unit input directions as columns, so $V^\top$ dots the input with them. $U$ has $m$ perpendicular unit output directions as columns. Each orthogonal factor can turn or reflect, and $S$ changes dimension when $m\ne n$. The diagonal entries of $S$ are the **singular values**, ordered from largest to smallest and nonnegative. Here $e_i$ and $f_i$ are the $i$th unit vectors on the input and output axes. For a direction $v_i$ with a matching output axis:
       $$
       \begin{aligned}
       V^\top v_i&=e_i &&\text{turn onto axis }i\\
-      Se_i&=s_i e_i &&\text{stretch by }s_i\\
-      U(s_i e_i)&=s_i u_i &&\text{turn to }u_i
+      Se_i&=s_i f_i &&\text{stretch by }s_i\\
+      U(s_i f_i)&=s_i u_i &&\text{turn to }u_i
       \end{aligned}
       $$
       Thus $Av_i=s_i u_i$.
@@ -299,7 +299,7 @@ knowledge_points:
       \end{aligned}
       $$
       So the eigenvalues of $B^\top B$ are squared stretches. The singular values are their square roots.
-      For a positive $s_i$, divide $Bv_i$ by $s_i$ to find $u_i$. A zero stretch gives zero output whichever direction we choose, so choose $u_i$ perpendicular to the other output direction. If both stretches are zero, use the coordinate axes for $U$.
+      For a positive $s_i$, divide $Bv_i$ by $s_i$ to find $u_i$. If $s_i=0$, we cannot divide by it. Complete the output basis with mutually perpendicular unit vectors perpendicular to those already found.
 
       Be careful not to treat singular values as eigenvalues. $B$ has no real eigenvalues, yet its singular values are $10$ and $5$. Singular values are lengths, so they're never negative.
     worked: |
@@ -379,7 +379,7 @@ knowledge_points:
 
       ### Low-rank approximation
 
-      The **rank** is the number of nonzero singular values. Keeping the biggest $k$ nonzero pieces gives a **low-rank approximation** $A_k$. Its maximum output error over length-$1$ inputs is the first singular value dropped. For the rank-1 copy $A_1=s_1u_1v_1^\top$, write a length-$1$ input as $x=c_1v_1+c_2v_2$. The coordinates and their lengths are:
+      The **rank** is the number of nonzero singular values. Keeping the biggest $k$ pieces gives a **low-rank approximation** $A_k$ of rank at most $k$. Its maximum output error over length-$1$ inputs is the largest discarded singular value, or zero if we kept all the nonzero ones. For the rank-1 copy $A_1=s_1u_1v_1^\top$, write a length-$1$ input as $x=c_1v_1+c_2v_2$. The coordinates and their lengths are:
       $$
       \begin{aligned}
       c_1&=v_1^\top x &&\text{coordinate along }v_1\\
@@ -471,6 +471,6 @@ summary: |
   - An eigenvector of a square matrix $A$ is a direction that $A$ only stretches, so $Av=\lambda v$, and its eigenvalue $\lambda$ is the stretch factor. Any nonzero multiple of an eigenvector is also one.
   - For $A=\begin{bmatrix}a&b\\c&d\end{bmatrix}$, the eigenvalues solve $\lambda^2-(a+d)\lambda+(ad-bc)=0$, so they add up to $a+d$ and multiply to $ad-bc$. Putting each one into both $(a-\lambda)x+by=0$ and $cx+(d-\lambda)y=0$ gives its eigenvector; a row that reduces to $0=0$ gives no restriction.
   - Every matrix has an SVD, $A=USV^\top$. Read from right to left, $V^\top$ turns the input directions onto the axes, $S$ stretches them, and $U$ turns them onto the output directions. Either turn may include a mirror flip. For our $2\times2$ case, the stretches are $s_1\ge s_2\ge0$, with $Av_1=s_1u_1$ and $Av_2=s_2u_2$. They are the square roots of the eigenvalues of $A^\top A$.
-  - Keeping the $k$ biggest pieces, such as $s_1u_1v_1^\top$, gives the closest rank-$k$ matrix, off by at most the first singular value dropped for any length-1 input. A rank-$k$ matrix with $m$ rows and $n$ columns needs only $k(m+n)$ numbers.
+  - Keeping the $k$ biggest pieces, such as $s_1u_1v_1^\top$, gives a best approximation of rank at most $k$. Its maximum error over length-1 inputs is the largest discarded singular value, or zero when all nonzero pieces are kept. A rank-$k$ matrix with $m$ rows and $n$ columns needs only $k(m+n)$ numbers.
 
   **Next:** LoRA updates a trained language model by learning a low-rank change to its weight matrices, which store its learned numbers. The existing weights stay fixed, so only the much smaller change is learned from new examples.

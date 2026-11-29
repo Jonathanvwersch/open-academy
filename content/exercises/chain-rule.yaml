@@ -167,7 +167,7 @@ exercises:
     role: review
     difficulty: 3
     est_minutes: 3
-    prompt: "Let $L = u + uv$, where $u = 2x$ and $v = x^2$. Changing $x$ changes $L$ through both $u$ and $v$. Use the chain rule to find $dL/dx$, counting both effects."
+    prompt: "Let $L = u + uv$, where $u = 2x$ and $v = x^2$. Find $dL/dx$."
     answer: "2 + 6*x^2"
     variables: { x: [-2, 2] }
     hints:
@@ -182,17 +182,17 @@ exercises:
     role: core
     difficulty: 2
     est_minutes: 4
-    prompt: "A journey's distance depends on driving time, and fuel use depends on distance. Explain in 2–4 sentences how the chain rule combines those rates. Then explain how to combine the effects if an extra kilometre adds both fuel costs and driver wages."
+    prompt: "A pipeline processes files at a rate measured in files per second. Its output size changes with the file count at a rate measured in megabytes per file. Explain how to find the output growth rate. If increasing the file count changes both processing cost and storage cost, explain how to find the resulting change in total cost per file."
     rubric:
       - {
           id: r1,
-          criterion: "Explain multiplying kilometres per hour by litres per kilometre to find litres per hour.",
+          criterion: "Explain multiplying files per second by megabytes per file to find megabytes per second.",
           weight: 2,
           required: true,
         }
       - {
           id: r2,
-          criterion: "Explain adding the extra fuel cost and extra wages caused by an extra kilometre to find the total extra cost.",
+          criterion: "Explain adding the changes in processing and storage cost per file to get the change in total cost per file.",
           weight: 2,
           required: true,
         }
@@ -201,7 +201,7 @@ exercises:
           criterion: "Mention that the intermediate units cancel when multiplying the rates along the chain.",
           weight: 1,
         }
-    exemplar: "Multiply kilometres per hour by litres per kilometre to find litres per hour; the kilometres cancel from the units. More generally, multiply the derivatives of successive calculations to find how the final result changes. When an extra kilometre adds both fuel costs and wages, calculate each added cost separately and add them, since both appear on the bill."
+    exemplar: "Multiply files per second by megabytes per file to find megabytes per second; the file units cancel. More generally, multiply the derivatives of successive calculations to find how the final result changes. Add the two cost rates because both contribute to total cost."
   - id: crp-why-multiply
     lesson_only: true
     dimension: conceptual
@@ -274,7 +274,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A robot arm's motor angle rises at $3$ radians per second. The gearbox turns the joint $0.2$ radians per radian of motor. At this pose, the gripper rises $0.5$ cm per radian of joint. How fast does the gripper rise, in cm per second?"
+    prompt: "A pipeline processes $3$ files per second. Each file adds $0.2$ megabytes of input. Near the current workload, each additional input megabyte adds $0.5$ megabytes of output. At what rate is the output growing, in megabytes per second?"
     answer: 0.3
     tolerance: { abs: 0.001 }
     common_wrong:
@@ -285,13 +285,10 @@ exercises:
       - answer: 0.6
         tolerance: { abs: 0.001 }
         category: math_error
-        feedback: 'That is the joint''s rate, $0.2\times3$ radians per second. Multiply by the gripper rate $0.5$ too.'
+        feedback: 'That is the input rate, $0.2\times3$ megabytes per second. Multiply by the output rate per input megabyte, $0.5$.'
     hints:
-      [
-        "Name the chain: time, motor angle, joint angle, gripper height.",
-        "Multiply the three rates.",
-      ]
-    solution: '$\frac{dh}{dt}=0.5\times0.2\times3=0.3$ cm per second.'
+      ["Name the chain: time, file count, input size, output size.", "Multiply the three rates."]
+    solution: '$\frac{dh}{dt}=0.5\times0.2\times3=0.3$ megabytes per second.'
   - id: crp-why-inner-factor
     lesson_only: true
     dimension: conceptual
@@ -324,7 +321,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: "Differentiate $y=(4x+1)^3$. The inner step is $u=4x+1$ and the outer step is $y=u^3$."
+    prompt: "Differentiate $y=(4x+1)^3$."
     answer: "12*(4*x+1)^2"
     variables: { x: [-2, 2] }
     common_wrong:
@@ -383,7 +380,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: 'A robot is $x$ metres along a straight track that passes $3$ m from a beacon, so its distance to the beacon is $r=\sqrt{x^2+9}$. How fast does $r$ change per metre of $x$ when $x=4$?'
+    prompt: 'A graphics editor places a cursor at pixel coordinates $(x,3)$, where $x$ is its horizontal coordinate. Its distance to the origin is $r=\sqrt{x^2+9}$. Find $dr/dx$ at $x=4$.'
     answer: 0.8
     tolerance: { abs: 0.001 }
     common_wrong:
@@ -458,7 +455,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: 'Let $f=uv$ with $u={{=a}}x$ and $v=x+{{=b}}$. Find $\frac{df}{dx}$ at $x={{=c}}$ by adding the two routes.'
+    prompt: 'Let $f=uv$ with $u={{=a}}x$ and $v=x+{{=b}}$. Find $\frac{df}{dx}$ at $x={{=c}}$.'
     answer_expr: "(c + b) * a + a * c"
     params:
       a: { min: 1, max: 4, step: 1 }
@@ -484,24 +481,24 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: 'A robot''s throttle $q$ sets its motor power $P=2q$ and its fan speed $s=20q$. The motor temperature is $T=3P-0.4s$: power heats it and the fan cools it. Find $\frac{dT}{dq}$.'
+    prompt: 'A search system sets an index size $P=2q$ and a cache size $s=20q$ using a tuning parameter $q$. Its runtime model is $T=3P-0.4s$. Find $\frac{dT}{dq}$.'
     answer: -2
     tolerance: { abs: 0.001 }
     common_wrong:
       - answer: 6
         tolerance: { abs: 0.001 }
         category: misunderstood_definition
-        feedback: 'That is only the power route. The fan route is $-0.4\times20=-8$.'
+        feedback: 'That is only the index route. The cache route is $-0.4\times20=-8$.'
       - answer: -8
         tolerance: { abs: 0.001 }
         category: misunderstood_definition
-        feedback: 'That is only the fan route. Add the power route, $3\times2=6$.'
+        feedback: 'That is only the cache route. Add the index route, $3\times2=6$.'
     hints:
       [
-        'Power route: $\frac{\partial T}{\partial P}\cdot\frac{dP}{dq}=3\times2$.',
-        'Fan route: $\frac{\partial T}{\partial s}\cdot\frac{ds}{dq}=-0.4\times20$.',
+        'Index route: $\frac{\partial T}{\partial P}\cdot\frac{dP}{dq}=3\times2$.',
+        'Cache route: $\frac{\partial T}{\partial s}\cdot\frac{ds}{dq}=-0.4\times20$.',
       ]
-    solution: '$\frac{dT}{dq}=3\times2+(-0.4)\times20=6-8=-2$. Opening the throttle cools the motor slightly, because the fan route outweighs the power route.'
+    solution: '$\frac{dT}{dq}=3\times2+(-0.4)\times20=6-8=-2$. Increasing the tuning parameter lowers the predicted runtime because the cache route outweighs the index route.'
   - id: cr-recall-rates-say
     dimension: conceptual
     type: explain

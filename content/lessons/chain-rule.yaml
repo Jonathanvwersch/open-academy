@@ -12,7 +12,7 @@ where_this_fits: |
 
   The chain rule tells us how to find a derivative when a calculation happens in steps, with each step's output feeding into the next. We find how fast each step responds to its own input, and then multiply those rates together.
 
-  Why do we need it? Our derivative rules work on one formula at a time. But in machine learning, a model predicts from numbers called weights, and a loss scores how wrong they are. A weight rarely affects the loss directly. Changing it changes the prediction, which changes the error, which changes the loss. For a real model, one formula for all that is hopeless. The chain rule follows the steps one at a time, and it's how every neural network learns.
+  In machine learning, a weight changes a prediction, which changes the loss, a score of prediction error. The chain rule follows those changes one step at a time. Backpropagation uses it to calculate loss gradients in a neural network. An optimizer uses the gradients to update the weights.
 knowledge_points:
   - id: cr-rates-multiply
     key_prereqs: [derivatives]

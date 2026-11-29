@@ -382,8 +382,8 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 2
-    prompt: "Two arrows are $a=(3,4)$ and $b=(2,0)$. The projection of $a$ onto $b$, the distance $a$ goes in $b$'s direction, is 3. What is $a\\cdot b$?"
-    solution: "Multiply the projection by $b$'s length: $3\\times2=6$. Direct multiplication agrees: $3\\times2+4\\times0=6$."
+    prompt: "Two arrows are $a=(3,4)$ and $b=(2,0)$. The signed scalar component of $a$ along the unit direction of $b$ is 3. What is $a\\cdot b$?"
+    solution: "Multiply the signed component by $b$'s length: $3\\times2=6$. Direct multiplication agrees: $3\\times2+4\\times0=6$."
     tolerance: { abs: 0.000001 }
     answer: 6
 
@@ -421,8 +421,8 @@ exercises:
     difficulty: 3
     est_minutes: 3
     prompt: >-
-      In (metres east, metres north) order, a straight corridor runs along the vector $b=(3,4)$ and a robot makes the displacement $a=(2,11)$. How many metres has it moved along the corridor?
-    solution: "The distance along the corridor is the projection of $a$ onto $b$. The dot product is $2\\times3+11\\times4=50$ and $\\|b\\|=5$, so the projection is $50/5=10$ metres."
+      In a two-parameter model, an update is $a=(2,11)$ and a reference update is $b=(3,4)$. What is the signed scalar component of $a$ along the unit direction of $b$?
+    solution: "The signed component is the dot product with the unit direction of $b$. Since $a\\cdot b=2\\times3+11\\times4=50$ and $\\|b\\|=5$, the component is $50/5=10$."
     tolerance: { abs: 0.000001 }
     answer: 10
   - id: dotp-why-not-lengths
@@ -467,7 +467,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "Two robot movements are $a=(3,4)$ and $b=(4,3)$, in metres east and north. What is their cosine similarity?"
+    prompt: "Two documents have word-count vectors $a=(3,4)$ and $b=(4,3)$ for the same two words. What is their cosine similarity?"
     solution: "The dot product is $12+12=24$ and both lengths are 5. Divide by both lengths to get $24/(5\\times5)=0.96$."
     tolerance: { abs: 0.000001 }
     answer: 0.96
@@ -535,7 +535,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A robot has not moved, so its movement vector is $(0,0)$. Another movement is $(1,2)$ metres east and north. Can cosine similarity compare their directions?"
+    prompt: "Two proposed changes to a model's weights are $(0,0)$ and $(1,2)$. Can cosine similarity compare their directions?"
     solution: "Cosine similarity divides by both norms. The zero vector has norm zero, making the ratio undefined."
     options:
       - {
@@ -590,8 +590,8 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 2
-    prompt: "Two robot movements are $(1,1)$ and $(10,10)$ metres east and north. Their cosine similarity is one. What does that establish?"
-    solution: "Both movements point in the same direction because each covers equal distances east and north. Their lengths are different."
+    prompt: "Two documents have word-count vectors $(1,1)$ and $(10,10)$ for the same two words. Their cosine similarity is one. What does that establish?"
+    solution: "Both vectors point in the same direction because the second is a positive multiple of the first. Their lengths are different."
     options:
       - {
           id: a,
@@ -748,7 +748,7 @@ exercises:
     role: core
     difficulty: 2
     est_minutes: 4
-    prompt: "Two robots record their movements as vectors of metres east and north. Explain in 2–4 sentences what the dot product of the two movement vectors tells you about their directions, why a longer movement can raise it even though the directions are no closer, and how cosine similarity fixes that."
+    prompt: "Two developers propose updates to the same model's weights, written as vectors. Explain in 2–4 sentences what the dot product of the two update vectors tells you about their directions, why a larger update can raise it even though the directions are no closer, and how cosine similarity fixes that."
     rubric:
       - {
           id: r1,

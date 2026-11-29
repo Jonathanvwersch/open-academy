@@ -1,7 +1,7 @@
 concept: information-theory
 version: 1
 objective: |
-  **Goal:** compute entropy and cross-entropy for small distributions and explain why cross-entropy is the loss for classification.
+  **Goal:** compute entropy and cross-entropy for small distributions and explain how cross-entropy averages log loss for classification.
 recap:
   - concept: probability-basics
     text: A distribution lists outcome probabilities between 0 and 1, adding to 1. An expected value is a probability-weighted average. Independent events are events where knowing one happened does not change the chance of the other. Independent chances multiply.
@@ -170,7 +170,7 @@ knowledge_points:
 
       To keep the arithmetic simple, suppose a weather app gives the same forecast $q=(1/4,1/4,1/2)$ for sun, cloud and rain every day. We call these possible answers **classes**.
 
-      For each recorded day, we know the weather that happened. We call this answer its label and pair it with the forecast to make a labelled example. To score the forecast, use the label's surprise under the forecast probabilities. This is the **classification loss**.
+      For each recorded day, we know the weather that happened. We call this answer its label and pair it with the forecast to make a labelled example. The **categorical log loss** for one example is the negative base-2 logarithm of the probability the forecast assigns to its observed label. This measures how surprising the label was to the model. It is one choice of classification loss.
 
       $$\text{loss}=\log_2\frac{1}{q_{\text{actual}}}$$
 
@@ -190,11 +190,11 @@ knowledge_points:
 
       $$H(p,q)=p_1\log_2\frac{1}{q_1}+p_2\log_2\frac{1}{q_2}+\dots$$
 
-      Here $p_1,q_1$ are the actual and forecast probabilities of sun. The subscript 2 refers to cloud, and the dots include the remaining outcomes. Each term is one possible daily loss times its chance of occurring, so the formula averages classification loss.
+      Here $p_1,q_1$ are the actual and forecast probabilities of sun. The subscript 2 refers to cloud, and the dots include the remaining outcomes with positive actual probability. An outcome with $p_i=0$ contributes zero. For example, a forecast for snow never enters the average if it never snows.
 
       ### Zero predictions
 
-      A zero forecast probability for the observed class gives infinite mathematical loss. To keep calculations finite, training software may replace zero with a tiny positive probability. That approximates the loss rather than changing this mathematical rule.
+      A zero forecast probability for an outcome with positive actual probability gives infinite cross-entropy. If that outcome occurs, its per-example log loss is infinite too.
     worked: |
       Let's average this app's losses over 100 days.
 
@@ -250,7 +250,7 @@ knowledge_points:
 
       ### Why lowering cross-entropy helps
 
-      During training, we change the model's calculation and score its new forecasts on the same recorded days. The weather answers stay fixed, so entropy stays fixed. Lowering cross-entropy therefore lowers KL by the same amount. A perfect match gives zero KL, though training need not reach it.
+      For a fixed target distribution $p$ and forecasts $q$ on the same finite set of outcomes, KL is never negative and is zero only at $q=p$. So the smallest possible cross-entropy is $H(p)$, reached only when the forecast matches $p$. If $q_i=0$ where $p_i>0$, both cross-entropy and KL are infinite. During training, scoring new forecasts against the same targets keeps $H(p)$ fixed, so lowering a finite cross-entropy lowers KL by the same amount.
     worked: |
       Let's compare the original and matching forecasts.
 

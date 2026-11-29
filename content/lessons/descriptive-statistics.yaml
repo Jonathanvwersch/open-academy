@@ -8,38 +8,38 @@ recap:
 where_this_fits: |
   ### What are the mean, variance and confidence intervals?
 
-  The mean is the average of a set of results, variance measures how spread out they are, and a confidence interval gives a range the long-run average or success chance probably lies in.
+  The mean is the average of a set of results, variance measures how spread out they are, and a confidence interval is a range made by a procedure designed to capture the long-run value a specified fraction of the time.
 
   The **long-run average** is the average we'd get over endless trials. We never see it, so we estimate it from our trials. The **long-run success chance** is the fraction succeeding over endless trials.
 
-  An updated robot holds an object on 9 of 10 grasps, against 7 of 10 before. Is it better or lucky? Results change from test to test, and these tools tell us by how much. We'll start with grasp times because spread is easiest to see in times, then count successes as numbers.
+  An updated code assistant passes the tests on 9 of 10 programming tasks, against 7 of 10 before. Is it better or lucky? We'll start with response times, then apply the same ideas to success rates.
 knowledge_points:
   - id: ds-centre-spread
     key_prereqs: []
     title: Find the average and spread
     tldr: |
       - The mean adds the results and divides by how many there are.
-      - Averaging the squared distances from the mean gives the variance, a measure of spread.
+      - The sample variance estimates spread by adding squared distances from the sample mean and dividing by one less than the sample size.
       - Taking its square root gives the standard deviation, so spread uses the original units again.
     explain: |
-      ### Average grasp time
+      ### Average response time
 
-      Our grasping robot takes 2, 4 and 6 seconds on three attempts.
+      Our code assistant takes 2, 4 and 6 seconds to answer three prompts.
 
       The **sample mean** adds the observed values and divides by their count to estimate the long-run average, the average we'd get over endless trials. We write it as $\bar x$, read "x bar". If $n$ is the count and $x_1$ through $x_n$ are the observations, then
 
       $$\bar x=\frac{x_1+\cdots+x_n}{n}.$$
 
-      One slow grasp can pull the mean up, so we should also look at the individual times.
+      One slow task can pull the mean up, so we should also look at the individual times.
 
       ### Distances from the average
 
       On the number line, 4 sits between 2 and 6. An observation minus the mean is its **deviation**:
-      $$\begin{aligned}2-4&=-2 &&\text{first grasp}\\4-4&=0 &&\text{second grasp}\\6-4&=2 &&\text{third grasp}\end{aligned}$$
+      $$\begin{aligned}2-4&=-2 &&\text{first task}\\4-4&=0 &&\text{second task}\\6-4&=2 &&\text{third task}\end{aligned}$$
       All three deviations are in seconds.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 180" aria-label="Grasp times 2, 4 and 6 seconds on a number line. Their mean is 4. Deviations are minus 2, 0 and plus 2 seconds.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 180" aria-label="Response times 2, 4 and 6 seconds on a number line. Their mean is 4. Deviations are minus 2, 0 and plus 2 seconds.">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" fill="#171717">
       <path d="M60 100 H540" stroke="#737373"/><path d="M300 45 V120" stroke="#10b981" stroke-width="2"/>
       <path d="M140 65 H300 M300 80 H460" stroke="#3b82f6" stroke-width="3"/>
@@ -47,7 +47,7 @@ knowledge_points:
       <text x="220" y="55" text-anchor="middle" fill="#3b82f6">−2</text><text x="380" y="70" text-anchor="middle" fill="#3b82f6">+2</text>
       <text x="300" y="30" text-anchor="middle" fill="#10b981">mean = 4</text>
       <text x="140" y="130" text-anchor="middle">2</text><text x="300" y="130" text-anchor="middle">4</text><text x="460" y="130" text-anchor="middle">6</text>
-      <text x="300" y="165" text-anchor="middle">grasp time (seconds)</text>
+      <text x="300" y="165" text-anchor="middle">response time (seconds)</text>
       </g></svg>
       ```
 
@@ -65,7 +65,7 @@ knowledge_points:
 
       Three times of 4 seconds would give the same average but no spread, because they wouldn't differ.
     worked: |
-      Let's summarise the three grasp times.
+      Let's summarise the three response times.
 
       1. **Find the average.** We add all three times and divide by three because each attempt counts equally.
          $$\bar x=\frac{2+4+6}{3}=4\text{ seconds}.$$
@@ -100,11 +100,11 @@ knowledge_points:
     explain: |
       ### Repeating the experiment
 
-      We time 100 independent grasps on varied objects and positions, whether they hold the object or drop it. Suppose step 1's calculation on all 100 gives mean 4 seconds and standard deviation 2 seconds. How much might another experiment's average differ?
+      We time the code assistant on 100 independently sampled programming tasks, whether the answers pass their tests or fail. Suppose step 1's calculation on all 100 gives mean 4 seconds and standard deviation 2 seconds. How much might another experiment's average differ?
 
-      Imagine running a 25-grasp experiment five separate times. We call each run's group of grasps a **batch**, with its own average.
+      Imagine running a 25-task experiment five separate times. We call each run's group of tasks a **batch**, with its own average.
 
-      A **standard error**, or **SE**, measures how much an estimate varies across repeats of the same size. We made up these averages to match the rule below. Repeating with 100-grasp batches puts their averages closer together.
+      The **standard error**, or **SE**, is the standard deviation of an estimator's sampling distribution: the spread of its possible estimates across repeated samples of the same size. We made up these averages to match the rule below. Repeating with 100-task batches puts their averages closer together.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 250" aria-label="Illustrative batch averages on one shared time axis. Dots stack vertically where averages tie, so height only separates tied dots. Five averages for batches of 25 are 3.6, 3.6, 4, 4.4, 4.4 seconds. Five for batches of 100 are 3.8, 3.8, 4, 4.2, 4.2 seconds. Applying step 1 to the five averages in each row gives sample standard deviations of 0.4 and 0.2 seconds. Individual-time standard deviation is held at 2 seconds.">
@@ -121,11 +121,11 @@ knowledge_points:
 
       ### More trials reduce uncertainty
 
-      A slow and a fast grasp pull their batch average in opposite directions, so their effects partly cancel. Four times as many grasps only halves the standard error. We won't prove this square-root rule here:
+      A slow and a fast task pull their batch average in opposite directions, so their effects partly cancel. Four times as many tasks only halves the standard error. We won't prove this square-root rule here:
 
-      $$\mathrm{SE}(\bar x)=\frac{s}{\sqrt n}.$$
+      $$\mathrm{SE}(\bar x)=\frac{\mathrm{SD}(X)}{\sqrt n},\qquad \text{estimated SE}=\frac{s}{\sqrt n}.$$
 
-      We read $\mathrm{SE}(\bar x)$ as "the standard error of $\bar x$". Here $s$ measures individual-time spread and $n$ counts trials. We need independent trials under unchanged conditions.
+      We read $\mathrm{SE}(\bar x)$ as "the standard error of $\bar x$". Here $n$ counts independent trials drawn from the same distribution, and $X$ is one trial's result. We usually don't know its standard deviation $\mathrm{SD}(X)$, so we estimate it with the sample standard deviation $s$.
 
       ### A range for the long-run average
 
@@ -147,12 +147,12 @@ knowledge_points:
 
       $$\text{estimate}\;\pm\;2\times\mathrm{SE}.$$
 
-      The sign $\pm$ means subtract and add to get the endpoints. "Confidence" refers to the method, because about 95% of ranges built this way contain the long-run average. Individual grasp times can lie well outside them.
+      The sign $\pm$ means subtract and add to get the endpoints. Two SEs round the normal-model multiplier 1.96 for a large sample. For a mean from a normal population with unknown spread, a t interval uses a multiplier that depends on the sample size and is larger for small samples. "Confidence" refers to the method, because about 95% of ranges built this way contain the long-run average. Individual response times can lie well outside them.
 
       Below, four experiments' ranges contain 4 and one misses it. Over very many experiments, about 1 in 20 would miss the long-run average.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 250" aria-label="Five illustrative intervals for average grasp time, each extending 0.4 seconds from its estimate. Estimates 3.7, 3.9, 4.1 and 4.3 give intervals containing the long-run average of 4. The estimate 4.5 gives 4.1 to 4.9 and misses 4. Over very many suitable experiments about 1 in 20 would miss, not 1 in 5.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 250" aria-label="Five illustrative intervals for average response time, each extending 0.4 seconds from its estimate. Estimates 3.7, 3.9, 4.1 and 4.3 give intervals containing the long-run average of 4. The estimate 4.5 gives 4.1 to 4.9 and misses 4. Over very many suitable experiments about 1 in 20 would miss, not 1 in 5.">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717">
       <path d="M280 30 V205" stroke="#737373" stroke-dasharray="4 4"/><text x="280" y="20" text-anchor="middle">long-run average = 4 seconds</text>
       <path d="M105 50 H305 M155 80 H355 M205 110 H405 M255 140 H455" stroke="#3b82f6" stroke-width="3"/>
@@ -164,7 +164,7 @@ knowledge_points:
       </g></svg>
       ```
     worked: |
-      Let's find a range for the long-run average from our 100 timed grasps.
+      Let's find a range for the long-run average from our 100 timed tasks.
 
       1. **Find the standard error.** Because we average 100 times, we divide their spread by $\sqrt{100}$.
          $$\mathrm{SE}(\bar x)=\frac{2}{\sqrt{100}}=0.2\text{ seconds}.$$
@@ -172,7 +172,7 @@ knowledge_points:
       2. **Find the interval.** We extend our estimate by two standard errors each way for an approximate 95% range.
          $$\begin{aligned}2(0.2)&=0.4 &&\text{margin in seconds}\\4-0.4&=3.6 &&\text{lower endpoint}\\4+0.4&=4.4 &&\text{upper endpoint}\end{aligned}$$
 
-      We estimated the long-run average, so this isn't a limit on individual grasp times.
+      We estimated the long-run average, so this isn't a limit on individual response times.
 
     problems:
       [ds-se-basics, ds-se-why, ds-mean-se-template, ds-interval-template, ds-fourfold, ds-coverage]
@@ -186,7 +186,7 @@ knowledge_points:
     explain: |
       ### Count each success as 1
 
-      Of our 100 timed grasps, 80 held the object. A **success rate** is the successful fraction. We write it as $\hat p$, read "p hat", because it estimates the long-run success chance, the fraction succeeding over endless trials.
+      Of our 100 timed answers, 80 passed their tests. A **success rate** is the successful fraction. We write it as $\hat p$, read "p hat", because it estimates the long-run success chance, the fraction succeeding over endless trials.
 
       Count each success as 1 and each failure as 0. Their average is exactly the success rate, so the previous step's reasoning about averages applies.
 
@@ -204,7 +204,7 @@ knowledge_points:
 
       A common rule of thumb is at least 10 successes and 10 failures. This helps the bell approximation, but doesn't guarantee it. With very few of either outcome, repeated rates are lopsided, so we can't trust $\pm2\mathrm{SE}$. Instead, collect more trials or use an exact method in statistics software, which calculates from the possible success counts rather than assuming a bell shape.
 
-      We also need independent trials. If every test grasp is on the same mug in the same spot, a quirk of that setup affects all attempts, so they aren't 100 independent pieces of evidence about varied objects and positions. We should test across the conditions we want the robot to handle.
+      We also need independent trials. If trials share a randomly chosen batch of unusually easy tasks, they can succeed or fail together. Even independent repeats of one fixed task only tell us about that task. Sample varied tasks from the conditions where we want to use the assistant.
     worked: |
       Let's use our 80 successes and 20 failures to estimate the long-run success chance.
 
@@ -239,7 +239,7 @@ knowledge_points:
     explain: |
       ### Look at the difference in rates
 
-      The robot's engineers test each version on 200 fresh grasps, with 160 successes before the update and 180 after. The earlier quick test gave 7 and 9 out of 10, as in our opening.
+      The engineers independently sample 200 fresh tasks for each version from the same target population, with 160 successes before the update and 180 after. The earlier quick test gave 7 and 9 out of 10, as in our opening.
 
       We call the observed rates $\hat p_1$ for original and $\hat p_2$ for updated. We subtract original from updated to estimate the improvement, $d$:
 
@@ -257,7 +257,7 @@ knowledge_points:
 
       $$d\pm2\mathrm{SE}_{\mathrm{diff}}.$$
 
-      When tests are independent, conditions comparable and counts large enough, a range excluding zero supports a real difference. If zero is inside, the evidence doesn't settle whether the versions differ, rather than proving they're equal.
+      The formula assumes independent samples from the target conditions. If the two versions answer the same tasks, compare outcomes as pairs instead. When tests are independent, conditions comparable and counts large enough, a range excluding zero supports a real difference. If zero is inside, the evidence doesn't settle whether the versions differ, rather than proving they're equal.
 
       ### Large and small experiments
 
@@ -310,7 +310,7 @@ knowledge_points:
 final: ds-explain
 summary: |
   - Mean, variance and standard deviation describe the average and spread of results.
-  - Standard error measures variation across experiments using $s/\sqrt n$ for a mean or $\sqrt{\hat p(1-\hat p)/n}$ for a rate.
+  - Standard error is the standard deviation of an estimator across repeated samples. With independent trials from the same distribution, it is estimated by $s/\sqrt n$ for a mean or $\sqrt{\hat p(1-\hat p)/n}$ for a success rate.
   - About 95% of estimate $\pm2\mathrm{SE}$ intervals contain the long-run average or success chance when the approximation works well.
   - A difference interval excluding zero supports a real difference when independent tests pass the count rule.
 

@@ -95,7 +95,7 @@ knowledge_points:
 
       The **directional derivative** is the slope at a point in a chosen unit direction. Write $D_{\mathbf u}f(P)$, read “the slope of f at P in direction u”. Write $\Delta$ for a change and $\approx$ for "approximately". For $\mathbf u=(u_x,u_y)$, a distance $h$ in the input plane gives:
       $$\begin{aligned}\Delta x&=hu_x &&\text{change in }x\\\Delta y&=hu_y &&\text{change in }y\\\Delta f&=3hu_x+4hu_y+h^2(u_x^2+2u_y^2) &&\text{expand the bowl's height change}\\&\approx3hu_x+4hu_y &&\text{drop the squared-nudge terms}\\\frac{\Delta f}{h}&\approx3u_x+4u_y &&\text{divide by distance}\end{aligned}$$
-      As $h$ shrinks, this gives the dot product:
+      As $h$ tends to zero, the divided change approaches the dot product. More generally, if $f$ is differentiable at $P$, its gradient gives the first-order change: for a small move $h\mathbf u$, the change is approximately $h\nabla f(P)\cdot\mathbf u$, with an error that shrinks faster than the step length. Hence:
 
       $$D_{\mathbf u}f(P)=\nabla f(P)\cdot\mathbf u.$$
 
@@ -165,9 +165,7 @@ knowledge_points:
 
       We can now calculate a slope in any unit direction. Which direction gives the greatest decrease? To compare fairly, we use the same distance of travel.
 
-      At $P$, our gradient $(3,4)$ has length $5$. To compare unit directions, we divide the gradient by $5$. The blue arrow shows this shorter, length-one vector pointing along the gradient. One orange arrow points opposite the gradient, and the other points perpendicular to it. The perpendicular arrow has zero slope because its dot product with the gradient is zero.
-
-      The dashed red arrow points straight to the bottom. We'll compare it with the downhill orange arrow to see whether the steepest way down heads straight for the minimum.
+      At $P$, the gradient $(3,4)$ has length $5$. The blue arrow shows the unit direction along it. The orange arrows point opposite and perpendicular to it, and the dashed red arrow points to the minimum.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 350" aria-label="The ring joins points at height 4.25 and passes through P=(1.5,1). Three arrows of length one point along the gradient, opposite it and perpendicular to it. The blue uphill direction has slope 5, and the orange downhill and perpendicular directions have slopes minus 5 and zero. The dashed red arrow points directly to the bottom at (0,0), allowing comparison with the orange downhill arrow."><defs><marker id="gr3b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3b82f6"/></marker><marker id="gr3a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#f59e0b"/></marker><marker id="gr3r" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#ef4444"/></marker></defs><g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717"><path d="M60 255 H590 M220 330 V25" stroke="#737373"/><ellipse cx="220" cy="255" rx="134" ry="94.75" fill="#171717" fill-opacity="0" stroke="#d4d4d4"/><path d="M317.5 190 L356.5 138" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#gr3b)"/><path d="M317.5 190 L278.5 242" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#gr3a)"/><path d="M317.5 190 L369.5 229" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#gr3a)"/><path d="M317.5 190 L220 255" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#gr3r)"/><circle cx="317.5" cy="190" r="4" fill="#171717"/><text x="370" y="125" fill="#3b82f6">uphill: slope 5</text><text x="370" y="255" fill="#f59e0b">perpendicular: slope 0</text><text x="240" y="285" fill="#f59e0b">downhill: slope -5</text><text x="80" y="320" fill="#ef4444">red: to bottom (0,0)</text><text x="325" y="185" fill="#737373">P</text><text x="75" y="85" fill="#737373">ring: height 4.25</text><text x="595" y="260">x</text><text x="225" y="22">y</text></g></svg>
@@ -187,9 +185,9 @@ knowledge_points:
       | Perpendicular | $90^\circ$ | $0$ |
       | Opposite the gradient | $180^\circ$ | $-5$ |
 
-      So the gradient points steepest uphill, and the negative gradient points steepest downhill, where the cosine reaches its smallest value, $-1$. For a nonzero gradient, divide the negative gradient by its length to get a downhill unit direction.
+      At a differentiable point with a nonzero gradient, the gradient points steepest uphill, and the negative gradient points steepest downhill. Here we compare directions of Euclidean length 1. The downhill direction is where the cosine reaches $-1$, and we get that unit direction by dividing the negative gradient by its length.
 
-      At smooth interior minima and maxima, the gradient is zero: otherwise $-\nabla f$ leads downhill and $\nabla f$ uphill.
+      A zero gradient gives zero directional derivative in every direction, so there is no preferred first-order direction. At a differentiable interior minimum or maximum the gradient must be zero: otherwise $-\nabla f$ leads downhill and $\nabla f$ uphill.
 
       ### Downhill is not always toward the bottom
 
@@ -228,7 +226,7 @@ final: grad-explain
 summary: |-
   - At a point $P$, the gradient $\nabla f(P)$ collects one partial derivative per input, in input order.
   - The slope in a unit direction $\mathbf u$ is $\nabla f(P)\cdot\mathbf u$. For a small input change $\delta$ from $P$, the output change is approximately $\nabla f(P)\cdot\delta$.
-  - The gradient points steepest uphill, and its negative points steepest downhill. The steepest slope has magnitude equal to the gradient's length.
+  - At a differentiable point, a nonzero gradient points steepest uphill, and its negative points steepest downhill per unit Euclidean distance. A zero gradient gives zero first-order slope in every direction.
   - These directions describe the slopes at $P$, so the route to the minimum can change direction along the way.
 
   **Next:** Gradient descent uses the same downhill steps to train a model. We treat the model's loss as the height and its parameters as the inputs to adjust.

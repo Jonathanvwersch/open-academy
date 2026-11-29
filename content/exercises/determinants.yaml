@@ -148,7 +148,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: A robot maps planar coordinate vectors by multiplying them by a $2\times2$ matrix. The input vector $(1,0)$ becomes $(0,2)$, and the input vector $(0,1)$ becomes $(3,1)$. What is the signed area scale of this map?
+    prompt: A graphics program maps planar coordinate vectors by multiplying them by a $2\times2$ matrix. The input vector $(1,0)$ becomes $(0,2)$, and the input vector $(0,1)$ becomes $(3,1)$. What is the signed area scale of this map?
     answer: -6
     tolerance: { abs: 0.000001 }
     common_wrong:
@@ -368,7 +368,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A camera applies a $2\times2$ matrix to a flat map. A region of area 6 becomes a region of area 18, and an ordered pair of edges changes from counterclockwise to clockwise. What is the matrix's determinant?
+    prompt: A graphics program applies a $2\times2$ matrix to a flat map. A region of area 6 becomes a region of area 18, and an ordered pair of edges changes from counterclockwise to clockwise. What is the matrix's determinant?
     answer: -3
     tolerance: { abs: 0 }
     common_wrong:
@@ -520,7 +520,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: A robot converts planar coordinates $(x,y)$ to $(x+2y,3x+y)$. A region starts with area 2 square units. What is its area after this conversion, in square units?
+    prompt: An image editor converts planar coordinates $(x,y)$ to $(x+2y,3x+y)$. A region starts with area 2 square units. What is its area after this conversion, in square units?
     answer: 10
     tolerance: { abs: 0 }
     common_wrong:
@@ -671,7 +671,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A robot stores a planar position $(x,y)$ as $(x+2y,2x+4y)$. Which pair of different positions produces the same stored pair?
+    prompt: A program encodes a pixel position $(x,y)$ as $(x+2y,2x+4y)$. Which pair of different positions produces the same stored pair?
     options:
       - id: merged-positions
         text: Positions $(2,1)$ and $(0,2)$.
@@ -693,7 +693,7 @@ exercises:
     difficulty: 3
     est_minutes: 4
     prompt: |
-      For $A=\begin{bmatrix}-2&1\\0&3\end{bmatrix}$, calculate the determinant and explain what its size and sign say about a picture. Then explain why a zero determinant would prevent an inverse.
+      For $A=\begin{bmatrix}-2&1\\0&3\end{bmatrix}$, calculate the determinant and explain what its magnitude and sign say about the area and orientation of a region transformed by $A$. Then explain why a zero determinant would prevent an inverse.
     rubric:
       - {
           id: calculation,

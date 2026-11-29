@@ -204,19 +204,19 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: A robot drives from the origin along a straight track in the direction $u=(4,3)$, measured in metres. A charger sits at $(2,9)$. How many metres is the charger from the closest point of the track?
+    prompt: A graphics editor draws the infinite line through the origin in direction $u=(4,3)$. A pixel's coordinates are $x=(2,9)$. What is its distance to the closest point on the line, in pixels?
     answer: 6
     tolerance:
       abs: 0.01
     common_wrong:
       - answer: 7
         category: misunderstood_definition
-        feedback: That is how far along the track the closest point is. The charger's distance is the length of the leftover.
+        feedback: That is how far along the line the closest point is. The pixel's distance is the length of the leftover.
       - answer: 9.22
         tolerance:
           abs: 0.01
         category: incorrect_reasoning
-        feedback: That is the charger's distance from the origin. The closest point of the track is the projection.
+        feedback: That is the pixel's distance from the origin. The closest point of the line is the projection.
     solution: $u^\top x=8+27=35$ and $u^\top u=25$, so the closest point is $1.4u=(5.6,4.2)$. The leftover is $(-3.6,4.8)$, with length $\sqrt{12.96+23.04}=6$.
   - id: orth-orthogonal-matrices-basics
     dimension: conceptual
@@ -415,7 +415,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: "A drone's camera is turned relative to the ground. The orthogonal matrix $Q=\\begin{bmatrix}0.8&-0.6\\\\0.6&0.8\\end{bmatrix}$ turns camera coordinates $c$ into ground coordinates $g=Qc$. A target is at ground coordinates $g=(5,10)$. What is its first camera coordinate?"
+    prompt: "A graphics editor uses a rotated coordinate grid. The orthogonal matrix $Q=\\begin{bmatrix}0.8&-0.6\\\\0.6&0.8\\end{bmatrix}$ turns local coordinates $c$ into canvas coordinates $g=Qc$. A target is at canvas coordinates $g=(5,10)$. What is its first local coordinate?"
     answer: 10
     tolerance:
       abs: 0.001
@@ -425,7 +425,7 @@ exercises:
         feedback: That multiplies $g$ by $Q$, which turns it further. To undo $Q$, multiply by $Q^\top$.
       - answer: 5
         category: incorrect_reasoning
-        feedback: The turn changes coordinates, so the camera reading differs from the ground reading.
+        feedback: The turn changes coordinates, so the local coordinate differs from the canvas coordinate.
     solution: Since $Q^{-1}=Q^\top$, $c=Q^\top g$. The first entry is column 1 of $Q$ dotted with $g$, $0.8\times5+0.6\times10=10$.
   - id: orth-least-squares-basics
     dimension: conceptual
@@ -642,7 +642,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: A scale weighs one parcel three times and reads $4.0$, $4.1$ and $4.5$ kg. Model every reading as the same unknown weight $w$, so $A$ is a column of three ones. What is the least-squares $w$, in kg?
+    prompt: A program takes $4.0$, $4.1$ and $4.5$ seconds in three runs. Model its runtime as one unknown value $w$, so $A$ is a column of three ones. What is the least-squares $w$, in seconds?
     answer: 4.2
     tolerance:
       abs: 0.001
@@ -653,7 +653,7 @@ exercises:
       - answer: 12.6
         category: math_error
         feedback: That is $A^\top b$. Divide by $A^\top A=3$.
-    solution: $A^\top A=3$ and $A^\top b=4.0+4.1+4.5=12.6$, so $w=12.6/3=4.2$ kg. Fitting one constant by least squares gives the average.
+    solution: $A^\top A=3$ and $A^\top b=4.0+4.1+4.5=12.6$, so $w=12.6/3=4.2$ seconds. Fitting one constant by least squares gives the average.
   - id: orthp-unique-by-rank
     dimension: conceptual
     type: mc
@@ -709,7 +709,7 @@ exercises:
     difficulty: 2
     est_minutes: 4
     prompt: >-
-      A system $Ax=b$ has coefficient matrix $A$, unknown vector $x$ and target vector $b$, but no exact solution. Explain why the best least-squares estimate $\hat x$ leaves an error $b-A\hat x$ orthogonal to every column of $A$, how that gives the normal equations, and what $\hat x$ makes as small as possible.
+      A system $Ax=b$ has coefficient matrix $A$, unknown vector $x$ and target vector $b$, but no exact solution. Explain why a least-squares minimizer $\hat x$ leaves an error $b-A\hat x$ orthogonal to every column of $A$, how that gives the normal equations, and what $\hat x$ makes as small as possible.
     rubric:
       - id: r1
         criterion: Explain that $A\hat x$ is the point in the column space of $A$ closest to $b$, so the error $b-A\hat x$ is orthogonal to every column, just as a projection onto a line leaves a leftover orthogonal to the line.

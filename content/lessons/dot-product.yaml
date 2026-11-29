@@ -10,7 +10,7 @@ where_this_fits: |
 
   The dot product is a way of multiplying two vectors that gives a single number. You multiply the matching components and add the results up.
 
-  It's useful because so much of machine learning is adding up weighted inputs. A model that predicts a house's price multiplies each measurement by its own weight and adds the results, and that total is a dot product. The same number also tells us how closely two vectors point the same way, which is how a robot can check that it's heading towards its goal. In the vectors lesson, we added, scaled and measured vectors, but none of those turns two vectors into one number. That's what this lesson builds.
+  It's useful because so much of machine learning is adding up weighted inputs. A model that predicts a house's price multiplies each measurement by its own weight and adds the results, and that total is a dot product. The same number also tells us how closely two vectors point the same way, which helps compare documents by their feature vectors.
 knowledge_points:
   - id: dot-weighted-total
     key_prereqs: [vectors]
@@ -337,11 +337,11 @@ knowledge_points:
 
       $$a\cdot b=\|a\|\,\|b\|\cos\theta.$$
 
-      A robot can use this to check its heading. If its movement vector and the vector from its position to its goal score near 1, it's heading towards the goal.
+      A search system can compare vectors of word counts for a query and a document. A score near 1 means the counts have nearly the same proportions.
 
       ### Limitations
 
-      Cosine similarity ignores length, but sometimes length matters. A robot that moves $(1,1)$ metres east and north and one that moves $(10,10)$ both score 1, even though the second goes ten times as far. So be careful not to read a score of 1 as the same move. It only means the same direction.
+      Cosine similarity ignores length, but sometimes length matters. Word-count vectors $(1,1)$ and $(10,10)$ have cosine similarity 1 even though the second has ten times as many counts. The score says their proportions match.
 
       It also fails for the zero vector, which has length 0 and no direction, so the fraction would divide by zero.
     worked: |

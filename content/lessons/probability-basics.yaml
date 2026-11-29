@@ -5,9 +5,9 @@ objective: |
 where_this_fits: |
   ### What is probability?
 
-  Probability is a number between 0 and 1 that says how likely something is to happen. A probability of 0 means it can't happen, 1 means it's certain, and $0.5$ means it's as likely to happen as not.
+  Probability assigns a number between 0 and 1 to each event. An impossible event has probability 0 and a certain event has probability 1. The reverse need not hold: a continuous quantity can take a particular exact value even though that value has probability 0.
 
-  We need it because so much of what we'd like to predict can't be known in advance. Before a house is sold, nobody knows for sure whether it will go for more than its asking price, or how many buyers will make an offer. Probability lets us say how likely each possibility is, sum up a whole range of possible numbers with one average, and change our answer when we learn something new. Machine learning models use this language whenever they're unsure, which is most of the time.
+  Before a house sells, we don't know how many offers it will get or whether it will sell above asking. Probability helps us quantify that uncertainty, summarize offer counts with an average and revise our predictions when we learn something new.
 knowledge_points:
   - id: pb-events
     key_prereqs: []
@@ -65,7 +65,7 @@ knowledge_points:
 
       ### Counting past cases
 
-      A house sale isn't like a die, because nobody can list its equally likely outcomes. So instead of counting possible outcomes, we count what happened in past cases. The fraction of past cases that were in the event is called its **frequency**, and it's our estimate of the probability. It's only an estimate, but it gets closer to the true chance as we count more cases.
+      The **relative frequency** of an event is the fraction of observed cases that were in it. We can use it to estimate a probability even when we cannot list equally likely outcomes, as with house sales. The past sales must represent the sales we want to predict. With more independent draws from the same distribution, the fraction converges to the true probability, though a single new case can take it farther away.
 
       Be careful not to read a probability as a promise about a few tries. A chance of $\frac13$ doesn't mean that exactly two of every six rolls will be at least 5. Six rolls might give none, or four. Only over many rolls does the fraction settle near $\frac13$.
     worked: |
@@ -95,13 +95,13 @@ knowledge_points:
     key_prereqs: []
     title: List the chance of each possible number
     tldr: |
-      - A random variable is a number decided by chance.
-      - Its distribution lists each possible value and its probability.
+      - A random variable is a function that assigns a number to each outcome.
+      - If it has finitely many possible values, a probability table describes its distribution.
       - Adding the probabilities of the values we want gives their combined chance.
     explain: |
-      ### A number decided by chance
+      ### From outcomes to numbers
 
-      An event either happens or it doesn't. But often the uncertain thing is a number, such as how many offers a house gets, which might be 0, 1, 2 or 3. We'd like the chance of every one of those numbers at once.
+      A real-valued **random variable** $X$ is a function that assigns a real number to each possible outcome. The outcome is uncertain; the rule that assigns its number is fixed. For a house sale, the rule might be to count how many offers the house got.
 
       Let's picture it with a game spinner. It has four equal sectors but only three labels, because 0 points is printed on two sectors, and 1 point and 2 points on one each. Each spin is equally likely to stop in any sector. On the left of the picture is the spinner, and on the right is a bar for each number of points, as tall as its chance.
 
@@ -135,9 +135,9 @@ knowledge_points:
 
       ### Random variables and distributions
 
-      A **random variable** is a number whose value is decided by an uncertain outcome. We write it with a capital letter, so $X$ might stand for the points from one spin. Its **distribution** lists every value it can take, together with the probability of each. We write one entry as $P(X=1)$, read "the probability that $X$ equals 1", which here is $\frac14$.
+      The **distribution** of $X$ gives the probabilities that $X$ lies in sets of values. The spinner's $X$ assigns a point total to each sector. Since there are only finitely many point totals, we can list their probabilities in a table. One entry is $P(X=1)$, read "the probability that $X$ equals 1", which here is $\frac14$. For a continuous quantity, a distribution instead gives chances for ranges, as we'll see with the Gaussian.
 
-      Every spin gives exactly one value, so the probabilities in a distribution are each between 0 and 1, and they add up to 1:
+      Every spin gives exactly one value, so the probabilities in this table are each between 0 and 1, and they add up to 1:
 
       $$\begin{aligned}P(X=0)+P(X=1)+P(X=2)&=\frac12+\frac14+\frac14 &&\text{insert each chance}\\&=1 &&\text{check their sum}\end{aligned}$$
 
@@ -189,7 +189,7 @@ knowledge_points:
 
       ### The expected value
 
-      The **expected value** of a random variable $X$, written $E[X]$, is the average of its values, where each value counts in proportion to its probability. We multiply each value by its probability and add the results:
+      The **expected value** of a random variable $X$ with finitely many values, written $E[X]$, is the probability-weighted sum of its values. Think of it as an average where more likely values count more. For the spinner, we multiply each point total by its probability and add the results:
 
       $$E[X]=x_1\,P(X=x_1)+x_2\,P(X=x_2)+\dots$$
 
@@ -227,7 +227,7 @@ knowledge_points:
       - If the spinner had four equal sectors marked 0, 1, 2 and 2, a value of 2 would be twice as likely as before, and that extra weight at 2 would pull the balance point up to $1.25$.
       - If it had three equal sectors 0, 1 and 2, every value is equally likely, so it's exactly the plain average, $1$.
 
-      Be careful not to expect the expected value on a single try. No spin gives $0.75$ points. It's what the points average out to over many spins.
+      Be careful not to expect the expected value on a single try. No spin gives $0.75$ points. With repeated independent spins of the same spinner, the average approaches $0.75$. The expected total for a fixed number of spins is the sum of their expected values, even if the spins are dependent.
     worked: |
       Let's find the expected number of offers per sale, using the distribution we estimated from the 20 past sales in the last step, $P(X=0)=0.2$, $P(X=1)=0.3$, $P(X=2)=0.4$ and $P(X=3)=0.1$.
 
@@ -288,9 +288,9 @@ knowledge_points:
 
       ### Conditional probability
 
-      The **conditional probability** of $A$ given $B$, written $P(A\mid B)$ and read "the probability of $A$ given $B$", is the chance of $A$ once we know that $B$ happened. We keep only the outcomes in $B$, then ask what fraction of them are also in $A$. When the outcomes are equally likely, or when we count past cases, that fraction is
+      The **conditional probability** of $A$ given $B$ is $P(A\mid B)=P(A\text{ and }B)/P(B)$, defined here when $P(B)>0$. It asks what share of the probability inside $B$ also belongs to $A$. For finitely many equally likely outcomes, counting gives that share exactly; counts from representative past cases estimate it.
 
-      $$P(A\mid B)=\frac{\text{number of outcomes in both }A\text{ and }B}{\text{number of outcomes in }B}$$
+      $$P(A\mid B)=\frac{\text{number of outcomes in both }A\text{ and }B}{\text{number of outcomes in }B}\quad\text{(equally likely outcomes)}$$
 
       For the die, $P(\text{even}\mid\text{at least 4})=\frac23$.
 
@@ -300,7 +300,7 @@ knowledge_points:
 
       Sometimes the extra fact doesn't help. Knowing the roll is at most 4 leaves faces 1, 2, 3 and 4, of which two are even:
       $$\begin{aligned}P(\text{even}\mid\text{at most 4})&=\frac24 &&\text{count within the remaining faces}\\&=\frac12 &&\text{simplify}\end{aligned}$$
-      The chance stayed the same. When $P(A\mid B)=P(A)$, the events are **independent**, meaning knowing $B$ tells us nothing about $A$.
+      The chance stayed the same. When $P(B)>0$, equality $P(A\mid B)=P(A)$ means the events are **independent**: knowing $B$ tells us nothing about $A$.
 
       With counts from data, two estimates can differ a little just by chance. Telling how big a gap has to be before it means something takes statistics, which comes later in the course, so here we only compare gaps that are clearly large.
     worked: |
@@ -322,8 +322,9 @@ knowledge_points:
       In the die picture, let $A$ mean even and $B$ mean at least 4. Half the faces are in the orange box, and two thirds of those are even. Multiplying these fractions gives the share of all faces in both events. For any events with $P(B)>0$:
       $$P(A\text{ and }B)=P(B)\,P(A\mid B).$$
 
-      Independence means $P(A\mid B)=P(A)$, so substitution gives:
-      $$P(A\text{ and }B)=P(B)\,P(A)=P(A)\,P(B).$$
+      The general test for **independence** is
+      $$P(A\text{ and }B)=P(A)\,P(B).$$
+      When $P(B)>0$, this is the same as $P(A\mid B)=P(A)$ by the conditional probability formula. The product test also works when $P(B)=0$: both sides are then zero.
 
       For a numerical example of independence, let $A$ mean even and $B$ mean at most 4 on the same fair die.
 
@@ -345,8 +346,8 @@ knowledge_points:
 final: probability-basics-explain
 summary: |
   - An event is a set of outcomes. Its probability $P(A)$ is between 0 and 1, it can be estimated by the fraction of past cases in the event, and its complement has probability $P(\text{not }A)=1-P(A)$.
-  - A random variable is a number decided by chance. Its distribution lists each value with its probability, and those probabilities add up to 1.
-  - The expected value multiplies each value by its probability and adds the results, $E[X]=x_1\,P(X=x_1)+x_2\,P(X=x_2)+\dots$, which gives the long-run average per try.
-  - A conditional probability $P(A\mid B)$ keeps only the outcomes in $B$ and finds the fraction of them that are also in $A$. Two events are independent when $P(A\mid B)=P(A)$.
+  - A random variable is a function from outcomes to numbers. Its distribution gives probabilities of sets of values; a finite distribution can be written as a table of probabilities that add to 1.
+  - For a finite distribution, the expected value is $E[X]=x_1\,P(X=x_1)+x_2\,P(X=x_2)+\dots$. Averages of independent trials with this distribution approach $E[X]$.
+  - For $P(B)>0$, conditional probability is $P(A\mid B)=P(A\text{ and }B)/P(B)$. Events are independent when their joint probability is $P(A)P(B)$.
 
   **Next:** The perceptron, a model that answers yes-or-no questions, such as whether a house will sell above asking.

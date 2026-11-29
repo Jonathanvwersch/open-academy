@@ -416,18 +416,18 @@ knowledge_points:
 
       At the best fit, the error is perpendicular to the plane of predictions. Moving anywhere else in the plane adds a leg to that right triangle, making the total error longer. So only one prediction vector is closest. Will just one line give those heights? That depends on whether two choices of $c$ and $m$ can give the same predictions. As we saw in Rank and Span, only one choice can give them when the columns of $A$ are independent. This means the rank equals the number of columns.
 
-      Imagine three sensors report heights $1$, $3$ and $2$ at the same time, $t=1$. Our line predicts the same height for all three sensors. We'll find that height first and then see which lines give it.
+      Imagine a service logs response times $1$, $3$ and $2$ for three requests at the same time, $t=1$. Our line predicts the same response time for all three. We will find that prediction first and then see which lines give it.
 
-      1. **Write the new matrix.** Each row is $(1,1)$ because a line's height at $t=1$ is $c+m$. Both columns are the same, so there is just one independent column.
+      1. **Write the new matrix.** Each row is $(1,1)$ because the line predicts $c+m$ at $t=1$. Both columns are the same, so there is just one independent column.
          $$A=\begin{bmatrix}1&1\\1&1\\1&1\end{bmatrix}$$
 
       2. **Build the normal equations.** The two columns both contain three ones. Their dot product is $3$, and the dot product of either column with the readings is $1+3+2=6$.
          $$\begin{bmatrix}3&3\\3&3\end{bmatrix}\begin{bmatrix}c\\m\end{bmatrix}=\begin{bmatrix}6\\6\end{bmatrix}$$
 
-      3. **Read the one equation.** Both rows say $3c+3m=6$. Divide by 3 to find the height at $t=1$.
+      3. **Read the one equation.** Both rows say $3c+3m=6$. Divide by 3 to find the predicted response time at $t=1$.
          $$c+m=2$$
 
-      The lines $y=2$ and $y=1+t$ both pass through $(1,2)$. Every line through that point gives the same three fitted heights and the same squared errors, so there are infinitely many best lines.
+      The lines $y=2$ and $y=1+t$ both pass through $(1,2)$. Every line through that point gives the same three predicted response times and the same squared errors, so there are infinitely many best lines.
     problems:
       - orth-least-squares-basics
       - orthp-normal-self-explain
@@ -444,6 +444,6 @@ summary: |
   - Two vectors are orthogonal when their dot product is zero. The projection of $x$ onto the line through $u$ is $p=\frac{u^\top x}{u^\top u}u$, the closest point on that line to $x$, and the leftover $x-p$ is orthogonal to $u$.
   - Vectors are orthonormal when each has length 1 and every pair is orthogonal. A square matrix $Q$ with orthonormal columns is an orthogonal matrix, so $Q^\top Q=I$ and $Q^{-1}=Q^\top$.
   - When $Ax=b$ has no solution, least squares finds the closest $A\hat x$ to $b$. The error $b-A\hat x$ is orthogonal to every column of $A$, which gives the normal equations $A^\top A\hat x=A^\top b$, and $\hat x$ makes the sum of squared errors as small as possible.
-  - The best line is unique when the rank of $A$ equals the number of columns. If all readings have the same time, any line through the best fitted height at that time gives the same squared error.
+  - The best line is unique when the rank of $A$ equals the number of columns. If all requests arrive at the same time, any line that predicts their mean response time at that point gives the same squared error.
 
   **Next:** The eigenvalues and SVD lesson looks for the directions a matrix only stretches, and describes any matrix using two orthogonal matrices and a stretch.

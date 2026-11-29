@@ -41,9 +41,9 @@ exercises:
         correct: false
         feedback: We already found the mean; squaring deviations measures spread.
       - id: c
-        text: To return the spread to centimetres immediately.
+        text: To return the spread to milliseconds immediately.
         correct: false
-        feedback: Squaring gives squared centimetres; the square root returns centimetres.
+        feedback: Squaring gives squared milliseconds; the square root returns milliseconds.
     solution:
       Deviations sum to zero around the mean. Squaring makes distances on either side contribute
       to spread.
@@ -53,8 +53,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 3
-    prompt: Three readings are {{= m-d}}, {{= m}} and {{= m+d}} cm, with mean {{= m}} cm. Find their
-      variance in square centimetres by averaging the three squared distances from the mean.
+    prompt: Three response times are {{= m-d}}, {{= m}} and {{= m+d}} ms. Treat them as three equally likely values. What is the variance of that distribution, in squared milliseconds?
     params:
       m:
         min: 20
@@ -69,14 +68,14 @@ exercises:
       abs: 0.005
     solution:
       The deviations are $-{{= d}},0,{{= d}}$. Their squared average is $2\times{{= d}}^2/3={{=
-      2*d^2/3}}$ square centimetres.
+      2*d^2/3}}$ square milliseconds.
   - id: gauss-sd-template
     dimension: math
     type: numeric
     role: practice
     difficulty: 2
     est_minutes: 3
-    prompt: A distribution has variance {{= s*s}} square centimetres. What is its standard deviation in cm?
+    prompt: A distribution has variance {{= s*s}} square milliseconds. What is its standard deviation in ms?
     params:
       s:
         min: 1
@@ -85,26 +84,27 @@ exercises:
     answer_expr: s
     tolerance:
       abs: 0.005
-    solution: Standard deviation is the positive square root of variance, so it is $\sqrt{ {{= s*s}}
-      }={{= s}}$ cm.
+    solution:
+      Standard deviation is the nonnegative square root of variance, so it is $\sqrt{ {{= s*s}}
+      }={{= s}}$ ms.
   - id: gauss-shift
     dimension: conceptual
     type: mc
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: Add 10 cm to every sensor reading. What happens to the mean and standard deviation?
+    prompt: Add 10 ms to every response time. What happens to the mean and standard deviation?
     options:
       - id: a
-        text: The mean rises by 10 cm; the standard deviation stays the same.
+        text: The mean rises by 10 ms; the standard deviation stays the same.
         correct: true
         feedback: Each reading and the mean move together, preserving deviations.
       - id: b
-        text: Both the mean and standard deviation rise by 10 cm.
+        text: Both the mean and standard deviation rise by 10 ms.
         correct: false
         feedback: Shifting changes location but not distances from the mean.
       - id: c
-        text: The mean stays fixed; the standard deviation rises by 10 cm.
+        text: The mean stays fixed; the standard deviation rises by 10 ms.
         correct: false
         feedback: The mean shifts with all the readings; spread does not.
     solution: Adding a constant shifts the mean by that constant. Deviations from the new mean are unchanged.
@@ -114,24 +114,25 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A factory doubles every measured length. Originally the standard deviation was 2 cm and
-      variance was 4 square centimetres. What are they now?
+    prompt:
+      A software update doubles every response time. Originally the standard deviation was 2 ms and
+      variance was 4 square milliseconds. What are they now?
     options:
       - id: a
-        text: Standard deviation 4 cm; variance 16 square centimetres.
+        text: Standard deviation 4 ms; variance 16 square milliseconds.
         correct: true
         feedback: Deviations double, so their squares quadruple.
       - id: b
-        text: Standard deviation 4 cm; variance 8 square centimetres.
+        text: Standard deviation 4 ms; variance 8 square milliseconds.
         correct: false
         feedback: Variance scales with the square of the scale factor.
       - id: c
-        text: Standard deviation 2 cm; variance 4 square centimetres.
+        text: Standard deviation 2 ms; variance 4 square milliseconds.
         correct: false
         feedback: Multiplying lengths changes distances, unlike adding a constant.
     solution:
       Every deviation doubles, so variance becomes $4\times4=16$ and standard deviation becomes
-      $\sqrt{16}=4$ cm.
+      $\sqrt{16}=4$ ms.
   - id: gauss-area-basics
     dimension: conceptual
     type: mc
@@ -161,7 +162,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: Why did the worked example subtract 0.95 from 1 to find the chance outside 96–104 cm?
+    prompt: Why did the worked example subtract 0.95 from 1 to find the chance outside 96–104 ms?
     options:
       - id: a
         text: Inside and outside split the total area into complements.
@@ -206,8 +207,8 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt:
-      A Gaussian model for measurements that can take any value on a number line has density 0.20 per cm at exactly 100 cm. What is the
-      probability of exactly 100 cm before rounding?
+      A Gaussian model for measurements that can take any value on a number line has density 0.20 per ms at exactly 100 ms. What is the
+      probability of exactly 100 ms before rounding?
     options:
       - id: a
         text: Zero, because an exact value has no interval width.
@@ -218,7 +219,7 @@ exercises:
         correct: false
         feedback: Density must be combined with width to give area.
       - id: c
-        text: One, because 100 cm is the peak of the curve.
+        text: One, because 100 ms is the peak of the curve.
         correct: false
         feedback: The peak is a location of high density, not certainty.
     solution:
@@ -231,8 +232,8 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt:
-      For a Gaussian with mean 100 cm and standard deviation 2 cm, about what fraction of readings
-      exceed 104 cm?
+      Using the 68–95–99.7 rule for a Gaussian with mean 100 ms and standard deviation 2 ms, about what fraction of readings
+      exceed 104 ms?
     options:
       - id: a
         text: "0.025"
@@ -247,8 +248,8 @@ exercises:
         correct: false
         feedback: That is roughly the area from the mean to two standard deviations above it.
     solution:
-      About 95% lies from 96 to 104 cm. The remaining 5% splits equally, giving about 2.5% above
-      104 cm.
+      About 95% lies from 96 to 104 ms. The remaining 5% splits equally, giving about 2.5% above
+      104 ms.
   - id: gauss-range-transfer
     dimension: conceptual
     type: mc
@@ -256,7 +257,7 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt: A Gaussian model for package masses has mean 500 g and standard deviation 10 g.
-      Approximately what percentage lies from 490 to 520 g?
+      Using the 68–95–99.7 rule, approximately what percentage lies from 490 to 520 g?
     options:
       - id: a
         text: 81.5%
@@ -312,15 +313,15 @@ exercises:
       - id: a
         text: To express distance in standard deviations.
         correct: true
-        feedback: A 2 cm distance is one standard deviation when spread is 2 cm.
+        feedback: A 2 ms distance is one standard deviation when spread is 2 ms.
       - id: b
         text: To turn a density into an interval probability.
         correct: false
         feedback: Standardising changes the distance scale, not height into area.
       - id: c
-        text: To replace the mean by a larger sensor reading.
+        text: To replace the mean by a larger response time.
         correct: false
-        feedback: The mean stays 100 cm; we measure a distance from it.
+        feedback: The mean stays 100 ms; we measure a distance from it.
     solution: The shape depends on relative distance $z=(x-\mu)/\sigma$, so the worked example uses $z=1$.
   - id: gauss-z-template
     dimension: math
@@ -357,8 +358,8 @@ exercises:
     difficulty: 3
     est_minutes: 3
     prompt:
-      A Gaussian has mean {{= m}} cm and standard deviation {{= s}} cm. Use a calculator to find
-      the density at the mean, in per cm. Round to two decimal places; use $\pi\approx3.14159$.
+      A Gaussian has mean {{= m}} ms and standard deviation {{= s}} ms. Use a calculator to find
+      the density at the mean, in per ms. Round to two decimal places; use $\pi\approx3.14159$.
     params:
       m:
         min: 30
@@ -373,19 +374,19 @@ exercises:
       abs: 0.005
     solution:
       At the mean the exponent is zero, so the shape factor is 1. The peak density is $1/({{=
-      s}}\sqrt{2\pi})\approx{{= round(1/(s*sqrt(2*3.141592653589793)),2)}}$ per cm.
+      s}}\sqrt{2\pi})\approx{{= round(1/(s*sqrt(2*3.141592653589793)),2)}}$ per ms.
   - id: gauss-tall
     dimension: conceptual
     type: mc
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A Gaussian density peaks at 3.99 per cm. Is that necessarily an invalid distribution?
+    prompt: A Gaussian density peaks at 3.99 per ms. Is that necessarily an invalid distribution?
     options:
       - id: a
         text: No; a narrow curve can have height above 1 while its area is 1.
         correct: true
-        feedback: Height has units per cm; probability is area.
+        feedback: Height has units per ms; probability is area.
       - id: b
         text: Yes; every density height must lie between 0 and 1.
         correct: false
@@ -403,7 +404,7 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt:
-      Two Gaussian models for battery life both have mean 10 hours. Model A has variance 1 hour
+      Two Gaussian models for time to finish a training job both have mean 10 hours. Model A has variance 1 hour
       squared and model B variance 4 hours squared. How do their peak heights compare?
     options:
       - id: a
@@ -491,7 +492,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A sensor error is the sum of 30 contributions. Which description supports the simple central limit theorem approximation for the total?"
+    prompt: "A regression model's prediction error is the sum of 30 contributions. Which description supports the simple central limit theorem approximation for the total?"
     options:
       - id: a
         text: "The contributions are independent, with the same distribution and a limited range of sizes."
@@ -558,7 +559,7 @@ exercises:
     role: core
     difficulty: 3
     est_minutes: 5
-    prompt: "Explain what the mean controls in a Gaussian sensor curve, what the variance controls, and how to obtain an interval probability from the curve."
+    prompt: "Explain what the mean controls in a Gaussian response-time model, what the variance controls, and how to obtain an interval probability from the curve."
     rubric:
       - id: shape
         criterion: Explain that the mean sets the Gaussian's centre.
@@ -756,7 +757,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 0.5
-    prompt: "Which observation most directly challenges a Gaussian sensor model with small standard deviation?"
+    prompt: "Which observation most directly challenges a Gaussian response-time model with small standard deviation?"
     options:
       - id: a
         text: "Many readings close to the mean"
@@ -789,10 +790,10 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 0.5
-    prompt: A Gaussian model for a measured length has mean 30 cm. At what length below 30 cm is its density equal to its density at 37 cm? Give your answer in centimetres.
+    prompt: A Gaussian model for a measured length has mean 30 ms. At what length below 30 ms is its density equal to its density at 37 ms? Give your answer in milliseconds.
     answer: 23
     tolerance: { abs: 0.001 }
-    solution: The bell has equal heights at equal distances on either side of the mean. Since $37-30=7$, the matching length is $30-7=23$ cm.
+    solution: The bell has equal heights at equal distances on either side of the mean. Since $37-30=7$, the matching length is $30-7=23$ ms.
   - id: gauss-review-one-tail
     dimension: math
     type: numeric
@@ -819,7 +820,7 @@ exercises:
     role: review
     difficulty: 3
     est_minutes: 2
-    prompt: A Gaussian model for a measured length has mean 40 cm and standard deviation 2 cm. Divide the model's density at 38 cm by its density at 44 cm. Give the ratio to two decimal places and round only at the end.
+    prompt: A Gaussian model for a measured length has mean 40 ms and standard deviation 2 ms. Divide the model's density at 38 ms by its density at 44 ms. Give the ratio to two decimal places and round only at the end.
     answer: 4.48
     tolerance: { abs: 0.005 }
     solution: The standardised distances are $-1$ and $2$. The front factor in both densities is the same, so the ratio is $e^{-1/2}/e^{-2}=e^{1.5}\approx4.48$.

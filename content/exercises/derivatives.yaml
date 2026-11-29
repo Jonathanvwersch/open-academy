@@ -35,7 +35,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: 'A sensor reports $y=\log_2 x$ for a positive reading $x$. Write $e^{\ln x}+\ln x$ using only $y$ and constants. Use `log(...)` for natural logarithms, `^` for powers and `*` for multiplication.'
+    prompt: 'A program stores $y=\log_2 x$ for a positive input $x$. Write $e^{\ln x}+\ln x$ using only $y$ and constants. Use `log(...)` for natural logarithms, `^` for powers and `*` for multiplication.'
     answer: "2^y+log(2)*y"
     variables: { y: [-1, 2] }
     hints:
@@ -464,27 +464,27 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 1
-    prompt: "A delivery robot's battery charge after $t$ minutes is $b(t)$ percent, and $b'(10) = -0.5$. What does this mean?"
+    prompt: "A server's percentage of free storage after $t$ minutes is $b(t)$, and $b'(10) = -0.5$. What does this mean?"
     options:
       - id: a
-        text: "At 10 minutes the charge is falling by about 0.5 percentage points per minute"
+        text: "At 10 minutes the free share is falling by about 0.5 percentage points per minute"
         correct: true
       - id: b
-        text: "At 10 minutes the battery holds 0.5 percent charge"
+        text: "At 10 minutes 0.5 percent of the storage is free"
         correct: false
         category: misunderstood_definition
-        feedback: "That would be $b(10) = 0.5$. The derivative is the rate of change of charge."
+        feedback: "That would be $b(10) = 0.5$. The derivative is the rate of change of free storage share."
       - id: c
-        text: "Over the first 10 minutes the charge fell by 0.5 percentage points"
+        text: "Over the first 10 minutes the free share fell by 0.5 percentage points"
         correct: false
         category: misunderstood_definition
         feedback: "That is a total change over a long stretch. $b'(10)$ is the rate at the 10-minute mark."
       - id: d
-        text: "At 10 minutes the charge is rising by about 0.5 percentage points per minute"
+        text: "At 10 minutes the free share is rising by about 0.5 percentage points per minute"
         correct: false
         category: incorrect_reasoning
         feedback: "A negative derivative means the output is going down as time goes up."
-    solution: "$b'(10)$ is the rate of change of charge at $t = 10$. The minus sign means it is going down, by about 0.5 points per minute."
+    solution: "$b'(10)$ is the rate of change of free storage share at $t = 10$. The minus sign means it is going down, by about 0.5 points per minute."
   - id: derp-power-poly
     dimension: math
     type: expression
@@ -590,7 +590,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: "A drone's height after $t$ seconds is $h(t) = 2t^3 - 3t^2 + 6t$ metres. Give its climbing speed $h'(t)$, in metres per second."
+    prompt: "A program has processed $h(t)=2t^3-3t^2+6t$ megabytes after $t$ seconds in a smooth model. Find its processing rate $h'(t)$, in megabytes per second."
     answer: "6*t^2 - 6*t + 6"
     variables: { t: [0, 4] }
     hints: ["Differentiate each term with the power rule."]

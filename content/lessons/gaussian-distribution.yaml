@@ -8,13 +8,13 @@ recap:
       long-run average. Probabilities add to 1; independent events give no information about each
       other. Multiply independent events' chances to find the chance of both happening.
   - concept: descriptive-statistics
-    text: The mean is the average. Variance is the average squared distance from the mean. Standard deviation is the square root of variance.
+    text: The mean is the average. Sample variance estimates population spread by adding the squared deviations from the sample mean and dividing by $n-1$, where $n$ is the sample size. Standard deviation is the square root of variance.
 where_this_fits: |
   ### What is a Gaussian distribution?
 
-  A Gaussian distribution, also called a normal distribution, is a model of chance with values clustered around a centre in a symmetric bell shape. Values farther away are less likely on either side.
+  A Gaussian, or normal, distribution is a continuous probability distribution with a density proportional to $e^{-(x-\mu)^2/(2\sigma^2)}$, where $\mu$ is its mean and $\sigma>0$ its standard deviation. The curve is a symmetric bell: its height falls as you move away from the centre.
 
-  It helps describe measurement noise, the difference between a reading and the true distance. A table lists a die's chances, but measurements can fall anywhere along a number line. A smooth curve describes their chances using a centre and spread, helping us estimate how often readings will be unusually far away.
+  A table lists a die's chances, but unrounded response times can vary continuously. A smooth curve helps us estimate how often a model takes unusually long to respond.
 knowledge_points:
   - id: gauss-centre-spread
     key_prereqs: [descriptive-statistics]
@@ -27,9 +27,9 @@ knowledge_points:
     explain: |
       ### Readings around a centre
 
-      A **Gaussian** distribution, one with a symmetric bell-shaped curve, is completely fixed by its mean and standard deviation, which give its centre and spread, so let's learn those two numbers. A sensor aimed at a wall 100 cm away gives readings of 97, 99, 100, 101 and 103 cm. A robot uses such readings to judge its distance from obstacles.
+      A **Gaussian** distribution, one with a symmetric bell-shaped curve, is completely fixed by its mean and standard deviation, which give its centre and spread, so let's learn those two numbers. A model's response times on five requests are 97, 99, 100, 101 and 103 milliseconds.
 
-      The **mean** is the average value. For a distribution, it is the expected value $E[X]$. For a list, add the readings and divide by how many there are. We write it as $\mu$, the Greek letter mu. Our mean is 100 cm.
+      The **mean** is the average value. For a distribution, it is the expected value $E[X]$. For a list, add the readings and divide by how many there are. We write it as $\mu$, the Greek letter mu. Our mean is 100 ms.
 
       ### Why we square the distances
 
@@ -43,26 +43,26 @@ knowledge_points:
 
       $$\text{variance}=\text{average of }(x-\mu)^2$$
 
-      We count each reading equally here. For a distribution, each squared distance counts in proportion to its probability. Squaring gives squared units, and the next section puts spread back in centimetres.
+      For a distribution, the variance is the expected squared difference from its mean: $E[(X-\mu)^2]$, where $X$ is the quantity being measured. If we treat our five times as a distribution with equal weight on each observation, we divide by five. To estimate the population variance from an independent sample with unknown mean, the sample variance from the previous lesson divides by $n-1$ instead.
 
       ### Taking the square root
 
-      The **standard deviation** is the positive square root of variance, written $\sigma$, the Greek letter sigma.
+      The **standard deviation** is the nonnegative square root of variance, written $\sigma$, the Greek letter sigma.
 
       $$\sigma=\sqrt{\text{variance}}$$
 
-      Our variance is 4 square centimetres, so $\sigma=2$ cm because $2^2=4$. It describes roughly the typical distance from the mean; individual distances vary. Our readings are 0, 1 or 3 cm away. Step 2 gives a more precise Gaussian meaning using its 68% rule.
+      A constant quantity has standard deviation zero; the usual Gaussian density requires $\sigma>0$. Our variance is 4 squared milliseconds, so $\sigma=2$ ms because $2^2=4$. It describes roughly the typical distance from the mean; individual distances vary. Our readings are 0, 1 or 3 ms away. Step 2 gives a more precise Gaussian meaning using its 68% rule.
     worked: |
-      Let's find the centre and spread of our five sensor readings.
+      Let's find the centre and spread of our five response times.
 
       1. **Find the mean.** We add the readings and divide by five.
-         $$\mu=\frac{97+99+100+101+103}{5}=100\text{ cm}$$
+         $$\mu=\frac{97+99+100+101+103}{5}=100\text{ ms}$$
 
-      2. **Average squared distances.** We square each deviation to find variance.
-         $$\text{variance}=\frac{(-3)^2+(-1)^2+0^2+1^2+3^2}{5}=4\text{ cm}^2$$
+      2. **Average squared distances.** We square each deviation and give all five observed times equal weight to find the variance of this five-value distribution.
+         $$\text{variance}=\frac{(-3)^2+(-1)^2+0^2+1^2+3^2}{5}=4\text{ ms}^2$$
 
-      3. **Take the square root.** This returns spread to centimetres.
-         $$\sigma=\sqrt4=2\text{ cm}$$
+      3. **Take the square root.** This returns spread to milliseconds.
+         $$\sigma=\sqrt4=2\text{ ms}$$
 
       We assume Gaussian noise. Step 4 explains why that is plausible and when to check it.
     problems:
@@ -82,38 +82,38 @@ knowledge_points:
     explain: |
       ### From bars to a curve
 
-      A **histogram** groups readings into intervals. Each bar's area is its fraction of readings. From 100 to 101 cm, the fraction is about 0.1915, so the height is $0.1915\div1=0.1915$ per cm.
+      A **histogram** groups readings into intervals. Each bar's area is its fraction of readings. From 100 to 101 ms, the fraction is about 0.1915, so the height is $0.1915\div1=0.1915$ per ms.
 
       $$\text{bar height}=\frac{\text{fraction in interval}}{\text{interval width}}$$
 
       More Gaussian readings and narrower bars trace a bell. Five readings cannot establish that. These fractions come from the model itself, as if we had very many readings.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 280" aria-label="Sensor model with mean 100 cm and standard deviation 2 cm. Grey bars are exact Gaussian bin probabilities divided by their 1 cm width. The blue density traces the bar tops. The shaded 98 to 102 cm area is about 68 percent. Tails are the thin ends.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 280" aria-label="Response-time model with mean 100 ms and standard deviation 2 ms. Grey bars are exact Gaussian bin probabilities divided by their 1 ms width. The blue density traces the bar tops. The shaded 98 to 102 ms area is about 68 percent. Tails are the thin ends.">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717">
-      <text x="50" y="22">Density per cm</text><text x="50" y="45" fill="#737373">Grey bars: fraction / 1 cm</text><text x="310" y="45" fill="#3b82f6">Blue: smooth model</text><rect x="50" y="209.9196" width="27.5" height="0.0804" fill="#d4d4d4" stroke="#737373"/><rect x="77.5" y="209.5531" width="27.5" height="0.4469" fill="#d4d4d4" stroke="#737373"/><rect x="105" y="208.0561" width="27.5" height="1.9439" fill="#d4d4d4" stroke="#737373"/><rect x="132.5" y="203.3838" width="27.5" height="6.6162" fill="#d4d4d4" stroke="#737373"/><rect x="160" y="192.3772" width="27.5" height="17.6228" fill="#d4d4d4" stroke="#737373"/><rect x="187.5" y="173.2608" width="27.5" height="36.7392" fill="#d4d4d4" stroke="#737373"/><rect x="215" y="150.0471" width="27.5" height="59.9529" fill="#d4d4d4" stroke="#737373"/><rect x="242.5" y="133.4150" width="27.5" height="76.5850" fill="#d4d4d4" stroke="#737373"/><rect x="270" y="133.4150" width="27.5" height="76.5850" fill="#d4d4d4" stroke="#737373"/><rect x="297.5" y="150.0471" width="27.5" height="59.9529" fill="#d4d4d4" stroke="#737373"/><rect x="325" y="173.2608" width="27.5" height="36.7392" fill="#d4d4d4" stroke="#737373"/><rect x="352.5" y="192.3772" width="27.5" height="17.6228" fill="#d4d4d4" stroke="#737373"/><rect x="380" y="203.3838" width="27.5" height="6.6162" fill="#d4d4d4" stroke="#737373"/><rect x="407.5" y="208.0561" width="27.5" height="1.9439" fill="#d4d4d4" stroke="#737373"/><rect x="435" y="209.5531" width="27.5" height="0.4469" fill="#d4d4d4" stroke="#737373"/><rect x="462.5" y="209.9196" width="27.5" height="0.0804" fill="#d4d4d4" stroke="#737373"/><path d="M215 210 L215.00 161.61 L217.75 159.19 L220.50 156.78 L223.25 154.40 L226.00 152.06 L228.75 149.77 L231.50 147.55 L234.25 145.41 L237.00 143.36 L239.75 141.41 L242.50 139.59 L245.25 137.89 L248.00 136.35 L250.75 134.95 L253.50 133.72 L256.25 132.67 L259.00 131.79 L261.75 131.10 L264.50 130.61 L267.25 130.31 L270.00 130.21 L272.75 130.31 L275.50 130.61 L278.25 131.10 L281.00 131.79 L283.75 132.67 L286.50 133.72 L289.25 134.95 L292.00 136.35 L294.75 137.89 L297.50 139.59 L300.25 141.41 L303.00 143.36 L305.75 145.41 L308.50 147.55 L311.25 149.77 L314.00 152.06 L316.75 154.40 L319.50 156.78 L322.25 159.19 L325.00 161.61 L325 210 Z" fill="#3b82f6" fill-opacity="0.2"/><path d="M50.00 209.97 L55.50 209.96 L61.00 209.94 L66.50 209.92 L72.00 209.88 L77.50 209.83 L83.00 209.75 L88.50 209.66 L94.00 209.52 L99.50 209.35 L105.00 209.11 L110.50 208.81 L116.00 208.42 L121.50 207.92 L127.00 207.28 L132.50 206.49 L138.00 205.52 L143.50 204.33 L149.00 202.91 L154.50 201.20 L160.00 199.20 L165.50 196.88 L171.00 194.21 L176.50 191.19 L182.00 187.82 L187.50 184.10 L193.00 180.05 L198.50 175.73 L204.00 171.16 L209.50 166.43 L215.00 161.61 L220.50 156.78 L226.00 152.06 L231.50 147.55 L237.00 143.36 L242.50 139.59 L248.00 136.35 L253.50 133.72 L259.00 131.79 L264.50 130.61 L270.00 130.21 L275.50 130.61 L281.00 131.79 L286.50 133.72 L292.00 136.35 L297.50 139.59 L303.00 143.36 L308.50 147.55 L314.00 152.06 L319.50 156.78 L325.00 161.61 L330.50 166.43 L336.00 171.16 L341.50 175.73 L347.00 180.05 L352.50 184.10 L358.00 187.82 L363.50 191.19 L369.00 194.21 L374.50 196.88 L380.00 199.20 L385.50 201.20 L391.00 202.91 L396.50 204.33 L402.00 205.52 L407.50 206.49 L413.00 207.28 L418.50 207.92 L424.00 208.42 L429.50 208.81 L435.00 209.11 L440.50 209.35 L446.00 209.52 L451.50 209.66 L457.00 209.75 L462.50 209.83 L468.00 209.88 L473.50 209.92 L479.00 209.94 L484.50 209.96 L490.00 209.97" fill="#171717" fill-opacity="0" stroke="#3b82f6" stroke-width="3"/><path d="M50 65 V210 H500" fill="#171717" fill-opacity="0" stroke="#737373"/><text x="43" y="134" text-anchor="end">0.20</text><text x="270" y="185" text-anchor="middle">68%</text><text x="90" y="192">tail</text><text x="425" y="192">tail</text><text x="50" y="233" text-anchor="middle">92</text><text x="160" y="233" text-anchor="middle">96</text><text x="215" y="233" text-anchor="middle">98</text><text x="270" y="233" text-anchor="middle">100</text><text x="325" y="233" text-anchor="middle">102</text><text x="380" y="233" text-anchor="middle">104</text><text x="490" y="233" text-anchor="middle">108</text><text x="270" y="266" text-anchor="middle">Reading (cm)</text>
+      <text x="50" y="22">Density per ms</text><text x="50" y="45" fill="#737373">Grey bars: fraction / 1 ms</text><text x="310" y="45" fill="#3b82f6">Blue: smooth model</text><rect x="50" y="209.9196" width="27.5" height="0.0804" fill="#d4d4d4" stroke="#737373"/><rect x="77.5" y="209.5531" width="27.5" height="0.4469" fill="#d4d4d4" stroke="#737373"/><rect x="105" y="208.0561" width="27.5" height="1.9439" fill="#d4d4d4" stroke="#737373"/><rect x="132.5" y="203.3838" width="27.5" height="6.6162" fill="#d4d4d4" stroke="#737373"/><rect x="160" y="192.3772" width="27.5" height="17.6228" fill="#d4d4d4" stroke="#737373"/><rect x="187.5" y="173.2608" width="27.5" height="36.7392" fill="#d4d4d4" stroke="#737373"/><rect x="215" y="150.0471" width="27.5" height="59.9529" fill="#d4d4d4" stroke="#737373"/><rect x="242.5" y="133.4150" width="27.5" height="76.5850" fill="#d4d4d4" stroke="#737373"/><rect x="270" y="133.4150" width="27.5" height="76.5850" fill="#d4d4d4" stroke="#737373"/><rect x="297.5" y="150.0471" width="27.5" height="59.9529" fill="#d4d4d4" stroke="#737373"/><rect x="325" y="173.2608" width="27.5" height="36.7392" fill="#d4d4d4" stroke="#737373"/><rect x="352.5" y="192.3772" width="27.5" height="17.6228" fill="#d4d4d4" stroke="#737373"/><rect x="380" y="203.3838" width="27.5" height="6.6162" fill="#d4d4d4" stroke="#737373"/><rect x="407.5" y="208.0561" width="27.5" height="1.9439" fill="#d4d4d4" stroke="#737373"/><rect x="435" y="209.5531" width="27.5" height="0.4469" fill="#d4d4d4" stroke="#737373"/><rect x="462.5" y="209.9196" width="27.5" height="0.0804" fill="#d4d4d4" stroke="#737373"/><path d="M215 210 L215.00 161.61 L217.75 159.19 L220.50 156.78 L223.25 154.40 L226.00 152.06 L228.75 149.77 L231.50 147.55 L234.25 145.41 L237.00 143.36 L239.75 141.41 L242.50 139.59 L245.25 137.89 L248.00 136.35 L250.75 134.95 L253.50 133.72 L256.25 132.67 L259.00 131.79 L261.75 131.10 L264.50 130.61 L267.25 130.31 L270.00 130.21 L272.75 130.31 L275.50 130.61 L278.25 131.10 L281.00 131.79 L283.75 132.67 L286.50 133.72 L289.25 134.95 L292.00 136.35 L294.75 137.89 L297.50 139.59 L300.25 141.41 L303.00 143.36 L305.75 145.41 L308.50 147.55 L311.25 149.77 L314.00 152.06 L316.75 154.40 L319.50 156.78 L322.25 159.19 L325.00 161.61 L325 210 Z" fill="#3b82f6" fill-opacity="0.2"/><path d="M50.00 209.97 L55.50 209.96 L61.00 209.94 L66.50 209.92 L72.00 209.88 L77.50 209.83 L83.00 209.75 L88.50 209.66 L94.00 209.52 L99.50 209.35 L105.00 209.11 L110.50 208.81 L116.00 208.42 L121.50 207.92 L127.00 207.28 L132.50 206.49 L138.00 205.52 L143.50 204.33 L149.00 202.91 L154.50 201.20 L160.00 199.20 L165.50 196.88 L171.00 194.21 L176.50 191.19 L182.00 187.82 L187.50 184.10 L193.00 180.05 L198.50 175.73 L204.00 171.16 L209.50 166.43 L215.00 161.61 L220.50 156.78 L226.00 152.06 L231.50 147.55 L237.00 143.36 L242.50 139.59 L248.00 136.35 L253.50 133.72 L259.00 131.79 L264.50 130.61 L270.00 130.21 L275.50 130.61 L281.00 131.79 L286.50 133.72 L292.00 136.35 L297.50 139.59 L303.00 143.36 L308.50 147.55 L314.00 152.06 L319.50 156.78 L325.00 161.61 L330.50 166.43 L336.00 171.16 L341.50 175.73 L347.00 180.05 L352.50 184.10 L358.00 187.82 L363.50 191.19 L369.00 194.21 L374.50 196.88 L380.00 199.20 L385.50 201.20 L391.00 202.91 L396.50 204.33 L402.00 205.52 L407.50 206.49 L413.00 207.28 L418.50 207.92 L424.00 208.42 L429.50 208.81 L435.00 209.11 L440.50 209.35 L446.00 209.52 L451.50 209.66 L457.00 209.75 L462.50 209.83 L468.00 209.88 L473.50 209.92 L479.00 209.94 L484.50 209.96 L490.00 209.97" fill="#171717" fill-opacity="0" stroke="#3b82f6" stroke-width="3"/><path d="M50 65 V210 H500" fill="#171717" fill-opacity="0" stroke="#737373"/><text x="43" y="134" text-anchor="end">0.20</text><text x="270" y="185" text-anchor="middle">68%</text><text x="90" y="192">tail</text><text x="425" y="192">tail</text><text x="50" y="233" text-anchor="middle">92</text><text x="160" y="233" text-anchor="middle">96</text><text x="215" y="233" text-anchor="middle">98</text><text x="270" y="233" text-anchor="middle">100</text><text x="325" y="233" text-anchor="middle">102</text><text x="380" y="233" text-anchor="middle">104</text><text x="490" y="233" text-anchor="middle">108</text><text x="270" y="266" text-anchor="middle">Reading (ms)</text>
       </g>
       </svg>
       ```
 
       ### Height times width gives area
 
-      A Gaussian's mean $\mu$ sets the centre and standard deviation $\sigma$ sets the spread. Near the peak, a narrow 0.1 cm interval has probability about $0.20\times0.1=0.02$. That 0.20 is the **density**, or probability per centimetre.
+      A Gaussian's mean $\mu$ sets the centre and standard deviation $\sigma$ sets the spread. Near the peak, a narrow 0.1 ms interval has probability about $0.20\times0.1=0.02$. That 0.20 is the **density**, or probability per millisecond.
 
-      Narrower rectangles each get their own curve height. Their areas add to an interval's probability. The shaded area from 98 to 102 cm is about 68%. The thin ends far from the centre are called **tails**.
+      A probability density gives interval probability as the area under its curve over that interval. We can approximate the area by adding rectangles; as the widths shrink, the sum tends to the exact area, called the integral. The shaded area from 98 to 102 ms is about 68%. The thin ends far from the centre are called **tails**.
 
-      Total area is 1. Chances belong to intervals, and every real reading lands in some interval. An exact value has zero probability because it has zero width. A displayed 100 cm, rounded to the nearest centimetre, means a reading between 99.5 and 100.5 cm.
+      Total area is 1. Chances belong to intervals, and every real reading lands in some interval. An exact value has zero probability because it has zero width. A displayed 100 ms, rounded to the nearest millisecond, means a reading between 99.5 and 100.5 ms.
 
       ### Areas we can reuse
 
-      For a Gaussian, about 68%, 95% and 99.7% of the area lies within one, two and three standard deviations of the mean. A computer measures these areas once. Measuring in standard deviations makes the percentages the same for every centre and spread. Subtract and add to find our sensor's range endpoints:
+      For a Gaussian, about 68%, 95% and 99.7% of the area lies within one, two and three standard deviations of the mean. A computer measures these areas once. Measuring in standard deviations makes the percentages the same for every centre and spread. Subtract and add to find the model's range endpoints:
       $$\begin{aligned}100-2&=98 &&\text{one standard deviation, lower}\\100+2&=102 &&\text{one, upper}\\100-2(2)&=96 &&\text{two, lower}\\100+2(2)&=104 &&\text{two, upper}\\100-3(2)&=94 &&\text{three, lower}\\100+3(2)&=106 &&\text{three, upper}\end{aligned}$$
 
-      Be careful not to apply this rule to every distribution. The mean gives the centre and $\sigma$ gives spread, but only a Gaussian shape gives these percentages.
+      Be careful not to apply this rule to every distribution. The mean gives the centre and $\sigma$ gives spread, but these percentages follow from a Gaussian model. Other shapes can match those three percentages, so they alone cannot establish that the distribution is Gaussian.
     worked: |
-      Let's estimate how often our Gaussian sensor model falls outside 96–104 cm. Let $X$ be a reading before rounding.
+      Let's estimate how often our Gaussian response-time model falls outside 96–104 ms. Let $X$ be a reading before rounding.
 
-      1. **Measure the distance.** Each endpoint is two standard deviations from 100 cm.
+      1. **Measure the distance.** Each endpoint is two standard deviations from 100 ms.
          $$\begin{aligned}\frac{104-100}{2}&=2 &&\text{upper endpoint in standard deviations}\\\frac{96-100}{2}&=-2 &&\text{lower endpoint in standard deviations}\end{aligned}$$
 
       2. **Use the bell rule.** About 95% lies inside this range.
@@ -140,14 +140,14 @@ knowledge_points:
     explain: |
       ### Why calculate a height?
 
-      Equal small intervals near 100 and 102 cm have chances in a ratio of about 1.65 to 1. Height times width estimates the chance. In the next lesson we'll use heights to choose the mean and spread that best match readings.
+      Equal small intervals near 100 and 102 ms have chances in a ratio of about 1.65 to 1. Height times width estimates the chance. In the next lesson we'll use heights to choose the mean and spread that best match readings.
 
-      Keeping the centre at 100 cm, greater spread makes the bell wider and lower.
+      Keeping the centre at 100 ms, greater spread makes the bell wider and lower.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 270" aria-label="Two Gaussian densities with mean 100 cm. Standard deviation 1 cm gives peak 0.40 per cm in blue. Standard deviation 2 cm gives peak 0.20 per cm in orange, twice the width and half the height.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 270" aria-label="Two Gaussian densities with mean 100 ms. Standard deviation 1 ms gives peak 0.40 per ms in blue. Standard deviation 2 ms gives peak 0.20 per ms in orange, twice the width and half the height.">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
-      <path d="M50 30 V210 H500" fill="#171717" fill-opacity="0" stroke="#737373"/><text x="50" y="20">Density per cm</text><text x="275" y="260" text-anchor="middle">Reading (cm)</text><text x="50" y="233" text-anchor="middle">92</text><text x="160" y="233" text-anchor="middle">96</text><text x="270" y="233" text-anchor="middle">100</text><text x="380" y="233" text-anchor="middle">104</text><text x="490" y="233" text-anchor="middle">108</text><path d="M50.00 210.00 L55.50 210.00 L61.00 210.00 L66.50 210.00 L72.00 210.00 L77.50 210.00 L83.00 210.00 L88.50 210.00 L94.00 210.00 L99.50 210.00 L105.00 210.00 L110.50 210.00 L116.00 210.00 L121.50 210.00 L127.00 210.00 L132.50 210.00 L138.00 210.00 L143.50 210.00 L149.00 209.99 L154.50 209.98 L160.00 209.95 L165.50 209.88 L171.00 209.76 L176.50 209.51 L182.00 209.05 L187.50 208.23 L193.00 206.83 L198.50 204.57 L204.00 201.04 L209.50 195.81 L215.00 188.40 L220.50 178.42 L226.00 165.63 L231.50 150.11 L237.00 132.33 L242.50 113.21 L248.00 94.12 L253.50 76.71 L259.00 62.69 L264.50 53.58 L270.00 50.42 L275.50 53.58 L281.00 62.69 L286.50 76.71 L292.00 94.12 L297.50 113.21 L303.00 132.33 L308.50 150.11 L314.00 165.63 L319.50 178.42 L325.00 188.40 L330.50 195.81 L336.00 201.04 L341.50 204.57 L347.00 206.83 L352.50 208.23 L358.00 209.05 L363.50 209.51 L369.00 209.76 L374.50 209.88 L380.00 209.95 L385.50 209.98 L391.00 209.99 L396.50 210.00 L402.00 210.00 L407.50 210.00 L413.00 210.00 L418.50 210.00 L424.00 210.00 L429.50 210.00 L435.00 210.00 L440.50 210.00 L446.00 210.00 L451.50 210.00 L457.00 210.00 L462.50 210.00 L468.00 210.00 L473.50 210.00 L479.00 210.00 L484.50 210.00 L490.00 210.00" fill="#171717" fill-opacity="0" stroke="#3b82f6" stroke-width="3"/><path d="M50.00 209.97 L55.50 209.96 L61.00 209.94 L66.50 209.92 L72.00 209.88 L77.50 209.83 L83.00 209.75 L88.50 209.66 L94.00 209.52 L99.50 209.35 L105.00 209.11 L110.50 208.81 L116.00 208.42 L121.50 207.92 L127.00 207.28 L132.50 206.49 L138.00 205.52 L143.50 204.33 L149.00 202.91 L154.50 201.20 L160.00 199.20 L165.50 196.88 L171.00 194.21 L176.50 191.19 L182.00 187.82 L187.50 184.10 L193.00 180.05 L198.50 175.73 L204.00 171.16 L209.50 166.43 L215.00 161.61 L220.50 156.78 L226.00 152.06 L231.50 147.55 L237.00 143.36 L242.50 139.59 L248.00 136.35 L253.50 133.72 L259.00 131.79 L264.50 130.61 L270.00 130.21 L275.50 130.61 L281.00 131.79 L286.50 133.72 L292.00 136.35 L297.50 139.59 L303.00 143.36 L308.50 147.55 L314.00 152.06 L319.50 156.78 L325.00 161.61 L330.50 166.43 L336.00 171.16 L341.50 175.73 L347.00 180.05 L352.50 184.10 L358.00 187.82 L363.50 191.19 L369.00 194.21 L374.50 196.88 L380.00 199.20 L385.50 201.20 L391.00 202.91 L396.50 204.33 L402.00 205.52 L407.50 206.49 L413.00 207.28 L418.50 207.92 L424.00 208.42 L429.50 208.81 L435.00 209.11 L440.50 209.35 L446.00 209.52 L451.50 209.66 L457.00 209.75 L462.50 209.83 L468.00 209.88 L473.50 209.92 L479.00 209.94 L484.50 209.96 L490.00 209.97" fill="#171717" fill-opacity="0" stroke="#f59e0b" stroke-width="3"/><text x="330" y="50" fill="#3b82f6">spread 1 cm; peak 0.40</text><text x="330" y="76" fill="#f59e0b">spread 2 cm; peak 0.20</text><text x="43" y="55" text-anchor="end">0.40</text><text x="43" y="134" text-anchor="end">0.20</text>
+      <path d="M50 30 V210 H500" fill="#171717" fill-opacity="0" stroke="#737373"/><text x="50" y="20">Density per ms</text><text x="275" y="260" text-anchor="middle">Reading (ms)</text><text x="50" y="233" text-anchor="middle">92</text><text x="160" y="233" text-anchor="middle">96</text><text x="270" y="233" text-anchor="middle">100</text><text x="380" y="233" text-anchor="middle">104</text><text x="490" y="233" text-anchor="middle">108</text><path d="M50.00 210.00 L55.50 210.00 L61.00 210.00 L66.50 210.00 L72.00 210.00 L77.50 210.00 L83.00 210.00 L88.50 210.00 L94.00 210.00 L99.50 210.00 L105.00 210.00 L110.50 210.00 L116.00 210.00 L121.50 210.00 L127.00 210.00 L132.50 210.00 L138.00 210.00 L143.50 210.00 L149.00 209.99 L154.50 209.98 L160.00 209.95 L165.50 209.88 L171.00 209.76 L176.50 209.51 L182.00 209.05 L187.50 208.23 L193.00 206.83 L198.50 204.57 L204.00 201.04 L209.50 195.81 L215.00 188.40 L220.50 178.42 L226.00 165.63 L231.50 150.11 L237.00 132.33 L242.50 113.21 L248.00 94.12 L253.50 76.71 L259.00 62.69 L264.50 53.58 L270.00 50.42 L275.50 53.58 L281.00 62.69 L286.50 76.71 L292.00 94.12 L297.50 113.21 L303.00 132.33 L308.50 150.11 L314.00 165.63 L319.50 178.42 L325.00 188.40 L330.50 195.81 L336.00 201.04 L341.50 204.57 L347.00 206.83 L352.50 208.23 L358.00 209.05 L363.50 209.51 L369.00 209.76 L374.50 209.88 L380.00 209.95 L385.50 209.98 L391.00 209.99 L396.50 210.00 L402.00 210.00 L407.50 210.00 L413.00 210.00 L418.50 210.00 L424.00 210.00 L429.50 210.00 L435.00 210.00 L440.50 210.00 L446.00 210.00 L451.50 210.00 L457.00 210.00 L462.50 210.00 L468.00 210.00 L473.50 210.00 L479.00 210.00 L484.50 210.00 L490.00 210.00" fill="#171717" fill-opacity="0" stroke="#3b82f6" stroke-width="3"/><path d="M50.00 209.97 L55.50 209.96 L61.00 209.94 L66.50 209.92 L72.00 209.88 L77.50 209.83 L83.00 209.75 L88.50 209.66 L94.00 209.52 L99.50 209.35 L105.00 209.11 L110.50 208.81 L116.00 208.42 L121.50 207.92 L127.00 207.28 L132.50 206.49 L138.00 205.52 L143.50 204.33 L149.00 202.91 L154.50 201.20 L160.00 199.20 L165.50 196.88 L171.00 194.21 L176.50 191.19 L182.00 187.82 L187.50 184.10 L193.00 180.05 L198.50 175.73 L204.00 171.16 L209.50 166.43 L215.00 161.61 L220.50 156.78 L226.00 152.06 L231.50 147.55 L237.00 143.36 L242.50 139.59 L248.00 136.35 L253.50 133.72 L259.00 131.79 L264.50 130.61 L270.00 130.21 L275.50 130.61 L281.00 131.79 L286.50 133.72 L292.00 136.35 L297.50 139.59 L303.00 143.36 L308.50 147.55 L314.00 152.06 L319.50 156.78 L325.00 161.61 L330.50 166.43 L336.00 171.16 L341.50 175.73 L347.00 180.05 L352.50 184.10 L358.00 187.82 L363.50 191.19 L369.00 194.21 L374.50 196.88 L380.00 199.20 L385.50 201.20 L391.00 202.91 L396.50 204.33 L402.00 205.52 L407.50 206.49 L413.00 207.28 L418.50 207.92 L424.00 208.42 L429.50 208.81 L435.00 209.11 L440.50 209.35 L446.00 209.52 L451.50 209.66 L457.00 209.75 L462.50 209.83 L468.00 209.88 L473.50 209.92 L479.00 209.94 L484.50 209.96 L490.00 209.97" fill="#171717" fill-opacity="0" stroke="#f59e0b" stroke-width="3"/><text x="330" y="50" fill="#3b82f6">spread 1 ms; peak 0.40</text><text x="330" y="76" fill="#f59e0b">spread 2 ms; peak 0.20</text><text x="43" y="55" text-anchor="end">0.40</text><text x="43" y="134" text-anchor="end">0.20</text>
       </g>
       </svg>
       ```
@@ -176,11 +176,11 @@ knowledge_points:
 
       We take the exact front factor on trust. The shape-factor curve's area along the $z$ axis is $\sqrt{2\pi}\approx2.507$. Scaling and then dividing gives:
       $$\begin{aligned}\text{stretched area}&=\sigma\sqrt{2\pi} &&\text{stretch width by }\sigma\\\text{scaled area}&=\frac{\sigma\sqrt{2\pi}}{\sigma\sqrt{2\pi}}=1 &&\text{divide by the front denominator}\end{aligned}$$
-      Doubling width halves the peak. For 100 and 102 cm, the shared front factor cancels:
+      Doubling width halves the peak. For 100 and 102 ms, the shared front factor cancels:
       $$\begin{aligned}\frac{f(100)}{f(102)}&=\frac1{e^{-1/2}} &&\text{divide the shape factors}\\&\approx\frac1{0.607}\approx1.65 &&\text{evaluate the power and ratio}\end{aligned}$$
-      With $\sigma=0.1$ cm the peak is about 3.99 per cm. Such a tall, narrow curve still has area 1; height measures density.
+      With $\sigma=0.1$ ms the peak is about 3.99 per ms. Such a tall, narrow curve still has area 1; height measures density.
     worked: |
-      Let's find the height at 102 cm for mean 100 cm and standard deviation 2 cm. Use a calculator for powers and square roots.
+      Let's find the height at 102 ms for mean 100 ms and standard deviation 2 ms. Use a calculator for powers and square roots.
 
       1. **Standardise the reading.** We measure distance in standard deviations.
          $$z=\frac{102-100}{2}=1$$
@@ -189,9 +189,9 @@ knowledge_points:
          $$\begin{aligned}e^{-z^2/2}&=e^{-1/2} &&\text{substitute }z=1\\&=1/\sqrt e &&\text{rewrite the negative power}\\&\approx0.61 &&\text{evaluate}\end{aligned}$$
 
       3. **Scale the height.** We keep the unrounded factor until the end.
-         $$f(102)=\frac{e^{-1/2}}{2\sqrt{2\pi}}\approx0.12\text{ per cm}$$
+         $$f(102)=\frac{e^{-1/2}}{2\sqrt{2\pi}}\approx0.12\text{ per ms}$$
 
-      The peak is about $0.20$ per cm. Equal narrow intervals near 102 and 100 therefore have chances in roughly the ratio $0.61$ to $1$.
+      The peak is about $0.20$ per ms. Equal narrow intervals near 102 and 100 therefore have chances in roughly the ratio $0.61$ to $1$.
     problems:
       - gauss-formula-basics
       - gauss-formula-why
@@ -209,7 +209,7 @@ knowledge_points:
     explain: |
       ### Adding independent changes
 
-      Why might our sensor's readings form a bell shape? Electrical noise and vibration can each change a reading slightly, and those changes add together. To see what adding random contributions does, let's roll two fair six-sided dice and add their results. Why is a total of 7 more likely than 2?
+      Why might response times form a bell shape? Small independent delays from different parts of the computation can add together. To see what adding random contributions does, let's roll two fair six-sided dice and add their results. Why is a total of 7 more likely than 2?
 
       The dice give us a simple example whose results we can count. They are independent: one die's result tells us nothing about the other.
 
@@ -237,15 +237,15 @@ knowledge_points:
 
       The **central limit theorem** explains why sums or averages can become approximately Gaussian. One simple version uses many independent effects with the same distribution and a limited range of possible sizes, as dice have. As we add dice, their total becomes more bell-shaped even though each die still has six equally likely faces.
 
-      Sensor effects need not all have the same distribution. Other versions allow different small effects, provided no single effect accounts for most of the variation. This makes a Gaussian plausible, though we still need to check it.
+      Delay contributions need not all have the same distribution. Other versions allow different small effects, provided no single effect accounts for most of the variation. This makes a Gaussian plausible, though we still need to check it.
 
       ### Limitations
 
-      Be careful if stray reflections sometimes make our sensor report 150 cm. Measure how far that is from the centre:
-      $$\begin{aligned}150-100&=50 &&\text{distance in centimetres}\\50/2&=25 &&\text{distance in standard deviations}\end{aligned}$$
-      Our Gaussian gives readings near 150 cm essentially no probability. Frequent readings there would contradict the model.
+      Be careful if overloaded requests often take 150 ms. Measure how far that is from the centre:
+      $$\begin{aligned}150-100&=50 &&\text{distance in milliseconds}\\50/2&=25 &&\text{distance in standard deviations}\end{aligned}$$
+      Our Gaussian gives readings near 150 ms essentially no probability. Frequent readings there would contradict the model.
 
-      The bell argument needs independent effects within a reading. A motor driving both noise and vibration breaks that independence. Counts are whole numbers, never negative. A Gaussian can approximate large counts far from zero, but fits small counts poorly.
+      The bell argument needs independent contributions. A busy server slowing several stages at once breaks that independence. Counts are whole numbers. A Gaussian can approximate the success count from many independent trials with the same success probability when both expected successes and expected failures are large. A large count by itself doesn't justify a Gaussian.
 
       Compare the model with real readings. Other distributions handle counts or frequent large errors, so we need not force a Gaussian to fit.
     worked: |

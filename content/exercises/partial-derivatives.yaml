@@ -366,7 +366,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 1
-    prompt: "A delivery cost $C$ depends on distance, parcel weight and time of day. How many partial derivatives does $C$ have?"
+    prompt: "A differentiable inference-cost model $C$ takes three inputs: prompt length, batch size and model width. How many first-order coordinate partial derivatives does $C$ have?"
     options:
       - { id: a, text: "3, one for each input", correct: true }
       - id: b
@@ -696,14 +696,14 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: "A robot's distance sensor gives a raw reading $r$. Its calibration turns this into a distance $gr + c$, with an adjustable gain $g$ and offset $c$. Tested against an object at known distance $t$, the squared error is $f(g, c) = (gr + c - t)^2$. In one test $r = 4$ and $t = 10$. At $g = 2$ and $c = 1$, what is $\\frac{\\partial f}{\\partial g}$?"
+    prompt: "A regression model takes an input feature $r$ and predicts $gr+c$, using a weight $g$ and offset $c$. For an example with target $t$, the squared error is $f(g, c) = (gr + c - t)^2$. In one test $r = 4$ and $t = 10$. At $g = 2$ and $c = 1$, what is $\\frac{\\partial f}{\\partial g}$?"
     answer: -8
     tolerance: { abs: 0.001 }
     common_wrong:
       - {
           answer: -2,
           category: misapplied_technique,
-          feedback: "That is $\\frac{\\partial f}{\\partial c}$. The gain multiplies $r$, so its partial has an extra factor $r = 4$.",
+          feedback: "That is $\\frac{\\partial f}{\\partial c}$. The weight multiplies $r$, so its partial has an extra factor $r = 4$.",
         }
       - {
           answer: -1,
@@ -726,7 +726,7 @@ exercises:
 
       $$\frac{\partial f}{\partial g} = 2 \cdot (-1) \cdot 4 = -8$$
 
-      Raising the gain a little would lower the error, because the sensor currently reads short.
+      Raising the weight a little would lower the error, because the model currently predicts below the target.
   - id: pdp-freeze-self-explain
     lesson_only: true
     dimension: conceptual

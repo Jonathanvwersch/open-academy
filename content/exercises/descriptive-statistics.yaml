@@ -67,7 +67,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 2
-    prompt: "Three grasp times are ${{=m-2*d}}$, ${{=m-d}}$ and ${{=m+3*d}}$ seconds. What is their sample mean in seconds?"
+    prompt: "Three response times are ${{=m-2*d}}$, ${{=m-d}}$ and ${{=m+3*d}}$ seconds. What is their sample mean in seconds?"
     params:
       m: { min: 5, max: 9, step: 1 }
       d: { min: 1, max: 3, step: 1 }
@@ -81,7 +81,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 3
-    prompt: "Three grasp times are ${{=m-d}}$, ${{=m}}$ and ${{=m+d}}$ seconds, with mean ${{=m}}$ seconds. What is the sample variance in squared seconds? Use division by $n-1$."
+    prompt: "Three response times are ${{=m-d}}$, ${{=m}}$ and ${{=m+d}}$ seconds. What is the sample variance in squared seconds?"
     params:
       m: { min: 5, max: 9, step: 1 }
       d: { min: 1, max: 3, step: 1 }
@@ -98,7 +98,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: Every grasp takes exactly 3 seconds longer after a fixed safety pause is added. What happens to the mean and standard deviation of the times?
+    prompt: Every response takes exactly 3 seconds longer after a fixed review delay is added. What happens to the mean and standard deviation of the times?
     options:
       - {
           id: a,
@@ -128,7 +128,7 @@ exercises:
     difficulty: 3
     est_minutes: 3
     prompt: >-
-      A camera processes three frames in 8, 10 and 12 milliseconds. Find the sample standard deviation in milliseconds, using division by $n-1$ for the variance, where $n$ is the number of frames.
+      An image model processes three files in 8, 10 and 12 milliseconds. Find the sample standard deviation in milliseconds, using division by $n-1$ for the variance, where $n$ is the number of files.
     answer: 2
     tolerance: { abs: 0.001 }
     solution: The mean is 10, so the squared deviations add to $4+0+4=8$. The sample variance is $8/(3-1)=4$, and its square root is 2 milliseconds.
@@ -169,7 +169,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: In the worked example, why is the standard error of average grasp time 0.2 seconds rather than the standard deviation of 2 seconds?
+    prompt: In the worked example, why is the standard error of average response time 0.2 seconds rather than the standard deviation of 2 seconds?
     options:
       - {
           id: a,
@@ -179,14 +179,14 @@ exercises:
         }
       - {
           id: b,
-          text: Averaging 100 times divides every individual grasp time by 10.,
+          text: Averaging 100 times divides every individual response time by 10.,
           correct: false,
-          feedback: Individual grasp times stay unchanged; the averages vary less.,
+          feedback: Individual response times stay unchanged; the averages vary less.,
           category: incorrect_reasoning,
         }
       - {
           id: c,
-          text: Averaging makes all later grasp times stay within 0.2 seconds of the mean.,
+          text: Averaging makes all later response times stay within 0.2 seconds of the mean.,
           correct: false,
           feedback: Uncertainty in an average does not constrain individual future times.,
           category: misunderstood_definition,
@@ -198,7 +198,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "For ${{=k^2}}$ independent grasp times under unchanged conditions, the sample standard deviation is ${{=s}}$ seconds. Estimate the standard error of the mean in seconds."
+    prompt: "For ${{=k^2}}$ independent response times under unchanged conditions, the sample standard deviation is ${{=s}}$ seconds. Estimate the standard error of the mean in seconds."
     params:
       k: { min: 5, max: 10, step: 5 }
       s: { min: 1, max: 4, step: 1 }
@@ -215,7 +215,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 3
-    prompt: "A robot succeeds in ${{=0.8*(10*k)^2}}$ of ${{=(10*k)^2}}$ independent trials under unchanged conditions. Estimate the standard error of its success rate as a decimal, not a percentage."
+    prompt: "A code assistant passes the tests in ${{=0.8*(10*k)^2}}$ of ${{=(10*k)^2}}$ independent trials under unchanged conditions. Estimate the standard error of its success rate as a decimal, not a percentage."
     params:
       k: { min: 1, max: 4, step: 1 }
     constraints: ["k != 3"]
@@ -257,23 +257,23 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: "An engineer estimates standard error after evaluating a vision model on 100 copies of one camera frame. How should the sample size be treated?"
+    prompt: "An engineer estimates standard error after evaluating a text model on 100 copies of one randomly sampled prompt. How should the sample size be treated?"
     options:
       - id: a
-        text: "The copies provide only one independent frame's evidence."
+        text: "The copies provide only one independent prompt's evidence."
         correct: true
-        feedback: "Repeating the same frame supplies no additional independently sampled frames."
+        feedback: "Repeating the same prompt supplies no additional independently sampled prompt."
       - id: b
         text: "The copies provide 100 independent observations from 100 model runs."
         correct: false
         category: misapplied_technique
-        feedback: "Separate model runs on copies of the same observation do not create independent samples of frames."
+        feedback: "Separate model runs on copies of the same observation do not create independent samples of prompt."
       - id: c
         text: "The copies provide 10 independent observations after taking a square root."
         correct: false
         category: misunderstood_definition
         feedback: "The square root controls how standard error scales with an independent sample count; it cannot create independence."
-    solution: "The copies share the information in one frame. Treating them as 100 independent frames would shrink the estimated standard error without adding independent evidence."
+    solution: "The copies share the information in one prompt. Treating them as 100 independent prompt would shrink the estimated standard error without adding independent evidence."
   - id: ds-interval-basics
     dimension: conceptual
     type: mc
@@ -311,7 +311,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: In the worked example, why do we extend the success rate of 0.8 by 0.08 on each side?
+    prompt: In the code-assistant worked example, why do we extend the success rate of 0.8 by 0.08 on each side?
     options:
       - {
           id: a,
@@ -340,7 +340,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 3
-    prompt: "An experiment has enough independent trials for the approximate 95% interval rule to apply. Its mean grasp time is ${{=m}}$ seconds and its estimated standard error is ${{=e/10}}$ seconds. Estimate the upper endpoint of its approximate 95% confidence interval in seconds."
+    prompt: "An experiment has enough independent trials for the approximate 95% interval rule to apply. Its mean response time is ${{=m}}$ seconds and its estimated standard error is ${{=e/10}}$ seconds. Find the upper endpoint in seconds using the two-standard-error rule."
     params:
       m: { min: 3, max: 7, step: 1 }
       e: { min: 1, max: 4, step: 1 }
@@ -358,7 +358,7 @@ exercises:
     difficulty: 3
     est_minutes: 3
     prompt: >-
-      A camera has a fixed long-run mean processing time. Each independent experiment estimates that mean and forms an approximate 95% confidence interval for it. When the approximation works well, what happens across many experiments?
+      A text classifier has a fixed long-run mean response time. Each independent experiment estimates that mean and forms an approximate 95% confidence interval for it. When the approximation works well, what happens across many experiments?
     options:
       - {
           id: a,
@@ -387,7 +387,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: "Two robot versions achieve 7 successes in 10 independent trials and 9 successes in 10 other independent trials. What is justified by these observed rates alone?"
+    prompt: "Two versions of a code assistant achieve 7 successes in 10 independent trials and 9 successes in 10 other independent trials. What is justified by these observed rates alone?"
     options:
       - id: a
         text: "The observed improvement is 0.2; these small samples leave the long-run difference uncertain."
@@ -439,12 +439,12 @@ exercises:
     role: core
     difficulty: 2
     est_minutes: 4
-    prompt: "Large independent robot tests give an estimated success-rate increase of $0.10$ with standard error $0.035$. Explain how standard error differs from individual-result spread, how to build an approximate $95\\%$ interval, and whether that interval supports an improvement."
+    prompt: "Large independent code-assistant tests give an estimated success-rate increase of $0.10$ with standard error $0.035$. Explain how standard error differs from individual-result spread, how to build an approximate $95\\%$ interval using two standard errors, and whether that interval supports an improvement."
     rubric:
       - id: spread-versus-uncertainty
         criterion:
           Explain that individual-result spread describes individual outcomes and standard error describes an
-          estimate's variation across repeated samples.
+          estimate's standard deviation across repeated samples.
         weight: 1
         required: true
       - id: interval
@@ -495,7 +495,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: In the 80-successes-out-of-100 example, why does the standard error use the product of the success and failure fractions?
+    prompt: A code assistant passes the tests on 80 of 100 tasks. Why does the standard-error estimate for its success rate use the product of the success and failure fractions?
     options:
       - {
           id: a,
@@ -549,7 +549,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: In the 160/200 versus 180/200 worked example, why do we combine both standard errors instead of using only the updated version's error?
+    prompt: Two code-assistant versions pass the tests on 160 of 200 and 180 of 200 tasks, respectively, in independent samples. Why does the estimated difference in success rates use both standard errors?
     options:
       - {
           id: a,
@@ -578,7 +578,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "Two independently tested robot versions have estimated rate standard errors ${{=0.03*k}}$ and ${{=0.04*k}}$. What is the standard error of their difference? Give a decimal, not a percentage."
+    prompt: "Two independently tested code-assistant versions have estimated rate standard errors ${{=0.03*k}}$ and ${{=0.04*k}}$. What is the standard error of their difference? Give a decimal, not a percentage."
     params:
       k: { min: 1, max: 3, step: 1 }
     answer_expr: 0.05*k
@@ -594,7 +594,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 3
-    prompt: "Independent tests with enough successes and failures give an estimated updated-minus-original rate difference of ${{=d/10}}$. Their rate standard errors are ${{=0.03*k}}$ and ${{=0.04*k}}$. Find the upper endpoint of the approximate 95% difference interval using two combined standard errors."
+    prompt: "Independent tests of two code-assistant versions have enough successes and failures for the normal approximation. The estimated updated-minus-original success-rate difference is ${{=d/10}}$. The two rate estimates have standard errors ${{=0.03*k}}$ and ${{=0.04*k}}$. Find the upper endpoint of the approximate 95% difference interval using two combined standard errors."
     params:
       k: { min: 1, max: 2, step: 1 }
       d: { min: 2, max: 4, step: 1 }
@@ -608,7 +608,7 @@ exercises:
     difficulty: 3
     est_minutes: 3
     prompt: >-
-      Two robot versions have overlapping confidence intervals for their individual success rates. A valid approximate interval for the difference in success rates, updated minus original, is 0.02 to 0.14. How should we judge improvement?
+      Two versions of a code assistant have overlapping confidence intervals for their individual success rates. A valid approximate interval for the difference in success rates, updated minus original, is 0.02 to 0.14. How should we judge improvement?
     options:
       - {
           id: a,
@@ -637,7 +637,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: Independent tests of two warehouse sorting systems have enough successes and failures for the approximation. The updated-minus-original success-rate difference is 0.04 and its combined standard error is 0.03. What follows from the two-standard-error interval?
+    prompt: Independent tests of two document classifiers have enough successes and failures for the approximation. The updated-minus-original success-rate difference is 0.04 and its combined standard error is 0.03. What follows from the two-standard-error interval?
     options:
       - {
           id: a,
@@ -686,7 +686,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 0.5
-    prompt: "Which quantity describes variation among individual grasp times in seconds?"
+    prompt: "Which quantity describes variation among individual response times in seconds?"
     options:
       - id: a
         text: "Sample variance"
@@ -695,7 +695,7 @@ exercises:
       - id: b
         text: "Sample mean"
         correct: false
-        feedback: "The mean gives the average grasp time."
+        feedback: "The mean gives the average response time."
       - id: c
         text: "Sample standard deviation"
         correct: true
@@ -898,7 +898,7 @@ exercises:
     role: review
     difficulty: 2
     est_minutes: 1
-    prompt: Two sorting robots each make 100 independent attempts. Robot A succeeds 50 times and robot B succeeds 20 times. Give the estimated standard error of A's success rate divided by that of B's success rate.
+    prompt: Two code assistants each make 100 independent attempts. Assistant A succeeds 50 times and assistant B succeeds 20 times. Give the estimated standard error of A's success rate divided by that of B's success rate.
     answer: 1.25
     tolerance: { abs: 0.001 }
     solution: The two standard errors are $\sqrt{0.5(0.5)/100}=0.05$ and $\sqrt{0.2(0.8)/100}=0.04$. Their ratio is $0.05/0.04=1.25$.
@@ -908,7 +908,7 @@ exercises:
     role: review
     difficulty: 3
     est_minutes: 2
-    prompt: In large, independent tests under comparable conditions, a robot succeeds 70% of the time before an update and 86% after it. The standard errors of these success rates are 3 percentage points before the update and 4 percentage points after it. The team wants evidence of an improvement of at least 10 percentage points. What does the approximate 95% confidence interval for the increase in success rate support? Use a multiplier of 2 on the standard error of the difference.
+    prompt: In large, independent tests under comparable conditions, a code assistant passes the tests 70% of the time before an update and 86% after it. The standard errors of these success rates are 3 percentage points before the update and 4 percentage points after it. The team wants evidence of an improvement of at least 10 percentage points. What does the approximate 95% confidence interval for the increase in success rate support? Use a multiplier of 2 on the standard error of the difference.
     options:
       - id: a
         text: It supports an improvement of at least 10 percentage points.
