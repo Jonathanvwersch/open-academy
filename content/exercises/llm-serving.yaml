@@ -205,7 +205,7 @@ exercises:
         feedback: The second slot does not clear until after step 4. Batching the new admissions leaves one slot idle for two steps.
         category: incorrect_reasoning
       - id: d
-        text: Admit one new clip at the next three-step scheduling boundary.
+        text: Admit one waiting clip only after every third step, starting after step 3.
         correct: false
         feedback: The new clip misses step 3 and produces only one chunk in step 4.
         category: incorrect_reasoning
