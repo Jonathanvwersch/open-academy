@@ -530,9 +530,8 @@ exercises:
     est_minutes: 0.5
     prompt: |
       For a real symmetric matrix $A$, a real input vector $x$ has coefficient $c$ along a length-one eigenvector with eigenvalue $m$ in a perpendicular eigenvector basis. That direction contributes $m$ times a function of $c$ to the quadratic form $x^\top Ax$. What factor multiplies $m$? Use ^ for powers or * for multiplication.
-    accept:
-      ["c^2", "c*c", "c²", "c c", "(c)^2", "(c*c)", "c**2", "c squared", "(c^2)", "(c**2)", "(c²)"]
-    regex: '^\s*(?:c\s*(?:\^|\*\*)\s*2|\(\s*c\s*\)\s*(?:\^|\*\*)\s*2|c\s*(?:\*|·|×)\s*c|\(\s*c\s*(?:\*|·|×)\s*c\s*\))\s*$'
+    accept: ["c^2", "c*c", "(c)^2", "(c*c)", "c**2", "c squared", "(c^2)", "(c**2)"]
+    regex: '^\s*(?:c\s*(?:(?:\^|\*\*)\s*2|²|(?:\*|·|×)\s*c)|\(\s*c\s*(?:(?:\^|\*\*)\s*2|²|(?:\*|·|×)\s*c)\s*\)|\(\s*c\s*\)\s*(?:\^|\*\*)\s*2)\s*$'
     solution: "The multiplier is $c^2$. Each basis direction contributes one factor of $c$ from the input and another from the matrix output."
   - id: pd-recall-factor-define
     knowledge_point: pd-find-factor
@@ -596,16 +595,14 @@ exercises:
         "L.T",
         "(L^T)",
         "(L.T)",
-        "(Lᵀ)",
         "L^top",
         "L^\\top",
         "L⊤",
-        "Lᵀ",
         "L transpose",
         "transpose of L",
         "transpose(L)",
       ]
-    regex: '^\s*L\s*(?:\^\s*[Tt]|\.\s*[Tt]|\^\s*\\?top|\^\s*\{\s*\\?top\s*\}|⊤|ᵀ)\s*$'
+    regex: '^\s*(?:L\s*(?:\^\s*T|\.\s*T|\^\s*\\?top|\^\s*\{\s*\\?top\s*\}|⊤|ᵀ)|\(\s*L\s*(?:\^\s*T|\.\s*T|\^\s*\\?top|\^\s*\{\s*\\?top\s*\}|⊤|ᵀ)\s*\))\s*$'
     solution: 'The second factor is $L^\top$, the transpose of the lower-triangular factor.'
   - id: pd-connect
     dimension: conceptual
