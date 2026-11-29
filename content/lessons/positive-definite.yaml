@@ -54,15 +54,7 @@ knowledge_points:
          $$0^2=0$$
 
       The square is never negative, so $B$ is positive semidefinite. The last input scores zero even though the weights changed, so $B$ fails the positive definite test. The prediction on this document can't tell apart the two sets of weights.
-    problems:
-      [
-        pd-form-basics,
-        pd-form-self,
-        pd-form-compute,
-        pd-form-axis-error,
-        pd-form-witness,
-        pd-review-symmetry,
-      ]
+    problems: [pd-form-basics, pd-form-self, pd-form-compute, pd-form-witness, pd-review-symmetry]
   - id: pd-check-eigenvalues
     key_prereqs: [eigen-svd]
     title: Check the signs of eigenvalues
