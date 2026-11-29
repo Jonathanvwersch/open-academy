@@ -502,7 +502,7 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, math, implementation],
       prereqs: [{ id: q-learning }, { id: imitation-learning }],
-      encompassings: [{ id: q-learning, weight: 0.12 }, { id: imitation-learning, weight: 0.10 }],
+      encompassings: [{ id: q-learning, weight: 0.12 }, { id: imitation-learning, weight: 0.01 }],
       objectives:
         [
           {
