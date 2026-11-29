@@ -78,6 +78,10 @@ knowledge_points:
       3. **Find the gradient.** Multiply the loss slope by the prediction's slope for each weight to get $(1\cdot3,1\cdot4)=(3,4)$.
       4. **Find its length.** The gradient has length $\sqrt{3^2+4^2}=5$.
       5. **Clip to the cap.** Scale both entries by $1/5$ to get $(3/5,4/5)$.
+
+      $$\left\|\left(\frac35,\frac45\right)\right\|=\sqrt{\left(\frac35\right)^2+\left(\frac45\right)^2}=1.$$
+
+      The clipped gradient reaches the cap exactly and still points in the original direction.
     problems:
       [
         lg-grad-basics,
