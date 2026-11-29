@@ -10,9 +10,9 @@ recap:
 where_this_fits: |
   ### What are eigenvectors and the SVD?
 
-  An eigenvector of a matrix is a direction that the matrix only stretches. A vector can get longer, shorter, reverse direction or shrink to zero. The singular value decomposition, or SVD, works for every matrix. In two dimensions, its three moves are a turn (sometimes with a mirror flip), a stretch along the axes and another turn.
+  An eigenvector of a square matrix is a nonzero vector whose output stays on the same line through the origin. Its eigenvalue is the multiplier that takes that vector to its output. The singular value decomposition, or SVD, instead works for any matrix and can use different input and output directions.
 
-  This is useful because a grid of numbers is hard to read, while a few stretches are easy to read. When some stretches are small, dropping them gives a close copy stored in fewer numbers. We'll measure how close it is by how much the outputs change. This helps compress matrices and makes updating trained language models cheaper.
+  The SVD tells us which input directions produce the biggest changes in the output. On a large matrix, we can store just the directions with the biggest stretches instead of storing every entry. We'll measure how close it is by how much the outputs change. This helps compress matrices and makes updating trained language models cheaper.
 knowledge_points:
   - id: eig-stretch-directions
     key_prereqs: [matrices, vectors]
@@ -356,7 +356,7 @@ knowledge_points:
     explain: |
       ### A matrix as a sum of pieces
 
-      If one stretch is much bigger than the other, most of what the matrix does happens along that direction. Can we keep just the big stretch and drop the rest?
+      What changes if we keep only the largest stretch?
 
       We split the matrix into one piece per singular value. A column $u_1$ times a row $v_1^\top$ is a $2\times2$ matrix. For an input $x$, the first piece acts in two moves:
       $$
@@ -379,7 +379,7 @@ knowledge_points:
 
       ### Low-rank approximation
 
-      The **rank** is the number of nonzero singular values. Keeping the biggest $k$ pieces gives a **low-rank approximation** $A_k$ of rank at most $k$. Its maximum output error over length-$1$ inputs is the largest discarded singular value, or zero if we kept all the nonzero ones. For the rank-1 copy $A_1=s_1u_1v_1^\top$, write a length-$1$ input as $x=c_1v_1+c_2v_2$. The coordinates and their lengths are:
+      Each nonzero singular value contributes one independent output direction. The number of those directions is the matrix's **rank**. Keeping the biggest $k$ pieces gives a **low-rank approximation** $A_k$ of rank at most $k$. We compare inputs of length $1$ because longer inputs can magnify the error. The maximum error on those inputs is the largest discarded singular value, or zero if we kept all the nonzero ones. For the rank-1 copy $A_1=s_1u_1v_1^\top$, write a length-$1$ input as $x=c_1v_1+c_2v_2$. The coordinates and their lengths are:
       $$
       \begin{aligned}
       c_1&=v_1^\top x &&\text{coordinate along }v_1\\

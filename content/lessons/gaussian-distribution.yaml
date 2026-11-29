@@ -14,7 +14,7 @@ where_this_fits: |
 
   A Gaussian, or normal, distribution describes values that can vary anywhere along a number line. Its density is a curve whose area over a range gives that range's probability. The Gaussian curve is a symmetric bell centred at the mean. Its standard deviation sets how wide the bell is.
 
-  A table lists a die's chances, but unrounded response times can vary continuously. A smooth curve helps us estimate how often a model takes unusually long to respond.
+  A die has six possible results. In contrast, the time a program takes to answer can fall anywhere between two clock readings. A smooth curve helps us estimate how often the program takes unusually long.
 knowledge_points:
   - id: gauss-centre-spread
     key_prereqs: [descriptive-statistics]
@@ -100,13 +100,13 @@ knowledge_points:
 
       A Gaussian's mean $\mu$ sets the centre and standard deviation $\sigma$ sets the spread. Near the peak, a narrow 0.1 ms interval has probability about $0.20\times0.1=0.02$. That 0.20 is the **density**, or probability per millisecond.
 
-      A probability density gives interval probability as the area under its curve over that interval. We can approximate the area by adding rectangles; as the widths shrink, the sum tends to the exact area, called the integral. The shaded area from 98 to 102 ms is about 68%. The thin ends far from the centre are called **tails**.
+      A probability density gives interval probability as the area under its curve over that interval. Divide the interval into thin strips and use one rectangle for each strip. As the strips get thinner, their total area approaches the exact area, called the integral. The shaded area from 98 to 102 ms is about 68%. The thin ends far from the centre are called **tails**.
 
       Total area is 1. Chances belong to intervals, and every real reading lands in some interval. An exact value has zero probability because it has zero width. A displayed 100 ms, rounded to the nearest millisecond, means a reading between 99.5 and 100.5 ms.
 
       ### Areas we can reuse
 
-      For a Gaussian, about 68%, 95% and 99.7% of the area lies within one, two and three standard deviations of the mean. A computer measures these areas once. Measuring in standard deviations makes the percentages the same for every centre and spread. Subtract and add to find the model's range endpoints:
+      For a Gaussian, about 68%, 95% and 99.7% of the area lies within one, two and three standard deviations of the mean. The percentages come from the Gaussian curve. Measuring the same number of standard deviations from the centre gives the same area for every Gaussian. Subtract and add to find the model's range endpoints:
       $$\begin{aligned}100-2&=98 &&\text{one standard deviation, lower}\\100+2&=102 &&\text{one, upper}\\100-2(2)&=96 &&\text{two, lower}\\100+2(2)&=104 &&\text{two, upper}\\100-3(2)&=94 &&\text{three, lower}\\100+3(2)&=106 &&\text{three, upper}\end{aligned}$$
 
       Be careful not to apply this rule to every distribution. The mean gives the centre and $\sigma$ gives spread, but these percentages follow from a Gaussian model. Other shapes can match those three percentages, so they alone cannot establish that the distribution is Gaussian.

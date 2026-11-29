@@ -5,9 +5,9 @@ objective: |
 where_this_fits: |
   ### What is probability?
 
-  Probability assigns a number between 0 and 1 to each event. An impossible event has probability 0 and a certain event has probability 1. The reverse need not hold: a continuous quantity can take a particular exact value even though that value has probability 0.
+  Probability assigns a number between 0 and 1 to each event. An impossible event has probability 0 and a certain event has probability 1. A probability of 0 does not always mean impossible. For a quantity that can vary smoothly, such as a download time, a range of times can have positive probability even though any one exact time has probability 0.
 
-  Before a house sells, we don't know how many offers it will get or whether it will sell above asking. Probability helps us quantify that uncertainty, summarize offer counts with an average and revise our predictions when we learn something new.
+  Before a house sells, we don't know how many offers it will get or whether it will sell above asking. A prediction program can put a number on that uncertainty and update its prediction when it learns how many offers came in.
 knowledge_points:
   - id: pb-events
     key_prereqs: []
@@ -19,7 +19,7 @@ knowledge_points:
     explain: |
       ### Six faces of a die
 
-      Let's start with something simpler than a house sale. Picture one roll of a fair six-sided die, one of a pair of dice. There are six possible results, which we call **outcomes**, and because the die is fair, each one is equally likely.
+      Let's start with something simpler than a house sale. Picture one roll of a fair six-sided die. There are six possible results, which we call **outcomes**, and because the die is fair, each one is equally likely.
 
       Suppose we care about rolling at least 5. In the picture, two of the six faces, 5 and 6, count, and the other four don't. So we'd expect to roll at least 5 on about two out of every six rolls.
 
@@ -65,7 +65,7 @@ knowledge_points:
 
       ### Counting past cases
 
-      The **relative frequency** of an event is the fraction of observed cases that were in it. We can use it to estimate a probability even when we cannot list equally likely outcomes, as with house sales. The past sales must represent the sales we want to predict. With more independent draws from the same distribution, the fraction converges to the true probability, though a single new case can take it farther away.
+      The **relative frequency** of an event is the fraction of observed cases that were in it. We can use it to estimate a probability even when we cannot list equally likely outcomes, as with house sales. Past sales should be similar to the sales we want to predict. If we collect more cases under the same conditions and one case doesn't affect another, the fraction tends toward the true probability. A single new case can still move the fraction farther from that value.
 
       Be careful not to read a probability as a promise about a few tries. A chance of $\frac13$ doesn't mean that exactly two of every six rolls will be at least 5. Six rolls might give none, or four. Only over many rolls does the fraction settle near $\frac13$.
     worked: |
@@ -74,7 +74,7 @@ knowledge_points:
       1. **Name the event.** Giving the event a letter keeps the working short.
          $$A=\text{the sale is above asking}$$
 
-      2. **Divide the sales in the event by all the sales.** The frequency of $A$ is our estimate of its probability, so we write $\approx$, which means "about".
+      2. **Divide the sales in the event by all the sales.** The relative frequency of $A$ is our estimate of its probability, so we write $\approx$, which means "about".
          $$P(A)\approx\frac{9}{20}=0.45$$
 
       3. **Subtract from 1 for the complement.** Every sale was either above asking or not, so the two probabilities add up to 1.
@@ -101,7 +101,7 @@ knowledge_points:
     explain: |
       ### From outcomes to numbers
 
-      A real-valued **random variable** $X$ is a function that assigns a real number to each possible outcome. The outcome is uncertain; the rule that assigns its number is fixed. For a house sale, the rule might be to count how many offers the house got.
+      A **random variable** $X$ is a rule that assigns a number to each possible outcome. We don't know which outcome will happen, but the rule gives the same number whenever that outcome occurs. For a house sale, the rule might be to count how many offers the house got.
 
       Let's picture it with a game spinner. It has four equal sectors but only three labels, because 0 points is printed on two sectors, and 1 point and 2 points on one each. Each spin is equally likely to stop in any sector. On the left of the picture is the spinner, and on the right is a bar for each number of points, as tall as its chance.
 
@@ -135,9 +135,9 @@ knowledge_points:
 
       ### Random variables and distributions
 
-      The **distribution** of $X$ gives the probabilities that $X$ lies in sets of values. The spinner's $X$ assigns a point total to each sector. Since there are only finitely many point totals, we can list their probabilities in a table. One entry is $P(X=1)$, read "the probability that $X$ equals 1", which here is $\frac14$. For a continuous quantity, a distribution instead gives chances for ranges, as we'll see with the Gaussian.
+      The **distribution** of $X$ gives the probability that its value meets a condition, such as having at least two offers. The spinner's $X$ assigns a point total to each sector. Since there are only finitely many point totals, we can list their probabilities in a table. One entry is $P(X=1)$, read "the probability that $X$ equals 1", which here is $\frac14$. For a continuous quantity, a distribution instead gives chances for ranges, as we'll see with the Gaussian.
 
-      Every spin gives exactly one value, so the probabilities in this table are each between 0 and 1, and they add up to 1:
+      Each entry is a probability, so it is between 0 and 1. The entries add to 1 because every spin lands in exactly one row of the table.
 
       $$\begin{aligned}P(X=0)+P(X=1)+P(X=2)&=\frac12+\frac14+\frac14 &&\text{insert each chance}\\&=1 &&\text{check their sum}\end{aligned}$$
 
@@ -150,7 +150,7 @@ knowledge_points:
     worked: |
       Let's estimate the distribution of the number of offers a house gets, from the same 20 past sales. Of those sales, 4 got no offers, 6 got 1 offer, 8 got 2 offers and 2 got 3 offers. Let $X$ be the number of offers a sale gets.
 
-      1. **Divide the count for 0 offers by all 20 sales.** As in the last step, the frequency of a value is our estimate of its probability.
+      1. **Divide the count for 0 offers by all 20 sales.** As in the last step, the relative frequency of a value is our estimate of its probability.
          $$P(X=0)\approx\frac{4}{20}=0.2$$
 
       2. **Do the same for 1, 2 and 3 offers.** Dividing $6$, $8$ and $2$ by $20$ gives the other three entries.

@@ -12,9 +12,9 @@ where_this_fits: |
 
   Information theory measures surprise, meaning how unexpected an outcome is given its probability.
 
-  A weather app uses a model to calculate probabilities for sunny, cloudy and rainy. We call these answers classes and the model a classifier. But are its probabilities good? Accuracy is the fraction of correct picks but ignores confidence, how strongly a pick is favoured.
+  A weather app uses a prediction rule to give probabilities for three weather labels: sunny, cloudy and rainy. The most probable label is its pick. Accuracy counts how often that pick is right, but misses whether the app said 51% or 99%.
 
-  We'll compare forecasts with actual probabilities describing how often each weather happens over many days. We'll compute entropy, the average surprise from actual probabilities, and cross-entropy, which weights forecast surprises by actual probabilities. Cross-entropy scores errors as a loss. We train the model by changing its calculation to lower this loss. The difference from entropy, KL divergence, measures the extra surprise from wrong forecasts.
+  Entropy averages the surprise of each outcome using its actual probability. Cross-entropy scores surprise using the forecast probabilities, but still averages by how often each outcome occurs. That score is a loss: lower means a better forecast. KL divergence measures the extra surprise over the entropy.
 knowledge_points:
   - id: it-surprise
     key_prereqs: [derivatives, probability-basics]
@@ -49,7 +49,7 @@ knowledge_points:
       </g></svg>
       ```
 
-      ### Doubling from 1
+      ### Measure surprise with a base-two logarithm
 
       A base-two logarithm, written $\log_2 x$, counts doublings from 1 to $x$. Three doublings give 2, then 4, then 8, so $\log_2 8=3$. For numbers between 2 and 4, the logarithm lies between 1 and 2. A calculator can evaluate these fractional logarithms.
 
@@ -192,7 +192,7 @@ knowledge_points:
 
       Here $p_1,q_1$ are the actual and forecast probabilities of sun. The subscript 2 refers to cloud, and the dots include the remaining outcomes with positive actual probability. An outcome with $p_i=0$ contributes zero. For example, a forecast for snow never enters the average if it never snows.
 
-      ### Zero predictions
+      ### What if the forecast assigns zero probability?
 
       A zero forecast probability for an outcome with positive actual probability gives infinite cross-entropy. If that outcome occurs, its per-example log loss is infinite too.
     worked: |
@@ -273,7 +273,7 @@ knowledge_points:
 
       At zero the tails term is infinite. Think of forecasts getting arbitrarily close to zero, giving ever larger surprises:
       $$\begin{aligned}H(b,a)&=\infty &&\text{tails has infinite loss}\\\mathrm{KL}(b\Vert a)&=\infty-1=\infty &&\text{subtract the fair coin's entropy}\end{aligned}$$
-      Positive forecasts avoid this problem.
+      Giving positive probability to every outcome that can occur avoids infinite cross-entropy.
     problems: [it-kl-basics, it-kl-why, it-kl-fixed, it-kl-template, it-kl-direction, it-kl-robot]
 final: it-explain-classification
 summary: |
@@ -282,4 +282,4 @@ summary: |
   - A labelled example has loss $\log_2(1/q_{\text{actual}})$. Averaging gives cross-entropy, which scores confidence as well as correctness.
   - KL is $\mathrm{KL}(p\Vert q)=H(p,q)-H(p)$. Swapping actual and forecast probabilities can change it. With fixed actual probabilities, lower cross-entropy lowers KL.
 
-  **Next:** A later lesson calculates class probabilities for classification.
+  **Next:** A later lesson shows how to build a model that predicts a probability for each label.

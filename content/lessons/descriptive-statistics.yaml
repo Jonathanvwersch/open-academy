@@ -8,11 +8,11 @@ recap:
 where_this_fits: |
   ### What are the mean, variance and confidence intervals?
 
-  The mean is the average of a set of results, variance measures how spread out they are, and a confidence interval is a range made by a procedure designed to capture the long-run value a specified fraction of the time.
+  The mean is the average of a set of results, and variance measures their spread. A confidence interval is a range calculated from the sample. The method is designed so that most such ranges contain the value we want to estimate.
 
-  The **long-run average** is the average we'd get over endless trials. We never see it, so we estimate it from our trials. The **long-run success chance** is the fraction succeeding over endless trials.
+  The **long-run average** is the expected value from probability: the average we'd get if we could repeat the experiment indefinitely. The **long-run success chance** is the fraction succeeding over endless trials.
 
-  An updated code assistant passes the tests on 9 of 10 programming tasks, against 7 of 10 before. Is it better or lucky? We'll start with response times, then apply the same ideas to success rates.
+  An updated code assistant produces solutions that pass automated checks on 9 of 10 programming tasks, up from 7 of 10 before. Is the update better, or was it lucky? We'll start with response times, then use the same reasoning for success rates.
 knowledge_points:
   - id: ds-centre-spread
     key_prereqs: []
@@ -51,7 +51,7 @@ knowledge_points:
       </g></svg>
       ```
 
-      Adding signed deviations gives zero even when results differ. Squaring them prevents that cancellation. **Sample variance**, written $s^2$, estimates the spread of individual results using these squared distances:
+      The deviations above and below the sample mean cancel when we add them, even when the results differ. Squaring them prevents that cancellation. **Sample variance**, written $s^2$, estimates the spread of individual results using these squared distances:
 
       $$s^2=\frac{(x_1-\bar x)^2+\cdots+(x_n-\bar x)^2}{n-1}.$$
 
@@ -104,7 +104,7 @@ knowledge_points:
 
       Imagine running a 25-task experiment five separate times. We call each run's group of tasks a **batch**, with its own average.
 
-      The **standard error**, or **SE**, is the standard deviation of an estimator's sampling distribution: the spread of its possible estimates across repeated samples of the same size. We made up these averages to match the rule below. Repeating with 100-task batches puts their averages closer together.
+      The **standard error**, or **SE**, is the standard deviation of the estimates we'd get by repeating the experiment with the same sample size. The dots show possible averages from such repeats. Repeating with 100-task batches puts their averages closer together.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 250" aria-label="Illustrative batch averages on one shared time axis. Dots stack vertically where averages tie, so height only separates tied dots. Five averages for batches of 25 are 3.6, 3.6, 4, 4.4, 4.4 seconds. Five for batches of 100 are 3.8, 3.8, 4, 4.2, 4.2 seconds. Applying step 1 to the five averages in each row gives sample standard deviations of 0.4 and 0.2 seconds. Individual-time standard deviation is held at 2 seconds.">
@@ -121,11 +121,11 @@ knowledge_points:
 
       ### More trials reduce uncertainty
 
-      A slow and a fast task pull their batch average in opposite directions, so their effects partly cancel. Four times as many tasks only halves the standard error. We won't prove this square-root rule here:
+      Independent tasks can pull their average in opposite directions. The resulting spread follows this square-root rule.
 
       $$\mathrm{SE}(\bar x)=\frac{\mathrm{SD}(X)}{\sqrt n},\qquad \text{estimated SE}=\frac{s}{\sqrt n}.$$
 
-      We read $\mathrm{SE}(\bar x)$ as "the standard error of $\bar x$". Here $n$ counts independent trials drawn from the same distribution, and $X$ is one trial's result. We usually don't know its standard deviation $\mathrm{SD}(X)$, so we estimate it with the sample standard deviation $s$.
+      We read $\mathrm{SE}(\bar x)$ as "the standard error of $\bar x$". Quadrupling $n$ doubles $\sqrt n$ and halves the standard error. Here $n$ counts independent trials drawn from the same distribution, and $X$ is one trial's result. We usually don't know its standard deviation $\mathrm{SD}(X)$, so we estimate it with the sample standard deviation $s$.
 
       ### A range for the long-run average
 

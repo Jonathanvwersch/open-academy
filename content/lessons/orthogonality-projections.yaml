@@ -10,7 +10,7 @@ where_this_fits: |
 
   A projection finds the point on a line, or on a flat plane, that is closest to a given vector. It splits the vector into a part along the line and a leftover at right angles to it.
 
-  Why do we need it? Say we measure three points and want a line through them. Measurements are noisy, so often no line fits exactly. In the rank lesson, we saw that $Ax=b$ has a solution only when $b$ is in the column space of $A$, the span of its columns. Projecting $b$ onto that space gives the closest point, and the $x$ that reaches it gives the best line. This is called least squares. The same right angles give matrices whose inverse is their transpose.
+  A prediction line often misses some of the observed points. Least squares chooses a line that minimises the sum of squared prediction errors. We can find it by projecting the vector of observations onto the set of possible predictions. We'll also see how right angles between a matrix's columns help us find its inverse.
 knowledge_points:
   - id: orth-line-projection
     key_prereqs: [dot-product, vectors]
@@ -282,7 +282,7 @@ knowledge_points:
       - orthp-robot-frame
   - id: orth-least-squares
     key_prereqs: [inverses-linear-systems, matrices, rank-span]
-    title: "Find the line closest to three points"
+    title: "Fit a line by squaring prediction errors"
     tldr: |
       - Measured points often do not all lie on one straight line.
       - Least squares chooses the line with the smallest sum of squared vertical errors.
@@ -291,7 +291,7 @@ knowledge_points:
     explain: |
       ### Three points and no exact line
 
-      Suppose we measure at the times $t=-1$, $0$ and $1$ and get $y=1$, $3$ and $2$. We'd like a straight line $y=c+mt$ through all three points, where $c$ is its height at $t=0$ and $m$ is its slope, the change in its height when $t$ goes up by $1$. Each point gives one equation:
+      Suppose a program records delays of $1$, $3$ and $2$ milliseconds at times $t=-1$, $0$ and $1$. Here $t=0$ is the middle observation time. We'd like a straight line $y=c+mt$ through all three points, where $c$ is its height at $t=0$ and $m$ is its slope, the change in its height when $t$ goes up by $1$. Each point gives one equation:
 
       $$\begin{bmatrix}1&-1\\1&0\\1&1\end{bmatrix}\begin{bmatrix}c\\m\end{bmatrix}=\begin{bmatrix}1\\3\\2\end{bmatrix}.$$
 
@@ -317,7 +317,7 @@ knowledge_points:
       A^\top A\hat x&=A^\top b &&\text{move one term across}
       \end{aligned}
       $$
-      These are the **normal equations**; normal means perpendicular.
+      These are the **normal equations**. Here normal means perpendicular to every column of $A$.
 
       ### What the closest point makes smallest
 
@@ -416,7 +416,7 @@ knowledge_points:
 
       At the best fit, the error is perpendicular to the plane of predictions. Moving anywhere else in the plane adds a leg to that right triangle, making the total error longer. So only one prediction vector is closest. Will just one line give those heights? That depends on whether two choices of $c$ and $m$ can give the same predictions. As we saw in Rank and Span, only one choice can give them when the columns of $A$ are independent. This means the rank equals the number of columns.
 
-      Imagine a service logs response times $1$, $3$ and $2$ for three requests at the same time, $t=1$. Our line predicts the same response time for all three. We will find that prediction first and then see which lines give it.
+      What if all three delays of $1$, $3$ and $2$ were recorded at the same time, $t=1$? Our line predicts the same response time for all three. We will find that prediction first and then see which lines give it.
 
       1. **Write the new matrix.** Each row is $(1,1)$ because the line predicts $c+m$ at $t=1$. Both columns are the same, so there is just one independent column.
          $$A=\begin{bmatrix}1&1\\1&1\\1&1\end{bmatrix}$$

@@ -10,7 +10,7 @@ where_this_fits: |
 
   The dot product is a way of multiplying two vectors that gives a single number. You multiply the matching components and add the results up.
 
-  It's useful because so much of machine learning is adding up weighted inputs. A model that predicts a house's price multiplies each measurement by its own weight and adds the results, and that total is a dot product. The same number also tells us how closely two vectors point the same way, which helps compare documents by their feature vectors.
+  A program can predict a house's price by multiplying each measurement by its price per unit and adding the results. The dot product also helps compare directions. A search program can use that idea to compare word counts in a search phrase and a document.
 knowledge_points:
   - id: dot-weighted-total
     key_prereqs: [vectors]
@@ -137,8 +137,8 @@ knowledge_points:
     title: "How the dot product measures direction"
     tldr: |
       - A vector's shadow shows how far it points along another vector's line.
-      - Count it as negative when it points backwards.
-      - Multiplying this signed distance by the other vector's length gives the dot product.
+      - Count the shadow's length as negative if the shadow points opposite to the line's chosen direction.
+      - Multiply that signed length by the length of the vector that gives the line its direction.
       - The result is positive below a right angle, zero at one and negative beyond it.
     explain: |
       ### A vector that points right
@@ -221,7 +221,7 @@ knowledge_points:
 
       So the dot product is positive below a right angle, zero when the vectors are **perpendicular**, meaning at a right angle, and negative beyond it.
 
-      Be careful not to read a bigger dot product as vectors that agree more. Compare:
+      A bigger dot product does not necessarily mean the two directions are closer together. Compare:
       $$
       \begin{aligned}
       (3,4)\cdot(1,0)&=3 &&\text{the first vector points mostly up}\\
@@ -317,7 +317,7 @@ knowledge_points:
 
       ### Shrinking vectors to length 1
 
-      A vector of length 1 is called a **unit vector**. We shrink a non-zero vector to one, without turning it, by dividing each component by its length. In the left panel, the lengths are 5 and 4. Keep the fractions visible to see why both lengths divide the dot product:
+      A vector of length 1 is called a **unit vector**. We divide each component of a nonzero vector by its length. This makes its length one without changing its direction. In the left panel, the lengths are 5 and 4. Keep the fractions visible to see why both lengths divide the dot product:
       $$
       \begin{aligned}
       (3,4)/5&=(0.6,0.8) &&\text{make the first length }1\\
@@ -337,7 +337,7 @@ knowledge_points:
 
       $$a\cdot b=\|a\|\,\|b\|\cos\theta.$$
 
-      A search system can compare vectors of word counts for a query and a document. A score near 1 means the counts have nearly the same proportions.
+      A search program can count the same words in a typed search and in a document. If both lists have about the same proportions of those words, their vectors point nearly the same way and the score is near 1.
 
       ### Limitations
 
