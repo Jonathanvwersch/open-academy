@@ -1,43 +1,76 @@
 # Open Academy
 
-Open Academy is a self-hosted learning app where you use AI to create courses on whatever you want to learn. You ask an AI coding agent such as Claude Code or Codex for a course, and it plans the topics and writes the lessons and questions. It can start from scratch or from your own notes and textbooks.
+Open Academy is an engine for building adaptive courses in the style of [Math Academy](https://www.mathacademy.com). It is heavily based on Math Academy's methods, which are described in their [pedagogy page](https://www.mathacademy.com/pedagogy) and in the book _The Math Academy Way_, and it works for any subject.
 
-It's heavily based on [Math Academy](https://www.mathacademy.com), but it works for any subject. You learn a topic in a short lesson, then answer a few questions on it. After that, the app brings it back for review every so often so you don't forget it. Math Academy's [pedagogy page](https://www.mathacademy.com/pedagogy) explains the ideas behind this.
+You describe a subject as a graph of topics and write the lessons and questions in YAML. The engine decides what each learner should study today, grades their answers, and schedules reviews so they keep what they learned. You can build your own web app, mobile app or CLI on top of it.
 
-This repo comes with example courses in maths and AI, so you can try it straight away.
-
-There's a demo at [open-academy-demo.vercel.app](https://open-academy-demo.vercel.app).
+The repo also includes a sample web app, a sample API and a full AI course, so you can see the whole thing working. There's a demo at [open-academy-demo.vercel.app](https://open-academy-demo.vercel.app).
 
 ![The Home page](docs/images/home.png)
 
-## How it works
+## How the engine works
 
-A subject is a set of topics, and each topic lists the topics you need first. A course is a path through those topics, grouped into units.
+**Knowledge graph.** Each topic lists the topics it needs first. A topic unlocks only when every topic below it in the graph is done, all the way down. Topics also record which earlier topics they practise implicitly, with a weight for each.
 
-The first time you start a course, you can take a short placement check or start from the beginning. Topics you place out of count as done.
+**Placement.** A new learner can take a short diagnostic. Topics they show they know count as done, and the topics those depend on get credit too. If a placed topic later turns out to be shaky, the engine takes the credit back and sends the learner to the lesson.
 
-Each lesson is a few short steps. Every step has a worked example and a question or two, and the lesson ends with a quiz. Pass the quiz and the topic is done. After that it comes back for review on a spaced schedule ([FSRS](https://github.com/open-spaced-repetition/ts-fsrs)), and if you fail a review the lesson opens up again.
+**Lessons.** A lesson is a few short steps. Each step has an explanation, a worked example and questions. A learner who fails a step twice gets a review of that step's key prerequisites before trying again.
 
-Every day, Home picks your reviews and next lessons to fit the time you said you have. Reviews come first, then up to two new topics. You can also open any unlocked topic yourself whenever you like.
+**Reviews.** Every completed topic gets review cards scheduled with [FSRS](https://github.com/open-spaced-repetition/ts-fsrs). When a learner passes a review of an advanced topic, the simpler topics it uses get partial review credit as well (Math Academy calls this FIRe). This keeps the number of reviews manageable as a course grows.
 
-If you add an OpenAI API key, there's a tutor next to every lesson. It can see the question you're on and the answer key, so it can explain things and give hints. It doesn't do the marking. Answers are graded by code.
+**Mastery.** Finishing a topic gives baseline mastery. Full mastery comes later, once every review card for that topic has built up months of memory.
 
-![A course page](docs/images/course.png)
+**Daily plan.** Each day the engine picks reviews, new lessons, mixed quizzes and multistep problems to fit the learner's study time. It teaches core topics before supplemental ones, spreads new topics across subjects, and keeps easily confused topics apart.
 
-## The example courses
+**XP and streaks.** Activities earn XP based on their planned time and score, with a bonus for a perfect score and a penalty for rushing through wrong answers.
+
+**Simulator.** A built-in learner simulator runs whole courses with different kinds of learners and checks the schedule for problems. Every engine change is compared against it.
+
+[How the engine works](packages/engine/HOW-IT-WORKS.md) covers every rule in detail and says which come from Math Academy and which numbers are our own.
+
+## Using the engine
+
+The engine lives in [`packages/engine`](packages/engine) as `@open-academy/engine`. It has no database, web server or AI provider built in. Your app supplies storage by implementing one store interface, and can supply a grader for written answers.
+
+```js
+import { createEngine, memoryStore, parseCourses } from '@open-academy/engine';
+
+const engine = createEngine({ content: async () => parseCourses(files), store: memoryStore() });
+const learner = engine.learner({
+  id: 'learner-1',
+  timeZone: 'UTC',
+  now: () => new Date(),
+  random: Math.random,
+});
+
+const today = await learner.today();
+```
+
+The [engine README](packages/engine/README.md) lists the entry points, the store and grading hooks, and the `academy` CLI.
+
+## What's included
+
+| Path              | What's there                                                                     |
+| ----------------- | -------------------------------------------------------------------------------- |
+| `packages/engine` | The engine, the `academy` CLI and the learner simulator                          |
+| `apps/api`        | A sample API: sign-in, PostgreSQL storage, AI grading and the tutor              |
+| `apps/web`        | A sample React app built on that API                                             |
+| `content`         | A full AI course pack, from the maths through to LLMs and reinforcement learning |
+| `labs`            | Starter code and tests for the course's programming projects                     |
+| `packages/shared` | Small helpers shared by the two apps                                             |
+
+The sample app adds an optional AI tutor next to every lesson if you set an OpenAI API key. The tutor can see the question and the answer key, so it can explain and give hints. Grading is done by code.
+
+### The AI course
 
 ```text
 Mathematics   Mathematics for Machine Learning
 AI            ML Foundations → Deep Learning → Transformers and LLMs → LLM Inference → Reinforcement Learning
 ```
 
-Most topics have lessons. The few that don't yet show "Lessons coming soon".
+Most topics have lessons. The rest show "Lessons coming soon" until they're written.
 
-Courses are never locked as a whole. A topic opens as soon as the topics it needs are done, even when they belong to a different course. Each course page lists the courses it builds on and how much of each you've finished.
-
-Courses within a subject are taught in order. When you have more than one subject, Home spreads new topics across them so that one subject doesn't take all your time. The Focus buttons on Home let you stick to a single subject.
-
-Up next shows the topics you'll learn, in order, with rough dates. Finish dates are estimates based on how much XP you've been earning lately.
+![A course page](docs/images/course.png)
 
 ## Run it locally
 
@@ -50,11 +83,11 @@ pnpm bootstrap
 pnpm dev
 ```
 
-Then open http://localhost:5173. The example courses load by default. To turn on the tutor, set `OPENAI_API_KEY` in your environment.
+Then open http://localhost:5173. The AI course loads by default. To turn on the tutor, set `OPENAI_API_KEY` in your environment.
 
 ![A lesson](docs/images/lesson.png)
 
-## Make your own course
+## Write your own course
 
 A course pack is a folder of YAML files holding topics, lessons, questions and courses. The `academy` CLI creates a pack and checks it for mistakes.
 
@@ -79,18 +112,6 @@ Your source files stay on your machine and aren't committed. [Writing your first
 - **Your own server:** `docker compose -f deploy/docker-compose.yml up -d`
 
 [Self-hosting](docs/self-hosting.md) covers both. Each instance is for one learner and is protected by a password you choose (`ACADEMY_PASSWORD`). There's also a [public demo mode](docs/self-hosting.md#public-demo) like the one above, where each visitor gets temporary progress.
-
-## Project layout
-
-| Path                                 | What's there                                                     |
-| ------------------------------------ | ---------------------------------------------------------------- |
-| `apps/web`                           | The React app                                                    |
-| `apps/api`                           | The HTTP API, PostgreSQL persistence, content loading and tutor  |
-| `packages/engine/src/cli`            | The `academy` authoring and memory-simulation CLI                |
-| `packages/engine/src/simulator`      | The learner simulator and its audit rules                        |
-| `packages/engine`, `packages/shared` | The learning engine, API types, and shared helpers               |
-| `content`                            | The example course pack (maths and AI)                           |
-| `labs`                               | Starter code and tests for the programming projects in that pack |
 
 [Architecture](docs/architecture.md) and [Content format](docs/CONTENT_FORMAT.md) go into more detail.
 
