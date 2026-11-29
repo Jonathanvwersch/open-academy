@@ -1208,9 +1208,11 @@ terms:
   label: Behaviour cloning
   match:
   - \bbehaviou?r(?:al)?[ -]cloning\b
+  - \bbehaviou?r cloning\b
   introduced_by:
   - what-is-ml
   - imitation-learning
+  - offline-rl
 - id: state-distribution-shift
   label: State distribution shift
   match:
@@ -1541,3 +1543,52 @@ terms:
   - \bdense (?:retrieval|retrievers?)\b
   introduced_by:
   - retrieval-augmented-generation
+- id: behaviour-policy
+  label: Behaviour policy
+  match:
+  - \bbehaviou?r policy\b
+  introduced_by:
+  - offline-rl
+- id: distribution-shift
+  label: Distribution shift
+  match:
+  - \bdistribution shifts?\b
+  introduced_by:
+  - generalization
+  - offline-rl
+- id: offline-policy-constraint
+  label: Policy constraint
+  match:
+  - \bpolicy constraints?\b
+  introduced_by:
+  - offline-rl
+- id: batch-constrained-q-learning
+  label: Batch-constrained Q-learning (BCQ)
+  match:
+  - \bbatch-constrained Q-learning\b
+  introduced_by:
+  - offline-rl
+- id: conservative-q-learning
+  label: Conservative Q-learning (CQL)
+  match:
+  - \bconservative Q-learning\b
+  introduced_by:
+  - offline-rl
+- id: bootstrapping-error-accumulation-reduction
+  label: Bootstrapping Error Accumulation Reduction (BEAR)
+  match:
+  - \bbootstrapping error accumulation reduction\b
+  introduced_by:
+  - offline-rl
+- id: off-policy-evaluation
+  label: Off-policy evaluation
+  match:
+  - \boff-policy evaluation\b
+  introduced_by:
+  - offline-rl
+- id: importance-sampling
+  label: Importance sampling
+  match:
+  - \bimportance[- ]sampling\b
+  introduced_by:
+  - offline-rl
