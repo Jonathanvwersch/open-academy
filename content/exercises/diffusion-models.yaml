@@ -1,0 +1,973 @@
+concept: diffusion-models
+exercises:
+  # --- Step 1: diff-forward-process ---
+  - id: diff-forward-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 2
+    prompt: What does one step of a diffusion model's forward process do to a data vector $x_{t-1}$?
+    options:
+      - id: a
+        text: It scales $x_{t-1}$ by $\sqrt{1-\beta_t}$ and adds standard Gaussian noise scaled by $\sqrt{\beta_t}$.
+        correct: true
+        feedback: Each step shrinks the previous vector and adds fresh Gaussian noise in a variance-preserving mix.
+      - id: b
+        text: It trains a neural network to compress $x_{t-1}$ into a shorter latent vector.
+        correct: false
+        feedback: The forward process is fixed with no learned weights and keeps the same vector size.
+      - id: c
+        text: It subtracts predicted noise from $x_{t-1}$ to recover a cleaner vector.
+        correct: false
+        feedback: Removing predicted noise is the reverse process, whereas the forward process adds noise.
+    solution: Each forward step applies $x_t = \sqrt{1-\beta_t}\, x_{t-1} + \sqrt{\beta_t}\, \epsilon_t$, shrinking the previous vector and adding fresh standard Gaussian noise.
+
+  - id: diff-forward-why
+    lesson_only: true
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 2
+    prompt: In the step-1 worked example with $\beta_1 = 0.36$, why did we multiply $x_0$ by $0.8$ and $\epsilon_1$ by $0.6$ instead of multiplying by $0.64$ and $0.36$?
+    options:
+      - id: a
+        text: Because scaling a random variable multiplies its variance by the square of the factor, so $0.8^2 + 0.6^2 = 1$.
+        correct: true
+        feedback: Using square roots makes the squared weights sum to $1$, which preserves unit variance.
+      - id: b
+        text: Because the two weights themselves must sum to $1.4$ for the mean to stay constant.
+        correct: false
+        feedback: The weights summing to $1.4$ is a side effect of taking square roots; the goal is keeping the sum of squared weights equal to $1$.
+      - id: c
+        text: Because $\beta_1$ is the standard deviation, so we take its square root to find the variance.
+        correct: false
+        feedback: $\beta_1$ is already the noise variance, so its square root $\sqrt{\beta_1}$ is the standard deviation that scales $\epsilon_1$.
+    solution: Scaling a random variable by $c$ multiplies its variance by $c^2$. Taking square roots gives $(\sqrt{1-\beta_1})^2 + (\sqrt{\beta_1})^2 = 0.64 + 0.36 = 1$.
+
+  - id: diff-forward-step-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    prompt: A single pixel brightness before step $t$ is $x_{t-1} = {{= x0}}$, the noise schedule value is $\beta_t = 0.36$, and the standard Gaussian noise draw is $\epsilon_t = {{= eps}}$. What is the noisy value $x_t$ after one forward diffusion step? Give an exact decimal.
+    params:
+      x0: { min: -2, max: 2, step: 0.5 }
+      eps: { min: -2, max: 2, step: 0.5 }
+    constraints:
+      - "x0 != 0"
+      - "eps != 0"
+      - "abs(0.8 * x0 + 0.6 * eps - x0) > 0.01"
+      - "abs(0.8 * x0 + 0.6 * eps - eps) > 0.01"
+      - "abs((0.8 * x0 + 0.6 * eps) - (0.64 * x0 + 0.36 * eps)) > 0.01"
+      - "abs((0.8 * x0 + 0.6 * eps) - (0.6 * x0 + 0.8 * eps)) > 0.01"
+    answer_expr: "0.8 * x0 + 0.6 * eps"
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer_expr: "0.64 * x0 + 0.36 * eps"
+        category: misapplied_technique
+        feedback: You used $1-\beta_t$ and $\beta_t$ directly instead of their square roots $\sqrt{1-\beta_t}=0.8$ and $\sqrt{\beta_t}=0.6$.
+      - answer_expr: "0.6 * x0 + 0.8 * eps"
+        category: misapplied_technique
+        feedback: You swapped the two weights. The signal $x_{t-1}$ gets $\sqrt{1-\beta_t}=0.8$ and the noise $\epsilon_t$ gets $\sqrt{\beta_t}=0.6$.
+    solution: With $\beta_t = 0.36$, $\sqrt{1-\beta_t} = 0.8$ and $\sqrt{\beta_t} = 0.6$, so $x_t = 0.8 \cdot ({{= x0}}) + 0.6 \cdot ({{= eps}}) = {{= 0.8 * x0 + 0.6 * eps}}$.
+
+  - id: diff-forward-variance
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    prompt: Suppose a random data feature $x_0$ has variance $4$, and a forward diffusion step uses noise schedule variance $\beta_1 = 0.25$ with independent standard Gaussian noise $\epsilon_1$ (variance $1$). What is the variance of $x_1 = \sqrt{1 - \beta_1}\, x_0 + \sqrt{\beta_1}\, \epsilon_1$?
+    answer: 3.25
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: 1
+        category: misapplied_technique
+        feedback: Unit variance is preserved only when $x_0$ starts with variance $1$; here $x_0$ starts with variance $4$.
+      - answer: 3
+        category: math_error
+        feedback: Remember to add the noise variance $\beta_1 \cdot 1 = 0.25$ to the scaled signal variance $(1-\beta_1) \cdot 4 = 3$.
+    solution: Scaling $x_0$ by $\sqrt{0.75}$ multiplies its variance by $0.75$, giving $0.75 \times 4 = 3$. Adding independent noise of variance $0.25$ gives $3 + 0.25 = 3.25$.
+
+  - id: diff-forward-code-read
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    prompt: What number does this plain Python forward-diffusion function print?
+    code: |
+      import math
+
+      def forward_step(x_prev, eps, beta_t):
+          keep = math.sqrt(1.0 - beta_t)
+          add = math.sqrt(beta_t)
+          return [keep * x + add * e for x, e in zip(x_prev, eps)]
+
+      out = forward_step([1.0, -0.5], [-0.5, 1.0], 0.36)
+      print(round(out[1], 2))
+    answer: 0.2
+    tolerance: { abs: 0.001 }
+    solution: With `beta_t = 0.36`, `keep = 0.8` and `add = 0.6`. The second entry (`out[1]`) is $0.8 \times (-0.5) + 0.6 \times 1.0 = -0.4 + 0.6 = 0.2$.
+
+  - id: diff-forward-mistake
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: A learner writes one forward diffusion step for a vector $x_{t-1}$ with noise schedule variance $0 < \beta_t < 1$ and standard Gaussian noise $\epsilon_t$ as $x_t = (1 - \beta_t)\, x_{t-1} + \beta_t\, \epsilon_t$. What goes wrong if $x_{t-1}$ starts with variance $1$?
+    options:
+      - id: a
+        text: The variance of $x_t$ shrinks below $1$ at every step because $(1-\beta_t)^2 + \beta_t^2 < 1$.
+        correct: true
+        feedback: Without square roots, the squared weights sum to $(1-\beta_t)^2 + \beta_t^2$, which is strictly less than $1$ for $0 < \beta_t < 1$.
+      - id: b
+        text: The variance of $x_t$ grows above $1$ at every step because $(1-\beta_t) + \beta_t > 1$.
+        correct: false
+        feedback: Actually $(1-\beta_t) + \beta_t = 1$, and squaring numbers between $0$ and $1$ makes them smaller, so the variance shrinks.
+      - id: c
+        text: The mean of $x_t$ shifts away from zero whenever $\epsilon_t$ has mean $0$.
+        correct: false
+        feedback: Scaling a zero-mean noise vector leaves its mean at $0$; the problem is that the variance shrinks instead of staying at $1$.
+    solution: For $0 < \beta_t < 1$, the variance becomes $(1-\beta_t)^2 \cdot 1 + \beta_t^2 \cdot 1 = 1 - 2\beta_t(1-\beta_t) < 1$, so the vector's variance collapses instead of staying variance-preserving.
+
+  # --- Step 2: diff-closed-form-jump ---
+  - id: diff-jump-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 2
+    prompt: Why is the closed-form forward formula $x_t = \sqrt{\bar\alpha_t}\, x_0 + \sqrt{1 - \bar\alpha_t}\, \epsilon$ so useful during diffusion training?
+    options:
+      - id: a
+        text: It lets us sample a noisy vector $x_t$ at any step $t$ directly from $x_0$ in one calculation.
+        correct: true
+        feedback: Jumping straight to $x_t$ avoids running $t$ sequential forward steps for every training example.
+      - id: b
+        text: It lets us generate a new image from pure noise $x_T$ in a single step without a neural network.
+        correct: false
+        feedback: The closed-form formula goes forward from clean data $x_0$ to noisy $x_t$; generating from $x_T$ still needs the learned reverse process.
+      - id: c
+        text: It removes the need for a noise schedule $\beta_1, \dots, \beta_T$.
+        correct: false
+        feedback: $\bar\alpha_t = (1 - \beta_1)(1 - \beta_2)\cdots(1 - \beta_t)$ is computed directly from the noise schedule.
+    solution: The closed-form marginal jumps straight from $x_0$ to any step $t$ with one Gaussian draw $\epsilon$, saving up to $T$ sequential steps per training example.
+
+  - id: diff-jump-why
+    lesson_only: true
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 2
+    prompt: In the step-2 worked example with $\beta_1 = 0.2$ and $\beta_2 = 0.2$, why was the total noise variance at step $2$ equal to $0.36$ instead of $\beta_1 + \beta_2 = 0.40$?
+    options:
+      - id: a
+        text: Because step 2 shrinks the noise added at step 1 by $\alpha_2 = 0.8$, so the combined noise variance is $0.8(0.2) + 0.2 = 0.36$.
+        correct: true
+        feedback: Each step scales down everything from earlier steps, including earlier noise, so the remaining signal is $\alpha_1\alpha_2 = 0.64$ and noise variance is $1 - 0.64 = 0.36$.
+      - id: b
+        text: Because the noise draws at step 1 and step 2 cancel each other out partly.
+        correct: false
+        feedback: Independent zero-mean noises add in variance; the reduction comes from step 2 scaling down $x_1$ by $\sqrt{\alpha_2}$.
+      - id: c
+        text: Because we always subtract $\beta_1 \beta_2$ from $1$ to get $\bar\alpha_2$.
+        correct: false
+        feedback: $\bar\alpha_2 = (1-\beta_1)(1-\beta_2) = 0.64$, so the noise variance is $1 - \bar\alpha_2 = 0.36$, whereas $1 - \beta_1\beta_2 = 0.96$.
+    solution: Step 2 scales $x_1$ (and its step-1 noise) by $\sqrt{\alpha_2}$, shrinking step-1 noise variance from $0.2$ to $0.8 \times 0.2 = 0.16$. Adding step-2 noise variance $0.2$ gives $0.36$.
+
+  - id: diff-jump-alpha-bar-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    prompt: A two-step diffusion noise schedule has variances $\beta_1 = {{= b1}}$ and $\beta_2 = {{= b2}}$. What is the cumulative signal product $\bar\alpha_2 = (1 - \beta_1)(1 - \beta_2)$? Give an exact decimal.
+    params:
+      b1: { min: 0.1, max: 0.4, step: 0.1 }
+      b2: { min: 0.1, max: 0.4, step: 0.1 }
+    constraints:
+      - "abs((1 - b1) * (1 - b2) - (1 - b1 - b2)) > 0.005"
+      - "abs((1 - b1) * (1 - b2) - (b1 * b2)) > 0.005"
+    answer_expr: "(1 - b1) * (1 - b2)"
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer_expr: "1 - b1 - b2"
+        category: misapplied_technique
+        feedback: "You subtracted $\\beta_1 + \\beta_2$ from $1$. Signal retention multiplies across steps: $\\bar\\alpha_2 = (1-\\beta_1)(1-\\beta_2)$."
+      - answer_expr: "b1 * b2"
+        category: misunderstood_definition
+        feedback: $\bar\alpha_2$ multiplies $\alpha_s = 1 - \beta_s$, rather than $\beta_s$ itself.
+    solution: Here $\alpha_1 = 1 - {{= b1}}$ and $\alpha_2 = 1 - {{= b2}}$, so $\bar\alpha_2 = \alpha_1 \alpha_2 = {{= (1 - b1) * (1 - b2)}}$.
+
+  - id: diff-jump-xt-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    prompt: For a single pixel value $x_0 = {{= x0}}$, suppose at step $t$ the cumulative signal product is $\bar\alpha_t = 0.64$ and the standard Gaussian noise draw is $\epsilon = {{= eps}}$. Using the closed-form jump $x_t = \sqrt{\bar\alpha_t}\, x_0 + \sqrt{1 - \bar\alpha_t}\, \epsilon$, what is $x_t$?
+    params:
+      x0: { min: -2, max: 2, step: 0.5 }
+      eps: { min: -2, max: 2, step: 0.5 }
+    constraints:
+      - "x0 != 0"
+      - "eps != 0"
+      - "abs(0.8 * x0 + 0.6 * eps - x0) > 0.01"
+      - "abs(0.8 * x0 + 0.6 * eps - eps) > 0.01"
+      - "abs((0.8 * x0 + 0.6 * eps) - (0.64 * x0 + 0.36 * eps)) > 0.01"
+    answer_expr: "0.8 * x0 + 0.6 * eps"
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer_expr: "0.64 * x0 + 0.36 * eps"
+        category: misapplied_technique
+        feedback: Remember to take square roots of $\bar\alpha_t = 0.64$ and $1 - \bar\alpha_t = 0.36$ to get $0.8$ and $0.6$.
+    solution: With $\bar\alpha_t = 0.64$, $\sqrt{\bar\alpha_t} = 0.8$ and $\sqrt{1-\bar\alpha_t} = 0.6$, giving $x_t = 0.8 \cdot ({{= x0}}) + 0.6 \cdot ({{= eps}}) = {{= 0.8 * x0 + 0.6 * eps}}$.
+
+  - id: diff-jump-code-complete
+    dimension: implementation
+    type: code_complete
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    prompt: Complete the plain Python loop that builds the list of cumulative products $\bar\alpha_1, \dots, \bar\alpha_T$ from a list `betas` of noise schedule variances.
+    code: |
+      def compute_alpha_bars(betas):
+          alpha_bars = []
+          running = 1.0
+          for beta_t in betas:
+              running = ____
+              alpha_bars.append(running)
+          return alpha_bars
+    accept:
+      - "running * (1.0 - beta_t)"
+      - "running * (1 - beta_t)"
+      - "(1.0 - beta_t) * running"
+      - "(1 - beta_t) * running"
+    solution: At each step, $\alpha_t = 1 - \beta_t$, and $\bar\alpha_t = \bar\alpha_{t-1} \cdot \alpha_t$, so we update `running = running * (1.0 - beta_t)`.
+
+  - id: diff-jump-large-t
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: Given a fixed clean pixel value $x_0 = 2.0$ and cumulative signal product $\bar\alpha_t = 0.36$ at step $t$, what is the standard deviation of the Gaussian distribution for $x_t$ given $x_0$?
+    answer: 0.8
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: 0.64
+        category: misunderstood_definition
+        feedback: $1 - \bar\alpha_t = 0.64$ is the variance; take its square root to find the standard deviation.
+      - answer: 0.6
+        category: misapplied_technique
+        feedback: $\sqrt{\bar\alpha_t} = 0.6$ scales the mean $x_0$; the standard deviation of $x_t$ given $x_0$ is $\sqrt{1 - \bar\alpha_t}$.
+    solution: Given $x_0$, $x_t = \sqrt{\bar\alpha_t}\, x_0 + \sqrt{1-\bar\alpha_t}\, \epsilon$ has variance $1 - \bar\alpha_t = 0.64$, so its standard deviation is $\sqrt{0.64} = 0.8$.
+
+  # --- Step 3: diff-noise-prediction ---
+  - id: diff-loss-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 2
+    prompt: In the simplified diffusion training objective $L_{\text{simple}} = \|\epsilon - \epsilon_\theta(x_t, t)\|^2$, what is the neural network $\epsilon_\theta$ trained to predict?
+    options:
+      - id: a
+        text: The standard Gaussian noise vector $\epsilon$ that was used to create $x_t$ from $x_0$.
+        correct: true
+        feedback: The network reads $(x_t, t)$ and outputs $\hat\epsilon$, scored by squared distance to the unscaled standard Gaussian noise $\epsilon$.
+      - id: b
+        text: The noise schedule variance $\beta_t$ used at step $t$.
+        correct: false
+        feedback: The schedule $\beta_t$ is fixed in advance and known from $t$.
+      - id: c
+        text: The scaled noise term $\sqrt{1-\bar\alpha_t}\,\epsilon$ so that its variance shrinks near $t = 1$.
+        correct: false
+        feedback: The target is the unscaled standard Gaussian vector $\epsilon$, which keeps unit variance at every step $t$.
+    solution: In Ho et al. (2020), the network $\epsilon_\theta(x_t, t)$ predicts the unit-variance standard Gaussian noise vector $\epsilon$ used in the closed-form forward jump.
+
+  - id: diff-loss-why
+    lesson_only: true
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 2
+    prompt: In the step-3 worked example, why did we divide $(x_2 - 0.6\,\hat\epsilon)$ by $0.8$ to estimate the clean vector $\hat x_0$?
+    options:
+      - id: a
+        text: Because the closed-form forward jump scaled $x_0$ by $\sqrt{\bar\alpha_2} = 0.8$, so dividing by $0.8$ reverses that scaling.
+        correct: true
+        feedback: Rearranging $x_2 = 0.8\, x_0 + 0.6\, \epsilon$ gives $x_0 = (x_2 - 0.6\,\epsilon)/0.8$.
+      - id: b
+        text: Because $0.8$ is the noise variance $\beta_2$ at step $2$.
+        correct: false
+        feedback: Here $0.8 = \sqrt{\bar\alpha_2}$ is the signal weight, whereas $\sqrt{1-\bar\alpha_2} = 0.6$ is the noise weight.
+      - id: c
+        text: Because dividing by $0.8$ guarantees that $L_{\text{simple}}$ equals $0$.
+        correct: false
+        feedback: $L_{\text{simple}}$ depends only on $\epsilon - \hat\epsilon$; dividing by $\sqrt{\bar\alpha_2}$ simply recovers the scale of $x_0$.
+    solution: From $x_t = \sqrt{\bar\alpha_t}\, x_0 + \sqrt{1-\bar\alpha_t}\, \epsilon$, subtracting the predicted noise term leaves $\sqrt{\bar\alpha_t}\, \hat x_0$, so we divide by $\sqrt{\bar\alpha_t} = 0.8$.
+
+  - id: diff-loss-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    prompt: For a 2-entry training example at step $t$, the true standard Gaussian noise vector is $\epsilon = ({{= e1}}, {{= e2}})$ and the network predicts $\hat\epsilon = ({{= p1}}, {{= p2}})$. What is the simplified diffusion loss $L_{\text{simple}} = \|\epsilon - \hat\epsilon\|^2$?
+    params:
+      e1: { min: -1, max: 1, step: 0.5 }
+      e2: { min: -1, max: 1, step: 0.5 }
+      p1: { min: -1, max: 1, step: 0.5 }
+      p2: { min: -1, max: 1, step: 0.5 }
+    constraints:
+      - "e1 != p1"
+      - "e2 != p2"
+      - "abs(((e1 - p1)^2 + (e2 - p2)^2) - (abs(e1 - p1) + abs(e2 - p2))) > 0.01"
+      - "abs(((e1 - p1)^2 + (e2 - p2)^2) - (((e1 - p1)^2 + (e2 - p2)^2) / 2)) > 0.01"
+    answer_expr: "(e1 - p1)^2 + (e2 - p2)^2"
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer_expr: "abs(e1 - p1) + abs(e2 - p2)"
+        category: misunderstood_definition
+        feedback: $L_{\text{simple}}$ uses squared differences, rather than absolute differences.
+      - answer_expr: "((e1 - p1)^2 + (e2 - p2)^2) / 2"
+        category: misapplied_technique
+        feedback: The squared Euclidean norm $\|\epsilon - \hat\epsilon\|^2$ sums the squared entry errors without dividing by $2$.
+    solution: "Compute each entry error, square both, and add them: $({{= e1}} - ({{= p1}}))^2 + ({{= e2}} - ({{= p2}}))^2 = {{= (e1 - p1)^2 + (e2 - p2)^2}}$."
+
+  - id: diff-x0-hat-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: At step $t$ with cumulative signal product $\bar\alpha_t = 0.64$, a single noisy pixel is $x_t = {{= xt}}$ and the network predicts noise $\hat\epsilon = {{= eh}}$. What is the implied clean pixel estimate $\hat x_0 = (x_t - \sqrt{1 - \bar\alpha_t}\,\hat\epsilon) / \sqrt{\bar\alpha_t}$?
+    params:
+      xt: { min: -1.2, max: 1.2, step: 0.4 }
+      eh: { min: -1.0, max: 1.0, step: 0.5 }
+    constraints:
+      - "xt != 0"
+      - "eh != 0"
+      - "abs((xt - 0.6 * eh) / 0.8 - (xt - 0.6 * eh)) > 0.01"
+      - "abs((xt - 0.6 * eh) / 0.8 - xt) > 0.01"
+    answer_expr: "(xt - 0.6 * eh) / 0.8"
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer_expr: "xt - 0.6 * eh"
+        category: math_error
+        feedback: After subtracting $\sqrt{1-\bar\alpha_t}\,\hat\epsilon = 0.6\,\hat\epsilon$, remember to divide by $\sqrt{\bar\alpha_t} = 0.8$.
+    solution: With $\sqrt{\bar\alpha_t} = 0.8$ and $\sqrt{1-\bar\alpha_t} = 0.6$, $\hat x_0 = ({{= xt}} - 0.6 \cdot ({{= eh}})) / 0.8 = {{= (xt - 0.6 * eh) / 0.8}}$.
+
+  - id: diff-loss-why-t
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: Why does a diffusion model's noise-prediction network $\epsilon_\theta(x_t, t)$ receive the step number $t$ as an input alongside the noisy vector $x_t$?
+    options:
+      - id: a
+        text: One network shares its weights across all $T$ steps and needs $t$ to know how much noise is present in $x_t$.
+        correct: true
+        feedback: The same noisy pattern means very different things at small $t$ versus large $t$, so $t$ tells the shared network the noise level.
+      - id: b
+        text: The network multiplies $x_t$ by $t$ inside the loss function to increase the weight on large steps.
+        correct: false
+        feedback: $L_{\text{simple}}$ is unweighted across $t$; $t$ is an input feature that tells the network the noise scale.
+      - id: c
+        text: Passing $t$ lets the network skip the forward jump and read $x_0$ directly from memory.
+        correct: false
+        feedback: During training and sampling, the network never sees $x_0$; it only sees $(x_t, t)$.
+    solution: Because a single network handles every noise level from $t = 1$ to $t = T$, passing $t$ tells it the noise scale of $x_t$.
+
+  - id: diff-loss-debug
+    dimension: implementation
+    type: debug
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: This plain Python function is meant to compute the simplified diffusion loss $L_{\text{simple}} = \|\epsilon - \hat\epsilon\|^2$ for one example. Which line has the bug, and how should it be fixed?
+    code: |
+      def diffusion_loss(noisy, eps, eps_hat):
+          total = 0.0
+          for true_e, pred_e in zip(noisy, eps_hat):
+              diff = true_e - pred_e
+              total += diff * diff
+          return total
+    buggy_line: 3
+    fix_options:
+      - id: a
+        text: "`for true_e, pred_e in zip(eps, eps_hat):`"
+        correct: true
+        feedback: The simplified loss compares the predicted noise `eps_hat` against the true noise `eps`, rather than the noisy vector `noisy`.
+      - id: b
+        text: "`for true_e, pred_e in zip(noisy, eps):`"
+        correct: false
+        feedback: Comparing `noisy` with `eps` ignores the network's prediction `eps_hat` completely.
+      - id: c
+        text: "`for true_e, pred_e in zip(eps_hat, noisy):`"
+        correct: false
+        feedback: "`noisy` is the corrupted input vector, whereas the target for `eps_hat` is the true noise `eps`."
+    solution: Line 3 zips `noisy` with `eps_hat`, which scores the prediction against the noisy input instead of the true noise `eps`. Change it to `zip(eps, eps_hat)`.
+
+  # --- Step 4: diff-reverse-sampling ---
+  - id: diff-reverse-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 2
+    prompt: How does a trained diffusion model generate a new example $x_0$?
+    options:
+      - id: a
+        text: It draws pure standard Gaussian noise $x_T$ and applies the learned reverse update step by step from $t = T$ down to $t = 1$.
+        correct: true
+        feedback: Generation runs the reverse chain backward from fresh Gaussian noise $x_T$ to $x_0$.
+      - id: b
+        text: It runs the forward process backward using only the fixed schedule $\beta_t$, with no neural network.
+        correct: false
+        feedback: Reversing noise requires the learned predictor $\epsilon_\theta(x_t, t)$ to estimate which part of $x_t$ is noise.
+      - id: c
+        text: It encodes a training image into a short latent vector and decodes it in one pass.
+        correct: false
+        feedback: That describes an autoencoder; a diffusion model keeps the full data size and denoises iteratively from $x_T$.
+    solution: Generation begins with a fresh standard Gaussian vector $x_T$ and iterates the reverse denoising update from $t = T$ down to $t = 1$.
+
+  - id: diff-reverse-why
+    lesson_only: true
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 2
+    prompt: In the step-4 worked example at $t = 2$, why did we add $\sigma_2 z = (0.3, -0.3)$ after computing the reverse mean $(0.5, -1.0)$?
+    options:
+      - id: a
+        text: Because each reverse step draws from a Gaussian distribution centred at $\mu_\theta(x_t, t)$, so adding $\sigma_t z$ samples from it for $t > 1$.
+        correct: true
+        feedback: Sampling from each intermediate Gaussian keeps generated outputs diverse and prevents collapse toward blurred averages.
+      - id: b
+        text: Because the reverse mean $(0.5, -1.0)$ has the wrong sign until $\sigma_2 z$ is added.
+        correct: false
+        feedback: The reverse mean already points toward cleaner data; $\sigma_2 z$ is a zero-mean random sample around that mean.
+      - id: c
+        text: Because we always add $\sigma_t z$ at every step, including the final step $t = 1$.
+        correct: false
+        feedback: At the final step $t = 1$, we set $z = 0$ so the generated output $x_0$ is clean.
+    solution: For $t > 1$, the reverse step samples from a Gaussian centred at $\mu_\theta(x_t, t)$ with standard deviation $\sigma_t$ by adding $\sigma_t z$.
+
+  - id: diff-reverse-mean-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    prompt: In one reverse diffusion step on a single pixel value $x_t = {{= xt}}$, the schedule has $\beta_t = 0.36$ ($\alpha_t = 0.64$) and $\bar\alpha_t = 0.36$, and the network predicts noise $\hat\epsilon = {{= eh}}$. What is the reverse step mean $\mu_\theta(x_t, t) = \frac{1}{\sqrt{\alpha_t}}\left(x_t - \frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\,\hat\epsilon\right)$? Give an exact decimal.
+    params:
+      xt: { min: -1.6, max: 1.6, step: 0.4 }
+      eh: { min: -1.6, max: 1.6, step: 0.8 }
+    constraints:
+      - "xt != 0"
+      - "eh != 0"
+      - "abs(((xt - 0.45 * eh) / 0.8) - (xt - 0.45 * eh)) > 0.01"
+      - "abs(((xt - 0.45 * eh) / 0.8) - xt) > 0.01"
+    answer_expr: "(xt - 0.45 * eh) / 0.8"
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer_expr: "xt - 0.45 * eh"
+        category: math_error
+        feedback: Remember to divide by $\sqrt{\alpha_t} = \sqrt{0.64} = 0.8$ after subtracting the scaled predicted noise.
+    solution: Here $\beta_t / \sqrt{1 - \bar\alpha_t} = 0.36 / 0.8 = 0.45$ and $\sqrt{\alpha_t} = 0.8$, so $\mu_\theta = ({{= xt}} - 0.45 \cdot ({{= eh}})) / 0.8 = {{= (xt - 0.45 * eh) / 0.8}}$.
+
+  - id: diff-reverse-final-step
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: In Ho et al.'s reverse sampling loop from $t = T$ down to $t = 1$, why is the fresh noise term $\sigma_t z$ included for $t > 1$ and set to $0$ at $t = 1$?
+    options:
+      - id: a
+        text: Intermediate steps sample from each Gaussian transition for diversity, while the last step returns the clean mean without leftover noise.
+        correct: true
+        feedback: Randomness during intermediate steps lets the chain explore realistic details, and setting $z = 0$ at $t = 1$ avoids leaving grain on the final output.
+      - id: b
+        text: At $t = 1$, $\beta_1$ is always equal to $0$, so $\sigma_1$ is undefined.
+        correct: false
+        feedback: $\beta_1$ is small and positive (such as $0.0001$), so $\sigma_1 = \sqrt{\beta_1}$ is defined; we set $z = 0$ by choice to output a clean sample.
+      - id: c
+        text: Adding noise at $t > 1$ is only used during training, and during sampling $z$ is always $0$ at every step.
+        correct: false
+        feedback: Standard diffusion sampling adds $\sigma_t z$ at every step $t > 1$ and sets $z = 0$ only at $t = 1$.
+    solution: Intermediate reverse steps add $\sigma_t z$ to sample from each learned Gaussian transition, while the final step $t = 1$ sets $z = 0$ to display the clean mean $\mu_\theta(x_1, 1)$.
+
+  - id: diff-reverse-code-read
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    prompt: What number does this plain Python reverse-sampling step print?
+    code: |
+      import math
+
+      def reverse_step(x_t, eps_hat, beta_t, alpha_bar_t, z, is_final=False):
+          alpha_t = 1.0 - beta_t
+          noise_scale = beta_t / math.sqrt(1.0 - alpha_bar_t)
+          inv_sqrt_alpha = 1.0 / math.sqrt(alpha_t)
+          sigma_t = 0.0 if is_final else math.sqrt(beta_t)
+          return [
+              inv_sqrt_alpha * (x - noise_scale * eh) + sigma_t * zi
+              for x, eh, zi in zip(x_t, eps_hat, z)
+          ]
+
+      out = reverse_step([1.16], [0.8], 0.36, 0.36, [0.5], is_final=True)
+      print(round(out[0], 2))
+    answer: 1.0
+    tolerance: { abs: 0.001 }
+    solution: With `beta_t = 0.36` and `alpha_bar_t = 0.36`, `noise_scale = 0.45` and `inv_sqrt_alpha = 1.25`. Since `is_final=True`, `sigma_t = 0.0`, so `1.25 * (1.16 - 0.45 * 0.8) = 1.25 * 0.8 = 1.0`.
+
+  - id: diff-reverse-limitation
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: Why is generating a single image with a standard $T = 1000$ diffusion model much slower than generating one with a single-pass decoder?
+    options:
+      - id: a
+        text: The reverse chain must run the neural network $1000$ times in sequence because each step needs the previous output $x_t$.
+        correct: true
+        feedback: Keeping $\beta_t$ tiny requires many sequential denoising steps that cannot be run in parallel for one image.
+      - id: b
+        text: The forward process must run $1000$ times during sampling before the reverse process can start.
+        correct: false
+        feedback: Sampling starts straight from a single draw of standard Gaussian noise $x_T$ and never runs the forward process.
+      - id: c
+        text: Each reverse step requires a separate neural network with its own weights, so $1000$ models must be loaded.
+        correct: false
+        feedback: One neural network shares its weights across all $T$ steps; the bottleneck is running it $T$ times in sequence.
+    solution: Standard diffusion sampling evaluates the shared network $T = 1000$ times sequentially because each $x_{t-1}$ depends on $x_t$.
+
+  # --- Final Explain Exercise ---
+  - id: diff-final-explain
+    dimension: conceptual
+    type: explain
+    role: core
+    difficulty: 3
+    est_minutes: 4
+    prompt: In your own words, explain (1) how a diffusion model corrupts data in the forward process and why training uses the closed-form jump, (2) what the neural network predicts during training, and (3) how the reverse process generates a new example and its main practical limitation.
+    rubric:
+      - id: forward-and-jump
+        criterion: Explain that the fixed forward process repeatedly shrinks the vector and adds Gaussian noise, and that the closed-form formula jumps straight from $x_0$ to any step $t$ in one calculation using $\bar\alpha_t$.
+        weight: 1
+        required: true
+      - id: noise-prediction
+        criterion: Explain that during training the network takes a noisy vector $x_t$ and step $t$ and is trained with squared error to predict the standard Gaussian noise $\epsilon$ that was added.
+        weight: 1
+        required: true
+      - id: reverse-and-limit
+        criterion: Explain that generation starts from pure standard Gaussian noise $x_T$ and iteratively removes predicted noise down to $x_0$, and that running many sequential steps makes sampling slow.
+        weight: 1
+        required: true
+      - id: reverse-noise-detail
+        criterion: Mention that intermediate reverse steps add fresh noise $\sigma_t z$ for diversity and set $z = 0$ at the final step $t = 1$.
+        weight: 0.5
+        required: false
+    exemplar: A diffusion model's fixed forward process gradually corrupts clean data $x_0$ by scaling it down and adding fresh Gaussian noise at each step in a variance-preserving way. During training, we avoid running hundreds of sequential steps by using the closed-form jump with cumulative product $\bar\alpha_t$ to create $x_t$ directly from $x_0$ and a single standard Gaussian draw $\epsilon$. A shared neural network reads $(x_t, t)$ and is trained with squared error to predict that added noise $\epsilon$. To generate a new example, we draw pure standard Gaussian noise $x_T$ and step backward from $t = T$ to $1$, subtracting a scaled fraction of the predicted noise at each step (adding smaller fresh noise for $t > 1$ and setting $z = 0$ at $t = 1$). Its main limitation is slow generation, because sampling runs the network hundreds of sequential times for one output.
+    solution: Cover the fixed forward noising and closed-form jump, noise-prediction training with squared error, and iterative reverse sampling from pure noise along with its sequential speed bottleneck.
+
+  # --- Standalone Review Questions (non-template, non-lesson_only) ---
+  - id: diff-rev-math-1
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 3
+    prompt: A single pixel brightness is $x_0 = 2.0$. One forward diffusion step uses noise variance $\beta_1 = 0.36$ and standard Gaussian noise draw $\epsilon_1 = -1.0$. What is $x_1$?
+    answer: 1.0
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: 2.2
+        category: math_error
+        feedback: "Check the sign of $\\epsilon_1 = -1.0$: $0.6 \\times (-1.0) = -0.6$, which subtracts from $1.6$."
+      - answer: 0.92
+        category: misapplied_technique
+        feedback: You used $1-\beta_1 = 0.64$ and $\beta_1 = 0.36$ directly instead of their square roots $0.8$ and $0.6$.
+    solution: With $\beta_1 = 0.36$, $\sqrt{1-\beta_1} = 0.8$ and $\sqrt{\beta_1} = 0.6$, so $x_1 = 0.8 \times 2.0 + 0.6 \times (-1.0) = 1.6 - 0.6 = 1.0$.
+
+  - id: diff-rev-math-2
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 3
+    prompt: A three-step diffusion schedule uses constant noise variance $\beta_1 = \beta_2 = \beta_3 = 0.2$. What is the cumulative signal product $\bar\alpha_3 = \alpha_1 \alpha_2 \alpha_3$? Give an exact decimal.
+    answer: 0.512
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: 0.4
+        category: misapplied_technique
+        feedback: You subtracted $3 \times 0.2$ from $1$. Multiply $\alpha_s = 1 - \beta_s = 0.8$ three times instead.
+    solution: Each $\alpha_s = 1 - 0.2 = 0.8$, so $\bar\alpha_3 = 0.8^3 = 0.512$.
+
+  - id: diff-rev-math-3
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 3
+    prompt: For a 3-entry noisy vector at step $t$, the true standard Gaussian noise is $\epsilon = (1.0, -0.5, 0.5)$ and the network predicts $\hat\epsilon = (0.5, -0.5, 1.5)$. What is the simplified diffusion loss $L_{\text{simple}} = \|\epsilon - \hat\epsilon\|^2$?
+    answer: 1.25
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: 1.5
+        category: misunderstood_definition
+        feedback: Square each coordinate error before summing, rather than adding absolute errors.
+    solution: The coordinate errors are $(0.5, 0.0, -1.0)$. Squaring and summing gives $0.25 + 0 + 1.0 = 1.25$.
+
+  - id: diff-rev-math-4
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 3
+    est_minutes: 3
+    prompt: In a reverse diffusion step at $t = 2$ on a single noisy value $x_2 = 1.0$, the schedule has $\beta_2 = 0.36$ ($\alpha_2 = 0.64$), $\bar\alpha_2 = 0.36$, and $\sigma_2 = \sqrt{\beta_2} = 0.6$. The network predicts $\hat\epsilon = 0.8$ and the fresh noise draw is $z = -0.5$. What is $x_1$?
+    answer: 0.5
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: 0.8
+        category: math_error
+        feedback: $0.8$ is the reverse mean before adding $\sigma_2 z = 0.6 \times (-0.5) = -0.3$.
+    solution: First compute the mean $(1.0 - (0.36/0.8)\cdot 0.8) / 0.8 = (1.0 - 0.36) / 0.8 = 0.8$. Adding $\sigma_2 z = 0.6 \times (-0.5) = -0.3$ gives $x_1 = 0.5$.
+
+  - id: diff-rev-impl-1
+    dimension: implementation
+    type: code_read
+    role: review
+    difficulty: 2
+    est_minutes: 3
+    prompt: What number does this plain Python closed-form jump function print?
+    code: |
+      import math
+
+      def jump_to_step(x0, eps, alpha_bar):
+          keep = math.sqrt(alpha_bar)
+          add = math.sqrt(1.0 - alpha_bar)
+          return [keep * x + add * e for x, e in zip(x0, eps)]
+
+      xt = jump_to_step([2.0, -1.0], [-1.0, 0.5], 0.36)
+      print(round(xt[0], 2))
+    answer: 0.4
+    tolerance: { abs: 0.001 }
+    solution: With `alpha_bar = 0.36`, `keep = 0.6` and `add = 0.8`. The first entry is $0.6 \times 2.0 + 0.8 \times (-1.0) = 1.2 - 0.8 = 0.4$.
+
+  - id: diff-rev-impl-2
+    dimension: implementation
+    type: code_complete
+    role: review
+    difficulty: 3
+    est_minutes: 3
+    prompt: Complete the return expression in this plain Python function that estimates the clean vector $\hat x_0$ from noisy vector `x_t`, predicted noise `eps_hat`, and cumulative signal product `alpha_bar_t`.
+    code: |
+      import math
+
+      def predict_x0(x_t, eps_hat, alpha_bar_t):
+          sig = math.sqrt(alpha_bar_t)
+          noi = math.sqrt(1.0 - alpha_bar_t)
+          return [____ for x, eh in zip(x_t, eps_hat)]
+    accept:
+      - "(x - noi * eh) / sig"
+      - "(x - eh * noi) / sig"
+    solution: Rearranging $x_t = \sqrt{\bar\alpha_t}\, x_0 + \sqrt{1-\bar\alpha_t}\, \epsilon$ gives $\hat x_0 = (x_t - \sqrt{1-\bar\alpha_t}\,\hat\epsilon) / \sqrt{\bar\alpha_t}$, which is `(x - noi * eh) / sig`.
+
+  - id: diff-rev-conceptual-1
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: As the step index $t$ approaches $T$ in a well-chosen diffusion schedule, what happens to the cumulative signal product $\bar\alpha_t$ and the distribution of $x_t$?
+    options:
+      - id: a
+        text: $\bar\alpha_t$ approaches $0$, so $x_t$ becomes almost pure standard Gaussian noise.
+        correct: true
+        feedback: Because each $\alpha_s < 1$, the product shrinks near $0$, leaving almost no signal and unit-variance Gaussian noise.
+      - id: b
+        text: $\bar\alpha_t$ approaches $1$, so $x_t$ stays close to the clean data $x_0$.
+        correct: false
+        feedback: $\bar\alpha_t$ starts at $1$ when $t = 0$ and decreases as more factors $\alpha_s < 1$ are multiplied.
+      - id: c
+        text: $\bar\alpha_t$ grows above $1$, so the variance of $x_t$ diverges to infinity.
+        correct: false
+        feedback: Every $\alpha_s = 1 - \beta_s$ lies between $0$ and $1$, so their product stays between $0$ and $1$.
+    solution: Multiplying many factors $\alpha_s < 1$ drives $\bar\alpha_t$ close to $0$, so $x_T = \sqrt{\bar\alpha_T}\, x_0 + \sqrt{1-\bar\alpha_T}\,\epsilon$ is nearly pure standard Gaussian noise.
+
+  - id: diff-rev-conceptual-2
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: In a diffusion model's forward process, what is the size (number of coordinates) of each intermediate noisy vector $x_1, \dots, x_T$ compared with the clean data vector $x_0$?
+    options:
+      - id: a
+        text: Exactly the same size as $x_0$ at every step.
+        correct: true
+        feedback: Every forward step scales the vector and adds elementwise Gaussian noise, keeping the exact same dimension.
+      - id: b
+        text: Progressively smaller at each step until $x_T$ is a single scalar.
+        correct: false
+        feedback: Unlike an autoencoder with a narrow middle that shrinks the vector, standard diffusion keeps the full data dimension at every step.
+      - id: c
+        text: Twice as large as $x_0$ because both the signal and noise vectors are concatenated.
+        correct: false
+        feedback: The scaled signal and scaled noise are added entry by entry, so the dimension never doubles.
+    solution: In a diffusion model, $x_0, x_1, \dots, x_T$ all have the exact same dimensionality.
+
+  # --- Recall Questions (3 per step = 12 total) ---
+  # Step 1 recall
+  - id: diff-recall-forward-explain
+    knowledge_point: diff-forward-process
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: In one or two sentences, what is a diffusion model's forward process, and why do its step weights use square roots?
+    rubric:
+      - id: def-forward
+        criterion: Explain that the forward process is a fixed chain that repeatedly scales down the previous vector and adds fresh Gaussian noise according to a noise schedule.
+        weight: 1
+        required: true
+      - id: variance-preserving
+        criterion: Explain that using square-root weights makes their squares sum to 1, keeping the overall variance preserved instead of growing or collapsing.
+        weight: 1
+        required: true
+    exemplar: The forward process is a fixed sequence of steps that gradually corrupts clean data by scaling down the previous vector by $\sqrt{1 - \beta_t}$ and adding standard Gaussian noise scaled by $\sqrt{\beta_t}$. Using square roots makes the squared weights sum to $1$, so the step preserves unit variance.
+    solution: State that the forward process is a fixed gradual Gaussian noising chain and that square-root weights keep the sum of squared weights equal to $1$ so variance is preserved.
+
+  - id: diff-recall-forward-contrast
+    knowledge_point: diff-forward-process
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: Which part of a diffusion model is fixed in advance with no learned weights and gradually destroys signal?
+    options:
+      - id: a
+        text: The forward process
+        correct: true
+        feedback: The forward process follows a fixed noise schedule $\beta_1, \dots, \beta_T$ to turn data into noise.
+      - id: b
+        text: The reverse process
+        correct: false
+        feedback: The reverse process uses a learned neural network to remove noise and generate data.
+      - id: c
+        text: The simplified diffusion loss
+        correct: false
+        feedback: The simplified loss is the squared-error training score, rather than the noising chain itself.
+    solution: The forward process is the fixed Gaussian noising chain with no learned parameters.
+
+  - id: diff-recall-forward-formula
+    knowledge_point: diff-forward-process
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: Write the one-step forward diffusion formula for a single value $x_t$ in terms of the previous value `x`, the noise schedule variance `b` (for $\beta_t$), and the standard Gaussian noise draw `e` (for $\epsilon_t$). Use `sqrt(...)` and `*` for multiplication.
+    answer: "sqrt(1 - b) * x + sqrt(b) * e"
+    variables:
+      x: [-2, 2]
+      b: [0.05, 0.95]
+      e: [-2, 2]
+    solution: One forward step is $x_t = \sqrt{1-\beta_t}\, x_{t-1} + \sqrt{\beta_t}\, \epsilon_t$, written `sqrt(1 - b) * x + sqrt(b) * e`.
+
+  # Step 2 recall
+  - id: diff-recall-jump-explain
+    knowledge_point: diff-closed-form-jump
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: In one or two sentences, what is $\bar\alpha_t$ in a diffusion model, and what does it let us compute in one step?
+    rubric:
+      - id: def-alpha-bar
+        criterion: Explain that $\bar\alpha_t$ is the cumulative product of the signal retention factors $\alpha_s = 1 - \beta_s$ from step $1$ to step $t$.
+        weight: 1
+        required: true
+      - id: direct-jump
+        criterion: Explain that it lets us compute a noisy sample $x_t$ directly from clean data $x_0$ and one standard Gaussian draw in closed form without running all intermediate steps.
+        weight: 1
+        required: true
+    exemplar: The cumulative product $\bar\alpha_t$ multiplies $\alpha_s = 1 - \beta_s$ from step $1$ through step $t$. It lets us jump straight from clean data $x_0$ to a noisy sample $x_t$ at any step $t$ using one standard Gaussian noise draw, without running every step in between.
+    solution: $\bar\alpha_t = (1 - \beta_1)(1 - \beta_2)\cdots(1 - \beta_t)$ is the cumulative signal fraction remaining at step $t$, enabling a single closed-form jump from $x_0$ to $x_t$.
+
+  - id: diff-recall-jump-contrast
+    knowledge_point: diff-closed-form-jump
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: Which quantity gives the total fraction of signal variance remaining after $t$ forward diffusion steps?
+    options:
+      - id: a
+        text: The cumulative product $\bar\alpha_t = \alpha_1 \alpha_2 \cdots \alpha_t$
+        correct: true
+        feedback: Multiplying each step's retention factor $\alpha_s = 1 - \beta_s$ gives the remaining signal variance $\bar\alpha_t$.
+      - id: b
+        text: The single-step noise variance $\beta_t$
+        correct: false
+        feedback: $\beta_t$ is the noise variance added at step $t$ alone, whereas $\bar\alpha_t$ tracks cumulative signal retention.
+      - id: c
+        text: The single-step retention factor $\alpha_t = 1 - \beta_t$
+        correct: false
+        feedback: $\alpha_t$ is only for step $t$; you need the product across steps $1$ through $t$ for the cumulative signal fraction.
+    solution: $\bar\alpha_t = \alpha_1 \cdots \alpha_t$ is the cumulative signal variance remaining after $t$ forward steps.
+
+  - id: diff-recall-jump-formula
+    knowledge_point: diff-closed-form-jump
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: Write the closed-form forward jump formula for a single value $x_t$ in terms of the clean value `x` (for $x_0$), the cumulative signal product `a` (for $\bar\alpha_t$), and the standard Gaussian noise draw `e` (for $\epsilon$). Use `sqrt(...)` and `*` for multiplication.
+    answer: "sqrt(a) * x + sqrt(1 - a) * e"
+    variables:
+      x: [-2, 2]
+      a: [0.05, 0.95]
+      e: [-2, 2]
+    solution: The closed-form jump is $x_t = \sqrt{\bar\alpha_t}\, x_0 + \sqrt{1 - \bar\alpha_t}\, \epsilon$, written `sqrt(a) * x + sqrt(1 - a) * e`.
+
+  # Step 3 recall
+  - id: diff-recall-loss-explain
+    knowledge_point: diff-noise-prediction
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: In one or two sentences, what inputs does the diffusion training network $\epsilon_\theta$ take, and what does the simplified diffusion loss score?
+    rubric:
+      - id: inputs
+        criterion: Explain that the network takes the noisy vector xt and the step index t as inputs.
+        weight: 1
+        required: true
+      - id: loss-target
+        criterion: Explain that the simplified loss scores the squared Euclidean distance between the network's predicted noise and the true standard Gaussian noise epsilon.
+        weight: 1
+        required: true
+    exemplar: The network takes the noisy vector xt and the step index t as inputs and outputs a predicted noise vector. The simplified diffusion loss computes the squared Euclidean distance between the true standard Gaussian noise epsilon and that prediction.
+    solution: The network reads $(x_t, t)$ and predicts $\hat\epsilon$; $L_{\text{simple}} = \|\epsilon - \hat\epsilon\|^2$ scores the squared error against the true standard Gaussian noise $\epsilon$.
+
+  - id: diff-recall-loss-contrast
+    knowledge_point: diff-noise-prediction
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: Which expression is the simplified diffusion training loss $L_{\text{simple}}$ for one example?
+    options:
+      - id: a
+        text: The squared Euclidean distance $\|\epsilon - \epsilon_\theta(x_t, t)\|^2$ between true noise and predicted noise.
+        correct: true
+        feedback: Ho et al. (2020) train $\epsilon_\theta(x_t, t)$ with unweighted squared error against the true noise $\epsilon$.
+      - id: b
+        text: The squared Euclidean distance $\|x_0 - x_t\|^2$ between the clean image and the noisy image.
+        correct: false
+        feedback: $\|x_0 - x_t\|^2$ has no learned network parameters $\theta$ in it.
+      - id: c
+        text: The cumulative product $\bar\alpha_t = \alpha_1 \cdots \alpha_t$.
+        correct: false
+        feedback: $\bar\alpha_t$ comes from the fixed noise schedule, whereas $L_{\text{simple}}$ scores the network's noise prediction.
+    solution: The simplified diffusion loss is $L_{\text{simple}} = \|\epsilon - \epsilon_\theta(x_t, t)\|^2$.
+
+  - id: diff-recall-loss-formula
+    knowledge_point: diff-noise-prediction
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: Write the simplified diffusion loss $L_{\text{simple}}$ for a 2-entry example with true noise `(e1, e2)` and predicted noise `(p1, p2)`. Use `^` for powers and `*` for multiplication if needed.
+    answer: "(e1 - p1)^2 + (e2 - p2)^2"
+    variables:
+      e1: [-2, 2]
+      e2: [-2, 2]
+      p1: [-2, 2]
+      p2: [-2, 2]
+    solution: Summing the squared coordinate errors gives $(e_1 - p_1)^2 + (e_2 - p_2)^2$.
+
+  # Step 4 recall
+  - id: diff-recall-reverse-explain
+    knowledge_point: diff-reverse-sampling
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: In one or two sentences, how does a diffusion model generate a new example from scratch, and what happens to the extra noise term $\sigma_t z$ at the final step $t = 1$?
+    rubric:
+      - id: reverse-chain
+        criterion: Explain that generation draws pure standard Gaussian noise $x_T$ and steps backward from $t = T$ down to $t = 1$ using the trained noise predictor to remove noise at each step.
+        weight: 1
+        required: true
+      - id: final-z-zero
+        criterion: Explain that fresh noise $\sigma_t z$ is added for intermediate steps $t > 1$ and set to $0$ at the final step $t = 1$ so the output $x_0$ is clean.
+        weight: 1
+        required: true
+    exemplar: Generation starts from a fresh standard Gaussian noise vector $x_T$ and applies the learned reverse update step by step from $t = T$ down to $t = 1$, subtracting a scaled fraction of the predicted noise at each step. Intermediate steps add fresh noise $\sigma_t z$ to sample from the reverse Gaussian, and at the final step $t = 1$ we set $z = 0$ to return a clean sample $x_0$.
+    solution: Start from standard Gaussian noise $x_T$, iterate the reverse denoising update from $t = T$ to $1$, and set $z = 0$ at $t = 1$ so the output is clean.
+
+  - id: diff-recall-reverse-contrast
+    knowledge_point: diff-reverse-sampling
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: Which part of a diffusion model starts from pure standard Gaussian noise $x_T$ and runs the trained network $T$ times in sequence?
+    options:
+      - id: a
+        text: The reverse sampling process
+        correct: true
+        feedback: Reverse sampling starts from $x_T$ and iterates the trained predictor down to $x_0$.
+      - id: b
+        text: The closed-form forward jump
+        correct: false
+        feedback: The closed-form jump goes forward from clean data $x_0$ to $x_t$ in one calculation without a neural network.
+      - id: c
+        text: One training step with $L_{\text{simple}}$
+        correct: false
+        feedback: Each training step samples a single random $t$ and runs the network once, rather than $T$ times in sequence.
+    solution: Reverse sampling starts from $x_T$ and evaluates the trained network sequentially from $t = T$ down to $t = 1$.
+
+  - id: diff-recall-reverse-formula
+    knowledge_point: diff-reverse-sampling
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 2
+    est_minutes: 0.5
+    prompt: Write the reverse step mean $\mu_\theta(x_t, t)$ for a single value `x` (for $x_t$), predicted noise `p` (for $\epsilon_\theta(x_t, t)$), step noise variance `b` (for $\beta_t$), and cumulative signal product `a` (for $\bar\alpha_t$). Use `sqrt(...)` and `*` for multiplication.
+    answer: "(x - (b / sqrt(1 - a)) * p) / sqrt(1 - b)"
+    variables:
+      x: [-2, 2]
+      p: [-2, 2]
+      b: [0.05, 0.5]
+      a: [0.05, 0.9]
+    solution: With $\alpha_t = 1 - \beta_t$, the reverse mean is $\frac{1}{\sqrt{1-\beta_t}}\left(x_t - \frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\,\hat\epsilon\right)$, written `(x - (b / sqrt(1 - a)) * p) / sqrt(1 - b)`.
