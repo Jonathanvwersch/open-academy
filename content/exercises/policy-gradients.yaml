@@ -1009,7 +1009,7 @@ exercises:
     role: core
     difficulty: 3
     est_minutes: 5
-    prompt: "Explain what REINFORCE optimises, give one episode's gradient estimate, and show how an action-independent baseline changes that estimate."
+    prompt: "Explain what score REINFORCE tries to raise, give one episode's gradient estimate, and show how an action-independent baseline changes that estimate."
     rubric:
       - id: objective
         criterion: Explain climbing expected return $J(\theta)=E[G_0]$ by gradient ascent.
