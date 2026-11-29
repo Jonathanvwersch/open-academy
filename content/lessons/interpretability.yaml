@@ -97,12 +97,12 @@ knowledge_points:
       </g></svg>
       ```
 
-      Let $u$ be the score vector for one candidate token, and $z$ its logit. The dot product distributes over the addition:
+      Let $u$ be the score vector for one candidate token, and $z$ its logit. We first read the final vector, then distribute the dot product over the addition to see each contribution separately:
 
       $$
       \begin{aligned}
-      z &= u\cdot(x+h) &&\text{read the final vector}\\
-        &= u\cdot x+u\cdot h &&\text{split the two contributions}.
+      z &= u\cdot(x+h)\\
+        &= u\cdot x+u\cdot h.
       \end{aligned}
       $$
 
