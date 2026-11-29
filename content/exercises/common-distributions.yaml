@@ -302,7 +302,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 1
-    prompt: For a continuous uniform random variable $X$ on the interval $[a, b]$ with $a<b$, what is its probability density $f(x)$ inside $[a, b]$?
+    prompt: Which formula gives the density of a continuous uniform variable inside $[a,b]$ for every choice of $a<b$?
     options:
       - id: a
         text: Constant and equal to $\frac{1}{b-a}$ across $[a, b]$.
@@ -386,6 +386,7 @@ exercises:
         min: 6
         max: 24
         step: 6
+    constraints: ["w^2/12 != a", "w^2/12 != a+w"]
     answer_expr: "w^2 / 12"
     tolerance: { abs: 0.001 }
     common_wrong:
@@ -416,7 +417,7 @@ exercises:
       - id: c
         text: No, because $P(X=0.1)$ would equal $4$, which is impossible.
         correct: false
-        feedback: For any continuous variable, $P(X=0.1)=0$; the height $4$ is multiplied by an interval width to get a probability.
+        feedback: A single point has zero area, so $P(X=0.1)=0$. For an interval inside $[0,0.25]$, the probability is its width times the constant height $4$.
     solution: A PDF can exceed $1$ when the interval width is less than $1$. Here the area is $0.25\times 4=1$, so the density is valid.
 
   - id: cd-unif-discrete-vs-continuous
@@ -447,7 +448,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 1
-    prompt: The count $X$ follows $\text{Pois}(m)$ for $m>0$. What are its mean $E[X]$ and variance $\text{Var}(X)$?
+    prompt: The count $X$ follows $\text{Pois}(m)$. Which formulas give its mean $E[X]$ and variance $\text{Var}(X)$ for every $m>0$?
     options:
       - id: a
         text: Both $E[X]$ and $\text{Var}(X)$ equal $m$.
@@ -553,7 +554,7 @@ exercises:
         feedback: '$0.25$ requests per minute is the rate $\lambda$. The mean waiting time is $1/\lambda=4$ minutes.'
       - answer: 2
         category: incorrect_reasoning
-        feedback: An exponential wait time is memoryless, so past waiting does not reduce the remaining expected wait.
+        feedback: The elapsed wait exceeds the original mean by $2$ minutes. For an exponential wait, the expected additional time is still $4$ minutes.
     solution: The mean waiting time is $1/\lambda=1/0.25=4$ minutes. By the memoryless property, given $T>6$, the remaining wait $T-6$ still follows $\text{Exp}(0.25)$ with mean $4$ minutes.
 
   - id: cd-choose-distribution
@@ -671,7 +672,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 0.5
-    prompt: Which pair of formulas gives the mean and variance of a binomial($n,p$) random variable?
+    prompt: Which pair of formulas gives the binomial($n,p$) mean and variance for every valid $n$ and $p$?
     options:
       - id: a
         text: Mean $np$ and variance $np(1-p)$
@@ -700,7 +701,7 @@ exercises:
     est_minutes: 0.5
     prompt: Write the variance of a binomial random variable with $n$ trials and success probability $p$. Type `*` for multiplication.
     answer: "n*p*(1-p)"
-    variables: { "n": [2, 20], "p": [0.1, 0.9] }
+    variables: { "n": { values: [1, 2, 3, 5, 9, 15, 20] }, "p": [0.1, 0.9] }
     solution: The variance of a binomial($n,p$) random variable is $np(1-p)$.
 
   - id: cd-recall-unif-say
@@ -785,7 +786,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 0.5
-    prompt: Events arrive as a Poisson process at rate $\lambda$ per minute. Which distribution models the continuous time until the next event, and what is its mean?
+    prompt: Events arrive as a Poisson process at rate $\lambda$ per minute. Which distribution describes the wait in minutes, and which formula gives its mean for every $\lambda>0$?
     options:
       - id: a
         text: Exponential($\lambda$), with mean $1/\lambda$ minutes.
@@ -802,7 +803,7 @@ exercises:
       - id: d
         text: Continuous uniform on $[0, 1/\lambda]$, with mean $1/(2\lambda)$ minutes.
         correct: false
-        feedback: Waiting times in a Poisson process have no upper bound and decay exponentially.
+        feedback: The wait has no upper bound. The probability of waiting longer than $t$ decreases as $e^{-\lambda t}$.
     solution: Waiting time until the next arrival in a rate-$\lambda$ Poisson process follows $\text{Exp}(\lambda)$ with mean $1/\lambda$.
 
   - id: cd-recall-pois-formula
