@@ -1,0 +1,201 @@
+concept: offline-rl
+version: 1
+objective: |
+  **Goal:** Explain how a fixed log can mislead Q-learning, choose actions supported by the log, and estimate the return of a new policy in a one-decision task.
+recap:
+  - concept: q-learning
+    text: "A Q-learning target adds the reward we just saw to the discounted highest action value at the next state."
+where_this_fits: |
+  ### What is offline RL?
+
+  **Offline reinforcement learning** learns a policy that aims to maximise expected return using only a fixed dataset of past interactions. The learner can reuse logged decisions and their outcomes throughout training.
+
+  Suppose you want to improve a support chatbot using conversations it already had. The log can show which replies led to resolved requests. It may tell you very little about a reply the chatbot rarely used, so we need a way to improve the policy without trusting every prediction it makes.
+knowledge_points:
+  - id: orl-fixed-log
+    key_prereqs: [q-learning]
+    title: "Learn from a fixed log"
+    tldr: |
+      - A fixed log records choices and what happened after them.
+      - A new policy can choose replies the old chatbot rarely tried.
+      - A guess about one of those replies can inflate the score of an earlier choice.
+    explain: |
+      ### What the log can tell us
+
+      Offline RL learns a policy from a fixed dataset of transitions to maximise expected return. A transition records the state, the action taken, the reward and the next state. The rule that chose the logged actions is the **behaviour policy**. Training can read the same transition many times, and the log stays fixed.
+
+      Imagine a support chatbot. In a new conversation it can ask for details, which earns no immediate reward and moves the conversation to a state called “details received”. The log shows what happened when the bot sent a help link from that state. It has no examples of sending an account form there.
+
+      ### How a guess changes the target
+
+      The Q-learning target $y$ for a transition adds the logged reward $r$ to the discounted largest estimated action value $Q(s',a')$ at the next state $s'$. Here $a'$ runs over the available next actions, and $\gamma$ is the discount factor.
+
+      $$y=r+\gamma\max_{a'}Q(s',a').$$
+
+      At “details received”, the chatbot's current Q estimates are $4$ for the help link and $10$ for the account form. There are no logged outcomes for sending the form in this state. Asking for details takes the chatbot to “details received”, so the larger estimate, $10$, raises the target for asking for details.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 150" aria-label="Ask for details earns zero and leads to details received. At details received the help link is logged and scores 4, and the account form is unlogged and scores 10. The maximum uses 10.">
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
+      <text x="8" y="25">Ask for details</text>
+      <path d="M107 20h40m-6-5 6 5-6 5" fill-opacity="0" stroke="#737373" stroke-width="2"/>
+      <text x="159" y="25">Details received</text>
+      <text x="8" y="50">Reward 0</text>
+      <path d="M159 35v62m0-44h10m-10 44h10" fill-opacity="0" stroke="#d4d4d4" stroke-width="2"/>
+      <text x="179" y="58">Help link: 4 (logged)</text>
+      <text x="179" y="102">Form: 10 (unlogged)</text>
+      <text x="179" y="126" fill="#171717">Maximum: 10</text>
+      <path d="M179 133h98" stroke="#f59e0b" stroke-width="2"/>
+      </g>
+      </svg>
+      ```
+
+      ### Where the data run out
+
+      **Distribution shift** is a difference between how often states or actions occur in the log and how often they occur under the policy we want to use. During training, the maximum can already use the score for an action the chatbot would choose even though the log never shows it there. When we deploy the chatbot, a new reply can also lead to conversation states that rarely appeared in the log. Each pass over the log reuses the same examples, so it never reveals what happened after an untried reply.
+    worked: |
+      Let's work out the target for asking for details with a discount factor of $0.5$.
+
+      1. **Find the largest score.** The usual target considers both available replies at “details received”, so it takes the higher estimate.
+         $$\max(4,10)=10.$$
+      2. **Discount it and add the reward.** Asking for details earns $0$ now, so all of its target comes from that next score.
+         $$y=0+0.5\times10=5.$$
+
+      The target is $5$ because of the guess about the form. We never saw a reward from sending that form at this state.
+    problems:
+      - orl-log-basics
+      - orl-log-worked
+      - orl-shift-source
+      - orl-target-fixed
+      - orl-target-template
+      - orl-target-code
+      - orl-shift-states
+  - id: orl-limit-actions
+    key_prereqs: [q-learning]
+    title: "Choose among replies we tried"
+    tldr: |
+      - Look up which actions appear at the state where you need to choose.
+      - Choose the highest score among those actions, even if it was rare in the log.
+      - This protects the choice from some guesses, and it can leave good untried actions out.
+    explain: |
+      ### Which replies can compete?
+
+      We saw how an untried reply could raise an earlier target. A **policy constraint** is a rule that limits which actions the learned policy can choose or how far its action probabilities can depart from those of the behaviour policy. With a Q-table, we can allow only actions logged at the state where we're choosing. We use that rule both when forming a training target and when choosing an action.
+
+      At “details received”, only the help link appeared in the chatbot's log. The account form still has its old estimate of $10$, but it is outside the set of replies we compare in this state.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 132" aria-label="At details received, the logged help link, scored 4, is inside the allowed set and is chosen. The unlogged form, scored 10, is outside the allowed set.">
+      <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
+      <text x="12" y="21">Details received</text>
+      <rect x="10" y="35" width="162" height="77" rx="4" fill-opacity="0" stroke="#10b981" stroke-width="2"/>
+      <text x="21" y="62">Allowed replies</text>
+      <text x="21" y="89">Help link: 4 (chosen)</text>
+      <text x="185" y="89">Form: 10 (outside)</text>
+      </g>
+      </svg>
+      ```
+
+      ### Pick a reply the old policy used
+
+      Imagine the chatbot had sent the form on one of four visits to “details received”. **Behaviour cloning** trains a policy to predict the logged action from the logged state. A cloned policy that matches the log's frequencies would send the form a quarter of the time. Under our constraint, the form now qualifies, so the new policy can pick it every time if it has the highest estimated return.
+
+      ### Limit the choices or change their scores
+
+      In a task where actions are numbers, **batch-constrained Q-learning (BCQ)** learns to generate actions that resemble the logged choices at a state. It lets those numbers shift by a small amount before comparing their Q estimates.
+
+      **Bootstrapping Error Accumulation Reduction (BEAR)** also limits the learned policy's choices. It compares actions sampled from the learned policy with actions sampled from a model of the logged choices at the same state and limits how different the two sets can be.
+
+      **Conservative Q-learning (CQL)** changes how Q estimates are fitted. It adds a penalty that pushes estimates for actions the learner considers down relative to estimates for actions taken in the log at the same state. This makes a high estimate for an untried action less likely to drive the choice.
+
+      ### What the log may miss
+
+      The log might miss the best action entirely. It might record another action only once, leaving us with little evidence about the return we can expect. A state that never appears in the log leaves us with no actions to choose under the logged-only rule.
+    worked: |
+      Let's find the new target for asking for details, using the same discount of $0.5$.
+
+      1. **Check the actions at the next state.** The log at “details received” includes the help link and has no form there, so the score we can use is $4$.
+      2. **Use that score in the target.** Asking for details earns $0$, so we add the discounted help-link score to that reward.
+         $$y=0+0.5\times4=2.$$
+
+      The new target of $2$ uses the help link's estimate. Here's the same calculation in Python. A dictionary stores the estimates and a list holds the replies allowed in this state.
+
+      ```python
+      scores = {"link": 4, "form": 10}
+      allowed = ["link"]
+      best = max(scores[reply] for reply in allowed)
+      reward = 0
+      discount = 0.5
+      print(reward + discount * best)
+      # 2.0
+      ```
+    problems:
+      - orl-limit-basics
+      - orl-limit-worked
+      - orl-limit-target
+      - orl-limit-template
+      - orl-limit-code
+      - orl-rare-choice
+      - orl-cql-strategy
+  - id: orl-reweight-log
+    key_prereqs: [q-learning]
+    title: "Estimate how a policy performs"
+    tldr: |
+      - To estimate a new policy's return, give more weight to choices it would make more often.
+      - For each logged choice, compare the new and old probabilities.
+      - This needs data for the actions the new policy can take.
+    explain: |
+      ### Evaluate a policy from past decisions
+
+      Once we have a candidate policy, **off-policy evaluation** estimates its expected return using experience collected by a different policy. Start with chats where the chatbot makes one reply and then receives its only reward. In that case a chat's return is just that reward. At the same starting state, the behaviour policy sends a help link with probability one quarter and a form otherwise. The candidate sends the link with probability one half.
+
+      ### Give each logged reward a weight
+
+      **Importance sampling** estimates an average under one probability distribution by giving observations from another distribution different weights. For a logged action, divide its probability under the candidate by its probability under the behaviour policy. A link gets extra weight because the candidate sends it more often. A form gets less weight.
+
+      Let $n$ be the number of logged chats. For chat $i$, let $r_i$ be its reward, $p_i$ the candidate's probability of its logged reply in its state, and $b_i$ the behaviour policy's probability of that reply there. The estimate $\widehat J$ of the candidate's expected return averages the weighted rewards over the logged chats:
+
+      $$\widehat J=\frac{1}{n}\sum_{i=1}^{n}\frac{p_i}{b_i}r_i.$$
+
+      ### When the estimate can mislead
+
+      We assume the candidate and behaviour policies start in the same states with the same probabilities, and that the same state and action have the same reward rule under both. The behaviour policy must give positive probability to every action the candidate can take in those states. If the behaviour policy never sends a link, the log provides no link rewards to weight. Even a tiny positive behaviour probability can give a rare reply a large weight, so a few observations can dominate the estimate.
+
+      In a task with several decisions, we multiply the ratios because each policy's chance of choosing the logged actions along a path is the product of its probabilities for those choices. This can make the estimate even more sensitive to a few runs.
+    worked: |
+      Let's estimate the candidate's return from four one-reply chats that started in the same state. The link earned $8$, and the three forms earned $0$, $3$ and $3$.
+
+      1. **Find the link weight.** The candidate sends links twice as often as the behaviour policy.
+         $$\frac{1/2}{1/4}=2.$$
+      2. **Find the form weight.** The candidate sends forms half the time, while the behaviour policy sends them three quarters of the time.
+         $$\frac{1/2}{3/4}=\frac{2}{3}.$$
+      3. **Average the weighted rewards.** We keep all four chats in the average.
+         $$\widehat J=\frac{2\times8+(2/3)\times(0+3+3)}{4}=5.$$
+
+      The estimate is $5$ reward per chat. In Python we can store each chat as a tuple of its reward, candidate probability and behaviour probability, and unpack those three values in the loop.
+
+      ```python
+      log = [(8, 0.5, 0.25), (0, 0.5, 0.75),
+             (3, 0.5, 0.75), (3, 0.5, 0.75)]
+      total = 0
+      for reward, candidate_prob, behaviour_prob in log:
+          total += reward * candidate_prob / behaviour_prob
+      print(total / len(log))
+      # 5.0
+      ```
+    problems:
+      - orl-eval-basics
+      - orl-eval-worked
+      - orl-eval-missing
+      - orl-eval-estimate
+      - orl-eval-template
+      - orl-eval-code
+      - orl-eval-greedy
+final: orl-explain-offline
+summary: |
+  - Offline RL learns a policy from a fixed log, so the learner depends on the outcomes the log records.
+  - The maximum in a Q-learning target can propagate an inflated score for an untried action.
+  - A constraint can exclude untried actions from the maximum, while CQL changes how their values are estimated.
+  - In a one-decision task, importance sampling averages $r_i p_i/b_i$ over the log, and it needs positive behaviour probability wherever the candidate assigns positive probability.
+
+  **Next:** Simulation environments for RL shows how to generate new experience inside a model of the task.

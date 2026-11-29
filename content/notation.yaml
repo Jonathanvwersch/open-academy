@@ -266,6 +266,48 @@ terms:
       introduced_by: [mdp],
     }
   - {
+      id: behaviour-policy,
+      label: "Behaviour policy",
+      match: ['\bbehaviou?r policy\b'],
+      introduced_by: [offline-rl],
+    }
+  - {
+      id: offline-policy-constraint,
+      label: "Policy constraint",
+      match: ['\bpolicy constraints?\b'],
+      introduced_by: [offline-rl],
+    }
+  - {
+      id: batch-constrained-q-learning,
+      label: "Batch-constrained Q-learning (BCQ)",
+      match: ['\bbatch-constrained Q-learning\b'],
+      introduced_by: [offline-rl],
+    }
+  - {
+      id: conservative-q-learning,
+      label: "Conservative Q-learning (CQL)",
+      match: ['\bconservative Q-learning\b'],
+      introduced_by: [offline-rl],
+    }
+  - {
+      id: bootstrapping-error-accumulation-reduction,
+      label: "Bootstrapping Error Accumulation Reduction (BEAR)",
+      match: ['\bbootstrapping error accumulation reduction\b'],
+      introduced_by: [offline-rl],
+    }
+  - {
+      id: off-policy-evaluation,
+      label: "Off-policy evaluation",
+      match: ['\boff-policy evaluation\b'],
+      introduced_by: [offline-rl],
+    }
+  - {
+      id: importance-sampling,
+      label: "Importance sampling",
+      match: ['\bimportance[- ]sampling\b'],
+      introduced_by: [offline-rl],
+    }
+  - {
       id: experience-replay,
       label: "experience replay / replay buffer",
       match: ["experience replay", "replay buffer"],

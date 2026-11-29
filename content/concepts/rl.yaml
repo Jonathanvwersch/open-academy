@@ -341,12 +341,21 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, math, implementation],
       prereqs: [{ id: q-learning }, { id: imitation-learning }],
+      encompassings: [{ id: q-learning, weight: 0.12 }],
       objectives:
         [
           {
-            text: "Explain why an offline policy can fail on actions absent from its dataset",
+            text: "Explain how action and state distribution shift affect learning and deployment from a fixed log",
             dimension: conceptual,
           },
+          {
+            text: "Compute ordinary and log-constrained Q-learning targets and estimate a one-decision policy's return by importance sampling",
+            dimension: math,
+          },
+          {
+            text: "Trace Python code that restricts next-state choices or reweights logged rewards",
+            dimension: implementation,
+          },
         ],
-      status: stub,
+      status: authored,
     }

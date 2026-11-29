@@ -1,0 +1,735 @@
+concept: offline-rl
+exercises:
+  - id: orl-log-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: "Which plan trains a policy with offline RL?"
+    solution: "Offline RL aims to improve expected return using a fixed dataset of past interactions."
+    options:
+      - {
+          "id": "a",
+          "text": "Improve return from last week's recorded choices and outcomes.",
+          "correct": true,
+          "feedback": "The policy learns from fixed experience and aims to maximise return.",
+        }
+      - {
+          "id": "b",
+          "text": "Improve return while adding new trials each training round.",
+          "correct": false,
+          "feedback": "Training that collects new interactions is online even if it reuses old data.",
+        }
+      - {
+          "id": "c",
+          "text": "Fit a model to predict next states in last week's log.",
+          "correct": false,
+          "feedback": "Predicting next states alone does not produce a policy that aims to maximise return.",
+        }
+  - id: orl-log-worked
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In the worked example, how did the untried form raise the target for asking for details?"
+    solution: "The maximum compares all next action values, so the form's larger estimate enters the target."
+    options:
+      - { "id": "a", "text": "Its estimate was the largest next action value.", "correct": true }
+      - {
+          "id": "b",
+          "text": "Its reward was recorded on the transition.",
+          "correct": false,
+          "feedback": "The recorded reward is for asking for details; the form is a candidate next action.",
+        }
+      - {
+          "id": "c",
+          "text": "Its estimate was added to the link's estimate.",
+          "correct": false,
+          "feedback": "The maximum selects a single score from the available actions.",
+        }
+    lesson_only: true
+  - id: orl-shift-source
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A writing assistant used short and detailed replies on easy requests, but used only short replies on hard requests. Which estimate lacks direct evidence?"
+    solution: "Evidence is specific to a state and action. The log does not show what happened when a detailed reply was given to a hard request."
+    options:
+      - { "id": "a", "text": "The value of detailed replies on hard requests.", "correct": true }
+      - {
+          "id": "b",
+          "text": "The value of detailed replies on easy requests.",
+          "correct": false,
+          "feedback": "Detailed replies occur for easy requests in the log.",
+        }
+      - {
+          "id": "c",
+          "text": "The value of short replies on hard requests.",
+          "correct": false,
+          "feedback": "The log includes short replies for hard requests.",
+        }
+  - id: orl-target-fixed
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    tolerance: { abs: 0.000001 }
+    prompt: "A chatbot's first reply earned reward $1$. At the next state, the available replies are a logged reply valued at $4$ and an untried reply valued at $8$. With discount factor $0.5$, what is the ordinary Q-learning target for the first reply?"
+    solution: "The maximum picks the untried reply's estimate of $8$. The target is $1+0.5\\times8=5$."
+    answer: 5
+  - id: orl-target-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    tolerance: { abs: 0.000001 }
+    prompt: "A recommender's first action earned reward ${{= r}}$. In the next state its available action values are $4$ for a logged recommendation and ${{= h}}$ for an untried one. With discount factor $0.5$, what is the ordinary Q-learning target for the first action?"
+    solution: "The maximum takes the untried recommendation's value. The target is ${{= r + 0.5 * h}}$."
+    params:
+      r: { "min": 1, "max": 2 }
+      h: { "min": 12, "max": 20, "step": 2 }
+    answer_expr: "r + 0.5 * h"
+    common_wrong:
+      - {
+          "answer_expr": "r + 2",
+          "category": "misapplied_technique",
+          "feedback": "Ordinary Q-learning compares both available actions, including the untried one.",
+        }
+  - id: orl-target-code
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    tolerance: { abs: 0.000001 }
+    prompt: "These two lists pair available next-state action estimates with whether the action was logged. What target does the program print?"
+    solution: "The maximum includes both estimates, so the unlogged action supplies $12$ and the target is $1+0.5\\times12=7$."
+    code: |
+      estimates = [6, 12]
+      was_logged = [True, False]
+      best = max(estimates)
+      print(1 + 0.5 * best)
+    answer: 7
+  - id: orl-shift-states
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 1
+    prompt: "A study app logs both hints and quizzes after a wrong answer. A new policy assigns quizzes more often there. A quiz can lead to a follow-up state that hints never reach. What could change when the new policy is deployed?"
+    solution: "A policy that chooses quizzes more often can visit later states at different rates even if the first choices all appeared in the log."
+    options:
+      - {
+          "id": "a",
+          "text": "The follow-up state can occur more often than in the log.",
+          "correct": true,
+        }
+      - {
+          "id": "b",
+          "text": "State frequencies stay fixed if both actions occur in the log.",
+          "correct": false,
+          "feedback": "Having both actions in the log does not fix how often the new policy chooses either one.",
+        }
+      - {
+          "id": "c",
+          "text": "The fixed training log gains follow-up visits on each pass.",
+          "correct": false,
+          "feedback": "Re-reading the fixed log does not add interactions.",
+        }
+  - id: orl-limit-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: "A chatbot can send a link or hand off a conversation. What does a rule based on logged choices check before allowing a handoff?"
+    solution: "It checks the state and action together before comparing estimates."
+    options:
+      - {
+          "id": "a",
+          "text": "Whether the log shows a handoff at the current state.",
+          "correct": true,
+          "feedback": "The log must contain this action at the state where the chatbot is choosing.",
+        }
+      - {
+          "id": "b",
+          "text": "Whether the log shows a handoff at any state.",
+          "correct": false,
+          "feedback": "A handoff in a different state does not supply evidence for this state.",
+        }
+      - {
+          "id": "c",
+          "text": "Whether handoff is the most frequent action at this state.",
+          "correct": false,
+          "feedback": "Even a rare action can qualify if it appears here.",
+        }
+  - id: orl-limit-worked
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: "Why does the worked example use the help-link score when building the new target?"
+    solution: "The maximum is limited to logged replies at the next state, and only the help link qualifies."
+    options:
+      - {
+          "id": "a",
+          "text": "The help link appears in the log at the next state.",
+          "correct": true,
+        }
+      - {
+          "id": "b",
+          "text": "The help link has the lower of the two estimates.",
+          "correct": false,
+          "feedback": "The rule still takes the largest eligible value; it first excludes the unlogged form.",
+        }
+      - {
+          "id": "c",
+          "text": "Sending the help link was the action being updated.",
+          "correct": false,
+          "feedback": "Asking for details led to the next state. The link is an action from that state.",
+        }
+    lesson_only: true
+  - id: orl-limit-target
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    tolerance: { abs: 0.000001 }
+    prompt: "A search assistant's first action earned reward $2$. At the next state, the estimates are $3$ for a logged keyword search, $6$ for a logged title search and $14$ for an unlogged semantic search. With discount factor $0.5$, what is the target for the first action when only logged next actions can compete?"
+    solution: "The best eligible action is the title search with value $6$. The target is $2+0.5\\times6=5$."
+    answer: 5
+  - id: orl-limit-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    tolerance: { abs: 0.000001 }
+    prompt: "A code assistant's first action earned reward ${{= r}}$. In the next state, estimates are $2$ for a logged quick scan, ${{= v}}$ for a logged full scan and $20$ for an unlogged rewrite. The discount factor is $0.5$. What target does the assistant get if only logged next actions can compete?"
+    solution: "The full scan has the largest eligible estimate. The target is ${{= r + 0.5 * v}}$."
+    params:
+      r: { "min": 3, "max": 4 }
+      v: { "min": 12, "max": 16, "step": 2 }
+    answer_expr: "r + 0.5 * v"
+    common_wrong:
+      - {
+          "answer_expr": "r + 10",
+          "category": "misapplied_technique",
+          "feedback": "The rewrite's high estimate is excluded because that action is absent from the log at the next state.",
+        }
+  - id: orl-limit-code
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    tolerance: { abs: 0.000001 }
+    prompt: "The dictionary stores all next-state action estimates. The list holds just the logged actions at that state. The current reward is $1$ and the discount factor is $0.5$. What target does the program print?"
+    solution: "Only scan and index can enter the maximum. The target is $1+0.5\\times6=4$."
+    code: |
+      seen = ["scan", "index"]
+      scores = {"scan": 2, "index": 6, "rewrite": 14}
+      best = max(scores[action] for action in seen)
+      print(1 + 0.5 * best)
+    answer: 4
+  - id: orl-rare-choice
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 1
+    prompt: "In one state, the log has seven keyword searches and one title search. The title search has the larger action value. Which rule can pick the title search on every visit while still keeping to logged actions?"
+    solution: "The constraint limits the eligible actions. A value-based choice can always select the title search among them."
+    options:
+      - {
+          "id": "a",
+          "text": "Pick the highest-scored action among logged actions.",
+          "correct": true,
+        }
+      - {
+          "id": "b",
+          "text": "Sample logged actions in proportion to their counts.",
+          "correct": false,
+          "feedback": "Matching counts gives the title search probability one eighth.",
+        }
+      - {
+          "id": "c",
+          "text": "Pick the action with the largest count in the log.",
+          "correct": false,
+          "feedback": "The keyword search has the largest count, but frequency does not decide which value is largest.",
+        }
+  - id: orl-cql-strategy
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 1
+    prompt: "An autocomplete policy picks suggestions with large estimated returns that rarely appear in its training log. What change would a conservative Q-learning approach make?"
+    solution: "CQL adds a term that pushes Q estimates for actions the learner considers down relative to estimates for actions taken in the log."
+    options:
+      - {
+          "id": "a",
+          "text": "Fit scores with a penalty that lowers the values of proposed actions relative to logged actions.",
+          "correct": true,
+        }
+      - {
+          "id": "b",
+          "text": "Keep fitting scores as before and limit the actions the policy considers.",
+          "correct": false,
+          "feedback": "Limiting eligible actions is a policy constraint. CQL changes the scoring objective.",
+        }
+      - {
+          "id": "c",
+          "text": "Fit scores by increasing the weight of rarely seen actions in the log.",
+          "correct": false,
+          "feedback": "Giving rare logged actions more training weight leaves unlogged candidates unpenalised.",
+        }
+  - id: orl-eval-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: "An analyst wants the expected return of policy A using chats recorded under policy B. What is the analyst doing?"
+    solution: "Off-policy evaluation estimates a policy's return using experience collected by a different policy."
+    options:
+      - {
+          "id": "a",
+          "text": "Off-policy evaluation of policy A.",
+          "correct": true,
+          "feedback": "The policy being evaluated differs from the one that recorded the chats.",
+        }
+      - {
+          "id": "b",
+          "text": "Off-policy evaluation of policy B.",
+          "correct": false,
+          "feedback": "B chose the logged actions. A is the policy the analyst wants to evaluate.",
+        }
+      - {
+          "id": "c",
+          "text": "Behaviour cloning of policy B.",
+          "correct": false,
+          "feedback": "Cloning would train an action predictor from B's choices. The analyst is estimating return.",
+        }
+  - id: orl-eval-worked
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 1
+    prompt: "Why does a help-link reward get extra weight in the worked example?"
+    solution: "The link's weight is above one because its probability is higher under the candidate than under the logging policy."
+    options:
+      - {
+          "id": "a",
+          "text": "The candidate sends links more often than the logging policy.",
+          "correct": true,
+        }
+      - {
+          "id": "b",
+          "text": "The logged link reward is higher than any logged form reward.",
+          "correct": false,
+          "feedback": "The weight comes from action probabilities. The reward is multiplied by it afterwards.",
+        }
+      - {
+          "id": "c",
+          "text": "The candidate sends links less often than it sends forms.",
+          "correct": false,
+          "feedback": "The two probabilities should be for links under different policies. The candidate gives links and forms equal probabilities.",
+        }
+    lesson_only: true
+  - id: orl-eval-missing
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: "In a one-reply test, a candidate sometimes asks for a screenshot. The logging policy always sends a help link. Can ordinary importance sampling recover the candidate's expected return from those logs alone?"
+    solution: "Every action the candidate can choose must have positive logging probability. The log has no screenshot-request rewards."
+    options:
+      - {
+          "id": "a",
+          "text": "No. There are no screenshot-request rewards to reweight.",
+          "correct": true,
+        }
+      - {
+          "id": "b",
+          "text": "Yes. Assign zero to the unobserved screenshot-request reward.",
+          "correct": false,
+          "feedback": "A missing outcome gives no evidence that its reward was zero.",
+        }
+      - {
+          "id": "c",
+          "text": "Yes. Increase the weight of the recorded help-link rewards.",
+          "correct": false,
+          "feedback": "Increasing the help-link weights cannot supply the rewards of a different action.",
+        }
+  - id: orl-eval-estimate
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    tolerance: { abs: 0.000001 }
+    prompt: "In a one-decision search task at one state, the logging policy chooses a short result or detailed result with equal probability. The candidate always shows the detailed result. Logged short results earned $2$ and $6$; logged detailed results earned $4$ and $10$. What is the candidate's ordinary importance-sampling estimate of average reward?"
+    solution: "The short results get weight $0$ and detailed results get weight $2$. The estimate is $2(4+10)/4=7$."
+    answer: 7
+  - id: orl-eval-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    tolerance: { abs: 0.000001 }
+    prompt: "A one-reply assistant's logging policy sends a tip or a link with equal probability at a single state. The candidate sends a tip with probability $3/4$ and otherwise sends a link. One logged tip earned ${{= t}}$ and one logged link earned ${{= l}}$. What is the candidate's ordinary importance-sampling estimate of average reward?"
+    solution: "The tip and link get weights $3/2$ and $1/2$. Averaging their weighted rewards gives ${{= (3 * t + l) / 4}}$."
+    params:
+      t: { "min": 12, "max": 20, "step": 4 }
+      l: { "min": 4, "max": 8, "step": 4 }
+    answer_expr: "(3 * t + l) / 4"
+    common_wrong:
+      - {
+          "answer_expr": "(t + l) / 2",
+          "category": "misapplied_technique",
+          "feedback": "The raw mean leaves the rewards in the logging policy's proportions.",
+        }
+  - id: orl-eval-code
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    tolerance: { abs: 0.000001 }
+    prompt: "A one-decision writing assistant logged two replies. Each row holds the reward, candidate probability and logging probability of its recorded reply. What estimate does the program print?"
+    solution: "The weights are $0.5$ and $1.5$. The weighted rewards total $10$, so the code prints $5$."
+    code: |
+      log = [(2, 0.25, 0.5), (6, 0.75, 0.5)]
+      total = 0
+      for reward, candidate_prob, behaviour_prob in log:
+          total += reward * candidate_prob / behaviour_prob
+      print(total / len(log))
+    answer: 5
+  - id: orl-eval-greedy
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 1
+    tolerance: { abs: 0.000001 }
+    prompt: "A candidate chooses greedily between an outline with estimated action value $5$ and a draft with estimated action value $8$. At the same starting state the one-decision logging policy chose each with probability $0.5$. Three logged outlines earned $2$, $4$ and $6$; one draft earned $10$. What is the candidate's ordinary importance-sampling estimate of average reward?"
+    solution: "The candidate always chooses the draft because its score is higher. The draft gets weight $2$ and outlines get weight $0$, so the estimate is $20/4=5$."
+    answer: 5
+  - id: orl-review-new-logs
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A team makes five training passes over its frozen log, then deploys the candidate to gather its own decisions for further training. When does the workflow stop being entirely offline?"
+    solution: "The workflow starts collecting fresh experience for training when the candidate is deployed to generate the new data."
+    options:
+      - {
+          "id": "a",
+          "text": "When it deploys the candidate to collect training experience.",
+          "correct": true,
+        }
+      - {
+          "id": "b",
+          "text": "When it begins the second pass over the original log.",
+          "correct": false,
+          "feedback": "Repeating a pass adds no new experience.",
+        }
+      - {
+          "id": "c",
+          "text": "It stays offline because each update reads from a log.",
+          "correct": false,
+          "feedback": "The log gains new interactions collected by the learner's policy.",
+        }
+  - id: orl-review-rare-reward
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 3
+    est_minutes: 1
+    prompt: "A one-reply logging policy asked for clarification with probability $0.01$. The candidate does so with probability $0.5$. Only one logged chat contains a clarification. What is a concern when evaluating the candidate by importance sampling?"
+    solution: "The clarification weight is $0.5/0.01=50$, so the estimate can be sensitive to that one outcome."
+    options:
+      - {
+          "id": "a",
+          "text": "The single clarification reward could have unusually large influence.",
+          "correct": true,
+        }
+      - {
+          "id": "b",
+          "text": "The clarification reward is downweighted because the action is rare.",
+          "correct": false,
+          "feedback": "Small logging probability is a small denominator, which increases the weight here.",
+        }
+      - {
+          "id": "c",
+          "text": "The clarification reward has an undefined weight because it is rare.",
+          "correct": false,
+          "feedback": "The denominator is small but positive, so the ratio is defined.",
+        }
+  - id: orl-review-target-gap
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    tolerance: { abs: 0.000001 }
+    prompt: "A recommender's current action earns reward $1$. Next-state estimates are $4$ and $8$ for logged actions and $16$ for an unlogged action, and all three are available. With discount factor $0.25$, by how much is the ordinary Q-learning target higher than the target restricted to logged actions?"
+    solution: "The immediate reward is the same in both targets. The difference is $0.25(16-8)=2$."
+    answer: 2
+  - id: orl-review-eval-average
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 3
+    est_minutes: 1
+    tolerance: { abs: 0.000001 }
+    prompt: "In a one-decision study app at a single state, the logging policy picks a flashcard with probability $1/4$ and otherwise a quiz. The candidate picks each with probability $1/2$. Two logged flashcards earned $2$ and $3$, and two logged quizzes earned $0$ and $3$. What is the candidate's ordinary importance-sampling estimate of average reward?"
+    solution: "Flashcard rewards have weight $2$ and quiz rewards have weight $2/3$. Their weighted total is $12$, so the average is $3$."
+    answer: 3
+  - id: orl-review-max-code
+    dimension: implementation
+    type: code_read
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    tolerance: { abs: 0.000001 }
+    prompt: "A chatbot builds a target for a logged transition. The list lists choices logged at the next state and the dictionary stores all next-state action values. What does the program print?"
+    solution: "The maximum uses the logged handoff and clarify estimates and selects $6$. The target is $3+0.5\\times6=6$."
+    code: |
+      seen = ["handoff", "clarify"]
+      scores = {"handoff": 2, "clarify": 6, "form": 14}
+      best = max(scores[action] for action in seen)
+      print(3 + 0.5 * best)
+    answer: 6
+  - id: orl-review-weights-code
+    dimension: implementation
+    type: code_read
+    role: review
+    difficulty: 3
+    est_minutes: 1
+    tolerance: { abs: 0.000001 }
+    prompt: "A tutoring app evaluates a new one-decision policy. Each row holds the reward, candidate probability and logging probability of the recorded action. What does the program print?"
+    solution: "The first reward gets weight $0$ and the others get weight $2$. The program divides the total $24$ by three."
+    code: |
+      rows = [(4, 0.0, 0.5), (4, 1.0, 0.5), (8, 1.0, 0.5)]
+      total = 0
+      for reward, candidate_prob, behaviour_prob in rows:
+          total += reward * candidate_prob / behaviour_prob
+      print(total / len(rows))
+    answer: 8
+  - id: orl-log-recall-definition
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, what does offline RL aim to learn and what experience can it use?"
+    knowledge_point: orl-fixed-log
+    rubric:
+      - {
+          "id": "a",
+          "criterion": "State that offline RL learns a policy that aims to maximise expected return.",
+          "weight": 1,
+          "required": true,
+        }
+      - {
+          "id": "b",
+          "criterion": "State that learning uses a fixed dataset of past interactions.",
+          "weight": 1,
+          "required": true,
+        }
+    exemplar: "Offline RL learns a policy that aims to maximise expected return. It learns only from a fixed dataset of past interactions."
+  - id: orl-log-recall-policy
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A log exists when offline training starts. Which rule is the behaviour policy?"
+    solution: "The behaviour policy selected the actions that produced the recorded experience."
+    options:
+      - { "id": "a", "text": "The rule that selected the logged actions.", "correct": true }
+      - {
+          "id": "b",
+          "text": "The rule the learner is trying to improve.",
+          "correct": false,
+          "feedback": "The new candidate might choose differently from the policy that made the logged choices.",
+        }
+      - {
+          "id": "c",
+          "text": "The rule that determines the outcome of an action.",
+          "correct": false,
+          "feedback": "The environment determines what follows an action. The behaviour policy chooses the action.",
+        }
+    knowledge_point: orl-fixed-log
+  - id: orl-log-recall-target
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "The current reward is $r$, the discount factor is $g$, the current action estimate is $q$ and the largest next action estimate is $m$. Give the ordinary Q-learning target. Use * for multiplication."
+    solution: "The target is $r+gm$: discount the largest next action value and add the reward."
+    knowledge_point: orl-fixed-log
+    answer: "r+g*m"
+    variables: { "r": [0, 5], "g": [0.1, 0.9], "q": [2, 8], "m": [3, 10] }
+  - id: orl-limit-recall-definition
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, what is a policy constraint, and what is one table-based example?"
+    knowledge_point: orl-limit-actions
+    rubric:
+      - {
+          "id": "a",
+          "criterion": "State that a policy constraint limits which actions can be chosen or their probabilities.",
+          "weight": 1,
+          "required": true,
+        }
+      - {
+          "id": "b",
+          "criterion": "Give the table-based rule that allows only logged actions at the state where the learner must choose.",
+          "weight": 1,
+          "required": true,
+        }
+    exemplar: "A policy constraint limits which actions a policy can choose or how their probabilities can change. A simple table-based rule allows only actions logged in the state where the learner must choose."
+  - id: orl-limit-recall-bcq
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "What kind of change does batch-constrained Q-learning (BCQ) make?"
+    solution: "BCQ uses the log to control which candidate actions can compete when choosing by value."
+    options:
+      - {
+          "id": "a",
+          "text": "Limit candidates to actions similar to logged actions.",
+          "correct": true,
+        }
+      - {
+          "id": "b",
+          "text": "Train the policy to predict the logged action from each state.",
+          "correct": false,
+          "feedback": "That is behaviour cloning. BCQ limits the actions considered when choosing by value.",
+        }
+      - {
+          "id": "c",
+          "text": "Fit action values with a penalty relative to the values of logged actions.",
+          "correct": false,
+          "feedback": "CQL changes the value-fitting objective. BCQ controls the candidates.",
+        }
+    knowledge_point: orl-limit-actions
+  - id: orl-limit-recall-target
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "The current reward is $r$ and the discount factor is $g$. The largest next action estimate among logged actions is $m$; the largest among all available actions is $u$. Give the target when only logged next actions can compete. Use * for multiplication."
+    solution: "The target is $r+gm$ because only the logged actions can supply the maximum."
+    knowledge_point: orl-limit-actions
+    answer: "r+g*m"
+    variables: { "r": [0, 5], "g": [0.1, 0.9], "m": [2, 6], "u": [7, 12] }
+  - id: orl-eval-recall-definition
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, what does off-policy evaluation estimate, and what policy supplies the experience?"
+    knowledge_point: orl-reweight-log
+    rubric:
+      - {
+          "id": "a",
+          "criterion": "State that off-policy evaluation estimates the candidate policy's expected return.",
+          "weight": 1,
+          "required": true,
+        }
+      - {
+          "id": "b",
+          "criterion": "State that a different policy supplies the experience.",
+          "weight": 1,
+          "required": true,
+        }
+    exemplar: "Off-policy evaluation estimates a candidate policy's expected return. It uses experience collected by a different policy."
+  - id: orl-eval-recall-coverage
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "For importance sampling of one-decision rewards, how must the logging policy cover the candidate's choices?"
+    solution: "Every action the candidate can take needs a positive probability under the logging policy at that state."
+    options:
+      - {
+          "id": "a",
+          "text": "The logging policy can take every action the candidate can take.",
+          "correct": true,
+        }
+      - {
+          "id": "b",
+          "text": "The candidate can take every action the logging policy can take.",
+          "correct": false,
+          "feedback": "That reverses the requirement. It is the candidate's choices that must be possible under the logger.",
+        }
+      - {
+          "id": "c",
+          "text": "The two policies must assign identical action probabilities.",
+          "correct": false,
+          "feedback": "The weights adjust for differences in positive probabilities.",
+        }
+    knowledge_point: orl-reweight-log
+  - id: orl-eval-recall-formula
+    dimension: math
+    type: expression
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "The recorded reward is $r$. The candidate chooses the logged action with probability $p$ and the logging policy chooses it with probability $b$. Type the weighted reward for the ordinary importance-sampling average. Use * for multiplication and / for division."
+    solution: "The weighted reward is $rp/b$; the candidate probability goes in the numerator."
+    knowledge_point: orl-reweight-log
+    answer: "r*p/b"
+    variables: { "r": [1, 10], "p": [0.1, 0.9], "b": [0.1, 0.9] }
+  - id: orl-explain-offline
+    dimension: conceptual
+    type: explain
+    role: core
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A chatbot team learns from a fixed log. Explain how an untried reply can inflate a Q-learning target, how restricting the next reply to logged choices changes the target, and when a candidate's choices prevent evaluation by importance sampling."
+    rubric:
+      - {
+          "id": "a",
+          "criterion": "Explain that a high estimate for an untried reply can win the maximum over next action values and raise the target.",
+          "weight": 1,
+          "required": true,
+        }
+      - {
+          "id": "b",
+          "criterion": "Explain that the restricted maximum uses only actions logged at the next state.",
+          "weight": 1,
+          "required": true,
+        }
+      - {
+          "id": "c",
+          "criterion": "State that importance sampling needs positive logging probability for every action the candidate can take at the states being evaluated.",
+          "weight": 1,
+          "required": true,
+        }
+    exemplar: "A high guess for an untried reply can be the largest next action value and raise the target for the preceding action. The constraint takes the maximum only over replies logged at that next state. Importance sampling cannot recover the candidate's return if the candidate can make a choice that had zero probability under the logging policy."
