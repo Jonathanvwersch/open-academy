@@ -368,7 +368,9 @@ knowledge_points:
 
       An outside time cap leaves the switch at $1$, so the target still includes future value.
 
-      DQN needs a short list of actions. If a game lets you move in any direction at any angle, there is no short list of outputs. Also, picking the largest estimate can overstate the value: two moves worth $5$ might have estimates $4$ and $6$, so the max uses $6$.
+      DQN needs a short list of actions. If the agent can move at any angle, use a policy gradient method that learns to choose an angle directly instead of predicting a value for every angle.
+
+      Taking the largest estimate can overstate the value. If two moves worth $5$ have estimates $4$ and $6$, the max uses $6$. **Double DQN** reduces this tendency by using the online network to pick the next action and the frozen network to estimate the value of that choice.
 
     worked: |
       Let's compute the targets and the loss for a minibatch of three transitions in our game level of 4 tiles, where reaching tile 4 ends the episode with reward $10$ and every other step gives $-1$, with $\gamma=0.9$. The target network still has the old weights, $Q(s,\text{left})=s+2$ and $Q(s,\text{right})=s+4$. Suppose training has since changed the Q-network to $Q(s,\text{left})=s+2$ and $Q(s,\text{right})=s+3$. These values are picked to keep the arithmetic simple, and they aren't the ones from step 3. The first transition is a move right from tile 1 to tile 2. The second is a move left from tile 2 to tile 1. The third is a move right from tile 3 to tile 4, which ends the episode.
