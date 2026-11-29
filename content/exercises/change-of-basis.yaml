@@ -429,7 +429,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 3
-    prompt: "In $\\mathbb{R}^2$, a linear transformation has standard matrix $A=\\begin{bmatrix}{{= a }}&{{= b }}\\\\{{= b }}&{{= a }}\\end{bmatrix}$. Using the ordered basis $B=((1,1),(1,-1))$ with basis matrix $P=\\begin{bmatrix}1&1\\\\1&-1\\end{bmatrix}$, what is the top-left entry of $\\tilde A=P^{-1}AP$?"
+    prompt: "In $\\mathbb{R}^2$, a linear transformation has standard matrix $A=\\begin{bmatrix}{{= a }}&{{= b }}\\\\{{= b }}&{{= a }}\\end{bmatrix}$. Using the ordered basis $B=((1,1),(1,-1))$ with basis matrix $P=\\begin{bmatrix}1&1\\\\1&-1\\end{bmatrix}$, what is the top-left entry of its matrix $\\tilde A$ in basis $B$?"
     params:
       a: { min: 3, max: 7 }
       b: { min: 1, max: 4 }
