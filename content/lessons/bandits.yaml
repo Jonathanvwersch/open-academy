@@ -22,7 +22,7 @@ knowledge_points:
     explain: |
       ### One observed reward per round
 
-      To compare arms in a **multi-armed bandit**, start with what each arm can pay. Its **reward distribution** gives the possible rewards and the chance of each one. In a **stationary** bandit, those chances stay the same across rounds, so past rewards can help you estimate what that arm pays on the next round.
+      To compare arms in a **multi-armed bandit**, start with what each arm can pay. Its **reward distribution** gives the possible rewards and the chance of each one. In a **stationary bandit**, those chances stay the same across rounds, so past rewards can help you estimate what that arm pays on the next round.
 
       A help app picks model A or model B to write each reply. If the reply includes a suggested next step, the app gives the chosen model a reward of $1$. Otherwise the reward is $0$. Assume each model has a fixed chance of passing.
 

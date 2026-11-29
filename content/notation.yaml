@@ -63,6 +63,12 @@ terms:
       introduced_by: [bandits],
     }
   - {
+      id: stationary-bandit,
+      label: "stationary bandit",
+      match: ['\bstationary bandits?\b'],
+      introduced_by: [bandits],
+    }
+  - {
       id: ucb,
       label: "upper confidence bound action selection",
       match: ['\bupper[- ]confidence[- ]bounds?\b', '\bUCB\b'],
