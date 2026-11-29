@@ -2,7 +2,7 @@
 
 Open Academy is an engine for building adaptive courses in the style of [Math Academy](https://www.mathacademy.com). It is heavily based on Math Academy's methods, which are described in their [pedagogy page](https://www.mathacademy.com/pedagogy) and in the book _The Math Academy Way_, and it works for any subject.
 
-You describe a subject as a graph of topics and write the lessons and questions in YAML. The engine decides what each learner should study today, grades their answers, and schedules reviews so they keep what they learned. You can build your own web app, mobile app or CLI on top of it.
+You describe a subject as a graph of topics and write the lessons and questions in YAML using AI through the CLI or manually. The engine decides what each learner should study today, grades their answers, and schedules reviews so they keep what they learned. You can build your own web app, mobile app or CLI on top of it.
 
 The repo also includes a sample web app, a sample API and a full AI course, so you can see the whole thing working. There's a demo at [open-academy-demo.vercel.app](https://open-academy-demo.vercel.app).
 
@@ -64,12 +64,14 @@ The sample app adds an optional AI tutor next to every lesson if you set an Open
 
 ### The AI course
 
-```text
-Mathematics   Mathematics for Machine Learning
-AI            ML Foundations → Deep Learning → Transformers and LLMs → LLM Inference → Reinforcement Learning
-```
+The repo includes a full AI course, from the maths up to LLMs and reinforcement learning:
 
-Most topics have lessons. The rest show "Lessons coming soon" until they're written.
+- **Mathematics for Machine Learning:** vectors, matrices, eigenvalues and SVD, derivatives and gradients, probability, maximum likelihood, entropy
+- **Machine Learning Foundations:** linear and logistic regression, loss functions, gradient descent, softmax, evaluation
+- **Deep Learning:** neural networks, backpropagation, automatic differentiation, Adam, normalization, regularization, convolutional networks, autoencoders
+- **Transformers and LLMs:** tokenization, attention, transformer blocks, pretraining, fine-tuning, LoRA, RLHF, DPO, evaluation
+- **LLM Inference:** prefill and decode, GPUs, KV cache, fast attention, quantisation, speculative decoding, serving
+- **Reinforcement Learning:** Markov decision processes, Bellman equations, Q-learning, policy gradients, PPO, reward design
 
 ![A course page](docs/images/course.png)
 
