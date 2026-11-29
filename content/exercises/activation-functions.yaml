@@ -407,7 +407,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: 'A robot''s grip strength should rise slowly for light objects and sharply for heavy ones, a curved relationship. An engineer builds a controller from three layers of weighted sums plus biases, with no activation between them, and says "three layers is deep enough to learn the curve". What''s wrong?'
+    prompt: 'Annotation time for a document should rise slowly for short documents and sharply for long ones, a curved relationship. An engineer builds a predictor from three layers of weighted sums plus biases, with no activation between them, and says "three layers is deep enough to learn the curve". What''s wrong?'
     options:
       - {
           id: a,
@@ -435,7 +435,7 @@ exercises:
           category: misunderstood_definition,
           feedback: "Adding a bias shifts a straight line up or down. It doesn't bend it.",
         }
-    solution: "Without activations, the stack equals one weighted sum plus bias, so grip strength can only rise at a constant rate. Adding a nonlinear activation such as ReLU between the layers lets it bend."
+    solution: "Without activations, the stack equals one weighted sum plus bias, so predicted annotation time can only rise at a constant rate. Adding a nonlinear activation such as ReLU between the layers lets it bend."
   - id: actp-relu-values
     dimension: math
     type: mc
@@ -486,9 +486,8 @@ exercises:
     answer_expr: "max(0, z1) + max(0, z2) + max(0, z3)"
     params:
       z1: { min: -4, max: -0.5, step: 0.5 }
-      z2: { min: 0.5, max: 4, step: 0.5 }
-      z3: { min: -3, max: 3, step: 0.5 }
-    constraints: ["z3 != 0"]
+      z2: { min: 0.5, max: 3.5, step: 0.5 }
+      z3: { min: 0.5, max: 3.5, step: 0.5 }
     tolerance: { abs: 0.001 }
     common_wrong:
       - {
@@ -624,24 +623,24 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: "What is ReLU's slope at $z = 2.5$, and at $z = -1$?"
+    prompt: "What is ReLU's slope at $z = -1$?"
     options:
-      - { id: a, text: "$1$ and $0$", correct: true }
+      - { id: a, text: "$0$", correct: true }
       - {
           id: b,
-          text: "$2.5$ and $0$",
+          text: "$-1$",
           correct: false,
-          category: misunderstood_definition,
-          feedback: "$2.5$ is ReLU's output at $z = 2.5$. Its slope there is $1$: each extra unit of $z$ adds one unit of output.",
+          category: recall_failure,
+          feedback: "For negative $z$, ReLU is flat at $0$, so its slope is $0$ rather than $-1$.",
         }
       - {
           id: c,
-          text: "$1$ and $-1$",
+          text: "$1$",
           correct: false,
-          category: recall_failure,
-          feedback: "For negative $z$ ReLU is flat at $0$, so its slope is $0$.",
+          category: misunderstood_definition,
+          feedback: "ReLU has slope $1$ for positive $z$. At $z = -1$ the curve is flat at $0$.",
         }
-    solution: "For $z > 0$ ReLU is $z$ itself, slope $1$. For $z < 0$ it's a constant $0$, slope $0$."
+    solution: "For every $z < 0$, ReLU outputs the constant $0$, so its slope at $z = -1$ is $0$."
   - id: actp-sigmoid-slope-template
     dimension: math
     type: numeric
@@ -672,7 +671,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A sigmoid neuron has score $z = 0$, so it outputs $0.5$ and its slope is $0.25$. Its score rises by $0.2$. Using the slope, estimate the new output."
+    prompt: "A sigmoid neuron has score $z = 0$, where $\\sigma(0) = 0.5$. Its score rises by $0.2$. Using the sigmoid's slope at $z = 0$, estimate the new output."
     answer: 0.55
     tolerance: { abs: 0.002 }
     common_wrong:
@@ -700,29 +699,29 @@ exercises:
     options:
       - {
           id: a,
-          text: "Its slope is $0.999(1 - 0.999)$, close to zero, so the curve is almost flat at this score",
+          text: "Its slope is $0.999(1 - 0.999) \\approx 0.001$, so the curve is almost flat at this score",
           correct: true,
         }
       - {
           id: b,
-          text: "Its slope equals its output, so it is almost 1",
+          text: "Its slope is $0.999$, so the curve is steep, but sigmoid rounds outputs above $0.5$ to $1$",
           correct: false,
           category: recall_failure,
-          feedback: "The output is a height, not a slope. Multiply it by $1 - 0.999$ to find the slope.",
+          feedback: "The output is a height, not the slope, and sigmoid never rounds. Multiply $0.999$ by $1 - 0.999$ to get the slope.",
         }
       - {
           id: c,
-          text: "Sigmoid rounds every output above 0.5 to exactly 1",
+          text: "Its slope is $0.999^2 \\approx 0.998$, but sigmoid clips outputs at $1$ and discards the increase",
           correct: false,
           category: misunderstood_definition,
-          feedback: "Sigmoid does not round. Its output changes smoothly, just very slowly near either end.",
+          feedback: "The derivative is $\\sigma(z)(1 - \\sigma(z))$, not $\\sigma(z)^2$, and sigmoid flattens smoothly without clipping.",
         }
       - {
           id: d,
-          text: "The slope is large, but the output cannot exceed 1 so it ignores this change",
+          text: "Its slope is $1 - 0.999^2 \\approx 0.002$, and sigmoid cannot move once its output passes $0.99$",
           correct: false,
           category: incorrect_reasoning,
-          feedback: "The smooth flattening is precisely a small slope. There is no separate clipping step that discards the nudge.",
+          feedback: "$1 - y^2$ is tanh's derivative, not sigmoid's, and sigmoid still responds smoothly, just with slope $0.999(1 - 0.999)$.",
         }
     solution: "The derivative is $0.999 \\times 0.001 = 0.000999$. A score increase of $0.1$ therefore changes the output by roughly $0.000999 \\times 0.1 = 0.0000999$. This small response to a score change is saturation, not rounding."
   - id: actp-tanh-slope
@@ -755,7 +754,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "In a robot's obstacle detector, one ReLU neuron has a large negative bias, so its score is negative for every sensor reading the robot ever sees. What happens to this neuron?"
+    prompt: "In a spam classifier, one ReLU neuron has a large negative bias, so its score is negative for every email the model ever sees. What happens to this neuron?"
     options:
       - {
           id: a,
@@ -1060,7 +1059,7 @@ exercises:
     role: transfer
     difficulty: 2
     est_minutes: 2
-    prompt: "A robot steering controller uses an activation to turn a score into a steering command. A negative command turns left, a positive command turns right, and zero means straight ahead. The command must have the same sign as the score, give zero at a score of zero, and stay between $-1$ and $1$. Which activation can supply the command directly, without rescaling or shifting its output?"
+    prompt: "A ranking model uses an activation to turn a raw score into a signed adjustment. A negative adjustment lowers an item's rank, a positive adjustment raises it, and zero leaves the rank unchanged. The adjustment must have the same sign as the score, give zero at a score of zero, and stay between $-1$ and $1$. Which activation can supply the adjustment directly, without rescaling or shifting its output?"
     options:
       - id: a
         text: "ReLU"

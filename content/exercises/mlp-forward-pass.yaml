@@ -416,7 +416,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 1
-    prompt: "A robot has 5 distance sensors. Its first layer has 8 neurons, each reading all 5 sensors. What shapes are this layer's weight matrix $W$ and bias $b$?"
+    prompt: "A text classifier reads 5 document features. Its first layer has 8 neurons, each reading all 5 features. What shapes are this layer's weight matrix $W$ and bias $b$?"
     options:
       - { id: a, text: "$W$ is $8 \\times 5$ and $b$ has 8 entries", correct: true }
       - {
@@ -424,7 +424,7 @@ exercises:
           text: "$W$ is $5 \\times 8$ and $b$ has 5 entries",
           correct: false,
           category: misunderstood_definition,
-          feedback: "Each neuron is a row with one weight per sensor, and each neuron has its own bias: 8 rows, 5 columns, 8 biases.",
+          feedback: "Each neuron is a row with one weight per feature, and each neuron has its own bias: 8 rows, 5 columns, 8 biases.",
         }
       - {
           id: c,
@@ -477,29 +477,32 @@ exercises:
       - "Find $W_1 x + b_1$ row by row, apply ReLU to each entry, then take $W_2 h + b_2$."
     solution: |
       1. Layer 1 scores: ${{=a}} \cdot {{=x1}} + ({{=b}}) \cdot {{=x2}} + ({{=p}}) = {{=a*x1 + b*x2 + p}}$ and ${{=c}} \cdot {{=x1}} + ({{=d}}) \cdot {{=x2}} + ({{=q}}) = {{=c*x1 + d*x2 + q}}$.
-      2. ReLU: $h = ({{=a*x1 + b*x2 + p}}, 0)$.
-      3. Output: $\hat y = {{=u}} \cdot {{=a*x1 + b*x2 + p}} + {{=v}} \cdot 0 + {{=r}} = {{=u*(a*x1 + b*x2 + p) + r}}$.
+      2. ReLU: $h = ({{=max(0, a*x1 + b*x2 + p)}}, {{=max(0, c*x1 + d*x2 + q)}})$.
+      3. Output: $\hat y = {{=u}} \cdot {{=max(0, a*x1 + b*x2 + p)}} + {{=v}} \cdot {{=max(0, c*x1 + d*x2 + q)}} + {{=r}} = {{=u*max(0, a*x1 + b*x2 + p) + v*max(0, c*x1 + d*x2 + q) + r}}$.
     answer_expr: "u * max(0, a * x1 + b * x2 + p) + v * max(0, c * x1 + d * x2 + q) + r"
     params:
-      a: { min: 1, max: 3 }
-      b: { min: -1, max: 2 }
-      c: { min: -2, max: 1 }
-      d: { min: -2, max: 1 }
-      p: { min: -1, max: 1 }
-      q: { min: -3, max: -1 }
+      a: { min: -2, max: 3 }
+      b: { min: -2, max: 2 }
+      c: { min: -2, max: 3 }
+      d: { min: -2, max: 2 }
+      p: { min: -3, max: 1 }
+      q: { min: -3, max: 1 }
       x1: { min: 1, max: 3 }
       x2: { min: 1, max: 3 }
       u: { min: 1, max: 3 }
       v: { min: 1, max: 3 }
       r: { min: 1, max: 3 }
     constraints:
-      ["a * x1 + b * x2 + p > 0", "c * x1 + d * x2 + q < 0", "v * (c * x1 + d * x2 + q) != -r"]
+      [
+        "(a * x1 + b * x2 + p) * (c * x1 + d * x2 + q) < 0",
+        "u * (a * x1 + b * x2 + p) + v * (c * x1 + d * x2 + q) + r != u * max(0, a * x1 + b * x2 + p) + v * max(0, c * x1 + d * x2 + q)",
+      ]
     tolerance: { abs: 0.001 }
     common_wrong:
       - {
           answer_expr: "u * (a * x1 + b * x2 + p) + v * (c * x1 + d * x2 + q) + r",
           category: incomplete_explanation,
-          feedback: "You skipped ReLU. The second hidden score is negative, so ReLU sets it to 0 before the output layer.",
+          feedback: "You skipped ReLU. One hidden score is negative, so ReLU sets it to 0 before the output layer.",
         }
       - {
           answer_expr: "u * max(0, a * x1 + b * x2 + p) + v * max(0, c * x1 + d * x2 + q)",
@@ -601,7 +604,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A balancing robot reads one input, its tilt $x$. Hidden neuron 1 has weight 2 and bias $-1$; hidden neuron 2 has weight $-1$ and bias 1; both use ReLU. The output has weights $(1, 2)$ and bias 0. What is the output when $x = 0.25$?"
+    prompt: "A sentiment model reads one feature, a document score $x$. Hidden neuron 1 has weight 2 and bias $-1$; hidden neuron 2 has weight $-1$ and bias 1; both use ReLU. The output has weights $(1, 2)$ and bias 0. What is the output when $x = 0.25$?"
     answer: 1.5
     tolerance: { abs: 0.001 }
     common_wrong:
@@ -808,7 +811,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 1
-    prompt: "A robot arm controller processes 20 camera frames at once. Each frame is summarised as 64 numbers, a hidden layer has 32 neurons, and the output layer gives 4 motor commands. What shape is the output array?"
+    prompt: "A text classifier processes 20 document embeddings at once. Each embedding has 64 numbers, a hidden layer has 32 neurons, and the output layer gives 4 class scores. What shape is the output array?"
     options:
       - { id: a, text: "$20 \\times 4$", correct: true }
       - {
@@ -816,7 +819,7 @@ exercises:
           text: "$20 \\times 32$",
           correct: false,
           category: incomplete_explanation,
-          feedback: "That's the hidden array. The output layer turns each row's 32 hidden values into 4 commands.",
+          feedback: "That's the hidden array. The output layer turns each row's 32 hidden values into 4 class scores.",
         }
       - {
           id: c,
@@ -825,7 +828,7 @@ exercises:
           category: misunderstood_definition,
           feedback: "That's the output layer's weight matrix, not its output.",
         }
-    solution: "$(20 \\times 64) \\to (20 \\times 32) \\to (20 \\times 4)$: one row of 4 motor commands for each of the 20 frames."
+    solution: "$(20 \\times 64) \\to (20 \\times 32) \\to (20 \\times 4)$: one row of 4 class scores for each of the 20 documents."
   - id: mlpp-shapes-why-column
     lesson_only: true
     dimension: conceptual

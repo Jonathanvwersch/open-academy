@@ -491,30 +491,6 @@ terms:
       introduced_by: [overfitting, pretraining],
     }
   - {
-      id: pytorch-optimizer-calls,
-      label: "PyTorch optimizer reset and update",
-      match: ['\boptimizer\.(?:zero_grad|step)\(\s*\)'],
-      introduced_by: [pytorch-basics],
-    }
-  - {
-      id: pytorch-backward-call,
-      label: "PyTorch loss.backward()",
-      match: ['\bloss\.backward\(\s*\)'],
-      introduced_by: [autodiff, pytorch-basics],
-    }
-  - {
-      id: pytorch-model-mode,
-      label: "PyTorch training and evaluation mode",
-      match: ['\bmodel\.(?:train|eval)\(\s*\)'],
-      introduced_by: [pytorch-basics],
-    }
-  - {
-      id: pytorch-no-grad,
-      label: "PyTorch torch.no_grad()",
-      match: ['\btorch\.no_grad\(\s*\)'],
-      introduced_by: [pytorch-basics],
-    }
-  - {
       id: training-label,
       label: "Training label",
       match:

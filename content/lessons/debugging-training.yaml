@@ -13,7 +13,7 @@ recap:
       Low training error with much higher or rising validation error suggests overfitting. A flexible
       model can follow its training examples so closely that it copies them.
   - concept: pytorch-basics
-    text: "Clear stored slopes with `optimizer.zero_grad()`, compute the loss, find new slopes with `loss.backward()` and update with `optimizer.step()`. For validation, `model.eval()` selects evaluation mode, and `torch.no_grad()` pauses slope recording. `model.train()` restores training mode."
+    text: "In each training iteration, reset gradient accumulators to zero, run the forward pass, compute the loss, compute fresh gradients, and update parameters. For evaluation, switch to evaluation mode (`training=False`) and skip gradient tracking separately."
   - concept: regularization
     text: "Dropout randomly sets some units' outputs to zero during training. It is switched off for evaluation."
 where_this_fits: |-
@@ -32,19 +32,19 @@ knowledge_points:
       - A small rate is slow, a good one is fast, and too large a rate makes the loss grow.
       - A flat curve may just mean the model has reached its best.
     explain: |-
-      ### Compare runs on the same trips
+      ### Compare runs on the same requests
 
-      Imagine a robot making deliveries. Four trips lasted $1,3,5,7$ seconds. As in the minibatch lesson, the model predicts one time $w$, in seconds, for every trip. Here $w$ is a prediction, not a weight multiplying an input. We start at $w=0$ and use all trips per update, so there is no batch noise.
+      Imagine a web service handling API requests. Four requests took $1,3,5,7$ seconds. As in the minibatch lesson, the model predicts one response time $w$, in seconds, for every request. Here $w$ is a prediction, not a weight multiplying an input. We start at $w=0$ and use all requests per update, so there is no batch noise.
 
       A **loss curve** records loss during training. Below, green, blue and red use three learning rates. Green approaches the lowest possible loss, $5$, at prediction $4$; we will see why below. Blue falls slowly, while red rises. Grey is buggy code that never changes $w$.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 375" aria-label="Full-batch loss for four robot trips. Green rate 0.25 approaches 5, blue rate 0.05 falls slowly, red rate 1.25 rises off the chart, and grey stays at 21 because w never changes."><g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717"><text x="15" y="25">Loss</text><path d="M55 50 V245 H350" fill="#171717" fill-opacity="0" stroke="#737373"/><text x="48" y="250.00" text-anchor="end">0</text><text x="48" y="207.78" text-anchor="end">10</text><text x="48" y="165.56" text-anchor="end">20</text><text x="48" y="123.33" text-anchor="end">30</text><text x="48" y="81.11" text-anchor="end">40</text><circle cx="55" cy="156.33" r="3" fill="#171717"/><text x="62" y="149.33">21</text><text x="55.00" y="267" text-anchor="middle">0</text><text x="200.00" y="267" text-anchor="middle">3</text><text x="345.00" y="267" text-anchor="middle">6</text><text x="200" y="291" text-anchor="middle">Updates</text><path d="M55 223.89 H345" stroke="#737373" stroke-dasharray="4 4"/><text x="90" y="244">lowest possible loss 5</text><polyline points="55.00,156.33 103.33,207.00 151.67,219.67 200.00,222.83 248.33,223.62 296.67,223.82 345.00,223.87" fill="#171717" fill-opacity="0" stroke="#10b981" stroke-width="2.5"/><text x="25" y="315" fill="#10b981">— rate 0.25</text><polyline points="55.00,156.33 103.33,169.17 151.67,179.57 200.00,187.99 248.33,194.81 296.67,200.33 345.00,204.81" fill="#171717" fill-opacity="0" stroke="#3b82f6" stroke-width="2.5"/><text x="25" y="333" fill="#3b82f6">— rate 0.05</text><text x="210" y="45" fill="#ef4444">off the chart</text><polyline points="55.00,156.33 103.33,71.89 107.63,55.00" fill="#171717" fill-opacity="0" stroke="#ef4444" stroke-width="2.5"/><text x="25" y="351" fill="#ef4444">— rate 1.25</text><polyline points="55.00,156.33 103.33,156.33 151.67,156.33 200.00,156.33 248.33,156.33 296.67,156.33 345.00,156.33" fill="#171717" fill-opacity="0" stroke="#737373" stroke-width="2.5"/><text x="25" y="369" fill="#737373">— w never changes (bug)</text></g></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 375" aria-label="Full-batch loss for four API requests. Green rate 0.25 approaches 5, blue rate 0.05 falls slowly, red rate 1.25 rises off the chart, and grey stays at 21 because w never changes."><g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717"><text x="15" y="25">Loss</text><path d="M55 50 V245 H350" fill="#171717" fill-opacity="0" stroke="#737373"/><text x="48" y="250.00" text-anchor="end">0</text><text x="48" y="207.78" text-anchor="end">10</text><text x="48" y="165.56" text-anchor="end">20</text><text x="48" y="123.33" text-anchor="end">30</text><text x="48" y="81.11" text-anchor="end">40</text><circle cx="55" cy="156.33" r="3" fill="#171717"/><text x="62" y="149.33">21</text><text x="55.00" y="267" text-anchor="middle">0</text><text x="200.00" y="267" text-anchor="middle">3</text><text x="345.00" y="267" text-anchor="middle">6</text><text x="200" y="291" text-anchor="middle">Updates</text><path d="M55 223.89 H345" stroke="#737373" stroke-dasharray="4 4"/><text x="90" y="244">lowest possible loss 5</text><polyline points="55.00,156.33 103.33,207.00 151.67,219.67 200.00,222.83 248.33,223.62 296.67,223.82 345.00,223.87" fill="#171717" fill-opacity="0" stroke="#10b981" stroke-width="2.5"/><text x="25" y="315" fill="#10b981">— rate 0.25</text><polyline points="55.00,156.33 103.33,169.17 151.67,179.57 200.00,187.99 248.33,194.81 296.67,200.33 345.00,204.81" fill="#171717" fill-opacity="0" stroke="#3b82f6" stroke-width="2.5"/><text x="25" y="333" fill="#3b82f6">— rate 0.05</text><text x="210" y="45" fill="#ef4444">off the chart</text><polyline points="55.00,156.33 103.33,71.89 107.63,55.00" fill="#171717" fill-opacity="0" stroke="#ef4444" stroke-width="2.5"/><text x="25" y="351" fill="#ef4444">— rate 1.25</text><polyline points="55.00,156.33 103.33,156.33 151.67,156.33 200.00,156.33 248.33,156.33 296.67,156.33 345.00,156.33" fill="#171717" fill-opacity="0" stroke="#737373" stroke-width="2.5"/><text x="25" y="369" fill="#737373">— w never changes (bug)</text></g></svg>
       ```
 
       ### How far the prediction is from 4
 
-      For a trip lasting $t$, squared-error loss is $(w-t)^2$, with slope $2(w-t)$. Averaging the four slopes gives:
+      For a request lasting $t$, squared-error loss is $(w-t)^2$, with slope $2(w-t)$. Averaging the four slopes gives:
 
       $$
       \begin{aligned}
@@ -87,19 +87,19 @@ knowledge_points:
 
       ### Levelling off is not always a bug
 
-      Green reaches the limit of a model that predicts one time for every trip. More information, such as how far each trip went, could help a richer model do better.
+      Green reaches the limit of a model that predicts one response time for every request. More information, such as each request's payload size, could help a richer model do better.
 
-      Be careful with minibatches. Unlike this all-trip run, their curves can wiggle up and down because batches differ. A short rise need not mean a bug, so judge whole-dataset loss after each epoch.
+      Be careful with minibatches. Unlike this full-batch run, their curves can wiggle up and down because batches differ. A short rise need not mean a bug, so judge whole-dataset loss after each epoch.
     worked: |-
-      Our trips lasted $1,3,5,7$ seconds, and we start with the constant prediction $w=0$. Let's calculate the first green update, then compare it with the red one.
+      Our requests took $1,3,5,7$ seconds, and we start with the constant prediction $w=0$. Let's calculate the first green update, then compare it with the red one.
 
-      1. **Measure the starting loss.** Predicting zero makes every error the negative of a trip time.
+      1. **Measure the starting loss.** Predicting zero makes every error the negative of a request time.
          $$L(0)=\frac{1+9+25+49}{4}=21.$$
       2. **Average the slopes.** We use all four examples before changing $w$.
          $$g=\frac{-2-6-10-14}{4}=-8.$$
       3. **Take the green step.** Subtracting a negative slope raises our prediction.
          $$w_{\text{new}}=0-0.25(-8)=2.$$
-      4. **Measure again.** The prediction is closer to the trips overall.
+      4. **Measure again.** The prediction is closer to the requests overall.
          $$L(2)=\frac{1+1+9+25}{4}=9.$$
       5. **Compare the red step.** Its larger rate jumps beyond the best prediction.
          $$w_{\text{new}}=0-1.25(-8)=10.$$
@@ -131,15 +131,15 @@ knowledge_points:
 
       The curve suggests a problem, but not which line of code to fix. Before another full run, pick two or a handful of training examples. A model with enough parameters can usually fit so few examples almost exactly, giving a target loss close to zero.
 
-      Our robot now records distance too. A $1$ metre trip took $3$ seconds and a $2$ metre trip took $5$ seconds. The model predicts:
+      Our web service now records payload size too. A $1$ MB request took $3$ seconds and a $2$ MB request took $5$ seconds. The model predicts:
 
       $$\hat y=wx+b.$$
 
-      Here $x$ is distance, $w$ is seconds per metre and $b$ is a bias in seconds. The line $2x+1$ fits both trips exactly, so zero loss is possible.
+      Here $x$ is payload size in MB, $w$ is seconds per MB and $b$ is a bias in seconds. The line $2x+1$ fits both requests exactly, so zero loss is possible.
 
-      ### Training on the two trips again and again
+      ### Training on the two requests again and again
 
-      As in the minibatch lesson, a **batch** is the small set of examples used for an update; here it is these two trips. Start at $w=b=0$ with rate $0.1$:
+      As in the minibatch lesson, a **batch** is the small set of examples used for an update; here it is these two requests. Start at $w=b=0$ with rate $0.1$:
       $$
       \begin{aligned}
       (e_1,e_2)&=(-3,-5) &&\text{subtract targets from zero predictions}\\
@@ -165,13 +165,13 @@ knowledge_points:
 
       If the test fails, inspect the update and slope code, and the learning rate, before a full run. Passing shows that updates can fit these examples, not that every slope is correct. Step 3 shows how a wrong slope can still pass.
 
-      Be careful not to conclude that tiny-batch success means good predictions on new trips. This test checks fitting, not generalisation.
+      Be careful not to conclude that tiny-batch success means good predictions on new requests. This test checks fitting, not generalisation.
     worked: |-
-      Let's find why the red run stops near $w=2.6$, $b=0$. For each trip, let $e$ be prediction minus target. Call the batch slopes for $w$ and $b$ $g_w$ and $g_b$. In gradient descent, we learned that the slopes of $e^2$ are $2ex$ for $w$ and $2e$ for $b$, so we average those contributions.
+      Let's find why the red run stops near $w=2.6$, $b=0$. For each request, let $e$ be prediction minus target. Call the batch slopes for $w$ and $b$ $g_w$ and $g_b$. In gradient descent, we learned that the slopes of $e^2$ are $2ex$ for $w$ and $2e$ for $b$, so we average those contributions.
 
       1. **Find the first error.** Subtract the first recorded time from its prediction.
          $$e_1=2.6(1)-3=-0.4.$$
-      2. **Find the second error.** Use the second trip's distance and time.
+      2. **Find the second error.** Use the second request's payload size and time.
          $$e_2=2.6(2)-5=0.2.$$
       3. **Measure the remaining loss.** We square each error and average the results.
          $$L=\frac{(-0.4)^2+0.2^2}{2}=0.1.$$
@@ -208,7 +208,7 @@ knowledge_points:
     explain: |-
       ### A falling loss can hide a mistake
 
-      A tiny-batch success does not prove every slope correct. Take a trip with distance $x=2$ metres and target $y=5$ seconds. Use $w=1$, $b=0$:
+      A tiny-batch success does not prove every slope correct. Take a request with payload size $x=2$ MB and target $y=5$ seconds. Use $w=1$, $b=0$:
       $$
       \begin{aligned}
       \hat y&=1(2)+0=2 &&\text{predict the time}\\
@@ -245,7 +245,7 @@ knowledge_points:
 
       As a rough guide, a relative difference below about $0.001$ is usually fine. Between $0.001$ and $0.01$, check more carefully; well above $0.01$ usually means a bug. Each check costs two loss computations, so check a few parameters, not all of a large model's millions of parameters. Be careful not to trust a formula just because loss falls.
     worked: |-
-      Let's check the weight slope for the trip just introduced.
+      Let's check the weight slope for the request just introduced.
 
       1. **Nudge upward.** Keep the input, target and bias fixed.
          $$L(1.01)=(2.02-5)^2=8.8804.$$

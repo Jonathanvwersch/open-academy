@@ -24,7 +24,7 @@ knowledge_points:
 
       In the minibatch lesson, each update used only the current batch's gradient. Now we'll keep a running average so one batch doesn't completely replace what earlier batches told us.
 
-      Imagine a robot learning to predict trip times. Our first model predicts the same $w$ seconds for every trip, initially $3$ seconds. Changing $w$ changes its prediction directly. Suppose fresh batches give loss slopes $4$, then $-4$, each measured at the current prediction. Positive slopes ask us to lower $w$, and negative slopes ask us to raise it. Blue bars show these slopes, and orange bars show the averages we'll use instead.
+      Imagine a latency model learning to predict response times. Our first model predicts the same $w$ seconds for every request, initially $3$ seconds. Changing $w$ changes its prediction directly. Suppose fresh batches give loss slopes $4$, then $-4$, each measured at the current prediction. Positive slopes ask us to lower $w$, and negative slopes ask us to raise it. Blue bars show these slopes, and orange bars show the averages we'll use instead.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 245" aria-label="Two batches give blue gradients 4 and minus 4. Starting the average at zero and retaining three quarters each time gives orange averages 1 and minus 0.25. Bars extend above zero for positive values and below zero for negative values.">
@@ -67,7 +67,7 @@ knowledge_points:
 
       It still asks us to lower $w$. Be careful not to assume a zero gradient stops the move. The remembered average may still be nonzero.
     worked: |
-      Let's update the trip-time prediction from $w_0=3$ with gradients $4,-4$, $\beta_1=0.75$ and $\eta=0.2$.
+      Let's update the response-time prediction from $w_0=3$ with gradients $4,-4$, $\beta_1=0.75$ and $\eta=0.2$.
 
       1. **Start the first average.** The previous average is zero, so only one quarter of the first gradient enters.
          $$m_1=0.75\times0+0.25\times4=1.$$
@@ -99,7 +99,7 @@ knowledge_points:
     explain: |
       ### Remembering gradient sizes too
 
-      A richer robot model could predict separate times for short and long trips, giving two parameters. A batch with both kinds gives slopes for both predictions. With slopes $4$ and $2$ and learning rate $0.1$:
+      A richer latency model could predict separate response times for short and long requests, giving two parameters. A batch with both kinds gives slopes for both predictions. With slopes $4$ and $2$ and learning rate $0.1$:
 
       $$
       \begin{aligned}
@@ -110,7 +110,7 @@ knowledge_points:
 
       Reducing the rate to avoid overshooting the first parameter's best value shrinks the second move too.
 
-      Estimate each parameter's gradient size separately. For the short-trip parameter, start a fresh run at zero with gradient $4$. Keep three quarters of the old average and one quarter of the new squared gradient:
+      Estimate each parameter's gradient size separately. For the short-request parameter, start a fresh run at zero with gradient $4$. Keep three quarters of the old average and one quarter of the new squared gradient:
 
       $$
       \begin{aligned}
@@ -152,7 +152,7 @@ knowledge_points:
 
       Be careful not to use $v_t$ for the direction, because squaring removes the sign. Direction still comes from $m_t$. Next we'll correct the starting zeros, then make the division safe when the size is zero.
     worked: |
-      Let's start the richer trip-time model, with parameter $A$ predicting short trips and parameter $B$ predicting long trips. Suppose a batch gives them gradients $4$ and $2$. Both start with zero averages and use $\beta_1=\beta_2=0.75$. The superscript labels $(A)$ and $(B)$ tell us which parameter we're calculating for.
+      Let's start the richer latency model, with parameter $A$ predicting short requests and parameter $B$ predicting long requests. Suppose a batch gives them gradients $4$ and $2$. Both start with zero averages and use $\beta_1=\beta_2=0.75$. The superscript labels $(A)$ and $(B)$ tell us which parameter we're calculating for.
 
       1. **Average each signed gradient.** With no previous history, each average is one quarter of its gradient.
          $$\begin{aligned}m_1^{(A)}&=0.25\times4=1\\m_1^{(B)}&=0.25\times2=0.5.\end{aligned}$$

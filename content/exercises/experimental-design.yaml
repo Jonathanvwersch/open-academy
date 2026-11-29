@@ -224,14 +224,13 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt:
-      A robot model predicts how far a pushed box slides. Which pair of baselines gives a useful
+    prompt: A latency model predicts API response time. Which pair of baselines gives a useful
       comparison?
     options:
       - id: a
         text:
-          Predict the mean distance of training pushes and use the best existing slide model; score both
-          on the same held-out pushes.
+          Predict the mean response time of training requests and use the best existing latency model; score both
+          on the same held-out requests.
         correct: true
         feedback: These give a simple reference and the previous best on shared held-out data.
       - id: b
@@ -240,24 +239,24 @@ exercises:
           reference models.
         correct: false
         category: incorrect_reasoning
-        feedback: Both are scores of the new model itself. A baseline is a separate model scored on the same held-out pushes.
+        feedback: Both are scores of the new model itself. A baseline is a separate model scored on the same held-out requests.
       - id: c
         text:
-          Predict the mean distance of training pushes and use the best existing model; score the mean
-          predictor only on training pushes.
+          Predict the mean response time of training requests and use the best existing model; score the mean
+          predictor only on training requests.
         correct: false
         category: incorrect_reasoning
-        feedback: Scoring one baseline on training pushes makes the comparison unfair.
+        feedback: Scoring one baseline on training requests makes the comparison unfair.
       - id: d
         text:
-          Predict the mean distance of training pushes and fit another model on held-out pushes; score
-          both on those held-out pushes.
+          Predict the mean response time of training requests and fit another model on held-out requests; score
+          both on those held-out requests.
         correct: false
         category: incorrect_reasoning
-        feedback: Fitting a reference on held-out pushes leaks the answers into training.
+        feedback: Fitting a reference on held-out requests leaks the answers into training.
     solution:
-      Use the mean training distance and the best existing slide model as references. Score both
-      and the new model on the same held-out pushes.
+      Use the mean training response time and the best existing latency model as references. Score both
+      and the new model on the same held-out requests.
   - id: edp-recall-baseline-say
     dimension: conceptual
     type: explain
@@ -569,39 +568,38 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt:
-      A robot model predicts box slide distance. A new version adds a camera input and trains on
-      pushes recorded on a different day; the old version uses the old pushes. How should you test
-      the camera input fairly?
+      A search ranking model predicts click-through rate. A new version adds a query-length feature and trains on
+      logs collected on a different day; the old version uses the old logs. How should you test
+      the query-length feature fairly?
     options:
       - id: a
         text:
           Keep both training days different and train the old version longer, then score on shared
-          held-out pushes.
+          held-out logs.
         correct: false
         category: incorrect_reasoning
         feedback: This adds a training-length difference while leaving the data difference.
       - id: b
         text:
-          Train both versions on the same pushes and score on the same held-out pushes, keeping other
+          Train both versions on the same logs and score on the same held-out logs, keeping other
           settings fixed.
         correct: true
-        feedback: This leaves the camera input as the only difference.
+        feedback: This leaves the query-length feature as the only difference.
       - id: c
-        text:
-          Keep the two training days different and score on shared held-out pushes, keeping other
+        text: Keep the two training days different and score on shared held-out logs, keeping other
           settings fixed.
         correct: false
         category: incorrect_reasoning
         feedback: Training data still differs, so the score gap mixes two changes.
       - id: d
         text:
-          Train both on shared pushes but score each on pushes from its own day, keeping other settings
+          Train both on shared logs but score each on logs from its own day, keeping other settings
           fixed.
         correct: false
         category: incorrect_reasoning
-        feedback: Different evaluation pushes can change the score gap.
-    solution: The training data changed as well as the input. Use the same training pushes, held-out
-      pushes and settings for both versions.
+        feedback: Different evaluation logs can change the score gap.
+    solution: The training data changed as well as the input. Use the same training logs, held-out
+      logs and settings for both versions.
   - id: edp-recall-control-say
     dimension: conceptual
     type: explain
@@ -898,40 +896,40 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt:
-      A robot box-slide model uses box weight as an input. It is trained in two stages, first for
-      2,000 steps on one set of recorded pushes, then for 1,000 more steps on a second set. Which comparison tests
+      A document classifier uses document length as an input. It is trained in two stages, first for
+      2,000 steps on one set of labelled documents, then for 1,000 more steps on a second set. Which comparison tests
       whether the second training stage helps?
     options:
       - id: a
         text:
-          Keep both training stages and box weight; compare with a mean predictor fitted on the same
-          training pushes and scored on the same validation pushes.
+          Keep both training stages and document length; compare with a majority-class baseline fitted on the same
+          training documents and scored on the same validation documents.
         correct: false
         category: incorrect_reasoning
         feedback: This is a baseline comparison and leaves the second training stage in place.
       - id: b
         text:
-          Skip training on the second set; keep box weight, the first training stage and the validation
-          pushes fixed, then compare errors with the full model.
+          Skip training on the second set; keep document length, the first training stage and the validation
+          documents fixed, then compare errors with the full model.
         correct: true
         feedback: This removes the second training stage while keeping the other choices fixed.
       - id: c
         text:
-          Skip training on the second set and remove box weight; keep the first training stage and
-          validation pushes fixed, then compare errors with the full model.
+          Skip training on the second set and remove document length; keep the first training stage and
+          validation documents fixed, then compare errors with the full model.
         correct: false
         category: incorrect_reasoning
-        feedback: Removing box weight changes a second part, so the gap mixes two effects.
+        feedback: Removing document length changes a second part, so the gap mixes two effects.
       - id: d
         text:
-          Keep both training stages and box weight; score on the second training set and compare that
+          Keep both training stages and document length; score on the second training set and compare that
           error with the full model's validation error.
         correct: false
         category: incorrect_reasoning
         feedback: This changes the scoring data and leaves the second training stage in place.
     solution:
-      Train without the second stage, which also shortens training to 2,000 steps. Keep box weight, the first training stage and the validation
-      pushes fixed, then compare with the full model on those validation pushes.
+      Train without the second stage, which also shortens training to 2,000 steps. Keep document length, the first training stage and the validation
+      documents fixed, then compare with the full model on those validation documents.
   - id: edp-recall-ablation-say
     dimension: conceptual
     type: explain
@@ -1255,13 +1253,13 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt:
-      "Two robot walking controllers are tested on the same four seeds. Distances walked before
-      falling are A: 50, 52, 48, 50 metres; B: 58, 60, 56, 62 metres. Higher is better. What do the
+      "Two recommendation models are tested on the same four seeds. Ranking scores (higher is better)
+      are A: 50, 52, 48, 50; B: 58, 60, 56, 62. What do the
       results support?"
     options:
       - id: a
         text:
-          "There is no clear difference: the mean gap is 9 metres, smaller than both spreads of 4 and
+          "There is no clear difference: the mean gap is 9 points, smaller than both spreads of 4 and
           6."
         correct: false
         category: incorrect_reasoning
@@ -1272,17 +1270,17 @@ exercises:
           seeds."
         correct: false
         category: incorrect_reasoning
-        feedback: B walks farther on every shared seed, by 8, 8, 8 and 12 metres.
+        feedback: B scores higher on every shared seed, by 8, 8, 8 and 12 points.
       - id: c
         text:
-          "B is clearly better: its mean is 9 metres higher, above both spreads of 4 and 6, and it wins
+          "B is clearly better: its mean is 9 points higher, above both spreads of 4 and 6, and it wins
           every seed."
         correct: true
-        feedback: A’s mean is 50 and B’s is 59; the gap exceeds both spreads and B always walks farther.
+        feedback: A’s mean is 50 and B’s is 59; the gap exceeds both spreads and B always scores higher.
       - id: d
         text:
-          "A is clearly better: its mean is 9 metres lower, below both spreads of 4 and 6, and lower
-          distance is preferable."
+          "A is clearly better: its mean is 9 points lower, below both spreads of 4 and 6, and lower
+          score is preferable."
         correct: false
         category: incorrect_reasoning
         feedback: Higher distance before falling is better in this task.

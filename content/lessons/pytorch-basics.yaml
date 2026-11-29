@@ -1,37 +1,35 @@
 concept: pytorch-basics
-version: 3
+version: 4
 objective: |
-  **Goal:** write a PyTorch training loop from memory that fits a linear model's weight and bias, and say what each line of it does.
+  **Goal:** write a training loop from scratch in plain Python that fits a linear model's weight and bias, and explain what each stage of the loop does.
 recap:
   - concept: autodiff
-    text: "PyTorch stores numbers in tensors. For each tensor that needs gradients, `loss.backward()` adds the loss's slope to its `.grad`, without changing the tensor."
+    text: "Automatic differentiation breaks a forward calculation into elementary operations and walks the record backward to compute each parameter's loss slope, leaving the parameters unchanged."
   - concept: gradient-descent
     text: "Gradient descent moves each parameter against its slope, $w_{\\text{new}}=w-\\eta\\,\\partial L/\\partial w$, where the learning rate $\\eta$ sets the step. A training loop repeats this, finding fresh slopes each pass."
 where_this_fits: |
-  ### What is PyTorch?
+  ### What is a training loop from scratch?
 
-  PyTorch is a Python library for building and training machine-learning models. It stores data in tensors, and it gives us ready-made models, loss functions that score predictions, and optimisers that apply the gradient-descent update.
+  A **training loop** repeats five stages to adjust a model's parameters so its predictions improve. On each pass it resets the stored gradients to zero, runs the forward pass, measures the loss, computes fresh gradients, and updates the parameters.
 
-  Why do we need it? Autodiff finds the slopes, but a training program must also hold the data and track and update every weight and bias. With thousands of parameters, PyTorch's ready-made pieces do that bookkeeping for us.
+  Why write it from scratch in plain Python? Automatic differentiation and gradient descent explain how slopes and updates work individually, but training a model requires wiring data, parameters, predictions, loss, gradients, and updates together in the right order. Writing the loop with ordinary Python lists and floats makes every moving part visible.
 knowledge_points:
   - id: ptb-tensors
     key_prereqs: [matrices]
-    title: "Store data in tensors"
+    title: "Store data and parameters as tables"
     tldr: |
-      - PyTorch stores numbers in arrays called tensors.
-      - A tensor's shape tells us how its numbers are arranged.
-      - Putting one example in each row keeps the inputs and targets matched for training.
+      - A dataset table stores one example per row and one feature per column.
+      - Its shape $(n, d)$ records the number of rows $n$ and columns $d$.
+      - Using decimal numbers (`float`) lets training nudge parameters by small fractions.
     explain: |
-      ### A tiny dataset
+      ### Organizing a dataset into rows and columns
 
-      Let's use tensors to hold a dataset of two examples, inputs $x$ of $1$ and $2$ with targets $y$ of $3$ and $5$. They follow $y=2x+1$, but we'll pretend we don't know that and see whether training finds weight $2$ and bias $1$ by itself.
+      A **table** arranges numbers into rows and columns. Its **shape** $(n, d)$ lists the number of rows $n$ and columns $d$. For machine learning, we put one training example in each row and one input feature in each column, with matching target rows.
 
-      ### One row per example
-
-      We store the inputs as a table with one row per example and one column per input, and the targets the same way.
+      Let's store a dataset of two examples: inputs $x$ of $1$ and $2$ with targets $y$ of $3$ and $5$. They follow $y=2x+1$, and we'll see whether our training loop discovers weight $2$ and bias $1$ from the data.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 190" aria-label="Two tables with one row per example. The inputs x have shape (2, 1), with rows 1 and 2. The targets y have shape (2, 1), with rows 3 and 5">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 190" aria-label="Inputs x have shape (2, 1), with rows 1 and 2. Targets y hold two matching numbers, 3 and 5, one per example">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717">
       <text x="200" y="30" text-anchor="middle">inputs x</text>
       <text x="200" y="50" text-anchor="middle" fill="#737373">shape (2, 1)</text>
@@ -51,42 +49,42 @@ knowledge_points:
       </svg>
       ```
 
-      A **tensor** is an array of numbers with any number of dimensions: a single number, a list, a table or more. Its **shape** lists how long each dimension is, so our input table has shape `(2, 1)`, two rows and one column. In Python we write it as a list of rows, `[[1.0], [2.0]]`, where each inner list is one row.
+      ### Nesting decides the shape
 
-      ### The brackets decide the shape
+      In plain Python, we represent a table as a list of rows, where each inner list is one example. The same two numbers can represent different shapes:
 
-      The same two numbers can make different shapes:
+      - `[[1.0], [2.0]]` has shape `(2, 1)`: two examples with one feature each.
+      - `[[1.0, 2.0]]` has shape `(1, 2)`: one example with two features.
+      - `[1.0, 2.0]` has shape `(2,)`: a flat one-dimensional list with no inner row lists.
 
-      - `[[1.0], [2.0]]` has shape `(2, 1)`: two examples with one input each.
-      - `[[1.0, 2.0]]` has shape `(1, 2)`: one example with two inputs.
-      - `[1.0, 2.0]` has shape `(2,)`: a plain list with no rows. The comma is just how Python writes a shape with one dimension.
+      Be careful not to treat these as interchangeable just because they contain the same values. Code that loops over example rows expects each row to be a list of features; passing a flat list `[1.0, 2.0]` drops the row structure and causes row-wise code to fail or misread the data.
 
-      Be careful not to treat these as the same because they hold the same numbers. PyTorch lines the list up against every row, so adding the plain list `[1.0, 2.0]` to our `(2, 1)` table gives a `(2, 2)` table, `[[2.0, 3.0], [3.0, 4.0]]`.
-
-      Each tensor also has a **data type**, the kind of number it stores. Training nudges weights by small amounts such as $0.1$, so we store decimals, and `torch.float32` is PyTorch's standard decimal type.
+      Each entry also has a **data type**. Because gradient descent nudges weights by small fractions such as $0.1$, we store inputs, targets, and parameters as Python `float` values (written with a decimal point like `1.0`).
     worked: |
-      Let's put our dataset into tensors and check that the rule $y=2x+1$ really gives the targets.
+      Let's store our dataset in plain Python lists and check that weight `w = [2.0]` and bias `b = 1.0` reproduce both targets.
 
-      1. **Build the tables.** Each is a list of rows, so both get shape `(2, 1)`. We name `dtype=torch.float32` on `x` to show it, but `y` and `w` get it too, since `3.0` has a decimal point.
+      1. **Build the tables.** Each inner list in `x` is one example row, so `x` has shape `(len(x), len(x[0])) = (2, 1)`. We store `y` as one target per row and use `float` entries throughout.
 
-      2. **Apply the rule to every row.** `x @ w` is matrix multiplication: it multiplies each input in a row by its own weight and adds the products, one answer per row. Both sides must be tables, so our weight is the `(1, 1)` table `[[2.0]]`. Adding one number, `+ 1`, safely adds it to every entry.
+      2. **Compute the weighted sum for every row.** For each row of `x`, pair every feature with its matching weight, add the products, and add the bias `b`:
          $$2\times1+1=3,\qquad 2\times2+1=5.$$
 
-      3. **Run it.** `.tolist()` turns a tensor into plain Python lists for printing.
+      3. **Run it in plain Python.**
 
       ```python
-      import torch
+      x = [[1.0], [2.0]]       # shape (2, 1): 2 examples, 1 feature
+      y = [3.0, 5.0]           # 2 targets
+      w = [2.0]                # 1 weight for 1 feature
+      b = 1.0
 
-      x = torch.tensor([[1.0], [2.0]], dtype=torch.float32)
-      y = torch.tensor([[3.0], [5.0]])
-      w = torch.tensor([[2.0]])
-      print(x.shape, x.dtype)
-      print((x @ w + 1).tolist())
-      # torch.Size([2, 1]) torch.float32
-      # [[3.0], [5.0]]
+      shape = (len(x), len(x[0]))
+      preds = [sum(wi * xi for wi, xi in zip(w, row)) + b for row in x]
+      print(shape, type(x[0][0]).__name__)
+      print(preds)
+      # (2, 1) float
+      # [3.0, 5.0]
       ```
 
-      Both rows match their targets, so weight $2$ and bias $1$ are what we want training to find.
+      Both predictions match their targets, so `w = 2.0` and `b = 1.0` are the parameters we want training to discover.
     problems:
       [
         ptb-tensors-basics,
@@ -99,25 +97,23 @@ knowledge_points:
       ]
   - id: ptb-linear
     key_prereqs: [linear-regression, autodiff]
-    title: "Build a linear model"
+    title: "Write the forward pass for a linear model"
     tldr: |
-      - Training has to know which numbers, the weights and bias, it is allowed to change.
-      - A PyTorch module is an object that does a calculation and keeps track of those numbers.
-      - A linear module applies the same weights and bias to every example row.
+      - A linear model maps each input row to a weighted sum plus a bias, $\hat y = w \cdot x + b$.
+      - Its weights and bias are the parameters that training adjusts; the same parameters apply to every row.
+      - Input and output feature counts set the parameter sizes, while the number of rows sets how many predictions come out.
     explain: |
-      ### From a formula to a module
+      ### Separating parameters from data
 
-      In the first step we typed the weight and bias into `x @ w + 1` by hand. Training has to change those numbers, so PyTorch must know which tensors they are and find their slopes.
-
-      A **module** is a PyTorch object that does a calculation and keeps track of the numbers training will adjust, called its **parameters**. Each parameter is a tensor that needs gradients. Ready-made modules live in `torch.nn`, which we import as `nn`. The one we need is `nn.Linear`, which computes the linear model $\hat y=wx+b$ for every row of its input, where $\hat y$ is the prediction, $w$ the weight and $b$ the bias. It's our `x @ w + 1`, with its own weight and bias.
+      A **linear model** computes a weighted sum of each example's features plus a bias, $\hat y = w \cdot x + b$, where $x$ is the input row, $w$ is the vector of weights, and $b$ is the bias. The weights and bias are the model's **parameters**: the adjustable numbers that training will change, as opposed to the fixed inputs and targets.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 160" aria-label="Inputs 1 and 2 go into one linear module with weight 2 and bias 1, which gives outputs 3 and 5, the same rule used on both rows">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 160" aria-label="Inputs 1 and 2 go into one linear model with weight 2 and bias 1, which gives outputs 3 and 5, the same rule used on both rows">
       <defs><marker id="ptb2-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#737373"/></marker></defs>
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717">
       <text x="45" y="35" text-anchor="middle">input</text><text x="45" y="80" text-anchor="middle">1</text><text x="45" y="120" text-anchor="middle">2</text>
       <rect x="170" y="50" width="220" height="90" rx="8" fill="#ffffff" stroke="#737373" stroke-width="1.5"/>
-      <text x="280" y="80" text-anchor="middle">nn.Linear(1, 1)</text>
+      <text x="280" y="80" text-anchor="middle">Linear model (1 → 1)</text>
       <text x="280" y="105" text-anchor="middle" fill="#737373">weight 2, bias 1</text>
       <text x="280" y="127" text-anchor="middle" fill="#737373">2 × input + 1</text>
       <path d="M75 95 H162" stroke="#737373" stroke-width="2" marker-end="url(#ptb2-arrow)"/>
@@ -127,36 +123,34 @@ knowledge_points:
       </svg>
       ```
 
-      We call a module like a function: `model(x)` gives a prediction for every row of `x`, and `model.parameters()` hands `model.weight` and `model.bias` to the optimiser, the object that will update them, which step 3 introduces.
+      Packaging the forward pass into a function `forward(x, w, b)` lets us call it cleanly on any batch of input rows while keeping `w` and `b` explicit so the training loop can update them.
 
-      ### What the two sizes mean
+      ### What the input and output sizes set
 
-      We create our module with `nn.Linear(1, 1)`. The first number is how many inputs each example has, and the second is how many outputs we want per example. So `nn.Linear(2, 1)` turns a `(3, 2)` table, three examples with two inputs each, into a `(3, 1)` table of predictions.
+      A linear layer from $d_{\text{in}}$ inputs to $d_{\text{out}}$ outputs needs $d_{\text{in}}$ weights for each of its $d_{\text{out}}$ outputs, plus $d_{\text{out}}$ biases. For example, a linear layer with $2$ inputs and $1$ output turns a `(3, 2)` input table (three examples with two features each) into $3$ scalar predictions, one per row.
 
-      The number of examples never appears in `nn.Linear`: however many rows come in, the module uses the same weights and bias on each, giving one output row per input row.
+      The number of examples never changes the parameter sizes: whether you pass $2$ rows or $7$ rows, the function applies the same weights and bias to every row and returns one output row per input row.
 
-      Be careful not to read `nn.Linear(1, 1)` as "weight 1 and bias 1". Those numbers are sizes; PyTorch starts the weight and bias at small random values.
+      Be careful not to confuse the layer's sizes ($d_{\text{in}}$ and $d_{\text{out}}$) with its parameter values. Sizes determine how many weights and biases exist; the parameter values themselves start at chosen or random initial numbers before training adjusts them.
     worked: |
-      Let's build `nn.Linear(1, 1)`, set weight $2$ and bias $1$ by hand, and check it gives the first step's predictions.
+      Let's write a plain-Python forward function for a one-input, one-output linear model, initialize `w = 2.0` and `b = 1.0`, and run it on `x = [[1.0], [2.0]]`.
 
-      1. **Set the weight and bias.** `fill_(2.0)` writes $2$ into every entry; the trailing underscore means it changes the tensor itself. As we saw in the autodiff lesson, PyTorch records every calculation on a tensor that needs gradients, and it refuses to overwrite one while recording. So we edit inside `with torch.no_grad():`, which pauses recording for the indented lines.
+      1. **Initialize the parameters explicitly.** Before training starts, we set starting values for `w` and `b` directly—no gradient calculation runs during initialization.
 
-      2. **Predict.** The same weight and bias apply to each row, giving $3$ and $5$.
+      2. **Run the forward pass.** Apply `w * row[0] + b` to every row in `x`.
 
       ```python
-      import torch
-      from torch import nn
+      def forward(x, w, b):
+          return [w * row[0] + b for row in x]
 
-      x = torch.tensor([[1.0], [2.0]])
-      model = nn.Linear(1, 1)
-      with torch.no_grad():
-          model.weight.fill_(2.0)
-          model.bias.fill_(1.0)
-      print(model(x).tolist())
-      # [[3.0], [5.0]]
+      x = [[1.0], [2.0]]
+      w = 2.0
+      b = 1.0
+      print(forward(x, w, b))
+      # [3.0, 5.0]
       ```
 
-      The weight and bias now belong to the module, ready to be trained.
+      Both rows use the same `w` and `b`, producing `[3.0, 5.0]`. Next, we start from a wrong initial guess and measure how far off these predictions are.
     problems:
       [
         ptb-linear-basics,
@@ -169,30 +163,36 @@ knowledge_points:
       ]
   - id: ptb-loss-optimizer
     key_prereqs: [gradient-descent, loss-functions, autodiff]
-    title: "Measure the loss and update once"
+    title: "Compute loss, gradients, and one update"
     tldr: |
-      - A loss function scores how far predictions are from their targets.
-      - Calling backward on the loss works out each parameter's slope and stores it.
-      - The optimiser uses those slopes to update the weights and bias.
+      - A loss function scores how far predictions are from targets; mean squared error averages the squared errors.
+      - The backward step computes each parameter's loss gradient and leaves the parameters unchanged.
+      - The update step moves each parameter against its gradient by the learning rate.
     explain: |
       ### Starting from a wrong guess
 
-      Now let's train, starting at weight $1$ and bias $0$, so the model predicts $1$ and $2$ instead of $3$ and $5$. An update measures the loss, finds each slope and moves each parameter against it, and PyTorch splits that between a loss function, `loss.backward()` and an optimiser, as the picture shows.
+      A **loss function** maps predictions $\hat y_1, \dots, \hat y_n$ and targets $y_1, \dots, y_n$ to a single scalar error. **Mean squared error (MSE)** averages the squared errors:
+
+      $$L = \frac{1}{n}\sum_{i=1}^{n}(\hat y_i - y_i)^2.$$
+
+      Start from weight $w=1$ and bias $b=0$ on our dataset $(1, 3)$ and $(2, 5)$. The model predicts $1$ and $2$, giving errors $e_1 = 1-3 = -2$ and $e_2 = 2-5 = -3$, so $L = ((-2)^2 + (-3)^2)/2 = 6.5$.
+
+      One training step splits cleanly into three stages: compute the loss, compute the gradients, and apply the parameter update.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" aria-label="One update in three stages. First the loss is 6.5 with weight 1 and bias 0. A blue arrow labelled loss.backward() leads to the second stage, where the slopes -8 and -5 are stored in .grad and the weight and bias are unchanged. An orange arrow labelled optimizer.step() leads to the third stage, weight 1.8 and bias 0.5">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" aria-label="One update in three stages. First the loss is 6.5 with weight 1 and bias 0. A blue arrow labelled compute gradients leads to the second stage, where the gradients -8 and -5 are stored and the weight and bias are unchanged. An orange arrow labelled update parameters leads to the third stage, weight 1.8 and bias 0.5">
       <defs><marker id="ptb3-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3b82f6"/></marker><marker id="ptb3-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#f59e0b"/></marker></defs>
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717">
       <rect x="20" y="10" width="260" height="62" rx="8" fill="#ffffff" stroke="#737373" stroke-width="1.5"/>
       <text x="150" y="36" text-anchor="middle">loss = 6.5</text>
       <text x="150" y="59" text-anchor="middle" fill="#737373">weight 1, bias 0</text>
       <path d="M150 74 V112" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#ptb3-blue)"/>
-      <text x="170" y="98" fill="#3b82f6">loss.backward() stores the slopes</text>
+      <text x="170" y="98" fill="#3b82f6">backward step stores gradients</text>
       <rect x="20" y="118" width="260" height="62" rx="8" fill="#ffffff" stroke="#737373" stroke-width="1.5"/>
-      <text x="150" y="144" text-anchor="middle" fill="#3b82f6">.grad: weight −8, bias −5</text>
+      <text x="150" y="144" text-anchor="middle" fill="#3b82f6">grad: weight −8, bias −5</text>
       <text x="150" y="167" text-anchor="middle" fill="#737373">weight 1, bias 0 (unchanged)</text>
       <path d="M150 182 V220" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#ptb3-amber)"/>
-      <text x="170" y="206" fill="#f59e0b">optimizer.step() moves the parameters</text>
+      <text x="170" y="206" fill="#f59e0b">update step moves parameters</text>
       <rect x="20" y="226" width="260" height="62" rx="8" fill="#ffffff" stroke="#737373" stroke-width="1.5"/>
       <text x="150" y="252" text-anchor="middle">weight 1.8, bias 0.5</text>
       <text x="150" y="275" text-anchor="middle" fill="#737373">new loss 0.65</text>
@@ -200,69 +200,55 @@ knowledge_points:
       </svg>
       ```
 
-      ### The loss function and the optimiser
+      ### Computing gradients and updating parameters
 
-      A **loss function** scores how wrong predictions are. `nn.MSELoss()` gives mean squared error: square each error and average the squares.
+      Differentiating the MSE loss with respect to $w$ and $b$ gives the exact gradients:
 
-      $$
-      \begin{aligned}
-      e_1&=1-3=-2 &&\text{first prediction minus target}\\
-      e_2&=2-5=-3 &&\text{second prediction minus target}\\
-      L&=\frac{(-2)^2+(-3)^2}{2}=6.5 &&\text{average squared errors}
-      \end{aligned}
-      $$
+      $$\frac{\partial L}{\partial w} = \frac{2}{n}\sum_{i=1}^{n}(\hat y_i - y_i)x_i,\qquad \frac{\partial L}{\partial b} = \frac{2}{n}\sum_{i=1}^{n}(\hat y_i - y_i).$$
 
-      Calling `loss.backward()` then works out the loss's slope for every parameter and stores it in that parameter's `.grad`. Here the weight's slope is $-8$ and the bias's is $-5$; the worked example below finds them by hand.
+      Computing these gradients leaves `w` and `b` untouched. Next, the **gradient-descent update** moves each parameter against its gradient using learning rate $\eta$:
 
-      An **optimiser** is the object that updates the parameters from their stored slopes. `torch.optim.SGD` makes the gradient-descent update, $w_{\text{new}}=w-\eta\,\partial L/\partial w$; its name means "stochastic gradient descent", which with the whole dataset each pass, as here, is plain gradient descent. We give it `model.parameters()` and the learning rate as `lr`, and each call to `optimizer.step()` moves every parameter once.
+      $$w_{\text{new}} = w - \eta\,\frac{\partial L}{\partial w},\qquad b_{\text{new}} = b - \eta\,\frac{\partial L}{\partial b}.$$
 
-      ### Who changes what
-
-      Be careful not to think that `loss.backward()` trains the model. It only stores slopes; the weight stays at $1$ until `optimizer.step()` moves it. And since backward adds to `.grad`, each update starts with `optimizer.zero_grad()` to clear slopes left by an earlier update.
+      Be careful not to mix up computing gradients with updating parameters. Computing gradients only tells you which direction increases the loss; the weights stay at $1$ and $0$ until the update step subtracts $\eta$ times each gradient.
     worked: |
-      Let's work out the update by hand, from $w=1$ and $b=0$ with learning rate $\eta=0.1$.
+      Let's work out one update from $w=1$ and $b=0$ with learning rate $\eta=0.1$.
 
-      1. **Find the slopes.** The errors are $-2$ and $-3$. The gradient-descent lesson gave one example's weight slope as twice the error times the input, and its bias slope as twice the error. Here we average them over the two examples.
+      1. **Find the gradients.** The errors are $e_1=-2$ and $e_2=-3$:
          $$\frac{\partial L}{\partial w}=\frac{2(-2)(1)+2(-3)(2)}{2}=-8,\qquad\frac{\partial L}{\partial b}=\frac{2(-2)+2(-3)}{2}=-5.$$
 
-      2. **Update both.** Each parameter moves by $\eta$ times its slope, against the slope.
+      2. **Update both parameters.** Move each parameter against its gradient:
          $$w=1-0.1(-8)=1.8,\qquad b=0-0.1(-5)=0.5.$$
 
-      Check the updated model to see how the loss changes:
+      3. **Check the updated model.** Recompute predictions and MSE with the new parameters:
+         $$
+         \begin{aligned}
+         \hat y_1&=1.8(1)+0.5=2.3, && e_1=2.3-3=-0.7\\
+         \hat y_2&=1.8(2)+0.5=4.1, && e_2=4.1-5=-0.9\\
+         L&=\frac{(-0.7)^2+(-0.9)^2}{2}=0.65
+         \end{aligned}
+         $$
 
-      $$
-      \begin{aligned}
-      \hat y_1&=1.8(1)+0.5=2.3 &&\text{first prediction}\\
-      \hat y_2&=1.8(2)+0.5=4.1 &&\text{second prediction}\\
-      e_1&=2.3-3=-0.7 &&\text{first error}\\
-      e_2&=4.1-5=-0.9 &&\text{second error}\\
-      L&=\frac{(-0.7)^2+(-0.9)^2}{2}=0.65 &&\text{average squared errors}
-      \end{aligned}
-      $$
-
-      Here is the same update in PyTorch. `.item()` turns a one-number tensor into a Python number, and `round` hides tiny rounding errors.
+      Here is the same update in plain Python:
 
       ```python
-      import torch
-      from torch import nn
+      def mse_loss(preds, targets):
+          return sum((p - y) ** 2 for p, y in zip(preds, targets)) / len(targets)
 
-      x = torch.tensor([[1.0], [2.0]])
-      y = torch.tensor([[3.0], [5.0]])
-      model = nn.Linear(1, 1)
-      with torch.no_grad():
-          model.weight.fill_(1.0)
-          model.bias.fill_(0.0)
-      loss_fn = nn.MSELoss()
-      optimizer = torch.optim.SGD(model.parameters(), lr=0.1)
+      x = [[1.0], [2.0]]
+      y = [3.0, 5.0]
+      w, b, lr = 1.0, 0.0, 0.1
 
-      optimizer.zero_grad()
-      loss = loss_fn(model(x), y)
-      loss.backward()
-      print(loss.item(), model.weight.grad.item(), model.bias.grad.item())
-      optimizer.step()
-      print(round(model.weight.item(), 2), round(model.bias.item(), 2))
-      # 6.5 -8.0 -5.0
-      # 1.8 0.5
+      preds = [w * row[0] + b for row in x]
+      loss = mse_loss(preds, y)
+
+      grad_w = sum(2 * (p - yi) * row[0] for p, yi, row in zip(preds, y, x)) / len(x)
+      grad_b = sum(2 * (p - yi) for p, yi in zip(preds, y)) / len(x)
+      print(loss, grad_w, grad_b)       # 6.5 -8.0 -5.0
+
+      w -= lr * grad_w
+      b -= lr * grad_b
+      print(round(w, 2), round(b, 2))   # 1.8 0.5
       ```
     problems:
       [
@@ -276,27 +262,25 @@ knowledge_points:
       ]
   - id: ptb-training-loop
     key_prereqs: [gradient-descent, autodiff, loss-functions]
-    title: "Repeat the update in a loop"
+    title: "Repeat the update in a training loop"
     tldr: |
-      - Each update changes the parameters, so the next pass needs fresh predictions and slopes.
-      - A training loop clears old slopes, predicts, measures loss, finds slopes and updates parameters.
-      - Repeating this sequence lets the model learn the rule from the data.
+      - Each update changes the parameters, so the next pass needs fresh predictions and fresh gradients.
+      - A training loop resets gradient accumulators, predicts, computes loss, computes gradients, and updates parameters in that order.
+      - Evaluating a model cleanly uses evaluation mode and skips gradient tracking as two separate controls.
     explain: |
-      ### Doing it again and again
+      ### Repeating the five stages
 
-      One update took the loss to $0.65$, but $1.8$ and $0.5$ aren't yet $2$ and $1$. So we repeat it, each pass starting from fresh predictions, because the slopes depend on the current weight and bias.
+      One update dropped the loss from $6.5$ to $0.65$, but $w=1.8$ and $b=0.5$ are not yet $2$ and $1$. A **training loop** repeats the update in a `for` loop, always in this five-stage order:
 
-      A **training loop** in PyTorch is a `for` loop whose body is the update from step 3, always in this order:
-
-      1. `optimizer.zero_grad()` clears old slopes.
-      2. `model(x)` predicts.
-      3. `loss_fn` measures the loss.
-      4. `loss.backward()` stores the new slopes.
-      5. `optimizer.step()` updates the parameters.
+      1. **Reset gradient accumulators** (`grad_w = 0.0`, `grad_b = 0.0`) so slopes from the previous pass are cleared.
+      2. **Forward pass:** compute fresh predictions with the current parameters.
+      3. **Loss:** score those predictions against the targets.
+      4. **Backward pass:** compute each parameter's gradient from the current errors.
+      5. **Parameter update:** move each parameter against its gradient.
 
       ### Watching the loss fall
 
-      With learning rate $0.1$:
+      With learning rate $\eta = 0.1$:
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 290" aria-label="Green bars of the loss at the start of passes 1, 2 and 3: 6.5, 0.65 and 0.07. After 1000 passes the weight is 2.00, the bias is 1.00 and the loss is 0.00">
@@ -320,64 +304,57 @@ knowledge_points:
       </svg>
       ```
 
-      The weight goes $1$, $1.8$, $2.05$, overshooting $2$, then settles. After 1000 passes the loop has found $y=2x+1$ from the data alone.
+      ### Two common bugs and evaluation mode
 
-      ### Two easy mistakes
+      Be careful not to forget resetting gradient accumulators. If an accumulator still holds `-8.0` from pass 1 and pass 2 adds `-2.5`, the loop steps using `-10.5` instead of `-2.5` and overshoots.
 
-      Be careful not to leave out `optimizer.zero_grad()`. The second pass would then store $-8+(-2.5)=-10.5$ for the weight instead of its slope, $-2.5$ (worked out below), and step far too far.
+      Be careful, too, with the `loss` printed inside the loop: it was computed before the update, so it scores the old parameters. To measure the updated model, run a fresh forward pass and loss calculation.
 
-      Be careful, too, with the `loss` you print: it was measured before `optimizer.step()`, so it describes the old parameters. To judge the updated model, compute a new loss. Inside `torch.no_grad()` the answer is the same, but PyTorch skips recording work we'll never call backward on.
+      Finally, larger models in later lessons include layers whose behavior differs between **training mode** (`training=True`) and **evaluation mode** (`training=False`). In our simple linear model `training` does not change the formula yet, but keeping the evaluation-mode flag separate from turning off gradient calculation is a habit you will need later.
     worked: |
-      Let's run pass 2 by hand, from $w=1.8$, $b=0.5$ and $\eta=0.1$.
+      Let's run pass 2 by hand from $w=1.8$, $b=0.5$ and $\eta=0.1$, then write the full plain-Python training loop.
 
-      1. **Predict.** Step 3 found predictions $2.3$ and $4.1$, so errors $-0.7$ and $-0.9$.
-
-      2. **Find fresh slopes.** Use the new errors to replace the earlier slopes $-8$ and $-5$.
+      1. **Predict.** Step 3 found predictions $2.3$ and $4.1$, so errors are $-0.7$ and $-0.9$.
+      2. **Find fresh gradients.** Reset accumulators to $0$, then compute the new slopes:
          $$\frac{\partial L}{\partial w}=\frac{2(-0.7)(1)+2(-0.9)(2)}{2}=-2.5,\qquad\frac{\partial L}{\partial b}=\frac{2(-0.7)+2(-0.9)}{2}=-1.6.$$
-
-      3. **Update.** Each parameter moves against its new slope.
+      3. **Update.**
          $$w=1.8-0.1(-2.5)=2.05,\qquad b=0.5-0.1(-1.6)=0.66.$$
 
-      Here is the loop in PyTorch. It runs after step 3's lines from `import torch` through `optimizer = ...`, so it starts at weight $1$ and bias $0$. `range(1000)` runs it 1000 times, counting `i` from $0$, and the `if` prints the first three passes.
+      Here is the complete training loop in plain Python:
 
       ```python
-      for i in range(1000):
-          optimizer.zero_grad()
-          loss = loss_fn(model(x), y)
-          loss.backward()
-          optimizer.step()
-          if i < 3:
-              print(i + 1, round(loss.item(), 2))
+      def predict(x, w, b, training=True):
+          return [w * row[0] + b for row in x]
 
-      with torch.no_grad():
-          new_loss = loss_fn(model(x), y)
-      print(round(new_loss.item(), 4), round(model.weight.item(), 2), round(model.bias.item(), 2))
+      def mse_loss(preds, targets):
+          return sum((p - y) ** 2 for p, y in zip(preds, targets)) / len(targets)
+
+      x = [[1.0], [2.0]]
+      y = [3.0, 5.0]
+      w, b, lr = 1.0, 0.0, 0.1
+      n = len(x)
+
+      for step in range(1000):
+          grad_w, grad_b = 0.0, 0.0                  # 1. reset gradients
+          preds = predict(x, w, b, training=True)    # 2. forward pass
+          loss = mse_loss(preds, y)                  # 3. compute loss
+          for row, pi, yi in zip(x, preds, y):       # 4. accumulate gradients
+              grad_w += 2 * (pi - yi) * row[0] / n
+              grad_b += 2 * (pi - yi) / n
+          w -= lr * grad_w                           # 5. update parameters
+          b -= lr * grad_b
+          if step < 3:
+              print(step + 1, round(loss, 2))
+
+      # Evaluate the final model: evaluation mode, no gradient computation
+      final_preds = predict(x, w, b, training=False)
+      new_loss = mse_loss(final_preds, y)
+      print(round(new_loss, 4), round(w, 2), round(b, 2))
       # 1 6.5
       # 2 0.65
       # 3 0.07
       # 0.0 2.0 1.0
       ```
-
-      ### Training mode and evaluation mode
-
-      Before we leave the loop, one setting matters for the larger models in later lessons.
-
-      A **mode** is a setting stored in the model. A PyTorch model starts in **training mode**, the setting used while it learns. `model.train()` selects training mode and `model.eval()` selects **evaluation mode**.
-
-      Some layers behave differently during training and evaluation, and a later topic covers one of them. Even with the same `x` and the same weights, predictions can change from call to call, so the loss can change too. Our `nn.Linear` model behaves the same way on each call, so the code above is still correct.
-
-      When checking the model, we want this behavior turned off and don't need to record calculations for slopes. `torch.no_grad()` alone leaves this behavior active in training mode, so we also call `model.eval()`.
-
-      ```python
-      model.eval()
-      with torch.no_grad():
-          loss = loss_fn(model(x), y)
-      model.train()
-      ```
-
-      `model.eval()` turns this behavior off for the loss measurement, and `model.train()` switches back to training mode before the next training steps. The `torch.no_grad()` block stops recording the calculations needed to find slopes.
-
-      As a quick check, run this code twice with the same `x`, `y` and weights and check that the losses agree.
     problems:
       [
         ptb-loop-basics,
@@ -391,10 +368,10 @@ knowledge_points:
       ]
 final: ptb-explain-loop
 summary: |
-  - A tensor is an array of numbers with a shape and a data type; a dataset is one row per example.
-  - `nn.Linear(inputs, outputs)` computes $\hat y=wx+b$ for every row and holds $w$ and $b$ as parameters.
-  - `nn.MSELoss()` measures the loss, `loss.backward()` stores slopes, and only `optimizer.step()` updates.
-  - A training loop repeats `zero_grad`, predict, loss, `backward` and `step`, so each pass uses fresh slopes.
-  - Use `model.eval()` and `torch.no_grad()` together when checking a model.
+  - A dataset table puts one example per row and one feature per column, with shape `(rows, columns)` and `float` entries for fractional updates.
+  - A linear model computes $\hat y = w \cdot x + b$ with the same parameters for every row; feature counts set parameter sizes, while row count sets prediction count.
+  - One training step computes the loss, computes gradients without changing parameters, and then updates parameters against their gradients.
+  - A training loop repeats reset gradients, forward pass, loss, backward pass, and update.
+  - When evaluating a model, set evaluation mode (`training=False`) and skip gradient tracking as two separate controls.
 
-  **Next:** Logistic regression predicts yes or no, and trains with this same loop.
+  **Next:** Logistic regression predicts probabilities for yes-or-no outcomes and trains with this same loop.

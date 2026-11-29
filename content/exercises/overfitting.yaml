@@ -208,8 +208,8 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt:
-      A robot predicts travel time. Model A has mean absolute errors of 0 minutes on training trips and 9 on
-      held-out trips. Model B has errors of 3 and 4 minutes respectively. What is A doing?
+      A latency model predicts API response time. Model A has mean absolute errors of 0 seconds on training requests and 9 on
+      held-out requests. Model B has errors of 3 and 4 seconds respectively. What is A doing?
     options:
       - id: a
         text: Overfitting, since its training success fails to carry over
@@ -222,13 +222,13 @@ exercises:
       - id: c
         text: Fitting well, since its training error is zero
         correct: false
-        feedback: Held-out trips reveal poor predictions beyond training.
+        feedback: Held-out requests reveal poor predictions beyond training.
       - id: d
-        text: Showing high bias, since it misses held-out trips
+        text: Showing high bias, since it misses held-out requests
         correct: false
-        feedback: Held-out misses alone do not establish high bias; A fits its training trips exactly.
+        feedback: Held-out misses alone do not establish high bias; A fits its training requests exactly.
     solution:
-      A fits training trips exactly but has much worse held-out error. This is evidence of overfitting, especially
+      A fits training requests exactly but has much worse held-out error. This is evidence of overfitting, especially
       compared with B's better held-out predictions.
   - id: ovfp-validation-choice
     dimension: transfer

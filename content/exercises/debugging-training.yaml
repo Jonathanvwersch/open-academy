@@ -6,17 +6,17 @@ exercises:
     role: core
     difficulty: 2
     est_minutes: 3
-    prompt: "A model that sorts pictures into categories uses dropout. Its weights stay fixed, but repeated validation calls give different losses. The evaluator uses `torch.no_grad()` and calls `model.train()`. Explain the likely cause, the change you would make, and how you would check the fix."
+    prompt: "A model that sorts pictures into categories uses dropout. Its weights stay fixed, but repeated validation calls give different losses. The evaluator disables gradient tracking (`record_grads = False`) but leaves the model in training mode (`training=True`). Explain the likely cause, the change you would make, and how you would check the fix."
     rubric:
       - {
           id: cause,
-          criterion: "Explain that dropout randomly sets some input numbers to $0$ in training mode, so the same pictures and weights can give different losses.",
+          criterion: "Explain that dropout randomly sets some unit outputs to $0$ in training mode, so the same pictures and weights can give different losses.",
           weight: 1,
           required: true,
         }
       - {
           id: fix,
-          criterion: "Call `model.eval()` to turn dropout off during evaluation.",
+          criterion: "Switch to evaluation mode (`training=False`) to turn dropout off during evaluation.",
           weight: 1,
           required: true,
         }
@@ -28,53 +28,53 @@ exercises:
         }
       - {
           id: recording,
-          criterion: "Mention keeping `torch.no_grad()` to pause recording the calculations needed to find slopes; dropout stays active in training mode.",
+          criterion: "Mention keeping gradient tracking disabled during evaluation; disabling gradient tracking alone leaves dropout active in training mode.",
           weight: 0.5,
           required: false,
         }
-    exemplar: "Training mode keeps dropout active, so some numbers are randomly set to $0$ on each call. I would call `model.eval()` to turn dropout off and keep `torch.no_grad()` to pause recording the calculations needed to find slopes. I would measure loss twice on the same pictures with the same weights and check that the losses agree. Before training again, I would call `model.train()`."
-    solution: "Training mode keeps dropout active even inside `torch.no_grad()`. Call `model.eval()` with `torch.no_grad()` and compare repeated losses on unchanged inputs and weights."
+    exemplar: "Training mode keeps dropout active, so some outputs are randomly set to $0$ on each call. I would switch the model to evaluation mode (`training=False`) to turn dropout off while keeping gradient tracking disabled. I would measure loss twice on the same pictures with the same weights and check that the losses agree, then restore training mode (`training=True`) before resuming training."
+    solution: "Training mode keeps dropout active even when gradient tracking is off. Switch to evaluation mode (`training=False`) with gradient tracking disabled, and compare repeated losses on unchanged inputs and weights."
   - id: dx-dl-5
     dimension: transfer
     type: debug
     role: diagnostic
     difficulty: 3
     est_minutes: 3
-    prompt: "This PyTorch training loop takes inputs and targets from `loader`, one batch at a time. It runs without errors, but the loss never improves. Which line is wrong, and what is the fix?"
+    prompt: "This plain-Python training loop takes inputs and targets from `batches`, one batch at a time. It runs without errors, but the loss never improves. Which line is wrong, and what is the fix?"
     code: |
-      for xb, yb in loader:
-          optimizer.zero_grad()
-          pred = model(xb)
+      for xb, yb in batches:
+          grads = zero_grads(params)
+          pred = forward(xb, params)
           loss = loss_fn(pred, yb)
-          optimizer.step()
-          loss.backward()
+          update_params(params, grads, lr)
+          grads = compute_grads(xb, yb, pred, params)
     buggy_line: 5
     fix_options:
       - {
           id: a,
-          text: "Swap lines 5 and 6: call loss.backward() before optimizer.step()",
+          text: "Swap lines 5 and 6: compute `grads` before calling `update_params`",
           correct: true,
-          feedback: "`optimizer.step()` uses the slopes in `.grad`. They have just been cleared, so the weights stay fixed.",
+          feedback: "`update_params` uses `grads`, which were just zeroed on line 2, so the weights never move.",
         }
       - {
           id: b,
-          text: "Move `optimizer.zero_grad()` after `optimizer.step()`",
+          text: "Move `grads = zero_grads(params)` after `update_params(params, grads, lr)`",
           correct: false,
-          feedback: "The update would still come before slope calculation, so it would lack slopes from the current batch.",
+          feedback: "The update would still run before `compute_grads`, so it would lack gradients from the current batch.",
         }
       - {
           id: c,
-          text: "Add another `optimizer.zero_grad()` just after `loss.backward()`",
+          text: "Add another `grads = zero_grads(params)` right after `compute_grads`",
           correct: false,
-          feedback: "This clears the slopes as soon as they are calculated.",
+          feedback: "This clears the gradients as soon as they are computed.",
         }
       - {
           id: d,
-          text: "Lower the learning rate",
+          text: "Lower the learning rate `lr`",
           correct: false,
-          feedback: "Changing the rate still leaves the update without the slopes it needs.",
+          feedback: "Changing the learning rate still leaves the update with zero gradients.",
         }
-    solution: "Every update reads `.grad` after the slopes have been cleared, so the weights stay fixed. Compute the current batch's slopes with `loss.backward()` before applying them with `optimizer.step()`."
+    solution: "Every update reads `grads` right after `zero_grads` cleared them, so the parameters stay fixed. Compute the current batch's gradients before calling `update_params`."
   - id: dbt-curve-basics
     dimension: conceptual
     type: mc
@@ -432,7 +432,7 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt:
-      A drone model has a known zero-loss fit on eight chosen examples, but training stalls high.
+      An image classifier has a known zero-loss fit on eight chosen examples, but training stalls high.
       Which experiment best isolates the fitting failure?
     options:
       - id: a
@@ -703,15 +703,15 @@ exercises:
       make the two loss measurements reflect just the weight nudge?
     options:
       - id: a
-        text: Use `model.train()` and measure both losses inside `torch.no_grad()`.
+        text: Keep training mode (`training=True`) and measure both losses with gradient tracking off.
         correct: false
-        feedback: Pausing slope recording leaves dropout active in training mode, so either loss can still vary.
+        feedback: Disabling gradient tracking leaves dropout active in training mode, so either loss can still vary.
       - id: b
-        text: Use `model.eval()` and measure both losses inside `torch.no_grad()`.
+        text: Switch to evaluation mode (`training=False`) and measure both losses with gradient tracking off.
         correct: true
         feedback: Evaluation mode turns dropout off for both measurements, so you can isolate the change in weight.
       - id: c
-        text: Measure the first loss in `model.eval()` and the second in `model.train()`.
+        text: Measure the first loss in evaluation mode (`training=False`) and the second in training mode (`training=True`).
         correct: false
         feedback: Changing modes switches dropout on for the second measurement, so the losses can differ even without a weight nudge.
     solution:
@@ -857,7 +857,8 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A robot-arm model's training loss keeps falling while validation loss rises after epoch
+    prompt:
+      A text-classification model's training loss keeps falling while validation loss rises after epoch
       12. Which next action best follows this evidence?
     options:
       - id: a

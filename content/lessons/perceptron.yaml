@@ -153,7 +153,7 @@ knowledge_points:
 
       $$2x_1-x_2-1=0.$$
 
-      With two inputs, this equation is always a straight line, as long as one weight isn't $0$, because we can solve it for one input. With more inputs it's a flat surface called a **hyperplane**. Be careful not to think that better weights could bend it. The weights turn the line and the bias slides it, but it always stays straight.
+      With two inputs, this equation is always a straight line whenever the weight vector is nonzero (at least one weight isn't $0$), because we can solve it for one input. If every weight is $0$, the score is constant and there is no separating boundary. With more inputs and a nonzero weight vector, the zero-score set is a flat surface called a **hyperplane**. Be careful not to think that better weights could bend it. The weights turn the line and the bias slides it, but it always stays straight.
 
       ### Which side says yes
 
