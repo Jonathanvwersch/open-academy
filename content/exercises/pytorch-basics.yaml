@@ -515,7 +515,7 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: "Which sequence is a complete fresh training iteration?"
+    prompt: "A training loop adds each new gradient to a stored total and uses only the current iteration's gradients for its update. Which sequence does that?"
     options:
       - {
           id: a,
@@ -541,7 +541,7 @@ exercises:
           correct: false,
           feedback: "The update lacks current gradients, and computing gradients happens too late.",
         }
-    solution: "Reset old gradient accumulators first, then compute predictions, loss, and gradients before applying the parameter update."
+    solution: "Clear old gradients before adding the current ones. Compute predictions and loss before finding the new gradients, then use those gradients for the update."
   - id: ptb-loop-why
     lesson_only: true
     dimension: implementation
@@ -710,7 +710,7 @@ exercises:
     role: core
     difficulty: 3
     est_minutes: 5
-    prompt: "Assume you already have a dataset, initial parameters, a loss function, and a learning rate. Explain one training iteration's five-stage order, the different jobs of gradient computation and the parameter update, and why gradient accumulators must be reset between iterations."
+    prompt: "A training loop accumulates gradients in stored totals and uses just the current iteration's gradients for each update. Describe the five stages of an iteration, what happens to the parameters during gradient calculation and the update, and why the stored totals need to be reset."
     rubric:
       - id: order
         criterion: State that the forward pass supplies predictions for measuring loss, then gradients are computed before the parameter update. Reset the accumulators at any point before computing this iteration's gradients.

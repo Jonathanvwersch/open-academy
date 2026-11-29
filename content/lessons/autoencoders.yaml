@@ -25,7 +25,7 @@ knowledge_points:
     explain: |
       ### A tiny image as one vector
 
-      Our grayscale image stores each pixel as a whole-number brightness from 0 to 255. Divide by 255 to put each value on a 0-to-1 scale. The encoder will read one list, so write the pixels from left to right in the first row, then in the next. This is called **flattening**.
+      A grayscale image can store each pixel as a whole-number brightness from 0 to 255. Divide by 255 to put each value on a 0-to-1 scale. Write the pixels from left to right in the first row, then in the next, so the network can read them as one list. This is called **flattening**.
 
       Take a $2\times2$ image with 204 and 204 in its top row and 51 and 51 below:
       $$
@@ -40,7 +40,7 @@ knowledge_points:
 
       Suppose all our images are horizontal stripes like this one, with both pixels in a row equally bright. Then two numbers, one per row, would be enough to rebuild it.
 
-      The four pixel values go into the **encoder**, which has two neurons. Each neuron averages the two brightnesses in one row. The pixels match within each row here, so their averages are $0.8$ and $0.2$. The **latent vector** is $z=(0.8,0.2)$. The **decoder** copies each average back into both places in its row.
+      The four pixel values go into the **encoder**, the part of the network that makes the short list. Each of its two neurons averages the brightnesses in one row. The encoder's output is the **latent vector**, here $z=(0.8,0.2)$. The **decoder** copies each average into both places in its row to produce the reconstruction $\hat x$.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290" aria-label="Autoencoder for one 2 by 2 image, read left to right. The flattened image x = (0.8, 0.8, 0.2, 0.2) enters the encoder, which narrows to a latent vector z of 2 numbers, (0.8, 0.2), shown in green. The decoder widens again to 4 numbers, the reconstruction x hat = (0.8, 0.8, 0.2, 0.2), shown in orange, matching the input">
@@ -66,7 +66,7 @@ knowledge_points:
 
       ### The two halves as formulas
 
-      An **autoencoder** is a network made of an encoder, which maps an input of $n$ numbers into a latent vector of $k$ numbers, and a decoder, which maps that latent vector back into $n$ numbers. An **undercomplete autoencoder** has $k<n$, so it has too few entries to give every input number its own slot. Other variants can use $k\ge n$ and add training constraints. Give each half one layer with no activation $\phi$, so each outputs its weighted sums plus biases directly:
+      An **autoencoder** is a network made of an encoder, which maps an input of $n$ numbers into a latent vector of $k$ numbers, and a decoder, which maps that latent vector back into $n$ numbers. An **undercomplete autoencoder** has $k<n$, so it has too few entries to give every input number its own slot. Other autoencoders can use a latent vector as long as the input or longer. Give each half one layer with no activation $\phi$, so each outputs its weighted sums plus biases directly:
 
       $$z=W_ex+b_e$$
 
@@ -74,7 +74,7 @@ knowledge_points:
 
       The subscript $e$ marks the encoder's weights and bias, and $d$ marks the decoder's. $W_e$ has one row for each of the $k$ latent numbers and one column for each input, so it's $k\times n$. $W_d$ goes the other way, one row per rebuilt number and one column per latent number, so it's $n\times k$. An autoencoder can also use several layers in each half, with activations such as ReLU.
     worked: |
-      Let's run our stripe image $x=(0.8,0.8,0.2,0.2)$ through the network in the picture. We've chosen these weights by hand, with both biases $0$, so we can see how they work. The next step shows how a network measures its copy when it has to find its own weights.
+      Let's run our stripe image $x=(0.8,0.8,0.2,0.2)$ through the network in the picture. We chose the weights by hand and set every bias to $0$ so we can focus on what the two layers do. The next step shows how a network scores its copy when it has to find its own weights.
 
       1. **Write down the encoder's weights.** Each row of $W_e$ makes one latent number by averaging the two pixels of one image row.
          $$W_e=\begin{pmatrix}0.5&0.5&0&0\\0&0&0.5&0.5\end{pmatrix}$$
@@ -88,7 +88,7 @@ knowledge_points:
       4. **Decode.** Each output pixel is one row of $W_d$ dotted with $z$.
          $$\hat x=\begin{pmatrix}1\cdot0.8+0\cdot0.2\\1\cdot0.8+0\cdot0.2\\0\cdot0.8+1\cdot0.2\\0\cdot0.8+1\cdot0.2\end{pmatrix}=\begin{pmatrix}0.8\\0.8\\0.2\\0.2\end{pmatrix}$$
 
-      The reconstruction equals the input, even though the middle held only two numbers. The same weights work for every stripe image:
+      The reconstruction equals the input, even though the middle held only two numbers. The same weights work for any $2\times2$ image with matching pixels in each row. We use convenient decimal brightnesses to illustrate this.
 
       | Stripe image $x$ | Latent vector $z$ | Reconstruction $\hat x$ |
       | --- | --- | --- |
@@ -113,9 +113,9 @@ knowledge_points:
     explain: |
       ### The input is its own answer
 
-      In the last step we chose the weights by hand. A real network finds its own by **training**: it changes its weights and biases in small steps, over and over, so that one error number gets smaller. This lesson only needs that number.
+      Our stripe network used weights we chose by hand. During **training**, the network adjusts its weights and biases to reduce an error score. Let's work out that score for one image.
 
-      The error measures how far the reconstruction $\hat x$ is from the input $x$. A **training label** is an answer someone attaches to an image, such as its subject. In this task, the original image is the answer, so it needs no separate label.
+      The error measures how far the reconstruction $\hat x$ is from the input $x$. The original image is the **target**, the answer we want the model to produce. We need no separate **training label**, such as the name of the object in the image.
 
       ### Measuring a bad copy
 
@@ -158,15 +158,15 @@ knowledge_points:
       \text{sum}&=-0.2+0.2+0+0=0 &&\text{opposite misses cancel}
       \end{aligned}
       $$
-      Squaring each difference first makes every miss positive. The **reconstruction error** is
+      Squaring makes each nonzero difference positive and leaves zeros alone. A **reconstruction loss** measures how far the copy is from the input. This example uses the sum of squared differences.
 
       $$E=\sum_{i=1}^{n}(\hat x_i-x_i)^2,$$
 
-      where $x_i$ is the $i$-th input number and $\hat x_i$ is its reconstruction. The worked example below adds up $E$ for this image. Training makes the average of $E$ over the training images as small as it can.
+      Here $x_i$ is the $i$-th input number and $\hat x_i$ is the corresponding number in the copy. The worked example below adds up $E$ for this image. Training aims to reduce average reconstruction loss across the training images.
 
       ### What fits through a narrow middle
 
-      A narrow middle gives the network fewer places to store pixels. Rebuilding the image can still work if a few numbers describe its pattern. Let's compare three latent sizes for the stripe image $(0.8,0.8,0.2,0.2)$.
+      A narrow middle gives the network fewer places to store pixels. The **latent size** $k$ is the number of entries in that middle vector. Let's compare three designs for the stripe image $(0.8,0.8,0.2,0.2)$.
 
       - **1 number:** In this example we store the average of all four pixels, so the decoder uses one brightness for both rows.
 
@@ -179,7 +179,7 @@ knowledge_points:
       - **2 numbers:** one per row is enough, so every stripe image comes back exactly, with $E=0$.
       - **4 numbers:** The network has room to store every pixel. It can get $E=0$ by copying them straight through, without learning the stripe pattern.
 
-      The **latent size** $k$ is the number of entries in the latent vector. Choose a small enough $k$ to save space and a large enough $k$ to preserve the patterns you need.
+      When $k<n$, the vector compresses the input into fewer numbers. Pick a $k$ that preserves the patterns you need.
     worked: |
       Let's work out the reconstruction error of $x=(0.8,0.4,0.2,0.2)$ using the encoder and decoder from “Shrink an image, then rebuild it”.
 
@@ -195,7 +195,7 @@ knowledge_points:
       4. **Square and add.** Squaring stops the two misses cancelling.
          $$E=(-0.2)^2+0.2^2+0^2+0^2=0.08$$
 
-      The stripe image had $E=0$, so this larger error shows that the uneven image fits our weights' pattern less well. An image detector can flag a picture when its reconstruction error is much higher than the errors it sees on ordinary pictures.
+      The stripe image had $E=0$, so this larger error shows that the uneven image fits our weights' pattern less well. In a factory, a network trained on photos of intact parts can flag a photo for inspection when it has unusually high reconstruction error.
     problems:
       - ae-reconstruction-basics
       - aep-recon-self-explain
@@ -215,7 +215,7 @@ knowledge_points:
     explain: |
       ### From our tiny image to a real one
 
-      Our stripe network turned $4$ numbers into $2$, but real images are much bigger. A common collection of $70{,}000$ handwritten digits has $28\times28$ grayscale images, each of which flattens to $28\times28=784$ numbers. A common latent size for them is $32$, picked by trying sizes until one copies well. The picture draws input, latent vector and copy to scale.
+      Our stripe network turned $4$ numbers into $2$. The MNIST dataset has $70{,}000$ grayscale images of handwritten digits. Each image is $28\times28$ pixels, so it flattens to $784$ numbers. Let's choose $32$ latent entries to compare lengths. The picture draws the three lengths to scale.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" aria-label="Bars drawn to scale for the digit autoencoder. The input bar, 784 numbers, is 200 pixels tall. The green latent bar, 32 numbers, is only about 8 pixels tall. The orange reconstruction bar, 784 numbers, is 200 pixels tall again. Grey bands narrow from the input to the latent and widen to the reconstruction">
@@ -236,7 +236,7 @@ knowledge_points:
 
       $$\frac{n}{k},$$
 
-      which says how many input numbers there are for each latent number. Actual storage in bytes also depends on how many bytes each number uses, such as floating-point latent values versus 1-byte `uint8` pixels. For our stripe images it's $4/2=2$, and the worked example finds it for the digits.
+      This tells us how many input numbers there are for each latent number. Bytes also depend on the number format. A digit's $784$ raw one-byte pixel values use $784$ bytes. Its $32$ latent values would use $128$ bytes if each took four bytes.
 
       A colour image has red, green and blue channels. For a $64\times64$ RGB image, try a latent size of $256$:
       $$
@@ -261,11 +261,11 @@ knowledge_points:
       \end{aligned}
       $$
 
-      The digit network has about fifty thousand parameters, far more than $784$, so it can look as if nothing was saved. But they're stored once and shared by every image, and what shrinks is each image, now $32$ numbers instead of $784$.
+      The digit network has about fifty thousand parameters. Count the parameters once if you need to store the model with the latent vectors. Each additional image adds $32$ numbers to the collection.
 
       ### A batch of images
 
-      As in the forward-pass lesson, put one image per row in a matrix $X$. A layer computes $XW^\top+b$, applying $Wx+b$ to every row. For $B$ digit images:
+      We can encode several images in one calculation. Put one image per row in a matrix $X$. A layer computes $XW^\top+b$, adding the same bias vector to every row. For $B$ digit images:
 
       1. **Flatten each image.** The input shape is $B\times784$.
       2. **Encode each row.** $XW_e^\top+b_e$ has shape $B\times32$.
@@ -300,7 +300,7 @@ knowledge_points:
       - aep-robot-camera-ratio
   - id: ae-latent-space
     key_prereqs: [vectors, dot-product, images-as-tensors]
-    title: "Find images that look alike"
+    title: "Compare images by latent distance"
     tldr: |
       - Each latent vector is a point, with one axis per latent number.
       - In the stripe example, images with similar row brightnesses give nearby points.
@@ -313,7 +313,7 @@ knowledge_points:
       In our stripe network, the horizontal axis is $z_1$, the top row's brightness, and the vertical axis is $z_2$, the bottom row's brightness. Image A, $(0.8,0.8,0.2,0.2)$, lands at $(0.8,0.2)$. Image B, $(0.8,0.8,0.3,0.3)$, lands next to it, at $(0.8,0.3)$. Image C, $(0.5,0.5,0.6,0.6)$, lands further away, at $(0.5,0.6)$.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" aria-label="Latent space of the stripe autoencoder: across is z1, the top row brightness, and up is z2, the bottom row brightness, both from 0 to 1. Image A, light on top and dark below, is the point (0.8, 0.2). Image B, with a slightly lighter bottom row, is the point (0.8, 0.3), at distance 0.1 from A. Image C, almost even grey, is the point (0.5, 0.6), at distance 0.5 from A">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 354" aria-label="Latent space of the stripe autoencoder: across is z1, the top row brightness, and up is z2, the bottom row brightness, both from 0 to 1. Image A, light on top and dark below, is the point (0.8, 0.2). Image B, with a slightly lighter bottom row, is the point (0.8, 0.3), at distance 0.1 from A. Image C, almost even grey, is the point (0.5, 0.6), at distance 0.5 from A">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <path d="M70 300 H330 M70 300 V40" stroke="#737373" stroke-width="1.5"/>
       <text x="70" y="320" text-anchor="middle" fill="#737373">0</text>
@@ -353,15 +353,15 @@ knowledge_points:
 
       ### Close points, similar images
 
-      Each latent number is one row's brightness. If it rises by $0.1$, both pixels in that row get $0.1$ brighter. So nearby latent points give similar stripe images here. With another autoencoder, decode two nearby points and compare the images to see what that distance means.
+      Each latent number is one row's brightness. If it rises by $0.1$, both pixels in that row get $0.1$ brighter. So nearby points give similar stripe images here. For another autoencoder, check how images compare when their latent vectors lie close together.
 
-      ### How agents use latent vectors
+      ### Predict the next game frame
 
-      Suppose a game agent encodes each $64\times64$ RGB image, which has $12{,}288$ values, as a vector of $256$ numbers. A **world model** can read this vector and an action to predict the next observation's latent vector. A **policy**, the rule that chooses actions, can use the same short representation.
+      Suppose a program plays a game and encodes each $64\times64$ RGB frame as a vector of $256$ numbers. A **world model** can take the current frame's vector and a move such as turning left, then predict the next frame's vector. A **policy**, the rule that chooses moves, can also use the current frame's vector.
 
       ### What the latent vector doesn't tell us
 
-      Don't read fixed meanings into the latent numbers. Our weights made $z_1$ the top row's brightness. For row brightnesses $a$ and $b$, adding and subtracting works too:
+      Two encoders can use different numbers to rebuild the same stripes. Our first encoder stores the two row brightnesses, $a$ and $b$. A second encoder can store their sum and difference. Its decoder can recover both brightnesses.
       $$
       \begin{aligned}
       z_1&=a+b &&\text{encode their sum}\\
@@ -378,7 +378,7 @@ knowledge_points:
       $$
       Training rewards good copies, so it may find either representation, or many others.
 
-      An autoencoder can leave out details that make little difference to the copy. Say a scanned document shows a tiny mark or icon. It covers few pixels, so dropping it from the copy barely raises $E$. Images with and without the mark can end up at almost the same point, even if a later model needs to tell them apart.
+      An autoencoder can leave out details that matter to a later model. Say a mark on a scanned page covers four pixels. With brightnesses from $0$ to $1$, getting those pixels wrong can add at most $4$ to $E$. Small improvements across many other pixels can matter more to the loss.
     worked: |
       Let's measure how far apart the three images in the picture are in latent space.
 
