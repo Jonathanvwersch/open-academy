@@ -1,0 +1,504 @@
+concept: kernels
+exercises:
+  - id: kernels-dot-basics
+    dimension: "conceptual"
+    type: "mc"
+    role: "basics"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "A model compares messages using new features formed from their word counts. What does a kernel for this feature map return for a pair of messages?"
+    options:
+      - id: a
+        text: "The squared distance between the two new feature vectors."
+        correct: false
+        feedback: "Squared distance measures the length of their difference. The kernel takes an inner product."
+      - id: b
+        text: "The dot product of the two new feature vectors."
+        correct: true
+        feedback: "Both messages go through the same feature map before we compare them."
+      - id: c
+        text: "The dot product of the original word counts in every case."
+        correct: false
+        feedback: "Using the original counts gives the linear kernel. A different feature map can give a different dot product."
+    solution: "The kernel value is the inner product after both inputs go through the same feature map."
+  - id: kernels-dot-self
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 1
+    est_minutes: 1
+    lesson_only: true
+    prompt: "Why does squaring the original dot product give the same result as the four-entry dot product in the worked example?"
+    options:
+      - id: a
+        text: "The mixed products cancel when the message counts appear in reverse order."
+        correct: false
+        feedback: "The mixed products add. They contribute two of the four terms."
+      - id: b
+        text: "Each original product becomes one feature entry when the dot product is squared."
+        correct: false
+        feedback: "Squaring each product separately accounts for only the two square terms."
+      - id: c
+        text: "Expanding the square gives the same four products as the longer dot product."
+        correct: true
+    solution: "The two square terms and both mixed terms are exactly the four products from the mapped feature vectors."
+  - id: kernels-dot-template
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "Two messages have word-count vectors $x=({{=a}},2)$ and $z=(1,{{=b}})$. What is their quadratic polynomial kernel value with zero added constant?"
+    params:
+      a: { min: 1, max: 4 }
+      b: { min: 1, max: 3 }
+    answer_expr: "(a + 2*b)^2"
+    tolerance: { abs: 0.000001 }
+    common_wrong:
+      - answer_expr: "a^2 + (2*b)^2"
+        category: "math_error"
+        feedback: "Squaring before adding drops the mixed terms. Add the two products first."
+    solution: "The original dot product is ${{=a}}\\cdot1+2\\cdot{{=b}}={{= a + 2*b }}$. Squaring that total gives ${{= (a + 2*b)^2 }}$."
+  - id: kernels-dot-error
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A ranking model uses the quadratic kernel $k(x,z)=(x\\cdot z)^2$ for real input vectors $x$ and $z$. For two-entry inputs, an engineer proposes using only the square of each original entry as a feature. What contribution does that map drop?"
+    options:
+      - id: a
+        text: "The products between distinct entries within each input."
+        correct: true
+      - id: b
+        text: "The squares of the individual entries within each input."
+        correct: false
+        feedback: "Those two squares are exactly the proposed features."
+      - id: c
+        text: "The effect of dividing by both input lengths."
+        correct: false
+        feedback: "That division is for cosine similarity. This kernel has no division by lengths."
+    solution: "Squaring the original dot product produces mixed terms. A map made only of squares leaves those terms out."
+  - id: kernels-dot-transfer
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 3
+    est_minutes: 1
+    prompt: "A search model records two numeric features per document. Document vectors $x=(3,-1)$ and $z=(1,2)$ have both a linear kernel score and a quadratic polynomial kernel score with zero added constant. How much is the sum of the scores when the second entry of $x$ is changed to $1$?"
+    answer: 30
+    tolerance: { abs: 0.000001 }
+    solution: "The changed vector is $(3,1)$, so the original dot product is $3\\cdot1+1\\cdot2=5$. The scores sum to $5+5^2=30$."
+  - id: kernels-rbf-basics
+    dimension: "conceptual"
+    type: "mc"
+    role: "basics"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "Two messages have different input vectors. If their distance stays fixed, what happens to their Gaussian kernel value as $\\gamma$ increases?"
+    options:
+      - id: a
+        text: "The score stays fixed because the distance stays fixed."
+        correct: false
+        feedback: "The distance stays fixed, but multiplying its square by a larger setting changes the exponent."
+      - id: b
+        text: "The score grows because the magnitude of the exponent grows."
+        correct: false
+        feedback: "The exponent is negative. Making it more negative lowers the exponential."
+      - id: c
+        text: "The score falls because the exponent becomes more negative."
+        correct: true
+        feedback: "A larger setting lowers the exponential for any fixed positive distance."
+    solution: "Increasing the positive setting makes the negative exponent farther below zero, so the comparison falls."
+  - id: kernels-rbf-self
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 1
+    est_minutes: 1
+    lesson_only: true
+    prompt: "In the worked example, why does the support vector with the larger kernel comparison have the larger contribution in magnitude?"
+    options:
+      - id: a
+        text: "The two learned weights have the same magnitude."
+        correct: true
+      - id: b
+        text: "The two learned weights have opposite signs."
+        correct: false
+        feedback: "Signs decide whether a term raises or lowers the score. They leave the term's magnitude undetermined."
+      - id: c
+        text: "The model bias is zero."
+        correct: false
+        feedback: "The bias is added to the sum and has no effect on the size of either individual term."
+    solution: "The comparisons are multiplied by equal weight magnitudes, so the larger comparison produces the larger contribution in magnitude."
+  - id: kernels-rbf-template
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "Two search queries have feature vectors $x=(0,0)$ and $z=({{=a}},{{=b}})$. The Gaussian kernel uses $\\gamma=\\ln 2$. What is their kernel score? Give an exact fraction or decimal."
+    params:
+      a: { min: 1, max: 2 }
+      b: { min: 1, max: 2 }
+    answer_expr: "2^(-(a^2 + b^2))"
+    tolerance: { abs: 0.000001 }
+    common_wrong:
+      - answer_expr: "2^(-sqrt(a^2 + b^2))"
+        category: "math_error"
+        feedback: "The exponent uses the squared distance. Sum the squares and leave out the square root."
+    solution: "The squared distance is ${{=a}}^2+{{=b}}^2={{= a^2 + b^2 }}$. The kernel is $2^{-{{= a^2 + b^2 }}}$, or $1/{{= 2^(a^2 + b^2) }}$."
+  - id: kernels-rbf-score
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A review classifier is an SVM with a Gaussian kernel using $\\gamma=\\ln 2$. A new review has feature vector $(1,1)$. The support vectors are $(1,2)$ and $(3,1)$ with signed weights $-1$ and $1$ respectively. The bias is $0$. What is the new review's score? Give an exact fraction or decimal."
+    answer: -0.4375
+    tolerance: { abs: 0.000001 }
+    solution: "The squared distances are $1$ and $4$, giving comparisons of $1/2$ and $1/16$. The score is $-1\\cdot(1/2)+1\\cdot(1/16)=-7/16$."
+  - id: kernels-rbf-transfer
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 3
+    est_minutes: 1
+    prompt: "A spam classifier scores a new message by adding two weighted Gaussian kernel comparisons. The smaller and larger squared distances to the comparison vectors are $1$ and $2$, with signed weights $-1$ and $4$ respectively. If the kernel uses $\\gamma=2\\ln 2$, what is the new message's score?"
+    answer: 0
+    tolerance: { abs: 0.000001 }
+    solution: "The comparisons are $2^{-2}=1/4$ and $2^{-4}=1/16$. The score is $-1\\cdot(1/4)+4\\cdot(1/16)=0$."
+  - id: kernels-valid-basics
+    dimension: "conceptual"
+    type: "mc"
+    role: "basics"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "A team proposes a new pairwise score and wants to use it as a kernel. What must hold for the comparison table of every finite list of inputs?"
+    options:
+      - id: a
+        text: "The table is symmetric and all its entries are nonnegative."
+        correct: false
+        feedback: "Individual dot products of different mapped vectors can be negative. The test is about the weighted total."
+      - id: b
+        text: "The table is symmetric and positive semidefinite."
+        correct: true
+        feedback: "These properties guarantee a representation as inner products when they hold for every input list."
+      - id: c
+        text: "The table is positive semidefinite only for the training inputs."
+        correct: false
+        feedback: "Validity demands the property on all finite input lists, including lists beyond the training data."
+    solution: "The comparison table must be symmetric and pass the nonnegative test for every real weight vector, for every finite list."
+  - id: kernels-valid-self
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 1
+    est_minutes: 1
+    lesson_only: true
+    prompt: "Why does the negative test number in the worked example rule out the proposed query kernel?"
+    options:
+      - id: a
+        text: "A valid kernel has a nonnegative test number for every weight vector."
+        correct: true
+      - id: b
+        text: "A valid kernel can be tested only with weights whose sum is positive."
+        correct: false
+        feedback: "The test allows any real weights, including weights that sum to zero."
+      - id: c
+        text: "A valid kernel can use only comparison tables with unequal rows."
+        correct: false
+        feedback: "Equal rows are allowed, for instance when two mapped inputs are identical."
+    solution: "A valid kernel gives a squared length for each weight vector. One negative test number rules out the proposed rule."
+  - id: kernels-valid-template
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A proposed document kernel gives ${{=a}}$ when a document is paired with itself and ${{=b}}$ when two different documents are paired. Form the kernel matrix $G$ for two different documents. What is the test value $c^\\top Gc$ for the column of weights $c=(1,-2)$?"
+    params:
+      a: { min: 2, max: 4 }
+      b: { min: 6, max: 8 }
+    answer_expr: "5*a - 4*b"
+    tolerance: { abs: 0.000001 }
+    common_wrong:
+      - answer_expr: "5*a - 2*b"
+        category: "math_error"
+        feedback: "Each off-diagonal entry contributes a term of minus twice the comparison. Count both entries."
+    solution: "The diagonal entries are ${{=a}}$ and both other entries are ${{=b}}$. The two row dot products are ${{= a - 2*b }}$ and ${{= b - 2*a }}$, so the final dot product is ${{= 5*a - 4*b }}$."
+  - id: kernels-valid-order
+    dimension: "conceptual"
+    type: "mc"
+    role: "practice"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A proposed document kernel gives $3$ when the first document is shorter than the second and $1$ when the first is longer than the second. What can you conclude?"
+    options:
+      - id: a
+        text: "The rule is valid because the answer changes with document length."
+        correct: false
+        feedback: "Depending on length can be useful, but the unequal scores after swapping the inputs violate symmetry."
+      - id: b
+        text: "The rule is invalid because swapping the inputs changes the comparison."
+        correct: true
+      - id: c
+        text: "The rule can be judged using only comparisons of documents with themselves."
+        correct: false
+        feedback: "Those values cannot repair the asymmetry visible in the pair of different lengths."
+    solution: "The two entries across the diagonal disagree for documents of different lengths. Inner products of real feature vectors give the same value in both orders."
+  - id: kernels-valid-transfer
+    dimension: "math"
+    type: "numeric"
+    role: "practice"
+    difficulty: 3
+    est_minutes: 1
+    prompt: "A proposed query kernel produces the comparison matrix $G=\\begin{pmatrix}2&0&3\\\\0&2&0\\\\3&0&2\\end{pmatrix}$ for three queries in list order. What is the validity test number $c^\\top Gc$ with the column of weights $c=(1,1,-1)$ in the same order?"
+    answer: 0
+    tolerance: { abs: 0.000001 }
+    solution: "Multiplying the matrix by the weight column gives $Gc=(-1,2,1)$ as a column. Taking the dot product with the weights gives $-1+2-1=0$, which passes for this one weight vector."
+  - id: kernels-review-dot-order
+    dimension: "conceptual"
+    type: "mc"
+    role: "review"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "An engineer will use a quadratic polynomial kernel with zero added constant to compare two vectors that each list 100 word counts. Which calculation uses the kernel trick?"
+    options:
+      - id: a
+        text: "Square each count, then dot the two 100-entry lists."
+        correct: false
+        feedback: "Squaring each count keeps only the square terms and drops the terms between distinct counts."
+      - id: b
+        text: "Dot the two 100-entry lists, then square the total."
+        correct: true
+      - id: c
+        text: "Divide each vector by its length, then dot the results."
+        correct: false
+        feedback: "That computes cosine similarity, which gives a different comparison."
+    solution: "One dot product of the original 100-entry lists followed by one square gives the same number as the dot product of the mapped lists."
+  - id: kernels-review-valid-sample
+    dimension: "conceptual"
+    type: "mc"
+    role: "review"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A developer tests a proposed kernel on one finite list of search queries. Its table is symmetric and the weighted test is nonnegative for every weight vector on that list. What does this establish?"
+    options:
+      - id: a
+        text: "The rule meets the requirements on all lists of the same size."
+        correct: false
+        feedback: "Other lists of the same size can have different entries. Each one would need the same property."
+      - id: b
+        text: "The rule meets the requirements on larger lists containing those queries."
+        correct: false
+        feedback: "Adding queries changes the table. The new comparisons can cause it to fail."
+      - id: c
+        text: "The rule meets the table requirements on that particular list."
+        correct: true
+    solution: "Validity requires the condition on every finite list. A passing table only settles the case of the list that produced it."
+  - id: kernels-review-linear-negative
+    dimension: "math"
+    type: "numeric"
+    role: "review"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "Two snippets have numerical feature vectors $x=(2,-1)$ and $z=(1,4)$. What is the linear kernel value for this pair?"
+    answer: -2
+    tolerance: { abs: 0.000001 }
+    solution: "The linear kernel takes the original dot product, $2\\cdot1+(-1)\\cdot4=-2$."
+  - id: kernels-review-rbf-vector
+    dimension: "math"
+    type: "numeric"
+    role: "review"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "Two text queries have feature vectors $x=(1,2)$ and $z=(2,3)$. What Gaussian kernel score do they get with $\\gamma=2\\ln 2$? Give an exact fraction or decimal."
+    answer: 0.0625
+    tolerance: { abs: 0.000001 }
+    solution: "The squared distance is $1^2+1^2=2$. The kernel value is $2^{-2\\cdot2}=1/16$."
+  - id: kernels-review-valid-weight
+    dimension: "math"
+    type: "numeric"
+    role: "review"
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A proposed kernel for two training examples gives the comparison matrix $G=\\begin{pmatrix}1&-2\\\\-2&1\\end{pmatrix}$. What is the test value $c^\\top Gc$ for the column of weights $c=(1,1)$?"
+    answer: -2
+    tolerance: { abs: 0.000001 }
+    solution: "Multiplying by the weight column gives $Gc=(-1,-1)$ as a column. The final dot product is $1\\cdot(-1)+1\\cdot(-1)=-2$."
+  - id: kernels-recall-dot-say
+    dimension: "conceptual"
+    type: "explain"
+    role: "recall"
+    knowledge_point: "kernels-dot-products"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "What does a kernel compute from a pair of inputs, and how does the kernel trick get that value?"
+    rubric:
+      - id: quantity
+        criterion: "Explain that a kernel returns the inner product after applying the same feature map to each input."
+        weight: 1
+        required: true
+      - id: shortcut
+        criterion: "Explain that the kernel trick gets this value directly from the original inputs without building their mapped vectors."
+        weight: 1
+        required: true
+    exemplar: "A kernel returns the inner product of the two inputs in the space defined by a feature map. The kernel trick calculates that value from the original pair without constructing the mapped vectors."
+  - id: kernels-recall-dot-contrast
+    dimension: "conceptual"
+    type: "mc"
+    role: "recall"
+    knowledge_point: "kernels-dot-products"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A model keeps the original features and wants its pairwise comparison to be their ordinary dot product. Which kernel does it use?"
+    options:
+      - id: a
+        text: "The Gaussian kernel."
+        correct: false
+        feedback: "The Gaussian kernel uses the squared distance between the inputs."
+      - id: b
+        text: "The zero-constant quadratic kernel."
+        correct: false
+        feedback: "This kernel squares the original dot product."
+      - id: c
+        text: "The linear kernel."
+        correct: true
+    solution: "The linear kernel is the original dot product, because it uses the original inputs as features."
+  - id: kernels-recall-dot-formula
+    dimension: "math"
+    type: "expression"
+    role: "recall"
+    knowledge_point: "kernels-dot-products"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Write the zero-constant quadratic polynomial kernel for one-entry vectors whose entries are $x$ and $z$. Type * for multiplication and ^ for a power."
+    answer: "(x*z)^2"
+    variables:
+      x: [-3, 3]
+      z: [-3, 3]
+    solution: "The vectors have just one pair of matching entries, so their dot product is $xz$. The quadratic kernel squares it."
+  - id: kernels-recall-rbf-say
+    dimension: "conceptual"
+    type: "explain"
+    role: "recall"
+    knowledge_point: "kernels-nearby-scores"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In a sentence or two, what does the Gaussian kernel do with the distance between two inputs, and how does $\\gamma$ change this behaviour?"
+    rubric:
+      - id: distance
+        criterion: "Explain that the comparison falls as distance grows, starting at one for identical inputs."
+        weight: 1
+        required: true
+      - id: setting
+        criterion: "Explain that increasing the positive setting makes the comparison fall faster with distance."
+        weight: 1
+        required: true
+    exemplar: "The comparison is one at zero distance and falls towards zero as the distance grows. A larger positive gamma makes it fall faster."
+  - id: kernels-recall-rbf-contrast
+    dimension: "conceptual"
+    type: "mc"
+    role: "recall"
+    knowledge_point: "kernels-nearby-scores"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A classifier needs a kernel that gives the same comparison to any two pairs with the same straight-line distance. Which of these rules meets that requirement?"
+    options:
+      - id: a
+        text: "The linear kernel."
+        correct: false
+        feedback: "A dot product depends on the original vectors. Shifting both vectors can change it without changing their distance."
+      - id: b
+        text: "The Gaussian kernel."
+        correct: true
+      - id: c
+        text: "The zero-constant quadratic kernel."
+        correct: false
+        feedback: "Squaring a dot product preserves its dependence on the vectors themselves, so equal distances can give different comparisons."
+    solution: "The Gaussian formula depends only on the squared distance and the fixed decay setting."
+  - id: kernels-recall-rbf-formula
+    dimension: "math"
+    type: "expression"
+    role: "recall"
+    knowledge_point: "kernels-nearby-scores"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Write the Gaussian kernel using the positive setting $\\gamma$ and the straight-line distance $d$ between the two input vectors. Type gamma for $\\gamma$, * for multiplication, ^ for a power and exp(...) for the exponential."
+    answer: "exp(-gamma*d^2)"
+    variables:
+      gamma: [0.2, 2]
+      d: [0, 3]
+    solution: "The Gaussian kernel takes the exponential of the negative setting times the squared distance, $\\exp(-\\gamma d^2)$."
+  - id: kernels-recall-valid-say
+    dimension: "conceptual"
+    type: "explain"
+    role: "recall"
+    knowledge_point: "kernels-validity"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "What two properties must a valid kernel's comparison table have on every finite list of inputs? Describe what each property means."
+    rubric:
+      - id: symmetry
+        criterion: "Explain that swapping the inputs leaves their comparison unchanged, so the table is symmetric."
+        weight: 1
+        required: true
+      - id: weighted-test
+        criterion: "Explain that the weighted test must be nonnegative for every real column of weights, so the table is positive semidefinite."
+        weight: 1
+        required: true
+    exemplar: "Every such table is symmetric, so swapping the inputs gives the same comparison. It is positive semidefinite, meaning its weighted test is nonnegative for every real column of weights."
+  - id: kernels-recall-valid-contrast
+    dimension: "conceptual"
+    type: "mc"
+    role: "recall"
+    knowledge_point: "kernels-validity"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "A symmetric comparison table contains a negative entry. Which result on that table would settle that the proposed rule is invalid?"
+    options:
+      - id: a
+        text: "One weight vector gives a negative weighted test."
+        correct: true
+      - id: b
+        text: "One weight vector gives a zero weighted test."
+        correct: false
+        feedback: "Zero is allowed. Positive semidefinite means the test is at least zero."
+      - id: c
+        text: "One weight vector gives a positive weighted test."
+        correct: false
+        feedback: "A positive test passes for that vector and leaves validity unsettled."
+    solution: "Any negative weighted test rules out the candidate kernel. The sign of a single table entry alone leaves that test result unknown."
+  - id: kernels-recall-valid-formula
+    dimension: "math"
+    type: "text"
+    role: "recall"
+    knowledge_point: "kernels-validity"
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "For a kernel matrix $G$ and real column of weights $c$, fill the blank in the positive semidefinite test $\\underline{\\hspace{2em}}\\geq 0$. Use ^T for transpose."
+    accept: ["c^TGc", "c^T*G*c", "c^T G c", "cᵀGc"]
+    regex: '^\(?c(?:\^\{?[tT]\}?|ᵀ)\)?\s*\*?\s*[gG]\s*\*?\s*[cC]$'
+    solution: "The weighted test is $c^\\top Gc$. It takes the dot product of the column of weights with the matrix-vector product $Gc$."
+  - id: kernels-explain
+    dimension: "conceptual"
+    type: "explain"
+    role: "core"
+    difficulty: 1
+    est_minutes: 1
+    prompt: "Explain what a kernel computes, what the kernel trick changes about the computation, and how a single comparison table can disprove a proposed kernel."
+    rubric:
+      - id: comparison
+        criterion: "Explain that the kernel gives the inner product of the two inputs after the same feature map."
+        weight: 1
+        required: true
+      - id: shortcut
+        criterion: "Explain that the kernel trick computes that value from the original pair without constructing the mapped feature vectors."
+        weight: 1
+        required: true
+      - id: counterexample
+        criterion: "Explain that an asymmetric table or a negative weighted test for one real weight vector rules out the proposed kernel."
+        weight: 1
+        required: true
+    exemplar: "A kernel gives the inner product of two inputs after they go through the same feature map. The kernel trick gets that same number directly from the original inputs, so it can skip building the feature vectors. If one comparison table is asymmetric or has a negative weighted test for some weight vector, the proposed function is invalid."

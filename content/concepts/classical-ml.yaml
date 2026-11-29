@@ -339,14 +339,32 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math]
     prereqs: [{ id: svm }]
-    objectives:
+    encompassings:
       [
-        {
-          text: "Use a kernel to express a nonlinear similarity without explicit features",
-          dimension: conceptual,
-        },
+        { id: svm, weight: 0 },
+        { id: dot-product, weight: 0.13 },
+        { id: vectors, weight: 0.08 },
+        { id: matrices, weight: 0.07 },
       ]
-    status: stub
+    objectives:
+      - {
+          text: "Explain how a kernel computes an inner product in a feature space",
+          dimension: conceptual,
+        }
+      - {
+          text: "Compute polynomial and Gaussian kernel values and use them in a classifier score",
+          dimension: math,
+        }
+      - {
+          text: "Rule out invalid kernels using symmetry and the nonnegative matrix test",
+          dimension: math,
+        }
+    sources:
+      - title: "Stanford CS229, Chapter 5: Kernel methods"
+        url: https://cs229.stanford.edu/notes2022fall/main_notes.pdf
+      - title: "An Introduction to Statistical Learning, §9.3: Support Vector Machines"
+        url: https://www.statlearning.com/s/ISLR-Seventh-Printing.pdf
+    status: authored
   - id: k-means
     title: k-means clustering
     description: Partitioning unlabelled examples into clusters by alternating assignments and centres.
