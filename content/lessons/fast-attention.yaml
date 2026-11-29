@@ -348,7 +348,15 @@ knowledge_points:
 
       ### How blocking changes the traffic
 
-      With no cache hits, our eight query blocks read all of $K$ and $V$ eight times. Reading $Q$ and writing $O$ moves 0.512 MB, and the key and value reads add $8\times0.512=4.096$ MB, for 4.608 MB altogether. Bigger blocks can mean fewer rereads. Even with these rereads, the $T\times T$ tables stay off HBM.
+      With no cache hits, our eight query blocks read all of $K$ and $V$ eight times.
+
+      $\begin{aligned}
+      Q\text{ read and }O\text{ write}&=0.512\text{ MB} \\
+      K,V\text{ reads}&=8\times0.512=4.096\text{ MB} \\
+      \text{total}&=0.512+4.096=4.608\text{ MB}.
+      \end{aligned}$
+
+      Bigger blocks can mean fewer rereads. The $T\times T$ tables stay off HBM.
 
       The dense matrix multiplies still cost $4T^2d_h$ FLOPs in this model. At fixed head width, doubling the prompt quadruples that work. Actual time depends on memory traffic, the hardware and how well the kernel uses it. For finite scores, subtracting the running maximum keeps every exponential at most one. The sums can still overflow or round, depending on the number format.
     worked: |
