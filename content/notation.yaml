@@ -302,6 +302,7 @@ terms:
       introduced_by: [ppo],
     }
   - { id: ppo-clip-range, label: "PPO clip range", match: ['\bclip range\b'], introduced_by: [ppo] }
+  - { id: puct, label: "PUCT", match: ['\bPUCT\b'], introduced_by: [mcts] }
   - {
       id: estimated-advantage,
       label: "estimated advantage $\\hat A$",
