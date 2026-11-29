@@ -976,3 +976,15 @@ terms:
   - \bleave[- ]one[- ]out\b
   introduced_by:
   - cross-validation
+- id: residual-block
+  label: Residual block and residual function
+  match:
+  - \bresidual (?:blocks?|functions?)\b
+  introduced_by:
+  - residual-connections
+- id: residual-shortcuts
+  label: Identity and projection shortcuts in residual blocks
+  match:
+  - \b(?:identity|projection) shortcuts?\b
+  introduced_by:
+  - residual-connections

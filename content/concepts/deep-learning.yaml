@@ -277,14 +277,31 @@ concepts:
         { id: weight-init-normalization },
         { id: convolutions, strength: soft },
       ]
+    encompassings:
+      [{ id: backpropagation, weight: 0.13 }, { id: weight-init-normalization, weight: 0.01 }]
     objectives:
       [
         {
-          text: "Explain how an identity skip connection changes a layer's input and gradient path",
+          text: "Explain why a residual block learns a correction and when its shortcut needs a projection",
           dimension: conceptual,
         },
+        {
+          text: "Compute a residual block's output and trace the two contributions to its input loss slope",
+          dimension: implementation,
+        },
       ]
-    status: stub
+    sources:
+      [
+        {
+          title: "Deep Residual Learning for Image Recognition",
+          url: "https://arxiv.org/abs/1512.03385",
+        },
+        {
+          title: "Identity Mappings in Deep Residual Networks",
+          url: "https://arxiv.org/abs/1603.05027",
+        },
+      ]
+    status: authored
   - id: rnns
     title: Recurrent networks and backprop through time
     description: Reusing a recurrent state across sequence steps and differentiating through time.
