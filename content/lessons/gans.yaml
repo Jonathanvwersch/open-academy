@@ -319,7 +319,7 @@ knowledge_points:
       | $-2$ | $0.119$ | $-0.119$ | $-0.881$ |
       | $0$ | $0.500$ | $-0.500$ | $-0.500$ |
 
-      At $s=-3$, the non-saturating score slope is about $20$ times stronger than the minimax slope, keeping the generator's parameter updates from stalling early in training.
+      At $s=-3$, the non-saturating score slope is about $20$ times stronger than the minimax slope, preventing the score-slope factor in the generator's gradient from vanishing early in training (when the discriminator's downstream weights are non-zero).
     problems:
       - gan-failures-basics
       - gan-failures-self-explain
