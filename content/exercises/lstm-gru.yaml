@@ -332,22 +332,22 @@ exercises:
     difficulty: 1
     est_minutes: 0.5
     prompt: |
-      A GRU uses its update gate as the old-state share. What happens when its reset gate is near zero and its update gate is near one?
+      A GRU uses its update gate as the old-state share. Suppose the reset gate gets smaller and the update gate gets larger. How does this change the scaling of the old state on the two routes?
     options:
       - id: a
-        text: "The candidate uses little history, and the new state stays close to the candidate."
+        text: "The candidate route scales it down more, and the direct route also scales it down more."
         correct: false
-        feedback: "A large old-state share gives the candidate little weight."
+        feedback: "The direct route uses the update gate itself as the old-state share. A larger gate keeps more."
       - id: b
-        text: "The candidate uses little history, and the new state stays close to the old state."
+        text: "The candidate route scales it down more, and the direct route keeps a larger share."
         correct: true
-        feedback: "Exactly. The reset gate reduces history in the candidate, and the update gate keeps it on the direct route."
+        feedback: "Exactly. The smaller reset gate scales the old state down more before the recurrent weight. The larger update gate keeps more on the direct route."
       - id: c
-        text: "The candidate uses most of the history, and the new state stays close to the old state."
+        text: "The candidate route scales it down less, and the direct route keeps a larger share."
         correct: false
-        feedback: "A small reset gate weakens the contribution from the old state when the candidate is formed."
+        feedback: "A smaller reset gate reduces the old-state multiplier on the candidate route."
     solution: |
-      A small reset gate reduces history in the candidate. A large old-state share still carries most of the old state into the blend.
+      The candidate route scales the old state by the reset gate before applying the recurrent weight. The direct route scales the old state by the update gate.
 
   - id: lg-gru-worked
     dimension: conceptual
