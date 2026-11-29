@@ -1090,8 +1090,8 @@ exercises:
         required: true
       - id: scaling-variance
         criterion: Explain that the log-density gradient scales as $(a-\mu)/\sigma^2$ (and multiplies by $\nabla_{\theta_\mu}\mu_\theta(s)$ via the chain rule).
-        weight: 1
-        required: true
+        weight: 0.5
+        required: false
     exemplar: >-
       Because $\frac{\partial\ln\pi_\theta}{\partial\mu}=\frac{a-\mu}{\sigma^2}$, multiplying by $\eta(G-b)\nabla_{\theta_\mu}\mu_\theta(s)$ moves the mean toward $a$ when $G-b>0$ and away from $a$ when $G-b<0$, with a larger step when $a$ is farther from $\mu$ or $\sigma$ is smaller.
 
