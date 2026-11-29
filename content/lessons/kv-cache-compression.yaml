@@ -251,7 +251,7 @@ knowledge_points:
       def retained(positions, start, recent):
           if len(positions) <= start + recent:
               return positions
-          return positions[:start] + positions[-recent:]
+          return positions[:start] + (positions[-recent:] if recent > 0 else [])
 
       print(retained(list(range(1, 10)), 2, 3))
       # [1, 2, 7, 8, 9]
