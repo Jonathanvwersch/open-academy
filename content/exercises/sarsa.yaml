@@ -173,7 +173,7 @@ exercises:
     role: "practice"
     difficulty: 2
     est_minutes: 2
-    prompt: "A text-editing agent makes a move for $1$ point and the episode continues. In the new state the table values of Accept and Revise are ${{=hi}}$ and ${{=lo}}$, respectively. The agent chooses Revise. Both methods use the same table and discount factor $0.5$. What is the Q-learning target minus the SARSA target for that move?"
+    prompt: "A text-editing agent makes a move for $1$ point and the episode continues. In the new state the only actions are Accept and Revise, with table values ${{=hi}}$ and ${{=lo}}$, respectively. The agent chooses Revise. Both methods use the same table and discount factor $0.5$. What is the Q-learning target minus the SARSA target for that move?"
     params:
       hi: { min: 10, max: 14, step: 2 }
       lo: { min: 2, max: 4, step: 2 }
