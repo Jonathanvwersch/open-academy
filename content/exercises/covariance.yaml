@@ -1,0 +1,862 @@
+concept: covariance
+exercises:
+  - id: cov-together-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 1
+    prompt: "Two random variables $X$ and $Y$ have a positive covariance $\\operatorname{Cov}[X,Y]$. What does that tell us?"
+    options:
+      - id: a
+        text: "$X$ and $Y$ tend to be above their expected values together and below them together."
+        correct: true
+        feedback: "Matching sides give positive products of deviations, and those outweigh the negative ones."
+      - id: b
+        text: "$X$ and $Y$ are both usually positive numbers."
+        correct: false
+        feedback: "Covariance uses distances from the expected values, so shifting both variables by a constant leaves it unchanged."
+        category: misunderstood_definition
+      - id: c
+        text: "$X$ is usually larger than $Y$."
+        correct: false
+        feedback: "Covariance compares each variable with its own expected value, never one variable with the other."
+        category: misunderstood_definition
+    solution: "Covariance is the expected product of the deviations $X-E[X]$ and $Y-E[Y]$. It is positive when outcomes with both deviations of the same sign carry more weight than outcomes with opposite signs."
+  - id: cov-together-why
+    lesson_only: true
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 2
+    prompt: "In the worked example with search times $1$ or $3$ seconds and writing times $2$ or $4$ seconds, why is every product of deviations either $+1$ or $-1$?"
+    options:
+      - id: a
+        text: "Every value is exactly one second from its expected value, so each deviation is $+1$ or $-1$."
+        correct: true
+        feedback: "With $E[X]=2$ and $E[Y]=3$, every deviation has size one."
+      - id: b
+        text: "The chances in the table add up to $1$."
+        correct: false
+        feedback: "The chances weight the products, but they don't decide the size of each product."
+        category: incorrect_reasoning
+      - id: c
+        text: "Covariance is always between $-1$ and $1$."
+        correct: false
+        feedback: "That range belongs to correlation. A covariance can be any size."
+        category: misunderstood_definition
+    solution: "The expected values are $E[X]=2$ and $E[Y]=3$. The values $1$ and $3$ are one second from $2$, and $2$ and $4$ are one second from $3$, so each product is $(\\pm1)(\\pm1)=\\pm1$."
+  - id: cov-together-sign
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    target_seconds: 40
+    est_minutes: 1
+    prompt: "For two random variables $X$ and $Y$, one possible outcome has $X$ above its expected value $E[X]$ and $Y$ below its expected value $E[Y]$. How does this outcome affect $\\operatorname{Cov}[X,Y]$?"
+    options:
+      - id: a
+        text: "It pulls the covariance down, because its product of deviations is negative."
+        correct: true
+        feedback: "A positive deviation times a negative deviation is negative."
+      - id: b
+        text: "It pushes the covariance up, because $X$ is above average."
+        correct: false
+        feedback: "Covariance multiplies both deviations, so the sign of the $Y$ deviation matters too."
+        category: incorrect_reasoning
+      - id: c
+        text: "It has no effect, because the two deviations cancel."
+        correct: false
+        feedback: "The deviations are multiplied, not added, so they don't cancel."
+        category: misapplied_technique
+    solution: "Its contribution is $(X-E[X])(Y-E[Y])$ times its chance. The first factor is positive and the second negative, so the outcome lowers the covariance."
+  - id: cov-together-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    prompt: "An AI service answers each request by one of two equally likely routes. On route A, retrieval takes ${{=x1}}$ s and generation takes ${{=y1}}$ s. On route B, retrieval takes ${{=x2}}$ s and generation takes ${{=y2}}$ s. Let $X$ be the retrieval time and $Y$ the generation time of a request. What is $\\operatorname{Cov}[X,Y]$ in seconds squared?"
+    params:
+      x1: { min: 1, max: 3, step: 1 }
+      x2: { min: 5, max: 7, step: 1 }
+      y1: { min: 1, max: 6, step: 1 }
+      y2: { min: 1, max: 6, step: 1 }
+    constraints: ["y1 != y2"]
+    answer_expr: (x1-x2)*(y1-y2)/4
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer_expr: (x1-x2)*(y1-y2)/2
+        category: misapplied_technique
+        feedback: "Each deviation is half the gap between the two values, so the product is a quarter of the product of the gaps."
+    solution: "The expected values are $E[X]={{=(x1+x2)/2}}$ and $E[Y]={{=(y1+y2)/2}}$. Route A has deviations ${{=(x1-x2)/2}}$ and ${{=(y1-y2)/2}}$, and route B has the negatives of both, so both products equal ${{=(x1-x2)*(y1-y2)/4}}$. Their average is $\\operatorname{Cov}[X,Y]={{=(x1-x2)*(y1-y2)/4}}$ s²."
+  - id: cov-together-shortcut-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    target_seconds: 60
+    est_minutes: 2
+    prompt: "For a chatbot, let $X$ be the number of documents retrieved for a question and $Y$ the number of follow-up questions the user asks. Their expected values are $E[X]={{=a}}$ and $E[Y]={{=b}}$, and the expected value of their product is $E[XY]={{=a*b+d}}$. What is $\\operatorname{Cov}[X,Y]$?"
+    params:
+      a: { min: 2, max: 5, step: 1 }
+      b: { min: 2, max: 4, step: 1 }
+      d: { min: -3, max: 3, step: 1 }
+    constraints: ["d != 0"]
+    answer_expr: d
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer_expr: a*b+d
+        category: misunderstood_definition
+        feedback: "That is $E[XY]$. Covariance subtracts the product of the expected values."
+    solution: "Covariance is the expected product minus the product of the expected values: ${{=a*b+d}}-{{=a}}\\times{{=b}}={{=d}}$."
+  - id: cov-together-negative
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "Two random variables $X$ and $Y$ have expected values $E[X]=2$ and $E[Y]=3$, and the expected value of their product is $E[XY]=6.6$. A learner says $\\operatorname{Cov}[X,Y]=6.6$. What went wrong?"
+    options:
+      - id: a
+        text: "They forgot to subtract $E[X]\\,E[Y]=6$, so the covariance is $0.6$."
+        correct: true
+        feedback: "The expected product mixes the link between the variables with the size of their averages."
+      - id: b
+        text: "They should have divided $6.6$ by $E[X]\\,E[Y]$."
+        correct: false
+        feedback: "Covariance subtracts the product of the expected values rather than dividing by it."
+        category: misapplied_technique
+      - id: c
+        text: "Nothing, because the covariance is the expected product of $X$ and $Y$."
+        correct: false
+        feedback: "Covariance is the expected product of the deviations, which equals $E[XY]-E[X]E[Y]$."
+        category: misunderstood_definition
+    solution: "$\\operatorname{Cov}[X,Y]=E[XY]-E[X]E[Y]=6.6-2\\times3=0.6$."
+  - id: cov-together-self
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A random variable $X$ is the number of seconds a model takes to load. It equals $0$ or $4$, each with chance $0.5$. What is $\\operatorname{Cov}[X,X]$ in seconds squared?"
+    answer: 4
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: 0
+        category: misunderstood_definition
+        feedback: "A variable moves exactly with itself, so its covariance with itself is its variance, which is positive here."
+      - answer: 2
+        category: misapplied_technique
+        feedback: "That is the average size of the deviation. Covariance multiplies the deviations, so square them."
+    solution: "$E[X]=2$, and both values are $2$ from it. Each product of deviations is $(\\pm2)(\\pm2)=4$, so $\\operatorname{Cov}[X,X]=\\operatorname{Var}[X]=4$ s²."
+  - id: cov-together-cache
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 4
+    prompt: "A web service uses a cache. For a request, let $X=1$ if the cache misses and $X=0$ if it hits, and let $Y$ be the response time in milliseconds. The pair $(X,Y)$ is $(0,10)$ with chance $0.6$, $(1,50)$ with chance $0.3$ and $(1,10)$ with chance $0.1$. What is $\\operatorname{Cov}[X,Y]$?"
+    answer: 7.2
+    tolerance: { abs: 0.01 }
+    common_wrong:
+      - answer: 16
+        category: misunderstood_definition
+        feedback: "That is $E[XY]$. Subtract $E[X]\\,E[Y]$ as well."
+    solution: "$E[X]=0.3+0.1=0.4$ and $E[Y]=0.6(10)+0.3(50)+0.1(10)=22$. $E[XY]=0.3(50)+0.1(10)=16$, so $\\operatorname{Cov}[X,Y]=16-0.4\\times22=7.2$."
+  - id: cov-sample-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 1
+    prompt: "The sample covariance $s_{xy}$ of $n$ paired observations $(x_i,y_i)$ adds terms of the form $(x_i-\\bar x)(y_i-\\bar y)$, where $\\bar x$ and $\\bar y$ are the sample means. What does each term multiply?"
+    options:
+      - id: a
+        text: "The two deviations from the same observation."
+        correct: true
+        feedback: "Each term keeps one observation's pair of values together."
+      - id: b
+        text: "The largest deviation of $x$ with the largest deviation of $y$."
+        correct: false
+        feedback: "Matching by size breaks the pairs, which changes the covariance."
+        category: misunderstood_definition
+      - id: c
+        text: "Each observation's two values, before subtracting any mean."
+        correct: false
+        feedback: "Covariance measures distances from the means, so subtract them first."
+        category: misapplied_technique
+    solution: "Each term multiplies how far observation $i$ is from $\\bar x$ by how far the same observation is from $\\bar y$."
+  - id: cov-sample-why
+    lesson_only: true
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 2
+    prompt: "In the worked example with logged answers $(2,1)$, $(4,5)$ and $(6,3)$, why do the answers $(4,5)$ and $(6,3)$ add nothing to the sum?"
+    options:
+      - id: a
+        text: "Each has one time equal to its sample mean, so one of its deviations is zero."
+        correct: true
+        feedback: "The answer $(4,5)$ has $x=\\bar x$, and $(6,3)$ has $y=\\bar y$."
+      - id: b
+        text: "Their two deviations have opposite signs."
+        correct: false
+        feedback: "Opposite signs give a negative product, which would still change the sum."
+        category: incorrect_reasoning
+      - id: c
+        text: "Only the first observation is used in a sample covariance."
+        correct: false
+        feedback: "Every observation contributes a term. These two terms happen to be zero."
+        category: misunderstood_definition
+    solution: "With $\\bar x=4$ and $\\bar y=3$, the products are $(0)(2)=0$ and $(2)(0)=0$."
+  - id: cov-sample-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 4
+    prompt: "Three prompts sent to a language model have lengths $x$ of $1$, $2$ and $6$ hundred tokens, and the model's replies to them have lengths $y$ of ${{=p}}$, ${{=q}}$ and ${{=r}}$ hundred tokens, in the same order. What is the sample covariance $s_{xy}$, in hundred tokens squared?"
+    params:
+      p: { min: 1, max: 6, step: 1 }
+      q: { min: 1, max: 6, step: 1 }
+      r: { min: 1, max: 9, step: 1 }
+    constraints: ["-2*p-q+3*r != 0"]
+    answer_expr: (-2*p-q+3*r)/2
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer_expr: (-2*p-q+3*r)/3
+        category: misapplied_technique
+        feedback: "Divide by one less than the number of pairs, which is $2$."
+    solution: "The mean prompt length is $3$, so the $x$ deviations are $-2$, $-1$ and $3$. The mean reply length is $\\bar y={{=(p+q+r)/3}}$. Because the $x$ deviations add to zero, the sum of products equals $-2({{=p}})-1({{=q}})+3({{=r}})={{=-2*p-q+3*r}}$. Dividing by $2$ gives $s_{xy}={{=(-2*p-q+3*r)/2}}$."
+  - id: cov-sample-divisor
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    target_seconds: 60
+    est_minutes: 2
+    prompt: "For $4$ paired observations of a model's training time and its test score, the products of paired deviations from the sample means add up to $12$. A learner reports a sample covariance of $3$. What is the sample covariance $s_{xy}$?"
+    answer: 4
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: 3
+        category: misapplied_technique
+        feedback: "That divides by $4$. The sample covariance divides by one less than the number of pairs."
+    solution: "$s_{xy}=12/(4-1)=4$."
+  - id: cov-sample-sorted
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A spreadsheet holds paired values for $n$ users: hours of app use $x_i$ and number of purchases $y_i$. An analyst sorts the purchases column from smallest to largest without moving the hours column, then computes the sample covariance $s_{xy}$. What is wrong?"
+    options:
+      - id: a
+        text: "Sorting breaks the pairs, so the products no longer use one user's two values."
+        correct: true
+        feedback: "Covariance depends on which $y$ value goes with which $x$ value."
+      - id: b
+        text: "Nothing, because sorting doesn't change the sample mean of the purchases."
+        correct: false
+        feedback: "The mean stays the same, but the products of paired deviations change."
+        category: incorrect_reasoning
+      - id: c
+        text: "Sorting makes the covariance $0$."
+        correct: false
+        feedback: "Sorting doesn't force a covariance of zero. It changes the pairs, and so the covariance."
+        category: incorrect_reasoning
+    solution: "Each product in $s_{xy}$ must multiply the deviations of the same user. After sorting one column alone, the rows mix different users, so the result no longer measures how hours and purchases vary together."
+  - id: cov-sample-negative
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    prompt: "Three versions of a model are trained with $x=1$, $2$ and $3$ thousand training steps and reach validation losses of $y=6$, $4$ and $2$ respectively. What is the sample covariance $s_{xy}$?"
+    answer: -2
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: 2
+        category: math_error
+        feedback: "Check the signs: more steps go with lower loss, so the products are negative."
+      - answer: -1.3333
+        category: misapplied_technique
+        feedback: "Divide by one less than the number of pairs, which is $2$."
+    solution: "The means are $\\bar x=2$ and $\\bar y=4$. The deviation pairs are $(-1,2)$, $(0,0)$ and $(1,-2)$, with products $-2$, $0$ and $-2$. So $s_{xy}=-4/2=-2$."
+  - id: cov-sample-tokens
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 4
+    prompt: "Four image classifiers are trained for $x=1$, $2$, $4$ and $5$ thousand steps and reach test accuracies of $y=62$, $70$, $66$ and $82$ percent respectively. What is the sample covariance $s_{xy}$?"
+    answer: 12
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: 9
+        category: misapplied_technique
+        feedback: "That divides by $4$. Divide by one less than the number of pairs."
+    solution: "The means are $\\bar x=3$ and $\\bar y=70$. The deviation pairs are $(-2,-8)$, $(-1,0)$, $(1,-4)$ and $(2,12)$, with products $16$, $0$, $-4$ and $24$. Their sum is $36$, so $s_{xy}=36/3=12$."
+  - id: cov-correlation-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 1
+    prompt: "The correlation of two random variables $X$ and $Y$ is $-1$. What does that tell us?"
+    options:
+      - id: a
+        text: "The pairs of values lie exactly on a falling straight line."
+        correct: true
+        feedback: "A correlation of $\\pm1$ means an exact straight-line link, falling for $-1$."
+      - id: b
+        text: "$X$ and $Y$ are unrelated."
+        correct: false
+        feedback: "A correlation of $-1$ is the strongest possible link. No straight-line link would give $0$."
+        category: misunderstood_definition
+      - id: c
+        text: "The covariance of $X$ and $Y$ is also $-1$."
+        correct: false
+        feedback: "The covariance has the same sign but depends on the units, so it can be any negative number."
+        category: misunderstood_definition
+    solution: "Correlation lies between $-1$ and $1$ and reaches $-1$ exactly when one variable falls along a straight line as the other rises."
+  - id: cov-correlation-why
+    lesson_only: true
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 2
+    prompt: "In the worked example, recording the writing time in milliseconds changes the covariance from $2$ to $2000$. Why does the correlation stay at $0.5$?"
+    options:
+      - id: a
+        text: "The standard deviation of the writing time also grows by $1000$, so the factor cancels."
+        correct: true
+        feedback: "Correlation divides by both standard deviations, so the units drop out."
+      - id: b
+        text: "The search times are still recorded in seconds."
+        correct: false
+        feedback: "The search times are unchanged, but that alone doesn't keep the ratio fixed."
+        category: incorrect_reasoning
+      - id: c
+        text: "Correlation ignores the covariance."
+        correct: false
+        feedback: "The covariance is the numerator of the correlation."
+        category: misunderstood_definition
+    solution: "The numerator becomes $2000$ and $s_y$ becomes $2000$, so $r=2000/(2\\times2000)=0.5$."
+  - id: cov-correlation-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    target_seconds: 60
+    est_minutes: 2
+    prompt: "For a set of website visits, the time on the page $x$ has sample variance $s_x^2={{=a^2}}$, the number of links clicked $y$ has sample variance $s_y^2={{=b^2}}$, and their sample covariance is $s_{xy}={{=k*a*b/5}}$. What is their sample correlation $r$?"
+    params:
+      a: { min: 1, max: 5, step: 1 }
+      b: { min: 2, max: 5, step: 1 }
+      k: { min: -4, max: 4, step: 1 }
+    constraints: ["k != 0"]
+    answer_expr: k/5
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer_expr: k/(5*a*b)
+        category: misapplied_technique
+        feedback: "Divide by the standard deviations, which are the square roots of the variances."
+    solution: "The standard deviations are $s_x={{=a}}$ and $s_y={{=b}}$, so $r={{=k*a*b/5}}/({{=a}}\\times{{=b}})={{=k/5}}$."
+  - id: cov-correlation-units
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A team records each API request's latency in seconds and its cost in cents, and finds their covariance and correlation. They then change the latency to milliseconds, multiplying every latency by $1000$. What happens?"
+    options:
+      - id: a
+        text: "The covariance is multiplied by $1000$ and the correlation stays the same."
+        correct: true
+        feedback: "Every latency deviation grows by $1000$, and so does the latency's standard deviation."
+      - id: b
+        text: "Both are multiplied by $1000$."
+        correct: false
+        feedback: "Correlation divides by the standard deviations, which also grow by $1000$."
+        category: misunderstood_definition
+      - id: c
+        text: "Neither changes, because the requests are the same."
+        correct: false
+        feedback: "Covariance is measured in the variables' units, so it changes with them."
+        category: misunderstood_definition
+    solution: "Covariance multiplies latency deviations by cost deviations, so it grows by $1000$. Correlation divides by the latency's standard deviation, which also grows by $1000$, so it is unchanged."
+  - id: cov-correlation-curve
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    prompt: "A random variable $X$ equals $-2$, $0$ or $2$, each with chance $\\tfrac13$, and $Y=X^2$. Which statement is true?"
+    options:
+      - id: a
+        text: "$\\operatorname{Cov}[X,Y]=0$, but $X$ and $Y$ are not independent."
+        correct: true
+        feedback: "The products of deviations cancel, yet $X$ fixes $Y$."
+      - id: b
+        text: "$\\operatorname{Cov}[X,Y]=0$, so $X$ and $Y$ are independent."
+        correct: false
+        feedback: "Zero covariance only rules out a straight-line link. Here $Y$ depends on $X$ through a curve."
+        category: incorrect_reasoning
+      - id: c
+        text: "$\\operatorname{Cov}[X,Y]>0$, because $Y$ grows as $X$ moves away from $0$."
+        correct: false
+        feedback: "$Y$ grows on both sides of $0$, so the negative and positive products cancel."
+        category: incorrect_reasoning
+    solution: "$E[X]=0$, so $\\operatorname{Cov}[X,Y]=E[XY]=E[X^3]=(-8+0+8)/3=0$. But $P(X=0\\text{ and }Y=4)=0$ while $P(X=0)P(Y=4)=\\tfrac13\\times\\tfrac23$, so they are not independent."
+  - id: cov-correlation-line
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "Three data points $(x,y)$ are $(0,3)$, $(1,1)$ and $(2,-1)$. What is their sample correlation $r$?"
+    answer: -1
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: -2
+        category: misunderstood_definition
+        feedback: "That is the sample covariance. Divide it by both standard deviations."
+      - answer: 1
+        category: math_error
+        feedback: "As $x$ rises, $y$ falls, so the correlation is negative."
+    solution: "The points lie on the falling line $y=3-2x$. The deviations are $-1$, $0$, $1$ and $2$, $0$, $-2$, so $s_{xy}=-4/2=-2$, $s_x=1$ and $s_y=2$, giving $r=-2/(1\\times2)=-1$."
+  - id: cov-correlation-features
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: "In a dataset used to train a recommender, let $X$ be a user's page views per day and $Y$ their average session length in minutes. The variances are $\\operatorname{Var}[X]=25$ and $\\operatorname{Var}[Y]=4$, and $\\operatorname{Cov}[X,Y]=-4$. What is the correlation of $X$ and $Y$?"
+    answer: -0.4
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: -0.04
+        category: misapplied_technique
+        feedback: "Divide by the standard deviations $5$ and $2$, not the variances."
+    solution: "The standard deviations are $\\sqrt{25}=5$ and $\\sqrt4=2$, so the correlation is $-4/(5\\times2)=-0.4$."
+  - id: cov-matrix-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 1
+    prompt: "A covariance matrix describes $D$ random variables $X_1,\\dots,X_D$. What is on its diagonal?"
+    options:
+      - id: a
+        text: "The variance of each variable."
+        correct: true
+        feedback: "Entry $(i,i)$ is $\\operatorname{Cov}[X_i,X_i]=\\operatorname{Var}[X_i]$."
+      - id: b
+        text: "The expected value of each variable."
+        correct: false
+        feedback: "Expected values are a separate vector. The matrix holds variances and covariances."
+        category: misunderstood_definition
+      - id: c
+        text: "The covariance of each variable with the next one."
+        correct: false
+        feedback: "Covariances of different variables sit off the diagonal."
+        category: misunderstood_definition
+    solution: "Entry $(i,j)$ is $\\operatorname{Cov}[X_i,X_j]$. On the diagonal $i=j$, which gives the variance of $X_i$."
+  - id: cov-matrix-why
+    lesson_only: true
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    est_minutes: 2
+    prompt: "In the worked example, the deviation matrix $C$ has one row per logged answer and one column per time. Why is the top-right entry of $C^\\top C$ equal to the sum of products of paired deviations?"
+    options:
+      - id: a
+        text: "It is the dot product of the first column of $C$ with the second column."
+        correct: true
+        feedback: "Each term multiplies one answer's two deviations."
+      - id: b
+        text: "It is the dot product of the first row of $C$ with the second row."
+        correct: false
+        feedback: "Rows of $C$ are answers. The entries of $C^\\top C$ combine columns."
+        category: misapplied_technique
+      - id: c
+        text: "The transpose sorts the deviations into pairs."
+        correct: false
+        feedback: "The transpose swaps rows and columns. It doesn't sort anything."
+        category: incorrect_reasoning
+    solution: "Row $1$ of $C^\\top$ is column $1$ of $C$, so entry $(1,2)$ of $C^\\top C$ is $(-2)(-2)+(0)(2)+(2)(0)=4$."
+  - id: cov-matrix-entry-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 4
+    prompt: "Three customers of an online shop are described by two features. After subtracting each feature's sample mean, their rows of deviations are $({{=a}},{{=b}})$, $({{=-a}},{{=c}})$ and $(0,{{=-b-c}})$. What is the off-diagonal entry of the sample covariance matrix?"
+    params:
+      a: { min: 1, max: 4, step: 1 }
+      b: { min: -3, max: 3, step: 1 }
+      c: { min: -3, max: 3, step: 1 }
+    constraints: ["b != c"]
+    answer_expr: a*(b-c)/2
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer_expr: a*(b-c)/3
+        category: misapplied_technique
+        feedback: "Divide by one less than the number of customers, which is $2$."
+    solution: "The sum of products of paired deviations is ${{=a}}({{=b}})+({{=-a}})({{=c}})+0={{=a*(b-c)}}$. Dividing by $3-1=2$ gives ${{=a*(b-c)/2}}$."
+  - id: cov-matrix-read
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 3
+    prompt: "Three features of API requests, latency, tokens and cost in that order, have covariance matrix $\\begin{bmatrix}4&3&-2\\\\3&9&6\\\\-2&6&25\\end{bmatrix}$. What is the correlation of latency and cost?"
+    answer: -0.2
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: -0.02
+        category: misapplied_technique
+        feedback: "Divide by the standard deviations $2$ and $5$, the square roots of the diagonal entries."
+      - answer: -2
+        category: misunderstood_definition
+        feedback: "That is the covariance. Divide it by both standard deviations."
+    solution: "The covariance is entry $(1,3)$, $-2$. The variances are the diagonal entries $4$ and $25$, so the correlation is $-2/(2\\times5)=-0.2$."
+  - id: cov-matrix-symmetric
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "Which of these matrices could be the covariance matrix of two random variables?"
+    options:
+      - id: a
+        text: "$\\begin{bmatrix}4&2\\\\2&9\\end{bmatrix}$"
+        correct: true
+        feedback: "It is symmetric and its diagonal variances are positive."
+      - id: b
+        text: "$\\begin{bmatrix}4&2\\\\3&9\\end{bmatrix}$"
+        correct: false
+        feedback: "$\\operatorname{Cov}[X_1,X_2]=\\operatorname{Cov}[X_2,X_1]$, so the two off-diagonal entries must match."
+        category: misunderstood_definition
+      - id: c
+        text: "$\\begin{bmatrix}-4&2\\\\2&9\\end{bmatrix}$"
+        correct: false
+        feedback: "Diagonal entries are variances, which are averages of squares and can't be negative."
+        category: misunderstood_definition
+    solution: "A covariance matrix is symmetric, and its diagonal holds variances, which are never negative. Only the first matrix meets both conditions."
+  - id: cov-matrix-total-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    target_seconds: 60
+    est_minutes: 2
+    prompt: "A request passes through two services. The first takes $X$ ms and the second $Y$ ms, with covariance matrix $\\begin{bmatrix}{{=a}}&{{=c}}\\\\{{=c}}&{{=b}}\\end{bmatrix}$ for $(X,Y)$. What is $\\operatorname{Var}[X+Y]$?"
+    params:
+      a: { min: 4, max: 12, step: 1 }
+      b: { min: 4, max: 12, step: 1 }
+      c: { min: -3, max: 3, step: 1 }
+    constraints: ["c != 0"]
+    answer_expr: a+b+2*c
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer_expr: a+b
+        category: misunderstood_definition
+        feedback: "The variances add only when the covariance is zero. Include the covariance terms."
+      - answer_expr: a+b+c
+        category: math_error
+        feedback: "The covariance appears twice, once from each off-diagonal entry."
+    solution: "$\\operatorname{Var}[X+Y]=\\operatorname{Var}[X]+\\operatorname{Var}[Y]+2\\operatorname{Cov}[X,Y]={{=a}}+{{=b}}+2({{=c}})={{=a+b+2*c}}$."
+  - id: cov-matrix-total-sd
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: "A chat assistant's cost per question is the embedding cost $X$ plus the generation cost $Y$, both in cents. The covariance matrix of $(X,Y)$ is $\\begin{bmatrix}4&6\\\\6&9\\end{bmatrix}$. What is the standard deviation of the total cost $X+Y$, in cents?"
+    answer: 5
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: 25
+        category: misapplied_technique
+        feedback: "That is the variance of the total. Take its square root."
+      - answer: 3.6056
+        category: misunderstood_definition
+        feedback: "Include the covariance terms before taking the square root."
+    solution: "$\\operatorname{Var}[X+Y]=4+9+2\\times6=25$, so the standard deviation is $\\sqrt{25}=5$ cents."
+  - id: cov-review-uncorrelated
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: "Two features $X$ and $Y$ of a dataset have sample correlation $r=0.02$. What can we conclude?"
+    options:
+      - id: a
+        text: "There is almost no straight-line link, but $Y$ could still depend on $X$ in another way."
+        correct: true
+        feedback: "Correlation only measures how close the pairs are to a straight line."
+      - id: b
+        text: "$X$ and $Y$ are independent."
+        correct: false
+        feedback: "Zero correlation doesn't imply independence. A curved link can have zero correlation."
+        category: incorrect_reasoning
+      - id: c
+        text: "$Y$ changes very little when $X$ changes, because the covariance must be tiny."
+        correct: false
+        feedback: "Correlation is unit-free and measures straightness, not the size of the change."
+        category: misunderstood_definition
+    solution: "A correlation near $0$ means the points don't follow a straight line. They might follow a curve, so plot them before concluding there is no relationship."
+  - id: cov-review-sample
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 3
+    prompt: "Three days of a website's traffic give paired values of ads shown $x$ (thousands) and sign-ups $y$: $(1,3)$, $(3,4)$ and $(5,8)$. What is the sample covariance $s_{xy}$?"
+    answer: 5
+    tolerance: { abs: 0.001 }
+    common_wrong:
+      - answer: 3.3333
+        category: misapplied_technique
+        feedback: "Divide by one less than the number of pairs, which is $2$."
+    solution: "The means are $\\bar x=3$ and $\\bar y=5$. The deviation pairs are $(-2,-2)$, $(0,-1)$ and $(2,3)$, with products $4$, $0$ and $6$. So $s_{xy}=10/2=5$."
+  - id: cov-explain
+    dimension: conceptual
+    type: explain
+    role: core
+    difficulty: 2
+    est_minutes: 3
+    prompt: "In a few sentences, explain what the covariance of two quantities measures, why their correlation is easier to compare across datasets, and why a correlation of zero doesn't prove the quantities are independent."
+    rubric:
+      - id: point1
+        criterion: "Explain that covariance is the average product of the two deviations from their means, positive when the quantities tend to be above or below their means together."
+        weight: 1
+        required: true
+      - id: point2
+        criterion: "Explain that correlation divides by both standard deviations, so it has no units and lies between -1 and 1."
+        weight: 1
+        required: true
+      - id: point3
+        criterion: "Explain that correlation only measures a straight-line link, so quantities linked by a curve can have zero correlation."
+        weight: 1
+        required: true
+    exemplar: "Covariance is the average product of how far each quantity is from its mean, so it is positive when they tend to be high or low together. Correlation divides the covariance by both standard deviations, which removes the units and puts it between -1 and 1. Zero correlation only rules out a straight-line link: if Y is X squared with X symmetric about 0, the covariance is 0 even though X fixes Y."
+  - id: cov-recall-together-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: cov-together
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, what is the covariance of two random variables $X$ and $Y$, and what does its sign tell us?"
+    rubric:
+      - id: point1
+        criterion: "State that covariance is the expected product of the deviations of X and Y from their expected values."
+        weight: 1
+        required: true
+      - id: point2
+        criterion: "Explain that it is positive when the variables tend to be on the same side of their expected values and negative when on opposite sides."
+        weight: 1
+        required: true
+    exemplar: "Covariance is the expected value of (X - E[X])(Y - E[Y]). It is positive when X and Y tend to be above or below their averages together, and negative when one tends to be above while the other is below."
+  - id: cov-recall-together-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: cov-together
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    prompt: "Which quantity equals the variance of a random variable $X$?"
+    options:
+      - id: a
+        text: "$\\operatorname{Cov}[X,X]$"
+        correct: true
+        feedback: "The covariance of $X$ with itself is its expected squared deviation."
+      - id: b
+        text: "$E[X]^2$"
+        correct: false
+        feedback: "That is the square of the expected value, which says nothing about spread."
+      - id: c
+        text: "$E[X^2]$"
+        correct: false
+        feedback: "The variance subtracts $E[X]^2$ from this."
+    solution: "$\\operatorname{Cov}[X,X]=E[(X-E[X])^2]=\\operatorname{Var}[X]$."
+  - id: cov-recall-together-formula
+    dimension: math
+    type: expression
+    role: recall
+    knowledge_point: cov-together
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "For random variables $X$ and $Y$, let $m=E[XY]$, $a=E[X]$ and $b=E[Y]$. Write $\\operatorname{Cov}[X,Y]$ in terms of $m$, $a$ and $b$."
+    answer: "m-a*b"
+    variables: { "m": [-10, 10], "a": [-5, 5], "b": [-5, 5] }
+    solution: "Covariance is the expected product minus the product of the expected values: $m-ab$."
+  - id: cov-recall-sample-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: cov-sample
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, how do we compute the sample covariance of $n$ paired observations?"
+    rubric:
+      - id: point1
+        criterion: "Explain that we multiply each observation's deviations from the two sample means and add the products."
+        weight: 1
+        required: true
+      - id: point2
+        criterion: "State that the total is divided by n - 1."
+        weight: 1
+        required: true
+    exemplar: "Subtract the sample means, multiply each observation's two deviations and add the products. Then divide the total by n - 1."
+  - id: cov-recall-sample-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: cov-sample
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    prompt: "Which change to a table of $n$ paired observations $(x_i,y_i)$ can change their sample covariance?"
+    options:
+      - id: a
+        text: "Sorting the $y$ column on its own."
+        correct: true
+        feedback: "Sorting one column breaks the pairs."
+      - id: b
+        text: "Reordering whole rows."
+        correct: false
+        feedback: "Each pair stays together, so the sum of products is the same."
+      - id: c
+        text: "Adding $10$ to every $x_i$."
+        correct: false
+        feedback: "The mean also rises by $10$, so the deviations don't change."
+    solution: "Sample covariance depends on which $y$ goes with which $x$, so sorting one column alone can change it."
+  - id: cov-recall-sample-formula
+    dimension: math
+    type: expression
+    role: recall
+    knowledge_point: cov-sample
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "For $n$ paired observations, let $P$ be the sum of the products of paired deviations from the two sample means. Write the sample covariance."
+    answer: "P/(n-1)"
+    variables: { "P": [-30, 30], "n": [3, 20] }
+    solution: "The sample covariance divides the sum by one less than the count: $P/(n-1)$."
+  - id: cov-recall-correlation-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: cov-correlation
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, what is the correlation of two random variables, and what range of values can it take?"
+    rubric:
+      - id: point1
+        criterion: "State that correlation is the covariance divided by the product of the two standard deviations."
+        weight: 1
+        required: true
+      - id: point2
+        criterion: "State that it lies between -1 and 1, with the ends reached only by an exact straight-line link."
+        weight: 1
+        required: true
+    exemplar: "Correlation is the covariance divided by both standard deviations. It lies between -1 and 1, reaching the ends only when the pairs lie on a straight line."
+  - id: cov-recall-correlation-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: cov-correlation
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    prompt: "Which statement about two random variables $X$ and $Y$ is always true?"
+    options:
+      - id: a
+        text: "If $X$ and $Y$ are independent, their covariance is $0$."
+        correct: true
+        feedback: "Independence always gives zero covariance."
+      - id: b
+        text: "If their covariance is $0$, $X$ and $Y$ are independent."
+        correct: false
+        feedback: "A curved link can give zero covariance."
+      - id: c
+        text: "Their covariance lies between $-1$ and $1$."
+        correct: false
+        feedback: "That range belongs to correlation."
+    solution: "Independent variables have zero covariance, but the reverse can fail."
+  - id: cov-recall-correlation-formula
+    dimension: math
+    type: expression
+    role: recall
+    knowledge_point: cov-correlation
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Two random variables have covariance $c$ and variances $u$ and $v$. Write their correlation in terms of $c$, $u$ and $v$."
+    answer: "c/sqrt(u*v)"
+    variables: { "c": [-5, 5], "u": [1, 25], "v": [1, 25] }
+    solution: "Divide the covariance by both standard deviations: $c/\\sqrt{uv}$."
+  - id: cov-recall-matrix-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: cov-matrix
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, what does the covariance matrix of $D$ random variables hold, and why is it symmetric?"
+    rubric:
+      - id: point1
+        criterion: "State that entry (i, j) is the covariance of variables i and j, with the variances on the diagonal."
+        weight: 1
+        required: true
+      - id: point2
+        criterion: "Explain that it is symmetric because the covariance of i and j equals the covariance of j and i."
+        weight: 1
+        required: true
+    exemplar: "Entry (i, j) is the covariance of variables i and j, so the diagonal holds the variances. It is symmetric because swapping the two variables doesn't change their covariance."
+  - id: cov-recall-matrix-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: cov-matrix
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    prompt: "In the covariance matrix of random variables $X_1,\\dots,X_D$, which entry holds $\\operatorname{Cov}[X_2,X_3]$ besides row $2$, column $3$?"
+    options:
+      - id: a
+        text: "Row $3$, column $2$."
+        correct: true
+        feedback: "The matrix is symmetric."
+      - id: b
+        text: "Row $2$, column $2$."
+        correct: false
+        feedback: "That diagonal entry is the variance of $X_2$."
+      - id: c
+        text: "No other entry."
+        correct: false
+        feedback: "Covariance doesn't depend on the order of the pair, so it appears twice."
+    solution: "Because $\\operatorname{Cov}[X_3,X_2]=\\operatorname{Cov}[X_2,X_3]$, the same number is in row $3$, column $2$."
+  - id: cov-recall-matrix-formula
+    dimension: math
+    type: expression
+    role: recall
+    knowledge_point: cov-matrix
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Random variables $X$ and $Y$ have variances $a$ and $b$ and covariance $c$. Write $\\operatorname{Var}[X+Y]$ in terms of $a$, $b$ and $c$."
+    answer: "a+b+2*c"
+    variables: { "a": [1, 20], "b": [1, 20], "c": [-5, 5] }
+    solution: "The variance of a sum adds both variances and twice the covariance: $a+b+2c$."
