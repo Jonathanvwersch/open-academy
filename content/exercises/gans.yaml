@@ -809,10 +809,10 @@ exercises:
         weight: 1
         required: true
       - id: opt-d-half
-        criterion: "State that when $p_g = p_{\\text{data}}$, $D^*_G(x)=1/2$ (or $0.5$) everywhere."
+        criterion: "State that when $p_g = p_{\\text{data}}$, $D^*_G(x)=1/2$ (or $0.5$) wherever data occurs ($p_{\\text{data}}(x)+p_g(x)>0$)."
         weight: 1
         required: true
-    exemplar: "For a fixed generator $G$, the optimal discriminator is $D^*_G(x)=p_{\\text{data}}(x)/(p_{\\text{data}}(x)+p_g(x))$. When $p_g=p_{\\text{data}}$ everywhere, $D^*_G(x)=1/2$ everywhere."
+    exemplar: "For a fixed generator $G$, the optimal discriminator is $D^*_G(x)=p_{\\text{data}}(x)/(p_{\\text{data}}(x)+p_g(x))$ wherever $p_{\\text{data}}(x)+p_g(x)>0$. When $p_g=p_{\\text{data}}$, $D^*_G(x)=1/2$ wherever data occurs."
 
   - id: gan-recall-minimax-contrast
     knowledge_point: gan-minimax-game

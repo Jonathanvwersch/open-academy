@@ -110,7 +110,7 @@ knowledge_points:
 
       ### The optimal discriminator and the game's equilibrium
 
-      Hold $G$ fixed and view $V(D,G)$ as a sum over all data points $x$. At a point $x$, real data has weight $a=p_{\text{data}}(x)$ (probability for discrete data, or density for continuous data) and generated data has $b=p_g(x)$, with $a+b>0$. That point contributes $f(d)=a\ln d + b\ln(1-d)$ to $V$, where $d=D(x)\in(0,1)$. Maximizing each point's term maximizes the total. Setting $f'(d)=0$ gives:
+      Hold $G$ fixed and view $V(D,G)$ as a sum over all data points $x$ where $a=p_{\text{data}}(x)$ and $b=p_g(x)$ satisfy $a+b>0$ (points where both are zero do not affect $V$). That point contributes $f(d)=a\ln d + b\ln(1-d)$ for $d=D(x)\in[0,1]$. Setting $f'(d)=0$ gives:
 
       $$
       \begin{aligned}
@@ -331,7 +331,7 @@ final: gans-explain
 summary: |
   - A GAN trains two differentiable networks against each other: a generator $G(z;\theta_g)$ maps random noise $z\sim p_z$ to synthetic samples, and a discriminator $D(x;\theta_d)\in(0,1)$ estimates the probability that a sample is real.
   - Both networks play the minimax game $\min_G\max_D V(D,G)$ with $V(D,G)=\mathbb{E}_{x\sim p_{\text{data}}}[\ln D(x)]+\mathbb{E}_{z\sim p_z}[\ln(1-D(G(z)))]$.
-  - For a fixed $G$, the optimal discriminator is $D^*_G(x)=\frac{p_{\text{data}}(x)}{p_{\text{data}}(x)+p_g(x)}$. When $p_g=p_{\text{data}}$, $D^*_G(x)=\frac{1}{2}$ everywhere and the game reaches its global minimum $-\ln 4$.
+  - For a fixed $G$, the optimal discriminator is $D^*_G(x)=\frac{p_{\text{data}}(x)}{p_{\text{data}}(x)+p_g(x)}$ wherever $p_{\text{data}}(x)+p_g(x)>0$. When $p_g=p_{\text{data}}$, $D^*_G(x)=\frac{1}{2}$ wherever data occurs and the game reaches its global minimum $-\ln 4$.
   - Training alternates $k$ gradient-ascent steps on $D$ with one gradient-descent step on $G$, backpropagating through $D$ while leaving $\theta_d$ unchanged.
   - Switching the generator to the non-saturating loss $-\ln D(G(z))$ keeps early gradients strong, while keeping $G$ and $D$ synchronized helps prevent mode collapse.
 
