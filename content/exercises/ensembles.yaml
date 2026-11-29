@@ -798,15 +798,15 @@ exercises:
     role: review
     difficulty: 2
     est_minutes: 1
-    prompt: "A bagged regression model uses its trees' splits to measure feature importance and ranks file count first. What does this ranking tell you?"
+    prompt: "A bagged regression model ranks file count above test count by mean decrease in squared training error from splits. Which observation could explain that ranking?"
     options:
       - id: a
-        text: "File count's splits gave the largest average reduction in squared training error."
+        text: "File count was used in fewer splits, but those splits removed more error in total."
         correct: true
       - id: b
-        text: "File count led the features in number of splits across the trees."
+        text: "File count was used in more splits, but those splits removed less error in total."
         correct: false
-        feedback: "A feature can score highly through a few splits that reduce squared error considerably."
+        feedback: "Split frequency cannot make up for a smaller total reduction in squared error."
       - id: c
         text: "File count led the features in the number of out-of-bag rows."
         correct: false
