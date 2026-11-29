@@ -8,9 +8,9 @@ recap:
 where_this_fits: |
   ### What is test-time reasoning?
 
-  Test-time reasoning uses extra computation to work toward a solution while a trained model answers a prompt. Its weights stay fixed.
+  **Test-time reasoning** uses computation to work toward a solution while a trained model answers a prompt. This stage is called **test time** or **inference** because it's when we use the trained model on a question. Its weights stay fixed.
 
-  Say a program removes duplicate rows from a table and splits the remaining rows among files. A model asked for the number of rows per file might divide the starting count and forget the duplicates. We can give it room to write the subtraction before it divides, or have it generate several replies so we can compare their answers.
+  Generating one direct answer uses some computation, or **compute**. Generating extra tokens for written steps or more replies uses more. We'll prompt the model to write its steps, vote across several replies, and decide how to split a token limit when a checker can test the replies.
 knowledge_points:
   - id: ttr-write-the-steps
     key_prereqs: [rl-verifiable-rewards]
@@ -20,11 +20,9 @@ knowledge_points:
       - A prompt can show a solved example with the steps written before the answer.
       - A reply with steps can still be wrong, so check the result when you can.
     explain: |
-      ### A reply can carry the working
+      ### Write intermediate steps
 
-      **Inference**, also called **test time** here, is when a trained model generates a reply using its existing weights.
-
-      A **chain of thought** is a sequence of intermediate reasoning steps that leads to a final answer. For a language model, those steps are part of its generated text. Each new token can use the text already generated, so an intermediate result can feed into the next step.
+      A **chain of thought** is a sequence of intermediate reasoning steps that leads to a final answer. The trained model writes these steps at **inference**, the stage also called **test time**, when it generates a reply with its existing weights. Each new token can use the text already generated, so an intermediate result can feed into the next step.
 
       Take a data pipeline that starts with 60 rows, drops 12 duplicates, then splits the remaining rows equally into 4 files. The model can first work out how many rows remain. Once that number is in the reply, it can divide the remaining rows by the number of files.
 
@@ -43,15 +41,15 @@ knowledge_points:
 
       **Chain-of-thought prompting** gives the model solved examples that show the working before the final answer. Each solved example is called a **demonstration**. When the model starts its reply, these examples are part of the text it uses to predict the next token, so it can follow the same pattern on a new question.
 
-      We can also show the model to finish with `Answer:` and a number. That label gives a program a place to look for the result.
+      In the demonstration, the `Working:` line shows the steps, and the `Answer:` line gives the result. A program can use the second label to find the number.
     worked: |
-      Let's solve a smaller example to put before our 60-row question. This example starts with 36 rows, drops 6 duplicates, and divides the remaining rows among 3 files.
+      Let's use a different question to show the format while leaving the 60-row question for the model to solve. The demonstration starts with 36 rows, drops 6 duplicates, and divides the remaining rows among 3 files.
 
       1. **Find the rows left.** Remove the duplicates before allocating any rows to files.
          $$36-6=30$$
       2. **Find the rows per file.** Split the remaining rows equally.
          $$30/3=10$$
-      3. **Put the example before the new question.** Include the working and the `Answer:` line in the example. Stop after the new question so the model can supply its own reply.
+      3. **Put the example before the new question.** The model reads the solved example first and supplies both lines of its own reply. The prompt can stop at the end of the new question.
 
       ```text
       Question: A table starts with 36 rows. Drop 6 duplicate rows.
@@ -65,7 +63,7 @@ knowledge_points:
 
       ### Limitations
 
-      The model can follow the format and still subtract incorrectly. Written steps give us somewhere to look for the error. If we know the expected answer, we can also check the number on the last line.
+      Writing down the remaining row count can help the model divide the right number, so writing steps can improve accuracy. The model can still subtract incorrectly. If we know the expected answer, we can check the number on the last line.
     problems:
       - ttr-steps-basics
       - ttr-steps-worked
@@ -82,13 +80,13 @@ knowledge_points:
     explain: |
       ### Draw several replies from one prompt
 
-      **Self-consistency** selects the most frequent final answer from several sampled replies to the same prompt. Each reply can contain its own chain of thought. Sampling means drawing tokens at random according to their probabilities, so the model can write a different reply each time. Restarting from the original prompt gives each attempt a fresh start without earlier replies in its input.
+      **Self-consistency** selects the most frequent final answer from several replies drawn at random from the same model for the same prompt. The model **samples** tokens according to their probabilities, so each reply can have its own chain of thought. We start each attempt from the original prompt so an earlier mistake isn't fed into the next attempt.
 
-      Say we draw three replies to the same 60-row question, with 12 duplicate rows and 4 files. After finding 48 rows to split, one reply might divide by 4 and another might ask what number times 4 gives 48. Both can end at 12, while a third reply skips the subtraction and ends at 15.
+      Say we draw three replies to the same 60-row question. One reply might divide 48 by 4 and another might ask what number times 4 gives 48. Both count as votes for 12 because we tally the final answer, even when the steps differ. A third reply skips the subtraction and ends at 15.
 
       ### Count by final answer
 
-      A small program reads the value after `Answer:`. The answers here are whole numbers, so we strip any spaces and full stops from their ends. That lets `Answer: 12.` and `Answer: 12` both vote for 12. Each reply gives one vote. If three answers get four, three, and two votes, the first wins with four out of nine votes.
+      A small program reads the value after `Answer:`. For these whole-number answers, a full stop at the end is punctuation. We can strip spaces and full stops from either end so `Answer: 12.` and `Answer: 12` both vote for 12. Each reply gives one vote. In a separate tally of nine replies, if four give one answer, three give another, and two give a third, the answer with four votes wins.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 342 126" aria-label="Three replies end in 12, 15 and 12. The first and third arrows go to 12, giving it two votes. The second arrow goes to 15, giving it one vote.">
@@ -143,7 +141,7 @@ knowledge_points:
       - ttr-vote-tie
   - id: ttr-spend-a-budget
     key_prereqs: [rl-verifiable-rewards]
-    title: Split tokens across attempts
+    title: Split a token budget across attempts
     tldr: |
       - A generation budget limits how many new tokens we can use.
       - We can spend it on a longer reply or split it across several attempts.
@@ -152,10 +150,6 @@ knowledge_points:
       ### One long reply or several short ones
 
       A **generation budget** is a limit on the total number of new tokens the model can generate for one prompt. For the pipeline question, 120 tokens could give one reply room to write extra steps and check its work. The same allowance split across three replies gives each one up to 40 tokens, so we get more attempts with less room in each.
-
-      When all attempts have the same token limit, multiply to find the most they could use altogether:
-
-      $$\text{maximum tokens}=\text{attempts}\times\text{tokens per attempt}.$$
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 342 120" aria-label="Two rows show the same 120-token budget. The top row is one block of 120. The bottom row is three equal blocks of 40 each.">
@@ -173,20 +167,20 @@ knowledge_points:
 
       **Verifier-guided selection** uses a program called a **verifier** or **checker** to find a passing reply among the model's attempts. In reinforcement learning, the checker can supply a reward for training. At inference, we use the result to choose which reply to return. The weights stay fixed.
 
-      We already know the answer to our row-count question, so it makes a simple test of a reply's final line. On a coding task, we may know what the program should return for some test inputs without having a program that solves the whole task. The model can write that program, and the checker can run those tests on it.
+      The row-count question lets us see the check directly: compare the reply's final line with 12. For a harder task, we could ask the model to write a program that removes duplicate rows from any table. We can work out what should remain in a few small test tables before we have a program that handles them all. The checker runs the model's program on those tables and compares its outputs with the expected rows.
 
       ### Limitations
 
       If every reply fails, we have no passing reply to return. A program can also pass the tests and still be wrong. For example, if all the test tables contain duplicate rows, the tests may miss a program that fails on a table with no duplicates.
     worked: |
-      Let's compare a single long reply with a fresh batch of three short replies to the same 60-row question. Suppose the short replies all finish within their 40-token limits. We have at most 120 tokens for either plan.
+      Let's compare a long reply with a fresh batch of three short replies to the same question, using at most 120 tokens for either plan. Suppose all three short replies finish.
 
       1. **Check the maximum spend.** We need room for all three replies, even if each reaches its limit.
          $$3\times40=120\text{ tokens}$$
       2. **Check the long reply.** Suppose our single reply with up to 120 tokens ends in `Answer: 15`. That fails the check against the known count of 12 rows per file.
       3. **Check the short replies.** Suppose the fresh batch ends in `Answer: 15`, `Answer: 12`, and `Answer: 15`. Only the second reply matches 12, so we return it. A vote would pick 15.
 
-      Here the extra attempts gave us a passing reply within the same budget. If short replies run out of room before answering, a longer reply may work better. To choose a plan for real requests, compare how often each plan passes on a set of representative questions under the same limit.
+      These outcomes show how a checker can pick a short reply that passes when the long reply fails. Short attempts can help when each has enough tokens to solve the task and trying another approach is useful. One longer attempt can help when the solution needs more steps than a short reply can fit. Compare how often each plan passes on representative questions under the same limit.
     problems:
       - ttr-budget-basics
       - ttr-budget-worked
