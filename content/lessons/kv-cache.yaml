@@ -150,7 +150,7 @@ knowledge_points:
       $$\text{query heads per KV head}=\frac{n_h}{n_{kv}}.$$
 
       - **Multi-head attention (MHA)** uses $n_{kv}=n_h$, with no sharing.
-      - **Grouped-query attention (GQA)** shares a key-value head within each group. Each of these groups has at least two query heads.
+      - **Grouped-query attention (GQA)** splits query heads into multiple groups that each share a key-value head.
       - **Multi-query attention (MQA)** uses $n_{kv}=1$, shared by every query head.
 
       Llama 3 8B uses GQA with 32 query heads and 8 key-value heads. Four query heads read each stored key-value head. If we used its query-head count in a storage estimate, we would count four times as many sets as it actually stores.
