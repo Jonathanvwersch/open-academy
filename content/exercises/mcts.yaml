@@ -33,11 +33,11 @@ exercises:
       - id: "a"
         text: "The real game has not made a move yet."
         correct: true
-        feedback: "The model applies Bridge to a copy."
+        feedback: "The search follows the Bridge edge in the tree while Ada stays at Start on the board."
       - id: "b"
         text: "Bridge has no legal replies yet."
         correct: false
-        feedback: "Wait is legal at Bridge, and expansion added it to the tree."
+        feedback: "Wait and Raise are both legal at Bridge, and expansion added them to the tree."
       - id: "c"
         text: "The tree drops Bridge after each iteration."
         correct: false
