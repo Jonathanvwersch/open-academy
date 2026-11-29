@@ -2861,6 +2861,15 @@ test('no-tutor explain flow returns model answer before the capped self-check re
   expect(body.credit).toBeLessThanOrEqual(0.5);
 });
 
+test('a lesson review shows the exemplar answer for an Explain check', async () => {
+  const response = await app.request('/api/lessons/derivatives/review');
+  expect(response.status).toBe(200);
+  const body = await response.json();
+  const exercise = content.exercisesById.get('derivatives-fixture-final');
+  if (exercise?.type !== 'explain') throw new Error('Missing derivatives-fixture-final');
+  expect(body.checkAnswers['derivatives-fixture-final']).toBe(exercise.exemplar);
+});
+
 test('opening a lesson review does not create session or attempt rows', async () => {
   const expectedLesson = content.lessonsByConcept.get('vectors');
   if (!expectedLesson) throw new Error('Missing vectors lesson');
