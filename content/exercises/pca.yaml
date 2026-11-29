@@ -999,7 +999,7 @@ exercises:
     knowledge_point: pca-project-reconstruct
     difficulty: 1
     est_minutes: 1
-    prompt: In one or two sentences, how does PCA with $k$ components compress an example and rebuild it, and how large is the average squared rebuild error?
+    prompt: In one or two sentences, how does PCA with $k$ components compress an example and rebuild it, and how large is the average squared rebuild error (using the $n-1$ divisor)?
     rubric:
       - id: rule
         criterion: Explain that the example is centred and described by its $k$ scores, its dot products with the first $k$ components, and is rebuilt as the mean plus each score times its component.
