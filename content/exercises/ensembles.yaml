@@ -240,13 +240,13 @@ exercises:
 
       | Tree | Training rows | Predictions (ms) |
       | --- | --- | --- |
-      | 1 | A, A, A | 5, 4, 8 |
-      | 2 | A, B, B | 5, 7, 6 |
-      | 3 | B, C, C | 3, 7, 9 |
+      | 1 | A, A, A | 5, 5, 5 |
+      | 2 | A, B, B | 5, 7, 7 |
+      | 3 | B, C, C | 7, 7, 9 |
 
-      What is the out-of-bag mean squared error in squared milliseconds? Give a fraction or round to two decimal places.
+      What is the out-of-bag mean squared error in milliseconds squared? Give a fraction or round to two decimal places.
     answer: 5.666666666666667
-    solution: "The eligible predictions are $3$ for A, $4$ for B and $(8+6)/2=7$ for C. The squared misses average to $(4+9+4)/3=17/3$."
+    solution: "The eligible predictions are $7$ for A, $5$ for B and $(5+7)/2=6$ for C. The squared misses average to $(4+4+9)/3=17/3$."
     tolerance:
       abs: 0.01
   - id: ens-forest-basics
