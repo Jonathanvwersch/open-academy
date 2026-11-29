@@ -1179,7 +1179,7 @@ exercises:
         text: $60\%$ of the users are rebuilt with no error from the first component.
         correct: false
         category: misunderstood_definition
-        feedback: The PVE is about the variance in the whole table. The other $40\%$ is the average squared rebuild error over all users, spread across them.
+        feedback: The PVE is about the variance of the whole table. The other $40\%$ of the total variance is the average squared rebuild error over all users, so the error is spread across them.
       - id: d
         text: The first eigenvalue of the covariance matrix is $0.6$.
         correct: false
