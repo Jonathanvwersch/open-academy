@@ -134,18 +134,18 @@ exercises:
     difficulty: 1
     est_minutes: 0.5
     prompt: |
-      Why did we use the first word's updated average when processing the second word?
+      Why did we use the average left by “please” when processing “login”?
     lesson_only: true
     options:
       - id: a
-        text: "The first result is the second update's input score."
+        text: "The average left by “please” is the input score for “login”."
         correct: false
-        feedback: "The input score comes from the second word."
+        feedback: "The new input is the score assigned to “login”."
       - id: b
-        text: "The first result is the second update's old state."
+        text: "The average left by “please” is the old state when the model reads “login”."
         correct: true
       - id: c
-        text: "The first result is the second update's old-state share."
+        text: "The average left by “please” becomes the old-state share."
         correct: false
         feedback: "The share stays fixed while the old state changes."
     solution: |
@@ -239,13 +239,13 @@ exercises:
       - id: b
         text: "The forget gate lets very little of the old cell enter the new cell."
         correct: false
-        feedback: "The forget gate carries three quarters of the old value. The cell ends up holding the same value as before."
+        feedback: "The forget gate carries half the old cell value into the new cell. The output gate acts after the cell update."
       - id: c
         text: "The input gate makes the candidate cancel the old value."
         correct: false
-        feedback: "The candidate and the old cell value are both positive, so their contributions add."
+        feedback: "The candidate is zero, so only the retained share of the old cell goes into the new cell."
     solution: |
-      The cell keeps its value of $1/2$. The output gate passes only $1/8$ of its activated value to the hidden state.
+      The cell holds $1/4$. The output gate passes only about $12\%$ of its activated value to the hidden state.
 
   - id: lg-lstm-template
     dimension: math
