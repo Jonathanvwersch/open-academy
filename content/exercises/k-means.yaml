@@ -438,18 +438,18 @@ exercises:
     role: review
     difficulty: 3
     est_minutes: 1
-    prompt: "In a k-means round on search-query lengths, the centre at $1$ receives a one-word query and a five-word query. Holding these assignments fixed, by how much does updating this centre decrease the group's contribution to distortion using squared Euclidean distance?"
-    answer: 8
+    prompt: "In a k-means round on search-query lengths, the centre at $2$ receives a one-word query and a five-word query. Holding these assignments fixed, by how much does updating this centre decrease the group's contribution to distortion using squared Euclidean distance?"
+    answer: 2
     tolerance: { abs: 0.000001 }
-    solution: "The old centre scores $0+16=16$. The new mean is $3$, which scores $4+4=8$, so the score decreases by $8$."
+    solution: "The old centre scores $1+9=10$. The new mean is $3$, which scores $4+4=8$, so the score decreases by $10-8=2$."
     common_wrong:
       - {
-          answer: 4,
-          category: "math_error",
-          feedback: "After updating, both queries contribute $4$, so the new score is $8$.",
+          answer: 8,
+          category: "misapplied_technique",
+          feedback: "This is the new score. Subtract it from the original score to find the decrease.",
         }
       - {
-          answer: 16,
+          answer: 10,
           category: "misapplied_technique",
           feedback: "This is the original score. Subtract the score after updating the centre.",
         }
