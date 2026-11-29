@@ -38,18 +38,18 @@ exercises:
     prompt: In the worked example, both paths earn the same $+10$, yet the direct path has return $8.1$ and the detour $6.56$. Why is the direct path's return higher?
     options:
       - id: a
-        text: It reaches cell 4 two moves sooner, so its $10$ is multiplied by $0.9$ two fewer times.
+        text: It reaches tile 4 two moves sooner, so its $10$ is multiplied by $0.9$ two fewer times.
         correct: true
         feedback: With $\gamma=0.9$, every extra move before the goal takes another factor of $0.9$ off the $10$.
       - id: b
         text: The detour gets a negative reward for its move left, which lowers its return.
         correct: false
-        feedback: Every move except the one into cell 4 gives $0$, including the move left. The difference comes from the discount.
+        feedback: Every move except the one into tile 4 gives $0$, including the move left. The difference comes from the discount.
         category: incorrect_reasoning
       - id: c
         text: The direct path earns $+10$ for each of its three moves right.
         correct: false
-        feedback: Only the move into cell 4 earns $+10$. The other moves earn $0$.
+        feedback: Only the move into tile 4 earns $+10$. The other moves earn $0$.
         category: misunderstood_definition
       - id: d
         text: The return only counts the first 3 rewards, so the detour's $10$ is partly cut off.
@@ -63,7 +63,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: A robot gets a reward of ${{=R}}$ for reaching its goal and $0$ for every other move, with discount factor $\gamma=0.9$. It reaches the goal on move number ${{=k}}$, counting its first move as move 1. What is its return $G_0$, to 2 decimal places?
+    prompt: An agent gets a reward of ${{=R}}$ for reaching its goal and $0$ for every other move, with discount factor $\gamma=0.9$. It reaches the goal on move number ${{=k}}$, counting its first move as move 1. What is its return $G_0$, to 2 decimal places?
     params:
       R:
         min: 10
@@ -90,7 +90,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A robot starts in cell 1 of a corridor of ${{=n}}$ cells, numbered 1 to ${{=n}}$ from left to right. Each move, it goes left or right at random with equal chance, and moving into a wall leaves it where it is. The only reward is for reaching cell ${{=n}}$. The chance that it earns that reward in the fewest moves possible is 1 in how many?
+    prompt: A game character starts on tile 1 of a level with ${{=n}}$ tiles, numbered 1 to ${{=n}}$ from left to right. Each move, it goes left or right at random with equal chance, and moving into a wall leaves it where it is. The only reward is for reaching tile ${{=n}}$. The chance that it earns that reward in the fewest moves possible is 1 in how many?
     params:
       n:
         min: 3
@@ -102,7 +102,7 @@ exercises:
     common_wrong:
       - answer_expr: 2^n
         category: math_error
-        feedback: From cell 1 the robot needs ${{=n-1}}$ moves right to reach cell ${{=n}}$, so the chance is $(1/2)^{ {{=n-1}} }$.
+        feedback: From tile 1 the agent needs ${{=n-1}}$ moves right to reach tile ${{=n}}$, so the chance is $(1/2)^{ {{=n-1}} }$.
     solution: The fewest moves is ${{=n-1}}$, all to the right, and each has chance $1/2$. So the chance is $(1/2)^{ {{=n-1}} }$, which is 1 in ${{=2^(n-1)}}$.
   - id: rdp-step-cost-guidance
     dimension: conceptual
@@ -110,23 +110,23 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: A robot in a corridor gets $+10$ for reaching the goal cell and $0$ for every other move. A designer changes the other moves to $-1$ each, hoping this shows the robot which way to go. Before the robot has ever reached the goal, does the $-1$ help it choose between left and right?
+    prompt: A game agent on a level gets $+10$ for reaching the goal tile and $0$ for every other move. A designer changes the other moves to $-1$ each, hoping this shows the agent which way to go. Before the agent has ever reached the goal, does the $-1$ help it choose between left and right?
     options:
       - id: a
         text: No. Every move gets the same $-1$, so left and right still look alike.
         correct: true
-        feedback: A step cost makes the robot hurry, but it is the same in every direction, so it says nothing about where the goal is.
+        feedback: A step cost makes the agent hurry, but it is the same in every direction, so it says nothing about where the goal is.
       - id: b
         text: Yes. Moves away from the goal now cost more than moves toward it.
         correct: false
         feedback: Every move costs exactly $-1$, whichever way it goes.
         category: misunderstood_definition
       - id: c
-        text: Yes. The robot now gets a reward on every move, so the reward is no longer sparse.
+        text: Yes. The agent now gets a reward on every move, so the reward is no longer sparse.
         correct: false
         feedback: A reward on every move only helps if it differs between good and bad moves. These are all $-1$.
         category: incorrect_reasoning
-    solution: Every move gets the same $-1$, so until the robot reaches the goal, nothing in its rewards separates left from right.
+    solution: Every move gets the same $-1$, so until the agent reaches the goal, nothing in its rewards separates left from right.
   - id: rdp-sparse-interpret
     dimension: conceptual
     type: mc
@@ -134,24 +134,24 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: >-
-      Two robots each get $+10$ for reaching the goal, which ends the episode, and $0$ for every other move, with discount factor $\gamma=0.9$. Robot A's starting return is $8.1$ and robot B's is $7.29$. What do these returns tell you?
+      Two agents each get $+10$ for reaching the goal, which ends the episode, and $0$ for every other move, with discount factor $\gamma=0.9$. Agent A's starting return is $8.1$ and agent B's is $7.29$. What do these returns tell you?
     options:
       - id: a
-        text: Robot A reached the goal one move sooner than robot B.
+        text: Agent A reached the goal one move sooner than agent B.
         correct: true
         feedback: $8.1=0.9^2\times10$ and $7.29=0.9^3\times10$, so B took one more move.
       - id: b
-        text: Robot A reached the goal and robot B did not.
+        text: Agent A reached the goal and agent B did not.
         correct: false
-        feedback: A robot that never reaches the goal earns only $0$s, so its return is $0$. B's return of $7.29$ means it reached the goal.
+        feedback: An agent that never reaches the goal earns only $0$s, so its return is $0$. B's return of $7.29$ means it reached the goal.
         category: incorrect_reasoning
       - id: c
-        text: Robot A collected more $+10$ rewards than robot B.
+        text: Agent A collected more $+10$ rewards than agent B.
         correct: false
-        feedback: Reaching the goal ends the episode, so each robot earns $+10$ once. The difference is the discount.
+        feedback: Reaching the goal ends the episode, so each agent earns $+10$ once. The difference is the discount.
         category: incorrect_reasoning
       - id: d
-        text: Robot B took three more moves than robot A.
+        text: Agent B took three more moves than agent A.
         correct: false
         feedback: Each extra move multiplies the return by $0.9$ once, and $7.29=0.9\times8.1$, so B took one more move.
         category: math_error
@@ -163,7 +163,7 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt: >-
-      A robot gets $+10$ for reaching its goal, which ends the episode, and $0$ for every other move, with discount factor $\gamma=0.9$. A learner says: "Every path that reaches the goal gets the same return, $10$, so the robot has no reason to prefer the shortest path." What is wrong with this?
+      An agent gets $+10$ for reaching its goal, which ends the episode, and $0$ for every other move, with discount factor $\gamma=0.9$. A learner says: "Every path that reaches the goal gets the same return, $10$, so the agent has no reason to prefer the shortest path." What is wrong with this?
     options:
       - id: a
         text: With $\gamma<1$, a later $10$ is discounted more, so shorter paths get higher returns.
@@ -243,7 +243,7 @@ exercises:
       - id: a
         text: Along any path, the bonuses cancel down to $\Psi(4)-\Psi(1)=3$.
         correct: true
-        feedback: Each cell's score is added on the way in and taken away on the way out, leaving the last score minus the first.
+        feedback: Each tile's score is added on the way in and taken away on the way out, leaving the last score minus the first.
       - id: b
         text: Each path makes exactly 3 moves to the right along the way.
         correct: false
@@ -255,11 +255,11 @@ exercises:
         feedback: There is no cap. The total is $3$ because the bonuses cancel down to $\Psi(4)-\Psi(1)$.
         category: misunderstood_definition
       - id: d
-        text: Both paths take the same number of moves to reach cell 4.
+        text: Both paths take the same number of moves to reach tile 4.
         correct: false
         feedback: The direct path takes 3 moves and the detour takes 5. The bonus total doesn't depend on the number of moves.
         category: incorrect_reasoning
-    solution: Adding $\Psi(s')-\Psi(s)$ over a path cancels every score in the middle, so any path from cell 1 to cell 4 gains $\Psi(4)-\Psi(1)=3$.
+    solution: Adding $\Psi(s')-\Psi(s)$ over a path cancels every score in the middle, so any path from tile 1 to tile 4 gains $\Psi(4)-\Psi(1)=3$.
   - id: rdp-potential-bonus
     dimension: math
     type: numeric
@@ -327,7 +327,7 @@ exercises:
     difficulty: 2
     est_minutes: 3
     prompt: >-
-      A robot starts in cell 1 of a corridor of 5 cells, numbered 1 to 5 from left to right. Each move gives $-1$, except the move into cell 5, which gives $+10$ and ends the episode. A move from cell $s$ to cell $s'$ also pays a bonus $\Psi(s')-\Psi(s)$, where the potential $\Psi$ of a cell is its number. The discount factor is $\gamma=1$. The robot moves right, left, then right four times. What is its total return, bonuses included?
+      In a five-tile variant of the game, the character starts on tile 1. Each move gives $-1$, except the move into tile 5, which gives $+10$ and ends the episode. A move from tile $s$ to tile $s'$ also pays a bonus $\Psi(s')-\Psi(s)$, where the potential $\Psi$ of a tile is its number. The discount factor is $\gamma=1$. The agent moves right, left, then right four times. What is its total return, bonuses included?
     answer: 9
     tolerance:
       abs: 0.001
@@ -346,23 +346,23 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: >-
-      A robot in a corridor of 4 cells, numbered 1 to 4, gets $-1$ per move and $+10$ for reaching cell 4, with discount factor $\gamma=1$. A designer wants a progress bonus that speeds up learning but can't change which path is best. Which bonus should they add?
+      In a four-tile level, a character starts on tile 1 and can move left or right. Walls block moves at the edges. Tile 4 is the only exit: entering it ends the episode and gives $+10$. Other moves give $-1$. Use $\gamma=1$. There is no time limit, and you are comparing only paths that reach the exit. Which bonus gives intermediate feedback without changing which path is best?
     options:
       - id: a
         text: $+1$ for each move right and $-1$ for each move left ($0$ into the wall).
         correct: true
-        feedback: "This is potential-based: every path from cell 1 to cell 4 gains the same $3$, so the best path doesn't change."
+        feedback: "This is potential-based: every path from tile 1 to tile 4 gains the same $3$, so the best path doesn't change."
       - id: b
         text: $+3$ for each move right and $0$ for each move left.
         correct: false
-        feedback: A round trip right then left earns $(-1+3)+(-1)=+1$, so looping forever beats finishing and the best behaviour changes.
+        feedback: "A round trip adds $(-1+3)+(-1)=+1$. With no time limit, finishing after enough round trips beats the direct path."
         category: incorrect_reasoning
       - id: c
         text: $+1$ for every move, whichever way it goes.
         correct: false
         feedback: This pays for moving at all, which cancels the $-1$ step cost. Then long, wandering paths cost nothing, so the best path can change.
         category: incorrect_reasoning
-    solution: Only the potential-based bonus adds the same total, $\Psi(4)-\Psi(1)=3$, to every path, so it can't change which path is best.
+    solution: With $\gamma=1$, every path from tile 1 to tile 4 gains $\Psi(4)-\Psi(1)=3$ under the potential-based bonus, so its ranking does not change.
   - id: rdp-shaping-interpret
     dimension: conceptual
     type: mc
@@ -370,7 +370,7 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: >-
-      A robot uses potential-based shaping with discount factor $\gamma=1$. Two paths both start in the same cell and end at the goal. With the bonuses, path A's return is $11$ and path B's is $9$. How do the two paths compare without the bonuses?
+      An agent uses potential-based shaping with discount factor $\gamma=1$. Two paths both start in the same tile and end at the goal. With the bonuses, path A's return is $11$ and path B's is $9$. How do the two paths compare without the bonuses?
     options:
       - id: a
         text: Path A still beats path B by $2$.
@@ -394,19 +394,19 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt: >-
-      A robot starts in cell 1 of a corridor numbered 1 to 4 from left to right. Each move from cell $s$ to cell $s'$ earns a bonus $\Psi(s')-\Psi(s)$, where the potential $\Psi$ of a cell is its number. The discount factor is $\gamma=1$. A learner says: "The path right, left, right, right, right makes four moves right, so its bonuses add up to $4$, more than the direct path's $3$." What went wrong?
+      A game character starts on tile 1 of a level with four tiles numbered 1 to 4 from left to right. Each move from tile $s$ to tile $s'$ earns a bonus $\Psi(s')-\Psi(s)$, where the potential $\Psi$ of a tile is its number. The discount factor is $\gamma=1$. A learner says: "The path right, left, right, right, right makes four moves right, so its bonuses add up to $4$, more than the direct path's $3$." What went wrong?
     options:
       - id: a
         text: The move left earns $-1$, so the bonuses add up to $3$, like the direct path.
         correct: true
-        feedback: Moving from cell 2 to cell 1 changes $\Psi$ by $-1$. Any path from cell 1 to cell 4 gains $\Psi(4)-\Psi(1)=3$.
+        feedback: Moving from tile 2 to tile 1 changes $\Psi$ by $-1$. Any path from tile 1 to tile 4 gains $\Psi(4)-\Psi(1)=3$.
       - id: b
         text: Nothing. The detour gets a bonus of $4$, so it is now the better path.
         correct: false
         feedback: The move left gives a bonus of $1-2=-1$, which the learner left out.
         category: incorrect_reasoning
       - id: c
-        text: The bonus is only paid on the move into cell 4, so both paths get $1$.
+        text: The bonus is only paid on the move into tile 4, so both paths get $1$.
         correct: false
         feedback: "The bonus is paid on every move: $+1$ for each move right and $-1$ for each move left ($0$ into the wall)."
         category: misunderstood_definition
@@ -418,7 +418,7 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt: >-
-      A robot arm pushes a block toward a target. The designer uses potential-based shaping with discount factor $\gamma=1$. The potential $\Psi$ is minus the block's distance from the target in centimetres. In one move, the block goes from $30$ cm to $20$ cm away. What bonus does the arm get for this move?
+      A game agent moves a cursor toward a target. The designer uses potential-based shaping with discount factor $\gamma=1$. The potential $\Psi$ is minus the cursor's distance from the target in pixels. In one move, the cursor goes from $30$ to $20$ pixels away. What bonus does the agent get?
     answer: 10
     tolerance:
       abs: 0.001
@@ -429,7 +429,7 @@ exercises:
       - answer: -20
         category: misunderstood_definition
         feedback: The bonus is the change in potential, $\Psi(s')-\Psi(s)$, not the new potential itself.
-    solution: The bonus is $\Psi(s')-\Psi(s)=-20-(-30)=10$. Moving the block closer raises the potential, so the bonus is positive.
+    solution: The bonus is $\Psi(s')-\Psi(s)=-20-(-30)=10$. Moving the cursor closer raises the potential, so the bonus is positive.
   - id: rd-hacking-basics
     dimension: conceptual
     type: mc
@@ -465,16 +465,16 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: In the worked example, why does a robot that makes $n$ round trips and then finishes get a return of $17+n$?
+    prompt: In the worked example, why does an agent that makes $n$ round trips and then finishes get a return of $17+n$?
     options:
       - id: a
         text: Each round trip adds $1$ and ends where it began, so finishing still earns $17$.
         correct: true
-        feedback: Round trips add $1$ each without stopping the robot from finishing, so the return grows with $n$.
+        feedback: Round trips add $1$ each without stopping the agent from finishing, so the return grows with $n$.
       - id: b
-        text: The $+10$ goal reward is paid again after every round trip the robot makes.
+        text: The $+10$ goal reward is paid again after every round trip the agent makes.
         correct: false
-        feedback: The goal reward is paid once, when the robot reaches cell 4 and the episode ends.
+        feedback: The goal reward is paid once, when the agent reaches tile 4 and the episode ends.
         category: misunderstood_definition
       - id: c
         text: Each round trip earns the $+3$ bonus twice, once for each of its moves.
@@ -486,7 +486,7 @@ exercises:
         correct: false
         feedback: Every move still costs $-1$. The $+3$ on the move right is more than the two moves cost.
         category: incorrect_reasoning
-    solution: One round trip is a move right worth $-1+3=2$ and a move left worth $-1$, so it adds $1$, and the robot can still finish afterwards for $17$.
+    solution: One round trip is a move right worth $-1+3=2$ and a move left worth $-1$, so it adds $1$, and the agent can still finish afterwards for $17$.
   - id: rdp-which-hackable
     dimension: conceptual
     type: mc
@@ -494,7 +494,7 @@ exercises:
     difficulty: 1
     est_minutes: 2
     prompt: >-
-      A robot can move left or right between adjacent cells in a four-cell corridor and starts at the left end. It pays a movement cost of $1$ per move and earns a reward of $+10$ when it reaches the goal at the right end, ending the episode. The discount factor is $\gamma=1$. Which added bonus lets it raise its return without limit by moving back and forth?
+      An agent starts on tile 1 of the four-tile level. Reaching the exit on tile 4 gives $+10$ and ends the episode; other moves give $-1$. Use $\gamma=1$, with no time limit. Which added bonus lets the agent earn arbitrarily high returns on runs that still finish?
     options:
       - id: a
         text: $+3$ for each move right, and nothing for a move left.
@@ -517,7 +517,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A robot in a corridor gets ${{=0-c}}$ for every move, with $\gamma=1$. A designer adds a bonus of $+{{=b}}$ for every move right and nothing for a move left. How much does one round trip, one move right then one move left, add to the robot's return?
+    prompt: A game agent on a level gets ${{=0-c}}$ for every move, with $\gamma=1$. A designer adds a bonus of $+{{=b}}$ for every move right and nothing for a move left. How much does one round trip, one move right then one move left, add to the agent's return?
     params:
       b:
         min: 1
@@ -550,23 +550,23 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: >-
-      A robot uses discount factor $\gamma=1$. It finds that one round trip between two cells adds $+1$ to its return, and afterwards it can still reach the goal just as before. There is no time limit, and the return of a never-ending episode is the sum of its rewards, allowed to be infinite. What will a robot that maximises its return learn to do?
+      A game agent uses discount factor $\gamma=1$. Each round trip between two tiles adds $+1$ to its return. After any number of trips it can still reach the exit and earn the same remaining rewards. There is no time limit, but compare only runs that finish. Which statement describes the highest return?
     options:
       - id: a
-        text: Keep looping and never finish, since every extra loop adds more reward.
+        text: There is no highest return among finishing runs. One more loop always raises the score.
         correct: true
-        feedback: With each loop worth $+1$, there is no best number of loops, so finishing is never best.
+        feedback: For any finite number of loops, another finishing run can take one more and earn a higher return.
       - id: b
-        text: Loop once to collect the $+1$, then head for the goal.
+        text: The highest return comes from looping once and then reaching the exit.
         correct: false
         feedback: If one loop adds $1$, two loops add $2$. Stopping after one leaves reward behind.
         category: incorrect_reasoning
       - id: c
-        text: Go straight to the goal, since the goal reward is the largest single reward.
+        text: Going straight to the exit gives the highest return because it pays the largest single reward.
         correct: false
         feedback: The goal reward is fixed, but loops add up without limit, so enough loops beat it.
         category: incorrect_reasoning
-    solution: Every loop adds $1$ and finishing is still possible afterwards, so more loops always give a higher return and the best behaviour is never to finish.
+    solution: If the direct run earns $G$, a run with $n$ loops earns $G+n$. The returns of finishing runs have no finite upper bound.
   - id: rdp-hacking-fix
     dimension: transfer
     type: mc
@@ -574,7 +574,7 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: >-
-      A corridor robot gets $-1$ per move and $+10$ for reaching the goal, which ends the episode, with discount factor $\gamma=1$. It also earns a bonus of $+3$ for each move right and nothing for a move left. It has learned to move back and forth forever. Which change keeps a progress bonus but removes the loophole?
+      In the four-tile game, reaching the exit gives $+10$ and ends the episode; other moves give $-1$. There is no time limit and $\gamma=1$. A bonus of $+3$ for each move right and nothing for a move left makes back-and-forth loops profitable. Which change keeps a progress bonus but removes the loophole?
     options:
       - id: a
         text: Pay $+1$ for each move right and $-1$ for each move left ($0$ into the wall) instead.
@@ -620,23 +620,23 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A cleaning robot gets $+1$ every time its camera sees less dirt on the floor than it did a moment before, and nothing when the dirt increases. Which behaviour is the clearest reward-hacking risk?
+    prompt: A file-organizing agent earns $+1$ whenever the number of misfiled documents goes down and nothing when it goes up. The goal is to put all documents in the right folders. Which behavior exploits a loophole in the reward?
     options:
       - id: a
-        text: Knocking over a bin and cleaning up the mess, again and again.
+        text: Misfiling a document and putting it back in the right folder, again and again.
         correct: true
-        feedback: Making dirt costs nothing and cleaning it earns $+1$, so this is a loop that pays, like a bonus that is never taken back.
+        feedback: Misfiling the document costs nothing, but correcting it earns $+1$ each time.
       - id: b
-        text: Cleaning the whole floor quickly and then stopping when it's done.
+        text: Filing all the documents correctly and then stopping.
         correct: false
-        feedback: This is what the designer wants. Once the floor is clean, there is no more reward to earn.
+        feedback: This is what the designer wants. It completes the task without creating extra work.
         category: incorrect_reasoning
       - id: c
         text: Learning slowly at first, because this reward is too sparse to find.
         correct: false
-        feedback: This reward comes whenever the dirt decreases, which happens often while cleaning, and slow learning is not a loophole.
+        feedback: Correcting any misfiled document earns a reward. Slow learning is not a loophole.
         category: misunderstood_definition
-    solution: The reward pays for dirt going down but never charges for dirt going up, so making a mess and cleaning it again earns reward without limit.
+    solution: The agent can earn the reward again by undoing a correction and making it again, without bringing the workspace any closer to being organized.
   - id: rdp-hacking-tests
     dimension: transfer
     type: mc
@@ -689,7 +689,7 @@ exercises:
     role: core
     difficulty: 2
     est_minutes: 4
-    prompt: A team trains a robot arm to put a cup on a shelf. Explain why a reward given only when the cup is on the shelf can be hard to learn from, how they could add progress rewards without changing which behaviour is best, and how a careless progress bonus could be hacked.
+    prompt: A team trains a coding agent to fix a bug using a series of edits. Explain why rewarding it only when all tests pass can be hard to learn from, how to use a progress score such as the number of passing tests without changing which behavior is best, and how the agent could exploit a careless bonus.
     rubric:
       - id: r1
         criterion:
@@ -710,11 +710,11 @@ exercises:
         weight: 0.5
         required: true
       - id: inspection
-        criterion: Suggest looking for repeatable bonuses or watching the trained arm's behaviour to spot reward hacking.
+        criterion: Suggest looking for repeatable bonuses or watching the trained agent's behaviour to spot reward hacking.
         weight: 0.5
         required: false
-    exemplar: "A reward only for getting the cup onto the shelf may be hard to discover through random moves, so early rewards give no sign of which moves help. Give each state a potential $\\Psi(s)$ measuring progress toward the shelf and pay $F=\\gamma\\Psi(s')-\\Psi(s)$ on each move, with potential $0$ where the episode ends. Under that condition, these potential-based bonuses preserve which behaviour is best while giving earlier feedback. A bonus for getting closer with nothing taken back when moving away could be collected repeatedly by moving the cup back and forth. Ask what the easiest way to earn reward is and watch what the trained arm actually does."
-    solution: "Use potential-based shaping $F=\\gamma\\Psi(s')-\\Psi(s)$ with terminal potential $0$ to preserve the best behaviour. Check whether a progress bonus can be collected repeatedly without completing the placement."
+    exemplar: "A reward only for passing all tests may be hard to discover through random moves, so early rewards give no sign of which moves help. Give each state a potential $\\Psi(s)$ measuring progress, such as the number of tests that pass and pay $F=\\gamma\\Psi(s')-\\Psi(s)$ on each move, with potential $0$ where the episode ends. Under that condition, these potential-based bonuses preserve which behaviour is best while giving earlier feedback. A bonus for getting closer with nothing taken back when moving away could be collected repeatedly by alternating between adding and undoing the same fix. Ask what the easiest way to earn reward is and watch what the trained agent actually does."
+    solution: "Use potential-based shaping $F=\\gamma\\Psi(s')-\\Psi(s)$ with terminal potential $0$ to preserve the best behaviour. Check whether a progress bonus can be collected repeatedly without fixing the bug."
   - id: rd-recall-sparse-say
     dimension: conceptual
     type: explain
@@ -729,7 +729,7 @@ exercises:
         weight: 1
         required: true
       - id: first
-        criterion: "Explain that until the robot finds its first nonzero reward, the rewards it has seen give it no way to tell which moves help."
+        criterion: "Explain that until the agent finds its first nonzero reward, the rewards it has seen give it no way to tell which moves help."
         weight: 1
         required: true
       - id: length
@@ -743,7 +743,7 @@ exercises:
     knowledge_point: rd-sparse
     difficulty: 2
     est_minutes: 0.5
-    prompt: "A corridor robot earns $0$ on every move before it reaches the goal. The designer adds a fixed step cost. What changes for the robot before it has ever seen the goal?"
+    prompt: "A game agent earns $0$ on every move before it reaches the goal. The designer adds a fixed step cost. What changes for the agent before it has ever seen the goal?"
     options:
       - id: a
         text: "Its scores go down, and the scores still give no clue which way helps"
@@ -756,8 +756,8 @@ exercises:
       - id: c
         text: "Its scores stay at zero, and the scores still give no clue which way helps"
         correct: false
-        feedback: "A step cost changes the reward on each move, even before the first time the robot reaches the goal."
-    solution: "The step cost lowers the reward on every move before the goal. Since it applies in both directions, it leaves the robot without a score that points toward the goal."
+        feedback: "A step cost changes the reward on each move, even before the first time the agent reaches the goal."
+    solution: "The step cost lowers the reward on every move before the goal. Since it applies in both directions, it leaves the agent without a score that points toward the goal."
   - id: rd-recall-sparse-formula
     dimension: math
     type: expression
@@ -765,13 +765,13 @@ exercises:
     knowledge_point: rd-sparse
     difficulty: 2
     est_minutes: 0.5
-    prompt: "A corridor has $n$ cells numbered from left to right. A robot starts in cell 1, the goal is cell $n$, and walls keep it inside the corridor. On each move it independently picks left or right with equal chance. Write the probability it reaches the goal in the fewest possible moves."
+    prompt: "A level has $n$ tiles numbered from left to right. An agent starts on tile 1, the goal is tile $n$, and walls keep it inside the level. On each move it independently picks left or right with equal chance. Write the probability it reaches the goal in the fewest possible moves."
     answer: "(1/2)^(n-1)"
     variables: { "n": { "values": [2, 7, 12] } }
     common_wrong:
       - answer: "(1/2)^n"
         category: math_error
-        feedback: "From cell 1 the goal is $n-1$ cells away, so it takes $n-1$ rights in a row."
+        feedback: "From tile 1 the goal is $n-1$ tiles away, so it takes $n-1$ rights in a row."
     solution: "The fewest moves is $n-1$ rights in a row, each with chance $1/2$, so the probability is $(1/2)^{n-1}$."
   - id: rd-recall-shaping-say
     dimension: conceptual
@@ -859,21 +859,21 @@ exercises:
     knowledge_point: rd-hacking
     difficulty: 2
     est_minutes: 0.5
-    prompt: "A cleaning robot leaves dirt on the floor and gets a high score by hiding the dirt from its camera. Which flaw in the reward explains the high score?"
+    prompt: "A coding agent gets a high score by hiding failing tests without fixing the bug. Which flaw in the reward explains the score?"
     options:
       - id: a
-        text: "It paid for a sign of success the robot could fake"
+        text: "It paid for a sign of success the agent could fake"
         correct: true
-        feedback: "The image was meant to stand for a clean floor. The robot changed the image without cleaning the floor."
+        feedback: "The number of failing tests was meant to track bugs. Hiding those tests lowers the count without fixing anything."
       - id: b
-        text: "It paid for a move the robot could repeat to build up points"
+        text: "It paid for a move the agent could repeat to build up points"
         correct: false
-        feedback: "A repeatable bonus pays again each time the same move is made. Here the high score follows from what the camera sees."
+        feedback: "A repeatable bonus pays every time a move is made. Here hiding the tests changes the recorded result."
       - id: c
         text: "It paid for progress and kept the bonus when that progress was undone"
         correct: false
-        feedback: "That loophole needs real progress followed by going backwards. This robot earned reward without removing the dirt."
-    solution: "The reward uses the camera image as a sign of a clean floor. The robot can fake that sign without doing the cleaning."
+        feedback: "That loophole involves making progress and then undoing it. The agent earned reward without fixing the bug."
+    solution: "The reward uses the number of failing tests as a sign of code correctness. The agent can change what gets counted without fixing the code."
   - id: rd-recall-hacking-contrast2
     dimension: conceptual
     type: mc
@@ -881,18 +881,18 @@ exercises:
     knowledge_point: rd-hacking
     difficulty: 2
     est_minutes: 0.5
-    prompt: "A robot can earn a repeatable bonus by moving right and then back left. The designer switches to potential-based bonuses with $\\gamma=1$. How does that close the loophole?"
+    prompt: "An agent can earn a repeatable bonus by moving right and then back left. The designer switches to potential-based bonuses with $\\gamma=1$. How does that close the loophole?"
     options:
       - id: a
-        text: "Returning to the starting cell cancels the bonus over the loop"
+        text: "Returning to the starting tile cancels the bonus over the loop"
         correct: true
-        feedback: "The total bonus is the last cell's potential minus the first's. A loop ends where it started."
+        feedback: "The total bonus is the last tile's potential minus the first's. A loop ends where it started."
       - id: b
         text: "Each move around the loop loses the same amount of bonus"
         correct: false
         feedback: "A fixed step cost charges for each move. A potential-based bonus can be positive going out and negative on the way back."
       - id: c
-        text: "The robot earns a bonus only on the final move into the goal"
+        text: "The agent earns a bonus only on the final move into the goal"
         correct: false
         feedback: "A goal-only reward can be sparse. Potential-based shaping still gives bonuses for individual moves."
       - id: d

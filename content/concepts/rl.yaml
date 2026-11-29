@@ -81,7 +81,7 @@ concepts:
   - {
       id: deep-q-learning,
       title: Deep Q-learning,
-      description: "Replacing the Q-table with a neural network: experience replay, target networks and why naive function approximation diverges (DQN, 2015).",
+      description: "Replacing the Q-table with a neural network: experience replay, target networks and the risk of divergence (DQN, 2015).",
       difficulty: 4,
       est_minutes: 30,
       goal_weight: 2,
@@ -98,7 +98,7 @@ concepts:
       objectives:
         [
           {
-            text: "Explain why experience replay and a target network stabilise deep Q-learning",
+            text: "Explain how experience replay and a target network help stabilise DQN",
             dimension: conceptual,
           },
           {
@@ -157,7 +157,7 @@ concepts:
   - {
       id: simulation-for-rl,
       title: Simulation environments,
-      description: "Gym-style environments, resets, episodes, vectorised envs, sim-to-real gap.",
+      description: "Game simulators, environment interaction, vectorised rollouts, and train/test environment gaps.",
       difficulty: 2,
       est_minutes: 20,
       goal_weight: 2,
