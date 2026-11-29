@@ -27,7 +27,7 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: What does softmax output for the robot's cup, ball and box scores?
+    prompt: What does softmax output for the image classifier's cat, dog and bird scores?
     options:
       - {
           id: a,
@@ -83,8 +83,8 @@ exercises:
     difficulty: 1
     est_minutes: 2
     prompt:
-      A robot gives cup, ball and box scores 2, 1 and 0. Their e-powers are 7.39, 2.72 and 1. What softmax probability
-      does ball receive? Give 2 decimal places.
+      An image classifier gives cat, dog and bird scores 2, 1 and 0. Their e-powers are 7.39, 2.72 and 1. What softmax probability
+      does dog receive? Give 2 decimal places.
     answer: 0.2448244824482448
     tolerance:
       abs: 0.005
@@ -92,54 +92,54 @@ exercises:
       - answer: 2.72
         category: incomplete_explanation
         feedback: This is the e-power; divide it by the total to get a probability.
-    solution: The ball gets its share of the total, $2.72/11.11\approx0.24$.
+    solution: The dog gets its share of the total, $2.72/11.11\approx0.24$.
   - id: sm-softmax-template
     dimension: math
     type: numeric
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "The robot has cup score {{=z1}}, ball score {{=z2}} and box score 0. Use a calculator to find the cup probability with softmax, to 2 decimal places."
+    prompt: "The image classifier has cat score {{=z1}}, dog score {{=z2}} and bird score 0. Use a calculator to find the cat probability with softmax, to 2 decimal places."
     params:
       z1: { min: 0, max: 3 }
       z2: { min: 0, max: 2 }
     answer_expr: exp(z1)/(exp(z1)+exp(z2)+1)
     tolerance: { abs: 0.005 }
-    solution: "Raise e to each score and divide by the total: $p_{\\text{cup}}=e^{{=z1}}/(e^{{=z1}}+e^{{=z2}}+1)={{=exp(z1)/(exp(z1)+exp(z2)+1)}}$."
+    solution: "Raise e to each score and divide by the total: $p_{\\text{cat}}=e^{{=z1}}/(e^{{=z1}}+e^{{=z2}}+1)={{=exp(z1)/(exp(z1)+exp(z2)+1)}}$."
   - id: sm-softmax-confusion
     dimension: conceptual
     type: mc
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: The robot's cup score is 2 and its ball score is 1. How do their softmax probabilities compare in this same prediction?
+    prompt: The image classifier's cat score is 2 and its dog score is 1. How do their softmax probabilities compare in this same prediction?
     options:
       - {
           id: a,
-          text: "Cup is twice as likely as ball, from the score ratio.",
+          text: "Cat is twice as likely as dog, from the score ratio.",
           correct: false,
           feedback: "Softmax uses e-powers, not the raw ratio 2/1.",
         }
       - {
           id: b,
-          text: "Cup is one unit likelier than ball, from the score gap.",
+          text: "Cat is one unit likelier than dog, from the score gap.",
           correct: false,
           feedback: "A score difference is not an additive probability difference.",
         }
       - {
           id: c,
-          text: "Cup is e times as likely as ball, from the score gap.",
+          text: "Cat is e times as likely as dog, from the score gap.",
           correct: true,
           feedback: "Their common denominator cancels, leaving e squared divided by e.",
         }
-    solution: Within one prediction, $p_{\text{cup}}/p_{\text{ball}}=e^2/e^1=e\approx2.72$, not 2.
+    solution: Within one prediction, $p_{\text{cat}}/p_{\text{dog}}=e^2/e^1=e\approx2.72$, not 2.
   - id: sm-softmax-shift
     dimension: conceptual
     type: mc
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: What happens to the robot's probabilities if scores (2, 1, 0) become (7, 6, 5)?
+    prompt: What happens to the image classifier's probabilities if scores (2, 1, 0) become (7, 6, 5)?
     options:
       - {
           id: a,
@@ -155,9 +155,9 @@ exercises:
         }
       - {
           id: c,
-          text: "They favour cup more because its score is now larger.",
+          text: "They favour cat more because its score is now larger.",
           correct: false,
-          feedback: "All scores rose equally, so cup gained no relative advantage.",
+          feedback: "All scores rose equally, so cat gained no relative advantage.",
         }
     solution: Adding 5 multiplies every numerator and the denominator by $e^5$, which cancels and leaves all probabilities unchanged.
   - id: sm-softmax-transfer
@@ -183,27 +183,27 @@ exercises:
     difficulty: 1
     est_minutes: 1
     prompt:
-      A robot gives cup, ball and box probabilities 0.67, 0.24 and 0.09. The object is really a ball. Which
+      An image classifier gives cat, dog and bird probabilities 0.67, 0.24 and 0.09. The image shows a dog. Which
       number goes inside the $-\ln$ for the cross-entropy loss?
     options:
       - id: a
         text: "0.24"
         correct: true
-        feedback: Use the probability of the observed ball class.
+        feedback: Use the probability of the observed dog class.
       - id: b
         text: "0.67"
         correct: false
-        feedback: This is the highest probability, but cup is not the true class.
+        feedback: This is the highest probability, but cat is not the true class.
       - id: c
         text: "0.76"
         correct: false
-        feedback: This is one minus the ball probability; use the true-class probability itself.
+        feedback: This is one minus the dog probability; use the true-class probability itself.
       - id: d
         text: "1"
         correct: false
-        feedback: The label says ball is the observed class, so use the model's probability for ball inside the logarithm.
+        feedback: The label says dog is the observed class, so use the model's probability for dog inside the logarithm.
     solution:
-      Cross-entropy takes the negative natural log of the true class's probability, so use the ball probability
+      Cross-entropy takes the negative natural log of the true class's probability, so use the dog probability
       0.24.
   - id: sm-ce-reason
     lesson_only: true
@@ -212,11 +212,11 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: Why does step 2 of the ball worked example put a minus sign before the natural log of 0.245?
+    prompt: Why does step 2 of the dog worked example put a minus sign before the natural log of 0.245?
     options:
       - {
           id: a,
-          text: "Because the ball probability is a negative number.",
+          text: "Because the dog probability is a negative number.",
           correct: false,
           feedback: "The probability is positive; it is its natural log that is negative.",
         }
@@ -240,7 +240,7 @@ exercises:
     difficulty: 1
     est_minutes: 2
     prompt:
-      A robot gives the true class, ball, probability 0.25. Find the natural-log cross-entropy loss to 2 decimal
+      An image classifier gives the true class, dog, probability 0.25. Find the natural-log cross-entropy loss to 2 decimal
       places.
     answer: 1.3862943611198906
     tolerance:
@@ -256,7 +256,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "The robot assigns the true class probability ${{=k}}/10$. Use a calculator to compute the natural-log cross-entropy loss to 2 decimal places."
+    prompt: "The image classifier assigns the true class probability ${{=k}}/10$. Use a calculator to compute the natural-log cross-entropy loss to 2 decimal places."
     params:
       k: { min: 1, max: 9 }
     answer_expr: -log(k/10)
@@ -274,19 +274,19 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: The true class is ball. If only the cup score rises while ball and box scores stay fixed, what happens to the loss?
+    prompt: The true class is dog. If only the cat score rises while dog and bird scores stay fixed, what happens to the loss?
     options:
       - {
           id: a,
-          text: "It rises because cup takes probability away from ball.",
+          text: "It rises because cat takes probability away from dog.",
           correct: true,
-          feedback: "The shared softmax denominator grows while the ball numerator stays fixed.",
+          feedback: "The shared softmax denominator grows while the dog numerator stays fixed.",
         }
       - {
           id: b,
-          text: "It stays fixed because the ball score did not change.",
+          text: "It stays fixed because the dog score did not change.",
           correct: false,
-          feedback: "The ball probability depends on other scores through the shared total.",
+          feedback: "The dog probability depends on other scores through the shared total.",
         }
       - {
           id: c,
@@ -294,7 +294,7 @@ exercises:
           correct: false,
           feedback: "More confidence in a wrong class reduces the true-class probability and raises loss.",
         }
-    solution: A larger cup score increases the denominator but not the ball numerator, so the ball probability falls and $-\ln p_{\text{ball}}$ rises.
+    solution: A larger cat score increases the denominator but not the dog numerator, so the dog probability falls and $-\ln p_{\text{dog}}$ rises.
   - id: sm-ce-bits
     dimension: math
     type: numeric
@@ -390,8 +390,8 @@ exercises:
     difficulty: 1
     est_minutes: 2
     prompt:
-      A robot gives cup, ball and box probabilities (0.67, 0.24, 0.09). The true object is ball. What is the
-      cross-entropy loss slope with respect to the ball score? Give 2 decimal places.
+      An image classifier gives cat, dog and bird probabilities (0.67, 0.24, 0.09). The true class is dog. What is the
+      cross-entropy loss slope with respect to the dog score? Give 2 decimal places.
     answer: -0.76
     tolerance:
       abs: 0.005
@@ -399,7 +399,7 @@ exercises:
       - answer: 0.24
         category: misunderstood_definition
         feedback: For the true class, subtract its label 1 from its predicted probability.
-    solution: The ball label is 1, so its slope is $0.24-1=-0.76$; subtracting this negative slope raises its score.
+    solution: The dog label is 1, so its slope is $0.24-1=-0.76$; subtracting this negative slope raises its score.
   - id: sm-grad-template
     dimension: math
     type: numeric
@@ -407,7 +407,7 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt:
-      The true object is ball and its probability is ${{=k}}/10$. Its bias is {{=b}}. What is this bias after
+      The true class is dog and its probability is ${{=k}}/10$. Its bias is {{=b}}. What is this bias after
       one gradient-descent step with learning rate 0.1? Give 2 decimal places.
     params:
       k:
@@ -430,14 +430,13 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt:
-      A robot classifies an object as cup, ball or box with softmax probabilities $(0.67,0.24,0.09)$
-      in that order. The true class is ball. What does a positive-learning-rate step on cross-entropy loss
+    prompt: An image classifier gives cat, dog and bird softmax probabilities $(0.67,0.24,0.09)$
+      in that order. The true class is dog. What does a positive-learning-rate step on cross-entropy loss
       do if it updates only the biases?
     options:
       - {
           id: a,
-          text: "It raises ball and leaves cup and box unchanged.",
+          text: "It raises dog and leaves cat and bird unchanged.",
           correct: false,
           feedback: "Wrong classes also have nonzero slopes, equal to their probabilities.",
         }
@@ -449,11 +448,11 @@ exercises:
         }
       - {
           id: c,
-          text: "It raises ball and lowers both cup and box.",
+          text: "It raises dog and lowers both cat and bird.",
           correct: true,
-          feedback: "Ball has negative slope; cup and box have positive slopes.",
+          feedback: "Dog has negative slope; cat and bird have positive slopes.",
         }
-    solution: The slopes are $(0.67,-0.76,0.09)$, so subtracting their positive-learning-rate multiples raises ball and lowers the two wrong-class scores.
+    solution: The slopes are $(0.67,-0.76,0.09)$, so subtracting their positive-learning-rate multiples raises dog and lowers the two wrong-class scores.
   - id: sm-grad-sum
     dimension: math
     type: numeric
@@ -498,22 +497,22 @@ exercises:
     role: core
     difficulty: 3
     est_minutes: 5
-    prompt: "A robot gives cup, ball and box scores $(3,1,1)$ for an image whose true class is box. Calculate the softmax probabilities, the cross-entropy loss and the slopes with respect to the three scores. Explain each calculation and round results to two decimal places."
-    solution: "Divide $(e^3,e,e)$ by $e^3+2e$ to get probabilities about $(0.79,0.11,0.11)$. Box is true, so the loss is $-\\ln(e/(e^3+2e))\\approx2.24$. Subtracting $(0,0,1)$ from the unrounded probabilities gives slopes about $(0.79,0.11,-0.89)$."
+    prompt: "An image classifier gives cat, dog and bird scores $(3,1,1)$. The image shows a bird. Find (1) the softmax probability vector, (2) the cross-entropy loss using natural logs, and (3) the loss gradient with respect to the scores. Round only the final results to two decimal places."
+    solution: "Divide $(e^3,e,e)$ by $e^3+2e$ to get probabilities about $(0.79,0.11,0.11)$. Bird is true, so the loss is $-\\ln(e/(e^3+2e))\\approx2.24$. Subtracting $(0,0,1)$ from the unrounded probabilities gives slopes about $(0.79,0.11,-0.89)$."
     rubric:
       - id: probabilities
-        criterion: Divide each score's exponential by their total to obtain probabilities about $(0.79,0.11,0.11)$.
+        criterion: Give the softmax probability vector, approximately $(0.79,0.11,0.11)$ in cat, dog, bird order.
         weight: 1
         required: true
       - id: loss
-        criterion: Take minus the natural log of the true box probability to obtain a loss about $2.24$.
+        criterion: Give the bird image's cross-entropy loss, approximately $2.24$.
         weight: 1
         required: true
       - id: slopes
-        criterion: Subtract the label $(0,0,1)$ from the probabilities to obtain score slopes about $(0.79,0.11,-0.89)$.
+        criterion: Give the score gradient, approximately $(0.79,0.11,-0.89)$ in cat, dog, bird order.
         weight: 1
         required: true
-    exemplar: "Divide $(e^3,e,e)$ by $e^3+2e$ to get probabilities about $(0.79,0.11,0.11)$. Box is true, so the loss is $-\\ln(e/(e^3+2e))\\approx2.24$. Subtracting $(0,0,1)$ from the unrounded probabilities gives slopes about $(0.79,0.11,-0.89)$."
+    exemplar: "Divide $(e^3,e,e)$ by $e^3+2e$ to get probabilities about $(0.79,0.11,0.11)$. Bird is true, so the loss is $-\\ln(e/(e^3+2e))\\approx2.24$. Subtracting $(0,0,1)$ from the unrounded probabilities gives slopes about $(0.79,0.11,-0.89)$."
   - id: sm-recall-softmax-say
     dimension: conceptual
     type: explain
@@ -599,7 +598,7 @@ exercises:
     knowledge_point: sm-cross-entropy
     difficulty: 1
     est_minutes: 0.5
-    prompt: An object is a ball. A model raises its cup score while holding its ball and box scores fixed. What happens to its cross-entropy loss?
+    prompt: An image shows a dog. A model raises its cat score while holding its dog and bird scores fixed. What happens to its cross-entropy loss?
     options:
       - id: a
         text: The loss stays the same.
@@ -608,12 +607,12 @@ exercises:
       - id: b
         text: The loss decreases.
         correct: false
-        feedback: A lower loss would need a larger probability for the observed ball.
+        feedback: A lower loss would need a larger probability for the observed dog.
       - id: c
         text: The loss increases.
         correct: true
-        feedback: Cup takes a larger share, reducing the true ball probability and raising its loss.
-    solution: The larger cup score reduces the ball's share of the total. Minus the log of the ball probability increases.
+        feedback: Cat takes a larger share, reducing the true dog probability and raising its loss.
+    solution: The larger cat score reduces the dog's share of the total. Minus the log of the dog probability increases.
   - id: sm-recall-cross-entropy-formula
     dimension: math
     type: expression
@@ -621,7 +620,7 @@ exercises:
     knowledge_point: sm-cross-entropy
     difficulty: 1
     est_minutes: 0.5
-    prompt: A classifier gives three classes the scores $z_1$, $z_2$ and $z_3$, and the object really is class 1. Write its multiclass cross-entropy loss. Type `z1`, `z2`, `z3` for the scores, `exp(...)` for the exponential function and `ln(...)` for the natural logarithm.
+    prompt: A classifier gives three classes the scores $z_1$, $z_2$ and $z_3$, and the image shows class 1. Write its multiclass cross-entropy loss. Type `z1`, `z2`, `z3` for the scores, `exp(...)` for the exponential function and `ln(...)` for the natural logarithm.
     answer: -log(exp(z1)/(exp(z1)+exp(z2)+exp(z3)))
     variables:
       z1: [-3, 3]

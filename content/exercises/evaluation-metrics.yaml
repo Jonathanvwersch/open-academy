@@ -39,23 +39,23 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt: |
-      A camera sorts parts into scratch, dent and fine. Find recall for dents minus recall for scratches. Give the difference as a decimal.
+      An email filter labels emails as phishing, malware or legitimate. Find recall for malware minus recall for phishing. Give the difference as a decimal.
 
-      | Actual class | Predicted scratch | Predicted dent | Predicted fine |
+      | Actual class | Predicted phishing | Predicted malware | Predicted legitimate |
       | --- | --- | --- | --- |
-      | Scratch | 5 | 1 | 4 |
-      | Dent | 1 | 6 | 1 |
-      | Fine | 1 | 1 | 8 |
+      | Phishing | 5 | 1 | 4 |
+      | Malware | 1 | 6 | 1 |
+      | Legitimate | 1 | 1 | 8 |
     answer: 0.25
     tolerance: { abs: 0.001 }
     common_wrong:
       - answer: -0.25
         category: math_error
-        feedback: The question asks for dent recall first, then subtract scratch recall.
+        feedback: Start with malware recall, then subtract phishing recall.
       - answer: 0.03571428571428571
         category: misapplied_technique
         feedback: Column totals give precision. Each recall uses the total of the actual class's row.
-    solution: The Dent row gives $6/(1+6+1)=0.75$. The Scratch row gives $5/(5+1+4)=0.5$, so the difference is $0.25$.
+    solution: The Malware row gives $6/(1+6+1)=0.75$. The Phishing row gives $5/(5+1+4)=0.5$, so the difference is $0.25$.
   - id: evm-count-basics
     dimension: conceptual
     type: mc
@@ -65,19 +65,19 @@ exercises:
     prompt: What does a confusion matrix record?
     options:
       - id: a
-        text: Counts of what parts actually are and what the camera says.
+        text: Counts of what transactions actually are and what the detector says.
         correct: true
-        feedback: Each cell pairs what parts actually are with what the camera says.
+        feedback: Each cell pairs what transactions actually are with what the detector says.
       - id: b
         text: The order in which a model learned its training examples.
         correct: false
-        feedback: The table counts what the camera says about parts, not training order.
+        feedback: The table counts what the detector says about transactions, not training order.
       - id: c
         text: The size of each error in a number prediction.
         correct: false
-        feedback: Error sizes belong to regression. These cells count parts.
+        feedback: Error sizes belong to regression. These cells count transactions.
     solution:
-      A confusion matrix compares what parts actually are with what the camera says. It shows
+      A confusion matrix compares what transactions actually are with what the detector says. It shows
       both correct answers and each kind of mistake.
   - id: evm-count-why
     lesson_only: true
@@ -89,48 +89,49 @@ exercises:
     prompt: Why does the worked example add 6 and 88 when finding accuracy?
     options:
       - id: a
-        text: Only parts actually faulty can count as correct answers.
+        text: Only transactions actually fraudulent can count as correct answers.
         correct: false
-        feedback: That would exclude correctly cleared fine parts.
+        feedback: That would exclude correctly cleared legitimate transactions.
       - id: b
-        text: Both caught faulty parts and correctly cleared fine parts are right.
+        text: Both flagged fraudulent transactions and correctly cleared legitimate transactions are right.
         correct: true
-        feedback: Accuracy counts parts the camera gets right, whether faulty or fine.
+        feedback: Accuracy counts transactions the detector gets right, whether fraudulent or legitimate.
       - id: c
-        text: Every flagged part is correct, even when it is fine.
+        text: Every flagged transaction is correct, even when it is legitimate.
         correct: false
-        feedback: A fine part flagged faulty is a false positive, which is wrong.
+        feedback: A legitimate transaction flagged fraudulent is a false positive, which is wrong.
     solution:
-      The camera gets the 6 true positives and 88 true negatives right. Accuracy counts both,
-      then divides by all 100 parts.
+      The detector gets the 6 true positives and 88 true negatives right. Accuracy counts both,
+      then divides by all 100 transactions.
   - id: evm-false-alarm
     dimension: conceptual
     type: mc
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: A camera says faulty for an actually fine part. With faulty as positive, which cell contains it?
+    prompt: A detector flags fraud for an actually legitimate transaction. With fraudulent as positive, which cell contains it?
     options:
       - id: a
-        text: False negative, because the part is actually fine.
+        text: False negative, because the transaction is actually legitimate.
         correct: false
-        feedback: Negative describes what the camera says, not what the part actually is.
+        feedback: Negative describes what the detector says, not what the transaction actually is.
       - id: b
-        text: True positive, because the camera raised a flag.
+        text: True positive, because the detector raised a flag.
         correct: false
-        feedback: A flag is correct only if the part is actually faulty.
+        feedback: A flag is correct only if the transaction is actually fraudulent.
       - id: c
         text: False positive, because the warning was wrong.
         correct: true
-        feedback: The camera said faulty but the part was actually fine.
-    solution: A false positive is a false alarm. Here the camera flags an actually fine part.
+        feedback: The detector said fraudulent but the transaction was actually legitimate.
+    solution: A false positive is a false alarm. Here the detector flags an actually legitimate transaction.
   - id: evm-accuracy-template
     dimension: math
     type: numeric
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A camera has TP = {{= k }}, FP = 5, FN = {{= 25 - k }} and TN = 70 on 100 test parts.
+    prompt:
+      A detector has TP = {{= k }}, FP = 5, FN = {{= 25 - k }} and TN = 70 on 100 test transactions.
       What is its accuracy as a decimal, not a percentage?
     params:
       k:
@@ -141,29 +142,29 @@ exercises:
     tolerance:
       abs: 0.000001
     solution:
-      The four counts sum to all 100 test parts. Add TP and TN to get {{= k + 70 }} parts the
-      camera gets right, then divide by 100 for accuracy {{= (k + 70) / 100 }}.
+      The four counts sum to all 100 test transactions. Add TP and TN to get {{= k + 70 }} transactions the
+      detector gets right, then divide by 100 for accuracy {{= (k + 70) / 100 }}.
   - id: evm-always-fine
     dimension: conceptual
     type: mc
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: Of 100 test parts, 10 are actually faulty. A camera says fine for every part. What is its accuracy?
+    prompt: Of 100 test transactions, 10 are actually fraudulent. A detector predicts legitimate for every transaction. What is its accuracy?
     options:
       - id: a
-        text: 0.90, because it correctly clears the 90 fine parts.
+        text: 0.90, because it correctly clears the 90 legitimate transactions.
         correct: true
-        feedback: It misses ten faulty parts but correctly says fine for the 90 fine parts.
+        feedback: It misses ten fraudulent transactions but correctly predicts legitimate for the 90 legitimate transactions.
       - id: b
-        text: 0.00, because it never catches any of the faulty parts.
+        text: 0.00, because it never catches any of the fraudulent transactions.
         correct: false
-        feedback: That describes its caught fraction of faults, not its overall accuracy.
+        feedback: That describes its caught fraction of cases of fraud, not its overall accuracy.
       - id: c
-        text: 1.00, because the camera says the same thing for every part.
+        text: 1.00, because the detector says the same thing for every transaction.
         correct: false
-        feedback: Saying fine every time does not make the ten missed faulty parts correct.
-    solution: It correctly labels 90 fine parts out of 100, giving 0.90 accuracy despite missing every fault.
+        feedback: Saying legitimate every time does not make the ten missed fraudulent transactions correct.
+    solution: It correctly labels 90 legitimate transactions out of 100, giving 0.90 accuracy despite missing every case of fraud.
   - id: evm-robot-count
     dimension: math
     type: mc
@@ -171,22 +172,23 @@ exercises:
     difficulty: 3
     est_minutes: 1
     prompt:
-      A robot flags failed grasps as positive. Of 20 failed grasps it flags 15. Of 80 successful
-      grasps it flags 5. Which counts are correct?
+      A fraud detector flags transactions as positive. It flags 15 of 20 fraudulent transactions and 5 of
+      80 legitimate transactions. Which counts are correct?
     options:
       - id: a
         text: TP = 15, FN = 5, FP = 75, TN = 5.
         correct: false
-        feedback: Only five successful grasps were flagged, so FP is five, not 75.
+        feedback: Only five legitimate transactions were flagged, so FP is five, not 75.
       - id: b
         text: TP = 15, FN = 5, FP = 5, TN = 75.
         correct: true
-        feedback: Five failed grasps were missed and 75 successful grasps were correctly cleared.
+        feedback: Five fraudulent transactions were missed and 75 legitimate transactions were correctly cleared.
       - id: c
         text: TP = 5, FN = 15, FP = 5, TN = 75.
         correct: false
-        feedback: The robot flagged 15 actual failures, so TP is 15.
-    solution: The 20 failures split into 15 caught and 5 missed. The 80 successes split into 5 false
+        feedback: The detector flagged 15 fraudulent transactions, so TP is 15.
+    solution:
+      The 20 fraudulent transactions split into 15 flagged and 5 missed. The 80 legitimate transactions split into 5 false
       alarms and 75 correct clearances.
   - id: evm-rare-class
     dimension: conceptual
@@ -195,24 +197,25 @@ exercises:
     difficulty: 3
     est_minutes: 1
     prompt:
-      Only 1 in 100 test parts is actually faulty. A camera claims its 99% accuracy proves it catches
-      faults well. What should you check first?
+      Only 1 in 100 test transactions is actually fraudulent. A detector claims its 99% accuracy proves it catches
+      cases of fraud well. What should you check first?
     options:
       - id: a
         text: Whether it used the same prediction for every training example.
         correct: false
-        feedback: Training behaviour alone does not show which test faults it caught.
+        feedback: Training behaviour alone does not show which fraudulent transactions it caught.
       - id: b
-        text: Whether its test set contains exactly as many faults as fine parts.
+        text: Whether its test set contains exactly as many cases of fraud as legitimate transactions.
         correct: false
         feedback:
-          Only a few test parts are faulty. Changing that balance does not explain what this camera
+          Only a few test transactions are fraudulent. Changing that balance does not explain what this detector
           gets right or wrong.
       - id: c
-        text: Whether it simply says fine for every test part.
+        text: Whether it simply predicts legitimate for every test transaction.
         correct: true
-        feedback: That rule gets 99 of 100 right while missing the only fault.
-    solution: An always-fine camera reaches 99% accuracy here without detecting anything. Read the
+        feedback: That rule gets 99 of 100 right while missing the only case of fraud.
+    solution:
+      A detector that always predicts legitimate reaches 99% accuracy here without catching fraud. Read the
       confusion matrix before trusting that score.
   - id: evm-catch-basics
     dimension: conceptual
@@ -220,21 +223,21 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: What does recall measure when faulty is positive?
+    prompt: What does recall measure when fraudulent is positive?
     options:
       - id: a
-        text: The share of flagged parts that are actually faulty.
+        text: The share of flagged transactions that are actually fraudulent.
         correct: false
         feedback: That starts from the flags and measures precision.
       - id: b
-        text: The share of actually faulty parts that are flagged.
+        text: The share of actually fraudulent transactions that are flagged.
         correct: true
-        feedback: Recall starts from the Actually faulty row, including caught and missed faulty parts.
+        feedback: Recall starts from the Actually fraudulent row, including caught and missed fraudulent transactions.
       - id: c
-        text: The share of all parts the camera gets right.
+        text: The share of all transactions the detector gets right.
         correct: false
-        feedback: That includes correctly cleared fine parts and measures accuracy.
-    solution: Recall asks how many actually faulty parts were flagged, so it divides TP by TP + FN.
+        feedback: That includes correctly cleared legitimate transactions and measures accuracy.
+    solution: Recall asks how many actually fraudulent transactions were flagged, so it divides TP by TP + FN.
   - id: evm-catch-why
     lesson_only: true
     dimension: conceptual
@@ -245,19 +248,20 @@ exercises:
     prompt: Why does the worked example use 6 + 2 for precision but 6 + 4 for recall?
     options:
       - id: a
-        text: Precision starts with flags. Recall starts with actually faulty parts.
+        text: Precision starts with flags. Recall starts with actually fraudulent transactions.
         correct: true
-        feedback: The flagged column includes false alarms. The actually faulty row includes missed faults.
+        feedback: The flagged column includes false alarms. The actually fraudulent row includes missed cases of fraud.
       - id: b
-        text: Precision counts correct answers. Recall counts every test part.
+        text: Precision counts correct answers. Recall counts every test transaction.
         correct: false
-        feedback: Both fractions have TP on top. Neither starts from all test parts.
+        feedback: Both fractions have TP on top. Neither starts from all test transactions.
       - id: c
         text: Precision ignores mistakes. Recall includes both kinds of mistakes.
         correct: false
         feedback: Precision's starting group includes FP, while recall's includes FN.
-    solution: Precision starts from the column of eight flagged parts, including two false alarms.
-      Recall starts from the row of ten actually faulty parts, including four misses.
+    solution:
+      Precision starts from the column of eight flagged transactions, including two false alarms.
+      Recall starts from the row of ten actually fraudulent transactions, including four misses.
   - id: evm-precision-template
     dimension: math
     type: numeric
@@ -265,7 +269,7 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt:
-      "A camera checks 100 parts. Its counts are: true positives {{=5*k}}, false positives {{=20-5*k}}, false
+      "A detector checks 100 transactions. Its counts are: true positives {{=5*k}}, false positives {{=20-5*k}}, false
       negatives 10 and true negatives {{=100-5*k-(20-5*k)-10}}. What is precision as a decimal?"
     params:
       k:
@@ -278,7 +282,7 @@ exercises:
     tolerance:
       abs: 1.0e-06
     solution:
-      Of 20 flagged parts, {{= 5 * k }} are actually faulty. Precision is {{= 5 * k }} / 20 = {{= 5 * k /
+      Of 20 flagged transactions, {{= 5 * k }} are actually fraudulent. Precision is {{= 5 * k }} / 20 = {{= 5 * k /
       20 }}.
     common_wrong:
       - answer_expr: 5*k/(5*k+10)
@@ -291,7 +295,7 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt:
-      "A camera checks 100 parts. Its counts are: true positives {{=5*k}}, false negatives {{=20-5*k}}, false
+      "A detector checks 100 transactions. Its counts are: true positives {{=5*k}}, false negatives {{=20-5*k}}, false
       positives 6 and true negatives {{=100-5*k-(20-5*k)-6}}. What is recall as a decimal?"
     params:
       k:
@@ -302,7 +306,7 @@ exercises:
     tolerance:
       abs: 1.0e-06
     solution:
-      There are 20 actually faulty parts, including the misses. Recall is {{= 5 * k }} / 20 = {{= 5 * k /
+      There are 20 actually fraudulent transactions, including the misses. Recall is {{= 5 * k }} / 20 = {{= 5 * k /
       20 }}.
   - id: evm-swapped-denominator
     dimension: math
@@ -311,30 +315,31 @@ exercises:
     difficulty: 2
     est_minutes: 1
     prompt:
-      A camera detects faulty parts. It records 8 true positives, 2 false positives and 12 false
+      A detector detects fraudulent transactions. It records 8 true positives, 2 false positives and 12 false
       negatives. A learner reports recall as $8/(8+2)=0.8$. What went wrong?
     options:
       - id: a
         text: They should include true negatives in the starting group.
         correct: false
-        feedback: Recall starts from actually faulty parts, not fine parts correctly called fine.
+        feedback: Recall starts from actually fraudulent transactions, not legitimate transactions correctly cleared.
       - id: b
-        text: They should count false positives as detected faults.
+        text: They should count false positives as detected fraud.
         correct: false
-        feedback: False positives are fine parts incorrectly flagged, not detected faults.
+        feedback: False positives are legitimate transactions incorrectly flagged, not detected fraud.
       - id: c
-        text: They started from flagged parts instead of actually faulty parts.
+        text: They started from flagged transactions instead of actually fraudulent transactions.
         correct: true
         feedback: Recall uses TP + FN = 20, so recall is 8/20 = 0.4.
-    solution: The group of 8 + 2 counts flagged parts. Recall uses the 8 caught plus 12 missed
-      faulty parts, giving 0.4.
+    solution:
+      The group of 8 + 2 counts flagged transactions. Recall uses the 8 caught plus 12 missed
+      fraudulent transactions, giving 0.4.
   - id: evm-no-flags
     dimension: conceptual
     type: mc
     role: practice
     difficulty: 3
     est_minutes: 1
-    prompt: A camera flags nothing in a test set containing 10 actually faulty parts. Which statement is correct?
+    prompt: A detector flags nothing in a test set containing 10 actually fraudulent transactions. Which statement is correct?
     options:
       - id: a
         text: Precision can't be computed and recall is zero.
@@ -347,7 +352,7 @@ exercises:
       - id: c
         text: Precision is zero and recall is one.
         correct: false
-        feedback: No faulty parts were caught, so recall cannot be one. Precision can't be computed.
+        feedback: No fraudulent transactions were caught, so recall cannot be one. Precision can't be computed.
     solution: With TP = FP = 0, precision is 0/0 and can't be computed. With FN = 10, recall is 0/10 = 0.
   - id: evm-spam
     dimension: conceptual
@@ -513,24 +518,24 @@ exercises:
     difficulty: 3
     est_minutes: 1
     prompt:
-      A robot predicts travel distances. Model A has errors +2, −2, +2, −2 cm. B has 0, 0, 0, +8
-      cm. Large single misses are especially dangerous. Which comparison fits?
+      Two models predict delivery times. In minutes, model A has errors $+2,-2,+2,-2$ and model B has
+      errors $0,0,0,+8$. A single large miss is costly when scheduling deliveries. Which comparison fits?
     options:
       - id: a
-        text: Both MAE and RMSE tie, so either model is equally safe.
+        text: Both MAE and RMSE tie, so neither model scores better.
         correct: false
-        feedback: MAE ties at 2 cm, but RMSE is 2 for A and 4 for B.
+        feedback: MAE ties at 2 minutes, but RMSE is 2 for A and 4 for B.
       - id: b
         text: MAE favours B because it is exactly right three times.
         correct: false
-        feedback: B's 8 cm miss makes its average absolute error 2 cm, equal to A's.
+        feedback: B's 8-minute miss makes its mean absolute error 2 minutes, equal to A's.
       - id: c
         text: MAE ties, but RMSE favours A for avoiding one large miss.
         correct: true
-        feedback: The squared averages are 4 and 16, giving RMSE 2 and 4 cm.
+        feedback: The means of the squared errors are 4 and 16, so the RMSEs are 2 and 4 minutes.
     solution:
-      Both total absolute errors are 8 cm, so MAE ties at 2 cm. RMSE is 2 cm for A and 4 cm for
-      B, revealing B's dangerous large miss.
+      Both totals of absolute errors are 8 minutes, so MAE ties at 2 minutes. RMSE is 2 minutes for A
+      and 4 minutes for B, giving B's large miss more influence.
   - id: evm-explain
     dimension: conceptual
     type: explain
@@ -538,26 +543,26 @@ exercises:
     difficulty: 3
     est_minutes: 4
     prompt:
-      A factory camera has $94\%$ test accuracy, with 6 true positives, 2 false positives, 4 false
+      A fraud detector has $94\%$ test accuracy, with 6 true positives, 2 false positives, 4 false
       negatives and 88 true negatives. Calculate and interpret precision, calculate and interpret recall,
-      and explain why the accuracy can be misleading when missed faults are dangerous.
+      and explain why accuracy can be misleading when missed fraud is costly.
     rubric:
       - id: scores
-        criterion: Calculate precision as $6/8=0.75$, the genuine share of flagged parts.
+        criterion: Calculate precision as $6/8=0.75$, the genuine share of flagged transactions.
         weight: 1
         required: true
       - id: recall
-        criterion: Calculate recall as $6/10=0.60$, the caught share of actually faulty parts.
+        criterion: Calculate recall as $6/10=0.60$, the caught share of actually fraudulent transactions.
         weight: 1
         required: true
       - id: cost
         criterion:
-          Explain that the $88$ correctly cleared fine parts make accuracy high even though four of ten faults
+          Explain that the $88$ correctly cleared legitimate transactions make accuracy high even though four of ten cases of fraud
           were missed.
         weight: 1
         required: true
-    exemplar: "Precision is $6/8=0.75$, so three quarters of flags are genuine faults. Recall is $6/10=0.60$, so four of ten faults were missed. The $88$ true negatives make accuracy high while those dangerous misses remain."
-    solution: "Precision is $6/8=0.75$, so three quarters of flags are genuine faults. Recall is $6/10=0.60$, so four of ten faults were missed. The $88$ true negatives make accuracy high while those dangerous misses remain."
+    exemplar: "Precision is $6/8=0.75$, so three quarters of flags are fraudulent transactions. Recall is $6/10=0.60$, so four of ten cases of fraud were missed. The $88$ true negatives keep accuracy high despite the misses."
+    solution: "Precision is $6/8=0.75$, so three quarters of flags are fraudulent transactions. Recall is $6/10=0.60$, so four of ten cases of fraud were missed. The $88$ true negatives keep accuracy high despite the misses."
   - id: evm-recall-count-say
     dimension: conceptual
     type: explain
@@ -565,17 +570,17 @@ exercises:
     knowledge_point: evm-count
     difficulty: 1
     est_minutes: 1
-    prompt: In one or two sentences, what does accuracy measure, and why can it hide missed faults when faults are rare?
+    prompt: In one or two sentences, what does accuracy measure, and why can it hide missed cases of fraud when cases of fraud are rare?
     rubric:
       - id: first
-        criterion: Explain that accuracy is the fraction of all test parts classified correctly.
+        criterion: Explain that accuracy is the fraction of all test transactions classified correctly.
         weight: 1
         required: true
       - id: second
-        criterion: Explain that correctly cleared fine parts can give high accuracy while the camera misses every fault.
+        criterion: Explain that correctly cleared legitimate transactions can give high accuracy while the detector misses every case of fraud.
         weight: 1
         required: true
-    exemplar: Accuracy is the share of all test parts the camera gets right. When faults are rare, correctly clearing the many fine parts can give high accuracy even when every fault is missed.
+    exemplar: Accuracy is the share of all test transactions the detector gets right. When cases of fraud are rare, correctly clearing the many legitimate transactions can give high accuracy even when every case of fraud is missed.
   - id: evm-recall-count-contrast
     dimension: conceptual
     type: mc
@@ -583,21 +588,21 @@ exercises:
     knowledge_point: evm-count
     difficulty: 1
     est_minutes: 0.5
-    prompt: A factory camera calls a fine part faulty. Which confusion-matrix count increases?
+    prompt: A fraud detector calls a legitimate transaction fraudulent. Which confusion-matrix count increases?
     options:
       - id: a
         text: False negatives
         correct: false
-        feedback: A false negative is a faulty part that the camera misses.
+        feedback: A false negative is a fraudulent transaction that the detector misses.
       - id: b
         text: False positives
         correct: true
-        feedback: A false positive is a fine part wrongly flagged as faulty.
+        feedback: A false positive is a legitimate transaction wrongly flagged as fraudulent.
       - id: c
         text: True positives
         correct: false
-        feedback: A true positive is a faulty part correctly flagged.
-    solution: A fine part wrongly flagged is a false positive.
+        feedback: A true positive is a fraudulent transaction correctly flagged.
+    solution: A legitimate transaction wrongly flagged is a false positive.
   - id: evm-recall-count-formula
     dimension: math
     type: expression
@@ -622,17 +627,17 @@ exercises:
     knowledge_point: evm-catch
     difficulty: 1
     est_minutes: 1
-    prompt: In one or two sentences, what do precision and recall each measure for a fault-detection camera?
+    prompt: In one or two sentences, what do precision and recall each measure for a fraud detector?
     rubric:
       - id: first
-        criterion: Explain that precision is the fraction of flagged parts that are actually faulty.
+        criterion: Explain that precision is the fraction of flagged transactions that are actually fraudulent.
         weight: 1
         required: true
       - id: second
-        criterion: Explain that recall is the fraction of actually faulty parts that the camera flags.
+        criterion: Explain that recall is the fraction of actually fraudulent transactions that the detector flags.
         weight: 1
         required: true
-    exemplar: Precision is the fraction of flagged parts that are actually faulty. Recall is the fraction of actually faulty parts the camera flags.
+    exemplar: Precision is the fraction of flagged transactions that are actually fraudulent. Recall is the fraction of actually fraudulent transactions the detector flags.
   - id: evm-recall-catch-contrast
     dimension: conceptual
     type: mc
@@ -640,7 +645,7 @@ exercises:
     knowledge_point: evm-catch
     difficulty: 1
     est_minutes: 0.5
-    prompt: A camera flags no parts in a test batch that contains faulty parts. What should be reported for its precision?
+    prompt: A detector flags no transactions in a test batch that contains fraudulent transactions. What should be reported for its precision?
     options:
       - id: a
         text: Precision is 1.
@@ -649,12 +654,12 @@ exercises:
       - id: b
         text: Precision is 0.
         correct: false
-        feedback: It is recall that is 0, because every fault was missed. Precision has zero flags on the bottom.
+        feedback: It is recall that is 0, because every case of fraud was missed. Precision has zero flags on the bottom.
       - id: c
         text: Precision can't be computed.
         correct: true
         feedback: There are no flags, so precision would be $0/0$.
-    solution: Precision divides caught faults by all flags. With no flags, it is $0/0$ and can't be computed.
+    solution: Precision divides flagged fraud by all flags. With no flags, it is $0/0$ and can't be computed.
   - id: evm-recall-catch-formula
     dimension: math
     type: expression
@@ -670,7 +675,7 @@ exercises:
         "fp": { "values": [1, 15, 30] },
         "fn": { "values": [1, 15, 30] },
       }
-    solution: Precision is $\text{TP}/(\text{TP}+\text{FP})$, the share of all flags that are actually faulty.
+    solution: Precision is $\text{TP}/(\text{TP}+\text{FP})$, the share of all flags that are actually fraudulent.
   - id: evm-recall-numbers-say
     dimension: conceptual
     type: explain

@@ -9,33 +9,33 @@ where_this_fits: |
 
   An evaluation metric is a number that sums up how well a model's predictions match the correct answers. On a held-out test set, it helps us judge how useful those predictions might be on new examples of the same kind.
 
-  Imagine a camera that checks factory parts and says faulty or fine. It is a **classifier**, a model that predicts a category. Missing a faulty part may be worse than wrongly calling a fine part faulty. We'll measure how many warnings are right, called precision, and how many faults get caught, called recall. For number predictions like prices, we'll instead measure average error sizes.
+  A fraud detector is a **classifier**, a model that predicts a category. It flags transactions for review when it predicts fraud. We'll measure how many flags are right and how much fraud the detector catches. For numerical predictions like prices, we'll measure the size of the errors instead.
 knowledge_points:
   - id: evm-count
     key_prereqs: [supervised-learning]
     title: Count right and wrong answers
 
     tldr: |
-      - A confusion matrix is a table that counts the camera's right answers, false alarms and missed faults.
-      - Accuracy is the share of all parts the camera gets right.
-      - When faults are rare, a camera can score high accuracy while missing every fault.
+      - A confusion matrix counts examples for each pair of actual and predicted labels.
+      - Accuracy is the fraction of predictions that match their actual labels.
+      - When fraud is rare, accuracy can be high even if a detector misses every case.
     explain: |
-      ### Four outcomes for a factory camera
+      ### Four outcomes in a confusion matrix
 
-      Our camera says faulty or fine for each test part. When the camera says faulty, we say it **flags** the part. Flagged parts go to a person to check by hand. We call faulty the **positive** class, the thing we're trying to detect. Fine is the negative class. Positive doesn't mean good.
+      A **confusion matrix** is a table whose cells count examples for each pair of actual and predicted classes. Here rows give actual classes and columns give predicted classes. Each example adds one count to a single cell.
 
-      A true positive (TP) is a correctly flagged faulty part. A false positive (FP) is a fine part wrongly flagged, a false alarm. A false negative (FN) is a missed faulty part. A true negative (TN) is a fine part correctly called fine. True means the camera was right. Positive or negative names what the camera said.
+      In binary classification we choose one class as **positive** and the other as **negative**. A **true positive** (TP) is a predicted positive that is actually positive. A **false positive** (FP) is a predicted positive that is actually negative. A **false negative** (FN) is a predicted negative that is actually positive. A **true negative** (TN) is a predicted negative that is actually negative.
 
-      There are 100 test parts, of which 10 are actually faulty. A **confusion matrix** compares what parts actually are with what the camera says. Each cell counts parts. Each part goes in exactly one cell. Rows tell us whether parts are actually faulty or fine. Columns tell us what the camera says. Flagged parts are counted in the column labelled Camera says faulty.
+      Take 100 test transactions, 10 of which are fraudulent. Fraud is positive. The detector flags six fraudulent transactions and two legitimate ones, so the first column shows six true positives and two false positives.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 156" aria-label="Confusion matrix of counts. Columns are Camera says faulty and Camera says fine. The Actually faulty row has 6 true positives and 4 false negatives. The Actually fine row has 2 false positives and 88 true negatives.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 156" aria-label="Confusion matrix. Columns are Predicted fraud and Predicted legitimate. The Actual fraud row has 6 true positives and 4 false negatives. The Actual legitimate row has 2 false positives and 88 true negatives.">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717" text-anchor="middle">
       <path d="M0 52 H360 M0 104 H360 M120 0 V156 M240 0 V156" stroke="#d4d4d4"/>
-      <text x="180" y="20">Camera says</text><text x="180" y="40">faulty</text>
-      <text x="300" y="20">Camera says</text><text x="300" y="40">fine</text>
-      <text x="60" y="72">Actually</text><text x="60" y="92">faulty</text>
-      <text x="60" y="124">Actually</text><text x="60" y="144">fine</text>
+      <text x="180" y="20">Predicted</text><text x="180" y="40">fraud</text>
+      <text x="300" y="20">Predicted</text><text x="300" y="40">legitimate</text>
+      <text x="60" y="72">Actual</text><text x="60" y="92">fraud</text>
+      <text x="60" y="124">Actual</text><text x="60" y="144">legitimate</text>
       <text x="180" y="83">6 (TP)</text><text x="300" y="83">4 (FN)</text>
       <text x="180" y="135">2 (FP)</text><text x="300" y="135">88 (TN)</text>
       </g>
@@ -44,28 +44,28 @@ knowledge_points:
 
       ### One overall score
 
-      **Accuracy** is the fraction of all test parts the camera gets right. Both true positives and true negatives count as correct.
+      **Accuracy** is the fraction of all examples whose predicted label matches the actual label. For two classes, the correct cases are true positives and true negatives.
 
-      $$\text{accuracy}=\frac{\text{TP}+\text{TN}}{\text{all test parts}}.$$
+      $$\text{accuracy}=\frac{\text{TP}+\text{TN}}{\text{TP}+\text{TN}+\text{FP}+\text{FN}}.$$
 
-      ### When accuracy hides missed faults
+      ### When accuracy hides missed cases of fraud
 
-      Now imagine a second, lazy camera that always says fine. It gets all 90 fine parts right, so its accuracy is 0.90. But it catches none of the faults. Faulty parts are rare here, meaning only a small share of parts are faulty. So we need scores that look at the faulty parts directly. The next step builds two: precision and recall.
+      A detector that always predicts legitimate gets all 90 legitimate transactions right, for an accuracy of 0.90. It catches no fraud. To see what it missed, we need scores that look at the positive class directly.
 
-      Be careful not to read 90% accuracy as catching 90% of faults. Accuracy includes the many fine parts too.
+      Be careful not to read 90% accuracy as catching 90% of cases of fraud. Accuracy includes the many legitimate transactions too.
     worked: |
-      Let's score the factory camera using the four counts in the table.
+      Let's score the fraud detector using the four counts in the table.
 
-      1. **Check the total.** Check that the four counts add to all 100 test parts, so no part is missed or counted twice.
+      1. **Check the total.** Check that the four counts add to all 100 test transactions, so no transaction is missed or counted twice.
          $$6+4+2+88=100.$$
 
-      2. **Count the parts the camera gets right.** Both caught faulty parts and correctly cleared fine parts count.
+      2. **Count the transactions the detector gets right.** Both flagged fraudulent transactions and correctly cleared legitimate transactions count.
          $$\text{TP}+\text{TN}=6+88=94.$$
 
-      3. **Divide by all test parts.** Accuracy asks about every test part, not just faulty ones.
+      3. **Divide by all test transactions.** Accuracy asks about every test transaction, not just fraudulent ones.
          $$\text{accuracy}=\frac{94}{100}=0.94=94\%.$$
 
-      The score looks high, yet the camera still missed four of the ten faults.
+      The score looks high, yet the detector still missed four of the ten cases of fraud.
     problems:
       [
         evm-count-basics,
@@ -78,65 +78,61 @@ knowledge_points:
       ]
   - id: evm-catch
     key_prereqs: [supervised-learning]
-    title: Measure caught faults and false alarms
+    title: Measure flagged fraud and false alarms
 
     tldr: |
-      - Precision is the share of flagged parts that are actually faulty.
-      - Recall is the share of faulty parts the camera flags.
+      - Precision is the share of flagged transactions that are actually fraudulent.
+      - Recall is the share of fraudulent transactions the detector flags.
       - With several classes, read across each class's row to find its recall.
-      - Which one matters more depends on which mistake costs more, a missed fault or a false alarm.
+      - Which one matters more depends on which mistake costs more, a missed case of fraud or a false alarm.
     explain: |
-      ### Of the flagged parts, how many were faulty?
+      ### Of the flagged transactions, how many were fraudulent?
 
-      Our camera's accuracy includes fine parts it clears. Precision instead starts from the Camera says faulty column. Its eight flagged parts include six actually faulty parts and two fine parts.
-
-      **Precision** is the fraction of flagged parts that are actually faulty.
+      **Precision** is the fraction of predicted positives that are actually positive.
 
       $$\text{precision}=\frac{\text{TP}}{\text{TP}+\text{FP}}.$$
 
-      The bottom counts every flagged part, including false alarms. High precision means most flags are genuine faults. It doesn't tell us how many faulty parts were missed.
+      In the Predicted fraud column, six of the eight flagged transactions are actually fraudulent. Precision asks how often a flag is right; it doesn't tell us how much fraud the detector missed.
 
-      ### Of the faulty parts, how many did we catch?
+      ### Of the fraudulent transactions, how many did we catch?
 
-      **Recall** is the fraction of actually faulty parts the camera flags. It starts from the Actually faulty row. Of those ten faulty parts, six were caught and four missed.
+      **Recall** is the fraction of actual positives that are predicted positive.
 
       $$\text{recall}=\frac{\text{TP}}{\text{TP}+\text{FN}}.$$
 
-      Both fractions have the caught faults, TP, on top.
+      In the Actual fraud row, six of the ten fraudulent transactions were flagged and four were missed. Both fractions have true positives on top.
 
-      With more than two classes, a class's recall is the correctly predicted count in its row divided by the whole row total. Suppose the camera labels parts as Scratch, Dent or Fine. Among eight scratched parts, it predicts Scratch six times, Dent once and Fine once, so recall for Scratch is $6/(6+1+1)=0.75$.
+      With more than two classes, a class's recall is its correct count divided by the whole row total. Suppose an email filter predicts Malware, Phishing or Legitimate. Among eight malware emails, it predicts Malware six times, Phishing once and Legitimate once. Recall for Malware is $6/(6+1+1)=0.75$.
 
-      ### Two comparison cameras
+      ### Flag everything or flag just one
 
-      Imagine two comparison cameras on these 100 parts.
+      Compare two other detectors on the same 100 transactions:
 
-      - **All-parts** flags all 100 parts.
-      - **One-part** flags just one part, and happens to be right.
+      - **Flag all** flags all 100 transactions.
+      - **Flag one** flags just one transaction, and happens to be right.
 
-      The table scores these two imaginary cameras. Our camera's scores are calculated in the worked example, then compared with both.
-
-      | Camera | Precision | Recall |
+      | Detector | Precision | Recall |
       | --- | --- | --- |
-      | All-parts | 10/100 | 10/10 |
-      | One-part | 1/1 | 1/10 |
+      | Flag all | 10/100 | 10/10 |
+      | Flag one | 1/1 | 1/10 |
 
-      All-parts catches every fault but sends all the fine parts to a person to check by hand. One-part avoids false alarms but misses most faults.
+      Flag all catches every case of fraud but sends all the legitimate transactions to a person to check by hand. Flag one avoids false alarms but misses most cases of fraud.
 
       ### Which mistakes cost more?
 
-      If a missed fault can hurt someone, favour high recall while checking that the person can handle the false alarms. When false alarms are costly, precision matters more. Choose this priority before comparing models. Never use the test set to choose.
+      When missing fraud is costly, favour high recall while checking how many false alarms reviewers can handle. When false alarms are costly, precision matters more. Set the priority before comparing models, and reserve the test set for the final evaluation.
 
-      Be careful with a camera that flags nothing. No false alarms might look perfect, but precision is 0/0. Report that it can't be computed because there are no flags. Recall is 0/10 = 0, so it catches nothing. If there are no actually faulty parts, recall can't be computed either.
+      Be careful with a detector that flags nothing. No false alarms might look perfect, but precision is 0/0. Report that it can't be computed because there are no flags. Recall is 0/10 = 0, so it catches nothing. If there are no actually fraudulent transactions, recall can't be computed either.
     worked: |
-      Let's compute both scores from our factory matrix, where TP = 6, FP = 2, FN = 4 and TN = 88.
+      Let's compute both scores from the fraud detector's matrix, where TP = 6, FP = 2, FN = 4 and TN = 88.
 
-      1. **Find precision among the flags.** The six actually faulty parts and two false alarms make eight flagged parts.
+      1. **Find precision among the flags.** The six actually fraudulent transactions and two false alarms make eight flagged transactions.
          $$\text{precision}=\frac{6}{6+2}=\frac{6}{8}=0.75.$$
 
-      2. **Find recall among actually faulty parts.** The six caught faulty parts and four missed faulty parts make ten actually faulty parts.
+      2. **Find recall among actually fraudulent transactions.** The six flagged fraudulent transactions and four missed fraudulent transactions make ten actually fraudulent transactions.
          $$\text{recall}=\frac{6}{6+4}=\frac{6}{10}=0.60.$$
 
-      So 75% of our camera's flags are right, and it catches 60% of faulty parts. It catches more faults than One-part and has fewer false alarms than All-parts. Neither fraction uses the 88 fine parts the camera correctly passed.
+      So 75% of our detector's flags are right, and it catches 60% of fraudulent transactions. It catches more cases of fraud than Flag one and has fewer false alarms than Flag all. Neither fraction uses the 88 legitimate transactions the detector correctly passed.
     problems:
       [
         evm-catch-basics,
@@ -158,9 +154,9 @@ knowledge_points:
       - Mean squared error averages the squared misses, so one big miss counts much more.
       - Its square root puts the score back in thousands of pounds.
     explain: |
-      ### From faulty parts to house prices
+      ### Measure numerical errors
 
-      We count faulty-or-fine answers but measure how far predicted numbers miss. Predicting a number is **regression**. A **signed error** is prediction minus actual price, keeping its sign. Negative means the prediction was too low.
+      We count fraud-or-legitimate answers but measure how far predicted numbers miss. Predicting a number is **regression**. A **signed error** is prediction minus actual price, keeping its sign. Negative means the prediction was too low.
 
       Two models predict four held-out sales. All figures are in thousands of pounds.
 
@@ -182,7 +178,7 @@ knowledge_points:
 
       ### Average the sizes of the misses
 
-      **Mean absolute error (MAE)** averages error sizes, ignoring signs. Absolute error is distance from zero. Both +10 and −10 have size 10. A's sizes total 40, and B's sizes also total 40.
+      **Mean absolute error (MAE)** is the mean of the absolute values of the prediction errors. Absolute error is distance from zero, so both +10 and −10 have size 10. Each model's absolute errors total 40.
 
       $$\text{MAE}=\frac{\text{sum of absolute errors}}{\text{number of examples}}.$$
 
@@ -201,7 +197,7 @@ knowledge_points:
 
       ### Why take a square root?
 
-      MSE is measured in squared thousands of pounds, which is not an amount of money. The square root undoes the squaring, so **root mean squared error (RMSE)** is back in thousands of pounds.
+      **Root mean squared error (RMSE)** is the square root of the mean of the squared prediction errors. Taking the square root puts the score back in the units of the predictions, here thousands of pounds.
 
       $$\text{RMSE}=\sqrt{\text{MSE}}.$$
 
@@ -231,8 +227,8 @@ knowledge_points:
       ]
 final: evm-explain
 summary: |
-  - A confusion matrix counts what parts actually are and what the camera says. Accuracy is $(\text{TP}+\text{TN})/\text{all test parts}$ and can hide missed faulty parts when few parts are faulty.
-  - Precision is $\text{TP}/(\text{TP}+\text{FP})$, the genuine share of flags. Recall is $\text{TP}/(\text{TP}+\text{FN})$, the caught share of actually faulty parts.
+  - A confusion matrix counts examples by actual and predicted class. Accuracy is the fraction of all examples classified correctly, so it can hide missed fraud when fraud is rare.
+  - Precision is $\text{TP}/(\text{TP}+\text{FP})$, the genuine share of flags. Recall is $\text{TP}/(\text{TP}+\text{FN})$, the caught share of actually fraudulent transactions.
   - MAE averages absolute errors, while RMSE is $\sqrt{\text{MSE}}$. Both error scores use the units of the thing predicted, such as thousands of pounds, but RMSE emphasises large misses more.
   - Choose metrics to reflect costly mistakes before model selection, and report the chosen model's scores on an untouched test set.
 
