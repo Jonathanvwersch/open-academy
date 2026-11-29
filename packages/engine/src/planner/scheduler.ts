@@ -1534,7 +1534,13 @@ function packWeekday(
           uncoveredDueConcepts.has(candidate.activity.conceptId),
       )
       .sort(byUrgency)
-      .find(({ candidate }) => canAdd(candidate))?.candidate;
+      .find(
+        ({ candidate, overdue }) =>
+          canAdd(candidate) &&
+          (candidate.remediation ||
+            overdue ||
+            reviewMinutes + candidate.adjustedMinutes <= reviewCap),
+      )?.candidate;
     if (fallbackReview && add(fallbackReview)) {
       reviewMinutes += fallbackReview.adjustedMinutes;
       for (const dueId of reviewCoverage(fallbackReview)) {
