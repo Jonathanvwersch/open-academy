@@ -384,7 +384,12 @@ concepts:
         { id: bayes-rule },
       ]
     encompassings:
-      [{ id: gaussian-distribution, weight: 0.06 }, { id: maximum-likelihood, weight: 0.05 }]
+      [
+        { id: k-means, weight: 0 },
+        { id: gaussian-distribution, weight: 0.06 },
+        { id: maximum-likelihood, weight: 0.05 },
+        { id: bayes-rule, weight: 0 },
+      ]
     objectives:
       [
         {
