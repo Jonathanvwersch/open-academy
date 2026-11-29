@@ -10,61 +10,64 @@ recap:
 where_this_fits: |
   ### What is the bias–variance trade-off?
 
-  The bias–variance trade-off is the tension between getting predictions right on average and keeping them steady across training sets. If you train twice with the same procedure on two sets of examples, the two fits can give different predictions for the same input. A model that can follow finer patterns may get closer on average while changing more from fit to fit.
+  The bias–variance trade-off is the tension between getting predictions right on average and keeping them steady across training sets. A fit is the prediction rule you get after training on one set of examples. A flexible model can follow finer patterns. Its predictions may get closer on average while changing more from fit to fit.
 
-  We'll see how a model's average miss and its changes across training sets shape error on new examples. Repeating a test with the same input can also give different targets, so some error can remain even when the prediction stays fixed.
+  We'll use these effects to explain why one model can do better on new examples and to choose how flexible it should be. Some error can remain even when the prediction stays fixed, because repeating a test with the same input can give different targets.
 knowledge_points:
   - id: bv-error-parts
     key_prereqs: []
     title: Name three sources of test error
     tldr: |
-      - Bias is the average prediction minus the average target at one input.
-      - Prediction variance is the average squared distance of the predictions from their own mean.
-      - Average squared test error adds squared bias, prediction variance and the target's average squared distance from its own mean.
+      - At one input, bias is the mean prediction across training sets minus the mean target across tests.
+      - Prediction variance averages the squared distances from that mean prediction.
+      - Expected test error under squared loss adds squared bias, prediction variance and the variance of the target.
     explain: |
-      ### Bias and spread across fits
+      ### Bias and spread across training sets
 
-      A browser can take different times to load a page of fixed size $x_0$. Write $y_0$ for one test target and $f(x_0)$ for the **true average target** across tests. Imagine fitting the same way on equally sized training sets. The hat in $\hat f(x_0)$ marks a fitted prediction.
+      Let's predict webpage load time from size in bytes. Train on equally sized sets of measured sizes and times. At size $x_0$, varying connection speeds give different test times. Call one $y_0$ and their **true average target** $f(x_0)$. The hat in $\hat f(x_0)$ marks a trained prediction.
 
-      **Bias** is mean prediction minus true average target. Linear regression also calls its added constant bias. Here $\mathbb E$ averages predictions across training sets.
+      The **bias** is the mean prediction minus the true average target. Write $\mathbb E[\cdot]$ for the long-run average over whatever varies: training sets for predictions, targets for target-only quantities, or both.
 
       $$\operatorname{Bias}(\hat f(x_0))=\mathbb E[\hat f(x_0)]-f(x_0).$$
 
-      **Variance** $\operatorname{Var}$ is the average squared distance from a quantity's mean. For **prediction variance**, use $m=\mathbb E[\hat f(x_0)]$. For equally likely outcomes, divide by their count. The one-less divisor belongs to sample variance, which estimates this quantity.
+      **Variance** $\operatorname{Var}$ averages squared distances from a quantity's mean. Let $m=\mathbb E[\hat f(x_0)]$ be the mean prediction. If you know all equally likely outcomes, divide by their count. Use the one-less divisor when estimating variance from a sample.
 
       $$\operatorname{Var}(\hat f(x_0))=\mathbb E[(\hat f(x_0)-m)^2].$$
 
       ### Add the three sources of test error
 
-      **Observation noise** $\epsilon$ is $y_0-f(x_0)$, so it averages to zero. Assume it is independent of training: knowing the training set leaves the chances of noise values unchanged. We assume squared predictions and squared noise have finite averages so the total error is finite. **Irreducible error** is the noise variance $\operatorname{Var}(\epsilon)$, which remains if we predict $f(x_0)$.
+      **Observation noise** $\epsilon=y_0-f(x_0)$ averages to zero because we subtract the target's mean. Assume knowing the training set leaves the chances of noise values unchanged. This is **independence**. If we predict $f(x_0)$, the error is just $\epsilon$. Its average square is the **irreducible error**, $\operatorname{Var}(\epsilon)$.
 
-      **Expected test mean squared error (MSE)** is the long-run average squared error when we repeatedly fit on fresh training sets and test on fresh targets. The three-part sum is a **decomposition**.
+      **Expected test mean squared error (MSE)** averages squared errors over fresh training sets and targets. If squared predictions and squared noise have finite averages, we get this three-part sum, called a **decomposition**.
 
       $$\mathbb E[(y_0-\hat f(x_0))^2]=\operatorname{Var}(\hat f(x_0))+[\operatorname{Bias}(\hat f(x_0))]^2+\operatorname{Var}(\epsilon).$$
 
       ### Why the three parts add up
 
-      Let $b=m-f(x_0)$ be the bias and $d=\hat f(x_0)-m$ be the prediction's deviation from its mean. The average of a sum is the sum of the averages. A constant multiplier can come outside an average.
+      Split the prediction into the true average, bias $b=m-f(x_0)$ and deviation $d=\hat f(x_0)-m$. To average the square, add the terms' averages. Constants average to themselves. Constant multipliers come outside.
 
       $$\begin{aligned}
-      y_0-\hat f(x_0)&=\epsilon-b-d\\
+      y_0-\hat f(x_0)&=(f(x_0)+\epsilon)-(f(x_0)+b+d)\\
+      &=\epsilon-b-d\\
       (\epsilon-b-d)^2&=\epsilon^2+b^2+d^2-2b\epsilon-2\epsilon d+2bd\\
       \mathbb E[(\epsilon-b-d)^2]&=\mathbb E[\epsilon^2]+b^2+\mathbb E[d^2]\\
       &\quad-2b\mathbb E[\epsilon]-2\mathbb E[\epsilon d]+2b\mathbb E[d].
       \end{aligned}$$
 
-      Both $\mathbb E[\epsilon]$ and $\mathbb E[d]=m-m$ are zero. Noise is independent of $d$ because $d$ comes from training alone. For independent quantities, the average product equals the product of the averages.
+      Noise and deviation average to zero. Knowing $d$ only tells us about training, so it also leaves noise chances unchanged. For independent quantities, the average product equals the product of their averages.
 
       $$\begin{aligned}
+      \mathbb E[d]&=\mathbb E[\hat f(x_0)]-m\\
+      &=m-m=0\\
       \mathbb E[\epsilon d]&=\mathbb E[\epsilon]\,\mathbb E[d]=0\\
       \mathbb E[(\epsilon-b-d)^2]&=\mathbb E[\epsilon^2]+b^2+\mathbb E[d^2].
       \end{aligned}$$
 
-      The zero means make these averages of squares the two variances.
+      With zero means, the first and last terms are variances. The middle term is squared bias.
 
       ### Compare two predictions of load time
 
-      Fit a model on either of two equally likely sets of page sizes and load times. At $x_0$ it predicts 6 or 10 milliseconds, averaging 8. The true average target is 10 milliseconds.
+      Suppose a coin flip picks the training set. At $x_0$, one set gives a prediction of 6 milliseconds and the other gives 10. Their mean is 8 milliseconds, and the true average target is 10 milliseconds.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 124" aria-label="Load time in milliseconds. The equally likely predictions are 6 and 10. Their mean is 8, and the true average target is 10.">
@@ -88,12 +91,12 @@ knowledge_points:
          $$(-2)^2=4\text{ squared milliseconds}.$$
       4. **Find prediction variance.** Square the distances from the mean prediction and average them.
          $$\operatorname{Var}(\hat f(x_0))=((6-8)^2+(10-8)^2)/2=4.$$
-      5. **Find noise variance.** The noise averages to zero, so we measure both distances from zero.
+      5. **Find noise variance.** Variance measures distances from the mean. For noise that mean is zero.
          $$\operatorname{Var}(\epsilon)=((-1)^2+1^2)/2=1.$$
       6. **Add the three parts.** All three parts are in squared milliseconds.
          $$\mathbb E[(y_0-\hat f(x_0))^2]=4+4+1=9.$$
 
-      Squared bias and prediction variance contribute four squared milliseconds each. Imagine both fits moved to their shared centre of 8 milliseconds. Their spread would disappear, but their average miss would be the same. This is how bias can stay fixed when variance changes.
+      Squared bias and prediction variance contribute four squared milliseconds each. Suppose the model predicts 8 milliseconds with either training set. The mean prediction stays at 8, so the bias stays the same. The predictions no longer vary.
     problems:
       [
         bv-centre-and-target,
@@ -115,10 +118,10 @@ knowledge_points:
 
       **Model flexibility** is how much a fitted prediction rule can bend to follow the data. We've looked at one page size. Now plot predictions across sizes so we can see what a curve can capture. At any one size, read vertically to compare predictions as before.
 
-      The green curve shows the true average target. The sketch shows only fitted predictions, so we can see how changing the training set moves them. Each blue pair comes from two sets of observed sizes and load times. The straight fits stay close together but miss the bend. The flexible fits can follow the bend and spread farther apart for larger pages.
+      The green curve shows the true average target. Each blue pair shows one model trained on two different sets of observed sizes and load times. The training points are left out so we can compare the curves. The straight fits stay close together but miss the bend. The flexible fits follow the bend and spread farther apart for larger pages.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 275" aria-label="Two plots of load time versus page size. On the first, the two blue straight fits stay close together and miss the bend in the green true average. On the second, the two blue flexible fits follow the bend but spread out more on the right.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 275" aria-label="Load time versus page size. Each panel shows one model fitted on two training sets. The straight fits stay close together and miss the bend in the green true average. The flexible fits follow the bend but spread out more on the right.">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#171717" text-anchor="middle">
       <text x="180" y="15">Load time on the vertical axis</text>
       <text x="90" y="39">Straight fits</text><text x="270" y="39">Flexible fits</text>
@@ -133,15 +136,15 @@ knowledge_points:
 
       This is the **bias–variance trade-off**. Extra flexibility can bring the mean prediction closer to the true average target while increasing prediction variance. If the true average target already follows a straight line, a curve may offer little reduction in squared bias.
 
-      ### Which change matters more?
+      ### Balance squared bias and prediction variance
 
       At the same page size, the straight and flexible models predict the same target, so noise variance stays fixed. If squared bias falls by more than prediction variance rises, expected test MSE falls. If prediction variance rises more, expected test MSE rises. A flexible curve can follow quirks of its training set and lower its training error. Those quirks can change across training sets, increasing prediction variance.
 
       ### Compare fits on held-out pages
 
-      The decomposition shows what can change when we fit on different training sets. In practice we usually have one set and can't measure the spread across fits directly. Train both models on the same examples. Then use enough held-out pages to cover the sizes you expect to see. With only a few pages, one model might win by chance.
+      The decomposition shows what can change when we fit on different training sets. In practice we usually have one set and can't measure the spread across fits directly. When comparing a straight and a flexible model, train them on the same examples. Use held-out pages that represent the sizes you expect to see. With only a few pages, one model might win by chance.
 
-      For each fit, average its squared errors on the held-out pages to get its validation MSE. Choose the model with the lowest score. That score estimates error on fresh pages for the fit you have. Expected test MSE also averages over fits on fresh training sets.
+      For each fit, average its squared errors on the held-out pages to get its validation MSE. This estimates how well the fit you have predicts fresh pages, so prefer the lowest score. It compares total errors without estimating each part of the decomposition. Expected test MSE also averages over fresh training sets.
     worked: |
       The sketch compared a straight model with one flexible model, each fitted on two training sets. Now compare three models: a straight line, a smooth curve and a curve that can bend more sharply. We've made up the numbers to show how the parts add at one page size. As in the first example, noise variance is 1 for every model. All entries are in squared milliseconds.
 
