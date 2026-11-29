@@ -78,7 +78,7 @@ knowledge_points:
     explain: |-
       ### Each feature gives one route
 
-      Now follow changes from the features to the scores. Call this score stage $f$ and its Jacobian $J_f$. The program uses $s=uv$ to estimate reading time and $t=v+w$ to estimate quiz time. In the picture, follow $x$ to $s$ through each feature. The dashed route gives zero because $w$ does not depend on $x$ and $s$ does not depend on $w$.
+      Now follow changes from the features to the scores. From inputs $x,y$, the feature stage $g$ produces $u=x+y$, $v=x^2$ and $w=2y$. Call the score stage $f$ and its Jacobian $J_f$. The program uses $s=uv$ to estimate reading time and $t=v+w$ to estimate quiz time. In the picture, follow $x$ to $s$ through each feature. The dashed route gives zero because $w$ does not depend on $x$ and $s$ does not depend on $w$.
 
       For the route through $u$, the $x$ column of $J_g$ gives the rate from $x$ to $u$, and the $s$ row of $J_f$ gives the rate from $u$ to $s$. Multiply those two rates and add the products for all routes.
 
