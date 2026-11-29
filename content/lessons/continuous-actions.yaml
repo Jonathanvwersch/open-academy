@@ -328,7 +328,7 @@ knowledge_points:
       4. **Update $\theta_\sigma$ for $a=4.5$.** Adding the negative step narrows the policy.
          $$\theta_{\sigma,\text{new}}=0+0.1\times2\times(-0.75)=-0.15,\qquad\sigma_{\text{new}}=e^{-0.15}\approx0.86.$$
 
-      Here is a plain Python function that computes both updates in one step. The variable `return_diff` holds $G-b$.
+      Here is a plain Python function that updates a direct mean parameter `mu` (the single-state case where $\nabla_{\theta_\mu}\mu=1$) and `log_std` in one step. The variable `return_diff` holds $G-b$.
 
       ```python
       import math
