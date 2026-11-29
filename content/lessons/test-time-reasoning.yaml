@@ -3,6 +3,8 @@ version: 1
 objective: |
   **Goal:** explain how a model writes intermediate steps, tally the final answers from several attempts, and decide how to spend a fixed generation budget when a checker is available.
 recap:
+  - concept: prompting
+    text: "Prompting steers a pretrained language model through carefully structured instructions and examples in its input context without changing model weights."
   - concept: rl-verifiable-rewards
     text: "A program can check a reply by extracting its final answer and comparing it with a reference, or by running tests on code. During reinforcement learning, the result can serve as a reward."
 where_this_fits: |

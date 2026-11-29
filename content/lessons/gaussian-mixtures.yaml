@@ -2,6 +2,8 @@ concept: gaussian-mixtures
 version: 3
 objective: "**Goal:** Calculate mixture densities and component probabilities, and implement a round of expectation–maximisation for one-dimensional data."
 recap:
+  - concept: k-means
+    text: "k-means partitions data into $k$ clusters by alternating hard assignments to the nearest centroid with recomputing each centroid as the mean of its assigned points."
   - concept: gaussian-distribution
     text: A Gaussian density is a bell curve whose mean gives its centre and whose standard deviation gives its spread.
   - concept: maximum-likelihood

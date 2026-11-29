@@ -3,6 +3,8 @@ version: 1
 objective: |
   **Goal:** Explain how a fixed log can mislead Q-learning, choose actions supported by the log, and estimate the return of a new policy in a one-decision task.
 recap:
+  - concept: imitation-learning
+    text: "Imitation learning trains a policy from a fixed dataset of expert demonstrations, where small action errors can compound into states the training data never covered."
   - concept: q-learning
     text: "A Q-learning target adds the reward we just saw to the discounted highest action value at the next state."
 where_this_fits: |

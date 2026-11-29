@@ -3,6 +3,8 @@ version: 1
 objective: |
   **Goal:** recognise convex functions, use the fact that a zero slope on a convex function is its lowest point, and find a constrained minimum with Lagrange multipliers, for both equality and inequality constraints.
 recap:
+  - concept: taylor-approximation
+    text: "A first-order Taylor expansion approximates a smooth function near $x_0$ by its tangent line $f(x_0) + f'(x_0)(x - x_0)$, and a second-order expansion adds the curvature term $\frac{1}{2}f''(x_0)(x - x_0)^2$."
   - concept: gradients
     text: "The gradient $\\nabla f$ lists one partial derivative per input and points steepest uphill. The slope in a unit direction $\\mathbf u$ is $\\nabla f\\cdot\\mathbf u$, which is $0$ at right angles to a nonzero gradient. At a minimum the gradient is zero."
 where_this_fits: |-

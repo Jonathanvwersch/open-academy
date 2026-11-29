@@ -3,6 +3,8 @@ version: 1
 objective: |
   **Goal:** centre a data table, build its covariance matrix, find its principal components as eigenvectors, project examples onto the leading components and reconstruct them, and use the proportion of variance explained to choose how many components to keep.
 recap:
+  - concept: covariance
+    text: "Covariance measures how two centred features vary together, and the covariance matrix collects all pairwise covariances along with each feature's variance on the diagonal."
   - concept: eigen-svd
     text: "An eigenvector of a square matrix $A$ is a nonzero vector $v$ with $Av=\\lambda v$, and $\\lambda$ is its eigenvalue. For any matrix $B$, the matrix $B^\\top B$ is symmetric and always has a full set of perpendicular unit eigenvectors."
 where_this_fits: |
@@ -358,4 +360,4 @@ summary: |
   - Keeping $k$ components gives scores $z=V_k^\top c$ and the rebuild $\hat x=\bar x+\sum_{m=1}^{k}z_mv_m$. Its squared error, summed over examples and divided by $n-1$, is $\lambda_{k+1}+\dots+\lambda_p$.
   - The proportion of variance explained by component $m$ is $\lambda_m/(\lambda_1+\dots+\lambda_p)$. A scree plot of these values helps choose $k$, and features in different units are usually standardised first.
 
-  **Next:** PCA compresses data with straight directions chosen from the features alone. Gaussian mixtures, a later lesson, also look for structure in data with no answer column. They describe the data as a few groups of nearby points, called clusters, each with its own mean and covariance matrix.
+  **Next:** PCA compresses data with straight directions chosen from the features alone. Soft clustering, a later lesson, also look for structure in data with no answer column. They describe the data as a few groups of nearby points, called clusters, each with its own mean and covariance matrix.

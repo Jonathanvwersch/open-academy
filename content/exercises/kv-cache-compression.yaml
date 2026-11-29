@@ -538,7 +538,7 @@ exercises:
     role: "core"
     difficulty: 3
     est_minutes: 3
-    prompt: "What does grouped-query attention change about the stored heads? How does quantisation save space while allowing attention to recover approximate keys and values? How does StreamingLLM's retention rule limit what attention can read from the cache?"
+    prompt: "What does grouped-query attention change about the stored heads? How does quantisation save space while allowing attention to recover approximate keys and values? Which tokens does StreamingLLM's retention rule keep, and how does that limit what attention can read from the cache?"
     rubric:
       - id: "point-1"
         criterion: "Explain that query heads in a group share one stored key-value head."

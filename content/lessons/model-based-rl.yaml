@@ -3,6 +3,8 @@ version: 1
 objective: |
   **Goal:** use a model to predict outcomes, trace how Dyna-Q learns from real actions and predictions, and explain what happens when a prediction is wrong.
 recap:
+  - concept: dynamic-programming
+    text: "Dynamic programming computes exact value functions and optimal policies when the transition probabilities and rewards are known, via Bellman backups in policy and value iteration."
   - concept: q-learning
     text: Q-learning updates one Q-table entry for the current state and chosen action. Move it toward the reward plus the discounted best action value in the next state. If the episode ends, use only the reward.
 where_this_fits: |

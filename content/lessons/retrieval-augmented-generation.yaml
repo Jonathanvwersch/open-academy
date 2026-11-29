@@ -3,6 +3,8 @@ version: 1
 objective: |
   **Goal:** retrieve passages for a question, give them to a language model in its prompt, and find where the system went wrong when its answer lacks support.
 recap:
+  - concept: prompting
+    text: "Prompting guides a pretrained language model with instructions, context, and examples in the input window without updating its weights."
   - concept: embeddings
     text: A token embedding represents a token as a vector. You can stack one vector per token to represent a sentence as a grid of numbers.
 where_this_fits: |

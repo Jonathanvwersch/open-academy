@@ -3,6 +3,8 @@ version: 1
 objective: |
   **Goal:** use scores and distances to explain how a linear SVM chooses a boundary, and calculate how a soft margin trades width against training violations.
 recap:
+  - concept: convex-optimization
+    text: "A convex objective over a convex feasible set has no poor local minima, and Lagrange multipliers turn inequality constraints into a dual optimization problem with complementary slackness."
   - concept: logistic-regression
     text: "A classifier can start with a score that multiplies each input by its weight, adds the products, and adds a bias. Logistic regression turns that score into a probability with the sigmoid."
 where_this_fits: |
@@ -10,7 +12,7 @@ where_this_fits: |
 
   A **support vector machine** (SVM) is a classifier that learns a decision boundary by aiming for a wide gap between two classes. We call the boundary linear if it divides a two-feature plot with a straight line. The predicted class changes across that line.
 
-  Both logistic regression and a linear SVM can use a straight line. The SVM's training rule explicitly rewards a line with more room around it, so an example farther from the line can change more before its prediction flips. If the two classes overlap in the plot, the SVM can still train by counting examples that fall inside the gap toward its loss.
+  Both logistic regression and a linear SVM can use a straight line. The SVM's training rule explicitly rewards a line with more room around it, so an example farther from the line can change more before its prediction flips. If the two classes overlap in the plot, the SVM can still train by penalising examples that fall inside the gap or on the wrong side in proportion to their shortfall.
 knowledge_points:
   - id: svm-score-distance
     key_prereqs: [logistic-regression, vectors]

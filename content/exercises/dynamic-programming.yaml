@@ -340,7 +340,7 @@ exercises:
     role: review
     difficulty: 2
     est_minutes: 2
-    prompt: A moderation service changes the action it takes on uncertain cases but keeps its environment model unchanged. Why reevaluate the policy?
+    prompt: A moderation service changes the action it takes on uncertain cases but keeps its transition model unchanged. Why reevaluate the policy?
     options:
       - id: a
         text: The new choices can change the sequence of rewards the service will collect.
