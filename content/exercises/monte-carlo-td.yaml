@@ -546,7 +546,7 @@ exercises:
     prompt: "Which statement accurately compares the targets used by Monte Carlo prediction and TD(0) prediction?"
     options:
       - id: a
-        text: Monte Carlo uses an unbiased full return with higher noise from many random steps; TD(0) uses a bootstrapped target with lower noise that is biased whenever $V(s_{t+1}) \neq V^\pi(s_{t+1})$.
+        text: Monte Carlo uses an unbiased full return that typically has higher noise from many random steps; TD(0) uses a bootstrapped target that typically has lower noise and is generally biased while $V(s_{t+1})$ is inaccurate.
         correct: true
         feedback: "That is the core bias-noise trade-off between MC's complete return $G_t$ and TD(0)'s one-step target $r_{t+1} + \\gamma V(s_{t+1})$."
       - id: b
