@@ -673,21 +673,21 @@ exercises:
     role: "recall"
     difficulty: 1
     est_minutes: 0.5
-    prompt: "In a two-player zero-sum game, Red moves, then Blue replies, and Red has the next turn at the search leaf. The leaf estimate favors Red. During backup, how does the sign of the score recorded for Red's move compare with the sign for Blue's reply?"
-    solution: "Red's move gets a positive score because the estimate favors Red. Blue's reply gets a negative score because the same estimate disfavors Blue."
+    prompt: "In AlphaZero's search, a move had a high prior, the network's initial probability for it. The first trial through that move ends in a loss for the player who made it. How does backup record the loss for that move?"
+    solution: "Backup lowers the move's mean value from zero to minus one because this is its first visit and the mover lost. The prior stays the same."
     options:
       - id: "a"
-        text: "Both scores are positive."
+        text: "It lowers the move's prior and leaves its mean value unchanged."
         correct: false
-        feedback: "A result that favors Red has a negative score for Blue."
+        feedback: "Expansion sets the prior from the network's move probabilities. Backup adds the loss to the move's recorded results."
       - id: "b"
-        text: "Red's score is positive and Blue's is negative."
+        text: "It lowers the move's mean value and leaves its prior unchanged."
         correct: true
-        feedback: "Each edge records the score from the viewpoint of its mover."
+        feedback: "The mean summarizes trial results from the viewpoint of the player who made the move."
       - id: "c"
-        text: "Red's score is negative and Blue's is positive."
+        text: "It lowers the move's exploration bonus and leaves its mean value unchanged."
         correct: false
-        feedback: "Blue's reply leads into the leaf, but the estimate is favorable for Red."
+        feedback: "Selection computes the exploration bonus from the prior and visit counts. Backup records the loss in the mean."
     knowledge_point: "mcts-back-up"
   - id: "mcts-recall-backup-formula"
     type: "expression"
