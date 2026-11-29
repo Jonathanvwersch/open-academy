@@ -12,6 +12,8 @@ def main():
     parser.add_argument("--implementation", type=Path, default=ROOT / "work" / "model.py")
     parser.add_argument("--seed", type=int, default=7)
     args = parser.parse_args()
+    if args.seed < 0:
+        parser.error("--seed must be a non-negative integer")
     os.environ.update(OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1", VECLIB_MAXIMUM_THREADS="1",
                       BLIS_NUM_THREADS="1")
     import numpy as np

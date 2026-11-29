@@ -4,6 +4,14 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { expect, test } from 'vitest';
 
+test('character transformer runner rejects a negative seed', () => {
+  const process = spawnSync('python3', ['labs/char-transformer/run.py', '--seed', '-1'], {
+    encoding: 'utf8',
+  });
+  expect(process.status).toBe(2);
+  expect(process.stderr).toContain('--seed must be a non-negative integer');
+});
+
 for (const variant of ['solution', 'starter', 'buggy'] as const) {
   test(`character transformer verifier: ${variant}`, () => {
     const directory = mkdtempSync(join(tmpdir(), 'academy-char-'));
