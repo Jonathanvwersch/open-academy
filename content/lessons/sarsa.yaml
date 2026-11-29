@@ -3,6 +3,8 @@ version: 1
 objective: |
   **Goal:** compute a SARSA update, explain how it accounts for the actions the agent will take, and carry those actions through a training loop.
 recap:
+  - concept: monte-carlo-td
+    text: "Monte Carlo prediction uses the full return after an episode. TD(0) updates after one transition, using the observed reward plus the discounted estimate of the next state's value."
   - concept: q-learning
     text: "Q-learning moves one action value toward a target: the observed reward plus the discounted largest action value in the next state. The target is just the reward if the episode ends."
 where_this_fits: |

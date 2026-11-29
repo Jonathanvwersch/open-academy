@@ -215,9 +215,32 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, math, implementation],
       prereqs: [{ id: value-functions }],
+      encompassings:
+        [
+          { id: value-functions, weight: 0.14 },
+          { id: policies-returns, weight: 0.1 },
+          { id: probability-basics, weight: 0.04 },
+        ],
       objectives:
-        [{ text: "Compare a Monte Carlo return update with a TD(0) update", dimension: math }],
-      status: stub,
+        [
+          {
+            text: "Estimate state values from complete episodes using first-visit, every-visit, and incremental Monte Carlo updates",
+            dimension: math,
+          },
+          {
+            text: "Compute a one-step TD(0) target, TD error, and value update from a single transition",
+            dimension: math,
+          },
+          {
+            text: "Compare Monte Carlo and TD(0) prediction on online updates, bootstrapping, bias, and episodic versus continuing tasks",
+            dimension: conceptual,
+          },
+          {
+            text: "Implement tabular Monte Carlo and TD(0) value updates in plain Python",
+            dimension: implementation,
+          },
+        ],
+      status: authored,
     }
   - {
       id: sarsa,
