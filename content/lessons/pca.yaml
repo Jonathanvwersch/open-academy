@@ -281,7 +281,7 @@ knowledge_points:
 
       The **proportion of variance explained** (PVE) by component $m$ is its share of that total:
       $$\text{PVE}_m=\frac{\lambda_m}{\lambda_1+\dots+\lambda_p}$$
-      The PVEs of all $p$ components add up to $1$. The cumulative PVE of the first $k$ components is $\text{PVE}_1+\dots+\text{PVE}_k$, and $1$ minus it is the fraction of variance the rebuild loses.
+      If every row is the same, the total is $0$ and PVE is undefined. Otherwise the PVEs of all $p$ components add up to $1$. The cumulative PVE of the first $k$ components is $\text{PVE}_1+\dots+\text{PVE}_k$, and $1$ minus it is the fraction of variance the rebuild loses.
 
       ### Choosing $k$
 
