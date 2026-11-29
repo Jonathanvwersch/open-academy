@@ -1907,3 +1907,33 @@ terms:
   - \bn[–-]step targets?\b
   introduced_by:
   - actor-critic
+- id: quadratic-form
+  label: quadratic form
+  match:
+  - \bquadratic forms?\b
+  introduced_by:
+  - positive-definite
+- id: positive-definiteness
+  label: positive definiteness
+  match:
+  - \bpositive[ -]definite(?:ness)?\b
+  introduced_by:
+  - positive-definite
+- id: positive-semidefiniteness
+  label: positive semidefiniteness
+  match:
+  - \bpositive[ -]semidefinite(?:ness)?\b
+  introduced_by:
+  - positive-definite
+- id: spectral-theorem
+  label: spectral theorem
+  match:
+  - \bspectral theorem\b
+  introduced_by:
+  - positive-definite
+- id: cholesky
+  label: Cholesky factorization
+  match:
+  - \bCholesky\b
+  introduced_by:
+  - positive-definite

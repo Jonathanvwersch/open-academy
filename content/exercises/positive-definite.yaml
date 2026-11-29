@@ -1,0 +1,633 @@
+concept: positive-definite
+exercises:
+  - id: pd-form-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    prompt: "A real symmetric matrix is positive definite. What must be true of its quadratic form?"
+    options:
+      - {
+          id: every-positive,
+          text: "It is positive for every nonzero real input vector.",
+          correct: true,
+          feedback: "Every nonzero input must score above zero.",
+        }
+      - {
+          id: zero-score,
+          text: "It can be zero for some nonzero real input vector.",
+          correct: false,
+          feedback: "The positive semidefinite test allows a nonzero input to score zero.",
+        }
+      - {
+          id: negative-score,
+          text: "It can be negative for some nonzero real input vector.",
+          correct: false,
+          feedback: "Even one negative score rules out positive definiteness.",
+        }
+    solution: "Positive definiteness requires a strictly positive score for every nonzero input. The zero vector itself has score zero."
+  - id: pd-form-self
+    dimension: conceptual
+    type: mc
+    role: practice
+    lesson_only: true
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    prompt: "In the worked example, why did we try weight changes of $1$ and $-1$ after finding that the score was a square?"
+    options:
+      - {
+          id: zero-witness,
+          text: "To see whether nonzero weights can give a score of zero.",
+          correct: true,
+        }
+      - {
+          id: negative-witness,
+          text: "To see whether a negative weight can make the square negative.",
+          correct: false,
+          feedback: "The square of any real sum is nonnegative, including when a weight is negative.",
+        }
+      - {
+          id: verify-symmetry,
+          text: "To see whether opposite weights make the matrix symmetric.",
+          correct: false,
+          feedback: "Symmetry compares the entries of the matrix with its transpose. The choice of weights leaves those entries unchanged.",
+        }
+    solution: "The square shows the score is nonnegative for every input. The two opposite nonzero weights give a score of zero, which rules out strict positivity."
+  - id: pd-form-compute
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    params:
+      a: { min: 2, max: 6 }
+    answer_expr: "4 * a - 2"
+    tolerance: { abs: 0 }
+    prompt: |
+      The real symmetric matrix $A=\begin{bmatrix}{{= a}}&-1\\-1&2\end{bmatrix}$ scores a pair of feature weights. What is its quadratic form at the column vector with weights $2$ and $1$, in that order?
+    common_wrong:
+      - {
+          answer_expr: "4 * a + 2",
+          category: math_error,
+          feedback: "This uses just the diagonal entries. The two off-diagonal entries each contribute $-2$ to the score.",
+        }
+    solution: "The matrix times the input column gives entries ${{= 2 * a - 1}}$ and $0$. Dotting that output with the input gives ${{= 4 * a - 2}}$."
+  - id: pd-form-axis-error
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: "A teammate checks the quadratic form of a real symmetric two-by-two matrix on the column vectors with entries $(1,0)$ and $(0,1)$. Both scores are positive. What does this check establish?"
+    options:
+      - { id: diagonal, text: "Both diagonal entries are positive.", correct: true }
+      - {
+          id: semidefinite,
+          text: "The matrix is positive semidefinite.",
+          correct: false,
+          feedback: "An input with both entries nonzero can give a negative score because the off-diagonal entries contribute.",
+        }
+      - {
+          id: mixed-signs,
+          text: "Inputs with two nonzero entries have positive scores.",
+          correct: false,
+          feedback: "Neither axis input tests the contribution from multiplying the two input entries together.",
+        }
+    solution: "With a single unit entry in the input, the quadratic form picks out the matching diagonal entry. Scores for other directions still need to be accounted for."
+  - id: pd-form-witness
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 1
+    prompt: |
+      A search model uses a real symmetric matrix $A$ to score changes in two feature weights. The column vector $v$ with entries $2$ and $-1$ is an eigenvector of $A$ with eigenvalue $-2$. What is the quadratic form score on $v$?
+    answer: -10
+    tolerance: { abs: 0 }
+    solution: "Multiplying the input entries by the eigenvalue $-2$ gives output entries $-4$ and $2$. The dot product gives $2(-4)+(-1)(2)=-10$, a negative score that rules out positive semidefiniteness."
+  - id: pd-eigen-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    prompt: "The eigenvalues of a real symmetric matrix are $0$, $2$ and $4$. Which tests for positive definiteness and positive semidefiniteness does it pass?"
+    options:
+      - {
+          id: semidefinite,
+          text: "It passes just the positive semidefinite test.",
+          correct: true,
+          feedback: "All three eigenvalues are nonnegative, and one of them is zero.",
+        }
+      - {
+          id: definite,
+          text: "It passes both positivity tests.",
+          correct: false,
+          feedback: "The zero eigenvalue gives a nonzero direction with score zero.",
+        }
+      - {
+          id: neither,
+          text: "It fails both positivity tests.",
+          correct: false,
+          feedback: "A zero eigenvalue is allowed for positive semidefiniteness.",
+        }
+    solution: "All eigenvalues are nonnegative. The zero eigenvalue rules out positive definiteness."
+  - id: pd-eigen-self
+    dimension: conceptual
+    type: mc
+    role: practice
+    lesson_only: true
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    prompt: "In the worked example, why could we use the same two weight directions after increasing both diagonal entries by one?"
+    options:
+      - {
+          id: add-input,
+          text: "The change adds the input itself to each old output.",
+          correct: true,
+        }
+      - {
+          id: fixed-output,
+          text: "The change leaves each old output exactly where it was.",
+          correct: false,
+          feedback: "Both outputs change because each row adds the corresponding input entry.",
+        }
+      - {
+          id: common-directions,
+          text: "All symmetric matrices share the same eigenvector directions.",
+          correct: false,
+          feedback: "Symmetry gives perpendicular basis directions, and their orientation can depend on the matrix.",
+        }
+    solution: "Each old output is already a multiple of its input. Adding the input to that output keeps it on the same line and increases the multiplier by one."
+  - id: pd-eigen-smallest
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    params:
+      d: { min: 5, max: 8 }
+    answer_expr: "d - 2"
+    tolerance: { abs: 0 }
+    prompt: |
+      A two-feature model uses the real symmetric matrix $A=\begin{bmatrix}{{= d}}&2\\2&{{= d}}\end{bmatrix}$. What is the smallest eigenvalue of $A$?
+    common_wrong:
+      - {
+          answer_expr: "d + 2",
+          category: incorrect_reasoning,
+          feedback: "This is the multiplier along the equal-weights line. Opposite weights give the smaller multiplier.",
+        }
+    solution: "Equal weights give eigenvalue ${{= d + 2}}$, while opposite weights give eigenvalue ${{= d - 2}}$. Any eigenvector is a combination of those directions, and its multiplier must agree with any direction it uses, so ${{= d - 2}}$ is the smallest eigenvalue."
+  - id: pd-eigen-classify
+    dimension: math
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |
+      A feature scoring system uses the real symmetric matrix $A=\begin{bmatrix}1&2\\2&1\end{bmatrix}$. How should you classify $A$?
+    options:
+      - { id: neither, text: "Neither positive definite nor positive semidefinite.", correct: true }
+      - {
+          id: definite,
+          text: "Both positive definite and positive semidefinite.",
+          correct: false,
+          feedback: "Positive matrix entries can produce a negative eigenvalue. Check the direction with opposite feature weights.",
+        }
+      - {
+          id: semidefinite,
+          text: "It passes just the positive semidefinite test.",
+          correct: false,
+          feedback: "Semidefiniteness allows zero eigenvalues, but the eigenvalue along the opposite-weights line is negative.",
+        }
+    solution: "The equal-weights direction has eigenvalue $3$ and the opposite-weights direction has eigenvalue $-1$. The negative eigenvalue rules out both properties."
+  - id: pd-eigen-similarity
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 1
+    prompt: |
+      A document search system uses a real symmetric matrix $S$ to score changes in three document weights. The column vector $v$ with entries $(1,1,-1)$ is an eigenvector of $S$ with eigenvalue $0$. The other two eigenvalues are positive. What does this tell you about the quadratic form of $S$?
+    options:
+      - {
+          id: cancellation,
+          text: "The score for $v$ is zero, and every change scores at least zero.",
+          correct: true,
+        }
+      - {
+          id: positive,
+          text: "The score for $v$ is positive, and every nonzero change scores above zero.",
+          correct: false,
+          feedback: "The zero eigenvalue sends $v$ to zero. Its dot product score is zero too.",
+        }
+      - {
+          id: negative,
+          text: "The score for $v$ is zero, and some changes score below zero.",
+          correct: false,
+          feedback: "All eigenvalues are nonnegative, so all the weighted squares in the score are nonnegative.",
+        }
+    solution: "The output for $v$ is zero, which gives a zero score. The eigenvalues are all nonnegative, so no input gives a negative score."
+  - id: pd-factor-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    prompt: "A real symmetric positive definite matrix $A$ has lower-triangular Cholesky factor $L$. How do you recover $A$ from $L$?"
+    options:
+      - {
+          id: lower-first,
+          text: "Multiply $L$ by its transpose, in that order.",
+          correct: true,
+          feedback: "The transpose is the factor on the right.",
+        }
+      - {
+          id: upper-first,
+          text: "Multiply the transpose of $L$ by $L$, in that order.",
+          correct: false,
+          feedback: "The transpose appears on the right of the lower-triangular Cholesky factor.",
+        }
+      - {
+          id: square,
+          text: "Multiply $L$ by itself.",
+          correct: false,
+          feedback: "The second factor uses the rows of $L$ as its columns.",
+        }
+    solution: 'A lower-triangular Cholesky factor satisfies $A=LL^\top$. In general, changing the order changes the matrix product.'
+  - id: pd-factor-self
+    dimension: conceptual
+    type: mc
+    role: practice
+    lesson_only: true
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    prompt: "In the worked example, why did we subtract the square of the factor's lower left entry, $2$, from the original matrix's lower right entry, $5$?"
+    options:
+      - {
+          id: contribution,
+          text: "The product's lower right entry includes both squared entries from the factor's last row.",
+          correct: true,
+        }
+      - {
+          id: wrong-row,
+          text: "The product's lower right entry includes the squared entries from the factor's first row.",
+          correct: false,
+          feedback: "The lower right entry uses the last row of the factor dotted with itself.",
+        }
+      - {
+          id: symmetry,
+          text: "The subtraction makes the product's off-diagonal entries match.",
+          correct: false,
+          feedback: "The off-diagonal entries already match because each is the dot product of the same two rows, in opposite orders.",
+        }
+    solution: "The factor's second row gives $5=2^2+s^2$, where $s$ is the factor's lower right entry. Subtracting $2^2$ leaves $s^2$."
+  - id: pd-factor-last
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    params:
+      b: { min: 10, max: 37 }
+    constraints: ["b == 10 or b == 26 or b == 37"]
+    answer_expr: "sqrt(b - 1)"
+    tolerance: { abs: 0 }
+    prompt: |
+      A feature scoring routine uses the real symmetric positive definite matrix $A=\begin{bmatrix}4&2\\2&{{= b}}\end{bmatrix}$. What is the lower right entry of its lower-triangular Cholesky factor?
+    solution: "The first diagonal entry is $2$, and the lower left entry is $2/2=1$. The last entry is the positive square root of ${{= b}}-1$, which is ${{= sqrt(b - 1)}}$."
+  - id: pd-factor-rebuild
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 1
+    prompt: |
+      A feature scoring routine stores the lower-triangular Cholesky factor $L=\begin{bmatrix}3&0\\-2&1\end{bmatrix}$ for a real matrix $A$. What is the entry in row 2, column 1 of $A$?
+    answer: -6
+    tolerance: { abs: 0 }
+    solution: 'For $A=LL^\top$, dot row 2 of $L$ with row 1 of $L$. This gives $(-2)(3)+(1)(0)=-6$.'
+  - id: pd-factor-zero
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 1
+    prompt: |
+      A scoring app requires a real symmetric matrix $A$ to have a lower-triangular Cholesky factor with a strictly positive diagonal. For the nonzero column vector $v$ with entries $(1,-1)$, the output $Av$ is the zero vector. What can the app conclude?
+    options:
+      - {
+          id: fails,
+          text: "The factor is impossible because $A$ has a zero eigenvalue.",
+          correct: true,
+        }
+      - {
+          id: semidefinite,
+          text: "The factor exists because semidefiniteness permits a zero output.",
+          correct: false,
+          feedback: "Even if $A$ is positive semidefinite, a zero eigenvalue rules out the positive-diagonal factor.",
+        }
+      - {
+          id: negative,
+          text: "The factor is impossible because $A$ has a negative eigenvalue.",
+          correct: false,
+          feedback: "The multiplier of $v$ in this output is zero. The information given does not establish a negative eigenvalue.",
+        }
+    solution: "Since $v$ is nonzero and the output is zero, $v$ has eigenvalue $0$. Multiplying by the required triangular factor and its transpose can only send the zero vector to zero, so this factor is impossible."
+  - id: pd-review-symmetry
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    prompt: |
+      A real matrix $A=\begin{bmatrix}2&-1&0\\-1&0&4\\0&4&-3\end{bmatrix}$ stores weights for interactions among three features. Is $A$ symmetric?
+    options:
+      - {
+          id: matches,
+          text: "Yes, each entry matches its partner across the main diagonal.",
+          correct: true,
+        }
+      - {
+          id: diagonals,
+          text: "No, the entries on the main diagonal differ from one another.",
+          correct: false,
+          feedback: "Transposing leaves each diagonal entry where it is, so they may differ.",
+        }
+      - {
+          id: negative,
+          text: "No, some entries are negative while others are positive.",
+          correct: false,
+          feedback: "The signs of different pairs can differ. Each matching pair needs equal entries.",
+        }
+    solution: "The entries at positions across the diagonal match in all three pairs. Therefore $A$ equals its transpose."
+  - id: pd-review-zero-input
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 0.5
+    prompt: "A reviewer sees that a real symmetric matrix gives a quadratic form score of zero on the zero vector. What does this observation say about whether the matrix is positive definite?"
+    options:
+      - { id: inconclusive, text: "It leaves positive definiteness undecided.", correct: true }
+      - {
+          id: strict,
+          text: "It rules out positive definiteness.",
+          correct: false,
+          feedback: "Strict positivity applies to nonzero inputs. The zero vector is excluded from that test.",
+        }
+      - {
+          id: psd,
+          text: "It proves positive definiteness.",
+          correct: false,
+          feedback: "A score at one input cannot establish the scores for all nonzero inputs.",
+        }
+    solution: "A matrix sends the zero vector to zero, so the quadratic form is zero there. Positive definiteness depends on the scores of nonzero inputs."
+  - id: pd-review-form-value
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    prompt: |
+      A real symmetric feature scoring matrix is $A=\begin{bmatrix}3&1\\1&2\end{bmatrix}$. What is its quadratic form at the column vector with feature weights $1$ and $-2$, in that order?
+    answer: 7
+    tolerance: { abs: 0 }
+    solution: "The output column has entries $1$ and $-3$. Dotting it with the input gives $(1)(1)+(-2)(-3)=7$."
+  - id: pd-review-factor-diagonal
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 1
+    prompt: |
+      A feature scoring routine uses the real symmetric positive definite matrix $A=\begin{bmatrix}16&-8\\-8&5\end{bmatrix}$. What is the lower right entry of its lower-triangular Cholesky factor?
+    answer: 1
+    tolerance: { abs: 0 }
+    solution: 'The first diagonal entry is $4$, and the lower left entry is $-8/4=-2$. The lower right entry is $\sqrt{5-(-2)^2}=1$.'
+  - id: pd-recall-form-define
+    knowledge_point: pd-score-input
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, state the quadratic form tests that define positive definiteness and positive semidefiniteness for a real symmetric matrix."
+    rubric:
+      - {
+          id: definite,
+          criterion: "State that positive definiteness requires a strictly positive score for every nonzero real input vector.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: semidefinite,
+          criterion: "State that positive semidefiniteness requires a nonnegative score for every real input vector.",
+          weight: 1,
+          required: true,
+        }
+    exemplar: "A real symmetric matrix is positive definite if its quadratic form is strictly positive on every nonzero real input vector. It is positive semidefinite if the form is nonnegative on every real input vector."
+    solution: "The two tests differ in whether a nonzero input can have score zero. Strict positivity rules this out."
+  - id: pd-recall-form-distinguish
+    knowledge_point: pd-score-input
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    prompt: "Which property of a real square matrix can be decided by comparing its entries in pairs across the main diagonal?"
+    options:
+      - { id: symmetric, text: "Whether it is symmetric.", correct: true }
+      - {
+          id: definite,
+          text: "Whether it is positive definite.",
+          correct: false,
+          feedback: "A symmetric matrix still needs a strictly positive score on every nonzero input to be positive definite.",
+        }
+      - {
+          id: semidefinite,
+          text: "Whether it is positive semidefinite.",
+          correct: false,
+          feedback: "A symmetric matrix can still give negative scores, which rule out positive semidefiniteness.",
+        }
+    solution: "Symmetry means the entries are unchanged when the rows and columns are swapped. Comparing across the main diagonal tests exactly that."
+  - id: pd-recall-form-order
+    knowledge_point: pd-score-input
+    dimension: math
+    type: text
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |
+      A real symmetric matrix is $A$, and $x$ is a real input column vector of matching size. Complete $x^\top\,\underline{\phantom{AB}}$ to give the quadratic form. Enter only the missing factors using * for multiplication.
+    accept: ["A*x", "Ax", "A x", "(A*x)", "(Ax)", "A·x", "A×x"]
+    regex: '^\s*(?:A\s*(?:\*|·|×)?\s*x|\(\s*A\s*(?:\*|·|×)?\s*x\s*\))\s*$'
+    solution: 'The missing factors are $Ax$. This gives the column output, which is dotted with the input row $x^\top$.'
+  - id: pd-recall-eigen-define
+    knowledge_point: pd-check-eigenvalues
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, state the two eigenvalue tests for positive definiteness and positive semidefiniteness of a real symmetric matrix."
+    rubric:
+      - {
+          id: definite,
+          criterion: "State that positive definiteness holds exactly when every eigenvalue is positive.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: semidefinite,
+          criterion: "State that positive semidefiniteness holds exactly when every eigenvalue is nonnegative.",
+          weight: 1,
+          required: true,
+        }
+    exemplar: "The matrix is positive definite exactly when all eigenvalues are positive. It is positive semidefinite exactly when all eigenvalues are nonnegative."
+    solution: "The score is a sum of squares weighted by the eigenvalues. A single direction in the eigenvector basis isolates its eigenvalue."
+  - id: pd-recall-eigen-distinguish
+    knowledge_point: pd-check-eigenvalues
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    prompt: "Which quantity equals the quadratic form score on a length-one eigenvector of a real symmetric matrix?"
+    options:
+      - { id: eigenvalue, text: "The eigenvalue for that eigenvector.", correct: true }
+      - {
+          id: length,
+          text: "The length of its matrix output.",
+          correct: false,
+          feedback: "Length is always nonnegative. The quadratic form score can carry the eigenvalue's negative sign.",
+        }
+      - {
+          id: entry,
+          text: "The first diagonal entry of the matrix.",
+          correct: false,
+          feedback: "The first diagonal entry is the score for the first coordinate axis, which can be different from this eigenvector's line.",
+        }
+    solution: "The output is the eigenvalue times the input. The dot product of the input with itself is one, so the eigenvalue is the score."
+  - id: pd-recall-eigen-weight
+    knowledge_point: pd-check-eigenvalues
+    dimension: math
+    type: text
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |
+      For a real symmetric matrix $A$, a real input vector $x$ has coefficient $c$ along a length-one eigenvector with eigenvalue $m$ in a perpendicular eigenvector basis. That direction contributes $m$ times a function of $c$ to the quadratic form $x^\top Ax$. What factor multiplies $m$? Use ^ for powers or * for multiplication.
+    accept: ["c^2", "c*c", "(c)^2", "(c*c)", "c**2", "c squared", "(c^2)", "(c**2)"]
+    regex: '^\s*(?:c\s*(?:(?:\^|\*\*)\s*2|²|(?:\*|·|×)\s*c)|\(\s*c\s*(?:(?:\^|\*\*)\s*2|²|(?:\*|·|×)\s*c)\s*\)|\(\s*c\s*\)\s*(?:\^|\*\*)\s*2)\s*$'
+    solution: "The multiplier is $c^2$. Each basis direction contributes one factor of $c$ from the input and another from the matrix output."
+  - id: pd-recall-factor-define
+    knowledge_point: pd-find-factor
+    dimension: conceptual
+    type: explain
+    role: recall
+    difficulty: 1
+    est_minutes: 1
+    prompt: "For a real symmetric positive definite matrix $A$, state the equation its Cholesky factor $L$ satisfies and describe what $L$ looks like."
+    rubric:
+      - {
+          id: equation,
+          criterion: "Write that $A$ equals $L$ times the transpose of $L$, in that order.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: shape,
+          criterion: "Describe $L$ as having zeros above the main diagonal and strictly positive diagonal entries.",
+          weight: 1,
+          required: true,
+        }
+    exemplar: 'The equation is $A=LL^\top$. The factor $L$ is lower-triangular, with zeros above the main diagonal and strictly positive diagonal entries.'
+    solution: "The lower-triangular factor comes first, with its transpose second. The diagonal entries of the factor are all positive."
+  - id: pd-recall-factor-distinguish
+    knowledge_point: pd-find-factor
+    dimension: conceptual
+    type: mc
+    role: recall
+    difficulty: 1
+    target_seconds: 30
+    est_minutes: 0.5
+    prompt: "Which description guarantees that a real symmetric matrix has a Cholesky factor with a strictly positive diagonal?"
+    options:
+      - { id: definite, text: "It is positive definite.", correct: true }
+      - {
+          id: semidefinite,
+          text: "It passes just the positive semidefinite test.",
+          correct: false,
+          feedback: "A positive semidefinite matrix can have a zero eigenvalue, which would rule out a factor with a positive diagonal.",
+        }
+      - {
+          id: diagonal,
+          text: "It has positive diagonal entries.",
+          correct: false,
+          feedback: "Positive diagonals check only the axis scores. Other inputs can have zero or negative scores.",
+        }
+    solution: "The Cholesky decomposition with a strictly positive diagonal exists for a symmetric positive definite matrix."
+  - id: pd-recall-factor-product
+    knowledge_point: pd-find-factor
+    dimension: math
+    type: text
+    role: recall
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: |
+      A real symmetric positive definite matrix $A$ has lower-triangular Cholesky factor $L$. Complete $A=L\,\underline{\phantom{AB}}$. Enter only the missing factor, using ^T or .T for transpose.
+    accept:
+      [
+        "L^T",
+        "L.T",
+        "(L^T)",
+        "(L.T)",
+        "L^top",
+        "L^\\top",
+        "L⊤",
+        "L transpose",
+        "transpose of L",
+        "transpose(L)",
+      ]
+    regex: '^\s*(?:L\s*(?:\^\s*T|\.\s*T|\^\s*\\?top|\^\s*\{\s*\\?top\s*\}|⊤|ᵀ)|\(\s*L\s*(?:\^\s*T|\.\s*T|\^\s*\\?top|\^\s*\{\s*\\?top\s*\}|⊤|ᵀ)\s*\))\s*$'
+    solution: 'The second factor is $L^\top$, the transpose of the lower-triangular factor.'
+  - id: pd-connect
+    dimension: conceptual
+    type: explain
+    role: core
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A real symmetric matrix has one zero eigenvalue, and all its other eigenvalues are positive. Explain which positivity test it passes, what happens to the quadratic form on a nonzero eigenvector with eigenvalue zero, and whether it can have a lower-triangular Cholesky factor with a strictly positive diagonal."
+    rubric:
+      - {
+          id: classification,
+          criterion: "Explain that all eigenvalues are nonnegative, so the matrix passes the positive semidefinite test, and that one zero eigenvalue rules out positive definiteness.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: score,
+          criterion: "Explain that the matrix sends the chosen eigenvector to zero, so the quadratic form score on it is zero.",
+          weight: 1,
+          required: true,
+        }
+      - {
+          id: factor,
+          criterion: "Explain that the zero eigenvalue rules out a Cholesky factor with a strictly positive diagonal.",
+          weight: 1,
+          required: true,
+        }
+    exemplar: "The matrix is positive semidefinite because all its eigenvalues are nonnegative. It fails the positive definite test because the zero eigenvalue sends a nonzero eigenvector to zero, giving a score of zero. That zero eigenvalue also rules out a Cholesky factor with a strictly positive diagonal."
+    solution: "The same zero eigenvalue supplies a zero-score direction and rules out strict positivity. A Cholesky factor with a strictly positive diagonal requires strict positivity."
