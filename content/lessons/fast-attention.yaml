@@ -313,7 +313,7 @@ knowledge_points:
     explain: |
       ### Big scores break the exponential
 
-      **Overflow** occurs when a result is too large in magnitude to round to a finite number in the chosen format. For example, in 16-bit floating point (FP16), the largest finite value is $65{,}504$. With rounding to nearest, $e^{11}\approx59{,}874$ rounds to a finite value, but $e^{12}\approx162{,}755$ rounds to infinity. Computing softmax directly on large scores can therefore fail.
+      Under the default round-to-nearest mode, **overflow** occurs when a result is too large in magnitude to round to a finite number in the chosen format. For example, in 16-bit floating point (FP16), the largest finite value is $65{,}504$. The value $e^{11}\approx59{,}874$ rounds to a finite value, but $e^{12}\approx162{,}755$ rounds to infinity. Computing softmax directly on large scores can therefore fail.
 
       Subtracting the same number $c$ from every score leaves each weight unchanged. Here $k$ runs over all keys:
 
