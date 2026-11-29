@@ -645,12 +645,10 @@ exercises:
         weight: 1
         required: true
       - id: conditional-and-independent
-        criterion:
-          Keep only sales with at least two offers and find the fraction above asking to estimate the conditional
-          probability.
+        criterion: Identify sales with at least two offers as the group used to estimate the conditional probability.
         weight: 1
         required: true
-    exemplar: "A distribution lists each possible offer count with its probability, and those probabilities add to $1$. Expected offers multiplies each count by its probability and adds, giving the long-run average. To estimate above-asking probability given at least two offers, keep only sales with at least two offers and find the fraction above asking."
+    exemplar: "A distribution lists each possible offer count with its probability, and those probabilities add to $1$. Expected offers multiplies each count by its probability and adds, giving the long-run average. To estimate above-asking probability given at least two offers, use only sales with at least two offers."
   - id: pb-recall-events-say
     dimension: conceptual
     type: explain
