@@ -969,7 +969,7 @@ exercises:
     knowledge_point: pca-first-component
     difficulty: 1
     est_minutes: 0.5
-    prompt: A centred table has two features with variances $p$ and $r$ and covariance $q$. For any vector $u=(a,b)$, write the sample variance of the scores $u^\top c_i$ in terms of $a$, $b$, $p$, $q$ and $r$. Use `*` for multiplication.
+    prompt: A centred table has two features with variances $p$ and $r$ and covariance $q$, and its row $i$ is the centred example $c_i$. For any vector $u=(a,b)$, write the sample variance of the scores $u^\top c_i$ in terms of $a$, $b$, $p$, $q$ and $r$. Use `*` for multiplication.
     answer: a^2*p+2*a*b*q+b^2*r
     variables:
       a:
