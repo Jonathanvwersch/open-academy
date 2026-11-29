@@ -777,28 +777,28 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 0.5
-    prompt: A linear transformation has matrix $A$ in the standard basis, and $P$ is the basis matrix for an ordered basis $B$. Which expression gives the matrix $\tilde A$ of the same transformation in basis $B$?
+    prompt: A linear transformation has matrix $A$ in the standard basis. Inputs are written in an ordered basis $B$ (basis matrix $S$) and outputs are written in a different ordered basis $C$ (basis matrix $T$). Which expression gives the transformation matrix from $B$-coordinates to $C$-coordinates?
     options:
       - id: a
-        text: "$P^{-1} A P$"
+        text: "$T^{-1} A S$"
         correct: true
-        feedback: $P$ converts a $B$-input to standard coordinates, $A$ transforms it, and $P^{-1}$ converts the output back to basis $B$.
+        feedback: Reading right to left, $S$ converts a $B$-input to standard coordinates, $A$ applies the transformation, and $T^{-1}$ converts the output to $C$-coordinates.
       - id: b
-        text: "$P A P^{-1}$"
+        text: "$S^{-1} A T$"
         correct: false
         category: misapplied_technique
-        feedback: $PAP^{-1}$ goes the reverse direction, converting a $B$-basis matrix back to standard coordinates.
+        feedback: $S^{-1}AT$ swaps the input and output bases, mapping $C$-coordinates to $B$-coordinates instead.
       - id: c
-        text: "$A P$"
+        text: "$T A S^{-1}$"
         correct: false
-        category: incomplete_explanation
-        feedback: $AP$ leaves the output in standard coordinates instead of converting it back to basis $B$.
+        category: misapplied_technique
+        feedback: $S$ converts $B$-coordinates to standard coordinates (not $S^{-1}$), and $T^{-1}$ converts standard coordinates to $C$-coordinates (not $T$).
       - id: d
-        text: "$P^{-1} A$"
+        text: "$S A T^{-1}$"
         correct: false
-        category: incomplete_explanation
-        feedback: $P^{-1}A$ expects a standard-coordinate input rather than a $B$-coordinate input.
-    solution: Reading right to left, $P$ converts input to standard coordinates, $A$ applies the map, and $P^{-1}$ converts output back to basis $B$, giving $\tilde A=P^{-1}AP$.
+        category: misapplied_technique
+        feedback: Neither factor matches the direction; $S$ should act on the input on the right and $T^{-1}$ on the output on the left.
+    solution: Reading right to left, $S$ converts the input from $B$-coordinates to standard coordinates, $A$ applies the transformation, and $T^{-1}$ converts the output to $C$-coordinates, giving $T^{-1}AS$.
   - id: cob-recall-matrix-formula
     dimension: math
     type: text
