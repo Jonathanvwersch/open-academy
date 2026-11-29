@@ -1261,8 +1261,8 @@ test('Learn returns finish dates for a finishable course', async () => {
   const fixtureApp = createApp({ db, content: fixtureContent, tutorProvider: null });
   await activateCourse('fixture-course');
   const { course } = await (await get('/learn', fixtureApp)).json();
-  expect(course.estimatedFinish).toEqual(expect.any(String));
-  expect(course.estimatedFinishAtGoal).toEqual(expect.any(String));
+  expect(course.estimatedFinish).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  expect(course.estimatedFinishAtGoal).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 });
 
 test('planned Learn tasks and Course numbering are read-only', async () => {
