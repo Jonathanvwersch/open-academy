@@ -60,9 +60,8 @@ exercises:
     dimension: math
     type: numeric
     role: practice
-    difficulty: 1
-    target_seconds: 30
-    est_minutes: 0.5
+    difficulty: 2
+    est_minutes: 1
     params:
       a: { min: 2, max: 6 }
     answer_expr: "4 * a - 2"
