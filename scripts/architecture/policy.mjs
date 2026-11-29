@@ -149,10 +149,6 @@ export const sourceLineAllowlist = {
     max: 552,
     reason: 'Exercise form state and grading interaction remain within one feature form.',
   },
-  'apps/web/src/features/lessons/lesson-runner.tsx': {
-    max: 1264,
-    reason: 'Lesson progression and local grading state remain coordinated in one runner.',
-  },
   'apps/web/src/features/papers/paper-reader-page.tsx': {
     max: 729,
     reason: 'Paper reading state and pagination share one reader view.',
