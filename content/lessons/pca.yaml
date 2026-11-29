@@ -10,14 +10,14 @@ where_this_fits: |
 
   Principal component analysis, or PCA, finds new axes for a data table so each example needs only a few numbers. The axes are perpendicular directions chosen one at a time. The data spreads out most along the first, the second is the best direction perpendicular to the first, and so on.
 
-  Data tables are often wide. In a table of images, each column is one pixel's brightness. Neighbouring pixels tend to be bright or dark together, so the columns carry less information than their number. PCA keeps the directions holding most of the variation, so we can compress the data or plot it in two dimensions. It needs no answer column, such as a label to predict, so it is unsupervised.
+  Data tables are often wide. In a table of images, each column is one pixel's brightness. Neighbouring pixels tend to be bright or dark together, so the columns hold less information than their count suggests. PCA keeps the directions holding most of the variation, so we can compress the data or plot it in two dimensions. It needs no answer column, such as a label to predict, so it is unsupervised.
 knowledge_points:
   - id: pca-centre-covariance
     key_prereqs: [descriptive-statistics, matrices, dot-product]
-    title: "Measure how features vary together"
+    title: "Measure how data columns vary together"
 
     tldr: |
-      - Start by subtracting each feature's mean, so the data sits around the origin.
+      - Each column of a data table is a feature. Start by subtracting each feature's mean, so the data sits around the origin.
       - Covariance measures whether two features tend to rise and fall together.
       - The covariance matrix holds the covariance of every pair of features in one table, with each feature's variance down the diagonal.
     explain: |
@@ -97,9 +97,9 @@ knowledge_points:
     explain: |
       ### Scores along a direction
 
-      Take a unit vector $u$ along a line. The orthogonality lesson showed that the projection of $x$ onto that line is $(u^\top x)\,u$. Writing the row $c_i$ as a column vector with the same numbers, $c_i$ has projection $(u^\top c_i)\,u$, so its signed position along the line is its **score** $z_i=u^\top c_i$.
+      Take a unit vector $u$ along a line. By the orthogonality lesson, the projection of $x$ onto that line is $(u^\top x)\,u$. Treating the row $c_i$ as a column vector, its projection is $(u^\top c_i)\,u$, so its signed position along the line is its **score** $z_i=u^\top c_i$.
 
-      Each score mixes the centred columns, which have mean $0$, so the scores have mean $0$ and their sample variance is the sum of the $z_i^2$ divided by $n-1$. With two features, expanding the square writes it using $S$:
+      Each score mixes centred columns of mean $0$, so the scores have mean $0$ and their sample variance is the sum of the $z_i^2$ divided by $n-1$. With two features, we expand the square and write the result using $S$:
       $$\begin{aligned}
       \tfrac{1}{n-1}\textstyle\sum_i z_i^2&=\tfrac{1}{n-1}\textstyle\sum_i\left(u_1c_{i1}+u_2c_{i2}\right)^2 &&\text{definition of } z_i\\
       &=\tfrac{1}{n-1}\textstyle\sum_i\left(u_1^2c_{i1}^2+2u_1u_2c_{i1}c_{i2}+u_2^2c_{i2}^2\right) &&\text{expand the square}\\
@@ -112,15 +112,15 @@ knowledge_points:
 
       The **first principal component** direction $v_1$ is the unit vector $u$ that makes the score variance $u^\top Su$ as large as possible, and $z_{i1}=v_1^\top c_i$ are its scores.
 
-      By the SVD lesson's fact, $C^\top C$ has a full set of perpendicular unit eigenvectors. Scaling by $\frac{1}{n-1}$ keeps eigenvectors, so $S=\frac{1}{n-1}C^\top C$ has them too. Call them $v_1,\dots,v_p$ with eigenvalues $\lambda_1\ge\dots\ge\lambda_p$. They span every vector, so any unit $u$ is a mix $u=a_1v_1+\dots+a_pv_p$. Taking the dot product of both sides with $v_m$ leaves only $a_m$, because $v_m^\top v_l=0$ when $l\ne m$ and $v_m^\top v_m=1$. So $a_m=v_m^\top u$.
+      The eigen-SVD lesson showed that $C^\top C$ has a full set of perpendicular unit eigenvectors. Scaling by $\frac{1}{n-1}$ keeps eigenvectors, so $S=\frac{1}{n-1}C^\top C$ has them too. Call them $v_1,\dots,v_p$ with eigenvalues $\lambda_1\ge\dots\ge\lambda_p$. They span every vector, so any unit $u$ is a mix $u=a_1v_1+\dots+a_pv_p$. Taking the dot product of both sides with $v_m$ leaves only $a_m$, because $v_m^\top v_l=0$ when $l\ne m$ and $v_m^\top v_m=1$. So $a_m=v_m^\top u$.
 
       The pieces $a_mv_m$ are perpendicular, so by Pythagoras $a_1^2+\dots+a_p^2$ is the squared length of $u$, which is $1$.
 
-      Since $Sv_m=\lambda_mv_m$, we get $Su=\lambda_1a_1v_1+\dots+\lambda_pa_pv_p$. Multiplying by $u^\top=a_1v_1^\top+\dots+a_pv_p^\top$ gives a term for each pair of directions. Terms with two different directions are $0$, and the term with $v_m$ twice is $\lambda_ma_m^2$, so
+      Since $Sv_m=\lambda_mv_m$, we get $Su=\lambda_1a_1v_1+\dots+\lambda_pa_pv_p$. Multiplying by $u^\top=a_1v_1^\top+\dots+a_pv_p^\top$ gives a term per pair of directions. Each term contains $v_l^\top v_m$, which is $0$ for different directions and $1$ for the same one, so only terms with $v_m$ twice survive, each equal to $\lambda_ma_m^2$:
       $$u^\top Su=\lambda_1a_1^2+\dots+\lambda_pa_p^2\le\lambda_1$$
-      It holds because every $\lambda_m\le\lambda_1$ and the $a_m^2$ add up to $1$. Choosing $u=v_1$ gives $a_1=1$ and every other $a_m=0$, so it reaches the bound. The best direction is $v_1$, the eigenvector with the largest eigenvalue, and its score variance is $\lambda_1$.
+      This holds as each $\lambda_m\le\lambda_1$ and the $a_m^2$ sum to $1$. Choosing $u=v_1$ gives $a_1=1$ and the other $a_m=0$, reaching the bound. So the best direction is $v_1$, the top eigenvector, with score variance $\lambda_1$.
 
-      The second component is the most-variance unit direction perpendicular to $v_1$. Such a direction has $a_1=v_1^\top u=0$, so $u^\top Su\le\lambda_2$, reached at $v_2$. Likewise the third is $v_3$, and so on.
+      The second component is the unit direction perpendicular to $v_1$ with the most variance. Such a direction has $a_1=v_1^\top u=0$, so $u^\top Su\le\lambda_2$, reached at $v_2$. The third is $v_3$, and so on.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="40 20 370 300" aria-label="Five centred data points at (-10, -5), (-2, -11), (0, 0), (10, 5) and (2, 11) on a grid. A blue line through the origin along the direction (0.6, 0.8) runs through the long axis of the cloud and is labelled first component. A shorter green line along (-0.8, 0.6), perpendicular to it, is labelled second component. The points lie much farther apart along the blue line than along the green one. Saturday runs across and Sunday runs up." font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">
@@ -144,7 +144,7 @@ knowledge_points:
       </svg>
       ```
 
-      If $v_1$ is a principal component, so is $-v_1$, which flips every score but not the variance, so programs can report opposite signs.
+      If $v_1$ is a principal component, so is $-v_1$, which flips every score but not the variance, so programs may report either sign.
     worked: |
       Let's find the principal components of the five centred listening rows $(-10,-5)$, $(-2,-11)$, $(0,0)$, $(10,5)$ and $(2,11)$, whose covariance matrix is $S=\begin{bmatrix}52&36\\36&73\end{bmatrix}$.
 
@@ -184,9 +184,9 @@ knowledge_points:
     explain: |
       ### Keeping the first few directions
 
-      With all $p$ principal components found, we can keep only the first $k$ of them to describe each example with $k$ numbers instead of $p$. Put $v_1,\dots,v_k$ side by side as the columns of a $p\times k$ matrix $V_k$. The scores of a centred example $c_i$ are
+      We can keep only the first $k$ components to describe each example with $k$ numbers instead of $p$. Put $v_1,\dots,v_k$ side by side as the columns of a $p\times k$ matrix $V_k$. The scores of a centred example $c_i$ are
       $$z_i=V_k^\top c_i$$
-      a list of $k$ numbers whose $m$th entry is $z_{im}=v_m^\top c_i$. For the whole table at once, $C$ stacks the rows, so the $n\times k$ matrix $CV_k$ has the scores of example $i$ along its row $i$.
+      a list of $k$ numbers whose $m$th entry is $z_{im}=v_m^\top c_i$. For the whole table, row $i$ of the $n\times k$ matrix $CV_k$ holds the scores of example $i$.
 
       A new example is handled the same way, but it must be centred with the means of the original table PCA was run on, since those define the origin of the components.
 
@@ -194,13 +194,13 @@ knowledge_points:
 
       To map scores back into the original features, add up each kept direction times its score, then add the mean back:
       $$\hat x_i=\bar x+\sum_{m=1}^{k}z_{im}\,v_m$$
-      Here $\bar x$ is the vector of feature means.
+      Here $\hat x_i$, read "x-hat", is the rebuilt version of $x_i$, and $\bar x$ is the vector of feature means.
 
-      How much do we lose? Because $v_1,\dots,v_p$ are perpendicular unit vectors, a centred example splits exactly as $c_i=\sum_{m=1}^{p}z_{im}v_m$, just as $u$ did in the previous step. The rebuild keeps the pieces with $m\le k$, so the error $x_i-\hat x_i$ is the sum of the dropped pieces $z_{im}v_m$ with $m>k$. These are perpendicular with lengths $|z_{im}|$, so by Pythagoras the squared error is $\sum_{m>k}z_{im}^2$. As for a variance, we average squared errors over the examples by adding them and dividing by $n-1$. Averaging $z_{im}^2$ this way gives the score variance from the previous step, which is $\lambda_m$:
+      How much do we lose? Because $v_1,\dots,v_p$ are perpendicular unit vectors, a centred example splits exactly as $c_i=\sum_{m=1}^{p}z_{im}v_m$, just as $u$ did in the previous step. The rebuild keeps the pieces with $m\le k$, so the error $x_i-\hat x_i$ is the sum of the dropped pieces $z_{im}v_m$ with $m>k$. These are perpendicular with lengths $|z_{im}|$, so by Pythagoras the squared error is $\sum_{m>k}z_{im}^2$. As for a variance, we average squared errors over the examples by adding them and dividing by $n-1$, as the covariance does. Averaging $z_{im}^2$ this way gives the score variance from the previous step, which is $\lambda_m$:
       $$\frac{1}{n-1}\sum_{i=1}^{n}\|x_i-\hat x_i\|^2=\lambda_{k+1}+\dots+\lambda_p$$
       Here $\|\cdot\|$ is the length of a vector.
 
-      All mixes of $v_1,\dots,v_k$ form a flat set through the origin, a line when $k=1$ and a plane when $k=2$, called a $k$-dimensional **subspace**. For any $k$ perpendicular unit directions, the same split shows that the variance kept plus the rebuild error is always the total spread of the data. So keeping the largest variance and making the smallest rebuild error are the same goal. No other $k$ perpendicular directions together keep more variance than the first $k$ components, so they span the $k$-dimensional subspace closest to the centred data, the one with the smallest average squared distance from the points to it.
+      All mixes of $v_1,\dots,v_k$ form a flat set through the origin, a line when $k=1$ and a plane when $k=2$, called a $k$-dimensional **subspace**. For any $k$ perpendicular unit directions, the same split shows that the variance kept plus the rebuild error is always the total spread of the data. So keeping the largest variance and making the smallest rebuild error are the same goal. One can prove that no other $k$ perpendicular directions together keep more variance than the first $k$ components, so they span the $k$-dimensional subspace closest to the centred data, the one with the smallest average squared distance from the points to it.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="40 20 370 300" aria-label="The five centred listening points with the blue first-component line through the origin. Orange segments drop from each of the four outer points to the line, meeting it at right angles at (-6, -8) and (6, 8). Two points land on each of those spots, and each orange segment has length 5. The point at the origin already lies on the line. Saturday runs across and Sunday runs up." font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">
@@ -285,7 +285,34 @@ knowledge_points:
 
       ### Choosing $k$
 
-      A **scree plot** shows $\text{PVE}_m$ against the component number $m$. The values fall from left to right, as the eigenvalues are sorted. A common rule is to find the elbow, the component where the curve bends and flattens out, and keep the components before it. For example, with PVEs $0.70$, $0.12$, $0.08$, $0.06$ and $0.04$, the big drop is from component 1 to 2 and later drops are small. The elbow is at component 2, so we keep 1. It is a judgement, with no single correct $k$. To draw the data, people keep two.
+      A **scree plot** shows $\text{PVE}_m$ against the component number $m$. The values fall, as the eigenvalues are sorted. A common rule is to find the elbow, the component where the curve bends and flattens out, and keep the components before it. For example, with PVEs $0.70$, $0.12$, $0.08$, $0.06$ and $0.04$, the big drop is from component 1 to 2 and later drops are small. The elbow is at component 2, so we keep 1. Choosing $k$ is a judgement call. When the goal is to plot the data, people keep two components.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 280" aria-label="A scree plot of the example PVEs 0.70, 0.12, 0.08, 0.06 and 0.04 for components 1 to 5. The blue curve drops steeply from component 1 to component 2, then flattens. The bend at component 2 is marked with a larger orange dot labelled elbow." font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">
+      <line x1="60" y1="240" x2="360" y2="240" stroke="#d4d4d4" stroke-width="1"/>
+      <line x1="60" y1="20" x2="60" y2="240" stroke="#d4d4d4" stroke-width="1"/>
+      <line x1="100" y1="51" x2="160" y2="207.6" stroke="#3b82f6" stroke-width="2.5"/>
+      <line x1="160" y1="207.6" x2="220" y2="218.4" stroke="#3b82f6" stroke-width="2.5"/>
+      <line x1="220" y1="218.4" x2="280" y2="223.8" stroke="#3b82f6" stroke-width="2.5"/>
+      <line x1="280" y1="223.8" x2="340" y2="229.2" stroke="#3b82f6" stroke-width="2.5"/>
+      <circle cx="100" cy="51" r="4" fill="#3b82f6"/>
+      <circle cx="160" cy="207.6" r="6" fill="#f59e0b"/>
+      <circle cx="220" cy="218.4" r="4" fill="#3b82f6"/>
+      <circle cx="280" cy="223.8" r="4" fill="#3b82f6"/>
+      <circle cx="340" cy="229.2" r="4" fill="#3b82f6"/>
+      <text x="172" y="190" fill="#f59e0b">elbow</text>
+      <text x="112" y="55" fill="#737373">0.70</text>
+      <text x="100" y="258" fill="#737373" text-anchor="middle">1</text>
+      <text x="160" y="258" fill="#737373" text-anchor="middle">2</text>
+      <text x="220" y="258" fill="#737373" text-anchor="middle">3</text>
+      <text x="280" y="258" fill="#737373" text-anchor="middle">4</text>
+      <text x="340" y="258" fill="#737373" text-anchor="middle">5</text>
+      <text x="210" y="276" fill="#737373" text-anchor="middle">component m</text>
+      <text x="52" y="56" fill="#737373" text-anchor="end">0.7</text>
+      <text x="52" y="244" fill="#737373" text-anchor="end">0</text>
+      <text x="40" y="150" fill="#737373" text-anchor="middle" transform="rotate(-90 40 150)">PVE</text>
+      </svg>
+      ```
 
       ### Limitations
 
