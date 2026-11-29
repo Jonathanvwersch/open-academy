@@ -25,7 +25,7 @@ exercises:
     dimension: conceptual
     type: mc
     role: practice
-    difficulty: 2
+    difficulty: 1
     est_minutes: 1
     lesson_only: true
     prompt: "In the worked example with build groups A, B and C, why is training a fresh model necessary when we move from validating on A to validating on B?"
@@ -133,7 +133,7 @@ exercises:
     dimension: conceptual
     type: mc
     role: practice
-    difficulty: 2
+    difficulty: 1
     est_minutes: 1
     lesson_only: true
     prompt: "In the worked example, the model misses by different amounts on the two builds in group A. Why do we square each miss before taking their mean?"
@@ -230,7 +230,7 @@ exercises:
     dimension: conceptual
     type: mc
     role: practice
-    difficulty: 2
+    difficulty: 1
     est_minutes: 1
     lesson_only: true
     prompt: "The two-input build-time model has a cross-validation error of $6$ square minutes and a separate test error of $8$. Why does $8$ describe the final fitted model?"
