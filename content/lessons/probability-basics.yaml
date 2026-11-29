@@ -5,23 +5,24 @@ objective: |
 where_this_fits: |
   ### What is probability?
 
-  Probability assigns a number between 0 and 1 to each event. An impossible event has probability 0 and a certain event has probability 1. A probability of 0 does not always mean impossible. For a quantity that can vary smoothly, such as a download time, a range of times can have positive probability even though any one exact time has probability 0.
+  Probability measures how likely something is to happen on a scale from 0 to 1. An impossible result has probability 0, and a certain result has probability 1.
 
-  Before a house sells, we don't know how many offers it will get or whether it will sell above asking. A prediction program can put a number on that uncertainty and update its prediction when it learns how many offers came in.
+  In machine learning, a model can use past sales to predict the chance that a house will sell above asking. If we learn that the house has already received two offers, we can update that prediction. We'll work out what those chances mean and how to find them.
 knowledge_points:
   - id: pb-events
     key_prereqs: []
     title: Measure how likely something is
     tldr: |
-      - An event is a set of possible outcomes, such as rolling at least five.
-      - Its probability measures how likely it is, from impossible to certain.
+      - An outcome is one possible result, like rolling a five.
+      - An event groups outcomes that meet a condition, like rolling at least five.
+      - Its probability says how likely it is on a scale from zero to one.
       - Subtracting that probability from one gives the chance that it will not happen.
     explain: |
       ### Six faces of a die
 
-      Let's start with something simpler than a house sale. Picture one roll of a fair six-sided die. There are six possible results, which we call **outcomes**, and because the die is fair, each one is equally likely.
+      An **outcome** is one possible result. An **event** is a set of outcomes that meet a condition. Let's make that concrete with one roll of a fair six-sided die. There are six possible outcomes, each equally likely.
 
-      Suppose we care about rolling at least 5. In the picture, two of the six faces, 5 and 6, count, and the other four don't. So we'd expect to roll at least 5 on about two out of every six rolls.
+      To roll at least 5, we need one of the two highlighted faces, 5 or 6. We'd expect that on about two out of every six rolls.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" aria-label="A row of six die faces numbered 1 to 6. Faces 5 and 6 are highlighted because they count as at least 5, 2 of 6 faces, which is 1/3. Faces 1 to 4 do not count, 4 of 6 faces, which is 2/3">
@@ -49,14 +50,14 @@ knowledge_points:
 
       ### Events and their probability
 
-      A condition like "at least 5" picks out a set of outcomes, and that set is called an **event**. We often name an event with a letter, such as $A$. Its **probability**, written $P(A)$ and read "the probability of $A$", is a number from 0 to 1 that says how likely the event is. When every outcome is equally likely, it's the fraction of the outcomes that are in the event:
+      Let's call the event "at least 5" $A$. Its **probability**, written $P(A)$ and read "the probability of $A$", is a number from 0 to 1 that says how likely the event is. When every outcome is equally likely, it's the fraction of the outcomes that are in the event:
 
       $$P(A)=\frac{\text{number of outcomes in }A}{\text{number of all outcomes}}$$
 
       For the die, count the two faces and simplify:
       $$\begin{aligned}P(\text{at least 5})&=\frac26 &&\text{count faces that qualify}\\&=\frac13 &&\text{simplify the fraction}\end{aligned}$$
 
-      The other four faces make up the **complement** of $A$, written "not $A$". Every roll lands in exactly one of the two, so their probabilities add up to 1, and we can always get one from the other:
+      The **complement** of $A$, written "not $A$", is the event containing every outcome outside $A$. The first group takes up two sixths of the faces and the complement takes up the other four sixths. Together they cover all six faces, so their fractions add up to one whole. The same rule holds for any event and its complement, because every outcome contributes its chance to exactly one of the two groups.
 
       $$P(\text{not }A)=1-P(A)$$
 
@@ -65,9 +66,9 @@ knowledge_points:
 
       ### Counting past cases
 
-      The **relative frequency** of an event is the fraction of observed cases that were in it. We can use it to estimate a probability even when we cannot list equally likely outcomes, as with house sales. Past sales should be similar to the sales we want to predict. If we collect more cases under the same conditions and one case doesn't affect another, the fraction tends toward the true probability. A single new case can still move the fraction farther from that value.
+      The **relative frequency** of an event is the fraction of observed cases that were in it. We can use it to estimate a probability when we can't list equally likely outcomes. If we're predicting sales in a particular neighbourhood, for example, it helps to use past sales from that neighbourhood. The cases should come from similar conditions and one result shouldn't affect the next.
 
-      Be careful not to read a probability as a promise about a few tries. A chance of $\frac13$ doesn't mean that exactly two of every six rolls will be at least 5. Six rolls might give none, or four. Only over many rolls does the fraction settle near $\frac13$.
+      Be careful about trusting an estimate from a few tries. Suppose two of your first six rolls are at least 5. Your estimate is $\frac26$, which equals the true chance of $\frac13$. If the next roll is a 2, the estimate drops to $\frac27$ and is farther from the true chance. Over many rolls made under the same conditions, with each roll unaffected by the others, the fraction tends to settle near $\frac13$.
     worked: |
       Let's estimate how likely a house sale is to go above its asking price, using the records of 20 past sales. Of those 20 sales, 9 sold above asking.
 
@@ -77,7 +78,7 @@ knowledge_points:
       2. **Divide the sales in the event by all the sales.** The relative frequency of $A$ is our estimate of its probability, so we write $\approx$, which means "about".
          $$P(A)\approx\frac{9}{20}=0.45$$
 
-      3. **Subtract from 1 for the complement.** Every sale was either above asking or not, so the two probabilities add up to 1.
+      3. **Subtract from 1 for the complement.** The remaining sales make up the rest of the record, so the two fractions add up to 1.
          $$P(\text{not }A)\approx1-0.45=0.55$$
 
       4. **Check by counting.** Count the remaining sales, then find their fraction.
@@ -93,15 +94,15 @@ knowledge_points:
       - pb-robot-grasp-failures
   - id: pb-distributions
     key_prereqs: []
-    title: List the chance of each possible number
+    title: Find chances for offer counts
     tldr: |
-      - A random variable is a function that assigns a number to each outcome.
-      - If it has finitely many possible values, a probability table describes its distribution.
+      - A random variable is a rule that gives each outcome a number, such as the number of offers a house gets.
+      - If we can list all its possible values, a table can pair each value with its chance.
       - Adding the probabilities of the values we want gives their combined chance.
     explain: |
       ### From outcomes to numbers
 
-      A **random variable** $X$ is a rule that assigns a number to each possible outcome. We don't know which outcome will happen, but the rule gives the same number whenever that outcome occurs. For a house sale, the rule might be to count how many offers the house got.
+      A **random variable** $X$ is a rule that assigns a number to each possible outcome. We don't know which outcome will happen, but the rule gives the same number whenever that outcome occurs. For a house sale, the rule might be to count the offers. The **distribution** tells us the chance that the number meets a condition, such as having at least two offers.
 
       Let's picture it with a game spinner. It has four equal sectors but only three labels, because 0 points is printed on two sectors, and 1 point and 2 points on one each. Each spin is equally likely to stop in any sector. On the left of the picture is the spinner, and on the right is a bar for each number of points, as tall as its chance.
 
@@ -135,7 +136,7 @@ knowledge_points:
 
       ### Random variables and distributions
 
-      The **distribution** of $X$ gives the probability that its value meets a condition, such as having at least two offers. The spinner's $X$ assigns a point total to each sector. Since there are only finitely many point totals, we can list their probabilities in a table. One entry is $P(X=1)$, read "the probability that $X$ equals 1", which here is $\frac14$. For a continuous quantity, a distribution instead gives chances for ranges, as we'll see with the Gaussian.
+      When there are only finitely many values, we can list each one with its probability in a table. For the spinner, one entry is $P(X=1)$, read "the probability that $X$ equals 1", which here is $\frac14$.
 
       Each entry is a probability, so it is between 0 and 1. The entries add to 1 because every spin lands in exactly one row of the table.
 
@@ -147,6 +148,8 @@ knowledge_points:
       $$\begin{aligned}P(X\ge1)&=P(X=1)+P(X=2) &&\text{include both values}\\&=\frac14+\frac14 &&\text{substitute their chances}\\&=\frac12 &&\text{add}\end{aligned}$$
 
       Be careful not to give each value the same chance just because there are three values. Each of the four sectors is equally likely, and 0 appears twice, so it's twice as likely as each other value.
+
+      A measurement like download time can vary smoothly, taking any value in a range. We call that a **continuous** quantity. Its distribution can tell us the chance of a download taking between 2 and 3 seconds. That range can have a positive chance even when any one exact time has probability zero.
     worked: |
       Let's estimate the distribution of the number of offers a house gets, from the same 20 past sales. Of those sales, 4 got no offers, 6 got 1 offer, 8 got 2 offers and 2 got 3 offers. Let $X$ be the number of offers a sale gets.
 
@@ -175,30 +178,29 @@ knowledge_points:
     title: Average the results over many tries
     tldr: |
       - Over many tries, more likely values appear more often.
-      - Multiply each value by its probability to give it the right share of the average.
-      - Adding those shares gives the expected value, the long-run average per try.
+      - To find the long-run average, multiply each value by how often it comes up as a fraction of all tries, then add.
+      - Using the probabilities for those fractions gives the expected value.
     explain: |
       ### Averaging many spins
 
-      A distribution gives a chance for every value, but often we want one number that sums it up. If we spun the spinner from the last step many times, how many points would we get per spin, on average?
+      The **expected value** is the average you'd get if each value occurred in proportion to its chance. More likely values count more in that average. Let's see what that means for the points per spin on the spinner from the last step.
 
       Imagine 400 spins. About 200 stop on 0, 100 on 1 and 100 on 2. Count the points, then divide by the number of spins:
       $$\begin{aligned}0\times200+1\times100+2\times100&=300 &&\text{approximate total points}\\300/400&=0.75 &&\text{points per spin}\end{aligned}$$
-      Dividing each count by 400 gives about its probability. That lets us write the average directly from the probabilities:
-      $$\begin{aligned}\frac{0\times200+1\times100+2\times100}{400}&=0\times\frac12+1\times\frac14+2\times\frac14 &&\text{divide each count by }400\\&=0.75 &&\text{add the weighted values}\end{aligned}$$
+      Each count divided by 400 is the fraction of spins that gave that value. Here those fractions match the spinner's probabilities:
+      $$\begin{aligned}\frac{0\times200+1\times100+2\times100}{400}&=0\times\frac12+1\times\frac14+2\times\frac14 &&\text{divide each count by }400\\&=0.75 &&\text{add the products}\end{aligned}$$
 
       ### The expected value
 
-      The **expected value** of a random variable $X$ with finitely many values, written $E[X]$, is the probability-weighted sum of its values. Think of it as an average where more likely values count more. For the spinner, we multiply each point total by its probability and add the results:
+      We write the expected value of a random variable $X$ as $E[X]$. When there are finitely many values, multiply each value by its probability and add the products:
 
       $$E[X]=x_1\,P(X=x_1)+x_2\,P(X=x_2)+\dots$$
 
-      Here $x_1$, $x_2$ and so on are the possible values, and the dots mean we include every value. Multiplying this average per try by the number of tries estimates the total:
-      $$400\times0.75=300\text{ points}.$$
+      Here $x_1$, $x_2$ and so on are the possible values, and the dots mean we include every value.
 
       ### The balance point
 
-      In the picture, the bars are the spinner's distribution. Imagine the number line is a plank, and each bar is a weight standing on it, as heavy as its probability. The plank balances on the green triangle, which sits at the expected value, $0.75$. That's left of 1, the ordinary average of 0, 1 and 2 where each value counts the same, because half the weight sits at 0.
+      Imagine each bar is a weight on a plank, as heavy as its probability. A bar's pull is its weight times its distance from the green support. With the support at 0, the total pull to the right is the expected value: each distance is the point total. Moving the support right reduces the net pull to the right by the distance moved, because the weights add to 1. So moving the support $0.75$ units balances the plank.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" aria-label="The spinner distribution as a bar chart over values 0, 1 and 2 with heights 1/2, 1/4 and 1/4. A green triangle under the axis at 0.75 is the point where the chart balances; a red dashed mark at 1 shows the plain average of the three values">
@@ -224,10 +226,11 @@ knowledge_points:
 
       Moving the weight moves the balance point. Here are two other spinners to compare:
 
-      - If the spinner had four equal sectors marked 0, 1, 2 and 2, a value of 2 would be twice as likely as before, and that extra weight at 2 would pull the balance point up to $1.25$.
-      - If it had three equal sectors 0, 1 and 2, every value is equally likely, so it's exactly the plain average, $1$.
+      - With four equal sectors marked 0, 1, 2 and 2, half the weight sits at 2 and pulls the balance point to the right:
+        $$0\times\frac14+1\times\frac14+2\times\frac12=1.25.$$
+      - With three equal sectors marked 0, 1 and 2, each value has the same chance. The expected value is the ordinary average of those three numbers, $1$.
 
-      Be careful not to expect the expected value on a single try. No spin gives $0.75$ points. With repeated independent spins of the same spinner, the average approaches $0.75$. The expected total for a fixed number of spins is the sum of their expected values, even if the spins are dependent.
+      No single spin gives $0.75$ points. The average gets close to $0.75$ over many spins of the original spinner when one spin's result doesn't affect the others.
     worked: |
       Let's find the expected number of offers per sale, using the distribution we estimated from the 20 past sales in the last step, $P(X=0)=0.2$, $P(X=1)=0.3$, $P(X=2)=0.4$ and $P(X=3)=0.1$.
 
@@ -237,7 +240,7 @@ knowledge_points:
       2. **Add the products.** Their sum is the expected value.
          $$E[X]=0+0.3+0.8+0.3=1.4$$
 
-      3. **Scale up to many sales.** The expected value is an average per sale, so 100 similar sales should get about 100 times as many offers in total.
+      3. **Add the expected offers across sales.** To get an expected total, add the average contribution from each sale. This works even if the offer counts affect one another: averaging a sum gives the sum of the separate averages. With 100 similar sales, we're adding $1.4$ a hundred times.
          $$100\times1.4=140$$
 
       So a sale like these gets $1.4$ offers on average, even though no single sale gets $1.4$ offers.
@@ -253,13 +256,13 @@ knowledge_points:
     title: Update a chance with new information
     tldr: |
       - New information rules out some possible outcomes.
-      - A conditional probability counts only the outcomes still possible.
-      - If that new information leaves the chance unchanged, the two events are independent.
-      - Multiply independent events' chances to find the chance of both happening.
+      - A conditional probability is the chance of an event after taking that information into account.
+      - Events are independent if knowing one happened leaves the other's chance unchanged.
+      - When that chance stays the same, the chance of both happening is the product of their chances.
     explain: |
       ### Ruling out faces
 
-      So far we've worked out each probability with nothing else known. But suppose we learn something extra. If a house already has at least two offers, it seems more likely to sell above asking. How do we work out the new chance?
+      The **conditional probability** of an event is its chance after we learn that another event happened. How likely is a house to sell above asking once we know it has at least two offers?
 
       Let's go back to one roll of a fair die. The chance of an even number (2, 4 or 6) is $\frac36=\frac12$. Now someone peeks and tells us the roll is at least 4. In the picture, faces 1, 2 and 3 are greyed out because they're ruled out, and the orange box holds the three faces that are left. Two of those three, 4 and 6, are even, so the chance of even is now $\frac23$.
 
@@ -288,7 +291,11 @@ knowledge_points:
 
       ### Conditional probability
 
-      The **conditional probability** of $A$ given $B$ is $P(A\mid B)=P(A\text{ and }B)/P(B)$, defined here when $P(B)>0$. It asks what share of the probability inside $B$ also belongs to $A$. For finitely many equally likely outcomes, counting gives that share exactly; counts from representative past cases estimate it.
+      Let $A$ mean rolling an even number and $B$ mean rolling at least 4. We write $P(A\mid B)$ for "the probability of $A$ given $B$". The **joint probability** $P(A\text{ and }B)$ is the chance of both events happening. To find the conditional chance, divide that joint probability by the chance of $B$. We need $P(B)>0$, meaning $B$ has a probability greater than zero, so we can divide by it.
+
+      $$P(A\mid B)=\frac{P(A\text{ and }B)}{P(B)}$$
+
+      On the die, what fraction of the faces in the orange box are even? This count gives the exact chance because the faces are equally likely. We can use the same approach with similar past sales to estimate a chance.
 
       $$P(A\mid B)=\frac{\text{number of outcomes in both }A\text{ and }B}{\text{number of outcomes in }B}\quad\text{(equally likely outcomes)}$$
 
@@ -300,9 +307,7 @@ knowledge_points:
 
       Sometimes the extra fact doesn't help. Knowing the roll is at most 4 leaves faces 1, 2, 3 and 4, of which two are even:
       $$\begin{aligned}P(\text{even}\mid\text{at most 4})&=\frac24 &&\text{count within the remaining faces}\\&=\frac12 &&\text{simplify}\end{aligned}$$
-      The chance stayed the same. When $P(B)>0$, equality $P(A\mid B)=P(A)$ means the events are **independent**: knowing $B$ tells us nothing about $A$.
-
-      With counts from data, two estimates can differ a little just by chance. Telling how big a gap has to be before it means something takes statistics, which comes later in the course, so here we only compare gaps that are clearly large.
+      The chance stayed the same. We call two events **independent** when knowing that one happened leaves the chance of the other unchanged. If $B$ has a positive chance, we can check this by seeing whether $P(A\mid B)=P(A)$.
     worked: |
       Let's check whether knowing the number of offers changes the chance of selling above asking, using the same 20 past sales. Of the 10 sales that got at least two offers, 7 sold above asking. Let $A$ be "the sale is above asking" and $B$ be "the sale got at least two offers".
 
@@ -312,19 +317,23 @@ knowledge_points:
       2. **Keep only the sales in $B$.** Knowing $B$ rules out the other 10 sales, so we count the above-asking sales among the 10 that are left.
          $$P(A\mid B)\approx\frac{7}{10}=0.7$$
 
-      3. **Do the same for the sales not in $B$.** Subtract the known counts to find the sales with fewer than two offers.
+      3. **See how much the two groups differ.** We already saw that two offers or more raise the estimate. To compare directly with houses that got fewer offers, subtract the known counts and estimate the chance in that group too.
          $$\begin{aligned}20-10&=10 &&\text{sales outside }B\\9-7&=2 &&\text{above-asking sales outside }B\\P(A\mid\text{not }B)&\approx\frac{2}{10}=0.2 &&\text{divide within that group}\end{aligned}$$
 
-      So the chance of selling above asking rises from $0.45$ to $0.7$ when a house has at least two offers, and falls to $0.2$ when it doesn't. In this data, the two events are clearly not independent.
+      In these records, the estimated chance of selling above asking is $0.7$ with at least two offers and $0.2$ with fewer. That gap suggests that knowing which group a sale is in helps us predict its outcome. With estimates from past cases, a small gap can happen by chance.
 
       ### The chance of both events
 
-      In the die picture, let $A$ mean even and $B$ mean at least 4. Half the faces are in the orange box, and two thirds of those are even. Multiplying these fractions gives the share of all faces in both events. For any events with $P(B)>0$:
+      In the die picture, let $A$ mean even and $B$ mean at least 4. The orange box holds half the faces. Two thirds of that half are even. Taking two thirds of a half means multiplying, which gives the fraction of all faces that meet both conditions:
+      $$P(A\text{ and }B)=\frac12\times\frac23=\frac13.$$
+
+      The same multiplication works for any events with $P(B)>0$. Start with the conditional probability formula and multiply both sides by $P(B)$:
       $$P(A\text{ and }B)=P(B)\,P(A\mid B).$$
 
-      The general test for **independence** is
+      If knowing $B$ leaves the chance of $A$ unchanged, replace $P(A\mid B)$ with $P(A)$. That gives the product test for independence:
       $$P(A\text{ and }B)=P(A)\,P(B).$$
-      When $P(B)>0$, this is the same as $P(A\mid B)=P(A)$ by the conditional probability formula. The product test also works when $P(B)=0$: both sides are then zero.
+
+      When $P(B)$ is positive, dividing both sides of the test by $P(B)$ takes us back to $P(A\mid B)=P(A)$. The product test also covers the case where $P(B)=0$. Then the chance of both events is zero, and so is the product.
 
       For a numerical example of independence, let $A$ mean even and $B$ mean at most 4 on the same fair die.
 
@@ -346,8 +355,8 @@ knowledge_points:
 final: probability-basics-explain
 summary: |
   - An event is a set of outcomes. Its probability $P(A)$ is between 0 and 1, it can be estimated by the fraction of past cases in the event, and its complement has probability $P(\text{not }A)=1-P(A)$.
-  - A random variable is a function from outcomes to numbers. Its distribution gives probabilities of sets of values; a finite distribution can be written as a table of probabilities that add to 1.
-  - For a finite distribution, the expected value is $E[X]=x_1\,P(X=x_1)+x_2\,P(X=x_2)+\dots$. Averages of independent trials with this distribution approach $E[X]$.
-  - For $P(B)>0$, conditional probability is $P(A\mid B)=P(A\text{ and }B)/P(B)$. Events are independent when their joint probability is $P(A)P(B)$.
+  - A random variable assigns a number to each outcome. Its distribution gives the chance that the number meets a condition. When there are finitely many values, a table lists their probabilities, which add to 1.
+  - For finitely many possible values, the expected value is $E[X]=x_1\,P(X=x_1)+x_2\,P(X=x_2)+\dots$. An average of many tries tends toward $E[X]$ when the chances stay the same and the results don't affect one another.
+  - When $P(B)>0$, the chance of $A$ given $B$ is $P(A\mid B)=P(A\text{ and }B)/P(B)$. Events are independent when the chance of both happening equals $P(A)P(B)$.
 
   **Next:** The perceptron, a model that answers yes-or-no questions, such as whether a house will sell above asking.
