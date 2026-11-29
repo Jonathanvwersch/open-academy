@@ -144,7 +144,7 @@ knowledge_points:
       </svg>
       ```
 
-      If $v_1$ is a principal component, so is $-v_1$, which flips every score but not the variance, so programs may report either sign.
+      If $v_1$ is a principal component, so is $-v_1$, which flips every score but not the variance, so software may report either sign.
     worked: |
       Let's find the principal components of the five centred listening rows $(-10,-5)$, $(-2,-11)$, $(0,0)$, $(10,5)$ and $(2,11)$, whose covariance matrix is $S=\begin{bmatrix}52&36\\36&73\end{bmatrix}$.
 
@@ -196,11 +196,11 @@ knowledge_points:
       $$\hat x_i=\bar x+\sum_{m=1}^{k}z_{im}\,v_m$$
       Here $\hat x_i$, read "x-hat", is the rebuilt version of $x_i$, and $\bar x$ is the vector of feature means.
 
-      How much do we lose? Because $v_1,\dots,v_p$ are perpendicular unit vectors, a centred example splits exactly as $c_i=\sum_{m=1}^{p}z_{im}v_m$, just as $u$ did in the previous step. The rebuild keeps the pieces with $m\le k$, so the error $x_i-\hat x_i$ is the sum of the dropped pieces $z_{im}v_m$ with $m>k$. These are perpendicular with lengths $|z_{im}|$, so by Pythagoras the squared error is $\sum_{m>k}z_{im}^2$. As for a variance, we average squared errors over the examples by adding them and dividing by $n-1$, as the covariance does. Averaging $z_{im}^2$ this way gives the score variance from the previous step, which is $\lambda_m$:
+      How much do we lose? Because $v_1,\dots,v_p$ are perpendicular unit vectors, a centred example splits exactly as $c_i=\sum_{m=1}^{p}z_{im}v_m$, just as $u$ did in the previous step. The rebuild keeps the pieces with $m\le k$, so the error $x_i-\hat x_i$ is the sum of the dropped pieces $z_{im}v_m$ with $m>k$. These are perpendicular with lengths $|z_{im}|$, so by Pythagoras the squared error is $\sum_{m>k}z_{im}^2$. Like a variance, we average squared errors by dividing their sum by $n-1$. Averaging $z_{im}^2$ this way gives the score variance from the previous step, which is $\lambda_m$:
       $$\frac{1}{n-1}\sum_{i=1}^{n}\|x_i-\hat x_i\|^2=\lambda_{k+1}+\dots+\lambda_p$$
       Here $\|\cdot\|$ is the length of a vector.
 
-      All mixes of $v_1,\dots,v_k$ form a flat set through the origin, a line when $k=1$ and a plane when $k=2$, called a $k$-dimensional **subspace**. For any $k$ perpendicular unit directions, the same split shows that the variance kept plus the rebuild error is always the total spread of the data. So keeping the largest variance and making the smallest rebuild error are the same goal. One can prove that no other $k$ perpendicular directions together keep more variance than the first $k$ components, so they span the $k$-dimensional subspace closest to the centred data, the one with the smallest average squared distance from the points to it.
+      All mixes of $v_1,\dots,v_k$ form a flat set through the origin, a line when $k=1$ and a plane when $k=2$, called a $k$-dimensional **subspace**. For any $k$ perpendicular unit directions, the same split shows that the variance kept plus the rebuild error is always the same total, the sum of the feature variances. So keeping the largest variance and making the smallest rebuild error are the same goal. One can prove that no other $k$ perpendicular directions together keep more variance than the first $k$ components, so they span the $k$-dimensional subspace closest to the centred data, the one with the smallest average squared distance from the points to it.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="40 20 370 300" aria-label="The five centred listening points with the blue first-component line through the origin. Orange segments drop from each of the four outer points to the line, meeting it at right angles at (-6, -8) and (6, 8). Two points land on each of those spots, and each orange segment has length 5. The point at the origin already lies on the line. Saturday runs across and Sunday runs up." font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">
@@ -276,16 +276,16 @@ knowledge_points:
     explain: |
       ### Proportion of variance explained
 
-      Keeping $k$ components loses $\lambda_{k+1}+\dots+\lambda_p$, and we compare that loss with the **total variance**, the sum of the feature variances $S_{11}+\dots+S_{pp}$. A centred example splits as $c_i=\sum_m z_{im}v_m$ along perpendicular unit vectors, so $\|c_i\|^2=\sum_m z_{im}^2$. Average both sides with the $n-1$ divisor. On the left, $\|c_i\|^2=c_{i1}^2+\dots+c_{ip}^2$, which averages to $S_{11}+\dots+S_{pp}$. On the right, each $z_{im}^2$ averages to $\lambda_m$. So
+      Keeping $k$ components leaves a rebuild error of $\lambda_{k+1}+\dots+\lambda_p$, and we compare that loss with the **total variance**, the sum of the feature variances $S_{11}+\dots+S_{pp}$. A centred example splits as $c_i=\sum_m z_{im}v_m$ along perpendicular unit vectors, so $\|c_i\|^2=\sum_m z_{im}^2$. Average both sides over the examples, dividing by $n-1$. On the left, $\|c_i\|^2=c_{i1}^2+\dots+c_{ip}^2$, which averages to $S_{11}+\dots+S_{pp}$. On the right, each $z_{im}^2$ averages to $\lambda_m$. So
       $$S_{11}+\dots+S_{pp}=\lambda_1+\dots+\lambda_p$$
 
       The **proportion of variance explained** (PVE) by component $m$ is its share of that total:
       $$\text{PVE}_m=\frac{\lambda_m}{\lambda_1+\dots+\lambda_p}$$
-      The PVEs of all $p$ components add up to $1$. If every row is the same, the total is $0$ and there is no variance to explain. The cumulative PVE of the first $k$ components is $\text{PVE}_1+\dots+\text{PVE}_k$, and $1$ minus it is the fraction of variance the rebuild loses.
+      The PVEs of all $p$ components add up to $1$. The cumulative PVE of the first $k$ components is $\text{PVE}_1+\dots+\text{PVE}_k$, and $1$ minus it is the fraction of variance the rebuild loses.
 
       ### Choosing $k$
 
-      A **scree plot** shows $\text{PVE}_m$ against the component number $m$. The values fall, as the eigenvalues are sorted. A common rule is to find the elbow, the component where the curve bends and flattens out, and keep the components before it. For example, with PVEs $0.70$, $0.12$, $0.08$, $0.06$ and $0.04$, the big drop is from component 1 to 2 and later drops are small. The elbow is at component 2, so we keep 1. Choosing $k$ is a judgement call. When the goal is to plot the data, people keep two components.
+      A **scree plot** shows $\text{PVE}_m$ against the component number $m$. The values fall, as the eigenvalues are sorted. A common rule is to find the elbow, the component where the curve bends and flattens out, and keep the components before it. For example, with PVEs $0.70$, $0.12$, $0.08$, $0.06$ and $0.04$, the big drop is from component 1 to 2 and later drops are small. The elbow is at component 2, so we keep only component 1. Choosing $k$ is a judgement call. When the goal is to plot the data, people keep two components.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 280" aria-label="A scree plot of the example PVEs 0.70, 0.12, 0.08, 0.06 and 0.04 for components 1 to 5. The blue curve drops steeply from component 1 to component 2, then flattens. The bend at component 2 is marked with a larger orange dot labelled elbow." font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">
