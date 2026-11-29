@@ -775,6 +775,18 @@ terms:
     }
   - { id: gptq, label: "GPTQ", match: ['\bGPTQ\b'], introduced_by: [quantization-methods] }
   - {
+      id: calibration-examples,
+      label: "calibration examples",
+      match: ['\bcalibration examples?\b'],
+      introduced_by: [quantization-methods],
+    }
+  - {
+      id: activation-outliers,
+      label: "activation outliers",
+      match: ['\bactivation outliers?\b'],
+      introduced_by: [quantization-methods],
+    }
+  - {
       id: llm-int8,
       label: "LLM.int8()",
       match: ['\bLLM\.int8\b', '\bmixed[- ]precision decomposition\b'],
