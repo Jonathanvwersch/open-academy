@@ -1127,3 +1127,10 @@ terms:
   - \binteraction terms?\b
   introduced_by:
   - feature-engineering
+- id: k-means-objective
+  label: k-means distortion and within-cluster variation
+  match:
+  - \bk-means (?:objective|distortion)\b
+  - \bwithin-cluster variation\b
+  introduced_by:
+  - k-means
