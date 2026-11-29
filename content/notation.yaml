@@ -664,6 +664,18 @@ terms:
     }
   - { id: kv-cache-idea, label: "KV cache", match: ['\bKV[- ]cach'], introduced_by: [kv-cache] }
   - {
+      id: post-first-token-rate,
+      label: "post-first-token rate",
+      match: ['\bpost-first-token rate\b'],
+      introduced_by: [inference-metrics],
+    }
+  - {
+      id: graph-break,
+      label: "graph break",
+      match: ['\bgraph breaks?\b'],
+      introduced_by: [ml-compilers],
+    }
+  - {
       id: variance,
       label: "variance",
       match: ['\bvariance\b'],
