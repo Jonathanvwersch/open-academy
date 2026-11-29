@@ -9,44 +9,41 @@ recap:
 where_this_fits: |
   ### What is a trust region for a policy?
 
-  A **trust region** is the set of candidates for which the average KL divergence from the current policy to the candidate stays at or below a chosen limit. We choose that limit before the update and average over the current policy's visits to states. **Trust region policy optimization (TRPO)** uses those visits to look for a better policy inside that set.
+  A **trust region** is the set of possible new policies whose average KL divergence from the current policy is at or below a chosen limit. Each possible new policy is a candidate. To get the average, compute one KL value from the current to the candidate action probabilities at each visit under the current policy, counting repeated visits.
 
-  A policy gradient tells us which way is uphill at the current policy. If we change its choices a lot in one go, though, the agent may start spending time in states we have little experience with. Keeping the change small helps us use the states it already visited to guide the update.
+  **Trust region policy optimization (TRPO)** looks for a better policy inside that set. If a possible new policy would attack more often in a state, we give recorded attacks there more say in its score. This helps us compare policies using old experience, but changes that send the agent to unfamiliar states are harder to judge from those visits.
 knowledge_points:
   - id: trpo-kl
     title: Compare old and new action probabilities
     key_prereqs: [information-theory]
     tldr: |
       - Each policy gives a distribution over actions in each state.
-      - Collect state visits under the old policy and compare the two distributions at each visit.
+      - Compute one KL value per visit by comparing the two action distributions in the visited state.
       - The candidate is inside the trust region if the average divergence across those visits is within the limit.
     explain: |
       ### Compare two policies in one state
 
       A policy update changes the action probabilities we saw in the policies and returns lesson. Take a game agent with two possible actions, defend and attack. To measure the change in one game state, we compare the two policies' distributions over those actions.
 
-      For actions we can list, let $p(a)$ and $q(a)$ be the old and candidate probabilities of action $a$ in that state. The double bar in $D_{\rm KL}(p\|q)$ separates the distributions and puts the old one first:
+      Call the old action distribution $p$ and the candidate's $q$. Their probabilities for action $a$ are $p(a)$ and $q(a)$. The double bar in $D_{\rm KL}(p\|q)$ separates the distributions and puts the old one first. The condition under the sum reads “actions $a$ with $p(a)>0$.”
       $$
       D_{\rm KL}(p\|q)=\sum_{a:\,p(a)>0} p(a)\ln\frac{p(a)}{q(a)}.
       $$
-      The old probabilities supply the weights. Natural logarithms measure extra surprise in **nats**, just as base-two logarithms measure it in bits. Sum only over actions with positive old probability because those are the actions the old policy can take. If the candidate assigns zero probability to any of them, the divergence is infinite.
-
-      If the old policy gives both moves equal chances, a candidate that makes defense very rare has a large KL divergence. Keeping the same probabilities gives zero divergence.
+      The old probabilities supply the weights. Natural logarithms measure extra surprise in **nats**, just as base-two logarithms measure it in bits. If defense has positive old probability, its term grows without limit as the candidate's defense probability approaches zero. At zero we call the divergence infinite; we don't divide by zero. Keeping the same probabilities gives zero divergence.
 
       ### Average over visits
 
-      A **batch** is the experience collected while running the old policy. Number its $N$ state visits, counting repeat visits separately. Write $D_i$ for the divergence at visit $i$ and $\delta$ for the limit we choose. Practical TRPO's **trust region** is the set of candidates that satisfy this check:
+      A **batch** is the experience collected while running the old policy. It has $N$ state visits. Counting each visit gives states the agent visits often more weight. For visit $i$, ask both policies for their action probabilities in its recorded state and use them to compute $D_i$. The bar in $\overline D_{\rm KL}$ marks the mean, and $\delta$ is the limit we choose:
 
       $$
       \overline D_{\rm KL}=\frac{1}{N}\sum_{i=1}^N D_i\le\delta.
       $$
-      We use the full action distribution at each visit even though the agent picked only one action there.
 
       ### A mean can hide a big change
 
-      Suppose a candidate gives per-visit divergences of $0$, $0$ and $0.06$ nats. Their mean is $0.02$ nats, so the candidate passes a limit of $0.03$ nats even though one visit exceeds it. The theoretical maximum would also include states the batch never reached, and finding it can require checking a huge number of states. Practical TRPO uses the batch mean as an approximation.
+      The TRPO paper's theoretical bound controls the largest divergence across all states, even ones we haven't seen. Checking every state can be impractical, so the implemented algorithm limits the batch mean instead. That limit is weaker: divergences of $0$, $0$ and $0.06$ nats average to $0.02$, below a limit of $0.03$ even though one visit exceeds it.
     worked: |
-      Let's check a game-playing policy against a limit of $0.03$ nats. The agent saw its opponent guarding on the first visit and exposed on the second. The old policy gives defend and attack equal chances in both states. The candidate changes only the exposed state, where it gives defend and attack probabilities of $(0.3,0.7)$.
+      For this example, choose a limit of $0.03$ nats. The game agent saw its opponent guarding on the first visit and exposed on the second. The old policy gives defend and attack equal chances in both states. The candidate changes only the exposed state, where it gives defend and attack probabilities of $(0.3,0.7)$.
 
       1. **Compare the distributions at the second visit.** The old probabilities supply both weights.
          $$
@@ -71,15 +68,17 @@ knowledge_points:
 
       KL divergence tells us how much a candidate changes the old policy's choices. Now we want to know whether those changes look like an improvement.
 
-      The **advantage** of an action in a state is the expected return when we force that first action minus the expected return when we let the old policy choose it. The old policy chooses all later actions in both cases. We can estimate an advantage by subtracting a baseline, our estimate of the usual return from the state, from the return recorded after taking the action. We might estimate the baseline from previous runs from that state. In the exercises we'll give you the baseline when you need it.
+      The **advantage** of an action in a state is its expected return minus the usual expected return from that state. In the first term we force that first action; in the second we average over the first actions the old policy might pick. The old policy chooses all later actions in both cases.
+
+      To estimate advantage, start with the sampled return, including the reward for the first action. Then subtract a **baseline**, an estimate of the usual return from that state. It can come from previous runs. The exercises give you the baseline.
 
       ### Adjust for the new action probabilities
 
-      The **surrogate objective** is a stand-in for policy performance. It scores the candidate on the same state visits that the old policy collected, giving the actions it saw different weights. At visit $i$, write $s_i$ for the state, $a_i$ for the action taken and $r_i$ for the action's probability ratio:
+      The **surrogate objective** scores a candidate by asking how much better its choices look on the old policy's state visits. At visit $i$, the old policy took action $a_i$ in state $s_i$. For the ratio $r_i$, ask both policies for the chance of that same action in that state:
       $$
       r_i=\frac{\pi_{\rm new}(a_i\mid s_i)}{\pi_{\rm old}(a_i\mid s_i)}.
       $$
-      In an average over old actions, each action already counts in proportion to its old probability. Multiplying by the ratio cancels that probability and leaves the candidate's probability as its weight. This only works for actions the old policy can sample, so here we assume it gives every action positive probability. A possible action can still be absent from a particular batch.
+      Over repeated draws in a state, an action with old probability $0.5$ occurs half the time on average. If its candidate probability is $0.75$, its weight becomes $0.5\cdot(0.75/0.5)=0.75$. The old probability cancels. A short batch needn't match those proportions. The KL calculation can skip actions with zero old probability. Here we need positive old probabilities because we can't reweight samples of an action the old policy never takes.
 
       Write $\hat A_i$ for the advantage estimate at that visit. The hat marks an estimate. Over $N$ visits, the surrogate score $L$ is the average of the products:
       $$
@@ -87,11 +86,11 @@ knowledge_points:
       $$
       If the candidate doubles the chance of attacking when the opponent is exposed, an attack recorded in that state gets twice the weight. Its contribution becomes more positive if its estimate is positive and more negative if it is negative.
 
-      ### Keep the states fixed
+      ### Use the old mix of visits
 
-      Attacking more often can leave the opponent with low health more often, so the agent might spend more time in that state. The surrogate still averages over the old mix of visits. The KL limit discourages large changes to the choices on those visits. It says nothing directly about states missing from the batch.
+      A candidate that attacks more might finish games sooner and spend less time facing a guarded opponent. The surrogate still uses the old mix of visits. The KL limit discourages large changes to the choices on those visits. It says nothing directly about states missing from the batch.
     worked: |
-      Let's score a candidate using two visits where the opponent was exposed. The old policy defends or attacks with equal probability. The sampled return from the defend visit was $2$ points, and from the attack visit it was $6$ points. Take the usual return to be $4$ points, our given baseline. The candidate gives defend and attack probabilities of $(0.25,0.75)$.
+      Take a new batch with two visits where the opponent was exposed. The old policy defends or attacks with equal probability. The sampled return from the defend visit was $2$ points, and from the attack visit it was $6$ points. Take the usual return to be $4$ points, our given baseline. This candidate gives defend and attack probabilities of $(0.25,0.75)$.
 
       1. **Find the advantage estimates.** Subtract the baseline from the sampled returns.
          $$
@@ -112,11 +111,11 @@ knowledge_points:
          L=(0.5\cdot(-2)+1.5\cdot 2)/2=1.
          $$
 
-      The old policy scores $0$ because both of its ratios are $1$ and the estimates cancel. The candidate gains one point on this batch score. We still need a KL check before taking the step.
+      Put the old policy on both sides of the ratios and they both equal $1$. The score is $0$ in this example because $-2$ and $2$ cancel. The candidate gains one point on this batch score. We still need a KL check before taking the step.
     problems:
       [trpo-score-basics, trpo-score-why, trpo-score-one, trpo-score-baseline, trpo-score-discount]
   - id: trpo-search
-    title: Check smaller changes to the policy
+    title: Try the full step first
     key_prereqs: [information-theory]
     tldr: |
       - A proposal changes the numbers that control the policy's choices.
@@ -127,15 +126,15 @@ knowledge_points:
 
       A **policy step** changes the policy's adjustable numbers, called its parameters. Suppose our game agent has one adjustable number for the chance of attacking when its opponent is exposed. It attacks with probability $0.5$ now, and a proposed step adds $0.25$ to that number.
 
-      TRPO aims to find a high surrogate score within the KL limit. Near the old policy, a small parameter change times the score's slope estimates the change in score for that parameter. TRPO uses local approximations of score and divergence to propose a step. We'll take the proposal as given here and use the batch formulas for both checks.
+      TRPO estimates how much a small change would raise the score and how much KL it would cost. For the score, multiply the slope at the old attack probability by the proposed change. TRPO uses these estimates to find a promising step within the limit, then checks it with the batch formulas because the estimates can be off. Here we'll take the proposed change of $0.25$ as given.
 
       ### Check the full change, then try less
 
-      A **backtracking line search** tries the full proposal first. Accept the trial if its mean KL stays at or below the limit and its surrogate score beats the old policy's score. If either check fails, multiply the proposed change by a smaller fraction and add it to the old parameters. A long step can go past the part where the score rises, so a shorter step can still help. Set a maximum number of tries before starting. If none passes, keep the old policy.
+      A **backtracking line search** tries the full proposal first. Accept the trial if its mean KL stays at or below the limit and its surrogate score beats the old policy's score. If either check fails, try a smaller fraction of the proposal from the same starting policy. For example, keep halving: try half, then a quarter, then an eighth. A shorter step can bring the action probabilities closer to the old ones, reducing KL. It can also avoid overshooting a rise in score. Set a maximum number of tries. If none passes, keep the old policy.
 
-      ### Read the checks in order
+      ### Try the rightmost dot first
 
-      Each dot shows a version of the policy along the change from the old policy on the left. The search starts at the far-right dot. It rejects the full step for exceeding the KL limit, then accepts the half step because both checks pass.
+      The line measures how much of the proposed change we try, from none on the left to all of it on the right. Start with the rightmost dot. The full step exceeds the KL limit, so move left to the half step. Both checks pass there.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 105" aria-label="Along the proposed update, the old policy is at fraction zero on the left. First try the full step on the right, which is over the KL limit. Then try the half step in the middle, which passes both checks.">
@@ -155,9 +154,9 @@ knowledge_points:
 
       ### What passing tells us
 
-      Passing both checks says the candidate improved the surrogate score on the old batch and stayed within our chosen limit. That does not guarantee better true expected return. After the search, TRPO runs the accepted policy to collect a fresh batch. If no trial passed, it runs the old policy again.
+      Passing both checks says the candidate improved the score on the old batch within the KL limit. Its true expected return may still be worse because it can reach different states or make different choices later in a run. For the next update, TRPO collects a fresh batch using the policy it just chose. If no trial passed, that is still the old policy.
     worked: |
-      Let's check the proposed change using the two visits where the opponent was exposed. The old policy gave defend and attack equal chances. The advantage estimates are $-2$ points for defend and $2$ for attack, so the old score is $0$. We choose a KL limit of $0.04$ nats.
+      Let's check the proposed change on the two visits from the score example. The old policy gave defend and attack equal chances. The advantage estimates are $-2$ points for defend and $2$ for attack, so the old score is $0$. For this batch we'll use a limit of $0.04$ nats.
 
       1. **Check the full step.** It raises the attack probability from $0.5$ to $0.75$. It scores $1$ point as we calculated in the previous step, but the KL exceeds $0.04$ nats. Both visits are in the same state, so the mean is the divergence for that state.
          $$
@@ -176,7 +175,9 @@ knowledge_points:
          \frac{(0.375/0.5)\cdot(-2)+(0.625/0.5)\cdot 2}{2}=0.5.
          $$
 
-      The half step passes both checks. In Python, `def` defines a function that receives the trial results, the limit and the old score. Each entry in `trials` has a fraction, a divergence in nats and a score, already computed above. The `for` line gives those three values names. Returning a fraction ends the function immediately. Returning zero after the loop means keeping the old policy.
+      Let's put those same checks in Python. Each entry in `trials` holds one fraction, its mean KL and its score. The loop names those three values for each entry in order and returns the fraction as soon as both comparisons pass. Returning zero after the loop means keeping the old policy.
+
+      The call gives `choose_step` the trial list, the limit `0.04` and the old score `0`. It skips the full step and returns `0.5`. The `print` call displays that fraction.
 
       ```python
       def choose_step(trials, limit, old_score):
