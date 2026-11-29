@@ -330,9 +330,8 @@ knowledge_points:
 final: gans-explain
 summary: |
   - A GAN trains two differentiable networks against each other: a generator $G(z;\theta_g)$ maps random noise $z\sim p_z$ to synthetic samples, and a discriminator $D(x;\theta_d)\in(0,1)$ estimates the probability that a sample is real.
-  - Both networks play the minimax game $\min_G\max_D V(D,G)$ with $V(D,G)=\mathbb{E}_{x\sim p_{\text{data}}}[\ln D(x)]+\mathbb{E}_{z\sim p_z}[\ln(1-D(G(z)))]$.
-  - For a fixed $G$, the optimal discriminator is $D^*_G(x)=\frac{p_{\text{data}}(x)}{p_{\text{data}}(x)+p_g(x)}$ wherever $p_{\text{data}}(x)+p_g(x)>0$. When $p_g=p_{\text{data}}$, $D^*_G(x)=\frac{1}{2}$ wherever data occurs and the game reaches its global minimum $-\ln 4$.
+  - Both networks play $\min_G\max_D V(D,G)$ with $V(D,G)=\mathbb{E}_{x\sim p_{\text{data}}}[\ln D(x)]+\mathbb{E}_{z\sim p_z}[\ln(1-D(G(z)))]$; for a fixed $G$, $D^*_G(x)=\frac{p_{\text{data}}(x)}{p_{\text{data}}(x)+p_g(x)}$ wherever $p_{\text{data}}(x)+p_g(x)>0$, reaching $D^*_G(x)=\frac{1}{2}$ and $V=-\ln 4$ at $p_g=p_{\text{data}}$.
   - Training alternates $k$ gradient-ascent steps on $D$ with one gradient-descent step on $G$, backpropagating through $D$ while leaving $\theta_d$ unchanged.
-  - Switching the generator to the non-saturating loss $-\ln D(G(z))$ keeps early gradients strong, while keeping $G$ and $D$ synchronized helps prevent mode collapse.
+  - Switching the generator to the non-saturating loss $-\ln D(G(z))$ keeps early score slopes strong, while keeping $G$ and $D$ synchronized helps prevent mode collapse.
 
   **Next:** Diffusion models take a different route to generation, learning to reverse a gradual noising process step by step.
