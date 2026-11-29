@@ -86,7 +86,7 @@ knowledge_points:
 
       ### One real action, more updates
 
-      First, the agent takes a real action, sometimes trying a random one as in Q-learning. It updates the Q-table using what happened, then stores the outcome under the state and action it tried, replacing any old entry.
+      First, the agent takes a real action, sometimes trying a random one as in Q-learning. It updates the Q-table using what happened. In the deterministic tabular version shown here, it also writes the new outcome under that state and action, replacing any old model entry.
 
       Next, it does $n$ planning updates, where $n$ is a number we set. To make a **planning draw**, it randomly picks a state where it has already tried at least one action, then randomly picks one of the actions it tried there. An untried pair has no model entry to look up. The agent reads a prediction for the chosen pair and updates its Q-value without taking another real action.
 
