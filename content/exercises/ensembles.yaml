@@ -225,10 +225,21 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: "Two bagged regression trees predict build time in seconds. In tree 1 two splits on the number of changed files lower the sum of squared training errors by 4 and 8. Tree 2 never splits on that feature. If importance is the mean reduction in the sum of squared training errors due to the feature across both trees, what is its score in seconds squared?"
+    prompt: |
+      Two bagged regression trees predict build time in seconds. The table lists all their splits and the reductions in the sum of squared training errors.
+
+      | Tree | Split feature | Error reduction |
+      | --- | --- | --- |
+      | 1 | Changed files | 4 |
+      | 2 | Tests | 7 |
+      | 1 | Jobs in queue | 3 |
+      | 2 | Jobs in queue | 5 |
+      | 1 | Changed files | 8 |
+
+      Feature importance is the total reduction from splits on that feature, averaged over trees. What is the importance of changed files in seconds squared?
     answer: 6
     tolerance: { abs: 0 }
-    solution: "Sum the decreases for each tree, then average over both trees: $(4+8+0)/2=6$ seconds squared."
+    solution: "The changed-files splits in tree 1 contribute $4+8=12$, and tree 2 contributes zero because it never splits on changed files. The mean across the two trees is $(12+0)/2=6$ seconds squared."
   - id: ens-oob-score
     dimension: transfer
     type: numeric
