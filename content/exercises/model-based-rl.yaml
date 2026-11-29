@@ -67,7 +67,13 @@ exercises:
 
       def predict(state, action):
           return ____
-    accept: ["model[state, action]", "model[(state, action)]"]
+    accept:
+      [
+        "model[state, action]",
+        "model[(state, action)]",
+        "model[state, action,]",
+        "model[(state, action,)]",
+      ]
     solution: "The input key is the pair of the current state and chosen action. Its entry contains the predicted next state and reward."
   - id: dyna-model-expect
     type: numeric
@@ -212,7 +218,7 @@ exercises:
     dimension: math
     difficulty: 3
     est_minutes: 2
-    prompt: "A code-assistant agent submits a test suite from checked, earns $12$ and ends its episode. It updates the value of submitting from $0$ at learning rate $0.5$. Next, Dyna-Q draws the pair (draft, test) once. The model predicts reward $3$ and a transition to checked, where submitting is the only action. The value of testing from draft is $2$ and the discount factor is $0.5$. What is the updated value of testing from draft? Give an exact number."
+    prompt: "A code-assistant agent submits a test suite from checked, earns $12$ and ends its episode. It updates the value of submitting from $0$ at learning rate $0.5$. Next, Dyna-Q draws the pair (draft, test) once and uses the same learning rate. The model predicts reward $3$ and a transition to checked, where submitting is the only action. The value of testing from draft is $2$ and the discount factor is $0.5$. What is the updated value of testing from draft? Give an exact number."
     answer: 4
     tolerance: { abs: 0 }
     solution: "Submitting's new value is $6$, so the target for testing is $3+0.5\\times6=6$. Testing's value moves halfway from $2$ to $6$, giving $4$."
@@ -326,6 +332,17 @@ exercises:
           feedback: "That observation only tests the local index. It gives the agent no evidence about the other action.",
         }
     solution: "The agent needs a real observation of the neglected action. It can then plan with its refreshed model."
+  - id: dyna-stale-repeat
+    type: numeric
+    role: practice
+    dimension: math
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A document-search agent can return a cached result and end the episode. Its model predicts reward ${{=old_reward}}$ for that outcome. The real reward has risen to $14$, but the agent has not returned a cached result since the change. The current action value is ${{=start}}$. Before another real action, Dyna-Q draws this same state and action for two planning updates with a learning rate of $0.5$. What is the action value after those updates? Give an exact number."
+    params: { old_reward: { min: 2, max: 4, step: 2 }, start: { min: 8, max: 12, step: 2 } }
+    answer_expr: "(start + 3 * old_reward) / 4"
+    tolerance: { abs: 0 }
+    solution: "The model predicts that the episode ends, so both updates use the old reward of ${{=old_reward}}$ as the target. The first update moves the estimate halfway to that target, giving ${{= (start + old_reward) / 2}}$. The second moves the result halfway again and gives ${{= (start + 3 * old_reward) / 4}}$."
   - id: dyna-review-single-draw
     type: mc
     role: review
