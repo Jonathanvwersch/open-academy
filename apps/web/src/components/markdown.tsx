@@ -138,7 +138,7 @@ export const Markdown = React.memo(function Markdown({
       if (custom !== undefined) return <>{custom}</>;
       if (/\blanguage-svg\b/.test(className ?? '')) {
         const svg = plainText(codeChildren).replace(/\n$/, '');
-        const label = svg.match(/\baria-label\s*=\s*["']([^"']+)["']/)?.[1] ?? '';
+        const label = svg.match(/\saria-label\s*=\s*(["'])([\s\S]*?)\1/)?.[2] ?? '';
         return (
           <figure className="my-6 flex max-w-full justify-center rounded-xl border border-border bg-card p-4">
             <img
