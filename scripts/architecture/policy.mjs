@@ -121,10 +121,6 @@ export const sourceLineAllowlist = {
     max: 553,
     reason: 'The shared sidebar implementation keeps its stateful accessibility behavior together.',
   },
-  'apps/web/src/features/tutor/tutor-sidebar.tsx': {
-    max: 1383,
-    reason: 'Tutor interactions share the sidebar conversation and lesson state.',
-  },
   'packages/engine/src/cli/index.test.ts': {
     max: 1703,
     reason: 'Large CLI integration tests remain untouched for PR C.',
