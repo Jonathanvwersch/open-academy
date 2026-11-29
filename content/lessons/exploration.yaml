@@ -23,7 +23,7 @@ knowledge_points:
     explain: |
       ### A slot machine with two arms
 
-      Let's see the problem in the simplest setting there is. A slot machine has two arms, A and B. Each pull of an arm is one action, and it pays a reward straight away. There's only one state, so a policy just says how likely each arm is to be pulled.
+      Imagine a slot-machine game with two buttons, A and B. We'll call the two choices **arms**, and a pull means choosing one. Each pull pays a reward straight away. There's only one state, so the policy gives the probability of each arm.
 
       Arm A pays $1$ on every pull. Arm B pays $4$ half the time and nothing the other half, so on average it pays $4\times0.5=2$ per pull, which is more than A. The agent doesn't know any of this. All it can do is pull arms and keep an **estimate** for each one, which is the average of the rewards that arm has paid so far.
 
@@ -34,7 +34,7 @@ knowledge_points:
       In the chart, the green bars are each arm's true average reward and the blue bars are the agent's estimates. For arm A they match. For arm B the estimate is stuck far below the truth.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" aria-label="Bar chart for the two-armed slot machine. Arm A: true average reward 1 in green, agent's estimate 1 in blue. Arm B: true average reward 2 in green, but the agent's estimate is 0 after one unlucky pull, and it stays stuck at 0">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" aria-label="Bar chart for the two-armed slot-machine game. Arm A: true average reward 1 in green and estimated reward 1 in blue. Arm B: true average reward 2 in green, but estimated reward 0 after one unlucky pull, where it stays">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <rect x="150" y="18" width="14" height="14" fill="#10b981"/><text x="170" y="30">true average reward</text>
       <rect x="340" y="18" width="14" height="14" fill="#3b82f6"/><text x="360" y="30">agent's estimate</text>
@@ -86,8 +86,8 @@ knowledge_points:
     tldr: |
       - Epsilon-greedy usually takes the best-looking action, but now and then picks one at random.
       - The random pick can also land on the best-looking action, which adds a little to its chance.
-      - Every action keeps being tried, so a good action that started out unlucky gets found.
-      - Agents often explore a lot at first and less as their estimates improve.
+      - With positive epsilon, every available action can be tried in states the agent visits.
+      - In stable tasks, reliable estimates can justify less exploration.
     explain: |
       ### Explore at random, now and then
 
@@ -125,17 +125,17 @@ knowledge_points:
 
       Be careful here. It's tempting to give the best-looking action a probability of just $1-\varepsilon$. But the random pick can land on it too, which adds $\varepsilon/k$ and gives arm A $0.95$.
 
-      With several states, keep an estimate for each action in each state. Picture a robot in a corridor of 4 cells, numbered 1 to 4 from left to right, that can move left or right. A wall move leaves it in place. If right has the better estimate in cell 1 and $\varepsilon=0.2$, split the random branch, then add the greedy branch:
+      With several states, keep an estimate for each action in each state. A game agent controls a character on the four-tile level. The character can move left or right, and a wall blocks movement at the edge. If right has the better estimate on tile 1 and $\varepsilon=0.2$, split the random branch, then add the greedy branch:
       $$
       \begin{aligned}
-      \pi(\text{left}\mid\text{cell }1)&=0.2/2=0.1 &&\text{half the random picks}\\
-      \pi(\text{right}\mid\text{cell }1)&=1-0.2+0.1=0.9 &&\text{also include greedy picks}
+      \pi(\text{left}\mid\text{tile }1)&=0.2/2=0.1 &&\text{half the random picks}\\
+      \pi(\text{right}\mid\text{tile }1)&=1-0.2+0.1=0.9 &&\text{also include greedy picks}
       \end{aligned}
       $$
 
       ### Choosing epsilon
 
-      With $\varepsilon=0$ the agent is greedy and can get stuck. With $\varepsilon=1$ it acts completely at random and never uses what it has learned. Many agents start with a large $\varepsilon$, while the estimates are poor, and lower it as the estimates improve. DQN, a 2015 agent that learned to play Atari video games from the screen, lowered $\varepsilon$ from $1$ to $0.1$ over its first million frames, the still images of the game's video.
+      With $\varepsilon=0$ the agent is greedy and can get stuck. With $\varepsilon=1$ it acts entirely at random. In a stationary task, where the reward and transition rules stay fixed, a common schedule explores more while evidence is scarce and less once the estimates are useful. This trades early information for later reward. If the task changes, the agent may still need substantial exploration. The 2015 Atari DQN used a schedule from $1$ to $0.1$ over its first million frames.
     worked: |
       Let's find how much reward per pull the epsilon-greedy agent can expect on the slot machine, with $\varepsilon=0.1$. Arm A pays $1$ on average and arm B pays $2$, and at first arm A has the best estimate, after the unlucky pull of B.
 
@@ -167,16 +167,16 @@ knowledge_points:
     title: "Keep a policy's choices spread out"
     tldr: |
       - Some agents learn their action probabilities directly, and they can pile all the probability on one action too early.
-      - Entropy is a number that measures how spread out the probabilities are.
-      - Adding a bonus for entropy to the score keeps the probabilities spread out, so the agent keeps trying other actions.
+      - Entropy measures how spread out the action probabilities are in one state.
+      - An entropy bonus rewards higher average entropy across visited states, giving the agent an incentive to keep trying other actions.
     explain: |
       ### Agents that learn their probabilities
 
-      Some agents don't pick the best-looking action at all. They learn the policy's probabilities directly, nudging them up for actions that led to a high return. Later lessons show how. Such an agent explores on its own, because it picks each action at random using its probabilities. But whenever an action does well, its probability goes up, so it gets tried more, and its probability goes up again. This can push one action's probability towards $1$ early, and then the agent stops trying the others. It's the same problem the greedy agent had.
+      Some agents learn the policy's action probabilities directly. When an action happens to pay well early on, training may raise its probability and make alternatives harder to try.
 
       ### How spread out a policy is
 
-      The **entropy** of a policy in a state is a number that says how spread out its action probabilities are. It's largest when every action is equally likely, and it's $0$ when one action has probability $1$. For two actions the largest it can be is about $0.69$. Here we only need its values. The chart shows three policies over two actions, with their entropies rounded to two decimal places.
+      The **policy entropy** in state $s$ is the entropy of its action distribution $\pi(a\mid s)$. It measures how spread out the probabilities are. For a fixed list of actions it is largest when they are equally likely, and zero when one is certain. The chart shows three distributions over two actions, with their entropies rounded to two decimal places.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" aria-label="Three policies over two actions A and B, drawn as blue probability bars. Probabilities 0.5 and 0.5 have entropy 0.69, the largest. Probabilities 0.9 and 0.1 have entropy 0.33. Probabilities 0.99 and 0.01 have entropy 0.06, close to 0">
@@ -190,15 +190,15 @@ knowledge_points:
 
       ### The entropy bonus
 
-      Training is how such an agent learns. It adjusts the probabilities to make the expected return large. An **entropy bonus** adds the policy's entropy, times a weight $\beta$ (the Greek letter beta) that we choose. The total is called the **objective**:
+      An **entropy bonus** adds $\beta$ times the average policy entropy at the states visited during training to the score being optimized. Here $\beta$ is a weight we choose. For a return-based objective this gives:
 
-      $$\text{expected return}+\beta\times\text{entropy}$$
+      $$\text{expected return}+\beta\times\text{average statewise entropy}$$
 
-      A policy that puts all its probability on one action has entropy $0$, so it gives up its bonus. Training only moves it there if the extra return is worth more than the lost bonus, and a larger $\beta$ keeps the policy more spread out. PPO, a method covered later in the course, used $\beta=0.01$ for its Atari agents.
+      For each collected step, measure the entropy of the policy's action distribution at that step's state, then average those numbers. Repeated visits count again. For instance, two visits with entropy $0$ and one with $0.69$ give an average of $0.23$. In the one-state slot-machine game, the average is just that state's entropy. A larger $\beta$ gives more weight to spread-out choices. PPO averages this bonus over sampled time steps alongside its other training terms; its Atari agents used $\beta=0.01$.
 
       ### Limitations
 
-      Epsilon-greedy and the entropy bonus both explore by acting at random. That works when a few random actions can stumble on a reward. It fails when the first reward needs a long, exact sequence of actions. The 2015 DQN agent explored with epsilon-greedy and scored $0$ on the Atari game Montezuma's Revenge, where scoring takes many precise moves. On a real robot, random actions can also cause damage, so much of the exploring is done in simulation.
+      Random exploration can struggle when the first reward needs a long, exact sequence of actions. The 2015 DQN agent explored with epsilon-greedy and scored $0$ on the Atari game Montezuma's Revenge, where scoring takes many precise moves.
     worked: |
       Let's see an entropy bonus change which policy the agent prefers, on the slot machine with arms A and B. Suppose the agent has pulled B only a few times and got unlucky, so every pull of B has paid $0$, and every pull of A has paid $1$. Each pull is complete on its own, so a pull's return is just its reward. We compare two policies. Policy X pulls A with probability $0.99$, and policy Y pulls A with probability $0.9$. To make the effect easy to see we use a large weight, $\beta=0.5$.
 
@@ -235,6 +235,6 @@ summary: |
   - An agent only learns about the actions it takes. Exploiting takes the action with the best estimate, and exploring tries another one to improve its estimate. A greedy agent never explores, so one unlucky reward can trap it on a worse action for ever.
   - Epsilon-greedy explores with probability $\varepsilon$ by picking an action at random. With $k$ actions, the best-looking action has probability $1-\varepsilon+\varepsilon/k$ and each other action has $\varepsilon/k$.
   - Agents often start with a large $\varepsilon$ and lower it as their estimates improve. Exploring usually costs some reward now, in exchange for better choices later.
-  - An entropy bonus adds $\beta$ times the policy's entropy to the objective, which keeps a learned policy's probabilities from collapsing onto one action too early. Both methods explore at random, so they struggle when reward needs a long, exact sequence of actions.
+  - An entropy bonus adds $\beta$ times the policy's average entropy across visited time steps to the objective. This encourages more spread-out action probabilities within states. Random exploration can struggle when reward needs a long, exact sequence of actions.
 
   **Next:** The deep Q-learning lesson trains an agent with a neural network, which explores with epsilon-greedy while it learns.
