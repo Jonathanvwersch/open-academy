@@ -271,43 +271,43 @@ knowledge_points:
       This matches the Poisson arrival stream directly: waiting longer than $t$ minutes happens exactly when $0$ requests arrive in $t$ minutes, which has $\text{Pois}(\lambda t)$ probability $e^{-\lambda t}$. Standard derivations give $E[T]=1/\lambda$ and $\text{Var}(T)=1/\lambda^2$.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" aria-label="Two panels comparing Pois(2) and Exp(2) at rate lambda equals 2 per minute. Left: Pois(2) bar chart for k from 0 to 5, with probabilities 0.135, 0.271, 0.271, 0.180, 0.090, 0.036 and k at least 6 omitted summing to about 0.017. Right: Exp(2) density curve starting at height 2 at t equals 0 and decaying, with the area from 0 to 0.5 minutes shaded in blue showing probability 0.632 and a green dashed line at mean 0.5.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 270" aria-label="Two panels comparing Pois(2) and Exp(2) at rate lambda equals 2 per minute. Left: Pois(2) bar chart for k from 0 to 5, with probabilities 0.135, 0.271, 0.271, 0.180, 0.090, 0.036 and k at least 6 omitted summing to about 0.017. Right: Exp(2) density curve starting at height 2 at t equals 0 and decaying, with the area from 0 to 0.5 minutes shaded in blue showing probability 0.632 and a green dashed line at mean 0.5.">
         <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#171717">
-          <text x="170" y="26" text-anchor="middle" font-size="14">Pois(2): count in 1 min</text>
-          <path d="M40 210 H305" stroke="#737373" stroke-width="1.5"/>
-          <rect x="55" y="145.0" width="28" height="65.0" fill="#3b82f6" fill-opacity="0.8"/>
-          <text x="69" y="137" text-anchor="middle" font-size="11" fill="#3b82f6">0.135</text>
-          <text x="69" y="230" text-anchor="middle">0</text>
-          <rect x="97" y="80.1" width="28" height="129.9" fill="#3b82f6" fill-opacity="0.8"/>
-          <text x="111" y="72" text-anchor="middle" font-size="11" fill="#3b82f6">0.271</text>
-          <text x="111" y="230" text-anchor="middle">1</text>
-          <rect x="139" y="80.1" width="28" height="129.9" fill="#3b82f6" fill-opacity="0.8"/>
-          <text x="153" y="72" text-anchor="middle" font-size="11" fill="#3b82f6">0.271</text>
-          <text x="153" y="230" text-anchor="middle">2</text>
-          <rect x="181" y="123.4" width="28" height="86.6" fill="#3b82f6" fill-opacity="0.8"/>
-          <text x="195" y="115" text-anchor="middle" font-size="11" fill="#3b82f6">0.180</text>
-          <text x="195" y="230" text-anchor="middle">3</text>
-          <rect x="223" y="166.7" width="28" height="43.3" fill="#3b82f6" fill-opacity="0.8"/>
-          <text x="237" y="159" text-anchor="middle" font-size="11" fill="#3b82f6">0.090</text>
-          <text x="237" y="230" text-anchor="middle">4</text>
-          <rect x="265" y="192.7" width="28" height="17.3" fill="#3b82f6" fill-opacity="0.8"/>
-          <text x="279" y="185" text-anchor="middle" font-size="11" fill="#3b82f6">0.036</text>
-          <text x="279" y="230" text-anchor="middle">5</text>
-          <text x="170" y="254" text-anchor="middle" font-size="12" fill="#737373">requests k (k ≥ 6 omitted, sum ≈ 0.017)</text>
-          <text x="480" y="26" text-anchor="middle" font-size="14">Exp(2): wait until next</text>
-          <path d="M355 55 V210 H615" fill="#ffffff" fill-opacity="0" stroke="#737373" stroke-width="1.5"/>
-          <path d="M355 210 L355.0 70.0 L360.0 83.3 L365.0 95.4 L370.0 106.3 L375.0 116.2 L380.0 125.1 L385.0 133.2 L390.0 140.5 L395.0 147.1 L400.0 153.1 L405.0 158.5 L405.0 210 Z" fill="#3b82f6" fill-opacity="0.25"/>
-          <path d="M355.0 70.0 L360.0 83.3 L365.0 95.4 L370.0 106.3 L375.0 116.2 L380.0 125.1 L385.0 133.2 L390.0 140.5 L395.0 147.1 L400.0 153.1 L405.0 158.5 L410.0 163.4 L415.0 167.8 L420.0 171.8 L425.0 175.5 L430.0 178.8 L435.0 181.7 L440.0 184.4 L445.0 186.9 L450.0 189.1 L455.0 191.1 L460.0 192.9 L465.0 194.5 L470.0 196.0 L475.0 197.3 L480.0 198.5 L485.0 199.6 L490.0 200.6 L495.0 201.5 L500.0 202.3 L505.0 203.0 L510.0 203.7 L515.0 204.3 L520.0 204.8 L525.0 205.3 L530.0 205.8 L535.0 206.2 L540.0 206.5 L545.0 206.9 L550.0 207.2 L555.0 207.4 L560.0 207.7 L565.0 207.9 L570.0 208.1 L575.0 208.3 L580.0 208.4 L585.0 208.6 L590.0 208.7 L595.0 208.8 L600.0 209.0 L605.0 209.1" fill="#ffffff" fill-opacity="0" stroke="#3b82f6" stroke-width="2.5"/>
-          <path d="M405 60 V210" stroke="#10b981" stroke-width="2" stroke-dasharray="5 4"/>
-          <text x="412" y="75" fill="#10b981">mean = 0.5</text>
-          <text x="380" y="192" text-anchor="middle" font-size="12" fill="#3b82f6">0.632</text>
-          <text x="348" y="74" text-anchor="end">2</text>
-          <text x="348" y="214" text-anchor="end">0</text>
-          <text x="355" y="230" text-anchor="middle">0</text>
-          <text x="405" y="230" text-anchor="middle">0.5</text>
-          <text x="455" y="230" text-anchor="middle">1</text>
-          <text x="555" y="230" text-anchor="middle">2</text>
-          <text x="480" y="254" text-anchor="middle" fill="#737373">wait time t (minutes)</text>
+          <text x="179" y="26" text-anchor="middle" font-size="14">Pois(2): count in 1 min</text>
+          <path d="M40 210 H322" stroke="#737373" stroke-width="1.5"/>
+          <rect x="50" y="145.0" width="28" height="65.0" fill="#3b82f6" fill-opacity="0.8"/>
+          <text x="64" y="137" text-anchor="middle" fill="#3b82f6">0.135</text>
+          <text x="64" y="230" text-anchor="middle">0</text>
+          <rect x="96" y="80.1" width="28" height="129.9" fill="#3b82f6" fill-opacity="0.8"/>
+          <text x="110" y="72" text-anchor="middle" fill="#3b82f6">0.271</text>
+          <text x="110" y="230" text-anchor="middle">1</text>
+          <rect x="142" y="80.1" width="28" height="129.9" fill="#3b82f6" fill-opacity="0.8"/>
+          <text x="156" y="72" text-anchor="middle" fill="#3b82f6">0.271</text>
+          <text x="156" y="230" text-anchor="middle">2</text>
+          <rect x="188" y="123.4" width="28" height="86.6" fill="#3b82f6" fill-opacity="0.8"/>
+          <text x="202" y="115" text-anchor="middle" fill="#3b82f6">0.180</text>
+          <text x="202" y="230" text-anchor="middle">3</text>
+          <rect x="234" y="166.7" width="28" height="43.3" fill="#3b82f6" fill-opacity="0.8"/>
+          <text x="248" y="159" text-anchor="middle" fill="#3b82f6">0.090</text>
+          <text x="248" y="230" text-anchor="middle">4</text>
+          <rect x="280" y="192.7" width="28" height="17.3" fill="#3b82f6" fill-opacity="0.8"/>
+          <text x="294" y="185" text-anchor="middle" fill="#3b82f6">0.036</text>
+          <text x="294" y="230" text-anchor="middle">5</text>
+          <text x="179" y="254" text-anchor="middle" fill="#737373">requests k (k ≥ 6 omitted, sum ≈ 0.017)</text>
+          <text x="515" y="26" text-anchor="middle" font-size="14">Exp(2): wait until next</text>
+          <path d="M390 55 V210 H650" fill="#ffffff" fill-opacity="0" stroke="#737373" stroke-width="1.5"/>
+          <path d="M390 210 L390.0 70.0 L395.0 83.3 L400.0 95.4 L405.0 106.3 L410.0 116.2 L415.0 125.1 L420.0 133.2 L425.0 140.5 L430.0 147.1 L435.0 153.1 L440.0 158.5 L440.0 210 Z" fill="#3b82f6" fill-opacity="0.25"/>
+          <path d="M390.0 70.0 L395.0 83.3 L400.0 95.4 L405.0 106.3 L410.0 116.2 L415.0 125.1 L420.0 133.2 L425.0 140.5 L430.0 147.1 L435.0 153.1 L440.0 158.5 L445.0 163.4 L450.0 167.8 L455.0 171.8 L460.0 175.5 L465.0 178.8 L470.0 181.7 L475.0 184.4 L480.0 186.9 L485.0 189.1 L490.0 191.1 L495.0 192.9 L500.0 194.5 L505.0 196.0 L510.0 197.3 L515.0 198.5 L520.0 199.6 L525.0 200.6 L530.0 201.5 L535.0 202.3 L540.0 203.0 L545.0 203.7 L550.0 204.3 L555.0 204.8 L560.0 205.3 L565.0 205.8 L570.0 206.2 L575.0 206.5 L580.0 206.9 L585.0 207.2 L590.0 207.4 L595.0 207.7 L600.0 207.9 L605.0 208.1 L610.0 208.3 L615.0 208.4 L620.0 208.6 L625.0 208.7 L630.0 208.8 L635.0 209.0 L640.0 209.1" fill="#ffffff" fill-opacity="0" stroke="#3b82f6" stroke-width="2.5"/>
+          <path d="M440 60 V210" stroke="#10b981" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="447" y="75" fill="#10b981">mean = 0.5</text>
+          <text x="415" y="192" text-anchor="middle" fill="#3b82f6">0.632</text>
+          <text x="383" y="74" text-anchor="end">2</text>
+          <text x="383" y="214" text-anchor="end">0</text>
+          <text x="390" y="230" text-anchor="middle">0</text>
+          <text x="440" y="230" text-anchor="middle">0.5</text>
+          <text x="490" y="230" text-anchor="middle">1</text>
+          <text x="590" y="230" text-anchor="middle">2</text>
+          <text x="515" y="254" text-anchor="middle" fill="#737373">wait time t (minutes)</text>
         </g>
       </svg>
       ```
