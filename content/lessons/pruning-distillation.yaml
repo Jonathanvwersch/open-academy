@@ -109,7 +109,7 @@ knowledge_points:
     tldr: |
       - Zeros scattered through an ordinary weight table are still read and multiplied.
       - Storing only the nonzero weights means storing their positions too, and the irregular pattern is hard to run fast.
-      - Removing whole rows, or keeping 2 of every 4 weights in a fixed pattern, gives a layer that really is smaller and faster.
+      - Removing whole rows, or keeping 2 of every 4 weights in a fixed pattern, gives a smaller layer, and a faster one on hardware built to skip that pattern.
     explain: |
       ### Why scattered zeros save nothing
 
@@ -306,10 +306,12 @@ knowledge_points:
       def soft_targets(logits, T):
           exps = [e ** (z / T) for z in logits]
           total = sum(exps)
-          return [round(v / total, 2) for v in exps]
+          return [v / total for v in exps]
 
-      print(soft_targets([4, 2, 0], 1), soft_targets([4, 2, 0], 2))
-      # [0.87, 0.12, 0.02] [0.67, 0.24, 0.09]
+      for T in [1, 2]:
+          print([round(q, 2) for q in soft_targets([4, 2, 0], T)])
+      # [0.87, 0.12, 0.02]
+      # [0.67, 0.24, 0.09]
       ```
     problems:
       - prn-temp-basics
