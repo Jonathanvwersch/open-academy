@@ -784,3 +784,49 @@ exercises:
         correct: true
         feedback: "Check both on each request before counting it as a pass."
     solution: "Check both limits on each measured request. The policy needs at least 90% of requests to pass both limits."
+  - id: rs-review-pause-trace
+    dimension: implementation
+    type: mc
+    role: review
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A serving batch has no free KV cache blocks. Replies A, B and C arrived in that order. A needs three more blocks to continue, B holds five and C holds two. The scheduler pauses the newest running reply first and repeats if it still cannot fit A's allocation. No blocks are shared. What happens in this step?"
+    options:
+      - id: a
+        text: "Pause B only, then allocate A's blocks and leave two free."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "B would free enough by itself, but C arrived later, so the scheduler tries C first."
+      - id: b
+        text: "Pause C, then B, allocate A's blocks and leave four free."
+        correct: true
+        feedback: "C frees two blocks and B frees five more. A takes three of the seven."
+      - id: c
+        text: "Pause C only and keep two blocks free while A waits."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Two blocks cannot cover A's allocation. The scheduler pauses B next to make enough room."
+    solution: "Pausing C frees two blocks, so the scheduler pauses B next to free five more. A takes three of the seven free blocks, leaving four."
+  - id: rs-review-latency-counters
+    dimension: implementation
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A chat server counts completed two-token replies in a total counter and counts replies that meet both time limits in a pass counter. The limits are at most 140 ms to the first token and at most 60 ms between tokens. One request is sent at 100 ms and its tokens arrive at 235 ms and 300 ms on the same clock. How should the server update its counters?"
+    options:
+      - id: a
+        text: "Increase both counters by one."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "The initial wait of 135 ms meets its limit, but the gap of 65 ms is too long."
+      - id: b
+        text: "Leave both counters unchanged."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "A completed two-token reply is included in the total even if it misses a time limit."
+      - id: c
+        text: "Increase the total counter by one and leave the pass counter unchanged."
+        correct: true
+        feedback: "The reply is measured, but it does not pass both time limits."
+    solution: "The first-token wait is 135 ms and the gap is 65 ms. The gap exceeds 60 ms, so only the total increases."
