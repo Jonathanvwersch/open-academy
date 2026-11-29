@@ -1,4 +1,4 @@
-import { ExerciseSchema } from '@open-academy/engine/internal/course/schemas';
+import { ExerciseSchema } from '@open-academy/engine/internal/course/exercise-schemas';
 import {
   formatTemplateNumber,
   instantiateExercise,

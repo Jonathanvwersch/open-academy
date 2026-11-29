@@ -6,11 +6,19 @@ import {
 } from '../graph/content-filters.js';
 import { buildCourseStartState, needsCourseChoice } from '../graph/course-start.js';
 import { topicIsComplete } from '../graph/course-status.js';
+import {
+  courseFoundationIds,
+  createPrerequisiteChecker,
+  labActivityReady,
+  learnActivitiesWithUnmetPrerequisites,
+  masteryKey,
+} from '../graph/prerequisites.js';
 import { isLessonRetryReady } from '../lessons/lesson-retry.js';
 import { deriveLessonState } from '../lessons/lesson-runner.js';
 import { isDueToday, startOfNextCalendarDay } from '../memory/fsrs.js';
 import { masteryRank } from '../memory/types.js';
 import { activePlacementRuns } from '../placement/diagnostic-commands.js';
+import { type ProjectionCourse, projectCourseFinishes } from '../planner/finish-projection.js';
 import {
   attemptedExerciseIdsByActivity as groupAttemptedExerciseIdsByActivity,
   reviewTopicsForActivity,
@@ -38,9 +46,12 @@ import {
 import { quizOffer } from '../quizzes/quiz-offer.js';
 import type { CourseStore } from '../store/course-store.js';
 import type { LessonProblem } from '../store/lesson-store.js';
+import type { Activity } from '../store/session-store.js';
+import { orderCourseIdsBySubject } from './course-order.js';
 import { courseTopicState, placedOutConceptsFromGrants } from './course-payload.js';
 import { buildCoursePayload } from './course-payload-build.js';
 import { CourseReader, type CourseReadInput } from './course-reader.js';
+import { subjectForCourse } from './index.js';
 import { activeLearnTopics, buildProjectionCourses } from './learn-home-projections.js';
 import { replanSessionActivities } from './progress-commands.js';
 
@@ -230,7 +241,7 @@ export async function getLearnHome(store: CourseStore, input: CourseReadInput) {
     activeSession && (activeSession.activities.length === 0 || activeActivities.length > 0)
       ? (active?.id ?? null)
       : null;
-  const activities: Array<ActivityRecord | PlannedActivity> = activeSessionId
+  const activities: Array<Activity | PlannedActivity> = activeSessionId
     ? activeActivities
     : await plannedActivities(
         store,

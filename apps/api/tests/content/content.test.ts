@@ -1,10 +1,10 @@
 import { resolve } from 'node:path';
 import { deserialize, serialize } from 'node:v8';
+import { ExerciseSchema } from '@open-academy/engine/internal/course/exercise-schemas';
 import { buildContentIndex, subjectForCourse } from '@open-academy/engine/internal/course/index';
 import {
   ConceptSchema,
   CurriculumSchema,
-  ExerciseSchema,
   LessonSchema,
   normalizeLesson,
   PaperSchema,

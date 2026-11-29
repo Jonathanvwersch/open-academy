@@ -118,7 +118,7 @@ export const sourceLineAllowlist = {
     reason: 'Large lesson-run integration tests remain untouched for PR C.',
   },
   'apps/api/tests/lessons/lesson-runner.test.ts': {
-    max: 649,
+    max: 652,
     reason: 'Large lesson-runner integration tests remain untouched for PR C.',
   },
   'apps/api/tests/placement/placement-api.test.ts': {
@@ -170,7 +170,7 @@ export const sourceLineAllowlist = {
     reason: 'Large CLI integration tests remain untouched for PR C.',
   },
   'packages/engine/src/course/learn-home.ts': {
-    max: 751,
+    max: 762,
     reason: 'Learn-home request orchestration shares request-scoped scheduler state.',
   },
   'packages/engine/src/course/validate.ts': {
