@@ -11,7 +11,7 @@ where_this_fits: |
 
   Prompting is giving a trained language model a task by writing that task into the text it reads. The model's weights stay exactly as they were. The text tells the model what to do, and the way it continues that text is its answer.
 
-  Why is this useful? Training a model for each new task needs a labelled dataset and another training run. In the 2020 GPT-3 paper, Brown and colleagues showed that the large pretrained model GPT-3 could translate, answer questions and do many other tasks from a prompt that held only an instruction and a few solved examples. One model can switch tasks just by reading different text, and here we'll learn how to write that text and where it lets us down.
+  Why is this useful? Training a model for each new task needs a labelled dataset and another training run. Brown and colleagues' 2020 paper on GPT-3, a 175-billion-parameter OpenAI language model, showed it could translate, answer questions and do many other tasks from a prompt that held only an instruction and a few solved examples. One model can switch tasks just by reading different text, and here we'll learn how to write that text and where it lets us down.
 knowledge_points:
   - id: pr-task-in-prompt
     key_prereqs: [autoregressive-lm, pretraining]
@@ -25,7 +25,7 @@ knowledge_points:
 
       In the pretraining lesson, we saw that a base model continues text by predicting each token from the tokens before it. There is no separate input where we could tell it which task to do. So if we want it to do a task, we have to write the task as the beginning of a text whose natural continuation is the answer.
 
-      Let's take a task we'll use all through this lesson: deciding whether a short film review is positive or negative. We give the model three lines. The first, "Decide whether each review is positive or negative.", is an instruction in plain English. The second, "Review: The film was a delight.", is the input we care about. The third is just "Sentiment:", and the text stops there, so the next words the model predicts sit exactly where a label belongs.
+      Let's take a task we'll use all through this lesson: deciding whether a short film review is positive or negative. We give the model three lines. The first, "Decide whether each review is positive or negative.", is an instruction in plain English. The second, "Review: The film was a delight.", is the input we care about. The third is just "Sentiment:", a word for the feeling a review expresses, and the text stops there, so the next words the model predicts sit exactly where a label belongs.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 170" aria-label="A blue prompt box holds three lines: an instruction, the review The film was a delight, and the word Sentiment followed by a colon. An arrow leads to a grey language model box marked weights unchanged. A second arrow leads to a green box holding the continuation positive.">
@@ -50,7 +50,7 @@ knowledge_points:
 
       ### Prompts and zero-shot prompting
 
-      A **prompt** is the text given to a language model as the start of its input, which the model then extends by autoregressive generation. **Prompting** means specifying a task through the prompt alone, so that the continuation is the answer. A **zero-shot prompt** gives a natural-language instruction describing the task and the new input, with no solved examples.
+      A **prompt** is the text given to a language model as the start of its input, which the model then extends by autoregressive generation. **Prompting** means specifying a task through the prompt alone, so that the continuation is the answer. A **zero-shot prompt** gives a plain-English instruction describing the task and the new input, with no solved examples.
 
       Stanford's CS224N course shows an early case. GPT-2, the smaller OpenAI model released before GPT-3, was asked for a summary by giving it a news article followed by "TL;DR:", which stands for "too long, didn't read" and often comes before a short summary in text on the web.
 
@@ -69,7 +69,7 @@ knowledge_points:
          We write `Review: The film was a delight.` on the next line and `Sentiment:` on the line after it.
 
       3. **Read the continuation with greedy decoding.** Suppose the model's next-token probabilities after this prompt are $0.6$ for "positive", $0.3$ for "negative" and $0.05$ for "The", and every other token in the vocabulary shares the remaining $0.05$. Greedy decoding takes the most probable token.
-         $$\max(0.6,\ 0.3,\ 0.1)=0.6\ \Rightarrow\ \text{positive}$$
+         $$\max(0.6,\ 0.3,\ 0.05)=0.6\ \Rightarrow\ \text{positive}$$
 
       The model has labelled the review without any training on this task. To label another review, we change only the middle line and run the model again with the same weights.
     problems:
@@ -119,25 +119,25 @@ knowledge_points:
       </svg>
       ```
 
-      Each blue box is a **demonstration**: one solved example of the task, made of an input, here a review, followed by its correct output, here its label. A **few-shot prompt** contains $K$ demonstrations and then one more input whose output the model must supply, often after an instruction. When $K=1$, the GPT-3 paper calls it a **one-shot** prompt, and $K=0$ gives the zero-shot prompt from the last step. The picture shows a two-shot prompt, with $K=2$.
+      Each labelled review, in blue, is a **demonstration**: one solved example of the task, made of an input, here a review, followed by its correct output, here its label. A **few-shot prompt** contains $K$ demonstrations and then one more input whose output the model must supply, often after an instruction. With $K=1$ it is a **one-shot** prompt, and $K=0$ gives the zero-shot prompt from the last step.
 
       ### Learning from the prompt
 
       When a model does a task by following the instruction or demonstrations in its input, we call it **in-context learning**. It happens while the model reads the prompt, during the forward pass. CS224N uses this name "to stress that no gradient updates are performed". **Fine-tuning** instead trains a pretrained model further on labelled examples, which updates the weights. The GPT-3 paper notes it typically uses thousands to hundreds of thousands of them.
 
-      The demonstrations fix the format too. Both end with one lowercase word, so a single lowercase word is the natural continuation of the new example.
+      The demonstrations fix the format too. Both demonstrations end with one lowercase word, so a single lowercase word is the natural continuation of the new example.
 
-      Be careful not to think the model keeps what it picked up. The next prompt needs its demonstrations again.
+      Be careful not to think the model remembers the demonstrations afterwards. The next prompt needs them again.
 
       ### How many examples fit
 
-      The **context window** is the most tokens a model can take as one input, written $n_{\text{ctx}}$. GPT-3's is $2048$ tokens, which typically fits $10$ to $100$ demonstrations. Suppose the instruction has $I$ tokens, each demonstration has $d$ tokens, the new input has $q$ tokens and the answer has $a$ tokens. The prompt and the answer the model writes fit together when
+      The **context window** is the most tokens a model can take as one input, written $n_{\text{ctx}}$. GPT-3's is $2048$ tokens, which typically fits $10$ to $100$ demonstrations. Suppose the instruction has $I$ tokens, each demonstration has $d$ tokens, the new input has $q$ tokens and the answer has $a$ tokens. Each token the model writes joins its input, so the answer needs room too. The prompt and the answer fit together when
 
       $$I+Kd+q+a\le n_{\text{ctx}}.$$
 
-      More demonstrations often help. TriviaQA is a standard set of trivia questions. For the largest GPT-3 model, accuracy, the fraction of questions answered correctly, rose from $64.3\%$ zero-shot to $68.0\%$ one-shot and $71.2\%$ few-shot. That is about $7$ more right answers per $100$ questions, with no training.
+      More demonstrations often help. TriviaQA is a standard set of trivia questions. For the largest GPT-3 model, accuracy, the fraction of questions answered correctly, rose from $64.3\%$ zero-shot to $68.0\%$ one-shot and $71.2\%$ few-shot. That is about $7$ more right answers per $100$, with no training.
     worked: |
-      Let's build the two-shot review prompt from the picture and check how many demonstrations a small model could hold. Suppose its context window is $n_{\text{ctx}}=64$ tokens, the instruction takes $I=10$, each demonstration $d=12$, the new input $q=10$, and the one-word answer $a=1$.
+      Let's build the two-shot prompt from the picture, with $K=2$, and check how many demonstrations a small model could hold. Suppose its context window is $n_{\text{ctx}}=64$ tokens, the instruction takes $I=10$, each demonstration $d=12$, the new input $q=10$, and the one-word answer $a=1$.
 
       1. **Count the tokens the demonstrations can use.** Everything else must fit first, so we subtract it from the window.
          $$64-10-10-1=43$$
@@ -148,7 +148,7 @@ knowledge_points:
       3. **Check our two-shot prompt.** With $K=2$ the total is comfortably inside the window.
          $$10+2\times12+10+1=45\le64$$
 
-      So this model could take one more demonstration but not two. The Python code below builds the two-shot prompt as a string. A string in quotes beginning with `f`, such as `f"Review: {review}"`, puts the value of `review` where the braces are. `\n` starts a new line, and `"\n".join(lines)` joins the strings in `lines` with a new line between each pair.
+      So this model could take one more demonstration but not two. The Python code below builds the two-shot prompt as a string. A string in quotes beginning with `f`, such as `f"Review: {review}"`, puts the value of `review` where the braces are. `examples` is a list of pairs, and `for review, label in examples:` takes the two parts of each pair in turn. `lines.append(...)` adds a string to the end of the list `lines`. `\n` starts a new line, and `"\n".join(lines)` joins the strings in `lines` with a new line between each pair.
 
       ```python
       instruction = "Decide whether each review is positive or negative."
@@ -190,7 +190,7 @@ knowledge_points:
     explain: |
       ### Scoring each answer
 
-      When the model writes freely after "Sentiment:", it might write "The film was great" instead of a label. If we already know the possible answers, as with our two labels, we can avoid that. We run the model on the prompt followed by one candidate answer and read the probability it gave each token of that answer. Combining them tells us how probable that continuation is. We do this for every candidate and choose the most probable one. The GPT-3 paper scored multiple-choice questions this way.
+      When the model writes freely after "Sentiment:", it might write "The film was great" instead of a label. If we already know the possible answers, as with our two labels, we can avoid that. We run the model on the prompt followed by one candidate answer and read the probability it gave each token of that answer. Multiplying them, as we'll see next, gives the probability of that continuation. We do this for every candidate and choose the most probable one. The GPT-3 paper scored multiple-choice questions this way.
 
       In the autoregressive lesson, we found the probability of several tokens in a row by multiplying next-token probabilities. Write $x$ for the prompt and $y_1,\dots,y_m$ for the $m$ tokens of a candidate answer. The **answer probability** is
 
@@ -200,7 +200,7 @@ knowledge_points:
 
       ### Longer answers score lower
 
-      Every factor is at most $1$, so each extra token can only shrink the product, and the comparison leans towards short answers. To remove this bias, the GPT-3 paper compared the probability per token for most tasks. We measure it as the **per-token score** $s$, the average of the tokens' natural logarithms:
+      Every factor is at most $1$, so each extra token can only shrink the product, and the comparison leans towards short answers. To remove this bias, the GPT-3 paper compared the probability per token for most tasks. We measure it as the **per-token score** $s$, the average of the tokens' natural logarithms. Since $\ln(ab)=\ln a+\ln b$, the logarithm turns the product into a sum, and dividing by $m$ makes it a per-token average:
 
       $$s=\frac{1}{m}\sum_{j=1}^{m}\ln p(y_j\mid x,y_1,\dots,y_{j-1}).$$
 
@@ -215,11 +215,11 @@ knowledge_points:
 
       ### Choosing the answer words
 
-      For yes-or-no tasks, the GPT-3 paper used answer words with meaning, such as "True" and "False" instead of 0 and 1. The model has seen those words used with that meaning in text, so their probabilities reflect whether they fit, while a bare 0 or 1 carries no meaning. That is why our labels are the words "positive" and "negative".
+      For yes-or-no tasks, the GPT-3 paper used answer words with meaning, such as "True" and "False" instead of 0 and 1. The model has met those words with that meaning in text, while a bare 0 or 1 carries none. That is why our labels are words.
 
       Be careful not to read the winner as proof that it's right. Scoring only ranks the options we list, so one of them always wins, even when none fits.
     worked: |
-      Let's score two candidate answers for the prompt "Review: The plot made no sense. Sentiment:". This time the candidates are two short phrases of different lengths, "great", one token, and "not great", two tokens. Suppose the model gives "great" probability $0.25$ straight after the prompt. It gives "not" probability $0.5$, and then "great" probability $0.4$ after "not".
+      Let's score two candidate answers for the prompt "Review: The plot made no sense. Sentiment:". To see the length problem we need candidates of different lengths, so this time we compare the phrases "great", one token, and "not great", two tokens. Suppose the model gives "great" probability $0.25$ straight after the prompt. It gives "not" probability $0.5$, and then "great" probability $0.4$ after "not".
 
       1. **Find the one-token answer's score.** With one token, the product is that token's probability, and the per-token score is its logarithm.
          $$s_{\text{great}}=\ln0.25\approx-1.39$$
@@ -261,7 +261,7 @@ knowledge_points:
       - pr-score-code-names
   - id: pr-limits
     key_prereqs: [pretraining]
-    title: Test where prompting falls short
+    title: Where prompting falls short, and how to test it
     tldr: |
       - A prompt's results can change with details that seem unimportant, such as wording and the order of the examples.
       - The whole prompt is read again for every prediction, and only so many examples fit.
@@ -271,7 +271,7 @@ knowledge_points:
 
       Our review prompt may work well, but how far can we trust it? CS224N lists several weaknesses of prompting. Results are sensitive to the wording of the prompt and to the order of the demonstrations, so the same examples in a different order can give a different accuracy.
 
-      It's also unclear what the model takes from the demonstrations. CS224N cites a 2022 study by Min and colleagues in which demonstrations with randomly chosen labels worked almost as well as demonstrations with correct labels. The GPT-3 paper itself says it is ambiguous whether few-shot prompting teaches a task while the model is being used, after training is over, or helps the model recognise a task it already learned in pretraining.
+      It's also unclear what the model takes from the demonstrations. CS224N cites a 2022 study by Min and colleagues in which demonstrations with randomly chosen labels gave almost the same accuracy as demonstrations with correct labels. The GPT-3 paper itself says it is unclear which of two things happens. Either few-shot prompting teaches the model a new task while it is in use, or it helps the model recognise a task it already learned in pretraining.
 
       ### Costs and limits
 
@@ -283,7 +283,7 @@ knowledge_points:
 
       We test a prompt the way we test a model. We keep some labelled examples out of the prompt and measure accuracy on them, since they play the part of held-out test text. A few wordings and orders can be compared this way.
 
-      Be careful with public benchmarks, the published test sets used to compare models. The GPT-3 paper checked for contamination, meaning test questions that also appeared in the pretraining text. A model that has seen the answers can score higher than its real ability.
+      A **benchmark** is a published test set used to compare models, and public benchmarks need care. The GPT-3 paper checked for contamination, meaning test questions that also appeared in the pretraining text. A model that has seen the answers can score higher than its real ability.
 
       When we have many labelled examples and many predictions to make, fine-tuning on the examples is usually the better choice, since it usually scores higher and each prediction no longer needs the long prompt.
     worked: |
@@ -295,7 +295,7 @@ knowledge_points:
       2. **Choose the better order.** The demonstrations are the same, yet order A labels $3$ more reviews correctly, so we keep order A.
          $$0.75-0.6=0.15$$
 
-      3. **Count the prompt tokens read.** The prompt, demonstrations included, is $500$ tokens, and every one of $1000$ new reviews needs a prediction, so the prompt is read $1000$ times.
+      3. **Count the prompt tokens read.** The prompt, demonstrations included, is $500$ tokens, and every one of $1000$ new reviews needs a prediction, so the prompt is read $1000$ times. The model does work for every token it reads, so we measure the cost in tokens read.
          $$1000\times500=500{,}000$$
 
       Changing only the order moved accuracy from $60\%$ to $75\%$, a difference of $15$ percentage points. The cost of the prompt also grows with every prediction. Both are reasons to measure a prompt before relying on it.
@@ -312,7 +312,7 @@ final: pr-explain-prompt
 summary: |
   - A prompt is the start of a language model's input. Prompting specifies a task in that text so that the continuation is the answer, and a zero-shot prompt does it with an instruction and no solved examples.
   - A few-shot prompt places $K$ demonstrations, each an input and its correct output, before the new input. They show the task and the answer format, and the model uses them in context during the forward pass with no weight updates, within the limit $I+Kd+q+a\le n_{\text{ctx}}$.
-  - To choose among known answers, compute each answer's probability as the product of its tokens' next-token probabilities, or compare the per-token score $s=\frac{1}{m}\sum_{j}\ln p(y_j\mid x,y_1,\dots,y_{j-1})$ so longer answers aren't penalised.
+  - To choose among known answers, compute each answer's probability as the product of its tokens' next-token probabilities. Because that favours short answers, compare the per-token score $s=\frac{1}{m}\sum_{j}\ln p(y_j\mid x,y_1,\dots,y_{j-1})$ instead.
   - Prompt results can change with wording and example order, the prompt is re-read for every prediction, and prompting usually performs worse than fine-tuning, so measure prompts on held-out labelled examples and watch for benchmark contamination.
 
   **Next:** Retrieval-augmented generation puts relevant documents into the prompt so that the model can answer from information it never saw in training.
