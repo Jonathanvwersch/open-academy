@@ -48,7 +48,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: "Three groups contain build IDs. Complete the `if` condition so that `training` supplies the fitting examples for the round that validates on the second group. Write one Python comparison using `i` and `held_out`."
+    prompt: "Three groups contain build IDs. Complete the `if` condition so that `training` supplies the fitting examples for the round that validates on the second group. Write a single comparison between `i` and `held_out`."
     solution: "`i != held_out` adds the first and third groups and leaves the second group for validation."
     code: |
       folds = [["a", "b"], ["c", "d"], ["e", "f"]]
@@ -57,7 +57,7 @@ exercises:
       for i in range(len(folds)):
           if ____:
               training.extend(folds[i])
-    accept: ["i != held_out", "held_out != i"]
+    accept: ["i != held_out", "held_out != i", "(i != held_out)", "(held_out != i)"]
   - id: cv-rotate-fit-count
     dimension: implementation
     type: numeric
@@ -576,14 +576,14 @@ exercises:
     role: review
     difficulty: 2
     est_minutes: 1
-    prompt: "Query IDs are assigned to three folds. The loop visits each fold in turn. Complete the assignment so `validation` contains that round's validation examples. Write one Python expression using `folds` and `held_out`."
+    prompt: "Query IDs are assigned to three folds. The loop visits each fold in turn. Complete the assignment so `validation` contains that round's validation examples. Index `folds` directly with `held_out`."
     solution: "`folds[held_out]` selects the group at the index held out in this round."
     code: |
       folds = [[0, 1], [2, 3], [4, 5]]
       for held_out in range(len(folds)):
           validation = ____
           print(validation)
-    accept: ["folds[held_out]"]
+    accept: ["folds[held_out]", "(folds[held_out])", "folds[held_out][:]", "(folds[held_out][:])"]
   - id: cv-review-reserve-test
     dimension: implementation
     type: mc
