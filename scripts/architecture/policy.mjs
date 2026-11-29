@@ -170,12 +170,8 @@ export const sourceLineAllowlist = {
     reason: 'Large CLI integration tests remain untouched for PR C.',
   },
   'packages/engine/src/course/learn-home.ts': {
-    max: 917,
-    reason: 'Learn-home projections share request-scoped scheduler state.',
-  },
-  'packages/engine/src/course/schemas.ts': {
-    max: 700,
-    reason: 'Recursive course schemas share Zod types and transforms.',
+    max: 751,
+    reason: 'Learn-home request orchestration shares request-scoped scheduler state.',
   },
   'packages/engine/src/course/validate.ts': {
     max: 1455,
@@ -188,10 +184,6 @@ export const sourceLineAllowlist = {
   'packages/engine/src/engine/create-engine.test.ts': {
     max: 750,
     reason: 'Large engine integration tests remain untouched for PR C.',
-  },
-  'packages/engine/src/engine/sessions.ts': {
-    max: 563,
-    reason: 'Session commands coordinate activity and lesson transitions.',
   },
   'packages/engine/src/planner/scheduler.ts': {
     max: 1516,
