@@ -692,7 +692,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: In the worked example, why is the third transition's target 10 even though the target network gives a maximum of 8 for tile 4?
+    prompt: In the worked example, why is the third transition's target just its reward of 10?
     options:
       - {
           id: a,
@@ -702,7 +702,7 @@ exercises:
         }
       - {
           id: b,
-          text: "It has a reward larger than 8, so the code chooses reward as the maximum.",
+          text: "The code chooses the larger of the reward and an estimate of future value.",
           correct: false,
           feedback: "This confuses the action-value maximum with comparing reward against future value.",
         }
@@ -712,7 +712,7 @@ exercises:
           correct: false,
           feedback: "This changes gamma by mistake. Gamma stays 0.9 and the immediate reward remains 10.",
         }
-    solution: "For the third transition, terminated is 1 and $1-1=0$. Its target is $10+0.9(0)(8)=10$."
+    solution: "For the third transition, terminated is 1 and $1-1=0$. There is no future-value term, so the target is 10."
   - id: dqnl-loop-order
     dimension: conceptual
     type: mc
