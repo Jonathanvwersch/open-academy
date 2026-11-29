@@ -25,7 +25,7 @@ export function p13HasEmptyPlanViolation(
   );
 }
 
-// Matches the overdue review-cap bypass in scheduler.ts:1076.
+// Matches the overdue review-cap bypass in selectRankedReviews in weekday-reviews.ts.
 export function reviewFeasible(
   minutes: number,
   remainingBudget: number,

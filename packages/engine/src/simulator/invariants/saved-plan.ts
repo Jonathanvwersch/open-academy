@@ -230,7 +230,7 @@ export function auditSavedSessionPlan(
         courseId,
         conceptId,
         details:
-          'an eligible retry was at least two days past retryAfter and had scheduler priority (scheduler.ts:250-254, 974-985, 1530-1540), but the home plan omitted it',
+          'an eligible retry was at least two days past retryAfter and had scheduler priority (selectInitialLessons in weekday-learn.ts), but the home plan omitted it',
       });
     }
   }
