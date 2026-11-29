@@ -5,21 +5,21 @@ objective: |
 where_this_fits: |
   ### What is a vector?
 
-  A vector in this lesson is an ordered list of numbers. Two vectors with the same number of entries can be added, and multiplying every entry by one number scales the vector.
+  A vector in this lesson is an ordered list of numbers from the number line, including fractions and negative numbers. We can add two vectors with the same number of entries, or multiply every entry of a vector by the same number. That multiplication is called scaling.
 
-  A cursor needs two numbers to describe a move, such as (2, 1) for two pixels right and one up. We can draw an arrow to show that move. A program that predicts house prices can use a vector of measurements in much the same way: the first entry might be area and the second the number of bedrooms.
+  To draw a cursor move, count two pixels right and one up from the starting point, then draw an arrow from start to finish. Two numbers describe the whole move in a fixed order. A model, such as a program that estimates house prices, can use that same idea to read a house's area and bedroom count from one list.
 knowledge_points:
   - id: vec-points-moves
     key_prereqs: []
     title: "Write a move as numbers"
     tldr: |
-      - A vector is an ordered list of numbers, such as horizontal and vertical offsets.
+      - Write a move as how far to go right and how far to go up.
       - Add matching entries to combine two moves.
-      - The resulting vector tells you where the two moves end.
+      - If you start at the fixed starting point, the total also tells you where you end up.
     explain: |
       ### Two moves on a canvas
 
-      A cursor starts at a point we call the **origin**. We write its position as $(0,0)$ because it is zero pixels right and zero pixels up from that starting point.
+      Let's follow a cursor from a fixed starting point called the **origin**. A point's **coordinates** say how far right and up it is from the origin. We write them in parentheses with a comma between them, so the origin is $(0,0)$.
 
       The first move is $a=(1,3)$: one pixel right and three up, shown by the blue arrow. The second, $b=(2,1)$, is the green arrow that starts at the blue arrow's tip. The orange arrow shows the whole move from the origin to the final position.
 
@@ -61,15 +61,15 @@ knowledge_points:
 
       ### Vectors and their components
 
-      A vector's entries are its **components**. The first component of a canvas move tells us how far to go right and the second how far to go up. Negative components tell us to go left or down.
+      We call a vector's entries its **components**. For a move, these are the horizontal and vertical offsets, or changes in position. Negative components tell us to go left or down.
 
-      A vector can be a move, which only says how far to go each way, so its arrow can start anywhere. It can also be a point. We write a point as the move that reaches it from a fixed start, the **origin**, and call its components **coordinates**.
+      The move $b$ goes two pixels right and one up wherever it starts. From the origin, it lands at the point $(2,1)$, so the same list can describe either the move or that position.
 
       Order matters. $(2,5)$, $2$ pixels right and $5$ up, is a different place from $(5,2)$.
 
       ### Adding two moves
 
-      To make one move after another, we add the horizontal offsets and the vertical offsets. This is **vector addition**. Writing $a_1$ for $a$'s first component and $a_2$ for its second,
+      **Vector addition** adds matching components of two vectors with the same number of entries. For two moves, we add the rightward amounts and the upward amounts separately. Write $a_1$ and $a_2$ for the two components of $a$, and $b_1$ and $b_2$ for those of $b$.
 
       $$a+b=(a_1+b_1,\;a_2+b_2).$$
 
@@ -77,9 +77,11 @@ knowledge_points:
 
       ### Lists of measurements
 
-      Components don't have to be distances. The **feature vector** $(120,3,15)$ records a house's area of 120 square metres, its three bedrooms and its age of 15 years. A prediction program can use those numbers as inputs.
+      A **feature vector** is a list of measurements of one thing. For a house with 120 square metres, three bedrooms and an age of 15 years, we write $(120,3,15)$. That list gives a model, such as a program that estimates prices, the numbers it needs for one house.
 
-      Write a vector named $x$ as $(x_1,x_2,\ldots,x_n)$. Here $n$ counts its entries, the dots mean we keep listing them, and $x_i$ is entry number $i$. We write $\mathbb R^n$ for the lists with $n$ entries from the number line. For the house $n=3$ and $x_2=3$.
+      To write a vector of any size, call it $x$ and let $n$ count its entries. We write $x=(x_1,x_2,\ldots,x_n)$, where the dots mean the list continues up to entry $n$. If $i$ is a position in the list, $x_i$ is the entry there. The house vector has $n=3$ and $x_2=3$.
+
+      We call numbers from the number line **real numbers** and write $\mathbb R^n$ for all lists of exactly $n$ real numbers.
     worked: |
       Let's work out where the cursor ends up after the move $a=(1,3)$ and then the move $b=(2,1)$, in pixels right and up from the origin.
 
@@ -113,9 +115,9 @@ knowledge_points:
     explain: |
       ### Longer, shorter and backwards
 
-      We can now put moves together, but what if the cursor needs the same move twice as far, or back the way it came? We can draw $b=(2,1)$ from the origin this time: it still moves two right and one up, wherever its arrow starts.
+      We can now put moves together, but what if the cursor needs to go twice as far or go back the way it came? The last diagram drew $b=(2,1)$ as the second move. Here we draw it from the origin so we can compare moves from the same start. It still goes two pixels right and one up.
 
-      The green arrow is $b$. The orange arrow, $(4,2)$, has both components doubled, so it lies along the same dashed line and is twice as long. The red arrow, $(-2,-1)$, has both signs flipped, so it's the same length as $b$ but points the opposite way. The grey dot, $(3,2)$, is what we get by adding $1$ to each component instead, and it sits off the line.
+      The dashed line runs through the origin and the tip of the green arrow $b$. The orange arrow, $(4,2)$, goes twice as far right and twice as far up, so it follows that line. The red arrow, $(-2,-1)$, follows it backwards. The grey dot, $(3,2)$, shows where adding $1$ to each component leads.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 350" aria-label="Arrows from the origin. The green arrow b = (2,1). The orange arrow 2b = (4,2) lies on the same dashed line and is twice as long. The red arrow minus b = (−2,−1) is the same length and points the opposite way. The grey dot (3,2), made by adding 1 to each component of b, lies off the line">
@@ -148,9 +150,7 @@ knowledge_points:
 
       $$cx=(cx_1,\;cx_2,\;\ldots,\;cx_n).$$
 
-      Multiplying both components by the same number keeps the new arrow on the line through the old arrow.
-
-      Apply this to $b$:
+      Let's see what different choices give us for $b$.
       $$
       \begin{aligned}
       2b&=(4,2) &&\text{double the length, keeping the direction}\\
@@ -161,19 +161,15 @@ knowledge_points:
       $$
       The last result is the **zero vector**, which has no direction.
 
-      Be careful not to think that adding the same number to each component stretches the vector too. $b=(2,1)$ goes $2$ pixels right for every $1$ up, but $(3,2)$ goes $3$ right for every $2$ up, so it points a different way. Multiplying by a positive number keeps the $2$-to-$1$ balance, so the vector keeps its direction. A negative number keeps the line but flips the vector along it.
+      Be careful when adding $1$ to each component. At $2$ pixels up, the dashed line is $4$ pixels right, so the grey dot at $(3,2)$ is off the line. Multiplying by a positive number stretches or shrinks both parts of the move together, so it keeps the direction.
 
       ### Subtracting vectors
 
-      Subtracting a vector means adding its reverse, so we subtract matching components. Suppose the cursor is at $b=(2,1)$ and needs to reach $a=(1,3)$. We find the move by reversing $b$, then adding $a$:
-      $$
-      \begin{aligned}
-      a-b&=a+(-b) &&\text{add the reverse}\\
-      &=(1-2,\;3-1) &&\text{subtract matching components}\\
-      &=(-1,2) &&\text{work out each difference}
-      \end{aligned}
-      $$
-      That's $1$ pixel left and $2$ up, shown by the orange arrow below.
+      **Vector subtraction** adds the reverse of the vector we're taking away. Now use $b=(2,1)$ and $a=(1,3)$ as positions. To get from $b$ to $a$, we could undo the move $b$ to return to the origin, then take the move $a$. Reversing $b$ flips each sign, so adding $-b$ amounts to subtracting each component of $b$ from the matching one in $a$.
+
+      $$a-b=a+(-b).$$
+
+      The orange arrow below shows the result, $1$ pixel left and $2$ up.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" aria-label="Two arrows from the origin, the blue a = (1,3) and the green b = (2,1). The orange arrow a minus b = (−1,2) runs from the tip of b to the tip of a">
@@ -201,7 +197,7 @@ knowledge_points:
       </svg>
       ```
 
-      With both arrows drawn from the origin, $x-y$ always runs from the tip of $y$ to the tip of $x$.
+      For any destination $x$ and starting point $y$, the move is $x-y$. Drawing both positions from the origin makes it easy to see which tip the move starts from.
     worked: |
       Let's scale, reverse and subtract the cursor's moves $a=(1,3)$ and $b=(2,1)$, then check what the subtraction gave us.
 
@@ -233,30 +229,17 @@ knowledge_points:
     title: "Measure length and distance"
     tldr: |
       - A vector's length is its straight-line distance from start to end.
-      - Square each component and add the squares.
+      - Multiply each component by itself and add the results.
       - The square root, the number whose square is that sum, gives the length.
       - Between two points, subtract their coordinates first, then measure that vector.
     explain: |
       ### How far is the cursor from the origin?
 
-      Moving three pixels right and then four up takes seven pixels in total. But how far is it from the origin in a straight line?
+      The cursor ends at $(3,4)$. On the left, the dashed path goes three pixels right and then four up, for seven pixels in total. How long is the orange arrow that goes straight there?
 
-      On the left of the picture, the orange arrow $(3,4)$ is the longest side of a triangle whose other two sides, $3$ right and $4$ up, meet at a square corner, called a right angle. **Pythagoras' rule** says the squares of the two shorter sides add up to the square of the longest. Here $3^2$, read "$3$ squared", means $3\times3$. So:
-      $$
-      \begin{aligned}
-      \text{length}^2&=3^2+4^2 &&\text{apply Pythagoras' rule}\\
-      &=9+16 &&\text{square each side}\\
-      &=25 &&\text{add the squares}
-      \end{aligned}
-      $$
-      The **square root** of $25$, written $\sqrt{25}$, is the positive number whose square is $25$. Taking it gives the length:
-      $$
-      \begin{aligned}
-      \text{length}&=\sqrt{25} &&\text{take the square root}\\
-      &=5\text{ pixels} &&\text{work out the root}
-      \end{aligned}
-      $$
+      The dashed sides meet at a square corner called a right angle. **Pythagoras' rule** says that in this kind of triangle, the shorter sides' squares add up to the longest side's square. Squaring a number means multiplying it by itself, so the straight-line length squared is $3^2+4^2=25$.
 
+      The **square root** is the nonnegative number whose square gives us the original number. Since $5\times5=25$, the length is $\sqrt{25}$, or five pixels.
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" aria-label="Left: the orange arrow (3,4) from the origin is the longest side of a right-angled triangle with shorter sides 3 and 4, so its length is 5. Right: the points p = (1,1) and q = (4,5) are joined by the orange arrow q minus p = (3,4), so the distance between them is 5">
         <defs>
@@ -296,38 +279,21 @@ knowledge_points:
 
       ### The length of any vector
 
-      For any vector, we square each component, add the squares and take the square root. Beyond two components, we take this recipe as the definition of length. This length is the **L2 norm**, written $\|x\|_2$. The double bars mean "the length of", and the $2$ is for the squaring.
+      A **norm** is a way to measure a vector's length. The **L2 norm** squares each component, adds the squares and takes the square root. Picture adding a vertical climb after moving across a floor. The climb and the floor move meet at a right angle, so Pythagoras' rule adds the climb's square to the floor move's squared length. We can repeat that idea for each extra component.
 
-      $$\|x\|_2=\sqrt{x_1^2+x_2^2+\cdots+x_n^2}=\sqrt{\sum_{i=1}^{n}x_i^2}.$$
+      We write $\|x\|_2$ for the L2 norm of $x$. The symbol $\sum_{i=1}^{n}$ adds the expression after it for each entry number $i$ from $1$ to $n$.
 
-      The symbol $\sum_{i=1}^{n}$, read "the sum from $i=1$ to $n$", means we add up the term after it for every $i$ from $1$ to $n$. The square root undoes the squaring, so the answer is in pixels.
-
-      Be careful not to add the components instead. For $(3,4)$, that gives the $7$-pixel route along the grid.
+      $$\|x\|_2=\sqrt{\sum_{i=1}^{n}x_i^2}.$$
 
       ### The distance between two points
 
-      On the right, the cursor is at $p=(1,1)$ and a target pixel at $q=(4,5)$. Subtract to find the move, then measure it:
-      $$
-      \begin{aligned}
-      q-p&=(4-1,\;5-1) &&\text{subtract the coordinates}\\
-      &=(3,4) &&\text{find the move}\\
-      \|q-p\|_2&=5\text{ pixels} &&\text{use the length above}
-      \end{aligned}
-      $$
-      In general, the **Euclidean distance** between two points is the length of the move that joins them, $\|q-p\|_2$.
+      The **Euclidean distance** between two points is their ordinary straight-line distance. For a start $p$ and a destination $q$, it's the length of the move $q-p$. On the right, the cursor at $(1,1)$ moves to $(4,5)$, again three pixels right and four up. The orange arrow shows that five-pixel move.
 
       ### When different units distort distance
 
-      Suppose two houses differ by $50$ square metres and $2$ bedrooms. Their contributions to the squared distance are:
-      $$
-      \begin{aligned}
-      \text{area contribution}&=50^2 &&\text{square the area difference}\\
-      &=2500 &&\text{work out the square}\\
-      \text{bedroom contribution}&=2^2 &&\text{square the bedroom difference}\\
-      &=4 &&\text{work out the square}
-      \end{aligned}
-      $$
-      Area dominates, even though $2$ bedrooms is a big difference. People usually first divide each measurement by a typical size, such as $100$ square metres for area, so none swamps the others.
+      We can also use distance to compare house measurements. Say two houses differ by $50$ square metres and $2$ bedrooms. Squaring gives $2500$ for area and $4$ for bedrooms. Their sum is the squared distance, the number we take the square root of. The choice of units makes the area gap count much more.
+
+      We can divide each measurement by a typical gap for that measurement. If we choose $100$ square metres and $2$ bedrooms, the same gaps become half a typical area gap and one typical bedroom gap. Now they are counted in comparable units.
     worked: |
       Let's find how far the cursor at $(3,4)$ is from the origin, and then the distance between the cursor at $p=(1,1)$ and the target pixel at $q=(4,5)$.
 
@@ -360,7 +326,8 @@ knowledge_points:
 final: vec-explain
 summary: |
   - A vector is an ordered list of numbers, called components, whose positions give them their meaning. It can stand for a point, a move or a list of measurements, and we add two vectors by adding matching components.
-  - Scaling a vector by a number $c$ multiplies every component by $c$, which stretches, shrinks or reverses the vector along its line. Subtracting adds the reversed vector, so $x-y$ runs from the tip of $y$ to the tip of $x$.
-  - A vector's length is $\|x\|_2=\sqrt{\sum_{i=1}^{n}x_i^2}$, and the distance between two points $p$ and $q$ is $\|q-p\|_2$. Measurements on very different scales should be rescaled before comparing distances.
+  - Scaling a vector by a number $c$ multiplies every component by $c$. Multiplying by zero gives the zero vector. Subtracting adds the reversed vector, so $x-y$ gives the move from point $y$ to point $x$.
+  - A vector's length is $\|x\|_2=\sqrt{\sum_{i=1}^{n}x_i^2}$, and the distance between two points $p$ and $q$ is $\|q-p\|_2$.
+  - To compare measurements with very different numerical ranges, divide each measurement by its own typical gap before finding distances.
 
-  **Next:** The dot-product lesson multiplies the matching components of two vectors and adds them up. If one vector holds a house's measurements and the other holds a price for each unit of each measurement, the result is a predicted price.
+  **Next:** The dot-product lesson shows how multiplying matching components and adding the products can combine several measurements into one prediction, such as a house price.

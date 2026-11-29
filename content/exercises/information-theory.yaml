@@ -265,7 +265,7 @@ exercises:
         correct: false
         feedback: Surprise depends on the assigned probability, not simply correctness.
       - id: c
-        text: Sun happens half the time, but the model assigns it a 2-bit surprise.
+        text: Sun happens half the time, and its forecast probability gives 2 bits.
         correct: true
         feedback: The actual probability is 1/2, while the forecast probability is 1/4.
     solution:

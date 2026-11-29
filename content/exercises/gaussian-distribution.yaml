@@ -30,20 +30,20 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: Why did we square the distances before averaging in the five-reading worked example?
+    prompt: Why couldn't we measure spread by averaging the signed deviations in the five-reading worked example?
     options:
       - id: a
-        text: To stop opposite signed distances cancelling.
+        text: The positive and negative deviations cancel.
         correct: true
-        feedback: Both positive and negative deviations become nonnegative.
+        feedback: Subtracting the mean from every reading reduces their average to zero.
       - id: b
-        text: To move the mean closer to the largest reading.
+        text: The deviations always have the same sign.
         correct: false
-        feedback: We already found the mean; squaring deviations measures spread.
+        feedback: Readings below the mean give negative deviations and readings above it give positive ones.
       - id: c
-        text: To return the spread to milliseconds immediately.
+        text: The deviations are now in squared milliseconds.
         correct: false
-        feedback: Squaring gives squared milliseconds; the square root returns milliseconds.
+        feedback: Subtracting the mean leaves the deviations in milliseconds.
     solution:
       Deviations sum to zero around the mean. Squaring makes distances on either side contribute
       to spread.
@@ -165,7 +165,7 @@ exercises:
     prompt: Why did the worked example subtract 0.95 from 1 to find the chance outside 96–104 ms?
     options:
       - id: a
-        text: Inside and outside split the total area into complements.
+        text: Each reading is either inside the interval or outside it.
         correct: true
         feedback: All probability lies either inside or outside.
       - id: b

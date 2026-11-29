@@ -525,7 +525,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 1
-    prompt: "Independent tests have enough successes and failures for the approximate 95% interval rule to apply. The interval for updated minus original success chance is 0.02 to 0.08. What does it support?"
+    prompt: "Two versions were tested independently under comparable conditions. Each had at least 10 successes and 10 failures. The approximate 95% confidence interval for updated minus original success chance is 0.02 to 0.08. What does it support?"
     options:
       - id: a
         text: "Evidence that the update improves the long-run success chance under the tested conditions."
@@ -549,7 +549,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: Two code-assistant versions pass the tests on 160 of 200 and 180 of 200 tasks, respectively, in independent samples. Why does the estimated difference in success rates use both standard errors?
+    prompt: In separate, independent samples, the original code assistant passes the automated checks on 160 of 200 tasks and the update passes on 180 of 200. Why does the difference in success rates use both standard errors?
     options:
       - {
           id: a,

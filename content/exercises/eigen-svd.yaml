@@ -584,7 +584,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 1
-    prompt: How do you make the closest rank-1 matrix to $A$ from its SVD?
+    prompt: Given the SVD of a nonzero matrix $A$, which method guarantees a rank-1 copy with the smallest maximum output error over all unit input vectors?
     options:
       - id: a
         text: Keep only the piece $s_1u_1v_1^\top$ with the largest singular value.
