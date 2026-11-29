@@ -29,7 +29,7 @@ knowledge_points:
 
       A GPU stores tensors in HBM and uses faster on-chip memory during calculations.
 
-      In **eager execution**, Python asks the GPU to run each operation as soon as Python reaches it. A **kernel** is a program that runs on the GPU. One operation can call one or several kernels.
+      In **eager execution**, each operation runs as Python reaches it. A **kernel** is a program that runs on the GPU. An operation that only changes how the same data is indexed, such as a transpose view, can run without a kernel.
 
       For the eager examples here, assume each simple operation launches its own kernel and reads and writes through main GPU memory (HBM). To apply `y = (x * 2 + 1) ** 2` to each entry of an array, Python asks the GPU to multiply before it reaches the addition. The addition reads the stored product back.
 
