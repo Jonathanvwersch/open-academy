@@ -10,6 +10,7 @@ where_this_fits: |
 knowledge_points:
   - id: mcts-grow-tree
     title: Grow a tree of moves
+    key_prereqs: [mdp]
     tldr: |
       - The tree starts at the current game position.
       - Each trial starts there and follows moves to the edge of the tree.
@@ -79,6 +80,7 @@ knowledge_points:
       [mcts-tree-basics, mcts-tree-worked, mcts-tree-leaf, mcts-tree-trace, mcts-tree-terminal]
   - id: mcts-score-edges
     title: Decide which move to explore
+    key_prereqs: [exploration]
     tldr: |
       - Give each move a score using its average result and a bonus.
       - The bonus favors moves with a high initial probability and few visits.
@@ -164,6 +166,7 @@ knowledge_points:
       ]
   - id: mcts-back-up
     title: Send the result back
+    key_prereqs: [value-functions]
     tldr: |
       - A search scores the position where it stops.
       - A basic search plays out the rest of the game; AlphaZero uses a network at a new position.
@@ -242,6 +245,7 @@ knowledge_points:
       ]
   - id: mcts-play-move
     title: Choose the move to play
+    key_prereqs: [policies-returns]
     tldr: |
       - Once the search ends, look at the visit counts of moves from the current position.
       - You can give moves chances in proportion to their counts.
