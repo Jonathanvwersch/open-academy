@@ -589,4 +589,4 @@ exercises:
         criterion: "Explain that the outlier feature and its corresponding weights use FP16 products, whose contribution is added to the rescaled INT8 contribution."
         weight: 1
         required: true
-    exemplar: "PTQ converts a trained model without another training phase. QAT lets rounding affect predictions while the model learns. A group with a smaller largest magnitude can use a finer scale, so small weights outside an outlier's group are represented more closely. LLM.int8() uses FP16 products for the selected feature and its matching weights, then adds their contribution to the rescaled INT8 result."
+    exemplar: "PTQ converts a trained model without another training phase. QAT lets rounding affect predictions while the model learns. A group without the outlier can use a finer scale, which lowers the maximum rounding error for that group. LLM.int8() uses FP16 products for the selected feature and its matching weights, then adds their contribution to the rescaled INT8 result."
