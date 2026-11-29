@@ -365,14 +365,14 @@ exercises:
     prompt: "In one or two sentences, what kind of entries does a Jacobian hold, and how are they arranged?"
     rubric:
       - id: entries
-        criterion: "State that each entry comes from differentiating an output once with respect to an input, at the same input point."
+        criterion: "State that each entry comes from differentiating an output once with respect to an input."
         weight: 1
         required: true
       - id: layout
         criterion: "State that the Jacobian has one row per output and one column per input."
         weight: 1
         required: true
-    exemplar: "A Jacobian collects partial derivatives taken once at the same input point. Rows are indexed by outputs and columns by inputs."
+    exemplar: "Each entry is the partial derivative of one output with respect to one input. Rows are indexed by outputs and columns by inputs."
   - id: jac-recall-rows-contrast
     dimension: conceptual
     type: mc
