@@ -12,7 +12,7 @@ recap:
 where_this_fits: |-
   ### What is a gradient?
 
-  A gradient is a vector of partial derivatives, one slope for each input. It tells us how the output changes when several inputs move together.
+  A gradient is a vector of partial derivatives, one slope for each input. It helps estimate the output change when several inputs make small moves together.
 
   A house-price model is a prediction rule that adds a base price to a price per square metre times the area. Those two adjustable numbers are its parameters. If it predicts £190,000 for a £200,000 sale, training means adjusting the parameters to shrink that error. A loss function measures the error with one number. Its inputs are the parameters, and its partial derivatives describe changing one at a time. The gradient helps us change both together. We'll practise on a simple landscape, treating its height as the number we want to reduce.
 knowledge_points:
