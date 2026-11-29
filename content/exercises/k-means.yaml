@@ -261,7 +261,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 0.5
-    prompt: "With centres $3$ and $15$, the saved-search counts $0,2,7$ keep their first group and $15$ keeps its second group after reassignment. Why will another update leave the centres where they are?"
+    prompt: "The first group has saved-search counts $0,2,7$ and centre $3$. The second has count $15$ and centre $15$. Reassignment gives the same two groups. Why will another update leave the centres where they are?"
     options:
       - {
           id: "a",

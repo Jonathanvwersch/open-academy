@@ -9,9 +9,9 @@ recap:
 where_this_fits: |
   ### What is k-means clustering?
 
-  **K-means clustering** puts examples given as vectors of measurements into a chosen number of groups. Each example goes in exactly one group, and each group has at least one example. Find the centre of each group by averaging its vectors one coordinate at a time. The goal is to make the sum of squared straight-line distances from each example to its own centre as small as possible.
+  **K-means clustering** puts examples given as vectors of measurements into a chosen number of groups. Each example goes in exactly one group, and each group has at least one example. Each group's centre is the average of its vectors, taken one coordinate at a time. The goal is to make the sum of squared straight-line distances from each example to its own centre as small as possible.
 
-  Each group is called a **cluster**. An app account with $2$ saved searches and $4$ clicks has the vector $(2,4)$ in that order. You have measurements like these for every account and want to discover groups with similar activity. Learning from examples without known answers is called **unsupervised learning**.
+  Each group is called a **cluster**. Write an app account with $2$ saved searches and $4$ clicks as $(2,4)$, with searches first and clicks second. You have measurements like these for every account and want to discover groups with similar activity. Learning from examples without known answers is called **unsupervised learning**.
 knowledge_points:
   - id: km-score-groups
     title: "Score a proposed grouping"
@@ -21,9 +21,9 @@ knowledge_points:
       - Measure how far each example lies from its group's centre.
       - Square those distances and add them to score the groups.
     explain: |
-      Suppose someone proposes a grouping with $k$ nonempty groups, numbered $1$ to $k$. We can score it before learning how to form the groups. Think of each example as a point. Each coordinate gives one **feature**, or measurement. For accounts at $(2,4)$ and $(4,8)$, the mean is $((2+4)/2,(4+8)/2)=(3,6)$: add matching coordinates and divide each sum by the number of points.
+      Suppose someone proposes a grouping with $k$ nonempty groups, numbered $1$ to $k$. We can score it before learning how to form the groups. Think of each example as a point with one coordinate per measurement. For accounts at $(2,4)$ and $(4,8)$, the mean is $((2+4)/2,(4+8)/2)=(3,6)$: add matching coordinates and divide each sum by the number of points.
 
-      Write $x_i$ for point number $i$ and $n$ for the number of points. The list $c$ holds the group assignments, so $c_i$ is the group number for point $i$. The list $\mu$ holds the centres in group-number order. If the first account belongs to group 2, then $c_1=2$ and $\mu_{c_1}=\mu_2$, the centre of group 2.
+      Write $x_i$ for point number $i$ and $n$ for the number of points. The list $c$ holds the group assignments, so $c_i$ is the group number for point $i$. The list $\mu$ holds the centres in group-number order. To read $\mu_{c_i}$, look up point $i$'s group in $c$, then use that group number to find its centre in $\mu$. If point $1$ belongs to group $2$, the centre you want is $\mu_2$.
 
       Let $C_j$ be the set of point numbers assigned to group $j$. Write $|C_j|$ for how many numbers it contains, and $i\in C_j$ to say “point number $i$ belongs to that set.”
 
@@ -31,12 +31,12 @@ knowledge_points:
 
       $$J(c,\mu)=\sum_{i=1}^{n}\|x_i-\mu_{c_i}\|_2^2.$$
 
-      For the account at $(2,4)$ and its centre at $(3,6)$, subtraction gives the difference vector $(-1,-2)$. The squared L2 norm $\|(-1,-2)\|_2^2$ adds the squared components, $1+4=5$. We skip the square root because we want the squared length. Doubling a distance makes its contribution four times as large. Squared distances also make the mean the best centre for fixed groups, as we'll see in the next step.
+      For the account at $(2,4)$ and its centre at $(3,6)$, subtraction gives the difference vector $(-1,-2)$. Its squared L2 norm $\|(-1,-2)\|_2^2$ is the squared Euclidean distance to the centre. Add the squared components, $1+4=5$, and skip the square root. A point twice as far from its centre contributes four times as much, so faraway points can drive the total. If each point stays in its group, the mean gives the lowest score, as we'll see in the next step.
 
       Let's score two groups of app accounts using just saved-search counts. Dots joined by a dark segment belong to the same group. Each blue cross marks that group's mean.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 376 119" aria-label="Number line of saved searches. Points at 0 and 2 have centre 1; points at 7 and 15 have centre 11. Their distances from their own centres are 1, 1, 4 and 4.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 376 119" aria-label="Number line of saved searches. One dark segment connects points at 0 and 2, with a cross at their centre, 1. Another connects points at 7 and 15, with a cross at their centre, 11.">
         <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717" text-anchor="middle">
           <text x="188" y="17">Saved searches</text>
           <path d="M24 60H354" stroke="#d4d4d4"/>
@@ -79,8 +79,8 @@ knowledge_points:
       Here's where the factor of two comes from in this example:
 
       - Measure the counts from their mean $1$. Their differences from the mean are $-1$ and $1$. Subtracting these gives the same gap as subtracting the original counts.
-      - Expand each squared gap. For example, $(-1-1)^2=1+1+2$. The last terms across the four pairs are $-2,2,2,-2$, which cancel.
-      - Each squared difference from the mean appears four times in the sum. Dividing by two leaves two copies of the first group's distortion, $2$.
+      - For differences $a$ and $b$ from the mean, use $(a-b)^2=a^2+b^2-2ab$. For the pair $a=-1$ and $b=1$, this gives $(-1)^2+1^2-2(-1)(1)=1+1+2$. The $-2ab$ terms across the four pairs are $-2,2,2,-2$, which cancel.
+      - Each point appears twice in each position, once with itself and once with the other point. Its squared difference from the mean therefore counts four times. Dividing by the group size $2$ leaves twice the group's distortion.
 
       In general, within-cluster variation is twice the distortion measured from that group's mean. Adding over all groups gives twice the whole distortion, so both totals rank groupings in the same order.
     problems:
@@ -93,7 +93,7 @@ knowledge_points:
       - Give each point to its nearest centre.
       - Move each centre to the mean of the points it received.
     explain: |
-      With just a list of starting centres, we first need a grouping. One **iteration**, or round, begins by holding the centres still and giving each point to its nearest centre. Squaring keeps distances in the same order. If two nearest centres tie, pick the earlier one in the list. Each point contributes its own term. When this assignment leaves every group nonempty, those smallest terms give the lowest distortion possible with these centres. If a group ends up empty, its mean is undefined; one option is to discard this attempt and try different starting centres.
+      With just a list of starting centres, we first need a grouping. One **iteration**, or round, begins by holding the centres still and giving each point to its nearest centre. Squaring keeps distances in the same order, so the smallest squared distance still picks the nearest centre. If two nearest centres tie, pick the earlier one in the list. That choice makes each point's contribution to distortion as small as possible. When every group gets a point, those contributions give the lowest total for these centres. An empty group has no mean. If that happens, you can discard the attempt and try different starting centres.
 
       Next, hold the assignments still and replace each centre with its group's mean. Here $\sum_{i\in C_j}$ tells us to add up just the points whose numbers are in group $j$. Divide by the number of points in the group, $|C_j|$.
 
@@ -101,7 +101,11 @@ knowledge_points:
 
       Why use the mean? For points at $0$ and $2$, a centre at their mean $1$ gives a score of $2$. If we move the centre by any amount $t$, the new score is:
 
-      $$(-1-t)^2+(1-t)^2=2+2t^2.$$
+      $$\begin{aligned}
+      (-1-t)^2+(1-t)^2
+        &= (1+2t+t^2)+(1-2t+t^2)\\
+        &= 2+2t^2.
+      \end{aligned}$$
 
       The terms $2t$ and $-2t$ cancel because $-1+1=0$. This works for any group: differences from the mean sum to zero in each coordinate. Moving away from the mean adds squared terms to the score. Once we have a valid grouping, each assignment or update that keeps the groups nonempty lowers or preserves distortion.
 
@@ -146,9 +150,7 @@ knowledge_points:
 
          $$\frac{7+15}{2}=11.$$
 
-      The updated centres are $1$ and $11$. In the Python version, `groups` is a list of two lists. Python counts positions from zero, so `groups[0]` holds the counts assigned to `centres[0]`.
-
-      The loop visits each count once. For count $2$, `** 2` gives squared distances $4$ and $25$. Since `4 <= 25`, `.append()` adds $2$ to the first list. An equal pair also takes this branch. If the second distance is smaller, the `else` branch adds the count to the second list. To find a mean, `sum()` adds the group's counts and `len()` counts its entries.
+      The updated centres are $1$ and $11$. Here's the same round in Python.
 
       ```python
       counts = [0, 2, 7, 15]
@@ -168,6 +170,10 @@ knowledge_points:
       print(new_centres)
       # [1.0, 11.0]
       ```
+
+      The list `groups` holds two lists. Python counts positions from zero, so `groups[0]` holds the counts assigned to `centres[0]`.
+
+      The loop visits each count once. For count $2$, `** 2` gives squared distances $4$ and $25$. Since `4 <= 25`, `.append()` adds $2$ to the first list. An equal pair also takes this branch. If the second distance is smaller, the `else` branch adds the count to the second list. To find a mean, `sum()` adds the group's counts and `len()` counts its entries.
     problems:
       [
         km-update-mean,
@@ -186,11 +192,11 @@ knowledge_points:
     explain: |
       A **run** is one attempt with a particular set of starting centres. Here's the full procedure.
 
-      1. Choose $k$ observed points at different locations, for example at random from the distinct locations. Each chosen point starts closest to its own centre, so every group gets a point in the first round.
+      1. Choose $k$ different locations from the data, for example at random. At least one point sits at each starting centre, so every group gets a point in the first round.
       2. Assign each point to its nearest current centre, then move each centre to its group's mean. If assignment leaves a group empty, discard that run and try new starting centres. Otherwise repeat until the assignments match the previous round's.
       3. Repeat from other sets of starting centres and keep the result with the lowest distortion.
 
-      To check for a match in Python, store one group number per input point. For counts $0,2,7,15$, the first round starting at $0,7$ gives `[0, 0, 1, 1]`, using Python's group positions. Save that first list. After the second assignment, compare the two lists in the same input order. If they match, the means will also stay the same, so end the run.
+      To check for a match in Python, record the index of each point's assigned centre in input order. Use $0$ for the first centre and $1$ for the second. Starting at centres $0,7$, the counts $0,2$ go to the first centre and $7,15$ go to the second, giving `[0, 0, 1, 1]`. Save that list and compare it with the list after the second assignment. If they match, the means will also stay the same, so end the run.
 
       ### Starting centres can change the result
 
