@@ -783,7 +783,7 @@ exercises:
         "encoder's latent vector",
         "encoder’s latent vector",
       ]
-    regex: "^\\s*(?:(?=\\$[\\s\\S]*\\$\\s*$)|(?=\\x60[\\s\\S]*\\x60\\s*$)|(?=\\\\\\([\\s\\S]*\\\\\\)\\s*$)|(?!\\$|\\x60|\\\\\\()(?![\\s\\S]*(?:\\$|\\x60|\\\\\\))\\s*$))(?:\\$|\\x60|\\\\\\()?\\s*(?:z|\\(\\s*z\\s*\\)|\\\\(?:mathbf|boldsymbol|vec)\\s*(?:\\{\\s*z\\s*\\}|z)|(?:(?:the|an?)\\s+)?(?:latent\\s+(?:vector|representation|code|values)|encoded\\s+(?:vector|representation|image)|encoder(?:[’\\x27]s)?\\s+output(?:\\s+vector)?|output(?:\\s+vector)?\\s+of\\s+the\\s+encoder))\\s*(?:\\$|\\x60|\\\\\\))?\\s*$"
+    regex: "^\\s*(?:(?=\\$[\\s\\S]*\\$\\s*$)|(?=\\x60[\\s\\S]*\\x60\\s*$)|(?=\\\\\\([\\s\\S]*\\\\\\)\\s*$)|(?!\\$|\\x60|\\\\\\()(?![\\s\\S]*(?:\\$|\\x60|\\\\\\))\\s*$))(?:\\$|\\x60|\\\\\\()?\\s*(?:z|\\(\\s*z\\s*\\)|\\\\(?:mathbf|boldsymbol|vec)\\s*(?:\\{\\s*z\\s*\\}|z)|(?:(?:the|an?)\\s+)?(?:latent\\s+(?:vector|representation|code|values)|encoded\\s+(?:vector|representation|image)|encoder(?:[’\\x27]s)?\\s+output(?:\\s+vector)?|encoder[’\\x27]s\\s+latent\\s+vector|output(?:\\s+vector)?\\s+(?:of|from)\\s+the\\s+encoder))\\s*(?:\\$|\\x60|\\\\\\))?\\s*$"
     solution: "The decoder reads the latent vector $z$, giving $\\hat x=W_dz+b_d$."
   - id: ae-recall-error-say
     dimension: conceptual
