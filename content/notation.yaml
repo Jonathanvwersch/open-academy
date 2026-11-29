@@ -6,6 +6,18 @@ avoid:
     use: 'write "learning rate" or $\eta$'
 terms:
   - {
+      id: cross-validation,
+      label: "cross-validation",
+      match: ['\bcross[- ]validation\b'],
+      introduced_by: [cross-validation],
+    }
+  - {
+      id: leave-one-out-cross-validation,
+      label: "leave-one-out cross-validation",
+      match: ['\bleave[- ]one[- ]out\b'],
+      introduced_by: [cross-validation],
+    }
+  - {
       id: python-random-seed,
       label: "Python's random.seed",
       match: ['\brandom\.seed\('],

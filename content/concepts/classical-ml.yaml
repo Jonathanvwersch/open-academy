@@ -259,14 +259,20 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, implementation]
     prereqs: [{ id: train-test-split }, { id: overfitting }]
+    encompassings:
+      - { id: train-test-split, weight: 0.21 }
+      - { id: overfitting, weight: 0.01 }
+      - { id: loss-functions, weight: 0.03 }
     objectives:
-      [
-        {
-          text: "Use a cross-validation split to compare candidate models",
+      - {
+          text: "Explain why k-fold cross-validation fits a fresh model for each held-out fold",
+          dimension: conceptual,
+        }
+      - {
+          text: "Form the folds, score candidates, and refit and test the chosen model",
           dimension: implementation,
-        },
-      ]
-    status: stub
+        }
+    status: authored
   - id: knn
     title: k-nearest neighbours
     description: Predicting from nearby training examples under a chosen distance.

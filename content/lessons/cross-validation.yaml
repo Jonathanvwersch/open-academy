@@ -1,0 +1,221 @@
+concept: cross-validation
+version: 1
+objective: |
+  **Goal:** run k-fold cross-validation to estimate prediction error and choose a model, then evaluate the chosen model on a separate test set.
+recap:
+  - concept: train-test-split
+    text: We use the training set to fit a model, the validation set to choose it, and the separate test set to see how well the chosen model predicts new examples.
+  - concept: overfitting
+    text: A model can learn details specific to its training examples and get a low training error while still making large errors on validation examples.
+where_this_fits: |
+  ### What is cross-validation?
+
+  Cross-validation estimates prediction error by averaging the validation errors from several training and validation splits. For each split, we fit the model from scratch using that split's training examples and measure its error on that split's validation examples.
+
+  A single validation set might happen to contain unusually easy examples, so its error can give an overly optimistic estimate. Cross-validation replaces that one validation split with several splits. The separate test set keeps its job. We'll use cross-validation to compare models that predict how long a software build takes. A build turns a project's files into a program you can run.
+knowledge_points:
+  - id: cv-rotate-folds
+    title: Split examples into groups for validation
+    key_prereqs: [train-test-split]
+    tldr: |
+      - Split the examples into groups of roughly equal size.
+      - Use a different group as the validation set each time and train a new model on the rest.
+      - Every example in the groups gets a turn in a validation set.
+    explain: |
+      ### Use each group once for validation
+
+      **$k$-fold cross-validation** divides examples into $k$ groups of roughly equal size. Each of these groups is called a **fold**, and each example belongs to exactly one fold. One **round** means training a new model on $k-1$ folds and measuring its error on the **held-out fold**, the group we left out of training. That group is the validation set for this round. In $k$ rounds, every group serves as the validation set once.
+
+      Suppose we recorded the duration of eight software builds. We save two builds for the test set so we can check our predictions on builds we never used to train or choose a model. We split the other six into three pairs and call the folds A, B and C.
+
+      For every build we also record how many project files changed. If someone edits two files and then runs the build, that number is two. Our first model fits a line that predicts build time from this count. In round 1 it learns the line's weight and bias from B and C and uses the line to predict the build times in A. Follow the orange validation set through the three rounds.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 405 174" role="img" aria-label="Three rounds with groups A, B and C. Round 1 validates on A and trains on B and C. Round 2 validates on B and trains on A and C. Round 3 validates on C and trains on A and B.">
+      <g fill="#171717" font-size="15" font-family="ui-sans-serif, system-ui, sans-serif">
+      <text x="154" y="37" text-anchor="middle">Group A</text>
+      <text x="251" y="37" text-anchor="middle">Group B</text>
+      <text x="348" y="37" text-anchor="middle">Group C</text>
+      <text x="16" y="71">Round 1</text>
+      <rect x="113" y="53" width="82" height="28" rx="4" fill="#f59e0b" />
+      <text x="154" y="72" text-anchor="middle">Validate</text>
+      <rect x="210" y="53" width="82" height="28" rx="4" fill="#3b82f6" />
+      <text x="251" y="72" text-anchor="middle">Train</text>
+      <rect x="307" y="53" width="82" height="28" rx="4" fill="#3b82f6" />
+      <text x="348" y="72" text-anchor="middle">Train</text>
+      <text x="16" y="111">Round 2</text>
+      <rect x="113" y="93" width="82" height="28" rx="4" fill="#3b82f6" />
+      <text x="154" y="112" text-anchor="middle">Train</text>
+      <rect x="210" y="93" width="82" height="28" rx="4" fill="#f59e0b" />
+      <text x="251" y="112" text-anchor="middle">Validate</text>
+      <rect x="307" y="93" width="82" height="28" rx="4" fill="#3b82f6" />
+      <text x="348" y="112" text-anchor="middle">Train</text>
+      <text x="16" y="151">Round 3</text>
+      <rect x="113" y="133" width="82" height="28" rx="4" fill="#3b82f6" />
+      <text x="154" y="152" text-anchor="middle">Train</text>
+      <rect x="210" y="133" width="82" height="28" rx="4" fill="#3b82f6" />
+      <text x="251" y="152" text-anchor="middle">Train</text>
+      <rect x="307" y="133" width="82" height="28" rx="4" fill="#f59e0b" />
+      <text x="348" y="152" text-anchor="middle">Validate</text>
+      </g>
+      </svg>
+      ```
+
+      ### Train a fresh model each round
+
+      By the end, each of the six builds has been used for validation once and for training twice. Be careful to start round 2 with an untrained model. The model from round 1 has already learned from group B, which round 2 needs for validation.
+    worked: |
+      The diagram shows which groups to use. Let's turn it into Python that collects the actual builds for each round. The numbers 1 through 6 identify builds. Group A has builds 1 and 2, group B has 3 and 4, and group C has 5 and 6.
+
+      ```python
+      folds = [[1, 2], [3, 4], [5, 6]]
+      for held_out in range(len(folds)):
+          validation = folds[held_out]
+          training = []
+          for i in range(len(folds)):
+              if i != held_out:
+                  training.extend(folds[i])
+          print(training, validation)
+      ```
+
+      1. **Select the validation group.** List positions start at 0. Here `len(folds)` is 3 and `range(3)` gives 0, 1 and 2. The first loop puts each of those positions in `held_out` in turn. The brackets in `folds[held_out]` fetch the group at that position.
+      2. **Collect the training builds.** Start with an empty `training` list. The inner loop visits every group position `i`. The test `i != held_out` checks whether the two positions differ. When they differ, `extend` adds every build from the group at position `i` to the training list.
+
+      3. **Read the output for round 2.** Group B sits at list position 1, so the second round has `held_out` equal to 1. The `print` call shows `[1, 2, 5, 6] [3, 4]`, with the training list first.
+
+      In round 2, we'd use the first list to train a fresh model and the second to check its predictions. Build 3 is in the validation set for that round and in the training set for the other two.
+    problems:
+      [
+        cv-rotate-basics,
+        cv-rotate-worked,
+        cv-rotate-code,
+        cv-rotate-fit-count,
+        cv-rotate-reused-model,
+        cv-rotate-duplicate,
+      ]
+  - id: cv-average-errors
+    title: Average the validation errors
+    key_prereqs: [loss-functions, train-test-split]
+    tldr: |
+      - Use the same measure of prediction error in each round.
+      - Average those errors into one cross-validation error.
+      - More groups mean more rounds of training.
+    explain: |
+      ### Combine the validation errors
+
+      The **cross-validation error** is the mean of the errors measured on the validation sets. In the build example, we fit a different line each time but always use the number of files changed as the input. The average tells us how well that choice worked across the three rounds.
+
+      For each fold, we'll use **mean squared error (MSE)**, the average of the squared differences between predictions and recorded times. Lower MSE means smaller squared misses on average. Squaring a difference in minutes gives square minutes, so the MSE is also in square minutes.
+
+      Let $E_i$ be the validation error in round $i$. As in the diagram, round 1 uses group A for validation, even though Python stores A at list position 0. Write $\mathrm{CV}(k)$ for the cross-validation error over $k$ folds.
+
+      $$
+      \mathrm{CV}(k) = \frac{E_1 + E_2 + \cdots + E_k}{k}
+      $$
+
+      The dots stand for all the fold errors between the ones written out. For our three groups, we add the validation errors from A, B and C and divide by three. Each of the three errors counts equally.
+
+      ### What changes when you use more folds?
+
+      Let $n$ be the number of examples we divide into folds. When we use $k=n$, each fold holds just one example. This is **leave-one-out cross-validation**. In our example with three folds, holding out two builds leaves four for training. Leaving out one build at a time gives us five to train on, but it takes six rounds of training instead of three.
+
+      With more folds, each round can train on a share closer to what the final model will use. The trade-off is that we train more models. Five or ten folds are common choices that let most of the data be used for training each time while keeping the number of fits manageable.
+    worked: |
+      Let's score the model that predicts build duration from the number of files changed. Suppose the round 2 and 3 models have validation errors $E_2=6$ on B and $E_3=10$ on C, in square minutes. We'll compute $E_1$ from the predictions on A.
+
+      1. **Square the misses on group A.** The two builds took $4$ and $7$ minutes. The round 1 model, trained on B and C, predicted $5$ and $10$ minutes. Squaring keeps overpredictions and underpredictions from cancelling each other out.
+
+         $$
+         (5-4)^2=1 \qquad (10-7)^2=9
+         $$
+
+      2. **Average within group A.** The validation fold has two builds.
+
+         $$
+         E_1=\frac{1+9}{2}=5
+         $$
+
+      3. **Average across groups.** We combine group A's error with the errors for groups B and C.
+
+         $$
+         \mathrm{CV}(3)=\frac{5+6+10}{3}=7
+         $$
+
+      The cross-validation error is $7$ square minutes. We can compare it with the score of another model on these same groups.
+    problems:
+      [
+        cv-average-basics,
+        cv-average-worked,
+        cv-average-template,
+        cv-average-predictions,
+        cv-average-loo,
+        cv-average-budget,
+      ]
+  - id: cv-choose-and-test
+    title: Choose a model and test it once
+    key_prereqs: [train-test-split, overfitting]
+    tldr: |
+      - Compare the models using the same groups and the same error measure.
+      - Take the model with the lowest average validation error and train it on all the data used for the comparison.
+      - Measure that final model's error on the separate test set.
+    explain: |
+      ### Compare models on the same examples
+
+      **Model selection** is how we choose a model for the task. Each option we consider is a **candidate**. For example, two candidates might use different inputs to predict the same thing. Reserve the test set first, as we did with the two test builds. Run cross-validation separately for each candidate, using the same folds and error measure so each faces the same validation examples in each round.
+
+      Why use cross-validation error to choose? A model can get a low training error by learning details that only apply to the examples it saw. The validation errors measure its predictions on examples left out of training. Pick the candidate with the lowest average validation error.
+
+      ### Fit once more and give the final score
+
+      Keep the chosen candidate's inputs and train a new model on all the folds. This lets it learn from more examples than any one round allowed. The cross-validation error came from the models fitted during the comparison. To measure the error of the model we just trained on all the folds, use the separate test set.
+
+      ```svg
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 434 154" role="img" aria-label="On the left, the data in the folds are used to compare candidates and then fit the model with the winning settings. On the right, the separate test examples are used only to score the final fit.">
+      <g font-size="15" font-family="ui-sans-serif, system-ui, sans-serif" text-anchor="middle" fill="#171717">
+      <rect x="12" y="16" width="189" height="29" rx="4" fill="#3b82f6" />
+      <rect x="233" y="16" width="189" height="29" rx="4" fill="#10b981" />
+      <text x="106" y="36">Data in the folds</text><text x="327" y="36">Separate test data</text>
+      <path d="M106 45v13 M106 87v15 M327 45v57 M200 121h33 M228 116l5 5-5 5" fill="#737373" fill-opacity="0" stroke="#737373" stroke-width="2" />
+      <rect x="12" y="60" width="189" height="27" rx="4" fill="#d4d4d4" fill-opacity="0.3" />
+      <rect x="12" y="103" width="189" height="36" rx="4" fill="#d4d4d4" fill-opacity="0.3" />
+      <rect x="233" y="103" width="189" height="36" rx="4" fill="#d4d4d4" fill-opacity="0.3" />
+      <text x="106" y="78">Compare candidates</text>
+      <text x="106" y="126">Fit the chosen model</text><text x="327" y="126">Score the final fit</text>
+      </g>
+      </svg>
+      ```
+
+      Be careful about trying a different candidate after you see a test score. If you keep the candidate with the better test score, it might have won because it happened to do well on those particular examples. The test examples have now influenced the choice. To check the winner separately, use examples you haven't used yet, such as builds recorded later.
+    worked: |
+      Let's compare the one-input model with a model that also uses the total number of lines edited across the changed files. As before, six builds go into the folds and two stay in the separate test set.
+
+      1. **Score both candidates on the same three folds.** We already found a cross-validation error of $7$ square minutes for the one-input model. Suppose the two-input model has fold errors of $4$, $8$ and $6$ square minutes.
+
+         $$
+         \frac{4+8+6}{3}=6
+         $$
+
+      2. **Choose the two-input model and train it again.** Its average validation error is lower. We keep its two inputs and train on all six builds in the three folds.
+      3. **Score that new fit on the two test builds.** Suppose the squared errors there are $0$ and $16$ square minutes.
+
+         $$
+         \frac{0+16}{2}=8
+         $$
+
+      The error of $6$ helped choose the two-input model. The error of $8$ comes from the final model on two different builds. It's only a rough estimate with so few test examples. Compare the two candidates using their errors on the same folds, where they faced the same builds.
+    problems:
+      [
+        cv-select-basics,
+        cv-select-worked,
+        cv-select-table,
+        cv-select-refit,
+        cv-select-overfit,
+        cv-select-test-reuse,
+      ]
+final: cv-explain-workflow
+summary: |
+  - In $k$-fold cross-validation, each fold is held out once. Every round fits a fresh model on the other folds.
+  - The cross-validation error is the average of the validation errors. Leave-one-out gives each example its own fold.
+  - Use the same folds and error measure to compare candidates. Fit the chosen candidate again on all the examples in the folds and score it on the separate test set.
+
+  **Next:** Try predicting a new build's duration from past builds with similar numbers of changed files. Cross-validation can help decide how many past builds to use for each prediction.
