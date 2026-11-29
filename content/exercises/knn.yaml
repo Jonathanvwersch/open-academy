@@ -1,0 +1,1281 @@
+concept: knn
+exercises:
+  # --- Step 1: knn-classify ---
+  - id: knn-classify-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: "How does a k-nearest neighbours classifier predict the class of a new input vector $x_0$?"
+    options:
+      - id: a
+        text: "It finds the $k$ closest training inputs to $x_0$ and predicts the class with the largest share among them."
+        correct: true
+        feedback: "k-NN looks up the $k$ nearest training inputs under a distance function and takes a majority vote of their labels."
+      - id: b
+        text: "It multiplies $x_0$ by learned feature weights and adds a bias fitted during training."
+        correct: false
+        category: misunderstood_definition
+        feedback: "Multiplying features by learned weights plus a bias is a linear model, while k-NN stores the training set without fitting weights."
+      - id: c
+        text: "It averages the feature vectors of all training examples and assigns the class closest to that average."
+        correct: false
+        category: misunderstood_definition
+        feedback: "k-NN compares $x_0$ to individual training inputs and uses the $k$ nearest neighbours' labels."
+      - id: d
+        text: "It always assigns $x_0$ the most frequent class in the entire training dataset."
+        correct: false
+        category: misunderstood_definition
+        feedback: "That only happens when $k$ equals the full training set size $n$; in general k-NN uses the $k$ nearest neighbours."
+    solution: "A k-NN classifier identifies the $k$ training inputs closest to $x_0$ and predicts the class that appears most often among those $k$ neighbours."
+
+  - id: knnp-classify-self-explain
+    dimension: conceptual
+    type: mc
+    role: practice
+    lesson_only: true
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In the worked example's Python code, why does `sq_dist` omit the square root when sorting the training tickets?"
+    options:
+      - id: a
+        text: "Squaring preserves the ordering of nonnegative distances, so sorting by squared distance finds the exact same $k$ neighbours."
+        correct: true
+        feedback: "For nonnegative numbers $a$ and $b$, $a < b$ if and only if $a^2 < b^2$, so the nearest $k$ points are unchanged."
+      - id: b
+        text: "Taking a square root changes which training point is closest when coordinates are integers."
+        correct: false
+        category: math_error
+        feedback: "The square root is strictly increasing on nonnegative numbers, so it never reverses the order of distances."
+      - id: c
+        text: "Squared distance is always smaller than Euclidean distance, which makes the vote count faster."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "For distances greater than $1$, squared distance is larger; omitting the square root saves computation while keeping the same ordering."
+      - id: d
+        text: "Python's `sorted` function can only compare integers and rejects floating-point numbers."
+        correct: false
+        category: implementation_error
+        feedback: "Python's `sorted` compares floats as well as integers; skipping the square root is a mathematical shortcut."
+    solution: "Because distances are nonnegative, squaring preserves their order, so sorting by squared Euclidean distance selects the exact same $k$ nearest neighbours without computing square roots."
+
+  - id: knnp-classify-dist-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 1
+    est_minutes: 2
+    prompt: "A training ticket has feature vector $x_1 = ({{=x1}}, {{=y1}})$ and a new query ticket has feature vector $x_0 = ({{=x1 + 3*s}}, {{=y1 + 4*s}})$. What is the Euclidean distance $\\|x_1 - x_0\\|_2$ between them?"
+    hints:
+      - "Subtract the matching coordinates of $x_0$ and $x_1$, square each difference, add them, and take the square root."
+    solution: "The coordinate differences are ${{=3*s}}$ and ${{=4*s}}$, so the Euclidean distance is $\\sqrt{({{=3*s}})^2 + ({{=4*s}})^2} = \\sqrt{{{=25*s*s}}} = {{=5*s}}$."
+    answer_expr: "5 * s"
+    params:
+      x1: { min: 0, max: 4, step: 1 }
+      y1: { min: 0, max: 4, step: 1 }
+      s: { min: 1, max: 4, step: 1 }
+    common_wrong:
+      - answer_expr: "7 * s"
+        category: math_error
+        feedback: "You added the coordinate differences instead of squaring them, summing, and taking the square root."
+      - answer_expr: "25 * s * s"
+        category: math_error
+        feedback: "That is the squared Euclidean distance; take the square root to get the Euclidean distance."
+    tolerance: { abs: 0.000001 }
+
+  - id: knnp-classify-vote
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: |
+      A spam classifier uses Euclidean distance with $k=4$ on five labelled training emails represented by feature vectors `(link count, uppercase count)`:
+
+      - $(2, 2)$: spam
+      - $(4, 0)$: ham
+      - $(1, 5)$: spam
+      - $(6, 2)$: spam
+      - $(9, 8)$: ham
+
+      For a new email with feature vector $x_0 = (2, 1)$, what is the estimated share of the `spam` class among its $k=4$ nearest neighbours? Give your answer as an exact decimal.
+    hints:
+      - "Compute the squared Euclidean distance from $(2, 1)$ to each of the five training emails."
+      - "Pick the 4 smallest distances and divide the number of spam labels among them by 4."
+    solution: "Squared distances from $(2,1)$ are $1$ to $(2,2)$ [spam], $5$ to $(4,0)$ [ham], $17$ to $(1,5)$ [spam], $17$ to $(6,2)$ [spam], and $98$ to $(9,8)$ [ham]. The $4$ nearest neighbours include $3$ spam emails, so the spam share is $3/4 = 0.75$."
+    answer: 0.75
+    common_wrong:
+      - answer: 0.6
+        category: misapplied_technique
+        feedback: "0.6 is the spam share across all 5 training emails; use only the $k=4$ nearest neighbours."
+      - answer: 0.25
+        category: math_error
+        feedback: "0.25 is the share of ham among the 4 nearest neighbours; count the spam neighbours instead."
+    tolerance: { abs: 0.000001 }
+
+  - id: knnp-classify-k-flip
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "For a query document $x_0$, the five nearest training documents are at Euclidean distances $1, 2, 3, 4,$ and $5$, with class labels `alert`, `normal`, `normal`, `normal`, and `alert` in that order. How do the predictions at $k=1$ and $k=3$ compare?"
+    options:
+      - id: a
+        text: "Both $k=1$ and $k=3$ predict `alert`."
+        correct: false
+        category: math_error
+        feedback: "At $k=3$, the three nearest neighbours have two `normal` labels and one `alert` label, so `normal` wins."
+      - id: b
+        text: "$k=1$ predicts `alert`, while $k=3$ predicts `normal`."
+        correct: true
+        feedback: "The single closest point is `alert`, while two of the three closest points are `normal`."
+      - id: c
+        text: "$k=1$ predicts `normal`, while $k=3$ predicts `alert`."
+        correct: false
+        category: math_error
+        feedback: "The closest point at distance $1$ has label `alert`, and the majority of the first three is `normal`."
+      - id: d
+        text: "Both $k=1$ and $k=3$ predict `normal`."
+        correct: false
+        category: math_error
+        feedback: "At $k=1$, only the nearest point at distance $1$ votes, and its label is `alert`."
+    solution: "At $k=1$, only the nearest point (`alert`) is in $N_0$. At $k=3$, $N_0$ has one `alert` and two `normal` labels, so majority vote flips the prediction to `normal`."
+
+  - id: knnp-classify-code-read
+    dimension: implementation
+    type: code_read
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "What does this plain Python k-NN classifier print?"
+    code: |
+      train = [
+          ((0, 0), "low"),
+          ((1, 0), "high"),
+          ((0, 2), "high"),
+          ((5, 5), "low"),
+      ]
+      query = (0, 1)
+      k = 3
+
+      def sq_dist(a, b):
+          return sum((ai - bi) ** 2 for ai, bi in zip(a, b))
+
+      nearest = sorted(train, key=lambda item: sq_dist(item[0], query))[:k]
+      votes = {}
+      for _, label in nearest:
+          votes[label] = votes.get(label, 0) + 1
+      print(max(votes, key=votes.get))
+    accept: ["high"]
+    solution: "Squared distances from $(0,1)$ are $1$ to $(0,0)$ [low], $2$ to $(1,0)$ [high], $1$ to $(0,2)$ [high], and $41$ to $(5,5)$ [low]. The $3$ nearest neighbours have 2 `high` votes and 1 `low` vote, so it prints `high`."
+
+  - id: knnp-classify-new-setting
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A fraud-detection team uses binary k-NN classification (`fraud` or `legit`) and sets $k=4$ on a dataset of $10{,}000$ transactions. Why is an odd $k$ such as $k=3$ or $k=5$ usually preferred for two classes?"
+    options:
+      - id: a
+        text: "An odd $k$ guarantees that the two classes cannot tie in the neighbourhood vote."
+        correct: true
+        feedback: "With two classes and an odd $k$, one class must receive strictly more than half of the $k$ votes."
+      - id: b
+        text: "An odd $k$ ensures that no two training transactions can sit at the same distance from a query."
+        correct: false
+        category: misunderstood_definition
+        feedback: "Distance ties depend on the feature vectors themselves and can still happen with odd $k$."
+      - id: c
+        text: "An odd $k$ cuts the number of distance calculations in half compared with an even $k$."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "k-NN still measures the distance to every training transaction regardless of whether $k$ is odd or even."
+      - id: d
+        text: "An odd $k$ guarantees zero training error on the $10{,}000$ transactions."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Only $k=1$ gives zero training error (without conflicting duplicates); $k=3$ or $k=5$ can misclassify training points."
+    solution: "With two classes, an even $k$ like $4$ can produce a $2$-to-$2$ tie in votes. Choosing an odd $k$ prevents vote ties."
+
+  # --- Step 2: knn-regression ---
+  - id: knn-regression-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: "How does k-NN regression form its prediction $\\hat y_0$ for a new input vector $x_0$?"
+    options:
+      - id: a
+        text: "It takes the mean of the numerical targets $y_i$ of the $k$ training inputs closest to $x_0$."
+        correct: true
+        feedback: "k-NN regression averages the targets of the $k$ nearest training neighbours."
+      - id: b
+        text: "It picks the most frequent target value among the $k$ nearest training neighbours."
+        correct: false
+        category: misunderstood_definition
+        feedback: "Majority vote is for k-NN classification; k-NN regression averages numerical targets."
+      - id: c
+        text: "It averages the feature vectors of the $k$ nearest training inputs and returns that vector."
+        correct: false
+        category: misunderstood_definition
+        feedback: "k-NN regression averages the targets $y_i$ of the nearest neighbours, producing a single numerical prediction."
+      - id: d
+        text: "It fits a straight line through the $k$ nearest neighbours by gradient descent."
+        correct: false
+        category: misunderstood_definition
+        feedback: "Standard k-NN regression simply averages the $k$ neighbour targets with no weight-fitting step."
+    solution: "k-NN regression finds the $k$ training inputs closest to $x_0$ and predicts $\\hat y_0 = \\frac{1}{k}\\sum_{i \\in N_0} y_i$, the mean of their targets."
+
+  - id: knnp-regress-self-explain
+    dimension: conceptual
+    type: mc
+    role: practice
+    lesson_only: true
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In the worked example's Python code for k-NN regression, why did `sum(target for _, target in nearest) / k` replace the `votes` dictionary from classification?"
+    options:
+      - id: a
+        text: "Regression targets are numerical quantities, so k-NN combines the $k$ neighbours by averaging their targets instead of counting class votes."
+        correct: true
+        feedback: "Counting votes applies to categorical labels, while regression averages numerical targets."
+      - id: b
+        text: "Python dictionaries cannot store numerical values as keys or values."
+        correct: false
+        category: implementation_error
+        feedback: "Python dictionaries can store numbers; the change reflects the difference between classification and regression."
+      - id: c
+        text: "Dividing by `k` computes the Euclidean distance to the nearest neighbour."
+        correct: false
+        category: misunderstood_definition
+        feedback: "Distances were already computed inside `sorted`; dividing the sum of targets by `k` computes their mean."
+      - id: d
+        text: "Averaging targets removes the need to sort the training examples by distance."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "You still sort by distance first so that `nearest` contains the $k$ closest training examples."
+    solution: "Because regression targets are numbers, k-NN regression averages the targets of the $k$ nearest neighbours rather than taking a majority vote."
+
+  - id: knnp-regress-mean-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: |
+      A k-NN regression model with $k=3$ uses four 1D training examples pairing server load $x$ with latency $y$ (in milliseconds):
+
+      - $x_1 = 2$, $y_1 = {{=b}}$
+      - $x_2 = 5$, $y_2 = {{=b + 3*d}}$
+      - $x_3 = 7$, $y_3 = {{=b + 6*d}}$
+      - $x_4 = 15$, $y_4 = {{=b + 30*d}}$
+
+      What latency does k-NN regression predict for a new query at $x_0 = 6$?
+    hints:
+      - "Find the distance $|x_i - 6|$ to each training point and pick the $3$ closest."
+      - "Average the $y_i$ values of those $3$ closest points."
+    solution: "The distances from $x_0=6$ are $4, 1, 1,$ and $9$, so the $3$ nearest neighbours are $x_1, x_2,$ and $x_3$. Their mean target is $({{=b}} + {{=b + 3*d}} + {{=b + 6*d}})/3 = {{=b + 3*d}}$."
+    answer_expr: "b + 3 * d"
+    params:
+      b: { min: 10, max: 40, step: 10 }
+      d: { min: 2, max: 6, step: 2 }
+    common_wrong:
+      - answer_expr: "b + 9.75 * d"
+        category: misapplied_technique
+        feedback: "That averages all four training examples; use only the $k=3$ nearest neighbours."
+      - answer_expr: "3 * b + 9 * d"
+        category: math_error
+        feedback: "You summed the three neighbour targets without dividing by $k=3$."
+    tolerance: { abs: 0.000001 }
+
+  - id: knnp-regress-parametric
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "How does a non-parametric method like k-NN regression differ from a parametric method like linear regression?"
+    options:
+      - id: a
+        text: "Linear regression assumes a fixed global functional form with a small set of learned weights, whereas k-NN makes no global shape assumption and predicts locally from nearby examples."
+        correct: true
+        feedback: "Parametric models commit to a fixed formula with learned parameters; non-parametric k-NN adapts locally using stored examples."
+      - id: b
+        text: "Linear regression has no hyperparameters, whereas k-NN learns its optimal $k$ by gradient descent."
+        correct: false
+        category: misunderstood_definition
+        feedback: "k-NN does not learn $k$ by gradient descent; $k$ is a hyperparameter chosen by validation."
+      - id: c
+        text: "k-NN regression always achieves lower test MSE than linear regression, even when the true relationship is linear."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "When the true relationship is linear, linear regression typically beats k-NN because its assumption matches the truth."
+      - id: d
+        text: "k-NN regression can only be used with one input feature, whereas linear regression works with many features."
+        correct: false
+        category: misunderstood_definition
+        feedback: "k-NN works with feature vectors in $\\mathbb{R}^d$ for any dimension $d$, though accuracy drops when $d$ is large."
+    solution: "Linear regression is parametric because it assumes a linear formula with learned weights; k-NN is non-parametric because it assumes no global shape and averages local training targets."
+
+  - id: knnp-regress-extrapolate
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A database-latency dataset has four training examples pairing query size $x$ (in rows) with runtime $y$ (in ms): $(10, 20)$, $(20, 30)$, $(30, 40)$, and $(40, 50)$. What runtime does k-NN regression with $k=2$ predict for a much larger query with $x_0 = 100$?"
+    hints:
+      - "Find the $2$ training inputs closest to $x_0 = 100$."
+      - "Average their two targets; k-NN cannot extend the linear trend past the training range."
+    solution: "The $2$ training points closest to $x_0 = 100$ are $(40, 50)$ at distance $60$ and $(30, 40)$ at distance $70$. Averaging their targets gives $(50 + 40)/2 = 45$ ms, showing that k-NN cannot extrapolate past $50$ ms."
+    answer: 45
+    common_wrong:
+      - answer: 110
+        category: misapplied_technique
+        feedback: "110 extrapolates the linear rule $y = x + 10$; k-NN averages the two nearest training targets instead."
+      - answer: 50
+        category: misapplied_technique
+        feedback: "50 uses only $k=1$ nearest neighbour; average the $k=2$ nearest neighbours."
+    tolerance: { abs: 0.000001 }
+
+  - id: knnp-regress-code-complete
+    dimension: implementation
+    type: code_complete
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "Complete the return line of this plain Python k-NN regression function so it returns the mean target of the $k$ nearest training examples."
+    code: |
+      def knn_regress(train, query, k):
+          def sq_dist(a, b):
+              return sum((ai - bi) ** 2 for ai, bi in zip(a, b))
+          nearest = sorted(train, key=lambda item: sq_dist(item[0], query))[:k]
+          return ____
+    accept:
+      - "sum(target for _, target in nearest) / k"
+      - "sum(y for _, y in nearest) / k"
+      - "sum(item[1] for item in nearest) / k"
+      - "sum(target for _, target in nearest) / len(nearest)"
+      - "sum(y for _, y in nearest) / len(nearest)"
+      - "sum(item[1] for item in nearest) / len(nearest)"
+    solution: "Each element of `nearest` is an `(input_vector, target)` pair, so `sum(item[1] for item in nearest) / k` (or `sum(target for _, target in nearest) / k`) returns their mean target."
+
+  - id: knnp-regress-new-setting
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: "An engineer predicts daily server load from two features (hour of day and active users) across $5{,}000$ historical records, where load rises and falls in sharp repeating waves throughout the day. Why might k-NN regression beat linear regression here?"
+    options:
+      - id: a
+        text: "The relationship is strongly non-linear in two dimensions, so non-parametric k-NN can follow local waves that a single straight-line weighted sum misses."
+        correct: true
+        feedback: "With low dimension ($d=2$) and plenty of data, k-NN adapts to non-linear waves without assuming one linear weighted sum."
+      - id: b
+        text: "k-NN regression extrapolates smoothly to active user counts far above anything seen in the records."
+        correct: false
+        category: misunderstood_definition
+        feedback: "k-NN averages training targets, so it cannot extrapolate outside the range of recorded loads."
+      - id: c
+        text: "k-NN regression predicts in constant time regardless of how many records are stored."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "k-NN compares each query against the stored training records, so prediction cost grows with dataset size."
+      - id: d
+        text: "Linear regression cannot accept two input features at the same time."
+        correct: false
+        category: misunderstood_definition
+        feedback: "Linear regression handles multiple features; its limitation here is assuming a linear relationship."
+    solution: "Because there are only two features and the true relationship is strongly non-linear, k-NN can match the local wave shape while linear regression is restricted to a single weighted sum."
+
+  # --- Step 3: knn-choose-k ---
+  - id: knn-choose-k-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In k-nearest neighbours, what role does $k$ play?"
+    options:
+      - id: a
+        text: "It is a hyperparameter chosen before evaluation that controls how many neighbours vote or average, balancing local detail against smoothness."
+        correct: true
+        feedback: "Small $k$ gives a jagged, locally sensitive predictor; larger $k$ smooths predictions over wider neighbourhoods."
+      - id: b
+        text: "It is a learned weight adjusted by gradient descent on the training set."
+        correct: false
+        category: misunderstood_definition
+        feedback: "k-NN has no gradient-descent weight-fitting step; $k$ is a hyperparameter chosen outside training."
+      - id: c
+        text: "It is the number of input features in each feature vector."
+        correct: false
+        category: misunderstood_definition
+        feedback: "Feature count is the vector dimension $d$; $k$ is the number of nearest training neighbours used."
+      - id: d
+        text: "It is the fixed Euclidean distance radius used around every query point."
+        correct: false
+        category: misunderstood_definition
+        feedback: "$k$ fixes the count of neighbours, while the distance radius varies depending on how dense the training points are around $x_0$."
+    solution: "$k$ is a hyperparameter that sets how many nearest training examples contribute to each prediction, trading off local flexibility against smoothness."
+
+  - id: knnp-choose-k-self-explain
+    dimension: conceptual
+    type: mc
+    role: practice
+    lesson_only: true
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In the worked example's table of support-ticket results, why did the team pick $k=5$ instead of $k=1$, even though $k=1$ had $0\\%$ training error?"
+    options:
+      - id: a
+        text: "At $k=1$ every training ticket matches itself for $0\\%$ training error, while $k=5$ achieved the lowest error on held-out validation tickets."
+        correct: true
+        feedback: "Training error at $k=1$ only reflects self-matching; validation error measures accuracy on unseen tickets."
+      - id: b
+        text: "The team wanted training error and validation error to be equal, and $k=5$ was the only row where both were $12\\%$."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "We pick the hyperparameter with the lowest validation error, whether or not it equals training error."
+      - id: c
+        text: "Validation error is always lower for larger $k$, so any $k$ bigger than $1$ is better."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "At $k=11$, validation error rose back to $21\\%$; too large a $k$ also hurts held-out accuracy."
+      - id: d
+        text: "$k=1$ cannot be evaluated on a test set."
+        correct: false
+        category: misunderstood_definition
+        feedback: "$k=1$ can predict on any new point, but its high validation error ($26\\%$) showed it was a worse choice than $k=5$."
+    solution: "A k-NN classifier with $k=1$ gets $0\\%$ training error merely by matching each training point to itself. Hyperparameters like $k$ are chosen by lowest validation error, which was $12\\%$ at $k=5$."
+
+  - id: knnp-choose-k-error-rate-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 1
+    est_minutes: 2
+    prompt: "A k-NN classifier with $k=5$ is evaluated on a validation set of ${{=n}}$ labelled server events and misclassifies ${{=m}}$ of them. What is its validation error rate as an exact decimal?"
+    hints:
+      - "Divide the number of misclassified validation examples by the total number of validation examples."
+    solution: "The validation error rate is the fraction of mistakes: ${{=m}} / {{=n}} = {{=m / n}}$."
+    answer_expr: "m / n"
+    params:
+      n: { min: 100, max: 500, step: 100 }
+      m: { min: 5, max: 35, step: 5 }
+    common_wrong:
+      - answer_expr: "1 - m / n"
+        category: misunderstood_definition
+        feedback: "That is the validation accuracy (fraction correct); error rate is the fraction misclassified."
+      - answer_expr: "100 * m / n"
+        category: math_error
+        feedback: "That is a percentage; divide by 100 to give the error rate as a decimal."
+    tolerance: { abs: 0.000001 }
+
+  - id: knnp-choose-k-table
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: |
+      An ML engineer evaluates four k-NN classifiers for document routing on a train/validation/test split:
+
+      | $k$ | Training error | Validation error | Test error |
+      |---:|---:|---:|---:|
+      | $1$ | $0\\%$ | $24\\%$ | not run |
+      | $3$ | $9\\%$ | $15\\%$ | not run |
+      | $7$ | $14\\%$ | $11\\%$ | $12\\%$ |
+      | $15$ | $22\\%$ | $19\\%$ | not run |
+
+      Which value of $k$ should the engineer choose, and what final held-out error should they report?
+    options:
+      - id: a
+        text: "Choose $k=7$ (lowest validation error, $11\\%$) and report the test error of $12\\%$."
+        correct: true
+        feedback: "Validation error selects $k=7$, and the untouched test set gives the final $12\\%$ estimate."
+      - id: b
+        text: "Choose $k=1$ (lowest training error, $0\\%$) and run it on the test set."
+        correct: false
+        category: misapplied_technique
+        feedback: "Training error is $0\\%$ at $k=1$ by self-matching, while its $24\\%$ validation error is the worst in the table."
+      - id: c
+        text: "Choose $k=7$ and report its validation error of $11\\%$ as the final test score."
+        correct: false
+        category: misapplied_technique
+        feedback: "Validation error was used to choose $k$, so the separate test error ($12\\%$) is the final estimate to report."
+      - id: d
+        text: "Run all four values of $k$ on the test set and report whichever gives the lowest test error."
+        correct: false
+        category: misapplied_technique
+        feedback: "Comparing models on the test set turns the test set into validation data and leaks information into model selection."
+    solution: "Pick $k=7$ because $11\\%$ is the lowest validation error, then report its untouched test error of $12\\%$."
+
+  - id: knnp-choose-k-all-n
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A training set has $n=5$ examples with numerical targets $10, 14, 18, 22,$ and $36$. If you set $k=5$ (equal to the entire training set size), what value does k-NN regression predict for a new query vector $x_0 = (100, -50)$?"
+    hints:
+      - "When $k = n$, every training example belongs to the neighbourhood $N_0$ regardless of where $x_0$ sits."
+    solution: "With $k=n=5$, all five training examples are included in $N_0$, so k-NN predicts the overall mean target: $(10 + 14 + 18 + 22 + 36)/5 = 100/5 = 20$."
+    answer: 20
+    common_wrong:
+      - answer: 18
+        category: misunderstood_definition
+        feedback: "18 is the median; k-NN regression takes the mean of the $k$ neighbour targets."
+      - answer: 100
+        category: math_error
+        feedback: "100 is the sum of the five targets; divide by $k=5$ to get their mean."
+    tolerance: { abs: 0.000001 }
+
+  - id: knnp-choose-k-spot-mistake
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A data scientist fits a k-NN classifier with $k=1$ on $2{,}000$ distinct customer-churn records and sees $0\\%$ training error. They conclude that $k=1$ has learned the true pattern perfectly and deploy it without checking validation error. What is wrong with this reasoning?"
+    options:
+      - id: a
+        text: "With $k=1$ and distinct inputs, every training point is its own nearest neighbour at distance $0$, so training error is guaranteed to be $0\\%$ even on noisy or unpredictable data."
+        correct: true
+        feedback: "Zero training error at $k=1$ is automatic whenever inputs are unique and tells you nothing about held-out accuracy."
+      - id: b
+        text: "With $k=1$, the classifier ignores the training labels and guesses randomly on new data."
+        correct: false
+        category: misunderstood_definition
+        feedback: "k-NN with $k=1$ copies the label of the nearest training point, so the problem is sensitivity to local quirks rather than random guessing."
+      - id: c
+        text: "With $k=1$, the decision boundary is a single flat line that misses curved patterns."
+        correct: false
+        category: misunderstood_definition
+        feedback: "$k=1$ produces the most jagged, flexible decision boundary, whereas very large $k$ flattens it."
+      - id: d
+        text: "With $2{,}000$ records, $k$ must be at least $100$ for Euclidean distance to be valid."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Euclidean distance is valid for any $k \\ge 1$; the mistake is trusting $k=1$'s training error instead of checking validation error."
+    solution: "Because every distinct training record is at distance $0$ from itself, k-NN with $k=1$ always gets $0\\%$ training error. You must score candidate values of $k$ on a held-out validation set."
+
+  - id: knnp-choose-k-new-setting
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 3
+    est_minutes: 2
+    prompt: "A content-moderation dataset has two overlapping classes with some mislabelled training posts. As you sweep $k$ from $1$ up to $n$ (the full training set size), what pattern do you typically expect for training error and validation error?"
+    options:
+      - id: a
+        text: "Training error starts at $0\\%$ at $k=1$ and rises with $k$, while validation error starts high at $k=1$, drops to a minimum at a moderate $k$, and rises again at very large $k$."
+        correct: true
+        feedback: "That matches the classic U-shaped validation curve: small $k$ chases label quirks, moderate $k$ smooths them, and huge $k$ blurs away local structure."
+      - id: b
+        text: "Both training error and validation error decrease steadily as $k$ grows from $1$ to $n$."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Training error rises from $0\\%$ as $k$ grows, and validation error rises again once $k$ becomes too large."
+      - id: c
+        text: "Training error is U-shaped, while validation error is always lowest at $k=1$."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "With overlapping classes and mislabelled posts, $k=1$ copies those mistakes on nearby queries and gives high validation error."
+      - id: d
+        text: "Validation error stays constant for all $k$ because the training set does not change."
+        correct: false
+        category: misunderstood_definition
+        feedback: "Changing $k$ changes the neighbourhood size and decision boundary, which directly changes validation error."
+    solution: "Training error starts at $0\\%$ for $k=1$ and increases with $k$. Validation error is typically U-shaped: high at $k=1$ (sensitive to mislabelled points), lowest at a moderate $k$, and high again when $k$ is too large."
+
+  # --- Step 4: knn-scaling-limits ---
+  - id: knn-scaling-limits-basics
+    dimension: conceptual
+    type: mc
+    role: basics
+    difficulty: 1
+    est_minutes: 1
+    prompt: "Why should you rescale features before running k-NN with Euclidean distance?"
+    options:
+      - id: a
+        text: "Features with much larger numerical ranges dominate the sum of squared differences, so smaller-range features barely affect who counts as a neighbour."
+        correct: true
+        feedback: "Euclidean distance squares raw coordinate differences, so unit choice and numerical range control which neighbours look closest."
+      - id: b
+        text: "Euclidean distance is mathematically undefined when two features use different units."
+        correct: false
+        category: misunderstood_definition
+        feedback: "The formula still produces a number, but the large-scale feature swamps the small-scale one."
+      - id: c
+        text: "Rescaling reduces the number of training examples stored by k-NN."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Scaling changes feature values to comparable ranges; k-NN still stores all $n$ training examples."
+      - id: d
+        text: "Rescaling guarantees that $k=1$ will give the lowest validation error."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "You still need to choose $k$ with a validation set after scaling."
+    solution: "Because Euclidean distance sums squared coordinate differences, a feature measured in thousands swamps a feature measured in single digits unless both are rescaled to comparable ranges."
+
+  - id: knnp-scaling-self-explain
+    dimension: conceptual
+    type: mc
+    role: practice
+    lesson_only: true
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In the worked example's Python scaler, why are `mins` and `maxs` computed from `train_x` alone and then reused on `query`?"
+    options:
+      - id: a
+        text: "Computing minimums and maximums from training data alone prevents validation or test inputs from leaking into preprocessing."
+        correct: true
+        feedback: "Every preprocessing parameter must come from training data alone and be applied unchanged to held-out inputs."
+      - id: b
+        text: "The `scale` function would crash with a division-by-zero error if `query` were included in `mins` and `maxs`."
+        correct: false
+        category: implementation_error
+        feedback: "Adding `query` would not cause division by zero unless all values were identical; the rule is about preventing data leakage."
+      - id: c
+        text: "Using `train_x` alone guarantees that every scaled coordinate of `query` lies strictly between $0$ and $1$."
+        correct: false
+        category: math_error
+        feedback: "A new query outside the training range can scale below $0$ or above $1$, and that is expected when using training-only bounds."
+      - id: d
+        text: "Python's `min` and `max` functions can only accept lists of length $3$."
+        correct: false
+        category: implementation_error
+        feedback: "`min` and `max` work on any non-empty iterable; restricting them to `train_x` avoids leakage."
+    solution: "To avoid data leakage, scaling bounds (`mins` and `maxs`) are fitted on the training set alone and reused unchanged on validation, test, and future query inputs."
+
+  - id: knnp-scaling-minmax-template
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "In the training set, a feature `response_ms` has minimum $x_{\\min} = {{=lo}}$ and maximum $x_{\\max} = {{=lo + 10*span}}$. A validation record has `response_ms` $= {{=lo + step_k*span}}$. What is its min-max scaled value using the training bounds?"
+    hints:
+      - "Use $x' = (x - x_{\\min}) / (x_{\\max} - x_{\\min})$."
+    solution: "Subtract the training minimum and divide by the training span: $({{=lo + step_k*span}} - {{=lo}}) / ({{=lo + 10*span}} - {{=lo}}) = {{=step_k*span}} / {{=10*span}} = {{=step_k / 10}}$."
+    answer_expr: "step_k / 10"
+    params:
+      lo: { min: 100, max: 400, step: 100 }
+      span: { min: 20, max: 50, step: 10 }
+      step_k: { min: 1, max: 9, step: 1 }
+    common_wrong:
+      - answer_expr: "(lo + step_k * span) / (lo + 10 * span)"
+        category: math_error
+        feedback: "You divided $x$ by $x_{\\max}$ without subtracting $x_{\\min}$ from both numerator and denominator."
+      - answer_expr: "step_k * span"
+        category: math_error
+        feedback: "You subtracted $x_{\\min}$ but forgot to divide by the span $x_{\\max} - x_{\\min}$."
+    tolerance: { abs: 0.000001 }
+
+  - id: knnp-scaling-leakage
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "An engineer applies min-max scaling to all $10{,}000$ rows of a dataset first, then splits the scaled rows into $7{,}000$ training, $1{,}500$ validation, and $1{,}500$ test rows for k-NN. What is the problem with this pipeline?"
+    options:
+      - id: a
+        text: "Validation and test values influenced the scaling minimums and maximums, causing data leakage."
+        correct: true
+        feedback: "Split the data first, compute `min` and `max` on the training split only, then apply those bounds to validation and test."
+      - id: b
+        text: "Min-max scaling cannot be applied to datasets with more than $1{,}000$ rows."
+        correct: false
+        category: misunderstood_definition
+        feedback: "Min-max scaling works at any dataset size; the issue is computing bounds before splitting."
+      - id: c
+        text: "Scaling before splitting changes the number of neighbours $k$."
+        correct: false
+        category: misunderstood_definition
+        feedback: "$k$ is a chosen hyperparameter and is unaffected; the problem is held-out data leaking into preprocessing."
+      - id: d
+        text: "There is no problem because scaling does not use the target labels."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Even feature-only statistics like minimums and maximums leak held-out information if computed across validation or test rows."
+    solution: "Splitting must happen before scaling. Computing $x_{\\min}$ and $x_{\\max}$ across all rows lets validation and test features influence training preprocessing, causing data leakage."
+
+  - id: knnp-scaling-cost-dim
+    dimension: conceptual
+    type: mc
+    role: practice
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A k-NN classifier works well using $3$ informative event features. A team appends $50$ extra event columns that are pure random noise, scales all $53$ columns to $[0,1]$, and re-evaluates on the validation set. What is most likely to happen?"
+    options:
+      - id: a
+        text: "Validation accuracy drops sharply because the $50$ noisy dimensions dominate Euclidean distances and push truly similar points apart."
+        correct: true
+        feedback: "In high dimensions with irrelevant features, Euclidean distance reflects noise across many coordinates, so neighbourhoods stop being local."
+      - id: b
+        text: "Validation accuracy stays unchanged because k-NN automatically sets zero weight on irrelevant features."
+        correct: false
+        category: misunderstood_definition
+        feedback: "Plain Euclidean k-NN weights every scaled feature equally and has no learned weights to zero out noise columns."
+      - id: c
+        text: "Prediction becomes faster because points are spread out in more dimensions."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Prediction cost grows with $n \\times d$, so adding $50$ features makes every query slower as well as less accurate."
+      - id: d
+        text: "Min-max scaling removes all noise from the $50$ extra columns."
+        correct: false
+        category: misunderstood_definition
+        feedback: "Min-max scaling puts every column on $[0,1]$, giving each noisy column the same range as an informative column."
+    solution: "Standard Euclidean k-NN treats all scaled features equally. Adding $50$ noisy dimensions inflates distances, ruins local neighbourhoods, and increases prediction cost."
+
+  - id: knnp-scaling-debug
+    dimension: implementation
+    type: debug
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: "This plain Python snippet prepares training and validation features for k-NN, but it has a data-leakage bug. Select the buggy line and the fix."
+    code: |
+      def minmax_scale_split(train_x, val_x):
+          d = len(train_x[0])
+          all_x = train_x + val_x
+          mins = [min(row[j] for row in all_x) for j in range(d)]
+          maxs = [max(row[j] for row in all_x) for j in range(d)]
+          scale = lambda x: tuple((x[j] - mins[j]) / (maxs[j] - mins[j]) for j in range(d))
+          return [scale(x) for x in train_x], [scale(x) for x in val_x]
+    buggy_line: 3
+    fix_options:
+      - id: a
+        text: "Replace `all_x = train_x + val_x` with `all_x = train_x` so `mins` and `maxs` come only from the training set."
+        correct: true
+        feedback: "Using `train_x` alone keeps validation values out of the scaling bounds."
+      - id: b
+        text: "Replace `all_x = train_x + val_x` with `all_x = val_x` so `mins` and `maxs` match the validation set."
+        correct: false
+        category: misapplied_technique
+        feedback: "Fitting bounds on `val_x` leaks validation information into training."
+      - id: c
+        text: "Remove `scale` from `train_x` and scale only `val_x`."
+        correct: false
+        category: implementation_error
+        feedback: "Both training and validation vectors must be scaled with the same training bounds so their distances are comparable."
+      - id: d
+        text: "Sort `all_x` before computing `mins` and `maxs`."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Sorting does not change `min` or `max` and still leaks validation rows."
+    solution: "Line 3 combines `train_x` and `val_x` before finding column minimums and maximums. Computing `mins` and `maxs` from `train_x` alone prevents data leakage."
+
+  - id: knnp-scaling-new-setting
+    dimension: math
+    type: numeric
+    role: practice
+    difficulty: 3
+    est_minutes: 3
+    prompt: "In a cloud-monitoring training set, `memory_mb` ranges from $0$ to $1000$ and `disk_alerts` ranges from $0$ to $10$. Two records have raw feature vectors $p = (200, 1)$ and $q = (500, 5)$. After applying min-max scaling using these training bounds, what is the Euclidean distance between the scaled vectors $p'$ and $q'$?"
+    hints:
+      - "First scale both points: divide `memory_mb` by $1000$ and `disk_alerts` by $10$."
+      - "Then compute $\\|q' - p'\\|_2$."
+    solution: "Scaling gives $p' = (0.2, 0.1)$ and $q' = (0.5, 0.5)$. Their difference is $q' - p' = (0.3, 0.4)$, so the Euclidean distance is $\\sqrt{0.3^2 + 0.4^2} = \\sqrt{0.25} = 0.5$."
+    answer: 0.5
+    common_wrong:
+      - answer: 0.7
+        category: math_error
+        feedback: "0.7 adds $0.3 + 0.4$ instead of taking $\\sqrt{0.3^2 + 0.4^2}$."
+      - answer: 0.25
+        category: math_error
+        feedback: "0.25 is the squared Euclidean distance; take the square root to get $0.5$."
+    tolerance: { abs: 0.000001 }
+
+  # --- Final explain question ---
+  - id: knn-explain
+    dimension: conceptual
+    type: explain
+    role: core
+    difficulty: 2
+    est_minutes: 3
+    prompt: "Explain in your own words: (1) how k-NN makes a prediction for classification and for regression, (2) why $k=1$ gives $0$ training error yet we choose $k$ using a validation set, and (3) why features should be rescaled using training-set statistics only."
+    rubric:
+      - id: predict-rule
+        criterion: "Explain that k-NN finds the $k$ closest training inputs to a query under a distance function, predicting the largest class share (majority vote) for classification and the mean target for regression."
+        weight: 1
+        required: true
+      - id: choose-k
+        criterion: "Explain that $k=1$ gives $0$ training error (without conflicting duplicates) because each training point is its own nearest neighbour, yet can be jagged on new data, so we choose $k$ by lowest validation error."
+        weight: 1
+        required: true
+      - id: scaling-leakage
+        criterion: "Explain that features with large numerical ranges dominate Euclidean distance unless rescaled, and scaling bounds must come from the training set alone to avoid data leakage."
+        weight: 1
+        required: true
+      - id: limits-extra
+        criterion: "Mention that k-NN's prediction cost grows with training set size or that accuracy drops in high dimensions."
+        weight: 0.5
+        required: false
+    exemplar: "Given a new input, k-NN finds the $k$ closest training inputs under a distance such as Euclidean distance; it predicts the class with the largest share for classification and the mean of their targets for regression. At $k=1$, every distinct training point is its own nearest neighbour at distance $0$, giving $0$ training error even when the jagged boundary performs poorly on new data, so we select $k$ using the lowest validation error. Because features with larger numerical ranges dominate Euclidean distance, we rescale features (for example with min-max scaling) using minimums and maximums computed from the training set alone so held-out data never leaks into preprocessing."
+
+  # --- Recall questions (3 per step = 12) ---
+  - id: knnp-recall-classify-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: knn-classify
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, how does the k-nearest neighbours classifier assign a class label to a new input vector $x_0$?"
+    rubric:
+      - id: find-neighbours
+        criterion: "Explain that it finds the $k$ training inputs closest to $x_0$ under a chosen distance function."
+        weight: 1
+        required: true
+      - id: majority-share
+        criterion: "Explain that it predicts the class with the largest share (majority vote) among those $k$ neighbours."
+        weight: 1
+        required: true
+    exemplar: "The k-NN classifier finds the $k$ training inputs closest to $x_0$ under a chosen distance, usually Euclidean distance, and predicts the class with the largest share among those $k$ neighbours."
+
+  - id: knnp-recall-classify-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: knn-classify
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which method stores the training dataset without fitting feature weights and classifies each new input by a vote among its $k$ closest training points?"
+    options:
+      - id: a
+        text: "k-nearest neighbours classification"
+        correct: true
+        feedback: "k-NN stores the training set and predicts from the $k$ nearest neighbours' labels."
+      - id: b
+        text: "k-nearest neighbours regression"
+        correct: false
+        feedback: "k-NN regression averages numerical targets instead of taking a class vote."
+      - id: c
+        text: "Linear regression"
+        correct: false
+        feedback: "Linear regression fits feature weights and a bias to predict a numerical target."
+    solution: "k-nearest neighbours classification stores the training data and predicts the winning class by voting over the $k$ nearest training inputs."
+
+  - id: knnp-recall-classify-contrast2
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: knn-classify
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "To rank training vectors $p$ from closest to farthest from a query $q$ under Euclidean distance, which quantity gives the exact same ranking without computing square roots?"
+    options:
+      - id: a
+        text: "Squared Euclidean distance $\\sum_{j=1}^{d} (p_j - q_j)^2$"
+        correct: true
+        feedback: "Squaring preserves the order of nonnegative numbers, so squared Euclidean distance gives the exact same nearest neighbours."
+      - id: b
+        text: "Signed coordinate sum $\\sum_{j=1}^{d} (p_j - q_j)$"
+        correct: false
+        feedback: "Positive and negative differences can cancel out in a signed sum."
+      - id: c
+        text: "The dot product $p \\cdot q$"
+        correct: false
+        feedback: "The dot product depends on vector magnitudes and directions, and larger values do not mean smaller distance."
+    solution: "Because distances are nonnegative, sorting by squared Euclidean distance gives the exact same $k$ nearest neighbours as sorting by Euclidean distance."
+
+  - id: knnp-recall-regression-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: knn-regression
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, what is k-NN regression, and why is it called non-parametric?"
+    rubric:
+      - id: mean-targets
+        criterion: "Explain that k-NN regression finds the $k$ closest training inputs to $x_0$ and predicts the mean of their targets."
+        weight: 1
+        required: true
+      - id: non-parametric
+        criterion: "Explain that it is non-parametric because it assumes no fixed global functional form with a small set of learned parameters."
+        weight: 1
+        required: true
+    exemplar: "k-NN regression finds the $k$ closest training inputs to $x_0$ and predicts the mean of their numerical targets. It is non-parametric because it assumes no fixed global formula with a small set of learned weights and instead builds predictions locally."
+
+  - id: knnp-recall-regression-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: knn-regression
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which statement is true of k-NN regression, in contrast to linear regression?"
+    options:
+      - id: a
+        text: "Its predictions always stay between the smallest and largest training target."
+        correct: true
+        feedback: "Because k-NN regression averages training targets, it cannot extrapolate outside their range."
+      - id: b
+        text: "It fits one slope per feature using gradient descent."
+        correct: false
+        feedback: "Fitting slopes by gradient descent describes linear regression."
+      - id: c
+        text: "It always predicts a category by majority vote."
+        correct: false
+        feedback: "Majority vote is k-NN classification, whereas k-NN regression averages numerical targets."
+    solution: "k-NN regression averages $k$ training targets, so every prediction lies between the minimum and maximum training target."
+
+  - id: knnp-recall-regression-formula
+    dimension: math
+    type: expression
+    role: recall
+    knowledge_point: knn-regression
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "For $k=3$ nearest training neighbours with numerical targets $a$, $b$, and $c$, write the k-NN regression prediction using `a`, `b`, and `c`."
+    answer: "(a + b + c) / 3"
+    variables:
+      a: [-10, 10]
+      b: [-10, 10]
+      c: [-10, 10]
+    common_wrong:
+      - answer: "a + b + c"
+        category: math_error
+        feedback: "Divide the sum of the three neighbour targets by $k=3$."
+    solution: "k-NN regression averages the $k=3$ neighbour targets: $(a + b + c) / 3$."
+
+  - id: knnp-recall-choose-k-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: knn-choose-k
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, how does changing $k$ affect a k-NN model, and how do we choose $k$?"
+    rubric:
+      - id: smoothness
+        criterion: "Explain that small $k$ gives a jagged, locally sensitive boundary (with $0$ training error at $k=1$) while very large $k$ over-smooths and loses local patterns."
+        weight: 1
+        required: true
+      - id: validation-choice
+        criterion: "Explain that we try candidate values of $k$ and pick the one with the lowest validation error."
+        weight: 1
+        required: true
+    exemplar: "Small $k$ produces a jagged boundary sensitive to individual training points, while very large $k$ washes out local structure. We treat $k$ as a hyperparameter and pick the value with the lowest validation error."
+
+  - id: knnp-recall-choose-k-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: knn-choose-k
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which value of $k$ makes a k-NN regressor predict the exact same number (the overall training mean) for every possible query input?"
+    options:
+      - id: a
+        text: "$k = n$, the full training set size"
+        correct: true
+        feedback: "When $k=n$, every query has all $n$ training points as its neighbourhood."
+      - id: b
+        text: "$k = 1$"
+        correct: false
+        feedback: "$k=1$ copies the single closest training point, so predictions vary across inputs."
+      - id: c
+        text: "$k = 3$"
+        correct: false
+        feedback: "$k=3$ averages three local neighbours, which depends on where the query sits."
+    solution: "When $k = n$, every training example is in $N_0$ for every query, so k-NN regression always outputs the overall training mean."
+
+  - id: knnp-recall-choose-k-contrast2
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: knn-choose-k
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which error score should guide your choice among candidate values $k \\in \\{1, 3, 5, 7, 11\\}$?"
+    options:
+      - id: a
+        text: "Validation error"
+        correct: true
+        feedback: "Validation error compares candidate hyperparameters on held-out examples."
+      - id: b
+        text: "Training error"
+        correct: false
+        feedback: "Training error is $0\\%$ at $k=1$ for distinct inputs even when $k=1$ predicts new data poorly."
+      - id: c
+        text: "Test error"
+        correct: false
+        feedback: "The test set is saved for a single final evaluation after $k$ is chosen."
+    solution: "Choose the hyperparameter $k$ using validation error, and save the test set for the final estimate."
+
+  - id: knnp-recall-scaling-say
+    dimension: conceptual
+    type: explain
+    role: recall
+    knowledge_point: knn-scaling-limits
+    difficulty: 1
+    est_minutes: 1
+    prompt: "In one or two sentences, why do we scale features for Euclidean k-NN, and which split provides the scaling bounds?"
+    rubric:
+      - id: why-scale
+        criterion: "Explain that features with larger numerical ranges dominate Euclidean distance unless rescaled to comparable ranges."
+        weight: 1
+        required: true
+      - id: train-only
+        criterion: "Explain that scaling minimums and maximums are computed from the training set alone to avoid data leakage."
+        weight: 1
+        required: true
+    exemplar: "We scale features because raw features with much larger numerical ranges dominate Euclidean distance and distort which neighbours look closest. We compute the scaling bounds from the training set alone and reuse them on validation and test data to prevent data leakage."
+
+  - id: knnp-recall-scaling-contrast
+    dimension: conceptual
+    type: mc
+    role: recall
+    knowledge_point: knn-scaling-limits
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Which limitation directly affects k-NN as the number of stored training examples $n$ grows to millions?"
+    options:
+      - id: a
+        text: "Prediction time grows with $n \\times d$ because each query is compared against the stored training set."
+        correct: true
+        feedback: "k-NN defers its work to prediction time, scanning stored training examples for every new query."
+      - id: b
+        text: "Gradient descent fails to converge on the stored weights."
+        correct: false
+        feedback: "k-NN does not run gradient descent or fit weights."
+      - id: c
+        text: "The training error at $k=1$ can no longer reach $0\\%$."
+        correct: false
+        feedback: "With distinct inputs, $k=1$ still matches every training point to itself regardless of $n$."
+    solution: "Because k-NN stores the training set and measures distances at query time, prediction cost scales with $n \\times d$."
+
+  - id: knnp-recall-scaling-formula
+    dimension: math
+    type: expression
+    role: recall
+    knowledge_point: knn-scaling-limits
+    difficulty: 1
+    est_minutes: 0.5
+    prompt: "Write the min-max scaled value of a raw feature value $x$ given training minimum $a$ and training maximum $b$ (with $b > a$), using `x`, `a`, and `b`."
+    answer: "(x - a) / (b - a)"
+    variables:
+      x: [2, 8]
+      a: [0, 1]
+      b: [9, 15]
+    common_wrong:
+      - answer: "x / (b - a)"
+        category: math_error
+        feedback: "Subtract the training minimum `a` from `x` in the numerator."
+      - answer: "(x - a) / b"
+        category: math_error
+        feedback: "Divide by the training span `b - a`, not `b` alone."
+    solution: "Min-max scaling subtracts the training minimum and divides by the training range: $(x - a) / (b - a)$."
+
+  # --- Standalone review-pool questions (role: review, not in lesson) ---
+  - id: knn-review-classify-2d-math
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: |
+      A $k=3$ nearest-neighbours regressor uses Euclidean distance on four training servers described by `(cpu_cores, ram_gb)` with target `throughput` (requests per second):
+
+      - $(2, 4)$: $30$
+      - $(5, 4)$: $45$
+      - $(2, 8)$: $60$
+      - $(8, 12)$: $120$
+
+      What throughput does k-NN regression predict for a query server with feature vector $x_0 = (2, 4)$?
+    hints:
+      - "Compute the Euclidean distance from $(2, 4)$ to each of the four training servers."
+      - "Average the throughput of the $3$ closest servers."
+    solution: "Distances from $(2,4)$ are $0$ to $(2,4)$, $3$ to $(5,4)$, $4$ to $(2,8)$, and $10$ to $(8,12)$. The $3$ closest servers have targets $30, 45,$ and $60$, so the prediction is $(30 + 45 + 60)/3 = 45$."
+    answer: 45
+    common_wrong:
+      - answer: 30
+        category: misapplied_technique
+        feedback: "30 is the $k=1$ prediction; with $k=3$, include the exact match plus the next two closest training points."
+      - answer: 63.75
+        category: misapplied_technique
+        feedback: "63.75 averages all four servers; use only the $k=3$ nearest neighbours."
+    tolerance: { abs: 0.000001 }
+
+  - id: knn-review-minmax-out-of-range
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: "On the training set, feature `queue_depth` has minimum $10$ and maximum $50$. A new test record arrives with `queue_depth` $= 60$. Using the training-set min-max bounds, what is the scaled value of `queue_depth` for this test record?"
+    hints:
+      - "Apply $x' = (x - x_{\\min}) / (x_{\\max} - x_{\\min})$ with the training bounds $10$ and $50$."
+    solution: "Using the training minimum $10$ and span $50 - 10 = 40$, the scaled value is $(60 - 10) / 40 = 50 / 40 = 1.25$. Test values outside the training range can scale above $1$."
+    answer: 1.25
+    common_wrong:
+      - answer: 1
+        category: misapplied_technique
+        feedback: "Recomputing the maximum to include $60$ would leak test data; keep the training maximum of $50$."
+      - answer: 1.2
+        category: math_error
+        feedback: "Divide $60 - 10 = 50$ by the span $50 - 10 = 40$, not $60 / 50$."
+    tolerance: { abs: 0.000001 }
+
+  - id: knn-review-scaled-dist
+    dimension: math
+    type: numeric
+    role: review
+    difficulty: 3
+    est_minutes: 3
+    prompt: "In a training set of API requests, `latency_ms` runs from $100$ to $600$ and `retries` runs from $0$ to $5$. Two requests have raw vectors $p = (100, 0)$ and $q = (400, 2)$. After min-max scaling with these training bounds, what is the squared Euclidean distance $\\|q' - p'\\|_2^2$ between the scaled vectors?"
+    hints:
+      - "Scale `latency_ms` by $(x - 100) / 500$ and `retries` by $x / 5$."
+      - "Square each coordinate difference and add them without taking the square root."
+    solution: "Scaling gives $p' = (0, 0)$ and $q' = (0.6, 0.4)$. The squared Euclidean distance is $0.6^2 + 0.4^2 = 0.36 + 0.16 = 0.52$."
+    answer: 0.52
+    common_wrong:
+      - answer: 1
+        category: math_error
+        feedback: "1 adds $0.6 + 0.4$ instead of squaring each difference first."
+    tolerance: { abs: 0.000001 }
+
+  - id: knn-review-impl-code-read
+    dimension: implementation
+    type: code_read
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: "What number does this plain Python k-NN regression snippet print?"
+    code: |
+      train = [((1, 2), 10), ((4, 2), 20), ((1, 6), 30), ((10, 10), 100)]
+      query = (1, 2)
+      k = 2
+      def sq_dist(a, b):
+          return sum((ai - bi) ** 2 for ai, bi in zip(a, b))
+      nearest = sorted(train, key=lambda item: sq_dist(item[0], query))[:k]
+      print(sum(y for _, y in nearest) / k)
+    answer: 15
+    tolerance: { abs: 0.000001 }
+    solution: "Squared distances from $(1,2)$ are $0$ to $(1,2)$ [target 10], $9$ to $(4,2)$ [target 20], $16$ to $(1,6)$ [target 30], and $145$ to $(10,10)$ [target 100]. The $2$ nearest targets are $10$ and $20$, whose mean is $15.0$."
+
+  - id: knn-review-impl-code-complete
+    dimension: implementation
+    type: code_complete
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: "Complete the plain Python function `sq_dist` so it returns the squared Euclidean distance between two equal-length feature tuples `a` and `b`."
+    code: |
+      def sq_dist(a, b):
+          return ____
+    accept:
+      - "sum((ai - bi) ** 2 for ai, bi in zip(a, b))"
+      - "sum((x - y) ** 2 for x, y in zip(a, b))"
+      - "sum((bi - ai) ** 2 for ai, bi in zip(a, b))"
+      - "sum((y - x) ** 2 for x, y in zip(a, b))"
+      - "sum((a[i] - b[i]) ** 2 for i in range(len(a)))"
+      - "sum((b[i] - a[i]) ** 2 for i in range(len(a)))"
+    solution: "Pairing matching entries with `zip(a, b)`, squaring each difference, and summing gives `sum((ai - bi) ** 2 for ai, bi in zip(a, b))`."
+
+  - id: knn-review-impl-debug
+    dimension: implementation
+    type: debug
+    role: review
+    difficulty: 2
+    est_minutes: 3
+    prompt: "This plain Python k-NN classifier is supposed to pick the $k$ nearest training examples, but it picks the wrong ones. Select the buggy line and the fix."
+    code: |
+      def knn_classify(train, query, k):
+          def sq_dist(a, b):
+              return sum((ai - bi) ** 2 for ai, bi in zip(a, b))
+          nearest = sorted(train, key=lambda item: sq_dist(item[0], query), reverse=True)[:k]
+          votes = {}
+          for _, label in nearest:
+              votes[label] = votes.get(label, 0) + 1
+          return max(votes, key=votes.get)
+    buggy_line: 4
+    fix_options:
+      - id: a
+        text: "Remove `reverse=True` so `sorted` puts the smallest distances first."
+        correct: true
+        feedback: "Sorting in ascending order puts the $k$ closest training points in `[:k]`."
+      - id: b
+        text: "Change `[:k]` to `[k:]` while keeping `reverse=True`."
+        correct: false
+        category: implementation_error
+        feedback: "`[k:]` takes all points except the $k$ farthest, leaving $n - k$ points instead of $k$."
+      - id: c
+        text: "Change `max(votes, key=votes.get)` to `min(votes, key=votes.get)`."
+        correct: false
+        category: misunderstood_definition
+        feedback: "We still want the class with the largest vote count among the nearest neighbours."
+      - id: d
+        text: "Change `(ai - bi) ** 2` to `(ai + bi) ** 2`."
+        correct: false
+        category: math_error
+        feedback: "Euclidean distance uses coordinate differences `ai - bi` instead of sums."
+    solution: "Line 4 passes `reverse=True`, which puts the farthest training points first. Removing `reverse=True` sorts from smallest to largest distance."
+
+  - id: knn-review-conceptual-lazy
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: "A search team compares linear regression and k-NN on a $5{,}000{,}000$-row dataset with $20$ features. Which behaviour explains why k-NN has almost no training cost yet high prediction latency?"
+    options:
+      - id: a
+        text: "k-NN stores the training examples without fitting weights, then computes distances to stored examples for every new query."
+        correct: true
+        feedback: "k-NN defers computation from training to prediction time, so prediction cost grows with $n \\times d$."
+      - id: b
+        text: "k-NN runs gradient descent from scratch every time a new query arrives."
+        correct: false
+        category: misunderstood_definition
+        feedback: "k-NN does not run gradient descent; it measures distances to stored training examples."
+      - id: c
+        text: "k-NN must recompute validation error for every value of $k$ on each new query."
+        correct: false
+        category: misunderstood_definition
+        feedback: "$k$ is fixed once using the validation set before deployment."
+      - id: d
+        text: "k-NN fits a separate linear model for every training row."
+        correct: false
+        category: misunderstood_definition
+        feedback: "k-NN stores raw examples and votes or averages over the $k$ nearest ones."
+    solution: "k-NN does no weight-fitting during training; it stores the training set and computes distances to stored rows at prediction time, making queries slow when $n$ is large."
+
+  - id: knn-review-conceptual-units
+    dimension: conceptual
+    type: mc
+    role: review
+    difficulty: 2
+    est_minutes: 2
+    prompt: "An unscaled k-NN classifier predicts user churn from `annual_spend` (in dollars, $0$ to $50{,}000$) and `support_tickets` ($0$ to $10$). If the team converts `annual_spend` from dollars to cents (multiplying by $100$) without rescaling features, what happens to the classifier?"
+    options:
+      - id: a
+        text: "Its nearest neighbours and predictions can change because `annual_spend` now dominates Euclidean distance even more strongly."
+        correct: true
+        feedback: "Unscaled Euclidean k-NN is sensitive to unit changes because larger numerical ranges weigh more heavily in squared differences."
+      - id: b
+        text: "Its predictions stay identical because Euclidean distance is invariant to changing one feature's units."
+        correct: false
+        category: misunderstood_definition
+        feedback: "Changing one feature's units rescales only that coordinate's squared difference, which changes distances and neighbour rankings."
+      - id: c
+        text: "Only $k=1$ is affected, while $k \\ge 3$ gives identical predictions."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Changing the distance ranking changes which $k$ points are nearest for any $k < n$."
+      - id: d
+        text: "The classifier's training error at $k=1$ increases from $0\\%$."
+        correct: false
+        category: incorrect_reasoning
+        feedback: "Each distinct training point is still at distance $0$ from itself after a unit change."
+    solution: "Unscaled Euclidean distance depends on each feature's units. Multiplying `annual_spend` by $100$ increases its squared differences by $10{,}000\\times$, which can change which neighbours are closest."

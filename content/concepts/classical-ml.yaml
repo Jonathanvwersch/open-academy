@@ -275,14 +275,26 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math, implementation]
     prereqs: [{ id: vectors }, { id: supervised-learning }, { id: train-test-split }]
-    objectives:
+    encompassings:
       [
-        {
-          text: "Make a k-nearest-neighbours prediction and explain the role of k",
-          dimension: conceptual,
-        },
+        { id: vectors, weight: 0.21 },
+        { id: supervised-learning, weight: 0.01 },
+        { id: train-test-split, weight: 0.10 },
       ]
-    status: stub
+    objectives:
+      - {
+          text: "Compute k-nearest-neighbours classification and regression predictions and rescale features with training bounds",
+          dimension: math,
+        }
+      - {
+          text: "Explain how k controls smoothness, how validation error selects k, and why k-NN slows down or loses accuracy in high dimensions",
+          dimension: conceptual,
+        }
+      - {
+          text: "Implement k-nearest-neighbours classification, regression and training-only min-max scaling in plain Python",
+          dimension: implementation,
+        }
+    status: authored
   - id: decision-trees
     title: Decision trees
     description: Building interpretable prediction rules by splitting on informative features.
