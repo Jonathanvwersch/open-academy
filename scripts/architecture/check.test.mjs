@@ -1,63 +1,7 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import path from 'node:path';
 import test from 'node:test';
-import { checkArchitecture, sourceLineLimitError } from './check.mjs';
-
-function fixture(files, run) {
-  const root = mkdtempSync(path.join(tmpdir(), 'academy-architecture-'));
-  const defaults = {
-    'package.json': JSON.stringify({ name: 'academy' }),
-    'apps/web/package.json': JSON.stringify({
-      name: '@academy/web',
-      dependencies: { '@open-academy/engine': 'workspace:*' },
-    }),
-    'apps/api/package.json': JSON.stringify({
-      name: '@academy/api',
-      dependencies: { '@open-academy/engine': 'workspace:*' },
-    }),
-    'packages/engine/package.json': JSON.stringify({
-      name: '@open-academy/engine',
-      exports: {
-        '.': './src/index.ts',
-        './api': './src/api/index.ts',
-        './node': './src/node.ts',
-        './simulator': './src/simulator/index.ts',
-        './store': './src/store/index.ts',
-        './testing': './src/testing.ts',
-        './internal/*': './src/*.ts',
-      },
-      dependencies: {
-        mathjs: '15.2.0',
-        'ts-fsrs': '6.0.0',
-        yaml: '2.9.1',
-        zod: '4.6.7',
-      },
-      devDependencies: { vitest: '5.1.0' },
-    }),
-    'packages/engine/src/index.ts': 'export const schedule = 1;',
-    'packages/engine/src/api/index.ts':
-      'export interface Lesson {id:string}; export function onScreenOptions() {};',
-    'packages/engine/src/node.ts': 'export const value = 1;',
-    'packages/engine/src/simulator/index.ts': 'export const value = 1;',
-    'packages/engine/src/store/index.ts': 'export interface CourseStore {};',
-    'packages/engine/src/testing.ts': 'export const value = 1;',
-    'packages/engine/src/course/types.ts': 'export type ContentIndex = {};',
-    'packages/engine/src/planner/scheduler.ts': 'export const schedule = 1;',
-    'packages/engine/src/api/lessons.ts': 'export interface Lesson {id:string}',
-  };
-  try {
-    for (const [file, source] of Object.entries({ ...defaults, ...files })) {
-      const target = path.join(root, file);
-      mkdirSync(path.dirname(target), { recursive: true });
-      writeFileSync(target, source);
-    }
-    run(checkArchitecture(root));
-  } finally {
-    rmSync(root, { recursive: true, force: true });
-  }
-}
+import { checkArchitecture } from './check.mjs';
+import { fixture } from './fixture.test-support.mjs';
 
 test('permits feature-owned code, query entry points, aliases, and explicit package exports', () => {
   fixture(
@@ -454,13 +398,4 @@ test('requires direct dependency declarations and transport-free services', () =
       assert.ok(errors.some((error) => error.includes('keep Hono in routes')));
     },
   );
-});
-
-test('enforces the 500-line threshold and documented caps', () => {
-  assert.equal(sourceLineLimitError(500), null);
-  assert.match(sourceLineLimitError(501), /split it below 500/);
-  const allowance = { max: 520, reason: 'A one-line exception reason.' };
-  assert.equal(sourceLineLimitError(520, allowance), null);
-  assert.match(sourceLineLimitError(521, allowance), /above its 520-line cap/);
-  assert.match(sourceLineLimitError(520, { max: 520, reason: ' \n ' }), /one-line reason/);
 });
