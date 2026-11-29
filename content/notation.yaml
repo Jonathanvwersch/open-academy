@@ -694,6 +694,42 @@ terms:
       introduced_by: [descriptive-statistics, ppo, transformer-block],
     }
   - {
+      id: bootstrap-sample,
+      label: "bootstrap sample",
+      match: ['\bbootstrap sampl(?:es?|ing)\b'],
+      introduced_by: [ensembles],
+    }
+  - {
+      id: bagging,
+      label: "bagging",
+      match: ['\b(?:bagging|bagged|bootstrap aggregation)\b'],
+      introduced_by: [ensembles],
+    }
+  - {
+      id: out-of-bag,
+      label: "out-of-bag evaluation",
+      match: ['\bout[- ]of[- ]bag\b'],
+      introduced_by: [ensembles],
+    }
+  - {
+      id: random-forest,
+      label: "random forest",
+      match: ['\brandom forests?\b'],
+      introduced_by: [ensembles],
+    }
+  - {
+      id: boosting,
+      label: "boosting",
+      match: ['(?<!before )\bboosting\b', '\bboosted (?:model|tree)s?\b'],
+      introduced_by: [ensembles],
+    }
+  - {
+      id: split-feature-importance,
+      label: "feature importance",
+      match: ['\bfeature importance\b'],
+      introduced_by: [ensembles],
+    }
+  - {
       id: standard-error,
       label: "standard error",
       match: ['\bstandard errors?\b'],
