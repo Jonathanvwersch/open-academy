@@ -84,7 +84,7 @@ knowledge_points:
     problems:
       [moe-route-basics, moe-route-why-half, moe-route-weight, moe-route-all, moe-route-output]
   - id: moe-count
-    key_prereqs: [mlp-forward-pass, matrices]
+    key_prereqs: [mlp-forward-pass, matrices, transformer-block]
     title: Count parameters stored and used
     tldr: |
       - All experts need storage even when only a few run for one token.

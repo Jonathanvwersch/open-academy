@@ -26,7 +26,7 @@ knowledge_points:
 
       ### Training with rounding
 
-      **Quantisation-aware training (QAT)** trains the model using predictions that reflect how it will be quantised. For example, predictions use approximate weights recovered from rounded codes. Training still updates the original floating-point weights. Rounding has zero slope between jumps, so a small change in a weight would give zero gradient through that operation. A common shortcut treats rounding as having slope $1$ during backpropagation, so the gradient can still reach the weight. After training, we store the weights in the chosen lower-precision format.
+      **Quantisation-aware training (QAT)** trains the model using predictions that reflect how it will be quantised. For example, predictions use approximate weights recovered from rounded codes. Training still updates the original floating-point weights. Rounding has zero slope between jumps, so a small change in a weight would give zero gradient through that operation. When calculating gradients, a common shortcut treats rounding as if the rounded value changed at the same rate as the original weight. That gives rounding a slope of $1$ in the gradient calculation. After training, we store the weights in the chosen lower-precision format.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 158" aria-label="PTQ trains the model, then converts and tests it. QAT includes simulated rounding during training, then converts and tests the model.">

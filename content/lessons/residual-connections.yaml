@@ -17,7 +17,7 @@ where_this_fits: |
   More layers can help an image classifier combine simple patterns like edges into shapes. Kaiming He and his coauthors compared separately trained classifiers. In principle, a deeper model could match a shallower one by repeating its computation and passing values unchanged through the extra layers. Yet the deeper models got more training labels wrong. Their alternative was a residual network, or ResNet, built from groups of layers with shortcuts. We'll see how shortcuts help preserve inputs and send loss slopes back to earlier layers.
 knowledge_points:
   - id: residual-add-correction
-    key_prereqs: [weight-init-normalization]
+    key_prereqs: [matrices, weight-init-normalization]
     title: Add the two results
     tldr: |
       - Add the shortcut's result to what the layers produce.
@@ -103,7 +103,7 @@ knowledge_points:
         residual-add-layer-chain,
       ]
   - id: residual-trace-slope
-    key_prereqs: [backpropagation]
+    key_prereqs: [activation-functions, backpropagation]
     title: Follow the loss slope back
     tldr: |
       - Follow the loss slope back through each of the two paths.

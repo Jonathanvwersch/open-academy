@@ -11,9 +11,9 @@ concepts:
       prereqs: [{ id: pretraining }],
       encompassings:
         [
-          { id: pretraining, weight: 0.01 },
-          { id: autoregressive-lm, weight: 0.12 },
-          { id: supervised-learning, weight: 0.21 },
+          { id: pretraining, weight: 0.06 },
+          { id: autoregressive-lm, weight: 0.18 },
+          { id: supervised-learning, weight: 0.09 },
         ],
       objectives:
         [
@@ -34,15 +34,20 @@ concepts:
       est_minutes: 25,
       goal_weight: 2,
       dimensions: [conceptual, math],
-      prereqs: [{ id: sft }, { id: eigen-svd }],
+      prereqs:
+        [
+          { id: eigen-svd },
+          { id: gradient-descent },
+          { id: backpropagation },
+          { id: sft, strength: soft },
+        ],
       encompassings:
         [
-          { id: sft, weight: 0 },
-          { id: eigen-svd, weight: 0.06 },
+          { id: eigen-svd, weight: 0.01 },
           { id: backpropagation, weight: 0.01 },
           { id: gradient-descent, weight: 0.02 },
-          { id: matrices, weight: 0.39 },
-          { id: rank-span, weight: 0.12 },
+          { id: matrices, weight: 0.31 },
+          { id: rank-span, weight: 0.02 },
         ],
       objectives:
         [
@@ -62,12 +67,11 @@ concepts:
       est_minutes: 30,
       goal_weight: 3,
       dimensions: [conceptual, math],
-      prereqs: [{ id: sft }, { id: logistic-regression }],
+      prereqs: [{ id: logistic-regression }, { id: sft, strength: soft }],
       encompassings:
         [
-          { id: sft, weight: 0 },
-          { id: logistic-regression, weight: 0.2 },
-          { id: chain-rule, weight: 0.04 },
+          { id: logistic-regression, weight: 0.17 },
+          { id: chain-rule, weight: 0.03 },
           { id: gradient-descent, weight: 0.02 },
           { id: probability-basics, weight: 0.02 },
         ],
@@ -92,16 +96,16 @@ concepts:
       est_minutes: 35,
       goal_weight: 3,
       dimensions: [conceptual, math],
-      prereqs: [{ id: reward-models }, { id: ppo }, { id: information-theory }],
+      prereqs: [{ id: reward-models }, { id: ppo }, { id: information-theory }, { id: sft }],
       encompassings:
         [
-          { id: reward-models, weight: 0.05 },
+          { id: reward-models, weight: 0.04 },
           { id: ppo, weight: 0.02 },
-          { id: information-theory, weight: 0.06 },
+          { id: information-theory, weight: 0.04 },
           { id: autoregressive-lm, weight: 0.05 },
-          { id: mdp, weight: 0.05 },
-          { id: policies-returns, weight: 0.04 },
-          { id: probability-basics, weight: 0.04 },
+          { id: mdp, weight: 0.02 },
+          { id: policies-returns, weight: 0.01 },
+          { id: probability-basics, weight: 0.01 },
           { id: sft, weight: 0.03 },
         ],
       confused_with: [dpo],
@@ -126,12 +130,12 @@ concepts:
       prereqs: [{ id: rlhf }],
       encompassings:
         [
-          { id: rlhf, weight: 0.08 },
-          { id: chain-rule, weight: 0.02 },
-          { id: gradient-descent, weight: 0.03 },
-          { id: information-theory, weight: 0.09 },
-          { id: probability-basics, weight: 0.06 },
-          { id: reward-models, weight: 0.3 },
+          { id: rlhf, weight: 0.07 },
+          { id: chain-rule, weight: 0.03 },
+          { id: gradient-descent, weight: 0.01 },
+          { id: information-theory, weight: 0.03 },
+          { id: probability-basics, weight: 0.03 },
+          { id: reward-models, weight: 0.15 },
         ],
       objectives:
         [
@@ -154,14 +158,13 @@ concepts:
       est_minutes: 35,
       goal_weight: 3,
       dimensions: [conceptual, math, implementation],
-      prereqs: [{ id: sft }, { id: policy-gradients }, { id: rlhf }],
+      prereqs: [{ id: policy-gradients }, { id: rlhf }, { id: sft, strength: soft }],
       encompassings:
         [
-          { id: sft, weight: 0.02 },
-          { id: policy-gradients, weight: 0.06 },
+          { id: policy-gradients, weight: 0.02 },
           { id: rlhf, weight: 0.03 },
-          { id: descriptive-statistics, weight: 0.07 },
-          { id: ppo, weight: 0.04 },
+          { id: descriptive-statistics, weight: 0.06 },
+          { id: ppo, weight: 0.02 },
         ],
       objectives:
         [
@@ -192,11 +195,11 @@ concepts:
       prereqs: [{ id: rlhf }, { id: reward-design }],
       encompassings:
         [
-          { id: rlhf, weight: 0.08 },
-          { id: reward-design, weight: 0.18 },
-          { id: probability-basics, weight: 0.04 },
-          { id: reward-models, weight: 0.02 },
-          { id: supervised-learning, weight: 0.09 },
+          { id: rlhf, weight: 0.06 },
+          { id: reward-design, weight: 0.14 },
+          { id: probability-basics, weight: 0.02 },
+          { id: reward-models, weight: 0.03 },
+          { id: supervised-learning, weight: 0.07 },
         ],
       objectives:
         [
@@ -219,13 +222,9 @@ concepts:
       est_minutes: 25,
       goal_weight: 2,
       dimensions: [conceptual, transfer],
-      prereqs: [{ id: sft }, { id: evaluation-metrics }],
+      prereqs: [{ id: evaluation-metrics }, { id: train-test-split }, { id: sft, strength: soft }],
       encompassings:
-        [
-          { id: sft, weight: 0.02 },
-          { id: evaluation-metrics, weight: 0.01 },
-          { id: train-test-split, weight: 0.15 },
-        ],
+        [{ id: evaluation-metrics, weight: 0.03 }, { id: train-test-split, weight: 0.11 }],
       objectives:
         [
           { text: "Explain how benchmark contamination inflates scores", dimension: conceptual },

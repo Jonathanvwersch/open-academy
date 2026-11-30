@@ -7,6 +7,8 @@ recap:
     text: When every token uses the same model layers, six times the number of parameters times the number of training tokens estimates the arithmetic work of the forward and backward passes.
   - concept: momentum-adam
     text: Adam updates each parameter using two running averages, one of its gradients and one of its squared gradients. It saves both averages for the next update.
+  - concept: sgd-minibatch
+    text: The gradient of a minibatch's mean loss averages the gradients of its examples. A worker's mean gradient therefore represents as many examples as that worker processed.
 where_this_fits: |
   ### What is distributed training?
 
@@ -76,7 +78,7 @@ knowledge_points:
         dt-memory-budget,
       ]
   - id: dt-data
-    key_prereqs: [pretraining]
+    key_prereqs: [pretraining, sgd-minibatch]
     title: Split the batch across workers
     tldr: |
       - Each worker starts with the same model and sees a different part of the batch.

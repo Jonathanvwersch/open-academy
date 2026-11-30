@@ -7,6 +7,8 @@ recap:
     text: "Backpropagation passes the loss's slope backwards, multiplying it by each operation's local derivative, so multiplying by a weight $w$ multiplies the slope by $w$. An example is one input to the network, and a batch holds many."
   - concept: gradient-descent
     text: "Gradient descent updates a weight by subtracting the learning rate times the loss's slope for that weight."
+  - concept: descriptive-statistics
+    text: "The mean gives a centre. Variance measures squared distances from that centre, and its square root is the standard deviation. The normalization calculations here divide by the full count."
 where_this_fits: |
   ### What are initialization and normalization?
 
@@ -217,7 +219,7 @@ knowledge_points:
       - wip-init-five-layers
       - wip-init-robot
   - id: wi-layer-norm
-    key_prereqs: []
+    key_prereqs: [descriptive-statistics]
     title: "Rescale one example's layer outputs"
     tldr: |
       - As training changes the weights, a layer's outputs can grow, shrink or drift together.
@@ -327,7 +329,7 @@ knowledge_points:
       - wip-ln-gain-shift
       - wip-ln-robot
   - id: wi-batch-norm
-    key_prereqs: [mlp-forward-pass]
+    key_prereqs: [descriptive-statistics, mlp-forward-pass]
     title: "Rescale across a batch instead"
     tldr: |
       - Batch normalization does the same rescaling for each neuron, across a batch of examples.

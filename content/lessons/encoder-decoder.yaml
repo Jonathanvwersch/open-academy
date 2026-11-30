@@ -115,7 +115,7 @@ knowledge_points:
       - ed-dec-template
 
   - id: ed-read-separate-input
-    key_prereqs: [transformer-block, causal-masking]
+    key_prereqs: [transformer-block, causal-masking, attention]
     title: Read the input while writing the output
     tldr: |
       - T5's encoder reads the input and its decoder writes the output as a separate sequence.

@@ -23,10 +23,10 @@ concepts:
       prereqs: [{ id: tokenization }, { id: matrices }],
       encompassings:
         [
-          { id: tokenization, weight: 0.04 },
-          { id: matrices, weight: 0.26 },
-          { id: dot-product, weight: 0.2 },
-          { id: vectors, weight: 0.05 },
+          { id: tokenization, weight: 0.05 },
+          { id: matrices, weight: 0.17 },
+          { id: dot-product, weight: 0.11 },
+          { id: vectors, weight: 0.04 },
         ],
       objectives: [{ text: "Explain an embedding as a one-hot times a matrix", dimension: math }],
       status: authored,
@@ -39,13 +39,13 @@ concepts:
       est_minutes: 40,
       goal_weight: 3,
       dimensions: [conceptual, math, implementation],
-      prereqs: [{ id: embeddings }, { id: dot-product }, { id: classification-softmax }],
+      prereqs:
+        [{ id: dot-product }, { id: classification-softmax }, { id: embeddings, strength: soft }],
       encompassings:
         [
-          { id: embeddings, weight: 0 },
-          { id: dot-product, weight: 0.14 },
-          { id: classification-softmax, weight: 0.11 },
-          { id: vectors, weight: 0.27 },
+          { id: dot-product, weight: 0.11 },
+          { id: classification-softmax, weight: 0.14 },
+          { id: vectors, weight: 0.02 },
         ],
       objectives:
         [{ text: "Compute scaled dot-product attention for a tiny example", dimension: math }],
@@ -59,13 +59,12 @@ concepts:
       est_minutes: 25,
       goal_weight: 2,
       dimensions: [conceptual, implementation],
-      prereqs: [{ id: attention }, { id: embeddings }],
+      prereqs: [{ id: attention }, { id: embeddings, strength: soft }],
       encompassings:
         [
-          { id: attention, weight: 0.18 },
-          { id: embeddings, weight: 0 },
-          { id: dot-product, weight: 0.08 },
-          { id: matrices, weight: 0.29 },
+          { id: attention, weight: 0.15 },
+          { id: dot-product, weight: 0.06 },
+          { id: matrices, weight: 0.17 },
         ],
       objectives:
         [{ text: "Track shapes through multi-head attention", dimension: implementation }],
@@ -79,13 +78,13 @@ concepts:
       est_minutes: 20,
       goal_weight: 2,
       dimensions: [conceptual],
-      prereqs: [{ id: attention }],
+      prereqs: [{ id: attention }, { id: embeddings }],
       encompassings:
         [
-          { id: attention, weight: 0.08 },
-          { id: dot-product, weight: 0.08 },
-          { id: embeddings, weight: 0.03 },
-          { id: vectors, weight: 0.13 },
+          { id: attention, weight: 0.1 },
+          { id: dot-product, weight: 0.06 },
+          { id: embeddings, weight: 0.02 },
+          { id: vectors, weight: 0.05 },
         ],
       objectives:
         [{ text: "Explain why attention is permutation-equivariant", dimension: conceptual }],
@@ -102,20 +101,19 @@ concepts:
       prereqs:
         [
           { id: multi-head-attention },
-          { id: positional-encoding },
+          { id: positional-encoding, strength: soft },
           { id: weight-init-normalization },
           { id: mlp-forward-pass },
         ],
       encompassings:
         [
-          { id: multi-head-attention, weight: 0.06 },
-          { id: positional-encoding, weight: 0 },
+          { id: multi-head-attention, weight: 0.03 },
           { id: weight-init-normalization, weight: 0.06 },
-          { id: mlp-forward-pass, weight: 0.07 },
+          { id: mlp-forward-pass, weight: 0.05 },
           { id: activation-functions, weight: 0.02 },
           { id: attention, weight: 0.03 },
-          { id: chain-rule, weight: 0.03 },
-          { id: vectors, weight: 0.09 },
+          { id: chain-rule, weight: 0.02 },
+          { id: vectors, weight: 0.05 },
         ],
       objectives:
         [{ text: "Draw and explain a pre-norm transformer block", dimension: conceptual }],
@@ -131,11 +129,7 @@ concepts:
       dimensions: [conceptual, implementation],
       prereqs: [{ id: attention }],
       encompassings:
-        [
-          { id: attention, weight: 0.24 },
-          { id: classification-softmax, weight: 0.17 },
-          { id: matrices, weight: 0.05 },
-        ],
+        [{ id: attention, weight: 0.14 }, { id: classification-softmax, weight: 0.17 }],
       objectives:
         [{ text: "Build a causal mask and explain its effect", dimension: implementation }],
       status: authored,
@@ -148,13 +142,17 @@ concepts:
       est_minutes: 30,
       goal_weight: 3,
       dimensions: [conceptual, implementation],
-      prereqs: [{ id: causal-masking }, { id: transformer-block }, { id: classification-softmax }],
+      prereqs:
+        [
+          { id: causal-masking },
+          { id: classification-softmax },
+          { id: transformer-block, strength: soft },
+        ],
       encompassings:
         [
-          { id: causal-masking, weight: 0.02 },
-          { id: transformer-block, weight: 0 },
-          { id: classification-softmax, weight: 0.09 },
-          { id: probability-basics, weight: 0.12 },
+          { id: causal-masking, weight: 0.05 },
+          { id: classification-softmax, weight: 0.08 },
+          { id: probability-basics, weight: 0.06 },
         ],
       objectives:
         [{ text: "Explain how one sequence yields many training examples", dimension: conceptual }],
@@ -173,10 +171,10 @@ concepts:
       encompassings:
         [
           { id: transformer-block, weight: 0.01 },
-          { id: classification-softmax, weight: 0 },
-          { id: matrices, weight: 0.12 },
+          { id: classification-softmax, weight: 0.05 },
+          { id: matrices, weight: 0.1 },
           { id: mlp-forward-pass, weight: 0.02 },
-          { id: vectors, weight: 0.06 },
+          { id: vectors, weight: 0.03 },
         ],
       objectives:
         [
@@ -199,10 +197,10 @@ concepts:
       prereqs: [{ id: autoregressive-lm }, { id: tokenization }, { id: backpropagation }],
       encompassings:
         [
-          { id: autoregressive-lm, weight: 0.04 },
+          { id: autoregressive-lm, weight: 0.05 },
           { id: tokenization, weight: 0.01 },
-          { id: backpropagation, weight: 0.01 },
-          { id: matrices, weight: 0.01 },
+          { id: backpropagation, weight: 0.03 },
+          { id: matrices, weight: 0.03 },
           { id: supervised-learning, weight: 0.02 },
         ],
       objectives:
@@ -219,7 +217,11 @@ concepts:
       dimensions: [conceptual, implementation],
       prereqs: [{ id: transformer-block }, { id: causal-masking }],
       encompassings:
-        [{ id: transformer-block, weight: 0.03 }, { id: causal-masking, weight: 0.19 }],
+        [
+          { id: transformer-block, weight: 0.01 },
+          { id: causal-masking, weight: 0.25 },
+          { id: attention, weight: 0.06 },
+        ],
       objectives:
         [
           {
@@ -243,7 +245,7 @@ concepts:
       dimensions: [conceptual, math],
       prereqs: [{ id: autoregressive-lm }, { id: information-theory }],
       encompassings:
-        [{ id: autoregressive-lm, weight: 0.18 }, { id: information-theory, weight: 0.05 }],
+        [{ id: autoregressive-lm, weight: 0.12 }, { id: information-theory, weight: 0.01 }],
       objectives:
         [
           {
@@ -265,8 +267,13 @@ concepts:
       est_minutes: 35,
       goal_weight: 2,
       dimensions: [conceptual, math, implementation],
-      prereqs: [{ id: pretraining }, { id: momentum-adam }],
-      encompassings: [{ id: pretraining, weight: 0.02 }, { id: momentum-adam, weight: 0.04 }],
+      prereqs: [{ id: pretraining }, { id: momentum-adam }, { id: sgd-minibatch }],
+      encompassings:
+        [
+          { id: pretraining, weight: 0.02 },
+          { id: momentum-adam, weight: 0.04 },
+          { id: sgd-minibatch, weight: 0.03 },
+        ],
       objectives:
         [
           {
@@ -293,7 +300,7 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, implementation, transfer],
       prereqs: [{ id: autoregressive-lm }, { id: pretraining }],
-      encompassings: [{ id: autoregressive-lm, weight: 0.07 }, { id: pretraining, weight: 0.01 }],
+      encompassings: [{ id: autoregressive-lm, weight: 0.13 }, { id: pretraining, weight: 0.02 }],
       objectives:
         [
           {
@@ -323,13 +330,8 @@ concepts:
       est_minutes: 30,
       goal_weight: 2,
       dimensions: [conceptual, implementation, transfer],
-      prereqs: [{ id: embeddings }, { id: prompting }],
-      encompassings:
-        [
-          { id: embeddings, weight: 0.10 },
-          { id: prompting, weight: 0.12 },
-          { id: dot-product, weight: 0.10 },
-        ],
+      prereqs: [{ id: dot-product }, { id: prompting }, { id: embeddings, strength: soft }],
+      encompassings: [{ id: prompting, weight: 0.07 }, { id: dot-product, weight: 0.05 }],
       objectives:
         [
           {
@@ -356,7 +358,7 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, implementation, transfer],
       prereqs: [{ id: prompting }, { id: sft }],
-      encompassings: [{ id: prompting, weight: 0 }, { id: sft, weight: 0.05 }],
+      encompassings: [{ id: prompting, weight: 0.04 }, { id: sft, weight: 0.05 }],
       objectives:
         [
           {
@@ -382,8 +384,9 @@ concepts:
       est_minutes: 30,
       goal_weight: 2,
       dimensions: [conceptual, implementation, transfer],
-      prereqs: [{ id: prompting }, { id: rl-verifiable-rewards }],
-      encompassings: [{ id: prompting, weight: 0 }, { id: rl-verifiable-rewards, weight: 0.08 }],
+      prereqs: [{ id: rl-verifiable-rewards }, { id: prompting, strength: soft }],
+      encompassings:
+        [{ id: rl-verifiable-rewards, weight: 0.1 }, { id: probability-basics, weight: 0.02 }],
       objectives:
         [
           {
@@ -411,7 +414,7 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, math, implementation, transfer],
       prereqs: [{ id: transformer-block }, { id: attention }],
-      encompassings: [{ id: transformer-block, weight: 0.17 }, { id: attention, weight: 0.1 }],
+      encompassings: [{ id: transformer-block, weight: 0.08 }, { id: attention, weight: 0.09 }],
       objectives:
         [
           {

@@ -9,6 +9,8 @@ recap:
     text: "A square linear system with an invertible coefficient matrix has exactly one solution. You can solve it by elimination or by multiplying both sides by the inverse."
   - concept: gradients
     text: "The gradient lists one slope for each input, holding the others fixed. At a smooth minimum where the inputs can vary freely, all those slopes are zero."
+  - concept: supervised-learning
+    text: "Compare each training prediction with its known target. The difference gives a prediction error, and squaring it lets errors on both sides of the target count toward the loss."
 where_this_fits: |
   ### What are the normal equations?
 
@@ -90,7 +92,7 @@ knowledge_points:
       - ne-matrix-double-bias
       - ne-loss-token-rate
   - id: ne-zero-loss-slopes
-    key_prereqs: [gradients, partial-derivatives, inverses-linear-systems]
+    key_prereqs: [gradients, partial-derivatives, matrices]
     title: Derive the equations from the loss slopes
     tldr: |
       - Each parameter has its own loss slope.

@@ -5,7 +5,9 @@ recap:
   - concept: sft
     text: "Supervised fine-tuning trains a model on prompt–response pairs to change how it responds, for example to follow instructions as an assistant."
   - concept: evaluation-metrics
-    text: "An evaluation metric is a number summarising performance. Choose scores that reflect the task's costly errors, and keep the test set out of training and model selection."
+    text: "An evaluation metric summarises performance. Choose a metric that reflects the errors that matter for the task."
+  - concept: train-test-split
+    text: "Keep test examples out of training and model selection so they can judge how well the chosen model handles new requests."
 where_this_fits: |
   ### What is LLM evaluation?
 

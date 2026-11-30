@@ -379,7 +379,7 @@ knowledge_points:
       - mctdp-td0-debug-bug
       - mctdp-td0-code-read
   - id: mc-td-compare-mc-td
-    key_prereqs: [value-functions, probability-basics]
+    key_prereqs: [value-functions, probability-basics, mdp]
     title: "Compare Monte Carlo and TD(0)"
     tldr: |
       - TD(0) updates as each step happens, even in tasks that continue indefinitely.

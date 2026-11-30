@@ -317,7 +317,7 @@ knowledge_points:
       - rspp-not-invertible
       - rspp-robot-arm
   - id: rsp-low-rank
-    key_prereqs: [matrices, vectors, inverses-linear-systems]
+    key_prereqs: [matrices, vectors]
     title: "Store a big matrix as two small ones"
     tldr: |
       - Multiplying a nonzero column by a nonzero row gives a matrix whose columns span a line.

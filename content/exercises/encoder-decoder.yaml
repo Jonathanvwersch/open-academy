@@ -56,7 +56,7 @@ exercises:
     role: "practice"
     difficulty: 2
     est_minutes: 1
-    prompt: "A toy BERT-style encoder receives the tokens “the”, “[MASK]” and “compiled”, one token per position. Each input vector has width 4, and each block preserves that width and the number of positions. How many numbers are in the full set of vectors leaving its last block?"
+    prompt: "A toy BERT-style encoder receives the tokens “the”, “[MASK]” and “compiled”, one token per position. Each input vector has width 4. How many numbers are in the full set of vectors leaving its last encoder block?"
     solution: "The replacement occupies one position. Each block preserves the three positions and all four entries per position, so the output has $3\\times4=12$ entries."
     answer: 12
     tolerance: { abs: 0 }

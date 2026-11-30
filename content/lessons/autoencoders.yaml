@@ -7,6 +7,8 @@ recap:
     text: "A layer turns $d_\\text{in}$ inputs into $d_\\text{out}$ outputs with one row of weights and one bias per neuron, $h=\\phi(Wx+b)$, so it has $d_\\text{out}d_\\text{in}+d_\\text{out}$ parameters."
   - concept: images-as-tensors
     text: "An 8-bit grayscale image has one value from 0 to 255 per pixel. In this lesson we divide those values by 255 to use brightnesses between 0 and 1."
+  - concept: loss-functions
+    text: "Squared error squares the difference between a prediction and its target. Here we add the squared errors over the pixels of each reconstructed image."
 where_this_fits: |
   ### What is an autoencoder?
 
@@ -104,7 +106,7 @@ knowledge_points:
       - aep-decoder-shape
       - aep-column-stripes
   - id: ae-reconstruction
-    key_prereqs: [vectors, dot-product, images-as-tensors]
+    key_prereqs: [loss-functions, vectors, images-as-tensors]
     title: "Measure how good the copy is"
     tldr: |
       - An autoencoder learns to copy each training image.

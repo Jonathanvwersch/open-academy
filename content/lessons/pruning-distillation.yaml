@@ -7,6 +7,10 @@ recap:
     text: "In the weights-only estimate for one decoding request, the model reads its weights once per output token. Reading fewer weight bytes can shorten the gap between tokens when those reads set the pace."
   - concept: classification-softmax
     text: "Softmax turns a vector of scores $z$, also called logits, into probabilities $p_k=e^{z_k}/\\sum_j e^{z_j}$. Multiclass cross-entropy is $-\\ln p_{\\text{true}}$, and its gradient with respect to the logits is $p-y$, where $y$ is the one-hot label."
+  - concept: prefill-decode
+    text: "To apply a positive temperature, divide every logit by that temperature before softmax. A temperature above one narrows the gaps between logits and brings their probabilities closer together."
+  - concept: mlp-forward-pass
+    text: "In an MLP, each layer uses its weight matrix and bias to compute the next set of scores. Changing a weight changes its input's contribution to an output score."
 where_this_fits: |
   ### What are pruning and distillation?
 
@@ -221,7 +225,7 @@ knowledge_points:
       - prnp-struct-latency
       - prnp-struct-transfer
   - id: prn-temperature
-    key_prereqs: [classification-softmax]
+    key_prereqs: [classification-softmax, prefill-decode]
     title: "Use a big model's probabilities as targets"
     tldr: |
       - Distillation trains a small model to match the probabilities a large trained model gives.
@@ -323,7 +327,7 @@ knowledge_points:
       - prnp-temp-code-read
       - prnp-temp-next-token
   - id: prn-student
-    key_prereqs: [classification-softmax, information-theory]
+    key_prereqs: [classification-softmax, information-theory, chain-rule]
     title: "Train a small model to copy a big one"
     tldr: |
       - The student learns from the teacher's soft targets, and usually from the labels too.

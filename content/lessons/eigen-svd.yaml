@@ -274,7 +274,7 @@ knowledge_points:
       $$
       The symmetric matrix $A^\top A$ always has a full set of perpendicular unit eigenvectors; we'll use that fact without proof. Outputs of different chosen inputs have dot product zero. When $i=j$, the dot product gives the squared output length $\lambda_i$, so $s_i=\sqrt{\lambda_i}$ for each matched direction.
 
-      For $s_i>0$, divide $Av_i$ by $s_i$ to get $u_i$. Complete the output basis with more perpendicular unit vectors. After $S$, the coordinates for those added vectors are zero, so their directions leave the output unchanged.
+      For $s_i>0$, divide $Av_i$ by $s_i$ to get $u_i$. Add perpendicular unit vectors until there is one per output dimension. The added vectors have zero coordinates after $S$, so they leave the output unchanged.
     worked: |
       Let's find the three moves for $B=\begin{bmatrix}4&-3\\6&8\end{bmatrix}$ with the eigenvalue method, then follow $v_1$ through them.
 

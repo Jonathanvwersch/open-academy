@@ -15,7 +15,7 @@ where_this_fits: |
   We'll use these effects to explain why one model can do better on new examples and to choose how flexible it should be. Some error can remain even when the prediction stays fixed, because repeating a test with the same input can give different targets.
 knowledge_points:
   - id: bv-error-parts
-    key_prereqs: []
+    key_prereqs: [descriptive-statistics]
     title: Name three sources of test error
     tldr: |
       - At one input, bias is the mean prediction across training sets minus the mean target across tests.
@@ -107,7 +107,7 @@ knowledge_points:
         bv-api-forecast,
       ]
   - id: bv-flexibility-choice
-    key_prereqs: []
+    key_prereqs: [overfitting, loss-functions]
     title: Choose a model's flexibility
     tldr: |
       - A more flexible model can follow finer patterns.

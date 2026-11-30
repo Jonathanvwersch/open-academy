@@ -20,7 +20,7 @@ where_this_fits: |
 
 knowledge_points:
   - id: cl-pairs
-    key_prereqs: [autoencoders, images-as-tensors]
+    key_prereqs: [autoencoders]
     title: "Make training pairs without labels"
     tldr: |
       - We apply a fresh sequence of random changes to each photo twice to get two **views**.

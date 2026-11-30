@@ -199,7 +199,7 @@ knowledge_points:
       - dbt-tiny-drone
       - dbt-tiny-generalise
   - id: dbt-grad-check
-    key_prereqs: [partial-derivatives, loss-functions, pytorch-basics]
+    key_prereqs: [partial-derivatives, loss-functions, regularization]
     title: Check a slope by nudging a weight
     tldr: |
       - A wrong slope can still make the loss fall, so a falling loss can't prove the slope code is right.

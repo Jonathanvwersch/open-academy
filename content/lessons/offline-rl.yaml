@@ -142,7 +142,7 @@ knowledge_points:
       - orl-rare-choice
       - orl-cql-strategy
   - id: orl-reweight-log
-    key_prereqs: [q-learning]
+    key_prereqs: [policies-returns, probability-basics]
     title: "Estimate how a policy performs"
     tldr: |
       - To estimate a new policy's return, give more weight to choices it would make more often.
@@ -157,9 +157,9 @@ knowledge_points:
 
       **Importance sampling** estimates an average under one probability distribution by weighting observations from another. An unweighted average counts links one quarter of the time on average. We want them to count half the time. We need a weight that multiplies the old probability into the new one, so we divide the new probability by the old one.
 
-      For each of the $n$ logged chats, let $r_i$ be its reward. Let $p_i$ and $b_i$ be the probabilities of its reply in its state under the candidate and behaviour policies, respectively. Write $J$ for the candidate's expected return and $\widehat J$ for its estimate. The $\sum_{i=1}^n$ adds the weighted rewards across all $n$ chats.
+      For each of the $n$ logged chats, let $r_i$ be its reward. Let $p_i$ and $b_i$ be the probabilities of its reply in its state under the candidate and behaviour policies, respectively. To estimate the candidate's expected return $J$, add the weighted rewards from all $n$ chats and divide by $n$.
 
-      $$\widehat J=\frac{1}{n}\sum_{i=1}^{n}\frac{p_i}{b_i}r_i.$$
+      $$\widehat J=\frac{(p_1/b_1)r_1+\cdots+(p_n/b_n)r_n}{n}.$$
 
       ### When the estimate can mislead
 

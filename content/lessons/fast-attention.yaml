@@ -9,6 +9,8 @@ recap:
     text: "Arithmetic intensity counts floating-point operations (FLOPs) per byte moved. Comparing this ratio with the GPU's ops:byte ratio predicts its bottleneck."
   - concept: gpu-inference-basics
     text: "An H100 has high-bandwidth memory for weights and smaller, faster on-chip memory for calculations; moving data between them has a speed limit."
+  - concept: prefill-decode
+    text: "Before exponentiating in softmax, subtract the largest score from every score. This keeps the exponential terms at most one and leaves their ratios unchanged in exact arithmetic."
 where_this_fits: |
   ### What is a fast attention kernel?
 

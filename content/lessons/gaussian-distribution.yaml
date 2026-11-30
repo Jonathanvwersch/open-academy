@@ -17,7 +17,7 @@ where_this_fits: |
   We can list the chances of the six faces of a die. A program answering a request can take any amount of time between two clock readings, so we use a curve to find the chances over whole intervals. That lets us estimate how often a request takes longer than a chosen time.
 knowledge_points:
   - id: gauss-centre-spread
-    key_prereqs: [descriptive-statistics]
+    key_prereqs: [descriptive-statistics, probability-basics]
     title: Find the centre and spread
     tldr: |
       - The mean is the average and gives the centre of the readings.

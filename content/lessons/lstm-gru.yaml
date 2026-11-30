@@ -14,7 +14,7 @@ where_this_fits: |
 knowledge_points:
   - id: lstm-gru-gradient-path
     title: Follow a loss slope backwards
-    key_prereqs: [rnns]
+    key_prereqs: [rnns, vectors]
     tldr: |
       - A recurrent network passes a state forward at each step.
       - On the way back, the chain rule multiplies the slopes of the state updates.

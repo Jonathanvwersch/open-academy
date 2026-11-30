@@ -20,7 +20,7 @@ concepts:
     goal_weight: 3
     dimensions: [conceptual, math, transfer]
     prereqs: [{ id: vectors }]
-    encompassings: [{ id: vectors, weight: 0.17 }]
+    encompassings: [{ id: vectors, weight: 0.18 }]
     objectives:
       - { text: "Compute a dot product and cosine similarity", dimension: math }
       - { text: "Explain a dot product as a similarity score", dimension: conceptual }
@@ -34,7 +34,7 @@ concepts:
     goal_weight: 3
     dimensions: [conceptual, math]
     prereqs: [{ id: dot-product }]
-    encompassings: [{ id: dot-product, weight: 0.21 }]
+    encompassings: [{ id: dot-product, weight: 0.18 }]
     objectives:
       - { text: "Multiply matrices and predict result shapes", dimension: math }
       - { text: "Explain a matrix as a linear transformation", dimension: conceptual }
@@ -47,7 +47,7 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math, transfer]
     prereqs: [{ id: matrices }]
-    encompassings: [{ id: matrices, weight: 0.02 }, { id: vectors, weight: 0.04 }]
+    encompassings: [{ id: matrices, weight: 0.03 }, { id: vectors, weight: 0.02 }]
     confused_with: [rank-span]
     related: [eigen-svd]
     objectives:
@@ -70,8 +70,8 @@ concepts:
     prereqs: [{ id: determinants }]
     encompassings:
       [
-        { id: determinants, weight: 0.08 },
-        { id: dot-product, weight: 0.07 },
+        { id: determinants, weight: 0.06 },
+        { id: dot-product, weight: 0.06 },
         { id: matrices, weight: 0.19 },
       ]
     objectives:
@@ -100,9 +100,9 @@ concepts:
     prereqs: [{ id: inverses-linear-systems }]
     encompassings:
       [
-        { id: inverses-linear-systems, weight: 0.08 },
-        { id: matrices, weight: 0.12 },
-        { id: vectors, weight: 0.22 },
+        { id: inverses-linear-systems, weight: 0.09 },
+        { id: matrices, weight: 0.18 },
+        { id: vectors, weight: 0.16 },
       ]
     objectives:
       - { text: "Decide whether a vector is in the span of others", dimension: math }
@@ -132,11 +132,11 @@ concepts:
     prereqs: [{ id: rank-span }]
     encompassings:
       [
-        { id: rank-span, weight: 0.02 },
+        { id: rank-span, weight: 0.04 },
         { id: dot-product, weight: 0.27 },
-        { id: inverses-linear-systems, weight: 0.15 },
-        { id: matrices, weight: 0.20 },
-        { id: vectors, weight: 0.14 },
+        { id: inverses-linear-systems, weight: 0.18 },
+        { id: matrices, weight: 0.21 },
+        { id: vectors, weight: 0.12 },
       ]
     objectives:
       - {
@@ -188,9 +188,9 @@ concepts:
     prereqs: [{ id: partial-derivatives }, { id: vectors }, { id: dot-product }]
     encompassings:
       [
-        { id: partial-derivatives, weight: 0.32 },
-        { id: vectors, weight: 0.3 },
-        { id: dot-product, weight: 0.18 },
+        { id: partial-derivatives, weight: 0.14 },
+        { id: vectors, weight: 0.17 },
+        { id: dot-product, weight: 0.09 },
       ]
     objectives:
       - { text: "Compute the gradient of a scalar function", dimension: math }
@@ -207,7 +207,7 @@ concepts:
     goal_weight: 3
     dimensions: [conceptual, math]
     prereqs: [{ id: derivatives }, { id: partial-derivatives }]
-    encompassings: [{ id: derivatives, weight: 0.15 }, { id: partial-derivatives, weight: 0.08 }]
+    encompassings: [{ id: derivatives, weight: 0.16 }, { id: partial-derivatives, weight: 0.07 }]
     objectives:
       - { text: "Differentiate compositions with the chain rule", dimension: math }
       - { text: "Explain the chain rule as multiplying local sensitivities", dimension: conceptual }
@@ -233,7 +233,7 @@ concepts:
     dimensions: [conceptual, math]
     prereqs: [{ id: probability-basics }, { id: descriptive-statistics }]
     encompassings:
-      [{ id: probability-basics, weight: 0.07 }, { id: descriptive-statistics, weight: 0.08 }]
+      [{ id: probability-basics, weight: 0.09 }, { id: descriptive-statistics, weight: 0.07 }]
     objectives:
       - { text: "Relate mean and variance to the normal density", dimension: math }
     projects: [gaussian-mle]
@@ -249,8 +249,8 @@ concepts:
     encompassings:
       [
         { id: probability-basics, weight: 0.06 },
-        { id: gaussian-distribution, weight: 0.1 },
-        { id: derivatives, weight: 0.09 },
+        { id: gaussian-distribution, weight: 0.04 },
+        { id: derivatives, weight: 0.07 },
         { id: descriptive-statistics, weight: 0.02 },
       ]
     objectives:
@@ -265,7 +265,7 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math]
     prereqs: [{ id: probability-basics }, { id: derivatives }]
-    encompassings: [{ id: probability-basics, weight: 0.15 }, { id: derivatives, weight: 0.17 }]
+    encompassings: [{ id: probability-basics, weight: 0.11 }, { id: derivatives, weight: 0.16 }]
     objectives:
       - { text: "Compute entropy and cross-entropy for a small distribution", dimension: math }
       - { text: "Explain why cross-entropy is the loss for classification", dimension: conceptual }
@@ -279,7 +279,7 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math]
     prereqs: [{ id: probability-basics }]
-    encompassings: [{ id: probability-basics, weight: 0.05 }]
+    encompassings: [{ id: probability-basics, weight: 0.08 }]
     objectives:
       - { text: "Compute the standard error of a mean or a success rate", dimension: math }
       - {
@@ -298,12 +298,12 @@ concepts:
     prereqs: [{ id: matrices }, { id: orthogonality-projections }]
     encompassings:
       [
-        { id: matrices, weight: 0.27 },
-        { id: orthogonality-projections, weight: 0.04 },
-        { id: determinants, weight: 0.04 },
+        { id: matrices, weight: 0.18 },
+        { id: orthogonality-projections, weight: 0.02 },
+        { id: determinants, weight: 0.03 },
         { id: inverses-linear-systems, weight: 0.03 },
-        { id: rank-span, weight: 0.05 },
-        { id: vectors, weight: 0.17 },
+        { id: rank-span, weight: 0.01 },
+        { id: vectors, weight: 0.13 },
       ]
     objectives:
       - { text: "Find the eigenvalues of a 2×2 matrix", dimension: math }
@@ -318,11 +318,11 @@ concepts:
     dimensions: [conceptual, math]
     prereqs: [{ id: rank-span }]
     encompassings:
-      - { id: rank-span, weight: 0.11 }
-      - { id: vectors, weight: 0.05 }
-      - { id: determinants, weight: 0.07 }
-      - { id: inverses-linear-systems, weight: 0.18 }
-      - { id: matrices, weight: 0.14 }
+      - { id: rank-span, weight: 0.13 }
+      - { id: vectors, weight: 0.07 }
+      - { id: determinants, weight: 0.05 }
+      - { id: inverses-linear-systems, weight: 0.19 }
+      - { id: matrices, weight: 0.18 }
     objectives:
       - {
           text: "Explain what a basis is and why every vector has unique coordinates in it",
@@ -341,7 +341,12 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math]
     prereqs: [{ id: eigen-svd }]
-    encompassings: [{ id: eigen-svd, weight: 0.09 }, { id: matrices, weight: 0.25 }]
+    encompassings:
+      [
+        { id: eigen-svd, weight: 0.09 },
+        { id: matrices, weight: 0.18 },
+        { id: dot-product, weight: 0.05 },
+      ]
     objectives:
       - {
           text: "Explain symmetry and the quadratic form tests for positive definiteness and positive semidefiniteness",
@@ -365,10 +370,10 @@ concepts:
     dimensions: [conceptual, math]
     prereqs: [{ id: chain-rule }, { id: gradients }, { id: matrices }]
     encompassings:
-      - { id: chain-rule, weight: 0.15 }
-      - { id: gradients, weight: 0.02 }
-      - { id: matrices, weight: 0.13 }
-      - { id: partial-derivatives, weight: 0.15 }
+      - { id: chain-rule, weight: 0.12 }
+      - { id: gradients, weight: 0.03 }
+      - { id: matrices, weight: 0.23 }
+      - { id: partial-derivatives, weight: 0.12 }
     objectives:
       - {
           text: "Explain what a Jacobian's rows, columns and entries represent",
@@ -387,9 +392,9 @@ concepts:
     prereqs: [{ id: derivatives }, { id: gradients }]
     encompassings:
       - { id: derivatives, weight: 0.12 }
-      - { id: gradients, weight: 0.05 }
+      - { id: gradients, weight: 0.15 }
       - { id: dot-product, weight: 0.08 }
-      - { id: partial-derivatives, weight: 0.07 }
+      - { id: partial-derivatives, weight: 0.05 }
     objectives:
       - {
           text: "Build a first-order (linear) Taylor approximation of a one-variable or multivariable function near a point",
@@ -414,10 +419,10 @@ concepts:
     prereqs: [{ id: gradients }, { id: taylor-approximation }]
     encompassings:
       [
-        { id: derivatives, weight: 0.11 },
-        { id: gradients, weight: 0.08 },
+        { id: derivatives, weight: 0.1 },
+        { id: gradients, weight: 0.07 },
         { id: partial-derivatives, weight: 0.06 },
-        { id: taylor-approximation, weight: 0 },
+        { id: taylor-approximation, weight: 0.02 },
       ]
     objectives:
       - {
@@ -442,7 +447,7 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math]
     prereqs: [{ id: probability-basics }]
-    encompassings: [{ id: probability-basics, weight: 0.33 }]
+    encompassings: [{ id: probability-basics, weight: 0.26 }]
     objectives:
       [
         {
@@ -465,7 +470,7 @@ concepts:
     dimensions: [conceptual, math]
     prereqs: [{ id: probability-basics }, { id: descriptive-statistics }]
     encompassings:
-      [{ id: probability-basics, weight: 0.08 }, { id: descriptive-statistics, weight: 0.01 }]
+      [{ id: probability-basics, weight: 0.13 }, { id: descriptive-statistics, weight: 0.01 }]
     objectives:
       - {
           text: "Calculate probabilities for categorical distributions, and probabilities, means and variances for Bernoulli, binomial, uniform, Poisson and exponential distributions",
@@ -486,9 +491,9 @@ concepts:
     prereqs: [{ id: descriptive-statistics }, { id: matrices }]
     encompassings:
       [
-        { id: descriptive-statistics, weight: 0.07 },
-        { id: matrices, weight: 0.02 },
-        { id: probability-basics, weight: 0.04 },
+        { id: descriptive-statistics, weight: 0.1 },
+        { id: matrices, weight: 0.03 },
+        { id: probability-basics, weight: 0.06 },
       ]
     objectives:
       [

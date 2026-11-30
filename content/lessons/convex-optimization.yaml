@@ -73,7 +73,7 @@ knowledge_points:
       - co-which-not-convex
       - co-cache-cost
   - id: co-global-minimum
-    key_prereqs: [derivatives, gradients]
+    key_prereqs: [taylor-approximation, derivatives, gradients]
     title: Find the lowest point of a bowl
     tldr: |
       - On a differentiable convex function, each tangent lies on or below the graph.

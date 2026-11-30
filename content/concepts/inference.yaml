@@ -9,7 +9,7 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, math],
       prereqs: [{ id: autoregressive-lm }],
-      encompassings: [{ id: autoregressive-lm, weight: 0.06 }],
+      encompassings: [{ id: autoregressive-lm, weight: 0.04 }],
       objectives:
         [
           {
@@ -30,7 +30,7 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, math, implementation],
       prereqs: [{ id: kv-cache }, { id: quantization }],
-      encompassings: [{ id: kv-cache, weight: 0.15 }, { id: quantization, weight: 0.07 }],
+      encompassings: [{ id: kv-cache, weight: 0.15 }, { id: quantization, weight: 0.05 }],
       objectives:
         [
           {
@@ -57,7 +57,7 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, math, implementation],
       prereqs: [{ id: quantization }],
-      encompassings: [{ id: quantization, weight: 0.18 }],
+      encompassings: [{ id: quantization, weight: 0.15 }],
       objectives:
         [
           {
@@ -81,7 +81,7 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, implementation, math, transfer],
       prereqs: [{ id: llm-serving }, { id: inference-metrics }],
-      encompassings: [{ id: llm-serving, weight: 0.16 }, { id: inference-metrics, weight: 0.06 }],
+      encompassings: [{ id: llm-serving, weight: 0.13 }, { id: inference-metrics, weight: 0.1 }],
       objectives:
         [
           {
@@ -112,13 +112,21 @@ concepts:
       est_minutes: 30,
       goal_weight: 2,
       dimensions: [conceptual, implementation, transfer],
-      prereqs: [{ id: inference-metrics }, { id: classification-softmax }],
+      prereqs:
+        [
+          { id: inference-metrics },
+          { id: classification-softmax },
+          { id: prefill-decode },
+          { id: mlp-forward-pass },
+        ],
       encompassings:
         [
           { id: inference-metrics, weight: 0.02 },
-          { id: classification-softmax, weight: 0.07 },
-          { id: mlp-forward-pass, weight: 0.01 },
+          { id: classification-softmax, weight: 0.08 },
+          { id: mlp-forward-pass, weight: 0.03 },
           { id: information-theory, weight: 0.01 },
+          { id: prefill-decode, weight: 0.06 },
+          { id: chain-rule, weight: 0.02 },
         ],
       objectives:
         [
@@ -156,10 +164,10 @@ concepts:
       prereqs: [{ id: autoregressive-lm }, { id: inference-metrics }],
       encompassings:
         [
-          { id: autoregressive-lm, weight: 0.13 },
-          { id: inference-metrics, weight: 0.04 },
+          { id: autoregressive-lm, weight: 0.18 },
+          { id: inference-metrics, weight: 0.05 },
           { id: classification-softmax, weight: 0.05 },
-          { id: probability-basics, weight: 0.13 },
+          { id: probability-basics, weight: 0.09 },
         ],
       objectives:
         [
@@ -174,18 +182,13 @@ concepts:
   - {
       id: arithmetic-intensity,
       title: Memory-bound vs compute-bound,
-      description: "Arithmetic intensity, a GPU's ops:byte ratio and the roofline model; why decode is memory-bound and prefill is compute-bound.",
+      description: "Arithmetic intensity, a GPU's ops:byte ratio and the roofline model for predicting memory and compute limits in prefill and decode.",
       difficulty: 3,
       est_minutes: 30,
       goal_weight: 3,
       dimensions: [conceptual, math],
-      prereqs: [{ id: prefill-decode }, { id: matrices }],
-      encompassings:
-        [
-          { id: prefill-decode, weight: 0 },
-          { id: matrices, weight: 0.25 },
-          { id: inference-metrics, weight: 0 },
-        ],
+      prereqs: [{ id: matrices }, { id: prefill-decode, strength: soft }],
+      encompassings: [{ id: matrices, weight: 0.17 }],
       objectives:
         [
           {
@@ -207,9 +210,9 @@ concepts:
       est_minutes: 30,
       goal_weight: 2,
       dimensions: [conceptual, math],
-      prereqs: [{ id: arithmetic-intensity }],
+      prereqs: [{ id: arithmetic-intensity }, { id: inference-metrics }],
       encompassings:
-        [{ id: arithmetic-intensity, weight: 0.16 }, { id: inference-metrics, weight: 0.07 }],
+        [{ id: arithmetic-intensity, weight: 0.36 }, { id: inference-metrics, weight: 0.07 }],
       objectives:
         [
           { text: "Estimate a model's memory at fp32, fp16 and int8", dimension: math },
@@ -228,11 +231,11 @@ concepts:
       prereqs: [{ id: prefill-decode }, { id: multi-head-attention }, { id: gpu-inference-basics }],
       encompassings:
         [
-          { id: prefill-decode, weight: 0.06 },
-          { id: multi-head-attention, weight: 0.14 },
-          { id: gpu-inference-basics, weight: 0.05 },
-          { id: attention, weight: 0.09 },
-          { id: causal-masking, weight: 0.16 },
+          { id: prefill-decode, weight: 0.07 },
+          { id: multi-head-attention, weight: 0.02 },
+          { id: gpu-inference-basics, weight: 0.08 },
+          { id: attention, weight: 0.08 },
+          { id: causal-masking, weight: 0.08 },
         ],
       objectives:
         [
@@ -254,14 +257,20 @@ concepts:
       est_minutes: 25,
       goal_weight: 2,
       dimensions: [conceptual, math],
-      prereqs: [{ id: arithmetic-intensity }, { id: gpu-inference-basics }, { id: attention }],
+      prereqs:
+        [
+          { id: arithmetic-intensity },
+          { id: gpu-inference-basics },
+          { id: attention },
+          { id: prefill-decode },
+        ],
       encompassings:
         [
-          { id: arithmetic-intensity, weight: 0.19 },
-          { id: gpu-inference-basics, weight: 0.23 },
-          { id: attention, weight: 0.41 },
+          { id: arithmetic-intensity, weight: 0.18 },
+          { id: gpu-inference-basics, weight: 0.16 },
+          { id: attention, weight: 0.29 },
           { id: classification-softmax, weight: 0.14 },
-          { id: prefill-decode, weight: 0.03 },
+          { id: prefill-decode, weight: 0.05 },
         ],
       objectives:
         [
@@ -284,12 +293,10 @@ concepts:
       prereqs: [{ id: gpu-inference-basics }, { id: descriptive-statistics }],
       encompassings:
         [
-          { id: gpu-inference-basics, weight: 0.18 },
+          { id: gpu-inference-basics, weight: 0.14 },
           { id: descriptive-statistics, weight: 0.01 },
-          { id: arithmetic-intensity, weight: 0.09 },
-          { id: autoregressive-lm, weight: 0 },
-          { id: prefill-decode, weight: 0.05 },
-          { id: supervised-learning, weight: 0.06 },
+          { id: arithmetic-intensity, weight: 0.15 },
+          { id: supervised-learning, weight: 0.04 },
         ],
       objectives:
         [
@@ -317,13 +324,19 @@ concepts:
       est_minutes: 25,
       goal_weight: 2,
       dimensions: [conceptual, math],
-      prereqs: [{ id: prefill-decode }, { id: arithmetic-intensity }, { id: kv-cache }],
+      prereqs:
+        [
+          { id: prefill-decode },
+          { id: arithmetic-intensity },
+          { id: kv-cache },
+          { id: tokenization },
+        ],
       encompassings:
         [
-          { id: prefill-decode, weight: 0.06 },
+          { id: prefill-decode, weight: 0.03 },
           { id: arithmetic-intensity, weight: 0.09 },
-          { id: kv-cache, weight: 0.01 },
-          { id: autoregressive-lm, weight: 0.13 },
+          { id: kv-cache, weight: 0.02 },
+          { id: autoregressive-lm, weight: 0.04 },
           { id: probability-basics, weight: 0.12 },
           { id: tokenization, weight: 0.01 },
         ],
@@ -348,14 +361,14 @@ concepts:
       est_minutes: 30,
       goal_weight: 2,
       dimensions: [conceptual, transfer],
-      prereqs: [{ id: kv-cache }, { id: inference-metrics }, { id: mixture-of-experts }],
+      prereqs:
+        [{ id: kv-cache }, { id: inference-metrics }, { id: mixture-of-experts, strength: soft }],
       encompassings:
         [
-          { id: kv-cache, weight: 0.05 },
-          { id: inference-metrics, weight: 0.09 },
-          { id: mixture-of-experts, weight: 0.01 },
-          { id: arithmetic-intensity, weight: 0.11 },
-          { id: gpu-inference-basics, weight: 0.08 },
+          { id: kv-cache, weight: 0.06 },
+          { id: inference-metrics, weight: 0.11 },
+          { id: arithmetic-intensity, weight: 0.09 },
+          { id: gpu-inference-basics, weight: 0.05 },
           { id: matrices, weight: 0.02 },
         ],
       objectives:
@@ -380,9 +393,9 @@ concepts:
       encompassings:
         [
           { id: fast-attention, weight: 0.10 },
-          { id: gpu-inference-basics, weight: 0.14 },
+          { id: gpu-inference-basics, weight: 0.11 },
           { id: computational-graphs, weight: 0.05 },
-          { id: arithmetic-intensity, weight: 0.12 },
+          { id: arithmetic-intensity, weight: 0.11 },
           { id: classification-softmax, weight: 0.01 },
           { id: matrices, weight: 0.01 },
         ],

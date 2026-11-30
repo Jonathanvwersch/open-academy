@@ -8,7 +8,7 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math]
     prereqs: [{ id: dot-product }, { id: linear-regression, strength: soft }]
-    encompassings: [{ id: dot-product, weight: 0.12 }, { id: vectors, weight: 0.21 }]
+    encompassings: [{ id: dot-product, weight: 0.2 }, { id: vectors, weight: 0.06 }]
     objectives:
       - { text: "Compute a neuron's output for given weights and inputs", dimension: math }
       - {
@@ -24,7 +24,7 @@ concepts:
     goal_weight: 3
     dimensions: [conceptual, math, transfer]
     prereqs: [{ id: perceptron }, { id: derivatives }]
-    encompassings: [{ id: perceptron, weight: 0.04 }, { id: derivatives, weight: 0.07 }]
+    encompassings: [{ id: perceptron, weight: 0.11 }, { id: derivatives, weight: 0.11 }]
     objectives:
       - { text: "Evaluate and differentiate ReLU and sigmoid", dimension: math }
       - {
@@ -42,9 +42,9 @@ concepts:
     prereqs: [{ id: activation-functions }, { id: matrices }]
     encompassings:
       [
-        { id: activation-functions, weight: 0.13 },
-        { id: matrices, weight: 0.39 },
-        { id: perceptron, weight: 0.11 },
+        { id: activation-functions, weight: 0.14 },
+        { id: matrices, weight: 0.3 },
+        { id: perceptron, weight: 0.13 },
       ]
     objectives:
       - { text: "Compute a 2-layer forward pass by hand", dimension: math }
@@ -60,9 +60,9 @@ concepts:
     prereqs: [{ id: chain-rule }]
     encompassings:
       [
-        { id: chain-rule, weight: 0.24 },
-        { id: derivatives, weight: 0.13 },
-        { id: partial-derivatives, weight: 0.38 },
+        { id: chain-rule, weight: 0.17 },
+        { id: derivatives, weight: 0.14 },
+        { id: partial-derivatives, weight: 0.31 },
       ]
     objectives:
       - { text: "Draw the computational graph of an expression", dimension: conceptual }
@@ -84,12 +84,12 @@ concepts:
       ]
     encompassings:
       [
-        { id: computational-graphs, weight: 0.44 },
-        { id: mlp-forward-pass, weight: 0.12 },
-        { id: loss-functions, weight: 0.08 },
-        { id: partial-derivatives, weight: 0.33 },
-        { id: activation-functions, weight: 0.12 },
-        { id: derivatives, weight: 0.13 },
+        { id: computational-graphs, weight: 0.36 },
+        { id: mlp-forward-pass, weight: 0.1 },
+        { id: loss-functions, weight: 0.03 },
+        { id: partial-derivatives, weight: 0.15 },
+        { id: activation-functions, weight: 0.13 },
+        { id: derivatives, weight: 0.11 },
         { id: matrices, weight: 0.04 },
       ]
     confused_with: [autodiff]
@@ -113,9 +113,9 @@ concepts:
     prereqs: [{ id: backpropagation }]
     encompassings:
       [
-        { id: backpropagation, weight: 0.08 },
-        { id: computational-graphs, weight: 0.29 },
-        { id: partial-derivatives, weight: 0.08 },
+        { id: backpropagation, weight: 0.17 },
+        { id: computational-graphs, weight: 0.27 },
+        { id: partial-derivatives, weight: 0.05 },
       ]
     objectives:
       - {
@@ -133,11 +133,11 @@ concepts:
     prereqs: [{ id: autodiff }, { id: gradient-descent }]
     encompassings:
       [
-        { id: autodiff, weight: 0.09 },
-        { id: gradient-descent, weight: 0.12 },
-        { id: linear-regression, weight: 0.12 },
-        { id: loss-functions, weight: 0.06 },
-        { id: matrices, weight: 0.1 },
+        { id: autodiff, weight: 0.08 },
+        { id: gradient-descent, weight: 0.11 },
+        { id: linear-regression, weight: 0.1 },
+        { id: loss-functions, weight: 0.02 },
+        { id: matrices, weight: 0.08 },
       ]
     objectives:
       - { text: "Write a training loop from scratch in plain Python", dimension: implementation }
@@ -152,9 +152,9 @@ concepts:
     prereqs: [{ id: gradient-descent }]
     encompassings:
       [
-        { id: gradient-descent, weight: 0.29 },
-        { id: gradients, weight: 0.05 },
-        { id: loss-functions, weight: 0.07 },
+        { id: gradient-descent, weight: 0.14 },
+        { id: gradients, weight: 0.02 },
+        { id: loss-functions, weight: 0.02 },
       ]
     confused_with: [momentum-adam]
     objectives:
@@ -167,8 +167,8 @@ concepts:
     est_minutes: 30
     goal_weight: 2
     dimensions: [conceptual, math]
-    prereqs: [{ id: sgd-minibatch }]
-    encompassings: [{ id: sgd-minibatch, weight: 0.01 }, { id: gradient-descent, weight: 0.08 }]
+    prereqs: [{ id: gradient-descent }, { id: sgd-minibatch, strength: soft }]
+    encompassings: [{ id: gradient-descent, weight: 0.06 }]
     objectives:
       - { text: "Write the Adam update rule", dimension: math }
     status: authored
@@ -179,14 +179,15 @@ concepts:
     est_minutes: 30
     goal_weight: 2
     dimensions: [conceptual]
-    prereqs: [{ id: backpropagation }, { id: gradient-descent }]
+    prereqs: [{ id: backpropagation }, { id: gradient-descent }, { id: descriptive-statistics }]
     encompassings:
       [
-        { id: backpropagation, weight: 0.04 },
-        { id: gradient-descent, weight: 0.02 },
-        { id: activation-functions, weight: 0.07 },
+        { id: backpropagation, weight: 0.03 },
+        { id: gradient-descent, weight: 0.01 },
+        { id: activation-functions, weight: 0.01 },
         { id: dot-product, weight: 0.01 },
-        { id: mlp-forward-pass, weight: 0.17 },
+        { id: mlp-forward-pass, weight: 0.11 },
+        { id: descriptive-statistics, weight: 0.05 },
       ]
     objectives:
       - {
@@ -205,13 +206,13 @@ concepts:
       [{ id: sgd-minibatch }, { id: overfitting }, { id: pytorch-basics }, { id: regularization }]
     encompassings:
       [
-        { id: sgd-minibatch, weight: 0.07 },
-        { id: overfitting, weight: 0.06 },
-        { id: pytorch-basics, weight: 0.03 },
+        { id: sgd-minibatch, weight: 0.06 },
+        { id: overfitting, weight: 0.05 },
+        { id: pytorch-basics, weight: 0.04 },
         { id: regularization, weight: 0.01 },
-        { id: gradient-descent, weight: 0.19 },
-        { id: loss-functions, weight: 0.12 },
-        { id: partial-derivatives, weight: 0.14 },
+        { id: gradient-descent, weight: 0.16 },
+        { id: loss-functions, weight: 0.07 },
+        { id: partial-derivatives, weight: 0.08 },
       ]
     objectives:
       - { text: "Diagnose a failing training run from its symptoms", dimension: transfer }
@@ -226,11 +227,11 @@ concepts:
     prereqs: [{ id: logistic-regression }, { id: information-theory }]
     encompassings:
       [
-        { id: logistic-regression, weight: 0.15 },
-        { id: information-theory, weight: 0.14 },
-        { id: derivatives, weight: 0.13 },
-        { id: gradient-descent, weight: 0.03 },
-        { id: probability-basics, weight: 0.09 },
+        { id: logistic-regression, weight: 0.09 },
+        { id: information-theory, weight: 0.15 },
+        { id: derivatives, weight: 0.12 },
+        { id: gradient-descent, weight: 0.02 },
+        { id: probability-basics, weight: 0.03 },
       ]
     objectives:
       - { text: "Compute softmax and cross-entropy for a logit vector", dimension: math }
@@ -243,13 +244,14 @@ concepts:
       est_minutes: 30,
       goal_weight: 2,
       dimensions: [conceptual, math],
-      prereqs: [{ id: mlp-forward-pass }, { id: images-as-tensors }],
+      prereqs: [{ id: mlp-forward-pass }, { id: images-as-tensors }, { id: loss-functions }],
       encompassings:
         [
-          { id: mlp-forward-pass, weight: 0.15 },
-          { id: images-as-tensors, weight: 0.13 },
-          { id: dot-product, weight: 0.06 },
-          { id: vectors, weight: 0.11 },
+          { id: mlp-forward-pass, weight: 0.1 },
+          { id: images-as-tensors, weight: 0.14 },
+          { id: dot-product, weight: 0.04 },
+          { id: vectors, weight: 0.03 },
+          { id: loss-functions, weight: 0.05 },
         ],
       objectives:
         [
@@ -278,7 +280,12 @@ concepts:
         { id: convolutions, strength: soft },
       ]
     encompassings:
-      [{ id: backpropagation, weight: 0.13 }, { id: weight-init-normalization, weight: 0.01 }]
+      [
+        { id: backpropagation, weight: 0.13 },
+        { id: weight-init-normalization, weight: 0.03 },
+        { id: matrices, weight: 0.03 },
+        { id: activation-functions, weight: 0.02 },
+      ]
     objectives:
       [
         {
@@ -310,7 +317,12 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math, implementation]
     prereqs: [{ id: mlp-forward-pass }, { id: backpropagation }]
-    encompassings: [{ id: mlp-forward-pass, weight: 0.2 }, { id: backpropagation, weight: 0.18 }]
+    encompassings:
+      [
+        { id: mlp-forward-pass, weight: 0.11 },
+        { id: backpropagation, weight: 0.17 },
+        { id: activation-functions, weight: 0.11 },
+      ]
     objectives:
       [
         {
@@ -335,7 +347,7 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math, implementation]
     prereqs: [{ id: rnns }]
-    encompassings: [{ id: rnns, weight: 0.15 }]
+    encompassings: [{ id: rnns, weight: 0.15 }, { id: vectors, weight: 0.04 }]
     objectives:
       - {
           text: "Explain how repeated state updates weaken or amplify a backward signal",
@@ -391,10 +403,9 @@ concepts:
     encompassings:
       [
         { id: autoencoders, weight: 0.01 },
-        { id: dot-product, weight: 0.11 },
-        { id: classification-softmax, weight: 0.21 },
-        { id: images-as-tensors, weight: 0.0 },
-        { id: vectors, weight: 0.04 },
+        { id: dot-product, weight: 0.05 },
+        { id: classification-softmax, weight: 0.17 },
+        { id: vectors, weight: 0.03 },
       ]
     status: authored
   - id: vaes
@@ -429,11 +440,11 @@ concepts:
       ]
     encompassings:
       [
-        { id: autoencoders, weight: 0.01 },
-        { id: maximum-likelihood, weight: 0.02 },
-        { id: information-theory, weight: 0.02 },
-        { id: gaussian-distribution, weight: 0.03 },
-        { id: probability-basics, weight: 0.04 },
+        { id: autoencoders, weight: 0.02 },
+        { id: maximum-likelihood, weight: 0.01 },
+        { id: information-theory, weight: 0.05 },
+        { id: gaussian-distribution, weight: 0.09 },
+        { id: probability-basics, weight: 0.06 },
       ]
     status: authored
   - id: gans
@@ -447,11 +458,11 @@ concepts:
     prereqs: [{ id: mlp-forward-pass }, { id: logistic-regression }, { id: backpropagation }]
     encompassings:
       [
-        { id: mlp-forward-pass, weight: 0.04 },
-        { id: logistic-regression, weight: 0.15 },
-        { id: backpropagation, weight: 0.06 },
-        { id: derivatives, weight: 0.00 },
-        { id: probability-basics, weight: 0.00 },
+        { id: mlp-forward-pass, weight: 0.06 },
+        { id: logistic-regression, weight: 0.12 },
+        { id: backpropagation, weight: 0.05 },
+        { id: derivatives, weight: 0.03 },
+        { id: probability-basics, weight: 0.05 },
         { id: gradient-descent, weight: 0.02 },
       ]
     objectives:
@@ -469,14 +480,18 @@ concepts:
     est_minutes: 35
     goal_weight: 2
     dimensions: [conceptual, math, implementation]
-    prereqs: [{ id: vaes }, { id: gaussian-distribution }]
+    prereqs:
+      [
+        { id: gaussian-distribution },
+        { id: vectors },
+        { id: loss-functions },
+        { id: vaes, strength: soft },
+      ]
     encompassings:
       [
-        { id: vaes, weight: 0 },
-        { id: gaussian-distribution, weight: 0.04 },
-        { id: vectors, weight: 0.09 },
-        { id: probability-basics, weight: 0 },
-        { id: maximum-likelihood, weight: 0.02 },
+        { id: gaussian-distribution, weight: 0.08 },
+        { id: vectors, weight: 0.06 },
+        { id: loss-functions, weight: 0.02 },
       ]
     objectives:
       [

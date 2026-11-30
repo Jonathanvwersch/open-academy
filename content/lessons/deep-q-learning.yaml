@@ -7,8 +7,10 @@ recap:
     text: "Q-learning estimates $Q(s,a)$ as the return after taking action $a$ in state $s$ and acting as well as possible. Use the observed reward plus the discounted best next-state value as the target. A terminal move uses only its reward."
   - concept: exploration
     text: "Epsilon-greedy picks an action at random with probability $\\varepsilon$ and otherwise picks the action with the highest Q-value."
+  - concept: gradient-descent
+    text: "Adjust the network weights in the direction that reduces the loss. The learning rate controls how far each update moves."
   - concept: pytorch-basics
-    text: "A linear layer gives each output its own weights and bias. A training step measures a loss, computes its gradient and updates the parameters."
+    text: "In PyTorch, a linear layer uses the same learned weights and biases for every example it processes."
 where_this_fits: |
   ### What is deep Q-learning?
 
@@ -303,7 +305,7 @@ knowledge_points:
       - dqnt-copy-rarely
       - dqnt-drone-values
   - id: dqn-training-loop
-    key_prereqs: [q-learning, pytorch-basics, exploration]
+    key_prereqs: [q-learning, exploration]
     title: "Put the whole training loop together"
     tldr: |
       - Pick a move, store it and train on a random handful of stored moves.

@@ -1336,7 +1336,7 @@ exercises:
     knowledge_point: "tts-hyperparameters"
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Which quantity does gradient descent learn from the training examples?"
+    prompt: "Which quantity does the model learn from the training examples during fitting?"
     options:
       - id: "a"
         text: "The learning rate"
@@ -1350,7 +1350,7 @@ exercises:
         text: "The weight on an input"
         correct: true
         feedback: "Weights are parameters adjusted during training."
-    solution: "Gradient descent learns weights and bias. Hyperparameters are settings chosen outside that fitting process."
+    solution: "Fitting learns weights and bias. Hyperparameters are settings chosen outside that fitting process."
   - id: "ttsp-recall-hyperparameters-contrast2"
     dimension: "conceptual"
     type: "mc"

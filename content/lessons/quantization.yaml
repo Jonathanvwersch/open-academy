@@ -219,7 +219,7 @@ knowledge_points:
       - qzp-outlier-effect
       - qzp-code-bug
   - id: qz-formats
-    key_prereqs: [arithmetic-intensity, gpu-inference-basics, prefill-decode]
+    key_prereqs: [arithmetic-intensity, gpu-inference-basics]
     title: "Choose formats for weights and activations"
 
     tldr: |
@@ -342,7 +342,7 @@ knowledge_points:
       - qzp-calibration
       - qzp-weight-only-mistake
   - id: qz-quality
-    key_prereqs: [descriptive-statistics, autoregressive-lm, supervised-learning]
+    key_prereqs: [descriptive-statistics, supervised-learning]
     title: "Check whether the quantised model got worse"
 
     tldr: |

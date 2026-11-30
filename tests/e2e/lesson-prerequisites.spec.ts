@@ -118,30 +118,25 @@ test('course shows an unpassed quiz and locks a dependent lesson', async ({ page
   await markHardPrerequisiteAncestorsDone(
     db,
     userId,
-    ['linear-regression'],
-    ['supervised-learning', 'dot-product', 'matrices'],
+    ['normal-equations'],
+    ['linear-regression', 'supervised-learning'],
   );
-  await db.insert(lessonRuns).values([
-    { userId, conceptId: 'supervised-learning', status: 'quiz' },
-    {
-      userId,
-      conceptId: 'dot-product',
-      status: 'completed',
-      completedAt,
-      quizPassedAt: completedAt,
-    },
-    {
-      userId,
-      conceptId: 'matrices',
-      status: 'completed',
-      completedAt,
-      quizPassedAt: completedAt,
-    },
-  ]);
+  await db.insert(lessonRuns).values({ userId, conceptId: 'supervised-learning', status: 'quiz' });
 
   await page.goto('/courses/ml-foundations');
   await expect(page.getByText('Quiz not passed', { exact: true })).toBeVisible();
-  const lockedDependent = page.getByRole('link', { name: /1\.6 Linear regression/ });
+  const linearRegression = page.getByRole('link', { name: /1\.6 Linear regression/ });
+  await expect(linearRegression).not.toHaveClass(/opacity-60/);
+
+  await db.insert(lessonRuns).values({
+    userId,
+    conceptId: 'linear-regression',
+    status: 'completed',
+    completedAt,
+    quizPassedAt: completedAt,
+  });
+  await page.reload();
+  const lockedDependent = page.getByRole('link', { name: /Closed-form least squares/ });
   await expect(lockedDependent).toHaveClass(/opacity-60/);
   await expect(lockedDependent).toContainText('Pass the Supervised learning setup quiz first');
   await page.screenshot({

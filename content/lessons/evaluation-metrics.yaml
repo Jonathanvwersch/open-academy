@@ -2,6 +2,8 @@ concept: evaluation-metrics
 version: 1
 objective: "**Goal:** compute precision and recall from a confusion matrix and choose scores that reveal the mistakes a task cares about."
 recap:
+  - concept: loss-functions
+    text: "Mean absolute error averages the sizes of prediction errors. Mean squared error averages their squares, giving larger mistakes more influence."
   - concept: train-test-split
     text: "A test set estimates performance on new examples because none of its examples helped fit or choose the model. An evaluation metric is the score we calculate on those examples."
 where_this_fits: |

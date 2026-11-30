@@ -15,7 +15,7 @@ where_this_fits: |
   Suppose you want to predict the next word in a message. The most recent word may give you very little to go on. An RNN can hold information from earlier words in its state, so the next prediction can draw on what the network has read so far.
 knowledge_points:
   - id: rnns-state
-    key_prereqs: [mlp-forward-pass]
+    key_prereqs: [mlp-forward-pass, activation-functions]
     title: Carry information from earlier inputs
     tldr: |
       - Each position uses its own input and the previous state.
@@ -101,7 +101,7 @@ knowledge_points:
         rnn-state-read,
       ]
   - id: rnns-backward
-    key_prereqs: [mlp-forward-pass, backpropagation]
+    key_prereqs: [mlp-forward-pass, backpropagation, activation-functions]
     title: Work backward through the sequence
     tldr: |
       - The loss slope at a later state can flow back to an earlier state.

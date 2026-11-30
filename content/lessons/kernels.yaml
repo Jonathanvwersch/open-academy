@@ -3,6 +3,8 @@ version: 1
 objective: |
   **Goal:** use kernels to compute feature dot products, score a new input and rule out an invalid kernel.
 recap:
+  - concept: matrices
+    text: To multiply a matrix by a vector, take the dot product of each matrix row with that vector.
   - concept: svm
     text: A linear support vector machine adds up weighted feature values and a bias. Its score changes sign across the decision boundary.
 where_this_fits: |
@@ -96,11 +98,11 @@ knowledge_points:
 
       $$k(x,z)=\exp\!\bigl(-\gamma\|x-z\|^2\bigr).$$
 
-      Here $x$ and $z$ are input vectors and $\|x-z\|^2$ is their squared straight-line distance. Subtract matching entries, square the differences and add them. With a single entry, there's just one squared difference. The function $\exp(t)$ means $e^t$. The parameter $\gamma$ is a positive number we choose. It controls how quickly the value falls from $1$ toward $0$ as the distance grows.
+      The squared distance $\|x-z\|^2$ adds the squared differences of matching entries in $x$ and $z$. Here $\exp(t)=e^t$, with $e\approx2.718$. The positive setting $\gamma$ controls how fast the comparison falls from $1$ toward $0$.
 
       This formula equals an inner product in a feature space with infinitely many coordinates. Think of multiplying the first matching pair, then the next, and so on. As we add more terms, the total approaches the value given by the distance formula.
 
-      Choose $\gamma=\ln 2$ so we can use powers of $2$. Write $s$ for the distance and use the power rule $e^{ab}=(e^a)^b$.
+      The natural logarithm $\ln 2$ is the exponent that gives $2$ when you raise $e$ to it. Choose $\gamma=\ln 2$ so we can use powers of $2$. Write $s$ for the distance and use the power rule $e^{ab}=(e^a)^b$.
 
       $$\exp(-(\ln 2)s^2)=(\exp(\ln 2))^{-s^2}=2^{-s^2}.$$
 
