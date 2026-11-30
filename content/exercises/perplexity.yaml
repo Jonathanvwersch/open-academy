@@ -62,8 +62,8 @@ exercises:
     est_minutes: 1
     prompt: An issue-tracker model records losses of $\ln {{=a}}$ and $\ln {{=b}}$ nats for two scored tokens. What is its perplexity on these tokens? Give two decimal places and round only at the end.
     params: { a: { min: 3, max: 5 }, b: { min: 7, max: 9 } }
-    answer_expr: sqrt(a*b)
-    tolerance: { abs: 0.005 }
+    answer_expr: round(sqrt(a*b), 2)
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer_expr: (log(a)+log(b))/2,
@@ -91,7 +91,7 @@ exercises:
       | `two files` | $1/2$ | $1/2$ | $0$ |
       | `two failed` | $1/4$ | $1/4$ | $1/2$ |
     answer: 4
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: Use $1/8$ for `files` after `two` and $1/2$ for `saved` after `two files`. Their product is $1/16$, so the perplexity is $\sqrt{16}=4$.
   - id: ppl-score-product
     dimension: math
@@ -101,7 +101,7 @@ exercises:
     est_minutes: 2
     prompt: A language model assigns a three-token continuation probability $1/125$ given its starting text. What is the perplexity on the continuation?
     answer: 5
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: Take the reciprocal of the continuation's probability and then the cube root for the three scored tokens. This gives $125^{1/3}=5$.
   - id: ppl-score-zero
     dimension: conceptual
@@ -137,7 +137,7 @@ exercises:
     est_minutes: 2
     prompt: A support-chat model assigns its three true next tokens probabilities $1/2$, $1/16$ and $1/2$. What is the mean cross-entropy loss in bits?
     answer: 2
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: The losses are $-\log_2(1/2)=1$, $-\log_2(1/16)=4$ and $-\log_2(1/2)=1$ bits. Their mean is $(1+4+1)/3=2$ bits.
   - id: ppl-eval-basics
     dimension: conceptual
@@ -256,8 +256,8 @@ exercises:
       | B | $1/4$ | $1/{{=b}}$ |
     params: { a: { min: 4, max: 10 }, b: { min: 2, max: 5 } }
     constraints: ["a != 2*b", "min(2*a,4*b) != 16", "min(2*a,4*b) != b^2"]
-    answer_expr: sqrt(min(2*a,4*b))
-    tolerance: { abs: 0.005 }
+    answer_expr: round(sqrt(min(2*a,4*b)), 2)
+    tolerance: { abs: 0 }
     solution: The continuation probabilities are $1/{{=2*a}}$ for A and $1/{{=4*b}}$ for B. Taking the square root of each reciprocal gives the lower perplexity of ${{=round(sqrt(min(2*a,4*b)),2)}}$.
   - id: ppl-eval-task
     dimension: conceptual
@@ -284,7 +284,7 @@ exercises:
           correct: false,
           feedback: On the same text the two scores rank the models in the same order. Neither measures their answers.,
         }
-    solution: Lower perplexity measures better next-token prediction on the manuals. To find out whether that helps answer questions, evaluate the answers directly.
+    solution: Lower perplexity means the manuals’ observed tokens got a higher geometric mean probability under the same scoring setup. To find out whether that helps answer questions, evaluate the answers directly.
   - id: ppl-review-repeated
     dimension: math
     type: numeric
@@ -293,7 +293,7 @@ exercises:
     est_minutes: 1
     prompt: Given starting text, a model scores a four-token error message that follows it. The model gives each true next token probability $1/3$ using the text before it. What is its perplexity on the four scored tokens?
     answer: 3
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: The message has probability $(1/3)^4$. The fourth root of its reciprocal is $3$.
   - id: ppl-review-nats
     dimension: math
@@ -303,7 +303,7 @@ exercises:
     est_minutes: 1
     prompt: A language model scores two tokens of an API response. Its losses are $\ln 3$ and $\ln 12$ nats. What is its perplexity on the two tokens?
     answer: 6
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: The mean loss is $(\ln 3+\ln 12)/2=\ln 36/2$. Exponentiating gives $\sqrt{36}=6$.
   - id: ppl-review-length
     dimension: math
@@ -313,7 +313,7 @@ exercises:
     est_minutes: 2
     prompt: A model gives an observed two-token continuation probability $1/25$ given its starting text. It gives an observed four-token continuation probability $1/81$ given different starting text. What is the lower of the two per-token perplexities?
     answer: 3
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: The two-token response has perplexity $\sqrt{25}=5$. The four-token response has perplexity $81^{1/4}=3$, which is smaller even though the raw probability is lower.
   - id: ppl-review-overlap
     dimension: conceptual
@@ -417,7 +417,7 @@ exercises:
     est_minutes: 0.5
     prompt: A model's mean cross-entropy over the scored tokens is $l$ nats. Write the perplexity in terms of $l$. Type `exp(...)` for the natural exponential.
     answer: exp(l)
-    variables: { l: [0.2, 3] }
+    variables: { l: { values: [0, 0.05, 0.5, 1.25, 3, 4, 8] } }
     solution: Raise $e$ to the mean loss in nats, giving $e^l$.
   - id: ppl-recall-eval-say
     dimension: conceptual

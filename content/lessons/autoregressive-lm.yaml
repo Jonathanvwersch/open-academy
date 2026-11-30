@@ -4,7 +4,7 @@ objective: |
   **Goal:** explain how a language model predicts the next token, how one sentence becomes many training examples with teacher forcing, and how the model writes new text by choosing one token at a time.
 recap:
   - concept: causal-masking
-    text: "A causal mask makes the vector at each position depend only on the tokens up to it."
+    text: "When initial vectors use only their own tokens and every attention layer is causal, each position depends only on tokens up to it."
   - concept: transformer-block
     text: "The transformer blocks give a final vector for each input position. The output layer turns that vector into one score per vocabulary entry."
   - concept: classification-softmax
@@ -14,7 +14,7 @@ where_this_fits: |
 
   An autoregressive language model writes text one token at a time. It gives a probability to every token it knows for what comes next, picks one, adds it to the text and goes again.
 
-  Why is it useful? Any ordinary text can train it, with no labels written by people, because each word after the first is the right answer for the words before it. Once trained, the same model can write new text, for example by finishing a sentence we start.
+  Why is it useful? Ordinary text already contains the answers. Each token after the first is the target for the tokens before it. Once trained, the same model can write new text, for example by finishing a sentence we start.
 
 knowledge_points:
   - id: alm-next-token
@@ -29,7 +29,7 @@ knowledge_points:
 
       Let's use the sentence "the cat sat on the mat". To keep the numbers small, we'll treat each word as one token, so the vocabulary is just the five words the, cat, sat, on and mat (the appears twice in the sentence), and its size is $N=5$. So here "word" and "token" mean the same thing. Real models use tens of thousands to a few hundred thousand smaller tokens, often parts of words.
 
-      A transformer turns each token into a vector, and because of the causal mask, the vector at position $t$ has seen only the tokens $x_1,\dots,x_t$, where $x_t$ is the token at position $t$. These input tokens up to and including position $t$ are the **prefix** for that prediction. The output layer multiplies that vector by a weight matrix to give each of the $N$ tokens a score. Softmax turns those $N$ scores into next-token probabilities. Suppose that after "the cat" the output layer gives a score of $1$ for sat and $0$ for each of the other four words. The blue bars show the probabilities this gives.
+      A causal Transformer starts from one vector per token and masks every layer. The vector at position $t$ can then use only the tokens $x_1,\dots,x_t$, where $x_t$ is the token at position $t$. These input tokens up to and including position $t$ are the **prefix** for that prediction. The output layer multiplies that vector by a weight matrix to give each of the $N$ tokens a score. Softmax turns those $N$ scores into next-token probabilities. Suppose that after "the cat" the output layer gives a score of $1$ for sat and $0$ for each of the other four words. The blue bars show the probabilities this gives.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" aria-label="The prefix the cat goes into the model, which gives a probability for each of the five words that could come next. The blue bars are 0.15 for the, 0.15 for cat, 0.40 for sat, 0.15 for on and 0.15 for mat, which add up to 1">
@@ -143,11 +143,11 @@ knowledge_points:
       </svg>
       ```
 
-      The picture shows how we set this up. The input is the sentence without its last token, $x_1,\dots,x_{T-1}$, along the top. The targets are the same sentence shifted left by one, $x_2,\dots,x_T$, along the bottom. The output at position $t$ is scored against $x_{t+1}$. Each arrow shows only which target a position is scored against. The vector at that position has also seen every word to its left.
+      The picture shows how we set this up. Here the targets are inside the sentence, with no extra start or end tokens. The input is the sentence without its last token, $x_1,\dots,x_{T-1}$, along the top. The targets are the same sentence shifted left by one, $x_2,\dots,x_T$, along the bottom. The output at position $t$ is scored against $x_{t+1}$. Each arrow shows only which target a position is scored against. The vector at that position has also seen every word to its left.
 
       ### All the predictions in one run
 
-      With the causal mask, position $t$ sees only $x_1,\dots,x_t$. One run can therefore make all $T-1$ predictions at once, each from its own prefix. Without the mask, position $t$ could read the answer $x_{t+1}$. We'd have to give unmasked attention each prefix separately to keep its next token hidden.
+      Each initial vector uses only its own token, and every layer uses the causal mask. So position $t$ sees only $x_1,\dots,x_t$. One run can therefore make all $T-1$ predictions at once, each from its own prefix. Without the mask, position $t$ could read the answer $x_{t+1}$. We'd have to give unmasked attention each prefix separately to keep its next token hidden.
 
       Each prediction is scored with cross-entropy, minus the log of the probability given to the true next token. The sentence's loss is the average over the positions:
 
@@ -282,7 +282,7 @@ knowledge_points:
 
       The text is now "the cat sat on the". Sampling picks this pair of words with chance $0.5\times0.6=0.3$, so other tries would often write something else.
 
-      Here are both draws in Python. `probs2` holds the new probabilities after "the cat sat on". `def` defines a function called `sample`, and `zip` pairs each word with its probability. The function walks along the words, adding each probability to `total` with `+=`, and returns the first word whose stretch ends above `u`. The function's last line, `return words[-1]`, returns the last word in the list, since `-1` counts from the end. It's a safety net, because sums of decimals on a computer can come out a hair below 1. In real use, `random.random()` in Python's `random` module draws `u` uniformly from 0 up to 1.
+      Here are both draws in Python. `probs2` holds the new probabilities after "the cat sat on". `def` defines a function called `sample`, and `zip` pairs each word with its probability. The function walks along the words, adding each probability to `total` with `+=`, and returns the first word whose stretch ends above `u`. The function's last line, `return words[-1]`, returns the last word in the list, since `-1` counts from the end. Floating-point sums can shift interval boundaries a little. If the total falls just short of 1, the last line also ensures the function returns a token. In real use, `random.random()` in Python's `random` module draws `u` uniformly from 0 up to 1.
 
       ```python
       words = ["the", "cat", "sat", "on", "mat"]
@@ -315,7 +315,7 @@ final: alm-explain-final
 summary: |
   - An autoregressive language model gives, at every position, a next-token distribution $p(x_{t+1}\mid x_1,\dots,x_t)$: a softmax over one score for each token in the vocabulary.
   - Multiplying next-token probabilities one after another gives the chance of several words in a row after a start, such as $p(\text{cat sat}\mid\text{the})=p(\text{cat}\mid\text{the})\times p(\text{sat}\mid\text{the cat})$.
-  - A sentence of $T$ tokens gives $T-1$ training examples: the input is $x_1,\dots,x_{T-1}$ and the targets are the same tokens shifted left by one. With a causal mask and teacher forcing, one run scores them all, and the loss is the average of $-\ln$ of each true next token's probability.
+  - With targets only inside a $T$-token sentence and no extra boundary tokens, there are $T-1$ targets. The input is $x_1,\dots,x_{T-1}$ and the targets are the same tokens shifted left by one. With a causal mask and teacher forcing, one run scores them all, and the loss is the average of $-\ln$ of each true next token's probability.
   - In the one-token decoding loop, the model predicts, chooses a token by greedy decoding or sampling, and adds that token to the input for the next run. Its own mistakes become part of that input.
 
   **Next:** The next lesson uses the probabilities of observed next tokens to measure how well a model predicts unseen text.

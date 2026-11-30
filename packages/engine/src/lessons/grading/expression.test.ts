@@ -184,6 +184,32 @@ test('samples discrete expression variables from their listed values', () => {
   ).toMatchObject({ status: 'graded', correct: 0 });
 });
 
+test('checks range boundaries and each listed value even if random draws miss them', () => {
+  const boundaryExercise: ExpressionExercise = {
+    ...exercise,
+    answer: 'k*x',
+    variables: { k: { values: [1, 2, 3, 4] }, x: [0.005, 0.495] },
+  };
+  const options = { random: () => 0.5 };
+
+  expect(gradeExpression(boundaryExercise, 'xk', options)).toMatchObject({
+    status: 'graded',
+    correct: 1,
+  });
+  expect(gradeExpression(boundaryExercise, 'k*x+max(0,x-.45)', options)).toMatchObject({
+    status: 'graded',
+    correct: 0,
+  });
+  expect(gradeExpression(boundaryExercise, 'k*x+max(0,k-3)', options)).toMatchObject({
+    status: 'graded',
+    correct: 0,
+  });
+  expect(gradeExpression(boundaryExercise, 'k*x+max(0,1-abs(k-2))', options)).toMatchObject({
+    status: 'graded',
+    correct: 0,
+  });
+});
+
 test('grades log2 of a reciprocal as equivalent to a natural-log ratio', () => {
   const logarithmExercise: ExpressionExercise = {
     ...exercise,

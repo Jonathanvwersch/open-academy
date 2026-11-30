@@ -64,8 +64,8 @@ exercises:
     params:
       a: { min: 3, max: 4 }
       b: { min: 3, max: 4 }
-    answer_expr: a / (a + b)
-    tolerance: { abs: 0.005 }
+    answer_expr: round(a / (a + b), 2)
+    tolerance: { abs: 0 }
     solution: "Divide A's probability by the sum of the two kept probabilities. The factors of ten cancel, giving ${{= a }}/({{= a }}+{{= b }})$."
   - id: moe-route-all
     type: mc
@@ -105,7 +105,7 @@ exercises:
       v: { min: 4, max: 8, step: 2 }
     constraints: ["u != v"]
     answer_expr: (u + 3*v) / 4
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     solution: 'Multiply the matching first entries by their weights and add. This gives $({{= u }}+3\times{{= v }})/4$; the second entries do not enter this coordinate.'
   - id: moe-count-basics
     type: mc
@@ -287,7 +287,7 @@ exercises:
     params:
       a: { min: 6, max: 9 }
     answer_expr: a/5
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     solution: 'All tokens choose expert 1, so $f=(1,0)$. The penalty is twice the mean probability for expert 1, giving $2\times{{= a }}/10$.'
   - id: moe-balance-near-uniform
     type: mc
@@ -414,7 +414,7 @@ exercises:
     est_minutes: 0.5
     prompt: "Top-2 routing selects experts 1 and 2 with router probabilities $p_1$ and $p_2$. Write the rescaled routing weight $g_1$ for expert 1. Type `p1` and `p2`."
     answer: "p1/(p1+p2)"
-    variables: { "p1": [0.05, 0.45], "p2": [0.05, 0.45] }
+    variables: { "p1": [0.005, 0.495], "p2": [0.005, 0.495] }
     solution: "Divide $p_1$ by $p_1+p_2$ so the two routing weights add to one."
   - id: "moe-recall-count-say"
     dimension: "conceptual"
@@ -467,10 +467,10 @@ exercises:
     answer: "k*C+n*d"
     variables:
       {
-        "n": { "values": [4, 8, 16] },
+        "n": { "values": [4, 5, 8, 9, 16] },
         "C": { "values": [20, 60, 100] },
         "d": { "values": [2, 4, 8] },
-        "k": { "values": [1, 2, 3] },
+        "k": { "values": [1, 2, 3, 4] },
       }
     solution: "Count $kC$ parameters in the selected experts and $nd$ weights in the router."
   - id: "moe-recall-balance-say"
@@ -522,7 +522,7 @@ exercises:
     est_minutes: 0.5
     prompt: "A router selects one of two experts per token. Expert 1 gets fraction $f_1$ of the batch and its mean router probability before selection is $P_1$. Write the auxiliary load-balancing loss using the convention that scales the sum by the number of experts. Use no additional coefficient. Type `f1` and `P1`."
     answer: "2*(f1*P1+(1-f1)*(1-P1))"
-    variables: { f1: [0.2, 0.8], P1: [0.41, 0.59] }
+    variables: { f1: { values: [0.25, 0.4, 0.5, 0.6, 0.75] }, P1: [0.38, 0.62] }
     solution: "For two experts, multiply the sum of the two fraction-probability products by 2."
   - id: moe-route-excluded-weight
     dimension: math

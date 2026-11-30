@@ -54,7 +54,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: In the worked example, why does step 3 divide each $e$-power by the total $6.718$?
+    prompt: In the worked example, why does step 3 divide each exponentiated score by the total, approximately $6.718$?
     options:
       - id: a
         text: So that the five probabilities add up to 1 and can be read as chances.
@@ -71,11 +71,11 @@ exercises:
         category: math_error
         feedback: "Each of them has $e^0=1$, so each gets $1/6.718\\approx0.15$, which is above 0."
       - id: d
-        text: So that the result can be multiplied by $p(\text{cat}\mid\text{the})$ in step 4.
+        text: So that doubling every score leaves all five probabilities unchanged.
         correct: false
         category: incorrect_reasoning
-        feedback: The division is what makes softmax outputs probabilities; step 4 uses one of them afterwards.
-    solution: Dividing each $e$-power by their total gives each word its share, so the five probabilities are positive and add up to 1.
+        feedback: Doubling the scores changes their gaps. Softmax then gives the highest-scoring word a larger share.
+    solution: Dividing each exponentiated score by the total gives each word its share, so the five probabilities are positive and add up to 1.
   - id: alm-next-count
     dimension: math
     type: numeric
@@ -85,7 +85,7 @@ exercises:
     prompt: A model's vocabulary has $N=5$ tokens. After some prefix, all five next-token scores are equal. What probability does softmax give each token?
     answer: 0.2
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
       - answer: 1
         category: math_error
@@ -130,8 +130,8 @@ exercises:
     prompt: "A word-level model has a vocabulary of 5 words. After some prefix its next-word score for sat is {{=z}} and the other four scores are 0. Use a calculator to find the probability of sat, to 2 decimal places."
     params:
       z: { min: 1.5, max: 4, step: 0.5 }
-    answer_expr: exp(z)/(exp(z)+4)
-    tolerance: { abs: 0.005 }
+    answer_expr: round(exp(z)/(exp(z)+4), 2)
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: z/(z+4)
         category: math_error
@@ -151,7 +151,7 @@ exercises:
       a: { min: 2, max: 9 }
       b: { min: 2, max: 9 }
     answer_expr: a*b/100
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: (a+b)/10
         category: math_error
@@ -170,7 +170,7 @@ exercises:
       "the"?
     answer: 0.1
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
       - answer: 0.2
         category: math_error
@@ -188,7 +188,7 @@ exercises:
     prompt: An email subject completer uses a vocabulary of $N=1000$ tokens and runs over a 4-token subject prefix, predicting the next token at every position. How many probabilities does it produce in total?
     answer: 4000
     tolerance:
-      abs: 0.5
+      abs: 0
     common_wrong:
       - answer: 1000
         category: incorrect_reasoning
@@ -232,7 +232,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: In the worked example, why does adding the three losses give $-\ln(0.5\times0.4046\times0.5)$?
+    prompt: In the worked example, why is the sum of the three losses approximately $-\ln(0.5\times0.4046\times0.5)$?
     options:
       - id: a
         text: The log of a product is the sum of the logs, and the product is the chance of "cat sat on" after "the".
@@ -264,7 +264,7 @@ exercises:
     params:
       T: { min: 5, max: 40 }
     answer_expr: T - 1
-    tolerance: { abs: 0.5 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: T
         category: incorrect_reasoning
@@ -309,8 +309,8 @@ exercises:
       k1: { min: 1, max: 9 }
       k2: { min: 1, max: 9 }
       k3: { min: 1, max: 9 }
-    answer_expr: -(log(k1/10)+log(k2/10)+log(k3/10))/3
-    tolerance: { abs: 0.005000000001 }
+    answer_expr: round(-(log(k1/10)+log(k2/10)+log(k3/10))/3, 2)
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: -(log(k1/10)+log(k2/10)+log(k3/10))
         category: math_error
@@ -346,7 +346,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: Removing the mask lets positions see more, including later tokens.
-    solution: Without the mask, position $t$ could look at $x_{t+1}$, its own target, so predicting it would be copying, and the model would learn nothing useful for writing.
+    solution: Without the mask, position $t$ could look at $x_{t+1}$, its own target, so it could learn to copy the answer instead of predicting from the prefix.
   - id: alm-tf-code
     dimension: implementation
     type: code_read
@@ -369,9 +369,9 @@ exercises:
     difficulty: 3
     est_minutes: 3
     prompt: A model trains on a 6-token sentence. It gives the true next token probability $0.9$ at four of the five positions and $0.1$ at the remaining one. Use a calculator to find the average natural-log cross-entropy loss, to 2 decimal places.
-    answer: 0.5448
+    answer: 0.54
     tolerance:
-      abs: 0.005
+      abs: 0
     common_wrong:
       - answer: 2.724
         category: math_error
@@ -389,7 +389,7 @@ exercises:
     prompt: "A training batch holds 8 independent support replies, each exactly 101 tokens long. Only tokens within the same reply are used as next-token targets, with no additional targets. How many next-token predictions are scored in the batch?"
     answer: 800
     tolerance:
-      abs: 0.5
+      abs: 0
     common_wrong:
       - answer: 808
         category: incorrect_reasoning
@@ -527,7 +527,7 @@ exercises:
       a: { min: 1, max: 9 }
       b: { min: 1, max: 9 }
     answer_expr: a*b/100
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: (a+b)/10
         category: math_error
@@ -621,7 +621,7 @@ exercises:
     prompt: "A story generator receives a 5-token prompt. It samples tokens autoregressively until the prompt and continuation total 12 tokens, then stops without a separate end token. Starting with the computation on the prompt, how many next-token forward computations does it need?"
     answer: 7
     tolerance:
-      abs: 0.5
+      abs: 0
     common_wrong:
       - answer: 12
         category: incorrect_reasoning
@@ -638,7 +638,7 @@ exercises:
     est_minutes: 2
     prompt: "A model samples one token for a music track. Tokens for drum sounds occupy $0.1\\le u<0.4$ and $0.7\\le u<0.9$ on the sampling line. The model draws $u$ uniformly from $[0,1)$. What is the probability of picking a drum sound? Give a decimal."
     answer: 0.5
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 0.8
         category: incorrect_reasoning
@@ -718,7 +718,11 @@ exercises:
     est_minutes: 0.5
     prompt: "Let $a=p(\\text{cat}\\mid\\text{the})$ and $b=p(\\text{sat}\\mid\\text{the cat})$. Write $p(\\text{cat sat}\\mid\\text{the})$."
     answer: "a*b"
-    variables: { "a": [0.05, 0.95], "b": [0.05, 0.95] }
+    variables:
+      {
+        "a": { "values": [0, 0.01, 0.15, 0.5, 0.95, 0.99, 1] },
+        "b": { "values": [0, 0.01, 0.15, 0.5, 0.95, 0.99, 1] },
+      }
     solution: "Multiply successive conditional probabilities: $p(\\text{cat sat}\\mid\\text{the})=ab$."
   - id: alm-recall-teacher-say
     dimension: conceptual
@@ -769,7 +773,11 @@ exercises:
     est_minutes: 0.5
     prompt: "A three-token training sentence supplies two next-token targets. Their true-token probabilities are $p$ and $q$. Write the sentence's mean cross-entropy loss. Type `ln(...)` for the natural logarithm."
     answer: "-(log(p)+log(q))/2"
-    variables: { "p": [0.05, 0.95], "q": [0.05, 0.95] }
+    variables:
+      {
+        "p": { "values": [0.01, 0.05, 0.25, 0.5, 0.9, 0.99, 1] },
+        "q": { "values": [0.01, 0.05, 0.25, 0.5, 0.9, 0.99, 1] },
+      }
     solution: "Average the two losses: $L=(-\\ln p-\\ln q)/2$."
   - id: alm-recall-sampling-say
     dimension: conceptual

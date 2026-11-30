@@ -233,15 +233,30 @@ function sampleValues(
   random: () => number,
 ): Sample[] | undefined {
   const samples: Sample[] = [];
-  for (let index = 0; index < 20; index += 1) {
-    const scope: Record<string, number> = {};
-    for (const [name, variable] of Object.entries(exercise.variables)) {
-      scope[name] = sampleVariable(variable, random);
-    }
+  const variables = Object.entries(exercise.variables);
+  const addSample = (scope: Record<string, number>) => {
     const keyValue = evaluate(expected, scope);
     if (keyValue !== undefined) {
       samples.push({ scope, keyValue });
     }
+  };
+
+  // Check ranges and listed values even when the random draws miss them.
+  const midpoint = Object.fromEntries(
+    variables.map(([name, variable]) => [name, sampleVariable(variable, () => 0.5)]),
+  );
+  for (const [name, variable] of variables) {
+    for (const value of Array.isArray(variable) ? variable : variable.values) {
+      addSample({ ...midpoint, [name]: value });
+    }
+  }
+
+  for (let index = 0; index < 20; index += 1) {
+    const scope: Record<string, number> = {};
+    for (const [name, variable] of variables) {
+      scope[name] = sampleVariable(variable, random);
+    }
+    addSample(scope);
   }
   return samples.length > 0 ? samples : undefined;
 }
