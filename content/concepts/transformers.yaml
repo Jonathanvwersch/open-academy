@@ -172,7 +172,7 @@ concepts:
       encompassings:
         [
           { id: transformer-block, weight: 0.01 },
-          { id: classification-softmax, weight: 0 },
+          { id: classification-softmax, weight: 0.02 },
           { id: matrices, weight: 0.12 },
           { id: mlp-forward-pass, weight: 0.02 },
           { id: vectors, weight: 0.06 },
@@ -382,7 +382,12 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, implementation, transfer],
       prereqs: [{ id: prompting }, { id: rl-verifiable-rewards }],
-      encompassings: [{ id: prompting, weight: 0 }, { id: rl-verifiable-rewards, weight: 0.08 }],
+      encompassings:
+        [
+          { id: prompting, weight: 0 },
+          { id: rl-verifiable-rewards, weight: 0.08 },
+          { id: probability-basics, weight: 0.02 },
+        ],
       objectives:
         [
           {

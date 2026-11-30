@@ -75,7 +75,7 @@ knowledge_points:
       - orl-target-code
       - orl-shift-states
   - id: orl-limit-actions
-    key_prereqs: [q-learning]
+    key_prereqs: [q-learning, imitation-learning]
     title: "Choose among replies we tried"
     tldr: |
       - Look up which actions appear at the state where you need to choose.
@@ -142,7 +142,7 @@ knowledge_points:
       - orl-rare-choice
       - orl-cql-strategy
   - id: orl-reweight-log
-    key_prereqs: [q-learning]
+    key_prereqs: [policies-returns, probability-basics]
     title: "Estimate how a policy performs"
     tldr: |
       - To estimate a new policy's return, give more weight to choices it would make more often.

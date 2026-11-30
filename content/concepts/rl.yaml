@@ -143,12 +143,14 @@ concepts:
       est_minutes: 35,
       goal_weight: 2,
       dimensions: [conceptual],
-      prereqs: [{ id: policy-gradients }, { id: value-functions }],
+      prereqs: [{ id: policy-gradients }, { id: value-functions }, { id: actor-critic }],
       encompassings:
         [
           { id: policy-gradients, weight: 0.14 },
           { id: value-functions, weight: 0.13 },
           { id: policies-returns, weight: 0.07 },
+          { id: actor-critic, weight: 0.08 },
+          { id: monte-carlo-td, weight: 0.05 },
         ],
       objectives: [{ text: "Explain what PPO's clipping prevents", dimension: conceptual }],
       projects: [rl-sim],
@@ -309,7 +311,7 @@ concepts:
       encompassings:
         [
           { id: policy-gradients, weight: 0.10 },
-          { id: monte-carlo-td, weight: 0.14 },
+          { id: monte-carlo-td, weight: 0.15 },
           { id: value-functions, weight: 0.10 },
         ],
       objectives:
@@ -402,8 +404,13 @@ concepts:
       est_minutes: 30,
       goal_weight: 2,
       dimensions: [conceptual, math, implementation],
-      prereqs: [{ id: dynamic-programming }, { id: q-learning }],
-      encompassings: [{ id: dynamic-programming, weight: 0 }, { id: q-learning, weight: 0.16 }],
+      prereqs: [{ id: q-learning }, { id: dynamic-programming, strength: soft }],
+      encompassings:
+        [
+          { id: q-learning, weight: 0.16 },
+          { id: value-functions, weight: 0.03 },
+          { id: probability-basics, weight: 0.04 },
+        ],
       objectives:
         [
           {
@@ -502,7 +509,13 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, math, implementation],
       prereqs: [{ id: q-learning }, { id: imitation-learning }],
-      encompassings: [{ id: q-learning, weight: 0.12 }, { id: imitation-learning, weight: 0.01 }],
+      encompassings:
+        [
+          { id: q-learning, weight: 0.12 },
+          { id: imitation-learning, weight: 0.01 },
+          { id: policies-returns, weight: 0.04 },
+          { id: probability-basics, weight: 0.05 },
+        ],
       objectives:
         [
           {

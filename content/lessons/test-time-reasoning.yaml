@@ -144,7 +144,7 @@ knowledge_points:
       - ttr-vote-normalize
       - ttr-vote-tie
   - id: ttr-spend-a-budget
-    key_prereqs: [rl-verifiable-rewards]
+    key_prereqs: [rl-verifiable-rewards, probability-basics]
     title: Split a token budget across attempts
     tldr: |
       - A generation budget limits how many new tokens we can use.

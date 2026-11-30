@@ -15,7 +15,7 @@ where_this_fits: |
   REINFORCE waits for the rewards through the end of an episode. In one-step actor–critic, we use the reward plus the discounted prediction for the next state to estimate how the action went. We subtract the starting state's prediction, which is what the policy expected before choosing. This lets both the actor and critic learn after a single action.
 knowledge_points:
   - id: ac-one-step
-    key_prereqs: [value-functions]
+    key_prereqs: [monte-carlo-td, value-functions]
     title: Judge a choice after one step
     tldr: |
       - Add the reward just earned to the discounted predicted value of where the action led.
@@ -143,7 +143,7 @@ knowledge_points:
       - ac-policy-negative-slope
       - ac-policy-transfer
   - id: ac-value-update
-    key_prereqs: [policy-gradients]
+    key_prereqs: [monte-carlo-td, policy-gradients]
     title: Train the critic too
     tldr: |
       - The critic moves the starting state's prediction toward the one-step return.
