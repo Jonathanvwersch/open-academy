@@ -24,11 +24,11 @@ knowledge_points:
     explain: |
       ### Full fine-tuning trains the base weights
 
-      In a model, each layer multiplies the vector coming in, $x$, by several weight matrices. We'll follow one of them, $W$. When full fine-tuning trains $W$, it can end up as a new matrix, and we can write it as the old one plus a change, $W+\Delta W$. The symbol $\Delta$, the Greek capital delta, means "change in", so $\Delta W$ is a matrix with the same shape as $W$ that says how far each entry moved.
+      We'll follow one weight matrix $W$ that multiplies an input vector $x$. When full fine-tuning trains $W$, it can end up as a new matrix, and we can write it as the old one plus a change, $W+\Delta W$. The symbol $\Delta$, the Greek capital delta, means "change in", so $\Delta W$ is a matrix with the same shape as $W$ that says how far each entry moved.
 
       ### Keep W and learn only the change
 
-      LoRA's first move is to stop changing $W$ itself. **Freezing** a weight means leaving it out of training, so gradient descent never updates it. We freeze $W$ and keep the change $\Delta W$ as a separate matrix, the only thing training updates. This step saves nothing yet. It sets up the change that the next step describes with far fewer numbers. The layer then works out both products and adds them, where $h$ is the result for this matrix:
+      LoRA's first move is to stop changing $W$ itself. **Freezing** a weight means leaving it out of training, so gradient descent never updates it. We freeze $W$ and learn the separate change $\Delta W$. Training updates two smaller matrices whose product gives that change. The next step shows how they fit together. The layer then works out both products and adds them, where $h$ is the result for this matrix:
 
       $$h=Wx+\Delta W x$$
 
@@ -82,7 +82,7 @@ knowledge_points:
       4. **Check against one combined matrix.** Adding the matrices entry by entry first should give the same output.
          $$(W+\Delta W)x=\begin{pmatrix}1&1&1\\1&1&1\end{pmatrix}x=(3,3)$$
 
-      Both ways give $(3,3)$, so keeping the change in its own matrix leaves the layer's output the same, while training moves only the entries of $\Delta W$.
+      Both ways give $(3,3)$, so keeping the change in its own matrix leaves the layer's output the same. During training, only the two smaller matrices change.
     problems:
       - lora-frozen-change-basics
       - lorp-frozen-self-explain
@@ -133,7 +133,7 @@ knowledge_points:
 
       The original formula multiplies $BA$ by $\alpha/r$, with fixed $\alpha$. Here we use a scale of $1$.
 
-      The inner sizes are both $r$, so $BA$ is $d\times k$, the shape of $W$. The **rank** of a matrix is the smallest number of column-times-row tables that add up to it, so $BA$ has rank at most $r$, and the chosen $r$ is called the LoRA rank. Here $d$ and $k$ are just the two sizes of one weight matrix.
+      The inner sizes are both $r$, so $BA$ is $d\times k$, the shape of $W$. Every column of $BA$ is a combination of the $r$ columns of $B$. The **rank**, the number of independent columns, is therefore at most $r$. We call the chosen $r$ the LoRA rank. Here $d$ and $k$ are just the two sizes of one weight matrix.
 
       ### Never building the grid
 
@@ -200,7 +200,7 @@ knowledge_points:
 
       The singular value decomposition (SVD) shows that any matrix can be written as a sum of column-times-row tables, each scaled by a number called a singular value. Keeping the few tables with the largest singular values gives a close low-rank approximation when the ones left out are small. So if the change that fine-tuning needs is mostly a few large tables, a rank-$r$ change $BA$ can match it closely. That was the LoRA authors' hypothesis. When adapting GPT-3 to turn questions into database queries on WikiSQL, changing the query and value matrices gave $73.4\%$ accuracy on held-out examples at rank $1$ and $73.5\%$ at rank $64$ (Table 6). Adapting only the query matrices benefited more from increasing the rank.
 
-      When the needed change is far from low rank, a small $r$ falls short, so people raise $r$ or put LoRA on more matrices.
+      When a small rank gives poor results, try a larger $r$ or adapt more matrices and compare the results under the same conditions.
     worked: |
       Let's count what LoRA trains in a whole model. Suppose the model has 32 layers, and in each one we put LoRA on two of its $4096\times4096$ weight matrices, with rank $r=8$. (In a transformer, these are two of the matrices used by attention, often called $W_Q$ and $W_V$. For counting, only their shape matters.) Suppose the model has 7 billion weights in all.
 

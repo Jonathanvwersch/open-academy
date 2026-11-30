@@ -452,7 +452,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A dense 2-million-parameter language model uses a pipeline of three stages. Each equal-size microbatch takes about 12 billion floating-point operations for the forward and backward work summed across all stages. The whole batch has 4,000 training tokens. The schedule runs all forward work before all backward work. Assume equal stage times within each pass, no transfer time and no deliberate delays. What percentage of the time in the schedule is one stage idle? Round to two decimal places and omit the percent sign.
+    prompt: A dense 2-million-parameter language model uses a pipeline of three stages. Each equal-size microbatch takes about 12 billion floating-point operations for the forward and backward work summed across all stages. The whole batch has 4,000 training tokens. Use the dense-model estimate of six operations per parameter per token. The schedule runs all forward work before all backward work. Assume equal stage times within each pass, no transfer time and no deliberate delays. What percentage of the time in the schedule is one stage idle? Round to two decimal places and omit the percent sign.
     answer: 33.33
     tolerance:
       abs: 0.000001
@@ -624,12 +624,8 @@ exercises:
     knowledge_point: dt-memory
     answer: N*b
     variables:
-      N:
-        - 3
-        - 100
-      b:
-        - 4
-        - 24
+      N: { values: [1, 2, 3, 4, 5, 6, 100] }
+      b: [4, 24]
     solution: Multiply the number of parameters by the bytes of state kept per parameter.
   - id: dt-data-say
     dimension: conceptual
@@ -740,12 +736,8 @@ exercises:
     knowledge_point: dt-shard
     answer: S/k
     variables:
-      S:
-        - 40
-        - 160
-      k:
-        - 2
-        - 8
+      S: { values: [120, 240, 360, 720] }
+      k: { values: [1, 2, 3, 4, 5, 6, 8] }
     solution: Stage 3 divides all the stored model state, so each worker keeps one share.
   - id: dt-model-say
     dimension: conceptual
@@ -798,10 +790,6 @@ exercises:
     knowledge_point: dt-model
     answer: (p-1)/(m+p-1)
     variables:
-      p:
-        - 1
-        - 8
-      m:
-        - 1
-        - 16
+      p: { values: [1, 2, 3, 4, 5, 8] }
+      m: { values: [1, 2, 3, 4, 7, 8, 16] }
     solution: One stage is busy for as many slots as there are microbatches and idle for one fewer slot than there are stages. Divide the idle slots by the total.

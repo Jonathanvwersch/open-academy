@@ -83,7 +83,7 @@ knowledge_points:
     title: Calculate the loss on responses
     tldr: |
       - Keep the prompt available so the model can use it to predict the answer.
-      - Count prediction losses only for the answer tokens, including the ending marker.
+      - Count losses for answer tokens. Our template includes the ending marker.
       - Averaging those selected losses focuses training on producing the response.
     explain: |
       ### Choose which prediction losses count
@@ -113,17 +113,17 @@ knowledge_points:
 
       $$\ell_{t+1}=-\ln p(x_{t+1}\mid x_1,\dots,x_t).$$
 
-      Set $m_{t+1}=1$ when the predicted token $x_{t+1}$ belongs to the response, and $0$ otherwise. Multiplying a loss by zero removes it from the sum. The $\sum$ signs add entries. Divide the selected losses' sum by their count to get the mean $L$:
+      Set $m_{t+1}=1$ when the predicted token $x_{t+1}$ belongs to the response, and $0$ otherwise. For finite losses, multiplying by zero removes a term from the sum. The code below selects the terms before computing the losses. The $\sum$ signs add entries. Average the selected losses to get $L$:
 
       $$L=\frac{\sum_{t=1}^{T-1}m_{t+1}\ell_{t+1}}{\sum_{t=1}^{T-1}m_{t+1}}.$$
 
-      Positions $1$ to $T-1$ predict tokens $2$ to $T$. Here $t=2$ predicts $x_3$, “sat”, so $m_3\ell_3$ counts. The last prompt position predicts the first response token. In the full chat format, select the ending marker too, so the model learns to stop.
+      Positions $1$ to $T-1$ predict tokens $2$ to $T$. Here $t=2$ predicts $x_3$, “sat”, so $m_3\ell_3$ counts. The last prompt position predicts the first response token. Our full chat format includes the ending marker as a response target. Scoring it teaches the model to predict that marker.
 
       ### Keep the prompt in the input
 
       The prompt stays in the input to help predict responses. The mask excludes the loss for predicting prompt tokens. Response predictions use weights that also process the prompt, so reducing response losses can update those weights. Be careful not to treat masking as deleting input or freezing weights.
 
-      Cutting a sequence too short can remove every response target. Reject examples with no selected targets because their mean would divide by zero.
+      Cutting a sequence too short can remove every response target. A sequence with zero selected targets has no mean loss. Skip it or report a data error before averaging.
     worked: |
       Let's compute response-only loss for the toy prompt “the cat” and response “sat on”. Here $T=4$, with $x_3$ being “sat” and $x_4$ being “on”. Suppose the model's next-token predictions after “the”, “the cat” and “the cat sat” assign probabilities $0.1$ to “cat”, $0.5$ to “sat” and $0.25$ to “on”, respectively. We include the prompt probability to see what the mask excludes. We will keep full precision while calculating and show results to two decimals.
 
@@ -174,6 +174,6 @@ summary: |
   - Supervised fine-tuning continues from pretrained weights and makes demonstrated responses to prompts more likely; the demonstrations can also teach errors.
   - A chat template marks message roles and response endings, and the model should receive its expected format both during training and when asked to answer.
   - Response-only loss averages $-\ln p(x_{t+1}\mid x_1,\dots,x_t)$ over response targets, including the first response token, while keeping prompt tokens available as context.
-  - Each mask entry selects the loss for predicting its corresponding token, and a training example with no selected targets must be rejected before taking the mean.
+  - Each mask entry selects the loss for predicting its corresponding token, and a sequence with no selected targets has no mean to compute.
 
   **Next:** Eigenvalues and the SVD show how a matrix can be approximated with fewer entries. That idea helps explain how LoRA fine-tunes a model.

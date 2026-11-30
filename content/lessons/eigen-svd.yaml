@@ -207,7 +207,7 @@ knowledge_points:
     explain: |
       ### Three moves for any matrix
 
-      The **singular value decomposition** (SVD) writes any matrix as three factors that reproduce its action: line up chosen input directions with the input axes, scale along the axes, then turn to the output directions. Each turn may include a mirror flip.
+      The **singular value decomposition** (SVD) writes a real matrix as three moves. Turn chosen input directions onto the axes, scale along the axes, then turn to the output directions. Each turn may include a mirror flip.
 
       This works even when the matrix has no real eigenvectors. Take
       $$B=\begin{bmatrix}4&-3\\6&8\end{bmatrix}.$$
@@ -253,7 +253,7 @@ knowledge_points:
 
       ### The singular value decomposition
 
-      For an $m$-row, $n$-column matrix $A$, the three factors are:
+      For a real $m$-row, $n$-column matrix $A$, write
       $$A=USV^\top$$
       $V$ and $U$ are square orthogonal matrices whose columns are the unit input directions $v_i$ and unit output directions $u_i$, respectively. Read from right to left:
 
@@ -261,7 +261,7 @@ knowledge_points:
       2. $S$ has the same shape as $A$. Its only possibly nonzero entries are at matching row and column indices. Each such entry $s_i$ scales coordinate $i$. Extra inputs are dropped; extra outputs are filled with zeros.
       3. $U$ points output coordinate $i$ along $u_i$, so $Av_i=s_i u_i$ for each matched pair.
 
-      The entries $s_i$ are the **singular values**, the nonnegative stretches in descending order.
+      The entries $s_i$ are the **singular values**, the nonnegative stretches in descending order. There are as many as the smaller of $m$ and $n$.
 
       ### Where the directions come from
 
@@ -272,7 +272,7 @@ knowledge_points:
       &=\lambda_j(v_i^\top v_j) &&\text{if }A^\top A v_j=\lambda_j v_j
       \end{aligned}
       $$
-      The symmetric matrix $A^\top A$ always has a full set of perpendicular unit eigenvectors; we'll use that fact without proof. Outputs of different chosen inputs have dot product zero. When $i=j$, the dot product gives the squared output length $\lambda_i$, so $s_i=\sqrt{\lambda_i}$.
+      The symmetric matrix $A^\top A$ always has a full set of perpendicular unit eigenvectors; we'll use that fact without proof. Outputs of different chosen inputs have dot product zero. When $i=j$, the dot product gives the squared output length $\lambda_i$, so $s_i=\sqrt{\lambda_i}$ for each matched direction.
 
       For $s_i>0$, divide $Av_i$ by $s_i$ to get $u_i$. Fill unused output directions with unit vectors at right angles to all the others. Their coordinates are zero after $S$, so those choices leave the output unchanged.
     worked: |
@@ -312,6 +312,10 @@ knowledge_points:
       Two perpendicular unit vectors in the plane are independent and span the plane, so every input is a sum of multiples of them. The dot products give the two coefficients: taking the dot product with either unit vector cancels the other term. For example, the coefficients of $(1,0)$ are $0.6$ and $-0.8$:
       $$0.6v_1-0.8v_2=0.6(0.6,0.8)-0.8(-0.8,0.6)=(1,0).$$
       Matrix multiplication distributes over the sum, so checking both directions checks every input.
+
+      This also explains the farthest and nearest outputs for any real $2\times2$ matrix. Write a unit input as $c_1v_1+c_2v_2$. Since the directions are perpendicular, $c_1^2+c_2^2=1$. The squared output length is
+      $$s_1^2c_1^2+s_2^2c_2^2.$$
+      This is an average of the squared stretches with weights $c_1^2$ and $c_2^2$. It is largest along $v_1$ and smallest along $v_2$, giving lengths $s_1$ and $s_2$.
     problems:
       - eig-svd-three-moves-basics
       - eigp-svd-self-explain
