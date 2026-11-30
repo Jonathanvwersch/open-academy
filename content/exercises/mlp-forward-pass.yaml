@@ -16,7 +16,7 @@ exercises:
         }
       - {
           id: b,
-          text: "It forms a weighted score for each neuron, then applies that neuron's activation.",
+          text: "It computes one weighted score per neuron, then applies the chosen activation if there is one.",
           correct: true,
           feedback: "Each neuron has its own weighted score, which its activation transforms before the next layer.",
         }
@@ -118,7 +118,7 @@ exercises:
     est_minutes: 2
     prompt: "`Linear(inputs, outputs)` takes the input count first and the output count second. How many learnable parameters does `Linear(100, 32) → ReLU → Linear(32, 10)` have (weights and biases)?"
     answer: 3562
-    tolerance: { abs: 0.5 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 3520,
@@ -165,7 +165,7 @@ exercises:
     est_minutes: 2
     prompt: "A fully connected layer has 512 inputs and 2,048 output neurons, each with its own bias. How many adjustable weights and biases does it have in total?"
     answer: 1050624
-    tolerance: { abs: 0.5 }
+    tolerance: { abs: 0 }
     common_wrong:
       - { answer: 1048576, category: incomplete_explanation, feedback: "Add the 2048 biases." }
     solution: "$512\\cdot2048 + 2048 = 1{,}050{,}624$."
@@ -327,7 +327,7 @@ exercises:
     options:
       - {
           id: a,
-          text: "Each row gives one neuron's weighted sum, so one product computes every score at once",
+          text: "One product gives every neuron's weighted sum, then one addition incorporates their biases",
           correct: true,
         }
       - {
@@ -390,7 +390,7 @@ exercises:
     options:
       - {
           id: a,
-          text: "Without it, the two layers would collapse into one weighted sum",
+          text: "Without it, the two layers would collapse into one weighted sum plus a bias",
           correct: true,
         }
       - {
@@ -407,7 +407,7 @@ exercises:
           category: misunderstood_definition,
           feedback: "That's the step rule. ReLU keeps positive scores as they are.",
         }
-    solution: "Two weighted sums plus biases in a row multiply out into one. A nonlinear activation between them stops that, so the second layer can build on bent, not straight, pieces."
+    solution: "Two weighted sums plus biases in a row multiply out into one. The activation lets the next layer combine pieces with different slopes."
   - id: mlpp-robot-layer
     dimension: transfer
     type: mc
@@ -457,7 +457,7 @@ exercises:
           text: "Compute $W_2 W_1 x$ first, then add both biases and apply the activation",
           correct: false,
           category: incorrect_reasoning,
-          feedback: "Multiplying $W_2 W_1$ first skips the activation in between, which is exactly what stops the two layers collapsing.",
+          feedback: "Multiplying $W_2W_1$ first skips the hidden activation and cannot in general reproduce its effect.",
         }
     solution: "Layer 1's scores $W_1 x + b_1$, then the activation gives $h$, then the output layer gives $\\hat y = W_2 h + b_2$."
   - id: mlpp-forward-template
@@ -562,7 +562,7 @@ exercises:
           text: "Removing the output sigmoid removes every nonlinearity in the network",
           correct: false,
           category: incorrect_reasoning,
-          feedback: "The hidden activation is still present. It prevents the two layers collapsing even when the output has no activation.",
+          feedback: "The hidden activation is still present and lets the network represent nonlinear functions even with an unchanged output score.",
         }
       - {
           id: d,
@@ -602,7 +602,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A sentiment model reads one feature, a document score $x$. Hidden neuron 1 has weight 2 and bias $-1$; hidden neuron 2 has weight $-1$ and bias 1; both use ReLU. The output has weights $(1, 2)$ and bias 0. What is the output when $x = 0.25$?"
+    prompt: "A sentiment model reads one feature, a document score $x$. Hidden neuron 1 has weight 2 and bias $-1$; hidden neuron 2 has weight $-1$ and bias 1; both use ReLU. The output uses weights $(1, 2)$ and bias 0 and leaves its score unchanged. What is the output when $x = 0.25$?"
     answer: 1.5
     tolerance: { abs: 0.001 }
     common_wrong:
@@ -703,7 +703,7 @@ exercises:
       din: { min: 2, max: 20 }
       dh: { min: 2, max: 16 }
       dout: { min: 2, max: 5 }
-    tolerance: { abs: 0.5 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer_expr: "din * dh + dh * dout",
@@ -758,7 +758,7 @@ exercises:
     est_minutes: 2
     prompt: "A batch of 8 images, each flattened to 784 numbers, goes through a hidden layer of 128 neurons, then an output layer of 10. How many numbers are in the hidden array $H$?"
     answer: 1024
-    tolerance: { abs: 0.5 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 128,
@@ -781,11 +781,11 @@ exercises:
     prompt:
       A layer has $d_\text{in}$ inputs per example and $d_\text{out}$ outputs. Its weight matrix $W$
       is $d_\text{out}\times d_\text{in}$ and the batch matrix $X$ is $B\times d_\text{in}$ for $B$
-      examples. Why do you compute $XW^\top$ rather than $XW$?
+      examples. Why does $XW^\top$ pair each example with the correct weights for every neuron, regardless of the entries of $W$?
     options:
       - {
           id: a,
-          text: "$W^\\top$ is $d_\\text{in} \\times d_\\text{out}$, so the inner sizes match",
+          text: "Each column of $W^\\top$ holds one neuron's weights in input order, for the dot product with an example row",
           correct: true,
         }
       - {
@@ -797,10 +797,10 @@ exercises:
         }
       - {
           id: c,
-          text: "It doesn't matter; $XW$ gives the same answer",
+          text: "$XW$ always gives the same answer",
           correct: false,
           category: incorrect_reasoning,
-          feedback: "$XW$ is $(B \\times d_\\text{in})(d_\\text{out} \\times d_\\text{in})$, so the inner sizes don't match unless they happen to be equal.",
+          feedback: "$XW$ is $(B \\times d_\\text{in})(d_\\text{out} \\times d_\\text{in})$, so the inner sizes match only when they are equal. Even then, the columns of $W$ can contain weights from different neurons.",
         }
     solution: "Examples are rows of $X$ and neurons are rows of $W$. Transposing $W$ turns its neurons into columns, so $(B \\times d_\\text{in})(d_\\text{in} \\times d_\\text{out})$ dots every example with every neuron, giving $B \\times d_\\text{out}$."
   - id: mlpp-robot-shapes
@@ -890,7 +890,7 @@ exercises:
           text: "The linear classifier has fewer parameters, so it needs more training steps to fit.",
           correct: false,
           category: incorrect_reasoning,
-          feedback: "Training it longer doesn't help. Its best possible boundary is still one straight line, which can't follow the moons.",
+          feedback: "Training can improve the choice of line. A single straight boundary still cannot follow the shapes of the moons.",
         }
       - {
           id: d,
@@ -950,7 +950,7 @@ exercises:
     prompt: "For one input vector $x$, a layer has weight matrix $W$, bias vector $b$ and activation $\\phi$. Fill in what goes inside the activation in $h=\\phi(\\underline{\\quad\\quad})$. Write it in terms of $W$, $x$ and $b$."
     accept:
       ["Wx+b", "W x + b", "W*x+b", "W @ x + b", "b+Wx", "b+W*x", "b + W @ x", "W·x+b", "b+W·x"]
-    regex: '^\s*(?:(?:(?:W\s*(?:(?:[*@·⋅×]|\\(?:cdot|times))\s*)?x|\(\s*W\s*(?:(?:[*@·⋅×]|\\(?:cdot|times))\s*)?x\s*\))\s*\+\s*b|b\s*\+\s*(?:W\s*(?:(?:[*@·⋅×]|\\(?:cdot|times))\s*)?x|\(\s*W\s*(?:(?:[*@·⋅×]|\\(?:cdot|times))\s*)?x\s*\)))|\(\s*(?:(?:W\s*(?:(?:[*@·⋅×]|\\(?:cdot|times))\s*)?x|\(\s*W\s*(?:(?:[*@·⋅×]|\\(?:cdot|times))\s*)?x\s*\))\s*\+\s*b|b\s*\+\s*(?:W\s*(?:(?:[*@·⋅×]|\\(?:cdot|times))\s*)?x|\(\s*W\s*(?:(?:[*@·⋅×]|\\(?:cdot|times))\s*)?x\s*\)))\s*\))\s*$'
+    regex: '^\s*(\$?)\s*(?:(?:(?:W\s*(?:(?:[*@·⋅×]|\\(?:cdot|times))\s*)?(?:x|\(\s*x\s*\))|\(\s*W\s*(?:(?:[*@·⋅×]|\\(?:cdot|times))\s*)?(?:x|\(\s*x\s*\))\s*\))\s*\+\s*(?:b|\(\s*b\s*\))|(?:b|\(\s*b\s*\))\s*\+\s*(?:W\s*(?:(?:[*@·⋅×]|\\(?:cdot|times))\s*)?(?:x|\(\s*x\s*\))|\(\s*W\s*(?:(?:[*@·⋅×]|\\(?:cdot|times))\s*)?(?:x|\(\s*x\s*\))\s*\)))|\(\s*(?:(?:W\s*(?:(?:[*@·⋅×]|\\(?:cdot|times))\s*)?(?:x|\(\s*x\s*\))|\(\s*W\s*(?:(?:[*@·⋅×]|\\(?:cdot|times))\s*)?(?:x|\(\s*x\s*\))\s*\))\s*\+\s*(?:b|\(\s*b\s*\))|(?:b|\(\s*b\s*\))\s*\+\s*(?:W\s*(?:(?:[*@·⋅×]|\\(?:cdot|times))\s*)?(?:x|\(\s*x\s*\))|\(\s*W\s*(?:(?:[*@·⋅×]|\\(?:cdot|times))\s*)?(?:x|\(\s*x\s*\))\s*\)))\s*\))\s*\1\s*[.]?\s*$'
     solution: "The activation acts on the score vector $Wx+b$, after the layer adds each neuron's bias."
   - id: mlp-recall-forward-say
     dimension: conceptual
@@ -1007,6 +1007,7 @@ exercises:
         "the hidden values",
         "the vector of hidden values",
         "hidden value vector",
+        "the hidden vector",
         "hidden layer output",
         "hidden layer outputs",
         "output of the hidden layer",
@@ -1017,7 +1018,7 @@ exercises:
         "ϕ(W1x+b1)",
         "φ(W1x+b1)",
       ]
-    regex: '^\s*(?:(?:the\s+)?(?:h|hidden\s+(?:values?|value\s+vector|activations?|outputs?)|(?:vector\s+of\s+)?hidden\s+(?:values?|activations?)|(?:hidden|first)[\s-]+layer(?:''s)?\s+(?:outputs?|activations?)|outputs?\s+of\s+(?:the\s+)?(?:hidden|first)\s+layer)|(?:\\?phi|\\varphi|[φϕ])\s*\(\s*(?:W\s*(?:_?\s*[1₁]|_\s*\{\s*1\s*\})\s*(?:(?:[*@·⋅×]|\\(?:cdot|times))\s*)?x\s*\+\s*b\s*(?:_?\s*[1₁]|_\s*\{\s*1\s*\})|b\s*(?:_?\s*[1₁]|_\s*\{\s*1\s*\})\s*\+\s*W\s*(?:_?\s*[1₁]|_\s*\{\s*1\s*\})\s*(?:(?:[*@·⋅×]|\\(?:cdot|times))\s*)?x)\s*\))\s*[.]?\s*$'
+    regex: '^\s*(\$?)\s*(?:(?:the\s+)?(?:h|hidden\s+(?:values?|value\s+vector|activations?|outputs?)|(?:vector\s+of\s+)?hidden\s+(?:values?|activations?)|(?:hidden|first)[\s-]+layer(?:''s)?\s+(?:outputs?|activations?)|outputs?\s+of\s+(?:the\s+)?(?:hidden|first)\s+layer)|(?:\\?phi|\\varphi|[φϕ])\s*\(\s*(?:W\s*(?:_?\s*[1₁]|_\s*\{\s*1\s*\})\s*(?:(?:[*@·⋅×]|\\(?:cdot|times))\s*)?(?:x|\(\s*x\s*\))\s*\+\s*(?:b|\(\s*b\s*\))\s*(?:_?\s*[1₁]|_\s*\{\s*1\s*\})|(?:b|\(\s*b\s*\))\s*(?:_?\s*[1₁]|_\s*\{\s*1\s*\})\s*\+\s*W\s*(?:_?\s*[1₁]|_\s*\{\s*1\s*\})\s*(?:(?:[*@·⋅×]|\\(?:cdot|times))\s*)?(?:x|\(\s*x\s*\)))\s*\))\s*\1\s*[.]?\s*$'
     solution: "The output layer reads $h$, the hidden layer's outputs, so $\\hat y=W_2h+b_2$."
   - id: mlp-recall-batch-say
     dimension: conceptual
@@ -1088,7 +1089,7 @@ exercises:
         "transposed W",
         "the transposed weight matrix",
       ]
-    regex: '^\s*(?:w\s*(?:[\u1d40\u22a4''\u2032]|\.\s*t|\^\s*(?:[\u22a4t]|\\top|\\(?:mathrm|text)\s*\{\s*t\s*\}|\{\s*(?:[\u22a4t]|\\top|\\(?:mathrm|text)\s*\{\s*t\s*\})\s*\}))|(?:np\s*\.\s*)?transpose\s*\(\s*w\s*\)|w\s*\.\s*transpose\s*\(\s*\)|(?:the\s+)?transpose\s+of\s+(?:w|(?:the\s+)?weights?\s+matrix(?:\s+w)?)|(?:the\s+)?transposed\s+(?:w|weights?\s+matrix(?:\s+w)?)|w\s+transpos(?:e|ed))\s*$'
+    regex: '^\s*(\$?)\s*(?:(?:w\s*(?:[\u1d40\u22a4''\u2032]|\.\s*t|\^\s*(?:[\u22a4t]|\\top|\\(?:mathrm|mathsf|text)\s*\{\s*t\s*\}|\{\s*(?:[\u22a4t]|\\top|\\(?:mathrm|mathsf|text)\s*\{\s*t\s*\})\s*\}))|(?:np\s*\.\s*)?transpose\s*\(\s*w\s*\)|w\s*\.\s*transpose\s*\(\s*\)|(?:the\s+)?transpose\s+of\s+(?:w|(?:the\s+)?weights?\s+matrix(?:\s+w)?)|(?:the\s+)?transposed\s+(?:w|weights?\s+matrix(?:\s+w)?)|w\s+transpos(?:e|ed))|\(\s*(?:w\s*(?:[\u1d40\u22a4''\u2032]|\.\s*t|\^\s*(?:[\u22a4t]|\\top|\\(?:mathrm|mathsf|text)\s*\{\s*t\s*\}|\{\s*(?:[\u22a4t]|\\top|\\(?:mathrm|mathsf|text)\s*\{\s*t\s*\})\s*\}))|(?:np\s*\.\s*)?transpose\s*\(\s*w\s*\)|w\s*\.\s*transpose\s*\(\s*\)|(?:the\s+)?transpose\s+of\s+(?:w|(?:the\s+)?weights?\s+matrix(?:\s+w)?)|(?:the\s+)?transposed\s+(?:w|weights?\s+matrix(?:\s+w)?)|w\s+transpos(?:e|ed))\s*\))\s*\1\s*[.]?\s*$'
     solution: "Use $W^\\top$. This puts one neuron's weights in each column, so an example row can multiply the matching input weights."
 
   - id: mlpp-batch-hidden-count

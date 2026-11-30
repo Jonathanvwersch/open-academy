@@ -4,7 +4,7 @@ objective: |
   **Goal:** compute a small neural network prediction layer by layer, track each array shape for a batch, and count the weights and biases.
 recap:
   - concept: activation-functions
-    text: "An activation transforms a weighted score. ReLU keeps positive scores and turns negative ones into zero. A nonlinear activation between weighted sums prevents them from collapsing into one weighted sum."
+    text: "An activation transforms a weighted score. ReLU keeps positive scores and turns negative ones into zero. A nonlinear activation between weighted sums lets the network represent functions beyond a single weighted sum plus bias."
   - concept: matrices
     text: "A matrix product pairs rows of the left matrix with columns of the right. The inner sizes must match. Transposing a matrix swaps its rows and columns."
 where_this_fits: |
@@ -95,7 +95,9 @@ knowledge_points:
     explain: |
       ### The outputs become the next inputs
 
-      The first layer gives two numbers. Feed them to one more neuron, with weights $(3,2)$ and bias $1$. This final layer, called the **output layer**, uses its score as the predicted price in thousands of pounds.
+      The first layer gives two numbers. Feed them to one more neuron, with weights $(3,2)$ and bias $1$. This final layer, called the **output layer**, uses its score as the predicted price in thousands of pounds. We'll use made-up weights to see the arithmetic.
+
+      A **multilayer perceptron (MLP)** stacks fully connected layers. Each neuron reads every output of the preceding layer and can use an activation such as ReLU in place of the original step. A **hidden layer** sits between the input and the output. Its outputs are the **hidden values**.
 
       Read the picture from top to bottom. The first layer turns $(2,1)$ into $(2,0)$ after ReLU. The output neuron reads those new values and produces $7$.
 
@@ -115,9 +117,7 @@ knowledge_points:
       </svg>
       ```
 
-      A **multilayer perceptron (MLP)** is a network of layers where each neuron reads every output of the preceding layer. A **hidden layer** sits between the input and the output. Its outputs, the **hidden values**, are computed inside the network rather than supplied as data or returned as the prediction.
-
-      A **forward pass** runs these layers in order. We write $\hat y$ for the prediction and $h$ for the hidden values. Subscripts identify the layer that owns each weight matrix and bias.
+      A **forward pass** runs these layers in order. Write $\hat y$ for the prediction, $h$ for the hidden values, and $\phi$ for the activation, here ReLU. Subscripts identify the layer that owns each weight matrix and bias.
 
       $$h=\phi(W_1x+b_1)$$
 
@@ -129,8 +129,8 @@ knowledge_points:
 
       $$
       \begin{aligned}
-      3(x_1+x_2-1)+2(-x_1+x_2)+1&=3x_1+3x_2-3-2x_1+2x_2+1 &&\text{expand both brackets}\\
-      &=x_1+5x_2-2 &&\text{collect matching terms}
+      3(x_1+x_2-1)+2(-x_1+x_2)+1&=3x_1+3x_2-3-2x_1+2x_2+1 &&\text{expand}\\
+      &=x_1+5x_2-2 &&\text{collect}
       \end{aligned}
       $$
 
@@ -216,13 +216,13 @@ knowledge_points:
 
       $$(B\times d_\text{in})(d_\text{in}\times d_\text{out})=B\times d_\text{out}.$$
 
-      Thus our two-layer batch calculation is
+      In the batch formulas, adding a bias means repeating its entries across examples. Add the hidden biases $(-1,0)$ to each row of hidden scores, and add $1$ to each output score. Then the batch calculation is
 
       $$H=\phi(XW_1^\top+b_1)$$
 
       $$\hat Y=HW_2^\top+b_2.$$
 
-      The matrix $H$ holds the first layer's outputs, with one row per example. The column $\hat Y$ holds one prediction per example. For each row of first-layer scores, add $-1$ to its first entry and $0$ to its second. Then apply ReLU to each score.
+      The matrix $H$ holds the first layer's outputs, with one row per example. The column $\hat Y$ holds one prediction per example.
 
       Be careful not to rely on compatible sizes alone to check the calculation. Without the transpose, our first row instead gives
 
@@ -269,7 +269,7 @@ knowledge_points:
       | $3$ | $3\times2$ | $3\times2$ | $3\times1$ | $9$ |
       | $32$ | $32\times2$ | $32\times2$ | $32\times1$ | $9$ |
 
-      The first prediction is still $7$: batching groups the calculations without changing them.
+      If the first input stays the same, its prediction stays $7$. Batching groups the calculations without changing them.
     problems:
       - mlp-shapes-basics
       - mlpp-shapes-why-column
@@ -281,7 +281,7 @@ knowledge_points:
       - mlpp-robot-shapes
 final: mlp-explain
 summary: |
-  - A layer computes one score per neuron and applies an activation to each: $h=\phi(Wx+b)$, with one row of weights and one bias per neuron.
+  - A layer first computes one score per neuron. It can apply an activation or use the scores directly: $h=\phi(Wx+b)$, with one row of weights and one bias per neuron.
   - A forward pass feeds each layer's outputs into the next layer; hidden values are the intermediate outputs before the final prediction.
   - With examples as rows, a layer computes $\phi(XW^\top+b)$ and changes shape from $B\times d_\text{in}$ to $B\times d_\text{out}$, keeping one row per example.
   - To count the parameters, count one weight per input for every neuron and one bias per neuron, then add the counts for all layers. For each layer that is $d_\text{out}d_\text{in}+d_\text{out}$ numbers, the same for any batch size.

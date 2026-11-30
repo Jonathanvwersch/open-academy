@@ -10,7 +10,7 @@ recap:
 where_this_fits: |
   ### What is a perceptron?
 
-  A perceptron is a simple artificial neuron that makes a yes-or-no decision. It adds a bias to a weighted sum of its inputs, just as linear regression does. Then it uses the score to decide between yes and no.
+  A perceptron is a simple artificial neuron that makes a yes-or-no decision. It adds a bias to a weighted sum of its inputs. Then it uses the score to decide between yes and no.
 
   Should we go and see a house that's for sale? We can use the house's measurements to give it a score, then let a perceptron say yes if the score clears a cutoff. Drawing the inputs that get a yes will show us a rule that takes more than one perceptron to follow.
 knowledge_points:
@@ -24,9 +24,9 @@ knowledge_points:
     explain: |
       ### From a score to a decision
 
-      In the linear regression lesson, a weighted sum plus a bias predicted a number. Now let's use the same kind of sum to decide something instead: should we visit a house?
+      A weighted sum plus a bias gives a number. We'll turn it into a decision about whether to visit a house.
 
-      Each house has two inputs: size $x_1$ in hundreds of square metres and distance $x_2$ from the station in kilometres. Size gets weight $2$ and distance gets weight $-1$, favouring big houses near the station. A bias of $-1$ sets the bar for a visit. This gives the **score**,
+      Each house has two inputs: size $x_1$ in hundreds of square metres and distance $x_2$ from the station in kilometres. Size gets weight $2$ and distance gets weight $-1$, favouring big houses near the station. A bias of $-1$ sets the bar for a visit. The **score** is the resulting number.
 
       $$z=2x_1-x_2-1.$$
 
@@ -67,7 +67,7 @@ knowledge_points:
 
       $$z=w\cdot x+b.$$
 
-      The step is written $\phi$ ("phi"). The brace lists its two cases, "$1$ if $z>0$, and $0$ otherwise",
+      The step is written $\phi$ ("phi"). The brace separates the positive case from all other scores.
 
       $$\phi(z)=\begin{cases}1&\text{if } z>0\\0&\text{otherwise.}\end{cases}$$
 
@@ -109,12 +109,12 @@ knowledge_points:
     title: "Find the line between yes and no"
     tldr: |
       - We can draw each house as a point on a map, using its two inputs.
-      - Points with a zero score form a straight line separating yes from no.
+      - With nonzero weights, points with a zero score form a straight line separating yes from no.
       - The weights set the line's direction. With the weights fixed, changing the bias slides the line.
     explain: |
       ### Every house on one map
 
-      Which houses get a yes? To see them all at once, let's draw a map with each house as a point, its size along the bottom and its distance from the station up the side.
+      Plot each house as a point, with size across and distance from the station up the side.
 
       The green dot is the 200 m² house 1 km away, which scored $2$, and the red dots are the two houses that got a no. The orange line joins every point that scores exactly $0$. Houses below and to the right of it score above $0$ and get a yes. Houses above and to the left get a no, and so do houses on the line itself.
 
@@ -153,16 +153,16 @@ knowledge_points:
 
       $$2x_1-x_2-1=0.$$
 
-      With two inputs, this equation is always a straight line whenever the weight vector is nonzero (at least one weight isn't $0$), because we can solve it for one input. If every weight is $0$, the score is constant and there is no separating boundary. With more inputs and a nonzero weight vector, the zero-score set is a flat surface called a **hyperplane**. The weights set the line's direction and can also change its position. With the weights fixed, changing the bias moves the line without turning it.
+      With two inputs, this equation is always a straight line whenever the weight vector is nonzero (at least one weight isn't $0$), because we can solve it for one input. If every weight is $0$, the score is constant and there is no separating boundary. With three inputs, nonzero weights give a plane. In higher dimensions this flat boundary is called a **hyperplane**. The weights set the line's direction and can also change its position. With the weights fixed, changing the bias moves the line without turning it.
 
       ### Which side says yes
 
-      The blue arrow shows the weight vector $w=(2,-1)$. Compare inputs $x$ and $x+d$, where $d=(d_1,d_2)$ is the change in size and distance. Their score difference is
+      The blue arrow shows the weight vector $w=(2,-1)$. Compare inputs $x$ and $x+d$, where $d=(d_1,d_2)$ is the change in size and distance. Write $z(x)$ for the score at input $x$. Subtract the old score from the new one.
       $$
       \begin{aligned}
       z(x+d)-z(x)&=2(x_1+d_1)-(x_2+d_2)-1-(2x_1-x_2-1) &&\text{subtract scores}\\
-      &=2d_1-d_2 &&\text{cancel shared terms}\\
-      &=w\cdot d &&\text{recognise the dot product}
+      &=2d_1-d_2 &&\text{cancel}\\
+      &=w\cdot d &&\text{dot product}
       \end{aligned}
       $$
       Along the line, the vector from $(0.5,0)$ to $(2,3)$ is $d=(1.5,3)$:
@@ -172,7 +172,7 @@ knowledge_points:
       w\cdot w&=2^2+(-1)^2=5 &&\text{score rises along the weights}
       \end{aligned}
       $$
-      The zero dot product makes $w$ perpendicular to the line; moving along $w$ leads into the yes side.
+      The zero dot product makes $w$ perpendicular to the line. Start on the line and move in the direction of $w$ to enter the yes side.
 
       ### Turning and sliding the line
 
@@ -215,7 +215,7 @@ knowledge_points:
     tldr: |
       - A perceptron can separate yes inputs from no inputs with one straight line.
       - XOR says yes when exactly one of the two inputs is yes, and those two cases sit on opposite corners.
-      - One line cannot separate those corners, so XOR needs several connected neurons.
+      - One perceptron cannot separate those corners from the other two. Several connected perceptrons can compute XOR.
     explain: |
       ### Houses described by yes or no
 
@@ -280,7 +280,7 @@ knowledge_points:
 
       ### Rules one line can split
 
-      A perceptron says yes on one side of a straight line, so it can follow a rule only if one line puts the yes corners on one side and the no corners on the other. A rule like that is called **linearly separable**.
+      A perceptron says yes on one side of a straight line, so it can follow a rule only if one line puts the yes corners on its positive side and the no corners on the line or its negative side. A rule like that is called **linearly separable**.
 
       AND and OR are both linearly separable. Give both inputs weight $1$ to count the yeses:
 
@@ -295,7 +295,7 @@ knowledge_points:
 
       XOR isn't linearly separable. Its yes corners, $(1,0)$ and $(0,1)$, are diagonally opposite, so any straight line with both of them on its yes side has a no corner there too. The worked example proves it.
 
-      Be careful not to think XOR just needs better weights. The trouble is the straight boundary, so we connect several perceptrons instead. In a **neural network**, some neurons' outputs are other neurons' inputs. XOR says yes exactly when OR and NAND both say yes. So we feed both inputs to an OR perceptron and a NAND perceptron, and a third perceptron computes AND of their two outputs. Here are the four corners:
+      Better weights cannot fix a straight boundary. In a **neural network**, some neurons' outputs are other neurons' inputs. XOR says yes when OR and NAND both say yes. A NAND perceptron uses weights $(-1,-1)$ and bias $1.5$. Only two ones make its score negative. Feed both inputs to an OR perceptron and this NAND perceptron. A third perceptron computes AND of their outputs.
 
       $$\begin{array}{c|c|c|c}x&\text{OR}&\text{NAND}&\text{AND of those}\\\hline(0,0)&0&1&0\\(1,0)&1&1&1\\(0,1)&1&1&1\\(1,1)&1&0&0\end{array}$$
     worked: |

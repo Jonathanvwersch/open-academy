@@ -105,9 +105,9 @@ exercises:
     role: check
     difficulty: 1
     est_minutes: 1
-    prompt: "Apply ReLU elementwise to $z = (-1.5, 0, 2)$. Answer as `(a, b, c)`."
+    prompt: "Apply ReLU elementwise to $z = (-1.5, 0, 2)$. Use decimal notation in `(a, b, c)` form."
     accept: ["(0,0,2)", "(0, 0, 2)", "0,0,2", "0, 0, 2", "[0,0,2]", "[0, 0, 2]"]
-    regex: '^\s*\(\s*[+-]?(?:0+(?:\.0*)?|\.0+)\s*,\s*[+-]?(?:0+(?:\.0*)?|\.0+)\s*,\s*\+?0*2(?:\.0*)?\s*\)\s*$'
+    regex: '^\s*\(\s*[+−-]?(?:0+(?:\.0*)?|\.0+)\s*,\s*[+−-]?(?:0+(?:\.0*)?|\.0+)\s*,\s*\+?0*2(?:\.0*)?\s*\)\s*$'
     solution: "$(0, 0, 2)$."
   - id: dx-dl-2
     dimension: conceptual
@@ -301,7 +301,7 @@ exercises:
       - {
           answer_expr: "c + e",
           category: math_error,
-          feedback: "The second rule multiplies all of $u$ by its slope, including the first intercept. Multiply $c$ by $d$ before adding $e$.",
+          feedback: "Substitute the first rule for $u$. The intercept is the first intercept $c$ multiplied by $d$, plus the second intercept $e$.",
         }
       - {
           answer_expr: "d * c",
@@ -512,7 +512,7 @@ exercises:
     hints:
       - "$\\sigma(z) = \\dfrac{1}{1 + e^{-z}}$. Work out $e^{-z}$ first (for $z = {{=z}}$ that's $e^{ {{=-z}} }$), add 1, then take 1 divided by the result."
     solution: |
-      $\sigma(z) = \dfrac{1}{1 + e^{-z}}$. Here $e^{-({{=z}})} \approx {{=round(exp(-z), 4)}}$, so $\sigma({{=z}}) = \dfrac{1}{1 + {{=round(exp(-z), 4)}}} \approx {{=round(1 / (1 + exp(-z)), 3)}}$.
+      $\sigma(z) = \dfrac{1}{1 + e^{-z}}$. Here $e^{-({{=z}})} \approx {{=round(exp(-z), 4)}}$, so $\sigma({{=z}}) \approx \dfrac{1}{1 + {{=round(exp(-z), 4)}}} \approx {{=round(1 / (1 + exp(-z)), 3)}}$.
 
       A positive score gives an output above 0.5 and a negative score gives one below 0.5.
     answer_expr: "1 / (1 + exp(-z))"
@@ -586,7 +586,7 @@ exercises:
           category: incomplete_explanation,
           feedback: "A zero slope gives no training signal from that path, even when the prediction is wrong.",
         }
-    solution: "At a small positive score, the sigmoid passes some of the loss slope back to the weight. The step has zero slope there and passes none back."
+    solution: "At a small positive score, the sigmoid has a nonzero slope, so a change to the score can reach the prediction through this activation. The step is flat there and blocks that path."
   - id: actp-tanh-range
     dimension: conceptual
     type: mc
@@ -672,10 +672,14 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A sigmoid neuron has score $z = 0$, where $\\sigma(0) = 0.5$. Its score rises by $0.2$. Using the sigmoid's slope at $z = 0$, estimate the new output."
+    prompt: "A sigmoid neuron has score $z = 0$, where $\\sigma(0) = 0.5$. Its score rises by $0.2$. Using the sigmoid's slope at $z = 0$, estimate the new output to four decimal places."
     answer: 0.55
-    tolerance: { abs: 0.002 }
+    tolerance: { abs: 0.00005 }
     common_wrong:
+      - answer: 0.5498
+        tolerance: { abs: 0.00005 }
+        category: misapplied_technique
+        feedback: "That is the direct sigmoid value to four decimal places. Use the starting slope times the score change for this estimate."
       - {
           answer: 0.7,
           tolerance: { abs: 0.002 },
@@ -689,7 +693,7 @@ exercises:
           feedback: "That's the change in output. Add it to the starting output of 0.5.",
         }
     hints: ["Change in output ≈ slope × change in score."]
-    solution: "The output changes by about $0.25 \\times 0.2 = 0.05$, so it's about $0.5 + 0.05 = 0.55$. (The exact value is $\\sigma(0.2) \\approx 0.550$.)"
+    solution: "The output changes by about $0.25 \\times 0.2 = 0.05$, so it's about $0.5 + 0.05 = 0.55$. The direct sigmoid calculation gives about $0.5498$; the slope estimate is $0.5500$."
   - id: actp-why-saturation
     dimension: conceptual
     type: mc

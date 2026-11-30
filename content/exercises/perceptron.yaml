@@ -126,7 +126,7 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: "Which inputs lie on the decision boundary of a perceptron with a nonzero weight vector?"
+    prompt: "Which inputs lie on the decision boundary of a perceptron with a nonzero weight vector and nonzero bias?"
     options:
       - {
           id: a,
@@ -194,7 +194,7 @@ exercises:
     est_minutes: 1
     prompt: "A perceptron computes score $z = w \\cdot x + b$ and applies the step rule: output $1$ if $z > 0$ and $0$ otherwise. With $w = (0.5, -1, 2)$ and $b = 0.5$, what is its output for $x = (2, 1, 0.5)$?"
     answer: 1
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 1.5,
@@ -211,7 +211,7 @@ exercises:
     est_minutes: 2
     prompt: "A perceptron computes score $z = w\\cdot x+b$ and applies the step rule: output $1$ if $z > 0$ and $0$ otherwise. With $w = (2, -1)$ and $b = 0.5$, what is its output for $x = (1, 3)$?"
     answer: 0
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: -0.5,
@@ -309,16 +309,16 @@ exercises:
         }
       - {
           id: r2,
-          criterion: "Explains that the boundary where the score is zero is a straight line, and XOR's yes corners (0,1) and (1,0) are diagonally opposite, so no single line separates them from (0,0) and (1,1)",
+          criterion: "Explains that with two inputs and a nonzero weight vector, the boundary where the score is zero is a straight line, and XOR's yes corners (0,1) and (1,0) are diagonally opposite, so no single line separates them from (0,0) and (1,1)",
           weight: 2,
           required: true,
         }
       - {
           id: r3,
-          criterion: "Mention that changing the bias slides the straight decision boundary.",
+          criterion: "Mention that changing the bias while keeping nonzero weights fixed slides the straight decision boundary.",
           weight: 1,
         }
-    exemplar: "A perceptron multiplies each input by its weight, adds the results and a bias to get a score, then outputs 1 if the score is above zero and 0 otherwise. The inputs that score exactly zero form a straight line (a hyperplane with more inputs), so the perceptron can only say yes on one side of a straight boundary; the weights set its direction and the bias slides it. XOR needs yes at (0,1) and (1,0) and no at (0,0) and (1,1). Those pairs are diagonally opposite corners of a square, so any straight line that puts both yes corners on one side also puts a no corner there."
+    exemplar: "A perceptron multiplies each input by its weight, adds the results and a bias to get a score, then outputs 1 if the score is above zero and 0 otherwise. With nonzero weights, the inputs that score exactly zero form a straight line (a hyperplane with more inputs), so the perceptron can only say yes on one side of a straight boundary; the weights set its direction and the bias slides it. XOR needs yes at (0,1) and (1,0) and no at (0,0) and (1,1). Those pairs are diagonally opposite corners of a square, so any straight line that puts both yes corners on one side also puts a no corner there."
   - id: percp-output
     dimension: math
     type: numeric
@@ -333,7 +333,7 @@ exercises:
       - "First compute the score $z = w_1 x_1 + w_2 x_2 + b$."
       - "Then apply the step rule to the score."
     answer: 1
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 0.5,
@@ -678,7 +678,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A buyer wants every house within 1 km of a park, in any direction. The inputs are a house's position east and north of the park, in km. Can one perceptron say yes to exactly those houses?"
+    prompt: "A buyer wants every house within 1 km of a park, in any direction. The inputs are a house's position east and north of the park, in km. The rule must work for every possible position, using only those two coordinates. Can one perceptron say yes exactly when the position is within 1 km?"
     options:
       - {
           id: a,
@@ -770,7 +770,7 @@ exercises:
       w2: { min: -2, max: 2, step: 0.5 }
       b: { min: -2, max: 1.5, step: 0.5 }
     constraints: ["b != 0", "w1 + b != 0", "w2 + b != 0", "w1 + w2 + b != 0", "w1 != 0", "w2 != 0"]
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
   - id: percp-or-bias
     dimension: math
     type: mc
@@ -813,7 +813,7 @@ exercises:
       whether the house has a garden and whether it is near the station. What does it output for input
       vector $x=(1,1)$, meaning yes to both?
     answer: 0
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: -0.5,
@@ -974,7 +974,7 @@ exercises:
     est_minutes: 0.5
     prompt: "A perceptron has inputs $x_1,x_2$, matching weights $w_1,w_2$ and bias $b$. On its decision boundary, what is $x_2$ in terms of $x_1,w_1,w_2,b$? Assume $w_2$ is nonzero. Type x1, w1 and w2 for the subscripts."
     answer: "-(w1*x1+b)/w2"
-    variables: { x1: [-4, 4], w1: [-3, 3], w2: [0.5, 4], b: [-2, 2] }
+    variables: { x1: [-4, 4], w1: [-3, 3], w2: { values: [-4, -2, -0.5, 0.5, 2, 4] }, b: [-2, 2] }
     solution: "Set the score to zero, then isolate $x_2$ to get $x_2=-(w_1x_1+b)/w_2$."
   - id: perc-recall-xor-say
     dimension: conceptual
@@ -1027,7 +1027,7 @@ exercises:
     knowledge_point: perc-and-or-xor
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Two perceptrons each read the same pair of binary inputs. One computes OR. A third perceptron takes the AND of their outputs to produce XOR. What rule does the second perceptron compute? Give its name or describe when it says yes."
+    prompt: "Two perceptrons each read the same pair of binary inputs. One computes OR. A third perceptron takes the AND of their outputs to produce XOR. What rule does the second perceptron compute? Give the gate's name."
     accept:
       [
         "NAND",
@@ -1048,11 +1048,15 @@ exercises:
         "It outputs 1 for every pair of inputs except (1, 1)",
         "It outputs 1 except when both inputs are 1",
         "It says yes if at least one input is 0",
+        "It says yes when at least one input is 0",
+        "It outputs 0 exactly when both inputs are 1",
+        "It outputs 1 whenever either input is zero",
+        "Yes for (0,0), (0,1) and (1,0), otherwise no",
         "It outputs 0 if both inputs are 1, and 1 otherwise",
         "1 - AND",
         "¬AND",
         "!(x1 && x2)",
         "¬(x₁ ∧ x₂)",
       ]
-    regex: '^\s*(?:(?:the\s+)?(?:n\s*[- ]?\s*and|(?:not|negated)\s*[- ]?\s*\(?\s*and\s*\)?)(?:\s+gate)?|(?:!|¬)\s*and|(?:not\s+both|(?:yes|1|one|true|it\s+says\s+yes)\s+(?:unless|except\s+when)\s+both)\s+(?:inputs\s+)?(?:are|equal|say)\s+(?:1|one|yes|true)|(?:at\s+least\s+one|one\s+or\s+both)(?:\s+inputs?)?\s+(?:is|are)\s+(?:0|zero|no|false)|(?:!|¬|not)\s*\(\s*(?:x\s*_?\s*[1₁]\s*(?:&&|∧|and)\s*x\s*_?\s*[2₂]|x\s*_?\s*[2₂]\s*(?:&&|∧|and)\s*x\s*_?\s*[1₁])\s*\))\s*[.!]?\s*$'
+    regex: '^\s*(?:(?:the\s+)?(?:n\s*[- ]?\s*and|(?:not|negated)\s*[- ]?\s*(?:and|\(\s*and\s*\)))(?:\s+gate)?|(?:!|¬)\s*and|(?:not\s+both|(?:yes|1|one|true|it\s+says\s+yes)\s+(?:unless|except\s+when)\s+both)\s+(?:inputs\s+)?(?:are|equal|say)\s+(?:1|one|yes|true)|(?:at\s+least\s+one|one\s+or\s+both)(?:\s+inputs?)?\s+(?:is|are)\s+(?:0|zero|no|false)|(?:!|¬|not)\s*\(\s*(?:x\s*_?\s*[1₁]\s*(?:&&|∧|and)\s*x\s*_?\s*[2₂]|x\s*_?\s*[2₂]\s*(?:&&|∧|and)\s*x\s*_?\s*[1₁])\s*\))\s*[.!]?\s*$'
     solution: "The second perceptron must say yes when exactly one input is on and no when both are on. OR already rules out two off inputs. The second perceptron has to say yes for two off inputs, since saying no there would make it compute XOR on its own. That gives NAND."
