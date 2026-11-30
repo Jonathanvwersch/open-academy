@@ -57,7 +57,7 @@ knowledge_points:
       - `reset()` starts a new episode and returns its first observation, here tile 1.
       - `step(action)` applies one move. It returns the new observation, reward, and whether the game's own ending was reached (`terminated`) or an outside cap stopped the run first (`truncated`).
 
-      In an MDP, use the current state and action to choose a next state and reward together. An **observation** is the part of the state the agent can see. Here it sees the tile number, the whole game state. Imagine instead a maze that stores the whole map but only shows the tiles next to the piece. Its observation would reveal only part of that state.
+      In an MDP, use the current state and action to choose a next state and reward together. An **observation** is the information the simulator reports about the state. In this level it reports the tile number, which determines the next tile and reward once we know the move. The cap also depends on the elapsed step count. In a maze it might show only the tiles next to the piece, so parts of the map remain hidden.
 
       ### When a move can fail
 
@@ -122,12 +122,12 @@ knowledge_points:
       Running an episode starts with a call to `reset()`. The policy picks an action using the first observation. The loop calls `step(action)`, adds the reward, and uses the new observation to pick again unless the episode ended.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" aria-label="Flowchart of the interaction loop. reset leads to the policy picking an action, which leads to step returning the next observation and reward. Then a check asks whether the episode has ended. If yes, the episode is over. If no, an arrow goes back to the policy picking the next action">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" aria-label="Flowchart of the interaction loop. reset leads to the policy picking an action, which leads to step returning the next observation, reward and ending flags. Then a check asks whether the episode has ended. If yes, the episode is over. If no, an arrow goes back to the policy picking the next action">
       <defs><marker id="sim2-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#737373"/></marker></defs>
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <rect x="20" y="40" width="130" height="44" rx="8" fill="#ffffff" stroke="#737373" stroke-width="1.5"/><text x="85" y="67" text-anchor="middle">reset()</text>
       <rect x="200" y="40" width="170" height="44" rx="8" fill="#ffffff" stroke="#737373" stroke-width="1.5"/><text x="285" y="67" text-anchor="middle">policy picks action</text>
-      <rect x="420" y="40" width="200" height="44" rx="8" fill="#ffffff" stroke="#737373" stroke-width="1.5"/><text x="520" y="67" text-anchor="middle">step: observation, reward</text>
+      <rect x="420" y="40" width="200" height="44" rx="8" fill="#ffffff" stroke="#737373" stroke-width="1.5"/><text x="520" y="58" text-anchor="middle">step: observation,</text><text x="520" y="75" text-anchor="middle">reward, ending flags</text>
       <rect x="420" y="150" width="200" height="44" rx="8" fill="#ffffff" stroke="#737373" stroke-width="1.5"/><text x="520" y="177" text-anchor="middle">episode ended?</text>
       <rect x="420" y="260" width="200" height="44" rx="8" fill="#ffffff" stroke="#737373" stroke-width="1.5"/><text x="520" y="287" text-anchor="middle">episode over</text>
       <path d="M150 62 H196" stroke="#737373" stroke-width="2" marker-end="url(#sim2-muted)"/>
@@ -150,7 +150,7 @@ knowledge_points:
       That gives two different endings, and step reports each one with its own **flag**, a value that is either true or false.
 
       - **terminated** is true when the task reaches a terminal state, such as the exit.
-      - **truncated** is true when the external cap stops the run before the character reaches a terminal state.
+      - In our level, **truncated** is true when the external cap stops the run before the character reaches a terminal state.
 
       Stop recording moves when either flag is true. They differ when training a value predictor. The reward on entry to the exit is the final reward, so there is nothing left to predict. If an outside cap stops you on tile 3, the exit reward is still ahead. Use the agent's current estimate of future rewards from tile 3, not the estimate from the restarted tile 1. Using a prediction for the part you haven't played is called **bootstrapping**.
 
@@ -288,7 +288,7 @@ knowledge_points:
 
       ### Finished copies restart on their own
 
-      A vectorised environment resets each finished copy alone and keeps stepping the others.
+      Each finished copy can reset on its own while the others keep stepping.
 
       In the picture, copy A reaches tile 4 on call 3 while copy B stays in its own episode.
     worked: |

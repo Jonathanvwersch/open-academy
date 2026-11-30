@@ -11,14 +11,14 @@ exercises:
       - id: a
         text: "It starts a new episode by setting the starting state and returning the first observation."
         correct: true
-        feedback: reset begins every episode from the start state.
+        feedback: A reset sets the simulator to an initial state and reports the first observation.
       - id: b
         text: It undoes the last action and returns the state from one step earlier.
         correct: false
         category: misunderstood_definition
         feedback: reset doesn't go back one step. It starts the whole episode again from the start state.
       - id: c
-        text: It applies the agent's action and returns the next state and the reward.
+        text: It applies the agent's action and returns the next observation and the reward.
         correct: false
         category: misunderstood_definition
         feedback: That is what step does. reset takes no action and starts a new episode.
@@ -98,11 +98,11 @@ exercises:
         step: 1
     answer_expr: goal - k - 2
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
       - answer_expr: goal - k - 1
         category: incorrect_reasoning
-        feedback: Count every move into the wall as a step with reward $-1$.
+        feedback: Count both right moves before the exit. Entering tile 2 and entering tile 3 each earn $-1$.
       - answer_expr: goal - k - 3
         category: math_error
         feedback: The move into tile 4 gives the goal reward and no step cost.
@@ -170,14 +170,14 @@ exercises:
         min: 0.5
         max: 0.9
         step: 0.1
-    answer_expr: 3 * (1 - p) * p^3
+    answer_expr: round(3 * (1 - p) * p^3, 3)
     tolerance:
-      abs: 0.000500000001
+      abs: 0
     common_wrong:
-      - answer_expr: (1 - p) * p^3
+      - answer_expr: round((1 - p) * p^3, 3)
         category: incorrect_reasoning
         feedback: The one slip can happen on attempt 1, 2 or 3, so there are 3 different ways.
-      - answer_expr: p^3
+      - answer_expr: round(p^3, 3)
         category: misunderstood_definition
         feedback: That is the chance the character reaches tile 4 on its third attempt, with no slips.
     solution: The character needs 3 successful moves. To reach tile 4 on attempt 4, one of the first 3 attempts must be a slip and attempt 4 must work. Each of the 3 orders has probability $(1-{{=p}})\times{{=p}}^3$. So the answer is $3\times{{=1-p}}\times{{=p}}^3={{=3*(1-p)*p^3}}$, which is ${{=round(3*(1-p)*p^3, 3)}}$ to 3 decimal places.
@@ -190,7 +190,7 @@ exercises:
     prompt: "Each episode covers exactly one written question. The agent submits a final answer, which earns a grade from 0 to 10. Which design for `reset` and `step` handles the question, grade and episode ending correctly?"
     options:
       - id: a
-        text: "`reset` returns a question. `step` returns the answer's grade and reports that the episode ended."
+        text: "`reset` returns a question. `step` reports the grade and the ending, and returns a final observation such as “answer submitted”."
         correct: true
         feedback: The question starts the episode. Submitting an answer is the action, so its grade is the reward from that step.
       - id: b
@@ -208,7 +208,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: The answer submission earns the grade and ends that episode, so step returns both results.
-    solution: reset returns a question. One call to step takes the agent's whole answer, returns its grade as the reward and ends the episode.
+    solution: reset returns a question. One call to step takes the agent's whole answer, returns the final observation and the grade as reward, and signals termination.
   - id: sim-loop-basics
     dimension: conceptual
     type: mc
@@ -314,6 +314,8 @@ exercises:
       - any((truncated, terminated))
       - any([terminated, truncated])
       - any([truncated, terminated])
+      - not (not terminated and not truncated)
+      - not (not truncated and not terminated)
     solution: Use `terminated or truncated`. The episode is over when either one is true. Checking only `terminated` loops forever when the agent never reaches a terminal state.
   - id: sim-limit-template
     dimension: implementation
@@ -337,7 +339,7 @@ exercises:
         step: 1
     answer_expr: "k + 3 <= n ? goal - k - 2 : -n"
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
       - answer_expr: "k + 3 <= n ? -n : goal - k - 2"
         category: incorrect_reasoning
@@ -517,7 +519,7 @@ exercises:
         step: 100
     answer_expr: n * c - 1
     tolerance:
-      abs: 0.5
+      abs: 0
     common_wrong:
       - answer_expr: n * c
         category: incorrect_reasoning
@@ -566,7 +568,7 @@ exercises:
       - n * m != 4
     answer_expr: n * m
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
       - answer_expr: n * (3 * m + 1) / 3
         category: math_error
@@ -726,14 +728,14 @@ exercises:
         min: 0.3
         max: 0.9
         step: 0.1
-    answer_expr: 19 * p - 10
+    answer_expr: (19 * round(10 * p) - 100) / 10
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
-      - answer_expr: 9 * p
+      - answer_expr: 9 * round(10 * p) / 10
         category: incorrect_reasoning
         feedback: A failed jump earns $-10$, so it counts too, with probability {{=1-p}}.
-      - answer_expr: 9 * p - 10
+      - answer_expr: (9 * round(10 * p) - 100) / 10
         category: math_error
         feedback: Weight the $-10$ by the chance of failure, {{=1-p}}, not by 1.
     solution: 'Weight each outcome by its probability: ${{=p}}\times9+{{=1-p}}\times(-10)={{=19*p-10}}$.'
@@ -1061,7 +1063,7 @@ exercises:
         weight: 1
         required: true
       - id: other
-        criterion: "Mention another response, such as matching known deployment settings or adapting with extra practice."
+        criterion: "Mention testing in a held-out setting to check whether the trained policy works there."
         weight: 1
     exemplar: "A train/test environment gap means the test conditions differ from training. Domain randomisation varies the simulator's settings at reset so the policy trains across a range of conditions."
   - id: sim-recall-to-real-contrast

@@ -11,7 +11,7 @@ where_this_fits: |
 
   LLM evaluation means checking how well a large language model answers the kinds of requests we care about, using clear rules for judging its answers. It helps us choose an assistant for a particular task.
 
-  We need fresh requests to check whether this training improved its answers. We'll score test questions and compare pairs of answers. Then we'll ask another language model to rate those answers and check its decisions. We'll report the questions used, the score and how the judging decisions were checked.
+  We need fresh requests to check whether fine-tuning improved a model's answers. We'll score test questions and compare pairs of answers. Then we'll ask another language model to rate those answers and check its decisions. We'll report the questions used, the score and how the judging decisions were checked.
 knowledge_points:
   - id: lev-clean-benchmarks
     key_prereqs: [train-test-split, evaluation-metrics]
@@ -142,7 +142,7 @@ knowledge_points:
     explain: |
       ### The judge may favour Left
 
-      An **LLM judge** is a language model asked to compare answers against written criteria, called a **rubric**. This helps us score many pairs, so we need to check its decisions. For our reading task, the rubric checks support from the supplied sentence, then instruction following, with ties allowed when answers are equally good.
+      An **LLM judge** is a language model asked to compare answers against written criteria, called a **rubric**. We can use it to score many pairs, and we need to check its decisions. For our reading task, the rubric checks support from the supplied sentence, then instruction following, with ties allowed when answers are equally good.
 
       Return to the prompt asking where the cat sat in "the cat sat on the mat". A says 'On the mat.' B says 'On the rug.' Hide the model names and label the displayed answers Left and Right. Compare these same answers twice, swapping their places the second time.
 
@@ -166,13 +166,13 @@ knowledge_points:
 
       ### Plan the comparison before seeing results
 
-      Choose prompts that resemble the requests your assistant will receive and keep the rubric fixed. Hide model names so the judge can't favour a model based on its label. Collect two answers per prompt and reuse them in both display orders. You can flip a coin to choose the initial order. Comparing the two verdicts helps reveal position bias. Send each order to the judge in a separate request with the prompt, rubric and displayed answers. An earlier verdict could influence the next one.
+      Choose prompts that resemble the requests your assistant will receive and keep the rubric fixed. Hide model names so the judge can't favour a model based on its label. Collect two answers per prompt and reuse them in both display orders. Comparing the two verdicts helps reveal position bias. Send each order to the judge in a separate request with the prompt, rubric and displayed answers. An earlier verdict could influence the next one.
 
       Translate each Left/Right vote into A or B using that display's positions. Keep both votes. Choose a human reviewer who understands the task, and decide a rule in advance. Here we keep a winner if both orders select that model, keep a tie if both say tie, and send disagreements to that reviewer. The reviewer applies the rubric to give one final decision. Until then, report the prompt as unresolved.
 
       ### Limitations
 
-      A judge may favour longer answers or familiar wording. Swapping can leave these preferences unchanged. Ask a human to check a sample, including pairs where the judge selected the same model in both orders. Report where the human disagrees with the judge. Be careful not to assume that swapping makes a judge correct.
+      A judge may favour longer answers even when they add little. [Zheng and colleagues](https://arxiv.org/abs/2306.05685) observed this preference as well as position bias. Swapping can leave length preferences unchanged, so have a human check a sample, including pairs where both orders agree. Report where the human disagrees with the judge.
     worked: |
       Let's apply the two-order rule to the cat question, with A answering 'On the mat.' and B answering 'On the rug.' The example judge picks Left in both presentations.
 

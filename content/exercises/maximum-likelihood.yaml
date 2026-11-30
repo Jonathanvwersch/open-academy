@@ -33,9 +33,9 @@ exercises:
     prompt: In the worked example for heads, heads, tails, why do we set the derivative $L'(p)$ to 0?
     options:
       - id: a
-        text: The slope is $0$ at the top of a smooth hill, so the best guess has $L'(p)=0$.
+        text: The slope is $0$ at a smooth peak between the endpoints, so we check where $L'(p)=0$.
         correct: true
-        feedback: The best guess is the top of the likelihood curve, where it is flat.
+        feedback: An interior peak has slope $0$. We compare that candidate with both endpoints.
       - id: b
         text: A slope of $0$ makes the likelihood itself $0$, which is the best possible score.
         correct: false
@@ -44,9 +44,7 @@ exercises:
         text: The derivative is the probability of a guess, so it must be $0$ for bad guesses.
         correct: false
         feedback: The derivative is the slope of the likelihood curve, not a probability.
-    solution:
-      We want the top of $L(p)$, and the slope is 0 there. Of the two points with zero slope,
-      $p=0$ has likelihood 0, so the top is $p=2/3$.
+    solution: The only interior point with zero slope is $p=2/3$. It has likelihood $4/27$, while both endpoints have likelihood $0$.
   - id: mle-sequence-template
     dimension: math
     type: numeric
@@ -54,17 +52,15 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 3
-    prompt: A bent coin lands heads with probability {{= k/10}}. Its independent flips come up
-      heads, tails, heads. What is the likelihood of the guess $p={{= k/10}}$ for these flips? Give
-      three decimal places.
+    prompt: A bent coin's independent flips come up heads, tails, heads. What is the likelihood if the guessed chance of heads is $p={{= k/10}}$? Round to three decimal places.
     params:
       k:
         min: 1
         max: 9
         step: 1
-    answer_expr: (k/10)^2*(1-k/10)
+    answer_expr: round((k/10)^2*(1-k/10), 3)
     tolerance:
-      abs: 0.0006
+      abs: 0.000000001
     solution:
       Independent chances multiply, so the likelihood is $p\times(1-p)\times p={{= k/10}}^2\times{{=
       1-k/10}}\approx{{= round((k/10)^2*(1-k/10)*1000)/1000}}$.
@@ -85,9 +81,9 @@ exercises:
         min: 1
         max: 4
         step: 1
-    answer_expr: h/(h+t)
+    answer_expr: round(h/(h+t), 2)
     tolerance:
-      abs: 0.005000000001
+      abs: 0.000000001
     solution: The maximum likelihood estimate of a coin's chance of heads is the fraction of heads,
       ${{= h}}/{{= h+t}}\approx{{= round(h/(h+t)*100)/100}}$.
   - id: mle-not-probability
@@ -121,9 +117,9 @@ exercises:
     est_minutes: 4
     prompt: >-
       Three independent flips of a bent coin give heads, tails, tails. Their likelihood for an unknown heads probability $p$ is $L(p)=p(1-p)^2$. Use its derivative to find the maximum likelihood estimate of $p$ to two decimal places.
-    answer: 0.3333
+    answer: 0.33
     tolerance:
-      abs: 0.006
+      abs: 0.000000001
     solution: Expand the likelihood as $p-2p^2+p^3$. Its derivative $(1-p)(1-3p)$ is positive
       before $p=1/3$ and negative from $1/3$ to $1$. Both endpoints have likelihood zero,
       so the maximum is at $p=1/3\approx0.33$.
@@ -236,9 +232,9 @@ exercises:
         min: 2
         max: 8
         step: 1
-    answer_expr: h*log(k/10)+(10-h)*log(1-k/10)
+    answer_expr: round(h*log(k/10)+(10-h)*log(1-k/10), 2)
     tolerance:
-      abs: 0.005000000001
+      abs: 0.000000001
     solution: Each head adds $\ln{{= k/10}}$ and each tail adds $\ln{{= 1-k/10}}$, so $\ln L={{=
       h}}\ln{{= k/10}}+{{= 10-h}}\ln{{= 1-k/10}}\approx{{= round((h*log(k/10)+(10-h)*log(1-k/10))*100)/100}}$.
   - id: mle-log-negative
@@ -254,7 +250,7 @@ exercises:
       - id: a
         text: A, because $-67.3$ is larger, so A's likelihood is larger.
         correct: true
-        feedback: Closer to zero means more likely, since the log always rises.
+        feedback: Of these two negative scores, the one closer to zero is larger and gives a higher likelihood.
       - id: b
         text: B, because $69.3$ is the bigger number when we ignore the signs.
         correct: false
@@ -264,8 +260,8 @@ exercises:
         correct: false
         feedback: Any probability below 1 has a negative log. Impossible data would have likelihood 0.
     solution:
-      Log-likelihoods are usually negative because probabilities are below 1. The larger one,
-      $-67.3$, belongs to the more likely guess.
+      Both guesses give probabilities below 1 and therefore negative log-likelihoods. A gives
+      the observed flips a higher probability because $-67.3>-69.3$.
   - id: mle-underflow
     dimension: conceptual
     type: mc
@@ -287,10 +283,10 @@ exercises:
       - id: c
         text: Likelihoods always shrink to $0$ with lots of data, so more data cannot help.
         correct: false
-        feedback: The products shrink, but their logs still rank the guesses, and more data ranks them more reliably.
+        feedback: The products can round to zero even when the guesses fit differently. Adding logs preserves their order.
     solution:
-      Multiplying 10,000 factors of 0.1 gives $10^{-10000}$, far below the smallest number a computer
-      stores. Summing logs, $10000\ln0.1\approx-23026$, avoids this.
+      Multiplying 10,000 factors of 0.1 gives $10^{-10000}$, far below the smallest positive value in the usual
+      64-bit floating-point format. Summing logs, $10000\ln0.1\approx-23026$, avoids this.
   - id: mle-log-ratio
     dimension: math
     type: numeric
@@ -298,9 +294,9 @@ exercises:
     difficulty: 3
     est_minutes: 3
     prompt: For the same readings, guess A has natural-log likelihood $-40.2$ and guess B has $-42.5$. What is the likelihood ratio of A to B? Give one decimal place.
-    answer: 9.974
+    answer: 10
     tolerance:
-      abs: 0.06
+      abs: 0.000000001
     solution: The gap $-40.2-(-42.5)=2.3$ is the log of the ratio of likelihoods, so the ratio is
       $e^{2.3}\approx10.0$.
   - id: mle-centre-basics
@@ -371,7 +367,7 @@ exercises:
         step: 1
     answer_expr: m+d
     tolerance:
-      abs: 0.005
+      abs: 0.000000001
     solution: "For Gaussian noise with fixed $\\sigma$, the maximum likelihood centre minimises the sum of squared distances and equals the mean: $({{= m-2*d}}+{{= m}}+{{= m+5*d}})/3={{= m+d}}$ ms."
   - id: mle-sumsq-template
     dimension: math
@@ -397,7 +393,7 @@ exercises:
         step: 1
     answer_expr: (d+g)^2+g^2+(d-g)^2
     tolerance:
-      abs: 0.005
+      abs: 0.000000001
     solution: The distances are ${{= -(d+g)}}$, ${{= -g}}$ and ${{= d-g}}$ ms, so the sum is ${{=
       (d+g)^2}}+{{= g^2}}+{{= (d-g)^2}}={{= (d+g)^2+g^2+(d-g)^2}}$.
   - id: mle-width-cancels
@@ -456,7 +452,7 @@ exercises:
       For independent Gaussian readings of 98, 101 and 104 ms with standard deviation $\sigma=2$ ms, how much higher is the natural-log likelihood for mean $\mu=101$ ms than for mean $\mu=99$ ms?
     answer: 1.5
     tolerance:
-      abs: 0.005
+      abs: 0.000000001
     solution:
       The sums of squared distances are 18 at 101 and $1+4+25=30$ at 99. The log-likelihoods are
       $3c-18/8$ and $3c-30/8$, so the gap is $12/8=1.5$.
@@ -467,7 +463,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 2
-    prompt: When do higher likelihood and lower mean squared error rank all candidate models in the same order, regardless of their predictions on the same observations?
+    prompt: When do higher likelihood and lower mean squared error rank all candidate models in the same order, regardless of their predictions on the same exact observations?
     options:
       - id: a
         text: When errors are independent, zero-mean Gaussian draws with one fixed spread.
@@ -531,7 +527,7 @@ exercises:
         step: 1
     answer_expr: (a^2+b^2+c^2)/4
     tolerance:
-      abs: 0.005
+      abs: 0.000000001
     solution: Square the errors, add them and divide by 4, $({{= a^2}}+{{= b^2}}+{{= c^2}}+0)/4={{=
       (a^2+b^2+c^2)/4}}$.
   - id: mle-sse-loglik-template
@@ -552,7 +548,7 @@ exercises:
         step: 1
     answer_expr: n*q/2
     tolerance:
-      abs: 0.005
+      abs: 0.000000001
     solution: The sum of squared errors is $n\times\text{MSE}={{= n*q}}$, and $2\sigma^2=2$, so
       $\ln L=nc-{{= n*q}}/2=nc-{{= n*q/2}}$.
   - id: mle-outlier
@@ -576,7 +572,7 @@ exercises:
         correct: false
         feedback: It counts $43^2=1849$ times as much, because the error is squared.
     solution:
-      The error $50-7=43$ squares to 1849, compared with 1 for a request off by 1 ms. The same number
+      The prediction error $7-50=-43$ ms squares to 1849, compared with 1 for a request off by 1 ms. The same number
       of requests divides both contributions in the mean, so the ratio is still 1849 to 1.
   - id: mle-which-model
     dimension: conceptual
@@ -585,7 +581,7 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: >-
-      On the same 10 readings, two models assume independent, zero-mean Gaussian errors with the same fixed standard deviation $\sigma$. Model P has mean squared error 2.4 and model Q has mean squared error 1.8. Which model has the higher likelihood?
+      On the same 10 exact readings, two models assume independent, zero-mean Gaussian errors with the same fixed standard deviation $\sigma$. Model P has mean squared error 2.4 and model Q has mean squared error 1.8. Which model has the higher likelihood?
     options:
       - id: a
         text: Q, because lower MSE means a smaller sum of squared errors to subtract.
@@ -594,7 +590,7 @@ exercises:
       - id: b
         text: P, because a larger MSE means the model covers more of the data.
         correct: false
-        feedback: A larger MSE means larger errors, which make the readings less probable.
+        feedback: A larger MSE means a larger sum of squared errors here, so the model assigns a smaller product of density heights.
       - id: c
         text: We can't tell without knowing the value of $\sigma$ and the constant $c$.
         correct: false
@@ -612,7 +608,7 @@ exercises:
       Two models predict unrounded response times, with independent, zero-mean Gaussian errors across requests of standard deviation $\sigma=0.5$ ms. On four test requests, model A's errors are $0.5,-0.5,0,1$ ms and model B's are $1,1,-1,0$ ms. How much higher is A's natural-log likelihood than B's?
     answer: 3
     tolerance:
-      abs: 0.005
+      abs: 0.000000001
     solution: The squared errors add to 1.5 for A and 3 for B. With $2\sigma^2=0.5$, the gap is
       $(3-1.5)/0.5=3$.
   - id: mle-explain
@@ -799,7 +795,8 @@ exercises:
     est_minutes: 0.5
     prompt: "For an exact sequence of independent flips containing $h$ heads and $t$ tails, write the log-likelihood as a function of heads probability $p$, where $0<p<1$. Type `ln(...)` for natural logarithms."
     answer: "h*log(p)+t*log(1-p)"
-    variables: { "h": { "values": [2, 5, 10] }, "t": { "values": [2, 5, 10] }, "p": [0.05, 0.95] }
+    variables:
+      { "h": { "values": [0, 2, 5, 10] }, "t": { "values": [0, 2, 5, 10] }, "p": [0.05, 0.95] }
     solution: "Each heads contributes $\\ln p$ and each tails contributes $\\ln(1-p)$, giving $h\\ln p+t\\ln(1-p)$."
   - id: mle-recall-centre-say
     dimension: conceptual
@@ -851,7 +848,7 @@ exercises:
     est_minutes: 0.5
     prompt: "Independent Gaussian readings $a$, $b$ and $c$ share an unknown centre and a fixed positive standard deviation. Write the maximum likelihood centre."
     answer: "(a+b+c)/3"
-    variables: { "a": [1, 4], "b": [5, 8], "c": [9, 12] }
+    variables: { "a": [-4, 6], "b": [-3, 5], "c": [-2, 8] }
     solution: "The maximum likelihood centre is the arithmetic mean, $(a+b+c)/3$."
   - id: mle-recall-mse-say
     dimension: conceptual
@@ -860,7 +857,7 @@ exercises:
     knowledge_point: mle-mse
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, what is mean squared error, and under which noise assumption does minimising it give maximum likelihood?"
+    prompt: "In one or two sentences, what is mean squared error for exact readings, and under which noise assumption does minimising it give maximum likelihood?"
     rubric:
       - id: point1
         criterion: "Explain that MSE is the average squared gap between each reading and its prediction."

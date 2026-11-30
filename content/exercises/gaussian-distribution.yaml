@@ -65,7 +65,7 @@ exercises:
         step: 3
     answer_expr: 2*d^2/3
     tolerance:
-      abs: 0.005
+      abs: 0.000000001
     solution:
       The deviations are $-{{= d}},0,{{= d}}$. Their squared average is $2\times{{= d}}^2/3={{=
       2*d^2/3}}$ square milliseconds.
@@ -83,7 +83,7 @@ exercises:
         step: 1
     answer_expr: s
     tolerance:
-      abs: 0.005
+      abs: 0.000000001
     solution:
       Standard deviation is the nonnegative square root of variance, so it is $\sqrt{ {{= s*s}}
       }={{= s}}$ ms.
@@ -197,7 +197,7 @@ exercises:
         step: 1
     answer_expr: m+2*s
     tolerance:
-      abs: 0.005
+      abs: 0.000000001
     solution: The central 95% range extends about two standard deviations each way, so the upper
       endpoint is ${{= m}}+2\times{{= s}}={{= m+2*s}}$.
   - id: gauss-exact
@@ -347,7 +347,7 @@ exercises:
         step: 1
     answer_expr: k
     tolerance:
-      abs: 0.005
+      abs: 0.000000001
     solution:
       "Subtract the mean and divide by spread: $z=({{= m+k*s}}-{{= m}})/{{= s}}={{= k}}$. The
       sign says which side of the mean the reading lies on."
@@ -369,12 +369,12 @@ exercises:
         min: 1
         max: 5
         step: 1
-    answer_expr: 1/(s*sqrt(2*3.141592653589793))
+    answer_expr: round(1/(s*sqrt(2*3.14159)), 2)
     tolerance:
-      abs: 0.005
+      abs: 0.000000001
     solution:
       At the mean the exponent is zero, so the shape factor is 1. The peak density is $1/({{=
-      s}}\sqrt{2\pi})\approx{{= round(1/(s*sqrt(2*3.141592653589793)),2)}}$ per ms.
+      s}}\sqrt{2\pi})\approx{{= round(1/(s*sqrt(2*3.14159)), 2)}}$ per ms.
   - id: gauss-tall
     dimension: conceptual
     type: mc
@@ -483,7 +483,7 @@ exercises:
         step: 1
     answer_expr: t-1
     tolerance:
-      abs: 0.005
+      abs: 0.000000001
     solution: For sums up to 7, list pairs from $(1,{{= t-1}})$ to $({{= t-1}},1)$. There are ${{=
       t-1}}$ pairs.
   - id: gauss-independence
@@ -781,7 +781,7 @@ exercises:
     est_minutes: 0.5
     prompt: "Two independent random contributions have variances $a$ and $b$. Write the variance of their sum."
     answer: "a+b"
-    variables: { "a": [0.5, 5], "b": [0.5, 5] }
+    variables: { "a": [0, 5], "b": [0, 5] }
     solution: "For independent contributions, variances add: $a+b$."
   - id: gauss-review-mirrored-density
     dimension: math
@@ -792,7 +792,7 @@ exercises:
     est_minutes: 0.5
     prompt: A Gaussian model for response times has mean 30 ms. At what response time below 30 ms is its density equal to its density at 37 ms? Give your answer in milliseconds.
     answer: 23
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0.000000001 }
     solution: The bell has equal heights at equal distances on either side of the mean. Since $37-30=7$, the matching time is $30-7=23$ ms.
   - id: gauss-review-one-tail
     dimension: math
@@ -812,7 +812,7 @@ exercises:
     est_minutes: 1
     prompt: Two independent measurement errors have standard deviations of 3 mm and 4 mm. What is the standard deviation of their sum, in millimetres?
     answer: 5
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0.000000001 }
     solution: The independent errors' variances add to $3^2+4^2=25$ square millimetres. Taking the square root gives 5 mm.
   - id: gauss-review-density-ratio
     dimension: math
@@ -822,5 +822,5 @@ exercises:
     est_minutes: 2
     prompt: A Gaussian model for response times has mean 40 ms and standard deviation 2 ms. Divide the model's density at 38 ms by its density at 44 ms. Give the ratio to two decimal places and round only at the end.
     answer: 4.48
-    tolerance: { abs: 0.005 }
+    tolerance: { abs: 0.000000001 }
     solution: The standardised distances are $-1$ and $2$. The front factor in both densities is the same, so the ratio is $e^{-1/2}/e^{-2}=e^{1.5}\approx4.48$.

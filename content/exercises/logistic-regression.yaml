@@ -64,7 +64,7 @@ exercises:
     prompt: A house had $x=3$ viewings. The model has weight $w=2$ and bias $b=-2$. What is the model's score?
     answer: 4
     tolerance:
-      abs: 1.0e-06
+      abs: 0.000000001
     solution: Add the bias once after the weighted input, giving $6-2=4$.
   - id: lr-classification-template
     dimension: math
@@ -87,7 +87,7 @@ exercises:
         max: 0
     answer_expr: w*x+b
     tolerance:
-      abs: 1.0e-06
+      abs: 0.000000001
     solution: Multiply the input by its weight and add the bias once; the score is ${{=w*x+b}}$, not yet a probability.
   - id: lr-classification-confusion
     dimension: conceptual
@@ -126,7 +126,7 @@ exercises:
       $z=-1$. Find the bias.
     answer: -7
     tolerance:
-      abs: 1.0e-06
+      abs: 0.000000001
     solution: The weighted input is $6$, so the bias must be $-1-6=-7$ to give the stated score.
   - id: lr-sigmoid-basics
     dimension: conceptual
@@ -192,7 +192,7 @@ exercises:
     prompt: A house has score $z=0$. What probability of selling does the sigmoid give it?
     answer: 0.5
     tolerance:
-      abs: 1.0e-06
+      abs: 0.000000001
     solution: At score zero, the sigmoid gives $1/(1+e^0)=1/2$, so the estimated chance of selling is 0.5.
   - id: lr-sigmoid-template
     dimension: math
@@ -239,7 +239,7 @@ exercises:
     est_minutes: 2
     prompt: 'A logistic regression fraud detector assigns score $z=-\ln3$ to a transaction. Label 1 means fraud. Using threshold $1/2$, which label does it predict? Enter 0 or 1.'
     answer: 0
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0.000000001 }
     solution: Here $e^{-z}=e^{\ln 3}=3$, so the sigmoid gives $1/(1+3)=1/4$. This is below one half, so the predicted label is 0.
   - id: lr-bce-basics
     dimension: conceptual
@@ -305,9 +305,9 @@ exercises:
     prompt:
       A house sold ($y=1$), and the model gave it probability $p=1/2$ of selling. Find the binary cross-entropy
       loss to four decimal places.
-    answer: 0.69314718056
+    answer: 0.6931
     tolerance:
-      abs: 0.000050000001
+      abs: 0.000000001
     solution: The observed label selects $p$, giving $-\ln(1/2)=\ln2\approx0.6931$.
   - id: lr-bce-template
     dimension: math
@@ -319,9 +319,9 @@ exercises:
     params:
       y: { min: 0, max: 1 }
       k: { min: 1, max: 3 }
-    answer_expr: -(y*log(k/4)+(1-y)*log(1-k/4))
-    tolerance: { abs: 0.000050000001 }
-    solution: Choose $p$ for label 1 or $1-p$ for label 0 and take its negative natural logarithm; the loss is ${{=-(y*log(k/4)+(1-y)*log(1-k/4))}}$.
+    answer_expr: round(-(y*log(k/4)+(1-y)*log(1-k/4)), 4)
+    tolerance: { abs: 0.000000001 }
+    solution: Choose $p$ for label 1 or $1-p$ for label 0 and take its negative natural logarithm; the loss is ${{=round(-(y*log(k/4)+(1-y)*log(1-k/4)), 4)}}$.
   - id: lr-bce-confusion
     dimension: conceptual
     type: mc
@@ -358,8 +358,8 @@ exercises:
     difficulty: 3
     est_minutes: 3
     prompt: "A spam filter assigns probability $3/4$ to an email being spam, but the email is legitimate ($y=0$). Compute its binary cross-entropy to four decimal places."
-    answer: 1.38629436112
-    tolerance: { abs: 0.000050000001 }
+    answer: 1.3863
+    tolerance: { abs: 0.000000001 }
     solution: The true-label probability is $1-3/4=1/4$, so the loss is $-\ln(1/4)=\ln4\approx1.3863$.
   - id: lr-bce-squared-error
     dimension: conceptual
@@ -444,7 +444,7 @@ exercises:
           correct: false,
           feedback: "The bias affects the score directly and has slope p-y.",
         }
-    solution: In $z=wx+b$, raising $w$ by a small amount raises the score by $x$ times that amount, while raising $b$ raises it by the same amount.
+    solution: In $z=wx+b$, raising $w$ by a small amount changes the score by $x$ times that amount, while raising $b$ raises it by the same amount.
   - id: lr-gradient-faded
     dimension: math
     type: numeric
@@ -456,7 +456,7 @@ exercises:
       the weight $w$ on viewings?
     answer: -2
     tolerance:
-      abs: 1.0e-06
+      abs: 0.000000001
     solution: Multiply the score slope by the input, giving $(-1/2)(4)=-2$.
   - id: lr-gradient-template
     dimension: math
@@ -477,7 +477,7 @@ exercises:
         max: 4
     answer_expr: (k/4-y)*x
     tolerance:
-      abs: 1.0e-06
+      abs: 0.000000001
     solution: Subtract the observed label from the probability, then multiply by the input; the weight slope is ${{=(k/4-y)*x}}$.
     constraints:
       - x != 0
@@ -518,7 +518,7 @@ exercises:
     est_minutes: 3
     prompt: A fraud detector uses logistic regression and binary cross-entropy. It starts with weight $w=0$ and bias $b=0$. For the example with input $x=-2$ and label $y=1$, take one gradient descent step on both parameters with learning rate $1/2$. What is the model's new score $wx+b$ for this example?
     answer: 1.25
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0.000000001 }
     solution: Initially $p=1/2$, so the weight slope is $1$ and the bias slope is $-1/2$. The new parameters are $w=-1/2$, $b=1/4$, giving score $(-1/2)(-2)+1/4=5/4$.
   - id: lr-explain-logistic-regression
     dimension: conceptual
@@ -590,7 +590,7 @@ exercises:
     est_minutes: 0.5
     prompt: "Write the score $z$ for one input $x$, weight $w$ and bias $b$."
     answer: "w*x+b"
-    variables: { "x": [1, 8], "w": [0.5, 2], "b": [-5, -1] }
+    variables: { "x": [-4, 8], "w": [-2, 2], "b": [-5, 3] }
     solution: "The score is $z=wx+b$."
   - id: "lr-recall-sigmoid-say"
     dimension: "conceptual"
@@ -640,7 +640,19 @@ exercises:
     difficulty: 1
     est_minutes: 0.5
     prompt: "Fill in the blank in the sigmoid, which turns a score $z$ into a probability: $\\sigma(z)=\\dfrac{1}{1+\\underline{\\quad\\quad}}$."
-    accept: ["e^{-z}", "e^(-z)", "e^-z", "exp(-z)", "\\exp(-z)", "1/e^z", "e^{−z}", "e^−z"]
+    accept:
+      [
+        "e^{-z}",
+        "e^(-z)",
+        "e^-z",
+        "exp(-z)",
+        "\\exp(-z)",
+        "1/e^z",
+        "1/exp(z)",
+        "1 / exp(z)",
+        "e^{−z}",
+        "e^−z",
+      ]
     regex: "^(?=(?:[^$]*\\$[^$]*\\$)*[^$]*$)\\s*\\$?\\s*(?:e\\s*\\^\\s*(?:\\{\\s*[-−]\\s*z\\s*\\}|\\(\\s*[-−]\\s*z\\s*\\)|[-−]\\s*z)|\\\\?exp\\s*\\(\\s*[-−]\\s*z\\s*\\)|e\\s*to\\s*the\\s*(?:power\\s*(?:of\\s*)?)?(?:minus|negative|[-−])\\s*z|1\\s*/\\s*e\\s*\\^\\s*(?:\\{\\s*z\\s*\\}|\\(\\s*z\\s*\\)|z))\\s*\\$?\\s*$"
     solution: "The sigmoid is $\\sigma(z)=1/(1+e^{-z})$. The minus sign makes a large score give a tiny $e^{-z}$, so $\\sigma(z)$ is close to 1."
   - id: "lr-recall-bce-say"
@@ -748,7 +760,7 @@ exercises:
         "w": [-2, 2],
         "p": [0.05, 0.95],
         "y": { "values": [0, 1] },
-        "x": [1, 5],
+        "x": [-3, 5],
         "eta": [0.01, 0.2],
       }
     solution: "Subtract the scaled weight slope: $w_{\\text{new}}=w-\\eta(p-y)x$."
@@ -760,7 +772,7 @@ exercises:
     est_minutes: 2
     prompt: A logistic regression model assigns probability $p=0.8$ to label 1 on two examples. Example A has observed label 0 and example B has observed label 1. Find the binary cross-entropy loss for A minus the loss for B. Use natural logarithms and round to two decimal places only at the end.
     answer: 1.39
-    tolerance: { abs: 0.005 }
+    tolerance: { abs: 0.000000001 }
     solution: The observed labels received probabilities $0.2$ and $0.8$ respectively. Their loss difference is $-\ln(0.2)+\ln(0.8)\approx1.39$.
   - id: logreg-review-score-code
     dimension: implementation

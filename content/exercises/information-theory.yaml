@@ -680,9 +680,9 @@ exercises:
     knowledge_point: it-surprise
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Write the surprise, in bits, of an outcome with probability $r$. Type `log2(...)` for the base-two logarithm."
+    prompt: "Write the surprise, in bits, of an outcome whose probability $r$ is positive. Type `log2(...)` for the base-two logarithm."
     answer: "log2(1/r)"
-    variables: { r: [0.05, 0.95] }
+    variables: { r: [0.05, 1] }
     solution: "Surprise is $\\log_2(1/r)$ bits."
   - id: it-recall-entropy-say
     dimension: conceptual
@@ -798,9 +798,9 @@ exercises:
     knowledge_point: it-cross-entropy
     difficulty: 2
     est_minutes: 0.5
-    prompt: "A coin lands heads with actual probability $p$. A forecast gives heads probability $q$, where $0<q<1$. Write the cross-entropy $H(p,q)$ in bits. Type `log2(...)` for the base-two logarithm."
+    prompt: "A coin lands heads with actual probability $p$ between $0$ and $1$, inclusive. A forecast gives heads probability $q$, where $0<q<1$. Write the cross-entropy $H(p,q)$ in bits. Type `log2(...)` for the base-two logarithm."
     answer: "p*log2(1/q) + (1-p)*log2(1/(1-q))"
-    variables: { p: [0.05, 0.95], q: [0.05, 0.95] }
+    variables: { p: [0, 1], q: [0.05, 0.95] }
     solution: "$H(p,q)=p\\log_2\\frac{1}{q}+(1-p)\\log_2\\frac{1}{1-q}$: forecast surprises weighted by actual probabilities."
   - id: it-recall-kl-say
     dimension: conceptual

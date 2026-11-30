@@ -52,13 +52,13 @@ knowledge_points:
 
       A **prompt** is the text given to a language model as the start of its input, which the model then extends by autoregressive generation. **Prompting** means specifying a task through the prompt alone, so that the continuation is the answer. A **zero-shot prompt** describes the task in words, with an instruction or a cue, followed by the new input, with no solved examples, called shots.
 
-      Stanford's CS224N course on language models shows an early zero-shot cue. GPT-2, an earlier, smaller OpenAI model, was given a news article followed by "TL;DR:". This cue, short for "too long, didn't read", often comes before a summary on the web, so the model continued with one.
+      [Radford and colleagues](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf) tested an early zero-shot cue with GPT-2. They gave the model a news article followed by "TL;DR:", short for "too long, didn't read", to prompt it to produce a summary.
 
       The instruction does not train the model. Reading a prompt only runs the model forward to predict tokens. Nothing is compared with a target and no weight is updated, so once the prompt is gone the model is exactly as it was.
 
       ### Limitations
 
-      Without examples, the instruction has to carry everything, and words can be ambiguous. The GPT-3 paper points out that a request to "make a table of world records for the 200m dash" leaves open what the table should contain and how it should look. A zero-shot prompt can say what to do, but it often can't show the exact form the answer should take.
+      Without examples, the instruction has to carry everything, and words can be ambiguous. The [GPT-3 paper](https://arxiv.org/abs/2005.14165) points out that a request to "make a table of world records for the 200m dash" leaves open what the table should contain and how it should look. A zero-shot prompt can say what to do, but it often can't show the exact form the answer should take.
     worked: |
       Let's write a zero-shot prompt for the review "The film was a delight." and read off the model's answer.
 
@@ -123,7 +123,7 @@ knowledge_points:
 
       ### Learning from the prompt
 
-      When a model does a task by following the instruction or demonstrations in its input, we call it **in-context learning**. It happens while the model reads the prompt, during the forward pass. CS224N uses this name "to stress that no gradient updates are performed". **Fine-tuning** instead trains a pretrained model further on labelled examples, which updates the weights. The GPT-3 paper notes fine-tuning typically uses thousands to hundreds of thousands of them.
+      When a model uses instructions or demonstrations in the current input to do a task, we call it **in-context learning**. The model uses those examples during the forward pass, with its weights fixed. **Supervised fine-tuning** updates a pretrained model's weights by training it further on labelled examples.
 
       Both demonstrations end with one lowercase label, showing the model what format to use.
 
@@ -131,13 +131,13 @@ knowledge_points:
 
       ### How many examples fit
 
-      The **context window** is the most tokens a model can take as one input, written $n_{\text{ctx}}$. GPT-3's is $2048$ tokens, which typically fits $10$ to $100$ demonstrations. Suppose the instruction has $I$ tokens, each demonstration has $d$ tokens, the new input has $q$ tokens and the answer has $a$ tokens. Each token the model writes joins its input, so the answer needs room too. The prompt and the answer fit together when
+      The **context window** is the most tokens a model can take as one input, written $n_{\text{ctx}}$. The original GPT-3 had a window of $2048$ tokens. Its authors typically fit $10$ to $100$ demonstrations for the tasks they tested. Suppose the instruction has $I$ tokens, each demonstration has $d$ tokens, the new input has $q$ tokens and the answer has $a$ tokens. Each token the model writes joins its input, so the answer needs room too. The prompt and the answer fit together when
 
       $$I+Kd+q+a\le n_{\text{ctx}}.$$
 
       More demonstrations often help. TriviaQA is a standard set of trivia questions. For the largest GPT-3 model, accuracy, the fraction of questions answered correctly, rose from $64.3\%$ zero-shot to $68.0\%$ one-shot and $71.2\%$ few-shot. That is about $7$ more right answers per $100$, with no training.
     worked: |
-      Let's build the two-shot prompt from the picture, with $K=2$, and check how many demonstrations a small model could hold. Suppose its context window is $n_{\text{ctx}}=64$ tokens, the instruction takes $I=10$, each demonstration $d=12$, the new input $q=10$, and the one-word answer $a=1$.
+      Let's build the two-shot prompt from the picture, with $K=2$, and check how many demonstrations a small model could hold. Suppose its context window is $n_{\text{ctx}}=64$ tokens, the instruction takes $I=10$, each demonstration $d=12$, the new input $q=10$, and the answer takes $a=1$ token.
 
       1. **Count the tokens the demonstrations can use.** Everything else must fit first, so we subtract it from the window.
          $$64-10-10-1=43$$
@@ -200,7 +200,7 @@ knowledge_points:
 
       ### Compare answers of different lengths
 
-      Every factor is at most $1$, so appending a token can only lower the product or leave it unchanged. A raw product can favour short answers. The GPT-3 authors used per-token likelihood for most multiple-choice tasks to account for length. Here we use a **per-token score** $s$, the average natural logarithm of the tokens' probabilities. Since $\ln(ab)=\ln a+\ln b$, we can add the logs and divide by the total of $m$ tokens:
+      Every factor is at most $1$, so appending a token can only lower the product or leave it unchanged. A raw product can favour short answers. The GPT-3 authors used per-token likelihood for most multiple-choice tasks to account for length. For a nonempty answer with positive token probabilities, the **per-token score** $s$ averages their natural logarithms. Add the logs and divide by the token count $m$:
 
       $$s=\frac{1}{m}\sum_{j=1}^{m}\ln p(y_j\mid x,y_1,\dots,y_{j-1}).$$
 
@@ -269,9 +269,9 @@ knowledge_points:
     explain: |
       ### Small changes, different answers
 
-      Our review prompt may work well, but how far can we trust it? CS224N lists several weaknesses of prompting. Results are sensitive to the wording of the prompt and to the order of the demonstrations, so the same examples in a different order can give a different accuracy.
+      Our review prompt may work well, but how far can we trust it? Results can be sensitive to the wording of the prompt and to the order of the demonstrations. [Lu and colleagues](https://aclanthology.org/2022.acl-long.556/) found that putting the same examples in a different order could change accuracy substantially.
 
-      It's also unclear what the model takes from the demonstrations. In a [2022 study by Min and colleagues](https://arxiv.org/abs/2202.12837), randomly chosen demonstration labels had little effect on accuracy across the classification and multiple-choice tasks they tested. The GPT-3 paper asks whether few-shot prompting can teach the model a new task while it is in use or helps it recognise a task it already learned in pretraining.
+      It's also unclear what the model takes from the demonstrations. In a [2022 study by Min and colleagues](https://arxiv.org/abs/2202.12837), replacing the correct demonstration labels with random labels often had little effect on performance. They measured macro-F1 for classification and accuracy for multiple choice. F1 combines precision (the share of that label’s predictions that are correct) and recall (the share of its true cases found). Macro-F1 averages the F1 scores across classes. The GPT-3 paper asks whether few-shot prompting can teach the model a new task while it is in use or helps it recognise a task it already learned in pretraining.
 
       ### Costs and limits
 
@@ -295,10 +295,10 @@ knowledge_points:
       2. **Choose the better order.** The demonstrations are the same, yet order A labels $3$ more reviews correctly, so we keep order A.
          $$0.75-0.6=0.15$$
 
-      3. **Count the prompt tokens read.** The prompt, demonstrations included, is $500$ tokens, and every one of $1000$ new reviews needs a prediction, so we send the prompt $1000$ times. With no prefix caching, the model processes every token each time.
+      3. **Count the shared tokens read.** The instruction and demonstrations together take $500$ tokens. Every one of $1000$ new reviews needs a prediction, so with no prefix caching, the model processes these $500$ tokens each time. The new review and its label add further tokens.
          $$1000\times500=500{,}000$$
 
-      Changing only the order moved accuracy from $60\%$ to $75\%$, a difference of $15$ percentage points, or $15$ more correct labels per $100$. The cost of the prompt also grows with every prediction. Both are reasons to measure a prompt before relying on it.
+      On these development reviews, changing only the order moved accuracy from $60\%$ to $75\%$, a difference of $15$ percentage points. Use fresh reviews to get a separate accuracy estimate for the order we chose. The shared instruction and examples also take processing time on every request without prefix caching.
     problems:
       - pr-limits-basics
       - pr-limits-self-explain
@@ -312,7 +312,7 @@ final: pr-explain-prompt
 summary: |
   - A prompt is the start of a language model's input. Prompting specifies a task in that text so that the continuation is the answer, and a zero-shot prompt does it with an instruction or cue and no solved examples.
   - A few-shot prompt places $K$ demonstrations, each an input and its correct output, before the new input. They show the task and the answer format, and the model uses them in context during the forward pass with no weight updates, within the limit $I+Kd+q+a\le n_{\text{ctx}}$.
-  - To choose among known answers, compute each answer's probability as the product of its tokens' next-token probabilities. A raw product can favour shorter answers. To reduce that length effect, compare the per-token score $s=\frac{1}{m}\sum_{j}\ln p(y_j\mid x,y_1,\dots,y_{j-1})$ instead.
-  - Prompt results can change with wording and example order, and long prompts cost more when their prefixes cannot be reused. Measure accuracy on held-out examples and watch for benchmark contamination.
+  - To choose among known answers, compute each answer's probability as the product of its tokens' next-token probabilities. A raw product can favour shorter answers. For a nonempty answer with positive token probabilities, reduce that length effect by comparing the per-token score $s=\frac{1}{m}\sum_{j}\ln p(y_j\mid x,y_1,\dots,y_{j-1})$ instead.
+  - Prompt results can change with wording and example order, and long prompts cost more when their prefixes cannot be reused. Measure final accuracy on examples kept out of prompt development, and watch for benchmark contamination.
 
   **Next:** Document retrieval puts relevant documents into the prompt so that the model can answer from information it never saw in training.

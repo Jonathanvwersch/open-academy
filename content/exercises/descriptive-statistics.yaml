@@ -72,7 +72,7 @@ exercises:
       m: { min: 7, max: 9, step: 1 }
       d: { min: 1, max: 3, step: 1 }
     answer_expr: m
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0.000000001 }
     solution: "The sample mean adds the observations and divides by their count: $({{=m-2*d}}+{{=m-d}}+{{=m+3*d}})/3={{=m}}$ seconds."
     constraints: ["m > 2*d"]
   - id: ds-variance-template
@@ -86,9 +86,10 @@ exercises:
       m: { min: 5, max: 9, step: 1 }
       d: { min: 1, max: 3, step: 1 }
     answer_expr: d^2
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0.000000001 }
     common_wrong:
       - answer_expr: 2*d^2/3
+        tolerance: { abs: 0.000001 }
         category: misapplied_technique
         feedback: Divide the squared-deviation total by 2, not 3, when estimating sample variance.
     solution: "The deviations are $-{{=d}}$, $0$ and ${{=d}}$, so the squared-deviation total is ${{=2*d^2}}$. Dividing by $3-1=2$ gives $s^2={{=d^2}}$ squared seconds."
@@ -130,7 +131,7 @@ exercises:
     prompt: >-
       An image model processes three files in 8, 10 and 12 milliseconds. Find the sample standard deviation in milliseconds, using division by $n-1$ for the variance, where $n$ is the number of files.
     answer: 2
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0.000000001 }
     solution: The mean is 10, so the squared deviations add to $4+0+4=8$. The sample variance is $8/(3-1)=4$, and its square root is 2 milliseconds.
   - id: ds-se-basics
     dimension: conceptual
@@ -203,7 +204,7 @@ exercises:
       k: { min: 5, max: 10, step: 5 }
       s: { min: 1, max: 4, step: 1 }
     answer_expr: s/k
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0.000000001 }
     common_wrong:
       - answer_expr: s/k^2
         category: math_error
@@ -220,7 +221,7 @@ exercises:
       k: { min: 1, max: 4, step: 1 }
     constraints: ["k != 3"]
     answer_expr: 0.04/k
-    tolerance: { abs: 0.0001 }
+    tolerance: { abs: 0.000000001 }
     solution: 'The observed success rate is 0.8, so its standard error is $\sqrt{0.8(0.2)/{{=(10*k)^2}}}=0.4/{{=10*k}}={{=0.04/k}}$. More trials reduce uncertainty even though the observed rate stays the same.'
   - id: ds-fourfold
     dimension: conceptual
@@ -345,7 +346,7 @@ exercises:
       m: { min: 3, max: 7, step: 1 }
       e: { min: 1, max: 4, step: 1 }
     answer_expr: m+2*e/10
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0.000000001 }
     common_wrong:
       - answer_expr: m+e/10
         category: misapplied_technique
@@ -535,7 +536,7 @@ exercises:
         text: "Evidence of improvement only if the interval also contains a difference of zero."
         correct: false
         category: incorrect_reasoning
-        feedback: "Including zero would leave no improvement among the plausible differences; this interval excludes it."
+        feedback: "If the interval included zero, no change would still be plausible. This interval excludes zero."
       - id: c
         text: "Evidence that the updated version's own success chance lies between 0.02 and 0.08."
         correct: false
@@ -582,12 +583,12 @@ exercises:
     params:
       k: { min: 1, max: 3, step: 1 }
     answer_expr: 0.05*k
-    tolerance: { abs: 0.0001 }
+    tolerance: { abs: 0.000000001 }
     common_wrong:
       - answer_expr: 0.07*k
         category: misapplied_technique
         feedback: Add the squared standard errors and take the square root rather than adding the errors directly.
-    solution: 'Combine independent uncertainties using the square root of the squared-error sum. Here $\sqrt{ {{=0.03*k}}^2+{{=0.04*k}}^2 }={{=0.05*k}}$.'
+    solution: 'Combine independent uncertainties using the square root of the sum of their squared standard errors. Here $\sqrt{ {{=0.03*k}}^2+{{=0.04*k}}^2 }={{=0.05*k}}$.'
   - id: ds-difference-upper-template
     dimension: math
     type: numeric
@@ -599,7 +600,7 @@ exercises:
       k: { min: 1, max: 2, step: 1 }
       d: { min: 2, max: 4, step: 1 }
     answer_expr: d/10+0.1*k
-    tolerance: { abs: 0.0001 }
+    tolerance: { abs: 0.000000001 }
     solution: 'The combined standard error is $\sqrt{ {{=0.03*k}}^2+{{=0.04*k}}^2 }={{=0.05*k}}$. Add twice that to the difference to get ${{=d/10}}+2({{=0.05*k}})={{=d/10+0.1*k}}$.'
   - id: ds-overlap
     dimension: conceptual
@@ -710,7 +711,7 @@ exercises:
     est_minutes: 0.5
     prompt: "For $n$ observations, let $Q$ be the sum of their squared distances from the sample mean. Write the sample variance."
     answer: "Q/(n-1)"
-    variables: { "Q": [1, 30], "n": [3, 20] }
+    variables: { "Q": [0, 30], "n": { "values": [2, 3, 8, 20] } }
     solution: "Sample variance divides the squared-distance sum by one less than the count: $Q/(n-1)$."
   - id: ds-recall-mean-se-say
     dimension: conceptual
@@ -762,7 +763,7 @@ exercises:
     est_minutes: 0.5
     prompt: "Individual observations have sample standard deviation $s$. There are $n$ independent trials under unchanged conditions. Write an estimate of the standard error of the mean. Type `sqrt(...)` for a square root."
     answer: "s/sqrt(n)"
-    variables: { "s": [0.5, 5], "n": [25, 400] }
+    variables: { "s": [0, 5], "n": { "values": [2, 25, 100, 400] } }
     solution: "Divide the individual spread by the square root of the count: $s/\\sqrt n$."
   - id: ds-recall-rate-se-say
     dimension: conceptual
@@ -814,7 +815,7 @@ exercises:
     est_minutes: 0.5
     prompt: "A success rate $\\hat p$ comes from $n$ independent attempts, each with the same success probability. Write its approximate standard error, typing `p` for $\\hat p$ and `sqrt(...)` for a square root."
     answer: "sqrt(p*(1-p)/n)"
-    variables: { "p": [0.2, 0.8], "n": [100, 400] }
+    variables: { "p": [0, 1], "n": [100, 400] }
     solution: "The rate's standard error is $\\sqrt{\\hat p(1-\\hat p)/n}$."
   - id: ds-recall-difference-say
     dimension: conceptual
@@ -869,7 +870,7 @@ exercises:
     est_minutes: 0.5
     prompt: "Two independent rate estimates have standard errors $a$ and $b$. Write the standard error of their difference. Type `sqrt(...)` for a square root."
     answer: "sqrt(a^2+b^2)"
-    variables: { "a": [0.01, 0.1], "b": [0.01, 0.1] }
+    variables: { "a": [0, 0.1], "b": [0, 0.1] }
     solution: "Add squared standard errors and take the square root: $\\sqrt{a^2+b^2}$."
   - id: ds-review-missing-mean-value
     dimension: math
@@ -880,7 +881,7 @@ exercises:
     est_minutes: 0.5
     prompt: Four tasks took an average of 8 seconds each. Three of the times were 5, 7 and 9 seconds. How many seconds did the fourth task take?
     answer: 11
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0.000000001 }
     solution: The four times total $4\times8=32$ seconds. The three known times total 21 seconds, so the fourth took 11 seconds.
   - id: ds-review-fourfold-count
     dimension: math
@@ -890,7 +891,7 @@ exercises:
     est_minutes: 1
     prompt: An experiment timed the same task on 25 independent trials. The mean task time had an estimated standard error of 0.6 seconds. The team plans a repeat and expects the same standard deviation of task times. How many independent trials should the repeat have to bring the estimated standard error of the mean down to 0.2 seconds?
     answer: 225
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0.000000001 }
     solution: Cutting the standard error by a factor of 3 requires tripling the square root of the trial count. The count must therefore be $3^2\times25=225$.
   - id: ds-review-rate-se
     dimension: math
@@ -900,7 +901,7 @@ exercises:
     est_minutes: 1
     prompt: Two code assistants each make 100 independent attempts. Assistant A succeeds 50 times and assistant B succeeds 20 times. Give the estimated standard error of A's success rate divided by that of B's success rate.
     answer: 1.25
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0.000000001 }
     solution: The two standard errors are $\sqrt{0.5(0.5)/100}=0.05$ and $\sqrt{0.2(0.8)/100}=0.04$. Their ratio is $0.05/0.04=1.25$.
   - id: ds-review-rate-difference-endpoint
     dimension: math

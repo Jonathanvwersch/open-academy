@@ -36,7 +36,7 @@ knowledge_points:
       Let's use the number of viewings in the first week as input $x$. The picture marks actual labels on two horizontal guides. Houses with 1, 2 and 3 viewings sit on the label 0 guide because they didn't sell within a month. Houses with 5, 6 and 7 sit on the label 1 guide. The blue line uses the vertical scale for a different quantity, the score.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" aria-label="Six houses plotted by the number of viewings in the first week. The houses with 1, 2 and 3 viewings sit on the line for label 0, not sold, and the houses with 5, 6 and 7 viewings sit on the line for label 1, sold within a month. The blue line is the score z equals x minus 4. It gives the house with 6 viewings a score of 2, above 1, and the house with 2 viewings a score of minus 2, below 0">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" aria-label="Six houses plotted by the number of viewings in the first week. The houses with 1, 2 and 3 viewings sit on the line for label 0, not sold within a month, and the houses with 5, 6 and 7 viewings sit on the line for label 1, sold within a month. The blue line is the score z equals x minus 4. It gives the house with 6 viewings a score of 2, above 1, and the house with 2 viewings a score of minus 2, below 0">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <path d="M80 180 H560 M80 135 H560" stroke="#d4d4d4"/>
       <path d="M80 328.5 V31.5" stroke="#d4d4d4"/>
@@ -66,7 +66,7 @@ knowledge_points:
       <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="560" y="350.5" fill="#737373" text-anchor="middle">8</text>
       <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="320" y="370.5" fill="#737373" text-anchor="middle">viewings in the first week, x</text>
       <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="90" y="127">label 1: sold within a month</text>
-      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="560" y="200" text-anchor="end">label 0: not sold</text>
+      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="560" y="200" text-anchor="end">label 0: not sold within a month</text>
       <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="428" y="84" fill="#3b82f6" text-anchor="end">6 viewings: score 2</text>
       <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="212" y="275" fill="#3b82f6">2 viewings: score −2</text>
       <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="510" y="50" fill="#3b82f6">score z = x − 4</text>
@@ -82,7 +82,7 @@ knowledge_points:
 
       ### Why a score is not yet an answer
 
-      The blue line rises with the number of viewings, which is the right pattern. But a house with 6 viewings scores $2$ and a house with 2 viewings scores $-2$. Neither is a label, and neither can be a probability, because a probability must lie between 0 and 1. So the next step turns each score into a probability.
+      The blue line rises with the number of viewings, matching the pattern in this example. But a house with 6 viewings scores $2$ and a house with 2 viewings scores $-2$. Neither is a label, and neither can be a probability, because a probability must lie between 0 and 1. So the next step turns each score into a probability.
     worked: |
       Let's work out the score of a house with 6 viewings in its first week, using $w=1$ and $b=-4$.
 
@@ -105,7 +105,7 @@ knowledge_points:
     title: "Turn a score into a probability"
 
     tldr: |
-      - The sigmoid gives a probability above 0 and below 1, whatever score goes in.
+      - The sigmoid turns each finite score into a number strictly between 0 and 1.
       - Logistic regression uses that number as the estimated probability that the answer is yes.
       - A decision threshold is a cutoff. At or above the cutoff, we answer yes.
     explain: |
@@ -121,7 +121,7 @@ knowledge_points:
 
       ### Three houses on the curve
 
-      The green curve is the sigmoid. Read scores along the bottom and probabilities up the side. The dashed line marks a decision cutoff at $0.5$, which we'll use after computing the probabilities. The new houses have the same viewing counts as some of the earlier houses:
+      The green curve is the sigmoid. Read scores along the bottom and probabilities up the side. The dashed line marks a decision cutoff at $0.5$, which we'll use after computing the probabilities. Let's use scores for three more houses with 2, 4 and 6 viewings:
 
       - 2 viewings: score $-2$, probability $0.12$, so a sale is unlikely.
       - 4 viewings: score $0$, probability $0.5$, so both outcomes are equally likely under the model.
@@ -226,7 +226,7 @@ knowledge_points:
       </svg>
       ```
 
-      The actual label tells us which term survives. When $y=1$, the factor $1-y$ is zero. When $y=0$, the factor $y$ is zero.
+      For any finite score, $0<p<1$, so both logarithms are defined. The actual label tells us which term survives. When $y=1$, the factor $1-y$ is zero. When $y=0$, the factor $y$ is zero.
       $$
       \begin{aligned}
       y=1:\quad L&=-[1\ln p+0\ln(1-p)] &&\text{substitute label one}\\
@@ -248,7 +248,7 @@ knowledge_points:
 
       ### Why not squared error?
 
-      The grey curve shows squared error $(p-y)^2$, which can't exceed 1 for a probability. A sold house given $p=0.01$ costs $0.98$, compared with $0.25$ at $p=0.5$. Cross-entropy charges $4.61$ and keeps climbing. Logs also turn a product into a sum: for independent examples, adding the log losses is equivalent to taking minus the log of the model's probability for all the observed labels together.
+      The grey curve shows squared error $(p-y)^2$, which can't exceed 1 for a probability. A sold house given $p=0.01$ costs about $0.98$, compared with $0.25$ at $p=0.5$. Cross-entropy charges $4.61$ and keeps climbing. Logs also turn a product into a sum: if the model treats the labels as independent given their features, adding the log losses is equivalent to taking minus the log of the model's probability for all the observed labels together.
     worked: |
       Let's work out the loss for the new house with 2 viewings, which sold, so $y=1$. Its score is $-2$, giving $p=\sigma(-2)=1/(1+e^2)\approx0.119$. The other label has probability $1-p\approx0.881$.
 
@@ -309,7 +309,7 @@ knowledge_points:
 
       At score $0$, where $p=0.5$, the orange line shows a slope of $-0.5$. Raising the score from $0$ to $0.1$ lowers the loss from $0.69$ to $0.64$. At score $2$, where $p=0.88$, the slope is $-0.12$. Both slopes are $p-1$, the probability minus the label.
 
-      Follow the change from score to probability to loss. A small change is scaled by each slope in turn, so multiply the slopes. First find the probability slope.
+      Follow the change from score to probability to loss. A small change is scaled by each slope in turn, so multiply the slopes. To find the probability slope, set $u=1+e^{-z}$. The slope of $u$ against $z$ is $-e^{-z}$. The slope of $1/u$ against $u$ is $-1/u^2$. Multiply these slopes.
 
       $$
       \begin{aligned}
