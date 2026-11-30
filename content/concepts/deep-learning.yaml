@@ -179,7 +179,7 @@ concepts:
     est_minutes: 30
     goal_weight: 2
     dimensions: [conceptual]
-    prereqs: [{ id: backpropagation }, { id: gradient-descent }]
+    prereqs: [{ id: backpropagation }, { id: gradient-descent }, { id: descriptive-statistics }]
     encompassings:
       [
         { id: backpropagation, weight: 0.04 },
@@ -187,6 +187,7 @@ concepts:
         { id: activation-functions, weight: 0.07 },
         { id: dot-product, weight: 0.01 },
         { id: mlp-forward-pass, weight: 0.17 },
+        { id: descriptive-statistics, weight: 0.06 },
       ]
     objectives:
       - {
@@ -243,13 +244,14 @@ concepts:
       est_minutes: 30,
       goal_weight: 2,
       dimensions: [conceptual, math],
-      prereqs: [{ id: mlp-forward-pass }, { id: images-as-tensors }],
+      prereqs: [{ id: mlp-forward-pass }, { id: images-as-tensors }, { id: loss-functions }],
       encompassings:
         [
           { id: mlp-forward-pass, weight: 0.15 },
           { id: images-as-tensors, weight: 0.13 },
           { id: dot-product, weight: 0.06 },
           { id: vectors, weight: 0.11 },
+          { id: loss-functions, weight: 0.05 },
         ],
       objectives:
         [
@@ -278,7 +280,12 @@ concepts:
         { id: convolutions, strength: soft },
       ]
     encompassings:
-      [{ id: backpropagation, weight: 0.13 }, { id: weight-init-normalization, weight: 0.01 }]
+      [
+        { id: backpropagation, weight: 0.13 },
+        { id: weight-init-normalization, weight: 0.01 },
+        { id: matrices, weight: 0.03 },
+        { id: activation-functions, weight: 0.02 },
+      ]
     objectives:
       [
         {
@@ -310,7 +317,12 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math, implementation]
     prereqs: [{ id: mlp-forward-pass }, { id: backpropagation }]
-    encompassings: [{ id: mlp-forward-pass, weight: 0.2 }, { id: backpropagation, weight: 0.18 }]
+    encompassings:
+      [
+        { id: mlp-forward-pass, weight: 0.2 },
+        { id: backpropagation, weight: 0.18 },
+        { id: activation-functions, weight: 0.11 },
+      ]
     objectives:
       [
         {
@@ -335,7 +347,7 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math, implementation]
     prereqs: [{ id: rnns }]
-    encompassings: [{ id: rnns, weight: 0.15 }]
+    encompassings: [{ id: rnns, weight: 0.15 }, { id: vectors, weight: 0.02 }]
     objectives:
       - {
           text: "Explain how repeated state updates weaken or amplify a backward signal",

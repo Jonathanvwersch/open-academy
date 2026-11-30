@@ -3,6 +3,8 @@ version: 1
 objective: |
   **Goal:** retrieve passages for a question, give them to a language model in its prompt, and find where the system went wrong when its answer lacks support.
 recap:
+  - concept: dot-product
+    text: Multiply matching entries of the query and passage vectors and add those products to get one score.
   - concept: prompting
     text: "Prompting guides a pretrained language model with instructions, context, and examples in the input window without updating its weights."
   - concept: embeddings
@@ -106,7 +108,7 @@ knowledge_points:
       - rag-find-score-mistake
       - rag-find-update
   - id: rag-use-passages
-    key_prereqs: [dot-product]
+    key_prereqs: [prompting, dot-product]
     title: Give the model the retrieved text
     tldr: |
       - The model receives the question and the retrieved text together.

@@ -150,7 +150,7 @@ concepts:
           { id: value-functions, weight: 0.13 },
           { id: policies-returns, weight: 0.07 },
           { id: actor-critic, weight: 0.08 },
-          { id: monte-carlo-td, weight: 0.05 },
+          { id: monte-carlo-td, weight: 0.06 },
         ],
       objectives: [{ text: "Explain what PPO's clipping prevents", dimension: conceptual }],
       projects: [rl-sim],
@@ -306,7 +306,7 @@ concepts:
       encompassings:
         [
           { id: policy-gradients, weight: 0.10 },
-          { id: monte-carlo-td, weight: 0.15 },
+          { id: monte-carlo-td, weight: 0.13 },
           { id: value-functions, weight: 0.10 },
         ],
       objectives:
@@ -403,8 +403,8 @@ concepts:
       encompassings:
         [
           { id: q-learning, weight: 0.16 },
-          { id: value-functions, weight: 0.03 },
-          { id: probability-basics, weight: 0.04 },
+          { id: value-functions, weight: 0.02 },
+          { id: probability-basics, weight: 0.05 },
         ],
       objectives:
         [
@@ -507,7 +507,7 @@ concepts:
         [
           { id: q-learning, weight: 0.12 },
           { id: imitation-learning, weight: 0.01 },
-          { id: policies-returns, weight: 0.04 },
+          { id: policies-returns, weight: 0.07 },
           { id: probability-basics, weight: 0.05 },
         ],
       objectives:

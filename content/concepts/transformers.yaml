@@ -322,13 +322,8 @@ concepts:
       est_minutes: 30,
       goal_weight: 2,
       dimensions: [conceptual, implementation, transfer],
-      prereqs: [{ id: embeddings }, { id: prompting }],
-      encompassings:
-        [
-          { id: embeddings, weight: 0.10 },
-          { id: prompting, weight: 0.12 },
-          { id: dot-product, weight: 0.10 },
-        ],
+      prereqs: [{ id: dot-product }, { id: prompting }, { id: embeddings, strength: soft }],
+      encompassings: [{ id: prompting, weight: 0.07 }, { id: dot-product, weight: 0.05 }],
       objectives:
         [
           {
@@ -381,13 +376,9 @@ concepts:
       est_minutes: 30,
       goal_weight: 2,
       dimensions: [conceptual, implementation, transfer],
-      prereqs: [{ id: prompting }, { id: rl-verifiable-rewards }],
+      prereqs: [{ id: rl-verifiable-rewards }, { id: prompting, strength: soft }],
       encompassings:
-        [
-          { id: prompting, weight: 0 },
-          { id: rl-verifiable-rewards, weight: 0.08 },
-          { id: probability-basics, weight: 0.02 },
-        ],
+        [{ id: rl-verifiable-rewards, weight: 0.08 }, { id: probability-basics, weight: 0.02 }],
       objectives:
         [
           {

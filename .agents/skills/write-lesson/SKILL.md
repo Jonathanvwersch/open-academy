@@ -22,7 +22,7 @@ final, summary   → one written question, then bullets restating the main resul
 
 ### Recap (`recap`)
 
-One item for each prerequisite that has an authored lesson (from the concept's `prereqs`). If there are none, leave `recap` out: the lesson opens on "What is X?" and introduces everything it uses itself. Each item gives the one fact from that lesson that this lesson relies on, in a sentence or two of plain words (at most 40 words). The app shows them as a "Recap" list, with each title linked to its lesson.
+One item for each prerequisite that has an authored lesson (from the concept's `prereqs`). The recap supports up to four items. Keep indispensable prerequisite links there and refer to extra reading elsewhere. If there are none, leave `recap` out: the lesson opens on "What is X?" and introduces everything it uses itself. Each item gives the one fact from that lesson that this lesson relies on, in a sentence or two of plain words (at most 40 words). The app shows them as a "Recap" list, with each title linked to its lesson.
 
 The recap is what lets a lesson build on earlier lessons and still stand on its own. The learner sees exactly what they're expected to remember, and can follow the link if they've forgotten it. So write the fact itself ("The derivative is the slope of a function at a point: how fast its output changes as its input changes."), not a description of the earlier lesson ("We studied derivatives."). Include a symbol only if this lesson uses it, and say what it means.
 
