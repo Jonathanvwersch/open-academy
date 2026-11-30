@@ -654,7 +654,7 @@ exercises:
       - "X.T @ y"
       - 'X^\top y'
       - 'X^{\top}y'
-    regex: '^\s*(?:x\s*\^\s*\{?\s*\\?(?:t|top)\s*\}?\s*(?:\*|@|·|\\cdot)?\s*y|x\s*ᵀ\s*\*?\s*y|x\s*\.\s*t\s*@\s*y|transpose\s*\(\s*x\s*\)\s*(?:\*|@|·)?\s*y)\s*$'
+    regex: "^\\s*(?:x\\s*\\^\\s*(?:\\{\\s*\\\\?(?:t|top)\\s*\\}|\\\\?(?:t|top))\\s*(?:\\*|@|·|\\\\cdot)?\\s*y|x\\s*ᵀ\\s*\\*?\\s*y|x\\s*\\.\\s*t\\s*@\\s*y|transpose\\s*\\(\\s*x\\s*\\)\\s*(?:\\*|@|·)?\\s*y)\\s*$"
     solution: 'Setting $X^\top(X\theta-y)$ to zero gives $X^\top X\theta=X^\top y$.'
   - id: ne-recall-solve-say
     dimension: conceptual
@@ -739,7 +739,7 @@ exercises:
       - "X.T @ X"
       - 'X^\top X'
       - 'X^{\top}X'
-    regex: '^\s*(?:x\s*\^\s*\{?\s*\\?(?:t|top)\s*\}?\s*(?:\*|@|·|\\cdot)?\s*x|x\s*ᵀ\s*\*?\s*x|x\s*\.\s*t\s*@\s*x|transpose\s*\(\s*x\s*\)\s*(?:\*|@|·)?\s*x)\s*$'
+    regex: "^\\s*(?:x\\s*\\^\\s*(?:\\{\\s*\\\\?(?:t|top)\\s*\\}|\\\\?(?:t|top))\\s*(?:\\*|@|·|\\\\cdot)?\\s*x|x\\s*ᵀ\\s*\\*?\\s*x|x\\s*\\.\\s*t\\s*@\\s*x|transpose\\s*\\(\\s*x\\s*\\)\\s*(?:\\*|@|·)?\\s*x)\\s*$"
     solution: >-
       The coefficient matrix of the normal equations is $X^\top X$, so its inverse isolates the parameter
       vector.

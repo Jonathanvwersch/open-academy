@@ -54,7 +54,7 @@ exercises:
       b: { min: 1, max: 4, step: 1 }
     prompt: "Without position information, a query gives token A weight $0.25$ and token B weight $0.75$. Their values are $({{= 4*a }},0)$ and $({{= 4*b }},2)$. The tokens swap slots. What is the first entry of the output for this query after the swap?"
     answer_expr: a + 3*b
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: 4*a + 4*b
         category: math_error
@@ -177,7 +177,7 @@ exercises:
       b: { min: 1, max: 3, step: 1 }
     prompt: "A model uses additive positional encoding. A token has embedding $e=({{= a }},2)$, and its slot has position vector $p=({{= b }},1)$. What is the first entry of the input that attention receives for this token?"
     answer_expr: a + b
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: a - b
         category: math_error
@@ -331,7 +331,7 @@ exercises:
     constraints: ["a != b"]
     prompt: "A toy rotary positional encoding turns each query pair counterclockwise by a quarter turn per slot, with zero turn at slot 1. A quarter turn maps any pair $(u,v)$ to $(-v,u)$. The query pair $({{= a }},{{= b }})$ is at slot {{= s }}. What is the first entry of its rotated pair?"
     answer_expr: "s == 2 ? -b : (s == 3 ? -a : b)"
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: "s == 2 ? b : (s == 3 ? -b : -a)"
         category: incomplete_explanation
@@ -351,7 +351,7 @@ exercises:
       b: { min: 1, max: 3, step: 1 }
     prompt: "A toy rotary positional encoding turns query and key pairs counterclockwise by a quarter turn per slot, with zero turn at slot 1. Before rotation, a query at slot 2 is $({{= a }},0)$ and a key at slot 4 is $({{= b }},0)$. What is the dot product of the two rotated vectors?"
     answer_expr: -a*b
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: a*b
         category: incomplete_explanation
@@ -363,7 +363,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A rotary rule turns query and key vectors by a fixed angle per slot. Keep their unrotated vectors fixed. Which shift guarantees that their dot product stays the same?
+    prompt: A rotary rule turns query and key vectors by a fixed angle per slot. Keep their unrotated vectors fixed. Which shift keeps the dot product the same for every choice of per-slot angle and unrotated vectors?
     options:
       - id: a
         text: Move the query from slot 2 to 4 and the key from slot 5 to 7.
@@ -557,7 +557,7 @@ exercises:
     est_minutes: 0.5
     prompt: "With token embedding $e_t$ and position vector $p_t$, fill in the missing operation: $z_t=e_t\\;\\underline{\\quad}\\;p_t$."
     accept: ["+", "plus", "add", "addition", "vector addition", "sum", "$+$", "{+}"]
-    regex: "^(?=(?:[^$]*\\$[^$]*\\$)*[^$]*$)\\s*(?:\\$?\\s*\\{?\\s*\\+\\s*\\}?\\s*\\$?|plus|add|addition|vector\\s+addition|sum)\\s*$"
+    regex: "^\\s*(?:(?:\\+|\\{\\s*\\+\\s*\\}|plus|add|addition|vector\\s+addition|sum)|\\$\\s*(?:\\+|\\{\\s*\\+\\s*\\}|plus|add|addition|vector\\s+addition|sum)\\s*\\$|\\x60\\s*(?:\\+|\\{\\s*\\+\\s*\\}|plus|add|addition|vector\\s+addition|sum)\\s*\\x60|\\\\\\(\\s*(?:\\+|\\{\\s*\\+\\s*\\}|plus|add|addition|vector\\s+addition|sum)\\s*\\\\\\))\\s*$"
     solution: "The combined input is $z_t=e_t+p_t$."
   - id: pe-recall-rotary-say
     dimension: conceptual
@@ -622,5 +622,5 @@ exercises:
         "square root of the key width",
         "the square root of the key width",
       ]
-    regex: "^(?=(?:[^$]*\\$[^$]*\\$)*[^$]*$)\\s*\\$?\\s*(?:sqrt\\s*\\(\\s*d\\s*_?\\s*\\{?\\s*k\\s*\\}?\\s*\\)|\\\\sqrt\\s*\\{\\s*d\\s*_?\\s*(?:k|\\{\\s*k\\s*\\})\\s*\\}|√\\s*\\(?\\s*d\\s*_?\\s*k\\s*\\)?)\\s*\\$?\\s*$"
+    regex: "^\\s*(?:(?:sqrt\\s*\\(\\s*d\\s*(?:_\\s*)?(?:k|\\{\\s*k\\s*\\})\\s*\\)|\\\\sqrt\\s*\\{\\s*d\\s*(?:_\\s*)?(?:k|\\{\\s*k\\s*\\})\\s*\\}|√\\s*(?:\\(\\s*d\\s*(?:_\\s*)?(?:k|\\{\\s*k\\s*\\})\\s*\\)|d\\s*(?:_\\s*)?(?:k|\\{\\s*k\\s*\\}))|(?:the\\s+)?square\\s+root\\s+of\\s+(?:d\\s*(?:_\\s*)?(?:k|\\{\\s*k\\s*\\})|the\\s+key\\s+width))|\\$\\s*(?:sqrt\\s*\\(\\s*d\\s*(?:_\\s*)?(?:k|\\{\\s*k\\s*\\})\\s*\\)|\\\\sqrt\\s*\\{\\s*d\\s*(?:_\\s*)?(?:k|\\{\\s*k\\s*\\})\\s*\\}|√\\s*(?:\\(\\s*d\\s*(?:_\\s*)?(?:k|\\{\\s*k\\s*\\})\\s*\\)|d\\s*(?:_\\s*)?(?:k|\\{\\s*k\\s*\\}))|(?:the\\s+)?square\\s+root\\s+of\\s+(?:d\\s*(?:_\\s*)?(?:k|\\{\\s*k\\s*\\})|the\\s+key\\s+width))\\s*\\$|\\x60\\s*(?:sqrt\\s*\\(\\s*d\\s*(?:_\\s*)?(?:k|\\{\\s*k\\s*\\})\\s*\\)|\\\\sqrt\\s*\\{\\s*d\\s*(?:_\\s*)?(?:k|\\{\\s*k\\s*\\})\\s*\\}|√\\s*(?:\\(\\s*d\\s*(?:_\\s*)?(?:k|\\{\\s*k\\s*\\})\\s*\\)|d\\s*(?:_\\s*)?(?:k|\\{\\s*k\\s*\\}))|(?:the\\s+)?square\\s+root\\s+of\\s+(?:d\\s*(?:_\\s*)?(?:k|\\{\\s*k\\s*\\})|the\\s+key\\s+width))\\s*\\x60|\\\\\\(\\s*(?:sqrt\\s*\\(\\s*d\\s*(?:_\\s*)?(?:k|\\{\\s*k\\s*\\})\\s*\\)|\\\\sqrt\\s*\\{\\s*d\\s*(?:_\\s*)?(?:k|\\{\\s*k\\s*\\})\\s*\\}|√\\s*(?:\\(\\s*d\\s*(?:_\\s*)?(?:k|\\{\\s*k\\s*\\})\\s*\\)|d\\s*(?:_\\s*)?(?:k|\\{\\s*k\\s*\\}))|(?:the\\s+)?square\\s+root\\s+of\\s+(?:d\\s*(?:_\\s*)?(?:k|\\{\\s*k\\s*\\})|the\\s+key\\s+width))\\s*\\\\\\))\\s*$"
     solution: "Divide the rotated query–key dot product by $\\sqrt{d_k}$."

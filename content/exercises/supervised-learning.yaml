@@ -1106,7 +1106,7 @@ exercises:
       - \arg\min
       - \arg\min_\theta
       - \arg\min_{\theta}
-    regex: ^(?=(?:[^$]*\$[^$]*\$)*[^$]*$)\s*\$?\s*\\?arg\s*\\?min\s*(?:_\s*\{?\s*(?:\\theta|θ|theta)\s*\}?)?\s*\$?\s*$
+    regex: "^(?=(?:[^$]*\\$[^$]*\\$)*[^$]*$)\\s*\\$?\\s*\\\\?arg\\s*\\\\?min\\s*(?:_\\s*(?:\\{\\s*(?:\\\\theta|θ|theta)\\s*\\}|(?:\\\\theta|θ|theta)))?\\s*\\$?\\s*$"
     solution: '$\arg\min_\theta$ gives the $\theta$ that makes the average loss smallest. Plain $\min_\theta$ would give the smallest loss itself.'
   - id: slp-recall-new-data-say
     dimension: conceptual

@@ -4,11 +4,11 @@ objective: |
   **Goal:** draw a pre-norm transformer block and explain what each part does: LayerNorm before each sublayer, attention that mixes the tokens, an MLP that processes each token on its own, and the residual connections that add each sublayer's output back to its input.
 recap:
   - concept: multi-head-attention
-    text: "Attention uses $h$ heads of width $d_k=d/h$. Each token makes $q_t$, $k_t$ and $v_t$ using $W_Q$, $W_K$ and $W_V$. Scores $q_t\\cdot k_j/\\sqrt{d_k}$ become softmax weights mixing values; joined heads are mixed by $W_O$."
+    text: "Our setup uses $h$ heads of width $d_k=d/h$. Each token makes $q_t$, $k_t$ and $v_t$ using $W_Q$, $W_K$ and $W_V$. Scores $q_t\\cdot k_j/\\sqrt{d_k}$ become softmax weights mixing values; joined heads are mixed by $W_O$."
   - concept: positional-encoding
     text: "The original design adds a position vector to each token's embedding before the first block; rotary encodings instead apply position information inside attention by rotating queries and keys."
   - concept: weight-init-normalization
-    text: "Passing a loss slope back through a layer multiplies it by the layer's local slope. LayerNorm subtracts the mean and divides by the standard deviation, then multiplies each entry by its learned gain and adds its learned shift."
+    text: "Backpropagation multiplies by the layer’s local slope. LayerNorm subtracts the mean and divides by the square root of variance with a small constant added. It then applies learned gains and shifts."
   - concept: mlp-forward-pass
     text: "A layer computes $h=\\phi(Wx+b)$: one weighted sum per neuron, then an activation such as ReLU on each score. An MLP runs layers like this in order, using the same weights for every example in a batch."
 where_this_fits: |
@@ -26,7 +26,7 @@ knowledge_points:
     explain: |
       ### A shortcut around each part
 
-      A transformer block has two layers, attention and an MLP. We call each layer inside the block a **sublayer**. A shortcut sends its input straight to the sum at its output. We'll see how that path can keep the loss slope from shrinking in a stack of blocks.
+      The block we study uses attention followed by an MLP. We call each layer inside the block a **sublayer**. A shortcut sends its input straight to the sum at its output. We'll see how that path can keep the loss slope from shrinking in a stack of blocks.
 
       Take one token whose vector is $x=(1,-2)$, so the width is $d=2$. Some part of the block, which we'll call $f$, reads $x$, and we'll say it outputs $f(x)=(1,3)$. In the picture, $x$ travels two ways, up through $f$ along the blue path and straight along the grey shortcut. At the plus sign the two are added, giving $(2,1)$.
 
@@ -96,7 +96,7 @@ knowledge_points:
       4. **Compare with no shortcuts.** Each layer would then be $0.1z$, with local slope $0.1$.
          $$0.1^4=0.0001$$
 
-      With shortcuts, the loss slope for the first input is about $1.46$. Without them it's $0.0001$, more than ten thousand times smaller, so the first layers would barely learn.
+      With shortcuts, the loss slope for the first input is about $1.46$. Without them it's $0.0001$, more than ten thousand times smaller. In this example, that leaves a much weaker signal at the first input.
     problems:
       - tb-residual-basics
       - tbp-residual-self-explain
@@ -116,7 +116,7 @@ knowledge_points:
     explain: |
       ### Two sublayers with different jobs
 
-      A transformer block has two sublayers, each with its own shortcut: first attention, which lets the tokens share information, then an MLP, which works on each token's vector by itself. For now we leave normalization out, and step 3 adds it.
+      The Transformer block used here has two sublayers, each with its own shortcut. Attention comes first and lets tokens share information. The MLP then works on each token’s vector by itself. For now we leave normalization out, and step 3 adds it.
 
       The MLP often makes its hidden layer four times as wide as the input: $4d$ hidden neurons for a vector of width $d$. The small example below uses four hidden neurons at width two so we can do the sums by hand.
 
@@ -184,7 +184,7 @@ knowledge_points:
       2. **Add the first shortcut.** We add attention's output to the token's own vector.
          $$u_2=(1,-2)+(1,3)=(2,1)$$
 
-      3. **Run the MLP's hidden layer.** We make up small weights, $W_1=\begin{pmatrix}1&0\\0&1\\1&-1\\-1&1\end{pmatrix}$, so the scores are $(2,1,2-1,-2+1)$, and ReLU turns the negative one into $0$.
+      3. **Run the MLP's hidden layer.** Set both MLP biases to zero and choose $W_1=\begin{pmatrix}1&0\\0&1\\1&-1\\-1&1\end{pmatrix}$, so the scores are $(2,1,2-1,-2+1)$, and ReLU turns the negative one into $0$.
          $$\text{ReLU}\big((2,1,1,-1)\big)=(2,1,1,0)$$
 
       4. **Run the MLP's output layer.** The weights are $W_2=\begin{pmatrix}1&0&-1&0\\0&-1&0&1\end{pmatrix}$.
@@ -217,11 +217,11 @@ knowledge_points:
     tldr: |
       - Repeated additions can make a token's numbers grow large.
       - Rescale a copy before each part of the block reads it, keeping the original on the shortcut.
-      - Each part receives steady-sized inputs while the shortcuts keep a clear path through the model.
+      - LayerNorm centres and rescales entries before its learned gain and shift. The shortcut carries the original vector.
     explain: |
-      ### Keeping the inputs a steady size
+      ### What LayerNorm does to a copy
 
-      A token's vector can grow as shortcuts carry it through blocks. LayerNorm first subtracts the mean of the vector's entries. It averages the squared differences to get the variance, then divides the differences by the square root of that variance. It adds a tiny positive number to the variance first, so the divisor stays positive even if all entries are equal.
+      A token's vector can grow as shortcuts carry it through blocks. LayerNorm first subtracts the mean of the vector's entries. It averages the squared differences to get the variance and adds a tiny positive constant. It divides the centred entries by the square root of that sum, which stays positive even if all entries are equal.
 
       LayerNorm then multiplies each standardized entry by its own learned gain and adds its own learned shift. These can change the mean and spread of the result.
 
@@ -313,7 +313,7 @@ knowledge_points:
       4. **Add attention's output to the original vector.** The shortcut carries $x$ itself.
          $$u=(-6,0,2,8)+(1,1,-1,-1)=(-5,1,1,7)$$
 
-      The result $u$ still has the large entries of $x$, and that's fine, because what LayerNorm keeps steady is the input each sublayer reads. Only attention's input was rescaled, and the MLP half does the same with $\text{LN}(u)$.
+      The result $u$ still has the large entries of $x$, because the shortcut carries the original vector. LayerNorm acts only on the copy each sublayer reads. Only attention's input was rescaled, and the MLP half does the same with $\text{LN}(u)$.
     problems:
       - tb-pre-norm-basics
       - tbp-prenorm-self-explain
@@ -329,12 +329,12 @@ knowledge_points:
     title: "Stack blocks and count their weights"
     tldr: |
       - Every block keeps the number of tokens and the width of their vectors unchanged.
-      - This lets us stack blocks, each with its own learned numbers.
+      - This lets us stack blocks. In this model, each block has its own learned weights.
       - In our example, the MLP holds most of the block's weights.
     explain: |
       ### Same shape in, same shape out
 
-      A single block takes $T$ vectors of width $d$ and returns $T$ vectors of width $d$. So the output of one block can be the input of the next, and a model is just many blocks in a row, each with its own weights.
+      A single block takes $T$ vectors of width $d$ and returns $T$ vectors of width $d$. The output of one block fits the next. This model learns a separate set of weights for each block.
 
       The picture shows a whole model. The tokens "the cat sat on" become $T=4$ vectors of width $d$, from the embedding table plus position information. Blocks keep the shape $T\times d$ all the way to the final LayerNorm. The output layer gives each vector one score for each of the $N$ tokens in the vocabulary, the list of tokens the model can use.
 
@@ -426,7 +426,7 @@ knowledge_points:
 final: tb-explain-block
 summary: |
   - A residual connection adds a sublayer's output to its input, $y=x+f(x)$, so every sublayer returns width $d$ and the shortcut contributes an identity term to the backward pass.
-  - A transformer block has two sublayers, each with its own shortcut. Attention lets each token gather information from the tokens it is allowed to read, giving $u_t=x_t+\text{Attn}(x_1,\dots,x_T)_t$. Then an MLP with the same weights at every position processes each token's vector on its own, giving $y_t=u_t+\text{MLP}(u_t)$.
+  - The block used here has two sublayers, each with its own shortcut. Attention lets each token gather information from the tokens it is allowed to read, giving $u_t=x_t+\text{Attn}(x_1,\dots,x_T)_t$. Then an MLP with the same weights at every position processes each token's vector on its own, giving $y_t=u_t+\text{MLP}(u_t)$.
   - In a pre-norm block, LayerNorm rescales only the copy that goes into each sublayer, so $u_t=x_t+\text{Attn}(\text{LN}(x_1),\dots,\text{LN}(x_T))_t$ and $y_t=u_t+\text{MLP}(\text{LN}(u_t))$. The model in this lesson uses a final LayerNorm to rescale the vectors after the last block.
   - Each block maps $T\times d$ to $T\times d$, so blocks stack. In our counting setup, one block has $12d^2+13d$ parameters: $4d^2$ in attention's weights and $8d^2$ in the MLP's.
 

@@ -145,7 +145,7 @@ knowledge_points:
       Most weight goes to the very word "cat" must guess.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 330" aria-label="Attention weights of position 2, cat, in the cat sat on, with scores 0, 1, 2 and 0. Left, without the mask, the weights are 0.08, 0.22, 0.61 and 0.08, so most of the weight lands on sat, the word cat must predict. Right, with the mask, the weights are 0.27, 0.73, 0 and 0">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 330" aria-label="Attention weights of position 2, cat, in the cat sat on, with scores 0, 1, 2 and 0. Left, without the mask, the rounded weights are 0.08, 0.22, 0.61 and 0.08, so most of the weight lands on sat, the word cat must predict. Right, with the mask, the weights are 0.27, 0.73, 0 and 0">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <text x="117" y="30" text-anchor="middle">without the mask</text>
       <path d="M15 260 H219" stroke="#737373"/>
@@ -182,7 +182,7 @@ knowledge_points:
 
       $$a_{tj}=\frac{e^{s_{tj}+m_{tj}}}{\sum_{i=1}^{T}e^{s_{ti}+m_{ti}}}$$
 
-      Each blocked term becomes $e^{-\infty}=0$, so it drops out of the top and the bottom. The allowed weights depend only on the allowed scores, and they still add up to 1. If you take softmax first and then zero the blocked weights, the remaining weights still depend on the blocked scores through the denominator. For "cat", masking first gives $0.27$ and $0.73$, rounded to 2 decimals.
+      Each blocked term becomes $e^{-\infty}=0$, so it drops out of the top and the bottom. The allowed weights depend only on the allowed scores and still add up to 1 before rounding. If you take softmax first and then zero the blocked weights, the remaining weights still depend on the blocked scores through the denominator. For "cat", masking first gives $0.27$ and $0.73$, rounded to 2 decimals.
 
       To get the output $o_t$ for position $t$, multiply each word's value vector $v_j$ by its weight $a_{tj}$ and add. Every weight after position $t$ is zero, so only positions $1$ through $t$ contribute.
 
@@ -205,7 +205,7 @@ knowledge_points:
          $$(a_{21},a_{22},a_{23},a_{24})\approx(0.27,\ 0.73,\ 0,\ 0)$$
 
       4. **Mix the value vectors.** Only $v_1$ and $v_2$ get any weight.
-         $$o_2=0.27\,(1,0)+0.73\,(0,1)=(0.27,\ 0.73)$$
+         $$o_2\approx 0.27\,(1,0)+0.73\,(0,1)=(0.27,\ 0.73)$$
 
       The output of "cat" is built only from "the" and "cat". Nothing from "sat", the word it has to guess, gets in.
       ### Add the mask to the full score grid
@@ -214,7 +214,7 @@ knowledge_points:
 
       $M=\begin{bmatrix}0&-\infty&-\infty\\0&0&-\infty\\0&0&0\end{bmatrix}.$
 
-      Add each mask entry to the score in the same row and column. Row 2 keeps its first two scores. If both are $0$, the weights in row 2 are $(1/2,1/2,0)$. The third token cannot affect the first two outputs. A model can repeat attention, using the output vectors as inputs to another round. Each round is an attention layer. Use the same mask in each layer so the first two outputs stay free of information from the third token.
+      Add each mask entry to the score in the same row and column. Row 2 keeps its first two scores. If both are $0$, the weights in row 2 are $(1/2,1/2,0)$. When the initial vectors represent only their own tokens, the third token cannot affect the first two outputs. A model can repeat attention, using the output vectors as inputs to another round. Each round is an attention layer. Use the same mask in each layer so the first two outputs stay free of information from the third token.
 
       The model turns each output vector into next-token scores, then softmax gives probabilities. The next-token targets are shifted left by one: place each word one column earlier so it sits under the input that should predict it.
 
@@ -222,7 +222,7 @@ knowledge_points:
       | --- | --- | --- | --- |
       | Target for the prediction | cat | sat | on |
 
-      Here "on" is only a target, so it has no column in the mask. If the text ends at "sat", there is no answer for the last guess. With $T$ inputs that means $T$ guesses to check when one more token follows, or $T-1$ at the end of the text.
+      Here "on" is only a target, so it has no column in the mask. This example has no end-of-text target, so "sat" has no next token to predict. With $T$ inputs that means $T$ guesses to check when one more token follows, or $T-1$ at the end of the text.
     problems:
       - cm-zero-basics
       - cm-zero-self-explain
@@ -237,6 +237,6 @@ summary: |
   - A causal mask lets position $t$ attend only to positions $j\le t$, itself and the words before it, so a sentence of $T$ tokens has $T(T+1)/2$ allowed pairs.
   - Masking adds $0$ to allowed scores and $-\infty$ to blocked ones before the softmax, $a_{tj}=e^{s_{tj}+m_{tj}}/\sum_i e^{s_{ti}+m_{ti}}$. Blocked weights become exactly $0$ and the allowed weights still add up to 1.
   - The mask is a $T\times T$ grid with $-\infty$ above the diagonal. Add it to the score grid before taking each row's softmax.
-  - With the mask, each output $o_t$ depends only on the first $t$ tokens. One pass scores all guesses that have a next token to use as the target.
+  - When initial vectors describe only their own tokens and all attention layers use the mask, each output $o_t$ depends only on the first $t$ tokens. One pass scores all guesses that have a next token to use as the target.
 
   **Next:** Encoder-decoder models use this mask to hide later output tokens while letting the decoder read the full input.
