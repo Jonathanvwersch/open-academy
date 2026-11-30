@@ -11,7 +11,7 @@ export const Route = createFileRoute('/')({
   loader: async ({ context }) => {
     if (hostRole() === 'site') return;
     if (context.auth?.authRequired && !context.auth.authenticated) return;
-    await context.queryClient.ensureQueryData(learnQueryOptions());
+    await context.queryClient.fetchQuery(learnQueryOptions());
   },
   errorComponent: () => (
     <RouteLoadError

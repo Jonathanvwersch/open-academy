@@ -2,6 +2,7 @@ import { useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-quer
 import { getRouteApi, Link, useNavigate } from '@tanstack/react-router';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { apiFetch } from '../../api/authenticated-fetch.js';
+import { refreshQueries } from '../../api/refresh-queries.js';
 import { Markdown } from '../../components/markdown.js';
 import { SessionSkeleton } from '../../components/skeletons.js';
 import { Button } from '../../components/ui/button.js';
@@ -27,7 +28,6 @@ import {
 } from './use-session-actions.js';
 
 const Route = getRouteApi('/session/$id');
-
 export function SessionPage() {
   const navigate = useNavigate({ from: '/session/$id' });
   const { id } = Route.useParams();
@@ -287,7 +287,7 @@ export function SessionPage() {
         .then((response) => {
           if (!response.ok) throw new Error('Replan failed');
           void invalidateLearningProgressQueries(queryClient);
-          return queryClient.invalidateQueries({ queryKey: ['session', id] });
+          return refreshQueries(queryClient, { queryKey: ['session', id] });
         })
         .catch(() => writeBrowserStorage('sessionStorage', key, null));
     }
@@ -460,7 +460,7 @@ export function SessionPage() {
           onSkip={async () => {
             await saveActivityProgress(id, activity.id, { complete: true });
             await Promise.all([
-              queryClient.invalidateQueries({ queryKey: ['session', id] }),
+              refreshQueries(queryClient, { queryKey: ['session', id] }),
               invalidateLearningProgressQueries(queryClient),
             ]);
           }}

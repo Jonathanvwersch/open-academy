@@ -33,6 +33,12 @@ export function createApp(deps: {
   demo?: { ttlHours: number } | null;
 }) {
   const app = new Hono<ApiEnv>();
+  app.use('/api/*', async (context, next) => {
+    await next();
+    if (!context.res.headers.has('Cache-Control')) {
+      context.header('Cache-Control', 'private, no-store');
+    }
+  });
   app.use(
     '/api/*',
     bodyLimit({

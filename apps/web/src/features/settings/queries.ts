@@ -4,5 +4,6 @@ import { getJson } from '../../api/query-client.js';
 export const settingsQueryOptions = () =>
   queryOptions({
     queryKey: ['settings'] as const,
-    queryFn: () => getJson<SettingsPayload>('/api/settings', 'Could not load settings'),
+    queryFn: ({ signal }) =>
+      getJson<SettingsPayload>('/api/settings', 'Could not load settings', signal),
   });

@@ -11,11 +11,12 @@ import { getJson } from '../../api/query-client.js';
 export const placementNextQueryOptions = (runId: string | null) =>
   queryOptions({
     queryKey: ['placement', 'next', runId] as const,
-    queryFn: () =>
+    queryFn: ({ signal }) =>
       runId
         ? getJson<PlacementNextPayload>(
             `/api/placement/${encodeURIComponent(runId)}/next`,
             'Could not load the placement question',
+            signal,
           )
         : Promise.resolve(null),
   });
@@ -23,11 +24,12 @@ export const placementNextQueryOptions = (runId: string | null) =>
 export const placementResultsQueryOptions = (runId: string | null) =>
   queryOptions({
     queryKey: ['placement', 'results', runId] as const,
-    queryFn: () =>
+    queryFn: ({ signal }) =>
       runId
         ? getJson<PlacementResultsPayload>(
             `/api/placement/${encodeURIComponent(runId)}/results`,
             'Could not load placement results',
+            signal,
           )
         : Promise.resolve(null),
   });

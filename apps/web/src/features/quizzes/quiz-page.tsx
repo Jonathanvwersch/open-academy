@@ -2,6 +2,7 @@ import type { QuizAnswer, QuizPayload } from '@open-academy/engine/api';
 import { useMutation, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { getRouteApi, useNavigate } from '@tanstack/react-router';
 import { useEffect, useRef, useState } from 'react';
+import { refreshQueries } from '../../api/refresh-queries.js';
 import { Markdown } from '../../components/markdown.js';
 import { Button } from '../../components/ui/button.js';
 import { Card, CardContent, CardHeader } from '../../components/ui/card.js';
@@ -58,7 +59,7 @@ export function QuizPage() {
   const search = route.useSearch();
   const client = useQueryClient();
   const navigate = useNavigate();
-  const query = useSuspenseQuery({ ...quizQueryOptions(id), staleTime: 0 });
+  const query = useSuspenseQuery({ ...quizQueryOptions(id), staleTime: 0, refetchOnMount: false });
   const quiz = query.data;
   const session = quiz.sessionId ?? search.session;
   const [localExpired, setLocalExpired] = useState(false);
@@ -78,7 +79,7 @@ export function QuizPage() {
     mutationFn: () => postQuiz<QuizPayload>(`${id}/finalize`),
     onSuccess: async (next) => {
       await apply(next);
-      void client.invalidateQueries({ queryKey: sessionQueryKeyRoot });
+      void refreshQueries(client, { queryKey: sessionQueryKeyRoot });
       void invalidateLearningProgressQueries(client);
     },
   });

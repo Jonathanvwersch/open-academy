@@ -1,6 +1,7 @@
 import type { TutorThreadDetail, TutorThreadSummary } from '@open-academy/engine/api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { getJson } from '../../api/query-client.js';
+import { refreshQueries } from '../../api/refresh-queries.js';
 import { tutorThreadQueryOptions } from './queries.js';
 import {
   type LocalTutorMessage,
@@ -43,7 +44,7 @@ export function useTutorSendMutation({
     onSuccess: (payload, variables) => {
       if (payload.superseded) {
         if (payload.thread) {
-          void queryClient.invalidateQueries({
+          void refreshQueries(queryClient, {
             queryKey: ['tutor', 'thread', payload.thread.id],
           });
         }
@@ -122,7 +123,6 @@ export function useTutorSendMutation({
           newThreadId.current = '';
         }
       }
-      void queryClient.invalidateQueries({ queryKey: ['tutor', 'threads'] });
     },
     onSettled: async (_payload, cause, variables) => {
       if (requestControllersByThread.current.get(variables.threadId)?.signal === variables.signal) {
@@ -135,16 +135,20 @@ export function useTutorSendMutation({
         delete next[variables.threadId];
         return next;
       });
-      await queryClient.invalidateQueries({ queryKey: ['tutor', 'threads'] });
+      const options = tutorThreadQueryOptions(variables.threadId);
+      await Promise.all([
+        refreshQueries(queryClient, { queryKey: ['tutor', 'threads'] }),
+        refreshQueries(queryClient, { queryKey: options.queryKey }),
+      ]);
       let refetchedMessages: TutorMessage[] = [];
       try {
         const refreshed = await queryClient.fetchQuery({
-          ...tutorThreadQueryOptions(variables.threadId),
-          staleTime: 0,
-          queryFn: async () => {
+          ...options,
+          queryFn: async ({ signal }) => {
             const fresh = await getJson<TutorThreadDetail>(
               `/api/tutor/threads/${encodeURIComponent(variables.threadId)}`,
               'Tutor conversation unavailable',
+              signal,
             );
             const confirmedMessages = confirmedMessagesByThread.current.get(variables.threadId);
             return confirmedMessages?.size

@@ -8,8 +8,8 @@ export const quizQueryKeyRoot = ['quiz'] as const;
 export const quizQueryOptions = (id: string) =>
   queryOptions({
     queryKey: [...quizQueryKeyRoot, id] as const,
-    queryFn: () =>
-      getJson<QuizPayload>(`/api/quizzes/${encodeURIComponent(id)}`, 'Could not load quiz'),
+    queryFn: ({ signal }) =>
+      getJson<QuizPayload>(`/api/quizzes/${encodeURIComponent(id)}`, 'Could not load quiz', signal),
   });
 
 export async function postQuiz<T>(path: string, body?: unknown): Promise<T> {

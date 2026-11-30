@@ -4,6 +4,7 @@ import { Collapsible } from 'radix-ui';
 import type { RefObject } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { apiFetch } from '../../api/authenticated-fetch.js';
+import { refreshQueries } from '../../api/refresh-queries.js';
 import { Markdown } from '../../components/markdown.js';
 import { Button } from '../../components/ui/button.js';
 import { Textarea } from '../../components/ui/textarea.js';
@@ -119,6 +120,7 @@ export function PaperGuidePanel({
   );
   const noteWrites = useRef(new Map<string, Promise<void>>());
   const savedNotes = useRef({ ...progress?.notes });
+  const editingSummary = useRef(false);
   const [summary, setSummary] = useState(progress?.summary ?? '');
   const [judgement, setJudgement] = useState(
     progress?.summaryJudgement as PaperSummaryJudgement | null,
@@ -133,6 +135,42 @@ export function PaperGuidePanel({
   useEffect(() => {
     notesRef.current = notes;
   }, [notes]);
+
+  useEffect(() => {
+    const persisted = progress?.notes ?? {};
+    const next = { ...notesRef.current };
+    let changed = false;
+    for (const question of paper.questions) {
+      const id = question.id;
+      const saved = savedNotes.current[id];
+      if (
+        noteWrites.current.has(id) ||
+        (next[id] ?? '') !== (saved ?? '') ||
+        persisted[id] === saved
+      ) {
+        continue;
+      }
+      changed = true;
+      if (persisted[id] === undefined) {
+        delete next[id];
+        delete savedNotes.current[id];
+      } else {
+        next[id] = persisted[id];
+        savedNotes.current[id] = persisted[id];
+      }
+    }
+    if (changed) {
+      notesRef.current = next;
+      setNotes(next);
+    }
+  }, [paper.questions, progress?.notes]);
+
+  useEffect(() => {
+    if (editingSummary.current || submitting) return;
+    setSummary(progress?.summary ?? '');
+    setJudgement((progress?.summaryJudgement as PaperSummaryJudgement | null) ?? null);
+    setSubmitted(Boolean(progress?.summary));
+  }, [progress?.summary, progress?.summaryJudgement, submitting]);
 
   useEffect(() => {
     const timers = paper.questions.map((question) => {
@@ -170,9 +208,9 @@ export function PaperGuidePanel({
               setNotes((current) => ({ ...current }));
               if (!progressCreated.current) {
                 progressCreated.current = true;
-                void queryClient.invalidateQueries({ queryKey: papersQueryOptions().queryKey });
+                void refreshQueries(queryClient, { queryKey: papersQueryOptions().queryKey });
               }
-              void queryClient.invalidateQueries({ queryKey: paperQueryOptions(paperId).queryKey });
+              void refreshQueries(queryClient, { queryKey: paperQueryOptions(paperId).queryKey });
             }
           })
           .catch(() => {
@@ -220,12 +258,16 @@ export function PaperGuidePanel({
       setRubric(result.rubric ?? []);
       setGradingReason(result.reason ?? null);
       setSubmitted(true);
+      const { queryKey } = paperQueryOptions(paperId);
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: paperQueryOptions(paperId).queryKey }),
-        queryClient.invalidateQueries({ queryKey: papersQueryOptions().queryKey }),
+        refreshQueries(queryClient, { queryKey }),
+        refreshQueries(queryClient, { queryKey: papersQueryOptions().queryKey }),
         invalidateLearningProgressQueries(queryClient),
-        queryClient.invalidateQueries({ queryKey: sessionQueryKeyRoot }),
+        refreshQueries(queryClient, { queryKey: sessionQueryKeyRoot }),
       ]);
+      if (queryClient.getQueryData(queryKey)?.progress?.summary === summary) {
+        editingSummary.current = false;
+      }
     } catch {
       setSummaryError('Summary could not be saved. Check your connection and try again.');
     } finally {
@@ -333,6 +375,7 @@ export function PaperGuidePanel({
           maxLength={4000}
           disabled={submitting}
           onChange={(event) => {
+            editingSummary.current = true;
             setSummary(event.target.value);
             setSubmitted(false);
             setSummaryError('');

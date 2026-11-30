@@ -174,17 +174,22 @@ test('review questions advance immediately while session GETs are delayed', asyn
   await answerCorrectly(page, '5');
 
   delaySessionGets = true;
+  const sessionReadStarted = page.waitForRequest(
+    (request) =>
+      new URL(request.url()).pathname === `/api/sessions/${sessionId}` &&
+      request.method() === 'GET',
+  );
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await expect(prompt).toContainText('What is the sum of the coordinates', { timeout: 1000 });
   await expect(page.getByRole('status').filter({ hasText: 'Correct' })).toHaveCount(0);
 
-  const sessionResponse = page.waitForResponse(
-    (response) =>
-      new URL(response.url()).pathname === `/api/sessions/${sessionId}` &&
-      response.request().method() === 'GET',
+  const oldRequest = await sessionReadStarted;
+  const sessionReadCancelled = page.waitForEvent(
+    'requestfailed',
+    (request) => request === oldRequest,
   );
   await answerCorrectly(page, '5');
-  await sessionResponse;
+  await sessionReadCancelled;
   delaySessionGets = false;
   await expect(page.getByTestId('question-progress').locator('li').nth(1)).toHaveAttribute(
     'data-state',

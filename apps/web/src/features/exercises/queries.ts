@@ -7,11 +7,12 @@ export const exerciseQueryOptions = (exerciseId: string | null) =>
     // Exercise content is static for a given user and deployment; retain loader-prefetched questions.
     staleTime: Infinity,
     gcTime: Infinity,
-    queryFn: () =>
+    queryFn: ({ signal }) =>
       exerciseId
         ? getJson<ExercisePayload>(
             `/api/exercises/${encodeURIComponent(exerciseId)}`,
             'Exercise not found',
+            signal,
           )
         : Promise.resolve(null),
   });

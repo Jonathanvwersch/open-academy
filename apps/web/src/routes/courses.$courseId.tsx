@@ -7,7 +7,7 @@ import { courseDetailQueryOptions } from '../features/course/queries.js';
 export const Route = createFileRoute('/courses/$courseId')({
   pendingComponent: PageSkeleton,
   loader: ({ context, params }) =>
-    context.queryClient.ensureQueryData(courseDetailQueryOptions(params.courseId)),
+    context.queryClient.fetchQuery(courseDetailQueryOptions(params.courseId)),
   errorComponent: () => (
     <RouteLoadError message="Your course is unavailable." className="text-sm text-destructive" />
   ),

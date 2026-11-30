@@ -4,9 +4,10 @@ import { getJson } from '../../api/query-client.js';
 export const projectQueryOptions = (projectId: string) =>
   queryOptions({
     queryKey: ['project', projectId] as const,
-    queryFn: () =>
+    queryFn: ({ signal }) =>
       getJson<ProjectPayload>(
         `/api/projects/${encodeURIComponent(projectId)}`,
         'Project unavailable',
+        signal,
       ),
   });

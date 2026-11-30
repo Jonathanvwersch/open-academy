@@ -4,13 +4,13 @@ import { getJson } from '../../api/query-client.js';
 export const papersQueryOptions = () =>
   queryOptions({
     queryKey: ['papers'] as const,
-    queryFn: () => getJson<PapersPayload>('/api/papers', 'Could not load papers'),
+    queryFn: ({ signal }) => getJson<PapersPayload>('/api/papers', 'Could not load papers', signal),
   });
 
 export const paperQueryOptions = (paperId: string) =>
   queryOptions({
     queryKey: ['paper', paperId] as const,
-    queryFn: () =>
+    queryFn: ({ signal }) =>
       getJson<{
         paper: {
           id: string;
@@ -34,7 +34,7 @@ export const paperQueryOptions = (paperId: string) =>
           summaryJudgement: unknown;
         } | null;
         originalUrl: string;
-      }>(`/api/papers/${encodeURIComponent(paperId)}`, 'Paper not found'),
+      }>(`/api/papers/${encodeURIComponent(paperId)}`, 'Paper not found', signal),
   });
 
 export function paperStatusLabel(

@@ -6,7 +6,7 @@ import { studyMapQueryOptions } from '../features/map/queries.js';
 
 export const Route = createFileRoute('/map')({
   pendingComponent: PageSkeleton,
-  loader: ({ context }) => context.queryClient.ensureQueryData(studyMapQueryOptions()),
+  loader: ({ context }) => context.queryClient.fetchQuery(studyMapQueryOptions()),
   errorComponent: () => (
     <RouteLoadError message="Up next is unavailable." className="text-sm text-destructive" />
   ),

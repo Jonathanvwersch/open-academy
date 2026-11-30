@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { refreshQueries } from '../../api/refresh-queries.js';
 import { Markdown } from '../../components/markdown.js';
 import { PageLayoutSkeleton } from '../../components/page-layout-skeleton.js';
 import { Button } from '../../components/ui/button.js';
@@ -39,10 +40,10 @@ export function PlacementPage({
     ...placementAnswerMutationOptions(runId ?? ''),
     onSuccess: async () => {
       if (!runId) return;
-      await queryClient.invalidateQueries({
+      await refreshQueries(queryClient, {
         queryKey: placementNextQueryOptions(runId).queryKey,
       });
-      await queryClient.invalidateQueries({
+      await refreshQueries(queryClient, {
         queryKey: placementResultsQueryOptions(runId).queryKey,
       });
     },

@@ -23,7 +23,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
     };
     let decision = resolveHostRoute(routeInput);
     if (decision.type === 'auth') {
-      const auth = await context.queryClient.ensureQueryData(authQueryOptions());
+      const auth = await context.queryClient.fetchQuery(authQueryOptions());
       setAppShellHint(!auth.authRequired || auth.authenticated);
       decision = resolveHostRoute({ ...routeInput, auth });
     }

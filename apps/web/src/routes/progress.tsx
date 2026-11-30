@@ -6,7 +6,7 @@ import { progressQueryOptions } from '../features/progress/queries.js';
 
 export const Route = createFileRoute('/progress')({
   pendingComponent: ProgressSkeleton,
-  loader: ({ context }) => context.queryClient.ensureQueryData(progressQueryOptions()),
+  loader: ({ context }) => context.queryClient.fetchQuery(progressQueryOptions()),
   errorComponent: () => <RouteLoadError message="Progress is unavailable." role="alert" />,
   component: ProgressPage,
 });

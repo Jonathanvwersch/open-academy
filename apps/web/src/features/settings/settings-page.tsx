@@ -5,6 +5,7 @@ import { Check, LogOut } from 'lucide-react';
 import type { FormEvent } from 'react';
 import { useState } from 'react';
 import { apiFetch } from '../../api/authenticated-fetch.js';
+import { refreshQueries } from '../../api/refresh-queries.js';
 import { Alert, AlertDescription } from '../../components/ui/alert.js';
 import { Button } from '../../components/ui/button.js';
 import {
@@ -30,18 +31,18 @@ export function SettingsPage() {
   const [authError, setAuthError] = useState('');
   const [saving, setSaving] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
-  const [draft, setDraft] = useState(settings);
+  const [edits, setEdits] = useState<Partial<SettingsPayload['dailyMinutes']>>({});
+  const dailyMinutes = { ...settings.dailyMinutes, ...edits };
   const save = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError('');
     setSaved(false);
     setSaving(true);
-    const submittedSettings = { ...draft };
     try {
       const response = await apiFetch('/api/settings', {
         method: 'PUT',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(submittedSettings),
+        body: JSON.stringify({ dailyMinutes }),
       });
       if (!response.ok) {
         setError('Settings could not be saved.');
@@ -51,10 +52,10 @@ export function SettingsPage() {
       const { queryKey } = settingsQueryOptions();
       await queryClient.cancelQueries({ queryKey });
       queryClient.setQueryData(queryKey, savedSettings);
-      setDraft((current) => (current === draft ? savedSettings : current));
+      setEdits({});
       await Promise.all([
         invalidateSessionPlanQueries(queryClient),
-        queryClient.invalidateQueries({ queryKey: courseQueryKeyRoot }),
+        refreshQueries(queryClient, { queryKey: courseQueryKeyRoot }),
       ]);
       setSaved(true);
     } catch {
@@ -80,10 +81,7 @@ export function SettingsPage() {
       setLoggingOut(false);
     }
   }
-  const weeklyMinutes = Object.values(draft.dailyMinutes).reduce(
-    (sum, minutes) => sum + minutes,
-    0,
-  );
+  const weeklyMinutes = Object.values(dailyMinutes).reduce((sum, minutes) => sum + minutes, 0);
   const weeklyHours = Math.round((weeklyMinutes / 60) * 10) / 10;
   return (
     <section className="space-y-6">
@@ -108,16 +106,11 @@ export function SettingsPage() {
                       min={5}
                       max={600}
                       step={5}
-                      value={draft.dailyMinutes[day]}
+                      value={dailyMinutes[day]}
                       onChange={(event) => {
                         setSaved(false);
-                        setDraft({
-                          ...draft,
-                          dailyMinutes: {
-                            ...draft.dailyMinutes,
-                            [day]: Number(event.target.value),
-                          },
-                        });
+                        const minutes = Number(event.target.value);
+                        setEdits((current) => ({ ...current, [day]: minutes }));
                       }}
                       className="h-12 bg-background pl-3.5 pr-9 text-xl font-medium tabular-nums"
                     />

@@ -17,11 +17,13 @@ test('the Node adapter accepts empty POST bodies and rejects malformed nonempty 
     for (const body of [undefined, '']) {
       const response = await fetch(url, { method: 'POST', body });
       expect(response.status).toBe(200);
+      expect(response.headers.get('Cache-Control')).toBe('private, no-store');
       expect(await response.json()).toEqual({ ok: true });
     }
     for (const body of ['{', ' ']) {
       const response = await fetch(url, { method: 'POST', body });
       expect(response.status).toBe(400);
+      expect(response.headers.get('Cache-Control')).toBe('private, no-store');
       expect(await response.json()).toEqual({ error: 'Invalid JSON request body.' });
     }
   } finally {

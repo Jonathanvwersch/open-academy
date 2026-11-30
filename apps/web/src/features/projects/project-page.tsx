@@ -2,6 +2,7 @@ import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { getRouteApi } from '@tanstack/react-router';
 import { useState } from 'react';
 import { apiFetch } from '../../api/authenticated-fetch.js';
+import { refreshQueries } from '../../api/refresh-queries.js';
 import { Markdown } from '../../components/markdown.js';
 import { Button } from '../../components/ui/button.js';
 import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/card.js';
@@ -59,7 +60,7 @@ export function ProjectPage() {
       );
       await Promise.all([
         invalidateLearningProgressQueries(queryClient),
-        queryClient.invalidateQueries({ queryKey: sessionQueryKeyRoot }),
+        refreshQueries(queryClient, { queryKey: sessionQueryKeyRoot }),
       ]);
       setError('');
     } catch (cause) {
