@@ -180,7 +180,7 @@ exercises:
         max: 12
     answer_expr: T * (T + 1) / 2
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
       - answer_expr: T * T
         category: misunderstood_definition
@@ -202,7 +202,7 @@ exercises:
         max: 12
     answer_expr: T * (T - 1) / 2
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
       - answer_expr: T * (T + 1) / 2
         category: misunderstood_definition
@@ -333,7 +333,7 @@ exercises:
     prompt: In a sentence of 3 tokens, position 1 has score $0$ for itself. A buggy mask sets the scores of positions 2 and 3 to $0$ instead of $-\infty$. What weight does position 1 now give itself after the softmax? Round to 2 decimals.
     answer: 0.33
     tolerance:
-      abs: 0.01
+      abs: 0
     common_wrong:
       - answer: 1
         category: misunderstood_definition
@@ -351,7 +351,7 @@ exercises:
     prompt: In a sentence of 4 tokens, position 1 has scores $(3,-1,5,2)$ for positions 1 to 4. After the causal mask and the softmax, what weight does position 1 give itself?
     answer: 1
     tolerance:
-      abs: 0.01
+      abs: 0
     common_wrong:
       - answer: 0.11
         tolerance:
@@ -380,9 +380,9 @@ exercises:
         min: 1
         max: 3
     constraints: ["a != b"]
-    answer_expr: exp(b) / (exp(a) + exp(b))
+    answer_expr: round(exp(b) / (exp(a) + exp(b)), 2)
     tolerance:
-      abs: 0.005000000001
+      abs: 0
     common_wrong:
       - answer_expr: exp(b) / (exp(a) + exp(b) + exp(c))
         tolerance:
@@ -432,7 +432,7 @@ exercises:
     prompt: In a sentence of 3 tokens, the value vectors are $v_1=(2,0)$, $v_2=(4,2)$ and $v_3=(0,6)$. Position 2 has scores $(1,1,4)$ for positions 1, 2 and 3. With the causal mask, what is the first entry of the attention output $o_2$?
     answer: 3
     tolerance:
-      abs: 0.01
+      abs: 0
     common_wrong:
       - answer: 0.27
         tolerance:
@@ -477,7 +477,7 @@ exercises:
     role: core
     difficulty: 2
     est_minutes: 4
-    prompt: Explain to a friend why a language model trained on whole sentences needs a causal mask in its attention, how the mask is built and applied to the scores, and what it guarantees about each position's output.
+    prompt: Explain to a friend why a language model trained on whole sentences needs a causal mask in its attention, how the mask is built and applied to the scores, and why outputs stay causal when initial vectors describe only their own tokens and every attention layer uses the mask.
     rubric:
       - id: r1
         criterion: Explain that without a mask each position could attend to the next token and copy the answer it must predict.
@@ -488,10 +488,10 @@ exercises:
         weight: 2
         required: true
       - id: r3
-        criterion: Explain that output $o_t$ depends only on tokens $1$ to $t$, so each position predicts without seeing its answer.
+        criterion: Explain that with token-local inputs and causal attention in every layer, output $o_t$ depends only on tokens $1$ to $t$, so it never sees its next-token answer.
         weight: 1
         required: true
-    exemplar: A language model learns to predict each next token, and in training the whole sentence goes in at once. With plain attention, position $t$ could attend to token $x_{t+1}$ and copy it. The causal mask is a $T\times T$ grid with 0 on and below the diagonal and $-\infty$ above it. Adding it to the scores before the softmax gives every later position $e^{-\infty}=0$ weight, while the allowed weights still add up to 1. So each output $o_t$ mixes only $v_1$ to $v_t$ and depends only on the first $t$ tokens, which means every prediction in one pass is made without seeing its answer.
+    exemplar: A language model learns to predict each next token, and in training the whole sentence goes in at once. With plain attention, position $t$ could attend to token $x_{t+1}$ and copy it. The causal mask is a $T\times T$ grid with 0 on and below the diagonal and $-\infty$ above it. Adding it to the scores before the softmax gives every later position $e^{-\infty}=0$ weight, while the allowed weights still add up to 1. Each output $o_t$ mixes only $v_1$ to $v_t$. If each initial vector depends only on its own token and every layer blocks future positions, $o_t$ depends only on the first $t$ tokens.
   - id: cm-recall-hide-say
     dimension: conceptual
     type: explain
@@ -541,7 +541,7 @@ exercises:
     est_minutes: 0.5
     prompt: "For $T$ tokens, write the total number of allowed query–source pairs in a causal attention mask."
     answer: "T*(T+1)/2"
-    variables: { "T": { "values": [2, 16, 128] } }
+    variables: { "T": { "values": [1, 2, 3, 16, 33, 127, 128] } }
     solution: "Rows allow $1,2,\\dots,T$ cells, whose sum is $T(T+1)/2$."
   - id: cm-recall-scores-say
     dimension: conceptual
@@ -602,7 +602,7 @@ exercises:
         "-\\infty",
         "$-\\infty$",
       ]
-    regex: "^(?=(?:[^$]*\\$[^$]*\\$)*[^$]*$)\\s*\\$?\\s*(?:[-−]\\s*(?:∞|\\\\infty|infinity|inf|np\\s*\\.\\s*inf)|(?:minus|negative)\\s+infinity)\\s*\\$?\\s*$"
+    regex: "^\\s*(?:(?:[-−]\\s*(?:∞|\\\\infty|infinity|inf|np\\s*\\.\\s*inf)|(?:minus|negative)\\s+infinity)|\\$\\s*(?:[-−]\\s*(?:∞|\\\\infty|infinity|inf|np\\s*\\.\\s*inf)|(?:minus|negative)\\s+infinity)\\s*\\$|\\x60\\s*(?:[-−]\\s*(?:∞|\\\\infty|infinity|inf|np\\s*\\.\\s*inf)|(?:minus|negative)\\s+infinity)\\s*\\x60|\\\\\\(\\s*(?:[-−]\\s*(?:∞|\\\\infty|infinity|inf|np\\s*\\.\\s*inf)|(?:minus|negative)\\s+infinity)\\s*\\\\\\))\\s*$"
     solution: "For a blocked cell, $m_{tj}=-\\infty$, making its exponential zero."
   - id: cm-code-block-predicate
     dimension: implementation

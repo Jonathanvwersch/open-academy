@@ -980,7 +980,7 @@ exercises:
       - Vᵀ
       - V transpose
       - transposed V
-    regex: ^\s*(?:v\s*\^\s*\{?\s*\\?(?:t|top)\s*\}?|v\s*\.\s*t|transpose\s*\(\s*v\s*\)|(?:the\s+)?transpose\s+of\s+v)\s*$
+    regex: "^\\s*(?:v\\s*\\^\\s*(?:\\{\\s*\\\\?(?:t|top)\\s*\\}|\\\\?(?:t|top))|v\\s*\\.\\s*t|transpose\\s*\\(\\s*v\\s*\\)|(?:the\\s+)?transpose\\s+of\\s+v)\\s*$"
     solution: The SVD is $A=USV^\top$. The rightmost factor turns input directions onto the axes.
   - id: eig-recall-low-rank-say
     dimension: conceptual

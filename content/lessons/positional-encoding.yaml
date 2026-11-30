@@ -16,7 +16,7 @@ knowledge_points:
     key_prereqs: [attention, embeddings]
     title: Follow a reordered token's output
     tldr: |
-      - Ordinary attention applies the same rules at every position.
+      - Here every token can read every token, with the same rule at each slot and no position signals in the inputs.
       - Moving a token keeps its comparisons and its mixture of information the same.
       - Its output moves with it, so attention alone cannot tell which word came first.
     explain: |
@@ -158,11 +158,11 @@ knowledge_points:
     explain: |
       ### Rotate vectors before comparing them
 
-      Position can also enter through attention scores. **Rotary positional encoding** rotates pairs of query and key entries before their dot product. Each pair uses a fixed turn per position, in both queries and keys. For example, split $(1,0,2,0)$ into $(1,0)$ and $(2,0)$, then rotate each as a two-entry vector. The resulting scores control the weights used to mix the unchanged value vectors.
+      Position can also enter through attention scores. **Rotary positional encoding** rotates pairs of query and key entries before their dot product. Each pair uses the same turn increment for each step along the sequence, in both queries and keys. For example, split $(1,0,2,0)$ into $(1,0)$ and $(2,0)$, then rotate each as a two-entry vector. The resulting scores control the weights used to mix the unchanged value vectors.
 
       Extend our example to the first three words of “the cat sat on the mat”. Treat each word as one token and use two-entry queries and keys, each starting as $(1,0)$. Each whole vector is one pair here. This lets us see how position alone changes comparisons. Reuse the circle's toy angles: zero at slot 1, a quarter turn at slot 2 and a half turn at slot 3, all counterclockwise.
 
-      The picture places all three vectors at $(0,0)$. Their equal lengths show that rotation changes direction while preserving size.
+      All three arrows start at the origin $(0,0)$. Their equal lengths show that rotation changes direction while preserving size.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" aria-label="Equal-length vectors from (0,0): slot 1 points right to (1,0), slot 2 points up to (0,1), and slot 3 points left to (-1,0). Each later slot turns counterclockwise by another quarter turn.">

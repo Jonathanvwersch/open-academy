@@ -56,7 +56,7 @@ exercises:
     role: "practice"
     difficulty: 2
     est_minutes: 1
-    prompt: "A BERT encoder receives the tokens “the”, “[MASK]” and “compiled”, one token per position. Each vector entering its first block has width 4. How many numbers are in the full set of vectors leaving its last block?"
+    prompt: "A toy BERT-style encoder receives the tokens “the”, “[MASK]” and “compiled”, one token per position. Each input vector has width 4, and each block preserves that width and the number of positions. How many numbers are in the full set of vectors leaving its last block?"
     solution: "The replacement occupies one position. Each block preserves the three positions and all four entries per position, so the output has $3\\times4=12$ entries."
     answer: 12
     tolerance: { abs: 0 }
@@ -66,7 +66,7 @@ exercises:
     role: "practice"
     difficulty: 2
     est_minutes: 1
-    prompt: "In a BERT training input “the [MASK] failed”, a programmer applies a causal mask to the encoder. What new restriction does this put on the vector used to predict the original middle token?"
+    prompt: "In a BERT training input “the [MASK] failed”, a programmer applies a causal mask in every encoder block. What new restriction does this put on the vector used to predict the original middle token?"
     solution: "The vector used for the prediction is at position 2. A causal mask hides positions later than 2, so the prediction loses the clue “failed”."
     options:
       - id: "a"
@@ -328,20 +328,20 @@ exercises:
     role: "practice"
     difficulty: 2
     est_minutes: 1
-    prompt: "One cross-attention head has a single decoder query. Each of its three encoder keys gets the same score. The encoder values have one component each, and in input order the components are {{=a}}, {{=b}} and {{=c}}. What number does this head return? Give an exact number or round to two decimal places."
+    prompt: "One cross-attention head has a single decoder query. Each of its three encoder keys gets the same score. The encoder values have one component each, and in input order the components are {{=a}}, {{=b}} and {{=c}}. What number does this head return? Round only the final answer to two decimal places."
     solution: "Softmax gives each source one third of the weight, so the weighted sum is $({{=a}}+{{=b}}+{{=c}})/3$, approximately {{= round((a+b+c)/3,2) }}."
     params:
       { "a": { "min": 1, "max": 2 }, "b": { "min": 4, "max": 5 }, "c": { "min": 8, "max": 9 } }
     constraints: ["a + b + c != 3*b"]
-    answer_expr: "(a+b+c)/3"
-    tolerance: { "abs": 0.0051 }
+    answer_expr: "round((a+b+c)/3, 2)"
+    tolerance: { "abs": 0 }
   - id: ed-cross-order
     dimension: "conceptual"
     type: "mc"
     role: "practice"
     difficulty: 2
     est_minutes: 1
-    prompt: "You add T5-style cross-attention to a Transformer decoder block. The cross-attention query should use what the decoder just read from its own sequence. Where do you insert cross-attention?"
+    prompt: "Where does cross-attention sit in a T5 decoder block that also uses masked self-attention and a per-position network?"
     solution: "The decoder first mixes information from its own sequence with masked self-attention, then reads the encoder output before its small network processes each position separately."
     options:
       - id: "a"
@@ -370,14 +370,14 @@ exercises:
     code: |
       def make_scores(source_count, target_count):
           return [[0] * ____ for _ in range(target_count)]
-    accept: ["source_count", "(source_count)"]
+    accept: ["source_count", "(source_count)", "(+source_count)", "(source_count + 0)"]
   - id: ed-cross-source-mask
     dimension: "conceptual"
     type: "mc"
     role: "practice"
     difficulty: 3
     est_minutes: 1
-    prompt: "A summarizer's T5-style encoder reads a 5-token document. A programmer builds a separate mask sized to the cross-attention grid, using the same causal masking rule as decoder self-attention. At decoder position 2, which positions does this added mask block directly?"
+    prompt: "A summarizer's T5-style encoder reads a 5-token document. A programmer builds a separate mask sized to the cross-attention grid, using the same causal masking rule as decoder self-attention. Counting positions from 1, which positions does this added mask block directly at decoder position 2?"
     solution: "Cross-attention keys come from the document, so the added mask directly blocks document positions 3 through 5 from decoder position 2."
     options:
       - id: "a"
@@ -608,7 +608,7 @@ exercises:
         "Q × K.T",
         "QK^\\top",
       ]
-    regex: '^\s*Q\s*[*@×·]?\s*(?:K\s*(?:\^\s*T|\.\s*T|ᵀ|\^\{T\})|\(\s*K\s*(?:\^\s*T|\.\s*T|ᵀ|\^\{T\})\s*\))\s*$'
+    regex: "^\\s*(?:(?:Q|\\(\\s*Q\\s*\\))\\s*[*@×·]?\\s*(?:K\\s*(?:\\^\\s*(?:T|\\\\top|\\{\\s*(?:T|\\\\top)\\s*\\})|\\.\\s*T|ᵀ)|\\(\\s*K\\s*(?:\\^\\s*(?:T|\\\\top|\\{\\s*(?:T|\\\\top)\\s*\\})|\\.\\s*T|ᵀ)\\s*\\))|\\$\\s*(?:Q|\\(\\s*Q\\s*\\))\\s*[*@×·]?\\s*(?:K\\s*(?:\\^\\s*(?:T|\\\\top|\\{\\s*(?:T|\\\\top)\\s*\\})|\\.\\s*T|ᵀ)|\\(\\s*K\\s*(?:\\^\\s*(?:T|\\\\top|\\{\\s*(?:T|\\\\top)\\s*\\})|\\.\\s*T|ᵀ)\\s*\\))\\s*\\$|\\x60\\s*(?:Q|\\(\\s*Q\\s*\\))\\s*[*@×·]?\\s*(?:K\\s*(?:\\^\\s*(?:T|\\\\top|\\{\\s*(?:T|\\\\top)\\s*\\})|\\.\\s*T|ᵀ)|\\(\\s*K\\s*(?:\\^\\s*(?:T|\\\\top|\\{\\s*(?:T|\\\\top)\\s*\\})|\\.\\s*T|ᵀ)\\s*\\))\\s*\\x60|\\\\\\(\\s*(?:Q|\\(\\s*Q\\s*\\))\\s*[*@×·]?\\s*(?:K\\s*(?:\\^\\s*(?:T|\\\\top|\\{\\s*(?:T|\\\\top)\\s*\\})|\\.\\s*T|ᵀ)|\\(\\s*K\\s*(?:\\^\\s*(?:T|\\\\top|\\{\\s*(?:T|\\\\top)\\s*\\})|\\.\\s*T|ᵀ)\\s*\\))\\s*\\\\\\))\\s*$"
     knowledge_point: "ed-read-separate-input"
   - id: ed-review-task-fit
     dimension: "conceptual"

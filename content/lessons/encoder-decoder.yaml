@@ -10,7 +10,7 @@ recap:
 where_this_fits: |
   ### What is an encoder-decoder?
 
-  An encoder-decoder is a model with two parts. Its encoder turns the input into a vector for each token. Its decoder uses cross-attention to read those vectors as it writes the output one token at a time.
+  An encoder-decoder is a model with two parts. Its encoder turns the input into a vector for each token. Its decoder reads those vectors as it writes the output one token at a time. This way of reading from a second sequence is called cross-attention.
 
   BERT, GPT and T5 show how the design changes with the job. BERT uses an encoder on its own to find things like names in a piece of text. GPT uses a decoder on its own to continue the text you give it. T5 uses both parts to read one sequence and write another, such as reading an English sentence and writing its French translation.
 
@@ -25,7 +25,7 @@ knowledge_points:
     explain: |
       ### How an encoder reads a sentence
 
-      A Transformer **encoder** is a stack of blocks that maps a sequence of input tokens to one vector per token. It starts from the tokens' embeddings and updates them. Each encoder position reads the same sequence it belongs to, so its query, keys and values come from that sequence. That's **self-attention**. The encoder uses **bidirectional self-attention**, so each position can read tokens on both sides as well as itself. The vector that leaves the encoder is a **contextual vector** because it can reflect the token itself and the words around it.
+      A Transformer **encoder** is a stack of blocks that maps a sequence of input tokens to one vector per token. It starts from the tokens' embeddings and updates them. Each encoder position reads the same sequence it belongs to, so its query, keys and values come from that sequence. That's **self-attention**. This BERT-style encoder uses **bidirectional self-attention**, so each position can read tokens on both sides as well as itself. The vector that leaves the encoder is a **contextual vector** because it can reflect the token itself and the words around it.
 
       Say BERT reads the short phrase "the bank lends", with one word per token. The word "lends" is a clue that "bank" means a financial institution. In "the bank erodes", the word "erodes" points to the side of a river. We'd miss both clues if we could only look at the words before "bank". The arrows show which positions can send information to its vector.
 
@@ -120,7 +120,7 @@ knowledge_points:
     tldr: |
       - T5's encoder reads the input and its decoder writes the output as a separate sequence.
       - With cross-attention, the decoder uses its own tokens to ask for information from the encoder.
-      - A decoder position can read the entire input, along with itself and earlier output tokens.
+      - A decoder position can read the source tokens and can also read itself and earlier output tokens.
     explain: |
       ### How the decoder reads the source
 
@@ -153,7 +153,7 @@ knowledge_points:
 
       We scale the dot products to get the scores. Softmax runs across each score row, so the weights for one query add to one. Multiplying by $V$ mixes the encoder values into one output vector for each decoder position.
 
-      The score grid has one row for each French query and one column for each English key. Its shape tells us how much space we need to store it. During training the decoder uses its causal mask to hide later French tokens in self-attention. In cross-attention the whole English input is already available, so every English key can get a weight.
+      The score grid has one row for each French query and one column for each English key. Its shape tells us how much space we need to store it. During training the decoder uses its causal mask to hide later French tokens in self-attention. In cross-attention the whole English input is available, so every English token can get a weight. A padding mask can still block empty slots added to make input rows the same length.
     worked: |
       Let's calculate what the decoder at "banque" reads from "the bank lends". We'll pick the query, keys and values ourselves so we can do the maths by hand. Each is a vector with just one number in it. Use $1$ for the query. In English input order, use $0$, $\ln 2$ and $0$ for the keys, and $3$, $8$ and $5$ for the values. We picked $\ln 2$ because $e^{\ln 2}$ is the whole number $2$.
 
@@ -163,7 +163,7 @@ knowledge_points:
       2. **Start softmax by raising $e$ to each score.** This gives positive numbers that we can turn into weights.
          $$[e^0,e^{\ln 2},e^0]=[1,2,1].$$
 
-      3. **Divide by the total.** The three shares add to $4$, so each attention weight is its share divided by $4$.
+      3. **Divide by the total.** The three exponentials add to $4$. Divide each by $4$ to get its attention weight.
          $$[1/4,2/4,1/4]$$
 
       4. **Mix the input values.** Each weight goes with the value from the same English position.
@@ -197,6 +197,6 @@ final: ed-architecture-explain
 summary: |
   - A bidirectional encoder such as BERT makes one contextual vector per input token and can use clues on both sides.
   - A decoder-only model such as GPT continues one sequence, using causal self-attention so each position reads itself and earlier tokens.
-  - An encoder-decoder such as T5 uses decoder queries and encoder keys and values in cross-attention, so every decoder position can read the full input sequence.
+  - An encoder-decoder such as T5 uses decoder queries and encoder keys and values in cross-attention, so every decoder position can read the source tokens that are allowed by its mask.
 
   **Next:** In Autoregressive language modelling, we'll use the probabilities for individual next-token guesses to find the probability of a whole sequence.

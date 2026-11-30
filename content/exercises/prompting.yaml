@@ -919,7 +919,7 @@ exercises:
       - context size
       - n_ctx
       - nctx
-    regex: '^\s*(?:the\s+)?(?:(?:size|length)\s+of\s+the\s+)?(?:model''?s\s+)?(?:context[ -]+(?:window|length|size)(?:[ -]+(?:size|length))?|n_?\{?ctx\}?|maximum\s+number\s+of\s+(?:input\s+)?tokens)\s*(?:\(\s*n_?\{?ctx\}?\s*\))?\s*[.]?\s*$'
+    regex: "^\\s*(?:the\\s+)?(?:(?:size|length)\\s+of\\s+the\\s+)?(?:model'?s\\s+)?(?:context[ -]+(?:window|length|size)(?:[ -]+(?:size|length))?|n_?(?:\\{ctx\\}|ctx)|maximum\\s+number\\s+of\\s+(?:input\\s+)?tokens)\\s*(?:\\(\\s*n_?(?:\\{ctx\\}|ctx)\\s*\\))?\\s*[.]?\\s*$"
     solution: "The prompt and the answer must fit in the context window: $I+Kd+q+a\\le n_{\\text{ctx}}$."
   - id: pr-recall-score-say
     dimension: conceptual

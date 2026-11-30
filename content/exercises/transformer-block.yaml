@@ -70,7 +70,7 @@ exercises:
       b: { min: 2, max: 7, step: 1 }
     constraints: ["a != 0"]
     answer_expr: a+b
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer_expr: b,
@@ -123,7 +123,7 @@ exercises:
       n: { min: 2, max: 5, step: 1 }
     constraints: ["n > 1"]
     answer_expr: round((1+a)^n, 2)
-    tolerance: { abs: 0.005 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer_expr: "round(a^n, 2)",
@@ -196,7 +196,7 @@ exercises:
       returns $(-1,5)$ before its residual sum. What is the token vector's second entry after both
       residual sums?
     answer: 2
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 5
         category: misunderstood_definition
@@ -211,7 +211,7 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: What are the two sublayers in a transformer block, in their forward order?
+    prompt: In the two-sublayer Transformer block used here, what are the sublayers in forward order?
     options:
       - {
           id: a,
@@ -276,7 +276,7 @@ exercises:
       b: { min: -6, max: -2, step: 2 }
     constraints: ["a != b", "w*a+(1-w)*b != a+b"]
     answer_expr: w*a+(1-w)*b
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer_expr: a+b,
@@ -319,7 +319,7 @@ exercises:
       matrices $W_1=((1,0),(0,1))$ and $W_2=((2,0),(0,3))$ (tuples give rows), with ReLU between them.
       What is the first entry of the residual output $y=u+W_2\text{ReLU}(W_1u)$?
     answer: 9
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: ReLU turns $W_1u=(3,-2)$ into $(3,0)$, so the MLP returns $(6,0)$. Adding $u$ gives $(9,-2)$.
   - id: tbp-sublayers-which-mixes
     dimension: conceptual
@@ -353,7 +353,7 @@ exercises:
     est_minutes: 1
     prompt: A transformer block takes vectors of width $192$. Its MLP uses a hidden layer four times that width. How many hidden neurons does the MLP have?
     answer: 768
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 192
         category: recall_failure
@@ -370,7 +370,7 @@ exercises:
     est_minutes: 3
     prompt: 'A headline completion model has a token with vector $(2,-1)$. Attention reads two value vectors $(4,0)$ and $(0,8)$ with weights $0.5$ each and returns their weighted sum. After adding the attention shortcut to obtain $u$, the MLP returns $(\max(u_1,0),-\max(u_2,0))$. What is the first entry after the MLP shortcut is added?'
     answer: 8
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: Attention returns $(2,4)$, so its shortcut gives $u=(4,3)$. The MLP returns $(4,-3)$, and the second sum gives $(8,0)$.
   - id: tb-pre-norm-basics
     dimension: conceptual
@@ -441,7 +441,7 @@ exercises:
       m: { min: -5, max: 6, step: 1 }
     constraints: ["m != 0"]
     answer_expr: m
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer_expr: 4*m,
@@ -462,7 +462,7 @@ exercises:
     est_minutes: 2
     prompt: "LayerNorm receives the token vector $(-4,2,4,10)$. With gain $1$, shift $0$ and the small numerical stabilizer ignored, what does it turn the second entry, $2$, into?"
     answer: -0.2
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: -1
         category: incomplete_explanation
@@ -484,7 +484,7 @@ exercises:
       $(-1.4,-0.2,0.2,1.4)$ with gain $1$ and shift $0$. Attention on normalized tokens returns
       $(2,-1,3,-2)$ for this token. What is the first entry of the residual sum $u$?
     answer: -2
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: Pre-norm adds attention's output to the original $x$, giving first entry $-4+2=-2$.
   - id: tbp-prenorm-placement
     dimension: conceptual
@@ -578,7 +578,7 @@ exercises:
     est_minutes: 2
     prompt: "In a pre-norm block, the token vector entering the MLP half is $(2,6)$. The first entry has LayerNorm gain $2$ and shift $1$. For this question, the MLP copies its input to its output. Ignoring the tiny number added to the variance, what is the first entry after the residual addition?"
     answer: 1
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: -1
         category: incorrect_reasoning
@@ -656,7 +656,7 @@ exercises:
     params:
       d: { min: 6, max: 24, step: 2 }
     answer_expr: 12*d^2+13*d
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer_expr: 12*d^2,
@@ -696,7 +696,7 @@ exercises:
     est_minutes: 1
     prompt: A transformer block has four $d\times d$ attention matrices and an MLP with widths $d$, $4d$ and $d$. What fraction of the entries in the attention and MLP weight matrices belongs to the MLP? Give a decimal rounded to two places.
     answer: 0.67
-    tolerance: { abs: 0.005 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 0.5
         category: misunderstood_definition
@@ -738,7 +738,7 @@ exercises:
     est_minutes: 2
     prompt: 'A chat model reads ten tokens of width $d=8$ through three pre-norm transformer blocks with separate weights. Each block has four $d\times d$ attention projections and a two-layer MLP with widths $d$, $4d$ and $d$. Each projection and MLP layer has one bias per output, and each of the two LayerNorms learns a gain and a shift per feature. How many parameters do the three blocks have together, excluding embeddings, the final LayerNorm and the output layer?'
     answer: 2616
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 872
         category: incomplete_explanation
@@ -775,7 +775,7 @@ exercises:
     est_minutes: 2
     prompt: "A model uses weight tying and its output layer has no bias. Its three embedding rows for vocabulary IDs 0, 1 and 2 are $(1,3)$, $(2,-1)$ and $(0,2)$. For the final token vector $(2,-1)$, which vocabulary ID gets the largest output score?"
     answer: 1
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 0
         category: incorrect_reasoning
@@ -858,7 +858,7 @@ exercises:
     est_minutes: 0.5
     prompt: "A layer computes $y=z+f(z)$ for one number $z$, and the sublayer $f$ has local slope $a$. Write the layer's local slope $dy/dz$."
     answer: "1+a"
-    variables: { "a": [-0.5, 0.5] }
+    variables: { "a": { "values": [-2, -1, -0.5, 0, 0.4, 1, 2] } }
     solution: "The shortcut adds slope $1$ and the sublayer adds slope $a$, so $dy/dz=1+a$."
   - id: tb-recall-sublayers-say
     dimension: conceptual
@@ -909,7 +909,7 @@ exercises:
     est_minutes: 0.5
     prompt: "In a block without normalization, $u_t$ is position $t$'s vector after attention and its shortcut. Fill in the MLP's input: $y_t=u_t+\\text{MLP}(\\underline{\\quad})$."
     accept: ["u_t", "u_{t}", "ut", "uₜ", "$u_t$"]
-    regex: "^(?=(?:[^$]*\\$[^$]*\\$)*[^$]*$)\\s*\\$?\\s*u\\s*(?:_\\s*\\{?\\s*t\\s*\\}?|t|ₜ)\\s*\\$?\\s*$"
+    regex: "^\\s*(?:u\\s*(?:_\\s*(?:t|\\{\\s*t\\s*\\})|t|ₜ)|\\$\\s*u\\s*(?:_\\s*(?:t|\\{\\s*t\\s*\\})|t|ₜ)\\s*\\$|\\x60\\s*u\\s*(?:_\\s*(?:t|\\{\\s*t\\s*\\})|t|ₜ)\\s*\\x60|\\\\\\(\\s*u\\s*(?:_\\s*(?:t|\\{\\s*t\\s*\\})|t|ₜ)\\s*\\\\\\))\\s*$"
     solution: "The MLP reads only this token's vector, so $y_t=u_t+\\text{MLP}(u_t)$."
   - id: tb-recall-prenorm-say
     dimension: conceptual
@@ -970,7 +970,7 @@ exercises:
         "\\mathrm{LN}",
         "\\operatorname{LN}",
       ]
-    regex: "^(?=(?:[^$]*\\$[^$]*\\$)*[^$]*$)\\s*\\$?\\s*(?:ln|\\\\(?:text|mathrm|operatorname)\\s*\\{\\s*ln\\s*\\}|layer\\s*norm(?:alization)?)\\s*\\$?\\s*$"
+    regex: "^\\s*(?:(?:ln|layer\\s*norm(?:ali[sz]ation)?|\\\\(?:text|mathrm|operatorname)\\s*\\{\\s*(?:ln|layer\\s*norm(?:ali[sz]ation)?)\\s*\\})|\\$\\s*(?:ln|layer\\s*norm(?:ali[sz]ation)?|\\\\(?:text|mathrm|operatorname)\\s*\\{\\s*(?:ln|layer\\s*norm(?:ali[sz]ation)?)\\s*\\})\\s*\\$|\\x60\\s*(?:ln|layer\\s*norm(?:ali[sz]ation)?|\\\\(?:text|mathrm|operatorname)\\s*\\{\\s*(?:ln|layer\\s*norm(?:ali[sz]ation)?)\\s*\\})\\s*\\x60|\\\\\\(\\s*(?:ln|layer\\s*norm(?:ali[sz]ation)?|\\\\(?:text|mathrm|operatorname)\\s*\\{\\s*(?:ln|layer\\s*norm(?:ali[sz]ation)?)\\s*\\})\\s*\\\\\\))\\s*$"
     solution: "The MLP reads $\\text{LN}(u_t)$, while the shortcut carries $u_t$."
   - id: tb-recall-stack-say
     dimension: conceptual
@@ -979,7 +979,7 @@ exercises:
     knowledge_point: tb-stack
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, why can transformer blocks be stacked directly, and do they share their learned weights?"
+    prompt: "In one or two sentences, why can the Transformer blocks in our example be stacked directly, and does this model use a separate set of weights for each block?"
     rubric:
       - id: r1
         criterion: "Explain that every block takes and returns a $T\\times d$ grid, preserving token count and width."
@@ -1021,7 +1021,7 @@ exercises:
     est_minutes: 0.5
     prompt: "A width-$d$ transformer block has four square attention projections of width $d$, an MLP with hidden width $4d$, and two LayerNorms. Each attention and MLP projection has one bias per output, and each LayerNorm learns a gain and shift per entry. Write the total parameter count."
     answer: "12*d*d+13*d"
-    variables: { "d": { "values": [2, 64, 1024] } }
+    variables: { "d": { "values": [2, 3, 63, 64, 511, 1024] } }
     solution: "Matrix weights contribute $12d^2$, biases contribute $9d$, and LayerNorm contributes $4d$, giving $12d^2+13d$."
   - id: tbp-code-mlp-input
     dimension: implementation
