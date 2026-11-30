@@ -199,7 +199,7 @@ exercises:
     est_minutes: 3
     prompt: "An arriving loss slope is 6 at $h=\\operatorname{ReLU}(z)$. The saved score is $z=-2$. What loss slope reaches $z$?"
     answer: 0
-    tolerance: { "abs": 0.001 }
+    tolerance: { abs: 0 }
     solution: "The negative score selects local slope $0$, so the passed-back slope is $6(0)=0$."
   - id: "bp-hand-template"
     dimension: "math"
@@ -579,7 +579,7 @@ exercises:
           text: "Training keeps every earlier version of the weights to undo bad steps",
           correct: false,
           category: misunderstood_definition,
-          feedback: "Training overwrites the weights at each step. The extra memory holds the forward pass's intermediate values for the backward pass.",
+          feedback: "The extra memory typically holds forward information needed by the backward pass.",
         }
       - {
           id: c,
@@ -593,7 +593,7 @@ exercises:
           text: "Prediction throws away the inputs as soon as it reads them",
           correct: false,
           category: incorrect_reasoning,
-          feedback: "Both keep the inputs while computing. Training also keeps each layer's intermediate values, because the local derivatives need them.",
+          feedback: "Backward steps may need forward values beyond the original inputs. An engine can save those values or recompute them.",
         }
     solution: "Local derivative rules use values from the forward pass. For example, a multiplication needs its inputs and ReLU needs to know which inputs were positive. Training saves those values for the batch until the backward pass has used them. Prediction alone does not need that later derivative calculation."
   - id: "bp-explain"
@@ -659,7 +659,7 @@ exercises:
     role: core
     difficulty: 3
     est_minutes: 4
-    prompt: "Suppose every hidden weight and hidden bias in a ReLU network starts at zero. Explain the hidden ReLU outputs and the loss slopes passed back through those ReLUs. Take ReLU's local derivative at $0$ as $0$."
+    prompt: "Suppose the hidden layers compute weighted sums plus biases and then apply ReLU. Every hidden weight and bias starts at zero. Explain the hidden ReLU outputs and the loss slopes passed back through those ReLUs. Use $0$ as the chosen backward value at exactly zero."
     rubric:
       - {
           id: inactive-relu,
@@ -669,7 +669,7 @@ exercises:
         }
       - {
           id: symmetry,
-          criterion: "Explain that ReLU's local derivative at $0$ is taken as $0$, so multiplying the arriving loss slope by it passes back $0$.",
+          criterion: "Explain that the backward value chosen for ReLU at $0$ is $0$, so multiplying the arriving loss slope by it passes back $0$.",
           weight: 0.4,
           required: true,
         }
@@ -679,7 +679,7 @@ exercises:
           weight: 0.2,
           required: false,
         }
-    exemplar: "Zero hidden weights and biases give every hidden neuron a score of $0$, so its ReLU output is $0$. At exactly $0$, we take ReLU's local derivative as $0$. The backward step multiplies the arriving loss slope by that local derivative, so the slope passed back through each hidden ReLU is $0$. If the output neuron has a bias, it still contributes to the prediction."
+    exemplar: "Zero hidden weights and biases give every hidden neuron a score of $0$, so its ReLU output is $0$. At exactly zero, the chosen backward value is zero. The backward step multiplies the arriving loss slope by that value, so the slope passed back through each hidden ReLU is $0$. If the output neuron has a bias, it still contributes to the prediction."
   - id: bp-recall-reuse-say
     dimension: conceptual
     type: explain
@@ -738,7 +738,7 @@ exercises:
     knowledge_point: bp-by-hand
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, how does a backward step through ReLU handle the arriving loss slope for a positive saved score, and for a score of zero or less?"
+    prompt: "In one or two sentences, how does a backward step through ReLU handle the arriving loss slope for a positive saved score, and for a nonpositive score? Use zero as the backward value at exactly zero."
     rubric:
       - id: positive
         criterion: "Explain that a positive saved score gives local derivative 1, so the arriving slope passes through unchanged."
@@ -756,7 +756,7 @@ exercises:
     knowledge_point: bp-by-hand
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A value in a network feeds two later operations. In the backward pass, each route sends a loss-slope contribution back to that value. How do you combine the two?"
+    prompt: "A value in a network feeds two later operations. In the backward pass, each route sends a loss-slope contribution back to that value. Which rule combines the two for any pair of contributions?"
     options:
       - id: a
         text: "Multiply the two contributions."
@@ -769,7 +769,7 @@ exercises:
       - id: c
         text: "Average the two contributions."
         correct: false
-        feedback: "Each use makes a full contribution. Averaging would shrink their combined effect."
+        feedback: "Each use makes a full contribution. Averaging would divide their total by two."
     solution: "Add the contributions from the two routes to get the loss slope for the shared value."
   - id: bp-recall-relu-formula
     dimension: math
@@ -807,7 +807,7 @@ exercises:
     knowledge_point: bp-arrays
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A batch uses mean squared error, and $G$ holds the loss slopes for its predictions. You have summed the examples' contributions to a weight's slope using $G$. What should you do with that sum?"
+    prompt: "A batch of multiple examples uses mean squared error. The entries of $G$ are the loss slopes for its predictions. You sum the examples' contributions to a weight and get a nonzero value. What should you do with that sum?"
     options:
       - id: a
         text: "Use it as the weight's loss slope."
@@ -833,6 +833,11 @@ exercises:
     accept:
       [
         "column sums",
+        "sums of columns",
+        "sum over each column",
+        "sum the rows",
+        "add the row vectors",
+        "G.sum(dim=0)",
         "the column sums",
         "sum of each column",
         "sum down each column",
@@ -938,7 +943,7 @@ exercises:
     role: review
     difficulty: 2
     est_minutes: 2
-    prompt: "A layer multiplies its batch input matrix $X$ by the weight matrix $W$ to get the score matrix $Z=XW$. The matrix $G$ stores the loss slopes for those scores. Each row of $X$ and $G$ represents one example. Which expression gives the matrix of loss slopes for the weights in $W$?"
+    prompt: "A layer multiplies its batch input matrix $X$ by the weight matrix $W$ to get the score matrix $Z=XW$. The matrix $G$ stores the loss slopes for those scores. Each row of $X$ and $G$ represents one example. Which expression gives the loss slopes for $W$ for all compatible matrix shapes?"
     options:
       - id: a
         text: "$XG^\\top$"

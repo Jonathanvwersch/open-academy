@@ -641,7 +641,7 @@ exercises:
     est_minutes: 0.5
     prompt: "Fill in the blank in the sigmoid, which turns a score $z$ into a probability: $\\sigma(z)=\\dfrac{1}{1+\\underline{\\quad\\quad}}$."
     accept: ["e^{-z}", "e^(-z)", "e^-z", "exp(-z)", "\\exp(-z)", "1/e^z", "e^{−z}", "e^−z"]
-    regex: "^\\s*\\$?\\s*(?:e\\s*\\^\\s*(?:\\{\\s*[-−]\\s*z\\s*\\}|\\(\\s*[-−]\\s*z\\s*\\)|[-−]\\s*z)|\\\\?exp\\s*\\(\\s*[-−]\\s*z\\s*\\)|e\\s*to\\s*the\\s*(?:power\\s*(?:of\\s*)?)?(?:minus|negative|[-−])\\s*z|1\\s*/\\s*e\\s*\\^\\s*(?:\\{\\s*z\\s*\\}|\\(\\s*z\\s*\\)|z))\\s*\\$?\\s*$"
+    regex: "^(?=(?:[^$]*\\$[^$]*\\$)*[^$]*$)\\s*\\$?\\s*(?:e\\s*\\^\\s*(?:\\{\\s*[-−]\\s*z\\s*\\}|\\(\\s*[-−]\\s*z\\s*\\)|[-−]\\s*z)|\\\\?exp\\s*\\(\\s*[-−]\\s*z\\s*\\)|e\\s*to\\s*the\\s*(?:power\\s*(?:of\\s*)?)?(?:minus|negative|[-−])\\s*z|1\\s*/\\s*e\\s*\\^\\s*(?:\\{\\s*z\\s*\\}|\\(\\s*z\\s*\\)|z))\\s*\\$?\\s*$"
     solution: "The sigmoid is $\\sigma(z)=1/(1+e^{-z})$. The minus sign makes a large score give a tiny $e^{-z}$, so $\\sigma(z)$ is close to 1."
   - id: "lr-recall-bce-say"
     dimension: "conceptual"

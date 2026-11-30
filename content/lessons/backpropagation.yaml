@@ -102,7 +102,7 @@ knowledge_points:
     title: "Work backwards through a small network"
     tldr: |
       - Each backward step multiplies an arriving loss slope by a local derivative.
-      - ReLU passes the slope through for positive saved scores and blocks it otherwise.
+      - With the backward convention used here, ReLU passes slopes through for positive scores and blocks them at zero or below.
       - Following these steps through the network gives both weights' loss slopes.
     explain: |
       ### A network with a ReLU
@@ -155,7 +155,7 @@ knowledge_points:
 
       ### The ReLU step
 
-      ReLU keeps a positive score and turns a negative one into $0$, so its local derivative is $1$ where the saved score is positive, and $0$ where it's negative, because there the output stays at $0$. At exactly $0$, we use $0$ by convention. Here's what happens to an arriving slope of $6$:
+      ReLU keeps a positive score and turns a negative one into $0$, so its local derivative is $1$ where the saved score is positive, and $0$ where it's negative, because there the output stays at $0$. ReLU has no derivative at zero. For the backward pass, we choose $0$ there. Here's what happens to an arriving slope of $6$:
 
       | Saved score $z$ | Local derivative | Slope for $z$ |
       | --- | --- | --- |
@@ -251,9 +251,9 @@ knowledge_points:
 
       ### ReLU on a whole array
 
-      In a ReLU layer, each saved score has its own local derivative, and we need two new symbols to write that down. We write the **indicator** $\mathbf 1[z>0]$ for "$1$ if $z$ is positive, otherwise $0$", and $\odot$ for multiplying arrays entry by entry. The slopes passed back are the arriving slopes $\odot\,\mathbf 1[Z>0]$.
+      For a ReLU layer, use its derivative at each saved score, with the chosen backward value of zero at zero. We write the **indicator** $\mathbf 1[z>0]$ for "$1$ if $z$ is positive, otherwise $0$", and $\odot$ for multiplying arrays entry by entry. The slopes passed back are the arriving slopes $\odot\,\mathbf 1[Z>0]$.
 
-      Be careful not to divide by the batch size again at the end. The MSE has already divided by it inside $G$, so averaging again would make every slope too small.
+      Be careful not to divide by the batch size again at the end. The MSE has already divided by it inside $G$, so dividing again would shrink each nonzero slope in a batch of more than one example.
     worked: |
       Let's compute the slopes for $w=2$, $b=1$ and the examples $(x,y)=(1,1)$ and $(2,1)$.
 
@@ -358,7 +358,7 @@ knowledge_points:
 final: bp-explain
 summary: |
   - Backpropagation begins at the loss and works backward. It finds the slope for each weight and bias, using the slope of a shared calculation wherever it is needed.
-  - The forward pass saves values the backward steps need. For example, ReLU passes a slope back only where its saved score was positive.
+  - The forward pass saves values the backward steps need. With the chosen backward value of zero at zero, ReLU passes a slope back only for positive saved scores.
   - A shared parameter adds up its contributions. With one neuron per weight column, the weight slopes are $X^\top G$. With one neuron per row, they are $G^\top X$. The bias slopes are the column sums of $G$ in either case.
   - A gradient check compares a few slopes with the central difference $\frac{L(w+\varepsilon)-L(w-\varepsilon)}{2\varepsilon}$.
 

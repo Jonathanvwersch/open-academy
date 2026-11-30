@@ -567,7 +567,7 @@ exercises:
       - the row i of A
       - the ith row
       - the i-th row
-    regex: ^\s*(?:(?:the\s+)?(?:\$?i\$?\s*-?\s*th\s+row|row\s+\$?i\$?)(?:\s+(?:of|in)\s+(?:matrix\s+)?\$?a\$?)?|\$?a\$?(?:[’\x27]s)?\s+row\s+\$?i\$?)\s*$
+    regex: ^(?=(?:[^$]*\$[^$]*\$)*[^$]*$)\s*(?:(?:the\s+)?(?:\$?i\$?\s*-?\s*th\s+row|row\s+\$?i\$?)(?:\s+(?:of|in)\s+(?:matrix\s+)?\$?a\$?)?|\$?a\$?(?:[’\x27]s)?\s+row\s+\$?i\$?)\s*$
     solution: Entry $i$ comes from row $i$ of $A$ dotted with $x$.
   - id: mat-recall-matrix-products-say
     dimension: conceptual

@@ -120,8 +120,7 @@ exercises:
         min: 3
         max: 12
     answer_expr: 2 * n + 1
-    tolerance:
-      abs: 0.001
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: 3 * n
         category: incorrect_reasoning

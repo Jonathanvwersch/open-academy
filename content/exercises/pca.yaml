@@ -580,8 +580,7 @@ exercises:
     est_minutes: 3
     prompt: A team stores 1000 grayscale images, each as 784 pixel brightness features. They replace the images with PCA scores on 50 components, so they can approximate each original image later. To do this, they must keep the scores, the 50 component vectors and the feature means. How many numbers must they store in total?
     answer: 89984
-    tolerance:
-      abs: 0.5
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 50000
         category: incorrect_reasoning

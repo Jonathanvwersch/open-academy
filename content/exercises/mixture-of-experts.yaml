@@ -172,7 +172,7 @@ exercises:
       n: { min: 3, max: 6 }
       m: { min: 2, max: 5 }
     answer_expr: n * (5*m + 2) + 2*n
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     solution: "Each expert has $2(2)({{= m }})+{{= m }}+2=5({{= m }})+2$ parameters. Multiply by ${{= n }}$ experts and add $2({{= n }})$ router weights."
   - id: moe-count-active
     type: numeric
@@ -185,7 +185,7 @@ exercises:
       n: { min: 4, max: 8 }
       c: { min: 24, max: 38, step: 7 }
     answer_expr: 2*c + 3*n
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     solution: 'Only two expert parameter sets are active, giving $2\times{{= c }}$. Add all $3\times{{= n }}$ router weights, because selection still scores every expert.'
   - id: moe-count-fixed
     type: numeric
@@ -195,7 +195,7 @@ exercises:
     est_minutes: 2
     prompt: A top-2 layer has 6 experts with 31 parameters each and a bias-free router reading width-4 vectors. How many parameters are active per token?
     answer: 86
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     solution: Two expert sets contribute 62 parameters, and all 24 router weights are active. The sum is 86, regardless of which two experts are chosen.
   - id: moe-count-memory
     type: mc

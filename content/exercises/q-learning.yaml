@@ -701,8 +701,7 @@ exercises:
     est_minutes: 2
     prompt: "A game has four tiles. Each nonterminal tile allows left, right and wait. Tile 4 is the exit and ends the episode. How many entries are in a complete Q-table with one entry per available state and action pair?"
     answer: 9
-    tolerance:
-      abs: 0.001
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 12
         category: incorrect_reasoning

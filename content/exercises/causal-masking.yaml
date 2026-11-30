@@ -602,7 +602,7 @@ exercises:
         "-\\infty",
         "$-\\infty$",
       ]
-    regex: "^\\s*\\$?\\s*(?:[-−]\\s*(?:∞|\\\\infty|infinity|inf|np\\s*\\.\\s*inf)|(?:minus|negative)\\s+infinity)\\s*\\$?\\s*$"
+    regex: "^(?=(?:[^$]*\\$[^$]*\\$)*[^$]*$)\\s*\\$?\\s*(?:[-−]\\s*(?:∞|\\\\infty|infinity|inf|np\\s*\\.\\s*inf)|(?:minus|negative)\\s+infinity)\\s*\\$?\\s*$"
     solution: "For a blocked cell, $m_{tj}=-\\infty$, making its exponential zero."
   - id: cm-code-block-predicate
     dimension: implementation

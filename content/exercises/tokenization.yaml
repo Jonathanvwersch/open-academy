@@ -152,8 +152,7 @@ exercises:
         min: 3
         max: 9
     answer_expr: 4 * w - 1
-    tolerance:
-      abs: 0.001
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: 3 * w
         category: incomplete_explanation
@@ -351,8 +350,7 @@ exercises:
         max: 2000
         step: 100
     answer_expr: c + k
-    tolerance:
-      abs: 0.001
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: k
         category: incomplete_explanation
@@ -377,8 +375,7 @@ exercises:
         min: 10
         max: 40
     answer_expr: L - n
-    tolerance:
-      abs: 0.001
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: L - 2 * n
         category: math_error
@@ -426,8 +423,7 @@ exercises:
     est_minutes: 2
     prompt: GPT-2's tokenizer starts from the $256$ possible bytes, learns $50{,}000$ merges, and adds $1$ special token that marks the end of a text. How many tokens are in its vocabulary?
     answer: 50257
-    tolerance:
-      abs: 0.5
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 50256
         category: incomplete_explanation
@@ -447,8 +443,7 @@ exercises:
     est_minutes: 3
     prompt: A BPE tokenizer is trained on the text "to too toot", splitting at the spaces first, so the text starts as $9$ single-letter tokens. After two merges, how many tokens long is the training text?
     answer: 4
-    tolerance:
-      abs: 0.001
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 6
         category: incomplete_explanation
@@ -671,8 +666,7 @@ exercises:
     est_minutes: 3
     prompt: 'A search engine''s BPE tokenizer learned three merges, in this order: g + r, then a + b, then gr + ab. How many tokens does it split the word "grabbed" into?'
     answer: 4
-    tolerance:
-      abs: 0.001
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 1
         category: incorrect_reasoning

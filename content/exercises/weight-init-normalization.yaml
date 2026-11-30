@@ -102,7 +102,7 @@ exercises:
     common_wrong:
       - answer_expr: w*L
         category: math_error
-        feedback: Depth repeats multiplication, not addition.
+        feedback: "Multiply the slope factors for all layers, including the first."
       - answer_expr: w^(L-1)
         category: math_error
         feedback: Count every layer, including the first.
@@ -840,7 +840,7 @@ exercises:
     common_wrong:
       - answer_expr: d
         category: math_error
-        feedback: The mean has been subtracted, but the standard deviation must still divide the result.
+        feedback: "Subtract the saved mean first, then divide by the saved standard deviation."
       - answer_expr: (mu+d)/s
         category: math_error
         feedback: Subtract the saved mean before dividing.

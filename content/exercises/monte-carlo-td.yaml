@@ -247,7 +247,7 @@ exercises:
     common_wrong:
       - answer_expr: "v + (g - v) / (n - 1)"
         category: math_error
-        feedback: "Divide by the new visit count $N(s) = {{=n}}$, including the episode that just arrived."
+        feedback: "Use the visit count including the new episode. Divide the difference between the new return and the old estimate by that count, then add it to the old estimate."
       - answer_expr: "(v + g) / 2"
         category: misapplied_technique
         feedback: "Taking $(V(s) + G)/2$ treats the new episode as half of all data instead of weighting it by $1/{{=n}}$."
@@ -662,7 +662,7 @@ exercises:
     common_wrong:
       - answer_expr: "rA"
         category: misapplied_technique
-        feedback: "That is the batch Monte Carlo value $V(A) = {{=rA}} + 0 = {{=rA}}$. Batch TD(0) adds $\\gamma V(B) = 1 \\times (10 \\times {{=k}}/5) = {{=2*k}}$."
+        feedback: "Add the immediate reward for $A\\to B$ to $\\gamma V(B)$, the discounted estimate of the next state."
       - answer_expr: "2 * k"
         category: math_error
         feedback: "Do not forget the reward $r = {{=rA}}$ earned on the transition $A \\to B$."

@@ -48,7 +48,7 @@ knowledge_points:
 
       When we mark $w$ as **tracked** for gradients, the engine records every operation whose result depends on $w$, which here means $z$, $e$ and $L$. The fixed numbers $x$ and $y$ don't need slopes of their own, so we leave them untracked, yet the multiply still saves the value of $x$ because its local slope with respect to $w$ needs $x$.
 
-      An engine that records operations as they run is called **eager**. If an `if` statement chooses between two calculations, that run's record holds the branch that executed. The engine uses its local derivative rules along that branch.
+      An engine that records operations as they run is called **eager**. If an `if` statement chooses between two calculations, that run's record holds the branch that executed. The engine applies the derivative rules of the executed branch. At the boundary between branches, the whole calculation may have no derivative even though that branch has a slope.
     worked: |
       Let's follow the record as an autodiff engine builds it for $w=2$, $x=3$ and $y=4$, with only $w$ tracked for gradients.
 
@@ -176,7 +176,7 @@ knowledge_points:
     title: "Forward or backward: which is faster"
     tldr: |
       - The chain rule can carry slopes forward from the inputs or backward from the output.
-      - Going forward needs one pass per input, and going backward needs one pass per output.
+      - When following one input or output at a time, count one forward pass per input or one backward pass per output. Reverse mode also needs the forward record.
       - Training has millions of weights and one loss, so going backward needs far fewer passes.
     explain: |
       ### Two directions for one chain rule
@@ -206,7 +206,7 @@ knowledge_points:
 
       ### Counting the passes
 
-      A forward-mode pass carries a slope alongside each value. To get every input-output derivative, run one such pass per input. Reverse mode records one forward pass, then runs one backward pass per output. Those backward passes can share the same record if it is kept.
+      A forward-mode pass carries a slope alongside each value. In this comparison, follow one input at a time in forward mode and one output at a time in reverse mode. Reverse mode shares one kept forward record. The table counts passes for this plan. An implementation can process several directions together.
 
       | Inputs | Outputs | Forward mode | Reverse mode |
       | --- | --- | --- | --- |
@@ -244,6 +244,6 @@ summary: |
   - Automatic differentiation uses the chain rule with local derivative rules. It computes slopes to the precision of its arithmetic. In eager reverse mode, the engine records the operations that ran and the values their derivative rules will need.
   - A reverse-mode backward pass walks that record in reverse, starting from slope $1$ at the loss, multiplying local slopes and adding where a value was used twice. For $L=(wx-y)^2$ at $w=2$, $x=3$ and $y=4$, it gives $dL/dw=12$.
   - When a leaf's stored gradient accumulates across backward passes, clear it before a fresh calculation. The backward pass never changes the weights.
-  - Forward mode needs one pass per input, and reverse mode needs one recording pass plus one backward pass per output, so with many weights and one loss, reverse mode is far cheaper.
+  - With one direction per pass, forward mode follows each input separately. Reverse mode can use one forward record and one backward pass per output. That gives fewer passes when many weights feed one loss.
 
   **Next:** The training loops from scratch lesson puts parameters, forward pass, loss, gradients, and updates together in plain Python.

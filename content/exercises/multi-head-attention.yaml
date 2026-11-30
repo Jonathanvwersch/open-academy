@@ -90,7 +90,7 @@ exercises:
       h: { min: 2, max: 8 }
       k: { min: 16, max: 64, step: 16 }
     answer_expr: k
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: h * k * h
         category: misunderstood_definition
@@ -285,7 +285,7 @@ exercises:
       h: { min: 2, max: 12 }
       k: { min: 16, max: 128, step: 16 }
     answer_expr: h * k
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: k
         category: misunderstood_definition
@@ -312,7 +312,7 @@ exercises:
     common_wrong:
       - answer_expr: a + 2 * b - n
         category: math_error
-        feedback: The concatenated vector is $(a,b,m,n)$ in head order, so the column's 2 multiplies head 2's first entry.
+        feedback: "Concatenate the entries in head order as $(a,b,m,n)$. Pair each entry with the corresponding weight, including $2$ for $m$ and $-1$ for $n$."
       - answer_expr: a + 2 * m + n
         category: math_error
         feedback: The column's last entry is $-1$, so subtract head 2's second entry.
@@ -353,7 +353,7 @@ exercises:
     est_minutes: 1
     prompt: A multi-head attention layer has embedding width $d=512$ and $h=8$ heads. How many numbers does its output matrix $W_O$ hold?
     answer: 262144
-    tolerance: { abs: 0.5 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 32768
         category: misunderstood_definition
@@ -477,7 +477,7 @@ exercises:
       h: { min: 2, max: 8 }
     constraints: ["mod(d, h) == 0"]
     answer_expr: 4 * d * d
-    tolerance: { abs: 0.5 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: 4 * d * d * h
         category: misunderstood_definition
@@ -700,7 +700,7 @@ exercises:
     est_minutes: 0.5
     prompt: "Fill in the missing learned matrix: $o_t=\\operatorname{concat}(o_t^{(1)},\\dots,o_t^{(h)})\\,\\underline{\\quad}$."
     accept: ["W_O", "W_O.", "W_{O}", "WO", "W O", "$W_O$", "output matrix", "the output matrix"]
-    regex: "^\\s*\\$?\\s*w\\s*(?:_\\s*\\{?\\s*o\\s*\\}?|o)\\s*\\$?\\s*$"
+    regex: "^(?=(?:[^$]*\\$[^$]*\\$)*[^$]*$)\\s*\\$?\\s*w\\s*(?:_\\s*\\{?\\s*o\\s*\\}?|o)\\s*\\$?\\s*$"
     solution: "The joined row vector is multiplied by the learned output matrix $W_O$."
   - id: mha-recall-shapes-say
     dimension: conceptual

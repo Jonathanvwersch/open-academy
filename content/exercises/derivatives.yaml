@@ -760,7 +760,7 @@ exercises:
       - {
           answer_expr: "b * d",
           category: misunderstood_definition,
-          feedback: "That multiplies the two derivatives. The product rule is $u'v + uv'$.",
+          feedback: "Use the product rule $u'v+uv'$. Multiply each derivative by the value of the other factor, then add the two terms.",
         }
       - {
           answer_expr: "a * c",

@@ -79,7 +79,7 @@ exercises:
       - "Find $z=wx$, then $e=z-y$."
       - "Square $e$ to get $L$."
     solution:
-      The record stores $z={{=w}}\cdot{{=x}}$ and $e={{=w}}\cdot{{=x}}-{{=y}}$. Squaring that
+      The forward pass computes $z={{=w}}\cdot{{=x}}$ and $e={{=w}}\cdot{{=x}}-{{=y}}$. Squaring that
       difference gives the final value $L$; it is a value, not a derivative.
   - id: ad-record-constants
     dimension: conceptual
@@ -250,7 +250,7 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt:
-      A leaf weight starts at $2$ with no stored gradient. Its backward pass calculates a gradient of
+      An engine accumulates gradients into a leaf weight’s gradient slot. The weight begins at $2$ with an empty slot. Its backward pass calculates
       $12$. Before any update, what is stored?
     options:
       - id: a
@@ -321,7 +321,7 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 2
-    prompt: To find the slope of every output with respect to every input, how many passes does each mode need?
+    prompt: Follow one input or output at a time and keep one forward recording for reverse mode. How many passes does each mode use to find every input-output slope?
     options:
       - id: a
         text: "Forward: one per input; reverse: one recording pass plus one per output."
@@ -376,7 +376,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: "A search-ranking model takes four adjustable weights and returns two outputs: predicted click-through rate and predicted response latency. How many ordinary forward-mode derivative passes find every input-output derivative?"
+    prompt: "A search-ranking model takes four adjustable weights and returns two outputs: predicted click-through rate and predicted response latency. If each forward-mode pass follows one input at a time, how many passes find every input-output derivative?"
     answer: 4
     tolerance: { abs: 0 }
     common_wrong:
@@ -424,9 +424,9 @@ exercises:
         correct: false
         feedback: Input order remains $(u,v)$, so the derivative with respect to $u$ is three.
       - id: d
-        text: The values $(2,3)$, because forward mode returns only inputs.
+        text: The output value $6$ alone, because forward mode stops at the output.
         correct: false
-        feedback: Forward mode carries derivatives as well as values; it does not simply return the inputs.
+        feedback: Forward mode carries derivatives as well as the output value.
     solution:
       Both methods differentiate the same product at the same values. The partial derivatives
       are $\partial s/\partial u=v=3$ and $\partial s/\partial v=u=2$.
@@ -436,7 +436,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A calculation has inputs and outputs. Inputs: {{=inputs}}. Outputs: {{=outputs}}. Including one forward recording pass, how many total passes does reverse mode need to find every input-output derivative?"
+    prompt: "A calculation has inputs and outputs. Inputs: {{=inputs}}. Outputs: {{=outputs}}. With one retained recording and one backward pass per output, how many total passes does this reverse-mode plan use to find every input-output derivative?"
     params:
       inputs:
         min: 2
@@ -624,7 +624,7 @@ exercises:
     knowledge_point: ad-modes
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, which slopes does one forward-mode pass give, and which slopes does one backward pass of reverse mode give?"
+    prompt: "In one or two sentences, what slopes do we get by following one input in forward mode or one output in reverse mode?"
     rubric:
       - id: forward
         criterion: "State that one forward-mode pass gives the slopes of all outputs with respect to one chosen input."
@@ -642,7 +642,7 @@ exercises:
     knowledge_point: ad-modes
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A recommendation model has one adjustable weight and four metric outputs that depend on it. You need the slope of each output with respect to that weight. How do the pass counts of the two modes compare?"
+    prompt: "A recommendation model has one adjustable weight and four metric outputs that depend on it. You need the slope of each output with respect to that weight. With one direction per pass and one retained forward record for reverse mode, how do the pass counts compare?"
     options:
       - id: a
         text: "Forward mode takes fewer passes."
@@ -664,7 +664,7 @@ exercises:
     knowledge_point: ad-modes
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A calculation has $o$ outputs. Write the total number of passes reverse mode uses to find all output slopes, including the recording pass."
+    prompt: "A calculation has $o$ outputs. Write the total number of passes when reverse mode keeps one forward recording and runs backward separately for each output."
     answer: "1+o"
     variables: { "o": { "values": [1, 4, 12] } }
     solution: "One recording pass serves all the outputs. Add $o$ backward passes, one per output."
@@ -717,7 +717,7 @@ exercises:
     role: review
     difficulty: 3
     est_minutes: 2
-    prompt: "A calculation has four adjustable inputs and six scalar outputs. To find the slope of every output with respect to each input, how many more passes does reverse mode take than forward mode? For each mode, count every pass through the calculation, forward or backward."
+    prompt: "A calculation has four adjustable inputs and six scalar outputs. To find the slope of every output with respect to each input, how many more passes does reverse mode take than forward mode? Follow one input or output at a time and keep one forward recording for reverse mode. Count both forward and backward passes."
     answer: 3
     tolerance: { abs: 0 }
     solution: "Forward mode takes $4$ passes, one per input. Reverse mode takes one recording pass plus one backward pass for each of the $6$ outputs, so it takes $7-4=3$ more passes."

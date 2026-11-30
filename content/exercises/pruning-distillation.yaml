@@ -251,8 +251,7 @@ exercises:
         max: 5000
         step: 1000
     answer_expr: g * 36
-    tolerance:
-      abs: 0.5
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: g * 32
         category: math_error

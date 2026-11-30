@@ -173,7 +173,7 @@ exercises:
     common_wrong:
       - answer_expr: "g * s"
         category: "misunderstood_definition"
-        feedback: "That only includes the layers' path. The shortcut contributes the arriving slope too."
+        feedback: "Add the shortcut contribution to the layers' contribution. The shortcut keeps the arriving slope, and the layers multiply it by the residual function's derivative."
       - answer_expr: "g + s"
         category: "math_error"
         feedback: "Multiply the arriving slope by the residual function's derivative to find the layers' contribution."
