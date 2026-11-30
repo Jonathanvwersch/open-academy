@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { createRouter, RouterProvider } from '@tanstack/react-router';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { trackQueryFreshness } from './app/query-freshness.js';
 import { RouteLoadError } from './components/route-error.js';
 import { PageSkeleton } from './components/skeletons.js';
 import { routeTree } from './routeTree.gen.js';
@@ -25,6 +26,9 @@ const queryClient = new QueryClient({
     },
   },
 });
+const stopQueryFreshness = trackQueryFreshness(queryClient);
+import.meta.hot?.dispose(stopQueryFreshness);
+
 if (import.meta.env.DEV && import.meta.env.VITE_E2E === '1') {
   Object.assign(window, { __academyQueryClient: queryClient });
 }

@@ -5,6 +5,6 @@ import { settingsQueryOptions } from '../features/settings/queries.js';
 
 export const Route = createFileRoute('/settings')({
   pendingComponent: SettingsSkeleton,
-  loader: ({ context }) => context.queryClient.ensureQueryData(settingsQueryOptions()),
+  loader: ({ context }) => context.queryClient.fetchQuery(settingsQueryOptions()),
   component: SettingsPage,
 });

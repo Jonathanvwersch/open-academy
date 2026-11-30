@@ -7,7 +7,7 @@ import { projectQueryOptions } from '../features/projects/queries.js';
 export const Route = createFileRoute('/projects/$projectId')({
   pendingComponent: ProjectSkeleton,
   loader: ({ context, params }) =>
-    context.queryClient.ensureQueryData(projectQueryOptions(params.projectId)),
+    context.queryClient.fetchQuery(projectQueryOptions(params.projectId)),
   errorComponent: () => <RouteLoadError message="Project unavailable." role="alert" />,
   remountDeps: ({ params }) => params,
   component: ProjectPage,

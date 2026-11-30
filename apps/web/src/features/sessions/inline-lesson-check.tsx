@@ -14,11 +14,13 @@ export function InlineLessonCheck({
   activityId,
   onDone,
   onConflict,
+  onSaved,
 }: {
   exerciseId: string;
   activityId: string;
   onDone: () => void;
   onConflict: () => Promise<void>;
+  onSaved: () => void;
 }) {
   const [result, setResult] = useState<AttemptResponse | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -43,7 +45,10 @@ export function InlineLessonCheck({
       } else {
         setSubmitError(typeof data.error === 'string' ? data.error : 'Your answer was not saved.');
       }
-      if (response.ok && data.status !== 'invalid' && data.retryAllowed !== true) onDone();
+      if (response.ok && data.status !== 'invalid') {
+        onSaved();
+        if (data.retryAllowed !== true) onDone();
+      }
     } catch {
       setSubmitError('Your answer was not saved. Check your connection and try again.');
     } finally {

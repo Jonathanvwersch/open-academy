@@ -5,7 +5,7 @@ import type {
 } from '@open-academy/engine/api';
 import { type QueryClient, queryOptions } from '@tanstack/react-query';
 import { getJson } from '../../api/query-client.js';
-import { studyMapQueryOptions } from '../map/queries.js';
+import { refreshQueries } from '../../api/refresh-queries.js';
 import { papersQueryOptions } from '../papers/queries.js';
 import { progressQueryOptions } from '../progress/queries.js';
 import { reviewsQueryOptions } from '../reviews/queries.js';
@@ -14,7 +14,7 @@ import { sessionQueryKeyRoot, todayQueryOptions } from '../sessions/queries.js';
 export const learnQueryOptions = () =>
   queryOptions({
     queryKey: ['learn'] as const,
-    queryFn: () => getJson<LearnPayload>('/api/learn', 'Could not load Learn'),
+    queryFn: ({ signal }) => getJson<LearnPayload>('/api/learn', 'Could not load Learn', signal),
   });
 
 export const courseQueryKeyRoot = ['course'] as const;
@@ -23,47 +23,52 @@ export const coursesQueryKeyRoot = ['courses'] as const;
 export const coursesQueryOptions = () =>
   queryOptions({
     queryKey: coursesQueryKeyRoot,
-    queryFn: () => getJson<CourseCatalogPayload>('/api/courses', 'Could not load Courses'),
+    queryFn: ({ signal }) =>
+      getJson<CourseCatalogPayload>('/api/courses', 'Could not load Courses', signal),
   });
 
 export const courseDetailQueryOptions = (courseId: string) =>
   queryOptions({
     queryKey: ['course', courseId] as const,
-    queryFn: () =>
+    queryFn: ({ signal }) =>
       getJson<CourseDetailPayload>(
         `/api/courses/${encodeURIComponent(courseId)}`,
         'Could not load Course',
+        signal,
       ),
   });
 
 export function invalidateStudyPlanQueries(queryClient: QueryClient) {
   return Promise.all([
-    queryClient.invalidateQueries({ queryKey: learnQueryOptions().queryKey }),
-    queryClient.invalidateQueries({ queryKey: todayQueryOptions().queryKey }),
-    queryClient.invalidateQueries({ queryKey: studyMapQueryOptions().queryKey }),
+    refreshQueries(queryClient, { queryKey: learnQueryOptions().queryKey }),
+    refreshQueries(queryClient, { queryKey: todayQueryOptions().queryKey }),
   ]);
 }
 
 export function invalidateSessionPlanQueries(queryClient: QueryClient) {
   return Promise.all([
     invalidateStudyPlanQueries(queryClient),
-    queryClient.invalidateQueries({ queryKey: sessionQueryKeyRoot }),
+    refreshQueries(queryClient, { queryKey: sessionQueryKeyRoot }),
   ]);
 }
 
 export function invalidateLearningProgressQueries(queryClient: QueryClient) {
   return Promise.all([
     invalidateStudyPlanQueries(queryClient),
-    queryClient.invalidateQueries({ queryKey: courseQueryKeyRoot }),
-    queryClient.invalidateQueries({ queryKey: coursesQueryKeyRoot }),
-    queryClient.invalidateQueries({ queryKey: reviewsQueryOptions().queryKey }),
-    queryClient.invalidateQueries({ queryKey: progressQueryOptions().queryKey }),
+    refreshQueries(queryClient, { queryKey: courseQueryKeyRoot }),
+    refreshQueries(queryClient, { queryKey: coursesQueryKeyRoot }),
+    refreshQueries(queryClient, { queryKey: reviewsQueryOptions().queryKey }),
+    refreshQueries(queryClient, { queryKey: progressQueryOptions().queryKey }),
   ]);
 }
 
 export function invalidateCourseStudyQueries(queryClient: QueryClient) {
   return Promise.all([
     invalidateLearningProgressQueries(queryClient),
-    queryClient.invalidateQueries({ queryKey: papersQueryOptions().queryKey }),
+    refreshQueries(queryClient, {
+      predicate: ({ queryKey: [root] }) =>
+        root === 'lesson-run' || root === 'lesson-review' || root === sessionQueryKeyRoot[0],
+    }),
+    refreshQueries(queryClient, { queryKey: papersQueryOptions().queryKey }),
   ]);
 }

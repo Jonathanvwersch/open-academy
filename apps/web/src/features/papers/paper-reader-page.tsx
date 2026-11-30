@@ -3,6 +3,7 @@ import { getRouteApi, Link } from '@tanstack/react-router';
 import { ArrowLeft, Minus, Plus } from 'lucide-react';
 import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { Document, Page, pdfjs } from 'react-pdf';
+import { refreshQueries } from '../../api/refresh-queries.js';
 import 'react-pdf/dist/Page/AnnotationLayer.css';
 import 'react-pdf/dist/Page/TextLayer.css';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -151,10 +152,10 @@ export function PaperReaderPage() {
           });
           if (!response.ok) return;
           savedPage.current = boundedPage;
-          void queryClient.invalidateQueries({ queryKey: paperQueryOptions(paperId).queryKey });
+          void refreshQueries(queryClient, { queryKey: paperQueryOptions(paperId).queryKey });
           if (!progressCreated.current) {
             progressCreated.current = true;
-            void queryClient.invalidateQueries({ queryKey: papersQueryOptions().queryKey });
+            void refreshQueries(queryClient, { queryKey: papersQueryOptions().queryKey });
           }
         })
         .catch(() => {

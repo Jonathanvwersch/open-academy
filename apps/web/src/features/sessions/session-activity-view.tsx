@@ -10,11 +10,13 @@ import type {
 import type { QueryClient } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import type { Dispatch, ReactNode, RefObject, SetStateAction } from 'react';
+import { refreshQueries } from '../../api/refresh-queries.js';
 import { Markdown } from '../../components/markdown.js';
 import { ThinkingIndicator } from '../../components/thinking-indicator.js';
 import { Alert, AlertDescription } from '../../components/ui/alert.js';
 import { Button } from '../../components/ui/button.js';
 import { Card, CardContent } from '../../components/ui/card.js';
+import { invalidateLearningProgressQueries } from '../course/queries.js';
 import { ExerciseForm } from '../exercises/exercise-form.js';
 import { FeedbackPanel, FinalRetryNote, isFinalRetryResult } from '../exercises/feedback-panel.js';
 import { HintLadder } from '../exercises/hint-ladder.js';
@@ -229,7 +231,14 @@ export function SessionActivityView({
                       new Set(current).add(block.exercise ?? ''),
                     )
                   }
-                  onConflict={() => queryClient.invalidateQueries({ queryKey: ['session', id] })}
+                  onSaved={() => {
+                    void queryClient.invalidateQueries({
+                      queryKey: ['session', id],
+                      refetchType: 'none',
+                    });
+                    void invalidateLearningProgressQueries(queryClient);
+                  }}
+                  onConflict={() => refreshQueries(queryClient, { queryKey: ['session', id] })}
                 />
               ) : null}
             </LessonBlock>

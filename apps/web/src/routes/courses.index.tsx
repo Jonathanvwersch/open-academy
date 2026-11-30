@@ -11,7 +11,7 @@ export const Route = createFileRoute('/courses/')({
   loader: ({ context }) => {
     if (hostRole() === 'site') return;
     if (context.auth?.authRequired && !context.auth.authenticated) return;
-    return context.queryClient.ensureQueryData(coursesQueryOptions());
+    return context.queryClient.fetchQuery(coursesQueryOptions());
   },
   errorComponent: () => (
     <RouteLoadError

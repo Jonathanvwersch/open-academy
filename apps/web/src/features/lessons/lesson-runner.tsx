@@ -195,7 +195,6 @@ export function LessonRunner({
     conceptId,
     activityId,
     sessionId,
-    queryKey: queryOptions.queryKey,
     state,
     needsNextProblem,
     startKey,

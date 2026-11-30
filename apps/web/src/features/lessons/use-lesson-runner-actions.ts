@@ -15,6 +15,7 @@ import {
 } from 'react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../api/authenticated-fetch.js';
+import { refreshQueries } from '../../api/refresh-queries.js';
 import { invalidateLearningProgressQueries } from '../course/queries.js';
 import { progressQueryOptions } from '../progress/queries.js';
 import { sessionQueryOptions } from '../sessions/queries.js';
@@ -32,7 +33,6 @@ export function useLessonRunnerActions({
   conceptId,
   activityId,
   sessionId,
-  queryKey,
   state,
   needsNextProblem,
   startKey,
@@ -54,7 +54,6 @@ export function useLessonRunnerActions({
   conceptId: string;
   activityId: string;
   sessionId: string;
-  queryKey: readonly unknown[];
   state: LessonRunPayload['run'];
   needsNextProblem: boolean;
   startKey: string;
@@ -82,17 +81,20 @@ export function useLessonRunnerActions({
   const updateState = useCallback(
     async (run: LessonRunState) => {
       const runPrefix = lessonRunQueryKey(conceptId);
-      await queryClient.cancelQueries({ queryKey: runPrefix });
+      await queryClient.cancelQueries({
+        queryKey: runPrefix,
+        predicate: (query) => query.state.data !== undefined,
+      });
       queryClient.setQueriesData(
         { queryKey: runPrefix },
         (previous: LessonRunPayload | undefined) => (previous ? { ...previous, run } : previous),
       );
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey, exact: true }),
-        queryClient.invalidateQueries({ queryKey: lessonReviewQueryOptions(conceptId).queryKey }),
+        refreshQueries(queryClient, { queryKey: runPrefix }),
+        refreshQueries(queryClient, { queryKey: lessonReviewQueryOptions(conceptId).queryKey }),
       ]);
     },
-    [conceptId, queryClient, queryKey],
+    [conceptId, queryClient],
   );
 
   useEffect(() => {
@@ -146,7 +148,7 @@ export function useLessonRunnerActions({
       ) {
         void invalidateLearningProgressQueries(queryClient);
       } else {
-        void queryClient.invalidateQueries({ queryKey: progressQueryOptions().queryKey });
+        void refreshQueries(queryClient, { queryKey: progressQueryOptions().queryKey });
       }
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Your answer was not saved.');
@@ -192,8 +194,8 @@ export function useLessonRunnerActions({
     if (!response.ok || !data.run) throw new Error(data.error ?? 'Could not submit the quiz.');
     await updateState(data.run);
     await Promise.all([
-      queryClient.invalidateQueries({ queryKey: sessionQueryOptions(sessionId).queryKey }),
-      queryClient.invalidateQueries({ queryKey: lessonQueryOptions(conceptId).queryKey }),
+      refreshQueries(queryClient, { queryKey: sessionQueryOptions(sessionId).queryKey }),
+      refreshQueries(queryClient, { queryKey: lessonQueryOptions(conceptId).queryKey }),
       invalidateLearningProgressQueries(queryClient),
     ]);
   };

@@ -17,19 +17,27 @@ export const sessionQueryKeyRoot = ['session'] as const;
 export const activeSessionQueryOptions = () =>
   queryOptions({
     queryKey: [...sessionQueryKeyRoot, 'active'] as const,
-    queryFn: () =>
-      getJson<ActiveSessionPayload | null>('/api/sessions/active', 'Could not load active session'),
+    queryFn: ({ signal }) =>
+      getJson<ActiveSessionPayload | null>(
+        '/api/sessions/active',
+        'Could not load active session',
+        signal,
+      ),
   });
 
 export const todayQueryOptions = () =>
   queryOptions({
     queryKey: ['today'] as const,
-    queryFn: () => getJson<TodayPayload>('/api/today', 'Could not load Today'),
+    queryFn: ({ signal }) => getJson<TodayPayload>('/api/today', 'Could not load Today', signal),
   });
 
 export const sessionQueryOptions = (id: string) =>
   queryOptions({
     queryKey: [...sessionQueryKeyRoot, id] as const,
-    queryFn: () =>
-      getJson<SessionPayload>(`/api/sessions/${encodeURIComponent(id)}`, 'Session not found'),
+    queryFn: ({ signal }) =>
+      getJson<SessionPayload>(
+        `/api/sessions/${encodeURIComponent(id)}`,
+        'Session not found',
+        signal,
+      ),
   });

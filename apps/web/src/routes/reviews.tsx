@@ -9,8 +9,8 @@ export const Route = createFileRoute('/reviews')({
   pendingComponent: ReviewsSkeleton,
   loader: ({ context }) =>
     Promise.all([
-      context.queryClient.ensureQueryData(reviewsQueryOptions()),
-      context.queryClient.ensureQueryData(todayQueryOptions()),
+      context.queryClient.fetchQuery(reviewsQueryOptions()),
+      context.queryClient.fetchQuery(todayQueryOptions()),
     ]),
   errorComponent: () => <RouteLoadError message="Reviews are unavailable." role="alert" />,
   component: ReviewsPage,
