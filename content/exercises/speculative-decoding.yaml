@@ -232,7 +232,7 @@ exercises:
       - {
           answer_expr: n + 2 + a,
           category: misunderstood_definition,
-          feedback: "The correction was only predicted in this pass. It enters the cache next round, when it's fed in.",
+          feedback: "Keep the cache entries for the accepted guesses. Drop rejected guesses and leave out the correction until it is fed in on the next round.",
         }
       - {
           answer_expr: n + 5,
@@ -1099,5 +1099,5 @@ exercises:
       - "the target's probability of x"
       - "probability of x under the target"
       - "the probability of token x under the target"
-    regex: '^\s*\$?\s*(?:p(?:\s*\(\s*x\s*\))?|\\?min\s*\(\s*(?:1\s*,\s*p(?:\s*\(\s*x\s*\))?|p(?:\s*\(\s*x\s*\))?\s*,\s*1)\s*\)|(?:the\s+)?(?:target(?:[''’]s)?\s+probability(?:\s+(?:of|for)\s+(?:token\s+)?x)?|probability\s+(?:of|for)\s+(?:token\s+)?x\s+(?:under|from)\s+(?:the\s+)?target(?:\s+model)?))\s*\$?\s*\.?\s*$'
+    regex: '^(?=(?:[^$]*\$[^$]*\$)*[^$]*$)\s*\$?\s*(?:p(?:\s*\(\s*x\s*\))?|\\?min\s*\(\s*(?:1\s*,\s*p(?:\s*\(\s*x\s*\))?|p(?:\s*\(\s*x\s*\))?\s*,\s*1)\s*\)|(?:the\s+)?(?:target(?:[''’]s)?\s+probability(?:\s+(?:of|for)\s+(?:token\s+)?x)?|probability\s+(?:of|for)\s+(?:token\s+)?x\s+(?:under|from)\s+(?:the\s+)?target(?:\s+model)?))\s*\$?\s*\.?\s*$'
     solution: "The draft's probability for the copied token is one. The acceptance rule then gives the target's probability $p(x)$."

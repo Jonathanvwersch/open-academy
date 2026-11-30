@@ -63,7 +63,7 @@ knowledge_points:
       \end{aligned}
       $$
 
-      These **forward values** are the numbers calculated as we follow the arrows. The arrows never loop back. If subtraction needed $L$ to produce $e$, while squaring needed $e$ to produce $L$, neither could start.
+      These **forward values** are the numbers calculated as we follow the arrows. The dependencies in this finite forward run never loop back. If subtraction needed $L$ to produce $e$, while squaring needed $e$ to produce $L$, neither could start.
 
       Be careful not to draw two separate input nodes for one reused value. In $x\cdot x$, both factors mean the same number: changing $x$ from 2 to 3 changes both factors, taking $2\cdot2$ to $3\cdot3$. Draw one $x$ node with two arrows into multiplication.
     worked: |
@@ -78,7 +78,7 @@ knowledge_points:
       3. **Square the error.** This completes the last operation.
          $$L=e^2=1^2=1.$$
 
-      The score is 1. We'll keep the in-between values $p=6$ and $e=1$ for the next step, where we'll use them to find how the operations respond to changes in their inputs.
+      The score is 1. For the next step, we'll keep $x=3$, $w=2$, and $e=1$, the numbers we need to measure how the individual operations respond.
     problems:
       - cg-drawing-graphs-basics
       - cgp-why-order
@@ -184,12 +184,12 @@ knowledge_points:
     title: Combine changes through the whole calculation
     tldr: |
       - An input can affect the output through several paths of operations.
-      - Multiply the local derivatives along each path to find its contribution.
+      - When each operation is differentiable at its forward inputs, multiply those local derivatives along each path.
       - Add every path's contribution to get the output's derivative for that input.
     explain: |
       ### One number changes two sums
 
-      We now combine local derivatives to find how the final output responds. A derivative label tells us how a change travels along an arrow. For example, rate 3 on the arrow from $w$ into multiplication means a 0.1 increase in $w$ raises $p$ by 0.3.
+      We now combine local derivatives to find how the final output responds. A derivative label tells us how a change travels along an arrow. For example, the multiplication rate of 3 with respect to $w$ means a 0.1 increase in $w$ raises $p$ by 0.3.
 
       Use $y$ twice with $x=1$, $y=2$ and $z=4$:
 
@@ -237,7 +237,7 @@ knowledge_points:
       </svg>
       ```
 
-      ### Add the two changes in g
+      ### Add the two contributions to the slope
 
       A **path** follows arrows from one node to another; here, $y$ to the upper addition to multiplication is one path from $y$ to $g$. Multiply local derivatives along each path, then add the products to get the output derivative. Here there are two paths from $y$:
 
@@ -274,7 +274,7 @@ knowledge_points:
 final: cg-explain
 summary: |
   - A computational graph draws inputs and simple operations as nodes, with arrows from each value to the operations that use it. The forward pass computes nodes after their inputs are ready.
-  - A local derivative describes one operation's output for one input, with other inputs held fixed. We keep the values calculated in the forward pass because some derivative rules need them; for example, squaring's local derivative $2e$ needs the error $e$.
-  - Multiply local derivatives along every path from an input to the output, then add the path products. One reused input can have several paths.
+  - A local derivative describes one operation's output for one input, with other inputs held fixed. Keep the forward values the derivative rules will need; for example, squaring's local derivative $2e$ needs the error $e$.
+  - With differentiable operations, multiply local derivatives along every path from an input to the output, then add the path products. One reused input can have several paths.
 
   **Next:** The next topic uses these graph rules to find every slope in a network.

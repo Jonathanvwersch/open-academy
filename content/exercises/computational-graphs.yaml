@@ -82,7 +82,7 @@ exercises:
     role: "practice"
     difficulty: 1
     est_minutes: 2
-    prompt: "How many operation nodes does $(x+y)^2$ need when squaring is one operation?"
+    prompt: "How many operation nodes does $(x+y)^2$ need if addition and squaring are separate primitive operations?"
     options:
       - id: a
         text: "One: apply squaring to the inputs together."
@@ -136,7 +136,7 @@ exercises:
       - id: d
         text: "Two input nodes connected in a circular path."
         correct: false
-        feedback: "A computational graph has no loops."
+        feedback: "The dependency arrows in this forward run do not loop back."
     solution: "The same input $s$ is used by both sums, so one node has two outgoing arrows."
   - id: cgp-robot-forward
     dimension: "math"

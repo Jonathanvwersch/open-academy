@@ -472,7 +472,7 @@ exercises:
       A digit autoencoder has 50,992 parameters and maps each 784-number image to 32 latent numbers.
       How many numbers store the trained network and the latent representations of 1,000 images?
     answer: 82992
-    tolerance: { abs: 0.5 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 51024000
         category: misunderstood_definition

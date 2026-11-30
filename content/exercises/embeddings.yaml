@@ -8,7 +8,7 @@ exercises:
     est_minutes: 2
     prompt: "A model has a vocabulary of 50,000 tokens and an embedding width of 512. How many learnable weights are in its token embedding table?"
     answer: 25600000
-    tolerance: { abs: 0.5 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 50512,
@@ -84,7 +84,7 @@ exercises:
       N: { min: 10, max: 50, step: 10 }
       d: { min: 2, max: 4 }
     answer_expr: N*d
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer_expr: N+d,
@@ -101,7 +101,7 @@ exercises:
     est_minutes: 2
     prompt: A word-level tokenizer turns each word of "the cat sat on the mat" into one token, and each token is looked up in an embedding table of width $d=4$. How many numbers are in the grid of embeddings for the sentence?
     answer: 24
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 20,
@@ -725,7 +725,7 @@ exercises:
         "the token id at position t",
         "token id at position t",
       ]
-    regex: '^\s*\$?\s*x\s*(?:_\s*\{?\s*t\s*\}?|t|ₜ|\(\s*t\s*\)|\[\s*t\s*\])\s*\$?\s*$'
+    regex: '^(?=(?:[^$]*\$[^$]*\$)*[^$]*$)\s*\$?\s*x\s*(?:_\s*\{?\s*t\s*\}?|t|ₜ|\(\s*t\s*\)|\[\s*t\s*\])\s*\$?\s*$'
     solution: The row index is $x_t$, the id of the token at position $t$.
   - id: emb-recall-onehot-say
     dimension: conceptual
@@ -789,7 +789,7 @@ exercises:
         "$u_iE$",
         "uᵢE",
       ]
-    regex: '^\s*\$?\s*u\s*(?:_\s*\{?\s*i\s*\}?|i|ᵢ)\s*(?:\*|×|·|\\times|\\cdot)?\s*e\s*\$?\s*$'
+    regex: '^(?=(?:[^$]*\$[^$]*\$)*[^$]*$)\s*\$?\s*u\s*(?:_\s*\{?\s*i\s*\}?|i|ᵢ)\s*(?:\*|×|·|\\times|\\cdot)?\s*e\s*\$?\s*$'
     solution: $u_iE$ selects row $i$ of $E$ because all the other rows receive a coefficient of zero.
   - id: emb-recall-similar-say
     dimension: conceptual

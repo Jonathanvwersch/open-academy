@@ -1134,7 +1134,7 @@ exercises:
       - "(u/ell)"
       - "(u/ℓ)"
       - "(u/l)"
-    regex: '^\s*\$?\s*(?:o\s*=\s*)?(?:u\s*(?:[/÷]|\s+over)\s*(?:\\?ell|ℓ|l)|\\(?:d|t)?frac\s*\{\s*u\s*\}\s*\{\s*(?:\\?ell|ℓ|l)\s*\})\s*\$?\s*$'
+    regex: '^(?=(?:[^$]*\$[^$]*\$)*[^$]*$)\s*\$?\s*(?:o\s*=\s*)?(?:u\s*(?:[/÷]|\s+over)\s*(?:\\?ell|ℓ|l)|\\(?:d|t)?frac\s*\{\s*u\s*\}\s*\{\s*(?:\\?ell|ℓ|l)\s*\})\s*\$?\s*$'
     solution: "Divide $u$, the sum of the values weighted by their score exponentials, by $\\ell$, the sum of those exponentials. The result is $u/\\ell$."
   - id: fa-recall-running-max-say
     dimension: conceptual

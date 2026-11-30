@@ -889,7 +889,7 @@ exercises:
       - "|y_i - ŷ_i|"
       - '|y_i - \hat y_i|'
       - abs(yhat_i - y_i)
-    regex: '^\s*\$?\s*(?:\\left\s*)?(?:\||\\lvert|\\vert|abs\s*\()\s*(?:(?:\\hat\s*\{?\s*y\s*\}?|\\widehat\s*\{\s*y\s*\}|ŷ|ŷ|y_?hat)\s*_?\s*\{?\s*i\s*\}?\s*[-−–]\s*y\s*_?\s*\{?\s*i\s*\}?|y\s*_?\s*\{?\s*i\s*\}?\s*[-−–]\s*(?:\\hat\s*\{?\s*y\s*\}?|\\widehat\s*\{\s*y\s*\}|ŷ|ŷ|y_?hat)\s*_?\s*\{?\s*i\s*\}?)\s*(?:\\right\s*)?(?:\||\\rvert|\\vert|\))\s*\$?\s*$'
+    regex: '^(?=(?:[^$]*\$[^$]*\$)*[^$]*$)\s*\$?\s*(?:\\left\s*)?(?:\||\\lvert|\\vert|abs\s*\()\s*(?:(?:\\hat\s*\{?\s*y\s*\}?|\\widehat\s*\{\s*y\s*\}|ŷ|ŷ|y_?hat)\s*_?\s*\{?\s*i\s*\}?\s*[-−–]\s*y\s*_?\s*\{?\s*i\s*\}?|y\s*_?\s*\{?\s*i\s*\}?\s*[-−–]\s*(?:\\hat\s*\{?\s*y\s*\}?|\\widehat\s*\{\s*y\s*\}|ŷ|ŷ|y_?hat)\s*_?\s*\{?\s*i\s*\}?)\s*(?:\\right\s*)?(?:\||\\rvert|\\vert|\))\s*\$?\s*$'
     solution: 'MAE adds up each error''s size, $|\hat y_i-y_i|$, then divides by $n$. Squaring the error instead would give the MSE.'
   - id: lossp-recall-large-say
     dimension: conceptual

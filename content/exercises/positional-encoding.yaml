@@ -197,7 +197,7 @@ exercises:
       T: { min: 3, max: 10, step: 1 }
     prompt: "A model's token embeddings have $d={{= d }}$ entries, and it uses additive positional encoding. A text of $T={{= T }}$ tokens goes in. How many numbers are in the grid of inputs that attention receives?"
     answer_expr: T*d
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: 2*T*d
         category: misunderstood_definition
@@ -557,7 +557,7 @@ exercises:
     est_minutes: 0.5
     prompt: "With token embedding $e_t$ and position vector $p_t$, fill in the missing operation: $z_t=e_t\\;\\underline{\\quad}\\;p_t$."
     accept: ["+", "plus", "add", "addition", "vector addition", "sum", "$+$", "{+}"]
-    regex: "^\\s*(?:\\$?\\s*\\{?\\s*\\+\\s*\\}?\\s*\\$?|plus|add|addition|vector\\s+addition|sum)\\s*$"
+    regex: "^(?=(?:[^$]*\\$[^$]*\\$)*[^$]*$)\\s*(?:\\$?\\s*\\{?\\s*\\+\\s*\\}?\\s*\\$?|plus|add|addition|vector\\s+addition|sum)\\s*$"
     solution: "The combined input is $z_t=e_t+p_t$."
   - id: pe-recall-rotary-say
     dimension: conceptual
@@ -622,5 +622,5 @@ exercises:
         "square root of the key width",
         "the square root of the key width",
       ]
-    regex: "^\\s*\\$?\\s*(?:sqrt\\s*\\(\\s*d\\s*_?\\s*\\{?\\s*k\\s*\\}?\\s*\\)|\\\\sqrt\\s*\\{\\s*d\\s*_?\\s*(?:k|\\{\\s*k\\s*\\})\\s*\\}|√\\s*\\(?\\s*d\\s*_?\\s*k\\s*\\)?)\\s*\\$?\\s*$"
+    regex: "^(?=(?:[^$]*\\$[^$]*\\$)*[^$]*$)\\s*\\$?\\s*(?:sqrt\\s*\\(\\s*d\\s*_?\\s*\\{?\\s*k\\s*\\}?\\s*\\)|\\\\sqrt\\s*\\{\\s*d\\s*_?\\s*(?:k|\\{\\s*k\\s*\\})\\s*\\}|√\\s*\\(?\\s*d\\s*_?\\s*k\\s*\\)?)\\s*\\$?\\s*$"
     solution: "Divide the rotated query–key dot product by $\\sqrt{d_k}$."

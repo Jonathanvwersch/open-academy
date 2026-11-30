@@ -232,7 +232,7 @@ exercises:
     common_wrong:
       - answer_expr: "r + v"
         category: math_error
-        feedback: The next state's value comes one step later, so multiply it by $\gamma=0.9$.
+        feedback: "Count the immediate reward in full, then add the next state's value multiplied by $\\gamma=0.9$."
       - answer_expr: "0.9 * (r + v)"
         category: math_error
         feedback: The reward for this step counts in full. Only the next state's value is discounted.
@@ -424,7 +424,7 @@ exercises:
     common_wrong:
       - answer_expr: "p * (c - 1) + (1 - p) * (a - 1)"
         category: math_error
-        feedback: The next tile's estimate comes one step later, so multiply it by $\gamma=0.9$.
+        feedback: "Count both moves with their policy probabilities. In each target, multiply the next tile's estimate by $\\gamma=0.9$."
       - answer_expr: "-1 + 0.9 * c"
         category: incorrect_reasoning
         feedback: That only follows the move right. The policy moves left some of the time, so weight both moves.

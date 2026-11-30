@@ -75,7 +75,7 @@ exercises:
       - {
           answer_expr: b,
           category: misunderstood_definition,
-          feedback: "Include the input carried by the shortcut.",
+          feedback: "Add the unchanged input from the shortcut to the sublayer's output.",
         }
       - {
           answer_expr: a,
@@ -909,7 +909,7 @@ exercises:
     est_minutes: 0.5
     prompt: "In a block without normalization, $u_t$ is position $t$'s vector after attention and its shortcut. Fill in the MLP's input: $y_t=u_t+\\text{MLP}(\\underline{\\quad})$."
     accept: ["u_t", "u_{t}", "ut", "uₜ", "$u_t$"]
-    regex: "^\\s*\\$?\\s*u\\s*(?:_\\s*\\{?\\s*t\\s*\\}?|t|ₜ)\\s*\\$?\\s*$"
+    regex: "^(?=(?:[^$]*\\$[^$]*\\$)*[^$]*$)\\s*\\$?\\s*u\\s*(?:_\\s*\\{?\\s*t\\s*\\}?|t|ₜ)\\s*\\$?\\s*$"
     solution: "The MLP reads only this token's vector, so $y_t=u_t+\\text{MLP}(u_t)$."
   - id: tb-recall-prenorm-say
     dimension: conceptual
@@ -970,7 +970,7 @@ exercises:
         "\\mathrm{LN}",
         "\\operatorname{LN}",
       ]
-    regex: "^\\s*\\$?\\s*(?:ln|\\\\(?:text|mathrm|operatorname)\\s*\\{\\s*ln\\s*\\}|layer\\s*norm(?:alization)?)\\s*\\$?\\s*$"
+    regex: "^(?=(?:[^$]*\\$[^$]*\\$)*[^$]*$)\\s*\\$?\\s*(?:ln|\\\\(?:text|mathrm|operatorname)\\s*\\{\\s*ln\\s*\\}|layer\\s*norm(?:alization)?)\\s*\\$?\\s*$"
     solution: "The MLP reads $\\text{LN}(u_t)$, while the shortcut carries $u_t$."
   - id: tb-recall-stack-say
     dimension: conceptual

@@ -931,7 +931,7 @@ exercises:
       - "T S^-1"
       - "T*S^-1"
       - "T * S^(-1)"
-    regex: '^\s*\$?\s*(?:\(?\s*t\s*(?:[/÷]|\s+(?:over|divided\s+by))\s*s\s*\)?|\\(?:d|t)?frac\s*(?:\{\s*t\s*\}|t)\s*(?:\{\s*s\s*\}|s))\s*\$?\s*$'
+    regex: '^(?=(?:[^$]*\$[^$]*\$)*[^$]*$)\s*\$?\s*(?:\(?\s*t\s*(?:[/÷]|\s+(?:over|divided\s+by))\s*s\s*\)?|\\(?:d|t)?frac\s*(?:\{\s*t\s*\}|t)\s*(?:\{\s*s\s*\}|s))\s*\$?\s*$'
     solution: "Divide the token count by tokens per block, then round up to allow for a partly full last block: $\\lceil T/S\\rceil$."
   - id: lsv-recall-parallel-say
     dimension: conceptual

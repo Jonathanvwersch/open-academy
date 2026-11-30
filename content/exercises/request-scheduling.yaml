@@ -387,7 +387,7 @@ exercises:
     common_wrong:
       - answer_expr: "round(100 * (a + b + c) / (a + b + c + d))"
         category: math_error
-        feedback: "The second group starts fast enough but its average gap exceeds 40 ms."
+        feedback: "Check both limits for each group. The average gap must be at most 40 ms and the start must meet the 200 ms limit."
       - answer_expr: "round(100 * (a + c + d) / (a + b + c + d))"
         category: math_error
         feedback: "The fourth group streams fast enough but starts after 200 ms."

@@ -159,8 +159,7 @@ exercises:
     est_minutes: 1
     prompt: A frozen weight matrix $W$ has 300 rows and 200 columns. If the trained change $\Delta W$ is a full matrix of the same shape, how many numbers does training update?
     answer: 60000
-    tolerance:
-      abs: 0.5
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 500
         category: math_error
@@ -312,7 +311,7 @@ exercises:
     common_wrong:
       - answer_expr: b3 + a2
         category: math_error
-        feedback: Each entry is a product, the entry of $B$ for its row times the entry of $A$ for its column.
+        feedback: "Take the entry of $B$ for the requested row and multiply it by the entry of $A$ for the requested column."
       - answer_expr: b2 * a2
         category: math_error
         feedback: Row 3 uses the third entry of $B$, not the second.
@@ -714,7 +713,7 @@ exercises:
     common_wrong:
       - answer_expr: w + 3 * a1
         category: math_error
-        feedback: Row 2 uses the second entry of $B$, not the first.
+        feedback: "Multiply the requested row entry of $B$ by the requested column entry of $A$. Add this product to the entry of $W$ at the same position."
       - answer_expr: b2 * a1
         category: incomplete_explanation
         feedback: That is the entry of $BA$ alone. Merging adds it to the entry of $W$.
