@@ -8,7 +8,7 @@ recap:
   - concept: weight-init-normalization
     text: "If each layer multiplies its input by $0.5$, the value halves at each layer. The loss slope also halves at each layer on the way back."
   - concept: convolutions
-    text: "A convolution slides a small set of weights across an image and takes a weighted sum at each position. The examples below only use the results of layers."
+    text: "For image models, a convolution computes a weighted sum at each position using the same small set of weights. Here we only need the values that the layers return."
 where_this_fits: |
   ### What is a residual connection?
 
@@ -54,17 +54,17 @@ knowledge_points:
 
       ### What the layers need to learn
 
-      Call the sum we'd like the block to produce $H(x)$. The $4$ in the example is hypothetical. In training, only the final classifier's loss tells the network how well it's doing. To get the sum $H(x)$, the layers need to supply $H(x)-x$, since the shortcut already supplies $x$. That difference is the **residual**, or correction. Training adjusts the weights that determine the **residual function** $F$. If $F(x)=0$, the sum is just the input $x$.
+      Call the sum we'd like the block to produce $H(x)$. The $4$ in the example is hypothetical. In this example, training uses a single loss at the final classifier output. To get the sum $H(x)$, the layers need to supply $H(x)-x$, since the shortcut already supplies $x$. That difference is the **residual**, or correction. Training adjusts the weights that determine the **residual function** $F$. If $F(x)=0$, the sum is just the input $x$.
 
       ### When the two outputs have different sizes
 
       A block can take several features as a vector. The sum adds values in matching positions, so both results need the same number of values. If the layers take two features and return one, the shortcut also needs to turn two values into one.
 
-      A **projection shortcut** multiplies the input column vector $x$ by a learned matrix $P$. It supplies $Px$, so the sum is $y=Px+F(x)$. The usual reason to use it is to match the layers' output size. Choose one row of $P$ per output value. He and his coauthors also tried projections when sizes already matched and found only a small gain on ImageNet.
+      A **projection shortcut** multiplies the input column vector $x$ by a learned matrix $P$. It supplies $Px$, so the sum is $y=Px+F(x)$. The usual reason to use it is to match the layers' output size. Choose one row of $P$ per output value. He and his coauthors also tried projections when sizes already matched and found only a small gain on the ImageNet image-classification dataset.
 
       ### Where ReLU goes
 
-      In the original ResNet block, some ReLUs sit inside the diagram's Layers box, between layers that compute weighted sums. Another ReLU comes after the sum labeled $4$. ReLU passes positive values through and turns negative values into zero.
+      The original ResNet block places ReLUs between some of its weighted sums and after the shortcut addition. The diagram above shows only the addition. ReLU passes positive values through and turns negative values into zero.
     worked: |
       Let's compare the two shortcuts on the same input vector $x=(8,3)$.
 
@@ -152,7 +152,7 @@ knowledge_points:
       - In a **plain chain**, groups of layers feed one into the next without shortcuts. If three groups each have derivative $1/2$, only $1/8$ of the arriving slope reaches the start.
       - For three residual blocks with locally flat residual functions, all three factors are $1$. The full arriving slope reaches the start.
 
-      Small nonzero residual slopes also give factors near $1$. Factors just below $1$ shrink the slope, while factors above $1$ grow it. When more of the slope reaches earlier layers, their weights can get a stronger update signal.
+      Small nonzero residual slopes also give factors near $1$. Factors just below $1$ shrink the slope, while factors above $1$ grow it. A larger arriving slope can give earlier weights a stronger update signal.
 
       ### When the slope can still vanish
 

@@ -373,10 +373,9 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt:
-      A camera image already contains floats between 0 and 1. A pretrained model was trained on
-      that scale with fixed channel means and standard deviations. Which preparation preserves its expected
-      input?
+    prompt: A camera image has just been rescaled to 0 through 1. The model learned from images
+      on that scale after standardising with fixed channel means and standard deviations. Which
+      preparation does it expect?
     options:
       - id: a
         text: Standardise once with the model's fixed channel statistics.
@@ -390,8 +389,7 @@ exercises:
         text: Replace the fixed channel statistics with each new image's own statistics.
         correct: false
         feedback: Per-image statistics change the preparation from the one the pretrained model expects.
-    solution:
-      The floating-point image already has the expected 0-to-1 scale. Apply the model's fixed
+    solution: The image has already been rescaled to 0 through 1. Apply the model's fixed
       channel statistics once, preserving the preparation used for training.
   - id: iat-robot-scale
     dimension: math

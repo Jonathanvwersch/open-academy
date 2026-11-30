@@ -223,12 +223,12 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A latency model predicts API response time. Which pair of baselines gives a useful
-      comparison?
+    prompt: A model predicts how long a web service takes to respond. We score these predictions by
+      mean squared error. Which pair of baselines gives a useful comparison?
     options:
       - id: a
         text:
-          Predict the mean response time of training requests and use the best existing latency model; score both
+          Predict the mean response time of training requests and use the best existing response-time model; score both
           on the same held-out requests.
         correct: true
         feedback: These give a simple reference and the previous best on shared held-out data.
@@ -254,7 +254,7 @@ exercises:
         category: incorrect_reasoning
         feedback: Fitting a reference on held-out requests leaks the answers into training.
     solution:
-      Use the mean training response time and the best existing latency model as references. Score both
+      Use the mean training response time and the best existing response-time model as references. Score both
       and the new model on the same held-out requests.
   - id: edp-recall-baseline-say
     dimension: conceptual
@@ -315,8 +315,8 @@ exercises:
     role: recall
     difficulty: 1
     est_minutes: 0.5
-    prompt: The baseline error is $b$ and the new model's error is $n$. Write the improvement as a
-      fraction of the baseline error. Type * for multiplication.
+    prompt: The baseline error is $b>0$ and the new model's error is $n$. Write the error reduction
+      as a fraction of the baseline error, using a negative result when the new error is higher.
     knowledge_point: ed-baseline
     answer: (b-n)/b
     variables:
@@ -324,8 +324,7 @@ exercises:
         - 400
         - 600
       n:
-        - 100
-        - 390
+        values: [100, 390, 400, 500, 600, 700]
     solution: The error reduction is $b-n$. Dividing it by the baseline error gives $(b-n)/b$.
   - id: ed-one-change-basics
     dimension: conceptual
@@ -386,7 +385,7 @@ exercises:
         text: It makes the previous gap of 150 entirely due to the inputs, without changing its size.
         correct: false
         category: incorrect_reasoning
-        feedback: The fair comparison gives 100; unequal training accounted for the other 50.
+        feedback: Matching the training and tuning settings reduces the measured gap from 150 to 100.
     solution:
       Matching the 2,000 steps and 5 learning rates leaves the inputs as the only planned change.
       The resulting error gap is 500 minus 400 = 100.
@@ -562,9 +561,9 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt:
-      A search ranking model predicts click-through rate. A new version adds a query-length feature and trains on
-      logs collected on a different day; the old version uses the old logs. How should you test
-      the query-length feature fairly?
+      A model predicts how often people click a search result. The new version uses the length of
+      the search phrase and trains on records from a different day. The old version uses the old
+      records. How should you test the effect of adding the search phrase length?
     options:
       - id: a
         text:
@@ -896,8 +895,8 @@ exercises:
     options:
       - id: a
         text:
-          Keep both training stages and document length; compare with a majority-class baseline fitted on the same
-          training documents and scored on the same validation documents.
+          Keep both training stages and document length. Compare with a baseline that predicts the most
+          common training label, scoring both models on the same validation documents.
         correct: false
         category: incorrect_reasoning
         feedback: This is a baseline comparison and leaves the second training stage in place.
@@ -1286,9 +1285,9 @@ exercises:
         category: incorrect_reasoning
         feedback: That compares the validation and test sets. Seed spread compares repeated runs of one model with different seeds.
       - id: b
-        text: How much its score changes from random choices alone.
+        text: How much its score varies across the runs with different seeds.
         correct: true
-        feedback: The largest minus smallest score measures variation across the run’s random choices.
+        feedback: The range measures variation across these runs. Different seeds can change the random choices.
       - id: c
         text: How much one part helps when it is removed from the model.
         correct: false
@@ -1299,7 +1298,7 @@ exercises:
         correct: false
         category: incorrect_reasoning
         feedback: That is the gap between two models. Seed spread is the largest minus smallest score across one model's seeds.
-    solution: Seed spread measures how much one model’s score varies with its random choices.
+    solution: Seed spread describes the observed score variation across runs of one model with different seeds.
   - id: edp-recall-seeds-formula
     dimension: math
     type: expression

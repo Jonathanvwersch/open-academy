@@ -8,9 +8,9 @@ recap:
 where_this_fits: |
   ### What is an image tensor?
 
-  To a computer, an image is a grid of numbers, one for each tiny square of colour, called a pixel. A grayscale image needs one grid, which is just a matrix. An RGB colour image needs three same-sized grids stacked on top of each other, one for red, one for green and one for blue, and a stack of grids like that is called a tensor.
+  To a computer, an image is a grid of numbers, one for each tiny square of colour, called a pixel. A grayscale image needs one grid, which is just a matrix. An RGB colour image uses three grids of the same size, one each for red, green and blue. A tensor can hold one grid or a stack of grids.
 
-  A model can only read numbers, so every photo has to become a tensor before the model sees it. But different tools stack the grids in different orders, and models expect pixel values on a particular scale. If we get the order wrong, the code often runs without any error, and the model just sees scrambled pixels.
+  The vision models here take photos as grids of pixel values. But different tools stack the grids in different orders, and models expect pixel values on a particular scale. If we get the order wrong, the code often runs without any error, and the model just sees scrambled pixels.
 knowledge_points:
   - id: iat-pixels-grid
     key_prereqs: [matrices]
@@ -22,7 +22,7 @@ knowledge_points:
     explain: |
       ### Brightness in a grid
 
-      In the matrices lesson, each row of a matrix held one house's measurements. A grayscale (black-and-white) image is also a matrix, but each entry is the brightness of one pixel, one tiny square of the image. In the picture below, each square is a pixel, and the number in it says how bright it is. A value of 0 is black, 255 is white, and the values in between are shades of grey.
+      In the matrices lesson, each row of a matrix held one house's measurements. An 8-bit grayscale image is also a matrix, but each entry is the brightness of one pixel, one tiny square of the image. In the picture below, each square is a pixel, and the number in it says how bright it is. A value of 0 is black, 255 is white, and the values in between are shades of grey.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 282" role="img" aria-label="Four rows and five columns of grayscale pixels, indexed from zero. Row 1 column 3 has value 153." font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">
@@ -80,7 +80,7 @@ knowledge_points:
       </svg>
       ```
 
-      A bit stores a $0$ or a $1$. An 8-bit image uses eight bits, or one byte, for each brightness. That gives $2^8=256$ patterns, which stand for the whole numbers from 0 to 255. This format is called **uint8**, short for unsigned 8-bit integer. Unsigned means the numbers have no minus sign.
+      A bit stores a $0$ or a $1$. An 8-bit grayscale image uses eight bits, or one byte, for each brightness. That gives $2^8=256$ patterns, which stand for the whole numbers from 0 to 255. This format is called **uint8**, short for unsigned 8-bit integer. Unsigned means the numbers have no minus sign.
 
       ### Image shapes list height first
 
@@ -116,7 +116,7 @@ knowledge_points:
     key_prereqs: [matrices]
     title: Stack the colour channels
     tldr: |
-      - A colour pixel has three numbers, for red, green and blue, and each is called a channel.
+      - An RGB pixel has three numbers, one for each colour channel.
       - Some tools keep each pixel's three numbers together, while many models expect one separate grid per channel.
       - A transpose reorders the axes to switch layouts and keeps every number with its pixel.
       - A reshape can give the right shape with the pixels scrambled.
@@ -125,7 +125,7 @@ knowledge_points:
 
       Our grayscale image had one brightness for each pixel. An RGB colour image has three, saying how much red, green and blue light the pixel has, and each of these is called a **channel**.
 
-      There are two common layouts. HWC keeps the three colour values together at each pixel. CHW makes a separate grid for each colour. The picture shows both layouts for the same image.
+      Two common orders are height, width, channels (HWC) and channels, height, width (CHW). HWC keeps the colour values together at each pixel. CHW gives each colour its own grid. The picture shows both layouts for the same image.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 195" role="img" aria-label="The same 2 by 2 RGB image in HWC and CHW: RGB triples 10,20,30; 40,50,60; 70,80,90; 100,110,120 become red, green and blue planes." font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">
@@ -215,12 +215,12 @@ knowledge_points:
     title: Rescale pixels for a model
     tldr: |
       - If a model expects values from 0 to 1, divide the uint8 values by 255.
-      - Many models also centre each colour channel on zero, using that channel's own average and typical spread.
+      - Many models also use each channel's training mean and spread to standardise that channel.
       - Each channel's average has to line up with the right channel, which takes care when the channels come first.
     explain: |
       ### From whole numbers to small numbers
 
-      The channels are now in order, but our uint8 values still run from 0 to 255. A model multiplies each input by a weight and adds the results, so thousands of inputs in the hundreds can add up to huge sums, and models often learn more reliably from small inputs centred near zero.
+      The channels are now in order, but our uint8 values still run from 0 to 255. A layer can multiply thousands of pixel values by weights and add the results. Values in the hundreds can produce large sums. Smaller inputs centred near zero can make learning easier.
 
       To **rescale** an 8-bit image, divide each brightness by 255. This puts each value between 0 and 1. For example, 153 becomes $153/255=0.6$. Store the result as a floating-point number, a format that can represent fractional values such as $0.6$.
 
@@ -234,7 +234,7 @@ knowledge_points:
       \text{standard deviation}&=0.2 &&\text{both distances are equal}
       \end{aligned}
       $$
-      Subtracting the mean makes an average value $0$. Dividing by the standard deviation measures how many standard deviations each value is from the mean:
+      Subtracting the training mean centres the training values at $0$ on average. A new image can still have an average above or below $0$. Dividing by the standard deviation measures how many standard deviations each value is from the mean:
 
       $$x' = \frac{x-m_c}{s_c}.$$
 
@@ -272,6 +272,6 @@ summary: |
   - An 8-bit grayscale image is a matrix of brightnesses from 0 to 255, with shape (height, width), height first, and $(r,c)$ names the pixel in row $r$ and column $c$, counting from zero.
   - An RGB colour image is a tensor with three channels, red, green and blue. HWC stores it as `(H, W, 3)`, CHW as `(3, H, W)`, and a batch of $N$ images adds an axis at the front.
   - Moving the channel axis to the front turns HWC into CHW. Reshape can give the right shape while mixing colours because it just cuts the original sequence of entries into new groups.
-  - For a model expecting this preparation, we divide uint8 values by 255 and then standardise each channel with $x'=(x-m_c)/s_c$, using the model's own means and positive standard deviations, with shape `(3, 1, 1)` for a CHW image. Don't rescale values already in the expected range.
+  - For a model expecting this preparation, we divide uint8 values by 255 and then standardise each channel with $x'=(x-m_c)/s_c$, using the model's own means and positive standard deviations, with shape `(3, 1, 1)` for a CHW image. Skip the division if the image has already been rescaled to 0 through 1.
 
   **Next:** The next vision lesson slides a small grid of weights across these channels to find patterns such as edges.

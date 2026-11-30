@@ -61,7 +61,7 @@ exercises:
   - id: conv-score
     dimension: "math"
     type: "numeric"
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     role: "practice"
     difficulty: 2
     est_minutes: 2
@@ -71,7 +71,7 @@ exercises:
   - id: conv-slide-template
     dimension: "math"
     type: "numeric"
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     role: "practice"
     difficulty: 2
     est_minutes: 2
@@ -115,7 +115,7 @@ exercises:
     role: "practice"
     difficulty: 3
     est_minutes: 2
-    prompt: "An image classifier uses a filter that gives a high score to a dark-to-bright vertical edge. Which edges can the same filter detect as it slides across the image?"
+    prompt: "An image classifier uses a filter with rows $(-1,0,1)$ and zero bias to score dark-to-bright vertical edges. Which edges can the same filter detect as it slides across the image?"
     options:
       [
         {
@@ -196,7 +196,7 @@ exercises:
   - id: conv-size-template
     dimension: "math"
     type: "numeric"
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     role: "practice"
     difficulty: 2
     est_minutes: 2
@@ -213,7 +213,7 @@ exercises:
   - id: conv-size-fixed
     dimension: "math"
     type: "numeric"
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     role: "practice"
     difficulty: 2
     est_minutes: 2
@@ -285,7 +285,7 @@ exercises:
   - id: conv-width-template
     dimension: "math"
     type: "numeric"
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     role: "practice"
     difficulty: 3
     est_minutes: 2
@@ -354,11 +354,11 @@ exercises:
   - id: conv-params-template
     dimension: "math"
     type: "numeric"
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     role: "practice"
     difficulty: 2
     est_minutes: 2
-    prompt: "A convolution has {{= c }} input channels and {{= f }} filters of side {{= k }}. Include one bias per filter. How many parameters does it have?"
+    prompt: "A convolution has {{= c }} input channels and {{= f }} filters of side {{= k }}. Each filter reads every input channel and has one bias. How many parameters does the layer have?"
     params:
       {
         "c": { "min": 1, "max": 4 },
@@ -370,7 +370,7 @@ exercises:
   - id: conv-shape-template
     dimension: "math"
     type: "numeric"
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     role: "practice"
     difficulty: 2
     est_minutes: 2
@@ -526,7 +526,7 @@ exercises:
   - id: conv-pool-value
     dimension: "math"
     type: "numeric"
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     role: "practice"
     difficulty: 2
     est_minutes: 2
@@ -536,7 +536,7 @@ exercises:
   - id: conv-pool-template
     dimension: "math"
     type: "numeric"
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     role: "practice"
     difficulty: 2
     est_minutes: 2
@@ -547,11 +547,11 @@ exercises:
   - id: conv-field-template
     dimension: "math"
     type: "numeric"
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     role: "practice"
     difficulty: 3
     est_minutes: 2
-    prompt: "Stack {{= l }} convolutions, each sliding a contiguous square filter of side {{= k }} with stride 1 and no pooling. For an interior output cell, how wide is its receptive field in the original input?"
+    prompt: "Stack {{= l }} convolutions, each using a square filter over neighbouring pixels with side {{= k }}, stride 1 and no padding or pooling. For one output cell, how wide is its receptive field in the original input?"
     params: { "l": { "min": 1, "max": 4 }, "k": { "min": 3, "max": 5, "step": 2 } }
     answer_expr: "1+l*(k-1)"
     solution: "Start with one input cell and add {{= k-1 }} per layer. The side is {{= 1+l*(k-1) }}."
@@ -561,7 +561,7 @@ exercises:
     role: "practice"
     difficulty: 2
     est_minutes: 2
-    prompt: "Two convolutions in a row each use a contiguous 3×3 filter and stride 1. How wide is the second layer's receptive field in the original input for an interior output cell?"
+    prompt: "Two convolutions in a row each use a 3×3 filter over neighbouring pixels, with stride 1 and no padding. How wide is a second-layer output cell's receptive field in the original input?"
     options:
       [
         {
@@ -591,7 +591,7 @@ exercises:
     difficulty: 3
     est_minutes: 2
     prompt:
-      An OCR model needs an edge's exact position within a 2×2 area. Which two patterns show why keeping
+      A model that reads letters from images needs an edge's exact position within a 2×2 area. Which two patterns show why keeping
       only that area's max-pooled value can lose needed information?
     options:
       - id: a
@@ -680,7 +680,7 @@ exercises:
     knowledge_point: conv-slide
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A grayscale convolution uses filter weights $w_{u,v}$ and pixels $x$. Fill in the missing term in its score formula: $y_{i,j}=\\sum_{u=0}^{k-1}\\sum_{v=0}^{k-1}w_{u,v}x_{i+u,j+v}+\\underline{\\quad}$. Type a symbol or words."
+    prompt: "A grayscale convolution uses filter weights $w_{u,v}$, pixels $x$ and a learned offset shared across positions. Fill in the missing term in its score formula: $y_{i,j}=\\sum_{u=0}^{k-1}\\sum_{v=0}^{k-1}w_{u,v}x_{i+u,j+v}+\\underline{\\quad}$. Type a symbol or words."
     accept:
       [
         "b",
@@ -741,7 +741,7 @@ exercises:
     knowledge_point: conv-size
     difficulty: 1
     est_minutes: 0.5
-    prompt: "For image height $H$, square filter side $k$, padding $p$ and stride $s$, which rounding operation do you apply to $(H+2p-k)/s$ before adding $1$?"
+    prompt: "For image height $H$, square filter side $k$, padding of $p$ rows on each of the top and bottom edges, and stride $s$, assume at least one patch fits. Which rounding operation do you apply to $(H+2p-k)/s$ before adding $1$?"
     accept:
       [
         "floor",
@@ -751,9 +751,12 @@ exercises:
         "round down to a whole number",
         "round toward negative infinity",
         "greatest integer less than or equal to the value",
+        "truncate",
+        "drop the fractional part",
+        "round toward zero",
       ]
-    regex: "^\\s*(?:(?=\\$[\\s\\S]*\\$\\s*$)|(?=\\x60[\\s\\S]*\\x60\\s*$)|(?=\\\\\\([\\s\\S]*\\\\\\)\\s*$)|(?!\\$|\\x60|\\\\\\()(?![\\s\\S]*(?:\\$|\\x60|\\\\\\))\\s*$))(?:\\$|\\x60|\\\\\\()?\\s*(?:(?:(?:take|apply|use)\\s+)?(?:the\\s+)?floor(?:\\s+(?:function|operation))?|floor(?:ing)?\\s+(?:the\\s+)?(?:result|value|quotient)|round(?:ing)?\\s+down(?:\\s+to\\s+(?:an?|the(?:\\s+(?:nearest|next|lower))?)\\s+(?:whole\\s+number|integer))?|round(?:ing)?\\s+towards?\\s+(?:negative\\s+infinity|[-−]∞)|(?:the\\s+)?(?:greatest|largest)\\s+integer\\s+(?:less\\s+than\\s+or\\s+equal\\s+to|at\\s+most|no\\s+greater\\s+than)\\s+(?:the\\s+(?:value|number|result)|it|x)|(?:math\\.)?floor\\s*\\(\\s*(?:x|\\.{3}|…)?\\s*\\)|(?:⌊\\s*(?:x|\\.{3}|…)?\\s*⌋|\\\\lfloor\\s*(?:x|\\.{3}|…)?\\s*\\\\rfloor))\\s*(?:\\$|\\x60|\\\\\\))?\\s*$"
-    solution: "Take the floor, which rounds down, then count the starting position at zero by adding $1$. The height is $\\lfloor(H+2p-k)/s\\rfloor+1$."
+    regex: "^\\s*(?:(?=\\$[\\s\\S]*\\$\\s*$)|(?=\\x60[\\s\\S]*\\x60\\s*$)|(?=\\\\\\([\\s\\S]*\\\\\\)\\s*$)|(?!\\$|\\x60|\\\\\\()(?![\\s\\S]*(?:\\$|\\x60|\\\\\\))\\s*$))(?:\\$|\\x60|\\\\\\()?\\s*(?:truncat(?:e|ing|ion)(?:\\s+(?:the\\s+)?(?:result|value|quotient|decimal\\s+part|fractional\\s+part))?|(?:drop(?:ping)?|discard(?:ing)?|remov(?:e|ing))\\s+(?:the\\s+)?(?:decimal|fractional)\\s+part|round(?:ing)?\\s+towards?\\s+zero|(?:(?:take|apply|use)\\s+)?(?:the\\s+)?floor(?:\\s+(?:function|operation))?|floor(?:ing)?\\s+(?:the\\s+)?(?:result|value|quotient)|round(?:ing)?\\s+down(?:\\s+to\\s+(?:an?|the(?:\\s+(?:nearest|next|lower))?)\\s+(?:whole\\s+number|integer))?|round(?:ing)?\\s+towards?\\s+(?:negative\\s+infinity|[-−]∞)|(?:the\\s+)?(?:greatest|largest)\\s+integer\\s+(?:less\\s+than\\s+or\\s+equal\\s+to|at\\s+most|no\\s+greater\\s+than)\\s+(?:the\\s+(?:value|number|result)|it|x)|(?:math\\.)?floor\\s*\\(\\s*(?:x|\\.{3}|…)?\\s*\\)|(?:⌊\\s*(?:x|\\.{3}|…)?\\s*⌋|\\\\lfloor\\s*(?:x|\\.{3}|…)?\\s*\\\\rfloor))\\s*(?:\\$|\\x60|\\\\\\))?\\s*$"
+    solution: "Take the floor, which rounds down, then count the starting position at zero by adding $1$. Dropping the fractional part also works because this quotient is nonnegative. The height is $\\lfloor(H+2p-k)/s\\rfloor+1$."
   - id: conv-recall-channels-say
     dimension: conceptual
     type: explain
@@ -801,12 +804,12 @@ exercises:
     knowledge_point: conv-channels
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A convolution has $C_{\\mathrm{in}}$ input channels and $C_{\\mathrm{out}}$ filters of square side $k$. Each filter has one bias. Write the layer’s parameter count. Type `C_in` and `C_out`."
+    prompt: "A convolution has $C_{\\mathrm{in}}$ input channels and $C_{\\mathrm{out}}$ filters of square side $k$. Each filter reads every input channel and has one bias. Write the layer’s parameter count. Type `C_in` and `C_out`."
     answer: "C_out*(C_in*k^2+1)"
     variables:
       {
         "C_in": { "values": [1, 4, 8] },
-        "C_out": { "values": [2, 16, 32] },
+        "C_out": { "values": [1, 2, 3, 16, 17, 32] },
         "k": { "values": [2, 4, 7] },
       }
     solution: "Count $C_{\\mathrm{in}}k^2$ weights and one bias for each filter to get $C_{\\mathrm{out}}(C_{\\mathrm{in}}k^2+1)$."
@@ -868,7 +871,7 @@ exercises:
     role: review
     difficulty: 1
     est_minutes: 1
-    prompt: "A convolution takes two input channels. Each filter covers a patch two pixels high and two pixels wide, and has one bias. How many additional adjustable parameters does the layer gain if it adds one more filter?"
+    prompt: "A convolution takes two input channels. Each filter covers a patch two pixels high and two pixels wide across both channels, and has one bias. How many additional adjustable parameters does the layer gain if it adds one more filter?"
     answer: 9
     tolerance: { abs: 0 }
     solution: "The added filter has $2\\cdot2$ weights for each of the two input channels and one bias, so it adds $9$ parameters."
