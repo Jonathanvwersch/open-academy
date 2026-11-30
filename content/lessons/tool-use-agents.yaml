@@ -23,12 +23,12 @@ knowledge_points:
     explain: |
       ### Name the function and its inputs
 
-      A **tool call** is a request from the model for the application to run a named function, or tool, with specified inputs. Those inputs are the call's **arguments**. The request tells the application which job to do and what information to use.
+      A **tool call** is a request from the model for the application to run a named function, or tool, with specified inputs. Those inputs are the call's **arguments**. The request tells the application which job to do and what information to use. The application checks that it offers the requested tool and that the inputs fit what the tool expects.
 
       Suppose our application answers questions about a library's documentation. It offers `find_page`, which looks for an exact phrase and returns a page name, and `read_page`, which takes a page name and returns that page's text. We'll ask about vector caching, a feature that saves vectors so they can be reused. We write `find_page("vector caching")` as shorthand for the request. The name before the parentheses selects the tool. The quotes mark the text to search for. The application can have the model output these details in a format with one labeled entry for the name and another for the argument.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 186" aria-label="The user asks which release added vector caching. The model proposes a call and passes it to the application. The application runs the named tool with the supplied phrase.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 186" aria-label="The user asks which release added vector caching. The model proposes a call and passes it to the application. The application runs the offered search tool with the supplied phrase.">
         <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" text-anchor="middle" fill="#171717">
           <rect x="10" y="5" width="300" height="35" rx="5" fill="#d4d4d4"/>
           <text x="160" y="28">Which release added vector caching?</text>
@@ -103,7 +103,7 @@ knowledge_points:
       Let's follow the application side of one search. We'll use an invented documentation collection with one entry.
 
       1. **Set up the search.** The dictionary pairs “vector caching” with “Cache guide”. Calling `pages.get(phrase)` returns the page name for that phrase, or `None` if the phrase is missing.
-      2. **Run the requested call.** The code uses a sample dictionary `call` with the tool name and phrase already filled in. In the app these entries come from the model output. The application checks the tool name, then passes the phrase to the matching function.
+      2. **Run the requested call.** The code uses a sample dictionary `call` with the tool name and phrase already filled in. In the app these entries come from the model output. This example handles only searches. The application checks the tool name and that the phrase is text before calling the search function.
       3. **Record what came back.** The application adds the new observation to the history after the earlier messages. In the code, parentheses group each entry's label and value.
 
       The final entry is `("observation", "Cache guide")`. The model can now ask to read that page, whose name came from the search.
@@ -119,8 +119,9 @@ knowledge_points:
           return pages.get(phrase)
 
       call = {"tool": "find_page", "phrase": "vector caching"}
-      if call["tool"] == "find_page":
-          result = find_page(call["phrase"])
+      if call.get("tool") != "find_page" or not isinstance(call.get("phrase"), str):
+          raise ValueError("Expected a page search with a text phrase.")
+      result = find_page(call["phrase"])
 
       history = [
           ("user", "Which release added vector caching?"),

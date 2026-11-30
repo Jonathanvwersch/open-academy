@@ -160,7 +160,7 @@ knowledge_points:
       Set their total slope in $v$ to zero: $-C_k/(2v)+S/(2v^2)=0$. Solving gives
       $$(\sigma_k^2)^{\rm new}=\frac{\sum_{i=1}^N r_{ik}(x_i-\mu_k^{\rm new})^2}{C_k}.$$
 
-      The likelihood calculation gives the full count in the denominator. If the variance becomes zero, stop: a Gaussian density needs positive variance.
+      Divide by the full count. If the result is zero, stop the unconstrained update. A Gaussian density needs positive variance.
 
       In Python, put one bell's responsibilities in a list called `shares`, in score order. The function `zip(scores, shares)` pairs each score with its share.
     worked: |
@@ -199,7 +199,7 @@ knowledge_points:
     explain: |
       ### Repeat two updates
 
-      If the smallest and largest scores are equal, don't start: the first refit would give zero variance. Otherwise, guess the centres, positive variances and positive weights that add to one.
+      If the smallest and largest scores are equal, don't start: the first unconstrained refit would give zero variance. Otherwise, guess the centres and positive variances, then choose positive weights that add to one.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 116" aria-label="The E-step finds responsibilities and passes them to the M-step, which refits the bells. The next E-step uses those updated parameters.">
@@ -224,13 +224,13 @@ knowledge_points:
       $$\sum_{i=1}^{N}\sum_{k=1}^{K}r_{ik}\ln\frac{w_k g_k(x_i)}{r_{ik}}.$$
       Before refitting, the E-step makes all the ratios at $x_i$ equal to $p(x_i)$, so the bound equals $\ell$. The bound adds terms $-r_{ik}\ln r_{ik}$ to the expected complete-data log-likelihood. Those terms stay fixed. An exact M-step can only raise or keep the bound, and the new $\ell$ is still at least that bound.
 
-      This assumes exact responsibilities and a refit that maximises the expected complete-data log-likelihood within the model. Stop when the gain in one round falls below a small cutoff you choose.
+      This assumes exact responsibilities and a refit that maximises the expected complete-data log-likelihood within the model. You can stop when the gain in one round falls below a small positive cutoff you choose.
 
       ### Limitations
 
       A run can stop even when a different starting guess leads to a better fit. A **global maximum** is the highest possible log-likelihood. For a Gaussian mixture, there may be no finite highest value.
 
-      As a bell narrows around one observed score, its peak gets taller. If the other bells keep giving the remaining scores positive density, the likelihood can grow without bound. Setting a minimum variance during the refit prevents this kind of collapse. With the same minimum in every run, you can try several starting guesses and compare their final log-likelihoods.
+      As a bell narrows around one observed score, its peak gets taller. If the other bells keep giving the remaining scores positive density, the likelihood can grow without bound. Set a positive minimum variance to bound the peak heights. The M-step uses the larger of that minimum and the weighted average of squared distances. With the same minimum in every run, you can try several starting guesses and compare their final log-likelihoods.
     worked: |
       Let's check the two-score refit at scores $0$ and $4$. The starting bells had equal weights, centres $0$ and $4$, and variance $8/\ln 3$. They now have equal weights, centres $1$ and $3$, and variance $3$. Both models are symmetric about score $2$, so within each model the two observed scores have the same density.
 

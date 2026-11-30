@@ -201,14 +201,14 @@ exercises:
     prompt: A split sends ten training messages left and two right. A learner adds the entropies of the two groups and divides by two. Which change gives the remaining entropy?
     options:
       - id: right
-        text: Give the right entropy five times the weight of the left entropy.
+        text: Weight the left entropy by two twelfths and the right by ten twelfths.
         correct: false
         feedback: Only two messages go right, so that group's entropy should count less.
       - id: left
-        text: Give the left entropy five times the weight of the right entropy.
+        text: Weight the left entropy by ten twelfths and the right by two twelfths.
         correct: true
       - id: equal
-        text: Keep equal weights and add the entropy of the original group.
+        text: Weight each entropy by half and add the original group's entropy.
         correct: false
         feedback: Remaining entropy uses the two new groups, weighted by their shares of the messages.
     solution: The left group has five times as many messages as the right, so its entropy receives five times as much weight.

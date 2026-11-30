@@ -1,5 +1,5 @@
 import type { MathNode } from 'mathjs';
-import { parse as parseExpression } from 'mathjs';
+import { FunctionNode, parse as parseExpression, SymbolNode } from 'mathjs';
 import { graded, invalid, numericEqual } from './shared.js';
 import type { ExpressionExercise, GradeResult } from './types.js';
 
@@ -7,6 +7,8 @@ interface Sample {
   scope: Record<string, number>;
   keyValue: number;
 }
+
+type ScalarEvaluator = (scope: Record<string, number>) => number | undefined;
 
 type CommonWrongExpression = NonNullable<ExpressionExercise['common_wrong']>[number];
 type ExpressionVariable = ExpressionExercise['variables'][string];
@@ -120,15 +122,16 @@ export function gradeExpression(
   }
 
   const random = options.random ?? Math.random;
-  const samples = sampleValues(exercise, expected, random);
+  const evaluateLearner = compileScalar(learner);
+  const samples = sampleValues(exercise, compileScalar(expected), random);
   if (samples === undefined) {
     return invalid('The answer key has no finite values in its declared sample ranges.');
   }
-  if (matchesSamples(learner, samples, exercise, random)) {
+  if (matchesSamples(evaluateLearner, samples)) {
     return graded(1, 'Equivalent expression.');
   }
   for (const wrong of commonWrong) {
-    if (matchesExpressions(learner, wrong.node, samples)) {
+    if (matchesExpressions(evaluateLearner, compileScalar(wrong.node), samples)) {
       return graded(0, wrong.feedback, { mistake_category: wrong.category });
     }
   }
@@ -229,13 +232,13 @@ function unknownSymbolPart(symbol: string, variables: string[]): string {
 
 function sampleValues(
   exercise: ExpressionExercise,
-  expected: MathNode,
+  evaluateKey: ScalarEvaluator,
   random: () => number,
 ): Sample[] | undefined {
   const samples: Sample[] = [];
   const variables = Object.entries(exercise.variables);
   const addSample = (scope: Record<string, number>) => {
-    const keyValue = evaluate(expected, scope);
+    const keyValue = evaluateKey(scope);
     if (keyValue !== undefined) {
       samples.push({ scope, keyValue });
     }
@@ -277,31 +280,11 @@ function sampleValues(
   return samples.length > 0 ? samples : undefined;
 }
 
-function matchesSamples(
-  node: MathNode,
-  samples: Sample[],
-  exercise: ExpressionExercise,
-  random: () => number,
-): boolean {
-  const variables = Object.keys(exercise.variables);
-  let tested = 0;
-  for (const sample of samples) {
-    const valueScope = { ...sample.scope };
-    for (const name of variables) {
-      if (!(name in valueScope)) {
-        valueScope[name] = sampleVariable(exercise.variables[name], random);
-      }
-    }
-    const actual = evaluate(node, valueScope);
-    if (actual === undefined) {
-      return false;
-    }
-    tested += 1;
-    if (!numericEqual(actual, sample.keyValue, { rel: 1e-6, abs: 1e-9 })) {
-      return false;
-    }
-  }
-  return tested > 0;
+function matchesSamples(evaluate: ScalarEvaluator, samples: Sample[]): boolean {
+  return samples.every(({ scope, keyValue }) => {
+    const actual = evaluate(scope);
+    return actual !== undefined && numericEqual(actual, keyValue, { rel: 1e-6, abs: 1e-9 });
+  });
 }
 
 function sampleVariable(variable: ExpressionVariable, random: () => number): number {
@@ -319,10 +302,14 @@ function sampleVariable(variable: ExpressionVariable, random: () => number): num
   return value;
 }
 
-function matchesExpressions(left: MathNode, right: MathNode, samples: Sample[]): boolean {
+function matchesExpressions(
+  left: ScalarEvaluator,
+  right: ScalarEvaluator,
+  samples: Sample[],
+): boolean {
   for (const sample of samples) {
-    const leftValue = evaluate(left, sample.scope);
-    const rightValue = evaluate(right, sample.scope);
+    const leftValue = left(sample.scope);
+    const rightValue = right(sample.scope);
     if (
       leftValue === undefined ||
       rightValue === undefined ||
@@ -334,11 +321,41 @@ function matchesExpressions(left: MathNode, right: MathNode, samples: Sample[]):
   return samples.length > 0;
 }
 
-function evaluate(node: MathNode, scope: Record<string, number>): number | undefined {
+// This name cannot occur as an identifier in a parsed learner expression.
+const finiteCheckSymbol = '@requireFinite';
+
+function requireFinite(value: unknown): number {
+  if (typeof value !== 'number' || !Number.isFinite(value)) {
+    throw new Error('Expected a finite real quantity.');
+  }
+  return value;
+}
+
+function guardScalarResults(node: MathNode): MathNode {
+  const mapped = node.map(guardScalarResults);
+  if (
+    node.type === 'OperatorNode' ||
+    node.type === 'FunctionNode' ||
+    node.type === 'ConstantNode'
+  ) {
+    return new FunctionNode(new SymbolNode(finiteCheckSymbol), [mapped]);
+  }
+  return mapped;
+}
+
+function compileScalar(node: MathNode): ScalarEvaluator {
   try {
-    const result: unknown = node.compile().evaluate(scope);
-    return typeof result === 'number' && Number.isFinite(result) ? result : undefined;
+    const compiled = guardScalarResults(node).compile();
+    return (scope) => {
+      try {
+        const guardedScope = new Map<string, number | typeof requireFinite>(Object.entries(scope));
+        guardedScope.set(finiteCheckSymbol, requireFinite);
+        return requireFinite(compiled.evaluate(guardedScope));
+      } catch {
+        return undefined;
+      }
+    };
   } catch {
-    return undefined;
+    return () => undefined;
   }
 }

@@ -82,7 +82,7 @@ knowledge_points:
     tldr: |
       - The head adds its output to the token vector.
       - The model reads a score for each candidate token from the resulting vector.
-      - If the model scores by taking a dot product, the input vector and the head output each contribute their own score.
+      - When the readout dots just the input plus this head's output, each part contributes its own score.
     explain: |
       ### Read a score from the sum
 
@@ -115,7 +115,7 @@ knowledge_points:
 
       ### Limitations
 
-      Some models apply LayerNorm after the last block, before scoring. That step rescales the combined vector, so the two dot products above no longer add up to the full score. In our toy model, $u\cdot h$ measures what the head adds directly at the readout. In a deeper model, that term would miss changes to what later layers add when they use the head's output.
+      Some models apply LayerNorm after the last block, before scoring. LayerNorm uses the entries of the combined vector to centre and scale it. The two dot products above use the vectors before that step, so their sum need not equal the full score. In our toy model, $u\cdot h$ measures what the head adds directly at the readout. In a deeper model, that term would miss changes to what later layers add when they use the head's output.
     worked: |
       Let's find the France logit for "Paris is in". The toy model gives the last token the input vector $x=(1,2)$, adds the head output $h=(3,-1)$, and scores France with $u=(1,1)$.
 
@@ -226,7 +226,7 @@ knowledge_points:
 final: interp-final
 summary: |
   - A head's output is the sum of source write vectors scaled by their attention weights: $h=\sum_j a_j w_j$.
-  - With a linear readout, a candidate's logit is the sum of the input's contribution and the head's contribution: $z=u\cdot x+u\cdot h$.
+  - When the linear readout receives just $x+h$, a candidate's logit is the sum of the input's contribution and the head's contribution: $z=u\cdot x+u\cdot h$.
   - Zero ablation replaces the head's output with zero, then compares the original and ablated logit gaps on the same input.
 
   **Next:** When you investigate another model prediction, use both the attention weights and write vectors to choose a path to inspect, then test it by changing an internal output.

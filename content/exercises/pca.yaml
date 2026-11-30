@@ -42,7 +42,7 @@ exercises:
       - id: a
         text: Each user is above both means, below both, or at both, so no product is negative.
         correct: true
-        feedback: The products $50$, $22$, $50$ and $22$ are all positive, so both features sit on the same side of their means for each user.
+        feedback: The products are $50$, $22$, $0$, $50$ and $22$. The positive ones come from users above both means or below both. The user at both means contributes zero.
       - id: b
         text: Both features have large values, between $20$ and $51$ minutes.
         correct: false
@@ -89,7 +89,7 @@ exercises:
         text: $6$
         correct: false
         category: math_error
-        feedback: Look at the signs. When browsing is above its mean, purchases are below theirs, so each product is negative.
+        feedback: Check the signs. The two nonzero products are negative, and the middle product is zero.
       - id: c
         text: $-4$
         correct: false
@@ -150,7 +150,7 @@ exercises:
     prompt: A model monitor logs two features for four requests, (prompt length in hundreds of words, response time in seconds), with rows $(11,7)$, $(9,4)$, $(12,6)$ and $(8,3)$. What is the sample covariance of the two features?
     answer: 3
     tolerance:
-      abs: 0.01
+      abs: 0.000000001
     common_wrong:
       - answer: 2.25
         category: math_error
@@ -275,11 +275,9 @@ exercises:
     prompt: A centred data table with two features has sample covariance matrix $S=\begin{bmatrix}10&4\\4&6\end{bmatrix}$. What is the sample variance of the scores along the unit vector $u=(0.6,0.8)$?
     answer: 11.28
     tolerance:
-      abs: 0.01
+      abs: 0.000000001
     common_wrong:
       - answer: 9.36
-        tolerance:
-          abs: 0.01
         category: math_error
         feedback: The covariance appears twice in $u^\top Su$, once as $S_{12}$ and once as $S_{21}$, so its term is $2(0.6)(0.8)(4)$.
       - answer: 16
@@ -538,6 +536,7 @@ exercises:
       scores = [sum(a * (x - m) for a, x, m in zip(v, row, means)) for row in rows]
       print([round(s, 2) for s in scores])
     accept: ["[4.0, 6.0]"]
+    regex: '^\s*\[\s*4(?:\.0+)?\s*,\s*6(?:\.0+)?\s*\]\s*$'
     solution: The centred rows are $(5,0)$ and $(0,10)$, so the scores are $0.8(5)=4$ and $0.6(10)=6$.
   - id: pcap-new-example-bug
     dimension: implementation
@@ -633,9 +632,9 @@ exercises:
     prompt: The worked example checks that the diagonal sum $52+73$ equals the eigenvalue sum $100+25$. Why must these two totals agree?
     options:
       - id: a
-        text: The components are perpendicular unit vectors, so each centred example's squared length is the sum of its squared scores, and averaging both sides gives the two totals.
+        text: The components are perpendicular unit vectors, so each centred example's squared length is the sum of its squared scores. Summing over the examples and dividing both sides by $n-1$ gives the two totals.
         correct: true
-        feedback: Squared length is $c_1^2+c_2^2$ in the old axes and $z_1^2+z_2^2$ in the new ones. Averages of these give $52+73$ and $100+25$.
+        feedback: Squared length is $c_1^2+c_2^2$ in the old axes and $z_1^2+z_2^2$ in the new ones. Sum each expression over all examples and divide by $n-1$ to get $52+73$ and $100+25$.
       - id: b
         text: The two diagonal entries happen to be close to the two eigenvalues.
         correct: false
@@ -686,17 +685,19 @@ exercises:
       d:
         min: 1
         max: 1
-    answer_expr: round((a+b)/(a+b+c+d)*100)/100
+    answer_expr: round(100*(a+b)/(a+b+c+d))/100
     tolerance:
-      abs: 0.006
+      abs: 0.000000001
     common_wrong:
       - answer_expr: a/(a+b+c+d)
+        tolerance: { abs: 0.005000001 }
         category: misunderstood_definition
         feedback: That is the first component alone. Cumulative proportion adds the first two shares.
       - answer_expr: (c+d)/(a+b+c+d)
+        tolerance: { abs: 0.005000001 }
         category: misunderstood_definition
         feedback: That is the share the two dropped components hold. The kept share is the first two eigenvalues over the total.
-    solution: $({{=a}}+{{=b}})/({{=a+b+c+d}})\approx{{=round((a+b)/(a+b+c+d)*100)/100}}$.
+    solution: $({{=a}}+{{=b}})/({{=a+b+c+d}})\approx{{=round(100*(a+b)/(a+b+c+d))/100}}$.
   - id: pcap-scree-elbow
     dimension: conceptual
     type: numeric
@@ -725,9 +726,9 @@ exercises:
     difficulty: 3
     est_minutes: 3
     prompt: A centred 2-feature table of request logs has sample covariance matrix $S=\begin{bmatrix}5&2\\2&2\end{bmatrix}$. What proportion of the variance does the first principal component explain, to 2 decimal places?
-    answer: 0.857
+    answer: 0.86
     tolerance:
-      abs: 0.005
+      abs: 0.000000001
     common_wrong:
       - answer: 0.714
         tolerance:
@@ -749,7 +750,7 @@ exercises:
       - id: a
         text: The first principal component points almost entirely along response time, because its variance is far larger in these units.
         correct: true
-        feedback: PCA maximises variance, so a feature in units that give it a huge variance takes over. Standardising each feature to variance $1$ fixes this.
+        feedback: PCA maximises variance, so a feature in units that give it a huge variance takes over. Giving each feature variance $1$ removes the effect of the choice of units.
       - id: b
         text: The first principal component points almost entirely along CPU use, because its values are smaller.
         correct: false
@@ -860,14 +861,14 @@ exercises:
     prompt: In one or two sentences, what is the sample covariance matrix of a data table, and what do its diagonal and off-diagonal entries measure?
     rubric:
       - id: meaning
-        criterion: Explain that it is built from the centred features, averaging products of centred values with the $n-1$ divisor, $S=\frac{1}{n-1}C^\top C$.
+        criterion: Explain that it is built from the centred features by summing the products of centred values and dividing by $n-1$, $S=\frac{1}{n-1}C^\top C$.
         weight: 1
         required: true
       - id: entries
         criterion: Explain that the diagonal holds each feature's variance and the off-diagonal entries are covariances showing whether pairs of features move together.
         weight: 1
         required: true
-    exemplar: After centring each feature, the covariance matrix averages the products of centred values with the $n-1$ divisor, $S=\frac{1}{n-1}C^\top C$. Its diagonal entries are the feature variances, and each off-diagonal entry is positive when two features tend to rise together and negative when one rises as the other falls.
+    exemplar: After centring each feature, add the products of paired centred values and divide by $n-1$ to get each entry of the covariance matrix, $S=\frac{1}{n-1}C^\top C$. Its diagonal entries are the feature variances, and each off-diagonal entry is positive when two features tend to rise together and negative when one rises as the other falls.
   - id: pca-recall-centre-covariance-contrast
     dimension: conceptual
     type: mc
@@ -876,12 +877,12 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 0.5
-    prompt: For a centred data table, which quantity multiplies two features' centred values example by example and averages the products with the $n-1$ divisor?
+    prompt: For a centred data table with $n$ examples, which quantity multiplies the centred values of two different features example by example, then adds the products and divides by $n-1$?
     options:
       - id: a
         text: The covariance of the two features
         correct: true
-        feedback: Covariance is the average product of paired centred values.
+        feedback: Sample covariance adds the products of paired centred values and divides by $n-1$.
       - id: b
         text: The sample variance of one feature
         correct: false
@@ -905,12 +906,8 @@ exercises:
     prompt: A centred data table has $n$ examples, and the products of two features' centred values add up to $P$ over all examples. Write the sample covariance of the two features in terms of $P$ and $n$.
     answer: P/(n-1)
     variables:
-      P:
-        - -20
-        - 20
-      n:
-        - 2
-        - 30
+      P: { values: [-20, -1, 0, 1, 20] }
+      n: { values: [2, 3, 5, 10, 30] }
     common_wrong:
       - answer: P/n
         category: recall_failure
@@ -977,15 +974,9 @@ exercises:
       b:
         - -1
         - 1
-      p:
-        - 0
-        - 10
-      q:
-        - -5
-        - 5
-      r:
-        - 0
-        - 10
+      p: [5, 10]
+      q: { values: [-5, 0, 2, 5] }
+      r: [5, 10]
     common_wrong:
       - answer: a^2*p+a*b*q+b^2*r
         category: recall_failure
@@ -1242,6 +1233,7 @@ exercises:
       z = sum((xi - m) * a for xi, m, a in zip(x, means, v1))
       print(round(z, 2))
     accept: ["7.0"]
+    regex: '^\s*7(?:\.0+)?\s*$'
     solution: The centred values are $5$ and $5$, so the score is $0.8(5)+0.6(5)=7.0$.
   - id: pcap-review-pve-code
     dimension: implementation
