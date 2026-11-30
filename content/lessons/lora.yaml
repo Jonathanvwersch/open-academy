@@ -32,7 +32,7 @@ knowledge_points:
 
       $$h=Wx+\Delta W x$$
 
-      Let's picture the simplest case, a $2\times3$ matrix $W$ and the input $x=(1,0,2)$. In the diagram, the input goes two ways. Along the top it meets the frozen grey $W$, and along the bottom it meets the orange $\Delta W$, which training has already adjusted. The two results, $(3,0)$ and $(0,3)$, add up to $h=(3,3)$. The worked example below shows both matrices and multiplies them out.
+      Let's picture the simplest case, a $2\times3$ matrix $W$ and the input $x=(1,0,2)$. For this example, we give the whole change $\Delta W$ directly so we can see what it does. In the diagram the input meets the frozen grey $W$ and the orange change on separate paths. The two results, $(3,0)$ and $(0,3)$, add up to $h=(3,3)$. The worked example below shows both matrices and multiplies them out.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" aria-label="The input x = (1, 0, 2) goes two ways. Along the top it is multiplied by the frozen grey matrix W, giving (3, 0). Along the bottom it is multiplied by the trained orange matrix delta W, giving (0, 3). The two results are added to give the output h = (3, 3)">
@@ -54,7 +54,7 @@ knowledge_points:
       </svg>
       ```
 
-      Training starts with $\Delta W$ full of zeros. Then $\Delta Wx$ is zero too, so the layer initially computes the same output as the pretrained layer.
+      At the start of training, the two factors have a zero product. The change $\Delta W$ and its output $\Delta Wx$ are both zero, so the layer initially computes the same output as the pretrained layer.
 
       ### The same answer as changing W
 
@@ -66,7 +66,7 @@ knowledge_points:
 
       Be careful not to think that freezing alone saves anything. A full $\Delta W$ has exactly as many entries as $W$, so we'd still be training as many numbers as before. The next step describes $\Delta W$ with far fewer numbers.
     worked: |
-      Let's work out the layer's output from the diagram, with the frozen matrix $W$, a change $\Delta W$ that training has already adjusted, and the input $x=(1,0,2)$.
+      Let's work out the layer's output from the diagram, with the frozen matrix $W$, the example change $\Delta W$, and the input $x=(1,0,2)$.
 
       $$W=\begin{pmatrix}1&0&1\\0&1&0\end{pmatrix},\qquad \Delta W=\begin{pmatrix}0&1&0\\1&0&1\end{pmatrix}$$
 
@@ -101,12 +101,12 @@ knowledge_points:
     explain: |
       ### One column times one row
 
-      $\Delta W$ is as big as $W$. LoRA describes it with fewer numbers using two thin matrices. Start with a column $B$ and a row $A$, each with 4 entries. Here $B$ is $4\times1$ and $A$ is $1\times4$, so $BA$ is a $4\times4$ matrix.
+      $\Delta W$ is as big as $W$. LoRA represents it as a product of two thin matrices. For a new example with a $4\times4$ weight matrix, take a column $B$ and a row $A$, each with four entries. Here $B$ is $4\times1$ and $A$ is $1\times4$, so $BA$ is a $4\times4$ matrix.
 
       Write $b_i$ for entry $i$ of $B$ and $a_j$ for entry $j$ of $A$. The entry in row $i$ and column $j$ of $BA$ is $b_ia_j$. So the product is a multiplication table, with $B$ down the side and $A$ along the top.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" aria-label="Multiply each entry of the column B by each entry of the row A. The four rows of BA are (2, 1, 0, 1), (4, 2, 0, 2), (0, 0, 0, 0) and (minus 2, minus 1, 0, minus 1).">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" aria-label="Multiply each entry of column B, (1, 2, 0, minus 1), by each entry of row A, (2, 1, 0, 1). The four rows of BA are (2, 1, 0, 1), (4, 2, 0, 2), (0, 0, 0, 0) and (minus 2, minus 1, 0, minus 1).">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <rect x="270" y="40" width="46" height="46" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/><text x="293.0" y="68.0" text-anchor="middle" font-weight="600">2</text><rect x="316" y="40" width="46" height="46" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/><text x="339.0" y="68.0" text-anchor="middle" font-weight="600">1</text><rect x="362" y="40" width="46" height="46" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/><text x="385.0" y="68.0" text-anchor="middle" font-weight="600">0</text><rect x="408" y="40" width="46" height="46" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/><text x="431.0" y="68.0" text-anchor="middle" font-weight="600">1</text>
       <rect x="210" y="100" width="46" height="46" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/><text x="233.0" y="128.0" text-anchor="middle" font-weight="600">1</text><rect x="210" y="146" width="46" height="46" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/><text x="233.0" y="174.0" text-anchor="middle" font-weight="600">2</text><rect x="210" y="192" width="46" height="46" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/><text x="233.0" y="220.0" text-anchor="middle" font-weight="600">0</text><rect x="210" y="238" width="46" height="46" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/><text x="233.0" y="266.0" text-anchor="middle" font-weight="600">−1</text>
@@ -121,7 +121,7 @@ knowledge_points:
       </svg>
       ```
 
-      Every row of the grid is a multiple of $A$, for example row 2 is 2 times $A$.
+      Every row of the grid is a multiple of $A$. Row 2 is 2 times $A$.
 
       ### Using more columns and rows
 
@@ -131,7 +131,7 @@ knowledge_points:
 
       $$\Delta W=BA$$
 
-      The original formula multiplies $BA$ by $\alpha/r$, with fixed $\alpha$. Here we use a scale of $1$.
+      The original formula scales $BA$ by $\alpha/r$ to control how much it changes the output. Training leaves $\alpha$ fixed. We use scale $1$ here.
 
       The inner sizes are both $r$, so $BA$ is $d\times k$, the shape of $W$. Every column of $BA$ is a combination of the $r$ columns of $B$. The **rank**, the number of independent columns, is therefore at most $r$. We call the chosen $r$ the LoRA rank. Here $d$ and $k$ are just the two sizes of one weight matrix.
 
@@ -194,11 +194,11 @@ knowledge_points:
 
       ### Why fewer trained numbers saves memory
 
-      Training stores gradients for $B$ and $A$. Adam, an algorithm for updating weights, also keeps running averages of those gradients and their squares. On GPT-3, Hu and colleagues reported up to a 10,000-fold reduction in trainable parameters and a threefold reduction in training GPU memory. The frozen weights still take up memory.
+      Training stores gradients for $B$ and $A$. Adam, an algorithm for updating weights, also keeps running averages of those gradients and their squares. Compared with full fine-tuning of GPT-3 175B with Adam, the LoRA paper reports up to 10,000 times fewer trainable parameters and about one third of the training GPU memory. The frozen weights still take up memory.
 
       ### When a low-rank change is enough
 
-      The singular value decomposition (SVD) shows that any matrix can be written as a sum of column-times-row tables, each scaled by a number called a singular value. Keeping the few tables with the largest singular values gives a close low-rank approximation when the ones left out are small. So if the change that fine-tuning needs is mostly a few large tables, a rank-$r$ change $BA$ can match it closely. That was the LoRA authors' hypothesis. When adapting GPT-3 to turn questions into database queries on WikiSQL, changing the query and value matrices gave $73.4\%$ accuracy on held-out examples at rank $1$ and $73.5\%$ at rank $64$ (Table 6). Adapting only the query matrices benefited more from increasing the rank.
+      The singular value decomposition (SVD) shows that any matrix can be written as a sum of column-times-row tables, each scaled by a number called a singular value. Keeping the few tables with the largest singular values gives a close low-rank approximation when the ones left out are small. So if the change that fine-tuning needs is mostly a few large tables, a rank-$r$ change $BA$ can match it closely. The LoRA paper tested this idea by adapting GPT-3 175B to turn questions into database queries on WikiSQL. Adapting the query and value matrices gave $73.4\%$ accuracy on held-out examples at rank $1$ and $73.5\%$ at rank $64$ (Table 6). Adapting only the query matrices benefited more from increasing the rank.
 
       When a small rank gives poor results, try a larger $r$ or adapt more matrices and compare the results under the same conditions.
     worked: |
@@ -228,7 +228,7 @@ knowledge_points:
       - lorp-raise-rank
   - id: lora-merge
     key_prereqs: [matrices, backpropagation]
-    title: "Start B at zero, then merge"
+    title: "Start with no change and combine the weights"
     tldr: |
       - Start one small matrix at zero so the model initially behaves exactly as before.
       - Keep the other random so training can begin changing the pair.
@@ -301,7 +301,7 @@ knowledge_points:
       4. **Check with the separate pieces.** Here $Wx=(3,0)$ and $Ax=1$, so $B(Ax)=(1,2)$.
          $$Wx+B(Ax)=(3,0)+(1,2)=(4,2)$$
 
-      The merged matrix gives the same $(4,2)$ with one matrix product, where the separate pieces needed three, $Wx$, $Ax$ and $B(Ax)$. That is why merging adds no cost when predicting.
+      The merged matrix gives the same $(4,2)$ with one matrix product, where the separate pieces needed three, $Wx$, $Ax$ and $B(Ax)$. That one product has the same shape and arithmetic cost as the original layer's weight multiplication.
     problems:
       - lora-merge-basics
       - lorp-merge-self-explain

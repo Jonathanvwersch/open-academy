@@ -16,7 +16,7 @@ where_this_fits: |
 knowledge_points:
   - id: eig-stretch-directions
     key_prereqs: [matrices, vectors]
-    title: "Find directions a matrix only stretches"
+    title: "Find vectors that stay on their line"
 
     tldr: |
       - An eigenvector is a nonzero vector whose output lies on the same line.
@@ -33,7 +33,7 @@ knowledge_points:
 
       Let's take
       $$A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$$
-      and look at the three inputs in the picture. The grey arrows are the inputs, and the blue arrows are their outputs. The two dashed lines show where the outputs of eigenvectors must land. The blue arrow for $(1,0)$ leaves its input line, the horizontal axis.
+      and look at the three inputs in the picture. The grey arrows are the inputs, and the blue arrows are their outputs. For this matrix the dashed lines mark two directions whose outputs stay on the same lines. The blue arrow for $(1,0)$ leaves its input line, the horizontal axis.
 
       ```svg academy-visual=eigen-directions
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="140 40 400 310" aria-label="Three grey input arrows and the blue arrows the matrix with rows (2, 1) and (1, 2) turns them into. The input (1, 1) becomes (3, 3) on the same dashed line, three times as long. The input (1, minus 1) stays (1, minus 1). The input (1, 0) becomes (2, 1), which points in a new direction">
@@ -106,7 +106,7 @@ knowledge_points:
 
       ### The equation for the eigenvalues
 
-      The two rows say that the matrix with rows $(a-\lambda,b)$ and $(c,d-\lambda)$ sends $v$ to zero. It already sends the zero vector to zero. A nonzero determinant gives each output a unique input, so we need determinant zero. With determinant zero, two different inputs share an output. Their difference is a nonzero input, and its output is the difference of those equal outputs: zero.
+      The two rows say that the matrix with rows $(a-\lambda,b)$ and $(c,d-\lambda)$ sends $v$ to zero. It already sends the zero vector to zero. We need another input that also maps to zero. That requires determinant zero because a nonzero determinant gives each output a unique input. With determinant zero, two different inputs share an output. Their difference is a nonzero input, and its output is the difference of those equal outputs: zero.
       $$
       \begin{aligned}
       0&=(a-\lambda)(d-\lambda)-bc &&\text{set the determinant to zero}\\
@@ -201,8 +201,8 @@ knowledge_points:
     title: "Split any matrix into turn, stretch, turn"
 
     tldr: |
-      - The SVD splits any matrix into three moves.
-      - Line up the input directions with the axes, stretch along the axes, then point the results in the output directions.
+      - We can describe a matrix by how it acts on perpendicular unit inputs.
+      - Turn those inputs onto the axes, stretch along the axes, then turn to the output directions.
       - The lengths produced from unit vectors in those chosen directions are the singular values.
     explain: |
       ### Three moves for any matrix
@@ -274,7 +274,7 @@ knowledge_points:
       $$
       The symmetric matrix $A^\top A$ always has a full set of perpendicular unit eigenvectors; we'll use that fact without proof. Outputs of different chosen inputs have dot product zero. When $i=j$, the dot product gives the squared output length $\lambda_i$, so $s_i=\sqrt{\lambda_i}$ for each matched direction.
 
-      For $s_i>0$, divide $Av_i$ by $s_i$ to get $u_i$. Fill unused output directions with unit vectors at right angles to all the others. Their coordinates are zero after $S$, so those choices leave the output unchanged.
+      For $s_i>0$, divide $Av_i$ by $s_i$ to get $u_i$. Complete the output basis with more perpendicular unit vectors. After $S$, the coordinates for those added vectors are zero, so their directions leave the output unchanged.
     worked: |
       Let's find the three moves for $B=\begin{bmatrix}4&-3\\6&8\end{bmatrix}$ with the eigenvalue method, then follow $v_1$ through them.
 
@@ -298,7 +298,7 @@ knowledge_points:
       6. **Find the other output direction.** Do the same for the second input and its stretch.
          $$u_2=\tfrac15Bv_2=\tfrac15(-5,0)=(-1,0)$$
 
-      7. **Turn $v_1$ onto an axis.** $V^\top$ dots it with $v_1$ and $v_2$.
+      7. **Turn $v_1$ onto an axis.** $V^\top$ takes its dot products with $v_1$ and $v_2$.
          $$V^\top v_1=\begin{bmatrix}0.6&0.8\\-0.8&0.6\end{bmatrix}\begin{bmatrix}0.6\\0.8\end{bmatrix}=\begin{bmatrix}1\\0\end{bmatrix}$$
 
       8. **Stretch along the axes.** $S$ stretches the first axis by $10$ and the second by $5$.
@@ -353,7 +353,7 @@ knowledge_points:
       $$
       The error reaches $s_2$ at $x=v_2$, where the copy loses the whole output. With several stretches dropped, the squared error adds the squares of the perpendicular omitted components. Each is scaled by at most the biggest discarded stretch, and the squared input coordinates sum to $1$. The unit input in that discarded direction reaches the bound. Keeping every nonzero piece gives zero error.
 
-      When a nonzero piece is dropped, no rank-$k$ matrix can improve this maximum. It sends the first $k+1$ input directions to dependent outputs, so some unit combination of those inputs maps to zero. The original's output for that combination has length at least $s_{k+1}$.
+      When a nonzero piece is dropped, no rank-$k$ matrix can improve this maximum. A rank-$k$ copy sends the first $k+1$ input directions to dependent outputs. Take a nonzero combination of those inputs whose outputs cancel, then divide it by its length to get a unit input. The original's output for that combination has length at least $s_{k+1}$.
 
       The picture compares unit inputs under $B$ (grey ellipse) and $B_1$ (green segment). The red gap at $v_2$ is $5$.
 

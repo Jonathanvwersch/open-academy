@@ -21,7 +21,7 @@ knowledge_points:
     explain: |
       ### From continuing text to answering
 
-      A pretrained language model predicts the next token, a piece of text such as a word or word piece, from the tokens before it. We now give it examples of answering requests. Each example pairs a **prompt**, the request it sees, with a **response**, the answer we want.
+      A pretrained language model predicts the next token, a piece of text such as a word or word piece, from the tokens before it. We now give it examples of answering requests. Each example pairs a **prompt**, the request it sees, with a **response**, the answer we want. We call each pair a **demonstration**.
 
       Let's use the sentence “the cat sat on the mat”. One demonstration pairs “Continue: the cat sat on the” with “mat”. Another pairs “Read ‘the cat sat on the mat’. Which animal sat?” with “The cat.” These teach sentence completion and question answering using our sentence.
 
@@ -66,10 +66,10 @@ knowledge_points:
       2. **Format the demonstration.** We mark where the model should start and stop answering. Read the sequence as `<user>`, then the request text, then `<assistant>`, the answer `mat` and finally `<end>`. Training uses this complete sequence:
          `<user>Continue: the cat sat on the<assistant>mat<end>`
 
-      3. **Ask a new request.** To test another prefix after training, we use “the cat sat on” and ask the model to complete it. We supply the marked request below; we want the model to generate “the mat”.
+      3. **Try a new request.** To test another prefix after training, we use “the cat sat on” and ask the model to complete it. We supply the marked request below; we want the model to generate “the mat”.
          `<user>Continue: the cat sat on<assistant>`
 
-      The input ends immediately after `<assistant>`. The model predicts the answer tokens and then the ending token, one token at a time. Checking those predictions tells us whether it handled the new request.
+      The input ends immediately after `<assistant>`. The model generates one token at a time. A successful response here gives the answer and then the ending token.
     problems:
       - sft-pairs-basics
       - sft-pair-self-explain
@@ -92,7 +92,7 @@ knowledge_points:
 
       For a small calculation, shrink our sentence-completion task to four word-level toy tokens, “the cat sat on”. The prompt is “the cat”, and the response is “sat on”. We omit instruction text and chat markers. Each token needs a preceding position to predict it. The first token has none here, so it has no prediction loss.
 
-      The model predicts “sat” after “the cat”, then “on” after “the cat sat”. Training supplies the demonstrated earlier tokens, so each probability is evaluated in the intended context. In the picture, ones select the green response tokens' prediction losses.
+      The model predicts “sat” after “the cat”, then “on” after “the cat sat”. Training supplies the demonstrated earlier tokens, so each probability is evaluated in the intended context. Each 1 selects the loss for predicting the token above it.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 150" aria-label="Four input tokens are the, cat, sat, on. The prompt words the and cat have mask entries zero. The response tokens sat and on have mask entries one, selecting their prediction losses.">
@@ -113,11 +113,11 @@ knowledge_points:
 
       $$\ell_{t+1}=-\ln p(x_{t+1}\mid x_1,\dots,x_t).$$
 
-      Set $m_{t+1}=1$ when the predicted token $x_{t+1}$ belongs to the response, and $0$ otherwise. For finite losses, multiplying by zero removes a term from the sum. The code below selects the terms before computing the losses. The $\sum$ signs add entries. Average the selected losses to get $L$:
+      Set $m_{t+1}=1$ when the predicted token $x_{t+1}$ belongs to the response, and $0$ otherwise. Positive target probabilities make these losses finite. Multiplying by zero drops the prompt's losses. The $\sum$ signs add entries. The fraction gives the mean $L$:
 
       $$L=\frac{\sum_{t=1}^{T-1}m_{t+1}\ell_{t+1}}{\sum_{t=1}^{T-1}m_{t+1}}.$$
 
-      Positions $1$ to $T-1$ predict tokens $2$ to $T$. Here $t=2$ predicts $x_3$, “sat”, so $m_3\ell_3$ counts. The last prompt position predicts the first response token. Our full chat format includes the ending marker as a response target. Scoring it teaches the model to predict that marker.
+      Positions $1$ to $T-1$ predict tokens $2$ to $T$. Here $t=2$ predicts $x_3$, “sat”, so $m_3\ell_3$ counts. The last prompt position predicts the first response token. Our full chat format includes the ending marker as a response target. Its prediction loss teaches the model to predict that marker.
 
       ### Keep the prompt in the input
 
@@ -173,7 +173,7 @@ final: sft-explain-training
 summary: |
   - Supervised fine-tuning continues from pretrained weights and makes demonstrated responses to prompts more likely; the demonstrations can also teach errors.
   - A chat template marks message roles and response endings, and the model should receive its expected format both during training and when asked to answer.
-  - Response-only loss averages $-\ln p(x_{t+1}\mid x_1,\dots,x_t)$ over response targets, including the first response token, while keeping prompt tokens available as context.
+  - Response-only loss averages $-\ln p(x_{t+1}\mid x_1,\dots,x_t)$ over response targets, including the first response token and any ending marker the training setup scores. The prompt stays available as context.
   - Each mask entry selects the loss for predicting its corresponding token, and a sequence with no selected targets has no mean to compute.
 
   **Next:** Eigenvalues and the SVD show how a matrix can be approximated with fewer entries. That idea helps explain how LoRA fine-tunes a model.
