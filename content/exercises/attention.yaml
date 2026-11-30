@@ -74,7 +74,7 @@ exercises:
     est_minutes: 2
     prompt: A query and a key each have four components, and their dot product is 6. What is their scaled attention score?
     answer: 3
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 6
         category: incomplete_explanation
@@ -97,7 +97,7 @@ exercises:
       b: { min: -1, max: 2 }
     constraints: ["u*r+v*b != 0"]
     answer_expr: (u*r+v*b)/2
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: u*r+v*b
         category: misunderstood_definition
@@ -146,7 +146,7 @@ exercises:
     est_minutes: 3
     prompt: "A retrieval model compares a query $q=(2,-2,0,0)$ with two document keys $k_1=(1,1,0,0)$ and $k_2=(0,2,0,0)$ using scaled attention scores. How much larger is the first document's score than the second's?"
     answer: 2
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 4
         category: incomplete_explanation
@@ -224,8 +224,8 @@ exercises:
     difficulty: 1
     est_minutes: 2
     prompt: For one query, the scaled scores of three sources are $(1,0,0)$. What attention weight goes to the first source? Round to two decimals.
-    answer: 0.5761
-    tolerance: { abs: 0.006 }
+    answer: 0.58
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 1
         tolerance: { abs: 0.01 }
@@ -246,8 +246,8 @@ exercises:
     params:
       s: { min: -3, max: 3, step: 0.25 }
     constraints: ["s != -2", "s != -1", "s != 0", "s != 1", "s != 2"]
-    answer_expr: exp(s)/(exp(s)+1)
-    tolerance: { abs: 0.005000000001 }
+    answer_expr: round(exp(s)/(exp(s)+1), 2)
+    tolerance: { abs: 0 }
     solution: 'The positive numbers are $e^{ {{=s}} }$ and $e^0=1$. Dividing the first by their sum gives $e^{ {{=s}} }/(e^{ {{=s}} }+1)\approx{{=round(exp(s)/(exp(s)+1),2)}}$.'
   - id: attn-weight-confusion
     dimension: conceptual
@@ -382,7 +382,7 @@ exercises:
     est_minutes: 2
     prompt: "Two attention weights are $(0.25,0.75)$ and the corresponding values are $v_1=(4,0)$ and $v_2=(0,8)$. What is the second component of the output?"
     answer: 6
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     solution: Mix the second components with their matching weights. The result is $0.25\times0+0.75\times8=6$.
   - id: attn-mix-template
     dimension: math
@@ -396,7 +396,7 @@ exercises:
       u: { min: 2, max: 6, step: 2 }
       v: { min: -2, max: 0, step: 1 }
     answer_expr: p*u/4+(1-p/4)*v
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     solution: 'Multiply each first component by its own weight, then add: ${{=p/4}}\times{{=u}}+{{=1-p/4}}\times({{=v}})={{=p*u/4+(1-p/4)*v}}$. The second components do not enter this coordinate.'
   - id: attn-mix-keys
     dimension: conceptual
@@ -437,7 +437,7 @@ exercises:
       $v_1=(4,0,0,0)$. The second source has key $k_2=(0,1,0,0)$ and value $v_2=(0,4,0,0)$. What is the
       first component of the scaled dot-product attention output? Round only the final answer to two decimal places.
     answer: 3.52
-    tolerance: { abs: 0.006 }
+    tolerance: { abs: 0 }
     solution: The dot products are $4$ and $0$, giving scaled scores $2$ and $0$. The first output component is $4e^2/(e^2+1)\approx3.52$, keeping full precision until the final rounding.
   - id: attn-mix-transfer
     dimension: transfer
@@ -447,7 +447,7 @@ exercises:
     est_minutes: 3
     prompt: "A text model uses attention weights $(0.2,0.3,0.5)$ to mix three two-component value vectors from three context tokens, $(10,0)$, $(0,10)$ and $(4,4)$. What is the second component of the mixed value?"
     answer: 5
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     solution: Use the second component from each source with its matching weight. The result is $0.2\times0+0.3\times10+0.5\times4=5$.
   - id: attn-explain
     dimension: conceptual
@@ -486,8 +486,8 @@ exercises:
       A query $q_1=(1,0)$ has keys $k_1=(2,0)$ and $k_2=(0,2)$, with value vectors $v_1=(10,0)$ and $v_2=(0,0)$. The key width is $d_k=2$.
 
       What is the first component of the scaled dot-product attention output? Round only at the end and give two decimal places.
-    answer: 8.0443
-    tolerance: { abs: 0.005000000001 }
+    answer: 8.04
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 8.808,
@@ -538,7 +538,7 @@ exercises:
     knowledge_point: attn-score-matches
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Every component of a query is doubled, and the keys stay the same. Which quantity doubles too?"
+    prompt: "Every component of a nonzero query is doubled, and the nonzero keys stay the same. Which quantity necessarily doubles?"
     options:
       - id: a
         text: "The scaled dot-product score"
@@ -551,7 +551,7 @@ exercises:
       - id: c
         text: "The attention weight"
         correct: false
-        feedback: "Softmax turns the scores into shares that add up to 1, so a weight can never double past 1. Doubling the scores changes the shares by a different amount."
+        feedback: "Softmax turns the scores into shares that add up to 1. Doubling the scores can change a share, but need not double it."
     solution: "The score is $q\\cdot k/\\sqrt{d_k}$. Doubling $q$ doubles the dot product, and the divisor depends only on width."
   - id: attn-recall-score-formula
     dimension: math

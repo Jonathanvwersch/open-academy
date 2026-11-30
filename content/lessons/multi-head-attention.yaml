@@ -75,11 +75,11 @@ knowledge_points:
 
       ### What each head computes
 
-      We use $h$ heads of equal width, with $h$ dividing $d$ evenly. Head $i$ has three matrices $W_Q^{(i)}$, $W_K^{(i)}$ and $W_V^{(i)}$ of shape $d\times d_k$. We choose $d_k=d/h$ so the joined outputs have width $d$. Token $t$ scores its query against each key $j$:
+      We use $h$ heads of equal width, with $h$ dividing $d$ evenly. Head $i$ has three matrices $W_Q^{(i)}$, $W_K^{(i)}$ and $W_V^{(i)}$ of shape $d\times d_k$. Here the query, key and value widths are all $d_k=d/h$, so the joined outputs have width $d$. In other designs, the values can be a different width from the queries and keys. Token $t$ scores its query against each key $j$:
 
       $$s^{(i)}_{tj}=\frac{q^{(i)}_t\cdot k^{(i)}_j}{\sqrt{d_k}}$$
 
-      A softmax over $j$ turns the scores into weights, and the weights average the values. Here $e\approx2.718$. In the bottom sum, $m$ runs over all the tokens, like $j$.
+      A softmax over $j$ turns the scores into weights, and the weights average the values. Here $e\approx2.718$. In the softmax denominator, $m$ runs over all source tokens.
 
       $$o^{(i)}_t=\sum_j a^{(i)}_{tj}\,v^{(i)}_j,\qquad a^{(i)}_{tj}=\frac{e^{s^{(i)}_{tj}}}{\sum_m e^{s^{(i)}_{tm}}}$$
 
@@ -108,7 +108,7 @@ knowledge_points:
       7. **Average head 2's values.** Use its weights to mix its values.
          $$o^{(2)}_3=\frac{(0,1)+(1,0)+e^{\sqrt2}(3,1)}{2+e^{\sqrt2}}\approx(2.18,\,0.84)$$
 
-      So "sat" now has two outputs of width 2. Head 1's $(0.33,1.35)$ is pulled toward the value of "cat", $(0,2)$, and head 2's $(2.18,0.84)$ is pulled toward the value of "sat" itself, $(3,1)$. Head 1 mixed the value of "cat", the word that did the sitting, into the output for "sat", and head 2 kept mostly the value of "sat" itself.
+      So "sat" now has two outputs of width 2. Head 1's $(0.33,1.35)$ is pulled toward the value of "cat", $(0,2)$, and head 2's $(2.18,0.84)$ is pulled toward the value of "sat" itself, $(3,1)$. Head 1 mixed the value of "cat", the token for the animal that did the sitting, into the output for "sat", and head 2 kept mostly the value of "sat" itself.
     problems:
       - mha-heads-basics
       - mhap-heads-self-explain
@@ -130,11 +130,11 @@ knowledge_points:
 
       Each head has now given every token an output of width $d_k$. In the sentence "the cat sat", with embeddings of width $d=4$ and two heads of width $d_k=2$, the token "sat" got $(0.33,1.35)$ from head 1 and $(2.18,0.84)$ from head 2.
 
-      A model stacks several attention layers, one after another, and each layer takes in one vector of width $d$ per token, the way the first one takes in the embeddings. So the last part of multi-head attention, the layer built from these heads, joins the heads' outputs into one vector of width $d$, ready for the next layer.
+      A model can stack layers that all expect one vector of width $d$ per token. In this setup we join the heads and return one vector of that same width for the next layer.
 
       ### Write the outputs side by side, then mix them
 
-      First we **concatenate** the head outputs, which means writing them one after another in a single vector. Two outputs of width 2 make $(0.33,1.35,2.18,0.84)$, of width 4. Since each head has width $d_k=d/h$, putting $h$ of them side by side always gives back width $d$.
+      First we **concatenate** the head outputs, which means writing them one after another in a single vector. Two outputs of width 2 make $(0.33,1.35,2.18,0.84)$, of width 4. Here each head returns $d/h$ values, so all $h$ outputs together have width $d$.
 
       In that vector, the first two entries come only from head 1 and the last two only from head 2. So we then multiply it by an **output matrix** $W_O$ of shape $d\times d$, learned along with the heads' matrices. Each entry of the result is the dot product of the whole concatenated vector with one column of $W_O$, so every entry can combine what all the heads found.
 
@@ -187,7 +187,7 @@ knowledge_points:
 
       Here $o^{(i)}_t$ is head $i$'s output for token $t$, and $\operatorname{concat}$ writes its inputs side by side. We treat the concatenated vector as a row, a $1\times d$ matrix. Multiplying it by the $d\times d$ matrix $W_O$ gives $o_t$ of width $d$.
 
-      Be careful not to add or average the head outputs instead. Averaging $(0.33,1.35)$ and $(2.18,0.84)$ gives width 2, which is too narrow, and it mixes every entry the same way. $W_O$ is learned, so each entry gets its own mix of the heads.
+      Be careful not to add or average the head outputs instead. Averaging $(0.33,1.35)$ and $(2.18,0.84)$ gives width 2, which is too narrow, and it gives the two heads equal weight at every coordinate. $W_O$ is learned, so each entry gets its own mix of the heads.
     worked: |
       Let's finish the output for "sat" in "the cat sat", starting from its two head outputs, $(0.33,1.35)$ from head 1 and $(2.18,0.84)$ from head 2, both rounded to 2 decimals. The output matrix is
 
@@ -205,7 +205,7 @@ knowledge_points:
       4. **Write the four results in order.** They are the entries of the output for "sat".
          $$o_3=(2.51,\,1.35,\,3.53,\,0.84)$$
 
-      The output has width 4, the same as the embedding $e_3$, and its first and third entries each mix one number from head 1 with one from head 2. We chose 0s and 1s in $W_O$ to keep the arithmetic easy. In a real model $W_O$ is learned along with the heads' matrices, so its entries are whatever numbers make the model's predictions best.
+      The output has width 4, the same as the embedding $e_3$, and its first and third entries each mix one number from head 1 with one from head 2. We chose 0s and 1s in $W_O$ to keep the arithmetic easy. In a real model $W_O$ is learned along with the heads' matrices, so training adjusts its entries to improve the model's predictions.
     problems:
       - mha-combine-basics
       - mhap-combine-self-explain
@@ -219,7 +219,7 @@ knowledge_points:
     title: "Track rows and columns through attention"
     tldr: |
       - Matrix products make queries, keys and values for every token at once.
-      - Split the projected rows into heads, then put each head's entries for all tokens together.
+      - Split the columns of each projected row by head, then put each head's entries for all tokens together.
       - Each head computes its own weights. Storing all of them takes a larger grid for longer inputs.
     explain: |
       ### All tokens at once
@@ -298,7 +298,7 @@ knowledge_points:
 
       ### What more heads cost
 
-      More heads give narrower queries and keys. A head of width 1 compares tokens using a single number from each. Each head's attention weights form a $T\times T$ grid that changes with the input. Stacking the grids head first gives shape $(h,T,T)$, which grows quickly for long inputs. Implementations such as [FlashAttention](https://arxiv.org/abs/2205.14135) compute the same mixture in smaller blocks without storing all the weights at once.
+      When the total width stays fixed, more heads give narrower queries and keys. A head of width 1 compares tokens using a single number from each. Each head's attention weights form a $T\times T$ grid that changes with the input. Stacking the grids head first gives shape $(h,T,T)$, which grows quickly for long inputs. Implementations such as [FlashAttention](https://arxiv.org/abs/2205.14135) compute the same mixture in smaller blocks without storing all the weights at once.
     worked: |
       First try two tokens and two heads of width one. The query rows are `[1, 2]` for token 1 and `[3, 4]` for token 2. Columns show which head each number belongs to.
 
@@ -337,7 +337,7 @@ knowledge_points:
       - mhap-long-sentence-shapes
 final: mha-explain-layer
 summary: |
-  - Multi-head attention runs $h$ attention heads side by side. Each head has its own $d\times d_k$ query, key and value matrices, with $d_k=d/h$, so each token gets its own set of weights from every head.
+  - Multi-head attention runs $h$ attention heads side by side. In our equal-width setup, each head has its own $d\times d_k$ query, key and value matrices, with $d_k=d/h$, so each token gets its own set of weights from every head.
   - Each head scores with $s^{(i)}_{tj}=q^{(i)}_t\cdot k^{(i)}_j/\sqrt{d_k}$, turns the scores into weights with a softmax and averages its values, giving every token an output of width $d_k$.
   - The head outputs are concatenated back to width $d$ and multiplied by a $d\times d$ output matrix: $o_t=\operatorname{concat}(o^{(1)}_t,\dots,o^{(h)}_t)\,W_O$, so each output entry can use every head.
   - Starting from $T$ vectors of width $d$, each head computes queries, keys and values of shape $T\times d_k$ and attention weights of shape $T\times T$. The layer returns $T$ vectors of width $d$. In this equal-width setup, the four projection matrices hold $4d^2$ weights for any allowed number of heads.

@@ -112,7 +112,7 @@ exercises:
 
       A token's embedding is $e=(2,1,3,0)$. Its query is $q=eW_Q$, with 2 entries. What is the second entry of $q$?
     answer: -2
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 4
         category: math_error
@@ -132,7 +132,7 @@ exercises:
       a: { min: 1, max: 4 }
       b: { min: 1, max: 4 }
     answer_expr: (2 * a + b + 2) / 2
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: 2 * a + b + 2
         category: misunderstood_definition
@@ -176,8 +176,8 @@ exercises:
     difficulty: 3
     est_minutes: 3
     prompt: One attention head has width $d_k=4$. A token's query has dot products $q\cdot k_1=4$ and $q\cdot k_2=0$ with the keys of the two tokens in the input, whose values are $v_1=(10,0,0,0)$ and $v_2=(0,10,0,0)$. What is the first entry of this head's output for the token? Give 2 decimal places.
-    answer: 8.808
-    tolerance: { abs: 0.005000000001 }
+    answer: 8.81
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 9.820
         tolerance: { abs: 0.01 }
@@ -308,7 +308,7 @@ exercises:
       n: { min: 0, max: 5 }
     constraints: ["b != m", "a + 2 * m - n != a + 2 * m + n"]
     answer_expr: a + 2 * m - n
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: a + 2 * b - n
         category: math_error
@@ -323,7 +323,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: In a layer with embedding width $d=8$ and $h=2$ heads, a student suggests averaging the two head outputs for each token instead of concatenating them. What goes wrong?
+    prompt: Two heads each give a width-4 output for one token. The existing $W_O$ expects 8 input entries. A student suggests averaging the two outputs instead of concatenating them. What goes wrong?
     options:
       - id: a
         text: The average has width 4 instead of 8, and it blends the heads so later layers can't tell them apart.
@@ -351,7 +351,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: A multi-head attention layer has embedding width $d=512$ and $h=8$ heads. How many numbers does its output matrix $W_O$ hold?
+    prompt: A multi-head attention layer joins the outputs of its eight heads into a width-512 vector. Its output matrix $W_O$ maps that vector to width 512. How many entries does $W_O$ have?
     answer: 262144
     tolerance: { abs: 0 }
     common_wrong:
@@ -456,7 +456,7 @@ exercises:
       T: { min: 3, max: 10 }
     constraints: ["h != T"]
     answer_expr: h * T * T
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: T * T
         category: misunderstood_definition
@@ -471,7 +471,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A multi-head attention layer splits embedding width $d={{=d}}$ equally among $h={{=h}}$ heads. How many entries do its learned query, key, value and output matrices have altogether?
+    prompt: A layer has embedding width $d={{=d}}$ and $h={{=h}}$ heads. Each head projects queries, keys and values to width $d/h$. The output matrix maps the joined heads to width $d$. How many entries do these learned matrices have altogether?
     params:
       d: { min: 64, max: 448, step: 64 }
       h: { min: 2, max: 8 }
@@ -498,7 +498,7 @@ exercises:
     prompt:
       A layer with embedding width $d=12$ and $h=3$ heads computes every head's queries at once as
       $Q=XW_Q$, the product of the token embedding matrix $X$ and query weight matrix $W_Q$. It splits
-      the 12 columns of $Q$ into equal groups in head order. Which columns hold head 2's queries?
+      the 12 columns of $Q$ into equal groups in head order, numbering columns from 1. Which columns hold head 2's queries?
     options:
       - id: a
         text: Columns 5 to 8, since each head has $d_k=4$ columns and head 1 has columns 1 to 4.
@@ -526,12 +526,12 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: An attention layer splits its embedding width of $512$ equally across $8$ heads. An engineer raises the head count to $16$ and keeps the same embedding width. How does this affect the head size and the attention-weight tables?
+    prompt: An attention layer splits width $512$ equally across $8$ heads for each of queries, keys and values. An engineer raises the head count to $16$ with the same total widths and keeps the output width at $512$. How does this affect the head size and the attention-weight tables?
     options:
       - id: a
         text: The width drops from $64$ to $32$, and there are twice as many attention-weight tables.
         correct: true
-        feedback: The four $512\times512$ matrices are just shared out among more, narrower heads.
+        feedback: The combined query, key and value matrices are split among more, narrower heads. The output matrix keeps the same width.
       - id: b
         text: The number of learned numbers doubles, because every new head brings its own query, key and value matrices.
         correct: false
@@ -647,9 +647,9 @@ exercises:
     knowledge_point: mha-heads
     difficulty: 2
     est_minutes: 0.5
-    prompt: "A model uses embedding width $d$ and $h$ equal-width heads, with $d$ divisible by $h$. Write the head width $d_k$."
+    prompt: "A model projects width-$d$ embeddings into $h$ query vectors of equal width, using a total of $d$ query entries. Write the width $d_k$ of one query vector."
     answer: "d/h"
-    variables: { "d": { "values": [8, 64, 512] }, "h": { "values": [1, 2, 4, 8] } }
+    variables: { "d": { "values": [63, 72, 99, 144] }, "h": { "values": [1, 3, 9] } }
     solution: "Each head has width $d_k=d/h$."
   - id: mha-recall-combine-say
     dimension: conceptual
@@ -700,7 +700,7 @@ exercises:
     est_minutes: 0.5
     prompt: "Fill in the missing learned matrix: $o_t=\\operatorname{concat}(o_t^{(1)},\\dots,o_t^{(h)})\\,\\underline{\\quad}$."
     accept: ["W_O", "W_O.", "W_{O}", "WO", "W O", "$W_O$", "output matrix", "the output matrix"]
-    regex: "^(?=(?:[^$]*\\$[^$]*\\$)*[^$]*$)\\s*\\$?\\s*w\\s*(?:_\\s*\\{?\\s*o\\s*\\}?|o)\\s*\\$?\\s*$"
+    regex: "^\\s*(?:w\\s*(?:_\\s*(?:\\{\\s*o\\s*\\}|o)|o)|\\$\\s*w\\s*(?:_\\s*(?:\\{\\s*o\\s*\\}|o)|o)\\s*\\$|\\x60\\s*w\\s*(?:_\\s*(?:\\{\\s*o\\s*\\}|o)|o)\\s*\\x60|\\\\\\(\\s*w\\s*(?:_\\s*(?:\\{\\s*o\\s*\\}|o)|o)\\s*\\\\\\))\\s*$"
     solution: "The joined row vector is multiplied by the learned output matrix $W_O$."
   - id: mha-recall-shapes-say
     dimension: conceptual
@@ -727,7 +727,7 @@ exercises:
     knowledge_point: mha-shapes
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A multi-head attention layer keeps its sequence length and embedding width fixed. Which quantity grows when the number of heads increases?"
+    prompt: "A full self-attention layer keeps sequence length $T$, embedding width $d$ and output width $d$ fixed. It divides width $d$ equally among the heads for each of queries, keys and values. Which quantity grows when the number of heads increases?"
     options:
       - id: a
         text: "The width of each head"
@@ -751,5 +751,5 @@ exercises:
     est_minutes: 0.5
     prompt: "A multi-head attention layer splits embedding width $d$ equally among its query, key and value heads and projects the joined heads back to width $d$. Write the total number of entries in the four learned matrices."
     answer: "4*d*d"
-    variables: { "d": { "values": [2, 64, 512] } }
+    variables: { "d": { "values": [2, 3, 63, 64, 511, 512] } }
     solution: "The four matrices each have $d^2$ entries, giving $4d^2$."

@@ -10,7 +10,7 @@ recap:
 where_this_fits: |
   ### What is an embedding?
 
-  A language model reads and writes text, and it splits text into small pieces called tokens. An embedding is a list of numbers, a vector, that the model uses to stand for one token. The model keeps one vector for every token it knows, as the rows of a table.
+  A tokenizer splits text into small pieces called tokens before the language model reads them. An embedding is a list of numbers, a vector, that the model uses to stand for one token. The model keeps one vector for every token it knows, as the rows of a table.
 
   Why do we need it? A token's ID tells the model which piece of text it received. Its embedding gives the model numbers it can adjust as it learns. Tokens used in similar contexts can end up with vectors that point in similar directions.
 knowledge_points:
@@ -24,7 +24,7 @@ knowledge_points:
     explain: |
       ### A table with one row per token
 
-      We start from what tokenization gives us, a list of token IDs. Real tokenizers often split words into smaller pieces, but to keep the numbers small we'll use a toy vocabulary where each whole word is one token. Its four words are "cat", "on", "sat" and "the", enough for "the cat sat on". We number them alphabetically, so cat is 1, on is 2, sat is 3 and the is 4.
+      We start from what tokenization gives us, a list of token IDs. Real tokenizers often split words into smaller pieces, but to keep the numbers small we'll use a toy vocabulary where each whole word is one token. Here we start the IDs at 1. Cat is 1, on is 2, sat is 3 and the is 4.
 
       The model keeps a table with one row per token, and every row is a vector of 2 numbers. We call this table $E$. To find the vector for "cat", we look up its ID and read row 1, which is $(2,1)$. That row is blue in the picture.
 
@@ -102,9 +102,9 @@ knowledge_points:
     explain: |
       ### Picking out a row with zeros and a one
 
-      A language model does most of its work by multiplying matrices, and it learns by adjusting the numbers in them, which are called its **weights**. If the lookup is a matrix product too, the table becomes one more matrix of weights that the model can learn. Can a matrix product pick out one row of the table?
+      A language model does most of its work by multiplying matrices, and it learns by adjusting the numbers in them, which are called its **weights**. The entries in the embedding table are also adjustable weights. A matrix product is one way to show which entries a lookup uses.
 
-      Yes, if we multiply by a vector of zeros with a single 1. We keep the table from the last step. For cat, ID 1, we write $u=(1,0,0,0)$, with the 1 in place 1. As a $1\times4$ matrix, $u$ times the $4\times2$ table $E$ gives a $1\times2$ answer.
+      To pick one row, multiply the table from the last step by a vector of zeros with a single 1 on its left. For cat, ID 1, we write $u=(1,0,0,0)$, with the 1 in place 1. As a $1\times4$ matrix, $u$ times the $4\times2$ table $E$ gives a $1\times2$ answer.
 
       Each entry of the answer is $u$ dotted with one column of $E$. Only place 1 contributes, so the product selects cat's row:
       $$
@@ -156,7 +156,7 @@ knowledge_points:
 
       ### Lookup in practice
 
-      Code reads the row directly, because $uE$ spends $N\times d$ multiplications, almost all by 0, on the same answer. Both give the same numbers, so we can treat $E$ as a matrix of weights in a product, which is how it is learned.
+      Code reads the row directly, because a dense calculation of $uE$ spends $N\times d$ multiplications, almost all by 0, on the same answer. Both operations select the same weights in $E$. Training can update the selected weights even when code looks them up directly.
 
       Be careful not to mistake the one-hot vector for the embedding. It only says which token this is, and any two different one-hot vectors are at right angles, with dot product 0, so they treat every pair of tokens as equally different, even pairs used in similar ways. The embedding is the $d$-number vector it picks out.
     worked: |
@@ -203,7 +203,7 @@ knowledge_points:
 
       ### One vector per token, whatever the context
 
-      Look up "bank" in "river bank" and "bank account" and you get the same vector. Later layers can use nearby words and their positions to build different vectors for the two uses of "bank". The stored rows of $E$ stay the same.
+      Suppose our tokenizer gives "bank" the same ID in "river bank" and "bank account". Both lookups then give the same vector. Later layers can use nearby words and their positions to build different vectors for the two uses of "bank". The embedding lookup uses the same table for both contexts.
 
       ### Comparing two embeddings
 
@@ -270,7 +270,7 @@ final: emb-explain-lookup
 summary: |
   - An embedding is the vector a model uses for a token. The embedding table $E$ is an $N\times d$ matrix with one row per vocabulary token, and the embedding of token $i$ is row $i$ of $E$.
   - A sentence of $T$ tokens becomes a $T\times d$ grid, one row per position, and the same token always gets the same row.
-  - Looking up a token's embedding is the same as multiplying its one-hot vector $u_i$, all 0s except a 1 in place $i$, by $E$: $u_iE=\text{row } i \text{ of } E$. This equivalence lets $E$ be learned like any other weight matrix.
+  - Looking up a token's embedding is the same as multiplying its one-hot vector $u_i$, all 0s except a 1 in place $i$, by $E$: $u_iE=\text{row } i \text{ of } E$. Both forms read the same adjustable weights.
   - The table's numbers are learned during training. Tokens used in similar contexts can have similar input vectors. We can check a pair of nonzero vectors with cosine similarity, $\frac{a\cdot b}{\|a\|\,\|b\|}$.
 
   **Next:** The attention lesson lets each token's vector take in information from the other tokens in the sentence, which is how a model starts to tell the two meanings of "bank" apart.
