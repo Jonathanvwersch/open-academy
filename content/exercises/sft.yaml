@@ -136,7 +136,7 @@ exercises:
       - id: b
         text: The lower loss shows that pretraining has overridden the incorrect targets.
         correct: false
-        feedback: Lower training loss means closer agreement with the supplied targets, including the incorrect answers.
+        feedback: Lower training loss means closer agreement with the supplied targets on average. It can fall even if some targets are wrong.
       - id: c
         text: More training on these pairs will teach the model to correct their labels.
         correct: false
@@ -158,7 +158,7 @@ exercises:
         correct: false
         feedback: Manuals supply useful text, but do not directly demonstrate the requested input–output behaviour.
       - id: c
-        text: Numbered maintenance procedures paired with requests to summarise each procedure.
+        text: Requests to summarise numbered procedures paired with short summaries.
         correct: false
         feedback: Those pairs teach summarisation. The desired deployment behaviour needs requests paired with procedures as responses.
     solution: Prompt–response pairs should demonstrate both the requested task and the desired answer format. Checked numbered answers teach that combination directly.
@@ -230,17 +230,17 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A training sequence has {{=n}} prompt targets, each with cross-entropy loss 1.2, followed by two response targets with losses {{=a/10}} and {{=(a+2)/10}}. What is the response-only mean loss?"
+    prompt: "A training sequence has {{=n}} prompt targets, each with cross-entropy loss 1.3, followed by two response targets with losses {{=a/10}} and {{=(a+2)/10}}. What is the response-only mean loss?"
     params:
       n: { min: 2, max: 4, step: 1 }
       a: { min: 2, max: 9, step: 1 }
     answer_expr: (a + 1) / 10
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: (2*a + 2) / 10
         category: math_error
         feedback: That sums the response losses. Divide by the two response targets to get their mean.
-      - answer_expr: (1.2*n + (2*a+2)/10) / (n+2)
+      - answer_expr: (1.3*n + (2*a+2)/10) / (n+2)
         category: misunderstood_definition
         feedback: That includes prompt losses. Select only response-target losses before taking the mean.
     solution: "Select the two response losses and average them: $({{=a/10}}+{{=(a+2)/10}})/2={{=(a+1)/10}}$. The prompt targets supply context but contribute no loss to this mean."
@@ -282,7 +282,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A data-processing bug produces a training sequence with every target-mask entry zero. What should a response-only mean-loss calculation do?
+    prompt: A data-processing bug produces a training sequence with every target-mask entry zero. What should a response-only mean-loss calculation for this sequence do?
     options:
       - id: a
         text: Reject the example because there are no selected targets to average.
@@ -295,7 +295,7 @@ exercises:
         text: Score all prompt tokens instead so the mean always has a denominator.
         correct: false
         feedback: That silently changes the objective and conceals the data bug instead of fixing the missing response targets.
-    solution: An empty selection has denominator zero, so the mean is undefined. Reject the example and fix the processing or data that removed its response targets.
+    solution: An empty selection has denominator zero, so this sequence has no mean loss. Skip it or report an error so you can fix the processing that removed its response targets.
   - id: sft-context-still-learns
     dimension: conceptual
     type: mc
@@ -322,7 +322,7 @@ exercises:
     role: core
     difficulty: 3
     est_minutes: 4
-    prompt: "A pretrained model receives chat-formatted prompt-response demonstrations. Explain which tokens count as response-only loss targets, how their loss is averaged, and why the prompt tokens still matter."
+    prompt: "A pretrained model receives chat-formatted prompt-response demonstrations. Treat the ending marker as part of the response. Explain which tokens count as response-only loss targets, how their loss is averaged, and why the prompt tokens still matter."
     rubric:
       - id: sft-target-mask
         criterion:
@@ -341,11 +341,11 @@ exercises:
         weight: 1
         required: true
       - id: empty
-        criterion: Reject examples with no selected targets to avoid dividing by zero.
+        criterion: Skip examples with no selected targets or report an error to avoid dividing by zero.
         weight: 0.25
         required: false
-    exemplar: "Select response targets, including the first response token predicted by the last prompt position and the response ending marker. Divide the sum of their negative log probabilities by the selected-target count. Prompt tokens remain context for predicting the response. Reject examples with no selected targets before taking the mean."
-    solution: "Select response targets, including the first response token predicted by the last prompt position and the response ending marker. Divide the sum of their negative log probabilities by the selected-target count. Prompt tokens remain context for predicting the response. Reject examples with no selected targets before taking the mean."
+    exemplar: "Select response targets, including the first response token predicted by the last prompt position and the response ending marker. Divide the sum of their negative log probabilities by the selected-target count. Prompt tokens remain context for predicting the response. A sequence with no selected targets has no mean. Skip it or report an error."
+    solution: "Select response targets, including the first response token predicted by the last prompt position and the response ending marker. Divide the sum of their negative log probabilities by the selected-target count. Prompt tokens remain context for predicting the response. A sequence with no selected targets has no mean. Skip it or report an error."
 
   - id: "sft-recall-examples-say"
     dimension: "conceptual"
@@ -468,5 +468,14 @@ exercises:
       - mask entries set to one
       - sum of the mask values
       - sum of the mask entries
+      - count of selected response targets
+      - count of selected response tokens
+      - count of assistant tokens
+      - count of supervised tokens
+      - number of unmasked response targets
+      - sum of the binary mask
+      - number of nonzero mask entries
+      - total selected tokens
+      - number of ones
     regex: '^\s*(?:the\s+)?(?:(?:(?:number|count)\s+of\s+)?(?:(?:assistant[ -]+)?(?:answer|response)[ -]+(?:token[ -]+)?(?:tokens?|targets?|predictions?)|(?:kept|selected|unmasked)[ -]+(?:prediction[ -]+)?(?:tokens?|targets?|losses|predictions?)|mask[ -]+(?:entries|values)(?:[ -]+(?:set[ -]+to|equal[ -]+to|of))?[ -]+(?:1|one)|ones[ -]+in[ -]+(?:the[ -]+)?mask)|(?:sum|total)\s+of\s+(?:all\s+)?(?:the\s+)?(?:mask\s+(?:entries|values)|(?:entries|values)\s+in\s+(?:the\s+)?mask))\s*[.]?\s*$'
     solution: "Divide by the number of response targets. Their mask entries are one, so adding the mask entries gives that count."

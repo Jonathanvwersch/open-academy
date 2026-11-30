@@ -58,7 +58,7 @@ exercises:
       - id: b
         text: A vector other than zero that $A$ only stretches, so $Av=\lambda v$ for some number $\lambda$.
         correct: true
-        feedback: The output points along the same line as the input, scaled by the eigenvalue $\lambda$.
+        feedback: The output is $\lambda v$. It lies on the same line and is zero when $\lambda=0$.
       - id: c
         text: Any vector that $A$ turns through a quarter turn.
         correct: false
@@ -135,7 +135,7 @@ exercises:
     common_wrong:
       - answer_expr: p+q
         category: math_error
-        feedback: $p+q$ is the eigenvalue of $(1,1)$. For $(1,-1)$, each row gives $p\times1+q\times(-1)$.
+        feedback: $p+q$ is the eigenvalue of $(1,1)$. For $(1,-1)$, the two rows give $p-q$ and $q-p$.
     solution: $A(1,-1)=({{=p}}-{{=q}},\;{{=q}}-{{=p}})=({{=p-q}},{{=q-p}})={{=p-q}}(1,-1)$, so the eigenvalue is ${{=p-q}}$.
   - id: eigp-multiple-output
     dimension: math
@@ -317,7 +317,7 @@ exercises:
         text: $1$ and $1$
         correct: false
         category: misunderstood_definition
-        feedback: Those are the diagonal entries, which are the eigenvalues only when the other entries are zero.
+        feedback: Those are the diagonal entries. Here both off-diagonal entries are nonzero, so their product changes the characteristic equation.
       - id: b
         text: $3$ and $-1$
         correct: true
@@ -542,7 +542,7 @@ exercises:
         text: Its singular values are all zero.
         correct: false
         category: incorrect_reasoning
-        feedback: A quarter turn has no eigenvalues, yet it keeps every length, so both its singular values are $1$.
+        feedback: A quarter turn has no real eigenvalues and keeps every length, so both its singular values are $1$.
       - id: d
         text: Its SVD exists only if the matrix equals its own transpose.
         correct: false
@@ -589,7 +589,7 @@ exercises:
       - id: a
         text: Keep only the piece $s_1u_1v_1^\top$ with the largest singular value.
         correct: true
-        feedback: That keeps the biggest stretch, and the output is off by at most $s_2$ for any length-$1$ input.
+        feedback: The biggest omitted singular value sets the maximum error. When there are no other pieces, the error is zero.
       - id: b
         text: Keep only the piece with the smallest singular value.
         correct: false
@@ -604,8 +604,8 @@ exercises:
         text: Round every entry of $A$ to the nearest whole number.
         correct: false
         category: misunderstood_definition
-        feedback: Rounding changes every entry a little and has nothing to do with the biggest stretch. The closest rank-1 matrix is the piece with the largest singular value.
-    solution: The closest rank-1 matrix is $s_1u_1v_1^\top$, the piece with the largest singular value.
+        feedback: Rounding changes every entry a little and has nothing to do with the biggest stretch. Keeping the largest singular-value piece minimizes the maximum output error.
+    solution: Keeping $s_1u_1v_1^\top$ minimizes the maximum output error over unit inputs.
   - id: eigp-low-rank-self-explain
     dimension: conceptual
     type: mc
@@ -756,9 +756,8 @@ exercises:
     difficulty: 3
     est_minutes: 3
     prompt: A grayscale image is a $600\times800$ matrix of brightness values. You store its rank-20 approximation as $20$ columns of length $600$ and $20$ rows of length $800$. How many numbers is that, as a percentage of the full image? Give the percentage to two decimal places, without the % sign.
-    answer: 5.833333333
-    tolerance:
-      abs: 0.005000000001
+    answer: 5.83
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 28000
         category: incorrect_reasoning
@@ -774,12 +773,10 @@ exercises:
     difficulty: 2
     est_minutes: 5
     prompt: "Explain how an SVD transforms an input vector, what its singular values measure, and how they are used to choose a low-rank copy of the matrix."
-    exemplar: "For $A=USV^\\top$, read right to left: turn the input, stretch along the axes, then turn into the output directions. A turn may include a mirror flip. The singular values are the nonnegative output lengths for perpendicular unit input directions. Keeping the $k$ biggest pieces $s_iu_iv_i^\\top$ gives the closest rank-$k$ copy."
+    exemplar: "For $A=USV^\\top$, read right to left: turn the input, stretch along the axes, then turn into the output directions. The singular values are the nonnegative output lengths for perpendicular unit input directions. Keeping the $k$ biggest pieces $s_iu_iv_i^\\top$ gives a rank-$k$ copy with the smallest maximum output error over unit inputs."
     rubric:
       - id: r1
-        criterion:
-          Describe applying $V^\top$, then $S$, then $U$ as turn, stretch and turn, allowing a turn to include
-          a mirror flip.
+        criterion: Describe applying $V^\top$, then $S$, then $U$ as turn, stretch and turn.
         weight: 1
         required: true
       - id: r2
@@ -787,7 +784,7 @@ exercises:
         weight: 1
         required: true
       - id: r3
-        criterion: Explain that keeping the $k$ biggest singular-value pieces gives the closest rank-$k$ copy.
+        criterion: Explain that keeping the $k$ biggest singular-value pieces gives a rank-$k$ copy with the smallest maximum output error over unit inputs.
         weight: 1
         required: true
   - id: eig-recall-stretch-directions-say
@@ -850,6 +847,9 @@ exercises:
       - vλ
       - lambda times v
       - λ times v
+      - (λv)
+      - v times lambda
+      - v times λ
     regex: ^\s*(?:(?:\\?lambda|λ)\s*(?:\*|×|·|\\times|\\cdot)?\s*v|v\s*(?:\*|×|·|\\times|\\cdot)?\s*(?:\\?lambda|λ))\s*$
     solution: The eigenvector equation is $Av=\lambda v$.
   - id: eig-recall-find-eigenvalues-say
@@ -967,7 +967,7 @@ exercises:
     knowledge_point: eig-svd-three-moves
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Fill in the missing rightmost factor in the SVD: $A=US\\,\\underline{\\quad\\quad}$."
+    prompt: "In the real SVD, $V$ is square and orthogonal. Fill in the missing rightmost factor: $A=US\\,\\underline{\\quad\\quad}$."
     accept:
       - V^T
       - V^\top
@@ -978,6 +978,10 @@ exercises:
       - the transpose of V
       - transpose of V
       - Vᵀ
+      - V^⊤
+      - V⊤
+      - V^-1
+      - V^{-1}
       - V transpose
       - transposed V
     regex: "^\\s*(?:v\\s*\\^\\s*(?:\\{\\s*\\\\?(?:t|top)\\s*\\}|\\\\?(?:t|top))|v\\s*\\.\\s*t|transpose\\s*\\(\\s*v\\s*\\)|(?:the\\s+)?transpose\\s+of\\s+v)\\s*$"

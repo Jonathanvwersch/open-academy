@@ -38,7 +38,7 @@ knowledge_points:
 
       **Activations** are outputs produced as data passes through the layers. This includes outputs of operations like matrix multiplication as well as those of activation functions. Backpropagation uses saved inputs to find weight gradients. For example, the gradient of a weight depends on the input that weight multiplied. The model-state count leaves out these saved values and short-lived results, such as a partial sum during a calculation.
     worked: |
-      Here's why we keep the master weight. FP16 stores ten fraction bits. Just above 1, the first of those bits represents one half, the second one quarter, and so on down to $1/2^{10}=1/1024$. Flipping only the last fraction bit from zero to one gives the next number above 1, which is $1+1/1024$. Suppose an update adds $1/4096$ to a weight of 1. The result is closer to 1, so rounding it to FP16 gives 1 again. The FP32 master weight keeps the change. After three such updates the master weight has passed the midpoint, so the working weight rounds up to $1+1/1024$.
+      Here's why we keep the master weight. For numbers from 1 up to 2, FP16 starts with an implied 1 and stores ten bits for the fraction it adds. The first bit adds one half, the second one quarter, and the last $1/2^{10}=1/1024$ when set to one. Flipping only the last fraction bit from zero to one gives the next number above 1, which is $1+1/1024$. Suppose an update adds $1/4096$ to a weight of 1. The result is closer to 1, so rounding it to FP16 gives 1 again. The FP32 master weight keeps the change. After three such updates the master weight has passed the midpoint, so the working weight rounds up to $1+1/1024$.
 
       Let's count the model-state bytes for a text model with 2 million parameters using the mixed-precision Adam setup above.
 
@@ -87,13 +87,13 @@ knowledge_points:
 
       A **batch** is the set of examples used for one update. **Data parallelism** gives different parts of that batch to workers running the same model. When every worker stores a full copy of the model and its optimizer state, we call it **replicated data parallelism**. The next step will spread that storage across workers instead.
 
-      Each scored token contributes one prediction loss, called a **loss term**. A worker averages the loss terms it scores and finds the gradient of that average. This is its **local gradient**. If workers score the same number of tokens, each local average accounts for the same share of the full batch's loss terms. Averaging their local gradients then gives the **full-batch gradient**, the gradient of the full batch's average loss. Workers with the same starting values and full-batch gradient apply the same update.
+      Each token we ask the model to predict adds one **loss term**, its prediction loss. We call these tokens scored. A worker averages the loss terms it scores and finds the gradient of that average. This is its **local gradient**. If workers score the same number of tokens, each local average accounts for the same share of the full batch's loss terms. Averaging their local gradients then gives the **full-batch gradient**, the gradient of the full batch's average loss. Workers with matching weights, optimizer state and settings use the full-batch gradient to apply the same mathematical update.
 
       ### How workers share the result
 
       A **collective** is an exchange that a group of workers performs together. To **reduce** values means to combine them. For gradients we add the values for the same parameter. Other reductions can use a rule like keeping the largest value. An **all-reduce** gives every worker the entire combined result.
 
-      Think of the gradient vector as an ordered list. A **slice** is a chunk of consecutive entries. **Reduce-scatter** sums matching entries and gives each worker a different slice of the result. **All-gather** collects the slices in order so everyone gets the whole vector. Together they do what all-reduce does when it uses addition. This step uses both operations so every worker can update its full copy. The next step shows two ways workers can stop after reduce-scatter and keep just the gradients for the weights they update.
+      Think of the gradient vector as an ordered list. A **slice** is a chunk of consecutive entries. **Reduce-scatter** sums matching entries and gives each worker a different slice of the result. **All-gather** collects the slices in order so everyone gets the whole vector. Together they do what all-reduce does when it uses addition. This step uses both operations so every worker can update its full copy. The next step shows why workers sometimes keep just their gradient slices. They still exchange weights.
 
       The diagram tracks two gradient entries. The symbol “·” marks an entry the worker does not hold.
 
@@ -112,7 +112,7 @@ knowledge_points:
 
       Splitting examples can reduce each worker's computation for a fixed batch. The workers still spend time exchanging gradients, and adding workers leaves the amount of model state on each worker unchanged. If that state is too large, we can divide the stored values among the workers.
     worked: |
-      Suppose our 2-million-parameter text model fits on one GPU. Split the batch by whole training sequences so each worker gets 500 tokens. For two entries of the local gradient, worker 1 gets $[2,6]$ and worker 2 gets $[4,2]$.
+      Suppose our 2-million-parameter text model fits on one GPU. Split the batch by whole sequences. Each worker processes 500 tokens and scores the same number of targets. For two entries of the local gradient, worker 1 gets $[2,6]$ and worker 2 gets $[4,2]$.
 
       1. **Reduce-scatter.** Sum each position. Worker 1 receives the first sum; worker 2 receives the second.
 
@@ -161,7 +161,7 @@ knowledge_points:
 
       **Sharding** divides stored values into pieces called **shards**, each held by a different worker. The **Zero Redundancy Optimizer (ZeRO)** is a method for spreading model state across data-parallel workers. Adam still supplies the update rule. Each worker runs its own examples and is responsible for updating a particular group of weights.
 
-      ZeRO's three **stages** are levels of sharding. The first splits the optimizer state because it accounts for most of the bytes in our Adam setup. Each successive level splits another group. Let $W$ count bytes for all the working weights, $G$ for all the gradients and $O$ for the optimizer state, including the FP32 master weights. With $k$ workers and equal shards, divide each group that is split by $k$.
+      ZeRO's three **stages** are levels of sharding. The first splits the optimizer state because it accounts for most of the bytes in our Adam setup. Each successive level splits another group. Let $W$ count bytes for all the working weights, $G$ for all the gradients and $O$ for the optimizer state, including the FP32 master weights. Assume $k$ workers, equal shards and no copies kept of sharded state between layers. Divide the size of each sharded group by $k$.
 
       - **Stage 1** splits optimizer state. Each worker keeps $W+G+O/k$ bytes.
       - **Stage 2** also splits stored gradients. Each worker keeps $W+(G+O)/k$ bytes.
@@ -169,11 +169,11 @@ knowledge_points:
 
       ### How a worker runs a layer
 
-      **Fully sharded data parallelism (FSDP)** uses the same approach as ZeRO stage 3. Each worker uses all-gather to bring a layer's full working weights together and run the layer on its own examples. As soon as that layer finishes its forward computation, the worker can discard the temporary full set and keep its own shard. It gathers the working weights again for that layer's backward computation.
+      **Fully sharded data parallelism (FSDP)** uses the same approach as ZeRO stage 3. Each worker uses all-gather to bring a layer's full working weights together and run the layer on its own examples. The worker can discard the full set after the forward computation and keep its shard. If it does, it gathers the weights again for the backward computation.
 
       Each worker computes local gradients for the whole layer. A reduce-scatter delivers the sum for each weight to the worker responsible for it. When workers have the same number of loss terms, dividing by the number of workers gives each one its slice of the full-batch gradient. The worker uses those gradients and its two running averages per weight to update the FP32 master weights it owns, then rounds them to FP16.
 
-      The picture shows the left and right pieces of one layer's working weights, before and after assembly.
+      The picture shows the left and right pieces of one layer's working weights, before and after the all-gather.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 376 127" aria-label="Before the layer, worker 1 holds the left weight shard and worker 2 holds the right weight shard. After all-gather, both workers temporarily hold both shards.">
@@ -189,7 +189,7 @@ knowledge_points:
 
       Sharding saves room between layer computations. During a layer the worker still needs room for the gathered weights, activations and temporary results. Each weight gather also takes time.
     worked: |
-      Stage 1 uses all-reduce so each worker keeps the full gradient, while stage 2 uses reduce-scatter so each worker keeps just the sums for the weights it updates. In both stages, each worker updates its own group of weights. The workers then all-gather the updated working weights so every worker has a refreshed full copy.
+      In this example, stage 1 uses all-reduce to give each worker the full gradient. Stage 2 uses reduce-scatter so each worker receives only the sums for the weights it updates. In both stages, each worker updates its own group of weights. The workers then all-gather the updated working weights so every worker has a refreshed full copy.
 
       Our 2-million-parameter text model has 32 million bytes of model state. Let's compare ZeRO stages with two workers and equal shards. All byte counts in the calculations below are in millions. The working weights and gradients each take 4 million bytes, and Adam's state takes 24 million bytes.
 
@@ -244,7 +244,7 @@ knowledge_points:
 
       **Model parallelism** assigns different pieces of a model's computation to different workers. A **tensor** is an array of numbers, such as a vector or a matrix. **Tensor parallelism** splits arrays so each worker can store fewer weights and do less arithmetic inside a layer. The time saved depends on how much the workers need to exchange.
 
-      Transposing the weight matrix turns each neuron's row of weights into a column. Here worker 1 stores only the first column and worker 2 only the second. The preceding layer provides the same input row to both.
+      Consider a layer with two neurons. Write each neuron's weights as a column, so an input row times the matrix gives both scores. Here worker 1 stores only the first column and worker 2 only the second. The preceding layer provides the same input row to both.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 146" aria-label="Both workers receive input row (2, 1). Worker 1 pairs it with weight column (1, 1) and gets score 3. Worker 2 pairs it with weight column (2, 0) and gets score 4. An all-gather can give each worker the output row (3, 4).">
@@ -258,7 +258,7 @@ knowledge_points:
       </g></svg>
       ```
 
-      Each worker can apply an activation function to its own score without an exchange. If the next layer needs both results, an all-gather gives each worker the full row. With no activation between the layers, that row is $(3,4)$.
+      Each worker can apply an elementwise activation such as ReLU to its own score without an exchange. An activation like softmax needs information from both scores. If the next layer needs both results, an all-gather gives each worker the full row. With no activation between the layers, that row is $(3,4)$.
 
       ### Send small batches through layers
 
@@ -280,7 +280,7 @@ knowledge_points:
       </g></svg>
       ```
 
-      This idle time is the **pipeline bubble**. With $p$ stages and $m$ microbatches, the first microbatch finishes after $p$ slots. Each remaining microbatch finishes one slot after the preceding one, giving $m+p-1$ slots in all. Each stage works for $m$ slots and waits for $p-1$. Its idle fraction is:
+      This idle time is the **pipeline bubble**. With $p$ stages, $m$ microbatches and the same timing assumptions, the first microbatch finishes after $p$ slots. Each remaining microbatch finishes one slot after the preceding one, giving $m+p-1$ slots in all. Each stage works for $m$ slots and waits for $p-1$. Its idle fraction is:
 
       $$\frac{p-1}{m+p-1}.$$
 

@@ -83,12 +83,12 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: A pretrained layer has a weight matrix $W$ and a LoRA change $\Delta W$ computed from two smaller matrices. Which values does the optimizer update directly?
+    prompt: A pretrained layer has a weight matrix $W$ and a LoRA change $\Delta W$ computed from two smaller matrices. Which values does gradient descent update directly?
     options:
       - id: a
         text: The entries of the two smaller matrices that determine $\Delta W$.
         correct: true
-        feedback: The optimizer changes the factors. Their product then gives a new $\Delta W$.
+        feedback: Gradient descent changes the factors. Their product then gives a new $\Delta W$.
       - id: b
         text: The entries of $W$ only.
         correct: false
@@ -99,7 +99,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: That would be ordinary fine-tuning plus an extra matrix. Freezing keeps $W$ fixed.
-    solution: Freezing $W$ leaves it out of the optimizer's updates. The optimizer updates the two factors, which change $\Delta W$ through their product.
+    solution: Freezing $W$ keeps it fixed. Gradient descent updates the two factors, which change $\Delta W$ through their product.
   - id: lorp-output-template
     dimension: math
     type: numeric
@@ -134,7 +134,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: A pretrained model gets LoRA changes that are all initialized to zero. Before the first training update, compare the two models' output scores on the same input in evaluation mode. How do the scores compare?
+    prompt: A pretrained model gets LoRA changes that are all initialized to zero. Before the first training update, compare the two models' output scores on the same input with the same settings and no randomness. How do the scores compare?
     options:
       - id: a
         text: They are exactly the same, because $\Delta Wx$ is all zeros.
@@ -207,7 +207,7 @@ exercises:
         text: As a $d\times k$ matrix in which only $r$ chosen entries are allowed to change.
         correct: false
         category: misunderstood_definition
-        feedback: LoRA changes every entry of $W$ a little, through the product of two thin matrices.
+        feedback: The product of the two thin matrices can affect any entry of the effective matrix. The pretrained weights stay fixed.
       - id: c
         text: As the sum $B+A$ of a $d\times r$ matrix $B$ and an $r\times k$ matrix $A$.
         correct: false
@@ -523,9 +523,8 @@ exercises:
         min: 2
         max: 16
         step: 2
-    answer_expr: r * 2048 / 1048576 * 100
-    tolerance:
-      abs: 0.005000000001
+    answer_expr: round(r * 2048 / 1048576 * 100, 2)
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: r * 1024 / 1048576 * 100
         category: math_error
@@ -533,7 +532,7 @@ exercises:
       - answer_expr: r * 2048 / 1048576
         category: math_error
         feedback: That is the fraction. Multiply by 100 for a percentage.
-    solution: LoRA trains ${{=r}}\times(1024+1024)={{=r*2048}}$ numbers out of $1024\times1024=1{,}048{,}576$, which is about ${{=round(r*2048/1048576*10000)/100}}\%$.
+    solution: LoRA trains ${{=r}}\times(1024+1024)={{=r*2048}}$ numbers out of $1024\times1024=1{,}048{,}576$, which is about ${{=round(r*2048/1048576*100, 2)}}\%$.
   - id: lorp-small-matrix
     dimension: math
     type: mc
@@ -556,7 +555,7 @@ exercises:
         correct: false
         category: math_error
         feedback: The count is $r(d+k)$, not $r\times r$. Here that is 12.
-    solution: A rank-2 change trains $2\times(3+3)=12$ numbers, more than the 9 entries of the matrix. LoRA saves only when $r$ is much smaller than $d$ and $k$.
+    solution: A rank-2 change trains $2\times(3+3)=12$ numbers, more than the 9 entries of the matrix. LoRA saves trainable parameters when $r(d+k)<dk$.
   - id: lorp-why-low-rank
     dimension: conceptual
     type: mc
@@ -596,13 +595,13 @@ exercises:
         text: Use rank 1 to give the adapter access to more independent directions of change.
         correct: false
         category: incorrect_reasoning
-        feedback: A smaller rank allows even less change, so it can only make the gap wider.
+        feedback: A smaller rank allows fewer independent directions for the change.
       - id: c
         text: Keep rank 2 and multiply both matrices by larger values to make the product have rank 4.
         correct: false
         category: misunderstood_definition
         feedback: Making the matrix entries larger changes the size of the change, while the product's rank stays at most 2.
-    solution: A rank-2 change can't express every change. When full fine-tuning does clearly better, the needed change is probably not close to rank 2, so people raise $r$ or adapt more matrices.
+    solution: A higher rank allows more directions of change. Keep the other training choices fixed to test whether higher rank helps.
   - id: lora-merge-basics
     dimension: conceptual
     type: mc
@@ -678,7 +677,7 @@ exercises:
         text: The matrix $B$ stays at zero for the whole of training, so only $A$ is learned.
         correct: false
         category: incorrect_reasoning
-        feedback: $B$'s gradients contain $Ax$, which is not zero, so $B$ starts learning straight away.
+        feedback: A nonzero $Ax$ and a nonzero loss slope can give $B$ a gradient even when $B$ starts at zero.
       - id: c
         text: The frozen matrix $W$ is reset to zero, so the model starts from scratch.
         correct: false
@@ -752,8 +751,7 @@ exercises:
     est_minutes: 3
     prompt: A model has 7 billion weights. One LoRA adapter for it has 4.2 million numbers. You need to store adaptations for 5 tasks, keeping the adapters separate and sharing weights wherever LoRA permits. How many numbers must you store in total, in billions? Give your answer to 2 decimal places.
     answer: 7.02
-    tolerance:
-      abs: 0.006
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 35
         category: incorrect_reasoning
@@ -784,14 +782,14 @@ exercises:
         correct: false
         category: incorrect_reasoning
         feedback: As long as $B$ and $A$ are kept, $W=W'-BA$ recovers the original matrix.
-    solution: Merging computed $W'=W+BA$. With $B$ and $A$ still available, $W=W'-BA$ recovers the original weights exactly.
+    solution: Merging computed $W'=W+BA$. With $B$ and $A$ still available, $W=W'-BA$ reverses the merge algebraically. Floating-point rounding can make the recovered values slightly different.
   - id: lora-explain
     dimension: conceptual
     type: explain
     role: core
     difficulty: 3
     est_minutes: 5
-    prompt: "LoRA fine-tunes a $d\\times k$ matrix $W$ using a rank $r$ much smaller than $d$ and $k$. Explain what stays fixed, how two thin matrices form the change, and how many numbers training updates."
+    prompt: "LoRA fine-tunes a $d\\times k$ matrix $W$ with scale $1$ and a rank $r$ much smaller than $d$ and $k$. Explain what stays fixed, how two thin matrices form the change, and how many numbers training updates."
     rubric:
       - id: r1
         criterion: Explain freezing the pretrained matrix $W$.
@@ -856,7 +854,7 @@ exercises:
     est_minutes: 0.5
     prompt: "A LoRA layer has a frozen weight matrix $W$ and a trained change $\\Delta W$. Complete the output formula using a single matrix times the input: $h=\\underline{\\quad}\\,x$. You can type deltaW for $\\Delta W$."
     accept: ["W+ΔW", "W+deltaW", "W+\\Delta W", "ΔW+W", "deltaW+W", "\\Delta W+W"]
-    regex: '^\s*(?:\(\s*(?=[^()]+\)\s*$)|(?=[^()]+$))(?:w\s*\+\s*(?:δ|\\?delta)\s*w|(?:δ|\\?delta)\s*w\s*\+\s*w)\s*\)?\s*$'
+    regex: '^\s*(?:\(\s*(?=[^()]+\)\s*$)|(?=[^()]+$))(?:w\s*\+\s*(?:δ|∆|\\?delta)\s*w|(?:δ|∆|\\?delta)\s*w\s*\+\s*w)\s*\)?\s*$'
     solution: "The matrix is $W+\\Delta W$. Applying it to $x$ adds the original output and the change."
   - id: "lorp-recall-factors-say"
     dimension: "conceptual"
@@ -865,7 +863,7 @@ exercises:
     knowledge_point: "lora-two-thin-matrices"
     difficulty: 1
     est_minutes: 1
-    prompt: "How does LoRA build $\\Delta W$ from $A$ and $B$, and what does the chosen rank $r$ limit?"
+    prompt: "With scale $1$, how does LoRA build $\\Delta W$ from $A$ and $B$, and what does the chosen rank $r$ limit?"
     rubric:
       - id: "definition"
         criterion: "Explain that $\\Delta W$ is the product $BA$, with $r$ columns in $B$ and $r$ rows in $A$."
@@ -905,7 +903,7 @@ exercises:
     knowledge_point: "lora-two-thin-matrices"
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Complete the LoRA change formula: $\\Delta W=\\underline{\\quad}$. Type the product of the two factors."
+    prompt: "With scale $1$, complete the LoRA change formula $\\Delta W=\\underline{\\quad}$. Type the product of the two factors."
     accept: ["BA", "B A", "B*A", "B·A", "B×A", "B times A", "B\\cdot A", "B\\times A"]
     regex: '^\s*(?:\(\s*(?=[^()]+\)\s*$)|(?=[^()]+$))b\s*(?:\*|·|⋅|×|times|\\cdot|\\times)?\s*a\s*\)?\s*$'
     solution: "Multiply $B$ by $A$. The $r$ columns in $B$ match the $r$ rows in $A$."
@@ -916,7 +914,7 @@ exercises:
     knowledge_point: "lora-count-savings"
     difficulty: 1
     est_minutes: 1
-    prompt: "Why does training fewer LoRA parameters save training memory, and why do frozen weights still matter for memory?"
+    prompt: "When training with Adam, why does training fewer LoRA parameters save memory, and why do frozen weights still matter for memory?"
     rubric:
       - id: "definition"
         criterion: "Explain that gradients and Adam's running averages are stored only for trained parameters."
@@ -934,7 +932,7 @@ exercises:
     knowledge_point: "lora-count-savings"
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Compared with full fine-tuning, what takes less memory when training only the LoRA factors?"
+    prompt: "Both setups use Adam. Compared with full fine-tuning, what takes less memory when training only the LoRA factors?"
     options:
       - id: "a"
         text: "The original pretrained weights."
@@ -972,7 +970,7 @@ exercises:
     knowledge_point: "lora-merge"
     difficulty: 1
     est_minutes: 1
-    prompt: "What does merging a trained LoRA adapter do, and what happens to prediction work after merging?"
+    prompt: "With scale $1$, what does merging a trained LoRA adapter do, and what happens to prediction work after merging?"
     rubric:
       - id: "definition"
         criterion: "Explain that merging adds the trained product $BA$ to $W$ to form $W'$."
@@ -1012,7 +1010,8 @@ exercises:
     knowledge_point: "lora-merge"
     difficulty: 1
     est_minutes: 0.5
-    prompt: "In rank-one LoRA, $b_i$ is entry $i$ of column $B$. Fill in the slope of entry $i$ of the LoRA output change with respect to $b_i$: slope $=\\underline{\\quad}$. Type the product using row $A$ and input $x$."
-    accept: ["Ax", "A x", "A*x", "A·x", "A×x", "A times x", "A dot x", "A\\cdot x", "A\\times x"]
+    prompt: "In rank-one LoRA with scale $1$, $b_i$ is entry $i$ of column $B$. Fill in the slope of entry $i$ of the LoRA output change with respect to $b_i$: slope $=\\underline{\\quad}$. Type the product using row $A$ and input $x$."
+    accept:
+      ["Ax", "A x", "A*x", "A·x", "A×x", "A times x", "A dot x", "A @ x", "A\\cdot x", "A\\times x"]
     regex: '^\s*(?:\(\s*(?=[^()]+\)\s*$)|(?=[^()]+$))a\s*(?:\*|·|⋅|×|times|dot|\\cdot|\\times)?\s*x\s*\)?\s*$'
     solution: "Output change $i$ is $b_i$ times the number $Ax$, so its slope with respect to $b_i$ is $Ax$."
