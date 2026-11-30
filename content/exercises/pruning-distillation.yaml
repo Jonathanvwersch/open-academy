@@ -59,11 +59,11 @@ exercises:
         min: 100
         max: 400
         step: 100
-    answer_expr: (n - k) / n * 100
+    answer_expr: round((n - k) / n * 100, 1)
     tolerance:
-      abs: 0.05
+      abs: 0
     common_wrong:
-      - answer_expr: k / n * 100
+      - answer_expr: round(k / n * 100, 1)
         category: misunderstood_definition
         feedback: That is the percentage of weights kept. Sparsity is the percentage that are zero.
     solution: The layer has {{=n}} − {{=k}} zero weights, so the sparsity is {{= (n - k) / n * 100 }}%.
@@ -87,7 +87,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A neuron in a text classifier has weights $w=(0.6,-0.05,-0.3,0.1)$ and bias $0$, and it receives the input $x=(1,4,2,3)$. Magnitude pruning with threshold $\tau=0.15$ sets every weight whose absolute value is below $\tau$ to zero. By how much does the neuron's weighted sum change? Give the new sum minus the old sum.
+    prompt: A neuron in a text classifier has weights $w=(0.6,-0.05,-0.3,0.1)$ and bias $0$, and it receives the input $x=(1,4,2,3)$. The team uses magnitude pruning with threshold $\tau=0.15$. By how much does the neuron's weighted sum change? Give the new sum minus the old sum.
     answer: -0.1
     tolerance:
       abs: 0.001
@@ -126,7 +126,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A layer of a language model has the weights $(0.9,-0.02,0.4,-0.7,0.01,-0.15)$. The team wants magnitude pruning to zero exactly 3 of the 6 weights, a sparsity of 50%. Pruning zeroes every weight $w$ with $|w|<\tau$. Which threshold $\tau$ does this?
+    prompt: A layer of a language model has the weights $(0.9,-0.02,0.4,-0.7,0.01,-0.15)$. The team wants magnitude pruning to leave the layer 50% sparse. Which threshold $\tau$ does this?
     options:
       - id: a
         text: $\tau=0.1$
@@ -358,16 +358,16 @@ exercises:
         min: 2
         max: 4
         step: 1
-    answer_expr: exp(a / T) / (exp(a / T) + 1)
+    answer_expr: round(exp(a / T) / (exp(a / T) + 1), 2)
     tolerance:
-      abs: 0.006
+      abs: 0
     common_wrong:
-      - answer_expr: exp(a) / (exp(a) + 1)
+      - answer_expr: round(exp(a) / (exp(a) + 1), 2)
         category: misunderstood_definition
         feedback: That is the probability at $T=1$. Divide each logit by $T$ before the softmax.
-      - answer_expr: exp(a * T) / (exp(a * T) + 1)
+      - answer_expr: round(exp(a) / (exp(a) + 1) / T, 2)
         category: math_error
-        feedback: That multiplies the logits by $T$, which sharpens the probabilities. Divide by $T$ instead.
+        feedback: That divides the final probability by $T$. Apply the temperature to the logits before computing the probabilities.
     solution: Divide by $T$ to get logits ${{= a / T }}$ and $0$. The probability is $e^{ {{= a / T }} }/(e^{ {{= a / T }} }+1)\approx{{= round(exp(a / T) / (exp(a / T) + 1), 2) }}$.
   - id: prnp-temp-raise
     dimension: conceptual
@@ -502,14 +502,14 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: A teacher model's soft targets for two classes are $p=(0.8,0.2)$, and a student's probabilities at the same temperature are $q=(0.6,0.4)$. Compute the soft distillation loss, the cross-entropy of the student's probabilities against the teacher's, using natural logs. Give it to 2 decimal places.
-    answer: 0.592
+    answer: 0.59
     tolerance:
-      abs: 0.006
+      abs: 0
     common_wrong:
-      - answer: 0.778
+      - answer: 0.78
         category: misunderstood_definition
         feedback: That swaps the roles, weighting the logs of $p$ by $q$. The teacher's probabilities weight the logs of the student's.
-      - answer: 0.511
+      - answer: 0.51
         category: misunderstood_definition
         feedback: That is $-\ln0.6$, the loss for a one-hot label. Soft targets weight both classes.
     solution: $H(p,q)=-(0.8\ln0.6+0.2\ln0.4)\approx0.41+0.18=0.59$.
@@ -533,14 +533,14 @@ exercises:
         min: 0.1
         max: 0.4
         step: 0.1
-    answer_expr: (q - p) / T
+    answer_expr: round((q - p) / T, 3)
     tolerance:
-      abs: 0.0006
+      abs: 0
     common_wrong:
-      - answer_expr: q - p
+      - answer_expr: round(q - p, 3)
         category: math_error
         feedback: That is the gradient without the temperature. Logits are divided by $T$, so the gradient is too.
-      - answer_expr: (p - q) / T
+      - answer_expr: round((p - q) / T, 3)
         category: math_error
         feedback: The subtraction is the student's probability minus the teacher's.
     solution: The gradient is $(q-p)/T=({{=q}}-{{=p}})/{{=T}}\approx{{= round((q - p) / T, 3) }}$, negative, so a step against it raises the student's spam logit.
@@ -655,7 +655,7 @@ exercises:
     role: review
     difficulty: 2
     est_minutes: 2
-    prompt: A layer of a speech-recognition model has the 8 weights $(0.3,-0.05,0.02,-0.4,0.09,0.6,-0.08,0.01)$. Magnitude pruning sets every weight whose absolute value is below $0.1$ to zero. What is the layer's sparsity as a percentage? Omit the percent sign.
+    prompt: A layer of a speech-recognition model has the 8 weights $(0.3,-0.05,0.02,-0.4,0.09,0.6,-0.08,0.01)$. The team uses magnitude pruning with threshold $0.1$. What is the layer's sparsity as a percentage? Omit the percent sign.
     answer: 62.5
     tolerance:
       abs: 0.01
@@ -674,14 +674,14 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: A teacher image classifier gives the logits $(2,0,0)$ for three classes. What is its probability for the first class at temperature $T=2$? Give it to 2 decimal places.
-    answer: 0.576
+    answer: 0.58
     tolerance:
-      abs: 0.006
+      abs: 0
     common_wrong:
-      - answer: 0.787
+      - answer: 0.79
         category: misunderstood_definition
         feedback: That is the probability at $T=1$. Divide the logits by $T$ first.
-      - answer: 0.333
+      - answer: 0.33
         category: math_error
         feedback: Dividing by $T$ shrinks the gaps but does not remove them, so the first class still leads.
     solution: Dividing by 2 gives $(1,0,0)$, so the probability is $e/(e+2)\approx2.718/4.718\approx0.58$.
@@ -691,7 +691,7 @@ exercises:
     role: review
     difficulty: 3
     est_minutes: 2
-    prompt: A content-moderation model must answer faster, and its servers multiply every stored weight, including zeros, whatever pattern the zeros form. Which kind of pruning can make it faster there?
+    prompt: A content-moderation model must answer faster, and its servers use only dense weight matrices and kernels that multiply every entry. Which kind of pruning can make it faster there?
     options:
       - id: a
         text: Removing whole neurons, so each layer becomes a smaller dense matrix

@@ -66,12 +66,12 @@ knowledge_points:
          $$y=2+0.5\times 8=6.$$
       2. **Compare with the baseline.** The baseline says we expected $4$ before making the choice.
          $$\delta=6-4=2.$$
-      3. **Try a terminal outcome.** Suppose the task instead has a deadline and the test finds the failure just as time runs out. It still earns $2$, but now the assistant reaches a terminal state and cannot patch anything.
+      3. **Try a terminal outcome.** Suppose the task instead ends as soon as the assistant finds the failure. The test still earns $2$, and there is no further action.
          $$\delta=2-4=-2.$$
 
       With time left to patch the code, the target beats the starting prediction. When the task ends, the reward alone falls short of that same prediction.
 
-      One step gives immediate feedback, and replacing sampled future rewards with a prediction can reduce noise. An **n-step target** waits for up to $n$ observed rewards and bootstraps from the last state reached if the episode continues. A larger $n$ uses more observed rewards and relies less on the critic's guess, but takes longer.
+      One step gives immediate feedback, and replacing sampled future rewards with a prediction can reduce noise. An **n-step target** waits for up to $n$ observed rewards and bootstraps from the last state reached if the episode continues. A larger $n$ uses more observed rewards when the episode continues, so the target relies less on the critic's guess but takes longer to compute.
     problems:
       - ac-one-step-basics
       - ac-one-step-self
@@ -100,7 +100,7 @@ knowledge_points:
 
       ### The TD error and slope set the direction
 
-      In “Awaiting test,” our example uses one parameter $\theta$, so the gradient is just a slope. Give the function test probability $(1+\theta)/4$ and give the whole-app test the rest. Keep $-1<\theta<3$ so both probabilities are positive. At $\theta=1$, each test has probability $0.5$. The function test's probability slope is $0.25$. The slope of its log probability is $0.25/0.5=0.5$.
+      In “Awaiting test,” our example uses one parameter $\theta$, so the gradient is just a slope. Give the function test probability $(1+\theta)/4$ and give the whole-app test the rest. Choose a learning rate that keeps $-1<\theta<3$ after each update in this example, so both probabilities stay positive. At $\theta=1$, each test has probability $0.5$. The function test's probability slope is $0.25$. The slope of its log probability is $0.25/0.5=0.5$.
 
       Here the log-probability slope and episode weight are positive. The arrows show how small changes to $\theta$ affect the function test:
 
@@ -152,7 +152,7 @@ knowledge_points:
     explain: |
       ### Move the value prediction toward the target
 
-      A **tabular critic** stores one prediction per state in a table. With **TD(0)**, the one-step temporal-difference prediction update, we move the starting state's prediction toward the one-step target. The zero means that this transition changes only the entry for its starting state, with no separate updates for states visited earlier in the episode.
+      A **tabular critic** stores one prediction per state in a table. With **TD(0)**, the one-step temporal-difference prediction update, we move the starting state's prediction toward the one-step target. In a table this update changes only the entry for the starting state.
 
       $$\hat V(s)_{\mathrm{new}}=\hat V(s)+\beta\delta.$$
 
@@ -180,7 +180,7 @@ knowledge_points:
       </svg>
       ```
     worked: |
-      Let's finish both updates and get ready for the next choice. The critic has two entries: $4$ for “Awaiting test” and $8$ for “Failure found.” The TD error from those old values is $2$. We already found that the actor's parameter moves from $1$ to $1.25$.
+      Let's finish both updates and get ready for the next choice. The two critic entries we need are $4$ for “Awaiting test” and $8$ for “Failure found.” The TD error from those old values is $2$. We already found that the actor's parameter moves from $1$ to $1.25$.
 
       1. **Scale the TD error.** The critic's learning rate of $0.25$ moves the prediction one quarter of the way toward the target.
          $$\beta\delta=0.25\times2=0.5.$$

@@ -12,7 +12,7 @@ exercises:
           id: a,
           text: "It can reduce noise in the slope estimate while keeping its average right",
           correct: true,
-          feedback: "A baseline near the typical return can cut noise, and its subtracted contribution averages to zero.",
+          feedback: "A suitable baseline can cut noise, and its subtracted contribution averages to zero.",
         }
       - {
           id: b,
@@ -35,7 +35,7 @@ exercises:
           category: incorrect_reasoning,
           feedback: "A state-only baseline's subtracted contribution averages to zero, so the average slope stays the same.",
         }
-    solution: "The subtracted part averages to zero because action probabilities always sum to one, whose slope is zero. A baseline near the typical return can reduce noise while keeping the average slope right."
+    solution: "The subtracted part averages to zero because action probabilities always sum to one, whose slope is zero. A well-chosen baseline can reduce noise while keeping the average slope right."
   - id: pg-score-basics
     dimension: conceptual
     type: mc
@@ -313,10 +313,10 @@ exercises:
         category: incorrect_reasoning
         feedback: This estimate uses no baseline and subtracts no average.
       - id: b
-        text: Every estimate subtracts the mean payout, leaving A with a negative payout.
+        text: The log of A's probability is negative, so its slope must be negative too.
         correct: false
         category: incorrect_reasoning
-        feedback: The estimate here multiplies payout by log-probability slope.
+        feedback: The log can be negative even when the probability rises. The estimate depends on the slope.
       - id: c
         text: A has probability below 0.5, so its log-probability slope must be negative.
         correct: false
@@ -546,20 +546,20 @@ exercises:
     solution: Three right moves each contribute $1-p=0.5$. Their sum is $3\times0.5=1.5$.
     options:
       - id: a
-        text: The episode probability is 1.5, so its slope sum is also 1.5.
+        text: Three moves each give the derivative of their probability, $0.25$.
         correct: false
         category: incorrect_reasoning
-        feedback: An episode probability cannot exceed 1.
+        feedback: The log-probability slope divides the probability's derivative by its probability.
       - id: b
-        text: The return divided by the four tiles gives exactly 1.5.
+        text: Only the last move contributes because it reaches the exit.
         correct: false
         category: incorrect_reasoning
-        feedback: The return is 6.2. The slope sum comes from policy probabilities.
+        feedback: Each sampled move contributes a slope, including those that did not reach the exit.
       - id: c
-        text: Three moves each contribute 0.5 because rewards are discounted by half.
+        text: The three moves contribute the average of their log-probability slopes.
         correct: false
         category: incorrect_reasoning
-        feedback: The discount is 0.9. The value 0.5 comes from the policy log slope.
+        feedback: Add the log slopes along the episode. Averaging them would give only $0.5$ here.
       - id: d
         text: Three right moves each contribute $1-p=0.5$ to the sum.
         correct: true
@@ -669,13 +669,15 @@ exercises:
       The slopes sum to $-0.8+3\times0.2=-0.2$. Multiplying by $4.58$ gives $-0.916$, which rounds
       to $-0.92$.
     tolerance:
-      abs: 0.005
+      abs: 0
     answer: -0.92
     common_wrong:
       - answer: 6.412
+        tolerance: { abs: 0.005 }
         category: math_error
         feedback: That changes the left contribution from -0.8 to +0.8.
       - answer: 10.076
+        tolerance: { abs: 0.005 }
         category: math_error
         feedback: That uses p for each right slope and -(1-p) for the left slope.
   - id: pgp-slippery
@@ -1024,13 +1026,11 @@ exercises:
         weight: 1
         required: true
       - id: noise
-        criterion:
-          Explain that a baseline near the typical return usually reduces noise, while a badly chosen one can
-          add noise.
+        criterion: Explain that a suitable baseline can reduce noise, while a badly chosen one can add noise.
         weight: 0.25
         required: false
-    exemplar: "REINFORCE uses gradient ascent on expected return $J(\\theta)=E[G_0]$. One episode gives the estimate $G_0\\sum_t\\nabla_\\theta\\ln\\pi_\\theta(a_t\\mid s_t)$. An action-independent baseline replaces $G_0$ with $G_0-b$. A baseline near the typical return usually reduces noise, while a bad choice can add noise."
-    solution: "REINFORCE uses gradient ascent on expected return $J(\\theta)=E[G_0]$. One episode gives the estimate $G_0\\sum_t\\nabla_\\theta\\ln\\pi_\\theta(a_t\\mid s_t)$. An action-independent baseline replaces $G_0$ with $G_0-b$. A baseline near the typical return usually reduces noise, while a bad choice can add noise."
+    exemplar: "REINFORCE uses gradient ascent on expected return $J(\\theta)=E[G_0]$. One episode gives the estimate $G_0\\sum_t\\nabla_\\theta\\ln\\pi_\\theta(a_t\\mid s_t)$. An action-independent baseline replaces $G_0$ with $G_0-b$. A suitable baseline can reduce noise, while a bad choice can add noise."
+    solution: "REINFORCE uses gradient ascent on expected return $J(\\theta)=E[G_0]$. One episode gives the estimate $G_0\\sum_t\\nabla_\\theta\\ln\\pi_\\theta(a_t\\mid s_t)$. An action-independent baseline replaces $G_0$ with $G_0-b$. A suitable baseline can reduce noise, while a bad choice can add noise."
   - id: pg-recall-score-say
     dimension: conceptual
     type: explain
@@ -1226,7 +1226,7 @@ exercises:
         weight: 1
         required: true
       - id: noise
-        criterion: Mention that a baseline near the typical return usually cuts the noise, while a badly chosen one can add noise.
+        criterion: Mention that a suitable baseline can cut the noise, while a badly chosen one can add noise.
         weight: 1
     exemplar: "A baseline $b$ is a number that doesn't depend on the action, subtracted from the return so each step uses $G-b$. The part we subtract averages to zero, because the action probabilities add up to 1 and their changes cancel."
   - id: pg-recall-baseline-contrast

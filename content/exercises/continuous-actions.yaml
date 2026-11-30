@@ -138,7 +138,7 @@ exercises:
     prompt: >-
       A cache-budget controller uses a Gaussian policy with mean $\mu=5$ and standard deviation $\sigma=0.2$ for the current state $s$. What is the policy density $\pi_\theta(5\mid s)$ at the peak action $a=5$? Round only at the end to two decimal places.
     answer: 1.99
-    tolerance: { abs: 0.01 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 0.40
         tolerance: { abs: 0.01 }
@@ -249,13 +249,13 @@ exercises:
       sigma: { min: 2, max: 3, step: 1 }
     prompt: >-
       A one-dimensional Gaussian policy has mean $\mu={{= mu}}$ and standard deviation $\sigma={{= sigma}}$. Compute the log-density $\ln\pi_\theta(a\mid s)$ at action $a={{= mu + delta}}$. Round only at the end to two decimal places.
-    answer_expr: "-(delta^2) / (2 * sigma^2) - log(sigma) - 0.5 * log(2 * 3.141592653589793)"
-    tolerance: { abs: 0.005 }
+    answer_expr: "round(-(delta^2) / (2 * sigma^2) - log(sigma) - 0.5 * log(2 * 3.141592653589793), 2)"
+    tolerance: { abs: 0 }
     common_wrong:
-      - answer_expr: "-(delta^2) / (2 * sigma^2) - log(sigma)"
+      - answer_expr: "round(-(delta^2) / (2 * sigma^2) - log(sigma), 2)"
         category: math_error
         feedback: Remember to include the constant term $-\frac{1}{2}\ln(2\pi)\approx-0.919$.
-      - answer_expr: "-(delta^2) / (2 * sigma^2) + log(sigma) - 0.5 * log(2 * 3.141592653589793)"
+      - answer_expr: "round(-(delta^2) / (2 * sigma^2) + log(sigma) - 0.5 * log(2 * 3.141592653589793), 2)"
         category: math_error
         feedback: Because $\sigma$ sits in the denominator of the density, $\ln\sigma$ is subtracted, not added.
     solution: >-
@@ -273,13 +273,13 @@ exercises:
     constraints: ["d1 + d2 >= 1"]
     prompt: >-
       A two-dimensional diagonal Gaussian policy has mean vector $\mu=(2,3)$ and standard deviations $\sigma=(1,1)$. What is the joint log-density $\ln\pi_\theta(a\mid s)$ for the action vector $a=({{= 2 + d1}},{{= 3 + d2}})$? Round only at the end to two decimal places.
-    answer_expr: "-(d1^2 + d2^2) / 2 - log(2 * 3.141592653589793)"
-    tolerance: { abs: 0.005 }
+    answer_expr: "round(-(d1^2 + d2^2) / 2 - log(2 * 3.141592653589793), 2)"
+    tolerance: { abs: 0 }
     common_wrong:
-      - answer_expr: "-(d1^2 + d2^2) / 2 - 0.5 * log(2 * 3.141592653589793)"
+      - answer_expr: "round(-(d1^2 + d2^2) / 2 - 0.5 * log(2 * 3.141592653589793), 2)"
         category: math_error
         feedback: Each of the two independent components contributes $-\frac{1}{2}\ln(2\pi)$, so the constant sum is $-\ln(2\pi)$.
-      - answer_expr: "-(d1^2 + d2^2) / 2"
+      - answer_expr: "round(-(d1^2 + d2^2) / 2, 2)"
         category: incomplete_explanation
         feedback: Include the normalising constant $-\frac{1}{2}\ln(2\pi)$ for each component.
     solution: >-
@@ -709,7 +709,7 @@ exercises:
     difficulty: 3
     est_minutes: 4
     prompt: >-
-      In a few sentences, explain (1) how a Gaussian policy represents and samples continuous actions while keeping its spread positive, (2) how the mean update reacts to $(G-b)$ and $(a-\mu)$, and (3) how the log-standard-deviation update decides whether to widen or narrow the policy.
+      In a few sentences, explain (1) how a Gaussian policy represents and samples continuous actions while keeping its spread positive, (2) how a small mean update reacts to $(G-b)$ and $(a-\mu)$, and (3) how the log-standard-deviation update decides whether to widen or narrow the policy.
     rubric:
       - id: param-sample
         criterion: Explain that the policy outputs a state-dependent mean $\mu_\theta(s)$ and sets $\sigma=e^{\theta_\sigma}>0$ from an unconstrained log standard deviation, sampling actions as $a=\mu+\sigma\varepsilon$.
@@ -820,7 +820,7 @@ exercises:
     prompt: >-
       A one-dimensional Gaussian policy has mean $\mu=3$ and standard deviation $\sigma=2$. Compute the log-density $\ln\pi_\theta(7\mid s)$ at action $a=7$. Round only at the end to two decimal places.
     answer: -3.61
-    tolerance: { abs: 0.005 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: -2.92
         tolerance: { abs: 0.01 }
@@ -1098,7 +1098,7 @@ exercises:
     difficulty: 1
     est_minutes: 1
     prompt: >-
-      In one or two sentences, how does the REINFORCE-with-baseline mean update move a Gaussian policy's mean $\mu$ after sampling action $a$?
+      In one or two sentences, how does a small REINFORCE-with-baseline update move the mean $\mu$ of a Gaussian policy after sampling action $a$?
     rubric:
       - id: direction-above
         criterion: Explain that when $G-b>0$, the update shifts $\mu$ toward the sampled action $a$.

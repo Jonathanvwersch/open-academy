@@ -62,7 +62,7 @@ exercises:
     prompt: "A game agent's batch contains one visit. The old policy always defends there. The candidate defends with probability $0.8$ and attacks with probability $0.2$. What is the old-to-candidate KL divergence in nats? Round to three decimal places."
     answer: 0.223
     tolerance:
-      abs: 0.0005
+      abs: 0
     solution: "Defending contributes $\\ln(1/0.8)$ since its old probability is $1$. Attacking contributes zero, so the divergence rounds to $0.223$ nats."
   - id: "trpo-kl-repeated"
     dimension: "math"
@@ -73,7 +73,7 @@ exercises:
     prompt: "An AI hint generator visits a review screen twice and a quiz screen once in a batch. The old and candidate policies agree on the review screen. On the quiz screen the old policy always gives a hint, while the candidate gives a hint with probability $0.5$ and stays silent otherwise. What is the batch's mean old-to-candidate KL divergence in nats? Round to three decimal places."
     answer: 0.231
     tolerance:
-      abs: 0.0005
+      abs: 0
     solution: "The two review visits contribute zero, and the quiz visit contributes $\\ln(1/0.5)$. Divide by all three visits to get $0.231$ nats."
   - id: "trpo-score-basics"
     dimension: "conceptual"
@@ -482,7 +482,7 @@ exercises:
     prompt: "A puzzle agent's old policy always guesses in a state visited twice. A candidate guesses there with probability $0.9$ and asks for help otherwise. The only other visit is to a state where the two policies agree. What is the mean old-to-candidate KL in nats? Round to three decimal places."
     answer: 0.07
     tolerance:
-      abs: 0.0005
+      abs: 0
     solution: "Each guess-state visit contributes $\\ln(1/0.9)$ and the other visit contributes zero. The mean rounds to $0.070$ nats."
   - id: "trpo-review-surrogate"
     dimension: "math"

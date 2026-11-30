@@ -4,7 +4,7 @@ objective: |
   **Goal:** parameterise a continuous-action policy as a Gaussian over real-valued actions, sample actions and compute their log-density, derive and apply the policy-gradient updates for both mean and log standard deviation, and handle multi-dimensional actions and practical limits.
 recap:
   - concept: policy-gradients
-    text: "Policy gradients update parameters $\\theta$ by gradient ascent, $\\theta_{\\text{new}}=\\theta+\\eta(G-b)\\nabla_\\theta\\ln\\pi_\\theta(a\\mid s)$, where $G$ is the return, $\\eta$ is the learning rate, and $b$ is a baseline that cuts noise."
+    text: "For a one-choice episode, policy gradients update parameters $\\theta$ by gradient ascent, $\\theta_{\\text{new}}=\\theta+\\eta(G-b)\\nabla_\\theta\\ln\\pi_\\theta(a\\mid s)$, where $G$ is the return, $\\eta$ is the learning rate, and $b$ is a baseline that can reduce noise."
   - concept: gaussian-distribution
     text: "A Gaussian distribution with mean $\\mu$ and standard deviation $\\sigma>0$ has density $f(x)=\\frac{1}{\\sigma\\sqrt{2\\pi}}e^{-(x-\\mu)^2/(2\\sigma^2)}$. Density is curve height, area over an interval gives probability, and $\\sigma$ sets the bell's width."
 where_this_fits: |
@@ -26,7 +26,7 @@ knowledge_points:
 
       Suppose a controller adjusts a server's request-rate cap each minute based on a load score $x$, which says how far traffic is from its usual level. A positive action $a$ raises the cap and a negative action lowers it. We'll let $a$ be any real number for now and discuss how to handle limits later.
 
-      Instead, a **Gaussian policy** maps each state $s$ and parameter vector $\theta=(\theta_\mu,\theta_\sigma)$ to a normal probability density over real-valued actions:
+      A **Gaussian policy** maps each state $s$ and parameter vector $\theta=(\theta_\mu,\theta_\sigma)$ to a normal probability density over real-valued actions:
 
       $$\pi_\theta(a\mid s)=\frac{1}{\sigma_\theta(s)\sqrt{2\pi}}\exp\!\left(-\frac{(a-\mu_\theta(s))^2}{2\sigma_\theta(s)^2}\right).$$
 
@@ -34,7 +34,7 @@ knowledge_points:
 
       ### Keeping the spread positive
 
-      Gradient ascent can push a parameter to any real number, including zero or negative values, while a standard deviation must stay strictly positive. So we store the **log standard deviation** $\theta_\sigma$ and recover the spread by exponentiating:
+      An unconstrained gradient step can make a parameter zero or negative, while a standard deviation must stay strictly positive. So we store the **log standard deviation** $\theta_\sigma$ and recover the spread by exponentiating:
 
       $$\sigma=e^{\theta_\sigma}.$$
 
@@ -46,7 +46,7 @@ knowledge_points:
 
       $$a=\mu+\sigma\,\varepsilon.$$
 
-      The picture shows two policies at $x=2$ with $\theta_\mu=2$, so both centre at $\mu=4$. The blue curve has $\theta_\sigma=0$ ($\sigma=1$) and the orange curve has $\sigma=2$. With the same draw $\varepsilon=1$, the narrower bell lands at $a=5$ while the wider bell lands at $a=6$. Larger $\sigma$ explores more broadly; smaller $\sigma$ concentrates actions near $\mu$.
+      The picture shows two policies at $x=2$ with $\theta_\mu=2$, so both centre at $\mu=4$. The blue curve has $\theta_\sigma=0$ ($\sigma=1$) and the orange curve has $\sigma=2$. With the same draw $\varepsilon=1$, the narrower policy samples $a=5$ and the wider one samples $a=6$. Larger $\sigma$ explores more broadly; smaller $\sigma$ concentrates actions near $\mu$.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290" aria-label="Two Gaussian policy density curves centred at mean 4. The blue curve has standard deviation 1 with peak near 0.40, and the orange curve has standard deviation 2 with peak near 0.20. For noise epsilon equals 1, the blue policy samples action 5 and the orange policy samples action 6.">
@@ -121,11 +121,11 @@ knowledge_points:
       \end{aligned}
       $$
 
-      Each term has a clear role. The first term, $-\frac{(a-\mu)^2}{2\sigma^2}$, drops quadratically as $a$ moves away from $\mu$, measured in units of $\sigma$. The second term, $-\ln\sigma$ (which equals $-\theta_\sigma$ when $\sigma=e^{\theta_\sigma}$), lowers the peak height as the bell widens. The third term, $-\frac{1}{2}\ln(2\pi)\approx-0.919$, is a constant that never depends on $\theta$.
+      The first term, $-\frac{(a-\mu)^2}{2\sigma^2}$, drops quadratically as $a$ moves away from $\mu$, measured in units of $\sigma$. The second term, $-\ln\sigma$ (which equals $-\theta_\sigma$ when $\sigma=e^{\theta_\sigma}$), lowers the peak height as the bell widens. The third term, $-\frac{1}{2}\ln(2\pi)\approx-0.919$, is a constant that never depends on $\theta$.
 
       ### Multiple continuous actions at once
 
-      Many software controllers pick several continuous numbers at each step, such as a rate adjustment $a_1$ and a memory budget adjustment $a_2$. A **diagonal Gaussian policy** models an action vector $a=(a_1,\dots,a_k)$ by giving each component $a_j$ its own mean $\mu_j$ and standard deviation $\sigma_j$, drawn independently (it is called diagonal because the components vary independently with no cross-component links).
+      Many software controllers pick several continuous numbers at each step, such as a rate adjustment $a_1$ and a memory budget adjustment $a_2$. A **diagonal Gaussian policy** models an action vector $a=(a_1,\dots,a_k)$ by giving each component $a_j$ its own mean $\mu_j$ and standard deviation $\sigma_j$, drawn independently given the state. That independence is what diagonal means here.
 
       To get the density of the full action, multiply the independent components' densities. Taking the log turns that product into a sum.
 
@@ -173,14 +173,14 @@ knowledge_points:
     title: "Update the policy mean from reward"
     tldr: |
       - Differentiating the Gaussian log-density with respect to the mean gives the signed offset divided by the variance.
-      - Multiplying by the return minus baseline moves the mean toward actions that beat the baseline and away from worse ones.
+      - The return minus baseline sets whether a small step moves toward the sampled action or away from it.
       - By the chain rule, we multiply by the mean's gradient with respect to its parameters.
     explain: |
       ### Differentiating with respect to the mean
 
       For continuous actions, the log-derivative trick from our policy-gradients lesson still holds, using the area under the density curve in place of a sum over discrete moves. That means REINFORCE with baseline $b$ still needs $\nabla_\theta\ln\pi_\theta(a\mid s)$.
 
-      For the policy gradient, hold the sampled action $a$ fixed and ask how changing the policy would change its log density at that action. To vary the mean $\mu$, also hold $\sigma$ fixed. In $\ln\pi_\theta(a\mid s)=-\frac{(a-\mu)^2}{2\sigma^2}-\ln\sigma-\frac{1}{2}\ln(2\pi)$, only the first term depends on $\mu$.
+      For the policy gradient, hold the sampled action $a$ fixed when you differentiate. You are measuring how the log-density at that same action changes. To vary the mean $\mu$, also hold $\sigma$ fixed. In $\ln\pi_\theta(a\mid s)=-\frac{(a-\mu)^2}{2\sigma^2}-\ln\sigma-\frac{1}{2}\ln(2\pi)$, only the first term depends on $\mu$.
       $$
       \begin{aligned}
       \frac{\partial\ln\pi_\theta(a\mid s)}{\partial\mu}&=-\frac{1}{2\sigma^2}\cdot 2(a-\mu)\cdot(-1) &&\text{apply the chain rule}\\
@@ -192,7 +192,7 @@ knowledge_points:
 
       $$\nabla_{\theta_\mu}\ln\pi_\theta(a\mid s)=\frac{a-\mu_\theta(s)}{\sigma^2}\,\nabla_{\theta_\mu}\mu_\theta(s).$$
 
-      Plugging this into REINFORCE with baseline $b$ and learning rate $\eta$ gives the **mean update**:
+      For a one-choice episode, plugging this into REINFORCE with baseline $b$ and learning rate $\eta$ gives the **mean update**:
 
       $$\theta_{\mu,\text{new}}=\theta_\mu+\eta\,(G-b)\,\frac{a-\mu_\theta(s)}{\sigma^2}\,\nabla_{\theta_\mu}\mu_\theta(s).$$
 
@@ -205,7 +205,7 @@ knowledge_points:
       - $a=4$ and $G-b=+3$: $a-\mu=0$, so the gradient is $0$. The action matched the mean, so there is no directional pull.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 275" aria-label="A Gaussian policy bell centred at mean 4 with standard deviation 2 and a sampled action at 6. A green arrow points right from 4 toward 6 when G minus b is positive, and a red arrow points left away from 6 when G minus b is negative.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 275" aria-label="A Gaussian policy bell centred at mean 4 with standard deviation 2 and a sampled action at 6. For a small step, a green arrow points from 4 toward 6 when G minus b is positive, and a red arrow points away from 6 when G minus b is negative.">
       <defs>
       <marker id="ca3-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#10b981"/></marker>
       <marker id="ca3-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#ef4444"/></marker>
@@ -233,7 +233,7 @@ knowledge_points:
       </svg>
       ```
 
-      Notice the $1/\sigma^2$ factor. When $\sigma$ is small, the same distance $a-\mu$ is more standard deviations away, so the log-density gradient is larger.
+      The arrows show which way a small step goes. A large positive step can overshoot the sampled action. The $1/\sigma^2$ factor makes the log-density gradient larger for the same offset when the bell is narrower.
     worked: |
       Let's take one REINFORCE-with-baseline step on $\theta_\mu$ for the server controller at $x=2$, starting from $\theta_\mu=2$ with fixed $\sigma=2$, sampled action $a=6$, return $G=15$, baseline $b=11$, and learning rate $\eta=0.1$.
 
@@ -262,7 +262,7 @@ knowledge_points:
     title: "Update the spread and its pitfalls"
     tldr: |
       - Differentiating the log-density with respect to the log standard deviation gives the squared distance in standard deviations minus one.
-      - Good actions farther than one standard deviation widen the bell; good actions inside one standard deviation narrow it.
+      - A step on the log standard deviation widens the bell for good actions more than one standard deviation away and narrows it for closer ones.
       - Gaussian policies need safeguards against tiny spread, out-of-range actions, and tasks with two separate good actions.
     explain: |
       ### Differentiating with respect to the log standard deviation
@@ -301,7 +301,7 @@ knowledge_points:
       </svg>
       ```
 
-      The sign splits at $|a-\mu|=\sigma$:
+      The derivative is zero at $|a-\mu|=\sigma$. On either side, it changes how a good return affects the spread.
 
       - If $|a-\mu|>\sigma$ ($z^2-1>0$) and $G-b>0$, gradient ascent raises $\theta_\sigma$, widening $\sigma$ so the policy explores more.
       - If $|a-\mu|<\sigma$ ($z^2-1<0$) and $G-b>0$, gradient ascent lowers $\theta_\sigma$, narrowing $\sigma$ to concentrate near the mean.
@@ -310,8 +310,8 @@ knowledge_points:
 
       Gaussian policies have three practical limits:
 
-      - **Tiny spread.** Samples cluster near the mean, so the agent explores less. Dividing by $\sigma^2$ can also make the mean update large. A lower bound of $-2$ on $\theta_\sigma$, for example, keeps $\sigma\ge e^{-2}\approx0.14$.
-      - **Bounded actions.** Suppose a rate cap must lie in $[0,10]$. Clipping samples maps everything below $0$ to $0$ and everything above $10$ to $10$. Each endpoint then gets a probability from a whole tail. Evaluating the original Gaussian density at the clipped value misses that probability.
+      - **Tiny spread.** Samples cluster near the mean, so the agent explores less. Dividing by $\sigma^2$ can also make the mean update large. Put a lower bound on the log standard deviation for each state. A floor of $-2$ keeps $\sigma\ge e^{-2}\approx0.14$.
+      - **Bounded actions.** Suppose an action must lie in $[0,10]$. Clipping maps every sample outside the interval to the nearest endpoint, so each endpoint gets a probability from a whole Gaussian tail. You can keep the original sample for the gradient and use the reward the clipped action earned. Scoring the executed endpoint itself requires the tail probability.
       - **Single peak.** Suppose adjustments near $-5$ and $+5$ work well, but those near $0$ fail. A Gaussian can concentrate near one of the two good actions. If it gives both actions high density, it also gives high density to the bad actions between them.
     worked: |
       Let's update $\theta_\sigma$ from $\theta_\sigma=0$ ($\sigma=1$) with $\mu=4$, $G-b=2$, and $\eta=0.1$ for two sampled actions: a far action $a=6$ and a nearby action $a=4.5$.
@@ -359,7 +359,7 @@ final: ca-explain-gaussian-policy
 summary: |
   - A Gaussian policy maps each state $s$ to a normal density $\pi_\theta(a\mid s)=\frac{1}{\sigma_\theta(s)\sqrt{2\pi}}\exp\!\left(-\frac{(a-\mu_\theta(s))^2}{2\sigma_\theta(s)^2}\right)$, using $\sigma=e^{\theta_\sigma}$ to keep spread strictly positive and sampling via $a=\mu+\sigma\,\varepsilon$.
   - Taking the natural log gives $\ln\pi_\theta(a\mid s)=-\frac{(a-\mu)^2}{2\sigma^2}-\ln\sigma-\frac{1}{2}\ln(2\pi)$, and for a multi-dimensional diagonal Gaussian policy the component log-densities add up.
-  - The log-density gradients are $\frac{\partial\ln\pi}{\partial\mu}=\frac{a-\mu}{\sigma^2}$ (pushing $\mu$ toward good actions and away from bad ones) and $\frac{\partial\ln\pi}{\partial\theta_\sigma}=\frac{(a-\mu)^2}{\sigma^2}-1$ (widening $\sigma$ for good far actions and narrowing it for good nearby actions).
-  - In practice, clamp $\theta_\sigma$ above a floor so $\sigma$ does not collapse and blow up $1/\sigma^2$ gradients, watch for boundary mismatch when clipping bounded actions, and remember that a Gaussian has only one peak.
+  - The log-density gradients are $\frac{\partial\ln\pi}{\partial\mu}=\frac{a-\mu}{\sigma^2}$ (a small step moves $\mu$ toward good actions and away from bad ones) and $\frac{\partial\ln\pi}{\partial\theta_\sigma}=\frac{(a-\mu)^2}{\sigma^2}-1$ (widening $\sigma$ for good far actions and narrowing it for good nearby actions).
+  - A floor on the log standard deviation can prevent tiny spreads. When clipping an action, keep the raw sample for its Gaussian log-density. A single Gaussian can concentrate around only one peak.
 
-  **Next:** The trust-regions lesson uses these policy log-densities to limit how far each update can move the policy distribution in a single step.
+  **Next:** The trust-regions lesson compares policy distributions to limit how much they can change in one step.

@@ -272,7 +272,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: "You trained a price model on 800 house sales and kept 200 similar sales out of training. Which number best estimates how wrong its predictions will be for new houses?"
+    prompt: "You trained a price model on 800 house sales. You kept 200 similar sales out of both fitting and model selection. Which number best estimates how wrong its predictions will be for new houses?"
     options:
       - { id: a, text: "Average squared error on the 200 held-out sales", correct: true }
       - {
@@ -342,7 +342,7 @@ exercises:
       | A | 40 | 110 |
       | B | 55 | 48 |
 
-      Which model is the better choice for new deliveries?
+      Which model should you choose for new deliveries, and which score supports that choice?
     options:
       - {
           id: a,
@@ -381,7 +381,7 @@ exercises:
     solution: |
       The three squared errors are $({{=p1}}-{{=y1}})^2$, $({{=p2}}-{{=y2}})^2$ and $({{=p3}}-{{=y3}})^2$.
       Add them and divide by 3 because each held-out house contributes equally to the average.
-    answer_expr: "((p1-y1)^2 + (p2-y2)^2 + (p3-y3)^2) / 3"
+    answer_expr: "round(((p1-y1)^2 + (p2-y2)^2 + (p3-y3)^2) / 3, 2)"
     params:
       p1: { min: 200, max: 250, step: 10 }
       p2: { min: 200, max: 250, step: 10 }
@@ -390,7 +390,7 @@ exercises:
       y2: { min: 200, max: 250, step: 10 }
       y3: { min: 200, max: 250, step: 10 }
     constraints: ["p1 != y1"]
-    tolerance: { abs: 0.0051 }
+    tolerance: { abs: 0.003333334 }
   - id: ttsp-why-hold-out
     dimension: conceptual
     type: mc
@@ -838,7 +838,7 @@ exercises:
           category: misunderstood_definition,
           feedback: "The duplicate is in test too, so the model's prior exposure can make the test score misleading.",
         }
-    solution: "The model has already seen the same sale during training, so it may predict the test copy unusually well. This makes test error too low for genuinely new houses."
+    solution: "The model may predict the test copy unusually well because it saw the same sale in training. If it does, that easy case can pull the reported average below the error on genuinely new houses."
   - id: ttsp-fill-average
     dimension: conceptual
     type: mc
@@ -982,12 +982,12 @@ exercises:
       [
         "The duplicate cases contribute 0. Multiply the number of other cases by their average error, then divide by 150.",
       ]
-    solution: "The {{=k}} duplicate cases contribute 0, so the total squared error is (150 − {{=k}}) × {{=e}}. Divide by all 150 test sales to get approximately {{=((150-k)*e/150)}}. Including easy copies lowers the reported error without improving predictions for new houses."
-    answer_expr: "((150-k)*e)/150"
+    solution: "The {{=k}} duplicate cases contribute 0, so the total squared error is (150 − {{=k}}) × {{=e}}. Divide by all 150 test sales to get {{=round((150-k)*e/150, 3)}} to the requested precision. Including easy copies lowers the reported error without improving predictions for new houses."
+    answer_expr: "round((150-k)*e/150, 3)"
     params:
       k: { min: 5, max: 25, step: 5 }
       e: { min: 400, max: 600, step: 20 }
-    tolerance: { abs: 0.00051 }
+    tolerance: { abs: 0.000333334 }
     common_wrong:
       - {
           answer_expr: "e",
@@ -1341,7 +1341,7 @@ exercises:
       - id: "a"
         text: "The learning rate"
         correct: false
-        feedback: "The learning rate is a hyperparameter fixed before a training run."
+        feedback: "We choose the learning rate or a rule for changing it outside the process that fits the weights."
       - id: "b"
         text: "The choice of input features"
         correct: false
