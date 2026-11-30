@@ -273,10 +273,10 @@ exercises:
         step: 2
     answer_expr: ((b-a)/2)^2
     tolerance:
-      abs: 0.001
+      abs: 0
     solution:
-      Use the stated formula with the sampled values. This gives ${{= ((b-a)/2)^2 }}$, because the
-      calculation keeps the same examples and settings throughout.
+      The mean lies halfway between the two times, so both squared errors are the square of half
+      the gap. Their average is ${{= ((b-a)/2)^2 }}$.
     common_wrong:
       - answer_expr: (b-a)^2
         category: math_error
@@ -383,10 +383,10 @@ exercises:
         step: 1
     answer_expr: ((w+b-3)^2+(2*w+b-5)^2)/2
     tolerance:
-      abs: 0.001
-    solution:
-      Use the stated formula with the sampled values. This gives ${{= ((w+b-3)^2+(2*w+b-5)^2)/2
-      }}$, because the calculation keeps the same examples and settings throughout.
+      abs: 0
+    solution: The predictions are ${{= w+b }}$ and ${{= 2*w+b }}$. Subtract the two targets from the
+      corresponding predictions, then square and average the errors to get
+      ${{= ((w+b-3)^2+(2*w+b-5)^2)/2 }}$.
     common_wrong:
       - answer_expr: (w+b-3)^2+(2*w+b-5)^2
         category: math_error
@@ -550,7 +550,7 @@ exercises:
         step: 1
     answer_expr: 2*(w*x-y)*x
     tolerance:
-      abs: 0.001
+      abs: 0
     solution:
       Differentiate the squared error and multiply by the prediction's weight derivative $x$.
       The weight slope is $2({{= w }}({{= x }})-{{= y }})({{= x }})={{= 2*(w*x-y)*x }}$.
@@ -663,7 +663,7 @@ exercises:
     difficulty: 3
     est_minutes: 3
     prompt:
-      This one-trip squared-error loop uses separate slopes for w and b. Which line computes the wrong
+      This one-trip squared-error loop uses separate slopes for w and b. The input x can vary between trips. Which line computes the wrong
       slope, and how should it change?
     code: |-
       for _ in range(20):
@@ -699,7 +699,7 @@ exercises:
     est_minutes: 2
     prompt:
       You're checking a weight's slope in a model that assigns labels to pictures and uses dropout. On the same pictures,
-      the measured loss changes from call to call even before you nudge the weight. How can you
+      dropout changes the measured loss from call to call even before you nudge the weight. How can you
       make the two loss measurements reflect just the weight nudge?
     options:
       - id: a
@@ -790,8 +790,8 @@ exercises:
     tolerance:
       abs: 0.001
     solution:
-      Use the stated formula with the sampled values. This gives ${{= w+2*eta*(w-4) }}$, because
-      the calculation keeps the same examples and settings throughout.
+      The targets average to 4, so the slope is twice the difference between the prediction and
+      4. This code adds the slope times the rate, giving ${{= w+2*eta*(w-4) }}$.
     common_wrong:
       - answer_expr: w-2*eta*(w-4)
         category: math_error
@@ -1016,7 +1016,7 @@ exercises:
         weight: 1
         required: true
       - id: point1
-        criterion: "Explain that correct updates and a suitable learning rate should drive the loss close to zero when the model has enough parameters to fit the examples exactly."
+        criterion: "Explain that the batch should be a simple case with a known fit, so enough correct updates with a suitable learning rate can reach loss close to zero."
         weight: 1
         required: true
     exemplar: "Train repeatedly on the same small batch to check if the model can fit those examples. If an exact fit is possible, correct updates and a suitable learning rate should bring the loss close to zero."
@@ -1078,7 +1078,7 @@ exercises:
     knowledge_point: dbt-grad-check
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A model fits a tiny training batch, but its gradient check gives very different slopes for one weight. What should you investigate first?"
+    prompt: "A model fits a tiny training batch, but a gradient check with repeatable losses and a suitable nudge gives very different slopes for one weight. What should you investigate first?"
     options:
       - id: a
         text: "Whether the model needs more weights to fit the batch."
@@ -1102,7 +1102,7 @@ exercises:
     est_minutes: 0.5
     prompt: "A gradient check gives a code slope $a$ and a numerical slope $n$, with at least one nonzero slope. Write the size of their difference divided by the larger slope magnitude. Type `abs(...)` and `max(...)` for absolute value and maximum."
     answer: "abs(a-n)/max(abs(a),abs(n))"
-    variables: { "a": [-20, 20], "n": [-15, -0.2] }
+    variables: { "a": [-20, 20], "n": { "values": [-15, -1, -0.2, 0.2, 1, 15] } }
     solution: "Divide the size of the difference by the larger slope magnitude to get $|a-n|/\\max(|a|,|n|)$."
   - id: dbt-recall-symptoms-say
     dimension: conceptual

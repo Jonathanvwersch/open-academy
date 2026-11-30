@@ -56,12 +56,12 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: "A recurrent network has one number for its hidden state and starts at zero. It uses state weight ${{= w }}$, input weight $1$, bias $0$ and ReLU. Its successive inputs are ${{= x }}$ and $1$. What is its state after the second input? Round only at the end if needed, to six significant figures."
+    prompt: "A recurrent network has one number for its hidden state and starts at zero. It uses state weight ${{= w }}$, input weight $1$, bias $0$ and ReLU. Its successive inputs are ${{= x }}$ and $1$. What is its state after the second input?"
     params:
       w: { min: 2, max: 4 }
       x: { min: 3, max: 7 }
     answer_expr: "w * x + 1"
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: "The first state is ${{= x }}$. The next state is ReLU of ${{= w }}\\cdot{{= x }}+1$, which gives ${{= w * x + 1 }}$."
   - id: rnn-state-loop
     dimension: implementation
@@ -69,7 +69,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: "Complete the single line that updates the hidden state from the traffic input x. The state weight is twice the input weight, which is 1. The update uses ReLU and zero bias. Use max with zero as its first argument and write the weighted state before the input."
+    prompt: "Complete the single line that updates the hidden state from the traffic input x. The state weight is 2 and the input weight is 1. The update uses ReLU and zero bias. Use max with zero as its first argument and write the weighted state before the input."
     code: |
       h = 0
       for x in [3, -1, 0]:
@@ -84,6 +84,10 @@ exercises:
         "max(0, ((2 * h) + x))",
         "max(0, (h * 2 + x))",
         "max(0, ((h * 2) + x))",
+        "max(0, 2 * h + 1 * x)",
+        "max(0, h * 2 + 1 * x)",
+        "max(0, 2 * h + x + 0)",
+        "max(0, h * 2 + x + 0)",
       ]
     solution: "The score is `2 * h + x`, where `h` still holds the previous state. ReLU returns the greater of zero and that score."
   - id: rnn-state-vector
@@ -99,7 +103,7 @@ exercises:
 
       Give the second entry of the state after both updates.
     answer: 6
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: "The first state is $(1,2)$. In the second update, the second row of the state matrix gives $2\\cdot1+1\\cdot2=4$; the second input entry adds $2$, so ReLU gives $6$."
   - id: rnn-state-read
     dimension: implementation
@@ -115,7 +119,7 @@ exercises:
           history.append(h)
       print(history[-1] - history[1])
     answer: 5
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: "ReLU gives states $0$, $2$ and $5$ after the initial state of $1$. The print line subtracts the state after the first input from the final state."
   - id: rnn-backward-basics
     dimension: conceptual
@@ -173,12 +177,12 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A one-number recurrent model starts at state $0$ and reads inputs ${{= a }}$ and $1$. Its shared state weight is $w={{= w }}$, its input weight is $1$, its bias is zero and it uses ReLU. It predicts its last state and has squared-error loss $L$ against target $0$. Find $\\partial L/\\partial w$ at the given weight. Round only at the end if needed, to six significant figures."
+    prompt: "A one-number recurrent model starts at state $0$ and reads inputs ${{= a }}$ and $1$. Its shared state weight is $w={{= w }}$, its input weight is $1$, its bias is zero and it uses ReLU. It predicts its last state and has squared-error loss $L$ against target $0$. Find $\\partial L/\\partial w$ at the given weight."
     params:
       w: { min: 2, max: 4 }
       a: { min: 2, max: 5 }
     answer_expr: "2 * (w * a + 1) * a"
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: "The final state is ${{= w * a + 1 }}$, so its loss slope is ${{= 2 * (w * a + 1) }}$. The second use of $w$ multiplies that slope by the previous state ${{= a }}$, and the first use contributes zero because the initial state is zero."
   - id: rnn-backward-block
     dimension: math
@@ -188,7 +192,7 @@ exercises:
     est_minutes: 2
     prompt: "A one-number recurrent model has initial state $1$, state weight $w=2$, input weight $1$, zero bias and ReLU. The inputs are $-3$, $2$ and $0$, in order. Its loss $L$ is the squared error of the final state against target $3$. Find $\\partial L/\\partial w$ at $w=2$."
     answer: 4
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: "The states after each input are $0$, $2$ and $4$, and the final loss slope is $2$. The last contribution is $2\\cdot2=4$. The middle use multiplies a zero state, and the first score is negative so ReLU blocks its slope."
   - id: rnn-backward-loop
     dimension: implementation
@@ -207,7 +211,13 @@ exercises:
           dw += ____
           g = w * q
     accept:
-      ["q * states[t - 1]", "q * (states[t - 1])", "(q * states[t - 1])", "(q * (states[t - 1]))"]
+      [
+        "q * states[t - 1]",
+        "q * (states[t - 1])",
+        "(q * states[t - 1])",
+        "(q * (states[t - 1]))",
+        "q * states[t + (-1)]",
+      ]
     solution: "The current score used the weight to multiply `states[t - 1]`, so that previous state is the local derivative. Multiply it by `q` before adding the contribution to `dw`."
   - id: rnn-backward-read
     dimension: implementation
@@ -227,7 +237,7 @@ exercises:
           g = w * q
       print(dw)
     answer: -10
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: "The last step contributes $(-2)\\cdot2=-4$ and passes back $-6$. The first step adds $(-6)\\cdot1=-6$, giving a total of $-10$."
   - id: rnn-distance-basics
     dimension: conceptual
@@ -285,12 +295,12 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: "A recurrent network uses one-number states, multiplies the previous state by ${{= w }}$, and adds the current input. It has no nonlinear activation and only the last state feeds the loss. The loss slope there is $3$. What loss slope reaches the state ${{= k }}$ links earlier? Round only at the end if needed, to six significant figures."
+    prompt: "A recurrent network uses one-number states, multiplies the previous state by ${{= w }}$, and adds the current input. It has no nonlinear activation and only the last state feeds the loss. The loss slope there is $3$. What loss slope reaches the state ${{= k }}$ links earlier?"
     params:
       w: { min: 2, max: 3 }
       k: { min: 3, max: 6 }
     answer_expr: "3 * w ^ k"
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: "Each link multiplies the arriving slope by ${{= w }}$. Across ${{= k }}$ links we get $3\\cdot{{= w }}^{ {{= k }} }={{= 3 * w ^ k }}$."
   - id: rnn-distance-half
     dimension: math
@@ -300,7 +310,7 @@ exercises:
     est_minutes: 1
     prompt: "A recurrent model forms each one-number state by adding its input to half of the previous state, with no nonlinear activation. Only the state after the fifth input feeds the loss, and the loss slope there is $8$. What loss slope reaches the state after the first input?"
     answer: 0.5
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: "There are four backward links from the fifth state to the first state. Multiplying the slope by one half on each gives $8(1/2)^4=1/2$."
   - id: rnn-distance-truncate
     dimension: conceptual
@@ -336,7 +346,7 @@ exercises:
     est_minutes: 1.5
     prompt: "A text model has one-number states. On the backward path from the fourth state to the first, the local derivatives (from latest to earliest) are $2$, $1/4$ and $1/2$. The loss reads only the fourth state and its slope there is $12$. What is the loss slope for the first state?"
     answer: 3
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: "Multiply by the local derivative on each link. The slope goes from $12$ to $24$, then to $6$, and finally to $3$."
   - id: rnn-review-clipping
     dimension: conceptual
@@ -344,7 +354,7 @@ exercises:
     role: review
     difficulty: 2
     est_minutes: 1
-    prompt: "A recurrent text model sometimes takes oversized parameter steps and rarely learns from distant words. What can scaling down gradients above a chosen length address directly?"
+    prompt: "A recurrent text model that subtracts a fixed multiple of the gradient on each update sometimes takes oversized parameter steps and rarely learns from distant words. What can scaling down gradients above a chosen length address directly?"
     options:
       - {
           id: large,
@@ -372,7 +382,7 @@ exercises:
     est_minutes: 2
     prompt: "A model has one-number ReLU states, with initial state $2$, shared state weight $w=1$, input weight $1$ and zero bias. The inputs are $1$ and $-1$ in order. The loss $L$ is squared error of the final state against target $4$. Find $\\partial L/\\partial w$ at $w=1$."
     answer: -20
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: "The two states are $3$ and $2$, so the loss slope starts at $-4$ and ReLU passes it through at both steps. The two contributions are $(-4)\\cdot3$ and $(-4)\\cdot2$, which sum to $-20$."
   - id: rnn-review-swap
     dimension: conceptual
@@ -408,7 +418,7 @@ exercises:
     est_minutes: 1.5
     prompt: "A one-number state update multiplies its previous state by $3$ and adds the current input, with no nonlinear activation. Only the state after step six feeds the loss. How many times as large is the loss slope's magnitude at the state after step two as it is at the state after step four? Assume the loss slope at step six is nonzero."
     answer: 9
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: "Both slopes share the path back to step four, and the path to step two has two extra links. Each extra link multiplies the slope by $3$, so the magnitude is $3^2=9$ times as large."
   - id: rnn-review-state-code
     dimension: implementation
@@ -424,7 +434,7 @@ exercises:
           h = max(0, 2 * h + x + 1)
       print(h)
     answer: 9
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: "The first input gives state $3$. The next score is $2\\cdot3-5+1=2$, so the last score is $2\\cdot2+4+1=9$ and ReLU passes it through."
   - id: rnn-review-backward-code
     dimension: implementation
@@ -442,7 +452,7 @@ exercises:
           g = w * q
       print(g)
     answer: 0
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: "The third state passes a slope of $10$ to the second state. At the second state ReLU blocks that slope, so the first state receives zero."
   - id: rnn-explain
     dimension: conceptual
@@ -589,7 +599,7 @@ exercises:
     knowledge_point: rnns-backward
     difficulty: 1
     est_minutes: 0.5
-    prompt: "In a one-number ReLU recurrent network, q is the current score's loss slope after the ReLU derivative has been applied. The state weight is w. Write the loss slope passed to the previous state by this update. Use * for multiplication."
+    prompt: "In a one-number ReLU recurrent network, q is the loss slope for the current score after applying ReLU's backward rule. The state weight is w. Write the loss slope passed to the previous state by this update. Use * for multiplication."
     answer: "w*q"
     variables: { w: [-3, 3], q: [-5, 5] }
     solution: "The score changes at rate w with the previous state. The backward step multiplies q by that local derivative."

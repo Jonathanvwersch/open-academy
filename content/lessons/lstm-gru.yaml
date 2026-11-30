@@ -52,13 +52,13 @@ knowledge_points:
 
       ### From state slopes to weight updates
 
-      For each use of $w$, multiply the arriving loss slope by the update's slope with respect to $w$, then add the contributions. The **parameter gradient** $\mathbf g$ collects one such loss slope for each weight or bias. As in backpropagation, training subtracts a small multiple of these slopes from the parameters. A tiny arriving slope makes it hard to learn from an early word. A very large one can send a weight past a lower-loss value.
+      For each use of $w$, multiply the arriving loss slope by the update's slope with respect to $w$, then add the contributions. The **parameter gradient** $\mathbf g$ collects one such loss slope for each weight or bias. In gradient descent, we subtract a small multiple of these slopes from the parameters. A tiny arriving slope makes it hard to learn from an early word. A very large one can send a weight past a lower-loss value.
 
       A gradient's **norm** is its length, found by taking the square root of the sum of squared entries. Write that length as $\|\mathbf g\|$. **Gradient norm clipping** limits that length to a positive cap $C$.
 
       $$\mathbf g_{\text{clipped}}=\begin{cases}\mathbf g & \text{if }\|\mathbf g\|\le C\\ \dfrac{C}{\|\mathbf g\|}\mathbf g & \text{if }\|\mathbf g\|>C.\end{cases}$$
 
-      The direction stays the same, and gradients at or below the cap are unchanged. To help shrinking slopes, we'll build a path with slopes nearer one.
+      A nonzero gradient keeps its direction. Gradients at or below the cap are unchanged. To help shrinking slopes, we'll build a path with slopes nearer one.
     worked: |
       Give “refund” input $2$ and “please” input $1/2$. With $w=1/2$ and $h_0=0$, the two updates give $h_1=2$ and $h_2=3/2$. At the final state the squared error has slope $2(3/2-1)=1$.
 
@@ -72,7 +72,7 @@ knowledge_points:
 
       Each extra hop at this weight would halve the slope again.
 
-      ### Clip an update with two weights
+      ### Clip the gradient for two weights
 
       Suppose a separate billing model predicts $3a+4b$ using weights $a=1/2$ and $b=0$. Its target is $1$ and the clipping cap is $1$.
 
@@ -137,7 +137,7 @@ knowledge_points:
 
       ### When the topic changes
 
-      A fixed share creates a trade-off. With $\alpha=1$, the classifier keeps its old average and every new word gets zero weight. A slightly smaller share lets it learn from farther back, but it gives even a strong new clue very little weight. The next step lets the model work out a share for each word.
+      A fixed share creates a trade-off. With $\alpha=1$, the classifier keeps its old average and every new word gets zero weight. A share just below one keeps old information for many steps and gives even a strong new clue little weight. The next step lets the model work out a share for each word.
     worked: |
       Suppose the running average is $1$ after “refund”. Now it reads the neutral word “please” and then “login”, which has a score of $-1$. Use an old-state share of $3/4$.
 
@@ -149,7 +149,7 @@ knowledge_points:
 
          $$h_3=\frac34\cdot\frac34+\frac14\cdot(-1)=\frac5{16}.$$
 
-      The average still points toward billing. After enough technical words the same update will pull it below zero. In the trace, `alpha` is the old-state share.
+      The average still points toward billing. One more word with score $-1$ would pull the average below zero. In the trace, `alpha` is the old-state share.
 
       ```python
       average = 1
@@ -191,8 +191,6 @@ knowledge_points:
       The **activated cell value** $\tanh(c_t)$ stays between $-1$ and $1$ even when the memory is large. The output gate scales it to produce the hidden state.
 
       $$h_t=o_t\tanh(c_t).$$
-
-      If a model also predicts the next word, it can keep a billing clue for later and give other clues more influence on a prediction that only needs nearby words.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 160" aria-label="Multiply the old cell value by forget gate f and the candidate by input gate i. Add the results to obtain the new cell value. Apply tanh to the new cell value and multiply by output gate o to obtain the hidden state.">
@@ -259,7 +257,7 @@ knowledge_points:
 
       $$r_t=\sigma(p_r x_t+q_r h_{t-1}+b_r).$$
 
-      First scale the old state by $r_t$. Then use the candidate's weights $p$ and $q$ to combine the word input with that scaled state. The candidate's bias is $b$, and the tilde in $\tilde h_t$ marks the proposal.
+      We'll use a one-number version of Cho and colleagues' GRU. First scale the old state by $r_t$. Then use the candidate's weights $p$ and $q$ to combine the word input with that scaled state. The candidate's bias is $b$, and the tilde in $\tilde h_t$ marks the proposal.
 
       $$\tilde h_t=\tanh\!\big(p x_t+q(r_t h_{t-1})+b\big).$$
 
@@ -269,7 +267,7 @@ knowledge_points:
 
       $$h_t=z_t h_{t-1}+(1-z_t)\tilde h_t.$$
 
-      On the top route, the slope is $z_t$ when the gate and candidate are held fixed. A run of update gates near one can carry a loss slope farther back. The classifier might learn a high $z_t$ on “please” to keep a billing score and a lower one on “login” to give a technical-support clue more influence.
+      On the direct route from the old state, the slope is $z_t$ when the gate and candidate are held fixed. A run of update gates near one can carry a loss slope farther back. The classifier might learn a high $z_t$ on “please” to keep a billing score and a lower one on “login” to give a technical-support clue more influence.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 143" aria-label="The old hidden state splits in two. On the upper route multiply it by update gate z. On the lower route scale it by reset gate r, combine it with current input to form a candidate, then multiply the candidate by one minus z. Add both results to get the new hidden state.">
