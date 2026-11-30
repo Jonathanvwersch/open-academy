@@ -48,11 +48,11 @@ knowledge_points:
 
       Multiply the probabilities to get $Q=p_1p_2\cdots p_N$. A square root undoes squaring. An **$N$th root** undoes raising a positive number to power $N$. For example, $\sqrt[3]{8}=2$ because $2^3=8$.
 
-      If one probability $q$ per token gives the same product, then $q^N=Q$. So $(1/q)^N=1/Q$: the reciprocal of $q$ is also the $N$th root of $1/Q$. We abbreviate perplexity as PPL.
+      If one probability $q$ per token gives the same product, then $q^N=Q$. This $N$th root of the product is the **geometric mean**. So $(1/q)^N=1/Q$: the reciprocal of $q$ is also the $N$th root of $1/Q$. We abbreviate perplexity as PPL.
 
       $$\mathrm{PPL}=\sqrt[N]{1/Q}=1/q$$
 
-      Larger probabilities for the observed tokens mean better predictions, and the reciprocal turns that into a lower score. If any token gets probability zero, the product is zero. Perplexity is infinite because the reciprocal and its root grow without bound as $Q$ approaches zero.
+      A higher geometric mean probability for the observed tokens gives a lower perplexity. If any token gets probability zero, the product is zero. Perplexity is infinite because the reciprocal and its root grow without bound as $Q$ approaches zero.
 
       ### Find perplexity from average loss
 
@@ -64,7 +64,7 @@ knowledge_points:
        &=\frac{\ln(1/Q)}{N} &&\text{use } -\ln Q=\ln(1/Q)
       \end{aligned}$$
 
-      To check whether $e^L$ is the root of $1/Q$, raise it to power $N$. This cancels the division by $N$ in the exponent, then the exponential undoes the natural logarithm.
+      Multiply by $N$ to get $LN=\ln(1/Q)$. Then raise $e$ to each side to undo the natural log:
 
       $$\begin{aligned}
       (e^L)^N&=e^{LN}\\
@@ -72,7 +72,7 @@ knowledge_points:
              &=1/Q
       \end{aligned}$$
 
-      A lower $L$ gives a lower $e^L$, so the ranking is unchanged. PPL four means the same per-token probability as four equally likely choices.
+      So $e^L$ is the $N$th root of $1/Q$. A lower $L$ gives a lower $e^L$, so the ranking is unchanged. PPL four means the same per-token probability as four equally likely choices.
 
       With base-two logs, the mean loss is $\log_2(1/Q)/N$. Raise $2$ to that loss: $2$ and $\log_2$ undo each other just as $e$ and $\ln$ did, giving the same root.
     worked: |
@@ -129,9 +129,9 @@ knowledge_points:
 
       A **tokenizer** splits text into tokens. We choose which tokens to give as starting text and which tokens to score. The places of those latter tokens in the text are the **scored positions**. On `build passed today`, giving one model `build` and the other `build passed` would make their scores cover different predictions.
 
-      One tokenizer might split the continuation into ` passed` and ` today`, another into ` pass`, `ed`, ` to` and `day`. Hold the product at $1/16$ to see what the token count does. Two tokens give perplexity four because $4^2=16$. Four tokens give perplexity two because $2^4=16$. Use the same text, tokenizer and scored positions so a difference reflects the predictions.
+      One tokenizer might split the continuation into ` passed` and ` today`, another into ` pass`, `ed`, ` to` and `day`. Hold the product at $1/16$ to see what the token count does. Two tokens give perplexity four because $4^2=16$. Four tokens give perplexity two because $2^4=16$. Use the same text, tokenizer and scored positions. If only part of the preceding text is available at a scored position, give both models the same part.
 
-      A lower score means better next-token prediction on those logs, not better performance on every task. For example, explaining a build failure is a different task from suggesting the next token. To compare explanations, use logs with known causes and count how often each model names the right cause.
+      A lower score means higher geometric mean probability for the observed next tokens. The fraction of correct top choices can rank models differently. For example, explaining a build failure is a different task from suggesting the next token. To compare explanations, use logs with known causes and count how often each model names the right cause.
     worked: |
       Let's practice on one message from the development set. We use the same tokenizer and give each model `build` as starting text. Both score `passed today` at the same two positions. Model A gives the true tokens probabilities $1/2$ and $1/8$, while Model B gives them $1/2$ and $1/2$.
 
@@ -154,6 +154,6 @@ summary: |
   - To score observed text, take the probability the model gives to each true next token after reading the real tokens before it.
   - For $N$ scored tokens with combined probability $Q$, perplexity is $\sqrt[N]{1/Q}$. Equivalently, it is $e^L$ when the mean cross-entropy loss $L$ is in nats.
   - Use development data to make model choices and separate test data to evaluate the finished model.
-  - Compare perplexities on the same text with the same tokenizer and scored positions. A lower score means better next-token prediction there. To compare models at a job like answering questions about build failures, test that job directly.
+  - Compare perplexities with the same text, tokenizer, scored positions and preceding context. A lower score means higher average log probability for the observed tokens. To compare models at a job like answering questions about build failures, test that job directly.
 
   **Next:** In “Mixture of experts,” you'll see a different way to design a language model. To compare it with a model you've already studied, you can score both on the same held-out text.

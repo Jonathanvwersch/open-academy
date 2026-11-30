@@ -55,7 +55,7 @@ knowledge_points:
 
       $$r=W_R x.$$
 
-      Softmax gives probability $p_i$ for expert $i$. The router still picks the highest scores, without drawing at random. It uses the probabilities to weight the chosen outputs and, during training, to help spread work across experts:
+      Softmax turns the scores into probabilities. The probability $p_i$ tells us expert $i$'s share before selection. The router picks the highest scores and uses the selected shares to mix their outputs:
 
       $$p_i=\frac{e^{r_i}}{\sum_{j=1}^{n}e^{r_j}}.$$
 
@@ -65,7 +65,7 @@ knowledge_points:
 
       Each expert maps width $d$ back to width $d$, so these vectors can be added. Different tokens can choose different experts, and training shapes each expert's role.
 
-      The router runs only the $k$ selected experts, even if the other experts have positive probabilities. When we renormalize a single expert's weight, $p_i/p_i=1$. While the choice stays fixed, the mixing weight stays at 1, so no gradient flows through it back to the router. The load-balancing loss in step 3 can still train the router through the original probabilities. Switch Transformers is a model with a different rule for selecting one expert. It multiplies the selected expert's output by its original $p_i$, so the prediction loss can train the router through that weight.
+      The router runs only the $k$ selected experts, even if the other experts have positive probabilities. When we divide a single selected probability by the total for selected experts, $p_i/p_i=1$. While the choice stays fixed, the mixing weight stays at 1, so no gradient flows through it back to the router. Switch Transformers uses the original $p_i$ as the selected expert's weight in top-1 routing. This lets the loss for the model's prediction update the router through that weight.
     worked: |
       Let's route the “cat” vector $x=(1,0)$ to two of four experts. We made up the router's rows for this example; training learns them in practice. We give the expert outputs $F_1(x)=(2,0)$ and $F_2(x)=(0,4)$ so we can focus on routing.
 
@@ -182,13 +182,13 @@ knowledge_points:
 
       ### A penalty for uneven routing
 
-      A **load-balancing loss** encourages work to spread across experts. A batch is the group of tokens processed together in one training step. For expert $i$, divide its assigned token count by the batch token count to get $f_i$. Average its probabilities across the whole batch to get $P_i$. With $n$ experts, one penalty is
+      A **load-balancing loss** encourages the router to spread work. Take the four tokens above as one batch, the group we count. Each token has one assignment. Let $f_i$ be the fraction assigned to expert $i$ and $P_i$ its mean probability across the batch. With $n$ experts, one penalty is
 
       $$L_{\text{aux}}=n\sum_{i=1}^{n}f_iP_i.$$
 
       “Aux” means extra. The product $f_iP_i$ makes a rise in $P_i$ cost more for an expert with more assignments. A **gradient** tells how much the loss changes when a parameter is nudged. The gradient through $f_i$ is zero while the router's parameters change too little to switch any assignments.
 
-      The router's learned parameters $W_R$ can change $P_i$ through the scores and softmax. Shifting probability from a busy expert to a less-used one lowers the penalty. Training can move their scores far enough that later tokens choose a different expert.
+      The router's learned parameters $W_R$ can change $P_i$ through the scores and softmax. With assignments held fixed, shifting mean probability from a busier expert to a less-used one lowers the penalty. Training can move their scores far enough that later tokens choose a different expert.
 
       The penalty uses probabilities before selection. An unchosen expert's output mixing weight stays zero, so no gradient flows through that weight back to the router.
 

@@ -116,7 +116,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A pretraining stream is cut into ${{= n }}$ separate windows of $T={{= T }}$ tokens each. No context is carried between windows. How many next-token predictions can be scored in total?"
+    prompt: "A pretraining stream is cut into ${{= n }}$ separate windows of $T={{= T }}$ tokens each. Score only targets inside each window, with no extra start token or context from another window. How many targets are scored in total?"
     hints:
       - How many tokens in one window have at least one token before them?
     params:
@@ -130,7 +130,7 @@ exercises:
         step: 256
     answer_expr: n * (T - 1)
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
       - answer_expr: n * T
         category: misunderstood_definition
@@ -163,7 +163,7 @@ exercises:
       - floor((a + b + c + 3) / 4) != floor((a + b + c) / 4)
     answer_expr: floor((a + b + c + 3) / 4)
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
       - answer_expr: floor((a + b + c) / 4)
         category: math_error
@@ -260,11 +260,11 @@ exercises:
     difficulty: 1
     est_minutes: 1
     prompt:
-      Let $P$ be a dense decoder's parameter count and $D$ the number of training tokens. What does
+      Let $P$ be a dense language model's parameter count and $D$ the number of training tokens. What does
       $C\approx6PD$ estimate?
     options:
       - id: a
-        text: "The dominant floating-point work in the decoder's forward and backward passes."
+        text: "The dominant floating-point work in the model's forward and backward passes."
         correct: true
         feedback: "$C$ is the training compute, counted in FLOPs, for $P$ parameters and $D$ training tokens."
       - id: b
@@ -282,7 +282,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: "$C$ counts operations. Dividing it by a GPU's operations per second turns it into time."
-    solution: "For a dense decoder, $C\\approx6PD$ counts about two FLOPs per parameter per token in the forward pass and four in the backward pass. Other work, such as comparing tokens and updating weights, can add cost."
+    solution: "For a dense language model, $C\\approx6PD$ counts about two FLOPs per parameter per token in the forward pass and four in the backward pass. Other work, such as comparing tokens and updating weights, can add cost."
   - id: ptp-compute-self-explain
     lesson_only: true
     dimension: conceptual
@@ -342,7 +342,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: A team keeps the same model but trains it on twice as many tokens. What happens to the training compute?
+    prompt: A team keeps the same dense model and context length but trains it on twice as many tokens. What happens to the $6PD$ estimate of training compute?
     options:
       - id: a
         text: It stays the same, because the model has the same number of parameters.
@@ -384,7 +384,7 @@ exercises:
         step: 1
     answer_expr: 6 * a * b
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
       - answer_expr: 2 * a * b
         category: misunderstood_definition
@@ -399,10 +399,10 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A trained model with $7\\times10^9$ parameters is used to predict one token, which needs only a forward pass and no slopes. About how many billion FLOPs does that take?"
+    prompt: "A trained dense model with $7\\times10^9$ parameters is used to predict one token, which needs only a forward pass and no slopes. Using the forward weight-operation estimate, how many billion FLOPs do you get?"
     answer: 14
     tolerance:
-      abs: 0.01
+      abs: 0
     common_wrong:
       - answer: 42
         category: misapplied_technique
@@ -426,9 +426,9 @@ exercises:
         min: 1
         max: 9
         step: 1
-    answer_expr: c * 1e5 / 86400
+    answer_expr: round(c * 1e5 / 86400, 1)
     tolerance:
-      abs: 0.050000000001
+      abs: 0
     common_wrong:
       - answer_expr: c * 1e7 / 86400
         category: math_error
@@ -443,7 +443,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "Run A trains a model with $10^9$ parameters on $10^{11}$ tokens. Run B trains a model with $10^{10}$ parameters on $10^{10}$ tokens. Which run needs more training compute?"
+    prompt: "Run A trains a model with $10^9$ parameters on $10^{11}$ tokens. Run B trains a model with $10^{10}$ parameters on $10^{10}$ tokens. Which run has a larger training compute estimate under the dense $6PD$ approximation?"
     options:
       - id: a
         text: Run A, because it trains on ten times as many tokens.
@@ -471,10 +471,10 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: 'A team pretrains a dense decoder with $P=5\times10^8$ parameters on $D=4\times10^{10}$ tokens of documentation and public Q&A. Estimate training compute using $C\approx6PD$. Give the result in units of $10^{18}$ FLOPs.'
+    prompt: 'A team pretrains a dense language model with $P=5\times10^8$ parameters on $D=4\times10^{10}$ tokens of documentation and public Q&A. Estimate training compute using $C\approx6PD$. Give the result in units of $10^{18}$ FLOPs.'
     answer: 120
     tolerance:
-      abs: 0.01
+      abs: 0
     common_wrong:
       - answer: 40
         category: misunderstood_definition
@@ -587,9 +587,9 @@ exercises:
         min: 2
         max: 4
         step: 1
-    answer_expr: L0 * 0.9^k
+    answer_expr: round(L0 * 0.9^k, 2)
     tolerance:
-      abs: 0.005000000001
+      abs: 0
     common_wrong:
       - answer_expr: L0 * 0.9
         category: misapplied_technique
@@ -612,7 +612,7 @@ exercises:
         step: 1
     answer_expr: 20 * a
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
       - answer_expr: a / 20
         category: math_error
@@ -624,7 +624,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: Loss is plotted against compute on axes where each tick along the bottom is ten times the one before, and multiplying the loss by a fixed factor always moves the same distance up the side. The points form a straight line going down. What does that tell us?
+    prompt: Loss is plotted against compute on axes where each tick along the bottom is ten times the one before, and multiplying the loss by a fixed factor always moves the same distance along the loss axis. The points form a straight line going down. What does that tell us?
     options:
       - id: a
         text: Each tenfold increase in compute multiplies the loss by the same factor.
@@ -663,7 +663,7 @@ exercises:
         step: 1
     answer_expr: a
     tolerance:
-      abs: 0.01
+      abs: 0
     common_wrong:
       - answer_expr: a * sqrt(20)
         category: math_error
@@ -794,9 +794,9 @@ exercises:
         text: Refuse, because it was never told it is allowed to answer questions.
         correct: false
         category: incorrect_reasoning
-        feedback: A base model has no instructions to follow or refuse. It continues the text as it was trained to.
+        feedback: The pretraining objective rewards plausible continuations. It does not require refusal.
       - id: b
-        text: Continue the text the way similar text continues online, perhaps with more questions.
+        text: Predict what would follow similar text in its training data, such as an answer or another question.
         correct: true
         feedback: It learned to predict continuations. That could mean writing an answer, another question or text in another format, depending on the prompt and model.
       - id: c
@@ -808,7 +808,7 @@ exercises:
         text: Always give a short, polite, correct answer, like an assistant.
         correct: false
         category: misunderstood_definition
-        feedback: Answering like an assistant comes from post-training. A base model only continues text.
+        feedback: Answering like an assistant comes from post-training. A base model can also produce an answer when it fits the prompt.
     solution: Pretraining teaches a model to continue text, so a base model writes whatever usually follows text like this. Answering like an assistant is learned later, in post-training.
   - id: ptp-checkpoints
     dimension: conceptual
@@ -855,7 +855,7 @@ exercises:
         step: 1
     answer_expr: 400000 / 2^n
     tolerance:
-      rel: 0.001
+      abs: 0
     common_wrong:
       - answer_expr: 2400000 / 2^n
         category: math_error
@@ -891,7 +891,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: The model already knows the facts. More web text teaches it to continue text even better, which is the behaviour causing trouble.
-    solution: Knowledge comes mostly from pretraining, and the model has it. Answering instead of continuing the text is what post-training teaches, so that stage needs work.
+    solution: Knowledge comes mostly from pretraining, and the model has it. Post-training can make direct answers more reliable, so that stage is the one to work on.
   - id: ptp-test-leak
     dimension: conceptual
     type: mc
@@ -1018,9 +1018,9 @@ exercises:
     knowledge_point: "pt-training-data"
     difficulty: 2
     est_minutes: 0.5
-    prompt: "A pretraining window contains $T$ tokens and is trained on its own. How many next-token predictions does it supply? Write an expression."
+    prompt: "A window contains $T$ tokens. We score only targets inside it, with no extra start token or earlier context. How many targets can be scored? Write an expression."
     answer: "T-1"
-    variables: { "T": { "values": [4, 512, 2048] } }
+    variables: { "T": { "values": [1, 2, 3, 4, 511, 512, 2047, 2048] } }
     solution: "The first token has no preceding token. Each of the other $T-1$ tokens is a prediction target."
   - id: "pt-recall-compute-say"
     dimension: "conceptual"
@@ -1072,7 +1072,10 @@ exercises:
     prompt: "For a dense language model with $P$ parameters and $D$ training tokens, write the estimate of the forward and backward FLOPs from the main weight operations."
     answer: "6*P*D"
     variables:
-      { "P": { "values": [1000, 100000, 1000000] }, "D": { "values": [10000, 1000000, 10000000] } }
+      {
+        "P": { "values": [1000, 1001, 100000, 100001, 1000000] },
+        "D": { "values": [10000, 10001, 1000000, 1000001, 10000000] },
+      }
     solution: "Each parameter costs about six FLOPs per training token."
   - id: "pt-recall-scaling-say"
     dimension: "conceptual"
@@ -1123,7 +1126,7 @@ exercises:
     est_minutes: 0.5
     prompt: "A compute scaling law gives $90\\%$ of the previous loss at each tenfold increase in compute. If the starting loss is $L_0$, write the loss after $k$ tenfold increases. Type `L0` for the starting loss and use `^` for powers."
     answer: "L0*0.9^k"
-    variables: { "L0": [1, 8], "k": { "values": [1, 3, 6] } }
+    variables: { "L0": [1, 8], "k": { "values": [0, 1, 3, 6] } }
     solution: "$L=L_0\\times0.9^k$: multiply the starting loss by $0.9$ once per tenfold increase."
   - id: "pt-recall-pipeline-say"
     dimension: "conceptual"
@@ -1172,11 +1175,11 @@ exercises:
     knowledge_point: "pt-training-pipeline"
     difficulty: 2
     est_minutes: 0.5
-    prompt: "Pretraining and fine-tuning train the same model. They use $D_{\\text{pre}}$ and $D_{\\text{fine}}$ tokens, respectively. Write the ratio of estimated pretraining compute to estimated fine-tuning compute. Type `Dpre` and `Dfine`."
+    prompt: "Pretraining and fine-tuning both update all the weights of the same dense model. They use $D_{\\text{pre}}$ and $D_{\\text{fine}}$ tokens, respectively. Write the ratio of estimated pretraining compute to estimated fine-tuning compute. Type `Dpre` and `Dfine`."
     answer: "Dpre/Dfine"
     variables:
       {
         "Dpre": { "values": [100000, 500000, 1000000] },
-        "Dfine": { "values": [1000, 5000, 10000] },
+        "Dfine": { "values": [1000, 10000, 100000, 500000, 2000000] },
       }
     solution: "Each stage uses about $6P$ FLOPs per token. The common factor cancels when you divide the two estimates."
