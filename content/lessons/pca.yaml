@@ -15,7 +15,7 @@ where_this_fits: |
   Data tables are often wide. In a table of images, each column is one pixel's brightness. Neighbouring pixels tend to be bright or dark together, so the columns hold less information than their count suggests. PCA keeps the directions holding most of the variation, so we can compress the data or plot it in two dimensions. It needs no answer column, such as a label to predict, so it is unsupervised.
 knowledge_points:
   - id: pca-centre-covariance
-    key_prereqs: [descriptive-statistics, matrices, dot-product]
+    key_prereqs: [covariance, descriptive-statistics, matrices]
     title: "Measure how data columns vary together"
 
     tldr: |

@@ -170,13 +170,8 @@ concepts:
     est_minutes: 20
     goal_weight: 3
     dimensions: [conceptual, transfer]
-    prereqs: [{ id: overfitting }]
-    encompassings:
-      [
-        { id: overfitting, weight: 0 },
-        { id: loss-functions, weight: 0.06 },
-        { id: train-test-split, weight: 0.24 },
-      ]
+    prereqs: [{ id: train-test-split }, { id: overfitting, strength: soft }]
+    encompassings: [{ id: loss-functions, weight: 0.06 }, { id: train-test-split, weight: 0.24 }]
     objectives:
       - { text: "Explain i.i.d. assumptions and when they break", dimension: conceptual }
     status: authored
@@ -294,7 +289,12 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math, transfer]
     prereqs: [{ id: overfitting }, { id: descriptive-statistics }]
-    encompassings: [{ id: overfitting, weight: 0.05 }, { id: descriptive-statistics, weight: 0.07 }]
+    encompassings:
+      [
+        { id: overfitting, weight: 0.05 },
+        { id: descriptive-statistics, weight: 0.07 },
+        { id: loss-functions, weight: 0.02 },
+      ]
     objectives:
       [
         {
@@ -424,13 +424,8 @@ concepts:
     est_minutes: 30
     goal_weight: 2
     dimensions: [conceptual, math]
-    prereqs: [{ id: logistic-regression }, { id: convex-optimization }]
-    encompassings:
-      [
-        { id: logistic-regression, weight: 0.05 },
-        { id: convex-optimization, weight: 0 },
-        { id: vectors, weight: 0.04 },
-      ]
+    prereqs: [{ id: logistic-regression }, { id: convex-optimization, strength: soft }]
+    encompassings: [{ id: logistic-regression, weight: 0.05 }, { id: vectors, weight: 0.04 }]
     objectives:
       [
         {
@@ -454,10 +449,9 @@ concepts:
     est_minutes: 25
     goal_weight: 2
     dimensions: [conceptual, math]
-    prereqs: [{ id: svm }]
+    prereqs: [{ id: matrices }, { id: svm, strength: soft }]
     encompassings:
       [
-        { id: svm, weight: 0 },
         { id: dot-product, weight: 0.13 },
         { id: vectors, weight: 0.08 },
         { id: matrices, weight: 0.07 },
@@ -537,7 +531,7 @@ concepts:
     encompassings:
       [
         { id: eigen-svd, weight: 0.03 },
-        { id: covariance, weight: 0 },
+        { id: covariance, weight: 0.05 },
         { id: descriptive-statistics, weight: 0.04 },
         { id: matrices, weight: 0.04 },
         { id: dot-product, weight: 0.08 },
@@ -561,7 +555,7 @@ concepts:
       ]
     encompassings:
       [
-        { id: k-means, weight: 0 },
+        { id: k-means, weight: 0.01 },
         { id: gaussian-distribution, weight: 0.06 },
         { id: maximum-likelihood, weight: 0.05 },
         { id: bayes-rule, weight: 0.20 },

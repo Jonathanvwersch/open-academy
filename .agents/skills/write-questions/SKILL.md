@@ -119,7 +119,7 @@ Write at least one multistep problem per unit, after the unit's topics have ques
 4. For each MC question, confirm exactly one option is correct and each wrong one has its own feedback. Verify the reasoning in the keyed option and the feedback as well as their conclusions. Try to defend each distractor under the exact wording of the prompt. If the task asks how to compare two values, a constant shift or another order-preserving transformation may make a distractor equally correct.
 5. Check the step's mix: at least five questions, difficulties 1 to 3, and at least two angles per idea (§3), plus three recall questions (§6).
 6. Run `pnpm content:check`, `pnpm exec vitest run apps/api/tests/content/` and `pnpm check`.
-7. Once the topic's questions are done, follow `../set-weights/SKILL.md` to work out its encompassing weights and have a separate agent check them before you record them.
+7. Once the topic's questions are done, follow `../set-weights/SKILL.md` to work out its encompassing weights and have a separate agent check them before you record them. When a question adds or removes a required earlier procedure, recheck the step's `key_prereqs` and the topic's hard links too. Review recognition of a term separately from applying the skill to get an answer.
 8. Check each dimension's review pool has at least five questions (§7).
 
 ## 12. Reviewing existing questions

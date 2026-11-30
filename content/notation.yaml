@@ -79,6 +79,7 @@ terms:
       - derivatives
       - gaussian-distribution
       - common-distributions
+      - kernels
   - id: ln
     label: ln
     match:
@@ -86,6 +87,7 @@ terms:
     introduced_by:
       - derivatives
       - bandits
+      - kernels
   - id: partial
     label: ∂ partial derivative
     match:
@@ -1762,6 +1764,7 @@ terms:
       - \bsupport vectors?\b(?! machines?)
     introduced_by:
       - svm
+      - kernels
   - id: svm-margin-rules
     label: hard-margin and soft-margin SVMs
     match:

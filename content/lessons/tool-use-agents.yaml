@@ -15,7 +15,7 @@ where_this_fits: |
 knowledge_points:
   - id: tool-use-choose-call
     title: Choose a tool and its inputs
-    key_prereqs: [sft]
+    key_prereqs: [sft, prompting]
     tldr: |
       - A tool is a function the application makes available to the model.
       - The model can ask the application to run a tool by naming it and giving its inputs.
