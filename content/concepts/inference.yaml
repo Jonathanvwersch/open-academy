@@ -112,13 +112,14 @@ concepts:
       est_minutes: 30,
       goal_weight: 2,
       dimensions: [conceptual, implementation, transfer],
-      prereqs: [{ id: inference-metrics }, { id: classification-softmax }],
+      prereqs: [{ id: inference-metrics }, { id: classification-softmax }, { id: prefill-decode }],
       encompassings:
         [
           { id: inference-metrics, weight: 0.02 },
           { id: classification-softmax, weight: 0.07 },
           { id: mlp-forward-pass, weight: 0.01 },
           { id: information-theory, weight: 0.01 },
+          { id: prefill-decode, weight: 0.06 },
         ],
       objectives:
         [
@@ -347,12 +348,12 @@ concepts:
       est_minutes: 30,
       goal_weight: 2,
       dimensions: [conceptual, transfer],
-      prereqs: [{ id: kv-cache }, { id: inference-metrics }, { id: mixture-of-experts }],
+      prereqs:
+        [{ id: kv-cache }, { id: inference-metrics }, { id: mixture-of-experts, strength: soft }],
       encompassings:
         [
           { id: kv-cache, weight: 0.05 },
           { id: inference-metrics, weight: 0.09 },
-          { id: mixture-of-experts, weight: 0.01 },
           { id: arithmetic-intensity, weight: 0.11 },
           { id: gpu-inference-basics, weight: 0.08 },
           { id: matrices, weight: 0.02 },

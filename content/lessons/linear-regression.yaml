@@ -68,7 +68,7 @@ knowledge_points:
 
       The **prediction** $\hat y$ is what the model returns for the input vector $x$, also called the feature vector. Each **weight** multiplies its feature. The vector $w$ lists the weights in the same order as the features. The **bias** $b$ is the constant added once to their dot product.
 
-      For our house, $x=(100,2)$, $w=(3,10)$ and $b=50$. In supervised learning we saw how to compare settings by their loss. Later, we'll work out how a computer can find a better setting.
+      For our house, $x=(100,2)$, $w=(3,10)$ and $b=50$. We can compare settings by how far their predictions miss the known prices. Later, we'll work out how a computer can find a better setting.
 
       ### Why the bias is there
 

@@ -154,10 +154,9 @@ concepts:
       est_minutes: 35,
       goal_weight: 3,
       dimensions: [conceptual, math, implementation],
-      prereqs: [{ id: sft }, { id: policy-gradients }, { id: rlhf }],
+      prereqs: [{ id: policy-gradients }, { id: rlhf }, { id: sft, strength: soft }],
       encompassings:
         [
-          { id: sft, weight: 0.02 },
           { id: policy-gradients, weight: 0.06 },
           { id: rlhf, weight: 0.03 },
           { id: descriptive-statistics, weight: 0.07 },

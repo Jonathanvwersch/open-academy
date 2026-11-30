@@ -289,7 +289,7 @@ knowledge_points:
       - lsv-paging-smaller-cache
       - lsv-paging-other-model
   - id: lsv-parallel
-    key_prereqs: [gpu-inference-basics, mixture-of-experts, matrices]
+    key_prereqs: [gpu-inference-basics, matrices]
     title: "Spread the work over several GPUs"
 
     tldr: |
@@ -340,7 +340,7 @@ knowledge_points:
 
       ### Splitting the experts
 
-      In the mixture-of-experts lesson, we saw that every expert must be stored but each token uses only its top-k. **Expert parallelism** puts different experts on different GPUs. The server sends a token only to its chosen experts rather than splitting each expert's matrix across GPUs. Llama 3 8B has no experts, so picture a made-up mixture-of-experts model.
+      A mixture-of-experts layer holds several smaller networks called experts. A **router** selects a few experts for each token. **Expert parallelism** puts different experts on different GPUs and sends a token to its selected experts. Let's use a made-up mixture-of-experts model for this example.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 196" aria-label="Expert parallelism: 8 experts spread over 4 GPUs, two on each. GPU 1 has experts 1 and 2, GPU 2 has experts 3 and 4, GPU 3 has experts 5 and 6, GPU 4 has experts 7 and 8. A token whose router picks experts 3 and 6 is sent along orange arrows to GPU 2 and GPU 3, and their outputs come back to be combined">

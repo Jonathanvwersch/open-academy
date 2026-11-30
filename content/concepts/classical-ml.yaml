@@ -39,13 +39,8 @@ concepts:
     est_minutes: 30
     goal_weight: 3
     dimensions: [conceptual, math]
-    prereqs: [{ id: supervised-learning }, { id: dot-product }, { id: matrices }]
-    encompassings:
-      [
-        { id: supervised-learning, weight: 0.11 },
-        { id: dot-product, weight: 0.21 },
-        { id: matrices, weight: 0.11 },
-      ]
+    prereqs: [{ id: dot-product }, { id: matrices }, { id: supervised-learning, strength: soft }]
+    encompassings: [{ id: dot-product, weight: 0.21 }, { id: matrices, weight: 0.11 }]
     objectives:
       - { text: "Write the linear model in vector form", dimension: math }
       - { text: "Explain what each weight means", dimension: conceptual }
@@ -200,7 +195,13 @@ concepts:
     est_minutes: 30
     goal_weight: 2
     dimensions: [conceptual, math]
-    prereqs: [{ id: linear-regression }, { id: inverses-linear-systems }, { id: gradients }]
+    prereqs:
+      [
+        { id: linear-regression },
+        { id: inverses-linear-systems },
+        { id: gradients },
+        { id: supervised-learning },
+      ]
     encompassings:
       [
         { id: linear-regression, weight: 0.25 },
