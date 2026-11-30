@@ -58,7 +58,7 @@ exercises:
   - id: vecp-add-template
     dimension: math
     type: numeric
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     role: practice
     difficulty: 1
     target_seconds: 30
@@ -96,7 +96,7 @@ exercises:
   - id: vecp-entry
     dimension: math
     type: numeric
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     role: practice
     difficulty: 1
     target_seconds: 30
@@ -178,7 +178,7 @@ exercises:
   - id: vecp-missing-move
     dimension: math
     type: numeric
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     role: practice
     difficulty: 3
     est_minutes: 2
@@ -244,7 +244,7 @@ exercises:
   - id: vecp-scale-template
     dimension: math
     type: numeric
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     role: practice
     difficulty: 1
     target_seconds: 30
@@ -363,7 +363,7 @@ exercises:
   - id: vecp-subtract
     dimension: math
     type: numeric
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     role: practice
     difficulty: 2
     est_minutes: 2
@@ -373,7 +373,7 @@ exercises:
   - id: vecp-find-scalar
     dimension: math
     type: numeric
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     role: practice
     difficulty: 3
     est_minutes: 2
@@ -485,7 +485,7 @@ exercises:
   - id: vecp-norm-template
     dimension: math
     type: numeric
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     role: practice
     difficulty: 2
     est_minutes: 2
@@ -518,7 +518,7 @@ exercises:
   - id: vecp-distance
     dimension: math
     type: numeric
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     role: practice
     difficulty: 2
     est_minutes: 2
@@ -550,7 +550,7 @@ exercises:
   - id: vecp-zero-length
     dimension: math
     type: numeric
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     role: practice
     difficulty: 3
     est_minutes: 2
@@ -577,12 +577,12 @@ exercises:
     est_minutes: 1
     prompt: "A model has three weights stored as the vector $x=(3,4,12)$. What is the L2 length of $x$?"
     answer: 13
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 19,
           category: misunderstood_definition,
-          feedback: "Adding the distances gives a route along three directions, not the straight line. Square each distance, add, then take the square root.",
+          feedback: "Adding the three components gives the length of a route that moves along one axis at a time. For the straight line, square the components, add the squares and take the square root.",
         }
       - { answer: 169, category: math_error, feedback: "You forgot the square root." }
     solution: "$\\sqrt{9 + 16 + 144} = \\sqrt{169} = 13$."
@@ -595,12 +595,12 @@ exercises:
     est_minutes: 2
     prompt: "A model's three weights change by the update vector $v=(1,-2,2)$. What is the L2 length of this update?"
     answer: 3
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 1,
           category: misunderstood_definition,
-          feedback: "You summed the signed components. A norm squares them, so signs never cancel.",
+          feedback: "You summed the signed components. The L2 norm squares them before adding, so positive and negative entries cannot cancel.",
         }
       - {
           answer: 5,
@@ -619,7 +619,7 @@ exercises:
     est_minutes: 2
     prompt: "A search model stores two documents as vectors $(5,2)$ and $(2,6)$ of counts for the same two words. What is the Euclidean distance between these vectors?"
     answer: 5
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 7,

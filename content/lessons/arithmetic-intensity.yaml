@@ -28,7 +28,7 @@ knowledge_points:
 
       The assistant describes each token using a row of numbers, and matrix products update those rows. A tiny product lets us count every operation and transfer before tackling its large ones. Picture GPU memory as a store of numbers. The computing units read from that store, do arithmetic, and write results back. We'll multiply two $2\times2$ inputs to make a fresh $2\times2$ output.
 
-      Different storage formats use different amounts of space. We'll use a format called floating point, which can represent fractions. Our chosen format stores each number in 16 bits. Since a byte holds 8 bits, each number takes 2 bytes.
+      Different number formats use different amounts of space. We'll use a format called floating point, which can represent fractions. Our chosen format stores each number in 16 bits. Since a byte holds 8 bits, each number takes 2 bytes.
 
       The blue boxes show reads and the green box shows a write. Assume each input is read once and the output written once. The middle box contains computing units and small, fast storage for reusing read values. If needed values no longer fit there, they must be read again from GPU memory.
 
@@ -57,7 +57,7 @@ knowledge_points:
 
       $$D=b(mk+kn+mn).$$
 
-      $D$ counts bytes moved between GPU memory and its computing units. **Arithmetic intensity**, $I$, is the work done per byte moved:
+      $D$ counts bytes moved between GPU memory and its computing units. We call those transfers memory traffic. **Arithmetic intensity**, $I$, is the work done per byte moved:
 
       $$I=\frac{F}{D}.$$
 
@@ -97,7 +97,7 @@ knowledge_points:
 
       To predict time spent on the assistant's matrix products, first predict their arithmetic rate. Time is work divided by rate, so for fixed work, higher FLOP/s means less time. **Peak compute rate** is the GPU's greatest arithmetic rate for the storage format used. Different formats may have different rates. **Memory bandwidth** is the GPU's greatest transfer rate in bytes per second. We'll call each rate limit a ceiling.
 
-      To keep the arithmetic small, we'll use a toy device with peak 120 FLOP/s and bandwidth 20 bytes/s. The graph compares operations of different intensities on this device. Its horizontal axis is intensity, and its vertical axis is arithmetic rate. At intensity 3, each byte supports 3 FLOPs. Moving 20 bytes each second can therefore supply $3\times20=60$ FLOP/s. This gives the blue point. The rising blue line reaches the orange compute ceiling at intensity 6.
+      To keep the arithmetic small, we'll use a toy device with peak 120 FLOP/s and bandwidth 20 bytes/s. The graph compares operations of different intensities on this device. Its horizontal axis is intensity, and its vertical axis is arithmetic rate. At intensity 3, each byte supports 3 FLOPs. Moving 20 bytes each second can therefore supply $3\times20=60$ FLOP/s. This gives the blue point. The blue line shows where memory sets the lower limit. At intensity 6 it meets the orange line, where the arithmetic limit takes over.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" aria-label="Toy roofline: intensity on the horizontal axis, FLOP/s on the vertical axis. The memory ceiling rises from (0, 0) through (3, 60) to (6, 120). The compute ceiling stays at 120 from intensity 6 to 12." font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" fill="#171717">
@@ -157,9 +157,9 @@ knowledge_points:
     title: Reuse weights for more tokens
 
     tldr: |
-      - Many token rows can use the same weights, which only need reading from memory once.
+      - If many token rows share the same weights, they can share a single read from memory.
       - So each byte read now feeds more arithmetic.
-      - With enough rows, as in a long prompt, arithmetic speed becomes the limit instead of memory.
+      - With enough rows sharing a read, as in some long prompts, arithmetic can set the lower speed limit.
     explain: |
       ### Use each weight read for several rows
 
@@ -197,7 +197,7 @@ knowledge_points:
 
       ### Compare with the H100
 
-      Our dense count includes every matrix entry, even a zero. Here TB means $10^{12}$ bytes and TFLOP/s means $10^{12}$ FLOP/s. The H100 SXM's dedicated matrix units, called Tensor Cores, reach about 990 TFLOP/s for dense products in the 16-bit FP16 or BF16 formats. We'll round to 1,000 TFLOP/s. With a bandwidth of 3.35 TB/s, that gives about 300 FLOPs per byte. [NVIDIA H100 specifications](https://www.nvidia.com/en-us/data-center/h100/)
+      Dense matrix products count all entries, including zeros. Here TB means $10^{12}$ bytes and TFLOP/s means $10^{12}$ FLOP/s. The H100 SXM's dedicated matrix units, called Tensor Cores, reach about 990 TFLOP/s for dense products in the 16-bit FP16 or BF16 formats. We'll round to 1,000 TFLOP/s. With a bandwidth of 3.35 TB/s, that gives about 300 FLOPs per byte. [NVIDIA H100 specifications](https://www.nvidia.com/en-us/data-center/h100/)
 
       Substituting $d=4096$ into the exact formula gives:
 
@@ -235,7 +235,7 @@ knowledge_points:
 final: aip-explain-serving
 summary: |
   - Arithmetic intensity is $I=F/D$, the FLOPs done per byte moved to and from GPU memory. For $(m\times k)(k\times n)$, count $F=2mkn$ and, under one-read and one-write assumptions, $D=b(mk+kn+mn)$ bytes.
-  - The roofline rate is at most $\min(\text{peak FLOP/s},I\times\text{bandwidth})$. Below the GPU's ops:byte ratio an operation is memory-bound; above it the operation is compute-bound, and at equality both ceilings meet.
+  - The roofline rate is at most $\min(\text{peak FLOP/s},I\times\text{bandwidth})$. In the roofline model, below the GPU's ops:byte ratio an operation is memory-bound. Above that ratio it is compute-bound, and at equality both ceilings meet.
   - Sharing a weight read across more token rows raises intensity. This helps explain why small-batch decode products are often memory-bound and sufficiently large prefill products can become compute-bound. Actual speed also depends on extra traffic and how well the computing units are used.
 
   **Next:** The lesson *GPUs for inference* looks inside the GPU at the computing units and memory that set these limits.

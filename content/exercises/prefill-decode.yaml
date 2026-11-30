@@ -108,7 +108,7 @@ exercises:
     est_minutes: 1
     prompt: A request's first token arrives after 300 ms. Every later token arrives 40 ms after the preceding token. What is its steady output rate after the first token, in tokens/s?
     answer: 25
-    tolerance: { abs: 0.01 }
+    tolerance: { abs: 0 }
     solution: A 40 ms gap is 0.04 seconds. The steady rate is $1/0.04=25$ tokens/s; TTFT affects the initial wait.
   - id: pd-phases-mistake
     dimension: conceptual
@@ -228,9 +228,9 @@ exercises:
     params:
       a: { min: 2, max: 4, step: 1 }
     prompt: A two-token model gives A logit $\ln{{= a * a }}$ and B logit $0$. At temperature $\tau=2$, what is A's sampling probability? Give a decimal rounded to two places.
-    answer_expr: a / (a + 1)
-    tolerance: { abs: 0.005 }
-    solution: Halving the logits gives exponential weights {{= a }} and 1. A's probability is ${{= a }}/({{= a }}+1)$, which is $0.{{= round(100 * a / (a + 1)) }}$ to two decimal places.
+    answer_expr: round(a / (a + 1), 2)
+    tolerance: { abs: 0 }
+    solution: Halving the logits gives exponential weights {{= a }} and 1. A's probability is ${{= a }}/({{= a }}+1)$, which is ${{= round(a / (a + 1), 2) }}$ to two decimal places.
   - id: pd-temp-order
     dimension: conceptual
     type: mc
@@ -306,7 +306,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A story generator should sometimes explore less likely continuations. Its developer proposes raising a positive temperature while keeping the logits fixed. Which expectation is justified?
+    prompt: A story generator should sometimes explore less likely continuations. Its developer proposes raising a positive temperature while keeping its unequal logits fixed. Which expectation is justified?
     options:
       - {
           id: a,
@@ -337,7 +337,7 @@ exercises:
     options:
       - {
           id: a,
-          text: "It retains the k most probable tokens.",
+          text: "It retains the k most probable tokens, breaking any tie at the cutoff.",
           correct: true,
           feedback: "After keeping that count, it renormalises their probabilities and samples.",
         }
@@ -391,9 +391,9 @@ exercises:
     params:
       a: { min: 3, max: 5, step: 1 }
     prompt: "A model has four token probabilities: A has ${{= a }}/{{= a + 4 }}$, B has $2/{{= a + 4 }}$, C and D each have $1/{{= a + 4 }}$. With top-k and $k=2$, what is A's probability after filtering? Round to two decimal places."
-    answer_expr: a / (a + 2)
-    tolerance: { abs: 0.005 }
-    solution: A and B survive. Dividing A's probability by their combined probability gives ${{= a }}/({{= a }}+2)$, which is $0.{{= round(100 * a / (a + 2)) }}$ to two decimal places.
+    answer_expr: round(a / (a + 2), 2)
+    tolerance: { abs: 0 }
+    solution: A and B survive. Dividing A's probability by their combined probability gives ${{= a }}/({{= a }}+2)$, which is ${{= round(a / (a + 2), 2) }}$ to two decimal places.
   - id: pd-topk-mistake
     dimension: conceptual
     type: mc
@@ -535,9 +535,9 @@ exercises:
     params:
       a: { min: 3, max: 5, step: 1 }
     prompt: "A four-token model gives A, B, C, D probabilities ${{= a }}/10$, $3/10$, ${{= 6 - a }}/10$, $1/10$. Top-p uses $p=0.85$ and breaks ties by the order A, B, C, D. What is A's probability after filtering? Round to two decimal places."
-    answer_expr: a / 9
-    tolerance: { abs: 0.005 }
-    solution: The first two tokens fall short of 0.85; adding C reaches 0.9. A's new probability is ${{= a }}/9$, which is $0.{{= round(100 * a / 9) }}$ to two decimal places.
+    answer_expr: round(a / 9, 2)
+    tolerance: { abs: 0 }
+    solution: The first two tokens fall short of 0.85; adding C reaches 0.9. A's new probability is ${{= a }}/9$, which is ${{= round(a / 9, 2) }}$ to two decimal places.
   - id: pd-topp-boundary
     dimension: conceptual
     type: mc
@@ -693,7 +693,7 @@ exercises:
     knowledge_point: pd-request-phases
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A reply streams with steady inter-token latency $g$, measured in seconds. Write its streaming rate in tokens per second."
+    prompt: "A reply streams with a steady positive inter-token latency $g$, measured in seconds. Write its streaming rate in tokens per second."
     answer: "1/g"
     variables: { g: [0.01, 0.25] }
     solution: "One token arrives every $g$ seconds, so the streaming rate is $1/g$ tokens per second."
@@ -744,7 +744,7 @@ exercises:
     knowledge_point: pd-temperature
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A model has two vocabulary tokens with logits $z_1$ and $z_2$. Write the probability of token 1 at positive temperature $\\tau$. Type `z1`, `z2` and `tau`, and use `exp(...)` for powers of $e$."
+    prompt: "A model has two vocabulary tokens with finite logits $z_1$ and $z_2$. Write the probability of token 1 at positive temperature $\\tau$. Type `z1`, `z2` and `tau`, and use `exp(...)` for powers of $e$."
     answer: "exp(z1/tau)/(exp(z1/tau)+exp(z2/tau))"
     variables: { z1: [-2, 2], z2: [-2, 2], tau: [0.3, 3] }
     solution: "Divide both logits by $\\tau$, exponentiate, then divide token 1's weight by the sum: $\\frac{e^{z_1/\\tau}}{e^{z_1/\\tau}+e^{z_2/\\tau}}$."
@@ -829,7 +829,7 @@ exercises:
       - id: a
         text: "The two most probable tokens"
         correct: false
-        feedback: "The third token has positive probability, so the first two fall short of 0.8."
+        feedback: "The fourth token has positive probability, so the more probable third token does too. The first two fall short of 0.8."
       - id: b
         text: "The four most probable tokens"
         correct: false

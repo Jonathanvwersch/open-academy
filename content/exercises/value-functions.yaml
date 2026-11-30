@@ -12,7 +12,7 @@ exercises:
         text: The reward the agent gets on its very next step from state $s$.
         correct: false
         category: misunderstood_definition
-        feedback: The value counts every reward still to come, each shrunk by the discount, so it is more than the next reward.
+        feedback: The value includes the next reward in full and discounts any rewards after it.
       - id: b
         text: The expected discounted return from state $s$ when the agent follows policy $\pi$.
         correct: true
@@ -62,9 +62,10 @@ exercises:
       On a four-tile game level, a character can move left or right. Reaching tile 4 ends the episode and gives reward $+10$; every other step gives $-1$. Under any policy $\pi$, what is the state value $V^\pi(4)$ of tile 4?
     answer: 0
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
       - answer: 10
+        tolerance: { abs: 0.000001 }
         category: misunderstood_definition
         feedback: The $+10$ is paid on the step that reaches tile 4. Once the character is on tile 4 the episode is over, so no reward is left.
     solution: A value counts the rewards still to come. On tile 4 the episode has ended, so there are none, and $V^\pi(4)=0$.
@@ -80,14 +81,16 @@ exercises:
       g: { min: 0.5, max: 0.9, step: 0.1 }
     constraints:
       - abs(-1 - g + g^2 * R - 1) > 0.005
-    answer_expr: "-1 - g + g^2 * R"
+    answer_expr: "round(-1 - g + g^2 * R, 2)"
     tolerance:
-      abs: 0.005
+      abs: 0
     common_wrong:
       - answer_expr: "R - 2"
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: That adds the rewards without the discount. The second reward is multiplied by $\gamma$ and the third by $\gamma^2$.
       - answer_expr: "-g - g^2 + g^3 * R"
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: The first reward is not discounted. The factors are $1$, $\gamma$ and $\gamma^2$.
     solution: 'From tile 1 the rewards are $-1$, $-1$ and $+{{=R}}$, so $V^\pi(1)=-1+{{=g}}\times(-1)+{{=g^2}}\times{{=R}}={{=-1-g+g^2*R}}$.'
@@ -113,7 +116,7 @@ exercises:
         text: Tile 1 pays a different reward each time the character leaves it.
         correct: false
         category: incorrect_reasoning
-        feedback: Leaving tile 1 always pays $-1$. The difference comes from what the policy does in all the later steps.
+        feedback: Leaving tile 1 always pays $-1$. The difference comes from the paths the two policies take and the rewards they collect.
     solution: '"Always move right" reaches the $+10$, and "always move left" pays $-1$ forever. The value is the expected return under a policy, so it changes with the policy.'
   - id: vfp-discount-first-reward
     dimension: math
@@ -149,15 +152,18 @@ exercises:
       In a card game, an agent in state $s$ follows policy $\pi$. Half the time the episode gives reward $4$, then $10$, and ends. The other half it gives $4$, then $-2$, and ends. With discount factor $\gamma=0.5$, what is its state value $V^\pi(s)$?
     answer: 6
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
       - answer: 8
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: That averages the returns without the discount. The second reward is multiplied by $\gamma=0.5$.
       - answer: 4
+        tolerance: { abs: 0.000001 }
         category: misunderstood_definition
         feedback: That is only the next reward. The value counts the later reward too.
       - answer: 9
+        tolerance: { abs: 0.000001 }
         category: incorrect_reasoning
         feedback: That is the return of the better outcome only. The value averages both outcomes by their probabilities.
     solution: 'The two returns are $4+0.5\times10=9$ and $4+0.5\times(-2)=3$. Each happens half the time, so $V^\pi(s)=0.5\times9+0.5\times3=6$.'
@@ -226,14 +232,16 @@ exercises:
     constraints:
       - "r != 0"
       - "abs(r + 0.9 * v - v) > 0.005"
-    answer_expr: "r + 0.9 * v"
+    answer_expr: "round(r + 0.9 * v, 1)"
     tolerance:
-      abs: 0.005
+      abs: 0
     common_wrong:
       - answer_expr: "r + v"
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: "Count the immediate reward in full, then add the next state's value multiplied by $\\gamma=0.9$."
       - answer_expr: "0.9 * (r + v)"
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: The reward for this step counts in full. Only the next state's value is discounted.
     solution: '$Q^\pi(s,\text{collect})=r+\gamma V^\pi(s'')=({{=r}})+0.9\times{{=v}}={{=r+0.9*v}}$.'
@@ -248,17 +256,20 @@ exercises:
       p: { min: 0.6, max: 0.9, step: 0.1 }
       a: { min: 4, max: 10, step: 2 }
       b: { min: -4, max: 2, step: 2 }
-    answer_expr: "p * a + (1 - p) * b"
+    answer_expr: "round(p * a + (1 - p) * b, 1)"
     tolerance:
-      abs: 0.005
+      abs: 0
     common_wrong:
       - answer_expr: "a"
+        tolerance: { abs: 0.000001 }
         category: incorrect_reasoning
         feedback: That is the better action's value. The policy sometimes moves left, so the value is a weighted average.
       - answer_expr: "(a + b) / 2"
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: That weights both actions equally. Weight each by the chance that the policy picks it.
       - answer_expr: "p * b + (1 - p) * a"
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: The weights are swapped. Right has probability ${{=p}}$.
     solution: '$V^\pi(s)={{=p}}\times{{=a}}+{{=1-p}}\times({{=b}})={{=p*a+(1-p)*b}}$.'
@@ -320,9 +331,10 @@ exercises:
       In state $s$, a coding agent follows policy $\pi$. It runs tests with probability $0.5$, runs a style check with probability $0.3$ and waits with probability $0.2$. The action values are $Q^\pi(s,\text{test})=6$, $Q^\pi(s,\text{style check})=2$ and $Q^\pi(s,\text{wait})=-1$. What is the state value $V^\pi(s)$?
     answer: 3.4
     tolerance:
-      abs: 0.005
+      abs: 0
     common_wrong:
       - answer: 6
+        tolerance: { abs: 0.000001 }
         category: incorrect_reasoning
         feedback: That is the best action's value. The policy also runs style checks and waits, so weight every action by its probability.
       - answer: 2.3333
@@ -347,7 +359,7 @@ exercises:
       - id: b
         text: It is the average of the one-step reward plus the discounted next-state value.
         correct: true
-        feedback: 'That is $V^\pi(s)=E[r+\gamma V^\pi(s'')]$, averaged over the policy''s actions and the next-state and reward pairs for each action.'
+        feedback: 'That is $V^\pi(s)=E[r+\gamma V^\pi(s'')\mid s]$, averaged over the policy''s actions and the next-state and reward pairs for each action.'
       - id: c
         text: It is the reward of the best action plus the value of the next state.
         correct: false
@@ -358,7 +370,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: The value also includes the discounted value of where the agent goes next.
-    solution: '$V^\pi(s)=E[r+\gamma V^\pi(s'')]$ weights actions by their policy probabilities and next-state and reward pairs by their probabilities for each action.'
+    solution: '$V^\pi(s)=E[r+\gamma V^\pi(s'')\mid s]$ weights actions by their policy probabilities and next-state and reward pairs by their probabilities for each action.'
   - id: vfp-backup-self-explain
     lesson_only: true
     dimension: conceptual
@@ -396,14 +408,16 @@ exercises:
     constraints:
       - "abs(-1 + g * c - 1) > 0.005"
       - "abs(-1 + g * c - 2) > 0.005"
-    answer_expr: "-1 + g * c"
+    answer_expr: "round(-1 + g * c, 1)"
     tolerance:
-      abs: 0.005
+      abs: 0
     common_wrong:
       - answer_expr: "c - 1"
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: Tile 2's value comes one step later, so multiply it by $\gamma$.
       - answer_expr: "g * (c - 1)"
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: The reward for this step counts in full. Only tile 2's value is discounted.
     solution: 'One step pays $-1$, then the rest is worth $V^\pi(2)$ one step later: $V^\pi(1)=-1+{{=g}}\times{{=c}}={{=-1+g*c}}$.'
@@ -418,17 +432,20 @@ exercises:
       p: { min: 0.6, max: 0.9, step: 0.1 }
       a: { min: 0, max: 4, step: 2 }
       c: { min: 6, max: 10, step: 2 }
-    answer_expr: "p * (-1 + 0.9 * c) + (1 - p) * (-1 + 0.9 * a)"
+    answer_expr: "round(p * (-1 + 0.9 * c) + (1 - p) * (-1 + 0.9 * a), 2)"
     tolerance:
-      abs: 0.005
+      abs: 0
     common_wrong:
       - answer_expr: "p * (c - 1) + (1 - p) * (a - 1)"
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: "Count both moves with their policy probabilities. In each target, multiply the next tile's estimate by $\\gamma=0.9$."
       - answer_expr: "-1 + 0.9 * c"
+        tolerance: { abs: 0.000001 }
         category: incorrect_reasoning
         feedback: That only follows the move right. The policy moves left some of the time, so weight both moves.
       - answer_expr: "(1 - p) * (-1 + 0.9 * c) + p * (-1 + 0.9 * a)"
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: The weights are swapped. Right has probability ${{=p}}$.
     solution: 'Right gives $-1+0.9\times{{=c}}={{=-1+0.9*c}}$ and left gives $-1+0.9\times{{=a}}={{=-1+0.9*a}}$. So $V(2)\leftarrow{{=p}}\times{{=-1+0.9*c}}+{{=1-p}}\times({{=-1+0.9*a}})={{=p*(-1+0.9*c)+(1-p)*(-1+0.9*a)}}$.'
@@ -466,15 +483,18 @@ exercises:
       An agent always chooses right for its character on tile 3 of an ice-covered four-tile game level. With probability $0.8$ it reaches tile 4, gets $+10$ and ends the episode. Otherwise it stays on tile 3 and gets $-1$. The current state-value estimate is $V(3)=5$ and the discount factor is $\gamma=0.9$. What is the new estimate of $V(3)$ after one Bellman backup?
     answer: 8.7
     tolerance:
-      abs: 0.005
+      abs: 0
     common_wrong:
       - answer: 8.8
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: The estimate for the tile the character lands on comes one step later, so multiply it by $\gamma=0.9$.
       - answer: 10
+        tolerance: { abs: 0.000001 }
         category: incorrect_reasoning
         feedback: That ignores the chance that the move fails. Weight both landing tiles by their probabilities.
       - answer: 15.9
+        tolerance: { abs: 0.000001 }
         category: misunderstood_definition
         feedback: That treats tile 4 as worth $10$ after the $+10$ is paid. The episode ends there, so its value is $0$.
     solution: 'Success gives $10+0.9\times0=10$ and failure gives $-1+0.9\times5=3.5$. So $V(3)\leftarrow0.8\times10+0.2\times3.5=8+0.7=8.7$.'
@@ -512,12 +532,14 @@ exercises:
       A coding agent has a policy of submitting a patch from state $s$. With probability $0.6$ the patch passes the tests, earning $5$ and ending the episode. Otherwise the agent earns $0$ and returns to state $s$. The current state-value estimate is $V(s)=4$, and the discount factor is $\gamma=0.5$. What is the new estimate of $V(s)$ after one Bellman backup?
     answer: 3.8
     tolerance:
-      abs: 0.005
+      abs: 0
     common_wrong:
       - answer: 4.6
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: The estimate for the state after a failure comes one step later, so multiply it by $\gamma=0.5$.
       - answer: 3
+        tolerance: { abs: 0.000001 }
         category: incorrect_reasoning
         feedback: That only counts success. After a failure the coding agent can still try again, which is worth the discounted estimate.
     solution: 'Success gives $5+0.5\times0=5$ and failure gives $0+0.5\times4=2$. So $V(s)\leftarrow0.6\times5+0.4\times2=3+0.8=3.8$.'
@@ -537,7 +559,7 @@ exercises:
       - id: b
         text: The largest expected return that any policy can collect from state $s$.
         correct: true
-        feedback: 'That is the definition. It satisfies $V^*(s)=\max_a E[r+\gamma V^*(s'')]$.'
+        feedback: 'That is the definition. It satisfies $V^*(s)=\max_a E[r+\gamma V^*(s'')\mid s,a]$.'
       - id: c
         text: The largest reward that any single action can give in state $s$.
         correct: false
@@ -610,14 +632,16 @@ exercises:
       - "a != c"
       - "abs((-1 + 0.9 * max(a, c)) - a) > 0.005"
       - "abs((-1 + 0.9 * max(a, c)) - c) > 0.005"
-    answer_expr: "-1 + 0.9 * max(a, c)"
+    answer_expr: "round(-1 + 0.9 * max(a, c), 1)"
     tolerance:
-      abs: 0.005
+      abs: 0
     common_wrong:
       - answer_expr: "-1 + 0.9 * (a + c) / 2"
+        tolerance: { abs: 0.000001 }
         category: misapplied_technique
         feedback: That averages the two moves. The optimality backup keeps the better one.
       - answer_expr: "max(a, c) - 1"
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: The next tile's estimate comes one step later, so multiply it by $\gamma=0.9$.
     solution: 'Left gives $-1+0.9\times{{=a}}={{=-1+0.9*a}}$ and right gives $-1+0.9\times{{=c}}={{=-1+0.9*c}}$. The backup keeps the larger, ${{=-1+0.9*max(a,c)}}$.'
@@ -655,12 +679,14 @@ exercises:
       In a variant of the four-tile game level, entering the exit at tile 4 gives $+20$ and ends the episode. All other moves give $-1$. Moving left into the wall leaves the character on tile 1. The discount factor is $\gamma=0.9$, and the optimal state values are $V^*(1)=14.3$, $V^*(2)=17$ and $V^*(3)=20$. What is the optimal action value $Q^*(1,\text{left})$?
     answer: 11.87
     tolerance:
-      abs: 0.005
+      abs: 0
     common_wrong:
       - answer: 14.3
+        tolerance: { abs: 0.000001 }
         category: incorrect_reasoning
         feedback: That is the value of moving right, to tile 2. Moving left hits the wall and stays on tile 1.
       - answer: 13.3
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: Tile 1's value comes one step later, so multiply it by $\gamma=0.9$.
     solution: 'The wall keeps the character on tile 1, so $Q^*(1,\text{left})=-1+0.9\times V^*(1)=-1+0.9\times14.3=11.87$.'
@@ -698,15 +724,18 @@ exercises:
       A game character in state $s$ can exit now for reward $2$ and end the episode, or continue for reward $0$ and always reach state $s'$. The optimal state value of $s'$ is $V^*(s')=5$, and the discount factor is $\gamma=0.9$. What is the optimal state value $V^*(s)$?
     answer: 4.5
     tolerance:
-      abs: 0.005
+      abs: 0
     common_wrong:
       - answer: 2
+        tolerance: { abs: 0.000001 }
         category: incorrect_reasoning
         feedback: Exiting has the larger immediate reward, while continuing leads to a valuable state. Compare $r+\gamma V^*(s')$ for both.
       - answer: 5
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: The next state's value comes one step later, so multiply it by $\gamma=0.9$.
       - answer: 3.25
+        tolerance: { abs: 0.000001 }
         category: misapplied_technique
         feedback: That averages the two actions. The optimal value takes the better one.
     solution: 'Exiting is worth $2$ and continuing is worth $0+0.9\times5=4.5$. The optimal value takes the larger, so $V^*(s)=4.5$.'
@@ -843,7 +872,7 @@ exercises:
     est_minutes: 0.5
     prompt: "Action $a$ in state $s$ always gives reward $r$ and lands in state $s'$, whose value under policy $\\pi$ is $v$. With discount factor $\\gamma$, write $Q^\\pi(s,a)$. Type `gamma` for $\\gamma$."
     answer: "r + gamma*v"
-    variables: { r: [-5, 10], gamma: [0.1, 0.95], v: [-10, 10] }
+    variables: { r: [-5, 10], gamma: [0, 1], v: [-10, 10] }
     solution: "$Q^\\pi(s,a)=r+\\gamma V^\\pi(s')=r+\\gamma v$."
   - id: vf-recall-bellman-expectation-say
     dimension: conceptual
@@ -901,7 +930,7 @@ exercises:
     est_minutes: 0.5
     prompt: "A policy moves right with probability $p$ and left with probability $1-p$, and moves always work. Each move earns $-1$. Moving right lands in a state with estimate $x$, and moving left lands in a state with estimate $y$. With discount factor $\\gamma$, write the new estimate of this state's value under the policy. Type `gamma` for $\\gamma$."
     answer: "p*(-1 + gamma*x) + (1-p)*(-1 + gamma*y)"
-    variables: { p: [0.05, 0.95], gamma: [0.1, 0.95], x: [-10, 10], y: [-10, 10] }
+    variables: { p: [0, 1], gamma: [0, 1], x: [-12, 10], y: [-10, 12] }
     solution: "Average the one-step look-aheads with the policy's probabilities: $p(-1+\\gamma x)+(1-p)(-1+\\gamma y)$."
   - id: vf-recall-bellman-optimality-say
     dimension: conceptual
@@ -957,7 +986,7 @@ exercises:
     knowledge_point: vf-bellman-optimality
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Fill in the blank in the Bellman optimality equation: $V^*(s)=\\underline{\\quad\\quad}\\;E\\big[r+\\gamma V^*(s')\\big]$. Type the missing operation."
+    prompt: "Fill in the blank in the Bellman optimality equation: $V^*(s)=\\underline{\\quad\\quad}\\;E\\big[r+\\gamma V^*(s')\\mid s,a\\big]$. Type the missing operation."
     accept:
       [
         max,
@@ -970,4 +999,4 @@ exercises:
         take the largest over actions,
       ]
     regex: "^\\s*(?:(?:(?:the\\s+)?\\\\?max(?:imum)?(?:\\s*_\\s*(?:\\{\\s*a\\s*\\}|a)|\\s+(?:(?:over|across|of|among)\\s+)?(?:a|(?:all\\s+(?:the\\s+)?)?actions?))?|(?:take\\s+)?(?:the\\s+)?(?:largest|highest|greatest)(?:\\s+value)?(?:\\s+(?:over|across|among)\\s+(?:a|(?:all\\s+)?actions))?))\\s*$"
-    solution: "$V^*(s)=\\max_a E\\big[r+\\gamma V^*(s')\\big]$: the value of the best action."
+    solution: "$V^*(s)=\\max_a E\\big[r+\\gamma V^*(s')\\mid s,a\\big]$: the value of the best action."

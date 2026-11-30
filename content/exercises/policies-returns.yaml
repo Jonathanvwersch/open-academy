@@ -8,10 +8,11 @@ exercises:
     est_minutes: 2
     prompt: "An episode yields rewards $r_1 = 1$, $r_2 = 0$, $r_3 = 2$ and then ends. With discount $\\gamma = 0.9$, what is the discounted return $G_0$?"
     answer: 2.62
-    tolerance: { abs: 0.005 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 3,
+          tolerance: { abs: 0.000001 },
           category: misunderstood_definition,
           feedback: "That is the undiscounted sum. The weights on $r_1$, $r_2$ and $r_3$ are $1$, $\\gamma$ and $\\gamma^2$.",
         }
@@ -103,11 +104,12 @@ exercises:
     params:
       p: { min: 0.6, max: 0.9, step: 0.1 }
     prompt: 'In state $s$, only left and right are available. A policy has $\pi(\text{right}\mid s)={{= p}}$. What is $\pi(\text{left}\mid s)$? Give a probability between $0$ and $1$.'
-    answer_expr: 1 - p
-    tolerance: { abs: 0.000001 }
+    answer_expr: "round(1 - p, 1)"
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer_expr: p,
+          tolerance: { abs: 0.000001 },
           category: misunderstood_definition,
           feedback: The left probability is what remains after the right probability.,
         }
@@ -167,7 +169,7 @@ exercises:
     prompt: >-
       A deterministic policy $\pi$ chooses left on tile 3, written $\pi(3)=\text{left}$. If left and right are the only actions, what is the probability $\pi(\text{right}\mid3)$ of choosing right there?
     answer: 0
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: The rule always chooses left on tile 3, so the probability of right is $0$.
   - id: pr-policy-new
     dimension: conceptual
@@ -280,16 +282,18 @@ exercises:
       y: { min: 1, max: 2, step: 1 }
       z: { min: 6, max: 10, step: 2 }
     prompt: 'An episode gives $r_1={{= x}}$, $r_2={{= y}}$, $r_3={{= z}}$ and ends. With $\gamma=0.9$, find $G_0$. Round only at the end to two decimal places.'
-    answer_expr: x + 0.9*y + 0.81*z
-    tolerance: { abs: 0.005 }
+    answer_expr: "round(x + 0.9*y + 0.81*z, 2)"
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer_expr: x+y+z,
+          tolerance: { abs: 0.000001 },
           category: misunderstood_definition,
           feedback: This counts all rewards at full weight.,
         }
       - {
           answer_expr: 0.9*x+0.81*y+0.729*z,
+          tolerance: { abs: 0.000001 },
           category: math_error,
           feedback: The next reward gets weight one; you started discounting one reward too early.,
         }
@@ -303,7 +307,7 @@ exercises:
     prompt: >-
       An episode gives rewards $r_1=-2$, $r_2=-1$ and $r_3=8$ after its first three actions, then ends. With discount factor $\gamma=0.9$, what is the return $G_1$ just after the first action?
     answer: 6.2
-    tolerance: { abs: 0.005 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 3.58
         tolerance: { abs: 0.005 }
@@ -369,7 +373,7 @@ exercises:
     prompt: >-
       A message delivery service earns $0$, $-2$, then $8$ on three successive actions before its episode ends. With discount factor $\gamma=0.5$, what is its return before the first action?
     answer: 1
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: "The return is $0+0.5(-2)+0.5^2(8)=-1+2=1$."
   - id: pr-discount-basics
     dimension: conceptual
@@ -422,7 +426,7 @@ exercises:
         }
       - {
           id: c,
-          text: The weighted exit reward rises by more than the weighted penalty grows.,
+          text: The weighted exit reward rises by more than the second penalty increases in magnitude.,
           correct: true,
         }
     solution: The final gain's contribution rises from $2.5$ to $8.1$, while the second step's cost contribution changes only from $-0.5$ to $-0.9$.
@@ -453,16 +457,18 @@ exercises:
       g: { min: 0.5, max: 0.9, step: 0.4 }
       h: { min: 6, max: 10, step: 2 }
     prompt: 'A three-action episode earns rewards $0$, $0$, then ${{= h}}$ and ends. With $\gamma={{= g}}$, what is the return before the first action? Round only at the end to two decimal places.'
-    answer_expr: g^2*h
-    tolerance: { abs: 0.005 }
+    answer_expr: "round(g^2*h, 2)"
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer_expr: g*h,
+          tolerance: { abs: 0.000001 },
           category: math_error,
           feedback: The final reward is two delays after the next reward.,
         }
       - {
           answer_expr: g^3*h,
+          tolerance: { abs: 0.000001 },
           category: math_error,
           feedback: "The first reward has weight one, so the third has only two discount factors.",
         }
@@ -476,7 +482,7 @@ exercises:
     prompt: >-
       An episode earns rewards $r_1=-3$, $r_2=2$ and $r_3=9$ in that order and ends. What is the starting return $G_0$ when the discount factor is $\gamma=0$?
     answer: -3
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: With zero discount, only the next reward counts, so $G_0=r_1=-3$.
   - id: pr-discount-mistake
     dimension: conceptual
@@ -576,12 +582,14 @@ exercises:
     est_minutes: 1
     prompt: "A monitoring agent checks a service forever, earning $+2$ after each check. Its discount factor is $0.8$. What is its discounted return from the start?"
     answer: 10
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 5
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: "That sums the weights. Each reward is 2, so multiply the weight sum by 2."
       - answer: 2.5
+        tolerance: { abs: 0.000001 }
         category: misapplied_technique
         feedback: "The denominator is one minus the discount factor."
     solution: "The endless weights sum to $1/(1-0.8)=5$. Multiplying by the reward gives $2\\times5=10$."
@@ -594,7 +602,7 @@ exercises:
     prompt: >-
       A game offers an immediate $4$-point finish or a three-action route earning $-2$, $-1$, then $12$ before ending. With discount factor $\gamma=0.5$, by how many points does the immediate finish exceed the route in return?
     answer: 3.5
-    tolerance: { abs: 0.005 }
+    tolerance: { abs: 0 }
     solution: "The route scores $(-2)+0.5(-1)+0.25(12)=0.5$, so the immediate finish exceeds it by $4-0.5=3.5$."
   - id: pr-explain-trip
     dimension: conceptual
@@ -733,7 +741,7 @@ exercises:
     est_minutes: 0.5
     prompt: "An episode has three rewards still to come: $x$, then $y$, then $z$. Write the discounted return with discount factor $\\gamma$. Type `gamma` for $\\gamma$."
     answer: "x + gamma*y + gamma^2*z"
-    variables: { x: [-5, 5], y: [-5, 5], z: [-10, 10], gamma: [0.1, 0.95] }
+    variables: { x: [-5, 5], y: [-5, 5], z: [-10, 10], gamma: [0, 1] }
     solution: "The weights are $1,\\gamma,\\gamma^2$, so the return is $x+\\gamma y+\\gamma^2z$."
   - id: pr-recall-weight-delay-say
     dimension: conceptual
@@ -791,5 +799,5 @@ exercises:
     est_minutes: 0.5
     prompt: "A reward $r$ arrives on the third action from now. Write just that reward's contribution to the current return with discount factor $\\gamma$. Type `gamma` for $\\gamma$."
     answer: "gamma^2*r"
-    variables: { gamma: [0.05, 0.95], r: [-10, 10] }
+    variables: { gamma: [0, 1], r: [-10, 10] }
     solution: "The third reward arrives two steps after the next reward, so its contribution is $\\gamma^2r$."

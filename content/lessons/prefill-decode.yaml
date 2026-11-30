@@ -12,7 +12,7 @@ where_this_fits: |
 
   Prefill processes the prompt and supplies the probabilities for the first reply token once the prompt is complete. Ordinary decode extends the answer one token at a time. This split explains the initial wait and the later streaming rate. We can choose tokens by sampling from their probabilities and filter out unlikely choices before sampling.
 
-  We'll follow a chat assistant using the Llama 3 8B language model on one NVIDIA H100 SXM GPU, the processor running the model. Our examples use invented timings and token probabilities.
+  We'll follow a chat assistant as it answers a short prompt. The examples use invented timings and token probabilities.
 
   Time to first token (TTFT) is the wait from sending a request to its first output token. Inter-token latency (ITL) is the gap between consecutive output tokens. A steady ITL of 0.02 seconds gives 50 tokens/s.
 knowledge_points:
@@ -99,7 +99,7 @@ knowledge_points:
     explain: |
       ### Choosing from the scores
 
-      Prefill and each later decode pass supply scores for choosing a token. **Sampling**, drawing a token according to its probability, lets the assistant vary its wording across requests. Let's use a toy vocabulary, Yes and No, with scores $\ln4$ and $0$. The natural logarithm $\ln4$ is the number whose exponential is $4$. Scores before softmax are called **logits**. To turn them into probabilities, softmax computes weights, adds them, then divides:
+      Each prefill or decode prediction gives scores that softmax turns into probabilities. **Sampling** draws a token by those probabilities so the wording can vary. Let's use a toy vocabulary, Yes and No, with scores $\ln4$ and $0$. The natural logarithm $\ln4$ is the number whose exponential is $4$. Scores before softmax are called **logits**. To turn them into probabilities, softmax computes weights, adds them, then divides:
 
       $$
       \begin{aligned}
@@ -111,7 +111,7 @@ knowledge_points:
       \end{aligned}
       $$
 
-      **Temperature** is a positive number that divides the logits before softmax. A lower temperature concentrates probability on higher scores; a higher one spreads it more evenly. For example, No is drawn more often at higher temperatures. The blue bars show Yes's probability, rounded to two decimals.
+      **Temperature** is a positive number that divides the logits before softmax. For unequal logits, a lower temperature concentrates probability on higher scores and a higher one makes the distribution more even. For example, No is drawn more often at higher temperatures. The blue bars show Yes's probability, rounded to two decimals.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 230" aria-label="For Yes and No logits ln 4 and 0, the probability of Yes is about 0.94 at temperature 0.5, 0.80 at temperature 1, and 0.67 at temperature 2. Bar heights use the unrounded probabilities.">
@@ -134,7 +134,7 @@ knowledge_points:
 
       ### Random draws and greedy choices
 
-      Lay the probabilities along a strip from 0 to 1. Draw $u$ uniformly from $0\le u<1$ and choose the token covering that point. In code, add probabilities until the total first exceeds $u$. Below, at $\tau=2$, Yes covers two thirds and No covers the rest. The orange line marks $u=0.70$.
+      Lay the probabilities along a strip from 0 to 1. Draw a random point $u$ from $0\le u<1$ and choose the token covering it. Equal lengths have equal chances, so the strip gives each token its assigned probability. In code, add probabilities until the total first exceeds $u$. Below, at $\tau=2$, Yes covers two thirds and No covers the rest. The orange line marks $u=0.70$.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 165" aria-label="At temperature 2, Yes covers 0 to 2/3 and No covers 2/3 to 1. A draw of 0.70 falls in the interval for No.">
@@ -325,8 +325,8 @@ knowledge_points:
 
     tldr: |
       - Keeping a fixed number of tokens can keep too many unlikely ones or throw away good ones.
-      - Top-p instead keeps the most likely tokens until their probabilities add up to a chosen total.
-      - The token that crosses that total is kept too, then the kept probabilities are scaled to add up to one and we pick from them.
+      - Top-p keeps the most likely tokens until their probabilities reach or exceed a chosen total.
+      - We keep the last token added, scale the kept probabilities to add up to one, and draw from them.
     explain: |
       ### Letting the number kept change
 
@@ -391,7 +391,7 @@ knowledge_points:
 
       This complete Python example takes a nonempty list of positive probabilities summing to 1. As in top-k, tied probabilities keep their input order. We use `append` to add an index to `keep` before checking the threshold. Once the total reaches $p$, `break` exits the loop, leaving the crossing token included. The final loop repeats the worked draw $u=0.85$.
 
-      For this small list, we use `math.fsum` to sum the kept probabilities accurately at the boundary. Recomputing the sum at every step takes more work for long lists. A faster implementation can keep a running sum and recompute it only when rounding could affect the cutoff.
+      For this small list, `math.fsum` reduces addition error near the cutoff. Decimal probabilities can still be rounded when Python stores them, so a mathematical tie can compare as slightly above or below the threshold. Recomputing the sum each time also takes more work for long lists.
 
       ```python
       import math

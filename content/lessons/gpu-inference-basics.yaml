@@ -10,7 +10,7 @@ where_this_fits: |
 
   A GPU (graphics processing unit) is a chip with many arithmetic units working in parallel and its own memory for model weights.
 
-  We'll check whether the weights fit and how memory speed limits decoding for a chat assistant that runs the 8-billion-parameter model Llama 3 8B on one NVIDIA H100 SXM GPU. That tells us whether one GPU is enough and how quickly it can serve a reply.
+  We'll check whether the weights fit and how memory speed limits decoding for a chat assistant that runs the 8-billion-parameter model Llama 3 8B on one NVIDIA H100 SXM GPU. That lets us estimate weight storage and the best rate allowed by weight reads.
 
   Once a model fits, its arithmetic intensity tells us how much maths it does for each byte moved. The GPU's ops:byte ratio divides its peak operations per second by the number of bytes it can read per second. Below that ratio, reading data takes longer than the arithmetic.
 knowledge_points:
@@ -21,7 +21,7 @@ knowledge_points:
     tldr: |
       - Each weight is a number, and storing it takes a fixed number of bytes set by its format.
       - Multiplying the number of weights by the bytes per weight gives the memory the weights need.
-      - The GPU also needs room beyond the weights, so a model that only just fits can serve few conversations.
+      - The GPU also needs room for temporary results and conversation history.
     explain: |
       ### Bytes per number
 
@@ -34,17 +34,17 @@ knowledge_points:
       | FP8 and INT8 | 8 | 1 |
       | INT4 | 4 | 0.5 |
 
-      FP (floating-point) formats can represent fractions. BF16 and FP16 both use 2 bytes. BF16 covers a wider range, but can store fewer distinct values between 1 and 2. INT formats store whole numbers. INT4 stores two 4-bit integers in each byte. In quantization, a stored integer times a shared scale can approximate a fractional weight.
+      FP (floating-point) formats can represent fractions. BF16 and FP16 both use 2 bytes. BF16 covers a wider range, but can store fewer distinct values between 1 and 2. INT formats store whole numbers. Tightly packed INT4 stores two 4-bit integers in each byte. In quantization, we can approximate a fractional weight by multiplying its stored integer by a factor shared by a group of weights.
 
       ### Memory for the weights
 
-      If all weights use the same format, the space for the numbers themselves is the parameter count times the bytes per weight. This leaves out temporary outputs and each conversation's saved attention data.
+      For weights packed in one format, multiply the parameter count by the bytes per weight. This counts the stored numbers alone. A format can also store extra information, such as those shared factors.
 
       $$\text{weight memory}=N\times b,$$
 
       where $N$ is the number of parameters. We'll write GB for $10^9$ bytes throughout.
 
-      Our H100 has 80 GB of memory. The bars show Llama 3 8B's weight memory in three formats. They also show a bigger model with about 70 billion parameters at BF16 and INT8. The red line marks 80 GB.
+      Our H100 SXM has 80 GB of memory. We use 8 billion parameters as a rounded count for Llama 3 8B. The bars show the estimated weight memory in three formats. They also show a bigger model with about 70 billion parameters at BF16 and INT8. The red line marks 80 GB.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" aria-label="Bar chart of weight memory. A red dashed line marks the 80 GB capacity of the H100. An 8-billion-parameter model takes 32 GB at FP32, 16 GB at BF16 and 8 GB at INT8. All three bars are green because the weights fit. For a 70-billion-parameter model, the red BF16 bar reaches 140 GB and the green INT8 bar reaches 70 GB.">
@@ -81,7 +81,7 @@ knowledge_points:
 
       ### Room for more than the weights
 
-      Fitting the weights is not enough to serve a model. It also needs **working memory** for temporary layer outputs and for each conversation's attention history. The model saves keys and values, two lists of numbers per earlier token and key-value head in each layer. Several query heads can share the same saved pair. The next token reads those earlier pairs to attend to the conversation. The more memory the weights occupy, the less is left for conversation history.
+      Fitting the weights is not enough to serve a model. It also needs **working memory** for temporary layer outputs and for each conversation's attention history. The model saves the keys and values for earlier tokens so the next token can use them to attend to the conversation. The more memory the weights occupy, the less is left for conversation history.
     worked: |
       Let's work out how much memory Llama 3 8B's weights take at FP32, FP16 and INT8, and how much of the H100's 80 GB each one leaves.
 
@@ -97,7 +97,7 @@ knowledge_points:
       4. **Subtract each from the GPU's memory.** Whatever is left is room for everything else.
          $$80-32=48,\qquad 80-16=64,\qquad 80-8=72\text{ GB}.$$
 
-      All three fit on one H100, and each halving of the bytes per number leaves more room for serving conversations.
+      The weights fit in all three cases. Halving the bytes per weight makes more room for other data.
 
       The same formula can account for individual weight matrices. Try it on an example with 4,096 rows and columns. Multiply the row count by the column count, then by the bytes per weight.
 
@@ -140,7 +140,9 @@ knowledge_points:
 
       ### Three levels of memory
 
-      The picture shows the memory in layers, from big and slow at the bottom to small and fast on top.
+      **HBM** (high-bandwidth memory) is the GPU's main memory. The weights live in these 80 GB of chips beside the processor. The faster memory on the chip uses **SRAM** (static random-access memory). A megabyte (MB) is one thousandth of a gigabyte. The **L2 cache** keeps 50 MB of recent data that all SMs can read. Each SM has registers for numbers in use, an L1 cache that keeps copies automatically, and shared memory that a kernel manages.
+
+      Read the picture from the large main memory at the bottom up to the faster memory on the chip.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" aria-label="Three layers of memory on the H100. At the bottom, HBM, 80 GB, holds the weights, drawn in blue. A blue arrow labelled 3.35 TB per second carries data up to the L2 cache, 50 MB, shared by all SMs. A grey arrow carries it up to a row of SMs, 132 in all, each with Tensor Cores and about 0.5 MB of registers, shared memory and L1 cache. The L2 cache and the SMs are inside a dashed box labelled on the chip, SRAM">
@@ -165,8 +167,6 @@ knowledge_points:
       </g>
       </svg>
       ```
-
-      **HBM** (high-bandwidth memory) is the GPU's main memory. The weights live in these 80 GB of chips beside the processor. The on-chip **L2 cache** keeps 50 MB of recent data that all SMs can read. Inside each SM are registers for the numbers in use, an L1 cache that keeps copies automatically, and shared memory that a kernel manages explicitly. On-chip memory uses **SRAM** (static random-access memory). It is faster than HBM but holds only about a tenth of a gigabyte across the whole chip.
 
       ### Memory bandwidth
 
@@ -204,19 +204,19 @@ knowledge_points:
     title: "Find the top speed of decoding"
 
     tldr: |
-      - When weights are too large to cache, each generation step has to read them from main memory.
-      - For one conversation, that reading takes far longer than the arithmetic.
+      - When the weights exceed fast memory, a generation step can spend most of its time reading them from main memory.
+      - In our one-conversation estimate, a full weight read takes far longer than the arithmetic.
       - Several conversations can share each read, so total tokens per second grows until the arithmetic catches up.
     explain: |
       ### Decoding reads the weights
 
       During **decoding**, each model pass uses the previous token to predict the next. Compare decode's **arithmetic intensity** $I$ with the GPU's **ops:byte ratio**. The H100's ratio is $1{,}000\times10^{12}/(3.35\times10^{12})\approx300$ FLOPs per byte. When $I$ is below that ratio, memory sets the roofline ceiling.
 
-      A matrix with $k$ inputs and $n$ outputs uses about $2kn$ FLOPs per token. For this estimate, count one full read of the weights and about 2 FLOPs per parameter.
+      Multiplying one token row of length $k$ by a $k\times n$ weight matrix gives $n$ dot products of $k$ pairs each. That's $2kn$ FLOPs for $kn$ weights. Our estimate counts about 2 FLOPs per parameter and one full weight read.
 
       ### Reading time and maths time
 
-      For Llama 3 8B at BF16, reading the 16 GB of weights takes about 4.78 ms. Compare the arithmetic time and intensity:
+      Reading the model's 16 GB of BF16 weights takes at least about 4.78 ms. Compare the arithmetic time and intensity:
 
       $$
       \begin{aligned}
@@ -228,15 +228,15 @@ knowledge_points:
 
       The GPU can compute on one block of weights while the next block loads. In our ideal estimate, the two tasks overlap fully and run at their peak rates, so the slower one sets the shortest step time. Decode's 1 FLOP per byte is far below the GPU's ops:byte ratio of about 300.
 
-      One token every 4.78 ms is about 209 tokens/s. So the top decode speed for one conversation is
+      One token every 4.78 ms is about 209 tokens/s. With one full weight read per token, the weight-read ceiling for one conversation is
 
       $$\text{tokens/s}\le\frac{\text{memory bandwidth}}{\text{weight bytes}}=\frac{3.35\times10^{12}}{16\times10^9}\approx209.$$
 
-      To raise it, we need more memory bandwidth or fewer bytes of weights. At INT8 the ceiling doubles to about 419 tokens/s, but rounding the weights to fewer values can affect model quality.
+      To raise it, we need more memory bandwidth or fewer bytes of weights. With INT8 weights the weight-read ceiling doubles to about 419 tokens/s if bandwidth stays the same and we ignore scales. Weight rounding can affect model quality.
 
       ### Sharing one read across a batch
 
-      With a batch of $B$ conversations, we stack their token vectors into a $(B\times k)$ matrix and multiply it by each weight matrix. Each weight is read once and used $B$ times. The reading stays at 4.78 ms. Sharing it changes the work and intensity:
+      With a batch of $B$ conversations, we stack their token vectors into a $(B\times k)$ matrix and multiply it by each weight matrix. In this estimate, we read each weight once and use it $B$ times. The full read still takes 4.78 ms at peak bandwidth. Sharing it changes the work and intensity:
 
       $$
       \begin{aligned}
@@ -275,7 +275,7 @@ knowledge_points:
 
       ### Limits of the decode estimate
 
-      These ceilings are for a full weight read at peak rates. An actual pass may reuse some cached weights or read only part of a matrix. It also reads the conversation's saved keys and values and pays the cost of starting kernels, so measure the actual serving rate.
+      This estimate uses peak rates and counts one full weight read. A pass may reuse cached weights or read only part of a matrix. Starting kernels and reading saved keys and values take time too. Measure the actual serving rate.
     worked: |
       Let's work out how fast Llama 3 8B at BF16 decodes on an H100 when 8 conversations decode together. We'll count only the weights as memory traffic, and use 3.35 TB/s and 1,000 TFLOP/s.
 
@@ -291,7 +291,7 @@ knowledge_points:
       4. **Count the tokens per second.** Each step makes a token for each of the 8 conversations. Multiply the step rate by 8, using the unrounded read time.
          $$\frac{8\times3.35\times10^{12}}{16\times10^9}=1675\text{ tokens/s}.$$
 
-      Each conversation still gets about 209 tokens/s, the same as decoding alone, but the GPU now makes 8 times as many tokens in total, because the maths is still far quicker than the reading.
+      The ceiling stays at about 209 tokens/s per conversation. The batch raises the total ceiling eightfold because reading is still slower than the maths.
     problems:
       - gib-decode-bound-basics
       - gibp-floor-self-explain
@@ -304,7 +304,7 @@ knowledge_points:
       - gibp-robot-decode
 final: gib-explain-gpu
 summary: |
-  - A model's weights take its number of parameters times the bytes per number, $N\times b$: 4 bytes at FP32, 2 at FP16 and BF16, 1 at INT8 and 0.5 at INT4. Llama 3 8B needs 32, 16 and 8 GB at FP32, FP16 and INT8.
+  - A model's weights take its number of parameters times the bytes per number, $N\times b$: 4 bytes at FP32, 2 at FP16 and BF16, 1 at INT8 and 0.5 at INT4. At 8 billion parameters the weights alone take about 32, 16 and 8 GB at FP32, FP16 and INT8.
   - In our one-GPU setup, weights fit in the GPU's main memory, HBM (80 GB on the H100 SXM), with room left for each conversation's working memory.
   - The chip's fast SRAM holds only about a tenth of a gigabyte. Most weights must be read from HBM at up to its memory bandwidth, about 3.35 TB/s on the H100 SXM.
   - With one full weight read per token and about 2 FLOPs per parameter, memory sets a speed ceiling of about 209 tokens/s for one conversation using Llama 3 8B at BF16. Sharing the read across a batch of $B$ can raise total throughput about $B$ times until the maths takes longer.

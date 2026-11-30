@@ -66,7 +66,7 @@ exercises:
     prompt: How many bytes per number does tightly packed INT4 use?
     answer: 0.5
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
       - answer: 4
         category: misunderstood_definition
@@ -86,7 +86,7 @@ exercises:
       n: { min: 1, max: 15, step: 1 }
     answer_expr: "2 * n"
     tolerance:
-      abs: 0.01
+      abs: 0
     common_wrong:
       - answer_expr: "16 * n"
         category: math_error
@@ -104,12 +104,12 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A language model has {{= n }} billion parameters stored in INT4. How many GB do its weights take, where 1 GB is $10^9$ bytes?"
+    prompt: "A language model has {{= n }} billion parameters stored in tightly packed INT4. How many GB do its weights take, where 1 GB is $10^9$ bytes?"
     params:
       n: { min: 2, max: 40, step: 2 }
     answer_expr: "n / 2"
     tolerance:
-      abs: 0.01
+      abs: 0
     common_wrong:
       - answer_expr: "4 * n"
         category: math_error
@@ -183,13 +183,13 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A GPU has 48 GB of memory, where 1 GB is $10^9$ bytes. A model with {{= n }} billion parameters is loaded onto it in BF16. How many GB of memory are left for everything else?"
+    prompt: "A GPU has 48 GB of memory, where 1 GB is $10^9$ bytes. A model with {{= n }} billion parameters is loaded onto it in BF16. Count only the weight values themselves. How many GB of memory are left for everything else?"
     params:
       n: { min: 2, max: 20, step: 2 }
     constraints: ["n != 12", "n != 8", "n != 16"]
     answer_expr: "48 - 2 * n"
     tolerance:
-      abs: 0.01
+      abs: 0
     common_wrong:
       - answer_expr: "48 - n"
         category: misunderstood_definition
@@ -207,10 +207,10 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: A laptop running a local autocomplete model has 8 GB of memory, where 1 GB is $10^9$ bytes, and its other software already uses 3 GB. The autocomplete model stores its weights in FP16 and may use all the memory that's left. What is the largest number of parameters the model can have, in billions?
+    prompt: A laptop running a local autocomplete model has 8 GB of memory, where 1 GB is $10^9$ bytes, and its other software already uses 3 GB. The autocomplete model stores its weights in FP16. For this estimate, give the weights all the remaining room. What is the largest number of parameters the model can have, in billions?
     answer: 2.5
     tolerance:
-      abs: 0.01
+      abs: 0
     common_wrong:
       - answer: 4
         category: incorrect_reasoning
@@ -267,7 +267,7 @@ exercises:
         text: HBM is faster than SRAM, so the SMs prefer to read weights from it.
         correct: false
         category: misunderstood_definition
-        feedback: SRAM on the chip is much faster than HBM. The weights stay in HBM because they don't fit in SRAM.
+        feedback: SRAM on the chip is much faster than HBM. The weights stay in HBM because the full set is too large to fit on the chip.
       - id: c
         text: The weights change after every token, so stored copies go out of date.
         correct: false
@@ -320,7 +320,7 @@ exercises:
     constraints: ["mod(g, bw) == 0", "g != bw * bw"]
     answer_expr: "g / bw"
     tolerance:
-      abs: 0.01
+      abs: 0
     common_wrong:
       - answer_expr: "g * bw"
         category: math_error
@@ -425,7 +425,7 @@ exercises:
     prompt: A laptop runs a small language model whose weights take 4 GB. Its memory bandwidth is 100 GB/s. At least how many milliseconds does it take to read all the weights once?
     answer: 40
     tolerance:
-      abs: 0.1
+      abs: 0
     common_wrong:
       - answer: 0.04
         category: math_error
@@ -527,7 +527,7 @@ exercises:
     constraints: ["mod(1000 * bw, g) == 0", "bw != g"]
     answer_expr: "1000 * bw / g"
     tolerance:
-      abs: 0.5
+      abs: 0
     common_wrong:
       - answer_expr: "g / bw"
         category: math_error
@@ -565,7 +565,7 @@ exercises:
       b: { min: 2, max: 32, step: 2 }
     answer_expr: "round(b * 3350 / 16)"
     tolerance:
-      abs: 0.5
+      abs: 0
     common_wrong:
       - answer_expr: "3350 / 16"
         category: incorrect_reasoning
@@ -613,7 +613,7 @@ exercises:
       r: { min: 200, max: 600, step: 40 }
     answer_expr: "r / 2"
     tolerance:
-      abs: 0.01
+      abs: 0
     common_wrong:
       - answer_expr: "r"
         category: misapplied_technique
@@ -631,7 +631,7 @@ exercises:
     prompt: A local GPU with 200 GB/s of memory bandwidth runs a chat model with 1 billion FP16 parameters. For one chat session, each output token requires one full read of the weights. Ignoring other traffic and compute, what is the maximum rate in tokens per second?
     answer: 100
     tolerance:
-      abs: 0.5
+      abs: 0
     common_wrong:
       - answer: 200
         category: misunderstood_definition
@@ -665,7 +665,7 @@ exercises:
         weight: 1
         required: false
       - id: batch-or-precision
-        criterion: Mention that fewer bytes per number, or decoding a batch of conversations that share each read, raises the tokens per second.
+        criterion: Mention that fewer bytes per number or batching conversations that share each read can raise throughput while weight reads set the ceiling.
         weight: 1
         required: false
     exemplar: "Multiply the number of parameters by the bytes per value. Eight billion weights at FP16 take 16 GB. Check that the GPU holds that plus space for layer results and information about earlier tokens. A full read moves all 16 GB from main memory, and each weight supports roughly 2 FLOPs. With bandwidth of 3.35 TB/s, the read takes at least 4.78 ms, giving a ceiling of about 209 tokens per second."
@@ -717,7 +717,7 @@ exercises:
     knowledge_point: gib-model-memory
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A model stores $N$ weights in a format with $k$ bits per number. Write the memory taken up by the weights in bytes."
+    prompt: "A model stores $N$ weights at $k$ bits per number. How many bytes do the packed weight values occupy? Assume the total number of bits is a multiple of 8."
     answer: "N*k/8"
     variables: { "N": { "values": [1000, 10000, 100000] }, "k": { "values": [4, 8, 16, 32] } }
     solution: "A byte is 8 bits, so each weight takes $k/8$ bytes and the weights take $Nk/8$ bytes."
@@ -751,7 +751,7 @@ exercises:
       - id: a
         text: "One SM's shared memory"
         correct: false
-        feedback: "Shared memory is shared by the calculators inside one SM, and other SMs can't reach it."
+        feedback: "One SM's shared memory supports local work. The L2 cache is shared across the entire chip."
       - id: b
         text: "The L2 cache"
         correct: true

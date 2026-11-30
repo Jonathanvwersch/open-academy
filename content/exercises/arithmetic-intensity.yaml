@@ -55,7 +55,7 @@ exercises:
       n: { min: 2, max: 4 }
     prompt: 'A ${{=m}}\times{{=k}}$ matrix multiplies a ${{=k}}\times{{=n}}$ matrix. How many FLOPs does the product take under the convention that each multiply-add counts as 2 FLOPs?'
     answer_expr: 2*m*k*n
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: m*k*n
         category: misunderstood_definition
@@ -69,7 +69,7 @@ exercises:
     est_minutes: 2
     prompt: 'A $2\times3$ input multiplies a $3\times4$ weight matrix to produce a fresh output. Every number occupies 2 bytes. Each input is read once from GPU memory, and the output is written once. How many bytes move in total?'
     answer: 52
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 36
         category: incomplete_explanation
@@ -88,7 +88,7 @@ exercises:
       m: { min: 2, max: 6 }
     prompt: 'A ${{=m}}\times4$ matrix multiplies a $4\times4$ matrix. Numbers occupy 2 bytes. Read each input once and write the fresh output once. Find the arithmetic intensity in FLOPs per byte, rounded to two decimal places.'
     answer_expr: round(2*m/(m+2), 2)
-    tolerance: { abs: 0.005 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: round(4*m/(m+4), 2)
         category: misunderstood_definition
@@ -147,7 +147,7 @@ exercises:
     est_minutes: 3
     prompt: 'An image-processing model multiplies a $4\times8$ input by an $8\times4$ weight matrix. Each number occupies 2 bytes. Each input is read once from GPU memory and the fresh output is written once. Find the arithmetic intensity in FLOPs per byte, rounded to two decimal places.'
     answer: 1.6
-    tolerance: { abs: 0.005 }
+    tolerance: { abs: 0 }
     solution: 'The work is $2\times4\times8\times4=256$ FLOPs, and traffic is $2(32+32+16)=160$ bytes. Intensity is $256/160=1.6$ FLOPs per byte.'
   - id: aip-roofline-basics
     dimension: conceptual
@@ -203,7 +203,7 @@ exercises:
       w: { min: 10, max: 30, step: 10 }
     prompt: "A toy GPU has peak compute rate {{=p}} FLOP/s and memory bandwidth {{=w}} bytes/s. What is its ops:byte ratio, in FLOPs per byte?"
     answer_expr: p/w
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: "Divide peak arithmetic rate by bandwidth: ${{=p}}/{{=w}}={{=p/w}}$ FLOPs per byte."
   - id: aip-memory-rate-template
     dimension: math
@@ -216,7 +216,7 @@ exercises:
       w: { min: 10, max: 20, step: 5 }
     prompt: "A toy device has a peak compute rate of 200 FLOP/s and a memory bandwidth of {{=w}} bytes/s. A workload has an arithmetic intensity of {{=i}} FLOPs per byte. What is the most work the roofline model allows in two seconds, in FLOPs?"
     answer_expr: 2 * min(200, i*w)
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: "2 * max(200, i*w)"
         category: misapplied_technique
@@ -230,7 +230,7 @@ exercises:
     est_minutes: 2
     prompt: A toy GPU peaks at 180 FLOP/s and has a memory bandwidth of 30 bytes/s. An operation does 540 FLOPs at an arithmetic intensity of 9 FLOPs per byte. What is the shortest time in seconds that the roofline model allows for this operation?
     answer: 3
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 2
         category: misapplied_technique
@@ -307,7 +307,7 @@ exercises:
     est_minutes: 2
     prompt: A matrix operation in a toy text classifier does 480 FLOPs and transfers 80 bytes. Its toy processor peaks at 300 FLOP/s and transfers up to 40 bytes/s. What is the operation's roofline ceiling in FLOP/s?
     answer: 240
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: 'Intensity is $480/80=6$ FLOPs per byte, so memory supports $6\times40=240$ FLOP/s. This is below 300 FLOP/s, making 240 FLOP/s the ceiling.'
   - id: aip-reuse-basics
     dimension: conceptual
@@ -362,7 +362,7 @@ exercises:
       m: { min: 4, max: 12, step: 4 }
     prompt: 'A group of {{=m}} token rows has input shape ${{=m}}\times64$ and multiplies a $64\times64$ weight matrix. Numbers occupy 2 bytes. Read both inputs once from GPU memory and write the fresh output once. Find intensity in FLOPs per byte to two decimal places.'
     answer_expr: round(64*m/(64+2*m), 2)
-    tolerance: { abs: 0.005 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: m
         category: misapplied_technique
@@ -374,7 +374,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A 512-row prefill product does 409.6 billion FLOPs and moves 1 GB. The GPU peaks at 900 TFLOP/s and 3 TB/s, with 1 TFLOP = $10^{12}$ FLOPs and 1 TB = $10^{12}$ bytes. Which ceiling limits this product in the roofline model?
+    prompt: A 512-row prefill product does 409.6 billion FLOPs and moves $10^9$ bytes. The GPU peaks at 900 TFLOP/s and 3 TB/s, with 1 TFLOP = $10^{12}$ FLOPs and 1 TB = $10^{12}$ bytes. Which ceiling limits this product in the roofline model?
     options:
       - id: a
         text: Memory bandwidth sets the lower ceiling.
@@ -395,12 +395,12 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A server changes from decoding one sequence to decoding 64 sequences together. Each sequence contributes one new token row per iteration, and the product shares one read of the weights across rows. Number format and matrix width stay fixed. What happens to this product's arithmetic intensity?
+    prompt: A server changes from decoding one sequence to decoding 64 sequences together. Each sequence contributes one token row per iteration. The product reads its inputs once and writes its output once. Number format and matrix width stay fixed. What happens to this product's arithmetic intensity?
     options:
       - id: a
         text: It rises because more rows share the weight traffic.
         correct: true
-        feedback: The same weight read supports 64 rows of arithmetic.
+        feedback: The same weight read supports 64 rows of arithmetic, so weight bytes make up less of the traffic per row.
       - id: b
         text: It falls because the weights grow with the number of sequences.
         correct: false
@@ -468,7 +468,7 @@ exercises:
       and the fresh output is written once. A toy device has peak 160 FLOP/s and bandwidth 10 bytes/s.
       What is this product's roofline ceiling in FLOP/s, rounded to two decimal places?
     answer: 106.67
-    tolerance: { abs: 0.005000000001 }
+    tolerance: { abs: 0 }
     solution: 'Intensity is $16\times64/(64+2\times16)=32/3$ FLOPs per byte. Memory supports $(32/3)\times10\approx106.67$ FLOP/s, below the compute ceiling of $160$ FLOP/s.'
   - id: aip-explain-serving
     dimension: conceptual

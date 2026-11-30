@@ -10,7 +10,7 @@ where_this_fits: |
 
   In reinforcement learning, dynamic programming is a family of algorithms that use a known model of a Markov decision process to compute values and find an optimal policy. The model tells us what rewards and next states are possible after each action and how likely each outcome is.
 
-  A classifier might label “I can't sign in” as an account issue. It can publish that label or ask another classifier to suggest a label independently, which helps catch mistakes. The reward and next stage depend only on the current stage and the action, not on earlier steps. That's the Markov property. We'll use Bellman updates to evaluate a policy and then improve it, or compare actions during the updates themselves.
+  A classifier might label “I can't sign in” as an account issue. It can publish that label or ask another classifier for a second opinion. Our example awards more points for publishing after a check. The current stage and action determine both the points and the next stage. We'll use Bellman updates to evaluate a policy and then improve it, or compare actions during the updates themselves.
 knowledge_points:
   - id: dp-evaluate
     title: Evaluate a fixed policy
@@ -52,7 +52,7 @@ knowledge_points:
 
       ### Know when to stop
 
-      The classifier task has a **finite model** because we can list all its states, actions and rewards. With a finite model and $\gamma<1$, the estimates **converge** to the policy's values. That means they get as close as we want if we keep sweeping. In practice, stop when the largest absolute change from the old table to the new one is below a small threshold.
+      The classifier task has a **finite model** because it has finitely many states and available actions. For a finite model with finite expected rewards and $\gamma<1$, the estimates **converge** to the policy's values. That means they get as close as we want if we keep sweeping. A common stopping rule measures how much each entry changed between sweeps and stops when the largest change is smaller than a chosen threshold.
     worked: |
       Let's sweep until the estimates stop changing for the policy that publishes immediately. Start every estimate at zero.
 
@@ -80,7 +80,7 @@ knowledge_points:
     tldr: |
       - Score each action by trying it once and then following the current policy.
       - A policy that picks a highest-scoring action in each state does at least as well as the old one.
-      - Evaluate the new policy and repeat until the choices stay the same.
+      - With exact values, keep a current action that ties for best and stop once no choices change.
     explain: |
       ### Score each available action
 
@@ -92,14 +92,14 @@ knowledge_points:
 
       ### Improve the policy and check for changes
 
-      The **policy improvement theorem** says that with exact old values, the new greedy policy does at least as well from every state. Its first action scores at least as high as the old policy's value there, which averages the scores of the actions the old policy might take. At the next state the same comparison holds. Taking the greedy action there too can't lower the expected return. This argument extends to each later decision, not just the first one.
+      For a finite model with discount below $1$, the **policy improvement theorem** says that with exact old values, the new greedy policy does at least as well from every state. Its first action scores at least as high as the old policy's value there, which averages the scores of the actions the old policy might take. At the next state the same comparison holds. Applying the same comparison at each later decision gives the improvement guarantee for the whole discounted return.
 
       **Policy iteration** alternates full evaluation with greedy improvement. For exact values, we can solve the Bellman expectation equations, as in the retry example. Stopping at a small threshold instead gives an approximation. For a **deterministic policy**, which picks the same action each time it sees a state, keep the old action if it ties for best. This avoids switching between equally good choices.
 
       After exact evaluation, suppose no action changes. The value of each state equals the score of the action the policy takes there. Because that score is already the maximum, the values satisfy the Bellman optimality equation. The policy therefore achieves the best possible values.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 147" aria-label="Evaluate the current policy to get its value table. Improve the policy from that table. Use the revised choices and repeat if any changed; stop if they all stay the same.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 147" aria-label="Evaluate the current policy to get its value table. Improve the policy from that table. With exact values, keep a current action that ties for best. Repeat if any choice changes. Stop once all choices stay the same.">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="17" fill="#171717" text-anchor="middle">
       <text x="75" y="80">Policy</text><text x="335" y="80">Value table</text>
       <text x="205" y="27">Evaluate</text><text x="205" y="132">Improve: repeat if choices change</text>
@@ -160,17 +160,17 @@ knowledge_points:
 
       Done stays at zero, so the diagram leaves it out. Sweep 1 reads the starting table, where Checked is still worth $0$. The arrow shows when Draft can first use the $6$ written for Checked.
 
-      Write $V^*(s)$ for the highest expected return any policy can achieve from state $s$. In a finite model with $\gamma<1$, value iteration converges to these optimal values. The last sweep scored actions using the table it read, not the one it wrote. To get a policy, score actions once more using the final table and pick a highest-scoring action in each state. If estimates still have errors, the wrong action can win.
+      Write $V^*(s)$ for the highest expected return any policy can achieve from state $s$. In a finite model with finite expected rewards and $\gamma<1$, value iteration converges to these optimal values. The last sweep scored actions from the previous table. To get a policy from the updated table, score actions once more and pick a highest-scoring action in each state. If estimates still have errors, the wrong action can win.
 
       ### Compare policy and value iteration
 
-      **Generalized policy iteration** describes methods where values drive better choices and those choices give us new values to estimate. In value iteration, the highest-scoring action can change on the next sweep even though the table stores no action names.
+      **Generalized policy iteration** describes methods where values guide choices and those choices shape the next value estimates. In value iteration, picking the highest action score can change both a state's estimate and which action looks best on the next sweep. The table stores only the estimates.
 
       Value iteration avoids full evaluations but compares all actions on each sweep. Policy iteration can use exact values when each policy is cheap to evaluate. Neither is always faster.
 
       ### Limitations
 
-      Averaging a sum gives the same result as averaging each term and adding. That's why an exact backup needs only the mean reward and the chances of reaching each next state for each state and action. Past ticket records can help estimate these inputs, but a log with no checks tells us nothing about what checking does.
+      Averaging a sum gives the same result as averaging each term and adding. That's why an exact backup needs only the mean reward and the chances of reaching each next state for each state and action. Past ticket records can help estimate these inputs. If nobody chose Check in Draft, the logs contain no observed outcomes for that choice.
     worked: |
       Let's trace the diagram's sweeps by hand and then run the same updates in Python. Start the table at zero. Draft can publish for $2$ points or check for $0$. Checked publishes for $6$. Publishing ends the task, and the discount factor is $0.5$.
 
