@@ -91,7 +91,7 @@ knowledge_points:
       - ens-oob-importance
       - ens-bagging-vote
   - id: ens-oob
-    key_prereqs: [loss-functions, probability-basics]
+    key_prereqs: [train-test-split, loss-functions, probability-basics]
     title: Test on rows left out
     tldr: |
       - A bootstrap sample can leave training rows out.
@@ -208,7 +208,7 @@ knowledge_points:
       - ens-forest-two-splits
       - ens-forest-tune
   - id: ens-boosting
-    key_prereqs: [loss-functions, overfitting]
+    key_prereqs: [decision-trees, loss-functions, overfitting]
     title: Correct the prediction in stages
     tldr: |
       - Boosting builds trees in order, using what the earlier trees learned.

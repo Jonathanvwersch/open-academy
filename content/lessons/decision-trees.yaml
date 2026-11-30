@@ -3,9 +3,11 @@ version: 3
 objective: "**Goal:** Follow a tree to make a prediction, score a split by the labels it separates, and decide when a smaller tree predicts better on new data."
 recap:
   - concept: supervised-learning
-    text: A supervised model uses input features to predict a target. A category target is called a label. To see how well a model predicts on new data, check it on examples with known targets that you kept out of training.
+    text: A supervised model uses input features to predict a target. A category target is called a label.
   - concept: information-theory
     text: Entropy in bits is the average surprise. Multiply each nonzero probability $p$ by its surprise $-\log_2(p)$ and add the results. A single possible outcome gives zero bits. Two equally likely outcomes give one bit.
+  - concept: train-test-split
+    text: Compare fitted models on the same validation examples. Those examples have known labels and were kept separate from training.
 where_this_fits: |
   ### What is a decision tree?
 
@@ -196,7 +198,7 @@ knowledge_points:
       - dt-split-choose-feature
   - id: dt-grow-tree
     title: Grow and limit the tree
-    key_prereqs: [supervised-learning, information-theory]
+    key_prereqs: [supervised-learning, information-theory, train-test-split]
     tldr: |
       - Choose a split using the examples at the current node.
       - Look for another split in each group. A limit on the number of tests in a path can stop the search.

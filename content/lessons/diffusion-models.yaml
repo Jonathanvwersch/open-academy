@@ -7,6 +7,10 @@ recap:
     text: "A variational autoencoder encodes an input into a Gaussian distribution over latent codes and decodes sampled codes back into data, balancing reconstruction against a KL penalty toward a standard Gaussian prior."
   - concept: gaussian-distribution
     text: "A Gaussian distribution is a bell-shaped density fixed by its mean $\\mu$ and standard deviation $\\sigma$ (variance $\\sigma^2$). A standard Gaussian has mean $0$ and variance $1$."
+  - concept: vectors
+    text: To scale a vector, multiply every entry by the same number. To add two vectors, add their matching entries.
+  - concept: loss-functions
+    text: Squared error subtracts the target from the prediction and squares the difference. For a vector of predictions, we can add the squared errors of the individual entries.
 where_this_fits: |
   ### What is a diffusion model?
 
@@ -199,7 +203,7 @@ knowledge_points:
       - diff-jump-code-complete
       - diff-jump-large-t
   - id: diff-noise-prediction
-    key_prereqs: [maximum-likelihood, vectors]
+    key_prereqs: [loss-functions, vectors]
     title: Train a network to predict noise
     tldr: |
       - Sample a clean example, a random step, and a standard Gaussian noise vector.
@@ -337,7 +341,7 @@ knowledge_points:
 
       ### Slow sampling with many steps
 
-      Generation can be slow. With image data, small forward steps help a single Gaussian approximate each reverse transition. Ho et al. (2020) used $T=1000$ sequential network calls to generate one image. Each step needs the previous output, so those calls run in order. Other methods can skip intermediate steps or run diffusion on smaller latent vectors from an autoencoder.
+      Generation can be slow. With image data, small forward steps help a single Gaussian approximate each reverse transition. Ho et al. (2020) used $T=1000$ sequential network calls to generate one image. Each step needs the previous output, so those calls run in order. Other methods skip steps or run diffusion on smaller vectors that encode an image, then use a separate model to decode it.
     worked: |
       Let's run one reverse step from $t = 2$ to $t = 1$ on a new 2-pixel noisy sample $x_2 = (0.58, -1.16)$ during generation, with schedule values $\beta_2 = 0.36$ ($\alpha_2 = 0.64$) and $\bar\alpha_2 = 0.36$, predicted noise $\hat\epsilon = (0.4, -0.8)$, reverse scale $\sigma_2 = \sqrt{\beta_2} = 0.6$, and fresh noise draw $z = (0.5, -0.5)$.
 

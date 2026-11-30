@@ -369,9 +369,13 @@ concepts:
     est_minutes: 30
     goal_weight: 2
     dimensions: [conceptual, implementation]
-    prereqs: [{ id: supervised-learning }, { id: information-theory }]
+    prereqs: [{ id: supervised-learning }, { id: information-theory }, { id: train-test-split }]
     encompassings:
-      [{ id: supervised-learning, weight: 0.05 }, { id: information-theory, weight: 0.05 }]
+      [
+        { id: supervised-learning, weight: 0.05 },
+        { id: information-theory, weight: 0.05 },
+        { id: train-test-split, weight: 0.02 },
+      ]
     objectives:
       [
         {
@@ -404,6 +408,7 @@ concepts:
         { id: loss-functions, weight: 0.01 },
         { id: probability-basics, weight: 0.04 },
         { id: overfitting, weight: 0.01 },
+        { id: train-test-split, weight: 0.02 },
       ]
     objectives:
       [

@@ -469,14 +469,19 @@ concepts:
     est_minutes: 35
     goal_weight: 2
     dimensions: [conceptual, math, implementation]
-    prereqs: [{ id: vaes }, { id: gaussian-distribution }]
+    prereqs:
+      [
+        { id: gaussian-distribution },
+        { id: vectors },
+        { id: loss-functions },
+        { id: vaes, strength: soft },
+      ]
     encompassings:
       [
-        { id: vaes, weight: 0 },
         { id: gaussian-distribution, weight: 0.04 },
         { id: vectors, weight: 0.09 },
         { id: probability-basics, weight: 0 },
-        { id: maximum-likelihood, weight: 0.02 },
+        { id: loss-functions, weight: 0.02 },
       ]
     objectives:
       [
