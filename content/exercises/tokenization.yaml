@@ -339,7 +339,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: A BPE tokenizer starts from ${{=c}}$ single characters and learns ${{=k}}$ merges, each producing a new vocabulary entry. How many tokens $N$ are in its vocabulary if it adds no special tokens?
+    prompt: A BPE tokenizer starts from ${{=c}}$ distinct single characters and learns ${{=k}}$ merges, each producing a new vocabulary entry. How many tokens $N$ are in its vocabulary if it adds no special tokens?
     params:
       c:
         min: 20
@@ -385,7 +385,7 @@ exercises:
         feedback: The merge happens everywhere the pair appears, not just once.
       - answer_expr: L + 1
         category: misunderstood_definition
-        feedback: The vocabulary grows by one token, but the text gets shorter.
+        feedback: The text gets shorter. The vocabulary gains an entry only if the joined piece is new.
     solution: Each of the ${{=n}}$ places turns two tokens into one, so it loses one token. The text becomes ${{=L}}-{{=n}}={{=L-n}}$ tokens long.
   - id: tok-bpe-letters
     dimension: conceptual
@@ -460,7 +460,7 @@ exercises:
     est_minutes: 2
     prompt: "A BPE trainer starts from the two words `aaaaa` and `aaa`, split into letters. It picks the pair `a a` for its first merge. By how much does this one merge reduce the total token count?"
     answer: 3
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 6
         category: incorrect_reasoning
@@ -832,7 +832,8 @@ exercises:
     est_minutes: 0.5
     prompt: BPE starts with $c$ distinct characters and learns $m$ merges, each producing a new vocabulary entry. Write the vocabulary size $N$, with no extra special tokens.
     answer: c+m
-    variables: { "c": { "values": [2, 16, 256] }, "m": { "values": [1, 100, 50000] } }
+    variables:
+      { "c": { "values": [2, 3, 16, 31, 255, 256] }, "m": { "values": [0, 1, 2, 17, 100, 50000] } }
     solution: Each merge adds one vocabulary entry, so $N=c+m$.
   - id: tok-recall-encode-say
     dimension: conceptual

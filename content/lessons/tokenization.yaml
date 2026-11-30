@@ -62,7 +62,7 @@ knowledge_points:
 
       A **token** is one piece of text that the model treats as a single unit. The **vocabulary** is the fixed list of every token the model knows, and a token's **token id** is its position in that list. We write $N$ for the vocabulary size and $T$ for the number of tokens in a text, and $x_1,\dots,x_T$ for the text's token ids in order, so $x_1$ is the first. Here $N=5$ and $T=6$, and the sentence becomes $(0,1,2,3,0,4)$. Turning text into ids is called **encoding**, and turning ids back into text is **decoding**. The whole process of cutting text into tokens and giving them ids is **tokenization**, and the program that does it is a **tokenizer**.
 
-      Be careful not to read meaning into the ids. Id $4$ isn't "more" than id $2$. The ids are just labels, like numbers on lockers. The model learns what each token means later, during training on lots of text.
+      Be careful not to read meaning into the ids. Id $4$ isn't "more" than id $2$. The ids are just labels, like numbers on lockers. During training, the model learns patterns in how tokens appear together.
 
       ### Words or letters?
 
@@ -80,7 +80,7 @@ knowledge_points:
       T&=17+5=22 &&\text{letter occurrences plus spaces}
       \end{aligned}
       $$
-      The model does work for every token, so a longer list is slower. We'd like shorter pieces for rare words and whole words for common ones.
+      A longer list gives the same model more token positions to process. We'd like shorter pieces for rare words and whole words for common ones.
     worked: |
       Let's encode a new sentence, "the mat sat on the cat", with the word vocabulary from the picture, and then decode a list of ids back into text. In it, the is $0$, cat is $1$, sat is $2$, on is $3$ and mat is $4$.
 
@@ -124,7 +124,7 @@ knowledge_points:
 
       1. **Join a and t.** Making "at" removes one token in each of three words.
          $$17-3=14$$
-      2. **Join t and h.** The pairs "t h" and "h e" tie, and "t h" appears first. Making "th" removes one token in each "the".
+      2. **Join t and h.** The pairs "t h" and "h e" tie. Our toy rule breaks ties by taking the first pair we saw, so we choose "t h". Making "th" removes one token in each "the".
          $$14-2=12$$
       3. **Join th and e.** Making "the" removes one more in each copy.
          $$12-2=10$$
@@ -251,7 +251,7 @@ knowledge_points:
     explain: |
       ### Using the merges on new text
 
-      Start new text with the same units used in training: characters in our example or bytes in GPT-2. Replay the learned merges in order. For each merge, scan left to right and continue after the pair you just joined.
+      Split new text as in training. Our example splits into words and then letters. GPT-2 applies byte merges within pre-split pieces. For our toy tokenizer, replay the learned merges in order. For each merge, scan left to right and continue after the pair you just joined.
 
       Our three merges were a + t, then t + h, then th + e. The picture applies them to two words that weren't in the training text.
 
@@ -307,7 +307,7 @@ knowledge_points:
       | $1$ | $10$ | $14$ |
       | $3$ | $12$ | $10$ |
 
-      Shorter texts mean less work for the model, but a bigger vocabulary means more tokens for the model to learn about, and rare tokens appear only a few times in the text the model is trained on. Real models settle on tens of thousands to a few hundred thousand tokens. A rule of thumb for English is that a token is about $4$ characters.
+      A shorter token list gives the model fewer positions to process. A larger vocabulary adds entries the model has to learn, and some of them may appear only a few times in training. Real models settle on tens of thousands to a few hundred thousand tokens. A rule of thumb for English is that a token is about $4$ characters.
 
       Be careful not to think a token is a word. A common word is often one token, but a rarer word can be several, and one token can be part of many words, like "at".
 
@@ -328,7 +328,7 @@ knowledge_points:
       5. **Look up the ids.** Each token is replaced by its position in the vocabulary.
          $$(x_1,\dots,x_6)=(11,1,9,7,7,9)$$
 
-      The three words became $T=6$ tokens. "cats" took three, because no merge joined c with at, so how a word is split depends on which merges were learned and the order they were learned in.
+      The three words became $T=6$ tokens. This toy code discards spaces, so it can lose word boundaries. For example, “cat sat” and “cats at” both give c, at, s, at. "cats" took three, because no merge joined c with at, so how a word is split depends on which merges were learned and the order they were learned in.
     problems:
       - tok-enc-basics
       - tok-enc-self-explain
