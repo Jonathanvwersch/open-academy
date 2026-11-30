@@ -308,7 +308,7 @@ exercises:
         correct: true
       - id: b
         text: |-
-          The product increases by a fixed amount for each added word.
+          The product increases by the same amount no matter how many messages came earlier.
         correct: false
         feedback: |-
           The amount equals the message count, which can vary between requests.
@@ -767,7 +767,7 @@ exercises:
     prompt: |-
       A model predicts how long a program takes to write a reply. In a few sentences, say how you would standardize word count, how you would represent the language of each request using full one-hot encoding, and how you would let a linear model make a curved prediction as word count changes.
     solution: |-
-      Use the training word-count mean and standard deviation to standardize counts. Give each language one column. Add a squared word-count feature for a curve.
+      Subtract the training mean word count and divide by the positive training standard deviation. Give each language one column, with a one for the request’s language and zeros in the others. Add a squared word-count feature so the prediction can curve.
     type: explain
     exemplar: |-
       Subtract the training word-count mean and divide by the positive training standard deviation. Give each language its own column and enter one for the request's language and zero for the others. Add the square of the word count as a separate weighted feature so the prediction can curve.

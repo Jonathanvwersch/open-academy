@@ -68,7 +68,7 @@ exercises:
       - id: a
         text: The prompt plus the token `chat`.
         correct: true
-        feedback: "The state is everything the model reads: the prompt and the tokens written so far."
+        feedback: "The state contains the prompt and the tokens written so far."
       - id: b
         text: Only the token `chat`.
         correct: false
@@ -91,7 +91,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: A reply has $5$ tokens, and the reward model scores the finished reply $1.8$. What reward does the reward model contribute to each token, in order, before the KL adjustment?
+    prompt: In a PPO-based RLHF setup that adds the score once at the end, a reply has $5$ tokens and the reward model scores the finished reply $1.8$. What reward does the reward model contribute to each token, in order, before the KL adjustment?
     options:
       - id: a
         text: $0,0,0,0,1.8$
@@ -119,7 +119,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A policy writes a three-token reply. The tokens get probabilities ${{=a}}$, ${{=b}}$ and $0.8$. What is the natural log of the reply's probability? Give two decimals.
+    prompt: A policy writes a three-token reply. Given the prompt and preceding tokens, the three tokens get probabilities ${{=a}}$, ${{=b}}$ and $0.8$. What is the natural log of the reply's probability? Give two decimals.
     params:
       a:
         min: 0.2
@@ -129,14 +129,13 @@ exercises:
         min: 0.5
         max: 0.9
         step: 0.1
-    answer_expr: log(a*b*0.8)
-    tolerance:
-      abs: 0.005000000001
+    answer_expr: round(log(a*b*0.8), 2)
+    tolerance: { abs: 0 }
     common_wrong:
-      - answer_expr: a*b*0.8
+      - answer_expr: round(a*b*0.8, 2)
         category: math_error
         feedback: That is the probability itself. Take its natural log.
-      - answer_expr: log(a)+log(b)
+      - answer_expr: round(log(a)+log(b), 2)
         category: math_error
         feedback: Include all three tokens, including the one with probability $0.8$.
     solution: The reply's probability is ${{=a}}\times{{=b}}\times0.8={{=a*b*0.8}}$, and its natural log is $\ln{{=a*b*0.8}}\approx{{=round(log(a*b*0.8),2)}}$. You can also add the three token logs and round the sum at the end.
@@ -176,8 +175,7 @@ exercises:
     est_minutes: 2
     prompt: A three-token reply gets rewards $0$, $0$ and $2$, where the $2$ is the reward model's score for the finished reply. With a discount $\gamma=0.9$, what is the return from the first token?
     answer: 1.62
-    tolerance:
-      abs: 0.001
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 2
         category: math_error
@@ -240,7 +238,7 @@ exercises:
     knowledge_point: rlhf-rl-terms
     difficulty: 1
     est_minutes: 0.5
-    prompt: A reply has three tokens with probabilities $a$, $b$ and $c$. Write the natural log of the reply's probability. Type `log(...)` for the natural log and `*` for multiplication.
+    prompt: A reply has three tokens. The policy gives them positive probabilities $a$, $b$ and $c$, each given the prompt and all preceding tokens. Write the natural log of the reply's probability. Type `log(...)` for the natural log and `*` for multiplication.
     answer: log(a)+log(b)+log(c)
     variables:
       a:
@@ -259,7 +257,7 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: What is the reference model in RLHF?
+    prompt: In the PPO-based RLHF recipe that starts from a supervised fine-tuned model, what is the reference model?
     options:
       - id: a
         text: A frozen copy of the SFT model that the policy started from.
@@ -365,14 +363,13 @@ exercises:
     constraints:
       - abs(r - beta*(lp - lq) - beta) > 0.001
       - abs(r - beta*(lp - lq)) > 0.001
-    answer_expr: r - beta*(lp - lq)
-    tolerance:
-      abs: 0.001
+    answer_expr: round(r - beta*(lp - lq), 2)
+    tolerance: { abs: 0 }
     common_wrong:
-      - answer_expr: r + beta*(lp - lq)
+      - answer_expr: round(r + beta*(lp - lq), 2)
         category: math_error
         feedback: 'Subtract the penalty: $R=r_\phi-\beta(\ln\pi_\theta-\ln\pi_{\text{ref}})$.'
-      - answer_expr: r - (lp - lq)
+      - answer_expr: round(r - (lp - lq), 2)
         category: math_error
         feedback: Multiply the log ratio by $\beta$ before subtracting it.
     solution: The log ratio is ${{=lp}}-({{=lq}})={{=lp-lq}}$. The penalty is ${{=beta}}\times{{=lp-lq}}={{=beta*(lp-lq)}}$, so $R={{=r}}-{{=beta*(lp-lq)}}={{=r-beta*(lp-lq)}}$.
@@ -405,7 +402,7 @@ exercises:
         correct: false
         category: incorrect_reasoning
         feedback: $\beta$ scales the penalty alone, so it changes the balance between score and drift.
-    solution: A larger $\beta$ puts more weight on staying close to the reference and less on the reward model's score.
+    solution: A larger $\beta$ increases the cost of a given KL divergence. The reward model's score keeps the same weight.
   - id: rlhf2-why-penalty
     dimension: conceptual
     type: mc
@@ -422,7 +419,7 @@ exercises:
         text: The reward model cannot score replies the SFT model did not write.
         correct: false
         category: incorrect_reasoning
-        feedback: It can score any reply. It is just less reliable on very different text.
+        feedback: It can score new replies that fit its input limits. Its predictions may be less reliable on unfamiliar text.
       - id: c
         text: PPO only works when some rewards are negative.
         correct: false
@@ -445,8 +442,7 @@ exercises:
       log-probability $-3$ and reference log-probability $-3.5$. What is A's KL-penalised reward minus
       B's?
     answer: -0.2
-    tolerance:
-      abs: 0.001
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 0.5
         category: math_error
@@ -467,8 +463,7 @@ exercises:
       log-probability $-0.2$ under the policy and $-1.2$ under the reference policy. The penalty
       coefficient is $\beta=0.3$. What is the action's penalised reward?
     answer: 0.2
-    tolerance:
-      abs: 0.001
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 0.8
         category: math_error
@@ -531,14 +526,14 @@ exercises:
     knowledge_point: rlhf-kl-reward
     difficulty: 1
     est_minutes: 0.5
-    prompt: A reply has reward model score $r$. The policy gives it probability $u$ and the reference model gives it probability $v$. Write its KL-penalised reward with coefficient $\beta$. Type `beta`, `log(...)` for the natural log and `*` for multiplication.
+    prompt: A reply has reward model score $r$. The policy gives it positive probability $u$ and the reference model gives it positive probability $v$. Write its KL-penalised reward with coefficient $\beta\ge0$. Type `beta`, `log(...)` for the natural log and `*` for multiplication.
     answer: r-beta*log(u/v)
     variables:
       r:
         - -3
         - 3
       beta:
-        - 0.01
+        - 0
         - 1
       u:
         - 0.01
@@ -655,14 +650,13 @@ exercises:
         min: 0.1
         max: 0.3
         step: 0.05
-    answer_expr: p*log(p/q) + (1-p)*log((1-p)/(1-q))
-    tolerance:
-      abs: 0.000500000001
+    answer_expr: round(p*log(p/q) + (1-p)*log((1-p)/(1-q)), 3)
+    tolerance: { abs: 0 }
     common_wrong:
-      - answer_expr: q*log(q/p) + (1-q)*log((1-q)/(1-p))
+      - answer_expr: round(q*log(q/p) + (1-q)*log((1-q)/(1-p)), 3)
         category: math_error
         feedback: That is $\mathrm{KL}(\pi_{\text{ref}}\Vert\pi_\theta)$. The replies come from the policy, so weight by its probabilities.
-      - answer_expr: log(p/q) + log((1-p)/(1-q))
+      - answer_expr: round(log(p/q) + log((1-p)/(1-q)), 3)
         category: math_error
         feedback: Weight each log ratio by the policy's probability of that reply.
     solution: $\mathrm{KL}={{=p}}\ln\frac{ {{=p}} }{ {{=q}} }+{{=1-p}}\ln\frac{ {{=1-p}} }{ {{=1-q}} }\approx{{=round(p*log(p/q)+(1-p)*log((1-p)/(1-q)),3)}}$ nats.
@@ -707,8 +701,7 @@ exercises:
       the reference policy. Policy B gets an average score of $2.0$ and has KL divergence of $0.5$ nats
       from that same reference. What is B's RLHF objective minus A's?
     answer: 0.1
-    tolerance:
-      abs: 0.001
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: -0.4
         category: math_error
@@ -725,8 +718,7 @@ exercises:
     est_minutes: 3
     prompt: A support assistant picks one of two replies. Its new policy picks each with probability $0.5$. The reference policy it started from picks them with probabilities $0.25$ and $0.75$. What is $\mathrm{KL}(\text{new}\Vert\text{reference})$ in nats? Give three decimals.
     answer: 0.144
-    tolerance:
-      abs: 0.000500000001
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 0.131
         category: math_error
@@ -760,7 +752,7 @@ exercises:
     knowledge_point: rlhf-kl-average
     difficulty: 1
     est_minutes: 0.5
-    prompt: Sample replies from the policy. What is the increase in average surprise when you score those replies with the reference model's probabilities instead of the policy's own probabilities?
+    prompt: For a fixed prompt, average over the policy's reply distribution. What quantity gives the extra surprise from using the reference model's probabilities in place of the policy's own probabilities?
     options:
       - id: a
         text: $\mathrm{KL}(\pi_\theta\Vert\pi_{\text{ref}})$
@@ -789,7 +781,7 @@ exercises:
     knowledge_point: rlhf-kl-average
     difficulty: 1
     est_minutes: 0.5
-    prompt: A policy writes reply 1 with probability $p$ and reply 2 with probability $1-p$. The reference model gives them $q$ and $1-q$. Write $\mathrm{KL}(\pi_\theta\Vert\pi_{\text{ref}})$ in nats. Type `log(...)` for the natural log and `*` for multiplication.
+    prompt: There are two replies. The policy gives them probabilities $p$ and $1-p$, and the reference model gives them $q$ and $1-q$. Both $p$ and $q$ are strictly between 0 and 1. Write $\mathrm{KL}(\pi_\theta\Vert\pi_{\text{ref}})$ in nats. Type `log(...)` for the natural log and `*` for multiplication.
     answer: p*log(p/q)+(1-p)*log((1-p)/(1-q))
     variables:
       p:
@@ -904,14 +896,13 @@ exercises:
         min: -2
         max: -1
         step: 0.5
-    answer_expr: r - 0.1*(lp - lq)
-    tolerance:
-      abs: 0.001
+    answer_expr: round(r - 0.1*(lp - lq), 2)
+    tolerance: { abs: 0 }
     common_wrong:
-      - answer_expr: r
+      - answer_expr: round(r, 2)
         category: math_error
         feedback: Subtract the second token's own penalty, $0.1$ times its log ratio.
-      - answer_expr: r - 0.1*(-0.5 + lp + 1 - lq)
+      - answer_expr: round(r - 0.1*(-0.5 + lp + 1 - lq), 2)
         category: math_error
         feedback: That puts the whole reply's penalty on the second token. The first token pays its own share.
     solution: 'The second token''s log ratio is ${{=lp}}-({{=lq}})={{=lp-lq}}$, so its penalty is $0.1\times{{=lp-lq}}={{=0.1*(lp-lq)}}$. It is the last token, so it also gets the score: ${{=r}}-{{=0.1*(lp-lq)}}={{=r-0.1*(lp-lq)}}$.'
@@ -923,8 +914,7 @@ exercises:
     est_minutes: 2
     prompt: In stage 3 of RLHF, PPO uses clip range $c=0.2$. The policy that wrote a batch gave one token probability $0.4$. After a few updates, the policy gives it $0.6$. The token's advantage is $2$. What is this token's term in the clipped objective?
     answer: 2.4
-    tolerance:
-      abs: 0.001
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 3
         category: math_error
@@ -954,7 +944,7 @@ exercises:
         text: Both stay fixed for the whole of training.
         correct: false
         category: incorrect_reasoning
-        feedback: The old policy becomes the new policy after each batch.
+        feedback: The updated policy writes the next batch and becomes the old policy for that round.
       - id: d
         text: Both are replaced after every batch.
         correct: false
@@ -969,8 +959,7 @@ exercises:
     est_minutes: 2
     prompt: A rater preferred reply A to reply B. The reward model scored A $0$ and B $2$. What Bradley–Terry loss does this pair contribute? Give two decimals.
     answer: 2.13
-    tolerance:
-      abs: 0.006
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 0.12
         category: math_error
@@ -1014,7 +1003,7 @@ exercises:
     knowledge_point: rlhf-pipeline
     difficulty: 1
     est_minutes: 1
-    prompt: In one or two sentences, what are the three stages of RLHF in order, and what does the last stage optimise?
+    prompt: In one or two sentences, what are the three stages of a PPO-based RLHF pipeline in order, and what does the last stage optimise?
     rubric:
       - id: r1
         criterion: "State the order: supervised fine-tuning, then training a reward model on people's comparisons, then reinforcement learning."
@@ -1032,7 +1021,7 @@ exercises:
     knowledge_point: rlhf-pipeline
     difficulty: 1
     est_minutes: 0.5
-    prompt: Which stage of RLHF trains on replies that people wrote themselves?
+    prompt: In the PPO-based RLHF pipeline, which stage trains on replies that people wrote themselves?
     options:
       - id: a
         text: Supervised fine-tuning.
@@ -1085,11 +1074,11 @@ exercises:
     knowledge_point: rlhf-pipeline
     difficulty: 1
     est_minutes: 0.5
-    prompt: A finished reply gets reward model score $r$. Its last token has log-probability $u$ under the policy that wrote the batch and $v$ under the frozen reference. With KL coefficient $\beta$, write the adjusted reward for just the last token. Use `beta` for $\beta$ and `*` for multiplication.
+    prompt: A finished reply gets reward model score $r$. Its last token has log-probability $u$ under the policy that wrote the batch and $v$ under the frozen reference. With KL coefficient $\beta\ge0$, write the adjusted reward for just the last token. Use `beta` for $\beta$ and `*` for multiplication.
     answer: r-beta*(u-v)
     variables:
       r: [-2, 4]
-      beta: [0.01, 0.5]
+      beta: [0, 0.5]
       u: [-4, -0.1]
       v: [-6, -0.2]
     solution: The final token gets the reward model's score and pays only its own penalty, so its reward is $r-\beta(u-v)$.
@@ -1110,7 +1099,7 @@ exercises:
         weight: 1
         required: true
       - id: r3
-        criterion: Explain that a larger $\beta$ keeps the policy closer to the SFT model and a smaller one lets it chase the reward model's score.
+        criterion: Explain that a larger $\beta$ charges more for the same KL divergence from the SFT model.
         weight: 1
         required: true
-    exemplar: The policy writes a reply token by token, and the reward model scores the finished reply. From that score we subtract beta times the log of the policy's probability of the reply over the reference model's, where the reference is a frozen copy of the SFT model. The penalty limits drift towards text the reward model overrates. A larger beta keeps the policy closer to the SFT model, and a smaller beta lets it chase the score. PPO maximises this reward.
+    exemplar: The policy writes a reply token by token, and the reward model scores the finished reply. From that score we subtract beta times the log of the policy's probability of the reply over the reference model's, where the reference is a frozen copy of the SFT model. The penalty limits drift towards text the reward model overrates. A larger beta charges more for the same KL divergence from the SFT model. PPO uses the adjusted rewards to improve the policy.

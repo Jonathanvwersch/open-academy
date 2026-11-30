@@ -30,7 +30,7 @@ exercises:
     options:
       - {
           id: a,
-          text: "One number, the reward, which is higher for responses people prefer.",
+          text: "One number, the reward, which training aims to make higher for responses people prefer.",
           correct: true,
           feedback: "A reward model scores a response with a single number.",
         }
@@ -46,7 +46,7 @@ exercises:
           correct: false,
           feedback: "That is what a language model gives. A reward model gives one number for the whole response.",
         }
-    solution: A reward model reads a prompt and a response and gives one number, the reward, which is higher for responses people prefer.
+    solution: A reward model reads a prompt and a response and gives one number, the reward, which training aims to make higher for responses people prefer.
   - id: rmp-count-self-explain
     lesson_only: true
     dimension: conceptual
@@ -139,7 +139,7 @@ exercises:
     params:
       k: { min: 4, max: 9 }
     answer_expr: k*(k-1)/2
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer_expr: "k*(k-1)",
@@ -209,7 +209,7 @@ exercises:
     est_minutes: 2
     prompt: "An assistant writes 5 email drafts for one prompt. A reviewer ranks the drafts from best to worst. A second reviewer ranks 4 drafts for another prompt. How many distinct chosen–rejected training pairs can be extracted from the two complete rankings in total?"
     answer: 16
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 9,
@@ -256,7 +256,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: "In the worked example, the chance that a person picks A is 0.881. Why is the chance that they pick B $1-0.881$?"
+    prompt: "In the worked example, the chance that a person picks A is about $0.881$. Why is the chance that they pick B about $1-0.881$?"
     options:
       - {
           id: a,
@@ -285,7 +285,7 @@ exercises:
     est_minutes: 1
     prompt: "A reward model gives two responses to the same prompt the same reward, $r_A=r_B=3$. Under the Bradley–Terry model, what is the probability that a person prefers A over B?"
     answer: 0.5
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 0.9525741268,
@@ -301,12 +301,12 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: "A reward model gives response A the reward $r_A=1$ and response B the reward $r_B=2$. Under the Bradley–Terry model, what is the probability that a person prefers A over B? Give two decimal places."
-    answer: 0.2689414214
-    tolerance: { abs: 0.005 }
+    answer: 0.27
+    tolerance: { abs: 0 }
     common_wrong:
       - {
-          answer: 0.7310585786,
-          tolerance: { abs: 0.005 },
+          answer: 0.73,
+          tolerance: { abs: 0 },
           category: math_error,
           feedback: "That is $\\sigma(1)$, the chance that B is preferred. The difference $r_A-r_B$ is $-1$.",
         }
@@ -322,11 +322,11 @@ exercises:
       a: { min: 0, max: 4 }
       b: { min: 0, max: 4 }
     constraints: ["a != b"]
-    answer_expr: 1/(1+exp(-(a-b)))
-    tolerance: { abs: 0.005 }
+    answer_expr: round(1/(1+exp(-(a-b))), 2)
+    tolerance: { abs: 0 }
     common_wrong:
       - {
-          answer_expr: "1/(1+exp(a-b))",
+          answer_expr: "round(1/(1+exp(a-b)), 2)",
           category: math_error,
           feedback: "That is the chance that B is preferred. Subtract $r_B$ from $r_A$ and put that into the sigmoid.",
         }
@@ -395,18 +395,18 @@ exercises:
     difficulty: 3
     est_minutes: 3
     prompt: A reward model scores three summaries, A, B and C, at $r_A=2$, $r_B=0$ and $r_C=-1$. What probability does the Bradley–Terry model assign to a reviewer preferring A when comparing A and C? Give two decimal places.
-    answer: 0.9525741268
-    tolerance: { abs: 0.005 }
+    answer: 0.95
+    tolerance: { abs: 0 }
     common_wrong:
       - {
-          answer: 0.6424,
-          tolerance: { abs: 0.005 },
+          answer: 0.64,
+          tolerance: { abs: 0 },
           category: misapplied_technique,
           feedback: "That multiplies the two chances. Use the rewards directly: the difference between A and C is 3.",
         }
       - {
           answer: 0.88,
-          tolerance: { abs: 0.005 },
+          tolerance: { abs: 0 },
           category: misapplied_technique,
           feedback: "That is the chance that A beats B. The difference between A and C is 3.",
         }
@@ -451,7 +451,7 @@ exercises:
           id: a,
           text: "The loss depends only on the difference $r_w-r_l$, and raising $r_l$ lowers that difference as much as raising $r_w$ raises it.",
           correct: true,
-          feedback: "So any change to one reward has the opposite effect of the same change to the other.",
+          feedback: "Raising the chosen reward increases the difference. Raising the rejected reward by the same amount decreases it.",
         }
       - {
           id: b,
@@ -473,12 +473,12 @@ exercises:
     difficulty: 1
     est_minutes: 1
     prompt: "A reward model gives a chosen response and a rejected response the same reward, $r_w=r_l=1$. What is the Bradley–Terry preference loss for this pair? Give two decimal places."
-    answer: 0.6931471806
-    tolerance: { abs: 0.005 }
+    answer: 0.69
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 0.5,
-          tolerance: { abs: 0.005 },
+          tolerance: { abs: 0 },
           category: misapplied_technique,
           feedback: "That is the probability $\\sigma(0)$. The loss is minus its natural log.",
         }
@@ -494,11 +494,11 @@ exercises:
       w: { min: 0, max: 3 }
       l: { min: 0, max: 3 }
     constraints: ["w != l", "w - l >= -2"]
-    answer_expr: log(1+exp(-(w-l)))
-    tolerance: { abs: 0.005 }
+    answer_expr: round(log(1+exp(-(w-l))), 2)
+    tolerance: { abs: 0 }
     common_wrong:
       - {
-          answer_expr: "log(1+exp(w-l))",
+          answer_expr: "round(log(1+exp(w-l)), 2)",
           category: math_error,
           feedback: "That uses $r_l-r_w$. Subtract the rejected reward from the chosen one.",
         }
@@ -514,16 +514,16 @@ exercises:
       w: { min: 0, max: 3 }
       l: { min: 0, max: 3 }
     constraints: ["w != l"]
-    answer_expr: 1-1/(1+exp(-(w-l)))
-    tolerance: { abs: 0.005 }
+    answer_expr: round(1-1/(1+exp(-(w-l))), 2)
+    tolerance: { abs: 0 }
     common_wrong:
       - {
-          answer_expr: "1/(1+exp(-(w-l)))-1",
+          answer_expr: "round(1/(1+exp(-(w-l)))-1, 2)",
           category: math_error,
           feedback: "That is the slope for the chosen reward, $p-1$. The rejected reward's slope is $1-p$.",
         }
       - {
-          answer_expr: "1/(1+exp(-(w-l)))",
+          answer_expr: "round(1/(1+exp(-(w-l))), 2)",
           category: misapplied_technique,
           feedback: "That is $p$ itself. The slope is $1-p$.",
         }
@@ -537,13 +537,13 @@ exercises:
     prompt:
       Suppose we can train the chosen and rejected responses' rewards, $r_w$ and $r_l$, directly.
       The chosen response is $3$ points ahead, giving a Bradley–Terry preference probability near $0.95$.
-      How does one gradient-descent step on the pair's loss change the two rewards?
+      How does a gradient-descent step with a positive learning rate change the two rewards?
     options:
       - {
           id: a,
-          text: "It still pushes them further apart, but only gently, because $1-p$ is small.",
+          text: "It raises the chosen reward and lowers the rejected reward because the two slopes still have opposite signs.",
           correct: true,
-          feedback: "The loss is about 0.05, above 0, and the slopes are about $\\mp0.05$.",
+          feedback: "The loss is about $0.05$, and the slopes are about $\\mp0.05$.",
         }
       - {
           id: b,
@@ -557,7 +557,7 @@ exercises:
           correct: false,
           feedback: "The slopes push $r_w$ up and $r_l$ down, whatever the gap.",
         }
-    solution: "The slopes are about $-0.05$ and $0.05$, so gradient descent raises $r_w$ and lowers $r_l$, but only slightly. The push fades as $p$ nears 1 and never quite stops."
+    solution: "The slopes are about $-0.05$ and $0.05$, so gradient descent raises $r_w$ and lowers $r_l$, but only slightly. For a fixed learning rate, the change shrinks as $p$ approaches 1."
   - id: rmp-length
     dimension: conceptual
     type: mc
@@ -570,7 +570,7 @@ exercises:
           id: a,
           text: "To give longer responses higher rewards, whether or not they are better.",
           correct: true,
-          feedback: "The reward model learns whatever explains the choices, including a habit like this one.",
+          feedback: "Length can become a shortcut when it helps the model predict the raters' choices.",
         }
       - {
           id: b,
@@ -584,7 +584,7 @@ exercises:
           correct: false,
           feedback: "Nothing in the training tells the model about the habit. It just fits the choices.",
         }
-    solution: "A reward model only learns from the comparisons it sees. If longer responses tend to win, giving length a high reward lowers the loss, so the model learns to do that."
+    solution: "Scoring a chosen response higher lowers that pair's loss. If longer replies tend to win, the model can learn to use length as a shortcut for quality."
   - id: rmp-robot-loss
     dimension: math
     type: numeric
@@ -596,18 +596,18 @@ exercises:
       preferring the chosen reply is $p=\sigma(r_w-r_l)$, where $\sigma(z)=1/(1+e^{-z})$. The loss is
       $L=-\ln p$. After one gradient-descent step on both rewards with learning rate $\eta=1$, what is the
       new $p$? Give two decimal places.
-    answer: 0.7310585786
-    tolerance: { abs: 0.005 }
+    answer: 0.73
+    tolerance: { abs: 0 }
     common_wrong:
       - {
-          answer: 0.6224593312,
-          tolerance: { abs: 0.005 },
+          answer: 0.62,
+          tolerance: { abs: 0 },
           category: math_error,
           feedback: "That only updates $r_w$. Both rewards move, so the difference grows by twice as much.",
         }
       - {
           answer: 0.5,
-          tolerance: { abs: 0.005 },
+          tolerance: { abs: 0 },
           category: misapplied_technique,
           feedback: "That is $p$ before the step. The step moves both rewards.",
         }
@@ -683,7 +683,7 @@ exercises:
     est_minutes: 0.5
     prompt: "A person ranks $k$ responses to one prompt with no ties. Write how many preference pairs this ranking gives."
     answer: "k*(k-1)/2"
-    variables: { "k": { "values": [3, 6, 9] } }
+    variables: { "k": { "values": [1, 2, 3, 4, 6, 9] } }
     solution: "There are $k(k-1)$ ordered choices. Divide by two to count each pair once."
   - id: "rmp-recall-probability-say"
     dimension: "conceptual"
@@ -710,7 +710,7 @@ exercises:
     knowledge_point: "rm-bradley-terry"
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Which change leaves the predicted preference between A and B unchanged?"
+    prompt: "Two responses A and B answer the same prompt. Which change leaves their Bradley–Terry preference probability unchanged?"
     options:
       - id: "a"
         text: "Add a positive number to A's reward only."
@@ -761,7 +761,7 @@ exercises:
     knowledge_point: "rm-preference-loss"
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A person picks one of two answers to the same prompt. Which quantity is the training loss for that pair?"
+    prompt: "A person picks one of two answers to the same prompt. Which quantity is the Bradley–Terry training loss for that pair?"
     options:
       - id: "a"
         text: "Minus the log probability of the rejected response winning."

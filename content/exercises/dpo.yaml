@@ -120,11 +120,11 @@ exercises:
       - abs(a*exp(ra/beta)/(a*exp(ra/beta)+(1-a)*exp(rb/beta)) - exp(ra/beta)/(exp(ra/beta)+exp(rb/beta))) > 0.02
       - a*exp(ra/beta)/(a*exp(ra/beta)+(1-a)*exp(rb/beta)) < 0.99
       - a*exp(ra/beta)/(a*exp(ra/beta)+(1-a)*exp(rb/beta)) > 0.01
-    answer_expr: a*exp(ra/beta)/(a*exp(ra/beta)+(1-a)*exp(rb/beta))
+    answer_expr: round(a*exp(ra/beta)/(a*exp(ra/beta)+(1-a)*exp(rb/beta)), 2)
     tolerance:
-      abs: 0.005000000001
+      abs: 0
     common_wrong:
-      - answer_expr: exp(ra/beta)/(exp(ra/beta)+exp(rb/beta))
+      - answer_expr: round(exp(ra/beta)/(exp(ra/beta)+exp(rb/beta)), 2)
         category: math_error
         feedback: Start from each reply's reference probability before boosting it.
     solution: A's boosted number is ${{=a}}e^{ {{=ra/beta}} }\approx{{=round(a*exp(ra/beta),3)}}$ and B's is ${{=1-a}}e^{ {{=rb/beta}} }\approx{{=round((1-a)*exp(rb/beta),3)}}$. Dividing A's by their total gives $\approx{{=round(a*exp(ra/beta)/(a*exp(ra/beta)+(1-a)*exp(rb/beta)),2)}}$.
@@ -169,7 +169,7 @@ exercises:
       reward}-\beta\,\mathrm{KL}(\pi\Vert\pi_{\text{ref}})$ for this policy? Use natural logs for the KL and give three decimal places.
     answer: 1.607
     tolerance:
-      abs: 0.000500000001
+      abs: 0
     common_wrong:
       - answer: 1.8
         category: math_error
@@ -190,7 +190,7 @@ exercises:
       probability does the best policy give reply 2? Give two decimals.
     answer: 0.83
     tolerance:
-      abs: 0.006
+      abs: 0
     common_wrong:
       - answer: 0.88
         category: math_error
@@ -335,7 +335,7 @@ exercises:
     prompt: DPO training starts with the policy equal to the reference model. What is the DPO loss for any preference pair at that point? Give three decimals.
     answer: 0.693
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
       - answer: 0.5
         category: math_error
@@ -376,14 +376,14 @@ exercises:
       - (pw - qw) - (pl - ql) != 0
       - abs(log(1 + exp(-beta*((pw - qw) - (pl - ql)))) - log(1 + exp(-beta*(pw - pl)))) > 0.01
       - abs(log(1 + exp(-beta*((pw - qw) - (pl - ql)))) - 1/(1 + exp(-beta*((pw - qw) - (pl - ql))))) > 0.01
-    answer_expr: log(1 + exp(-beta*((pw - qw) - (pl - ql))))
+    answer_expr: round(log(1 + exp(-beta*((pw - qw) - (pl - ql)))), 3)
     tolerance:
-      abs: 0.000500000001
+      abs: 0
     common_wrong:
-      - answer_expr: log(1 + exp(-beta*(pw - pl)))
+      - answer_expr: round(log(1 + exp(-beta*(pw - pl))), 3)
         category: math_error
         feedback: Subtract each reference log-probability from the policy's before taking the gap.
-      - answer_expr: 1/(1 + exp(-beta*((pw - qw) - (pl - ql))))
+      - answer_expr: round(1/(1 + exp(-beta*((pw - qw) - (pl - ql)))), 3)
         category: math_error
         feedback: That is $\sigma(z)$. The loss is $-\ln\sigma(z)$.
     solution: The chosen log ratio is ${{=pw}}-({{=qw}})={{=pw-qw}}$ and the rejected one is ${{=pl}}-({{=ql}})={{=pl-ql}}$, so $z={{=beta}}\times({{=(pw-qw)-(pl-ql)}})={{=round(beta*((pw-qw)-(pl-ql)),2)}}$. Use $-\ln\sigma(z)=\ln(1+e^{-z})$ with $1+e^{-z}\approx{{=round(1+exp(-beta*((pw-qw)-(pl-ql))),5)}}$, giving loss ${{=round(log(1+exp(-beta*((pw-qw)-(pl-ql)))),3)}}$.
@@ -431,7 +431,7 @@ exercises:
       is the probability that A is preferred to B? Give two decimals.
     answer: 0.88
     tolerance:
-      abs: 0.006
+      abs: 0
     common_wrong:
       - answer: 0.78
         category: math_error
@@ -452,7 +452,7 @@ exercises:
       DPO loss? Round only at the end and give three decimals.
     answer: 0.474
     tolerance:
-      abs: 0.000500000001
+      abs: 0
     common_wrong:
       - answer: 0.622
         category: math_error
@@ -540,7 +540,7 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: "Treat the chosen and rejected reply log-probabilities as two scalar inputs to the DPO loss. What signs do their partial derivatives have for $\\beta>0$?"
+    prompt: "Treat the chosen and rejected replies' finite policy log-probabilities as two inputs to the DPO loss. Hold their reference log-probabilities fixed and finite. What signs do their partial derivatives have for $\\beta>0$?"
     options:
       - id: a
         text: "Chosen negative, rejected positive."
@@ -642,14 +642,14 @@ exercises:
     constraints:
       - a != b
       - mod(round(1000*beta*(1 - 1/(1 + exp(-beta*(a - b))))), 10) != 0
-    answer_expr: -beta*(1 - 1/(1 + exp(-beta*(a - b))))
+    answer_expr: round(-beta*(1 - 1/(1 + exp(-beta*(a - b)))), 3)
     tolerance:
-      abs: 0.000500000001
+      abs: 0
     common_wrong:
-      - answer_expr: beta*(1 - 1/(1 + exp(-beta*(a - b))))
+      - answer_expr: round(beta*(1 - 1/(1 + exp(-beta*(a - b)))), 3)
         category: math_error
         feedback: Check the sign. Raising the chosen reply's log-probability lowers the loss, so the slope is negative.
-      - answer_expr: -beta/(1 + exp(-beta*(a - b)))
+      - answer_expr: round(-beta/(1 + exp(-beta*(a - b))), 3)
         category: math_error
         feedback: The slope uses $1-\sigma(z)$. You used $\sigma(z)$.
     solution: The gap is $z={{=beta}}\times({{=a}}-({{=b}}))={{=round(beta*(a-b),2)}}$, so $\sigma(z)\approx{{=round(1/(1+exp(-beta*(a-b))),4)}}$. The slope is $-\beta(1-\sigma(z))\approx{{=round(-beta*(1-1/(1+exp(-beta*(a-b)))),3)}}$.
@@ -725,7 +725,7 @@ exercises:
       policy's log-probability of the rejected reply? Give three decimals.
     answer: 0.054
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
       - answer: -0.054
         category: math_error
@@ -861,7 +861,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: Which models does DPO use during training?
+    prompt: Which models supply the log-probabilities in the DPO loss?
     options:
       - id: a
         text: The policy being trained and a frozen reference model.
@@ -957,11 +957,11 @@ exercises:
         step: 0.2
     constraints:
       - abs(p*log(p/q) + (1-p)*log((1-p)/(1-q)) - (q*log(q/p) + (1-q)*log((1-q)/(1-p)))) > 0.005
-    answer_expr: p*log(p/q) + (1-p)*log((1-p)/(1-q))
+    answer_expr: round(p*log(p/q) + (1-p)*log((1-p)/(1-q)), 3)
     tolerance:
-      abs: 0.000500000001
+      abs: 0
     common_wrong:
-      - answer_expr: q*log(q/p) + (1-q)*log((1-q)/(1-p))
+      - answer_expr: round(q*log(q/p) + (1-q)*log((1-q)/(1-p)), 3)
         category: math_error
         feedback: That is $\mathrm{KL}(\pi_{\text{ref}}\Vert\pi_\theta)$. Weight each log ratio by the policy's probabilities.
     solution: $\mathrm{KL}={{=p}}\ln\frac{ {{=p}} }{ {{=q}} }+{{=1-p}}\ln\frac{ {{=1-p}} }{ {{=1-q}} }\approx{{=round(p*log(p/q)+(1-p)*log((1-p)/(1-q)),3)}}$ nats.

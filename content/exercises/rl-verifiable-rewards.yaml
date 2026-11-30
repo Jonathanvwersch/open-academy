@@ -502,11 +502,11 @@ exercises:
     est_minutes: 1
     prompt: "A GRPO group has rewards $1,0,0,1,1,1,0,1$. Find the advantage of a correct answer to 2 decimal places. Use population standard deviation and round only at the end."
     answer: 0.77
-    tolerance: { "abs": 0.006 }
+    tolerance: { "abs": 0 }
     common_wrong:
       [
         {
-          "answer": 0.375,
+          "answer": 0.38,
           "category": "math_error",
           "feedback": "Divide the distance from the mean by the population standard deviation.",
         },
@@ -520,17 +520,17 @@ exercises:
     difficulty: 2
     est_minutes: 1
     prompt: "A GRPO group contains ${{=G}}$ answers. Exactly ${{=k}}$ get reward 1 and the rest get 0. Find the advantage of a correct answer to 2 decimal places. Use population standard deviation and round only at the end."
-    answer_expr: "(1-k/G)/sqrt((k/G)*(1-k/G))"
-    tolerance: { "abs": 0.005000000001 }
+    answer_expr: "round((1-k/G)/sqrt((k/G)*(1-k/G)), 2)"
+    tolerance: { "abs": 0 }
     common_wrong:
       [
         {
-          "answer_expr": "1-k/G",
+          "answer_expr": "round(1-k/G, 2)",
           "category": "math_error",
           "feedback": "Divide by the population standard deviation as well.",
         },
         {
-          "answer_expr": "(1-k/G)/sqrt((k/G)*(1-k/G)*G/(G-1))",
+          "answer_expr": "round((1-k/G)/sqrt((k/G)*(1-k/G)*G/(G-1)), 2)",
           "category": "math_error",
           "feedback": "Population standard deviation divides squared distances by G.",
         },
@@ -643,11 +643,11 @@ exercises:
     est_minutes: 2
     prompt: "A grader gives four answers points $2,4,4,6$. Find the group-relative advantage of the answer earning 6 to 2 decimal places. Use population standard deviation and round only at the end."
     answer: 1.41
-    tolerance: { "abs": 0.006 }
+    tolerance: { "abs": 0 }
     common_wrong:
       [
         {
-          "answer": 2,
+          "answer": 2.0,
           "category": "math_error",
           "feedback": "Scale the distance 2 by the population standard deviation.",
         },
@@ -886,7 +886,7 @@ exercises:
     est_minutes: 2
     prompt: "A language model answers one arithmetic problem four times. An answer checker gives rewards $1,1,1,0$. Find the failed reply’s group-relative advantage to 2 decimal places. Use population standard deviation and round only at the end."
     answer: -1.73
-    tolerance: { "abs": 0.006 }
+    tolerance: { "abs": 0 }
     common_wrong:
       [
         {

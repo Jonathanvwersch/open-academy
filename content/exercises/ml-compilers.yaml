@@ -166,7 +166,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "A compiler records the graph `a = x * 2`, then `b = a + 1`, then `y = b * b`, and only `y` is returned. Nothing else uses `a` or `b`. What can it conclude about `a` and `b`?"
+    prompt: "A compiler records the graph `a = x * 2`, then `b = a + 1`, then `y = b * b`, and only `y` is returned. Nothing else uses `a` or `b`, and the operations fit in one fused kernel. Where can it keep the two intermediate values?"
     options:
       - id: a
         text: They can stay on chip inside one fused kernel and never be written to HBM.
@@ -342,14 +342,14 @@ exercises:
         min: 10
         max: 50
         step: 10
-    answer_expr: 4 * n * (k - 1) / 3.35
+    answer_expr: round(4 * n * (k - 1) / 3.35)
     tolerance:
-      abs: 0.5
+      abs: 0
     common_wrong:
-      - answer_expr: 2 * n * (k - 1) / 3.35
+      - answer_expr: round(2 * n * (k - 1) / 3.35)
         category: math_error
         feedback: Each 16-bit number takes 2 bytes, so the tensor is {{= 2 * n }} MB.
-      - answer_expr: 4 * n * k / 3.35
+      - answer_expr: round(4 * n * k / 3.35)
         category: incorrect_reasoning
         feedback: That's the whole eager time. The fused kernel still has to read the input and write the output.
     solution: The tensor is {{= n }} million × 2 bytes = {{= 2 * n }} MB. Fusion removes {{= k - 1 }} in-between tensors, each written and read once, saving {{= 4 * n * (k - 1) }} MB. At 3.35 MB per µs that's about {{= round(4 * n * (k - 1) / 3.35) }} µs.
@@ -717,14 +717,14 @@ exercises:
         min: 100
         max: 1000
         step: 100
-    answer_expr: m / 3.35
+    answer_expr: round(m / 3.35, 1)
     tolerance:
-      abs: 0.050000000001
+      abs: 0
     common_wrong:
-      - answer_expr: m * 3.35
+      - answer_expr: round(m * 3.35, 1)
         category: math_error
         feedback: Time is bytes divided by bandwidth. Multiplying gives the wrong units.
-      - answer_expr: m / 3350
+      - answer_expr: round(m / 3350, 1)
         category: math_error
         feedback: 3.35 TB/s is 3.35 MB per microsecond, so divide the MB by 3.35.
     solution: 3.35 TB/s moves 3.35 MB each microsecond, so the fastest possible time is ${{= m }}\div3.35\approx{{= round(m / 3.35, 1) }}$ µs.
@@ -747,11 +747,11 @@ exercises:
     constraints:
       - m / (3.35 * t) <= 0.95
       - m / (3.35 * t) >= 0.3
-    answer_expr: 100 * m / (3.35 * t)
+    answer_expr: round(100 * m / (3.35 * t))
     tolerance:
-      abs: 0.5
+      abs: 0
     common_wrong:
-      - answer_expr: m / t
+      - answer_expr: round(m / t)
         category: math_error
         feedback: That's the bandwidth it reaches in TB/s. Divide by 3.35 and multiply by 100 for a percentage.
     solution: The kernel reaches ${{= m }}\div{{= t }}\approx{{= round(m / t, 2) }}$ MB per µs, which is the same number in TB/s. As a share of 3.35 TB/s that's about {{= round(100 * m / (3.35 * t)) }}%.

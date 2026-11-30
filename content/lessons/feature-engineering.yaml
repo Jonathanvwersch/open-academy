@@ -21,9 +21,9 @@ knowledge_points:
     explain: |
       ### Measure from the average
 
-      A **numerical feature** holds numbers that measure an amount, such as word count. We'll handle language names in Step 2. To **standardize a numerical feature**, subtract the mean (average) of its training column from each value and divide by that column's standard deviation. The **standard deviation** measures how spread out the values are. Start with the difference between each value and the mean. The **population standard deviation** is the square root of the average of those squared differences. We use all $n$ training rows, so we divide the sum of squares by $n$ before taking the square root.
+      A **numerical feature** holds numbers that measure an amount, such as word count. We'll handle language names in Step 2. The **standard deviation** measures how spread out the values in a column are. Start with the difference between each value and the mean. The **population standard deviation** is the square root of the average of those squared differences. We use all $n$ training rows, so we divide the sum of squares by $n$ before taking the square root.
 
-      For a raw value $x$, mean $m$ and positive standard deviation $s$, the standardized value $z$ is
+      To **standardize a numerical feature**, subtract its training mean $m$ from the raw value $x$ and divide by the positive training standard deviation $s$. Call the result $z$.
 
       $$z=\frac{x-m}{s}.$$
 
@@ -33,7 +33,7 @@ knowledge_points:
 
       Standardization is a feature engineering choice that changes the scale of the inputs before training.
 
-      Suppose one request contains $100$ words and follows $1$ earlier message. Use both counts as inputs. With squared error, a weight's slope on this request is twice the prediction error times its input. If the error is $1$, the earlier-message weight has slope $2\times1\times1=2$, and the word-count weight has slope $2\times1\times100=200$. Gradient descent multiplies both slopes by the same learning rate. A rate that avoids overshooting for the larger slope can give slow progress for the smaller one. Scaling the counts brings weight updates onto more comparable scales.
+      Suppose one request contains $100$ words and follows $1$ earlier message. Use both counts as inputs. With squared error, a weight's slope on this request is twice the prediction error times its input. If the error is $1$, the earlier-message weight has slope $2\times1\times1=2$, and the word-count weight has slope $2\times1\times100=200$. Gradient descent multiplies both slopes by the same learning rate. Here the word-count weight takes an update one hundred times as large. Bringing input columns onto comparable scales reduces differences in update size that come just from the units we used.
 
       ### Use the same scale for new requests
 
@@ -41,7 +41,7 @@ knowledge_points:
 
       ### What if every value is the same?
 
-      A constant training column has standard deviation zero, so we can't standardize it by dividing. Its fixed value times its weight contributes the same amount to every training prediction. Add that amount to the bias and you can drop the column without changing those predictions.
+      A constant training column has standard deviation zero, so we can't standardize it by dividing. If the model has a bias, add the constant value times its weight to the bias, then drop the column. This preserves predictions on inputs that share the same column value. Training cannot tell us how that feature affects a prediction when its value changes.
     worked: |
       Let's standardize a new request of $40$ words using the two training requests of $10$ and $30$ words.
 
@@ -60,7 +60,7 @@ knowledge_points:
       The two training counts are each $10$ words from the mean. Dividing those differences by $s=10$ gives the standardized values $-1$ and $1$, as the number lines show. Their mean is $(-1+1)/2=0$ and their standard deviation is $\sqrt{(1+1)/2}=1$.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 142" aria-label="Two number lines align raw word counts 10, 20 and 30 with standardized values minus 1, 0 and 1. The requests at 10 and 30 are one standard deviation from the mean of 20.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 142" aria-label="Two number lines align raw word counts 10, 20 and 30 with standardized values minus 1, 0 and 1. The training requests at 10 and 30 are one standard deviation from the mean of 20, which is marked at zero on the standardized scale.">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" text-anchor="middle" fill="#171717">
       <text x="165" y="17">Word count</text>
       <text x="165" y="98">Standardized word count</text>
@@ -124,7 +124,7 @@ knowledge_points:
 
       Suppose we want to know how much longer or shorter a reply takes in French than in English. With all language columns, subtract the English weight from the French weight. The individual weights can shift without changing that difference. For example, add $1$ to the bias and subtract $1$ from every language weight. In every row the bias gains $1$ and the active weight loses $1$, so predictions stay the same.
 
-      To read differences directly from the weights, leave out the English column. English is now the **reference category**. In a language-only model, an English request has zeros in all remaining columns, so its prediction is the bias. Each remaining weight tells you how much the prediction changes from English.
+      To read differences directly from the weights, leave out the English column. English is now the **reference category**. In a language-only model, an English request has zeros in all remaining columns, so its prediction is the bias. Each remaining weight gives the change from English in this model.
     worked: |
       Let's predict the time for a French request, then drop the English column and keep the same predictions. The model uses only language, with a bias of $10$ milliseconds and weights of $2$, $4$ and $8$ milliseconds for English, French and Spanish.
 
@@ -175,9 +175,9 @@ knowledge_points:
 
       **Polynomial features** are powers and products of numerical inputs used as model inputs. Let $x$ be the request's word count and $u$ the count of earlier messages in the same conversation. A feature's **degree** counts the inputs that are multiplied, including repeats. The count $x$ has degree one. Both $x^2=x\times x$ and $xu=x\times u$ have degree two because each multiplies two inputs.
 
-      For a given request, the feature values are fixed. Doubling one weight doubles just its contribution. That's what we mean by **linear in the weights**. The prediction can curve as the word count changes, and we can still use linear regression to fit the weights.
+      For a given request, the feature values are fixed. Each weight multiplies a fixed number, and the bias enters as a weight on $1$. Adding these contributions makes the prediction **linear in the weights** when we include the bias among them. The prediction can curve as the word count changes, and we can still use linear regression to fit the weights.
 
-      Start with word count $x$ alone. The blue line predicts $2x$ milliseconds and the orange curve predicts $x^2$ milliseconds. They start the comparison at the same prediction of $4$ milliseconds for two words. The line adds $2$ milliseconds for every extra word. The curve adds $3$ milliseconds from one to two words and $5$ from two to three.
+      Start with word count $x$ alone. The blue line predicts $2x$ milliseconds and the orange curve predicts $x^2$ milliseconds. At two words they both predict $4$ milliseconds. The line adds $2$ milliseconds for every extra word. The curve adds $3$ milliseconds from one to two words and $5$ from two to three.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 206" aria-label="A graph of predicted milliseconds versus word count. The straight line 2 times the count gives 2, 4 and 6 at counts 1, 2 and 3. The curve count squared gives 1, 4 and 9 at the same counts.">

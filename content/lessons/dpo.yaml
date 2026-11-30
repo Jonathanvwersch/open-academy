@@ -8,7 +8,7 @@ recap:
 where_this_fits: |
   ### What is DPO?
 
-  Direct preference optimisation (DPO) is a way of training a language model straight from preference pairs, with one loss much like the loss that trains a reward model. It aims at the same goal as RLHF, a high reward with a KL penalty. But it uses no separate reward model and no reinforcement learning. The reward comes from the probabilities of the policy and the reference model.
+  Direct preference optimisation (DPO) is a way of training a language model straight from preference pairs, with one loss much like the loss that trains a reward model. It aims at the same goal as RLHF, a high reward with a KL penalty. The loss uses the policy's and reference model's probabilities. Training skips the separate reward model and the PPO loop of generating and scoring fresh replies.
 
   In the PPO-based RLHF pipeline, preference pairs train a reward model. Then the policy writes replies, the reward model scores them and PPO updates the policy, round after round. DPO trains on a fixed set of preference pairs with gradient descent, like ordinary supervised training.
 knowledge_points:
@@ -24,7 +24,7 @@ knowledge_points:
 
       In RLHF, PPO trains the policy to make the KL-penalised reward high on average. For one prompt $x$ and any policy $\pi$, that average is
       $$J(\pi)=\sum_y\pi(y\mid x)\,r(x,y)-\beta\,\mathrm{KL}(\pi\Vert\pi_{\text{ref}}).$$
-      Here $r(x,y)$ is reply $y$'s reward, such as the reward model's score $r_\phi(x,y)$. Use finite rewards and a positive penalty weight $\beta$. The KL term averages RLHF's log-ratio penalty over replies $\pi$ can produce. Skip replies that $\pi$ gives zero probability. A positive numerator over a reference probability tending to zero sends the log ratio to infinity. We therefore work on the reference's **support**, the replies it gives positive probability.
+      Here $r(x,y)$ is reply $y$'s reward, such as the reward model's score $r_\phi(x,y)$. For this derivation, take a finite set of replies with finite rewards and a positive penalty weight $\beta$. The KL term averages RLHF's log-ratio penalty over replies $\pi$ can produce. Skip replies that $\pi$ gives zero probability. A reply with positive policy probability and zero reference probability would make the KL infinite. We therefore work on the reference's **support**, the replies it gives positive probability.
       $$\mathrm{KL}(\pi\Vert\pi_{\text{ref}})=\sum_y\pi(y\mid x)\ln\frac{\pi(y\mid x)}{\pi_{\text{ref}}(y\mid x)}.$$
       Each log ratio is weighted by its reply's probability under $\pi$. DPO starts from the formula for the best policy and turns it into a training loss.
 
@@ -36,7 +36,7 @@ knowledge_points:
 
       1. Each reply starts with its reference probability.
       2. We multiply it by $e^{r/\beta}$, so a reply with a higher reward gets a bigger boost.
-      3. We divide by $Z(x)=\sum_y\pi_{\text{ref}}(y\mid x)\,e^{r(x,y)/\beta}$, the sum of the boosted numbers, so the probabilities add up to 1. This sum must be finite.
+      3. We divide by $Z(x)=\sum_y\pi_{\text{ref}}(y\mid x)\,e^{r(x,y)/\beta}$, the sum of the boosted numbers, so the probabilities add up to 1. With finitely many replies and finite rewards, this sum is finite.
 
       If $\beta$ is large compared with the reward magnitudes, the ratios $r/\beta$ are close to zero. Then the boosts stay close to $e^0=1$ and $\pi^*$ stays near the reference. The chart shows the best policy for a prompt with two replies. The worked example computes its numbers.
 
@@ -93,7 +93,7 @@ knowledge_points:
 
       4. **Compare with other policies.** Compute $J=\text{average reward}-\beta\,\mathrm{KL}$ for three policies.
 
-      | Probability of "Blue." | Average reward | KL from the reference | $J$ |
+      | Probability of "Blue." | Average reward | $\mathrm{KL}(\pi\Vert\pi_{\text{ref}})$ | $J$ |
       | --- | --- | --- | --- |
       | $0.5$ (the reference) | $1.5$ | $0$ | $1.5$ |
       | $0.731$ (the best policy) | $1.731$ | $0.111$ | $1.620$ |
@@ -132,7 +132,7 @@ knowledge_points:
 
       A reward model is trained on preference pairs. Each pair has a prompt $x$, a chosen reply $y_w$ ($w$ for win) and a rejected reply $y_l$ ($l$ for lose). With rewards $r_w$ and $r_l$, the Bradley–Terry loss is $-\ln\sigma(r_w-r_l)$, where $\sigma$ is the sigmoid. Only the difference of the two rewards appears, so $\beta\ln Z(x)$ cancels. That matters, because $Z(x)$ sums over every possible reply, and there are far too many replies to list.
 
-      A policy $\pi_\theta$ with the same support as the reference is optimal for the **implicit reward** $\beta\ln\frac{\pi_\theta(y\mid x)}{\pi_{\text{ref}}(y\mid x)}$. Putting that reward into the best-policy formula recovers $\pi_\theta$. As a reply probability goes to zero, its implicit reward goes to minus infinity. Putting the implicit rewards into the Bradley–Terry loss gives the **DPO loss** for one pair:
+      A policy $\pi_\theta$ with the same support as the reference is optimal for the **implicit reward** $\beta\ln\frac{\pi_\theta(y\mid x)}{\pi_{\text{ref}}(y\mid x)}$. Putting that reward into the best-policy formula recovers $\pi_\theta$. With the reference probability fixed and positive, the implicit reward tends to minus infinity as the policy's reply probability tends to zero. Putting the implicit rewards into the Bradley–Terry loss gives the **DPO loss** for one pair:
       $$
       \begin{aligned}
       z&=\beta\Big[\big(\ln\pi_\theta(y_w\mid x)-\ln\pi_{\text{ref}}(y_w\mid x)\big)\\
@@ -305,7 +305,7 @@ knowledge_points:
 
       ### Where RLHF can go wrong
 
-      The reward model learned from a limited set of replies and can score new ones wrongly. The policy keeps writing new replies, so chasing their scores can lead it to text the reward model overrates, such as long or repetitive replies. A penalty makes drift costly. The policy can still drift when the reward increase outweighs the cost.
+      The reward model learned from a limited set of replies, so it can misjudge new ones. The policy keeps writing new replies, so chasing their scores can lead it to text the reward model overrates, such as long or repetitive replies. A penalty makes drift costly. The policy can still drift when the reward increase outweighs the cost.
 
       ### Where DPO can go wrong
 

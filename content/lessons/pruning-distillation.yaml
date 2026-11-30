@@ -61,7 +61,7 @@ knowledge_points:
 
       ### Train, prune, retrain
 
-      In a 2015 paper on pruning, Han et al. work in three stages. First train the network as usual. Then prune every weight below the threshold. Finally train the remaining weights again. The pruned weights count as removed from the network, so retraining updates only the kept weights, which learn to make up for what was removed. They found this retraining critical. Without retraining, the pruned network loses a lot of accuracy. Repeating the prune-and-retrain cycle let them remove more. On AlexNet, the image classifier that won the ImageNet photo-labelling competition, with 61 million weights, this cut the weights to 6.7 million, about 9 times fewer, with no loss of accuracy.
+      In a 2015 paper on pruning, Han et al. work in three stages. First train the network as usual. Then prune weights whose magnitudes fall below the threshold. Finally train the remaining weights again. The pruned weights count as removed from the network, so retraining updates only the kept weights, which learn to make up for what was removed. For their networks, retraining recovered accuracy that pruning alone lost. Repeating the cycle let them remove more. On the AlexNet image classifier, they cut the count from 61 million weights to 6.7 million, about nine times fewer, with no decrease in their reported ImageNet accuracy. [Han et al. pruning paper](https://arxiv.org/abs/1506.02626)
 
       If we still store the whole weight matrix, its new zeros occupy the same space as the weights they replaced.
     worked: |
@@ -80,7 +80,7 @@ knowledge_points:
       4. **Compute the outputs after pruning.** The zeros drop out of each sum.
          $$(0.5\cdot2+0.3\cdot1,\ -0.4\cdot1)=(1.3,\,-0.4)$$
 
-      Half the weights are gone and the outputs moved by $0.05$ and $0.14$. Retraining would adjust the kept weights to close that gap.
+      Half the weights are gone and the outputs moved by $0.05$ and $0.14$. Retraining can adjust the kept weights to help the pruned model make better predictions.
 
       In Python, a list comprehension such as `[f(w) for w in row]` builds a new list by applying `f` to each item, and `a if condition else b` picks one of two values. In `prune`, one comprehension sits inside another, so the inner one builds each pruned row and the outer one collects the rows. `row.count(0.0)` counts how many items of `row` equal `0.0`.
 
@@ -109,17 +109,17 @@ knowledge_points:
     tldr: |
       - Zeros scattered through an ordinary weight table are still read and multiplied.
       - Storing only the nonzero weights means storing their positions too, and the irregular pattern is hard to run fast.
-      - Removing whole rows, or keeping 2 of every 4 weights in a fixed pattern, gives a smaller layer, and a faster one on hardware built to skip that pattern.
+      - Removing whole rows, or keeping any 2 weights in each group of 4, gives a smaller layer, and a faster one on hardware built to skip that pattern.
     explain: |
       ### Why scattered zeros save nothing
 
-      Magnitude pruning leaves zeros wherever small weights happened to be. If the layer is still stored as a full table of numbers, called a **dense** matrix, every entry is read from memory and multiplied, zero or not. At 50% sparsity it costs exactly what it did before.
+      Magnitude pruning leaves zeros wherever small weights happened to be. If the layer is still stored as a full table of numbers, called a **dense** matrix, every entry is read from memory and multiplied, zero or not. The same dense kernel moves the same number of bytes and does the same number of multiplications at 50% sparsity.
 
       A computer stores each number as a fixed count of **bits**. Each bit is 0 or 1, and 8 bits make 1 byte. Storing only the nonzero weights means storing their positions too. If a position takes 16 bits, then each kept 16-bit weight takes 32 bits. At 50% sparsity that averages $0.5\times32=16$ bits per original weight, just as before. Fetching each input by its stored position can also slow the multiply.
 
       ### Removing whole rows
 
-      **Unstructured pruning** removes individual weights anywhere in a matrix. **Structured pruning** removes whole groups of weights together, such as an entire row of a layer's weight matrix, which is one neuron. A common rule removes the row whose weight sizes $\sum_j|w_j|$ add up to the least. The next layer loses that input too. What remains are smaller dense matrices, so the model reads and multiplies fewer numbers, and in a language model the ITL can fall. The cost is accuracy, since a removed row may hold large weights.
+      **Unstructured pruning** removes individual weights anywhere in a matrix. **Structured pruning** removes whole groups of weights together, such as an entire row of a layer's weight matrix, which is one neuron. A common rule removes the row whose weight sizes $\sum_j|w_j|$ add up to the least. The next layer loses that input too. What remains are smaller dense matrices, so the model reads and multiplies fewer numbers, and in a language model the time between tokens can fall. The cost is accuracy, since a removed row may hold large weights.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 240" role="img" aria-label="Three 4 by 4 weight matrices, each with 8 of 16 weights kept in blue and 8 pruned in white. Unstructured: the zeros are scattered with no pattern. Row (structured): rows 2 and 4 are entirely zero, so they can be deleted to leave a smaller 2 by 4 matrix. 2:4: every row of 4 weights has exactly 2 kept and 2 zero.">
@@ -201,14 +201,14 @@ knowledge_points:
 
       The whole layer is now a smaller dense matrix. The row score gives us a candidate to remove. To find out how much the model relied on that neuron, test its predictions after pruning.
 
-      In Python, `sum(abs(w) for w in row)` adds up the sizes of the weights in a row, and `round(v, 2)` rounds to 2 decimal places. `sizes.index(m)` gives the position, counting from 0, of the first item equal to `m`, and `enumerate(W)` pairs each row with its position.
+      In Python, `sum(abs(w) for w in row)` adds up the sizes of a row's weights. `sizes.index(m)` gives the position of the first item equal to `m`, counting from 0, and `enumerate(W)` pairs each row with its position. We round the displayed sizes to two decimals after choosing the row, so rounding cannot turn close scores into ties.
 
       ```python
       W = [[0.5, -0.4, 0.3], [0.1, -0.2, 0.1], [-0.6, 0.2, 0.4]]
-      sizes = [round(sum(abs(w) for w in row), 2) for row in W]
+      sizes = [sum(abs(w) for w in row) for row in W]
       drop = sizes.index(min(sizes))
       kept = [row for i, row in enumerate(W) if i != drop]
-      print(sizes, drop, len(kept))
+      print([round(size, 2) for size in sizes], drop, len(kept))
       # [1.2, 0.4, 1.2] 1 2
       ```
     problems:
@@ -232,7 +232,7 @@ knowledge_points:
 
       **Knowledge distillation** trains a model, the **student**, to match the output probabilities of a trained model, the **teacher**. We use a smaller student to save work at inference. The teacher's probabilities are **soft targets**. The one-hot labels are **hard targets**.
 
-      Soft targets carry more than the answer. In the 2015 paper introducing it, Hinton et al. point out that an image of a BMW car may get a tiny probability of being a garbage truck, and a far tinier one of being a carrot. Those small values record which classes the teacher finds alike. A truck looks more like a car than a carrot does, and the one-hot label "car" never says so.
+      Soft targets carry more than the answer. In their 2015 distillation paper, Hinton et al. point out that an image of a BMW car may get a tiny probability of being a garbage truck, and a far tinier one of being a carrot. Those small values record which classes the teacher finds alike. A truck looks more like a car than a carrot does, and the one-hot label "car" never says so.
 
       Take teacher logits $(4,2,0)$ for car, truck and carrot. Softmax gives about $(0.87,0.12,0.02)$. The carrot's small probability has little influence on the student's loss, so the student learns little about that class.
 
@@ -278,7 +278,7 @@ knowledge_points:
       </svg>
       ```
 
-      At $T=2$ the soft targets show clearly that truck is more likely than carrot. At $T=10$ the three are nearly equal, and the distribution says less about which class is right. Hinton et al. note two benefits of softer targets. Each training example gives the student more information, because every class gets a probability worth matching. The gradients also vary less from one example to the next, so the student can often learn from less data with a higher learning rate.
+      At $T=2$ the soft targets show clearly that truck is more likely than carrot. At $T=10$ the three are nearly equal, and the distribution says less about which class is right. Hinton et al. note two benefits of softer targets. Each training example gives the student more information, because every class gets a probability worth matching. Hinton et al. also describe less variation in gradients across examples, which can let the student learn from fewer examples with a higher learning rate. [Hinton et al. distillation paper](https://arxiv.org/abs/1503.02531)
 
       Dividing all logits by the same positive $T$ keeps their order, so the most likely class never changes.
     worked: |
@@ -298,13 +298,14 @@ knowledge_points:
 
       The car stays most likely. The truck now gets more than twice the carrot's probability, and both values are large enough to affect the student's loss.
 
-      In Python, `e ** x` raises `e` to the power `x`, and `round(v, 2)` rounds `v` to 2 decimal places.
+      The code subtracts the largest logit before dividing by the temperature. This multiplies every exponential by the same factor, which cancels when we divide by their sum. The largest shifted score is zero, so no exponential can overflow. In Python, `e ** x` raises `e` to the power `x`.
 
       ```python
       e = 2.718281828459045
 
       def soft_targets(logits, T):
-          exps = [e ** (z / T) for z in logits]
+          largest = max(logits)
+          exps = [e ** ((z - largest) / T) for z in logits]
           total = sum(exps)
           return [v / total for v in exps]
 

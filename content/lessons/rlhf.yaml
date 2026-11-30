@@ -1,7 +1,7 @@
 concept: rlhf
 version: 1
 objective: |
-  **Goal:** describe RLHF in reinforcement-learning terms (state, action, policy and reward for a language model) and compute the KL-penalised reward that PPO maximises for a generated reply.
+  **Goal:** describe RLHF in reinforcement-learning terms (state, action, policy and reward for a language model) and compute the KL-penalised reward used to train the policy in this PPO-based recipe.
 recap:
   - concept: reward-models
     text: 'A reward model reads a prompt and a response and gives one score, higher for responses people prefer. It is trained with the Bradley–Terry loss $-\ln\sigma(r_w-r_l)$, where $r_w$ scores the chosen reply and $r_l$ the rejected one.'
@@ -26,7 +26,7 @@ knowledge_points:
     explain: |
       ### Writing a reply, one token at a time
 
-      A language model reads a prompt such as “Name a colour.” It picks a token, adds it to the text and repeats this until it picks the end marker `<end>`. Each choice has the parts of a reinforcement-learning problem.
+      A language model reads a prompt such as “Name a colour.” In this example it picks a token, adds it to the text and repeats until it picks the end marker `<end>`. Each choice has the parts of a reinforcement-learning problem.
 
       - The **state** $s_t$ is the prompt plus the tokens written so far.
       - The **action** $a_t$ is the next token.
@@ -103,11 +103,11 @@ knowledge_points:
 
       ### A penalty for drifting
 
-      We keep a copy of the SFT model and freeze its weights throughout the reinforcement-learning stage. This is the **reference model**, and we write its probabilities as $\pi_{\text{ref}}$. For each reply the policy writes, we ask both models how likely it is. The **KL-penalised reward** is
+      We freeze a copy of the SFT model throughout reinforcement learning. This is the **reference model**, and we write its probabilities as $\pi_{\text{ref}}$. For each reply the policy writes, we ask both models how likely it is. Assume the reference gives each such reply positive probability. The **KL-penalised reward** is
 
       $$R(x,y)=r_\phi(x,y)-\beta\ln\frac{\pi_\theta(y\mid x)}{\pi_{\text{ref}}(y\mid x)}.$$
 
-      The log ratio is the policy's log-probability of the reply minus the reference's. It's positive when the policy has made the reply more likely than the reference did, and then the reward drops. We choose the number $\beta\ge0$, called the **KL coefficient**. The next step shows why it has that name.
+      Subtract the reference's log-probability from the policy's. The log ratio is positive when the policy makes the reply more likely. A positive coefficient then reduces its reward. We choose the number $\beta\ge0$, called the **KL coefficient**. The next step shows why it has that name.
 
       ### What β trades off
 
@@ -154,7 +154,7 @@ knowledge_points:
     tldr: |
       - One reply's log ratio can be positive or negative.
       - Averaged over the replies the policy writes, the log ratio equals the KL divergence from the policy to the reference model.
-      - So RLHF raises the average score while paying for that KL divergence, which is never negative.
+      - The objective balances a higher average score against the cost of that nonnegative KL divergence.
     explain: |
       ### Averaging the log ratio
 
@@ -188,7 +188,7 @@ knowledge_points:
 
       ### Estimating it from samples
 
-      A real prompt has far too many possible replies to list. So we let the policy write several replies to the prompt, token by token, and compute each one's log ratio. Each log ratio is a noisy estimate of the KL. Some are negative, but their average gets close to the true KL as we sample more.
+      A real prompt has far too many possible replies to list. So we let the policy write several replies to the prompt, token by token, and compute each one's log ratio. With the policy held fixed, each log ratio is a noisy estimate. Average many independently sampled replies to estimate the KL, even when some log ratios are negative.
 
       Be careful with the order. The replies come from the policy, so the policy goes on the left, $\mathrm{KL}(\pi_\theta\Vert\pi_{\text{ref}})$. Swapping them gives a different number. In our example, $\mathrm{KL}(\pi_{\text{ref}}\Vert\pi_\theta)=0.5\ln\frac{0.5}{0.8}+0.5\ln\frac{0.5}{0.2}\approx0.223$.
     worked: |
@@ -255,11 +255,11 @@ knowledge_points:
 
       In stage 3, one round goes like this. We pick a batch of prompts, and the policy writes a reply to each. The policy that wrote the batch is $\pi_{\theta_\text{old}}$. We score each reply with $r_\phi$, and we store each token's log-probability under $\pi_{\theta_\text{old}}$ and under the reference. These give each token a reward, as below. Then, as in the PPO lesson, a critic learns to estimate values from these rewards, we compute advantages, and we take several passes of gradient ascent on the clipped objective $L^{\text{CLIP}}$.
 
-      The log-probability of a reply is a sum over its tokens, so the penalty splits into one piece per token. Many implementations give each token the reward $-\beta\big(\ln\pi_{\theta_\text{old}}(a_t\mid s_t)-\ln\pi_{\text{ref}}(a_t\mid s_t)\big)$ and add $r_\phi(x,y)$ to the last token's reward. These rewards are computed once, when the batch is written, and stay fixed during the PPO passes. They add up to the KL-penalised reward of the whole reply, and PPO computes returns and advantages from them as usual.
+      The log-probability of a reply is a sum over its tokens, so the penalty splits into one piece per token. In this recipe, each token gets $-\beta\big(\ln\pi_{\theta_\text{old}}(a_t\mid s_t)-\ln\pi_{\text{ref}}(a_t\mid s_t)\big)$ and the last token also gets $r_\phi(x,y)$. These rewards are computed once, when the batch is written, and stay fixed during the PPO passes. They add up to the whole-reply reward for the policy that wrote the batch, and PPO computes returns and advantages from them as usual.
 
       ### InstructGPT
 
-      [InstructGPT](https://arxiv.org/abs/2203.02155) is a standard example. It started from GPT-3 and used PPO with a per-token KL penalty against the SFT model. Most comparison replies came from SFT models, and some came from policies trained with PPO. On the authors' prompt distribution, raters preferred replies from the 1.3-billion-parameter InstructGPT model to those from the 175-billion-parameter GPT-3 model.
+      [InstructGPT](https://arxiv.org/abs/2203.02155) started from GPT-3 and used a per-token KL penalty against the SFT model. Most comparison replies came from SFT models, with some from PPO policies. On the authors' test prompts, raters preferred replies from the 1.3-billion-parameter model trained with PPO plus extra pretraining updates to replies from the 175-billion-parameter GPT-3 model.
     worked: |
       Let's split the KL-penalised reward of the reply "Blue." into token rewards. The reward model gives $r_\phi=2.5$, and we use $\beta=0.1$. For the tokens `Blue`, `.` and `<end>`, the policy that wrote the reply gave log-probabilities $-0.5$, $-0.2$ and $-0.3$, and the reference's are $-1.5$, $-0.5$ and $-1$.
 
@@ -289,7 +289,7 @@ final: rlhf-explain-training
 summary: |
   - In RLHF, the state is the prompt plus the tokens so far, the action is the next token, the policy $\pi_\theta$ is the language model, and the reward model gives the finished reply its score $r_\phi(x,y)$.
   - The KL-penalised reward is $R(x,y)=r_\phi(x,y)-\beta\ln\frac{\pi_\theta(y\mid x)}{\pi_{\text{ref}}(y\mid x)}$, where $\pi_{\text{ref}}$ gives the probabilities of a frozen copy of the SFT model. The penalty limits the policy's drift towards text the reward model overrates.
-  - Averaged over the policy's replies, the penalty is $\beta\,\mathrm{KL}(\pi_\theta\Vert\pi_{\text{ref}})$. A larger $\beta$ keeps the policy closer to the SFT model, and a smaller one lets it chase the score.
-  - The RLHF recipe has three stages. Supervised fine-tuning comes first, then a reward model is trained on people's comparisons, and then PPO trains the policy on the KL-penalised reward.
+  - Averaged over the policy's replies, the penalty is $\beta\,\mathrm{KL}(\pi_\theta\Vert\pi_{\text{ref}})$. A larger $\beta$ puts more weight on staying close to the SFT model.
+  - This PPO-based recipe has three stages. Supervised fine-tuning comes first, then a reward model is trained on people's comparisons, and then PPO trains the policy on the KL-penalised reward.
 
   **Next:** Direct preference optimisation (DPO) learns from the same preference pairs without a separate reward model, and without the loop of writing, scoring and updating.

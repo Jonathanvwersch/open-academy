@@ -16,7 +16,7 @@ where_this_fits: |
 knowledge_points:
   - id: tts-why-hold-out
     key_prereqs: [supervised-learning, loss-functions]
-    title: "Test on houses the model hasn't seen"
+    title: "Check predictions on held-out houses"
 
     tldr: |
       - A model can fit its training examples closely and still predict new examples badly.
@@ -27,13 +27,13 @@ knowledge_points:
 
       In the gradient descent lesson, we made a model's average squared error small on the sales it trained on. But we want the model for houses that haven't sold yet. Does a small training error tell us how far off those predictions will be? Let's find out with six past sales, with prices in thousands of pounds.
 
-      We set aside two sales for validation and train on the other four. The diagram shows the training sales in blue and the validation sales in orange. The **line model**, $\hat y=3\times\text{size}+50$, is the line that minimises average squared error on the training sales. The **memoriser** stores their prices. It predicts for a new house by copying the price of the closest one in size. For example, a 130 m² house is closest to the stored 140 m² house. Below each house the diagram shows each model's prediction minus the sale price.
+      We set aside two sales for validation and train on the other four. The diagram shows the training sales in blue and the validation sales in green. The **line model**, $\hat y=3\times\text{size}+50$, is the line that minimises average squared error on the training sales. The **memoriser** stores their prices. It predicts for a new house by copying the price of the closest one in size. For example, a 130 m² house is closest to the stored 140 m² house. Below each house the diagram shows each model's prediction minus the sale price.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 262" aria-label="Six house sales. Four blue training sales: 60, 80, 100 and 140 square metres, sold for 210, 310, 360 and 460. Two orange validation sales: 110 and 130 square metres, sold for 400 and 420. The line model misses the training houses by 20, 20, 10 and 10, and the validation houses by 20 each. The memoriser is exact on the training houses but misses each validation house by 40.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 262" aria-label="Six house sales. Four blue training sales: 60, 80, 100 and 140 square metres, sold for 210, 310, 360 and 460. Two green validation sales: 110 and 130 square metres, sold for 400 and 420. The line model misses the training houses by 20, 20, 10 and 10, and the validation houses by 20 each. The memoriser is exact on the training houses but misses each validation house by 40.">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <text x="287" y="26" text-anchor="middle" fill="#3b82f6">training set: the models learn from these</text>
-      <text x="537" y="26" text-anchor="middle" fill="#f59e0b">validation set</text>
+      <text x="537" y="26" text-anchor="middle" fill="#10b981">validation set</text>
       <rect x="143.0" y="40" width="64" height="58" rx="4" fill="#3b82f6" fill-opacity="0.12" stroke="#3b82f6" stroke-width="2"/>
       <text x="175" y="64" text-anchor="middle" fill="#171717">60 m²</text>
       <text x="175" y="87" text-anchor="middle" fill="#171717">210</text>
@@ -54,12 +54,12 @@ knowledge_points:
       <text x="400" y="87" text-anchor="middle" fill="#171717">460</text>
       <text x="400" y="146" text-anchor="middle" fill="#171717">+10</text>
       <text x="400" y="184" text-anchor="middle" fill="#171717">0</text>
-      <rect x="468.0" y="40" width="64" height="58" rx="4" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-width="2"/>
+      <rect x="468.0" y="40" width="64" height="58" rx="4" fill="#10b981" fill-opacity="0.12" stroke="#10b981" stroke-width="2"/>
       <text x="500" y="64" text-anchor="middle" fill="#171717">110 m²</text>
       <text x="500" y="87" text-anchor="middle" fill="#171717">400</text>
       <text x="500" y="146" text-anchor="middle" fill="#171717">−20</text>
       <text x="500" y="184" text-anchor="middle" fill="#171717">−40</text>
-      <rect x="543.0" y="40" width="64" height="58" rx="4" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-width="2"/>
+      <rect x="543.0" y="40" width="64" height="58" rx="4" fill="#10b981" fill-opacity="0.12" stroke="#10b981" stroke-width="2"/>
       <text x="575" y="64" text-anchor="middle" fill="#171717">130 m²</text>
       <text x="575" y="87" text-anchor="middle" fill="#171717">420</text>
       <text x="575" y="146" text-anchor="middle" fill="#171717">+20</text>
@@ -87,6 +87,8 @@ knowledge_points:
       ### What a test error can't tell us
 
       A test error only speaks for new examples like the ones in the test set. Test sales from one town can't vouch for houses in another town, where prices may behave differently.
+
+      For new speakers, houses or other groups, hold out whole groups so none of their examples can influence training.
     worked: |
       Let's work out both models' training and validation errors from the picture, as average squared errors.
 
@@ -135,7 +137,7 @@ knowledge_points:
       So we split the 1,000 sales once, before any training, into three sets.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 640 216" aria-label="A bar of 1,000 house sales split in proportion into 700 blue training sales, 150 green validation sales and 150 orange test sales. Training fits the weights, validation chooses the model, and test scores the chosen model once.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 640 216" aria-label="A bar of 1,000 house sales split in proportion into 700 blue training sales, 150 green validation sales and 150 orange test sales. Training fits the weights, validation chooses the model, and test scores the chosen model after the choice is made.">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <text x="40" y="62" text-anchor="start" fill="#171717">1,000 house sales</text>
       <rect x="40" y="75" width="392" height="50" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="2"/>
@@ -167,7 +169,7 @@ knowledge_points:
 
       3. **Score each model on the 150 validation sales and choose the lowest.** The validation errors are A $620$, B $460$ and C $510$, so we choose B.
 
-      4. **Score B once on the 150 test sales, and report that.** We report the test error, because the validation error helped pick B and is likely a little low.
+      4. **Score B once on the 150 test sales, and report that.** We report the test error, because the validation error helped pick B and may be low partly by chance.
          $$\text{B's test error}=480$$
 
       So we report $480$, not $460$, because the test sales never helped choose anything.
@@ -235,7 +237,7 @@ knowledge_points:
 
       ### Why not use the training error?
 
-      Be careful not to choose by training error. It falls from 600 to 440 to 280 as we add inputs, because each extra input gives the weights another way to fit the quirks of those 700 particular houses. The validation error tells a different story. It falls from 620 to 460, then rises to 510 for C. So the training error would pick C, while the validation error picks B, which does best on houses it wasn't fitted to.
+      Be careful not to choose by training error. Here it falls from 600 to 440 to 280. Each model can match the simpler fit by setting its extra weights to zero, and it can sometimes use those weights to fit the 700 training houses more closely. The validation error tells a different story. It falls from 620 to 460, then rises to 510 for C. So the training error would pick C, while the validation error picks B, which does best on houses it wasn't fitted to.
 
       The more settings we try, the more likely one scores low on validation by luck, which is another reason the test set waits until the end.
     worked: |
@@ -243,13 +245,13 @@ knowledge_points:
 
       1. **Sort parameters from hyperparameters.** Gradient descent sets the weights and bias, which are parameters. We fix the inputs and learning rate ourselves, so they're hyperparameters.
 
-      2. **Train one model per input choice on the training sales.** Training errors fall as inputs are added, because more inputs fit those 700 houses more closely.
+      2. **Train one model per input choice on the training sales.** In this comparison, adding inputs fits those 700 houses more closely.
          $$\text{A}=600,\qquad\text{B}=440,\qquad\text{C}=280$$
 
       3. **Compare validation errors and keep the lowest.** No validation sale helped fit any weights, so these errors compare the models on houses they haven't seen.
          $$\text{A}=620,\qquad\text{B}=460,\qquad\text{C}=510$$
 
-      4. **Score B once on the test sales.** The new score comes from different houses. The gap doesn't tell us how much chance helped B win on validation.
+      4. **Score B once on the test sales.** Use the test score of $480$ as the estimate for new houses. It's $20$ higher than the validation score. That difference is between two samples, so it doesn't measure how much luck helped B win.
          $$480-460=20$$
 
       So we use size and bedrooms, even though C fits the training sales best.
@@ -318,11 +320,11 @@ knowledge_points:
 
       On the left, sale 17 was recorded twice. One copy went into training and the other into test, so the model has already seen that price. On the right, the four training houses have sizes 80, 100 and 120 m² and one missing value. The test houses have size 160 m² and one missing value. Using the mean across both sets raises the fill value from 100 to 115. Filling a training gap with that value lets a test house influence the fitted model.
 
-      ### Three rules that stop it
+      ### Keep information inside its split
 
       1. Remove exact duplicate records, then split, before any processing that works out values from the data, such as an average.
       2. Work out every value the processing needs, such as a fill-in average, from the training set only, then use that same value for the validation and test examples.
-      3. Keep related records together. If a house sells twice, its size and other details can be the same both times. Seeing the first sale in training can make predicting the second artificially easy, so keep both sales in one set.
+      3. If predictions are for houses we haven't seen, keep all sales of a house in one set. For future sales of known houses, split by time and build each example's features from the history available at the time of its prediction.
 
       Be careful not to think that leakage needs test prices. In the fill-value example, only a test house's size leaked, never its price.
     worked: |
@@ -334,7 +336,7 @@ knowledge_points:
       2. **Compare with the leaky average over every known size.** The extra 15 comes from the test house's 160 m², so we fill the missing sizes in all three sets with 100, not 115.
          $$\frac{80+100+120+160}{4}=115$$
 
-      3. **Find the test error when 15 of 150 test sales are copies of training sales.** A model fitted closely to its training sales prices the copies with squared error $0$ in this example. Suppose the other 135 have an average squared error of 500.
+      3. **Find the test error when 15 of 150 test sales are copies of training sales.** Suppose the model predicts every copy exactly, so each has squared error $0$. Suppose the other 135 have an average squared error of 500.
          $$\frac{15\times0+135\times500}{150}=\frac{67500}{150}=450$$
 
       The 135 truly unseen sales average 500, the better guide to new houses, but the copies pull the reported error down to 450.

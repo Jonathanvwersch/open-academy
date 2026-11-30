@@ -6,7 +6,7 @@ recap:
   - concept: sft
     text: "Supervised fine-tuning trains a pretrained model on prompts paired with example responses, so it learns to answer in the format those examples show. The result is the SFT model."
   - concept: policy-gradients
-    text: "A policy-gradient update makes an action more likely when its return $G$ beats a baseline $b$, and less likely when it falls short. A baseline that doesn't depend on the action keeps the average update the same."
+    text: "A sampled policy-gradient term pushes an action's probability up when its return $G$ beats the baseline $b$, and down when it falls short. A baseline that doesn't depend on the action keeps the average update the same."
   - concept: rlhf
     text: "In RLHF, $\\theta$ are the policy's parameters and $\\phi$ are the reward model's parameters. The reward PPO maximised was $r_\\phi(x,y)-\\beta\\ln\\frac{\\pi_\\theta(y\\mid x)}{\\pi_{\\text{ref}}(y\\mid x)}$. Here $\\beta$ sets how strongly the KL penalty pulls the policy towards the reference model."
 where_this_fits: |
@@ -28,7 +28,7 @@ knowledge_points:
 
       Consider this prompt: "Tom has 3 bags of 4 apples. How many apples does he have? Start your final answer line with `Answer:`." The **reference answer** is 12. A program can find the reply's `Answer:` line and compare what follows with 12.
 
-      A **verifiable reward** is a reward computed by a program that checks the reply against a reference answer or a set of tests. The program is called a **checker**, or a verifier. Let $x$ be the prompt and $y$ the reply. The usual reward is $1$ when the check passes and $0$ when it fails:
+      A **verifiable reward** is a reward computed by a program that checks the reply against a reference answer or a set of tests. The program is called a **checker**, or a verifier. Let $x$ be the prompt and $y$ the reply. Our binary checker gives $1$ when the check passes and $0$ when it fails:
 
       $$r(x,y)=\begin{cases}1&\text{if the check passes,}\\0&\text{if it fails.}\end{cases}$$
 
@@ -42,7 +42,7 @@ knowledge_points:
       A final full stop does not change the number, so our checker ignores it. For example, `Answer: 12.` matches 12.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" aria-label="The checker gives 1 to replies 1 and 3 because they end with Answer: 12, with or without a period. Reply 2 gives 7 and reply 4 has no Answer line. Both get 0.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" aria-label="The checker gives 1 to replies 1 and 3 because their last Answer line gives 12, with or without a period. Reply 2 gives 7 and reply 4 has no Answer line. Both get 0.">
       <defs><marker id="rlvr1-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#737373"/></marker></defs>
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <text x="20" y="28" fill="#737373">end of each reply</text><text x="440" y="28" fill="#737373">checker, reference 12</text>
@@ -126,7 +126,7 @@ knowledge_points:
 
       2. **Find the answer line.** `line.startswith("Answer:")` is `True` when the line begins with those characters. If a reply starts with `  Answer: 12`, `text.strip()` removes the two leading spaces. If that same line follows some working, the spaces are inside the reply and stay, so the line won't match. The slice `line[len("Answer:"):]` skips the label by counting its characters and keeps the rest of the line. Then `.strip()` trims that answer text, and `.rstrip(". ")` removes trailing full stops and spaces, so `12 .` becomes `12`.
 
-      3. **Compare and return the reward.** The reward function compares the result with the reference and returns `1.0` or `0.0`.
+      3. **Compare and return the reward.** The reward function compares the extracted text with the reference and returns `1.0` or `0.0`. Exact text comparison distinguishes `"04"` from `"4"`. If both strings are read as base-10 integers with `int(..., 10)`, leading zeros are ignored and both give the number 4.
 
       The reply strings below use `\n` for a line break. The list comprehension `[reward(reply, "12") for reply in replies]` calls `reward` on each reply and collects the results into a list.
 
@@ -252,15 +252,15 @@ knowledge_points:
 
       ### Using PPO's clipped objective
 
-      A **batch** contains the groups for several prompts used in one update. Here $t$ counts the tokens of answer $i$. The ratio $\rho_t$ is a token's current probability divided by its probability under the old policy that wrote the batch. GRPO uses PPO's clipped term:
+      A **batch** collects groups for one update. For token $t$ of reply $i$, the ratio $\rho_t$ is a token's current probability divided by its probability under the old policy that wrote the batch. GRPO uses PPO's clipped term:
 
       $$\min\big(\rho_t A_i,\ \text{clip}(\rho_t,1-c,1+c)\,A_i\big).$$
 
-      Here $c$ is the clip range. The `clip` function leaves ratios between $1-c$ and $1+c$ unchanged. It sets smaller ratios to $1-c$ and larger ones to $1+c$.
+      Here $c$ is the clip range. The `clip` function limits the ratio to the interval from $1-c$ to $1+c$.
 
-      Average the clipped terms per reply, then average the replies, so long and short replies count equally. For each sampled token, let $u$ be its probability under the frozen starting policy divided by its current probability, given the same preceding text. The penalty $u-\ln u-1$ averages to KL for tokens from the current policy.
+      Average the clipped terms per reply, then average the replies, so long and short replies count equally. Let $u$ be the token's reference probability divided by its current probability, in the same context. If both policies can produce the same tokens, averaging $u-\ln u-1$ under the current policy gives the KL to the reference. The current probabilities cancel the denominators in $u$, so its average is the sum of reference probabilities, 1.
 
-      GRPO subtracts $\beta$ times the batch average penalty. As the current policy changes, the old batch gives only a proxy for its KL.
+      GRPO subtracts $\beta$ times the penalty, averaging it over the tokens in each reply and then over the replies. Once the current policy changes, tokens from the old batch provide a proxy for the current policy's KL. [DeepSeekMath paper](https://arxiv.org/abs/2402.03300)
 
       ### Starting from an SFT model
 
@@ -268,7 +268,7 @@ knowledge_points:
 
       ### Reasoning models
 
-      A reasoning model is a language model designed to solve tasks that require combining multiple steps. One training strategy is to ask it to write its working before its final answer. DeepSeek-R1-Zero is a reasoning model trained from a base model using GRPO with answer checks and a **format reward** for placing the working between markers. The format check can pass even when the working is wrong. To measure problem-solving performance, sample answers to held-out problems and measure how often the answers pass a check suited to the task.
+      Some reasoning models write their working before the final answer. DeepSeek-R1-Zero is a reasoning model trained from a base model using GRPO with answer checks and a **format reward** for placing the working between markers. The format check can pass even when the working is wrong. [DeepSeek-R1 paper](https://arxiv.org/abs/2501.12948) To measure problem-solving performance, sample answers to held-out problems and measure how often the answers pass a check suited to the task.
     worked: |
       Let's work out the clipped terms for two tokens from the apples group, with clip range $c=0.2$. Reply 1 has advantage $A_1=1$ and reply 2 has $A_2=-1$.
 

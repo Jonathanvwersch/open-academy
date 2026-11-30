@@ -29,7 +29,7 @@ knowledge_points:
       $$
       D_{\rm KL}(p\|q)=\sum_{a:\,p(a)>0} p(a)\ln\frac{p(a)}{q(a)}.
       $$
-      The old probabilities supply the weights. Following the TRPO paper, we use natural logarithms, which measure extra surprise in **nats** instead of bits. Keeping the same probabilities gives zero divergence.
+      The old probabilities supply the weights. The TRPO paper uses natural logarithms, so the unit of extra surprise is the **nat**. Keeping the same probabilities gives zero divergence.
 
       Suppose the old policy sometimes defends. Its defense term grows without limit as the candidate's defense probability approaches zero. If the candidate never defends, the divergence is infinite.
 
@@ -72,7 +72,7 @@ knowledge_points:
 
       The **advantage** of an action in a state is the expected return if we take that action now minus the expected return if the old policy picks what to do now. In both cases the old policy makes all later choices.
 
-      To estimate advantage, start with the sampled return, including the reward for the action taken in that state. Subtract a **baseline**, an estimate of the usual return from that state. You might estimate it from previous games, but we'll give it in the exercises.
+      To estimate advantage, start with the sampled return, including the action's immediate reward. Subtract a **baseline**, an estimate of the usual return from that state.
 
       ### Adjust for the new action probabilities
 
@@ -80,7 +80,7 @@ knowledge_points:
       $$
       r_i=\frac{\pi_{\rm new}(a_i\mid s_i)}{\pi_{\rm old}(a_i\mid s_i)}.
       $$
-      Suppose the old policy defends half the time on average in one state. Without reweighting, only half the draws would contribute the defend advantage on average. If the candidate defends with probability $0.75$, the ratio makes the defend advantage contribute $0.5\cdot(0.75/0.5)=0.75$ times its value on average. This is about repeated draws, so a short batch can still contain no defends. We assume positive old probabilities because reweighting cannot recover actions the old policy never takes.
+      Suppose the old policy defends half the time on average in one state. Without reweighting, only half the draws would contribute the defend advantage on average. If the candidate defends with probability $0.75$, the ratio makes the defend advantage contribute $0.5\cdot(0.75/0.5)=0.75$ times its value on average. This is about repeated draws, so a short batch can still contain no defends. Reweighting requires the old policy to give positive probability to each action the candidate might take.
 
       The hat in $\hat A_i$ reminds us that this is an estimate of advantage at visit $i$. The surrogate score $L$ averages the weighted estimates over $N$ visits.
       $$
@@ -128,7 +128,7 @@ knowledge_points:
 
       A **policy step** changes the policy's adjustable numbers, called its parameters. In this example the attack probability when the opponent is exposed is itself a parameter. It starts at $0.5$, and the proposed step adds $0.25$.
 
-      TRPO proposes a step using estimates of the surrogate score and KL near the old policy. For example, multiplying the slope of the surrogate score at the old attack probability by a small change estimates how much the score moves. We'll take the proposal as given and focus on the acceptance checks. The estimates can be off, so these checks use the batch formulas directly.
+      TRPO uses local approximations to propose a step. It estimates the score change from the score's slope and estimates KL with a quadratic, which includes squared changes in the parameters. We'll take the proposal as given. The approximations can be off, so the checks use the batch formulas directly.
 
       ### Check the full change, then try less
 

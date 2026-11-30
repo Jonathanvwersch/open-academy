@@ -77,12 +77,12 @@ knowledge_points:
       See how the first few episodes contribute to the exact score in the example. Then we'll find a way to estimate its slope without knowing every episode's chance and return.
 
     worked: |
-      Let's work out how the two shortest episodes contribute to the plotted score at $\theta=0$. A policy subscript such as $\pi_0$ names the parameter value, not the time.
+      Let's work out how the two shortest episodes contribute to the plotted score at $\theta=0$. Next we include all the longer runs by starting the calculation from each tile. A policy subscript such as $\pi_0$ names the parameter value, not the time.
 
       1. **Find the policy's probabilities.** We put $\theta=0$ into the formula, using $e^0=1$.
          $$\pi_0(\text{right}\mid s)=\frac{1}{1+1}=0.5,\qquad\pi_0(\text{left}\mid s)=0.5.$$
 
-      2. **Find how likely right, right, right is.** The policy picks each action on its own and the moves always succeed, so we multiply the three chances, using the independent-events rule from probability basics.
+      2. **Find how likely right, right, right is.** Each right reaches the next tile, and the policy gives right the same chance at each of these three choices. Multiply the three chances.
          $$0.5\times0.5\times0.5=0.125.$$
 
       3. **Find its return.** The first two moves give $-1$ each and the third reaches tile 4, so the rewards are $-1$, $-1$ and $+10$.
@@ -102,7 +102,7 @@ knowledge_points:
       &\approx1.06 &&\text{add and round}
       \end{aligned}
       $$
-      To include the longer runs too, let $v_1,v_2,v_3$ be the expected returns starting on the three tiles. With half a chance of either move and discount $0.9$, each choice gives its immediate reward plus its discounted remainder:
+      To include the longer runs too, let $v_1,v_2,v_3$ be the expected returns starting on the three tiles. Returning to a tile gives the same choices and expected return as starting there. With either move equally likely and discount $0.9$, each choice gives its reward plus the discounted return from the tile it reaches:
       $$
       \begin{aligned}
       v_1&=-1+0.45(v_1+v_2) &&\text{stay or move to tile 2}\\
@@ -215,14 +215,14 @@ knowledge_points:
 
       ### Only the action probabilities depend on the policy
 
-      For records with positive probability, taking logs turns the factors into a sum. We leave out impossible records because we can't take the log of zero. Only the policy terms depend on $\theta$.
+      We use a differentiable policy with positive probabilities for all legal actions. For records the game can produce, taking logs turns the factors into a sum. Only the policy terms depend on $\theta$.
       $$
       \begin{aligned}
       \ln P_\theta(\tau)&=\ln\mu(s_0)+\sum_{t=0}^{T-1}\big[\ln\pi_\theta(a_t\mid s_t)+\ln p_{\mathrm{game}}(s_{t+1},r_{t+1}\mid s_t,a_t)\big]\\
       \nabla_\theta\ln P_\theta(\tau)&=\sum_{t=0}^{T-1}\nabla_\theta\ln\pi_\theta(a_t\mid s_t).
       \end{aligned}
       $$
-      Repeat the slot-machine argument with episodes in place of arms. For one fixed record the rewards, and thus the return, don't change with $\theta$. Only that record's probability changes. Summing each term with its probability gives the expected value.
+      Repeat the slot-machine argument with episodes in place of arms. A fixed episode's rewards give a fixed return. Only its probability changes with $\theta$. For a finite list we differentiate each term. In our tile game, nearby policies still have a positive chance to finish within the next three moves. Long runs become rare fast enough for the sum and its slope to converge.
       $$
       \begin{aligned}
       J&=\sum_\tau G_0\,P_\theta(\tau) &&\text{weight each episode's return}\\
@@ -280,7 +280,7 @@ knowledge_points:
       5. **Check the new policy.** The subscript in $\pi_{0.93}$ is the new parameter, not the time. Put it into the policy formula and round to two decimal places.
          $$\pi_{0.93}(\text{right}\mid s)=\frac{e^{0.93}}{e^{0.93}+1}\approx0.72.$$
 
-      After one good episode, the chance of moving right rose from $0.5$ to about $0.72$ on every tile.
+      After one good episode, the chance of moving right rose from $0.5$ to about $0.72$ on each tile where the character still has a choice.
     problems:
       - pg-reinforce-basics
       - pgp-reinforce-self-explain
@@ -295,8 +295,8 @@ knowledge_points:
     title: "Steady the estimate by subtracting an average return"
     tldr: |
       - Single estimates can be far off, even when their average is right.
-      - A baseline is a typical return that we subtract from each return, so we ask whether it went better or worse than usual.
-      - The average stays the same, and a baseline close to the typical return makes the estimates much less noisy.
+      - A baseline is a comparison value we subtract from each return, so we ask whether the result beat that reference.
+      - The average stays the same, and a well-chosen baseline can make the estimates less noisy.
     explain: |
       ### Noisy estimates
 
@@ -323,7 +323,7 @@ knowledge_points:
       \text{A estimate}&=(11-12)\times(-0.5)=0.5 &&\text{subtract the baseline for A}
       \end{aligned}
       $$
-      In this example both pulls give the exact slope once we subtract the baseline. Usually the estimates still vary, but a good baseline makes them vary less.
+      Here both pulls give the exact slope. The average payout is a common starting point for a baseline, but whether it helps depends on the sizes of the log-probability gradients.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" aria-label="Bars of the one-pull slope estimates at theta 0 for arms paying 11 and 13. With no baseline, pulling B gives 6.5 and pulling A gives minus 5.5. With baseline 12, both give 0.5. A green dashed line marks the true slope 0.5">
@@ -354,6 +354,8 @@ knowledge_points:
       &=b\nabla_\theta 1=0 &&\text{probabilities sum to one}
       \end{aligned}
       $$
+
+      Even the exact average payout can add noise. Suppose A pays $0$, B pays $1$, and $p=0.99$. With no baseline the estimates are $0$ and $0.01$. Subtracting the average payout of $0.99$ gives about $0.98$ for the rare A pull and only $0.0001$ for B. The average stays at $0.0099$, but the spread grows.
 
       Use earlier episodes to estimate the baseline before the new action. To compute the update, differentiate the log probability and treat the measured return and baseline as fixed numbers.
 
@@ -397,8 +399,8 @@ knowledge_points:
 final: pg-explain-reinforce
 summary: |
   - A policy gradient method adjusts the parameters $\theta$ to raise the policy's expected return $J(\theta)=E[G_0]$. With the true slope, the ascent step is $\theta_{\text{new}}=\theta+\eta\,\nabla_\theta J(\theta)$.
-  - The log-derivative trick, $\nabla_\theta\pi_\theta(a)=\pi_\theta(a)\,\nabla_\theta\ln\pi_\theta(a)$, turns the slope into an average, $\nabla_\theta J=E[G\,\nabla_\theta\ln\pi_\theta(a)]$, which we can estimate from played episodes.
+  - With one choice per episode, the log-derivative trick, $\nabla_\theta\pi_\theta(a)=\pi_\theta(a)\,\nabla_\theta\ln\pi_\theta(a)$, turns the slope into an average, $\nabla_\theta J=E[G\,\nabla_\theta\ln\pi_\theta(a)]$, which we can estimate from played episodes.
   - Whole-episode REINFORCE multiplies the observed return by the sum of the action log slopes: $\theta_{\text{new}}=\theta+\eta\,G_0\sum_t\nabla_\theta\ln\pi_\theta(a_t\mid s_t)$. The other terms drop out because start and outcome probabilities do not depend on the policy's parameters.
-  - Subtracting a baseline $b$ from the return leaves the average estimate unchanged, because $E[\nabla_\theta\ln\pi_\theta(a)]=0$, and a baseline near the typical return usually makes each estimate less noisy.
+  - Subtracting a baseline $b$ from the return leaves the average estimate unchanged, because $E[\nabla_\theta\ln\pi_\theta(a)]=0$, and a well-chosen baseline can reduce noise.
 
   **Next:** The next lesson learns a baseline from experience so the policy can update before an episode ends.

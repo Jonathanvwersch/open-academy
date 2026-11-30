@@ -57,7 +57,7 @@ knowledge_points:
       For the die, count the two faces and simplify:
       $$\begin{aligned}P(\text{at least 5})&=\frac26 &&\text{count faces that qualify}\\&=\frac13 &&\text{simplify the fraction}\end{aligned}$$
 
-      The **complement** of $A$, written "not $A$", is the event containing every outcome outside $A$. The first group takes up two sixths of the faces and the complement takes up the other four sixths. Together they cover all six faces, so their fractions add up to one whole. The same rule holds for any event and its complement, because every outcome contributes its chance to exactly one of the two groups.
+      The **complement** of $A$, written "not $A$", is the event containing every outcome outside $A$. On the die, $A$ covers two of the six faces and its complement covers the other four. Together they cover all six faces, so their fractions add up to one whole. The same rule holds for any event and its complement, because every outcome contributes its chance to exactly one of the two groups.
 
       $$P(\text{not }A)=1-P(A)$$
 
@@ -66,7 +66,7 @@ knowledge_points:
 
       ### Counting past cases
 
-      The **relative frequency** of an event is the fraction of observed cases that were in it. We can use it to estimate a probability when we can't list equally likely outcomes. If we're predicting sales in a particular neighbourhood, for example, it helps to use past sales from that neighbourhood. The cases should come from similar conditions and one result shouldn't affect the next.
+      The **relative frequency** of an event is the fraction of observed cases that meet the event's condition. We can use it to estimate a probability when we can't list equally likely outcomes. If we're predicting sales in a particular neighbourhood, for example, it helps to use past sales from that neighbourhood. Use cases like the ones you want to predict. Related outcomes, such as sales in the same building, can make the estimate less reliable than the same number of unrelated cases.
 
       Be careful about trusting an estimate from a few tries. Suppose two of your first six rolls are at least 5. Your estimate is $\frac26$, which equals the true chance of $\frac13$. If the next roll is a 2, the estimate drops to $\frac27$ and is farther from the true chance. Over many rolls made under the same conditions, with each roll unaffected by the others, the fraction tends to settle near $\frac13$.
     worked: |
@@ -138,7 +138,7 @@ knowledge_points:
 
       When there are only finitely many values, we can list each one with its probability in a table. For the spinner, one entry is $P(X=1)$, read "the probability that $X$ equals 1", which here is $\frac14$.
 
-      Each entry is a probability, so it is between 0 and 1. The entries add to 1 because every spin lands in exactly one row of the table.
+      Each entry is a probability, so it is between 0 and 1. The entries add to 1 because each spin's points match exactly one row of the table.
 
       $$\begin{aligned}P(X=0)+P(X=1)+P(X=2)&=\frac12+\frac14+\frac14 &&\text{insert each chance}\\&=1 &&\text{check their sum}\end{aligned}$$
 
@@ -162,7 +162,7 @@ knowledge_points:
       3. **Check that they add up to 1.** Every sale got exactly one number of offers, so no chance should be missing.
          $$0.2+0.3+0.4+0.1=1$$
 
-      4. **Add the values that count as at least two.** "At least two offers", written $X\ge2$, covers the values 2 and 3.
+      4. **Add the chances of two or more offers.** "At least two offers", written $X\ge2$, covers the values 2 and 3.
          $$P(X\ge2)\approx0.4+0.1=0.5$$
 
       So about half of these sales got at least two offers.
@@ -177,7 +177,7 @@ knowledge_points:
     key_prereqs: []
     title: Average the results over many tries
     tldr: |
-      - Over many tries, more likely values appear more often.
+      - Over many tries, we expect more likely values to appear more often.
       - To find the long-run average, multiply each value by how often it comes up as a fraction of all tries, then add.
       - Using the probabilities for those fractions gives the expected value.
     explain: |
@@ -200,7 +200,7 @@ knowledge_points:
 
       ### The balance point
 
-      Imagine each bar is a weight on a plank, as heavy as its probability. A bar's pull is its weight times its distance from the green support. With the support at 0, the total pull to the right is the expected value: each distance is the point total. Moving the support right reduces the net pull to the right by the distance moved, because the weights add to 1. So moving the support $0.75$ units balances the plank.
+      Imagine each bar is a weight on a plank, as heavy as its probability. A bar's pull is its weight times its distance from the green support. Imagine starting with the support at 0 instead of where the picture shows it. Each distance is then the point total, so the pull to the right is the expected value. Moving the support right reduces the net pull to the right by the distance moved, because the weights add to 1. So moving the support $0.75$ units balances the plank.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" aria-label="The spinner distribution as a bar chart over values 0, 1 and 2 with heights 1/2, 1/4 and 1/4. A green triangle under the axis at 0.75 is the point where the chart balances; a red dashed mark at 1 shows the plain average of the three values">
@@ -230,20 +230,20 @@ knowledge_points:
         $$0\times\frac14+1\times\frac14+2\times\frac12=1.25.$$
       - With three equal sectors marked 0, 1 and 2, each value has the same chance. The expected value is the ordinary average of those three numbers, $1$.
 
-      Be careful not to expect $0.75$ points on a single spin. The average gets close to $0.75$ over many spins of the original spinner when one spin's result doesn't affect the others.
+      Be careful not to expect $0.75$ points on a single spin. Over many spins, the average gets close to $0.75$ if the chances stay the same and no earlier result tells us anything about the next spin.
     worked: |
-      Let's find the expected number of offers per sale, using the distribution we estimated from the 20 past sales in the last step, $P(X=0)=0.2$, $P(X=1)=0.3$, $P(X=2)=0.4$ and $P(X=3)=0.1$.
+      Let's find the expected number of offers per sale, using our estimated distribution for 0, 1, 2 and 3 offers. The estimated probabilities from the 20 sales were $0.2$, $0.3$, $0.4$ and $0.1$, in that order.
 
       1. **Multiply each value by its probability.** Each product is that value's share of the average.
          $$\begin{aligned}0\times0.2&=0 &&\text{share from zero offers}\\1\times0.3&=0.3 &&\text{share from one offer}\\2\times0.4&=0.8 &&\text{share from two offers}\\3\times0.1&=0.3 &&\text{share from three offers}\end{aligned}$$
 
       2. **Add the products.** Their sum is the expected value.
-         $$E[X]=0+0.3+0.8+0.3=1.4$$
+         $$E[X]\approx0+0.3+0.8+0.3=1.4$$
 
       3. **Add the expected offers across sales.** To get an expected total, add the average contribution from each sale. This works even if the offer counts affect one another: averaging a sum gives the sum of the separate averages. With 100 similar sales, we're adding $1.4$ a hundred times.
          $$100\times1.4=140$$
 
-      So a sale like these gets $1.4$ offers on average, even though no single sale gets $1.4$ offers.
+      We estimate an average of $1.4$ offers per sale. An individual sale still gets a whole number of offers.
     problems:
       - pb-expectation-basics
       - pb-expectation-why
@@ -255,10 +255,9 @@ knowledge_points:
     key_prereqs: []
     title: Update a chance with new information
     tldr: |
-      - New information rules out some possible outcomes.
+      - Knowing an event happened restricts which outcomes we consider.
       - A conditional probability is the chance of an event after taking that information into account.
-      - Events are independent if knowing one happened leaves the other's chance unchanged.
-      - When that chance stays the same, the chance of both happening is the product of their chances.
+      - For independent events, the chance of both happening is the product of their chances. Knowing that an event with positive probability happened leaves the other event's chance unchanged.
     explain: |
       ### Ruling out faces
 
@@ -307,9 +306,9 @@ knowledge_points:
 
       Sometimes the extra fact doesn't help. Knowing the roll is at most 4 leaves faces 1, 2, 3 and 4, of which two are even:
       $$\begin{aligned}P(\text{even}\mid\text{at most 4})&=\frac24 &&\text{count within the remaining faces}\\&=\frac12 &&\text{simplify}\end{aligned}$$
-      The chance stayed the same. We call two events **independent** when knowing that one happened leaves the chance of the other unchanged. If $B$ has a positive chance, we can check this by seeing whether $P(A\mid B)=P(A)$.
+      The chance stayed the same. When $B$ has a positive chance, we call $A$ and $B$ **independent** if $P(A\mid B)=P(A)$. Knowing $B$ happened leaves the chance of $A$ unchanged.
     worked: |
-      Let's check whether knowing the number of offers changes the chance of selling above asking, using the same 20 past sales. Of the 10 sales that got at least two offers, 7 sold above asking. Let $A$ be "the sale is above asking" and $B$ be "the sale got at least two offers".
+      Let's check whether knowing the number of offers changes the chance of selling above asking, using the same 20 past sales. Of the 10 sales that got at least two first-week offers, 7 sold above asking. Let $A$ be "the sale is above asking" and $B$ be "the sale got at least two offers in its first week".
 
       1. **Estimate the chance of $A$ with nothing else known.** As in the first step, 9 of the 20 sales were above asking.
          $$P(A)\approx\frac{9}{20}=0.45$$
@@ -317,7 +316,7 @@ knowledge_points:
       2. **Keep only the sales in $B$.** Knowing $B$ rules out the other 10 sales, so we count the above-asking sales among the 10 that are left.
          $$P(A\mid B)\approx\frac{7}{10}=0.7$$
 
-      3. **See how much the two groups differ.** We already saw that two offers or more raise the estimate. To compare directly with houses that got fewer offers, subtract the known counts and estimate the chance in that group too.
+      3. **See how much the two groups differ.** The estimate is higher for sales with at least two first-week offers. To compare directly with houses that got fewer offers, subtract the known counts and estimate the chance in that group too.
          $$\begin{aligned}20-10&=10 &&\text{sales outside }B\\9-7&=2 &&\text{above-asking sales outside }B\\P(A\mid\text{not }B)&\approx\frac{2}{10}=0.2 &&\text{divide within that group}\end{aligned}$$
 
       In these records, the estimated chance of selling above asking is $0.7$ with at least two offers and $0.2$ with fewer. That gap suggests that knowing which group a sale is in helps us predict its outcome. With estimates from past cases, a small gap can happen by chance.
@@ -356,7 +355,7 @@ final: probability-basics-explain
 summary: |
   - An event is a set of outcomes. Its probability $P(A)$ is between 0 and 1, it can be estimated by the fraction of past cases in the event, and its complement has probability $P(\text{not }A)=1-P(A)$.
   - A random variable assigns a number to each outcome. Its distribution gives the chance that the number meets a condition. When there are finitely many values, a table lists their probabilities, which add to 1.
-  - For finitely many possible values, the expected value is $E[X]=x_1\,P(X=x_1)+x_2\,P(X=x_2)+\dots$. An average of many tries tends toward $E[X]$ when the chances stay the same and the results don't affect one another.
+  - For finitely many possible values, the expected value is $E[X]=x_1\,P(X=x_1)+x_2\,P(X=x_2)+\dots$. An average of many tries tends toward $E[X]$ when the tries are independent and the chances stay the same.
   - When $P(B)>0$, the chance of $A$ given $B$ is $P(A\mid B)=P(A\text{ and }B)/P(B)$. Events are independent when the chance of both happening equals $P(A)P(B)$.
 
   **Next:** Descriptive statistics uses averages and measures of spread to summarise the data we collect.

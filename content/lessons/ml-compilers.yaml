@@ -27,7 +27,7 @@ knowledge_points:
     explain: |
       ### Running one operation at a time
 
-      In **eager execution**, each operation runs as Python reaches it. A **kernel** is a program that runs on the GPU. An operation that only changes how the same data is indexed, such as reading a matrix with its row and column indices swapped, can run without a kernel.
+      In **eager execution**, each operation runs as Python reaches it. A **kernel** is a program that runs on the GPU. An operation that only changes how the same data is indexed, such as a transpose that swaps row and column indices without moving data, can avoid launching a kernel.
 
       For the eager examples here, assume each simple operation launches its own kernel and reads and writes through main GPU memory (HBM). To apply `y = (x * 2 + 1) ** 2` to each entry of an array, Python asks the GPU to multiply before it reaches the addition. The addition reads the stored product back.
 
@@ -39,7 +39,7 @@ knowledge_points:
 
       ### Breaking big operations into small ones
 
-      Next the compiler **lowers** the graph, which means it rewrites each big operation as a few primitive ones. Primitives come in three kinds. **Elementwise** operations work on each number separately. **Reduce** operations combine many numbers into one, like a sum. **Movement** operations can copy numbers into a different layout without arithmetic. The picture shows softmax's parts. We omit the usual largest-score subtraction for these small inputs.
+      The compiler can **lower** operations by rewriting them in simpler forms. Our example uses three kinds of primitive. **Elementwise** operations work on each number separately. **Reduce** operations combine many numbers into one, like a sum. **Movement** operations can copy numbers into a different layout without arithmetic. The picture shows softmax's parts. We omit the usual largest-score subtraction for these small inputs.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290" aria-label="Top: a graph with input x, one softmax node and output y. Bottom: the same softmax lowered to three primitives in a row, exp on each score (elementwise), sum (reduce) and divide (elementwise), with an extra arrow from exp to divide because each exponential is used again by the divide">
@@ -70,7 +70,7 @@ knowledge_points:
       </svg>
       ```
 
-      The compiler writes its own kernels for these few primitives, so a new operation built from them can run even if nobody has written a kernel for it. Merging those pieces into one kernel then makes it fast.
+      A compiler can generate kernels for supported primitives. That lets it run a new operation expressed in those primitives, even without a hand-written kernel for the full operation.
     worked: |
       Let's lower softmax on a row of three scores, $(0,\ 0.69,\ 1.10)$, and run its three primitives in separate kernels with a separate read and write through HBM for each kernel.
 
@@ -220,7 +220,7 @@ knowledge_points:
     explain: |
       ### Rewriting a graph
 
-      **Rewrite rules** replace pieces of an expression with equivalent calculations. Without rounding, dividing each query entry by a fixed nonzero number scales all its attention scores. For $T$ tokens and key width $d_k$, that is $Td_k$ divisions instead of $T^2$, fewer when $T>d_k$.
+      **Rewrite rules** replace pieces of an expression with equivalent calculations. Full self-attention over $T$ tokens makes one score per query–key pair, or $T^2$ scores. To scale every score, divide each query's $d_k$ entries by the same number. This takes $Td_k$ divisions, fewer when $T>d_k$.
 
       These rules use exact arithmetic. Here $x$, $y$ and $z$ stand for expressions.
 
@@ -229,7 +229,7 @@ knowledge_points:
       - $x\div x$ can become $1$, for $x$ that isn't $0$.
       - $x\times1$ can become $x$.
 
-      A **cost model** estimates how expensive each version is to run. A real compiler might estimate seconds. Here we use points: addition costs 1, multiplication 2 and division 4. Reading the numbers and variables costs nothing in this example.
+      A **cost model** estimates how expensive each version is to run. Here addition costs 1, multiplication 2 and division 4. Reading numbers and variables is free.
 
       ### Getting stuck after one choice
 
@@ -320,7 +320,7 @@ knowledge_points:
     tldr: |
       - One GPU program can split its work into blocks of many different sizes.
       - Which size is fastest depends on the GPU and on the shape of the data.
-      - So the compiler times several choices on the real GPU and keeps the fastest for that shape.
+      - So the compiler times several choices on the real GPU and keeps the fastest tested choice for that shape.
     explain: |
       ### Many ways to run one kernel
 
@@ -333,7 +333,7 @@ knowledge_points:
       **Autotuning** runs each candidate version of a kernel on the real GPU, with the real tensor shapes, times it and keeps the fastest. Suppose three tile sizes give these made-up times.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" aria-label="Bar chart of made-up times for one fused kernel at three tile sizes: 256 numbers per tile takes 150 microseconds, 1,024 takes 75 and is the fastest, shown in green, and 4,096 takes 100. A dashed red line at about 60 microseconds marks the fastest any kernel moving 200 MB could run at 3.35 TB/s">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" aria-label="Bar chart of made-up times for one fused kernel at three tile sizes: 256 numbers per tile takes 150 microseconds, 1,024 takes 75 and is the fastest, shown in green, and 4,096 takes 100. A dashed red line at about 60 microseconds marks the lower bound from moving 200 MB at the peak bandwidth of 3.35 TB/s">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <path d="M70 40 V250 H470" stroke="#737373" fill="#ffffff" fill-opacity="0"/>
       <text x="70" y="28">time (µs)</text>
@@ -344,7 +344,7 @@ knowledge_points:
       <rect x="360" y="125" width="80" height="125" fill="#737373"/>
       <text x="400" y="117" text-anchor="middle">100</text>
       <path d="M70 175.37 H470" stroke="#ef4444" stroke-width="2" stroke-dasharray="7 5"/>
-      <text x="478" y="172" fill="#ef4444">fastest possible</text>
+      <text x="478" y="172" fill="#ef4444">bandwidth bound</text>
       <text x="478" y="190" fill="#ef4444">≈ 60 µs</text>
       <text x="140" y="272" text-anchor="middle">256</text>
       <text x="270" y="272" text-anchor="middle">1,024</text>
@@ -358,24 +358,24 @@ knowledge_points:
 
       ### How close to the best possible
 
-      A memory-bound kernel can't run faster than its bytes divided by the bandwidth:
+      If we count bytes crossing HBM, dividing by peak HBM bandwidth gives a lower bound on the kernel's time:
 
-      $$\text{fastest possible time}=\frac{\text{bytes moved}}{\text{bandwidth}}.$$
+      $$\text{time bound}=\frac{\text{bytes moved}}{\text{peak bandwidth}}.$$
 
-      Our kernel moves 200 MB, so at 3.35 TB/s it can't beat about 60 µs, the red line. Dividing the fastest possible time by the measured time gives the fraction of the best possible speed that the winner reaches.
+      Our kernel moves 200 MB. At peak bandwidth the transfer alone takes about 60 µs, the red line. Overheads may make the best real kernel slower. Dividing this bound by the measured time gives the fraction of peak bandwidth the winner reaches.
 
       A tuning result comes from tests on one GPU and one shape. A kernel tuned for one shape, such as a long prompt during prefill, may be slow for another, such as one token at a time during decode. Tuning on a different GPU can also find a better choice. So compilers save tuning results for reuse.
 
     worked: |
-      Let's pick a tile size for the fused kernel from our made-up timings, then check how close it gets to the fastest possible time on the H100.
+      Let's pick a tile size for the fused kernel from our made-up timings, then check how close it gets to the bandwidth bound on the H100.
 
       1. **Keep the fastest candidate.** The three tile sizes took 150 µs, 75 µs and 100 µs, so we keep the 1,024-number tile.
          $$\min(150,\ 75,\ 100)=75\ \mu\text{s}.$$
 
-      2. **Find the fastest possible time.** The kernel moves 200 MB, and 3.35 TB/s is 3.35 MB per µs.
+      2. **Find the bandwidth bound.** The kernel moves 200 MB, and 3.35 TB/s is 3.35 MB per µs.
          $$\frac{200}{3.35}\approx59.7\ \mu\text{s}.$$
 
-      3. **Compare the two.** We divide the fastest possible time by the measured one.
+      3. **Compare the two.** Divide the bandwidth bound by the measured time.
          $$\frac{59.7}{75}\approx0.80.$$
 
       4. **Find the bandwidth it reaches.** Bytes moved over time taken gives MB per µs, which is the same number in TB/s.
@@ -396,6 +396,6 @@ summary: |
   - An ML compiler records a computational graph and lowers operations to primitives such as elementwise operations, reductions and movement. Our toy compiler ends a recorded region at a Python branch that depends on a computed tensor value. Eager execution sends operations to run as Python reaches them. The graph shows which ones could run together.
   - Kernel fusion can keep intermediate results on chip and avoid starting separate kernels. In our traffic model, $k$ elementwise operations on $S$ bytes move $2kS$ bytes eagerly and $2S$ fused. For our large, memory-bound chain, estimated time falls by the same factor as bytes.
   - An e-graph keeps equivalent versions in groups. Equality saturation applies rewrite rules until nothing new appears, and extraction picks the cheapest by a cost model. Our toy rules assume no rounding. Real rewrites have to account for rounding and overflow.
-  - Autotuning times candidate kernels on the real GPU and shape and keeps the fastest. Bytes moved divided by bandwidth gives the fastest time a memory-bound kernel could possibly take.
+  - Autotuning times candidate kernels for a GPU and shape and keeps the fastest tested version. Dividing the bytes crossing HBM by its peak bandwidth gives a lower bound on time.
 
   **Next:** Look at ways to reduce how much work the model itself needs to do.

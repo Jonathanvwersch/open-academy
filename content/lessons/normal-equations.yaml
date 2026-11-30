@@ -12,7 +12,7 @@ recap:
 where_this_fits: |
   ### What are the normal equations?
 
-  The **normal equations** are a system of linear equations whose solutions are the weights and bias that minimise the sum of squared prediction errors in linear regression.
+  The **normal equations** are a system of linear equations whose solutions give the parameter values that minimise the sum of squared prediction errors in linear regression.
 
   Change one weight and many predictions move at once. A trial fit would need to score every training example, and there are infinitely many possible weights to try. The normal equations account for all those changes in one system, so we can solve for the best fit directly.
 knowledge_points:
@@ -32,7 +32,7 @@ knowledge_points:
 
       ### How far the predictions miss
 
-      The target vector $y$ follows the same row order as $X$. A **residual** is the prediction minus its target. For example $i$ that is $r_i=\hat y_i-y_i$. The **residual vector** collects these differences as $r=X\theta-y$.
+      The target vector $y$ collects the targets in the same row order as $X$. A **residual** is the prediction minus its target. For example $i$ that is $r_i=\hat y_i-y_i$. The **residual vector** collects these differences as $r=X\theta-y$.
 
       **Ordinary least squares**, or **least squares**, chooses the parameters with the smallest sum of squared residuals. The mean and half the sum also give the same best fit. Each is a fixed positive multiple of the sum.
 
@@ -127,7 +127,7 @@ knowledge_points:
 
       $$h\sum_i r_{*,i}X_{ij}+\tfrac12\sum_i(hX_{ij})^2.$$
 
-      The first sum is slope $j$, which is zero. For several parameter changes, use a vector $d$ whose entries $d_j$ are the individual changes. The cross terms add up to the sum of each $d_j$ times slope $j$, again zero. Only half the sum of squared prediction changes remains, so no change can lower the loss.
+      The first sum is the loss slope for parameter $j$, which is zero at $\theta_*$. For several parameter changes, use a vector $d$ whose entries $d_j$ are the individual changes. The cross terms add up to the sum of each $d_j$ times slope $j$, again zero. Only half the sum of squared prediction changes remains, so no change can lower the loss.
     worked: |
       Let's check the slopes for the trial latency model. Its design matrix has a column of ones for the bias and a column with entries $-1$, $0$ and $1$ for the weight. Its residuals are $0$, $-3$ and $0$.
 
@@ -169,9 +169,9 @@ knowledge_points:
 
       At a solution, the change in loss is half the sum of squared prediction changes. Two sets of parameters give the same minimum loss only if they make identical predictions. With $d$ the difference between the parameter vectors, those predictions differ by $Xd$.
 
-      Suppose we copy the request-size column. Adding $1$ to one copy's weight and subtracting $1$ from the other's leaves each prediction unchanged. Drop one copy and give the other the sum of the two weights to keep the fit.
+      Suppose we add a second request-size column with its own weight. Adding $1$ to one copy's weight and subtracting $1$ from the other's leaves each prediction unchanged. Drop one copy and give the other the sum of the two weights to keep the fit.
 
-      A square matrix is invertible exactly when it sends only the zero vector to zero. If $Xd=0$, multiplying that zero vector by $X^\top$ gives $X^\top Xd=0$. To see why the reverse holds, suppose $X^\top Xd=0$. Multiply by $d^\top$ on the left, then use the fact that transposing a product reverses the order.
+      A square matrix is invertible exactly when it sends only zero to zero. If a column had no pivot, you could set that input to a nonzero value and solve for the other inputs to get a zero output. With a pivot in every column and row, elimination can solve for any output. If $Xd=0$, multiplying that zero vector by $X^\top$ gives $X^\top Xd=0$. To see why the reverse holds, suppose $X^\top Xd=0$. Multiply by $d^\top$ on the left, then use the fact that transposing a product reverses the order.
 
       $$
       \begin{aligned}
@@ -213,9 +213,9 @@ knowledge_points:
       - ne-solve-redundant-score
 final: ne-explain-fit
 summary: |
-  - The design matrix $X$ has one row per example, with a column of ones for the bias, so $X\theta$ gives the predictions.
+  - The design matrix $X$ has one row per example, with a column of ones if the model has a bias, so $X\theta$ gives the predictions.
   - Least squares minimises half the sum of squared residuals, where the residual vector is $r=X\theta-y$.
   - Setting the gradient $X^\top r$ to zero gives the normal equations $X^\top X\theta=X^\top y$, and every solution minimises the loss.
-  - If $X^\top X$ is invertible, the unique best fit is $\theta_*=(X^\top X)^{-1}X^\top y$. Repeated columns let the same fit come from different weights.
+  - If $X^\top X$ is invertible, the unique parameter vector that minimises the loss is $\theta_*=(X^\top X)^{-1}X^\top y$. Repeated columns let the same fit come from different weights.
 
   **Next:** Feature engineering looks at how we prepare the columns a model learns from.

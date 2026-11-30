@@ -197,7 +197,7 @@ exercises:
       - answer_expr: "2*t - 14"
         category: math_error
         feedback: >-
-          This uses target minus prediction. Use prediction minus target when calculating the gradient.
+          That uses target minus prediction and then multiplies by the inputs. Use prediction minus target when combining residuals this way.
     solution: >-
       The residuals are $-4$ and ${{=5-t}}$. Their dot product with the input column is
       $(-1)(-4)+2({{=5-t}})={{=14-2*t}}$.
@@ -571,7 +571,7 @@ exercises:
       - "X @ theta"
       - "X @ θ"
       - 'X\theta'
-    regex: '^\s*x\s*(?:\*|@|·|\\cdot)?\s*\\?(?:theta|θ)\s*$'
+    regex: '^\s*(\$)?\s*(?:x\s*(?:\*|@|·|×|\\cdot|times\b|multiplied\s+by\b)?\s*\\?(?:theta|θ)|\(\s*x\s*(?:\*|@|·|×|\\cdot|times\b|multiplied\s+by\b)?\s*\\?(?:theta|θ)\s*\))\s*\1\s*$'
     solution: 'The product $X\theta$ gives the predictions, from which we subtract $y$.'
   - id: ne-recall-equations-say
     dimension: conceptual
@@ -654,7 +654,7 @@ exercises:
       - "X.T @ y"
       - 'X^\top y'
       - 'X^{\top}y'
-    regex: "^\\s*(?:x\\s*\\^\\s*(?:\\{\\s*\\\\?(?:t|top)\\s*\\}|\\\\?(?:t|top))\\s*(?:\\*|@|·|\\\\cdot)?\\s*y|x\\s*ᵀ\\s*\\*?\\s*y|x\\s*\\.\\s*t\\s*@\\s*y|transpose\\s*\\(\\s*x\\s*\\)\\s*(?:\\*|@|·)?\\s*y)\\s*$"
+    regex: '^\s*(\$)?\s*(?:(?:x\s*(?:\^\s*(?:\{\s*\\?(?:t|top)\s*\}|\\?(?:t|top))|ᵀ|\.\s*t|\s+transpose)|transpose\s*\(\s*x\s*\))|\(\s*(?:x\s*(?:\^\s*(?:\{\s*\\?(?:t|top)\s*\}|\\?(?:t|top))|ᵀ|\.\s*t|\s+transpose)|transpose\s*\(\s*x\s*\))\s*\))\s*(?:\*|@|·|×|\\cdot|times\b|multiplied\s+by\b)?\s*y\s*\1\s*$'
     solution: 'Setting $X^\top(X\theta-y)$ to zero gives $X^\top X\theta=X^\top y$.'
   - id: ne-recall-solve-say
     dimension: conceptual
@@ -739,7 +739,7 @@ exercises:
       - "X.T @ X"
       - 'X^\top X'
       - 'X^{\top}X'
-    regex: "^\\s*(?:x\\s*\\^\\s*(?:\\{\\s*\\\\?(?:t|top)\\s*\\}|\\\\?(?:t|top))\\s*(?:\\*|@|·|\\\\cdot)?\\s*x|x\\s*ᵀ\\s*\\*?\\s*x|x\\s*\\.\\s*t\\s*@\\s*x|transpose\\s*\\(\\s*x\\s*\\)\\s*(?:\\*|@|·)?\\s*x)\\s*$"
+    regex: '^\s*(\$)?\s*(?:(?:x\s*(?:\^\s*(?:\{\s*\\?(?:t|top)\s*\}|\\?(?:t|top))|ᵀ|\.\s*t|\s+transpose)|transpose\s*\(\s*x\s*\))|\(\s*(?:x\s*(?:\^\s*(?:\{\s*\\?(?:t|top)\s*\}|\\?(?:t|top))|ᵀ|\.\s*t|\s+transpose)|transpose\s*\(\s*x\s*\))\s*\))\s*(?:\*|@|·|×|\\cdot|times\b|multiplied\s+by\b)?\s*x\s*\1\s*$'
     solution: >-
       The coefficient matrix of the normal equations is $X^\top X$, so its inverse isolates the parameter
       vector.
