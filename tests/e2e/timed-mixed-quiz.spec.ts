@@ -9,6 +9,7 @@ import { env } from '../../apps/api/src/config.js';
 import { loadContent } from '../../apps/api/src/content/load.js';
 import { createDb } from '../../apps/api/src/db/client.js';
 import { lessonRuns, quizItems, quizRuns, users, xpEvents } from '../../apps/api/src/db/schema.js';
+import { watchReviewsCache } from './quiz-review-cache.js';
 
 const db = createDb(env.TEST_DATABASE_URL);
 const start = '2026-01-01T12:00:00.000Z';
@@ -276,6 +277,7 @@ test('starts a quiz, preserves progress on refresh, and unlocks a fresh retake o
   await page.setViewportSize({ width: 390, height: 844 });
   await page.screenshot({ path: testInfo.outputPath('timed-quiz-refreshed-mobile.png') });
 
+  const expectReviewsRefresh = await watchReviewsCache(page);
   now = opened.deadline;
   const second = items[1].question;
   const late = await page.request.post(`/api/quizzes/${quizId}/answer`, {
@@ -287,8 +289,7 @@ test('starts a quiz, preserves progress on refresh, and unlocks a fresh retake o
     },
   });
   expect(late.status()).toBe(409);
-  await page.reload();
-  await expect(page.getByRole('heading', { name: 'Quiz results' })).toBeVisible();
+  await expectReviewsRefresh(quizId, headers());
   await expect(page.getByText('1 of 8 correct')).toBeVisible();
   await expect(page.getByText('Then you can retake the quiz once, if you want.')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Retake quiz now' })).toHaveCount(0);

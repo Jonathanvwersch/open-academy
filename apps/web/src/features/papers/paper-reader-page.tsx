@@ -12,7 +12,7 @@ import { Button } from '../../components/ui/button.js';
 import { Input } from '../../components/ui/input.js';
 import { useTutorSidebar } from '../tutor/tutor-sidebar.js';
 import { PaperGuidePanel } from './paper-guide-panel.js';
-import { paperQueryOptions } from './queries.js';
+import { paperQueryOptions, papersQueryOptions } from './queries.js';
 
 const Route = getRouteApi('/papers/$paperId');
 pdfjs.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
@@ -98,6 +98,8 @@ export function PaperReaderPage() {
   const viewer = useRef<HTMLDivElement>(null);
   const askTutorButton = useRef<HTMLButtonElement>(null);
   const progressCreated = useRef(Boolean(data.progress));
+  const pageWrite = useRef(Promise.resolve());
+  const savedPage = useRef(data.progress?.lastPage);
   const initialPage = useRef(data.progress?.lastPage ?? 1);
   const initialScrollDone = useRef(false);
   const boundedPage = Math.max(1, Math.min(pageNumber, pageCount || Number.MAX_SAFE_INTEGER));
@@ -139,15 +141,20 @@ export function PaperReaderPage() {
 
   useEffect(() => {
     const timeout = window.setTimeout(() => {
-      void apiFetch(`/api/papers/${encodeURIComponent(paperId)}/progress`, {
-        method: 'PUT',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ lastPage: boundedPage }),
-      })
-        .then((response) => {
-          if (response.ok && !progressCreated.current) {
+      pageWrite.current = pageWrite.current
+        .then(async () => {
+          if (boundedPage === savedPage.current) return;
+          const response = await apiFetch(`/api/papers/${encodeURIComponent(paperId)}/progress`, {
+            method: 'PUT',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ lastPage: boundedPage }),
+          });
+          if (!response.ok) return;
+          savedPage.current = boundedPage;
+          void queryClient.invalidateQueries({ queryKey: paperQueryOptions(paperId).queryKey });
+          if (!progressCreated.current) {
             progressCreated.current = true;
-            void queryClient.invalidateQueries({ queryKey: ['papers'] });
+            void queryClient.invalidateQueries({ queryKey: papersQueryOptions().queryKey });
           }
         })
         .catch(() => {

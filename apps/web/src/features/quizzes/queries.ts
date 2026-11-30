@@ -3,9 +3,11 @@ import { queryOptions } from '@tanstack/react-query';
 import { apiFetch } from '../../api/authenticated-fetch.js';
 import { getJson } from '../../api/query-client.js';
 
+export const quizQueryKeyRoot = ['quiz'] as const;
+
 export const quizQueryOptions = (id: string) =>
   queryOptions({
-    queryKey: ['quiz', id] as const,
+    queryKey: [...quizQueryKeyRoot, id] as const,
     queryFn: () =>
       getJson<QuizPayload>(`/api/quizzes/${encodeURIComponent(id)}`, 'Could not load quiz'),
   });

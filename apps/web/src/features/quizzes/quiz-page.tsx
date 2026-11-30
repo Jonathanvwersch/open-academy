@@ -5,7 +5,12 @@ import { useEffect, useRef, useState } from 'react';
 import { Markdown } from '../../components/markdown.js';
 import { Button } from '../../components/ui/button.js';
 import { Card, CardContent, CardHeader } from '../../components/ui/card.js';
+import {
+  invalidateLearningProgressQueries,
+  invalidateSessionPlanQueries,
+} from '../course/queries.js';
 import { ExerciseForm } from '../exercises/exercise-form.js';
+import { sessionQueryKeyRoot } from '../sessions/queries.js';
 import { postQuiz, quizQueryOptions } from './queries.js';
 import { QuizResult } from './quiz-result.js';
 
@@ -57,8 +62,11 @@ export function QuizPage() {
   const quiz = query.data;
   const session = quiz.sessionId ?? search.session;
   const [localExpired, setLocalExpired] = useState(false);
-  const apply = (next: QuizPayload) =>
-    client.setQueryData(quizQueryOptions(next.id).queryKey, next);
+  const apply = async (next: QuizPayload) => {
+    const { queryKey } = quizQueryOptions(next.id);
+    await client.cancelQueries({ queryKey, exact: true });
+    client.setQueryData(queryKey, next);
+  };
   const answer = useMutation({
     mutationFn: (input: QuizAnswer) => postQuiz<QuizPayload>(`${id}/answer`, input),
     onSuccess: apply,
@@ -68,11 +76,10 @@ export function QuizPage() {
   });
   const finalize = useMutation({
     mutationFn: () => postQuiz<QuizPayload>(`${id}/finalize`),
-    onSuccess: (next) => {
-      apply(next);
-      void client.invalidateQueries({ queryKey: ['session'] });
-      void client.invalidateQueries({ queryKey: ['today'] });
-      void client.invalidateQueries({ queryKey: ['learn'] });
+    onSuccess: async (next) => {
+      await apply(next);
+      void client.invalidateQueries({ queryKey: sessionQueryKeyRoot });
+      void invalidateLearningProgressQueries(client);
     },
   });
   const { mutate: finish, status: finishStatus } = finalize;
@@ -82,12 +89,15 @@ export function QuizPage() {
   }, [canFinalize, answer.isPending, finish, finishStatus]);
   const followUps = useMutation({
     mutationFn: () => postQuiz<{ sessionId: string }>(`${id}/follow-ups`),
-    onSuccess: ({ sessionId }) => navigate({ to: '/session/$id', params: { id: sessionId } }),
+    onSuccess: ({ sessionId }) => {
+      void invalidateSessionPlanQueries(client);
+      return navigate({ to: '/session/$id', params: { id: sessionId } });
+    },
   });
   const retake = useMutation({
     mutationFn: () => postQuiz<QuizPayload>(`${id}/retake`),
-    onSuccess: (next) => {
-      apply(next);
+    onSuccess: async (next) => {
+      await apply(next);
       return navigate({ to: '/quizzes/$id', params: { id: next.id }, search: { session } });
     },
   });

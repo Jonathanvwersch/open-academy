@@ -7,8 +7,9 @@ import { type QueryClient, queryOptions } from '@tanstack/react-query';
 import { getJson } from '../../api/query-client.js';
 import { studyMapQueryOptions } from '../map/queries.js';
 import { papersQueryOptions } from '../papers/queries.js';
+import { progressQueryOptions } from '../progress/queries.js';
 import { reviewsQueryOptions } from '../reviews/queries.js';
-import { todayQueryOptions } from '../sessions/queries.js';
+import { sessionQueryKeyRoot, todayQueryOptions } from '../sessions/queries.js';
 
 export const learnQueryOptions = () =>
   queryOptions({
@@ -35,23 +36,34 @@ export const courseDetailQueryOptions = (courseId: string) =>
       ),
   });
 
-export function invalidateSidebarQueries(queryClient: QueryClient) {
+export function invalidateStudyPlanQueries(queryClient: QueryClient) {
   return Promise.all([
+    queryClient.invalidateQueries({ queryKey: learnQueryOptions().queryKey }),
+    queryClient.invalidateQueries({ queryKey: todayQueryOptions().queryKey }),
     queryClient.invalidateQueries({ queryKey: studyMapQueryOptions().queryKey }),
+  ]);
+}
+
+export function invalidateSessionPlanQueries(queryClient: QueryClient) {
+  return Promise.all([
+    invalidateStudyPlanQueries(queryClient),
+    queryClient.invalidateQueries({ queryKey: sessionQueryKeyRoot }),
+  ]);
+}
+
+export function invalidateLearningProgressQueries(queryClient: QueryClient) {
+  return Promise.all([
+    invalidateStudyPlanQueries(queryClient),
     queryClient.invalidateQueries({ queryKey: courseQueryKeyRoot }),
     queryClient.invalidateQueries({ queryKey: coursesQueryKeyRoot }),
     queryClient.invalidateQueries({ queryKey: reviewsQueryOptions().queryKey }),
+    queryClient.invalidateQueries({ queryKey: progressQueryOptions().queryKey }),
   ]);
 }
 
 export function invalidateCourseStudyQueries(queryClient: QueryClient) {
   return Promise.all([
-    queryClient.invalidateQueries({ queryKey: studyMapQueryOptions().queryKey }),
-    queryClient.invalidateQueries({ queryKey: courseQueryKeyRoot }),
-    queryClient.invalidateQueries({ queryKey: coursesQueryKeyRoot }),
-    queryClient.invalidateQueries({ queryKey: learnQueryOptions().queryKey }),
-    queryClient.invalidateQueries({ queryKey: todayQueryOptions().queryKey }),
+    invalidateLearningProgressQueries(queryClient),
     queryClient.invalidateQueries({ queryKey: papersQueryOptions().queryKey }),
-    queryClient.invalidateQueries({ queryKey: reviewsQueryOptions().queryKey }),
   ]);
 }

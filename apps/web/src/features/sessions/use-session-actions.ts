@@ -15,8 +15,15 @@ import {
   useState,
 } from 'react';
 import { apiFetch } from '../../api/authenticated-fetch.js';
-import { invalidateSidebarQueries, learnQueryOptions } from '../course/queries.js';
-import { sessionQueryOptions, todayQueryOptions } from './queries.js';
+import {
+  invalidateLearningProgressQueries,
+  invalidateStudyPlanQueries,
+  learnQueryOptions,
+} from '../course/queries.js';
+import { progressQueryOptions } from '../progress/queries.js';
+import { quizQueryKeyRoot } from '../quizzes/queries.js';
+import { reviewsQueryOptions } from '../reviews/queries.js';
+import { sessionQueryKeyRoot, sessionQueryOptions } from './queries.js';
 
 export type SessionAttemptResult = AttemptResponse & { exerciseId: string; durationMs?: number };
 
@@ -120,8 +127,11 @@ export function useSessionActions({
         complete: true,
       });
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ['session', id] }),
-        invalidateSidebarQueries(queryClient),
+        queryClient.invalidateQueries({ queryKey: sessionQueryOptions(id).queryKey }),
+        invalidateLearningProgressQueries(queryClient),
+        ...(activity.kind === 'review' || activity.kind === 'multistep'
+          ? [queryClient.invalidateQueries({ queryKey: quizQueryKeyRoot })]
+          : []),
       ]);
     } catch {
       setProgressError('Your progress was not saved. Please try again.');
@@ -162,7 +172,9 @@ export function useSessionActions({
       }
       if (response.ok && data.status !== 'invalid') {
         // Client-side lesson navigation must retain the same feedback a document reload restores.
-        queryClient.setQueryData(sessionQueryOptions(id).queryKey, (session) =>
+        const { queryKey } = sessionQueryOptions(id);
+        await queryClient.cancelQueries({ queryKey, exact: true });
+        queryClient.setQueryData(queryKey, (session) =>
           session
             ? {
                 ...session,
@@ -174,9 +186,29 @@ export function useSessionActions({
               }
             : session,
         );
-        if (activityCompleted === true) {
-          await invalidateSidebarQueries(queryClient);
-        }
+        const isReview = mode === 'review';
+        void Promise.all([
+          queryClient.invalidateQueries({
+            queryKey,
+            refetchType: 'none',
+          }),
+          ...(activityCompleted === true
+            ? [
+                invalidateLearningProgressQueries(queryClient),
+                ...(isReview
+                  ? [queryClient.invalidateQueries({ queryKey: quizQueryKeyRoot })]
+                  : []),
+              ]
+            : [
+                queryClient.invalidateQueries({ queryKey: progressQueryOptions().queryKey }),
+                ...(isReview
+                  ? [
+                      invalidateStudyPlanQueries(queryClient),
+                      queryClient.invalidateQueries({ queryKey: reviewsQueryOptions().queryKey }),
+                    ]
+                  : []),
+              ]),
+        ]);
         setHints([]);
         setTutorUnavailable(false);
       }
@@ -322,12 +354,9 @@ export function useSessionActions({
       const response = await apiFetch(`/api/sessions/${id}/end`, { method: 'POST' });
       if (!response.ok) throw new Error('Could not finish session');
       await Promise.all([
-        queryClient.fetchQuery({ ...learnQueryOptions(), staleTime: 0 }),
-        queryClient.invalidateQueries({
-          queryKey: todayQueryOptions().queryKey,
-          refetchType: 'none',
-        }),
-        invalidateSidebarQueries(queryClient),
+        queryClient.invalidateQueries({ queryKey: sessionQueryKeyRoot }),
+        invalidateLearningProgressQueries(queryClient),
+        queryClient.fetchQuery(learnQueryOptions()),
       ]);
       const quizId = sessionQuery.data.quizFollowUp;
       if (quizId) {

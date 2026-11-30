@@ -15,8 +15,10 @@ import {
 } from 'react';
 import { toast } from 'sonner';
 import { apiFetch } from '../../api/authenticated-fetch.js';
-import { invalidateSidebarQueries } from '../course/queries.js';
+import { invalidateLearningProgressQueries } from '../course/queries.js';
+import { progressQueryOptions } from '../progress/queries.js';
 import { sessionQueryOptions } from '../sessions/queries.js';
+import { lessonQueryOptions, lessonReviewQueryOptions, lessonRunQueryKey } from './queries.js';
 
 type LessonRunState = NonNullable<LessonRunPayload['run']>;
 
@@ -79,13 +81,18 @@ export function useLessonRunnerActions({
 
   const updateState = useCallback(
     async (run: LessonRunState) => {
-      queryClient.setQueryData(queryKey, (previous: LessonRunPayload | undefined) => ({
-        course: previous?.course ?? null,
-        run,
-      }));
-      await queryClient.invalidateQueries({ queryKey });
+      const runPrefix = lessonRunQueryKey(conceptId);
+      await queryClient.cancelQueries({ queryKey: runPrefix });
+      queryClient.setQueriesData(
+        { queryKey: runPrefix },
+        (previous: LessonRunPayload | undefined) => (previous ? { ...previous, run } : previous),
+      );
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey, exact: true }),
+        queryClient.invalidateQueries({ queryKey: lessonReviewQueryOptions(conceptId).queryKey }),
+      ]);
     },
-    [queryClient, queryKey],
+    [conceptId, queryClient, queryKey],
   );
 
   useEffect(() => {
@@ -108,11 +115,14 @@ export function useLessonRunnerActions({
           const data = (await response.json()) as LessonRunPayload;
           if (!response.ok || !data.run) throw new Error('Could not start this lesson.');
           await updateState(data.run);
+          if (state?.needsProgressSync) {
+            void invalidateLearningProgressQueries(queryClient);
+          }
         })
         .catch(() => setError('Could not start this lesson. Check your connection and try again.'))
         .finally(() => setBusy(false));
     }
-  }, [activityId, conceptId, needsNextProblem, state, updateState, startKey]);
+  }, [activityId, conceptId, needsNextProblem, queryClient, state, updateState, startKey]);
 
   const submit = async (answer: unknown, durationMs: number) => {
     const pending = practiceMode ? state?.pendingPracticeProblem : state?.pendingProblem;
@@ -129,6 +139,15 @@ export function useLessonRunnerActions({
       const data = (await response.json()) as LessonRunAnswerPayload & { error?: string };
       if (!response.ok || !data.state) throw new Error(data.error ?? 'Your answer was not saved.');
       await updateState(data.state);
+      if (
+        data.xpAwarded ||
+        data.state.status !== state.status ||
+        data.state.halted !== state.halted
+      ) {
+        void invalidateLearningProgressQueries(queryClient);
+      } else {
+        void queryClient.invalidateQueries({ queryKey: progressQueryOptions().queryKey });
+      }
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Your answer was not saved.');
     } finally {
@@ -174,7 +193,8 @@ export function useLessonRunnerActions({
     await updateState(data.run);
     await Promise.all([
       queryClient.invalidateQueries({ queryKey: sessionQueryOptions(sessionId).queryKey }),
-      invalidateSidebarQueries(queryClient),
+      queryClient.invalidateQueries({ queryKey: lessonQueryOptions(conceptId).queryKey }),
+      invalidateLearningProgressQueries(queryClient),
     ]);
   };
 
@@ -314,7 +334,7 @@ export function useLessonRunnerActions({
       setError('');
       try {
         await onContinue();
-        await invalidateSidebarQueries(queryClient);
+        await invalidateLearningProgressQueries(queryClient);
       } catch (cause) {
         setError(cause instanceof Error ? cause.message : 'Could not save lesson progress.');
       } finally {

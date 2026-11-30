@@ -5,6 +5,7 @@ import { apiFetch } from '../../api/authenticated-fetch.js';
 import { Button } from '../../components/ui/button.js';
 import { Card, CardContent } from '../../components/ui/card.js';
 import { useReportCurrentCourse } from '../../lib/current-course.js';
+import { invalidateSessionPlanQueries } from '../course/queries.js';
 import { exerciseQueryOptions } from '../exercises/queries.js';
 import {
   activeSessionQueryOptions,
@@ -106,6 +107,7 @@ export function LessonReviewPage() {
       if (!response.ok || !session.id) {
         throw new Error(session.error ?? 'Could not start a session for this quiz.');
       }
+      void invalidateSessionPlanQueries(queryClient);
       await navigate({ to: '/session/$id', params: { id: session.id } });
     } catch (cause) {
       setQuizStartError(cause instanceof Error ? cause.message : 'Could not open the lesson quiz.');

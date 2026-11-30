@@ -1,4 +1,4 @@
-import { studyDays } from '@open-academy/engine/api';
+import { type SettingsPayload, studyDays } from '@open-academy/engine/api';
 import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { getRouteApi } from '@tanstack/react-router';
 import { Check, LogOut } from 'lucide-react';
@@ -18,9 +18,7 @@ import {
 import { Input } from '../../components/ui/input.js';
 import { Label } from '../../components/ui/label.js';
 import { setAppShellHint } from '../../lib/app-shell-hint.js';
-import { courseQueryKeyRoot, learnQueryOptions } from '../course/queries.js';
-import { studyMapQueryOptions } from '../map/queries.js';
-import { todayQueryOptions } from '../sessions/queries.js';
+import { courseQueryKeyRoot, invalidateSessionPlanQueries } from '../course/queries.js';
 import { settingsQueryOptions } from './queries.js';
 
 export function SettingsPage() {
@@ -49,12 +47,14 @@ export function SettingsPage() {
         setError('Settings could not be saved.');
         return;
       }
-      queryClient.setQueryData(settingsQueryOptions().queryKey, submittedSettings);
+      const savedSettings = (await response.json()) as SettingsPayload;
+      const { queryKey } = settingsQueryOptions();
+      await queryClient.cancelQueries({ queryKey });
+      queryClient.setQueryData(queryKey, savedSettings);
+      setDraft((current) => (current === draft ? savedSettings : current));
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: learnQueryOptions().queryKey }),
-        queryClient.invalidateQueries({ queryKey: todayQueryOptions().queryKey }),
+        invalidateSessionPlanQueries(queryClient),
         queryClient.invalidateQueries({ queryKey: courseQueryKeyRoot }),
-        queryClient.invalidateQueries({ queryKey: studyMapQueryOptions().queryKey }),
       ]);
       setSaved(true);
     } catch {

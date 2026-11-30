@@ -27,9 +27,11 @@ export const lessonReviewQueryOptions = (conceptId: string) =>
       ),
   });
 
+export const lessonRunQueryKey = (conceptId: string | null) => ['lesson-run', conceptId] as const;
+
 export const lessonRunQueryOptions = (conceptId: string | null, activityId?: string) =>
   queryOptions({
-    queryKey: ['lesson-run', conceptId] as const,
+    queryKey: [...lessonRunQueryKey(conceptId), ...(activityId ? [activityId] : [])] as const,
     queryFn: () =>
       conceptId
         ? getJson<LessonRunPayload>(
