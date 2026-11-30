@@ -70,8 +70,8 @@ concepts:
     prereqs: [{ id: determinants }]
     encompassings:
       [
-        { id: determinants, weight: 0.08 },
-        { id: dot-product, weight: 0.07 },
+        { id: determinants, weight: 0.06 },
+        { id: dot-product, weight: 0.06 },
         { id: matrices, weight: 0.19 },
       ]
     objectives:
@@ -298,9 +298,9 @@ concepts:
     prereqs: [{ id: matrices }, { id: orthogonality-projections }]
     encompassings:
       [
-        { id: matrices, weight: 0.27 },
+        { id: matrices, weight: 0.18 },
         { id: orthogonality-projections, weight: 0.04 },
-        { id: determinants, weight: 0.04 },
+        { id: determinants, weight: 0.03 },
         { id: inverses-linear-systems, weight: 0.03 },
         { id: rank-span, weight: 0.05 },
         { id: vectors, weight: 0.17 },

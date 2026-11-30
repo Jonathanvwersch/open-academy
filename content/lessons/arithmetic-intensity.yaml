@@ -13,7 +13,7 @@ where_this_fits: |
 
   We'll follow a chat assistant running Llama 3 8B on one NVIDIA H100 SXM GPU. Llama 3 8B has about eight billion learned numbers called weights, or parameters. A GPU is a processor with memory for numbers and computing units that do arithmetic.
 
-  Recall that prefill processes the prompt's tokens together. A sequence is one prompt and the response being generated for it. Decode adds one token to each sequence, then repeats, because each new token depends on earlier tokens. We'll compare their calculation per byte moved.
+  **Prefill** processes the prompt's tokens together. A sequence is one prompt and the response being generated for it. **Decode** adds one token to each sequence, then repeats, because each new token depends on earlier tokens. We'll compare their calculation per byte moved.
 knowledge_points:
   - id: ai-count-work-bytes
     key_prereqs: [matrices]
@@ -153,7 +153,7 @@ knowledge_points:
       - aip-measured-rate
       - aip-robot-roof
   - id: ai-weight-reuse
-    key_prereqs: [matrices, prefill-decode, inference-metrics]
+    key_prereqs: [matrices]
     title: Reuse weights for more tokens
 
     tldr: |

@@ -5,6 +5,8 @@ objective: |
 recap:
   - concept: arithmetic-intensity
     text: "Arithmetic intensity is FLOPs per byte moved; if it is below the GPU's ops:byte ratio, memory movement rather than arithmetic limits speed."
+  - concept: inference-metrics
+    text: "In a bandwidth-only estimate, divide the bytes read each decode step by the available bytes per second. A batch can share that weight read across several requests."
 where_this_fits: |
   ### What does a GPU do during inference?
 
