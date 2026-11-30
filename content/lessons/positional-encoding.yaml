@@ -5,6 +5,8 @@ objective: |
 recap:
   - concept: attention
     text: "Shared attention compares each query with every key, then softmax turns each query's scores into weights that mix the values. When all pairs are allowed and the transformations are the same at each token, this calculation uses no position information."
+  - concept: embeddings
+    text: "The embedding table maps a token ID to the same learned vector wherever that ID occurs. Adding position information can make two occurrences of the same token start with different vectors."
 where_this_fits: |
   ### What is positional encoding?
 

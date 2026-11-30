@@ -211,7 +211,7 @@ knowledge_points:
         iat-depth-layout,
       ]
   - id: iat-normalization
-    key_prereqs: [matrices]
+    key_prereqs: []
     title: Rescale pixels for a model
     tldr: |
       - If a model expects values from 0 to 1, divide the uint8 values by 255.

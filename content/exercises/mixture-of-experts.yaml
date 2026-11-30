@@ -193,10 +193,10 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A top-2 layer has 6 experts with 31 parameters each and a bias-free router reading width-4 vectors. How many parameters are active per token?
+    prompt: "A Transformer block replaces its MLP with a top-2 mixture layer and keeps the residual addition. Its six experts each return a vector of width 4 and have 31 parameters. Its bias-free router reads the vector that enters the layer and scores all six experts. How many parameters in the mixture layer are active per token?"
     answer: 86
     tolerance: { abs: 0 }
-    solution: Two expert sets contribute 62 parameters, and all 24 router weights are active. The sum is 86, regardless of which two experts are chosen.
+    solution: "The combined expert output has width 4, so the vector it is added to must also have width 4. The router scores that width-4 input with $4\times6=24$ weights, and the two chosen experts contribute $2\times31=62$ parameters. The active total is 86."
   - id: moe-count-memory
     type: mc
     dimension: transfer

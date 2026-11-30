@@ -19,7 +19,7 @@ where_this_fits: |
   Diffusion models split generation into many updates. One update can build on structure that earlier steps produced.
 knowledge_points:
   - id: diff-forward-process
-    key_prereqs: [gaussian-distribution, vectors, probability-basics]
+    key_prereqs: [gaussian-distribution, vectors]
     title: Add Gaussian noise step by step
     tldr: |
       - The forward process corrupts clean data over many fixed Gaussian noise steps.
@@ -119,7 +119,7 @@ knowledge_points:
       - diff-forward-code-read
       - diff-forward-mistake
   - id: diff-closed-form-jump
-    key_prereqs: [gaussian-distribution, probability-basics]
+    key_prereqs: [gaussian-distribution]
     title: Jump directly to any step t
     tldr: |
       - Multiplying each step's signal-retention factor gives the share of signal variance kept up to any step.

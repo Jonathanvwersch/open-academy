@@ -9,6 +9,8 @@ recap:
     text: "Arithmetic intensity is FLOPs per byte moved. In our single-request example, reading weights limits one-token decode. Processing several tokens in one pass reuses each weight read for more FLOPs."
   - concept: kv-cache
     text: "A KV cache stores the keys and values of every token the model has processed, so each pass only processes new tokens. A newly chosen token enters the cache only when it's fed back in on a later pass."
+  - concept: tokenization
+    text: "A tokenizer splits text into tokens and assigns IDs from its vocabulary. Different tokenizers can split the same text differently or use different IDs for a token."
 where_this_fits: |
   ### What is speculative decoding?
 

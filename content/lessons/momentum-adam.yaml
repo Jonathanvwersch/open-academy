@@ -3,6 +3,8 @@ version: 1
 objective: |
   **Goal:** write the Adam update rule and explain how its remembered gradients, size adjustment and correction for a zero start determine each parameter's move.
 recap:
+  - concept: gradient-descent
+    text: "In gradient descent, subtract the learning rate times the current slope from each parameter. Momentum and Adam modify the step using a history of slopes."
   - concept: sgd-minibatch
     text: "A minibatch averages its examples' loss gradients, the slopes of the loss with respect to parameters. Subtract learning rate $\\eta$ times that average, then recompute after moving. A batch can disagree with the whole dataset."
 where_this_fits: |
@@ -172,7 +174,7 @@ knowledge_points:
       - mad-denominator-template
       - mad-scale-new-model
   - id: mad-correct-start
-    key_prereqs: [sgd-minibatch]
+    key_prereqs: []
     title: "Fix averages that start at zero"
     tldr: |
       - With positive memory settings, starting the averages at zero shrinks their early values toward zero.

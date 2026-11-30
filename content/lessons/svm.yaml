@@ -6,7 +6,9 @@ recap:
   - concept: convex-optimization
     text: "A convex objective over a convex region has no local minimum with a worse value than the global minimum. The squared-weight objective and linear bounds below give an example."
   - concept: logistic-regression
-    text: "A classifier can start with a score that multiplies each input by its weight, adds the products, and adds a bias. Logistic regression turns that score into a probability with the sigmoid."
+    text: "Logistic regression passes a linear score through a sigmoid to estimate a class probability."
+  - concept: linear-regression
+    text: "To compute a linear score, multiply each input by its weight, add the products, then add the bias."
 where_this_fits: |
   ### What is a support vector machine?
 
@@ -15,7 +17,7 @@ where_this_fits: |
   Both logistic regression and a linear SVM can use a straight line. The SVM's training rule explicitly rewards a line with more room around it, so an example farther from the line can change more before its prediction flips. If the two classes overlap in the plot, the SVM can still train by penalising examples that fall inside the gap or on the wrong side in proportion to their shortfall.
 knowledge_points:
   - id: svm-score-distance
-    key_prereqs: [logistic-regression, vectors]
+    key_prereqs: [linear-regression, vectors]
     title: Find the distance to the boundary
     tldr: |
       - The decision boundary is where the model's score is zero.
@@ -95,10 +97,10 @@ knowledge_points:
       - svm-score-wrong-side
       - svm-score-transfer
   - id: svm-hard-margin
-    key_prereqs: [logistic-regression, vectors]
+    key_prereqs: [linear-regression, vectors]
     title: Leave the widest gap
     tldr: |
-      - Several boundaries can get all the training labels right.
+      - Several boundaries can classify every training example correctly.
       - The nearest training example sets how much space we can leave on both sides.
       - The model picks the widest gap that keeps every example on its correct side.
     explain: |
@@ -175,7 +177,7 @@ knowledge_points:
       - svm-hard-width
       - svm-hard-transfer
   - id: svm-soft-margin
-    key_prereqs: [logistic-regression]
+    key_prereqs: [linear-regression]
     title: Allow points inside the gap
     tldr: |
       - Overlapping classes can make perfect separation impossible.

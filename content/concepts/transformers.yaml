@@ -39,10 +39,10 @@ concepts:
       est_minutes: 40,
       goal_weight: 3,
       dimensions: [conceptual, math, implementation],
-      prereqs: [{ id: embeddings }, { id: dot-product }, { id: classification-softmax }],
+      prereqs:
+        [{ id: dot-product }, { id: classification-softmax }, { id: embeddings, strength: soft }],
       encompassings:
         [
-          { id: embeddings, weight: 0 },
           { id: dot-product, weight: 0.11 },
           { id: classification-softmax, weight: 0.14 },
           { id: vectors, weight: 0.02 },
@@ -78,7 +78,7 @@ concepts:
       est_minutes: 20,
       goal_weight: 2,
       dimensions: [conceptual],
-      prereqs: [{ id: attention }],
+      prereqs: [{ id: attention }, { id: embeddings }],
       encompassings:
         [
           { id: attention, weight: 0.1 },
@@ -142,11 +142,15 @@ concepts:
       est_minutes: 30,
       goal_weight: 3,
       dimensions: [conceptual, implementation],
-      prereqs: [{ id: causal-masking }, { id: transformer-block }, { id: classification-softmax }],
+      prereqs:
+        [
+          { id: causal-masking },
+          { id: classification-softmax },
+          { id: transformer-block, strength: soft },
+        ],
       encompassings:
         [
           { id: causal-masking, weight: 0.05 },
-          { id: transformer-block, weight: 0 },
           { id: classification-softmax, weight: 0.08 },
           { id: probability-basics, weight: 0.06 },
         ],
@@ -166,7 +170,7 @@ concepts:
       prereqs: [{ id: transformer-block }, { id: classification-softmax }],
       encompassings:
         [
-          { id: transformer-block, weight: 0 },
+          { id: transformer-block, weight: 0.01 },
           { id: classification-softmax, weight: 0.05 },
           { id: matrices, weight: 0.1 },
           { id: mlp-forward-pass, weight: 0.02 },
@@ -214,7 +218,7 @@ concepts:
       prereqs: [{ id: transformer-block }, { id: causal-masking }],
       encompassings:
         [
-          { id: transformer-block, weight: 0 },
+          { id: transformer-block, weight: 0.01 },
           { id: causal-masking, weight: 0.25 },
           { id: attention, weight: 0.06 },
         ],
@@ -263,8 +267,13 @@ concepts:
       est_minutes: 35,
       goal_weight: 2,
       dimensions: [conceptual, math, implementation],
-      prereqs: [{ id: pretraining }, { id: momentum-adam }],
-      encompassings: [{ id: pretraining, weight: 0.02 }, { id: momentum-adam, weight: 0.07 }],
+      prereqs: [{ id: pretraining }, { id: momentum-adam }, { id: sgd-minibatch }],
+      encompassings:
+        [
+          { id: pretraining, weight: 0.02 },
+          { id: momentum-adam, weight: 0.04 },
+          { id: sgd-minibatch, weight: 0.03 },
+        ],
       objectives:
         [
           {

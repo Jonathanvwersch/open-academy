@@ -173,7 +173,7 @@ knowledge_points:
 
       Here is the same calculation in Python. Start with at least one token and one finite logit per token. Use a positive temperature and a draw $0\le u<1$. `math.exp` computes a power of $e$. The expression in square brackets computes one weight for each logit.
 
-      Computers cannot store arbitrarily large exponentials. Subtracting the largest logit before exponentiating avoids this problem. At $\tau=2$, subtract $\ln4$ from each logit:
+      Computers cannot store arbitrarily large exponentials. To avoid this problem, subtract the row maximum, the largest logit in the list, before exponentiating. At $\tau=2$, subtract $\ln4$ from each logit:
 
       $$
       \begin{aligned}

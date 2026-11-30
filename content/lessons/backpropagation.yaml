@@ -276,7 +276,7 @@ knowledge_points:
         bp-array-robot,
       ]
   - id: bp-checking
-    key_prereqs: [derivatives]
+    key_prereqs: [derivatives, partial-derivatives]
     title: "Check a slope by nudging a weight"
     tldr: |
       - We can check a loss slope by changing one weight and measuring the loss again.

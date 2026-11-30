@@ -697,6 +697,7 @@ terms:
         score)\b
     introduced_by:
       - transformer-block
+      - prefill-decode
   - id: tied-embedding-weights
     label: Weight tying between embeddings and output scores
     match:

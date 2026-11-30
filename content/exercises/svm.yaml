@@ -582,21 +582,21 @@ exercises:
     role: "recall"
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Which training loss can reach zero for a correctly classified binary example with a finite score?"
+    prompt: "At which functional margins does one training example have zero hinge loss?"
     knowledge_point: "svm-soft-margin"
     options:
       - id: "a"
-        text: "Binary cross-entropy after the logistic sigmoid."
+        text: "At every positive margin, even below one."
         correct: false
-        feedback: "For a finite score the true class probability is below one, so its negative logarithm is positive."
+        feedback: "A positive margin puts the example on the correct side, but a margin below one still has a shortfall."
       - id: "b"
-        text: "Hinge loss for a soft-margin SVM."
+        text: "At one and at every larger margin."
         correct: true
         feedback: "Hinge loss reaches zero at functional margin one and stays at zero beyond it."
       - id: "c"
-        text: "Both losses once the score has the correct sign."
+        text: "Exactly at one."
         correct: false
-        feedback: "A finite score never gives probability one in logistic regression, and hinge loss also requires a large enough functional margin."
+        feedback: "An example beyond the margin edge also has no shortfall."
     solution: "Hinge loss reaches zero at functional margin one and stays at zero beyond it."
   - id: "svm-soft-recall-formula"
     dimension: "math"

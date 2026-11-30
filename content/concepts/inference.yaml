@@ -112,7 +112,13 @@ concepts:
       est_minutes: 30,
       goal_weight: 2,
       dimensions: [conceptual, implementation, transfer],
-      prereqs: [{ id: inference-metrics }, { id: classification-softmax }, { id: prefill-decode }],
+      prereqs:
+        [
+          { id: inference-metrics },
+          { id: classification-softmax },
+          { id: prefill-decode },
+          { id: mlp-forward-pass },
+        ],
       encompassings:
         [
           { id: inference-metrics, weight: 0.02 },
@@ -318,7 +324,13 @@ concepts:
       est_minutes: 25,
       goal_weight: 2,
       dimensions: [conceptual, math],
-      prereqs: [{ id: prefill-decode }, { id: arithmetic-intensity }, { id: kv-cache }],
+      prereqs:
+        [
+          { id: prefill-decode },
+          { id: arithmetic-intensity },
+          { id: kv-cache },
+          { id: tokenization },
+        ],
       encompassings:
         [
           { id: prefill-decode, weight: 0.03 },

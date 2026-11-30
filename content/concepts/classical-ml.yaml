@@ -40,7 +40,7 @@ concepts:
     goal_weight: 3
     dimensions: [conceptual, math]
     prereqs: [{ id: dot-product }, { id: matrices }, { id: supervised-learning, strength: soft }]
-    encompassings: [{ id: dot-product, weight: 0.21 }, { id: matrices, weight: 0.11 }]
+    encompassings: [{ id: dot-product, weight: 0.2 }, { id: matrices, weight: 0.16 }]
     objectives:
       - { text: "Write the linear model in vector form", dimension: math }
       - { text: "Explain what each weight means", dimension: conceptual }
@@ -54,7 +54,7 @@ concepts:
     goal_weight: 3
     dimensions: [conceptual, math, transfer]
     prereqs: [{ id: supervised-learning }, { id: derivatives }]
-    encompassings: [{ id: supervised-learning, weight: 0.15 }, { id: derivatives, weight: 0.06 }]
+    encompassings: [{ id: supervised-learning, weight: 0.07 }, { id: derivatives, weight: 0.07 }]
     objectives:
       - { text: "Compute MSE and MAE for a set of predictions", dimension: math }
       - { text: "Explain how MSE's squaring treats outliers", dimension: conceptual }
@@ -70,12 +70,12 @@ concepts:
     prereqs: [{ id: gradients }, { id: loss-functions }, { id: linear-regression }]
     encompassings:
       [
-        { id: gradients, weight: 0.02 },
-        { id: loss-functions, weight: 0.13 },
-        { id: linear-regression, weight: 0.04 },
-        { id: derivatives, weight: 0.05 },
-        { id: partial-derivatives, weight: 0.10 },
-        { id: vectors, weight: 0.04 },
+        { id: gradients, weight: 0.1 },
+        { id: loss-functions, weight: 0.11 },
+        { id: linear-regression, weight: 0.09 },
+        { id: derivatives, weight: 0.06 },
+        { id: partial-derivatives, weight: 0.08 },
+        { id: vectors, weight: 0.02 },
       ]
     objectives:
       - { text: "Perform gradient-descent updates by hand", dimension: math }
@@ -97,7 +97,7 @@ concepts:
         { id: loss-functions },
         { id: gradient-descent, strength: soft },
       ]
-    encompassings: [{ id: supervised-learning, weight: 0.14 }, { id: loss-functions, weight: 0.02 }]
+    encompassings: [{ id: supervised-learning, weight: 0.18 }, { id: loss-functions, weight: 0.02 }]
     objectives:
       - { text: "Explain the purpose of each split", dimension: conceptual }
       - { text: "Spot data leakage in an evaluation setup", dimension: transfer }
@@ -119,14 +119,14 @@ concepts:
       ]
     encompassings:
       [
-        { id: linear-regression, weight: 0.07 },
+        { id: linear-regression, weight: 0.09 },
         { id: gradient-descent, weight: 0.02 },
-        { id: probability-basics, weight: 0.05 },
-        { id: chain-rule, weight: 0.05 },
-        { id: derivatives, weight: 0.07 },
+        { id: probability-basics, weight: 0.06 },
+        { id: chain-rule, weight: 0.06 },
+        { id: derivatives, weight: 0.09 },
         { id: loss-functions, weight: 0.01 },
-        { id: partial-derivatives, weight: 0.06 },
-        { id: supervised-learning, weight: 0.01 },
+        { id: partial-derivatives, weight: 0.08 },
+        { id: supervised-learning, weight: 0.04 },
       ]
     confused_with: [classification-softmax]
     objectives:
@@ -140,7 +140,7 @@ concepts:
     goal_weight: 3
     dimensions: [conceptual, transfer]
     prereqs: [{ id: train-test-split }]
-    encompassings: [{ id: train-test-split, weight: 0.17 }, { id: loss-functions, weight: 0.01 }]
+    encompassings: [{ id: train-test-split, weight: 0.16 }, { id: loss-functions, weight: 0.01 }]
     objectives:
       - { text: "Diagnose over/underfitting from learning curves", dimension: transfer }
     status: authored
@@ -155,11 +155,11 @@ concepts:
     encompassings:
       [
         { id: overfitting, weight: 0.06 },
-        { id: loss-functions, weight: 0.09 },
-        { id: derivatives, weight: 0.06 },
-        { id: gradient-descent, weight: 0.16 },
-        { id: train-test-split, weight: 0.08 },
-        { id: vectors, weight: 0 },
+        { id: loss-functions, weight: 0.06 },
+        { id: derivatives, weight: 0.09 },
+        { id: gradient-descent, weight: 0.07 },
+        { id: train-test-split, weight: 0.04 },
+        { id: vectors, weight: 0.02 },
       ]
     objectives:
       - { text: "Explain how weight decay changes the update", dimension: math }
@@ -172,7 +172,7 @@ concepts:
     goal_weight: 3
     dimensions: [conceptual, transfer]
     prereqs: [{ id: train-test-split }, { id: overfitting, strength: soft }]
-    encompassings: [{ id: loss-functions, weight: 0.06 }, { id: train-test-split, weight: 0.24 }]
+    encompassings: [{ id: loss-functions, weight: 0.06 }, { id: train-test-split, weight: 0.18 }]
     objectives:
       - { text: "Explain i.i.d. assumptions and when they break", dimension: conceptual }
     status: authored
@@ -184,7 +184,7 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math]
     prereqs: [{ id: loss-functions }, { id: train-test-split, strength: soft }]
-    encompassings: [{ id: loss-functions, weight: 0.11 }, { id: supervised-learning, weight: 0.07 }]
+    encompassings: [{ id: loss-functions, weight: 0.09 }, { id: supervised-learning, weight: 0.07 }]
     objectives:
       - { text: "Compute precision and recall from a confusion matrix", dimension: math }
     status: authored
@@ -204,11 +204,11 @@ concepts:
       ]
     encompassings:
       [
-        { id: linear-regression, weight: 0.25 },
-        { id: inverses-linear-systems, weight: 0.12 },
-        { id: gradients, weight: 0.07 },
+        { id: linear-regression, weight: 0.2 },
+        { id: inverses-linear-systems, weight: 0.14 },
+        { id: gradients, weight: 0.1 },
         { id: matrices, weight: 0.2 },
-        { id: supervised-learning, weight: 0.17 },
+        { id: supervised-learning, weight: 0.09 },
         { id: partial-derivatives, weight: 0.09 },
       ]
     objectives:
@@ -239,7 +239,7 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math, implementation, transfer]
     prereqs: [{ id: linear-regression }, { id: gradient-descent }]
-    encompassings: [{ id: linear-regression, weight: 0.13 }, { id: gradient-descent, weight: 0.02 }]
+    encompassings: [{ id: linear-regression, weight: 0.24 }, { id: gradient-descent, weight: 0.02 }]
     objectives:
       - {
           text: "Explain what scaling, one-hot encoding and polynomial features change",
@@ -266,7 +266,7 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math, implementation]
     prereqs: [{ id: bayes-rule }, { id: logistic-regression, strength: soft }]
-    encompassings: [{ id: bayes-rule, weight: 0.25 }, { id: probability-basics, weight: 0.31 }]
+    encompassings: [{ id: bayes-rule, weight: 0.19 }, { id: probability-basics, weight: 0.23 }]
     objectives:
       [
         {
@@ -293,8 +293,8 @@ concepts:
     prereqs: [{ id: overfitting }, { id: descriptive-statistics }]
     encompassings:
       [
-        { id: overfitting, weight: 0.05 },
-        { id: descriptive-statistics, weight: 0.07 },
+        { id: overfitting, weight: 0.03 },
+        { id: descriptive-statistics, weight: 0.08 },
         { id: loss-functions, weight: 0.02 },
       ]
     objectives:
@@ -322,7 +322,7 @@ concepts:
     dimensions: [conceptual, implementation]
     prereqs: [{ id: train-test-split }, { id: overfitting }]
     encompassings:
-      - { id: train-test-split, weight: 0.21 }
+      - { id: train-test-split, weight: 0.17 }
       - { id: overfitting, weight: 0.01 }
       - { id: loss-functions, weight: 0.03 }
     objectives:
@@ -345,9 +345,9 @@ concepts:
     prereqs: [{ id: vectors }, { id: supervised-learning }, { id: train-test-split }]
     encompassings:
       [
-        { id: vectors, weight: 0.21 },
-        { id: supervised-learning, weight: 0.01 },
-        { id: train-test-split, weight: 0.10 },
+        { id: vectors, weight: 0.12 },
+        { id: supervised-learning, weight: 0.02 },
+        { id: train-test-split, weight: 0.07 },
       ]
     objectives:
       - {
@@ -373,7 +373,7 @@ concepts:
     prereqs: [{ id: supervised-learning }, { id: information-theory }, { id: train-test-split }]
     encompassings:
       [
-        { id: supervised-learning, weight: 0.05 },
+        { id: supervised-learning, weight: 0.04 },
         { id: information-theory, weight: 0.05 },
         { id: train-test-split, weight: 0.02 },
       ]
@@ -404,12 +404,12 @@ concepts:
     encompassings:
       [
         { id: decision-trees, weight: 0.01 },
-        { id: bias-variance, weight: 0 },
-        { id: descriptive-statistics, weight: 0.05 },
+        { id: bias-variance, weight: 0.02 },
+        { id: descriptive-statistics, weight: 0.06 },
         { id: loss-functions, weight: 0.01 },
         { id: probability-basics, weight: 0.04 },
         { id: overfitting, weight: 0.01 },
-        { id: train-test-split, weight: 0.02 },
+        { id: train-test-split, weight: 0.05 },
       ]
     objectives:
       [
@@ -431,8 +431,13 @@ concepts:
     est_minutes: 30
     goal_weight: 2
     dimensions: [conceptual, math]
-    prereqs: [{ id: logistic-regression }, { id: convex-optimization, strength: soft }]
-    encompassings: [{ id: logistic-regression, weight: 0.05 }, { id: vectors, weight: 0.04 }]
+    prereqs:
+      [
+        { id: linear-regression },
+        { id: logistic-regression, strength: soft },
+        { id: convex-optimization, strength: soft },
+      ]
+    encompassings: [{ id: linear-regression, weight: 0.09 }, { id: vectors, weight: 0.12 }]
     objectives:
       [
         {
@@ -459,8 +464,8 @@ concepts:
     prereqs: [{ id: matrices }, { id: svm, strength: soft }]
     encompassings:
       [
-        { id: dot-product, weight: 0.13 },
-        { id: vectors, weight: 0.08 },
+        { id: dot-product, weight: 0.19 },
+        { id: vectors, weight: 0.05 },
         { id: matrices, weight: 0.07 },
       ]
     objectives:
@@ -490,7 +495,7 @@ concepts:
     goal_weight: 2
     dimensions: [conceptual, math, implementation]
     prereqs: [{ id: vectors }, { id: what-is-ml }]
-    encompassings: [{ id: vectors, weight: 0.09 }, { id: what-is-ml, weight: 0.02 }]
+    encompassings: [{ id: vectors, weight: 0.18 }, { id: what-is-ml, weight: 0.02 }]
     objectives:
       [
         {
@@ -539,10 +544,10 @@ concepts:
       [
         { id: eigen-svd, weight: 0.03 },
         { id: covariance, weight: 0.05 },
-        { id: descriptive-statistics, weight: 0.04 },
-        { id: matrices, weight: 0.04 },
-        { id: dot-product, weight: 0.08 },
-        { id: orthogonality-projections, weight: 0.01 },
+        { id: descriptive-statistics, weight: 0.05 },
+        { id: matrices, weight: 0.05 },
+        { id: dot-product, weight: 0.06 },
+        { id: orthogonality-projections, weight: 0.02 },
       ]
     status: authored
   - id: gaussian-mixtures
@@ -563,9 +568,9 @@ concepts:
     encompassings:
       [
         { id: k-means, weight: 0.01 },
-        { id: gaussian-distribution, weight: 0.06 },
+        { id: gaussian-distribution, weight: 0.05 },
         { id: maximum-likelihood, weight: 0.05 },
-        { id: bayes-rule, weight: 0.20 },
+        { id: bayes-rule, weight: 0.05 },
       ]
     objectives:
       [

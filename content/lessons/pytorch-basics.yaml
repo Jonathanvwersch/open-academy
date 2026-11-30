@@ -93,7 +93,7 @@ knowledge_points:
         ptb-tensor-transfer,
       ]
   - id: ptb-linear
-    key_prereqs: [linear-regression, autodiff]
+    key_prereqs: [linear-regression]
     title: "Write the forward pass for a linear model"
     tldr: |
       - A linear model maps each input row to a weighted sum plus a bias, $\hat y = w \cdot x + b$.
