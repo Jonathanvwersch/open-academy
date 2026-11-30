@@ -72,7 +72,7 @@ knowledge_points:
 
       ### When no line fits exactly
 
-      Real sales rarely sit exactly on one line. Suppose a fourth house, of 60 m², sold for £190k. For each sale, subtract its price from the prediction. The last column shows the miss on the new sale.
+      Real sales rarely sit exactly on one line. Suppose a fourth house, of 60 m², sold for £190k. For each sale, subtract its price from the prediction. The last column shows the miss on the fourth sale.
 
       | Weight $w$ | 50 m² | 80 m² | 100 m² | 60 m² |
       | --- | --- | --- | --- | --- |
@@ -112,11 +112,11 @@ knowledge_points:
     tldr: |
       - We write each house as numbers and combine them with weights to predict a price.
       - A loss is a score that measures how poorly predictions match their targets.
-      - Training repeatedly changes the weights to make that loss smaller.
+      - Training uses the loss to choose weights that fit the examples.
     explain: |
       ### A house as a list of numbers
 
-      So far we fitted one weight by trying values, but a real model has several measurements, each with its own weight, and thousands of sales. So what does a computer need to find all those weights by itself?
+      So far we fitted one weight by trying values. Now suppose we have thousands of sales and several measurements for each house, each with its own weight. How can a computer find weights that fit those sales?
 
       A **vector** is an ordered list of numbers. To describe a house of 120 m² with 3 bedrooms and an age of 20 years, put area first, then bedrooms, then age. Count area in tens of square metres to keep the arithmetic small: 120 m² is 12 tens, so the vector is $(12,3,20)$.
 
@@ -142,7 +142,9 @@ knowledge_points:
 
       **Training** is fitting a model to data. Here the computer repeatedly updates the weights to make the loss small.
 
-      Gradient descent updates each weight using its derivative, the slope that tells us how a small change to that weight affects the loss. Once training finishes, we score houses it never saw. That tells us whether the rule works beyond the sales used to choose its weights.
+      One way to train is **gradient descent**. It uses derivatives, which tell us how the loss changes when we move a weight a little. Those slopes guide the weight updates. Once training finishes, we score houses it never saw to check how well the rule works on new sales.
+
+      The diagram previews that process. It calls the weighted price rule **linear regression** and shows how tables of numbers called **matrices** let us work with many houses together.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 470" aria-label="The seven steps of the house-price model in Machine Learning Foundations, from numbers and the weighted sum through matrices, loss, derivatives and gradient descent to test houses">
@@ -189,7 +191,6 @@ knowledge_points:
       </svg>
       ```
 
-      The diagram previews the tools we'll learn for making predictions and improving them.
     worked: |
       Let's follow the 120 m² house through the model and score the result. Its weights are £25k per ten square metres, £10k per bedroom and −£1k per year of age, which we write as $(25,10,-1)$, and it sold for £330k. We've simply picked these weights for now, because finding good ones is the job of training.
 
@@ -205,14 +206,16 @@ knowledge_points:
       4. **Compare with the target.** We subtract the sale price from the prediction.
          $$310-330=-20$$
 
-      The prediction is £20k too low. To see how the model responds to weight changes, try raising the area weight by 1 and by 2, then raise only the bedroom weight by 2 for a comparison. The weights are listed in area, bedrooms and age order.
+      5. **Score the prediction.** The prediction is £20k too low. The loss counts the size of the miss, so it scores 20 on this house. With more houses, we would add the sizes of their misses.
 
-      | Weights | Prediction | Miss |
-      | --- | --- | --- |
-      | $(25,\ 10,\ -1)$ | 310 | −20 |
-      | $(26,\ 10,\ -1)$ | 322 | −8 |
-      | $(27,\ 10,\ -1)$ | 334 | +4 |
-      | $(25,\ 12,\ -1)$ | 316 | −14 |
+      To see how the prediction and loss respond to weight changes, try raising the area weight by 1 and by 2, then raise only the bedroom weight by 2. The weights are listed in area, bedrooms and age order.
+
+      | Weights | Prediction | Miss | Loss on this house |
+      | --- | --- | --- | --- |
+      | $(25,\ 10,\ -1)$ | 310 | −20 | 20 |
+      | $(26,\ 10,\ -1)$ | 322 | −8 | 8 |
+      | $(27,\ 10,\ -1)$ | 334 | +4 | 4 |
+      | $(25,\ 12,\ -1)$ | 316 | −14 | 14 |
 
       Raising the area weight by 1 moves the prediction by 12, because area is recorded as 12. For training, we'll measure how the loss responds to weight changes.
     problems:

@@ -68,7 +68,7 @@ knowledge_points:
 
       ### The parts, in general
 
-      **Supervised learning** fits a model to a **dataset** of input-target pairs $(x,y)$. We write the model as $f_\theta$, where $\theta$ (“theta”) stands for its parameters. Our model is
+      **Supervised learning** fits a model to a **dataset** of input-target pairs $(x,y)$. We write the model as $f_\theta$, where $\theta$ (“theta”) stands for its parameters. That makes $f_\theta(x)$ the prediction for input $x$ using those parameters. Our model is
 
       $$\hat y=w\times\text{size}+b,$$
 
@@ -206,7 +206,7 @@ knowledge_points:
 
       ### Trying different values of b
 
-      Keep $w$ at 3 for this comparison so we can see what changing only $b$ does. Each dot shows the average squared error for one setting. With $b=40$, every prediction drops by 10:
+      Keep $w$ at 3 so we can see what changing only $b$ does. The plot below marks the average squared error at $b=30$, $40$, $50$, $60$ and $70$. Take $b=40$. It's 10 below Setting A's bias, so every prediction and every error drops by 10.
       $$
       \begin{aligned}
       (10-10,\ -20-10,\ 10-10)&=(0,-30,0) &&\text{lower each error}\\
@@ -258,7 +258,7 @@ knowledge_points:
 
       Read $\arg\min_\theta$ as "the $\theta$ that makes what follows smallest", and $\theta^\star$ ("theta star") as the name of that best setting.
 
-      Be careful not to think training changes the data to fit the model. The inputs and targets stay fixed, and only the parameters $\theta$ move.
+      In this example, we keep the training examples fixed and vary the parameters $\theta$. This lets us compare each setting against the same sales.
     worked: |
       Let's compare Setting A ($w=3$, $b=50$) with Setting B ($w=1.5$, $b=230$) on our three sales, using squared error.
 
@@ -278,7 +278,9 @@ knowledge_points:
       4. **Average Setting B's squared errors.** The big miss on house 1 dominates.
          $$\frac{70^2+10^2+10^2}{3}=\frac{4900+100+100}{3}=1700$$
 
-      Setting A wins, $200<1700$, even though B was closer on house 2. To see why no setting beats A, change its weight by $u$ and its bias by $v$. An error $r$ at area $x$ becomes $r+ux+v$. Look at the part of the squared error that mixes the old error with the change:
+      Setting A wins, $200<1700$, even though B was closer on house 2. This compares two settings. To check whether any setting can beat A, let's see what happens to the average loss when we make any change to its weight and bias.
+
+      Let $u$ be the change in weight and $v$ the change in bias. For a house of size $x$, the prediction changes by $ux+v$. So if its old error was $r$, its new error is $r+ux+v$. Squaring that gives three terms.
 
       $$
       \begin{aligned}
@@ -287,7 +289,7 @@ knowledge_points:
       \end{aligned}
       $$
 
-      The mixed parts cancel across the houses: the errors sum to zero, and so do the size-weighted errors.
+      The middle term contains $rx$, the old error times the size, and $r$, the old error alone. Add those separately across the three houses.
 
       $$
       \begin{aligned}
@@ -296,7 +298,7 @@ knowledge_points:
       \end{aligned}
       $$
 
-      Only the squares $(ux+v)^2$ are added to the old loss. The average can't fall below 200, so $\theta^\star=(3,50)$. Later we'll use gradient descent to improve settings without trying them by hand.
+      Both sums are zero, so the middle terms cancel. After averaging, the new loss is the old loss plus the average of the three squares $(ux+v)^2$. Those squares can only add zero or more, so the average can't fall below 200 and $\theta^\star=(3,50)$. Later we'll use gradient descent to improve settings without trying them by hand.
     problems:
       - sl-training-loss-basics
       - slp-why-every-house
@@ -317,7 +319,7 @@ knowledge_points:
 
       **Held-out data** consists of examples we set aside before fitting the model. We use them to check how well the resulting rule predicts on new houses.
 
-      We used three training sales to choose $w$ and $b$. We held out the other two: a 90 m² house that sold for 330 and a 110 m² house that sold for 360. Setting A's average squared error is 200 on the training sales and 250 on the held-out sales. If those held-out sales are similar to future sales, their score gives a better guide to performance on new houses.
+      We used three training sales to choose $w$ and $b$. We held out the other two: a 90 m² house that sold for 330 and a 110 m² house that sold for 360. Setting A's average squared error is 200 on the training sales and 250 on the held-out sales. If those held-out sales resemble future sales, their score gives a better guide to performance on new houses. Two sales alone give us a rough estimate.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" aria-label="Five past sales split into three training sales, used to choose w and b with average squared error 200, and two held-back sales, only scored, with average squared error 250">

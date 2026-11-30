@@ -8,7 +8,7 @@ recap:
 where_this_fits: |
   ### What is the dot product?
 
-  The dot product is a way of multiplying two vectors that gives a single number. You multiply the matching components and add the results up.
+  The dot product gives a single number from two vectors with the same number of components. You multiply the matching components and add the results up.
 
   A program can estimate a house's price by multiplying each measurement by its price per unit and adding the results. The dot product also helps compare directions. A search program can count the same words in a search phrase and a document, write each list of counts as a vector, and compare their directions.
 knowledge_points:
@@ -135,16 +135,16 @@ knowledge_points:
     key_prereqs: [vectors]
     title: "How the dot product measures direction"
     tldr: |
-      - Draw both vectors from the same point and extend the second, which must have a direction, into a line.
+      - Draw both vectors from the same point. Extend the non-zero second vector into a line.
       - Drop from the first vector's tip to the line at a right angle.
       - Measure from the start to the landing point, using a minus sign on the side opposite the second vector.
-      - Multiply by the second vector's length.
+      - Multiply by the second vector's length to get the dot product.
     explain: |
       ### How far one vector goes along another
 
-      The **scalar projection** of $a$ onto a non-zero vector $b$ is a distance with a sign. Draw both vectors from the origin and extend $b$ in both directions. From $a$'s tip, drop a line that meets $b$'s line at a right angle. Measure from the origin to the landing point. The number is positive on $b$'s side of the origin, negative on the opposite side, and zero at the origin.
+      Draw $a$ and a non-zero vector $b$ from the origin, then extend $b$ into a line. Drop from $a$'s tip to that line at a right angle. The **scalar projection** of $a$ onto $b$ is the distance from the origin to the landing point, with a sign. It's positive on $b$'s side, negative on the opposite side and zero at the origin.
 
-      Think of that distance as the length of $a$'s shadow, with a sign to tell you which way it goes. Start with $b=(1,0)$, which points right and has length $1$. For $a=(a_1,a_2)$, the dot product reads off the horizontal component.
+      Think of that distance as $a$'s shadow, with a sign to show its direction. If $b=(1,0)$, the dot product reads off the horizontal component of $a=(a_1,a_2)$.
 
       $$
       \begin{aligned}
@@ -154,7 +154,7 @@ knowledge_points:
       \end{aligned}
       $$
 
-      The orange bars show the shadows. The labels give their signed distances: $3$, $0$ and $-3$. The middle shadow has length zero and is drawn as a dot.
+      The orange shadows have signed lengths $3$, $0$ and $-3$. The middle shadow is a dot.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290" aria-label="Three panels, each with the blue arrow b = (1,0) pointing right. The green arrow a = (3,4) goes 3 to the right, so a·b = 3. The green arrow a = (0,4) goes straight up, so a·b = 0. The green arrow a = (−3,4) goes 3 to the left, so a·b = −3. An orange bar under each shows how far a goes along b">
@@ -187,7 +187,7 @@ knowledge_points:
 
       ### Why the length of the second vector matters
 
-      When $b$ has length $1$, turn the axes so $b$ points right. The horizontal component of $a$ is again its scalar projection. To see why the dot product stays the same, expand the squared length of $a-b$ and rearrange.
+      When $b$ has length $1$, choose axes with the first axis pointing along $b$. Only $b$'s first component is nonzero, so the dot product reads off $a$'s first component, its scalar projection. To see why this change of axes keeps the dot product the same, expand the square of each component difference in the length of $a-b$, then rearrange.
 
       $$
       \begin{aligned}
@@ -196,9 +196,9 @@ knowledge_points:
       \end{aligned}
       $$
 
-      Turning the axes preserves all three lengths.
+      The formula uses only lengths, and turning the axes doesn't change lengths. This works with any number of components.
 
-      Starting from length $1$, we multiply the second vector by $\|b\|$ to reach $b$'s actual length. This multiplies every product in the dot product by $\|b\|$ and leaves the shadow where it is. The rule works with any number of components and any non-zero $b$.
+      Stretch the unit-length vector by $\|b\|$ to get $b$. This multiplies each product by $\|b\|$ and leaves the shadow where it is.
 
       $$a\cdot b=(\text{scalar projection of }a\text{ onto }b)\times\|b\|.$$
 
@@ -227,7 +227,7 @@ knowledge_points:
 
       ### What the sign tells us
 
-      The **angle** between non-zero vectors is the smallest turn that lines up their directions. Imagine rotating the three panels until the blue arrows point along $b$. The line perpendicular to $b$, meaning at right angles to it, still divides the two sides. At a right angle the tip drops onto the origin, giving zero. At smaller angles the tip lies on $b$'s side, giving a positive dot product; at larger angles it lies on the opposite side, giving a negative one.
+      The **angle** between non-zero vectors is the smallest turn that makes one point in the other's direction. Imagine turning the three panels until the blue arrows point along $b$. A line through the origin at right angles to $b$ separates tips that project forward from those that project backward. At a right angle, the tip projects onto the origin, giving zero. A smaller angle gives a positive dot product, and a larger one gives a negative dot product.
 
       Length can give a pair with a wider angle a higher dot product.
       $$
@@ -251,7 +251,7 @@ knowledge_points:
       2. **Mark the predicted endpoint.** The distance is positive, so move along $b$. A distance of $5$ is half of $b$'s length.
          $$\tfrac{1}{2}\times(6,8)=(3,4)$$
 
-      3. **Check the right angle.** The drop from the endpoint to $a$'s tip is $(7,1)-(3,4)=(4,-3)$. Compare the squared lengths of the shadow and the drop with the squared length of $a$.
+      3. **Check the right angle.** The dashed segment joins the shadow's endpoint to $a$'s tip. The move in that direction is $(7,1)-(3,4)=(4,-3)$. Compare the squared lengths of the shadow and the dashed segment with the squared length of $a$.
 
          $$
          \begin{aligned}
@@ -281,7 +281,7 @@ knowledge_points:
     explain: |
       ### A score for the angle
 
-      A **unit vector** has length $1$. The **cosine** of an angle $\theta$ ("theta"), written $\cos\theta$, is the scalar projection of a unit vector at that angle onto a unit vector pointing right. It's the horizontal component of the first unit vector. For any pair of unit vectors at that angle, turn the drawing until the second points right. This leaves both the angle and the scalar projection unchanged.
+      A **unit vector** has length $1$. The **cosine** of an angle $\theta$ ("theta"), written $\cos\theta$, is the horizontal component of a unit vector that makes that angle with the direction to the right. For any pair of unit vectors at that angle, turn the drawing until the second points right. The horizontal component of the first is its scalar projection onto the second. Turning the drawing keeps their angle and that projection the same.
 
       **Cosine similarity** is the cosine of the angle between two non-zero vectors. We can calculate it by dividing the dot product by the product of their lengths.
 

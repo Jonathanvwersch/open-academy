@@ -55,7 +55,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: "It lists the situations an agent can occupy. Transition probabilities describe how often each move leads to them."
-    solution: "Transition probabilities give the chance of each next state $s'$ after action $a$ in state $s$. The tests show that staying in the starting state is more likely in the newer version."
+    solution: "Transition probabilities give the chance of each next state $s'$ after action $a$ in state $s$. The tests suggest a higher probability of staying in the starting state in the newer version."
   - id: mdpp-state-basics
     dimension: conceptual
     type: mc
@@ -271,8 +271,8 @@ exercises:
     constraints:
       - "abs((chance / 10) * goal - (1 - chance / 10) * cost - chance) > 0.001"
     prompt: In a variant of the four-tile game level, the character is on tile 3. Choosing right reaches the exit at tile 4 with probability ${{= chance / 10 }}$ and otherwise leaves the character on tile 3. Entering the exit gives reward ${{= goal }}$; staying put gives $-{{= cost }}$. What is the expected reward of this one move? Give an exact decimal.
-    answer_expr: (chance / 10) * goal - (1 - chance / 10) * cost
-    tolerance: { abs: 0.001 }
+    answer_expr: "round((chance / 10) * goal - (1 - chance / 10) * cost, 1)"
+    tolerance: { abs: 0 }
     solution: The failure chance is $1-{{= chance / 10 }}$. The expected reward is ${{= chance / 10 }}\times{{= goal }}+(1-{{= chance / 10 }})\times(-{{= cost }})={{= (chance / 10) * goal - (1 - chance / 10) * cost }}$.
   - id: mdpp-average-meaning
     dimension: conceptual
@@ -305,7 +305,7 @@ exercises:
       On a slippery four-tile game level, the character slips and stays put with probability $0.2$. Without a slip, the move shifts the character one tile unless a wall blocks it. The agent chooses left from tile 1, at the left wall. Why is a learner's estimate of $0.2$ for staying on tile 1 too low?
     options:
       - id: a
-        text: They counted only the failed move; the wall also stops a successful move.
+        text: They counted only the failed move; the wall also stops the move when the character does not slip.
         correct: true
         feedback: Both branches end in tile 1, so their probabilities combine to give 1.
       - id: b
@@ -316,7 +316,7 @@ exercises:
         text: They counted only the failed move; a successful move into a wall would have no next state.
         correct: false
         feedback: A wall move has a next state equal to the current state.
-    solution: Successful and failed left moves both stay at tile 1, so $p(1\mid1,\text{left})=0.8+0.2=1$.
+    solution: The character stays on tile 1 in both cases, so $p(1\mid1,\text{left})=0.8+0.2=1$.
   - id: mdpp-row-mistake
     dimension: conceptual
     type: mc
@@ -349,8 +349,8 @@ exercises:
       bonus: { min: 10, max: 16, step: 6 }
       penalty: { min: 2, max: 4, step: 2 }
     prompt: A message delivery service has states waiting, delivered and delayed. A send action from waiting reaches delivered with probability ${{= chance / 10 }}$ and delayed otherwise. Its reward is ${{= bonus }}$ on delivery and $-{{= penalty }}$ on delay. What is its expected next reward from waiting? Give an exact decimal.
-    answer_expr: (chance / 10) * bonus - (1 - chance / 10) * penalty
-    tolerance: { abs: 0.001 }
+    answer_expr: "round((chance / 10) * bonus - (1 - chance / 10) * penalty, 1)"
+    tolerance: { abs: 0 }
     solution: The two next states have probabilities ${{= chance / 10 }}$ and $1-{{= chance / 10 }}$. Weighting their rewards gives ${{= chance / 10 }}\times{{= bonus }}+(1-{{= chance / 10 }})\times(-{{= penalty }})={{= (chance / 10) * bonus - (1 - chance / 10) * penalty }}$.
   - id: mdpp-discount-basics
     dimension: conceptual
@@ -430,8 +430,8 @@ exercises:
       - "abs((factor / 10)^delay * reward - factor) > 0.001"
       - "abs((factor / 10)^delay * reward - (delay + 1)) > 0.001"
     prompt: A puzzle game uses $\gamma={{= factor / 10 }}$. A reward of ${{= reward }}$ arrives after move {{= delay + 1 }} from now. What is its weighted amount from before the next move? Give an exact decimal.
-    answer_expr: (factor / 10)^delay * reward
-    tolerance: { abs: 0.001 }
+    answer_expr: "round((factor / 10)^delay * reward, 2)"
+    tolerance: { abs: 0 }
     solution: The reward arrives after move {{= delay + 1 }}, so there are {{= delay }} extra steps after the next reward. From before the next move, its weighted amount is ${{= factor / 10 }}^{{= delay }}\times{{= reward }}={{= (factor / 10)^delay * reward }}$.
   - id: mdpp-zero-meaning
     dimension: conceptual
@@ -527,7 +527,7 @@ exercises:
     prompt: >-
       A puzzle game gives a bonus reward of $8$ after the third move. The discount factor is $\gamma=0.5$, and the reward after the first move would have weight $1$. What is the weighted amount of that reward when evaluated from before the first move?
     answer: 2
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     solution: The reward arrives two extra steps beyond the next reward, so its weighted amount is $0.5^2\times8=2$.
   - id: mdpp-explain
     dimension: conceptual
@@ -601,7 +601,7 @@ exercises:
         text: A reward
         correct: false
         feedback: A reward is the score received after acting, which is one part of the step's record.
-    solution: "A transition records one time step: $(s_t,a_t)\\longrightarrow(r_{t+1},s_{t+1})$."
+    solution: "A transition records one time step: $(s_t,a_t)\\longrightarrow(s_{t+1},r_{t+1})$."
   - id: mdpp-recall-task-formula
     dimension: math
     type: text
@@ -612,7 +612,7 @@ exercises:
     prompt: "An MDP labels rewards by their arrival time. After taking $a_t$ in state $s_t$, what symbol goes in the reward slot $\\underline{\\quad\\quad}$ of that transition?"
     accept: ["r_{t+1}", r_(t+1), r_t+1, r t+1, rt+1, "r_{1+t}", r_(1+t), rₜ₊₁]
     regex: "^\\s*(?:r\\s*_?\\s*(?:\\{\\s*(?:t\\s*\\+\\s*1|1\\s*\\+\\s*t)\\s*\\}|\\(\\s*(?:t\\s*\\+\\s*1|1\\s*\\+\\s*t)\\s*\\)|t\\s*\\+\\s*1|1\\s*\\+\\s*t))\\s*$"
-    solution: "The reward arrives one step later, so $(s_t,a_t)\\longrightarrow(r_{t+1},s_{t+1})$."
+    solution: "The reward arrives one step later, so $(s_t,a_t)\\longrightarrow(s_{t+1},r_{t+1})$."
   - id: mdpp-recall-transitions-say
     dimension: conceptual
     type: explain
@@ -669,7 +669,7 @@ exercises:
     est_minutes: 0.5
     prompt: "From one fixed starting tile, a move in a game reaches the exit with probability `q` and fixed reward `g`. Its only other outcome is staying on the starting tile for a fixed reward `c`, where `c` is negative. Write the expected reward of this move. Type `*` for multiplication."
     answer: "q*g + (1-q)*c"
-    variables: { q: [0.05, 0.95], g: [1, 20], c: [-5, -0.5] }
+    variables: { q: [0, 1], g: [1, 20], c: [-5, -0.5] }
     solution: "For this fixed state and action, the two next-state probabilities sum to $1$, so staying put has probability $1-q$. Each destination here has one fixed reward, so those same probabilities apply to the two state-and-reward pairs. Weight their rewards and add: $qg+(1-q)c$."
   - id: mdpp-recall-discount-say
     dimension: conceptual
@@ -725,10 +725,10 @@ exercises:
     knowledge_point: mdp-discount
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A reward $r$ arrives $k$ extra steps after the next reward. Write its weighted amount with discount factor $\\gamma$. Type `gamma` for $\\gamma$ and `^` for a power."
+    prompt: "A reward $r$ arrives with $k$ extra steps of delay beyond the next reward. If $k=0$, it is the next reward and has full weight. Write its weighted amount with discount factor $\\gamma$. Type `gamma` for $\\gamma$ and `^` for a power."
     answer: "gamma^k * r"
-    variables: { "gamma": [0.1, 0.95], "k": { "values": [1, 3, 5] }, "r": [-10, 10] }
-    solution: "Each extra step multiplies by $\\gamma$, so the weighted amount is $\\gamma^k r$."
+    variables: { "gamma": [0, 1], "k": { "values": [0, 1, 2, 3, 4, 5] }, "r": [-10, 10] }
+    solution: "Each extra step multiplies by $\\gamma$, so the weighted amount is $\\gamma^k r$. Zero factors give weight $1$ even if $\\gamma=0$."
   - id: mdpp-missing-transition-probability
     dimension: math
     type: numeric

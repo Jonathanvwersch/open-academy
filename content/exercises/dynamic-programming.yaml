@@ -53,7 +53,7 @@ exercises:
       r: { min: 1, max: 3, step: 1 }
       v: { min: 10, max: 16, step: 2 }
     answer_expr: r + 0.5*v
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     solution: 'Queueing is the policy''s action, so the new estimate is ${{=r}}+0.5\times{{=v}}={{=r+0.5*v}}$ points.'
   - id: dp-evaluate-stop
     dimension: implementation
@@ -83,7 +83,7 @@ exercises:
     est_minutes: 3
     prompt: At the start of a document-processing task, a fixed policy takes the fast path with probability $0.25$, earning $3$ points and finishing. With probability $0.75$, it sends the document to Review for $1$ point. Review's estimate from the previous sweep is $8$ points. With discount factor $0.5$, what is the new estimate for the start state, in points?
     answer: 4.5
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     solution: 'The two action scores are $3$ and $1+0.5\times8=5$. The policy gives their average as $0.25\times3+0.75\times5=4.5$ points.'
   - id: dp-evaluate-snapshot
     dimension: implementation
@@ -158,7 +158,7 @@ exercises:
       c: { min: 1, max: 3, step: 1 }
       v: { min: 14, max: 22, step: 2 }
     answer_expr: c + 0.5*v - 2
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     solution: 'The second opinion scores ${{=c}}+0.5\times{{=v}}={{=c+0.5*v}}$ points. The ticket-ending action scores $2$, so the gap is ${{=c+0.5*v-2}}$ points.'
   - id: dp-improve-tie
     dimension: conceptual
@@ -188,7 +188,7 @@ exercises:
     est_minutes: 3
     prompt: A classifier's old policy accepts an input for $3$ points and ends the task. An alternative action tries another model. It pays $0$ points and, with equal probability, moves to Confident or Unclear. Under the old policy the values of these states are $12$ and $4$ points, respectively. With a discount factor of $0.5$, by how many points does the better action's one-step score exceed the old action's score?
     answer: 1
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     solution: 'Trying another model scores $0.5\times(0.5\times12+0.5\times4)=4$ points. Acceptance scores $3$, so the gap is $1$ point.'
   - id: dp-improve-repeat
     dimension: implementation
@@ -266,7 +266,7 @@ exercises:
     constraints:
       - b + 6 != r + 0.5*v
     answer_expr: max(b + 6, r + 0.5*v)
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     solution: The small index scores ${{=b+6}}$ and the large index scores ${{=r+0.5*v}}$. The larger score is ${{=max(b+6,r+0.5*v)}}$ points.
   - id: dp-maximize-code
     dimension: implementation
@@ -282,7 +282,7 @@ exercises:
       new = {"cache": 8, "query": max(finish, reuse)}
       print(new["query"])
     answer: 4
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     solution: 'The backup compares $3$ for finishing with $2+0.5\times4=4$ for reusing. It reads the old cache estimate, so it prints $4$.'
   - id: dp-maximize-outcomes
     dimension: math
@@ -292,7 +292,7 @@ exercises:
     est_minutes: 3
     prompt: A prediction service can return a cached answer for $1$ point and move to Review, whose current estimate is $6$ points. Or it can call a model and finish, earning $10$ points with probability $0.25$ and $0$ otherwise. With a discount factor of $0.5$, what estimate in points does one value-iteration backup assign to the choice state?
     answer: 4
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     solution: 'The model call averages $0.25\times10+0.75\times0=2.5$ points. The cached answer scores $1+0.5\times6=4$ points, which is higher.'
   - id: dp-maximize-readout
     dimension: implementation
@@ -362,7 +362,7 @@ exercises:
     est_minutes: 2
     prompt: A recommendation policy always retries from the same state, earning $2$ points on each retry. Its current value estimate for the state is $4$ points. With a discount factor of $0.25$, what is its new estimate in points after one policy-evaluation sweep?
     answer: 3
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     solution: 'Retrying returns to the same state, so the sweep uses its old estimate: $2+0.25\times4=3$ points.'
   - id: dp-review-run
     dimension: math
@@ -372,7 +372,7 @@ exercises:
     est_minutes: 3
     prompt: An inference service can serve a cached result for $7$ points and finish, or run a model for a reward of $-1$ point and move to Ready. The previous sweep's estimate at Ready is $18$ points. With a discount factor of $0.5$, what is the new value-iteration estimate in points for the choice state?
     answer: 8
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     solution: 'Running the model scores $-1+0.5\times18=8$ points, which exceeds the $7$ from the cached result.'
   - id: dp-review-terminal
     dimension: implementation
@@ -483,7 +483,7 @@ exercises:
     prompt: "A fixed policy never takes any action other than one that pays reward $r$ and moves to a state with old estimate $v$. Write the new estimate for the starting state using discount factor $g$. Type `*` for multiplication."
     knowledge_point: dp-evaluate
     answer: r + g*v
-    variables: { r: [-4, 6], v: [-4, 12], g: [0.1, 0.9] }
+    variables: { r: [-4, 6], v: [-4, 12], g: [0, 1] }
     solution: This policy has one possible outcome here, so the updated estimate is $r+gv$.
   - id: dp-improve-recall-say
     dimension: conceptual
@@ -509,7 +509,7 @@ exercises:
     role: recall
     difficulty: 1
     est_minutes: 0.5
-    prompt: You have the exact value table for a deterministic policy. Which condition shows that another full pass of policy iteration can stop?
+    prompt: You have the exact value table for a deterministic policy. Keep each current action if it ties for best. Which condition shows that another full pass of policy iteration can stop?
     knowledge_point: dp-improve
     options:
       - id: a
@@ -533,7 +533,7 @@ exercises:
     prompt: "Two candidate actions have single outcomes. Action A pays reward $a$ and lands in a state with value $u$ under the old policy. Action B pays reward $b$ and lands in a state with value $v$ under that same policy. With discount factor $g$, write the one-step score of B minus the score of A. Type `*` for multiplication."
     knowledge_point: dp-improve
     answer: (b + g*v) - (a + g*u)
-    variables: { a: [-3, 6], b: [-3, 6], u: [0, 12], v: [0, 12], g: [0.1, 0.9] }
+    variables: { a: [-3, 6], b: [-3, 6], u: [-12, 12], v: [-12, 12], g: [0, 1] }
     solution: "Score each action with its own reward and discounted next-state value, then subtract A's score: $(b+gv)-(a+gu)$."
   - id: dp-maximize-recall-say
     dimension: conceptual
@@ -583,5 +583,5 @@ exercises:
     prompt: "Action A has one outcome with reward $a$ and next-state estimate $u$. Action B has one outcome with reward $b$ and next-state estimate $v$. Write the updated estimate from one value-iteration backup with discount factor $g$. Use `max(...)` and `*` for multiplication."
     knowledge_point: dp-maximize
     answer: max(a + g*u, b + g*v)
-    variables: { a: [-3, 6], b: [-3, 6], u: [0, 12], v: [0, 12], g: [0.1, 0.9] }
+    variables: { a: [-4, 6], b: [-3, 7], u: [-12, 12], v: [-12, 12], g: [0, 1] }
     solution: 'Calculate both scores from the old estimates and store the larger: $\max(a+gu,b+gv)$.'

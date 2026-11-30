@@ -132,7 +132,7 @@ exercises:
     est_minutes: 2
     prompt: "A simplified house-price model uses weights $w=({{=u}},{{=v}})$ for area in tens of square metres and age in years. A house has $x=({{=a}},{{=b}})$ in that order. Each weight is in thousand pounds per feature unit. What is $w\\cdot x$, in thousand pounds?"
     solution: "The contributions are ${{=u}}\\times{{=a}}={{=u*a}}$ and ${{=v}}\\times{{=b}}={{=v*b}}$. Adding them gives ${{=u*a+v*b}}$, the weighted score."
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     params:
       u: { min: 1, max: 4 }
       v: { min: -3, max: 3 }
@@ -176,7 +176,7 @@ exercises:
     est_minutes: 3
     prompt: "A quiz gives 3 points for a correct answer, 0 for a skip and $-1$ for a wrong answer. A student got 5 correct, skipped 3 and scored 13. How many did they get wrong?"
     solution: "Call the number wrong $w$. The score is $(5,3,w)\\cdot(3,0,-1)=15+0-w$. Setting $15-w=13$ gives $w=2$."
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     answer: 2
   - id: dotp-order
     dimension: conceptual
@@ -318,13 +318,13 @@ exercises:
           id: a,
           text: "It is negative because $a$ goes left, against $b$'s direction.",
           correct: true,
-          feedback: "The distance $a$ goes along $b$ is negative, so the dot product is too.",
+          feedback: "The component of $a$ along $b$ is negative, so the dot product is negative too.",
         }
       - {
           id: b,
           text: "It is positive because both arrows have positive lengths.",
           correct: false,
-          feedback: "The lengths are positive, but the distance $a$ goes along $b$ is negative.",
+          feedback: "The lengths are positive, while the signed component of $a$ along $b$ is negative.",
         }
       - {
           id: c,
@@ -340,7 +340,7 @@ exercises:
     est_minutes: 2
     prompt: "Two arrows from the origin are $a=({{=h}},{{=v}})$ and $b=({{=k}},0)$. What is $a\\cdot b$?"
     solution: "The first pair contributes ${{=h}}\\times{{=k}}={{=h*k}}$. The second contributes ${{=v}}\\times0=0$, so the total is ${{=h*k}}$."
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     params:
       h: { min: -4, max: 4 }
       v: { min: 1, max: 5 }
@@ -384,7 +384,7 @@ exercises:
     est_minutes: 2
     prompt: "The signed scalar projection of vector $a$ onto vector $b$ is $3$. The length of $b$ is $2$. What is $a\\cdot b$?"
     solution: "Multiply the signed component by $b$'s length: $3\\times2=6$."
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     answer: 6
 
   - id: dotp-reverse
@@ -423,7 +423,7 @@ exercises:
     prompt: >-
       In a two-parameter model, an update is $a=(2,11)$ and a reference update is $b=(3,4)$. What is the signed scalar component of $a$ along the unit direction of $b$?
     solution: "The signed component is the dot product with the unit direction of $b$. Since $a\\cdot b=2\\times3+11\\times4=50$ and $\\|b\\|=5$, the component is $50/5=10$."
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     answer: 10
   - id: dotp-why-not-lengths
     dimension: conceptual
@@ -432,7 +432,7 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: "Arrows $(2,0)$ and $(-2,0)$ both have length 2. Which statement about how they point is correct?"
-    solution: "Their equal lengths do not record their directions. Their dot product is $2\\times(-2)+0\\times0=-4$, and the negative sign shows they point opposite ways."
+    solution: "Their equal lengths do not record their directions. Their dot product is $2\\times(-2)+0\\times0=-4$. These particular arrows point along the same line in opposite directions. A negative dot product in general tells us the angle is greater than a right angle."
     options:
       - {
           id: a,
@@ -469,7 +469,7 @@ exercises:
     est_minutes: 2
     prompt: "Two documents have word-count vectors $a=(3,4)$ and $b=(4,3)$ for the same two words. What is their cosine similarity?"
     solution: "The dot product is $12+12=24$ and both lengths are 5. Divide by both lengths to get $24/(5\\times5)=0.96$."
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     answer: 0.96
 
   - id: dotp-cosine-template
@@ -479,11 +479,11 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: "Two arrows are $a=(3,4)$ and $b=({{=k}},3)$. What is their cosine similarity? Round to three decimal places."
-    solution: "The dot product is $3\\times{{=k}}+4\\times3={{=3*k+12}}$. The arrow lengths are 5 and $\\sqrt{ {{=k*k+9}} }$. Dividing by their product gives ${{=(3*k+12)/(5*sqrt(k*k+9))}}$."
-    tolerance: { abs: 0.00051 }
+    solution: "The dot product is $3\\times{{=k}}+4\\times3={{=3*k+12}}$. The arrow lengths are 5 and $\\sqrt{ {{=k*k+9}} }$. Divide by the product of the two lengths and round to three decimal places to get ${{=round((3*k+12)/(5*sqrt(k*k+9)), 3)}}$."
+    tolerance: { abs: 0 }
     params:
       k: { min: 1, max: 6 }
-    answer_expr: "(3*k+12)/(5*sqrt(k*k+9))"
+    answer_expr: "round((3*k+12)/(5*sqrt(k*k+9)), 3)"
 
   - id: dotp-dot-from-cos
     dimension: math
@@ -493,7 +493,7 @@ exercises:
     est_minutes: 2
     prompt: "Two arrows have lengths 2 and 3, and their cosine similarity is 0.5. What is their dot product?"
     solution: "Cosine similarity is the dot product divided by both lengths, so the dot product is $2\\times3\\times0.5=3$."
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     answer: 3
   - id: dotp-scaling
     lesson_only: true
@@ -620,7 +620,7 @@ exercises:
     est_minutes: 1
     prompt: "Calculate the dot product of vectors $(1,2,3)$ and $(4,-5,6)$."
     answer: 12
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     hints: ["Multiply matching components: $1\\times4$, $2\\times(-5)$, $3\\times6$."]
     solution: "$4 - 10 + 18 = 12$."
   - id: dot-faded-cos
@@ -632,7 +632,7 @@ exercises:
     est_minutes: 2
     prompt: "Two arrows are $a=(3,4)$ and $b=(4,3)$. Calculate their cosine similarity to two decimal places."
     answer: 0.96
-    tolerance: { abs: 0.005 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 24,
@@ -649,7 +649,7 @@ exercises:
     est_minutes: 2
     prompt: "Two vectors are $u=(1,0,1)$ and $v=(0,1,1)$. What is their cosine similarity?"
     answer: 0.5
-    tolerance: { abs: 0.005 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 1,
@@ -704,7 +704,7 @@ exercises:
     prompt: >-
       A simplified house-price model uses weights $w=(2,-1,0.5)$ for area in tens of square metres, age in years, and bedroom count. Each weight is in thousand pounds per feature unit. A house has feature vector $x=(3,4,2)$ in that order. What is $w\cdot x$, in thousand pounds?
     answer: 3
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     solution: "$6 - 4 + 1 = 3$."
   - id: dot-transfer-attention
     dimension: transfer
@@ -820,18 +820,10 @@ exercises:
     prompt: Write the dot product of $a=(a_1,a_2)$ and $b=(b_1,b_2)$. Type the component names with underscores, such as `a_1`.
     answer: a_1*b_1+a_2*b_2
     variables:
-      a_1:
-        - -5
-        - 5
-      a_2:
-        - -5
-        - 5
-      b_1:
-        - -5
-        - 5
-      b_2:
-        - -5
-        - 5
+      a_1: [-5, 7]
+      a_2: [-5, 9]
+      b_1: [-5, 11]
+      b_2: [-5, 13]
     solution: "$a\\cdot b=a_1b_1+a_2b_2$: multiply matching components and add."
   - id: dot-recall-alignment-say
     dimension: conceptual
@@ -943,8 +935,8 @@ exercises:
     answer: d/(u*v)
     variables:
       d:
-        - -0.5
-        - 0.5
+        - -1
+        - 1
       u:
         - 1
         - 5

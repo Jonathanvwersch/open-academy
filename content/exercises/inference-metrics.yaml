@@ -21,7 +21,7 @@ exercises:
         text: The wait from sending the request until the last output token arrives.
         correct: false
         category: misunderstood_definition
-        feedback: That is the end-to-end latency, which also includes every gap after the first token.
+        feedback: That is the wait for the last token. It equals end-to-end latency when the request completes with that token.
       - id: d
         text: The number of output tokens the server writes in its first second.
         correct: false
@@ -35,7 +35,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: In the worked example, why is 100 the right divisor when finding the ITL from $2.30-0.30$?
+    prompt: In the worked example, why is 100 the right divisor when finding the average inter-token latency from $2.30-0.30$?
     options:
       - id: a
         text: The 101 tokens have only 100 gaps between them, and those gaps fill the time from the first token to the last.
@@ -92,7 +92,7 @@ exercises:
       n: { min: 51, max: 201, step: 50 }
       g: { min: 10, max: 30, step: 5 }
     answer_expr: t + (n - 1) * g
-    tolerance: { abs: 0.5 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: t + n * g
         category: math_error
@@ -109,7 +109,7 @@ exercises:
     est_minutes: 2
     prompt: A request is sent at 0 ms, and its five output tokens arrive at 300, 320, 345, 360 and 380 ms. What is its average inter-token latency, in ms?
     answer: 20
-    tolerance: { abs: 0.01 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 16
         category: math_error
@@ -159,7 +159,7 @@ exercises:
       g: { min: 10, max: 50, step: 10 }
     constraints: ["g != 30"]
     answer_expr: 1000 / g
-    tolerance: { abs: 0.05 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: 1000 * n / (a + (n - 1) * g)
         category: misunderstood_definition
@@ -197,9 +197,9 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A code editor's autocomplete uses a language model and shows a suggestion only once the whole suggestion is written. A suggestion is 9 tokens long, the time to first token is 120 ms and the inter-token latency is 15 ms. How long after the request does the suggestion appear, in ms?
+    prompt: A code editor's autocomplete shows a suggestion as soon as it receives the last token. A suggestion is 9 tokens long, the time to first token is 120 ms and the inter-token latency is 15 ms. How long after the request does the suggestion appear, in ms?
     answer: 240
-    tolerance: { abs: 0.5 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 120
         category: misapplied_technique
@@ -273,7 +273,7 @@ exercises:
     est_minutes: 2
     prompt: "Ten requests had these average inter-token latencies, in ms, in the order they were logged: 22, 18, 25, 20, 60, 19, 21, 20, 23, 30. Using the nearest-rank rule, what is p90, in ms?"
     answer: 30
-    tolerance: { abs: 0.01 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 23
         category: math_error
@@ -293,7 +293,7 @@ exercises:
     est_minutes: 2
     prompt: "Ten chat replies had these end-to-end latencies, in seconds: 2.1, 1.9, 2.4, 2.0, 2.2, 8.0, 2.3, 2.0, 2.5, 1.8. Using the nearest-rank rule, what is p50, in seconds?"
     answer: 2.1
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 2.72
         category: misunderstood_definition
@@ -315,7 +315,7 @@ exercises:
     params:
       n: { min: 40, max: 400, step: 20 }
     answer_expr: 95 * n / 100
-    tolerance: { abs: 0.01 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: 5 * n / 100
         category: misunderstood_definition
@@ -467,7 +467,7 @@ exercises:
       k: { min: 2, max: 6 }
       j: { min: 1, max: 3 }
     answer_expr: 2^k * 1000 / (5 * 2^j)
-    tolerance: { abs: 0.5 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: 1000 / (5 * 2^j)
         category: incomplete_explanation
@@ -482,9 +482,9 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A server runs a batch of 16 sequences, all writing their replies, and its throughput is 800 tokens per second. What is each user's inter-token latency, in ms?
+    prompt: A server decodes a fixed batch of 16 sequences at a steady pace, delivering one token per sequence per run. Its throughput is 800 tokens per second. What is each user's inter-token latency, in ms?
     answer: 20
-    tolerance: { abs: 0.01 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 1.25
         category: misunderstood_definition
@@ -552,7 +552,7 @@ exercises:
     est_minutes: 3
     prompt: "A server's time per run, with every sequence writing, is 8 ms at batch size 1, 16 ms at batch size 16, 30 ms at batch size 48 and 60 ms at batch size 96. Every user must see at least 50 tokens per second. What is the highest throughput among these four batch sizes that meets the target, in tokens per second?"
     answer: 1000
-    tolerance: { abs: 0.5 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 1600
         category: incomplete_explanation
@@ -577,7 +577,7 @@ exercises:
         text: Pick a batch size of 1, so each summary has the lowest inter-token latency.
         correct: false
         category: misapplied_technique
-        feedback: Low ITL helps someone watching a reply stream. Here it would make the whole job take far longer.
+        feedback: Low ITL helps someone watching a reply stream. The batch with the shortest token gaps may still finish fewer documents per hour.
       - id: c
         text: Pick the batch size with the lowest p99 time to first token, so no summary starts late.
         correct: false
@@ -737,7 +737,7 @@ exercises:
     knowledge_point: infm-batching
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A server doubles its batch size. It still makes one token per request per run, but each run now takes twice as long. Which measure stays the same?"
+    prompt: "A server doubles its decode batch size. It still delivers one token per request at the end of each run, but each run now takes twice as long. Which measure stays the same?"
     options:
       - id: a
         text: "Each user's tokens per second"

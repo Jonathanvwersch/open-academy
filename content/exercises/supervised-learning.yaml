@@ -51,7 +51,7 @@ exercises:
           id: b,
           text: "The squared difference between a model's prediction and its known target value.",
           correct: true,
-          feedback: "Squaring the prediction-minus-target difference makes either sign contribute a positive score.",
+          feedback: "Squaring a nonzero error gives a positive score for both overestimates and underestimates. An exact prediction gives zero.",
         }
       - {
           id: c,
@@ -280,7 +280,7 @@ exercises:
       b: { min: 0, max: 100, step: 10 }
       size: { min: 50, max: 150, step: 10 }
       bedrooms: { min: 1, max: 5 }
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer_expr: "w1 * size + b",
@@ -394,7 +394,7 @@ exercises:
       prediction: { min: 10, max: 120, step: 10 }
       target: { min: 0, max: 100, step: 10 }
     constraints: ["prediction != target"]
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
   - id: slp-error-sum
     dimension: math
     type: numeric
@@ -410,7 +410,7 @@ exercises:
       e2: { min: -20, max: 20, step: 5 }
       e3: { min: -20, max: 20, step: 5 }
     constraints: ["e1 + e2 + e3 == 0", "e1 != 0"]
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
   - id: slp-why-square
     dimension: conceptual
     type: mc
@@ -522,7 +522,7 @@ exercises:
       p3: { min: 0, max: 100, step: 10 }
       y3: { min: 0, max: 100, step: 10 }
     constraints: ["mod((p1-y1)^2 + (p2-y2)^2 + (p3-y3)^2, 3) == 0"]
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
   - id: slp-fixed-squared-error
     dimension: math
     type: numeric
@@ -532,7 +532,7 @@ exercises:
     prompt: Working in hundreds of thousands of pounds, a house-price model predicts 7 for a house that sold for 5. What is its squared error?
     answer: 4
     tolerance:
-      abs: 1.0e-06
+      abs: 0
     solution: The error is 7 − 5 = 2. Squaring it gives 2² = 4.
   - id: slp-argmin
     dimension: conceptual
@@ -735,7 +735,7 @@ exercises:
         text: The loss will be even smaller on new houses, because 100 houses is plenty of data
         correct: false
         category: incorrect_reasoning
-        feedback: Nothing makes the loss on new houses smaller than the training loss; it is usually larger.
+        feedback: The new house could be easier or harder to price. The training loss alone does not determine its prediction error.
       - id: d
         text: A loss of 1 is in squared units, so it says nothing until it is square-rooted
         correct: false
@@ -919,7 +919,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: "In the worked example, Setting A averages 200 on the three training sales and 250 on the two held-back sales. Which number tells you more about pricing houses that are for sale now?"
+    prompt: "In the worked example, Setting A averages 200 on the three training sales and 250 on the two held-back sales. If the held-back sales are similar to houses for sale now, which number gives a better guide to pricing those houses?"
     options:
       - {
           id: a,
@@ -1115,7 +1115,7 @@ exercises:
     knowledge_point: sl-new-data-targets
     difficulty: 1
     est_minutes: 1
-    prompt: In one or two sentences, how are held-back examples used, and why do they give a fair guide to performance on new examples?
+    prompt: In one or two sentences, how are held-back examples used, and why are they useful for estimating performance on similar new examples?
     rubric:
       - id: held-back
         criterion: Explain that held-back examples are scored and play no part in choosing the parameters.

@@ -15,7 +15,7 @@ knowledge_points:
     title: Choose actions in each state
     tldr: |
       - A policy is the decision maker's rule for which action to take in each state.
-      - The rule can always pick the same action, or give each action a chance of being picked.
+      - The rule can pick one action with certainty or split the probability among actions.
       - In each state those chances add up to one, and they say how often each action is chosen.
     explain: |
       ### A rule for choosing moves
@@ -49,7 +49,7 @@ knowledge_points:
 
       $$\pi(a\mid s)=\text{probability of choosing action }a\text{ in state }s.$$
 
-      Read $\pi(\text{right}\mid2)$ as "the probability of choosing right when on tile 2". Each action's probability lies between $0$ and $1$. Add the probabilities for all available actions to get $1$. Here are three possible rules for tile 2:
+      Read $\pi(\text{right}\mid2)$ as "the probability of choosing right when on tile 2". Each action's probability lies between $0$ and $1$. At a state where the agent can act, the probabilities of all available actions add to $1$. Here are three possible rules for tile 2:
 
       | Rule | Left | Right |
       | --- | --- | --- |
@@ -170,13 +170,7 @@ knowledge_points:
     explain: |
       ### The same trip with different weights
 
-      To see when the exit reward outweighs the cost of reaching it, score the same three rewards, $-1$, $-1$, then $+10$, at different discount factors.
-
-      We can set $\gamma$ anywhere from $0$ to $1$. The first three weights are
-
-      $$1,\quad\gamma,\quad\gamma^2.$$
-
-      The weights in each row are listed in the order the rewards arrive:
+      Score the same three rewards, $-1$, $-1$ and $+10$, with discounts from $0$ to $1$. The table lists the weights in the order the rewards arrive.
 
       | $\gamma$ | Weights | $G_0$ |
       | --- | --- | --- |
@@ -184,7 +178,7 @@ knowledge_points:
       | $0.9$ | $(1,0.9,0.81)$ | $6.2$ |
       | $1$ | $(1,1,1)$ | $8$ |
 
-      With $\gamma=0$, only the next reward counts. The delayed success has no weight in the starting score. With $\gamma=1$, all remaining rewards count fully, so a finite trip's return is their ordinary sum. Between these ends, a larger $\gamma$ gives distant rewards more weight.
+      With $\gamma=0$, only the next reward counts. With $\gamma=1$, the return is the ordinary sum. Between these ends, a larger factor gives distant rewards more weight.
 
       ### Delayed gains and penalties
 
@@ -198,7 +192,7 @@ knowledge_points:
 
       ### What one run can tell you about a policy
 
-      Back in the original game, suppose left and right each have probability $0.5$ at every non-exit tile. Three right moves give a return of $6.2$ at $\gamma=0.9$. A left move at the start costs $1$ point and leaves the character on tile 1. If it then goes right three times, each reward in that suffix gets one additional factor of $0.9$:
+      In the original game, let the policy choose left or right with equal chance. Three right moves score $6.2$ at $\gamma=0.9$. A left move first costs a point and delays all three rewards by one step:
       $$
       \begin{aligned}
       G_0&=-1+0.9[-1+0.9(-1)+0.9^2(10)] &&\text{give each delayed reward an extra factor}\\
@@ -211,19 +205,18 @@ knowledge_points:
 
       ### Discounting a run that never ends
 
-      A policy that always moves left stays against the starting wall and never reaches the exit. It loses $1$ per move, so at $\gamma=1$ the losses grow without bound. For $\gamma<1$, the weights form a **geometric series**, a sum where each term is the previous one times $\gamma$. The running total approaches a finite number because successive weights get smaller by the same factor.
+      A policy that always moves left stays against the starting wall and never reaches the exit. It loses $1$ per move, so at $\gamma=1$ the losses grow without bound. For $0\leq\gamma<1$, the weights form a **geometric series**, a sum where each term is the previous one times $\gamma$. To see why the total is finite, call the sum of the first $n$ weights $S_n$. Multiplying by $\gamma$ shifts the weights by one place, so most terms cancel when we subtract.
 
       $$
       \begin{aligned}
-      S&=1+\gamma+\gamma^2+\dots &&\text{name the sum}\\
-      &=1+\gamma(1+\gamma+\dots) &&\text{factor out }\gamma\\
-      &=1+\gamma S &&\text{the bracket is }S\text{ again}\\
-      (1-\gamma)S&=1 &&\text{subtract }\gamma S\\
-      S&=\frac{1}{1-\gamma} &&\text{divide by }1-\gamma
+      S_n&=1+\gamma+\dots+\gamma^{n-1} &&\text{list the first }n\text{ weights}\\
+      \gamma S_n&=\gamma+\gamma^2+\dots+\gamma^n &&\text{shift by one place}\\
+      S_n-\gamma S_n&=1-\gamma^n &&\text{subtract and cancel}\\
+      S_n&=\frac{1-\gamma^n}{1-\gamma} &&\text{divide by }1-\gamma
       \end{aligned}
       $$
 
-      At $\gamma=0.9$ the weights add to $10$. Each move pays $-1$, so the return is $-10$.
+      As $n$ grows, $\gamma^n$ gets closer to zero, so the total weight for an endless run is $1/(1-\gamma)$. At $\gamma=0.9$ that gives $10$. Each move pays $-1$, so the return is $-10$.
     worked: |
       To see the other side of the trade-off, go back to a run with a delayed gain: three right moves to the exit. See how the two factors used for the trap score this run instead.
 
@@ -270,6 +263,6 @@ summary: |
   - A deterministic policy $\pi(s)$ picks one action in each state. A stochastic policy $\pi(a\mid s)$ assigns action probabilities that add to $1$.
   - A return starts with the next reward at full weight. In $G_t=r_{t+1}+\gamma r_{t+2}+\dots$, each later reward gets one more factor of $\gamma$.
   - The discount $\gamma$ controls the weight of delay: $0$ counts only the next reward, while $1$ counts every reward fully in a finite episode.
-  - A return scores one episode. When a policy chooses randomly, consider the possible episodes and how often they occur to judge its performance.
+  - A return scores the rewards still to come on one run. To judge a random policy, consider the possible runs and how often they occur.
 
   **Next:** Value functions use the possible returns under a policy to describe how promising a state or an action is.

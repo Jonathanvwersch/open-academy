@@ -78,7 +78,7 @@ knowledge_points:
 
       $$V^\pi(s)=E\big[G_t \mid s_t=s\big].$$
 
-      Here $E$ is the expected value and the bar means "given that". We average the possible returns from state $s$ under the policy. On this level with "always move right", each start has one possible path, so the value is that path's return.
+      Here $E$ is the expected value and the bar means "given that". Start a run in state $s$ at time $t$ and average its possible returns. You can start there even if the policy never reaches that state from tile 1. With "always move right", each start has one path, so the value is that path's return.
 
       ### Values depend on the policy
 
@@ -119,7 +119,7 @@ knowledge_points:
     key_prereqs: [policies-returns, mdp, probability-basics]
     title: "Measure how good each move is"
     tldr: |
-      - An action value scores one move: make it, then go back to following the policy.
+      - An action value scores the return from making one move and then following the policy.
       - It averages the next reward plus the discounted value of the next state over the move's possible outcomes.
       - Comparing the values of different moves shows where the policy could do better.
     explain: |
@@ -170,11 +170,11 @@ knowledge_points:
       Q^\pi(2,\text{left})&=-1+0.9\times6.2=4.58 &&\text{use tile one's value}
       \end{aligned}
       $$
-      The right move is better.
+      The right move is better. If a move can have more than one outcome, find $r+\gamma V^\pi(s')$ for each next-state and reward pair. The action value is the average of those totals, weighted by the chance of each pair for that move.
 
       ### Combine action values into a state value
 
-      Every run starts with one action. Group the runs by that first action, then weight each group's value by the chance $\pi(a\mid s)$ that the policy picks it. With two actions,
+      At a state where the agent can act, each run starts with one action. Group the runs by that first action, then weight each group's value by the chance $\pi(a\mid s)$ that the policy picks it. With two actions,
 
       $$V^\pi(s)=\pi(\text{left}\mid s)\,Q^\pi(s,\text{left})+\pi(\text{right}\mid s)\,Q^\pi(s,\text{right}).$$
 
@@ -266,7 +266,7 @@ knowledge_points:
       3. **Average with the policy's probabilities.** Weight each result by how often the policy picks that move. The arrow $\leftarrow$ means “replace with”.
          $$
          \begin{aligned}
-         V(2)&\leftarrow0.8\times7.1+0.2\times3.5 &&\text{weight each action's return}\\
+         V(2)&\leftarrow0.8\times7.1+0.2\times3.5 &&\text{weight each action's estimate}\\
          &=5.68+0.7 &&\text{multiply}\\
          &=6.38 &&\text{add}
          \end{aligned}
@@ -287,7 +287,7 @@ knowledge_points:
       - vfp-arm-retry-backup
   - id: vf-bellman-optimality
     key_prereqs: [policies-returns, mdp]
-    title: "Find the highest expected return from each tile"
+    title: "Find the highest expected return"
     tldr: |
       - A state's optimal value is the highest expected return a policy can get from there.
       - For each action, average the reward plus discounted next value over its possible outcomes. Then compare actions and pick the largest average.
@@ -327,7 +327,7 @@ knowledge_points:
       V(1)&=-1+0.9\times(-1)=-1.9 &&\text{sweep two: use tile two's old estimate}
       \end{aligned}
       $$
-      Each sweep carries the $+10$ one tile further back. The largest estimated action score can differ from the largest true action score by at most the biggest error among the estimates. The discount shrinks that error on each sweep. The estimates approach $V^*$. If a sweep leaves them exactly unchanged, they have reached it. In this game, moving right from any starting tile earns those values.
+      The exit reward reaches one more tile per sweep until it reaches tile 1. Here $\gamma=0.9$. Each action score can err by at most $0.9$ times the largest old error. The largest score has the same bound, so the estimates approach $V^*$. If a sweep leaves them unchanged, they are exact.
 
       Repeating sweeps like this is called **value iteration**.
 

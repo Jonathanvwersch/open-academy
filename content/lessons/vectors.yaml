@@ -110,7 +110,7 @@ knowledge_points:
     title: "Scale and subtract vectors"
     tldr: |
       - Multiplying every component by the same number scales a vector.
-      - A positive number keeps its direction, and a negative number reverses it.
+      - For a nonzero vector, a positive multiplier keeps its direction and a negative one reverses it.
       - To move between two points, subtract the starting point's vector from the destination's.
     explain: |
       ### Longer, shorter and backwards
@@ -239,7 +239,7 @@ knowledge_points:
 
       The dashed sides meet at a square corner called a right angle. **Pythagoras' rule** says that in this kind of triangle, the shorter sides' squares add up to the longest side's square. Squaring a number means multiplying it by itself, so the straight-line length squared is $3^2+4^2=25$.
 
-      The **square root** is the nonnegative number whose square gives us the original number. Since $5\times5=25$, the length is $\sqrt{25}$, or five pixels.
+      A nonnegative number's **square root** is the nonnegative number that squares to it. Since $5\times5=25$, the length is $\sqrt{25}$, or five pixels.
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" aria-label="Left: the orange arrow (3,4) from the origin is the longest side of a right-angled triangle with shorter sides 3 and 4, so its length is 5. Right: the points p = (1,1) and q = (4,5) are joined by the orange arrow q minus p = (3,4), so the distance between them is 5">
         <defs>
@@ -279,7 +279,7 @@ knowledge_points:
 
       ### The length of any vector
 
-      A **norm** is a way to measure a vector's length. The **L2 norm** squares each component, adds the squares and takes the square root. Picture adding a vertical climb after moving across a floor. The climb and the floor move meet at a right angle, so Pythagoras' rule adds the climb's square to the floor move's squared length. We can repeat that idea for each extra component.
+      A **norm** measures a vector's length. The **L2 norm** squares each component, adds the squares and takes the square root. Picture climbing after you cross a floor. The climb meets the floor at a right angle, so Pythagoras' rule adds the climb's square to the floor move's squared length. Repeat for each extra component.
 
       We write $\|x\|_2$ for the L2 norm of $x$. The symbol $\sum_{i=1}^{n}$ adds the expression after it for each entry number $i$ from $1$ to $n$.
 
@@ -293,7 +293,7 @@ knowledge_points:
 
       We can also use distance to compare house measurements. Say two houses differ by $50$ square metres and $2$ bedrooms. Squaring gives $2500$ for area and $4$ for bedrooms. Their sum is the squared distance, the number we take the square root of. The choice of units makes the area gap count much more.
 
-      We can divide each measurement by a typical gap for that measurement. If we choose $100$ square metres and $2$ bedrooms, the same gaps become half a typical area gap and one typical bedroom gap. Now they are counted in comparable units.
+      Divide each measurement by its own typical gap. If we choose $100$ square metres and $2$ bedrooms, the gaps become $0.5$ and $1$, and their squares become $0.25$ and $1$. With those reference gaps, bedrooms count more.
     worked: |
       Let's find how far the cursor at $(3,4)$ is from the origin, and then the distance between the cursor at $p=(1,1)$ and the target pixel at $q=(4,5)$.
 

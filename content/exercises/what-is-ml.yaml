@@ -609,7 +609,7 @@ exercises:
     prompt: The simplest house model prices a house from its area alone, using one weight $w$. Write its predicted price, in thousands of pounds, for a house of area $a$ square metres.
     answer: w*a
     variables:
-      w: [1, 5]
+      w: [0, 5]
       a: [40, 150]
     solution: The rule is price $=w\times$ area, so the prediction is $wa$, with $w$ the price per square metre in thousands of pounds.
   - id: ml-recall-house-say

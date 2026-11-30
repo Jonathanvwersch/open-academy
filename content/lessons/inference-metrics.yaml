@@ -17,7 +17,7 @@ knowledge_points:
     title: "Measure the wait for one reply"
 
     tldr: |
-      - A streaming reply takes time to start. Later tokens can arrive individually or in groups.
+      - A reply that arrives as it is generated takes time to start. Later tokens can arrive individually or in groups.
       - When at least two tokens arrive, the average gap tells us how quickly the reply appears.
       - If the request finishes with the last token, the total wait is the first wait plus any gaps that follow.
     explain: |
@@ -25,10 +25,10 @@ knowledge_points:
 
       A user sends a message at time 0. In this example the model reads the prompt and chooses the first token, then runs again for each later token. Sending the reply as tokens are generated is called **streaming**.
 
-      To measure this, we record a **request trace**, a log of when each event happened. We timestamp individual output tokens as they arrive. A server may send several tokens in one message. Timing those messages measures gaps between deliveries, which may differ from gaps between tokens. In the picture, the first token arrives at 250 ms and the next four follow at 20 ms intervals.
+      To measure this, we record a **request trace**, a log of when each event happened. We timestamp individual output tokens as they arrive. A server may send several tokens in one message. The client then sees their shared arrival time. Message timestamps alone cannot tell when each token was generated. In the picture, the first token arrives at 250 ms and the next four follow at 20 ms intervals.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 215" aria-label="A timeline in milliseconds for one reply of 5 tokens. The request is sent at 0 ms and the tokens arrive at 250, 270, 290, 310 and 330 ms. An orange bracket from 0 to 250 ms marks the time to first token, 250 ms. A blue bracket from 250 to 270 ms marks one inter-token latency, 20 ms. A black bracket below the timeline from 0 to 330 ms marks the end-to-end latency, 330 ms">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 215" aria-label="A timeline in milliseconds for one reply of 5 tokens. The request is sent at 0 ms and the tokens arrive at 250, 270, 290, 310 and 330 ms. An orange bracket from 0 to 250 ms marks the time to first token, 250 ms. A blue bracket from 250 to 270 ms marks one inter-token latency (ITL), 20 ms. A black bracket below the timeline from 0 to 330 ms marks the end-to-end latency, 330 ms">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <text x="40" y="28" fill="#737373">one reply of 5 tokens, times in ms</text>
       <path d="M40 120 H600" stroke="#d4d4d4" stroke-width="2"/>
@@ -48,7 +48,7 @@ knowledge_points:
       <path d="M40 92 V82 H440 V92" stroke="#f59e0b" stroke-width="2.5" fill="#ffffff" fill-opacity="0"/>
       <text x="240" y="72" text-anchor="middle" fill="#f59e0b">time to first token = 250 ms</text>
       <path d="M440 104 V94 H472 V104" stroke="#3b82f6" stroke-width="2.5" fill="#ffffff" fill-opacity="0"/>
-      <text x="456" y="62" text-anchor="middle" fill="#3b82f6">ITL = 20 ms</text>
+      <text x="456" y="62" text-anchor="middle" fill="#3b82f6">inter-token latency = 20 ms</text>
       <path d="M456 66 V90" stroke="#3b82f6" stroke-width="1.5"/>
       <path d="M40 160 V170 H568 V160" stroke="#171717" stroke-width="2.5" fill="#ffffff" fill-opacity="0"/>
       <text x="304" y="194" text-anchor="middle">end-to-end latency = 330 ms</text>
@@ -76,7 +76,7 @@ knowledge_points:
 
       $$\text{tokens/s}=\frac{1}{\text{average ITL in seconds}}.$$
     worked: |
-      Let's calculate TTFT, end-to-end latency, average ITL and the post-first-token rate for a longer reply. The user sends a message at 0 s. The first token arrives at 0.30 s and the 101st and last at 2.30 s.
+      Let's calculate TTFT, end-to-end latency, average ITL and the post-first-token rate for a longer reply. The user sends a message at 0 s. The first token arrives at 0.30 s. The 101st token arrives at 2.30 s and completes the request.
 
       1. **Read off the time to first token.** It's the arrival time of the first token, measured from when the request was sent.
          $$\text{TTFT}=0.30\ \text{s}$$
@@ -166,7 +166,7 @@ knowledge_points:
       4. **Find p99.** The position is $99\times10/100=9.9$, which rounds up to 10, the slowest request.
          $$\text{p99}=1200\ \text{ms}$$
 
-      The typical user waited 210 ms, and 9 in 10 waited at most 400 ms. No one waited close to the mean of 328 ms, because most waited much less and one much longer. With only ten requests we can't pick out the slowest 1%, so rounding up makes p99 the slowest request, and we'd need many more requests to trust it.
+      Five users waited 210 ms or less, and nine waited at most 400 ms. Eight users started within 250 ms, one waited 400 ms, and one waited 1.2 s. The mean of 328 ms hides that spread. With only ten requests we can't pick out the slowest 1%, so rounding up makes p99 the slowest request, and we'd need many more requests to trust it.
     problems:
       - infm-pct-basics
       - infm-pct-self-explain
@@ -181,8 +181,8 @@ knowledge_points:
     title: "Serve many users at the same time"
 
     tldr: |
-      - Batching runs several users' replies together, so the model's weights are read from memory once for all of them.
-      - That makes more tokens per second in total, but each run can take longer, so each user waits longer between tokens.
+      - Batching runs several users' replies together, so those users can share reads of the model weights.
+      - That can raise throughput, the total tokens per second, even if each user waits longer between tokens.
       - Pick the batch size with the highest throughput that still meets the reply-speed target.
     explain: |
       ### Throughput
@@ -193,9 +193,9 @@ knowledge_points:
 
       ### Why a batch is cheap
 
-      A GPU is a chip that runs many calculations in parallel. Our model's 8 billion weights live in its main memory. Each run reads them once and reuses them across sequences.
+      A GPU is a chip that runs many calculations in parallel. Our model's 8 billion weights live in its main memory. Assume each run reads the weights once at peak memory bandwidth, the fastest rate at which the GPU can read bytes from its main memory.
 
-      Each weight uses 2 bytes (16 bits). An H100 SXM GPU can read about 3.35 TB, or 3,350 GB, per second. With 1 GB equal to $10^9$ bytes and 1 TB equal to $10^{12}$ bytes, estimate one read's time:
+      Each weight uses 2 bytes (16 bits). An H100 SXM GPU has a peak memory bandwidth of about 3.35 TB/s, or 3,350 GB/s. With 1 GB equal to $10^9$ bytes and 1 TB equal to $10^{12}$ bytes, estimate one read's time:
 
       $$
       \begin{aligned}
@@ -208,7 +208,7 @@ knowledge_points:
 
       ### Throughput and each user's wait
 
-      The H100 example gives a minimum read time of about 4.8 ms at peak bandwidth. To see how reading and maths can set the pace, switch to a toy server that times only reply generation. Each run makes one token per user, so its duration is their ITL.
+      The H100 example gives a minimum read time of about 4.8 ms at peak bandwidth. Now consider a toy server that times only reply generation. Each run makes one token per user, so its duration is their ITL.
 
       | $B$ | Time per run (ITL) | Each user's tokens/s | Throughput (tokens/s) |
       | --- | --- | --- | --- |
@@ -241,9 +241,9 @@ knowledge_points:
 
       $$\text{throughput}=\frac{B}{\text{ITL}}.$$
 
-      Sharing weight reads can raise throughput. On this server, larger batches lengthen each run, so each user waits longer between tokens. Once the maths takes most of each run, throughput can reach a plateau: doing twice as much maths takes twice as long. From 32 to 64 the run time doubles, so throughput stays at 1,600 tokens/s.
+      Sharing weight reads can raise throughput. On this server, larger batches lengthen each run, so each user waits longer between tokens. When maths sets the pace, throughput can plateau. From batch size 32 to 64 on this server, the number of tokens doubles and so does the run time. Throughput stays at 1,600 tokens/s.
 
-      For this example, pick the batch with the most throughput that meets the user's target. If two tie, choose the smaller batch to keep the shorter wait.
+      Pick the highest-throughput batch that meets the user's target. If two tie, choose the smaller batch to keep the shorter wait.
     worked: |
       Let's choose a batch size for the made-up server in the table. The team wants every user to see at least 40 tokens/s. Among the batch sizes that manage that, it wants the one with the most throughput.
 
@@ -294,6 +294,6 @@ summary: |
   - If you time $N\ge2$ tokens individually, divide the time from first to last by the $N-1$ gaps to find average ITL. When that time is positive, taking the reciprocal of the average in seconds gives the post-first-token rate.
   - If completion coincides with the last token, end-to-end latency is TTFT plus all the later gaps. A one-token reply has no inter-token interval, so in that case the total is just TTFT.
   - With nearest rank, at least 50%, 90% and 99% of requests are at or below p50, p90 and p99 respectively. At most 1% are strictly above p99, and ties can put many requests exactly at it. Percentiles help reveal slow waits that the mean can hide.
-  - Batching gives every sequence in a batch its next token in one run, so throughput is $B/\text{ITL}$. Sharing weight reads can improve throughput until it plateaus. Larger batches can lengthen runs and slow each user's stream, as they do on the made-up server.
+  - In our fixed-batch decode example, each run makes one token per sequence, so throughput is $B/\text{ITL}$. Sharing weight reads can improve throughput until it plateaus. Larger batches can lengthen runs and slow each user's stream, as they do on the made-up server.
 
   **Next:** See how processing the prompt affects the first-token wait and how generating the reply affects the gaps between later tokens.

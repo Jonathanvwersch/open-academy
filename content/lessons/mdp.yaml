@@ -49,7 +49,7 @@ knowledge_points:
 
       ### What one step records
 
-      A **transition** records one move and its outcome, even if a wall keeps the character on the same tile. A whole run, from the starting state to the end, is called an **episode**. A **terminal state** ends the episode on arrival. Here tile 4 is terminal, so no action follows arrival there.
+      A **transition** records one move and its outcome, even if a wall keeps the character on the same tile. When the task has an ending state, a run from the start to that end is called an **episode**. A **terminal state** ends the episode on arrival. Here tile 4 is terminal, so no action follows arrival there.
 
       We number turns $t=0,1,2,\dots$. The small label at the lower right of a letter, called a **subscript**, records the time. At time $t$ the agent sees state $s_t$ and chooses $a_t$. This produces the next state $s_{t+1}$ and the reward $r_{t+1}$, both of which arrive after the move.
 
@@ -161,12 +161,12 @@ knowledge_points:
     title: Decide how much later rewards count
     tldr: |
       - Rewards can arrive several steps after a choice.
-      - A discount factor sets how much less each extra step of delay counts.
+      - A discount factor sets how much weight a reward keeps for each extra step of delay.
       - Together with states, actions and chances for next-state and reward pairs, it completes the task description.
     explain: |
       ### Rewards arrive at different times
 
-      **Discounting** makes rewards count less the longer the agent has to wait. It lets us score an earlier gain more highly than an equally large one that takes longer to arrive. Return to the level without ice. Three right moves from tile 1 reach the exit, so the $+10$ arrives on the third move.
+      **Discounting** weights each reward according to how long the agent waits for it. When later rewards get less weight, an earlier gain counts for more than an equally large gain that takes longer to arrive. Return to the level without ice. Three right moves from tile 1 reach the exit, so the $+10$ arrives on the third move.
 
       From the starting tile, the reward after the first move is the reference point for counting extra delay. The exit reward arrives two extra steps after it.
 
@@ -187,7 +187,7 @@ knowledge_points:
 
       ### Choose how delay affects a reward
 
-      The **discount factor**, $\gamma$ (gamma), can be any number from 0 to 1. The next reward has weight $1$ because there's no extra wait beyond that first move. For a reward $r$ that arrives $k$ extra steps later, multiply by $\gamma$ once per extra step.
+      The **discount factor**, $\gamma$ (gamma), can be any number from 0 to 1. For a reward $r$ that arrives $k$ extra steps beyond the next reward, multiply by $\gamma$ once per extra step. With zero extra steps, the weight is $1$, even at $\gamma=0$.
 
       $$\gamma^k r.$$
 
