@@ -98,7 +98,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 1
-    prompt: "A monitoring app keeps only distinct alerts and shares them equally among queues. A prompt example starts with 66 alerts, including 18 duplicates, and uses 6 queues. Which example correctly demonstrates how to find the number of alerts in each queue?"
+    prompt: "A monitoring app keeps only distinct alerts and shares them equally among queues. In a prompt example, the app starts with 66 alerts, drops 18 duplicate entries and uses 6 queues. Which example correctly demonstrates how to find the number of alerts in each queue?"
     options:
       - {
           id: a,
@@ -384,7 +384,7 @@ exercises:
     role: review
     difficulty: 2
     est_minutes: 1
-    prompt: "Fill the blank with a Python expression so every extracted document label adds one vote to its own count. Use the dictionary's `get` method to read the current count."
+    prompt: "Fill the blank with a Python expression so every extracted document label adds one vote to its own count. Keep the counts as integers and use the dictionary's `get` method to read the current count."
     code: |
       labels = ["receipt", "invoice", "receipt"]
       counts = {}
@@ -444,7 +444,7 @@ exercises:
     difficulty: 3
     est_minutes: 1
     prompt: |
-      A service answering data questions can generate at most 120 tokens per question. It can make one 120-token attempt with a 70% chance of a correct reply, or two 60-token attempts with a 50% chance each. Both short attempts run, and their outcomes are independent, so the chance that both fail is the product of their individual failure chances. The service always returns a correct reply if any attempt produces one. What is the chance of returning a correct reply under the better plan? Enter the whole-number percentage without the percent sign.
+      A service answering data questions can generate at most 120 tokens per question. It can make one 120-token attempt with a 70% chance of a correct reply, or two 60-token attempts with a 50% chance each. Both short attempts run, and their outcomes are independent, so the chance that both fail is the product of their individual failure chances. The service returns a correct reply exactly when at least one attempt produces one. What is the chance of returning a correct reply under the better plan? Enter the whole-number percentage without the percent sign.
     answer: 75
     tolerance: { abs: 0 }
     solution: "Both plans fit the 120-token limit. The chance that both short attempts fail is $0.5 \\times 0.5 = 0.25$. The chance at least one succeeds is $1 - 0.25 = 0.75$, above the long attempt's 70%."
@@ -697,7 +697,7 @@ exercises:
     role: recall
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A service increases the number of attempts it makes per prompt and keeps the generated-token cap per attempt unchanged. What can it conclude before any replies are generated?"
+    prompt: "A service increases the number of attempts it makes per prompt and keeps the same positive cap on new tokens per attempt. Every attempt can reach its cap. What can the service conclude before any replies are generated?"
     options:
       - { id: a, text: "The maximum total number of generated tokens increases.", correct: true }
       - {

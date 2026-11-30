@@ -90,9 +90,9 @@ knowledge_points:
 
       ### Breaking ties and skipping the square root
 
-      Two kinds of ties can occur. With two classes, a **vote tie** happens when half the neighbours vote for each class, so an odd $k$ prevents vote ties. A **distance tie** happens when two training points are equally close to $x_0$; programs break it with a fixed rule (such as taking the earlier training example) or a random choice.
+      Two kinds of ties can occur. With two classes, a **vote tie** happens when half the neighbours vote for each class, so an odd $k$ prevents vote ties. A **distance tie** at the last neighbour can leave several candidates for one spot. We can use training order to choose. A tied vote needs its own rule.
 
-      You do not need the square root just to rank neighbours. Squaring preserves order for nonnegative numbers, so sorting by squared Euclidean distance finds the exact same $k$ neighbours faster.
+      You do not need the square root just to rank neighbours. Squaring preserves order for nonnegative numbers, so sorting by squared Euclidean distance preserves the ranking and avoids computing square roots. Use the same tie rule to choose the same neighbours.
     worked: |
       Let's classify the new ticket $x_0=(3,3)$ using $k=3$ and Euclidean distance on our five training tickets.
 
@@ -115,7 +115,7 @@ knowledge_points:
 
       Because $2/3 > 1/3$, the classifier predicts **routine**.
 
-      Here is the same classifier in plain Python. `zip(a, b)` pairs matching coordinates of two vectors. `sorted(train, key=...)` orders examples from smallest to largest (passing `reverse=True` would flip that order), `lambda item: ...` is a short inline function taking each `(features, label)` tuple, and `[:k]` slices the first `k` items. In the loop, `_` ignores the features, `votes.get(label, 0)` looks up the current count (defaulting to `0`), and `max(votes, key=votes.get)` returns the label with the highest count.
+      Here is the same classifier in plain Python. `zip(a, b)` pairs matching coordinates of two vectors. `sorted(train, key=...)` orders examples from smallest to largest (passing `reverse=True` would flip that order), `lambda item: ...` is a short inline function taking each `(features, label)` tuple, and `[:k]` slices the first `k` items. In the loop, `_` ignores the features, `votes.get(label, 0)` looks up the current count (defaulting to `0`), and `max(votes, key=votes.get)` returns the label with the highest count. If several labels tie for that count, it returns the one seen first in the sorted neighbours.
 
       ```python
       train = [
@@ -157,7 +157,7 @@ knowledge_points:
     explain: |
       ### Average the neighbours' targets
 
-      In step 1, each training ticket carried a class label. Now suppose each ticket instead carries a numerical target $y_i$, such as its resolution time in minutes. Given a positive integer $k$ and a new query vector $x_0$, **k-NN regression** finds the same neighbourhood $N_0$ of the $k$ closest training inputs to $x_0$ and predicts the mean of their targets (summing over every neighbour $i$ in $N_0$):
+      In step 1, each training ticket carried a class label. Now suppose each ticket instead carries a numerical target $y_i$, such as its resolution time in minutes. Given a number of neighbours $k$ from $1$ to $n$ and a new query vector $x_0$, **k-NN regression** finds the same neighbourhood $N_0$ of the $k$ closest training inputs to $x_0$ and predicts the mean of their targets (summing over every neighbour $i$ in $N_0$):
 
       $$\hat y_0 = \frac{1}{k}\sum_{i \in N_0} y_i.$$
 
@@ -260,7 +260,7 @@ knowledge_points:
 
       - **Small $k$ (such as $k=1$):** A training example is at distance $0$ from itself. If identical inputs agree on their label, every closest neighbour gives the right answer on the training set. But the decision boundary can bend around unusual examples and hurt accuracy on new data.
       - **Moderate $k$:** Voting or averaging across several neighbours can smooth out unusual examples and lower validation error.
-      - **Very large $k$ (up to $k=n$):** The neighbourhood grows so wide that local patterns disappear. At $k=n$, every query uses the same set of labels or the same mean target.
+      - **Very large $k$ (up to $k=n$):** The neighbourhood grows so wide that local patterns disappear. At $k=n$, every query uses all the training examples. The class counts stay the same across queries, and a regressor always predicts the same overall mean.
 
       ### Choosing k with a validation set
 
@@ -306,7 +306,7 @@ knowledge_points:
 
       The plot shows one possible pattern. Training error starts at $0\%$, and validation error is lowest at a moderate $k$. Neither curve has to follow that shape. To choose $k$, compare the candidates on the validation set and score the winner once on the untouched test set.
 
-      Be careful never to choose $k$ by training error. Training error almost always favours $k=1$, even when $k=1$ performs poorly on new data.
+      Be careful never to choose $k$ by training error. With distinct inputs, $k=1$ has zero training error and can still perform poorly on new data.
     worked: |
       Suppose a support team splits $500$ labelled tickets (with distinct feature vectors) into $300$ training, $100$ validation, and $100$ test tickets. They evaluate four odd values of $k$ and record each split's classification error rate:
 
@@ -348,7 +348,7 @@ knowledge_points:
 
       ### Min-max scaling without data leakage
 
-      **Min-max scaling** rescales each feature so its training values lie between $0$ and $1$ (written $[0, 1]$). For feature $j$, let $x_{j,\min}$ and $x_{j,\max}$ be its smallest and largest values in the training set; the rescaled value $x_j'$ is:
+      **Min-max scaling** rescales each feature so its training values lie between $0$ and $1$ (written $[0,1]$). For a feature $j$ with a nonzero training range, let $x_{j,\min}$ and $x_{j,\max}$ be its smallest and largest values in the training set; the rescaled value $x_j'$ is:
 
       $$x_j' = \frac{x_j - x_{j,\min}}{x_{j,\max} - x_{j,\min}}.$$
 

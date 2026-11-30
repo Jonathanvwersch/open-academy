@@ -80,7 +80,7 @@ knowledge_points:
     tldr: |
       - We can draw several replies from the same model for the same prompt.
       - Each reply casts one vote for its final answer.
-      - The answer with the most votes wins, and it can still be wrong.
+      - A unique most frequent answer wins, and it can still be wrong.
     explain: |
       ### Draw several replies from one prompt
 
@@ -90,7 +90,7 @@ knowledge_points:
 
       ### Count by final answer
 
-      A small program reads the value after `Answer:`. For these whole-number answers, a full stop at the end is punctuation. We can strip spaces and full stops from either end so `Answer: 12.` and `Answer: 12` both vote for 12. Each reply with an extracted answer gives one vote. In a separate tally of nine replies, if four give one answer, three give another, and two give a third, the answer with four votes wins.
+      For the sample replies, each attempt supplies an `Answer:` line with a whole number. A small program reads the value after that label. For these inputs, a full stop at the end is punctuation. We can strip spaces and full stops from either end so `Answer: 12.` and `Answer: 12` both vote for 12. Each reply with an extracted answer gives one vote. In a separate tally of nine replies, if four give one answer, three give another, and two give a third, the answer with four votes wins.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 342 126" aria-label="Three replies end in 12, 15 and 12. The first and third arrows go to 12, giving it two votes. The second arrow goes to 15, giving it one vote.">
@@ -113,7 +113,7 @@ knowledge_points:
       2. **Give each reply a vote.** Two replies give 12 and one gives 15.
       3. **Return the most frequent answer.** The unique largest count is 2, so the vote returns 12.
 
-      Here's the same tally in Python. The first loop uses `split(":", 1)[1]` to take the text after the first colon. Then `strip(" .")` removes spaces and full stops from either end of that text.
+      Here's the same tally in Python for a nonempty list of formatted answer lines. The first loop uses `split(":", 1)[1]` to take the text after the first colon. Then `strip(" .")` removes spaces and full stops from either end of that text.
 
       The dictionary `counts` stores a count for each answer. Its `get(answer, 0)` method reads the count or starts at zero. Once we've counted every reply, `max(counts.values())` finds the highest count, and a second loop collects the answers with that count.
 
@@ -194,7 +194,7 @@ knowledge_points:
 final: ttr-final
 summary: |
   - A chain of thought writes intermediate results the model can use in later steps.
-  - Self-consistency picks the most frequent final answer, which can be wrong if several replies make the same mistake.
+  - Self-consistency tallies final answers and picks a unique winner when there is one. Several replies can vote for the same wrong answer.
   - Multiply the number of attempts by the token limit per attempt to see how many tokens they could use in total.
   - At inference, a checker can pick a passing reply even if another answer gets more votes.
 

@@ -143,7 +143,7 @@ exercises:
       thousand dollars respectively. What is its mean absolute error in thousands of dollars?
     answer_expr: (a + b) / 2
     tolerance:
-      abs: 0.01
+      abs: 0
     solution:
       "Add the two absolute misses and divide by two houses: ({{= a }} + {{= b }}) / 2 = {{= (a + b) / 2 }}
       thousand dollars. Squaring is not part of mean absolute error."
@@ -209,7 +209,7 @@ exercises:
     est_minutes: 2
     prompt:
       A latency model predicts API response time. Model A has mean absolute errors of 0 seconds on training requests and 9 on
-      held-out requests. Model B has errors of 3 and 4 seconds respectively. What is A doing?
+      held-out requests from the same kind of workload. Model B has errors of 3 and 4 seconds respectively. What does this most strongly suggest about A?
     options:
       - id: a
         text: Overfitting, since its training success fails to carry over
@@ -250,7 +250,7 @@ exercises:
       errors are 8, 6 and 0 respectively. What is the error gap of the model we should choose, in thousands of dollars?
     answer_expr: v-6
     tolerance:
-      abs: 0.01
+      abs: 0
     solution:
       The second model has the lowest validation error, {{=v}}. Its error gap is ${{=v}}-6={{=v-6}}$ thousand
       dollars.
@@ -328,7 +328,7 @@ exercises:
       at the end. All are mean absolute errors in thousands of dollars. What is its error gap, in those units?
     answer_expr: g
     tolerance:
-      abs: 0.01
+      abs: 0
     solution:
       "Subtract training error from validation error: {{= t + g }} - {{= t }} = {{= g }} thousand dollars.
       Reversing the subtraction would give the wrong sign."
@@ -408,7 +408,7 @@ exercises:
       model we should use for new houses?
     answer_expr: g
     tolerance:
-      abs: 0.01
+      abs: 0
     solution:
       A has the lower validation error, {{=t+g}}, even though B has lower training error. A's error gap is
       ${{=t+g}}-{{=t}}={{=g}}$.
@@ -547,7 +547,7 @@ exercises:
       | {{=e+2}} | 2 | {{=best==2 ? v : v+5}} |
     answer_expr: e+best
     tolerance:
-      abs: 0.01
+      abs: 0
     solution: Keep the model from epoch {{=e+best}}. Its validation error of {{=v}} thousand dollars is the lowest. The table's training errors describe the data used for fitting.
   - id: ovfp-late-gap
     dimension: conceptual
@@ -574,7 +574,7 @@ exercises:
       gap at the epoch we should keep?
     answer_expr: v-(t+3)
     tolerance:
-      abs: 0.01
+      abs: 0
     solution:
       Keep epoch 10 because it has the lowest validation error, {{=v}}. Its error gap is ${{=v}}-{{=t+3}}={{=v-(t+3)}}$
       thousand dollars.

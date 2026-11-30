@@ -135,7 +135,7 @@ knowledge_points:
 
       $$f(x)=b+\sum_i a_i\,k(x,z_i).$$
 
-      Examples on the correct side beyond the margin get zero weight. Training vectors with nonzero weights are called **support vectors**. A positive score predicts class $+1$ and a negative score predicts class $-1$.
+      Examples beyond their own edge get zero weight. Training vectors with nonzero weights are **support vectors**. Negative scores predict class $-1$. Scores of zero or more predict $+1$.
     worked: |
       Let's score messages using one feature, how often the word “free” appears. A new message has count $1$. Suppose training gave us support vectors with counts $0$ and $3$ and weights $1$ and $-1$ respectively. Use $\gamma=\ln 2$ and bias $b=0$.
 

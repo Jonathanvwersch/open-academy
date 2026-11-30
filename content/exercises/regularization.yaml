@@ -144,7 +144,7 @@ exercises:
       c: { min: 3, max: 9, step: 3 }
       l: { min: 0.5, max: 2, step: 0.5 }
     answer_expr: c / (1 + l)
-    tolerance: { abs: 0.01 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: c
         category: misapplied_technique
@@ -275,7 +275,7 @@ exercises:
         correct: false
         feedback: The decay multiplies the current weight, not the target; they agree here only because $w$ equals the target.
       - id: d
-        text: The learning rate $0.1$ is taken off once for each unit of the weight.
+        text: The update subtracts the learning rate $0.1$ regardless of the weight.
         correct: false
         feedback: The $0.3$ taken off is $\eta\times2\lambda w=0.1\times3$, the penalty's slope scaled by the learning rate.
     solution: At $w=3$ the data slope $2(w-3)$ is $0$, so only the decay acts and the weight becomes $0.9\times3=2.7$.
@@ -432,7 +432,7 @@ exercises:
       - id: a
         text: Keep the value that gives the lowest training error.
         correct: false
-        feedback: Training error is always lowest at $\lambda=0$, because the penalty only makes the training fit worse.
+        feedback: When the fits reach their minima, $\lambda=0$ minimises the unpenalised training loss. A positive penalty can tie it or trade a larger data loss for smaller weights.
       - id: b
         text: Make it as large as possible, since a penalty reduces overfitting.
         correct: false
@@ -513,9 +513,9 @@ exercises:
         min: 1
         max: 4
         step: 1
-    answer_expr: (2 * 3 / (1 + l) - 4)^2
+    answer_expr: round((2 * 3 / (1 + l) - 4)^2, 2)
     tolerance:
-      abs: 0.01
+      abs: 0
     common_wrong:
       - answer_expr: (3 / (1 + l) - 4)^2
         category: math_error
@@ -545,7 +545,7 @@ exercises:
       - id: c
         text: The bias shifts every prediction by the same amount. The input weights control how predictions respond to changes in the features.
         correct: true
-        feedback: Only the weights make predictions change between examples, so only they need charging.
+        feedback: Leaving the bias unpenalised lets the model shift its overall predictions without paying a penalty for that shift.
       - id: d
         text: The bias acts like a weight, so penalising the weights already penalises it.
         correct: false
@@ -601,7 +601,7 @@ exercises:
       - id: d
         text: It stays on when the trained model makes predictions.
         correct: false
-        feedback: Dropout is switched off when the trained network makes predictions; it only acts during training.
+        feedback: For ordinary prediction with this training recipe, all units stay on.
     solution: Randomly switching off unit outputs exposes the model to different subsets during training. That encourages it to work with the units still available.
   - id: rgp-still-falling
     dimension: transfer

@@ -25,9 +25,9 @@ knowledge_points:
     explain: |
       ### How a tree makes a prediction
 
-      Each build log has features such as the number of changed files and a target, the actual build time. A **split** divides log rows with a question like "Did fewer than ten files change?" The yes and no **branches** lead to the rows that gave each answer. A **leaf** is a group the tree stops splitting. For example, we might stop when too few rows remain. A regression leaf predicts the group's mean target; a classification leaf predicts its most frequent label.
+      Each build log has features such as the number of changed files and a target, the actual build time. A **split** divides log rows with a question like "Did fewer than ten files change?" The yes and no **branches** lead to the rows that gave each answer. A **leaf** is a group the tree stops splitting. For example, we might stop when too few rows remain. A squared-error regression leaf predicts the group's mean target; a classification leaf predicts its most frequent label.
 
-      For a numerical feature, try different cutoffs. At each cutoff, subtract each row's new group mean from its target, then square the result. Add those squared errors across both groups. Compare that total with the sum of squared errors using the original group's mean. Pick the split with the biggest drop.
+      For a numerical feature and squared error, try different cutoffs. At each cutoff, subtract each row's new group mean from its target, then square the result. Add those squared errors across both groups. Compare that total with the sum of squared errors using the original group's mean. Pick the split with the biggest drop.
 
       ### A new sample for each tree
 
@@ -120,7 +120,7 @@ knowledge_points:
 
       ### Turn the predictions into an error estimate
 
-      Once we have a prediction for every row, compare each with its known target. For regression, average the squared misses to get the out-of-bag mean squared error. For classification, use the fraction of labels predicted incorrectly. Each prediction tests the selected trees on a row they never saw. This approximates how the full ensemble will do on new rows, though it uses fewer trees for each prediction. We can use this estimate to compare settings.
+      Compare each out-of-bag prediction with the row's known target. A row needs at least one tree that left it out to contribute to the score. For regression, average the squared misses to get the out-of-bag mean squared error. For classification, use the fraction of labels predicted incorrectly. Each prediction tests the selected trees on a row they never saw. This approximates how the full ensemble will do on new rows, though it uses fewer trees for each prediction. We can use this estimate to compare settings.
 
       ### How often is a row left out?
 
@@ -163,7 +163,7 @@ knowledge_points:
     explain: |
       ### Draw features at each split
 
-      A **random forest** combines trees that draw a fresh set of features to consider at each split. In the version here, each tree also trains on a bootstrap sample. The features it draws for a split are its **candidate features**. A regression tree picks the question on those features that lowers squared training error the most. The forest averages predictions or takes a vote, as in bagging.
+      A **random forest** combines trees that draw a fresh set of features to consider at each split. In the version here, each tree also trains on a bootstrap sample. The features it draws for a split are its **candidate features**. For squared-error regression, the tree picks the question on those features that lowers squared training error the most. The forest averages predictions or takes a vote, as in bagging.
 
       Say we predict build time from changed files, the number of jobs in the queue, tests and whether the build can skip work by reusing saved results. If asking about reuse cuts errors most, many bagged trees will ask about it first. On another training set, they might all learn to give the same build a longer estimate. When trees' predictions for a fixed input tend to move together across training sets, they have **positive correlation**. Their changes tend to cancel less, so averaging helps less. Drawing different features can make the trees' changes less alike.
 
@@ -177,11 +177,11 @@ knowledge_points:
 
       - With all four candidates, every feature is allowed at every split, just as in bagging.
       - With two candidates, reuse is left out half the time, so other features have more chances to guide splits.
-      - With one candidate, reuse is left out three quarters of the time, so even a very weak feature can be the only one available.
+      - With one candidate, reuse is left out three quarters of the time, so a feature that gives a smaller reduction can be the only one available.
 
       ### Choosing how many to draw
 
-      For classification, $\sqrt p$ is a common starting point. It gives the tree more choices when there are more features, while still ruling out most features at each split when $p$ is large. For classification or regression, compare sizes using out-of-bag error or a validation set, a set of examples kept aside for comparing models.
+      For classification, rounding $\sqrt p$ down to a whole number is a common starting point. It gives the tree more choices when there are more features, while still ruling out most features at each split when $p$ is large. For classification or regression, compare sizes using out-of-bag error or a validation set, a set of examples kept aside for comparing models.
     worked: |
       Let's follow two splits in a forest that predicts build times. Its four features are reuse, files, queue and tests. We'll try two candidates per split to see how the choice changes as the tree grows.
 
@@ -217,7 +217,7 @@ knowledge_points:
     explain: |
       ### Measure what the model still misses
 
-      **Boosting** builds an ensemble in sequence, using the current model to decide what each new tree should learn. For squared-error regression, that tree learns to predict the **residual**, the actual target minus the current prediction.
+      **Gradient boosting** builds an ensemble in sequence, using the current model to decide what each new tree should learn. For squared-error regression, that tree learns to predict the **residual**, the actual target minus the current prediction.
 
       For training row $i$, $x_i$ holds its features and $y_i$ is its original target. The whole model so far predicts $\hat f(x_i)$, so the residual $r_i$ is
 
@@ -227,7 +227,7 @@ knowledge_points:
 
       ### Add a fraction of the correction
 
-      Start with a prediction of zero for every row. The mean target is another possible starting prediction. Fit each new tree on all the same rows and features, using the residuals as targets for that tree alone. A few splits let it correct groups of builds at once. Bagged trees each learn the original targets independently.
+      Start with a prediction of zero for every row. The mean target is another possible starting prediction. Here we fit each new tree on the same rows and features, using the residuals as targets for that tree alone. A few splits let it correct groups of builds at once. Bagged trees each learn the original targets independently.
 
       Write $T(x)$ for the new tree's signed correction on input $x$. The **learning rate** $\lambda$ sets the fraction of the correction to add, greater than zero and at most one here. In gradient descent we subtract the gradient because it points uphill. The tree predicts the correction itself, so we add it.
 

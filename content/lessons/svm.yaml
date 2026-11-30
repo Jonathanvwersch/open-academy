@@ -256,7 +256,7 @@ knowledge_points:
       - svm-soft-transfer
 final: svm-explain-boundary
 summary: |
-  - A linear SVM classifies by the sign of $z(\mathbf x)=\mathbf w\cdot\mathbf x+b$. On labeled data, $m=y\,z(\mathbf x)$ becomes a signed distance when we divide it by $\|\mathbf w\|$.
+  - A linear SVM classifies by the sign of $z(\mathbf x)=\mathbf w\cdot\mathbf x+b$. On labeled data, $m=y\,z(\mathbf x)$ becomes a signed distance when we divide it by the nonzero norm $\|\mathbf w\|$.
   - A hard-margin SVM maximizes the smallest distance to the training examples while separating the classes. In the ticket example, the support vectors sit at the edges of the gap.
   - A soft-margin SVM minimizes $\tfrac12\|\mathbf w\|^2+C\sum_i L_i$, where each $L_i=\max(0,1-m_i)$ charges for a shortfall below $1$.
 

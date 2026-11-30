@@ -37,7 +37,7 @@ knowledge_points:
       $$S_{jk}=\frac{1}{n-1}\sum_{i=1}^{n}c_{ij}\,c_{ik}$$
       With $k=j$ it is exactly the sample variance of feature $j$ from the descriptive statistics lesson, which uses the same $n-1$ divisor.
 
-      The sign tells us how the features move together. If they tend to be above their means together and below together, the positive products outweigh the negative ones and the covariance is positive. If one tends to be above while the other is below, it is negative. When neither pattern holds, the products roughly cancel and the covariance is near $0$.
+      A point contributes a positive product if both features are above their means or both are below. It contributes a negative product if one is above and the other is below. The sizes of these products matter as well as their signs. Covariance is positive when the positive products outweigh the negative ones, negative when the negative ones dominate, and near $0$ when they roughly cancel.
 
       ### The covariance matrix
 
@@ -112,7 +112,7 @@ knowledge_points:
 
       ### The first principal component
 
-      The **first principal component** direction $v_1$ is the unit vector $u$ that makes the score variance $u^\top Su$ as large as possible, and $z_{i1}=v_1^\top c_i$ are its scores.
+      The **first principal component** direction $v_1$ is a unit vector $u$ that makes the score variance $u^\top Su$ as large as possible, and $z_{i1}=v_1^\top c_i$ are its scores.
 
       Both $C^\top C$ and its scaled version $S$ have a full set of perpendicular unit eigenvectors $v_1,\dots,v_p$. Order them by eigenvalue, $\lambda_1\ge\dots\ge\lambda_p$. They span every vector, so any unit $u$ is a mix $u=a_1v_1+\dots+a_pv_p$. Dotting with $v_m$ picks out $a_m$ because $v_m^\top v_l=0$ for $l\ne m$ and $v_m^\top v_m=1$.
 
@@ -223,7 +223,7 @@ knowledge_points:
       <text x="296" y="48" fill="#3b82f6">first component</text>
       <text x="340" y="186" fill="#737373" text-anchor="end">Saturday</text>
       <text x="194" y="36" fill="#737373" text-anchor="end">Sunday</text>
-      <text x="132" y="272" fill="#3b82f6" text-anchor="end">(−6, −8)</text>
+      <text x="116" y="272" fill="#3b82f6" text-anchor="end">(−6, −8)</text>
       <text x="270" y="88" fill="#3b82f6" text-anchor="start">(6, 8)</text>
       <text x="92" y="210" fill="#f59e0b" text-anchor="middle">length 5</text>
       </svg>
@@ -287,7 +287,7 @@ knowledge_points:
 
       ### Choosing $k$
 
-      A **scree plot** shows $\text{PVE}_m$ against the component number $m$. The values fall, as the eigenvalues are sorted. A common rule is to find the elbow, the component where the curve bends and flattens out, and keep the components before it. For example, with PVEs $0.70$, $0.12$, $0.08$, $0.06$ and $0.04$, the big drop is from component 1 to 2 and later drops are small. The elbow is at component 2, so we keep component 1. Choosing $k$ is a judgement call. When the goal is to plot the data, people keep two components.
+      A **scree plot** shows each PVE against its component number. Tied eigenvalues give equal PVEs. One rule keeps the components before the elbow, where the curve bends and flattens. With PVEs $0.70$, $0.12$, $0.08$, $0.06$ and $0.04$, the big drop from component 1 to 2 puts the elbow at component 2, so we keep component 1. You can also set a cumulative target such as $80\%$ and keep the fewest leading components that reach it. For a two-dimensional plot, keep two.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 280" aria-label="A scree plot of the example PVEs 0.70, 0.12, 0.08, 0.06 and 0.04 for components 1 to 5. The blue curve drops steeply from component 1 to component 2, then flattens. The bend at component 2 is marked with a larger orange dot labelled elbow." font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">

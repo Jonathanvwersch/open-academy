@@ -239,6 +239,26 @@ test('rejects wrong pairings that agree when only one input varies', () => {
   });
 });
 
+test('rejects undefined intermediate calculations at a legal boundary', () => {
+  const responsibility: ExpressionExercise = {
+    ...exercise,
+    answer: 'b/(a+b)',
+    variables: { a: [1, 4], b: [0, 4] },
+  };
+  const options = { random: () => 0.5 };
+
+  expect(gradeExpression(responsibility, '1-a/(a+b)', options)).toMatchObject({ correct: 1 });
+  expect(gradeExpression(responsibility, '1/(1+a/b)', options)).toMatchObject({ correct: 0 });
+  expect(
+    gradeExpression(
+      { ...responsibility, variables: { a: [1, 4], b: [1, 4] } },
+      '1/(1+a/b)',
+      options,
+    ),
+  ).toMatchObject({ correct: 1 });
+  expect(gradeExpression(exercise, 'max(log(0),2*x)', options)).toMatchObject({ correct: 0 });
+});
+
 test('grades log2 of a reciprocal as equivalent to a natural-log ratio', () => {
   const logarithmExercise: ExpressionExercise = {
     ...exercise,

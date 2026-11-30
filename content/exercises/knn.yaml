@@ -40,9 +40,9 @@ exercises:
     prompt: "In the worked example's Python code, why does `sq_dist` omit the square root when sorting the training tickets?"
     options:
       - id: a
-        text: "Squaring preserves the ordering of nonnegative distances, so sorting by squared distance finds the exact same $k$ neighbours."
+        text: "Squaring preserves the order of nonnegative distances, so you can rank the tickets without taking square roots."
         correct: true
-        feedback: "For nonnegative numbers $a$ and $b$, $a < b$ if and only if $a^2 < b^2$, so the nearest $k$ points are unchanged."
+        feedback: "For nonnegative numbers $a$ and $b$, $a < b$ if and only if $a^2 < b^2$, so the ranking is unchanged."
       - id: b
         text: "Taking a square root changes which training point is closest when coordinates are integers."
         correct: false
@@ -58,7 +58,7 @@ exercises:
         correct: false
         category: implementation_error
         feedback: "Python's `sorted` compares floats as well as integers; skipping the square root is a mathematical shortcut."
-    solution: "Because distances are nonnegative, squaring preserves their order, so sorting by squared Euclidean distance selects the exact same $k$ nearest neighbours without computing square roots."
+    solution: "Because distances are nonnegative, squaring preserves their order, so sorting by squared Euclidean distance gives the same ranking without computing square roots."
 
   - id: knnp-classify-dist-template
     dimension: math
@@ -352,7 +352,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "Complete the return line so this Python k-NN function returns the mean target of the $k$ nearest training examples. Assume $k$ is between one and the number of training examples, inclusive. Use `target`, `y` or `item[1]` to read a neighbour's target."
+    prompt: "Complete the return line so this Python k-NN function returns the mean target of the $k$ nearest training examples. Assume $k$ is between one and the number of training examples, inclusive. Pass a generator to `sum`, using `item` for each neighbour and `item[1]` for its target. Use `k` as the divisor."
     code: |
       def knn_regress(train, query, k):
           def sq_dist(a, b):
@@ -361,11 +361,20 @@ exercises:
           return ____
     accept:
       - "sum(target for _, target in nearest) / k"
+      - "sum(target for features, target in nearest) / k"
+      - "sum((target for _, target in nearest)) / k"
       - "sum(y for _, y in nearest) / k"
       - "sum(item[1] for item in nearest) / k"
+      - "sum((item[1] for item in nearest)) / k"
       - "sum(target for _, target in nearest) / len(nearest)"
       - "sum(y for _, y in nearest) / len(nearest)"
       - "sum(item[1] for item in nearest) / len(nearest)"
+      - "sum([target for _, target in nearest]) / k"
+      - "sum([y for _, y in nearest]) / k"
+      - "sum([item[1] for item in nearest]) / k"
+      - "sum([target for _, target in nearest]) / len(nearest)"
+      - "sum([y for _, y in nearest]) / len(nearest)"
+      - "sum([item[1] for item in nearest]) / len(nearest)"
     solution: "Each element of `nearest` is an `(input_vector, target)` pair, so `sum(item[1] for item in nearest) / k` (or `sum(target for _, target in nearest) / k`) returns their mean target."
 
   - id: knnp-regress-new-setting
@@ -487,37 +496,37 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: |
-      An ML engineer evaluates four k-NN classifiers for document routing on a train/validation/test split:
+      An engineer compares four k-NN classifiers for document routing. The test set is still untouched.
 
-      | $k$ | Training error | Validation error | Test error |
-      |---:|---:|---:|---:|
-      | $1$ | $0\%$ | $24\%$ | not run |
-      | $3$ | $9\%$ | $15\%$ | not run |
-      | $7$ | $14\%$ | $11\%$ | $12\%$ |
-      | $15$ | $22\%$ | $19\%$ | not run |
+      | $k$ | Training error | Validation error |
+      |---:|---:|---:|
+      | $1$ | $0\%$ | $24\%$ |
+      | $3$ | $9\%$ | $15\%$ |
+      | $7$ | $14\%$ | $11\%$ |
+      | $15$ | $22\%$ | $19\%$ |
 
-      Which value of $k$ should the engineer choose, and what final held-out error should they report?
+      Which model should the engineer choose, and how should they estimate its error on new documents?
     options:
       - id: a
-        text: "Choose $k=7$ (lowest validation error, $11\\%$) and report the test error of $12\\%$."
+        text: "Choose $k=7$ and score it on the test set."
         correct: true
-        feedback: "Validation error selects $k=7$, and the untouched test set gives the final $12\\%$ estimate."
+        feedback: "Validation error selects $k=7$. Its score on the untouched test set gives the final estimate."
       - id: b
-        text: "Choose $k=1$ (lowest training error, $0\\%$) and run it on the test set."
+        text: "Choose $k=1$ and score it on the test set."
         correct: false
         category: misapplied_technique
-        feedback: "Training error is $0\\%$ at $k=1$ by self-matching, while its $24\\%$ validation error is the worst in the table."
+        feedback: "Training error is $0\\%$ at $k=1$ by self-matching, but its validation error is the highest in the table."
       - id: c
-        text: "Choose $k=7$ and report its validation error of $11\\%$ as the final test score."
+        text: "Choose $k=7$ and report its validation error."
         correct: false
         category: misapplied_technique
-        feedback: "Validation error was used to choose $k$, so the separate test error ($12\\%$) is the final estimate to report."
+        feedback: "Validation error helped select the model. Use the separate test set to estimate its error on new documents."
       - id: d
-        text: "Run all four values of $k$ on the test set and report whichever gives the lowest test error."
+        text: "Choose the model with the lowest error on the test set."
         correct: false
         category: misapplied_technique
-        feedback: "Comparing models on the test set turns the test set into validation data and leaks information into model selection."
-    solution: "Pick $k=7$ because $11\\%$ is the lowest validation error, then report its untouched test error of $12\\%$."
+        feedback: "Comparing the models on the test set would let the test results influence model selection."
+    solution: "Pick $k=7$ for its lowest validation error of $11\\%$. Score that model on the untouched test set."
 
   - id: knnp-choose-k-all-n
     dimension: math
@@ -560,7 +569,7 @@ exercises:
         text: "With $k=1$, the decision boundary is a single flat line that misses curved patterns."
         correct: false
         category: misunderstood_definition
-        feedback: "$k=1$ produces the most jagged, flexible decision boundary, whereas very large $k$ flattens it."
+        feedback: "$k=1$ predicts the closest training label, so the boundary can bend around individual points."
       - id: d
         text: "With $2{,}000$ records, $k$ must be at least $100$ for Euclidean distance to be valid."
         correct: false
@@ -687,7 +696,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "An engineer applies min-max scaling to all $10{,}000$ rows of a dataset first, then splits the scaled rows into $7{,}000$ training, $1{,}500$ validation, and $1{,}500$ test rows for k-NN. What is the problem with this pipeline?"
+    prompt: "An engineer fits min-max scaling bounds on all $10{,}000$ rows of a dataset and then splits the scaled rows into $7{,}000$ training, $1{,}500$ validation, and $1{,}500$ test rows for k-NN. What is the problem with this pipeline?"
     options:
       - id: a
         text: "The team fitted the bounds on all the data, including the held-out splits, causing data leakage."
@@ -736,7 +745,7 @@ exercises:
         text: "Min-max scaling removes all noise from the $50$ extra columns."
         correct: false
         category: misunderstood_definition
-        feedback: "Min-max scaling puts every column on $[0,1]$, giving each noisy column the same range as an informative column."
+        feedback: "Min-max scaling puts each nonconstant training column on $[0,1]$. The noise still affects the distances."
     solution: "Euclidean distance includes the squared differences from all $53$ features. The noise can alter which examples get to vote, even when those examples are less similar on the three meaningful features."
 
   - id: knnp-scaling-debug
@@ -880,7 +889,7 @@ exercises:
       - id: a
         text: "Squared Euclidean distance $\\sum_{j=1}^{d} (p_j - q_j)^2$"
         correct: true
-        feedback: "Squaring preserves the order of nonnegative numbers, so squared Euclidean distance gives the exact same nearest neighbours."
+        feedback: "Squaring preserves the order of nonnegative numbers, including any ties."
       - id: b
         text: "Signed coordinate sum $\\sum_{j=1}^{d} (p_j - q_j)$"
         correct: false
@@ -889,7 +898,7 @@ exercises:
         text: "The dot product $p \\cdot q$"
         correct: false
         feedback: "The dot product depends on vector magnitudes and directions, and larger values do not mean smaller distance."
-    solution: "Because distances are nonnegative, sorting by squared Euclidean distance gives the exact same $k$ nearest neighbours as sorting by Euclidean distance."
+    solution: "Because distances are nonnegative, sorting by squared Euclidean distance gives the same ranking as sorting by Euclidean distance."
 
   - id: knnp-recall-regression-say
     dimension: conceptual
@@ -1069,8 +1078,8 @@ exercises:
     prompt: "Write the min-max scaled value of a raw feature value $x$ given training minimum $a$ and training maximum $b$ (with $b > a$), using `x`, `a`, and `b`."
     answer: "(x - a) / (b - a)"
     variables:
-      x: [2, 8]
-      a: [0, 1]
+      x: [-10, 25]
+      a: [-3, 4]
       b: [9, 15]
     common_wrong:
       - answer: "x / (b - a)"
@@ -1092,15 +1101,15 @@ exercises:
       A $k=3$ nearest-neighbours regressor uses Euclidean distance on four training servers described by `(cpu_cores, ram_gb)` with target `throughput` (requests per second):
 
       - $(2, 4)$: $30$
-      - $(5, 4)$: $45$
-      - $(2, 8)$: $60$
+      - $(5, 4)$: $48$
+      - $(2, 8)$: $57$
       - $(8, 12)$: $120$
 
       What throughput does k-NN regression predict for a query server with feature vector $x_0 = (2, 4)$?
     hints:
       - "Compute the Euclidean distance from $(2, 4)$ to each of the four training servers."
       - "Average the throughput of the $3$ closest servers."
-    solution: "Distances from $(2,4)$ are $0$ to $(2,4)$, $3$ to $(5,4)$, $4$ to $(2,8)$, and $10$ to $(8,12)$. The $3$ closest servers have targets $30, 45,$ and $60$, so the prediction is $(30 + 45 + 60)/3 = 45$."
+    solution: "Distances from $(2,4)$ are $0$ to $(2,4)$, $3$ to $(5,4)$, $4$ to $(2,8)$, and $10$ to $(8,12)$. The $3$ closest servers have targets $30$, $48$, and $57$, so the prediction is $(30 + 48 + 57)/3 = 45$."
     answer: 45
     common_wrong:
       - answer: 30
@@ -1174,17 +1183,27 @@ exercises:
     role: review
     difficulty: 2
     est_minutes: 2
-    prompt: "Complete the plain Python function `sq_dist` so it returns the squared Euclidean distance between two equal-length feature tuples `a` and `b`. Use `ai, bi` with `zip(a, b)` (or index `i` with `range(len(a))`)."
+    prompt: "Complete the plain Python function `sq_dist` so it returns the squared Euclidean distance between two equal-length feature tuples `a` and `b`. Pass a generator to `sum` that unpacks `zip(a, b)` as `ai, bi`. Use `** 2` to square each difference."
     code: |
       def sq_dist(a, b):
           return ____
     accept:
       - "sum((ai - bi) ** 2 for ai, bi in zip(a, b))"
+      - "sum(((ai - bi) ** 2 for ai, bi in zip(a, b)))"
+      - "sum((u - v) ** 2 for u, v in zip(a, b))"
+      - "sum((a[j] - b[j]) ** 2 for j in range(len(a)))"
       - "sum((x - y) ** 2 for x, y in zip(a, b))"
       - "sum((bi - ai) ** 2 for ai, bi in zip(a, b))"
+      - "sum(((bi - ai) ** 2 for ai, bi in zip(a, b)))"
       - "sum((y - x) ** 2 for x, y in zip(a, b))"
       - "sum((a[i] - b[i]) ** 2 for i in range(len(a)))"
       - "sum((b[i] - a[i]) ** 2 for i in range(len(a)))"
+      - "sum([(ai - bi) ** 2 for ai, bi in zip(a, b)])"
+      - "sum([(x - y) ** 2 for x, y in zip(a, b)])"
+      - "sum([(bi - ai) ** 2 for ai, bi in zip(a, b)])"
+      - "sum([(y - x) ** 2 for x, y in zip(a, b)])"
+      - "sum([(a[i] - b[i]) ** 2 for i in range(len(a))])"
+      - "sum([(b[i] - a[i]) ** 2 for i in range(len(a))])"
     solution: "Pairing matching entries with `zip(a, b)`, squaring each difference, and summing gives `sum((ai - bi) ** 2 for ai, bi in zip(a, b))`."
 
   - id: knn-review-impl-debug
@@ -1276,7 +1295,7 @@ exercises:
         text: "Only $k=1$ is affected, while $k \\ge 3$ gives identical predictions."
         correct: false
         category: incorrect_reasoning
-        feedback: "Changing the distance ranking changes which $k$ points are nearest for any $k < n$."
+        feedback: "A different distance ranking can change which points are in the nearest $k$ even when $k$ is at least $3$."
       - id: d
         text: "The classifier's training error at $k=1$ increases from $0\\%$."
         correct: false

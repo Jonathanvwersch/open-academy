@@ -217,7 +217,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 1
-    prompt: "Each value in `counts` gives a user's number of open tabs. Complete the Python expression that replaces `centre`, the centre of the first group, after assignment by squared Euclidean distance. The initial centres are the smallest and largest tab counts, and the lower centre wins ties."
+    prompt: "Each value in `counts` gives a user's number of open tabs. Complete the Python expression that updates the first k-means centre using its assigned counts in `group`. Your expression should work for any nonempty `group`."
     code: |
       counts = [3, 5, 8, 11]
       centre, other = min(counts), max(counts)
@@ -233,6 +233,9 @@ exercises:
         "(sum(group)) / len(group)",
         "sum(group) / (len(group))",
         "sum(group) / float(len(group))",
+        "sum(group, 0) / len(group)",
+        "float(sum(group)) / len(group)",
+        "sum(group[:]) / len(group)",
       ]
     solution: "Use `sum(group) / len(group)` to average the counts assigned to the first centre. The group contains $3$ and $5$, giving $4$."
   - id: km-runs-choose
@@ -310,6 +313,8 @@ exercises:
         "not new != old",
         "not (old != new)",
         "not (new != old)",
+        "len(old) == len(new) and all(a == b for a, b in zip(old, new))",
+        "all(a == b for a, b in zip(old, new))",
       ]
     solution: "Compare the lists with `old == new`. They are equal exactly when every query keeps its group."
   - id: km-runs-compare-vectors
@@ -545,7 +550,7 @@ exercises:
     prompt: "A one-dimensional cluster has points at coordinates $x$ and $y$, and its centre is at coordinate $m$. Write its contribution to k-means distortion in terms of $x$, $y$ and $m$. Use `^` for powers and `*` for multiplication."
     knowledge_point: km-score-groups
     answer: "(x-m)^2+(y-m)^2"
-    variables: { x: [-5, 5], y: [-5, 5], m: [-5, 5] }
+    variables: { x: [-5, 5], y: [-5, 5], m: { values: [-5, -2, 0, 2, 5] } }
     solution: "Square the distance from each point to $m$ and add the two contributions."
   - id: km-recall-update-explain
     dimension: conceptual

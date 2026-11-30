@@ -281,7 +281,7 @@ A _withdrawn_ grant gives no credit.
 
 [Ours] For an explain answer, the host judges the text with the authored rubric. The engine scores the returned criteria and uses its grader if the host cannot judge the answer.
 
-[Ours] The engine compares a submitted formula with the answer key at sampled values. It checks each variable at both ends of its declared range or at each value in its list. It also checks both variables in each pair together, using the ends of their ranges or lists. It holds the remaining variables at their middle values. It also checks random combinations. It skips any sample where the answer key has no finite value.
+[Ours] The engine compares a submitted formula with the answer key at sampled values. It checks each variable at both ends of its declared range or at each value in its list. It also checks both variables in each pair together, using the ends of their ranges or lists. It holds the remaining variables at their middle values. It also checks random combinations. It skips a sample if any part of the answer key has no finite real value. The submitted formula must have finite real values at every step on the remaining samples. A later calculation cannot hide an earlier division by zero.
 
 ## 13. What the engine does not do
 

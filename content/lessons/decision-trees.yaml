@@ -96,7 +96,7 @@ knowledge_points:
     key_prereqs: [information-theory]
     tldr: |
       - A split separates the training examples into two groups.
-      - A group with more of the same label has less uncertainty about its label.
+      - With two labels, a group with a larger majority share has less label uncertainty.
       - Give each group weight according to its size and pick the split that removes the most uncertainty.
     explain: |
       ### How mixed are the labels?

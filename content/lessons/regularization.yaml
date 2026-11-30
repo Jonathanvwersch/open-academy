@@ -13,7 +13,7 @@ where_this_fits: |
 
   In the overfitting lesson we switched to a simpler model. Here we keep the same model and use a penalty to discourage large weights.
 
-  Our example has one weight, $\hat y=wx$, and one training example, $x=1$ with target $y=3$. That target is unusually high compared with the broader pattern, so a smaller weight will do better on new examples.
+  Our example has one weight, $\hat y=wx$, and one training example, $x=1$ with target $y=3$. Suppose that target is high compared with the pattern in new examples. A smaller weight can fit that pattern better.
 knowledge_points:
   - id: rg-penalty
     key_prereqs: [loss-functions, derivatives, vectors]
@@ -25,7 +25,7 @@ knowledge_points:
     explain: |
       ### Why large weights are a warning sign
 
-      In a linear model, a weight says how much the prediction changes when its input rises by one, with other inputs held fixed. A large weight can turn a small input change into a large prediction change. Say a model has two inputs that almost always rise and fall together, with weights $+50$ and $-49$. When the two inputs are equal, the weights nearly cancel. If the first input is $0.1$ higher than the second, the prediction rises by an extra $50\times0.1=5$. A model with small weights changes its predictions more gently, and gentle changes are more likely to hold up on new examples.
+      In a linear model, a weight says how much the prediction changes when its input rises by one, with other inputs held fixed. A large weight can turn a small input change into a large prediction change. Say a model has two inputs that almost always rise and fall together, with weights $+50$ and $-49$. When the two inputs are equal, the weights nearly cancel. If the first input is $0.1$ higher than the second, the prediction rises by an extra $50\times0.1=5$. On the same input scales, smaller weights make predictions change less for a given change in an input. This can help when large weights reflect quirks of the training sample.
 
       So instead of the loss alone, we train the model to make the loss plus a penalty as small as possible.
 
@@ -91,7 +91,7 @@ knowledge_points:
       </g></svg>
       ```
 
-      It's tempting to think the penalty pushes the weight all the way to $0$, but it doesn't. The lowest point is where shrinking the weight further would add more data loss than it saves in penalty, which here is at $w=2$.
+      In this example, the L2 penalty moves the best weight from $3$ to $2$. At $2$ the slope from the penalty cancels the slope from the data loss.
     worked: |
       Let's find the lowest point of the total loss $(w-3)^2+0.5w^2$ for our one-weight model, and check that the total there is lower than at $w=3$.
 
@@ -287,14 +287,14 @@ knowledge_points:
 
       We can also change how numbers pass through a model made of layers of units during training. A **unit** computes one number from its inputs, and a **layer** is a group of units that pass their outputs to the next group. **Dropout** sets each unit's output to $0$ on some randomly chosen training steps.
 
-      If a unit would output $x$ and stays on with chance $p$, dropout scales the kept output to $x/p$ to preserve the average. When $x=3$ and $p=0.5$, the possible outputs are $0$ and $6$, each equally likely. Their average is $3$.
+      If a unit would output $x$ and stays on with chance $p>0$, dropout scales the kept output to $x/p$ to preserve that unit's average output. When $x=3$ and $p=0.5$, the possible outputs are $0$ and $6$, each equally likely. Their average is $3$.
       $$
       \begin{aligned}
       \text{kept output}&=3/0.5=6 &&\text{compensate for keeping half}\\
       \text{average output}&=0.5(0)+0.5(6)=3 &&\text{weight each outcome by its probability}
       \end{aligned}
       $$
-      Any particular unit may be off, so training encourages the network to make useful predictions with different subsets of units. Dropout is switched off when the trained network makes predictions.
+      Any particular unit may be off, so training encourages the network to make useful predictions with different subsets of units. For ordinary prediction with this recipe, leave all units on.
     worked: |
       Let's choose $\lambda$ for our example. Say the true pattern is $y=2x$ and our training target differs from that pattern, so a fair validation example is $x=2$, $y=4$. There the prediction is $2w$, and its squared error is $(2w-4)^2$. Real validation examples can differ from a pattern too, but we've kept this one clean. We also try $\lambda=0$, $0.5$, $2$ and $5$ instead of factors of ten, so the numbers stay small.
 
@@ -332,7 +332,7 @@ knowledge_points:
     key_prereqs: [derivatives, loss-functions, gradient-descent]
     title: "Penalize weights by their absolute size"
     tldr: |
-      - Penalizing squared weights removes a fraction of each weight on every update.
+      - With a small enough step, penalizing squared weights removes a fraction of each old weight.
       - Penalizing absolute size instead pulls each weight a fixed distance towards zero.
       - This can set weak weights to zero, letting the model ignore inputs it can do without.
     explain: |
@@ -348,7 +348,7 @@ knowledge_points:
 
       ### Shrinking towards zero, update by update
 
-      Say an input has nothing to do with the target, such as a random number, and its weight starts at $1$. For this example, assume the data loss is constant in this weight, so only the penalty acts. Use $\eta=0.1$, with $\lambda=0.5$ for L2 and $\lambda=2$ for L1. Both penalties move our running example's best weight from $3$ to $2$, so they are equally strong there. Here their updates differ:
+      Say an input has nothing to do with the target, such as a random number, and its weight starts at $1$. For this example, assume the data loss is constant in this weight, so only the penalty acts. Use $\eta=0.1$, with $\lambda=0.5$ for L2 and $\lambda=2$ for L1. Both penalties give $w=2$ in our running example. In this penalty-only example their updates differ:
       $$
       \begin{aligned}
       \text{L2 multiplier}&=1-2(0.1)(0.5)=0.9 &&\text{find the fraction kept}\\
@@ -473,7 +473,7 @@ knowledge_points:
       - rgp-l1-sensor
 final: rg-explain-decay
 summary: |
-  - Regularization changes training to reduce overfitting. Its benefit on new examples must be measured. The L2 penalty adds $\lambda\sum_j w_j^2$ to the loss, so each weight settles where shrinking it further would cost more data loss than it saves.
+  - Regularization changes training to reduce overfitting. Its benefit on new examples must be measured. The L2 penalty adds $\lambda\sum_j w_j^2$ to the loss. At a stationary point, the slope from the penalty and the slope from the data loss cancel for each penalized weight.
   - In plain gradient descent, the L2 penalty multiplies the old weight by $1-2\eta\lambda$ and adds the data step computed at that same old weight.
   - We choose $\lambda$ by validation error. Too little penalty can leave a model overfitting, while too much can shrink useful weights and cause underfitting. We usually leave the bias out of the penalty.
   - Stopping early and dropout also regularize. Dropout switches off random units of a neural network during training.

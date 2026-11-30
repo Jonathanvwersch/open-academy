@@ -172,7 +172,7 @@ exercises:
     role: "practice"
     difficulty: 2
     est_minutes: 1.5
-    prompt: "A classifier uses one feature, the count of shared words. Standard matches have counts $0$ and ${{=a}}$ and label $-1$. Near-duplicates have counts ${{=b}}$ and $16$ and label $+1$. What geometric margin does a trained hard-margin SVM achieve, in feature units?"
+    prompt: "A classifier uses one feature, the count of shared words. Standard matches have counts $0$ and ${{=a}}$ and label $-1$. Near-duplicates have counts ${{=b}}$ and $24$ and label $+1$. What geometric margin does a trained hard-margin SVM achieve, in feature units?"
     params:
       a:
         min: 1
@@ -189,7 +189,7 @@ exercises:
       - answer_expr: "b-a"
         category: "math_error"
         feedback: "Find the nearest examples from opposite sides. The boundary is halfway between them, so use half their separation."
-      - answer_expr: "8"
+      - answer_expr: "12"
         category: "math_error"
         feedback: "The outermost counts leave spare room. Use the nearest examples on opposite sides."
     solution: "The closest opposing counts are ${{=a}}$ and ${{=b}}$. The best boundary splits that gap equally, so the margin is $({{=b}}-{{=a}})/2={{=(b-a)/2}}$."
@@ -504,7 +504,7 @@ exercises:
     knowledge_point: "svm-score-distance"
     answer: "m/r"
     variables:
-      m: [-6, 6]
+      m: { values: [-6, -1, 0, 1, 6] }
       r: [1, 4]
     solution: "Divide the functional margin $m$ by the weight length $r$ to get the geometric margin."
   - id: "svm-hard-recall-say"
@@ -608,5 +608,5 @@ exercises:
     knowledge_point: "svm-soft-margin"
     answer: "max(0,1-m)"
     variables:
-      m: [-3, 3]
+      m: { values: [-3, -1, 0, 0.5, 0.75, 1, 1.25, 3] }
     solution: 'The hinge loss is $\max(0,1-m)$, the positive part of the shortfall from one.'

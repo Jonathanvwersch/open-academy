@@ -30,7 +30,7 @@ knowledge_points:
 
       $$\operatorname{Bias}(\hat f(x_0))=\mathbb E[\hat f(x_0)]-f(x_0).$$
 
-      **Variance** $\operatorname{Var}$ averages squared distances from a quantity's mean. Let $m=\mathbb E[\hat f(x_0)]$ be the mean prediction. If you know all equally likely outcomes, divide by their count. Use the one-less divisor when estimating variance from a sample.
+      **Variance** $\operatorname{Var}$ averages squared distances from a quantity's mean. Let $m=\mathbb E[\hat f(x_0)]$ be the mean prediction. For a known set of equally likely outcomes, give each outcome the same weight. For unequal chances, weight each squared distance by its probability. Use the one-less divisor when estimating variance from a sample.
 
       $$\operatorname{Var}(\hat f(x_0))=\mathbb E[(\hat f(x_0)-m)^2].$$
 
@@ -65,7 +65,7 @@ knowledge_points:
 
       With zero means, the first and last terms are variances. The middle term is squared bias.
 
-      ### Compare two predictions of load time
+      ### Compare fits across training sets
 
       Suppose a coin flip picks the training set. At $x_0$, one set gives a prediction of 6 milliseconds and the other gives 10. Their mean is 8 milliseconds, and the true average target is 10 milliseconds.
 
@@ -118,7 +118,7 @@ knowledge_points:
 
       **Model flexibility** is how much a fitted prediction rule can bend to follow the data. We've looked at one page size. Now plot predictions across sizes so we can see what a curve can capture. At any one size, read vertically to compare predictions as before.
 
-      The green curve shows the true average target. Each blue pair shows one model trained on two different sets of observed sizes and load times. The training points are left out so we can compare the curves. The straight fits stay close together but miss the bend. The flexible fits follow the bend and spread farther apart for larger pages.
+      The green curve shows the true average target. Each blue curve comes from training on one set of observed sizes and load times. Each pair uses the same model type across two training sets. The training points are left out so we can compare the curves. The straight fits stay close together but miss the bend. The flexible fits follow the bend and spread farther apart for larger pages.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 275" aria-label="Load time versus page size. Each panel shows one model fitted on two training sets. The straight fits stay close together and miss the bend in the green true average. The flexible fits follow the bend but spread out more on the right.">

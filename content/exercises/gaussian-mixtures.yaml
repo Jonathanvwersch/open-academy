@@ -51,7 +51,7 @@ exercises:
     prompt: "An AI score model mixes two Gaussians. Component 1 has weight $0.3$. At a particular score, the unweighted density heights for components 1 and 2 are ${{= a/100 }}$ and ${{= b/100 }}$. What is the mixture density at that score? Give three decimal places; round only at the end."
     solution: "Component 2 has weight $0.7$. Add the weighted heights $0.3\\times {{= a/100 }}$ and $0.7\\times {{= b/100 }}$ to get ${{= (3*a+7*b)/1000 }}$."
     answer_expr: "(3*a+7*b)/1000"
-    tolerance: { abs: 0.0005 }
+    tolerance: { abs: 0.000000001 }
     params:
       a:
         min: 18
@@ -71,7 +71,7 @@ exercises:
     solution: "The Gaussian heights are $1/\\sqrt{2\\pi}$ and $e^{-2}/\\sqrt{2\\pi}$. Weight them by $0.25$ and $0.75$ respectively, then add to get about $0.140$."
     answer: 0.14
     tolerance:
-      abs: 0.0005
+      abs: 0.000000001
   - id: "gmm-density-area"
     dimension: "conceptual"
     type: "mc"
@@ -151,8 +151,8 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: "A similarity-score model mixes two Gaussians. Before seeing a score, it picks component 1 with probability $0.25$. For the score just observed, components 1 and 2 have unweighted heights ${{= a/100 }}$ and ${{= b/100 }}$. What is the responsibility of component 1? Round only at the end to three decimal places."
-    solution: "Weight the heights by $0.25$ and $0.75$, then divide the first weighted height by their sum. The result is ${{= a/(a+3*b) }}$ before rounding to three places."
-    answer_expr: "a/(a+3*b)"
+    solution: "Weight the heights by $0.25$ and $0.75$, then divide the first weighted height by their sum. Rounded to three decimal places, the result is ${{= round(a/(a+3*b), 3) }}$."
+    answer_expr: "round(a/(a+3*b), 3)"
     params:
       a:
         min: 20
@@ -163,7 +163,7 @@ exercises:
         max: 14
         step: 2
     tolerance:
-      abs: 0.00050001
+      abs: 0.000000001
   - id: "gmm-resp-rare"
     dimension: "math"
     type: "numeric"
@@ -173,7 +173,7 @@ exercises:
     prompt: "An anomaly model mixes two Gaussian components. The rare component has weight $0.1$. At a particular score its Gaussian height is $0.27$ and the other Gaussian height is $0.01$. What is the probability the rare component produced this score under the model?"
     solution: "The rare bell contributes $0.027$, and the other contributes $0.009$. Divide $0.027$ by their total $0.036$ to get $0.75$."
     answer: 0.75
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
   - id: "gmm-resp-hard"
     dimension: "conceptual"
     type: "mc"
@@ -206,7 +206,7 @@ exercises:
       parts = [0.05, 0.25, 0.20]
       second = parts[1] / sum(parts)
     answer: 0.5
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
   - id: "gmm-fit-basics"
     dimension: "conceptual"
     type: "mc"
@@ -256,8 +256,8 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: "A similarity-score model has observed scores $0$ and ${{= b }}$. One component has responsibility $0.75$ for the first score and ${{= a/8 }}$ for the second. What is its updated mean? Give three decimal places; round only at the end."
-    solution: "The weighted score sum is ${{= b }}\\times {{= a/8 }}$. Divide by the effective count $0.75+{{= a/8 }}$ to get ${{= b*a/(6+a) }}$ before rounding to three places."
-    answer_expr: "b*a/(6+a)"
+    solution: "The weighted score sum is ${{= b }}\\times {{= a/8 }}$. Divide by the effective count $0.75+{{= a/8 }}$ to get ${{= round(b*a/(6+a), 3) }}$ to three decimal places."
+    answer_expr: "round(b*a/(6+a), 3)"
     params:
       a:
         min: 2
@@ -268,7 +268,7 @@ exercises:
         max: 12
         step: 2
     tolerance:
-      abs: 0.00050001
+      abs: 0.000000001
   - id: "gmm-fit-var"
     dimension: "math"
     type: "numeric"
@@ -278,7 +278,7 @@ exercises:
     prompt: "One Gaussian component has responsibilities $0.25$ and $0.75$ for two scores, $2$ and $6$, respectively. Its updated mean is $5$ and its previous mean was $4$. What is its updated variance?"
     solution: "Square both distances from the updated mean and average with the responsibilities: $[0.25(2-5)^2+0.75(6-5)^2]/(0.25+0.75)=3$."
     answer: 3
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
   - id: "gmm-fit-count"
     dimension: "math"
     type: "numeric"
@@ -288,7 +288,7 @@ exercises:
     prompt: "One component of a Gaussian mixture has responsibilities $0.25$, $0.5$ and $0.15$ for three model scores. What is that component’s new mixture weight?"
     solution: "Its effective count is $0.9$ across three observations. The new weight is $0.9/3=0.3$."
     answer: 0.3
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
   - id: "gmm-fit-equal"
     dimension: math
     type: numeric
@@ -298,7 +298,7 @@ exercises:
     prompt: "The first mixture component has responsibility $0.3$ for each of three independent scores: $1$, $3$ and $8$. A separate model uses one Gaussian with fixed spread, fitted by maximum likelihood to the same three scores. What centre do the two fits agree on for that component and the single Gaussian?"
     solution: "With equal positive responsibilities the weighted average reduces to the ordinary mean. That is also the maximum-likelihood centre of the single Gaussian, giving $(1+3+8)/3=4$."
     answer: 4
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
   - id: "gmm-fit-code"
     dimension: "implementation"
     type: "code_complete"
@@ -366,7 +366,7 @@ exercises:
     prompt: "Two independent AI scores have natural logs of their mixture heights of $(-{{= a }})$ and $(-2)$ before a refit and $(-1)$ and $(-{{= b }})$ after it. How much did their total log-likelihood increase?"
     solution: "The old score is $(-{{= a }})+(-2)$ and the new score is $(-1)+(-{{= b }})$. Subtracting old from new gives ${{= a+1-b }}$."
     answer_expr: "a+1-b"
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     params:
       a:
         min: 9
@@ -385,7 +385,7 @@ exercises:
     prompt: "At two independent observations, a mixture has density heights $e^{-2}$ and $e^{-4}$. Here $e$ is the base of the natural logarithm. What is their observed-data log-likelihood, using natural logs?"
     solution: "Take one natural log per height and add them. The log-likelihood is $(-2)+(-4)=-6$."
     answer: -6
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
   - id: "gmm-cycle-collapse"
     dimension: "conceptual"
     type: "mc"
@@ -419,7 +419,7 @@ exercises:
       new = [-1, -4, -2]
       gain = sum(new) - sum(old)
     answer: 2
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
   - id: "gmm-review-duplicates"
     dimension: "conceptual"
     type: "mc"
@@ -470,7 +470,7 @@ exercises:
     solution: "Divide the combined contribution $0.16$ by the total $0.24$. The result rounds to $0.667$."
     answer: 0.667
     tolerance:
-      abs: 0.0005
+      abs: 0.000000001
   - id: "gmm-review-centre"
     dimension: "math"
     type: "numeric"
@@ -480,7 +480,7 @@ exercises:
     prompt: "A Gaussian component has mean $4$ before an M-step. It has responsibilities $0.25$, $0.5$ and $0.25$ for scores $2$, $8$ and $10$, respectively. By how many score units does its mean increase?"
     solution: "The effective count is one and the weighted centre is $0.25(2)+0.5(8)+0.25(10)=7$. The mean increases by $7-4=3$."
     answer: 3
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
   - id: "gmm-review-weight-code"
     dimension: "implementation"
     type: "code_read"
@@ -493,7 +493,7 @@ exercises:
       shares = [0.5, 0.5, 0.75, 0.75]
       weight = sum(shares) / len(shares)
     answer: 0.625
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
   - id: "gmm-review-normalize-code"
     dimension: "implementation"
     type: "code_complete"
@@ -562,7 +562,7 @@ exercises:
     variables:
       a: [0.01, 0.7]
       b: [0.01, 0.7]
-      w: [0.05, 0.95]
+      w: [0, 1]
   - id: "gmm-resp-say"
     dimension: "conceptual"
     type: "explain"
@@ -609,13 +609,13 @@ exercises:
     role: "recall"
     difficulty: 1
     est_minutes: 0.5
-    prompt: "At a score, `a` and `b` are the weighted density heights from components 1 and 2 of a two-component mixture. Type the responsibility of component 2 using `a` and `b`. Use `*` for multiplication if needed."
+    prompt: "At a score, `a` and `b` are the weighted density heights from components 1 and 2 of a two-component mixture. Their sum is positive. Type the responsibility of component 2 using `a` and `b`. Use `*` for multiplication if needed."
     solution: "Divide component 2’s weighted height by the sum of the two weighted heights."
     knowledge_point: "gmm-responsibility"
     answer: "b/(a+b)"
     variables:
-      a: [0.001, 0.8]
-      b: [0.001, 0.8]
+      a: [0, 0.8]
+      b: [0, 0.8]
   - id: "gmm-fit-say"
     dimension: "conceptual"
     type: "explain"
@@ -669,8 +669,8 @@ exercises:
     variables:
       x: [-5, 5]
       y: [-5, 5]
-      a: [0.01, 0.99]
-      b: [0.01, 0.99]
+      a: [0, 1]
+      b: [0, 1]
   - id: "gmm-cycle-say"
     dimension: "conceptual"
     type: "explain"
@@ -701,9 +701,9 @@ exercises:
     knowledge_point: "gmm-cycle"
     options:
       - id: "a"
-        text: "The sum of the observed-data log-likelihood and all effective counts."
+        text: "The sum of the effective counts across all components."
         correct: false
-        feedback: "The effective counts sum to the number of observations, so they do not belong to the score."
+        feedback: "The summed effective counts give the fixed number of observations. They tell you nothing about whether the fit improved."
       - id: "b"
         text: "The natural log of the mixture density of the highest-scoring observation."
         correct: false

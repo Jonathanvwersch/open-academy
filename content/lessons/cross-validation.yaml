@@ -26,7 +26,7 @@ knowledge_points:
 
       **$k$-fold cross-validation** divides examples into $k$ groups of roughly equal size. Each of these groups is called a **fold**, and each example belongs to exactly one fold. One **round** means training a new model on $k-1$ folds and measuring its error on the **held-out fold**, the group we left out of training. That group is the validation set for this round. In $k$ rounds, every group serves as the validation set once.
 
-      Suppose we recorded the duration of eight software builds. We save two builds for the test set so we can check our predictions on builds we never used to train or choose a model. We split the other six into three pairs and call the folds A, B and C.
+      Suppose we recorded eight independently sampled builds from the kind of work we want to predict. We save two builds for the test set so we can check our predictions on builds we never used to train or choose a model. We split the other six into three pairs and call the folds A, B and C.
 
       For every build we also record how many project files changed. If someone edits two files and then runs the build, that number is two. Our first model fits a line that predicts build time from this count. In round 1 it learns the line's weight and bias from B and C and uses the line to predict the build times in A. Follow the orange validation set through the three rounds.
 
@@ -165,7 +165,7 @@ knowledge_points:
     explain: |
       ### Compare models on the same examples
 
-      **Model selection** is how we choose a model for the task. Each option we consider is a **candidate**. For example, two candidates might use different inputs to predict the same thing. Reserve the test set first, as we did with the two test builds. Run cross-validation separately for each candidate, using the same folds and error measure so each faces the same validation examples in each round.
+      **Model selection** is how we choose a model for the task. Each option we consider is a **candidate**. For example, two candidates might use different inputs to predict the same thing. Reserve the test set first, as we did with the two test builds. Use the same folds and error measure for every candidate. Within each round, fit the model and any preparation that learns from data, such as scaling inputs, using only that round’s training folds.
 
       Why use cross-validation error to choose? A model can get a low training error by learning details that only apply to the examples it saw. The validation errors measure its predictions on examples left out of training. Pick the candidate with the lowest average validation error.
 

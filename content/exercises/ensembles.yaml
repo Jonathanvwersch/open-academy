@@ -73,20 +73,20 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: "A training set contains four log rows labelled A through D. Each bagged tree uses a bootstrap sample the same size as the training set. Which list could be one tree's sample?"
+    prompt: "A training set has four log rows labelled A through D. Which four-draw sample is possible with bootstrapping but impossible when drawing without replacement?"
     options:
       - id: a
-        text: "A, B, E, B"
+        text: "A, B, C, D"
         correct: false
-        feedback: "E is outside the training set."
+        feedback: "All four rows appear once, which is possible without replacement."
       - id: b
-        text: "A, B, B, D, D"
+        text: "C, A, D, B"
         correct: false
-        feedback: "This sample must have the same size as the training set, so it has four draws."
+        feedback: "Drawing without replacement can return the rows in any order."
       - id: c
-        text: "A, B, D"
+        text: "B, D, A, C"
         correct: false
-        feedback: "The number of draws must still match the four training rows."
+        feedback: "Every draw picks a different row, which is possible without replacement."
       - id: d
         text: "A, B, B, D"
         correct: true
@@ -181,7 +181,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: "Three trees predict a build time of 4, 10 and 16 minutes for log C, respectively. The training samples are A, C, C for tree 1; A, B, B for tree 2; and B, A, B for tree 3. What is the out-of-bag prediction for C, in minutes?"
+    prompt: "Three trees predict a build time of 4, 10 and 16 minutes for log C, respectively. The training samples are A, C, C for tree 1; A, A, A for tree 2 and B, B, B for tree 3. What is the out-of-bag prediction for C, in minutes?"
     answer: 13
     tolerance: { abs: 0 }
     solution: "Trees 2 and 3 omitted C. Average their predictions to get $(10+16)/2=13$ minutes."
@@ -201,7 +201,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: "So far every tree in a bagged spam classifier has trained on email E. Which change could give E an out-of-bag prediction?"
+    prompt: "A bagged spam classifier has multiple training emails. So far every tree has trained on email E. Which change could give E an out-of-bag prediction?"
     options:
       - id: a
         text: "Give the existing trees extra votes on E."
@@ -256,10 +256,10 @@ exercises:
       | 3 | B, C, C | 7, 7, 9 |
 
       What is the out-of-bag mean squared error in milliseconds squared? Give a fraction or round to two decimal places.
-    answer: 5.666666666666667
-    solution: "The eligible predictions are $7$ for A, $5$ for B and $(5+7)/2=6$ for C. The squared misses average to $(4+4+9)/3=17/3$."
+    answer: 5.67
+    solution: "The eligible predictions are $7$ for A, $5$ for B and $(5+7)/2=6$ for C. The squared misses average to $(4+4+9)/3=17/3$, which rounds to $5.67$."
     tolerance:
-      abs: 0.005000000001
+      abs: 0.004999999999
   - id: ens-forest-basics
     dimension: conceptual
     type: mc
@@ -326,7 +326,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: "Two ensembles each average the same number of regression trees. Each individual tree has the same prediction variance. The first ensemble's predictions move more closely together across training sets than the second ensemble's do. Which ensemble gets a greater variance reduction from averaging?"
+    prompt: "Two ensembles each average the same number of regression trees. Each individual tree has the same prediction variance. For the same input, pairs of trees within the first ensemble have higher average prediction correlation across training sets than pairs within the second ensemble. Which ensemble gets a greater variance reduction from averaging?"
     options:
       - id: a
         text: "The first, because its trees agree more closely."
@@ -629,7 +629,7 @@ exercises:
     knowledge_point: ens-oob
     answer: "(1-1/n)^n"
     variables:
-      n: [2, 50]
+      n: { values: [1, 2, 3, 4, 9, 10, 25, 26, 49, 50] }
     solution: "The probability of missing the row on all $n$ draws is $(1-1/n)^n$."
   - id: ens-forest-recall-say
     dimension: conceptual
@@ -684,8 +684,8 @@ exercises:
     knowledge_point: ens-forest
     answer: "1-m/p"
     variables:
-      p: [6, 20]
-      m: [1, 5]
+      p: { values: [3, 4, 5, 8, 20] }
+      m: { values: [1, 2, 3] }
     solution: "Subtract the chance of inclusion from one: $1-m/p$."
   - id: ens-boosting-recall-say
     dimension: conceptual
@@ -742,7 +742,7 @@ exercises:
     variables:
       f: [-10, 10]
       t: [-10, 10]
-      s: [0.05, 0.7]
+      s: [0.01, 1]
     solution: "Add the scaled correction: $f+s t$."
   - id: ens-review-variance
     dimension: conceptual
@@ -785,13 +785,13 @@ exercises:
         correct: false
         feedback: "Out-of-bag predictions omit every tree that trained on the ticket being scored."
       - id: c
-        text: "The share of tickets misclassified by their out-of-bag votes."
+        text: "Among tickets with an out-of-bag vote, the share it misclassified."
         correct: true
       - id: d
         text: "The share of tree votes cast for the runner-up class."
         correct: false
         feedback: "The error checks the winning out-of-bag label for each ticket against its target."
-    solution: "Out-of-bag classification error is the share of rows whose out-of-bag predictions disagree with their labels."
+    solution: "Among rows with out-of-bag predictions, count the share whose predictions disagree with their labels."
   - id: ens-review-importance
     dimension: conceptual
     type: mc
@@ -822,10 +822,10 @@ exercises:
     role: review
     difficulty: 2
     est_minutes: 1
-    prompt: "Four bagged regression trees predict 2, 8, 10 and 12 gigabytes of storage for the same job. What is the ensemble prediction in gigabytes?"
+    prompt: "Four bagged regression trees predict 2, 6, 10 and 14 gigabytes of storage for the same job. What is the ensemble prediction in gigabytes?"
     answer: 8
     tolerance: { abs: 0 }
-    solution: "The mean of the four predictions is $(2+8+10+12)/4=8$ gigabytes."
+    solution: "The mean of the four predictions is $(2+6+10+14)/4=8$ gigabytes."
   - id: ens-review-boosting-rate
     dimension: implementation
     type: numeric

@@ -68,7 +68,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: "You are preparing supervised fine-tuning examples for an assistant. For the request “Find the guide about batching,” the desired first model response is a search using `find_page(phrase)`. Which response belongs with that request in the training pair?"
+    prompt: "You are preparing supervised fine-tuning examples for an assistant. The assistant can locate a guide by topic with `find_page(phrase)`. Which desired model response would teach it to take the first step when a user asks “Find the guide about batching”?"
     options:
       - id: "a"
         text: 'The text `find_page("batching")`.'
@@ -88,7 +88,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: "You can include one example in the current prompt. The tools are `find_page(phrase)` and `read_page(page_name)`, which needs an exact page name. Which example teaches the model what to do when the request gives only a topic?"
+    prompt: "You can include one example in the current prompt. The tool `find_page(phrase)` locates a page by topic. The tool `read_page(page_name)` returns the text of a page with that exact name. Which example teaches the model what to do when the request gives only a topic?"
     options:
       - id: "a"
         text: 'For “Find a page about backups,” show `read_page("backups")`.'
@@ -403,7 +403,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 1
-    prompt: "A model is asked which dataset contains duplicate rows. It has read dataset descriptions for `training` and `validation`, but neither mentions duplicate rows. The app also offers `count_duplicates(dataset_name)`. Which plan produces evidence for the question?"
+    prompt: "A user asks whether either dataset contains duplicate rows and which ones do. It has read dataset descriptions for `training` and `validation`, but neither mentions duplicate rows. The app also offers `count_duplicates(dataset_name)`. Which plan produces evidence for the question?"
     options:
       - id: "a"
         text: "Read the training description again, then use it for both datasets."
@@ -463,7 +463,7 @@ exercises:
     role: review
     difficulty: 2
     est_minutes: 1
-    prompt: 'A documentation app offers `find_page(phrase)` and `read_page(page_name)`. The model needs the default batch size and has just received the exact page name `Training settings` from a search. Write the call that gets the page text in the form `tool_name("argument")`.'
+    prompt: 'A documentation app uses `find_page(phrase)` to locate a page by topic and `read_page(page_name)` to return a named page’s text. The model needs the default batch size and has just received the exact page name `Training settings` from a search. Write the call that gets the page text in the form `tool_name("argument")`.'
     accept: ['read_page("Training settings")', "read_page('Training settings')"]
     exact_match: true
     regex: "^\\s*read_page\\s*\\(\\s*(?:\"Training settings\"|'Training settings')\\s*,?\\s*\\)\\s*$"
@@ -514,7 +514,7 @@ exercises:
     role: review
     difficulty: 3
     est_minutes: 1
-    prompt: "A report tool says “The summarizer supports English. An update adds Spanish support next month.” A user asks which languages it supports today. Which answer is supported?"
+    prompt: "A report tool says “The summarizer supports English. An update adds Spanish support next month.” A user asks which language the report confirms is supported today."
     options:
       - id: "a"
         text: "English."
@@ -527,7 +527,7 @@ exercises:
         text: "Spanish."
         correct: false
         feedback: "The observation identifies English as already supported."
-    solution: "The first statement describes current support. The second describes a planned change, so only English is supported by the observation for today."
+    solution: "The report confirms English today. It describes Spanish support as a planned change."
   - id: tua-explain-loop
     dimension: conceptual
     type: explain
