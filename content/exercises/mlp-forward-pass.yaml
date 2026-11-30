@@ -16,7 +16,7 @@ exercises:
         }
       - {
           id: b,
-          text: "It forms a weighted score for each neuron, then applies that neuron's activation.",
+          text: "It computes one weighted score per neuron, then applies the chosen activation if there is one.",
           correct: true,
           feedback: "Each neuron has its own weighted score, which its activation transforms before the next layer.",
         }

@@ -269,7 +269,7 @@ knowledge_points:
       | $3$ | $3\times2$ | $3\times2$ | $3\times1$ | $9$ |
       | $32$ | $32\times2$ | $32\times2$ | $32\times1$ | $9$ |
 
-      The first prediction is still $7$: batching groups the calculations without changing them.
+      If the first input stays the same, its prediction stays $7$. Batching groups the calculations without changing them.
     problems:
       - mlp-shapes-basics
       - mlpp-shapes-why-column
@@ -281,7 +281,7 @@ knowledge_points:
       - mlpp-robot-shapes
 final: mlp-explain
 summary: |
-  - A layer computes one score per neuron and applies an activation to each: $h=\phi(Wx+b)$, with one row of weights and one bias per neuron.
+  - A layer first computes one score per neuron. It can apply an activation or use the scores directly: $h=\phi(Wx+b)$, with one row of weights and one bias per neuron.
   - A forward pass feeds each layer's outputs into the next layer; hidden values are the intermediate outputs before the final prediction.
   - With examples as rows, a layer computes $\phi(XW^\top+b)$ and changes shape from $B\times d_\text{in}$ to $B\times d_\text{out}$, keeping one row per example.
   - To count the parameters, count one weight per input for every neuron and one bias per neuron, then add the counts for all layers. For each layer that is $d_\text{out}d_\text{in}+d_\text{out}$ numbers, the same for any batch size.

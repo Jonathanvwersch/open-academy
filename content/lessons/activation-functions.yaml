@@ -31,7 +31,7 @@ knowledge_points:
 
       ### A straight line stays straight
 
-      The grey line shows the stack as written. The green line shows what happens when we replace negative $u$ values with zero. Replace $u$ with $2x+1$, multiply out the brackets and combine the constants.
+      Grey shows the original stack. Green sets negative $u$ to zero. Replace $u$ with $2x+1$, multiply out the brackets and combine the constants.
 
       $$
       \begin{aligned}
@@ -197,7 +197,7 @@ knowledge_points:
 
       1. **Apply ReLU.** The score is positive, so ReLU keeps it.
          $$\operatorname{ReLU}(2)=\max(0,2)=2$$
-      2. **Find the two exponentials.** The sigmoid and tanh both use $e^{2}$ and $e^{-2}$, which is one over $e^{2}$.
+      2. **Find the two exponentials.** At $z=2$, sigmoid uses $e^{-2}$, and tanh uses both $e^{2}$ and its reciprocal $e^{-2}$.
          $$\begin{aligned}e^{2}&\approx7.389\\e^{-2}&=1/e^{2}\approx0.135\end{aligned}$$
       3. **Finish the sigmoid.** We put $e^{-2}$ into the bottom of its fraction.
          $$\sigma(2)\approx\frac{1}{1+0.135}\approx0.881$$
@@ -227,7 +227,7 @@ knowledge_points:
     tldr: |
       - An activation's slope tells how much its output changes after a small change in score.
       - Sigmoid and tanh become almost flat for large positive or negative scores.
-      - ReLU passes a slope for positive scores. A unit with only negative scores sends no loss slope back through its activation.
+      - ReLU has slope one for positive scores. A unit with only negative scores sends no loss slope back through its activation.
     explain: |
       ### How much does the output move?
 
