@@ -4,7 +4,7 @@ objective: |
   **Goal:** explain how experience replay and a target network help stabilise DQN, and compute TD targets for a minibatch using the target network.
 recap:
   - concept: q-learning
-    text: "Q-learning estimates $Q(s,a)$ as the return after taking action $a$ in state $s$ and acting as well as possible. It moves the estimate toward reward $r_{t+1}$ plus the discounted best next-state value."
+    text: "Q-learning estimates $Q(s,a)$ as the return after taking action $a$ in state $s$ and acting as well as possible. Use the observed reward plus the discounted best next-state value as the target. A terminal move uses only its reward."
   - concept: exploration
     text: "Epsilon-greedy picks an action at random with probability $\\varepsilon$ and otherwise picks the action with the highest Q-value."
   - concept: pytorch-basics
@@ -26,7 +26,7 @@ knowledge_points:
     explain: |
       ### The game level task
 
-      Picture four tiles in a row, numbered 1 to 4. The game piece starts on tile 1. The agent is the program that moves it left or right, with walls at either end. The exit on tile 4 pays $+10$ and ends the run. Other moves give $-1$.
+      Picture four tiles in a row, numbered 1 to 4. The game piece starts on tile 1. The agent is the program that moves it left or right, with walls at either end. Moving into a wall leaves the piece where it is. Reaching the exit on tile 4 pays $+10$ and ends the run. Other moves give $-1$.
 
       ### A network that outputs Q-values
 
@@ -61,7 +61,7 @@ knowledge_points:
 
       ### Train the network on the one-step target
 
-      A network has no table entry to nudge. Build the **temporal-difference (TD) target** $y$ from the observed reward and the discounted best estimate one move later. Even an imperfect estimate helps pass information back from later tiles; when a move ends the run, the target comes entirely from the observed reward. Train on the squared error:
+      A network has no table entry to nudge. Build the **temporal-difference (TD) target** $y$ from the observed reward and the discounted best estimate one move later. Even an imperfect estimate helps pass information back from later tiles; when a move reaches the goal, the target comes entirely from the observed reward. Train on the squared error:
 
       $$L=\big(Q(s,a)-y\big)^2.$$
 
@@ -104,7 +104,7 @@ knowledge_points:
       Q(3,\text{right})&=0.72\times3+3.86=6.02 &&\text{predict in the other tile}
       \end{aligned}
       $$
-      The new prediction on tile 2 exactly matches the target. That's a coincidence of these numbers, since a step usually just gets closer. The right output on tile 3 changed from $7$ to $6.02$, even though we never trained on tile 3.
+      The new prediction on tile 2 exactly matches the target for this choice of learning rate. A smaller step would leave some error, while a sufficiently large step could overshoot. The right output on tile 3 changed from $7$ to $6.02$, even though we never trained on tile 3.
     problems:
       - dqn-q-network-basics
       - dqnq-target-self-explain
@@ -118,15 +118,15 @@ knowledge_points:
     key_prereqs: [q-learning, loss-functions]
     title: "Train on a store of past moves"
     tldr: |
-      - Moves in a row look alike, so training on each move as it happens can undo what earlier moves taught.
+      - Consecutive moves often look alike, so training on them can overemphasize where the agent has just been.
       - A replay buffer is a store of past moves, and we train on random handfuls drawn from it.
       - A batch can mix old and new moves, and a stored move can be used more than once.
     explain: |
       ### A store of past moves
 
-      **Experience replay** stores records of moves in a **replay buffer**. Each record, or transition, holds the starting state, move, reward, next state, and whether the move ended the game. When the buffer fills, discard the oldest record. A **minibatch** is a group of records drawn at random for one gradient step. Use the average squared error on the sampled records as the loss.
+      **Experience replay** stores records of moves in a **replay buffer**. Each record, or transition, holds the starting state, move, reward, next state, and whether the move reached a true terminal state. When the buffer fills, discard the oldest record. A **minibatch** is a group of records drawn at random for one gradient step. Use the average squared error on the sampled records as the loss.
 
-      Training on consecutive moves can overemphasize whichever tiles the character just visited. For example, training on several costly moves near the left wall can lower predictions everywhere, even near the exit where the next move can earn $+10$. Random replay lets a batch include exit moves alongside wall moves.
+      Training on consecutive moves can overemphasize whichever tiles the character just visited. For example, training on several costly moves near the left wall can lower predictions for those actions on other tiles too, even near the exit where the next move can earn $+10$. Random replay lets a batch include exit moves alongside wall moves.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" aria-label="Five transitions are stored. Only move 5 terminates at the exit on tile 4. Moves 2 and 5 are drawn at random into the minibatch">
@@ -159,7 +159,7 @@ knowledge_points:
 
       A real buffer holds experience from many runs, or episodes. One record can appear in several minibatches. In the 2015 DQN experiments, the replay memory held one million recent game images, called frames. Each training update sampled 32 examples from that experience.
 
-      If only the policy changes, a replay record still shows a possible outcome for its state and action. Q-learning aims for the best estimate of what to do next, not an estimate of what the old policy did next.
+      If only the policy changes, a replay record still shows a possible outcome for its state and action. Q-learning uses the best action estimate at the recorded next state, regardless of what action the old policy actually took there.
 
       ### When the episode ends
 
@@ -261,7 +261,7 @@ knowledge_points:
       </svg>
       ```
 
-      The prediction moved toward its original target, but the target moved by more, so the gap grew. Another update would again change the prediction at the next tile. A table keeps separate entries and doesn't change tile 3's prediction when it updates tile 2.
+      The prediction moved toward its original target, but the target moved by more, so the gap grew. Another update would again change the prediction at the next tile. A Q-table keeps separate entries, so an update to a move on tile 2 leaves its entries for tile 3 unchanged.
 
       ### A frozen copy for the targets
 
@@ -269,7 +269,7 @@ knowledge_points:
 
       $$y=r+\gamma\max_{a'}Q(s',a';\theta^-).$$
 
-      At regular intervals we copy the trained weights into the target network. Until the next copy, each record keeps the same target. The 2015 DQN paper reports a copy interval of $10{,}000$ parameter updates.
+      At regular intervals we copy the trained weights into the target network. Until the next copy, the target for a given record stays fixed. The 2015 DQN paper reports a copy interval of $10{,}000$ parameter updates.
 
       The target network changes only when we copy. A longer copy interval keeps targets steady for longer, but delays incorporating what the online network has learned.
     worked: |
@@ -308,7 +308,7 @@ knowledge_points:
     tldr: |
       - Pick a move, store it and train on a random handful of stored moves.
       - For each move in the minibatch, use the frozen network for the next-state value in its target. The network being trained gives the predictions.
-      - DQN needs a short list of actions and lots of practice.
+      - DQN needs a finite list of actions small enough for the network to score them all.
     explain: |
       ### The DQN loop
 
@@ -352,15 +352,15 @@ knowledge_points:
 
       ### Targets for a whole minibatch
 
-      For each transition, start with the reward. The switch $(1-\text{terminated})$ is zero when the game ends and one otherwise. Skip the maximum for a terminal state. When the game can continue, use the largest output from the frozen network.
+      For each transition, start with the reward. The switch $(1-\text{terminated})$ is zero when the task ends and one otherwise. At termination the whole next-state term is zero. Skip the maximum there because there may be no legal next actions. When the game can continue, use the largest output from the frozen network.
 
       $$y=r+\gamma\,(1-\text{terminated})\max_{a'}Q(s',a';\theta^-).$$
 
       An outside time cap leaves the switch at $1$, so the target still includes future value.
 
-      The network needs an output for every action it compares. If the game lets you move at any angle, you can't list every possible angle. Instead learn a policy that gives directions directly, without calculating and comparing a value for each angle.
+      The network needs an output for every action it compares. If the game lets you move at any angle, you can't list every possible angle. One option is to learn a policy that gives directions directly.
 
-      Taking a maximum favors overestimates. If two moves are both worth $5$ and their estimates are $4$ and $6$ in either order, the mean estimate is $5$ but the max always uses $6$. **Double DQN** uses the online network to choose the action and the frozen network to value that same choice. If the online network picks right, Double DQN uses the frozen right value even if the frozen network rates left higher.
+      Taking the maximum can overestimate the best value even when each estimate is right on average. Suppose two moves are both worth $5$. One is estimated at $4$ and the other at $6$, with either assignment equally likely. Each estimate averages $5$, but the max always uses $6$. **Double DQN** uses the online network to choose the action and the frozen network to value that same choice. If the online network picks right, Double DQN uses the frozen right value even if the frozen network rates left higher.
 
     worked: |
       Start a fresh minibatch example with $\gamma=0.9$. Give the frozen network outputs $s+2$ for left and $s+4$ for right. To keep the numbers simple, suppose the current network instead gives $s+2$ for left and $s+3$ for right. Use three stored moves: right from tile 1 to 2 for $-1$, left from tile 2 to 1 for $-1$, and right from tile 3 to the exit for $+10$.
@@ -445,6 +445,6 @@ final: dqn-explain-stability
 summary: |
   - A Q-network takes a state and outputs one Q-value per action. In our examples, DQN uses squared error between the chosen action's online prediction and a fixed target.
   - Experience replay trains on random minibatches from a buffer. It helps mix experiences and lets the agent reuse data. A separate target network holds a given transition's target steady between copies. Both help stabilise DQN.
-  - The target is $y=r+\gamma\,(1-\text{terminated})\max_{a'}Q(s',a';\theta^-)$. Leave out the next-state value when the game ends. If an external timer stops the run, use the state the action reached before the reset. Only the online network gets gradient updates.
+  - Use $y=r$ when the game ends and $y=r+\gamma\max_{a'}Q(s',a';\theta^-)$ when it can continue. If an external timer stops the run, use the state the action reached before the reset. Only the online network gets gradient updates.
 
   **Next:** Policy gradients learn the policy directly, which also works when there are too many actions to take a max over.

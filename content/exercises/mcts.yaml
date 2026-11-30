@@ -155,11 +155,11 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: "A game position has a total of $16$ visits across its outgoing edges. One edge has visit count ${{= n }}$ and prior probability ${{= p }}$. With PUCT exploration constant $1$, what is this edge's exploration bonus? Give a decimal to three places and round only at the end."
-    solution: "Multiply the prior by the square root of the total count, then divide by one plus the edge count. The bonus is ${{= p * 4 / (1 + n) }}$ before rounding."
-    answer_expr: "p * 4 / (1 + n)"
+    solution: "Multiply the prior by the square root of the total count, then divide by one plus the edge count. The bonus is ${{= round(p * 4 / (1 + n), 3) }}$ after rounding."
+    answer_expr: "round(p * 4 / (1 + n), 3)"
     params: { "n": { "min": 1, "max": 4 }, "p": { "min": 0.25, "max": 0.75, "step": 0.25 } }
     constraints: ["n != 3", "4 * p != 1 + n"]
-    tolerance: { "abs": 0.000501 }
+    tolerance: { "abs": 0 }
   - id: "mcts-score-code"
     type: "code_read"
     dimension: "implementation"
@@ -174,7 +174,7 @@ exercises:
 
       print(score(0.5, 0.5, 3, 4, 1))
     answer: 0.75
-    tolerance: { "abs": 0.000001 }
+    tolerance: { "abs": 0 }
   - id: "mcts-score-choice"
     type: "numeric"
     dimension: "math"
@@ -184,7 +184,7 @@ exercises:
     prompt: "A word-game search has two legal moves. Swap has mean value $0.5$, prior $0.25$, and count $1$. Keep has mean value $0.125$, prior $0.75$, and count $3$. The means use the current player's viewpoint and the PUCT exploration constant is $2$. What is the larger selection score? Give an exact decimal."
     solution: "The bonuses are $0.5$ for Swap and $0.75$ for Keep. The scores are $1$ and $0.875$, so the larger score is $1$."
     answer: 1
-    tolerance: { "abs": 0.000001 }
+    tolerance: { "abs": 0 }
   - id: "mcts-score-no-visits"
     type: "mc"
     dimension: "conceptual"
@@ -256,8 +256,8 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: "In a two-player game, an edge has visit count ${{= n }}$ and total action value ${{= w }}$ from the mover's viewpoint. One more search takes the edge and returns a score of ${{= x }}$, already from the same mover's viewpoint. What is the updated mean action value? Give a decimal to three places and round only at the end."
-    solution: "Add the new score to the old total and divide by the increased count. The updated mean is ${{= (w + x) / (n + 1) }}$ before rounding."
-    answer_expr: "(w + x) / (n + 1)"
+    solution: "Add the new score to the old total and divide by the increased count. The updated mean is ${{= round((w + x) / (n + 1), 3) }}$ after rounding."
+    answer_expr: "round((w + x) / (n + 1), 3)"
     params:
       {
         "n": { "min": 2, "max": 5 },
@@ -265,7 +265,7 @@ exercises:
         "x": { "min": 0.25, "max": 0.75, "step": 0.25 },
       }
     constraints: ["w != n * x", "x != n * w"]
-    tolerance: { "abs": 0.000501 }
+    tolerance: { "abs": 0 }
   - id: "mcts-backup-code"
     type: "code_read"
     dimension: "implementation"
@@ -282,7 +282,7 @@ exercises:
 
       print(backup_mean(3, 1.5, -0.5))
     answer: 0.25
-    tolerance: { "abs": 0.000001 }
+    tolerance: { "abs": 0 }
   - id: "mcts-backup-sign"
     type: "numeric"
     dimension: "math"
@@ -292,7 +292,7 @@ exercises:
     prompt: "In an alternating, two-player zero-sum video game, Cyan takes an edge into a leaf where Gold is to move. The network value at the nonterminal leaf is $0.5$ from Gold's viewpoint. Cyan's edge previously had count $3$ and total action value $1$ from Cyan's viewpoint. What is its updated mean? Give an exact decimal."
     solution: "The backed-up score is $-0.5$ for Cyan, so the new total is $0.5$ and the new count is $4$. The mean is $0.125$."
     answer: 0.125
-    tolerance: { "abs": 0.000001 }
+    tolerance: { "abs": 0 }
   - id: "mcts-backup-terminal"
     type: "mc"
     dimension: "conceptual"
@@ -320,13 +320,13 @@ exercises:
     role: "basics"
     difficulty: 1
     est_minutes: 1
-    prompt: "AlphaZero is playing a test match with its learned network held fixed. What does it use to choose the move it plays when the search ends?"
-    solution: "In test matches, AlphaZero chooses a move with the largest root visit count."
+    prompt: "In one of AlphaZero's main test matches, its learned network is held fixed. What does it use to choose the move it plays when the search ends?"
+    solution: "In its main test matches, AlphaZero chose a move with the largest root visit count."
     options:
       - id: "a"
         text: "The largest visit count among the root moves."
         correct: true
-        feedback: "In a test match, AlphaZero picks a most-visited root move."
+        feedback: "In its main test matches, AlphaZero picked a most-visited root move."
       - id: "b"
         text: "The largest exploration bonus among the root moves."
         correct: false
@@ -364,10 +364,10 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: "A self-play search samples its next move in proportion to root visit counts. The root has two legal moves. Hold has ${{= h }}$ visits and Sprint has ${{= s }}$ visits. What is the probability it plays Sprint? Give a decimal to three places and round only at the end."
-    solution: "Divide Sprint's count by the total root count. Its probability is ${{= s / (h + s) }}$ before rounding."
-    answer_expr: "s / (h + s)"
+    solution: "Divide Sprint's count by the total root count. Its probability is ${{= round(s / (h + s), 3) }}$ after rounding."
+    answer_expr: "round(s / (h + s), 3)"
     params: { "h": { "min": 4, "max": 7 }, "s": { "min": 1, "max": 3 } }
-    tolerance: { "abs": 0.000501 }
+    tolerance: { "abs": 0 }
   - id: "mcts-play-code"
     type: "code_read"
     dimension: "implementation"
@@ -382,7 +382,7 @@ exercises:
       weights = [count ** (1 / temperature) for count in counts]
       print(weights[1] / sum(weights))
     answer: 0.9
-    tolerance: { "abs": 0.000001 }
+    tolerance: { "abs": 0 }
   - id: "mcts-play-temperature"
     type: "numeric"
     dimension: "math"
@@ -392,15 +392,15 @@ exercises:
     prompt: "A strategy game has three legal moves with root counts $4$, $2$ and $0$. The program uses the AlphaGo Zero count-based rule with temperature $\\tau=0.5$. What is the probability of playing the move with two visits? Give an exact decimal."
     solution: "Square all three counts and divide the target move's weight by their sum. Its share is $4/20=0.2$."
     answer: 0.2
-    tolerance: { "abs": 0.000001 }
+    tolerance: { "abs": 0 }
   - id: "mcts-play-greedy"
     type: "mc"
     dimension: "conceptual"
     role: "practice"
     difficulty: 3
     est_minutes: 2
-    prompt: "In a chess test match, AlphaZero plays with its learned network held fixed. Its search ends with most root visits for a pawn move, highest mean action value for a knight move, and highest network prior for a king move. Which move does it play?"
-    solution: "In a test match, AlphaZero uses the largest root visit count, which belongs to the pawn move."
+    prompt: "AlphaZero is playing one of its main chess test matches with its learned network held fixed. Its search ends with most root visits for a pawn move, highest mean action value for a knight move, and highest network prior for a king move. Which move does it play?"
+    solution: "In its main test matches, AlphaZero used the largest root visit count, which belongs to the pawn move."
     options:
       - id: "a"
         text: "The knight move, with the highest mean value."
@@ -413,7 +413,7 @@ exercises:
       - id: "c"
         text: "The pawn move, with the most visits."
         correct: true
-        feedback: "In a test match, AlphaZero plays a move with the largest root visit count."
+        feedback: "In its main test matches, AlphaZero played a move with the largest root visit count."
 
   - id: "mcts-explain-search"
     type: "explain"
@@ -421,9 +421,9 @@ exercises:
     role: "core"
     difficulty: 3
     est_minutes: 2
-    prompt: "In a few sentences, explain how AlphaZero chooses an edge during search, how it records the leaf score along the path, and how it picks the move to play in a test match with its network held fixed."
-    solution: "During search it follows an edge with the highest sum of mean action value and exploration bonus. It backs up the leaf score from the viewpoint of the mover at each selected edge and updates that edge's count, total and mean. In a test match it plays a move with the largest root visit count."
-    exemplar: "During search it follows an edge with the highest sum of mean action value and exploration bonus. It backs up the leaf score from the viewpoint of the mover at each selected edge and updates that edge's count, total and mean. In a test match it plays a move with the largest root visit count."
+    prompt: "In a few sentences, explain how AlphaZero chooses an edge during search, how it records the leaf score along the path, and how it picks the move to play in one of its main test matches with its network held fixed."
+    solution: "During search it follows an edge with the highest sum of mean action value and exploration bonus. It backs up the leaf score from the viewpoint of the mover at each selected edge and updates that edge's count, total and mean. In its main test matches it played a move with the largest root visit count."
+    exemplar: "During search it follows an edge with the highest sum of mean action value and exploration bonus. It backs up the leaf score from the viewpoint of the mover at each selected edge and updates that edge's count, total and mean. In its main test matches it played a move with the largest root visit count."
     rubric:
       - id: "selection"
         criterion: "State that edge selection maximizes the mean value plus an exploration bonus."
@@ -434,7 +434,7 @@ exercises:
         required: true
         weight: 1
       - id: "decision"
-        criterion: "State that AlphaZero plays a move with the largest root visit count in a test match."
+        criterion: "State that AlphaZero plays a move with the largest root visit count in its main test matches."
         required: true
         weight: 1
   - id: "mcts-review-unvisited-leaf"
@@ -488,7 +488,7 @@ exercises:
     prompt: "In a game tree, the total visits across all edges at a position is $9$. A legal move has count $2$ and prior probability $0.4$. The PUCT exploration constant is $2$. What is the bonus for that move? Give an exact decimal."
     solution: "Multiply $2$ by the prior and the square root of $9$, then divide by $3$. The bonus is $0.8$."
     answer: 0.8
-    tolerance: { "abs": 0.000001 }
+    tolerance: { "abs": 0 }
   - id: "mcts-review-share"
     type: "numeric"
     dimension: "math"
@@ -498,7 +498,7 @@ exercises:
     prompt: "In a board-game search, three legal moves finish with root counts of $2$, $5$ and $3$. If the program samples in proportion to visits, what is the probability of playing the first move? Give an exact decimal."
     solution: "The counts sum to $10$, so the first move gets probability $2/10$."
     answer: 0.2
-    tolerance: { "abs": 0.000001 }
+    tolerance: { "abs": 0 }
   - id: "mcts-review-terminal-code"
     type: "code_read"
     dimension: "implementation"
@@ -624,7 +624,7 @@ exercises:
     role: "recall"
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Which stored edge quantity comes from AlphaZero's network before the edge has any visits?"
+    prompt: "When AlphaZero first expands a position below the root, which edge quantity comes from the network before the edge has any visits?"
     solution: "The prior probability is the network's initial move probability."
     options:
       - id: "a"
@@ -650,7 +650,14 @@ exercises:
     solution: "The score is `q + c*p*sqrt(t)/(1+n)`."
     knowledge_point: "mcts-score-edges"
     answer: "q + c*p*sqrt(t)/(1+n)"
-    variables: { "q": [-1, 1], "p": [0.1, 0.9], "n": [0, 5], "t": [6, 16], "c": [0.1, 2] }
+    variables:
+      {
+        "q": [-1, 1],
+        "p": [0, 1],
+        "n": { "values": [1, 2, 3, 5, 6, 9] },
+        "t": { "values": [10, 12, 16, 19, 32] },
+        "c": [0.01, 4],
+      }
   - id: "mcts-recall-backup-say"
     type: "explain"
     dimension: "conceptual"
@@ -702,23 +709,23 @@ exercises:
     solution: "The new mean is `(w + x)/(n + 1)`."
     knowledge_point: "mcts-back-up"
     answer: "(w + x)/(n + 1)"
-    variables: { "n": [1, 8], "w": [-1, 1], "x": [-1, 1] }
+    variables: { "n": { "values": [2, 3, 5, 8, 13] }, "w": [-2, 2], "x": [-1, 1] }
   - id: "mcts-recall-play-say"
     type: "explain"
     dimension: "conceptual"
     role: "recall"
     difficulty: 1
     est_minutes: 1
-    prompt: "How can AlphaZero use root visit counts to try different moves in its training games? How does it choose a move in a test match with the network held fixed?"
-    solution: "It can sample a move using the root visit counts during training. In a test match it chooses a move with the largest root count."
-    exemplar: "It can sample a move using the root visit counts during training. In a test match it chooses a move with the largest root count."
+    prompt: "How can AlphaZero use root visit counts to try different moves in its training games? How did it choose a move in its main test matches with the network held fixed?"
+    solution: "It can sample a move using the root visit counts during training. In its main test matches it chose a move with the largest root count."
+    exemplar: "It can sample a move using the root visit counts during training. In its main test matches it chose a move with the largest root count."
     rubric:
       - id: "training"
         criterion: "Explain that AlphaZero can sample moves using the root visit counts during training."
         required: true
         weight: 1
       - id: "evaluation"
-        criterion: "State that AlphaZero chooses a move with the largest root visit count in test matches."
+        criterion: "State that AlphaZero chooses a move with the largest root visit count in its main test matches."
         required: true
         weight: 1
     knowledge_point: "mcts-play-move"
@@ -754,4 +761,9 @@ exercises:
     solution: "The probability is `n^(1/t)/(n^(1/t) + m^(1/t))`."
     knowledge_point: "mcts-play-move"
     answer: "n^(1/t)/(n^(1/t) + m^(1/t))"
-    variables: { "n": [2, 9], "m": [1, 8], "t": [0.5, 2] }
+    variables:
+      {
+        "n": { "values": [1, 2, 3, 5, 9, 16] },
+        "m": { "values": [1, 2, 3, 5, 8, 17] },
+        "t": [0.1, 3],
+      }

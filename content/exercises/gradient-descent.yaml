@@ -161,7 +161,7 @@ exercises:
     prompt: A weight is $w=4$, its loss slope is $\partial L/\partial w=6$, and the learning rate is $\eta=0.5$. What is $w$ after one gradient-descent step?
     answer: 1
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
       - answer: 7
         category: math_error
@@ -182,14 +182,14 @@ exercises:
         min: 1
         max: 3
         step: 0.5
-    answer_expr: a - 0.1 * 2 * a
+    answer_expr: round(0.8 * a, 2)
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
-      - answer_expr: a + 0.1 * 2 * a
+      - answer_expr: round(1.2 * a, 2)
         category: math_error
         feedback: That adds the gradient and climbs; subtract $0.1$ times the x-slope.
-      - answer_expr: a - 0.1 * a
+      - answer_expr: round(0.9 * a, 2)
         category: math_error
         feedback: The x-slope of $x^2$ is $2x$, not $x$.
     solution: The x-slope is $2x=2({{=a}})={{=2*a}}$. The new x-coordinate is ${{=a}}-0.1\times{{=2*a}}={{=a-0.2*a}}$.
@@ -204,7 +204,7 @@ exercises:
       $\eta=0.1$. What is the height $f$ at the new point? (It was $3$.)
     answer: 1.36
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
       - answer: 5.36
         category: math_error
@@ -224,7 +224,7 @@ exercises:
       - id: a
         text: "Nothing: subtracting $\\eta$ times zero leaves every parameter where it is."
         correct: true
-        feedback: With a zero gradient there is no downhill direction at this point, so the update is zero.
+        feedback: A zero gradient gives a zero update. The loss can still be lower at nearby points, such as on either side of the peak of $-w^2$.
       - id: b
         text: It takes the largest possible step, because the loss is flat.
         correct: false
@@ -284,7 +284,7 @@ exercises:
         text: Any rate below $1$ is always acceptable for every function.
         correct: false
         category: incorrect_reasoning
-        feedback: The safe range depends on how steep the function is; $0<\eta<1$ holds for $w^2$ only.
+        feedback: The safe range depends on the curve. For $4w^2$, for example, $w$ shrinks only when $0<\eta<0.25$.
       - id: c
         text: $w$ changes sign, which shows the step is at its best size.
         correct: false
@@ -308,14 +308,14 @@ exercises:
         min: 0.05
         max: 0.45
         step: 0.05
-    answer_expr: 5 - eta * 2 * 5
+    answer_expr: round(5 - eta * 2 * 5, 2)
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
-      - answer_expr: 5 - eta * 5
+      - answer_expr: round(5 - eta * 5, 2)
         category: math_error
         feedback: The slope of $w^2$ is $2w=10$ at $w=5$, not $5$.
-      - answer_expr: 5 + eta * 2 * 5
+      - answer_expr: round(5 + eta * 2 * 5, 2)
         category: math_error
         feedback: That adds the slope; the update subtracts it.
     solution: The slope at $w=5$ is $2\times5=10$. The new $w$ is $5-{{=eta}}\times10={{=5-10*eta}}$.
@@ -356,7 +356,7 @@ exercises:
         step: 1
     answer_expr: w0 * (1 - 2 * 0.75) * (1 - 2 * 0.75)
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
       - answer_expr: -0.5 * w0
         category: math_error
@@ -376,7 +376,7 @@ exercises:
       - id: a
         text: Reduce the learning rate and check whether the growth stops.
         correct: true
-        feedback: A loss that grows after each step is the sign of overshooting by more and more.
+        feedback: Repeatedly growing loss is consistent with steps that overshoot by more and more.
       - id: b
         text: Increase the learning rate because the first step improved.
         correct: false
@@ -387,7 +387,7 @@ exercises:
         correct: false
         category: incorrect_reasoning
         feedback: Crossing is harmless only while the loss shrinks; here it grows.
-    solution: The loss grows from the second step on, so the steps are overshooting by more each time. Try a smaller learning rate first.
+    solution: The loss grows from the second step on. Try a smaller learning rate first to test whether the steps are too large.
   - id: gdp-threshold
     dimension: math
     type: numeric
@@ -397,7 +397,7 @@ exercises:
     prompt: On the bowl $f(w)=4w^2$, the slope is $8w$. Starting away from $w=0$, gradient descent converges to $0$ only for positive learning rates below some limit. What is that limit?
     answer: 0.25
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
       - answer: 1
         category: incorrect_reasoning
@@ -458,7 +458,7 @@ exercises:
         text: The bias slope is always half the weight slope.
         correct: false
         category: incorrect_reasoning
-        feedback: That holds only when $x=2$; for $x=10$ the weight slope is ten times the bias slope.
+        feedback: For a nonzero error, the ratio depends on $x$. If $x=10$, the weight slope is ten times the bias slope.
       - id: d
         text: The learning rate $0.05$ is applied to the bias but not the weight.
         correct: false
@@ -505,7 +505,7 @@ exercises:
         step: 1
     answer_expr: 2 * (x + 1 - 10) * x
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
       - answer_expr: 2 * (x + 1 - 10)
         category: math_error
@@ -526,7 +526,7 @@ exercises:
       one gradient-descent step?
     answer: 1.1
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
       - answer: 2.9
         category: math_error
@@ -546,7 +546,7 @@ exercises:
       $(x,y)$ are $(1,3)$ and $(2,2)$. For mean squared error loss $L$, what is $\partial L/\partial w$?
     answer: -2
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
       - answer: -4
         category: math_error
@@ -668,6 +668,9 @@ exercises:
       - w - (lr * dw)
       - w - (dw * lr)
       - w + (-lr * dw)
+      - w + (-dw * lr)
+      - w + lr * (-dw)
+      - w + dw * (-lr)
       - (w - lr * dw)
       - (w - dw * lr)
     solution: Use `w - lr * dw` to move against the current slope; adding it would move uphill.
@@ -683,7 +686,7 @@ exercises:
       $w=2.4$ and bias $b=1.7$. What is $w$ after pass 4's update?
     answer: 2.5
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
       - answer: 2.3
         category: math_error
@@ -716,6 +719,12 @@ exercises:
       - 2 * (x * e)
       - (2 * e) * x
       - (2 * x) * e
+      - (e * x) * 2
+      - (x * e) * 2
+      - e * (2 * x)
+      - x * (2 * e)
+      - e * (x * 2)
+      - x * (e * 2)
       - (2 * e * x)
       - (2 * x * e)
     solution: "Use `2 * e * x`: twice the error, times the weight's input. The bias's slope is `2 * e`."
@@ -807,11 +816,11 @@ exercises:
     prompt: $L(w) = (w - 3)^2$, $w_0 = 3.5$, $\eta = 0.25$. What is $w_1$?
     answer: 3.25
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
       - answer: 3.75
         tolerance:
-          abs: 0.001
+          abs: 0
         category: incorrect_reasoning
         feedback: You stepped *up* the slope. The update subtracts $\eta L'(w)$.
     hints:
@@ -826,16 +835,16 @@ exercises:
     prompt: Data $(1, 2), (2, 4)$; model $\hat y = wx$; MSE; $\eta = 0.1$; $w_0 = 1$. What is $w_1$?
     answer: 1.5
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
       - answer: 0.5
         tolerance:
-          abs: 0.001
+          abs: 0
         category: incorrect_reasoning
         feedback: "Sign error: the gradient is negative, so $w$ should *increase*."
       - answer: 2
         tolerance:
-          abs: 0.001
+          abs: 0
         category: math_error
         feedback: "Check the $\\frac{2}{n}$ factor: here it is $2/2 = 1$, which gives a gradient of $-5$."
     hints:
@@ -851,16 +860,16 @@ exercises:
     prompt: One gradient-descent step on $L(w) = (w - 3)^2$ from $w_0 = 0$ with learning rate $\eta = 0.1$. What is $w_1$?
     answer: 0.6
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
       - answer: -0.6
         tolerance:
-          abs: 0.001
+          abs: 0
         category: incorrect_reasoning
         feedback: "The update subtracts the gradient: $w - \\eta L'(w)$, and $L'(0) = -6$."
       - answer: 0.3
         tolerance:
-          abs: 0.001
+          abs: 0
         category: math_error
         feedback: $L'(w) = 2(w-3)$, so the factor 2 matters.
     solution: $L'(0) = -6$, so $w_1 = 0 - 0.1\cdot(-6) = 0.6$.
@@ -875,11 +884,11 @@ exercises:
       What is this threshold?
     answer: 0.25
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
       - answer: 0.125
         tolerance:
-          abs: 0.001
+          abs: 0
         category: misunderstood_definition
         feedback: $1/(2a) = 0.125$ is where the iterates start to *oscillate*; they still converge until $1/a$.
     hints:
@@ -892,12 +901,12 @@ exercises:
     role: transfer
     difficulty: 3
     est_minutes: 3
-    prompt: A small neural network with several processing stages, called layers, is being trained. Its error goes 2.30 → 1.90 → 3.10 → 8.70 → 41.2, then the computer reports `nan`, its marker for a calculation that no longer produces a usable number. What is the most likely cause, and what is the first fix to try?
+    prompt: A small neural network with several processing stages, called layers, is being trained. Its training loss goes 2.30 → 1.90 → 3.10 → 8.70 → 41.2, then the computer reports `nan`, its marker for a calculation that no longer produces a usable number. What should you test first?
     options:
       - id: a
-        text: The learning rate is too high, so steps overshoot and grow; cut it, for example to a tenth
+        text: Reduce the learning rate, for example to a tenth, and check for growing overshoots.
         correct: true
-        feedback: An error that falls once and then grows faster and faster is overshooting that gets worse each step.
+        feedback: A loss that falls once and then grows faster and faster is consistent with growing overshoots.
       - id: b
         text: The learning rate is too low, so training has stalled; raise it, for example tenfold
         correct: false
@@ -912,8 +921,8 @@ exercises:
         text: One example has a huge error that grows each step; remove it and train again
         correct: false
         category: incorrect_reasoning
-        feedback: A single bad example can't make the error multiply step after step; that pattern comes from steps that are too large.
-    solution: Error that falls once and then grows rapidly indicates update steps that are too large, so reduce the learning rate first. Then rescale input measurements to similar numeric ranges so a large-valued feature does not dominate the slopes.
+        feedback: A large error on one example can contribute a large slope. From this pattern, first test whether a smaller step keeps the overall loss from growing.
+    solution: The loss pattern fits steps that are too large. Reduce the learning rate and check whether the growth stops.
   - id: gd-curve-slow
     dimension: transfer
     type: mc
@@ -1010,7 +1019,7 @@ exercises:
         weight: 2
         required: true
       - id: r3
-        criterion: Mention that on $f(w)=w^2$ each update multiplies $w$ by $1-2\eta$, so its distance grows when this multiplier is below $-1$ or above $1$.
+        criterion: Mention that on $f(w)=w^2$ each update multiplies $w$ by $1-2\eta$, so its distance grows when this multiplier is below $-1$, which happens for learning rates above $1$.
         weight: 1
     exemplar: A diverging run's plots can show rising loss and parameters crossing back and forth with growing distance from the bottom; I would describe whether my own plots show that pattern. Each update subtracts learning rate times the current gradient. On $f(w)=w^2$, the gradient is $2w$, so a step can cross the bottom and land farther away, where the next gradient and jump are larger. With $\eta=1.25$, each step multiplies $w$ by $1-2\eta=-1.5$, so the sign alternates while the distance grows.
   - id: lab-linreg-val-vs-train
@@ -1048,8 +1057,7 @@ exercises:
     difficulty: 2
     est_minutes: 4
     prompt:
-      A model predicts $\hat y=wx+b$ from input $x$ with weight $w$ and bias $b$. It trains with
-      mean squared error. Let $e$ be prediction minus true output. Explain how to calculate the weight
+      A model predicts $\hat y=wx+b$ from input $x$ with weight $w$ and bias $b$. It uses the mean squared error over all the training examples. Let $e$ be prediction minus true output. Explain how to calculate the weight
       slope, how to calculate the bias slope, and how to use them for one gradient-descent step.
     rubric:
       - id: r2
@@ -1121,7 +1129,7 @@ exercises:
         - 5
       eta:
         - 0.01
-        - 0.2
+        - 2
       g:
         - -8
         - 8
@@ -1179,9 +1187,7 @@ exercises:
       w:
         - -8
         - 8
-      eta:
-        - 0.05
-        - 0.95
+      eta: { values: [0.05, 0.5, 1, 1.5] }
     solution: The slope is $2w$, so the new weight is $w-2\eta w=(1-2\eta)w$.
   - id: gdp-recall-gradients-say
     dimension: conceptual
@@ -1237,7 +1243,7 @@ exercises:
         - -6
         - 6
       x:
-        - 1
+        - -4
         - 5
     solution: The weight slope is $\partial L/\partial w=2ex$.
   - id: gdp-recall-loop-say

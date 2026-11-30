@@ -33,7 +33,7 @@ exercises:
     dimension: conceptual
     difficulty: 1
     est_minutes: 1
-    prompt: "In the cache example, why does the planning target for building need the value of the cold state?"
+    prompt: "In the cache example, why does one planning target for building use the best action value from cold?"
     lesson_only: true
     options:
       - {
@@ -498,7 +498,7 @@ exercises:
     prompt: "An action has two possible outcomes. Its model assigns probability $p$ to the first and the remaining probability to the second. The first outcome has already been given target $x$ and the second target $y$. Write the action's average target using `p`, `x` and `y`. Type `*` for multiplication."
     knowledge_point: dyna-environment-model
     answer: "p*x+(1-p)*y"
-    variables: { p: [0, 1], x: [1, 9], y: [1, 9] }
+    variables: { p: [0, 1], x: [-10, 12], y: [-12, 10] }
     solution: "The second outcome has probability $1-p$. The two weighted targets add to $px+(1-p)y$."
   - id: dyna-loop-recall-say
     type: explain
@@ -555,7 +555,7 @@ exercises:
     prompt: "A Dyna-Q agent completes $n$ planning updates after a single real action. Write the total number of Q-table updates for that action as an expression in `n`."
     knowledge_point: dyna-real-and-simulated
     answer: "n+1"
-    variables: { n: [0, 12] }
+    variables: { n: { values: [0, 1, 2, 3, 5, 8, 12, 13, 25] } }
     solution: "The real action produces one direct update, and each planning update gives one more."
   - id: dyna-stale-recall-say
     type: explain

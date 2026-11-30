@@ -8,7 +8,7 @@ recap:
   - concept: vectors
     text: A vector keeps its components in order. Its length is the square root of the sum of squared components. Dividing a nonzero vector by its length gives a unit vector, a vector of length $1$.
   - concept: dot-product
-    text: The dot product multiplies matching components and adds them. It also equals the product of the vectors' lengths and the cosine of their angle, so it measures how much they point the same way.
+    text: The dot product multiplies matching components and adds them. For two nonzero vectors, it also equals the product of their lengths and the cosine of their angle, so it measures how much they point the same way.
 where_this_fits: |-
   ### What is a gradient?
 
@@ -36,7 +36,7 @@ knowledge_points:
 
       Imagine $f(x,y)=x^2+2y^2$ as the height above each point $(x,y)$. The lowest height is zero at $(0,0)$ because both terms are squares with positive coefficients. Moving away from the bottom makes at least one term bigger, which gives us a bowl.
 
-      A **contour map** shows the bowl from above. A ring joins points at the same height. Move the same distance from the bottom along each axis. Along $y$ you reach twice the height because $2y^2$ has the extra factor of $2$. So you reach any given height sooner along $y$, and the ring extends farther along $x$. In the worked example, we'll draw the ring through $P=(1.5,1)$ and show both slopes there.
+      A **contour map** shows the bowl from above. A ring joins points at the same height. Compare two walks of equal length from the bottom, one along each axis. Along $y$ you reach twice the height because $2y^2$ has the extra factor of $2$. So you reach a given ring sooner along $y$ than along $x$. In the worked example, we'll draw the ring through $P=(1.5,1)$ and show both slopes there.
     worked: |-
       Let's find the gradient of our bowl $f(x,y)=x^2+2y^2$ at $P=(1.5,1)$.
 
@@ -52,7 +52,7 @@ knowledge_points:
       The ring in the map passes through $P$ at height $4.25$. The grey arrows start at $P$ to show where we measured the slopes. Read their lengths on the same slope scale: the horizontal arrow is $3$ units long and the vertical arrow is $4$. The blue gradient combines them into one arrow with both components.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 350" aria-label="The ring joins points at height 4.25. At P, each grey arrow shows the slope along its axis: 3 along x and 4 along y. The blue gradient combines those slopes into (3,4)."><defs><marker id="gr1b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3b82f6"/></marker><marker id="gr1m" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#737373"/></marker></defs><g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717"><path d="M60 255 H590 M220 330 V25" stroke="#737373"/><ellipse cx="220" cy="255" rx="134" ry="94.75" fill="#171717" fill-opacity="0" stroke="#d4d4d4"/><path d="M317.5 190 L395.5 190" stroke="#737373" stroke-width="2.5" marker-end="url(#gr1m)"/><path d="M317.5 190 L317.5 86" stroke="#737373" stroke-width="2.5" marker-end="url(#gr1m)"/><path d="M317.5 190 L395.5 86" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#gr1b)"/><circle cx="317.5" cy="190" r="4" fill="#171717"/><text x="325" y="215" fill="#737373">P = (1.5,1)</text><text x="405" y="195" fill="#737373">x slope: 3</text><text x="245" y="115" fill="#737373">y slope: 4</text><text x="405" y="75" fill="#3b82f6">gradient (3,4)</text><text x="85" y="290" fill="#737373">ring: height 4.25</text><text x="65" y="315" fill="#737373">grey arrow lengths show slopes</text><text x="595" y="260">x</text><text x="225" y="22">y</text></g></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 350" aria-label="The ring joins points at height 4.25. From P at (1.5, 1), a grey arrow points along x with length 3 and another points along y with length 4. These lengths show the two slopes. The blue arrow combines them into the gradient (3, 4)."><defs><marker id="gr1b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3b82f6"/></marker><marker id="gr1m" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#737373"/></marker></defs><g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717"><path d="M60 255 H590 M220 330 V25" stroke="#737373"/><ellipse cx="220" cy="255" rx="134" ry="94.75" fill="#171717" fill-opacity="0" stroke="#d4d4d4"/><path d="M317.5 190 L395.5 190" stroke="#737373" stroke-width="2.5" marker-end="url(#gr1m)"/><path d="M317.5 190 L317.5 86" stroke="#737373" stroke-width="2.5" marker-end="url(#gr1m)"/><path d="M317.5 190 L395.5 86" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#gr1b)"/><circle cx="317.5" cy="190" r="4" fill="#171717"/><text x="325" y="215" fill="#737373">P = (1.5,1)</text><text x="405" y="195" fill="#737373">x slope: 3</text><text x="245" y="115" fill="#737373">y slope: 4</text><text x="405" y="75" fill="#3b82f6">gradient (3,4)</text><text x="85" y="290" fill="#737373">ring: height 4.25</text><text x="65" y="315" fill="#737373">grey arrow lengths show slopes</text><text x="595" y="260">x</text><text x="225" y="22">y</text></g></svg>
       ```
 
       Where we measure matters. On the $x$ axis at $(1.5,0)$, only the $x$ slope is nonzero, so the gradient is $(3,0)$. At the bottom, both slopes are zero and the gradient is $(0,0)$.
@@ -73,11 +73,11 @@ knowledge_points:
     tldr: |
       - A chosen direction can change several inputs together.
       - The dot product multiplies each input's slope by how much that input changes in one unit of travel, then adds the results.
-      - The total is the slope in that direction.
+      - On a smooth surface, the total is the slope in that direction.
     explain: |-
       ### Walk along x first
 
-      The **directional derivative** is the slope at a point in a chosen direction, measured per unit distance. At $P$, the gradient $(3,4)$ gives slope $3$ along $x$. What if we want to walk in a direction that changes both inputs?
+      The **directional derivative** is the slope at a point in a chosen direction, measured per unit distance. On the bowl $f(x,y)=x^2+2y^2$, the gradient at $P=(1.5,1)$ is $(3,4)$, so the slope along $x$ is $3$. What if we want to walk in a direction that changes both inputs?
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 350" aria-label="At P=(1.5,1), the blue arrow represents the gradient (3,4). The orange arrow points along the unit direction u=(1,0). The dashed blue arrow shows the horizontal component 3, so the slope along x is 3."><defs><marker id="gr2b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3b82f6"/></marker><marker id="gr2a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#f59e0b"/></marker></defs><g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717"><path d="M60 255 H590 M220 330 V25" stroke="#737373"/><ellipse cx="220" cy="255" rx="134" ry="94.75" fill="#171717" fill-opacity="0" stroke="#d4d4d4"/><path d="M317.5 190 L395.5 86" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#gr2b)"/><path d="M317.5 190 L395.5 190" stroke="#3b82f6" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#gr2b)"/><path d="M317.5 190 L343.5 190" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#gr2a)"/><circle cx="317.5" cy="190" r="4" fill="#171717"/><text x="325" y="215" fill="#737373">P</text><text x="405" y="85" fill="#3b82f6">gradient (3,4)</text><text x="410" y="185" fill="#3b82f6">component along x: 3</text><text x="320" y="242" fill="#f59e0b">u = (1,0)</text><text x="75" y="290" fill="#737373">ring: height 4.25</text><text x="595" y="260">x</text><text x="225" y="22">y</text></g></svg>
@@ -85,9 +85,9 @@ knowledge_points:
 
       ### Find the slope from a short walk
 
-      We walk on the map of input pairs $(x,y)$. A unit vector $\mathbf u=(u_x,u_y)$ gives the changes in $x$ and $y$ for one unit of travel. If we walk $0.1$ along $(1,0)$, then $x$ increases by $0.1$ and $y$ stays fixed.
+      A unit vector $\mathbf u=(u_x,u_y)$ gives the changes in $x$ and $y$ for one unit of travel. A walk of $0.1$ along $(1,0)$ increases only $x$.
 
-      For any distance $h$, the changes are $\Delta x=hu_x$ and $\Delta y=hu_y$. The step is the pair $\delta=(\Delta x,\Delta y)=h\mathbf u$. The height change $\Delta f$ is new height minus old height.
+      Write $\Delta$ for “change in.” For a walk of length $h$, the changes are $\Delta x=hu_x$ and $\Delta y=hu_y$. The step is the pair $\delta=(\Delta x,\Delta y)=h\mathbf u$. The height change $\Delta f$ is new height minus old height.
 
       $$\begin{aligned}
       \Delta f&=(1.5+\Delta x)^2+2(1+\Delta y)^2-4.25\\
@@ -95,17 +95,17 @@ knowledge_points:
       &=3hu_x+4hu_y+h^2(u_x^2+2u_y^2).
       \end{aligned}$$
 
-      We expand the squares, cancel the old height, and substitute the input changes. Dividing by the distance gives the average slope.
+      After expanding the squares and cancelling the old height, divide by the distance to find the average slope.
 
       $$\frac{\Delta f}{h}=3u_x+4u_y+h(u_x^2+2u_y^2).$$
 
-      As $h$ approaches zero, the last term vanishes. The slope $D_{\mathbf u}f(P)$ is then $3u_x+4u_y$, the dot product of the gradient $(3,4)$ and the direction $\mathbf u$.
+      As we shorten the walk, the last term approaches zero. The slope $D_{\mathbf u}f(P)$ is then $3u_x+4u_y$, the dot product of the gradient $(3,4)$ and the direction $\mathbf u$.
 
       $$D_{\mathbf u}f(P)=\nabla f(P)\cdot\mathbf u.$$
 
       ### See how the slope changes with direction
 
-      Let's see how the slope changes as we turn. Dividing the gradient by its length $5$ gives the unit vector $(0.6,0.8)$. The vector $(0.8,-0.6)$ has the same length, and its dot product with the gradient is zero, so it's perpendicular.
+      Let's see how the slope changes as we turn. Dividing the gradient by its length $5$ gives the unit vector $(0.6,0.8)$. The vector $(0.8,-0.6)$ also has length $1$, and its dot product with the gradient is zero, so it's perpendicular.
 
       | Unit direction | Slope |
       | --- | --- |
@@ -119,7 +119,7 @@ knowledge_points:
 
       $$\Delta f\approx hD_{\mathbf u}f(P)=\nabla f(P)\cdot\delta.$$
 
-      We read $\approx$ as “is approximately equal to.” This **first-order estimate** doubles if we double the step. At a **differentiable** point, the estimate's error divided by the step length approaches zero as the step shrinks, even if its direction changes. At such points the dot-product rule applies in every direction.
+      This **first-order estimate** doubles if we double the step. At a **differentiable** point, the error in this estimate shrinks faster than the step length, even if we vary the direction. That property is what makes the dot-product rule work in every direction.
 
       Be careful with the perpendicular walk in the table. Its slope starts at zero, but the squared term in the exact height change makes the bowl rise as we continue straight.
     worked: |-
@@ -157,13 +157,13 @@ knowledge_points:
       - We compare directions using moves of equal length.
       - At a differentiable point with a nonzero gradient, the slope is largest along the gradient and smallest in the opposite direction.
       - At a differentiable point with zero gradient, the starting slope is zero in every direction.
-      - When the gradient is nonzero, heading opposite to it gives the steepest way down from here.
+      - Following the steepest direction and aiming straight for the bottom can give different paths.
     explain: |-
       ### Compare walks of equal length
 
-      The **steepest-descent direction** is the one with the most negative slope at a point. Let's see which unit direction gives that slope.
+      When there are directions that lead downhill, the **steepest-descent direction** is the one with the most negative starting slope. Let's see which unit direction gives that slope.
 
-      At $P$, the blue arrow points along the gradient $(3,4)$. The orange arrows point opposite and perpendicular to it. The dashed red arrow points to the bottom.
+      At $P=(1.5,1)$ on the bowl $f(x,y)=x^2+2y^2$, the blue arrow points along the gradient $(3,4)$. The orange arrows point opposite and perpendicular to it. The dashed red arrow points to the bottom.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 350" aria-label="The ring joins points at height 4.25 and passes through P=(1.5,1). Three arrows of length one point along the gradient, opposite it and perpendicular to it. The blue uphill direction has slope 5, and the orange downhill and perpendicular directions have slopes minus 5 and zero. The dashed red arrow points directly to the bottom at (0,0), allowing comparison with the orange downhill arrow."><defs><marker id="gr3b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3b82f6"/></marker><marker id="gr3a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#f59e0b"/></marker><marker id="gr3r" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#ef4444"/></marker></defs><g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717"><path d="M60 255 H590 M220 330 V25" stroke="#737373"/><ellipse cx="220" cy="255" rx="134" ry="94.75" fill="#171717" fill-opacity="0" stroke="#d4d4d4"/><path d="M317.5 190 L356.5 138" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#gr3b)"/><path d="M317.5 190 L278.5 242" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#gr3a)"/><path d="M317.5 190 L369.5 229" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#gr3a)"/><path d="M317.5 190 L220 255" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#gr3r)"/><circle cx="317.5" cy="190" r="4" fill="#171717"/><text x="370" y="125" fill="#3b82f6">uphill: slope 5</text><text x="370" y="255" fill="#f59e0b">perpendicular: slope 0</text><text x="240" y="285" fill="#f59e0b">downhill: slope -5</text><text x="80" y="320" fill="#ef4444">red: to bottom (0,0)</text><text x="325" y="185" fill="#737373">P</text><text x="75" y="85" fill="#737373">ring: height 4.25</text><text x="595" y="260">x</text><text x="225" y="22">y</text></g></svg>
@@ -211,7 +211,7 @@ knowledge_points:
       4. **Compare the slopes.** The cosine is $1$ along the gradient, $-1$ opposite and $0$ perpendicular.
          $$\begin{aligned}5\cos0^\circ&=5 &&\text{along the gradient}\\5\cos180^\circ&=-5 &&\text{opposite the gradient}\\5\cos90^\circ&=0 &&\text{perpendicular to it}\end{aligned}$$
 
-      For each unit of distance, the starting slope is lowest when we head opposite the gradient.
+      The slope per unit distance is lowest when we start out opposite the gradient.
     problems:
       - grad-steepest-descent-basics
       - gradp-steepest-self-explain

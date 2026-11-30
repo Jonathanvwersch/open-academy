@@ -22,7 +22,7 @@ knowledge_points:
 
       **Post-training quantisation (PTQ)** converts a trained model to a lower-precision format without another training run. One approach rounds each weight to the nearest value on the grid. Calibration-based PTQ runs sample inputs called **calibration examples** through the model. For instance, we can measure how large activations get. If they reach twice as far from zero, doubling the scale lets the same codes cover that range, but the gaps between grid points double too.
 
-      Rounding errors can add up in a layer when several products shift in the same direction. **GPTQ** is a weight-only PTQ method for GPT (generative pre-trained transformer) models. It tries to keep the sum of squared output differences small across calibration inputs. It rounds weights one column at a time, keeping those choices and adjusting weights in later columns to offset the change in output.
+      Layer outputs add products of weights and inputs, so rounding errors can build up when several products shift in the same direction. **GPTQ** is a weight-only PTQ method for GPT (generative pre-trained transformer) models. It tries to keep the sum of squared output differences small across calibration inputs. It rounds weights one column at a time, keeping those choices and adjusting weights in later columns to offset the change in output. [GPTQ paper](https://arxiv.org/abs/2210.17323)
 
       ### Training with rounding
 
@@ -83,7 +83,7 @@ knowledge_points:
 
       ### Choosing the spacing
 
-      Signed INT4 can store negatives. It has $2^4=16$ codes, from $-8$ to $7$. We leave out $-8$ so the grid is **symmetric** around zero. Every positive grid point has a negative partner, so changing a weight's sign leaves its rounding error unchanged in magnitude. For a group whose largest absolute weight is $M>0$, the scale is
+      For this example we use signed INT4, a four-bit integer format that can store negatives. It has $2^4=16$ codes, from $-8$ to $7$. We leave out $-8$ so the grid is **symmetric** around zero. Every positive grid point has a negative partner, so changing a weight's sign leaves its rounding error unchanged in magnitude. For a group whose largest absolute weight is $M>0$, the scale is
 
       $$s=M/7.$$
 
@@ -107,7 +107,7 @@ knowledge_points:
 
       ### What extra scales cost
 
-      Four INT4 codes take two bytes. With two-byte scales, splitting those four weights into two groups doubles the scale storage from two bytes to four. Models use bigger groups to spread that cost: the GPTQ paper tested groups of 128 and 1,024 weights, for example. Compare group sizes by checking total bytes and testing the model's answers.
+      Four INT4 codes take two bytes. With two-byte scales, splitting those four weights into two groups doubles the scale storage from two bytes to four. Models use bigger groups to spread that cost: the GPTQ paper tested groups of 128 and 1,024 weights, using a different grid that could extend farther on one side of zero. Compare group sizes by checking total bytes and testing the model's answers.
     worked: |
       Let's encode the row $(7,2,1.75,0.25)$ using one scale for the row and then one scale per pair.
 
@@ -162,9 +162,9 @@ knowledge_points:
 
       ### Split the products by feature
 
-      The authors of **LLM.int8()**, a method that quantises weights and activations after training, found that outliers recur in a few feature columns across tokens. Their method splits the products into two **paths**: most use INT8, and the rest use FP16. This is a **mixed-precision decomposition**: calculate each part at its own precision, then combine the results.
+      The authors of **LLM.int8()**, a method that quantises weights and activations after training, found that outliers recur in a few feature columns across tokens. Their method splits the products into two **paths**. Most use eight-bit integer codes (INT8), and the products involving those unusual features use 16-bit floating point (FP16). This is a **mixed-precision decomposition**. Each part uses its own precision, and we add the results.
 
-      Choose a magnitude cutoff. LLM.int8() marks a feature if any value in its activation column is farther from zero than that cutoff. Use one input feature per weight row and one output per weight column. The FP16 path takes each marked activation column and its matching weight row. On the INT8 path, use a separate scale for each remaining activation row and each remaining weight column.
+      Choose a magnitude cutoff. LLM.int8() marks a feature if any value in its activation column is farther from zero than that cutoff. Each layer output uses one column of weights, with one weight per input feature. That means the weights for one feature form a row across all outputs. The FP16 path takes each marked activation column and its matching weight row. On the INT8 path, use a separate scale for each remaining activation row and each remaining weight column.
 
       Suppose the integer products for one token and output sum to $p$. Each activation code needs its row scale $s$, and each weight code needs its column scale $t$. Every product therefore picks up both factors. Rescale the sum as shown below, then add the FP16 result.
 
@@ -187,7 +187,7 @@ knowledge_points:
 
       ### Where the split helps
 
-      A lower cutoff can send more features to FP16, which needs twice as many bits per value as INT8. A higher cutoff can leave large values on the INT8 path, where they widen the grid. The paper used $6$ as its cutoff. In the example below, we use $100$ to separate our two values.
+      A lower cutoff can send more features to FP16, which needs twice as many bits per value as INT8. A higher cutoff can leave large values on the INT8 path, where they widen the grid. The paper used $6$ as its cutoff. Here we use $100$ to separate our two values. [LLM.int8() paper](https://arxiv.org/abs/2208.07339)
     worked: |
       Let's compare one shared activation scale with a split for the input $(1270,4)$ and weights $(2,1)$ using a cutoff of $100$. Before rounding anything, the layer gives $2\cdot1270+1\cdot4=2544$. To isolate the error from sharing the activation scale, first round only the activations and leave the weights unchanged.
 
@@ -203,7 +203,7 @@ knowledge_points:
       4. **Add the two results.** In this example the sum matches the original output. Each INT8 group has just one value, so that value lands exactly on its grid. With more values, rounding can still change the result.
          $$2540+4=2544.$$
 
-      The Python function below checks one activation column at a time. Python's `any()` returns true as soon as one row has a value whose magnitude exceeds the cutoff in that column. Here we only have one input row.
+      The Python function below checks one activation column at a time. Python's `any()` returns true as soon as one row has a value whose magnitude exceeds the cutoff in that column. Here we have one input row, so the function returns `[0]`, the index of the first column.
 
       ```python
       def outlier_columns(rows, cutoff):

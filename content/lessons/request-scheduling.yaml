@@ -26,9 +26,9 @@ knowledge_points:
 
       **Admission** is the decision to add a waiting request to the group the model processes together. That group is the **running batch**. The **scheduler** is the part of the server that chooses which requests run in each step. With continuous batching, it can add requests between steps.
 
-      A request waits in the **queue**, the list of requests that have yet to start. For now, the server processes a new prompt in one step. Later we'll split that work to see what happens to users' waits.
+      A request that has yet to start waits in the **queue**. For now, the server processes a new prompt in one step, and cache space is the only admission limit. Later we'll split the prompt to see what happens to users' waits.
 
-      Follow three users' chat requests, A, B and C, on one server. Its **block pool** has six KV cache blocks, each holding four tokens' keys and values. The requests have their own blocks, so we can add their counts directly. A has eight cached tokens filling two blocks. B has cached its nine-token prompt in three blocks and just sent its first reply token. C is waiting with a five-token prompt, so it needs two blocks.
+      Follow three users' chat requests, A, B and C, on one server. Its **block pool** has six KV cache blocks, each holding four tokens' keys and values. The requests have their own blocks, so we can add their counts directly. A has eight cached tokens filling two blocks. B has cached its nine-token prompt in three blocks and just sent its first reply token. The first reply token will enter the cache when the model processes it to produce the second. C is waiting with a five-token prompt, so it needs two blocks.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 124" aria-label="Six cache blocks, each holding four tokens. A fills two blocks; B fills two blocks and uses one slot of its third block. One block is free. C needs two blocks, so there is one too few.">
@@ -55,7 +55,7 @@ knowledge_points:
 
       ### Why allocate just the prompt?
 
-      The 2023 paper [*Efficient Memory Management for Large Language Model Serving with PagedAttention*](https://arxiv.org/abs/2309.06180) introduces vLLM, a system that serves language models. A server can cap how many tokens it generates per reply. If it reserves space up to that cap at the start, blocks can sit idle while other requests wait. vLLM allocates blocks for the prompt and adds more as the reply grows. That leaves room for more prompts, but a reply may need a new block when the pool is full.
+      The 2023 paper [*Efficient Memory Management for Large Language Model Serving with PagedAttention*](https://arxiv.org/abs/2309.06180) introduces vLLM, a system that serves language models. A server can cap how many tokens it generates per reply. If it reserves space up to that cap at the start, blocks can sit idle while other requests wait. That version of vLLM allocates blocks for the prompt and adds more as the reply grows. That leaves room for more prompts, but a reply may need a new block when the pool is full.
     worked: |
       Let's decide whether the five-token prompt C can start in the six-block pool.
 
@@ -99,20 +99,20 @@ knowledge_points:
     explain: |
       ### Which reply keeps going?
 
-      **Preemption** is the decision to take an unfinished request out of the running batch temporarily so another request can run. In this example, pausing a reply frees its KV cache blocks. The scheduler in the 2023 vLLM paper gives priority to earlier arrivals. When an earlier request needs space, the scheduler pauses the running request that arrived last.
+      **Preemption** is the decision to take an unfinished request out of the running batch temporarily so another request can run. In this example, pausing a reply frees its KV cache blocks. The scheduler in the 2023 vLLM paper gives priority to earlier arrivals. When an earlier request needs space, the scheduler pauses the running request that arrived last. This toy scheduler can admit a new request once an older paused request has secured its blocks. The paper's swap policy waits for preempted replies to finish first.
 
       ### How does a paused reply resume?
 
       With **swapping**, the server saves the cache in CPU memory, the server's regular memory separate from the GPU's own memory. The server copies it back to GPU memory before the reply resumes. With **recomputation**, the server discards the cache and rebuilds it by processing the request's prompt followed by the reply tokens already generated.
 
-      The vLLM paper compares the cost of copying the cache out and back with the cost of rebuilding it. If the copies take 3 ms each and rebuilding takes 10 ms, swapping is faster if CPU memory has room for the saved cache.
+      The vLLM paper compares the cost of copying the cache out and back with the cost of rebuilding it. A recomputation pass over the prompt and the emitted reply can also recover the scores for the next token. If the copies take 3 ms each and rebuilding takes 10 ms, swapping is faster if CPU memory has room for the saved cache.
 
       ### Follow the six blocks
 
-      A arrived first, then B, then C. Suppose the scheduler limits the next step to one reply to keep the step short. It gives A the turn and A takes the last free block. A and B now have nine cached tokens each. They advance together until both have 12 cached tokens filling three blocks. When both need a fourth, the scheduler pauses B and gives A one of the freed blocks.
+      In the same six-block pool, A has eight cached tokens and B has nine. A arrived first, then B, then C, which is still waiting. Suppose the scheduler gives only A the next step to keep it short. A takes the last free block, so both replies now have nine cached tokens. The scheduler runs both replies together after that step, until each fills three blocks with 12 cached tokens. When both need a fourth block, the scheduler pauses B and gives A one of the freed blocks.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 322" aria-label="A starts with eight cached tokens and B has nine. A advances alone and takes the free block, so both have nine cached tokens. After they run together both have twelve cached tokens filling three blocks each. B pauses when both need a fourth block. A takes one of the released blocks, leaving two free. C is still waiting.">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 322" aria-label="Each colored block belongs to the request named on it. A starts with eight cached tokens and B has nine. A advances alone and takes the free block, so both have nine cached tokens. After they run together both have twelve cached tokens filling three blocks each. B pauses when both need a fourth block. A takes one of the released blocks, leaving two free. C is still waiting.">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" fill="#171717">
       <text x="24" y="21">One block is free. C is waiting.</text>
       <path d="M24 32h46v30H24z M77 32h46v30H77z" fill="#3b82f6"/>
@@ -131,7 +131,7 @@ knowledge_points:
       <path d="M24 245h46v30H24z M77 245h46v30H77z M130 245h46v30H130z M289 245h46v30H289z" fill="#3b82f6"/>
       <path d="M183 245h46v30H183z M236 245h46v30H236z" fill="#d4d4d4"/>
       <g text-anchor="middle"><text x="47" y="265">A</text><text x="100" y="265">A</text><text x="153" y="265">A</text><text x="206" y="265">free</text><text x="259" y="265">free</text><text x="312" y="265">A</text></g>
-      <text x="24" y="304">B is paused. C is still waiting.</text>
+      <text x="24" y="304">Colors show who holds each block.</text>
       </g>
       </svg>
       ```
@@ -144,7 +144,7 @@ knowledge_points:
 
       1. **Check whether B can resume now.** The two free blocks can't hold B's three-block cache. C would fit, but this scheduler keeps the blocks available for B because B arrived first. Letting C start could extend B's pause if C grows into space B will need.
       2. **Recheck when A finishes.** Suppose A finishes without a fifth block. All six blocks are now free.
-      3. **Check B and C in arrival order.** Give B three blocks to recover its cache and one to grow. C can start with the remaining two.
+      3. **Check B and C in arrival order.** If B restores its saved cache, it needs three blocks for the saved tokens and one more for its next decode input. C can start with the remaining two.
          $$6-4=2\ \text{free blocks for C}$$
 
     problems:
@@ -170,13 +170,13 @@ knowledge_points:
       - **Time to first token (TTFT):** at most 200 ms from sending the request to seeing its first output token, including any wait for cache space.
       - **Average inter-token latency (ITL):** at most 40 ms on average between consecutive output tokens.
 
-      For these examples, measure only requests whose replies have at least two tokens. A one-token reply has no gap and would add to neither count. **SLO attainment** is the fraction of measured requests that meet both limits. If $m$ pass both and $n$ are measured, the fraction is:
+      For these examples, measure only requests whose replies have at least two tokens. A reply without a token gap is outside this measure. **SLO attainment** is the fraction of measured requests that meet both limits. If $m$ pass both and $n$ are measured, the fraction is:
 
       $$\text{attainment}=\frac{m}{n}$$
 
       ### See how a pause affects the result
 
-      Return to B's nine-token prompt. Suppose B's five-token reply starts in 150 ms and normally has four 30 ms gaps. B has sent four tokens when the pause begins. Say it takes 42 ms from the pause until A frees its blocks, including the time spent saving B's cache. Copying B's cache back takes 3 ms more. The extra 45 ms stretches the last gap to 75 ms:
+      Take B's chat with a nine-token prompt. The five-token reply starts after 150 ms and would normally have four 30 ms gaps. B has sent four tokens when the server pauses it to free cache space for another chat. Suppose it takes 42 ms to save B's cache and wait until the other chat frees its blocks. Copying B's cache back takes 3 ms more. The extra 45 ms stretches the last gap to 75 ms:
 
       $$\frac{30+30+30+75}{4}=41.25\text{ ms}$$
 

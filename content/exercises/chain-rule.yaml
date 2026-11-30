@@ -8,7 +8,7 @@ exercises:
     est_minutes: 2
     prompt: 'For $f(x,y)=(x+2y)^4$, find $\partial f/\partial y$ at $(1,0)$.'
     answer: 8
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     hints: ["Track how the inner expression changes when y changes."]
     solution: "The outer derivative is $4(x+2y)^3$ and the inner partial is $2$. Their product at $(1,0)$ is $8$."
   - id: cr-rates-multiply-basics
@@ -147,13 +147,13 @@ exercises:
     prompt: >-
       A unit applies a differentiable activation $g$ to its score $wx+b$, where $w$ is the weight, $x$ the input and $b$ the bias. Its output is $s=g(wx+b)$, with $g'(0)=0.25$. At $w=0$, $b=0$ and $x=4$, what is $\partial s/\partial w$?
     answer: 1
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 0.25,
-          tolerance: { abs: 0.001 },
+          tolerance: { abs: 0 },
           category: math_error,
-          feedback: "That is just the outer rate $g'(0)$. You still need the inner derivative $\\partial z/\\partial w = x = 4$.",
+          feedback: "That is just the outer rate $g'(0)$. You still need the derivative of the score $wx+b$ with respect to $w$, which is $x=4$.",
         }
     hints:
       [
@@ -218,7 +218,7 @@ exercises:
       - id: b
         text: "Multiplying always gives a bigger number than adding."
         correct: false
-        feedback: "Not true for rates below $1$, such as $0.08$; the reason is how the steps pass the change along."
+        feedback: "$1.5$ times $0.08$ gives $0.12$, and their sum is $1.58$. We multiply because each step scales the change passed to it."
       - id: c
         text: "The three numbers have the same units, so they can be multiplied."
         correct: false
@@ -238,10 +238,10 @@ exercises:
     prompt: >-
       An input $x$ affects an intermediate value $u$, which in turn affects the output $y$. The rates are $du/dx=4$ and $dy/du=5$. Find $dy/dx$.
     answer: 20
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 9
-        tolerance: { abs: 0.001 }
+        tolerance: { abs: 0 }
         category: misunderstood_definition
         feedback: "You added the rates. Along a chain they multiply."
     hints: ["Multiply the two rates."]
@@ -253,17 +253,17 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: "A car drives at {{=v}} km per hour and uses {{=r}} litres of fuel per km. Fuel costs {{=p}} pounds per litre. How many pounds per hour does the fuel cost?"
-    answer_expr: "p * r * v"
+    answer_expr: "round(p * r * v, 3)"
     params:
       v: { min: 40, max: 100, step: 10 }
       r: { min: 0.05, max: 0.12, step: 0.01 }
       p: { min: 1.2, max: 1.8, step: 0.1 }
-    tolerance: { abs: 0.01 }
+    tolerance: { abs: 0 }
     common_wrong:
-      - answer_expr: "p + r + v"
+      - answer_expr: "round(p + r + v, 3)"
         category: misunderstood_definition
         feedback: "Rates along a chain multiply, they do not add."
-      - answer_expr: "r * v"
+      - answer_expr: "round(r * v, 3)"
         category: math_error
         feedback: "That is litres per hour. Multiply by the price per litre to get pounds per hour."
     hints: ["Chain: hours to km, km to litres, litres to pounds."]
@@ -276,14 +276,14 @@ exercises:
     est_minutes: 2
     prompt: "A pipeline processes $3$ files per second. Each file adds $0.2$ megabytes of input. Near the current workload, each additional input megabyte adds $0.5$ megabytes of output. At what rate is the output growing, in megabytes per second?"
     answer: 0.3
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 3.7
-        tolerance: { abs: 0.001 }
+        tolerance: { abs: 0 }
         category: misunderstood_definition
         feedback: "You added the rates. Each step scales what the previous step passes on, so multiply."
       - answer: 0.6
-        tolerance: { abs: 0.001 }
+        tolerance: { abs: 0 }
         category: math_error
         feedback: 'That is the input rate, $0.2\times3$ megabytes per second. Multiply by the output rate per input megabyte, $0.5$.'
     hints:
@@ -342,7 +342,7 @@ exercises:
       a: { min: 2, max: 4, step: 1 }
       b: { min: 1, max: 5, step: 1 }
       c: { min: 1, max: 3, step: 1 }
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: "2 * (a * c + b)"
         category: misunderstood_definition
@@ -382,14 +382,14 @@ exercises:
     est_minutes: 3
     prompt: 'A graphics editor places a cursor at pixel coordinates $(x,3)$, where $x$ is its horizontal coordinate. Its distance to the origin is $r=\sqrt{x^2+9}$. Find $dr/dx$ at $x=4$.'
     answer: 0.8
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 0.1
-        tolerance: { abs: 0.001 }
+        tolerance: { abs: 0 }
         category: misunderstood_definition
         feedback: 'That is only the outer rate $\frac{1}{2\sqrt{u}}$ at $u=25$. Multiply by the inner rate $2x=8$.'
       - answer: 8
-        tolerance: { abs: 0.001 }
+        tolerance: { abs: 0 }
         category: misunderstood_definition
         feedback: 'That is only the inner rate. Multiply by the outer rate $\frac{1}{2\sqrt{25}}=0.1$.'
     hints:
@@ -433,18 +433,18 @@ exercises:
     est_minutes: 1
     prompt: 'The output $f$ depends on $u$ and $v$, which both depend on $x$. You know $\frac{\partial f}{\partial u}=3$, $\frac{du}{dx}=2$, $\frac{\partial f}{\partial v}=5$ and $\frac{dv}{dx}=4$. Find $\frac{df}{dx}$.'
     answer: 26
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 6
-        tolerance: { abs: 0.001 }
+        tolerance: { abs: 0 }
         category: misunderstood_definition
         feedback: 'That is only the route through $u$. Add the route through $v$, $5\times4$.'
       - answer: 120
-        tolerance: { abs: 0.001 }
+        tolerance: { abs: 0 }
         category: misunderstood_definition
         feedback: "The two routes are separate paths, so add their products instead of multiplying everything."
       - answer: 14
-        tolerance: { abs: 0.001 }
+        tolerance: { abs: 0 }
         category: misunderstood_definition
         feedback: "Within each route the rates multiply; only the route totals are added."
     hints: ['Route through $u$: $3\times2$. Route through $v$: $5\times4$.']
@@ -461,7 +461,7 @@ exercises:
       a: { min: 1, max: 4, step: 1 }
       b: { min: 1, max: 5, step: 1 }
       c: { min: 1, max: 3, step: 1 }
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: "(c + b) * a"
         category: misunderstood_definition
@@ -483,14 +483,14 @@ exercises:
     est_minutes: 3
     prompt: 'A search system sets an index size $P=2q$ and a cache size $s=20q$ using a tuning parameter $q$. Its runtime model is $T=3P-0.4s$. Find $\frac{dT}{dq}$.'
     answer: -2
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 6
-        tolerance: { abs: 0.001 }
+        tolerance: { abs: 0 }
         category: misunderstood_definition
         feedback: 'That is only the index route. The cache route is $-0.4\times20=-8$.'
       - answer: -8
-        tolerance: { abs: 0.001 }
+        tolerance: { abs: 0 }
         category: misunderstood_definition
         feedback: 'That is only the cache route. Add the index route, $3\times2=6$.'
     hints:
@@ -549,7 +549,7 @@ exercises:
     est_minutes: 0.5
     prompt: "In a chain $x$ to $u$ to $y$, let $a=du/dx$ and $b=dy/du$ at the current input. Write $dy/dx$ in terms of $a$ and $b$."
     answer: "a*b"
-    variables: { "a": [1.5, 5], "b": [-4, -0.5] }
+    variables: { "a": [-4, 5], "b": [-4, 6] }
     solution: "The chain rule multiplies the two rates, giving $ab$."
   - id: cr-recall-nested-say
     dimension: conceptual
@@ -653,7 +653,7 @@ exercises:
     est_minutes: 0.5
     prompt: "Suppose $f$ depends on $u$ and $v$, which both depend on $x$. At one point, $a=\\partial f/\\partial u$, $b=du/dx$, $c=\\partial f/\\partial v$ and $d=dv/dx$. Write $df/dx$."
     answer: "a*b+c*d"
-    variables: { "a": [1, 4], "b": [1, 3], "c": [-4, -1], "d": [1, 3] }
+    variables: { "a": [-3, 4], "b": [-2, 3], "c": [-4, 3], "d": [-3, 2] }
     solution: "Multiply along each route and add: $ab+cd$."
   - id: cr-review-zero-route
     dimension: conceptual
@@ -661,7 +661,7 @@ exercises:
     role: review
     difficulty: 2
     est_minutes: 1
-    prompt: An input $x$ determines two intermediate values $u$ and $v$, which determine the output $f$. At one input value, the slope of $u$ with respect to $x$ is zero and the slope of $v$ with respect to $x$ is nonzero. Both partial derivatives of $f$, with respect to $u$ and $v$, are nonzero there. What does this tell you about the slope of $f$ with respect to $x$ at that input value?
+    prompt: An input $x$ determines two differentiable intermediate values $u$ and $v$. The output $f$ is a differentiable function of $(u,v)$. At one input value, the slope of $u$ with respect to $x$ is zero and the slope of $v$ with respect to $x$ is nonzero. Both partial derivatives of $f$, with respect to $u$ and $v$, are nonzero there. What does this tell you about the slope of $f$ with respect to $x$ at that input value?
     options:
       - id: a
         text: It is zero because one route has a zero slope.

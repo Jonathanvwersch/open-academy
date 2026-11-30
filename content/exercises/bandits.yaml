@@ -64,7 +64,7 @@ exercises:
       b: { min: 2, max: 7 }
     constraints: ["abs(b/8 - (a+b)/14) > 0.001"]
     answer_expr: "b / 8"
-    tolerance: { "abs": 0.0001 }
+    tolerance: { "abs": 0 }
     common_wrong:
       - answer_expr: "b / 14"
         category: math_error
@@ -83,7 +83,7 @@ exercises:
     prompt: |-
       An app records (model, reward) pairs after sending replies from two models. The record is $(A,2)$, $(B,4)$, $(B,0)$, $(A,4)$, $(B,5)$ and $(A,0)$. What is model B's estimated reward per choice?
     answer: 3
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: |-
       Model B earned $4+0+5=9$ across three choices. Its sample average is $9/3=3$.
   - id: bandits-greedy-monitor
@@ -155,7 +155,7 @@ exercises:
         category: incorrect_reasoning
         feedback: "The count is in the denominator of the bonus."
       - id: "c"
-        text: "Both arms share the higher score."
+        text: "Both arms have the same score."
         correct: false
         category: incorrect_reasoning
         feedback: "Equal means still leave room for different bonuses."
@@ -202,7 +202,7 @@ exercises:
       c: { "min": 1, "max": 2 }
     constraints: ["abs(round(s/n+c*sqrt(l/n),2)-c)>0.011", "abs(round(s/n+c*sqrt(l/n),2)-s)>0.011"]
     answer_expr: "round(s/n + c*sqrt(l/n), 2)"
-    tolerance: { "abs": 0.001 }
+    tolerance: { "abs": 0 }
     common_wrong:
       - answer_expr: "round(s/n,2)"
         category: math_error
@@ -221,7 +221,7 @@ exercises:
     prompt: |-
       A query app has run model A four times with one pass and model B four times with two passes. A pass pays $1$ and a failure pays $0$. The next round is $9$, with natural log about $2.20$, and the bonus constant is $c=1$. What is model A's UCB score to the nearest hundredth, using that log value?
     answer: 0.99
-    tolerance: { "abs": 0.001 }
+    tolerance: { "abs": 0 }
     solution: |-
       Model A's mean is $1/4=0.25$. Its score is $0.25+\sqrt{2.20/4}$, which rounds to $0.99$.
   - id: bandits-epsilon-compare
@@ -258,7 +258,7 @@ exercises:
     prompt: |-
       A cache chooses between two policies. Policy A has ten hits in sixteen uses, while B has one hit in eight uses. A hit pays $1$ and a miss pays $0$. The upcoming round's natural log is about $3.22$ and the UCB bonus constant is $c=2$. To the nearest hundredth, by how much does A's UCB score exceed B's? Use the supplied log value and round only the final difference.
     answer: 0.13
-    tolerance: { "abs": 0.001 }
+    tolerance: { "abs": 0 }
     solution: |-
       Compute $0.625+2\sqrt{3.22/16}$ for A and $0.125+2\sqrt{3.22/8}$ for B. Subtracting B's score from A's gives about $0.13$.
   - id: bandits-startup-basics
@@ -503,7 +503,7 @@ exercises:
     prompt: |-
       An evaluator can try either of two models on each round. A earns $1$ with probability $0.5$ and otherwise earns $0$. B earns $2$ with probability $0.4$ and otherwise earns $0$. By how much does the better model's expected reward per choice exceed the other's?
     answer: 0.3
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: |-
       A's expected reward is $1\times0.5=0.5$ and B's is $2\times0.4=0.8$. The difference is $0.8-0.5=0.3$.
   - id: bandits-bonus-gap-review
@@ -515,7 +515,7 @@ exercises:
     prompt: |-
       A scoring service gives two models equal estimated rewards. One model has eight choices and the other has two choices. The upcoming round's natural log is about $2.40$, and the bonus constant is $c=0.5$. By how much does the higher UCB score exceed the lower one? Use the supplied log value and round only the final difference to the nearest hundredth.
     answer: 0.27
-    tolerance: { "abs": 0.001 }
+    tolerance: { "abs": 0 }
     solution: |-
       The means cancel. Subtract $0.5\sqrt{2.40/8}$ from $0.5\sqrt{2.40/2}$ to get about $0.27$.
   - id: bandits-log-count-review
@@ -653,8 +653,8 @@ exercises:
     knowledge_point: bandits-arm-values
     answer: "s/n"
     variables:
-      s: [0, 30]
-      n: [1, 20]
+      s: [-30, 100]
+      n: { values: [1, 2, 3, 5, 8, 13, 20, 21, 100] }
     solution: |-
       The sample average divides the arm's total observed reward by its own number of choices.
   - id: bandits-score-recall
@@ -716,10 +716,10 @@ exercises:
     knowledge_point: bandits-add-bonus
     answer: "q+c*sqrt(log(t)/n)"
     variables:
-      q: [0, 1]
-      n: [1, 7]
-      t: [8, 30]
-      c: [0.1, 2]
+      q: [-1, 5]
+      n: { values: [1, 2, 3, 5, 7, 8] }
+      t: { values: [10, 15, 31, 64, 100] }
+      c: [0.01, 5]
     solution: |-
       Add the sample average to the constant times the square root of the ratio of the round's natural log to the arm's choice count.
   - id: bandits-update-recall

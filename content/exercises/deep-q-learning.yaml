@@ -76,8 +76,8 @@ exercises:
     params:
       e: { min: 0.1, max: 0.5, step: 0.1 }
     prompt: "An epsilon-greedy agent has 3 actions and a unique highest Q-value. It explores with probability $\\varepsilon={{= e }}$ and picks uniformly among all 3 actions when it explores. What is the total probability that it picks the action with the highest Q-value? Give a probability between 0 and 1, rounded to two decimal places."
-    answer_expr: 1-e+e/3
-    tolerance: { abs: 0.0051 }
+    answer_expr: "round(1-e+e/3, 2)"
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer_expr: 1-e,
@@ -85,7 +85,7 @@ exercises:
           feedback: "This counts only greedy choices. Exploration can also pick the best action.",
         }
       - {
-          answer_expr: e/3,
+          answer_expr: "round(e/3, 2)",
           category: incorrect_reasoning,
           feedback: "This counts only exploration choices. Include the greedy branch too.",
         }
@@ -101,8 +101,8 @@ exercises:
       q2: { min: 2, max: 9 }
     constraints: ["q1 != q2"]
     prompt: "An agent receives reward $(-1)$ and its episode continues. At the next state its Q-network gives left ${{= q1 }}$ and right ${{= q2 }}$. With $\\gamma=0.9$, what is the Q-learning TD target?"
-    answer_expr: -1+0.9*max(q1,q2)
-    tolerance: { abs: 0.000001 }
+    answer_expr: "(9*max(q1,q2)-10)/10"
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer_expr: "-1+0.9*min(q1,q2)",
@@ -114,7 +114,7 @@ exercises:
           category: math_error,
           feedback: "This omits the discount factor 0.9 on the next-action value.",
         }
-    solution: "The best next-action value is ${{= max(q1,q2) }}$. The target is $(-1)+0.9({{= max(q1,q2) }})={{= -1+0.9*max(q1,q2) }}$."
+    solution: "The best next-action value is ${{= max(q1,q2) }}$. The target is $(-1)+0.9({{= max(q1,q2) }})={{= (9*max(q1,q2)-10)/10 }}$."
   - id: dqnq-loss
     dimension: implementation
     type: numeric
@@ -124,7 +124,7 @@ exercises:
     prompt: >-
       An agent moves right from tile 1 to tile 2, receives reward $-1$, and continues its episode. The online Q-network predicts action values in (left, right) order: $(3,5)$ on tile 1 and $(4,6)$ on tile 2. The target network currently has the same weights as the online network. With discount factor $\gamma=0.9$, what is the loss for this move, defined as the square of the difference between the prediction and the DQN target?
     answer: 0.36
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 2.25,
@@ -315,7 +315,7 @@ exercises:
     prompt: >-
       An agent takes action $a=\text{left}$ in state $s=\text{tile 2}$, earns reward $-1$, reaches tile 1, and continues its episode. The Q-network predicts action values in (left, right) order: $(4,6)$ on tile 2 and $(3,5)$ on tile 1. With discount factor $\gamma=0.9$, what is the signed error $Q(s,a)-y$, where $y$ is the Q-learning target?
     answer: 0.5
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 2.5,
@@ -347,16 +347,16 @@ exercises:
         "abs(((pA-(-1+0.9*max(a1,a2)))^2+(pB-10)^2)/2-pB) > 0.000001",
         "abs(((pA-(-1+0.9*max(a1,a2)))^2+(pB-10)^2)/2-4.625) > 0.000001",
       ]
-    prompt: "A DQN minibatch has 2 moves and $\\gamma=0.9$. Move A has reward $(-1)$ and continues the episode. Its next-state Q-values are ${{= a1 }}$ and ${{= a2 }}$, and its selected-action prediction is ${{= pA }}$. Move B ends its episode with reward 10 and selected-action prediction is ${{= pB }}$. What is the mean squared-error loss, rounded to two decimal places?"
-    answer_expr: ((pA-(-1+0.9*max(a1,a2)))^2+(pB-10)^2)/2
-    tolerance: { abs: 0.005000000001 }
+    prompt: "A DQN minibatch has 2 moves and $\\gamma=0.9$. Move A has reward $(-1)$ and continues the episode. Its frozen next-state Q-values are ${{= a1 }}$ and ${{= a2 }}$, and its selected-action prediction is ${{= pA }}$. Move B ends its episode with reward 10 and selected-action prediction is ${{= pB }}$. What is the mean squared-error loss, rounded to two decimal places?"
+    answer_expr: "floor((((10*pA+10-9*max(a1,a2))^2+(10*pB-100)^2)+1)/2)/100"
+    tolerance: { abs: 0 }
     common_wrong:
       - {
-          answer_expr: "(pA-(-1+0.9*max(a1,a2)))^2+(pB-10)^2",
+          answer_expr: "((10*pA+10-9*max(a1,a2))^2+(10*pB-100)^2)/100",
           category: math_error,
           feedback: "This adds the two squared errors. Divide by the batch size 2 to get their mean.",
         }
-    solution: "A's target is $(-1)+0.9({{= max(a1,a2) }})={{= -1+0.9*max(a1,a2) }}$ and B's target is 10. The loss is $[({{= pA }}-({{= -1+0.9*max(a1,a2) }}))^2+({{= pB }}-10)^2]/2={{= ((pA-(-1+0.9*max(a1,a2)))^2+(pB-10)^2)/2 }}$."
+    solution: "A's target is $(-1)+0.9({{= max(a1,a2) }})={{= -1+0.9*max(a1,a2) }}$ and B's target is $10$. Round the mean loss at the end: $[({{= pA }}-({{= -1+0.9*max(a1,a2) }}))^2+({{= pB }}-10)^2]/2\\approx{{= floor((((10*pA+10-9*max(a1,a2))^2+(10*pB-100)^2)+1)/2)/100 }}$."
   - id: dqnr-done-mistake
     dimension: conceptual
     type: mc
@@ -391,7 +391,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: Why can Q-learning reuse a transition collected by an older agent that explored more often?
+    prompt: The game rules and rewards are unchanged. Why can Q-learning reuse a transition collected by an older agent that explored more often?
     options:
       - {
           id: a,
@@ -534,8 +534,8 @@ exercises:
       t2: { min: 5, max: 9 }
     constraints: ["max(o1,o2) != max(t1,t2)"]
     prompt: "A DQN move receives reward $(-1)$ and its episode continues. At the next state the trained Q-network gives $({{= o1 }},{{= o2 }})$ and the frozen target network gives $({{= t1 }},{{= t2 }})$. With $\\gamma=0.9$, what is the TD target?"
-    answer_expr: -1+0.9*max(t1,t2)
-    tolerance: { abs: 0.000001 }
+    answer_expr: "(9*max(t1,t2)-10)/10"
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer_expr: "-1+0.9*max(o1,o2)",
@@ -547,7 +547,7 @@ exercises:
           category: misapplied_technique,
           feedback: "This takes the smaller target-network output. Q-learning uses the maximum.",
         }
-    solution: "The target network's maximum is ${{= max(t1,t2) }}$. The target is $(-1)+0.9({{= max(t1,t2) }})={{= -1+0.9*max(t1,t2) }}$."
+    solution: "The target network's maximum is ${{= max(t1,t2) }}$. The target is $(-1)+0.9({{= max(t1,t2) }})={{= (9*max(t1,t2)-10)/10 }}$."
   - id: dqnt-moving-target
     dimension: implementation
     type: numeric
@@ -557,7 +557,7 @@ exercises:
     prompt: >-
       An agent moves right from tile 2 to tile 3, receives reward $-1$, and continues its episode. The discount factor is $\gamma=0.9$. In this example, the same network supplies the prediction and the next-state action values for the target. Before an update, it gives left and right on tile 3 values $5$ and $7$, giving a target of $5.3$. Afterwards those values are $5$ and $6.5$. What is the new target for the stored move?
     answer: 4.85
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 5.3,
@@ -778,7 +778,7 @@ exercises:
           targets.append(reward + gamma * (1 - terminated) * next_max)
       print(round(sum(targets), 2))
     answer: 15.65
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 22.85,
@@ -958,7 +958,7 @@ exercises:
     est_minutes: 0.5
     prompt: "A Q-network outputs $q$ for the move the agent made, and that move's TD target is $y$. Write the squared-error loss for one gradient step."
     answer: "(q - y)^2"
-    variables: { q: [-5, 10], y: [-5, 10] }
+    variables: { q: [-20, 30], y: [-30, 20] }
     common_wrong:
       - answer: "q - y"
         category: recall_failure
@@ -982,7 +982,7 @@ exercises:
         weight: 1
         required: true
       - id: old
-        criterion: "Mention that old moves still work because the target uses the best next action, regardless of what action the agent actually took next."
+        criterion: "Mention that if only the policy changed, old moves still work because the target uses the best next action, regardless of what the agent actually did next."
         weight: 1
     exemplar: "Experience replay stores transitions in a buffer and trains on random minibatches from it. This mixes moves from different places and times, and gives the network a chance to learn from a move more than once."
   - id: dqn-recall-replay-contrast
@@ -1023,6 +1023,8 @@ exercises:
       [
         r,
         y=r,
+        r_(t+1),
+        "r_{t+1}",
         reward,
         the reward,
         immediate reward,
@@ -1090,6 +1092,8 @@ exercises:
         theta-,
         theta^-,
         theta minus,
+        (theta^-),
+        frozen weights,
         '\theta^{-}',
         target network weights,
         the target weights,
@@ -1156,6 +1160,8 @@ exercises:
         one minus done,
         not done,
         done == 0,
+        (done == 0),
+        1 - (done),
       ]
     regex: '^\s*(?:(?:1(?:\.0+)?\s*[-−]\s*(?:done|\\(?:text|mathrm)\{\s*done\s*\})|(?:one|1)\s+minus\s+done)|\(\s*(?:1(?:\.0+)?\s*[-−]\s*(?:done|\\(?:text|mathrm)\{\s*done\s*\})|(?:one|1)\s+minus\s+done)\s*\)|(?:the\s+)?complement\s+of\s+done|(?:!\s*|not\s+)done)\s*$'
     solution: "$y=r+\\gamma\\,(1-\\text{done})\\max_{a'}Q(s',a';\\theta^-)$, so the future term drops out when done is $1$."

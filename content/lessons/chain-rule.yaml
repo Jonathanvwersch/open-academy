@@ -26,7 +26,7 @@ knowledge_points:
 
       The chain rule multiplies the rates of the steps in a calculation to find its overall rate of change. Let's start with a step that triples its input, $u=3x$, and a step that doubles what it receives, $y=2u$. We'll call $u$ the in-between value, because it's the output of the first step and the input of the second.
 
-      The picture shows $x$, $u$ and $y$ on three number lines with the same scale. Nudge $x$ by $0.1$, shown in orange on the top line. We'll write $\Delta$ for "change in" as we follow the nudge.
+      The three number lines use the same scale. The orange mark shows a nudge of $0.1$ in $x$. Write $\Delta$ for "change in".
       $$\begin{aligned}\Delta u&=3\times0.1=0.3 &&\text{triple the input nudge}\\\Delta y&=2\times0.3=0.6 &&\text{double the received change}\\\frac{\Delta y}{\Delta x}&=0.6/0.1=6 &&\text{compare output and input changes}\end{aligned}$$
       The total rate $6$ is the product of the rates $3$ and $2$.
 
@@ -60,7 +60,7 @@ knowledge_points:
 
       $$\begin{aligned}\Delta u&\approx\frac{du}{dx}\cdot\Delta x &&\text{estimate the first change}\\\Delta y&\approx\frac{dy}{du}\cdot\Delta u &&\text{estimate the second change}\\&\approx\frac{dy}{du}\cdot\frac{du}{dx}\cdot\Delta x &&\text{put the first estimate into the second}\end{aligned}$$
 
-      As the input nudge shrinks, the output change per unit of input approaches the product of the two derivatives. This gives the **chain rule** for the derivative of $y$ with respect to $x$.
+      As the input nudge shrinks, the output change per unit of input approaches the product of the two derivatives. When both steps have derivatives at the values they receive, this gives the **chain rule** for the derivative of $y$ with respect to $x$.
 
       $$\frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx}$$
 
@@ -89,7 +89,7 @@ knowledge_points:
       4. **Check the units.** The units of each rate cancel against the next, which is a good sign we multiplied the right things.
          $$\frac{\text{pounds}}{\text{litre}}\times\frac{\text{litres}}{\text{km}}\times\frac{\text{km}}{\text{hour}}=\frac{\text{pounds}}{\text{hour}}$$
 
-      So driving costs $6$ pounds an hour. We can follow a change through a price prediction in the same way.
+      So fuel costs $6$ pounds an hour. We can follow a change through a price prediction in the same way.
 
       Suppose a house sold for $190$ thousand pounds and has $100$ square metres of floor area. Our prediction rule multiplies that area by an adjustable price per square metre $w$, called a weight. With $w=2$ thousand pounds per square metre, the predicted price $p=100w$ is $200$ thousand pounds.
 
@@ -109,12 +109,12 @@ knowledge_points:
     title: "Differentiate a formula inside a formula"
     tldr: |
       - A formula inside another formula is a chain of two steps.
-      - The outer step's slope, or rate of change, depends on the inner step's output.
+      - Evaluate the outer step's slope at the inner step's output.
       - Find that outer slope and multiply by the inner slope to get the full derivative.
     explain: |
       ### Splitting a formula into two steps
 
-      A formula inside another formula gives us a chain of two steps. The inside formula runs first, and its result goes into the outside formula.
+      The inside formula runs first, and its result goes into the outside formula.
 
       Take $y=(3x+1)^2$. The **inner** step gives $u=3x+1$, then the **outer** step squares it, so $y=u^2$. Follow $x=1$ through the picture to see which value the outer step receives.
       $$\begin{aligned}u&=3\times1+1=4 &&\text{find the inner value}\\y&=4^2=16 &&\text{square it}\\\frac{du}{dx}&=3 &&\text{differentiate the inner step}\\\frac{dy}{du}&=2u &&\text{differentiate the outer step}\\&=2\times4=8 &&\text{put in }u=4\\\frac{dy}{dx}&=8\times3=24 &&\text{multiply the rates}\end{aligned}$$
@@ -151,7 +151,7 @@ knowledge_points:
 
       ### The rule for a formula inside a formula
 
-      A **composite function** applies one function to the output of another. Call the inner function $g$, so $u=g(x)$, and the outer function $f$, so $y=f(u)$. We write $f\circ g$, read "f after g", for the function that applies $g$ first and then $f$, so $(f\circ g)(x)=f(g(x))$. The chain rule for a composite function is
+      A **composite function** applies one function to the output of another. Call the inner function $g$, so $u=g(x)$, and the outer function $f$, so $y=f(u)$. We write $f\circ g$, read "f after g", for the function that applies $g$ first and then $f$, so $(f\circ g)(x)=f(g(x))$. When both functions have derivatives at their respective inputs, the chain rule gives
 
       $$(f\circ g)'(x)=f'(g(x))\cdot g'(x)$$
 
@@ -209,7 +209,7 @@ knowledge_points:
     explain: |
       ### One input, two routes
 
-      A **route** is a path from the input to the output. If there are two routes, multiply the rates along each one, then add the results.
+      A **route** is a path from input to output. One input can set several routes in motion.
 
       Let $u=2x$ and $v=x+3$, with output $f=uv$. The diagram shows the rates at $x=1$. Follow the blue route through $u$ and the green route through $v$.
 
@@ -254,15 +254,15 @@ knowledge_points:
 
       Multiply the rates on each route. Then add the products to find how fast $f$ changes with $x$.
       $$\begin{aligned}\frac{\partial f}{\partial u}\frac{du}{dx}&=4\times2=8 &&\text{blue route}\\\frac{\partial f}{\partial v}\frac{dv}{dx}&=2\times1=2 &&\text{green route}\\\frac{df}{dx}&=8+2=10 &&\text{add both routes}\end{aligned}$$
-      When $f$ is differentiable in $(u,v)$ and both $u$ and $v$ are differentiable in $x$, the **multivariable chain rule** is
+      If the separate slopes of $f$ together give an estimate whose error shrinks faster than the input changes, $f$ is differentiable there. If $u$ and $v$ also have derivatives in $x$, the **multivariable chain rule** gives
 
       $$\frac{df}{dx}=\frac{\partial f}{\partial u}\cdot\frac{du}{dx}+\frac{\partial f}{\partial v}\cdot\frac{dv}{dx}$$
 
-      We write $df/dx$ because we vary just $x$ and let both $u$ and $v$ respond. Why can we add their effects? In our product example, the two changes also interact when we multiply the new values.
+      Here $df/dx$ lets both $u$ and $v$ respond to $x$. Why can we add their effects? In our example, the two changes interact when we multiply the new values.
 
       $$(u+\Delta u)(v+\Delta v)-uv=v\Delta u+u\Delta v+\Delta u\Delta v$$
 
-      The first two terms are the separate effects. To find the rate, divide each term by $\Delta x$. In the extra term, $\Delta u\cdot(\Delta v/\Delta x)$ tends to zero because $\Delta u$ shrinks to zero and $\Delta v/\Delta x$ stays at $1$.
+      Divide every term by $\Delta x$ to find the rate. The extra term $\Delta u\cdot(\Delta v/\Delta x)$ shrinks to zero as $\Delta u$ shrinks and $\Delta v/\Delta x$ stays at $1$. Only the two separate effects contribute to the slope.
 
       ### Routes that add up or cancel
 
@@ -306,6 +306,6 @@ final: cr-explain
 summary: |
   - Along a chain of steps, the rates multiply: if $y$ depends on $u$ and $u$ depends on $x$, then $\frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx}$.
   - To differentiate a formula inside a formula, take the outer rate at the inner value and multiply by the inner rate: $(f\circ g)'(x)=f'(g(x))\cdot g'(x)$.
-  - When an input reaches the output by more than one route, multiply the rates along each route and add the routes: $\frac{df}{dx}=\frac{\partial f}{\partial u}\cdot\frac{du}{dx}+\frac{\partial f}{\partial v}\cdot\frac{dv}{dx}$.
+  - When an input reaches the output by more than one route, multiply the rates along each route and add their contributions: $\frac{df}{dx}=\frac{\partial f}{\partial u}\cdot\frac{du}{dx}+\frac{\partial f}{\partial v}\cdot\frac{dv}{dx}$.
 
   **Next:** You'll draw longer calculations as diagrams of values and arrows, like the one in the last step, and use them to follow every route in the chain rule.

@@ -8,7 +8,7 @@ recap:
 where_this_fits: |
   ### What is a partial derivative?
 
-  A partial derivative is the slope of a function that has more than one input, measured while only one of those inputs changes and the others stay where they are. So a function of two inputs has two partial derivatives.
+  A partial derivative is the slope of a function that has more than one input, measured while only one of those inputs changes and the others stay where they are. For two inputs, we can ask for two slopes, one per input.
 
   Why do we need them? The derivative handles a function of one input, but most functions in machine learning have many. A machine-learning model is a formula that makes predictions, and its error depends on every adjustable number in it at once, and to improve the model we need to know how the error responds to each of those numbers on its own. Partial derivatives give us exactly that, one slope per input, worked out with the derivative rules we already know.
 knowledge_points:
@@ -16,9 +16,9 @@ knowledge_points:
     key_prereqs: [derivatives]
     title: "Change one input at a time"
     tldr: |
-      - A function with several inputs can rise differently in each direction.
-      - Holding the other inputs fixed leaves one direction to measure.
-      - That direction's slope is called a partial derivative, and each input has its own.
+      - Increasing different inputs can change the output at different rates.
+      - Hold the other inputs fixed to measure the effect of one input.
+      - The slope you measure is called a partial derivative.
     explain: |
       ### A function with two inputs
 
@@ -77,7 +77,7 @@ knowledge_points:
 
       ### The definition
 
-      The **partial derivative** of a function with respect to one of its inputs is its slope when only that input changes and every other input is held fixed. We write it $\frac{\partial f}{\partial x}$, read "partial $f$ by partial $x$", meaning the change in $f$ per change in $x$. The curly $\partial$ signals that the other inputs are frozen. It's the limit that defined the derivative, except that only $x$ gets the small step $h$:
+      The **partial derivative** of a function with respect to one of its inputs is its slope when only that input changes and every other input is held fixed. We write it $\frac{\partial f}{\partial x}$, read "partial $f$ by partial $x$", meaning the change in $f$ per change in $x$. The curly $\partial$ signals that the other inputs are frozen. We use the same limit as for an ordinary derivative, giving the small step $h$ to $x$ alone:
 
       $$\frac{\partial f}{\partial x}=\lim_{h\to0}\frac{f(x+h,y)-f(x,y)}{h}.$$
 
@@ -93,7 +93,7 @@ knowledge_points:
       - At $(0,1)$, the slope along $x$ is $0$, so the tangent along $x$ is horizontal. The slope along $y$ is still $4$.
       - At $(-1.5,1)$, the slope along $x$ is $-3$, so increasing $x$ takes us downhill.
 
-      Be careful not to expect one slope at a point. With one input there was only one way to move, but now each input has its own slope.
+      Be careful not to expect one slope at a point. With one input the derivative describes what happens as that input increases. With several inputs, the slope can depend on which one you increase.
     worked: |
       Let's find the slope in the $y$ direction at $P=(1.5,1)$ for the same function, $f(x,y)=x^2+2y^2$. We write it $\frac{\partial f}{\partial y}(P)$, where $(P)$ means the slope is measured at the point $P$.
 
@@ -168,7 +168,7 @@ knowledge_points:
       A frozen input behaves exactly like a fixed number, so the derivative rules work unchanged. To find $\frac{\partial f}{\partial x}$, we treat every input except $x$ as a constant and differentiate term by term:
 
       $$\begin{aligned}\frac{\partial}{\partial x}(x^2y)&=y\cdot2x=2xy &&\text{keep the constant factor }y\\\frac{\partial}{\partial x}(5y)&=0 &&\text{a constant term has zero slope}\\\frac{\partial f}{\partial x}&=2xy+0=2xy &&\text{add the term slopes}\end{aligned}$$
-      Keeping $y$ works like keeping $5$ in $(5x^2)'=10x$. The result is a function of both inputs, called a **partial-derivative formula**. Substituting any point gives its slope.
+      Keeping $y$ works like keeping $5$ in $(5x^2)'=10x$. The result is a **partial-derivative formula** that can depend on both inputs. Substituting a point gives the slope along $x$ wherever the partial derivative exists.
 
       ### How common terms behave
 
@@ -181,7 +181,7 @@ knowledge_points:
       | $5y$ | $0$ | $5$ |
       | $e^y$ | $0$ | $e^y$ |
 
-      Be careful not to drop an input just because it's held fixed. Only terms with no $x$ at all disappear. When $y$ multiplies $x$, it stays as a factor, so the partial of $xy$ in $x$ is $y$, just like the height of the strip in the picture.
+      Be careful not to drop an input just because it's held fixed. Terms without $x$ give zero slope. When $y$ multiplies $x$, it stays as a factor, so the partial of $xy$ in $x$ is $y$, just like the height of the strip in the picture.
     worked: |
       Let's find both partial-derivative formulas of $f(x,y)=x^2y+5y$, and then the two slopes at the point $(3,2)$.
 
@@ -219,13 +219,13 @@ knowledge_points:
 
       A **model** is a formula that makes predictions. **Training** adjusts its numbers to bring predictions closer to the answers. Let's use partial derivatives to measure each number's effect.
 
-      Our model predicts a house's price from its area $x$. It multiplies the area by a **weight** $w$, which says how much the price rises per unit of area, and adds a **bias** $b$, a fixed amount on top. So it predicts $wx+b$, and since training adjusts $w$ and $b$, we call them the model's **parameters**.
+      Our model predicts a house's price from its area $x$. It multiplies the area by a **weight** $w$, which gives the change in predicted price per unit of area, and adds a **bias** $b$, a fixed amount on top. So it predicts $wx+b$, and since training adjusts $w$ and $b$, we call them the model's **parameters**.
 
-      Our house has area $x=2$, in hundreds of square metres, and price $y=7$, in hundreds of thousands of pounds. The **error** is prediction minus price; write $e$ for this error. Squaring it makes every miss positive, giving a **loss**, the score training tries to reduce. With $w=b=1$:
+      Our house has area $x=2$, in hundreds of square metres, and price $y=7$, in hundreds of thousands of pounds. The **error** is prediction minus price. Write $e$ for this error. Squaring it makes every nonzero error positive, giving a **loss**, the score training tries to reduce. With $w=b=1$:
       $$\begin{aligned}wx+b&=1\times2+1=3 &&\text{predict the price}\\e&=3-7=-4 &&\text{find the error, the red gap}\\L&=e^2=16 &&\text{square the error}\end{aligned}$$
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" aria-label="Left: area against price. The grey line is the model prediction w x plus b with w equal to 1 and b equal to 1, which predicts 3 at area 2. The house is the black dot at area 2 and price 7, and a red dashed segment from 3 up to 7 shows the error of minus 4. Right: the loss as w changes while b stays 1, a curve that is 16 at w equal to 1, where a blue line touches it with slope minus 16, and falls to 0 at w equal to 3">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" aria-label="Left: area against price. The grey line is the model prediction w x plus b with w equal to 1 and b equal to 1, which predicts 3 at area 2. The house is the black dot at area 2 and price 7, and a red dashed segment marks the gap of 4, and the error is minus 4 because the prediction is below the price. Right: the loss as w changes while b stays 1, a curve that is 16 at w equal to 1, where a blue line touches it with slope minus 16, and falls to 0 at w equal to 3">
       <defs><marker id="pd3-axis" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#737373"/></marker></defs>
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <text x="20" y="30">the house and the model</text>
@@ -321,8 +321,8 @@ knowledge_points:
 final: pd-explain
 summary: |
   - A partial derivative is the slope of a function of several inputs when only one input changes and every other input is held fixed. We write it $\frac{\partial f}{\partial x}$.
-  - A function has one partial derivative for each input, and they usually differ. At $(1.5,1)$, $x^2+2y^2$ rises at $3$ along $x$ and at $4$ along $y$.
+  - A function can have a different partial derivative for each input. At $(1.5,1)$, $x^2+2y^2$ rises at $3$ along $x$ and at $4$ along $y$.
   - To find a partial-derivative formula, treat the other inputs as constants and use the ordinary derivative rules. A constant factor stays, and a term without the moving input gives $0$.
   - For a model's squared error $L=(wx+b-y)^2$, training holds the observed $x$ and $y$ fixed. The parameter slopes are $\frac{\partial L}{\partial w}=2(wx+b-y)x$ and $\frac{\partial L}{\partial b}=2(wx+b-y)$.
 
-  **Next:** The gradients lesson collects a function's partial derivatives into one list and uses it to find the direction in which the function rises fastest.
+  **Next:** The gradients lesson collects a function's partial derivatives into one list and uses it to find which direction makes a smooth surface rise fastest near a point.

@@ -10,9 +10,9 @@ recap:
 where_this_fits: |
   ### What is Monte Carlo tree search?
 
-  Monte Carlo tree search (MCTS) plans a move by building a tree of possible continuations. Planning means using the rules to try moves before committing to one. “Monte Carlo” refers to averaging results from paths the search tries. A basic search scores a path by playing random moves from its last position until play ends.
+  Monte Carlo tree search (MCTS) plans a move by building a tree of possible continuations. Planning means using the rules to try moves before committing to one. “Monte Carlo” refers to averaging results from paths the search tries. One version scores a path by playing random moves from its last position until play ends.
 
-  AlphaZero learns by playing against itself. At a new position, its neural network gives each legal move a probability and estimates the game result. Search uses that estimate in place of playing to the end. It still looks ahead: a promising move may lead to a reply that changes the estimate. We use formulas from its Go-playing predecessor, AlphaGo Zero.
+  AlphaZero learns by playing against itself. At a new position, its neural network gives each legal move a probability and estimates the game result. Search uses that estimate in place of playing to the end. A promising move may lead to a reply that changes the estimate, so the search still looks ahead. We use formulas from its Go-playing predecessor, AlphaGo Zero.
 knowledge_points:
   - id: mcts-grow-tree
     title: Grow a tree of moves
@@ -40,7 +40,7 @@ knowledge_points:
 
       One search **iteration** runs a simulated trial and records its result. During **selection**, a rule called the **tree policy** picks edges from the root to a leaf. It can favor a move the search has rarely tried.
 
-      At the leaf, **expansion** adds legal edges if play can continue. AlphaGo Zero adds every legal move. A **terminal** state ends the game and has no legal moves. Once the search has reached the leaf and added any new edges, it estimates who will win or uses the already known result. It records that score along the selected path. Step 3 shows how.
+      At the leaf, **expansion** adds legal edges if play can continue. AlphaGo Zero adds every legal move. A **terminal** state ends the game and has no legal moves. At a leaf where play can continue, AlphaZero uses a neural network to predict the result and give each new edge an initial probability. At a terminal leaf it uses the known result. It records the score along the selected path. Step 3 shows how.
 
       Here selection follows the orange Bridge edge. Expansion adds Ben's two replies.
 
@@ -118,7 +118,7 @@ knowledge_points:
 
       ### Add a bonus to the mean
 
-      An **upper confidence bound** (UCB) adds a margin for uncertainty above an estimate. A larger margin can make a less tested move worth trying. AlphaGo Zero uses **PUCT**, short for predictor plus UCB for trees. The network predicts which moves are promising, and its probabilities help set the bonus.
+      An **upper confidence bound** (UCB) adds a margin for uncertainty above an estimate. A larger margin can make a less tested move worth trying. AlphaGo Zero uses a rule called **PUCT**. The network predicts which moves are promising, and its probabilities help set the bonus.
 
       Let $T(s)$ be the total visit count across all moves at $s$. The bonus $U(s,a)$ is:
 
@@ -126,7 +126,7 @@ knowledge_points:
       U(s,a)=c_{\mathrm{puct}}P(s,a)\frac{\sqrt{T(s)}}{1+N(s,a)}.
       $$
 
-      The positive setting $c_{\mathrm{puct}}$ controls how much the bonus counts. Using the square root lets the bonus for an overlooked move grow as other moves get visits, more gradually than if we used the full count. Adding $1$ avoids dividing by zero on an unvisited move.
+      The positive setting $c_{\mathrm{puct}}$ controls how much the bonus counts. Using the square root lets the bonus for an overlooked move grow as other moves get visits, more gradually than if we used the full count. Adding $1$ avoids dividing by zero on an unvisited move. An overlooked move gets a growing bonus only if its prior is positive.
 
       The selection score is $Q(s,a)+U(s,a)$. The tree policy follows a move with the largest score. With our starting values, a fresh node has zero means and zero visits. This formula then gives every move a score of zero.
     worked: |
@@ -198,7 +198,7 @@ knowledge_points:
 
       ### Update the edges we followed
 
-      A **backup** updates the edges selection followed. Like a Bellman backup, it sends information from later positions to earlier ones. If play can continue at the leaf, $v$ is for the player about to move, so change its sign for the player who just moved. If the game has ended, score the outcome directly for the player who just moved: $1$ for their win, $0$ for a draw and $-1$ for their loss. That is the score for the edge into the leaf. This game is **zero-sum**: a score of $0.5$ for one player is $-0.5$ for the other. Because the players alternate, flip the sign for each earlier edge. Use the resulting score $x$ for each edge's update:
+      A **backup** updates the edges selection followed. Each edge tracks the score for the player who chose the move on that edge. Like a Bellman backup, it sends information from later positions to earlier ones. If play can continue at the leaf, $v$ is for the player about to move, so change its sign for the player who just moved. If the game has ended, score the outcome directly for the player who just moved: $1$ for their win, $0$ for a draw and $-1$ for their loss. That is the score for the edge into the leaf. This game is **zero-sum**: a score of $0.5$ for one player is $-0.5$ for the other. Because the players alternate, flip the sign for each earlier edge. Use the resulting score $x$ for each edge's update:
 
       1. Count the extra visit: $N_{\mathrm{new}}=N_{\mathrm{old}}+1$.
       2. Add the score: $W_{\mathrm{new}}=W_{\mathrm{old}}+x$.
@@ -228,7 +228,7 @@ knowledge_points:
       </svg>
       ```
 
-      With more trials, the search could find that Lock forces a draw after Push. That known result would count in the average alongside earlier estimates, even if the network's prediction stayed the same.
+      With more trials, the search could follow Push and then Lock, which ends the game in a draw. That known result would count in the average alongside earlier estimates, even if the network's prediction stayed the same.
     worked: |
       The network at Gate gives Push a probability of $0.75$ and Retreat a probability of $0.25$. It also gives a score of $v=0.5$ for Ada. Let's send that score back. Tunnel had one visit and a total of $0.375$. This is the first visit to Block.
 
@@ -276,13 +276,13 @@ knowledge_points:
 
       The **search budget** is the time or number of iterations available before the player must make a move in the game. Once the budget runs out, AlphaZero chooses based on how often it tried each move at the root. A high mean value $Q$ can come from a single promising result. The visit counts reflect where the whole search spent its effort, guided by both the average scores and the exploration bonus.
 
-      In **training games**, AlphaZero plays against itself. It can sample from the root visit counts to try different moves across games. One rule gives each move a chance proportional to its count. **Test matches** measure how well it plays with the network held fixed. It chooses a move with the largest root count, a choice called **greedy**.
+      In **training games**, AlphaZero plays against itself and can sample from the root visit counts to try different moves across games. In AlphaGo Zero, the first 30 moves of each self-play game were sampled in proportion to counts. Later moves strongly favored the most visited moves. In its main **test matches**, AlphaZero held the network fixed and chose a move with the largest root count, a choice called **greedy**.
 
       For each position in a training game, AlphaZero saves the search's move probabilities and the eventual result for the player to move there. These are its **training targets**. It adjusts the network so the predicted probabilities get closer to the search's probabilities and the estimated result gets closer to the actual outcome. The updated network guides future searches.
 
       ### Control how concentrated the chances are
 
-      The AlphaGo Zero paper calls the control for how spread out the chances are the **temperature** $\tau$. Lower temperatures concentrate the chances on the most visited moves. For $\tau>0$, raise each legal move's count to the power $1/\tau$, then add the resulting weights. Call that sum the total weight $Z$. The chance $\pi(a\mid s)$ of playing move $a$ at root state $s$ is:
+      The AlphaGo Zero paper calls the control for how spread out the chances are the **temperature** $\tau$. When the positive counts differ, lower temperatures shift more probability toward the largest counts. For $\tau>0$, raise each legal move's count to the power $1/\tau$, then add the resulting weights. Call that sum the total weight $Z$. The chance $\pi(a\mid s)$ of playing move $a$ at root state $s$ is:
 
       $$
       \pi(a\mid s)=\frac{N(s,a)^{1/\tau}}{Z}.
@@ -330,6 +330,6 @@ summary: |
   - Each search iteration starts at the root, follows the tree policy to a leaf, and expands it if there are new moves to add.
   - PUCT follows a move with the largest mean action value plus its bonus, $Q(s,a)+U(s,a)$.
   - AlphaZero uses the network value at a new leaf and backs up each score from the relevant player's viewpoint, updating the count, total and mean on each selected edge.
-  - AlphaZero can sample from root counts during training. In test matches it plays a most visited move. It learns from both the search probabilities and the game result.
+  - AlphaZero can sample from root counts during training. In its main test matches it played a most visited move. It learns from both the search probabilities and the game result.
 
   **Next:** In Deep Q-learning, you'll see how to train a network to estimate each action's value directly from experience.

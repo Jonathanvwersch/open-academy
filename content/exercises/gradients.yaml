@@ -8,7 +8,7 @@ exercises:
     est_minutes: 2
     prompt: "At the point $(4,3)$ a surface has gradient $(6,20)$. You step downhill by subtracting $0.1$ times the gradient from the point. What is the new $y$ coordinate?"
     answer: 1
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     hints: ["Which way does the gradient point: uphill or downhill?"]
     solution: 'The new coordinate is $3-0.1\times20=1$.'
   - id: grad-vector-of-partials-basics
@@ -70,7 +70,7 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 1
-    prompt: "Among unit directions, what does steepest descent mean?"
+    prompt: "At a differentiable point with nonzero gradient, what does steepest descent mean among unit directions?"
     options:
       - id: a
         text: "The direction that lowers the function fastest nearby."
@@ -97,7 +97,7 @@ exercises:
     est_minutes: 2
     prompt: "For $f(x, y) = x^2 + 3y^2$, what is $\\nabla f$ at $(2, -1)$? Answer as `(a, b)`."
     accept: ["(4,-6)", "(4, -6)", "4,-6", "4, -6", "[4,-6]", "[4, -6]"]
-    regex: '^\s*\(\s*\+?4(?:\.0*)?\s*,\s*[-−]6(?:\.0*)?\s*\)\s*$'
+    regex: '^\s*(\$?)\s*(?:\(\s*\+?4(?:\.0*)?\s*,\s*[-−]6(?:\.0*)?\s*\)|\[\s*\+?4(?:\.0*)?\s*,\s*[-−]6(?:\.0*)?\s*\]|\\left\s*\(\s*\+?4(?:\.0*)?\s*,\s*[-−]6(?:\.0*)?\s*\\right\s*\)|\\left\s*\[\s*\+?4(?:\.0*)?\s*,\s*[-−]6(?:\.0*)?\s*\\right\s*\])\s*\1\s*$'
     hints: ["$\\nabla f = (2x, 6y)$."]
     solution: "$(2\\cdot2,\\ 6\\cdot(-1)) = (4, -6)$."
   - id: dx-math-4
@@ -108,7 +108,7 @@ exercises:
     est_minutes: 3
     prompt: "For $f(w_1, w_2) = w_1^2 + 3w_1w_2$, compute $\\nabla f$ at $(w_1, w_2) = (1, 2)$. Answer as `(a, b)`."
     accept: ["(8,3)", "(8, 3)", "8,3", "8, 3", "[8,3]", "[8, 3]"]
-    regex: '^\s*\(\s*\+?8(?:\.0*)?\s*,\s*\+?3(?:\.0*)?\s*\)\s*$'
+    regex: '^\s*(\$?)\s*(?:\(\s*\+?8(?:\.0*)?\s*,\s*\+?3(?:\.0*)?\s*\)|\[\s*\+?8(?:\.0*)?\s*,\s*\+?3(?:\.0*)?\s*\]|\\left\s*\(\s*\+?8(?:\.0*)?\s*,\s*\+?3(?:\.0*)?\s*\\right\s*\)|\\left\s*\[\s*\+?8(?:\.0*)?\s*,\s*\+?3(?:\.0*)?\s*\\right\s*\])\s*\1\s*$'
     solution: "$\\partial f/\\partial w_1 = 2w_1 + 3w_2 = 8$ and $\\partial f/\\partial w_2 = 3w_1 = 3$, so $\\nabla f = (8, 3)$."
   - id: grad-core-1
     dimension: math
@@ -118,7 +118,7 @@ exercises:
     est_minutes: 3
     prompt: "For $f(x, y) = x y^2 - 2x$, compute $\\nabla f(3, 1)$. Answer as `(a, b)`."
     accept: ["(-1,6)", "(-1, 6)", "-1,6", "-1, 6", "[-1,6]", "[-1, 6]"]
-    regex: '^\s*\(\s*[-−]1(?:\.0*)?\s*,\s*\+?6(?:\.0*)?\s*\)\s*$'
+    regex: '^\s*(\$?)\s*(?:\(\s*[-−]1(?:\.0*)?\s*,\s*\+?6(?:\.0*)?\s*\)|\[\s*[-−]1(?:\.0*)?\s*,\s*\+?6(?:\.0*)?\s*\]|\\left\s*\(\s*[-−]1(?:\.0*)?\s*,\s*\+?6(?:\.0*)?\s*\\right\s*\)|\\left\s*\[\s*[-−]1(?:\.0*)?\s*,\s*\+?6(?:\.0*)?\s*\\right\s*\])\s*\1\s*$'
     hints: ["$\\partial f/\\partial x = y^2 - 2$.", "$\\partial f/\\partial y = 2xy$."]
     solution: "$(1 - 2,\\ 2\\cdot3\\cdot1) = (-1, 6)$."
   - id: grad-descent-direction
@@ -176,7 +176,7 @@ exercises:
           text: "A vector of all ones",
           correct: false,
           category: recall_failure,
-          feedback: "All ones would mean $f$ still increases when you step in any input direction, so stepping the other way would lower it. That cannot happen at a local minimum.",
+          feedback: "All ones would mean raising any one input increases $f$ locally, so lowering that input a little would decrease $f$. That cannot happen at a local minimum.",
         }
     solution: "At a local minimum every partial derivative is zero, otherwise you could step downhill."
   - id: grad-transfer-scale
@@ -302,7 +302,7 @@ exercises:
     est_minutes: 2
     prompt: "For $f(x,y)=x^2+2y^2$, compute $\\nabla f$ at $P=(1.5,1)$. Answer as `(a, b)`."
     accept: ["(3,4)", "(3, 4)", "3,4", "3, 4", "[3,4]", "[3, 4]"]
-    regex: '^\s*\(\s*\+?3(?:\.0*)?\s*,\s*\+?4(?:\.0*)?\s*\)\s*$'
+    regex: '^\s*(\$?)\s*(?:\(\s*\+?3(?:\.0*)?\s*,\s*\+?4(?:\.0*)?\s*\)|\[\s*\+?3(?:\.0*)?\s*,\s*\+?4(?:\.0*)?\s*\]|\\left\s*\(\s*\+?3(?:\.0*)?\s*,\s*\+?4(?:\.0*)?\s*\\right\s*\)|\\left\s*\[\s*\+?3(?:\.0*)?\s*,\s*\+?4(?:\.0*)?\s*\\right\s*\])\s*\1\s*$'
     hints: ["Differentiate with respect to x and y separately."]
     solution: "The partials are $2x=3$ and $4y=4$ at $P$, so in input order $\\nabla f(P)=(3,4)$."
   - id: gradp-component
@@ -313,7 +313,7 @@ exercises:
     est_minutes: 2
     prompt: "For $g(x,y)=2x^2+xy$, what is the x-component of $\\nabla g$ at $(1,2)$?"
     answer: 6
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 2,
@@ -329,7 +329,7 @@ exercises:
     est_minutes: 3
     prompt: "For $q(x,y,z)=x^2+yz$, compute $\\nabla q$ at $(1,2,3)$. Answer as `(a, b, c)`."
     accept: ["(2,3,2)", "(2, 3, 2)", "2,3,2", "2, 3, 2", "[2,3,2]", "[2, 3, 2]"]
-    regex: '^\s*\(\s*\+?2(?:\.0*)?\s*,\s*\+?3(?:\.0*)?\s*,\s*\+?2(?:\.0*)?\s*\)\s*$'
+    regex: '^\s*(\$?)\s*(?:\(\s*\+?2(?:\.0*)?\s*,\s*\+?3(?:\.0*)?\s*,\s*\+?2(?:\.0*)?\s*\)|\[\s*\+?2(?:\.0*)?\s*,\s*\+?3(?:\.0*)?\s*,\s*\+?2(?:\.0*)?\s*\]|\\left\s*\(\s*\+?2(?:\.0*)?\s*,\s*\+?3(?:\.0*)?\s*,\s*\+?2(?:\.0*)?\s*\\right\s*\)|\\left\s*\[\s*\+?2(?:\.0*)?\s*,\s*\+?3(?:\.0*)?\s*,\s*\+?2(?:\.0*)?\s*\\right\s*\])\s*\1\s*$'
     hints: ["Take one partial for x, one for y and one for z."]
     solution: "The partials are $2x$, $z$ and $y$, so at $(1,2,3)$ the gradient is $(2,3,2)$."
   - id: gradp-flat-point
@@ -340,7 +340,7 @@ exercises:
     est_minutes: 3
     prompt: "For $f(x,y)=x^2-2x+y^2+4y$, at which point is $\\nabla f=(0,0)$? Answer as `(a, b)`."
     accept: ["(1,-2)", "(1, -2)", "1,-2", "1, -2", "[1,-2]", "[1, -2]"]
-    regex: '^\s*\(\s*\+?1(?:\.0*)?\s*,\s*[-−]2(?:\.0*)?\s*\)\s*$'
+    regex: '^\s*(\$?)\s*(?:\(\s*\+?1(?:\.0*)?\s*,\s*[-−]2(?:\.0*)?\s*\)|\[\s*\+?1(?:\.0*)?\s*,\s*[-−]2(?:\.0*)?\s*\]|\\left\s*\(\s*\+?1(?:\.0*)?\s*,\s*[-−]2(?:\.0*)?\s*\\right\s*\)|\\left\s*\[\s*\+?1(?:\.0*)?\s*,\s*[-−]2(?:\.0*)?\s*\\right\s*\])\s*\1\s*$'
     hints:
       - "$\\nabla f=(2x-2,2y+4)$."
       - "Set both components to zero."
@@ -411,7 +411,7 @@ exercises:
     est_minutes: 1
     prompt: "At $P$, $\\nabla f(P)=(3,4)$. What is the slope in the unit direction $(1,0)$?"
     answer: 3
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 4,
@@ -455,7 +455,7 @@ exercises:
     est_minutes: 2
     prompt: "A function $f$ is differentiable at $P$, where $f(P)=4.25$ and $\\nabla f(P)=(3,4)$. For the small step $\\delta=(0.01,0.02)$, estimate the new value of $f$."
     answer: 4.36
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     hints:
       - "Estimate the change with $\\nabla f(P)\\cdot\\delta$."
       - "Add that change to 4.25."
@@ -498,7 +498,7 @@ exercises:
     prompt: >-
       A model loss has gradient $(3,-2)$ with respect to its first and second parameters, in that order. If only the second parameter changes, what step in that parameter estimates a loss decrease of 0.1?
     answer: 0.05
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: -0.05,
@@ -509,7 +509,7 @@ exercises:
     hints:
       - "The step is $(0,\\delta_2)$, so the estimated change is $-2\\delta_2$."
       - "Set that change equal to $-0.1$."
-    solution: "Solve $-2\\delta_2=-0.1$ to get $\\delta_2=0.05$. The positive step lowers the loss because its partial derivative is negative."
+    solution: "Solve $-2\\delta_2=-0.1$ to get $\\delta_2=0.05$. The negative partial derivative gives a negative estimated change for this positive step."
   - id: gradp-robot-direction
     dimension: transfer
     type: numeric
@@ -518,7 +518,7 @@ exercises:
     est_minutes: 2
     prompt: "A model has loss $h(x,y)=x^2+3y^2$ at weights $(x,y)=(1,1)$. What is the directional derivative along the unit update direction $(0.6,0.8)$?"
     answer: 6
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     hints: ["At $(1,1)$, the gradient is $(2,6)$. Take its dot product with the update direction."]
     solution: "The gradient is $(2,6)$, so the slope is $(2,6)\\cdot(0.6,0.8)=1.2+4.8=6$."
   - id: gradp-steepest-self-explain
@@ -643,7 +643,7 @@ exercises:
     est_minutes: 2
     prompt: "A function $f$ is differentiable at $P$, with $\\nabla f(P)=(3,4)$. What is its slope there in the steepest downhill unit direction?"
     answer: -5
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 5,
@@ -659,7 +659,7 @@ exercises:
     est_minutes: 3
     prompt: "A function $f$ is differentiable at $P$, where $f(P)=4.25$ and $\\nabla f(P)=(3,4)$. For the small step $\\delta=-0.02\\nabla f(P)$, estimate the new value of $f$."
     answer: 3.75
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: -0.5,
@@ -792,7 +792,7 @@ exercises:
         "partial derivative with respect to y",
         "the partial derivative with respect to y",
       ]
-    regex: "^\\s*(?:(?:∂|partial\\s*)f\\s*/\\s*(?:∂|partial\\s*)y|f\\s*_?\\s*y|(?:the\\s+)?partial\\s+derivative\\s+(?:of\\s+f\\s+)?with\\s+respect\\s+to\\s+y)\\s*$"
+    regex: '^\s*(\$?)\s*(?:(?:∂|partial\s*|\\partial\s*)f\s*/\s*(?:∂|partial\s*|\\partial\s*)y|\\(?:d?frac|tfrac)\s*\{\s*\\partial\s*f\s*\}\s*\{\s*\\partial\s*y\s*\}|f\s*(?:_?\s*y|_\s*\{\s*y\s*\})|(?:the\s+)?partial\s+(?:f|derivative(?:\s+of\s+f)?)\s+with\s+respect\s+to\s+y)\s*\1\s*$'
     solution: "The second component is $\\partial f/\\partial y$, the slope for the second input."
   - id: grad-recall-direction-say
     dimension: conceptual
@@ -844,7 +844,7 @@ exercises:
     est_minutes: 0.5
     prompt: "A function is differentiable at $P$ with gradient $(a,b)$. A unit direction is $(0.6,0.8)$. Write the slope in that direction as a scalar expression."
     answer: "0.6*a+0.8*b"
-    variables: { "a": [1, 5], "b": [-4, 4] }
+    variables: { "a": [-5, 6], "b": [-4, 5] }
     solution: "The dot product gives $0.6a+0.8b$."
   - id: grad-recall-descent-say
     dimension: conceptual
@@ -896,5 +896,5 @@ exercises:
     est_minutes: 0.5
     prompt: "A function is differentiable at a point and has a nonzero gradient $(a,b)$ there. Write the first component of the steepest downhill unit vector. Type `sqrt(...)` for a square root."
     answer: "-a/sqrt(a^2+b^2)"
-    variables: { "a": [1, 5], "b": [1, 5] }
+    variables: { "a": { values: [-5, 0, 2, 6] }, "b": { values: [-4, 0, 3, 7] } }
     solution: "Reverse the gradient and divide by its length. The first component is $-a/\\sqrt{a^2+b^2}$."
