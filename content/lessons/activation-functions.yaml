@@ -10,17 +10,17 @@ recap:
 where_this_fits: |
   ### What is an activation function?
 
-  An activation function is the function a neuron applies to its score before passing the result on. In the perceptron lesson, that function was the step, which turns the score into a yes or a no. Here we'll meet three that networks use far more often, ReLU, sigmoid and tanh.
+  An activation function is the function a neuron applies to its score before passing the result on. In the perceptron lesson, that function was the step, which turns the score into a yes or a no. Here we'll meet three common activations, ReLU, sigmoid and tanh.
 
-  Why do we need anything new? Real networks feed the outputs of some neurons into others, and we'll see that without an activation between them, all those neurons add up to no more than one weighted sum. The step fixes that, but it's flat everywhere except at its jump, so its slope can't tell training which way to nudge a weight. The activations in this lesson bend the score and still have useful slopes.
+  Why do we need anything new? Real networks feed the outputs of some neurons into others, and we'll see that without an activation between them, all those neurons add up to no more than one weighted sum. The step adds a jump, but it's flat everywhere except at its jump, so its slope can't tell training which way to nudge a weight. The activations in this lesson bend the score and still have useful slopes.
 final: act-explain-layers
 knowledge_points:
   - id: act-stacking-stays-straight
     key_prereqs: [perceptron]
-    title: "Why stacked layers stay straight"
+    title: "What happens when you stack weighted sums"
     tldr: |
       - A layer multiplies its inputs by weights, adds them up and adds a bias.
-      - Stacking two such layers still gives one weighted sum of the original inputs, which is a straight line.
+      - With no activation in between, each output is still one weighted sum plus a bias.
       - Putting a function that bends between the layers lets the network make shapes a straight line can't.
     explain: |
       ### Feeding one score into another
@@ -31,7 +31,7 @@ knowledge_points:
 
       ### A straight line stays straight
 
-      The grey line plots $y$ against $x$. Replace $u$ with $2x+1$, multiply out the brackets and combine the constants.
+      The grey line shows the stack as written. The green line shows what happens when we replace negative $u$ values with zero. Replace $u$ with $2x+1$, multiply out the brackets and combine the constants.
 
       $$
       \begin{aligned}
@@ -86,7 +86,7 @@ knowledge_points:
       &=6x_1+3x_2-1
       \end{aligned}
       $$
-      Any stack of linear layers is the same as a single linear layer.
+      With several neurons, substitute each earlier weighted sum into the next neuron. Collecting the weights on each original input and adding the constants again leaves one weighted sum plus a bias per output.
 
       Be careful not to think that more layers always make a more powerful model. With nothing between them, ten linear layers still give each output one weighted sum of the inputs plus a bias.
 
@@ -102,7 +102,7 @@ knowledge_points:
       $$
       To the left of the crossing, the second layer receives $0$, so $y=3\cdot0-4=-4$. To the right, the green line follows the grey one. No straight line can make this corner.
 
-      So to make extra layers count, a network applies a function whose graph isn't a straight line to each score before passing it on. Such a function is called nonlinear, and it's the network's **activation function**.
+      To let extra layers represent more, apply a function whose graph can bend to each score before passing it on. Such a function is called nonlinear, and it's the network's **activation function**.
     worked: |
       Let's combine $u=2x+1$ and $y=3u-4$ into one rule, then compare it with the version that has $\max(0,u)$ between the layers.
 
@@ -138,14 +138,14 @@ knowledge_points:
     key_prereqs: [perceptron, derivatives]
     title: "Three common activation functions"
     tldr: |
-      - A flat activation passes no loss slope back along that path.
+      - A flat activation leaves its output unchanged for small score changes.
       - So we use functions that bend and still have a slope training can follow.
       - ReLU keeps positive scores and turns negative scores into zero.
       - Sigmoid squeezes any score to between zero and one, and tanh squeezes it to between minus one and one.
     explain: |
       ### Why not use the step?
 
-      The perceptron's step lets the model leave the straight line. But a small change to a weight usually leaves the step's output unchanged. The slope is zero everywhere except at the jump, where there is no derivative. Through that activation alone, the error gives us no slope to guide a weight update. We want functions that bend and still have slopes training can use.
+      Training adjusts weights to reduce the loss, a number that measures prediction error. The perceptron's step only changes its output at the jump. Elsewhere its slope is zero, so a small weight change leaves that output unchanged. A flat activation leaves the loss unchanged through that connection, so this route contributes zero to the loss slope for the weight. We want functions that bend and still have slopes training can use.
 
       ### Three curves
 
@@ -191,7 +191,7 @@ knowledge_points:
 
       ### Where each one is used
 
-      ReLU is a common choice between layers. It's cheap to compute, and its slope stays constant for large positive scores. A binary classifier can use a sigmoid to turn its final score into a probability. Tanh can produce negative and positive outputs on either side of zero.
+      ReLU is a common choice between layers. It's cheap to compute, and its slope stays constant for large positive scores. A classifier choosing between two answers can use sigmoid to give its predicted probability of one answer. Tanh can produce negative and positive outputs on either side of zero.
     worked: |
       Let's pass the score $z=2$ through each of the three activations, then compare the results with $z=-2$ and $z=0$.
 
@@ -231,7 +231,7 @@ knowledge_points:
     explain: |
       ### How much does the output move?
 
-      Training improves a network by nudging its weights, and each nudge changes a neuron's score a little. So we need to know how much an activation's output moves when its score moves. In the derivatives lesson, we saw that the answer is the slope. For a small change in score, the change in output is about the slope times the change in score.
+      When a weight adjustment changes a neuron's score, we want to know how much its activation changes. In the derivatives lesson, we saw that the answer is the slope. For a small change in score, the change in output is about the slope times the change in score.
 
       ### The slope of each curve
 
@@ -272,11 +272,11 @@ knowledge_points:
 
       $$\tanh'(z)=1-\tanh^2(z)$$
 
-      where $\tanh^2(z)$ means the tanh output squared. ReLU has no single slope at its corner, $z=0$, so by convention we take it as $0$ there. The worked example finds the sigmoid's slope with the quotient rule. Tanh's slope comes out the same way, so we'll use it as given.
+      where $\tanh^2(z)$ means the tanh output squared. ReLU has no derivative at its corner, $z=0$. A training implementation can use $0$ there when calculating updates. The worked example finds the sigmoid's slope with the quotient rule. Tanh's slope comes out the same way, so we'll use it as given.
 
       ### When the slope is nearly zero
 
-      Far from $z=0$, sigmoid and tanh are almost flat. This is called **saturation**. At $z=-4$ the sigmoid's slope is only about $0.018$, so it passes back very little training signal. ReLU keeps its slope for positive scores. A ReLU neuron that gets only negative scores always outputs zero and has zero slope. We call this a dead unit because its own activation sends no slope back to its weights. A large output needn't mean a large slope. At $z=4$ the sigmoid outputs $0.982$, close to its upper limit, but the curve is nearly flat there.
+      A change in score first changes the activation, which in turn affects the loss. To find the rate along this path, multiply the activation slope by the loss slope with respect to the activation output. Far from $z=0$, sigmoid and tanh are almost flat. This is **saturation**. For example, sigmoid at $z=-4$ scales that loss slope by only about $0.018$. ReLU keeps its slope for positive scores. A ReLU neuron that gets only negative scores always outputs zero and has zero slope. We call this a dead unit because its own activation sends no slope back to its weights. A large output needn't mean a large slope. At $z=4$ the sigmoid outputs $0.982$, close to its upper limit, but the curve is nearly flat there.
     worked: |
       Let's find the sigmoid's slope with the quotient rule from the derivatives lesson, use it at $z=0$, and check the answer by nudging the score from $0$ to $0.1$.
 
@@ -299,7 +299,7 @@ knowledge_points:
       | --- | --- | --- | --- |
       | $-4$ | $0$ | $0.018$ | $0.001$ |
       | $-2$ | $0$ | $0.105$ | $0.071$ |
-      | $0$ | $0$ (by convention) | $0.25$ | $1$ |
+      | $0$ | $0$ (chosen for training) | $0.25$ | $1$ |
       | $2$ | $1$ | $0.105$ | $0.071$ |
       | $4$ | $1$ | $0.018$ | $0.001$ |
 
@@ -314,9 +314,9 @@ knowledge_points:
       - actp-why-saturation
       - actp-dead-unit
 summary: |
-  - Stacked linear layers multiply out into one weighted sum plus a bias, so a network needs a nonlinear activation function between its layers.
+  - Stacked weighted sums and biases multiply out into one weighted sum plus a bias. Adding a nonlinear activation lets the network represent more than that.
   - $\operatorname{ReLU}(z)=\max(0,z)$ keeps positive scores and turns negative ones into $0$. The sigmoid $\sigma(z)=\frac{1}{1+e^{-z}}$ outputs a value strictly between $0$ and $1$. Tanh outputs a value strictly between $-1$ and $1$.
   - An activation's slope says how much a small change in its score changes its output. ReLU's slope is $1$ for positive scores and $0$ for negative ones, the sigmoid's is $\sigma(z)(1-\sigma(z))$ and tanh's is $1-\tanh^2(z)$.
-  - Saturated sigmoid and tanh activations pass back a small loss slope. A dead ReLU unit has zero activation slope on the inputs it receives.
+  - Near saturation, sigmoid and tanh shrink the incoming loss slope along that path. A dead ReLU unit has zero activation slope on the inputs it receives.
 
   **Next:** In the forward-pass lesson, we stack whole layers of neurons with activations between them and follow the numbers from a network's input to its output.
