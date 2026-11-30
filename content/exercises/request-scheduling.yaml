@@ -162,7 +162,7 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: "What happens when a model server preempts a reply?"
+    prompt: "What happens when a model server preempts a reply to make room in the KV cache?"
     options:
       - id: a
         text: "Pause a running reply and release its cache blocks."
@@ -387,7 +387,7 @@ exercises:
     common_wrong:
       - answer_expr: "round(100 * (a + b + c) / (a + b + c + d))"
         category: math_error
-        feedback: "Check both limits for each group. The average gap must be at most 40 ms and the start must meet the 200 ms limit."
+        feedback: "Count a request only if it starts within 200 ms and its average gap is at most 40 ms. Meeting one of those limits is insufficient."
       - answer_expr: "round(100 * (a + c + d) / (a + b + c + d))"
         category: math_error
         feedback: "The fourth group streams fast enough but starts after 200 ms."
@@ -493,11 +493,11 @@ exercises:
         weight: 1
         required: true
       - id: joint-pass
-        criterion: "Explain that the fraction is the count of requests meeting both time limits divided by the total measured."
+        criterion: "Explain that the server divides the count meeting both limits by the total measured, then compares the resulting fraction with its target."
         weight: 1
         required: true
-    exemplar: "The scheduler divides the prompt length by the tokens per block, rounds up and checks whether that many blocks are free. When the server pauses a running reply, it frees the reply's KV blocks. To resume, it can copy the saved blocks back or rebuild them from the prompt and output so far. For the latency target, it counts requests that meet both limits and divides by the total measured."
-    solution: "The scheduler divides the prompt length by the tokens per block, rounds up and checks whether that many blocks are free. When the server pauses a running reply, it frees the reply's KV blocks. To resume, it can copy the saved blocks back or rebuild them from the prompt and output so far. For the latency target, it counts requests that meet both limits and divides by the total measured."
+    exemplar: "The scheduler divides the prompt length by the tokens per block, rounds up and checks whether that many blocks are free. When the server pauses a running reply, it frees the reply's KV blocks. To resume, it can copy the saved blocks back or rebuild them from the prompt and output so far. For the latency target, it divides the number of requests meeting both limits by the total measured and compares that fraction with its target."
+    solution: "The scheduler divides the prompt length by the tokens per block, rounds up and checks whether that many blocks are free. When the server pauses a running reply, it frees the reply's KV blocks. To resume, it can copy the saved blocks back or rebuild them from the prompt and output so far. For the latency target, it divides the number of requests meeting both limits by the total measured and compares that fraction with its target."
   - id: rs-admit-say
     dimension: conceptual
     type: explain

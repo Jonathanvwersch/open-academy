@@ -8,7 +8,7 @@ recap:
 where_this_fits: |
   ### What is a multi-armed bandit?
 
-  A **multi-armed bandit** is a task in which you repeatedly choose one of several actions and receive a reward from the action you picked. Each action, called an **arm**, has its own chances of paying different rewards. Your goal is to collect as much reward as possible on average over the rounds.
+  A **multi-armed bandit** is a task in which you repeatedly choose one of several actions and receive a reward from the action you picked. Each action, called an **arm**, has its own chances of paying different rewards. Your goal is to collect as much reward as possible on average over many rounds. Here, the reward for an arm is drawn from the same distribution each time you choose it.
 
   Suppose a help app has two AI models that can draft replies. The app checks whether the reply it sends includes a next step for the user. **Upper confidence bound** (UCB) is a rule that uses those results to decide which model to try on the next request.
 knowledge_points:
@@ -24,7 +24,7 @@ knowledge_points:
 
       To compare arms in a **multi-armed bandit**, start with what each arm can pay. Its **reward distribution** gives the possible rewards and the chance of each one. In a **stationary bandit**, those chances stay the same across rounds, so past rewards can help you estimate what that arm pays on the next round.
 
-      A help app picks model A or model B to write each reply. If the reply includes a suggested next step, the app gives the chosen model a reward of $1$. Otherwise the reward is $0$. Assume each model has a fixed chance of passing.
+      A help app picks model A or model B to write each reply. If the reply includes a suggested next step, the app gives the chosen model a reward of $1$. Otherwise the reward is $0$. Assume that, every time the app chooses a model, its chance of passing is fixed and independent of earlier results.
 
       ### Use each arm's own rewards
 
@@ -145,7 +145,7 @@ knowledge_points:
 
       If a model update makes its replies start failing more often, a long history of passes can keep its sample average high. Giving recent results more weight makes the estimate respond faster.
 
-      ### Follow a stationary round
+      ### Follow one round of updates
 
       The diagram shows how the chosen model's reply updates its record. The next choice uses that updated record.
 
@@ -173,9 +173,11 @@ knowledge_points:
       2. **Keep A's record.** This reply came from B, so A still has six passes in eight tries.
          $$Q_{\mathrm{A}}=\frac{6}{8}=0.75.$$
 
-      In Python, we store counts and totals in lists, with model A at index 0 and B at index 1. We pass in the log of round $11$ so the code can focus on choosing and updating. The expression `** 0.5` takes a square root. `best_score` starts as `None`, so the first score becomes the best score seen so far.
+      In Python, we store counts and totals in lists, with model A at index 0 and B at index 1. The round number is one more than the sum of the counts. Python's `math.log` gives the natural log of the round number, which we pass to `choose`. The expression `** 0.5` takes a square root. `best_score` starts as `None`, so the first score becomes the best score seen so far.
 
       ```python
+      from math import log
+
       def choose(counts, totals, log_round, c):
           for arm in range(len(counts)):
               if counts[arm] == 0:
@@ -195,7 +197,7 @@ knowledge_points:
 
       counts = [8, 2]
       totals = [6, 1]
-      chosen = choose(counts, totals, log_round=2.397895, c=1)
+      chosen = choose(counts, totals, log_round=log(sum(counts) + 1), c=1)
       reward = 1  # The chosen model's reply passed.
       totals[chosen] += reward
       counts[chosen] += 1

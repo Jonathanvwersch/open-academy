@@ -8,7 +8,7 @@ exercises:
     est_minutes: 2
     prompt: 'For $f(x,y)=xy+y^2$, find $\partial f/\partial x$ at $(2,3)$.'
     answer: 3
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     hints: ["Hold the other coordinate fixed."]
     solution: 'Holding $y$ fixed gives $\partial f/\partial x=y$. At $(2,3)$ this is $3$.'
   - id: pd-hold-fixed-basics
@@ -62,7 +62,7 @@ exercises:
         }
       - {
           id: b,
-          text: "The slope of $f$ along $x$, at any point $(x, y)$ you put in.",
+          text: "The slope of $f$ along $x$, at the point $(x,y)$ you put in where the partial exists.",
           correct: true,
           feedback: "The formula is a function of both inputs: put in a point to get the slope along $x$ there.",
         }
@@ -156,7 +156,7 @@ exercises:
     prompt: >-
       A model uses weight $w$ and bias $b$ to predict $wx+b$ from input $x$. Its squared error against target $y$ is $f(w,b)=(wx+b-y)^2$. For input $x=3$ and target $y=1$, what is $\partial f/\partial w$ at $w=1$ and $b=1$?
     answer: 18
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 6,
@@ -263,13 +263,13 @@ exercises:
     est_minutes: 2
     prompt: "A price formula is $P(s, a) = {{=c}}s - {{=d}}a - 0.1\\,s\\,a$, with size $s$ in tens of m², age $a$ in years and price in thousands of pounds. What is $\\frac{\\partial P}{\\partial s}$ for a house aged $a = {{=a0}}$?"
     hints: ["Treat $a$ as a constant.", "$\\frac{\\partial P}{\\partial s} = {{=c}} - 0.1a$."]
-    solution: "Holding $a$ fixed, $\\frac{\\partial P}{\\partial s} = {{=c}} - 0.1a = {{=c}} - {{=0.1*a0}} = {{=c-0.1*a0}}$, so each extra 10 m² adds about £{{=c-0.1*a0}}k."
+    solution: "Holding $a$ fixed, $\\frac{\\partial P}{\\partial s} = {{=c}} - 0.1a = {{=c}} - {{=0.1*a0}} = {{=c-0.1*a0}}$, so each extra 10 m² adds £{{=c-0.1*a0}} thousand."
     answer_expr: "c - 0.1 * a0"
     params:
       c: { min: 20, max: 40, step: 1 }
       d: { min: 2, max: 5, step: 1 }
       a0: { min: 10, max: 50, step: 10 }
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer_expr: "c",
@@ -344,9 +344,9 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "For $f(x, y) = x^2 y$, $f(3, 2) = 18$ and $f(3.01, 2) = 18.1202$. Estimate $\\frac{\\partial f}{\\partial x}$ at $(3, 2)$ from these values."
+    prompt: "For $f(x, y) = x^2 y$, $f(3, 2) = 18$ and $f(3.01, 2) = 18.1202$. Use the slope between these two points to estimate $\\frac{\\partial f}{\\partial x}$ at $(3, 2)$."
     answer: 12.02
-    tolerance: { abs: 0.05 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 0.1202,
@@ -423,7 +423,7 @@ exercises:
       x0: { min: 1, max: 4, step: 1 }
       y0: { min: 1, max: 4, step: 1 }
     constraints: ["a * x0^2 + b != 2 * a * x0 * y0", "x0 != 2 * y0"]
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer_expr: "a * x0^2 + b",
@@ -467,7 +467,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "For $g(x, y) = y\\,e^x + x\\ln y$, give $\\frac{\\partial g}{\\partial y}$ (write `exp(x)` and `log(y)`)."
+    prompt: "For $g(x, y) = y\\,e^x + x\\ln y$, give $\\frac{\\partial g}{\\partial y}$ Use `exp(x)` for $e^x$."
     answer: "exp(x) + x/y"
     variables: { x: [-1, 1], y: [0.5, 3] }
     common_wrong:
@@ -549,7 +549,7 @@ exercises:
       w: { min: 1, max: 3, step: 1 }
       b: { min: 0, max: 4, step: 1 }
     constraints: ["w*x + b - y != 0", "x != 1", "x != 2"]
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer_expr: "2 * (w*x + b - y)",
@@ -570,7 +570,7 @@ exercises:
     prompt: >-
       A model's squared error is $f(w,b)=(wx+b-y)^2$, with weight $w$, bias $b$, input $x=2$ and target $y=9$. At $w=3$ and $b=1$, what is $\partial f/\partial b$?
     answer: -4
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 4,
@@ -625,18 +625,18 @@ exercises:
         text: "Increase $w$ a little"
         correct: false
         category: incorrect_reasoning
-        feedback: "The positive partial derivative means that increasing $w$ slightly raises the error, rather than reducing it."
+        feedback: "The positive partial derivative means that increasing $w$ slightly raises the loss, rather than reducing it."
       - id: c
         text: "Decrease $b$ a little"
         correct: false
         category: incorrect_reasoning
-        feedback: "That reduces the error, but decreasing $w$ by the same small amount reduces it about 3 times as much, since $18 = 3 \\times 6$."
+        feedback: "That reduces the loss, but decreasing $w$ by the same small amount reduces it about 3 times as much, since $18 = 3 \\times 6$."
       - id: d
         text: "Increase $b$ a little"
         correct: false
         category: incorrect_reasoning
-        feedback: "The positive partial derivative means that increasing $b$ slightly raises the error."
-    solution: "Both partial derivatives are positive, so a small decrease in either number reduces the error. The rate for $w$ is 18 rather than 6, so the same small decrease in $w$ reduces the error more."
+        feedback: "The positive partial derivative means that increasing $b$ slightly raises the loss."
+    solution: "Both partial derivatives are positive, so a small decrease in either number reduces the loss. The rate for $w$ is 18 rather than 6, so the same small decrease in $w$ reduces the loss more."
   - id: pdp-three-inputs
     dimension: math
     type: expression
@@ -661,7 +661,7 @@ exercises:
     est_minutes: 3
     prompt: "A machine's running cost depends on two settings, $a$ and $b$, as $L(a, b) = a^2 - 4ab + 5b^2$. Holding $b = 3$ fixed, at which value of $a$ is the slope along $a$, $\\frac{\\partial L}{\\partial a}$, equal to $0$?"
     answer: 6
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 12,
@@ -696,9 +696,9 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 3
-    prompt: "A regression model takes an input feature $r$ and predicts $gr+c$, using a weight $g$ and offset $c$. For an example with target $t$, the squared error is $f(g, c) = (gr + c - t)^2$. In one test $r = 4$ and $t = 10$. At $g = 2$ and $c = 1$, what is $\\frac{\\partial f}{\\partial g}$?"
+    prompt: "A model takes an input $r$ and predicts $gr+c$, using a weight $g$ and offset $c$. For an example with target $t$, the squared error is $f(g, c) = (gr + c - t)^2$. In one test $r = 4$ and $t = 10$. At $g = 2$ and $c = 1$, what is $\\frac{\\partial f}{\\partial g}$?"
     answer: -8
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: -2,
@@ -726,7 +726,7 @@ exercises:
 
       $$\frac{\partial f}{\partial g} = 2 \cdot (-1) \cdot 4 = -8$$
 
-      Raising the weight a little would lower the error, because the model currently predicts below the target.
+      Raising the weight a little would lower the squared error because the prediction is below the target and the input is positive.
   - id: pdp-freeze-self-explain
     lesson_only: true
     dimension: conceptual
@@ -823,7 +823,7 @@ exercises:
     prompt: >-
       A house-price model has weights $w_1,w_2,w_3$ for area, bedrooms and age, respectively, and bias $b$. In the model's units, a house has area $12$, $3$ bedrooms and age $20$, and sold for $330$. Its squared-error loss is $L=(12w_1+3w_2+20w_3+b-330)^2$. Keep the weights at $w_1=25$, $w_2=10$ and $w_3=-1$. At which bias $b$ is $\partial L/\partial b=0$?
     answer: 20
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: -20,
@@ -900,7 +900,7 @@ exercises:
     est_minutes: 0.5
     prompt: "Fill in the blank: $\\frac{\\partial f}{\\partial x}=\\lim_{h\\to0}\\frac{\\underline{\\quad}-f(x,y)}{h}$. Type the missing function value."
     accept: ["f(x+h,y)", "f(x + h, y)", "f(h+x,y)", "f(h + x, y)"]
-    regex: "^\\s*f\\s*\\(\\s*(?:x\\s*\\+\\s*h|h\\s*\\+\\s*x)\\s*,\\s*y\\s*\\)\\s*$"
+    regex: '^\s*(\$?)\s*f\s*(?:\(\s*(?:x\s*\+\s*h|h\s*\+\s*x)\s*,\s*y\s*\)|\\left\s*\(\s*(?:x\s*\+\s*h|h\s*\+\s*x)\s*,\s*y\s*\\right\s*\))\s*\1\s*$'
     solution: "The new output is $f(x+h,y)$: only $x$ receives the step."
   - id: pd-recall-compute-say
     dimension: conceptual
@@ -952,7 +952,7 @@ exercises:
     est_minutes: 0.5
     prompt: "For $f(x,y)=x^3y+4y^2$, write $\\partial f/\\partial x$ as an expression in $x$ and $y$."
     answer: "3*x^2*y"
-    variables: { "x": [0.5, 4], "y": [0.5, 4] }
+    variables: { "x": [-3, 4], "y": [-4, 5] }
     solution: "Keep $y$ as a fixed multiplier; $4y^2$ has no $x$, so it contributes zero. The result is $3x^2y$."
   - id: pd-recall-model-say
     dimension: conceptual
@@ -1004,5 +1004,5 @@ exercises:
     est_minutes: 0.5
     prompt: "For $L=(wx+b-y)^2$, write $\\partial L/\\partial w$. Treat $x$ and $y$ as fixed data and $b$ as fixed while taking this partial."
     answer: "2*(w*x+b-y)*x"
-    variables: { "w": [0.5, 3], "x": [1, 4], "b": [0.5, 3], "y": [4, 10] }
+    variables: { "w": [-3, 4], "x": [-4, 5], "b": [-3, 4], "y": [-5, 10] }
     solution: "The weight slope is $2ex$, where $e=wx+b-y$, giving $2(wx+b-y)x$."

@@ -22,7 +22,7 @@ knowledge_points:
     explain: |
       ### From an action to an outcome
 
-      An **environment model** predicts the next state and reward for a given state and action. Suppose you ask a help service how to reset a password. An **agent** is the program that chooses how to answer. Its **environment** is the rest of the service, which includes help articles and a rule that rewards useful answers. A **cache** is a place to save information for reuse. Here it holds excerpts from the help articles. We call the two cache states **cold** (empty) and **warm** (ready to use). The episode starts with your question and ends when the agent sends an answer.
+      An **environment model** predicts the next state and reward for a given state and action. We can get the model from known rules or learn it from experience. Suppose you ask a help service how to reset a password. An **agent** is the program that chooses how to answer. Its **environment** is the rest of the service, which includes help articles and a rule that rewards useful answers. A **cache** is a place to save information for reuse. Here it holds excerpts from the help articles. We call the two cache states **cold** (empty) and **warm** (ready to use). The episode starts with your question and ends when the agent sends an answer.
 
       With a cold cache, the agent can answer immediately or search for excerpts to build the cache. With a warm cache, its only action is serve, which sends an answer using the saved excerpts. Suppose building always warms an empty cache and earns $0$. The model is **deterministic** for this action because it always predicts warm and $0$ when the agent builds from an empty cache.
 
@@ -62,7 +62,7 @@ knowledge_points:
       3. The two outcomes are equally likely, so we replace the value of building from cold with their weighted average.
          $$0.5\times4+0.5\times1=2.5.$$
 
-      Building is now worth $2.5$, higher than the $2$ for answering immediately. If the agent picks the higher value from cold, it builds the cache.
+      The new estimate for building is $2.5$, higher than the $2$ estimate for answering immediately. If the agent picks the higher value from cold, it builds the cache.
     problems:
       [
         dyna-model-basics,
@@ -82,7 +82,7 @@ knowledge_points:
     explain: |
       ### Learn from real and predicted outcomes
 
-      A **transition** records a state, the action taken there, and the resulting next state and reward. **Dyna-Q** learns a model by storing outcomes from real transitions. It uses the model to make **simulated** transitions, each with one predicted next state and reward. The Q-learning rule is the same for both. With a learning rate of $0.5$, either update moves the Q-value halfway toward its target.
+      A **transition** records a state, the action taken there, and the resulting next state and reward. **Dyna-Q** learns a model by storing outcomes from real transitions. It uses the model to make **simulated** transitions, each with one predicted next state and reward. For either transition, use the reward alone if the task ends and include the best next-state value if it can continue. With a learning rate of $0.5$, the Q-learning update moves the Q-value halfway toward this target.
 
       **Tabular** Dyna-Q uses two tables. In the Q-table, $Q(s,a)$ is the estimate for state $s$ and action $a$. For the model table, go back to the version where a build always succeeds. It holds one outcome per state and action pair. For example, the entry for cold and build stores warm and $0$. A model with random outcomes can keep several possibilities and their chances.
 
@@ -90,7 +90,7 @@ knowledge_points:
 
       First, the agent takes a real action, sometimes trying a random one as in Q-learning. It updates the Q-table using what happened. In the deterministic tabular version shown here, it also writes the new outcome under that state and action, replacing any old model entry.
 
-      Next, it does $n$ planning updates, where $n$ is a number we set. To make a **planning draw**, it randomly picks a state where it has already tried at least one action, then randomly picks one of the actions it tried there. An untried pair has no model entry to look up. The agent reads a prediction for the chosen pair and updates its Q-value without taking another real action.
+      Next, it does $n$ planning updates, where $n$ is a number we set. To make a **planning draw**, it picks a state uniformly at random from those where it has tried at least one action, then picks uniformly among the actions it has tried in that state. An untried pair has no model entry to look up. The agent reads a prediction for the chosen pair and updates its Q-value without taking another real action.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 169" aria-label="The real state, action and outcome supply both a direct update to the Q-table and a write to the model. A prediction from the model supplies a planning update to the same Q-table.">
@@ -167,7 +167,7 @@ knowledge_points:
 
       ### Compare a prediction with a real outcome
 
-      Start from the current serve estimate of $4$ and use a learning rate of $0.5$. The blue arrow shows what happens if the next update uses the model: the estimate moves halfway toward $2$, landing at $3$. If the agent instead serves for real next, the green arrow shows how the same starting estimate would move halfway toward $8$, landing at $6$. Repeated planning with the old prediction can pull the estimate even closer to $2$.
+      Start from the current serve estimate of $4$ and use a learning rate of $0.5$. The blue arrow shows what happens if the next update uses the model: the estimate moves halfway toward $2$, landing at $3$. If the agent instead serves for real next, the green arrow shows how the same starting estimate would move halfway toward $8$, landing at $6$. The two arrows compare alternatives from the same starting value. Repeated planning with the old prediction can pull the estimate even closer to $2$.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 156" aria-label="A number line from 2 to 8 compares two updates starting at 4. The blue planning arrow ends at 3, halfway toward the model reward of 2. The green real-update arrow ends at 6, halfway toward the observed reward of 8.">
@@ -190,7 +190,7 @@ knowledge_points:
 
       Suppose refresh is valued at $5$. That looks better than serve at $4$, so an agent that always picks the higher value may miss the reward change. A random action can give it another chance to serve. After a real trial, Dyna-Q stores the observed outcome, so later planning draws of serve use the new reward.
     worked: |
-      Suppose planning happens first and takes the serve estimate down to $3$. The agent then serves for real and receives the new terminal reward of $8$. This time the real update starts at $3$. Keep the learning rate at $0.5$.
+      Suppose the agent has already updated the serve estimate to $3$ in an earlier round of planning. The agent then serves for real and receives the new terminal reward of $8$. This time the real update starts at $3$. Keep the learning rate at $0.5$.
 
       1. The real outcome moves the value halfway from $3$ toward $8$.
          $$Q(\text{warm},\text{serve})\leftarrow3+0.5\times(8-3)=5.5.$$

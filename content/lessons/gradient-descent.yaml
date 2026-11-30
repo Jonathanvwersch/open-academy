@@ -4,7 +4,7 @@ objective: |
   **Goal:** use gradient descent to train a model, by stepping its weights downhill on the loss, choosing a step size that works and repeating until the loss stops falling.
 recap:
   - concept: gradients
-    text: "The gradient $\\nabla f$ lists a function's slopes, one for each input. It points the way the function rises fastest, so $-\\nabla f$ points the way it falls fastest."
+    text: "The gradient $\\nabla f$ lists a function's slopes, one for each input. At a differentiable point with nonzero gradient, $-\\nabla f$ points in the direction of the steepest local drop."
   - concept: loss-functions
     text: "A loss is one number that scores how poorly predictions match targets. Write $\\hat y$ (y-hat) for the prediction and $y$ for the target. Squared error $(\\hat y-y)^2$ has slope $2(\\hat y-y)$ with respect to the prediction."
   - concept: linear-regression
@@ -12,7 +12,7 @@ recap:
 where_this_fits: |
   ### What is gradient descent?
 
-  Gradient descent tries to find a low point of a function by repeatedly subtracting a scaled copy of its gradient from the current point. The function needs slopes where we take steps. For model training, the function is the loss and the point holds the model's parameters. Think of the loss as height: a suitable update moves us to a lower height.
+  Gradient descent tries to find a low point of a function by repeatedly subtracting a scaled copy of its gradient from the current point. We use a differentiable loss so its gradient describes how it changes near the current point. For model training, the function is the loss and the point holds the model's parameters. Think of the loss as height: a suitable update moves us to a lower height.
 
   Why do we need it? For a simple curve, or a small linear model, algebra can find the lowest point. Many models have thousands of weights and no such formula. Gradient descent uses the gradient at the current point to decide where to try next.
 knowledge_points:
@@ -28,7 +28,7 @@ knowledge_points:
     explain: |
       ### The update rule
 
-      **Gradient descent** seeks a low point of a function $f$ that has slopes where we move. It repeats this update:
+      **Gradient descent** seeks a low point of a function $f$ that is differentiable where we move. It repeats this update:
 
       $$\mathbf p_{\text{new}}=\mathbf p-\eta\,\nabla f(\mathbf p).$$
 
@@ -36,7 +36,7 @@ knowledge_points:
 
       ### Walking downhill
 
-      Picture a landscape where height represents loss. With two weights, you can move along one ground direction for each. The gradient points the way height rises fastest, so $-\nabla f$ points the way it falls fastest.
+      Picture a landscape where height represents loss. With two weights, there is one axis for each. If the gradient is nonzero, $-\nabla f$ points in the direction of the steepest local drop.
 
       So the plan is to work out the gradient where we're standing, take a small step the opposite way, and repeat from wherever we land.
 
@@ -125,10 +125,10 @@ knowledge_points:
       \end{aligned}
       $$
 
-      So each step multiplies $w$ by $1-2\eta$. The diagram compares three rates, each starting from $w=5$ and taking two steps.
+      So each step multiplies $w$ by $1-2\eta$. The diagram shows two steps from $w=5$. Its third panel uses wider axis ranges.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" aria-label="Three copies of the curve f of w equals w squared, each starting at w equals 5 and taking two steps. With learning rate 0.1 the steps creep down one side from 5 to 4 to 3.2. With 0.75 they jump across the bottom to minus 2.5, then back to 1.25, closer each time. With 1.25 they jump across to minus 7.5, then to 11.25, climbing higher each time. The third panel is drawn at half the scale">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" aria-label="Three copies of the curve f of w equals w squared, each starting at w equals 5 and taking two steps. With learning rate 0.1 the steps creep down one side from 5 to 4 to 3.2. With 0.75 they jump across the bottom to minus 2.5, then back to 1.25, closer each time. With 1.25 they jump across to minus 7.5, then to 11.25, climbing higher each time. In the third panel, each unit of w uses half the width and each unit of loss uses a quarter of the height">
       <defs><marker id="gd2-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#f59e0b"/></marker></defs>
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <path d="M20 55 23.17 68.11 26.33 80.78 29.5 93 32.67 104.78 35.83 116.11 39 127 42.17 137.44 45.33 147.44 48.5 157 51.67 166.11 54.83 174.78 58 183 61.17 190.78 64.33 198.11 67.5 205 70.67 211.44 73.83 217.44 77 223 80.17 228.11 83.33 232.78 86.5 237 89.67 240.78 92.83 244.11 96 247 99.17 249.44 102.33 251.44 105.5 253 108.67 254.11 111.83 254.78 115 255 118.17 254.78 121.33 254.11 124.5 253 127.67 251.44 130.83 249.44 134 247 137.17 244.11 140.33 240.78 143.5 237 146.67 232.78 149.83 228.11 153 223 156.17 217.44 159.33 211.44 162.5 205 165.67 198.11 168.83 190.78 172 183 175.17 174.78 178.33 166.11 181.5 157 184.67 147.44 187.83 137.44 191 127 194.17 116.11 197.33 104.78 200.5 93 203.67 80.78 206.83 68.11 210 55" fill="#ffffff" fill-opacity="0" stroke="#737373" stroke-width="2"/>
@@ -189,7 +189,7 @@ knowledge_points:
       $$
       Together, these give $0<\eta<1$.
 
-      Find the slope of a shifted square with its bottom at $w=3$ to see whether the limit changes.
+      Find the slope of a shifted square with bottom $w=3$.
 
       $$
       \begin{aligned}
@@ -220,7 +220,7 @@ knowledge_points:
 
       A **loss curve** plots the loss after each step. If the loss has been falling slowly from the start, try a modest increase in the learning rate and check the curve again. A rate that's too large can make the loss rise.
 
-      Be careful not to mistake swapping sides for failure. At $\eta=0.75$, $w$ swaps sides, yet the loss falls every step. The warning sign is a loss that goes up.
+      Be careful not to mistake swapping sides for failure. At $\eta=0.75$, $w$ swaps sides, yet the loss falls every step. For this fixed loss, repeated increases are a sign to try a smaller rate.
     worked: |
       The middle panel crosses the bottom twice. Let's calculate why it still lowers the loss, starting from $w=5$ on $f(w)=w^2$ with $\eta=0.75$.
 
@@ -373,7 +373,7 @@ knowledge_points:
     explain: |
       ### Repeating the step
 
-      One step lowered our model's loss from $16$ to $4$, but not to $0$. So we take another step, and another, each one starting from the weight and bias that the last one left behind. Each time round is called a **pass**, and every pass does the same four things, shown on the left. On the right are the losses of our one-example model over four passes.
+      One step lowered our model's loss from $16$ to $4$, but not to $0$. So we take another step, and another, each one starting from the weight and bias that the last one left behind. In this one-example run, we call each trip round the loop a **pass**. Each pass does the same four things, shown on the left. On the right are the losses of our one-example model over four passes.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" aria-label="Left: the training loop as four boxes in a cycle, predict, error and loss, slopes, update w and b, with an arrow back to predict. Right: green bars of the loss at the start of each of four passes, 16, 4, 1 and 0.25">
@@ -410,14 +410,14 @@ knowledge_points:
 
       ### When to stop
 
-      We can stop after a fixed number of passes or when a pass lowers the loss by less than $0.1\%$ of its previous value. If the loss was high and barely fell from the start, check whether the learning rate kept the updates too small.
+      We can stop after a fixed number of passes or when the loss has levelled off, for example after a decrease of less than $0.1\%$ from a positive previous loss. If the loss was high and barely fell from the start, check whether the learning rate kept the updates too small.
 
       ### Getting stuck in a dip
 
       When the loss stops falling, have we found the lowest point? Gradient descent uses the slope where it stands, so it can settle in a shallow dip even if a deeper dip lies elsewhere. Wherever the gradient is $0$, the update leaves the parameters unchanged.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" aria-label="A loss curve with two dips. Gradient descent starts on the right, its orange steps roll into the nearer, shallower dip on the right and stop there, where the slope is 0. The deeper dip on the left, the lowest point, is never reached">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" aria-label="A loss curve with two dips. Gradient descent starts on the right, its orange steps approach the nearer, shallower dip on the right, where the slope is 0. The deeper dip on the left, the lowest point, is never reached">
       <defs><marker id="gd5-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#f59e0b"/></marker></defs>
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <path d="M30 325 H610" stroke="#d4d4d4"/>
@@ -429,7 +429,7 @@ knowledge_points:
       <circle cx="481.64" cy="229.28" r="5" fill="#f59e0b"/>
       <circle cx="143.24" cy="271.66" r="5" fill="#10b981"/>
       <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="572" y="165">start</text>
-      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="481.64" y="259.28" fill="#f59e0b" text-anchor="middle">stops here: slope 0</text>
+      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="481.64" y="259.28" fill="#f59e0b" text-anchor="middle">approaches this dip: slope 0</text>
       <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="143.24" y="301.66" fill="#10b981" text-anchor="middle">lowest point, never reached</text>
       <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="605" y="320" fill="#737373" text-anchor="end">w</text>
       <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="30" y="30">loss</text>

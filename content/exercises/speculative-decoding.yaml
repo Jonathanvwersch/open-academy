@@ -67,7 +67,7 @@ exercises:
     est_minutes: 1
     prompt: A greedy draft proposes A, B, C, D. Target top choices at those draft prefixes are A, X, C, D. How many output tokens does this round produce?
     answer: 2
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 4,
@@ -90,7 +90,7 @@ exercises:
     params:
       k: { min: 2, max: 6, step: 1 }
     answer_expr: k + 1
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer_expr: k,
@@ -138,15 +138,15 @@ exercises:
       td: { min: 0.2, max: 0.4, step: 0.2 }
       t: { min: 4, max: 6, step: 2 }
       k: { min: 3, max: 5, step: 1 }
-    answer_expr: (k*td+t)/3
-    tolerance: { abs: 0.006 }
+    answer_expr: round((k*td+t)/3, 2)
+    tolerance: { abs: 0 }
     common_wrong:
       - {
-          answer_expr: (td+t)/3,
+          answer_expr: "round((td+t)/3, 2)",
           category: incorrect_reasoning,
           feedback: Pay for every draft pass before dividing by produced tokens.,
         }
-    solution: The round costs ${{=k}}\times{{=td}}+{{=t}}$ ms because we pay for every draft pass and the check. Dividing by its three produced tokens gives ${{=(k*td+t)/3}}$ ms per token before rounding.
+    solution: The round costs ${{=k}}\times{{=td}}+{{=t}}$ ms because we pay for every draft pass and the check. Dividing by its three produced tokens gives ${{=round((k*td+t)/3, 2)}}$ ms per token to two decimal places.
   - id: sdp-intensity-limit
     dimension: math
     type: numeric
@@ -203,7 +203,7 @@ exercises:
       n: { min: 20, max: 60, step: 10 }
       k: { min: 2, max: 6, step: 1 }
     answer_expr: k + 1
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer_expr: k,
@@ -227,12 +227,12 @@ exercises:
       n: { min: 30, max: 60, step: 5 }
       a: { min: 1, max: 3, step: 1 }
     answer_expr: n + 1 + a
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer_expr: n + 2 + a,
           category: misunderstood_definition,
-          feedback: "Keep the cache entries for the accepted guesses. Drop rejected guesses and leave out the correction until it is fed in on the next round.",
+          feedback: "Keep the previous pass's chosen token and only the accepted guesses. Drop rejected guesses and add the correction to the cache when it becomes input next round.",
         }
       - {
           answer_expr: n + 5,
@@ -285,23 +285,23 @@ exercises:
     options:
       - {
           id: a,
-          text: Ordinary decoding needs 3.3616 passes on average for tokens this round produces in 1.4 target-pass times.,
+          text: The 3.3616 tokens would take 3.3616 target-pass times ordinarily and take 1.4 with drafting.,
           correct: true,
           feedback: The ratio compares times for the same expected token count.,
         }
       - {
           id: b,
-          text: Exactly 3.3616 tokens are emitted by every round of length 1.4.,
+          text: Each round gives exactly 3.3616 tokens and takes 1.4 target-pass times.,
           correct: false,
           category: misunderstood_definition,
           feedback: Expected token count is an average. Individual rounds emit whole tokens.,
         }
       - {
           id: c,
-          text: The acceptance rate is 3.3616 and the draft length is 1.4.,
+          text: The round needs 3.3616 target-pass times ordinarily and 1.4 draft-pass times with drafting.,
           correct: false,
           category: misunderstood_definition,
-          feedback: Those are expected tokens and cost in target-pass times.,
+          feedback: Both times use a target pass as their unit. The 1.4 includes the draft passes and the check.,
         }
     solution: Ordinary decoding needs one target pass per token, so the ratio of 3.3616 passes to 1.4 passes measures speed-up.
   - id: sdp-expectation
@@ -310,39 +310,39 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A speculative decoder drafts ${{=k}}$ tokens with independent acceptance probability ${{=a}}$ per token. How many tokens does it produce per target check on average? Give two decimal places.
+    prompt: A speculative decoder drafts ${{=k}}$ tokens with independent acceptance probability ${{=a}}$ per token. Assume the reply continues through the round. How many tokens does it produce per target check on average? Give two decimal places.
     params:
       k: { min: 2, max: 4, step: 1 }
       a: { min: 0.5, max: 0.8, step: 0.1 }
-    answer_expr: (1-a^(k+1))/(1-a)
-    tolerance: { abs: 0.005000000001 }
+    answer_expr: round((1-a^(k+1))/(1-a), 2)
+    tolerance: { abs: 0 }
     common_wrong:
       - {
-          answer_expr: k*a+1,
+          answer_expr: "round(k*a+1, 2)",
           category: incorrect_reasoning,
           feedback: Later drafts survive only if all preceding drafts also survive.,
         }
-    solution: We add the guaranteed token and the probabilities of consecutive accepted prefixes. This gives $\frac{1-{{=a}}^{({{=k}}+1)}}{1-{{=a}}}={{=(1-a^(k+1))/(1-a)}}$ tokens before rounding.
+    solution: We add the guaranteed token and the probabilities of consecutive accepted prefixes. This gives $\frac{1-{{=a}}^{({{=k}}+1)}}{1-{{=a}}}={{=round((1-a^(k+1))/(1-a), 2)}}$ tokens to two decimal places.
   - id: sdp-speed-template
     dimension: math
     type: numeric
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A decoder drafts ${{=k}}$ tokens with independent acceptance probability ${{=a}}$. Each draft pass costs ${{=c}}$ target-pass times. The check costs one target-pass time. What is the expected speed-up over plain decoding? Give two decimal places.
+    prompt: A decoder drafts ${{=k}}$ tokens with independent acceptance probability ${{=a}}$. Each draft pass costs ${{=c}}$ target-pass times. The check costs one target-pass time, and the reply continues through the round. What is the expected speed-up over plain decoding? Give two decimal places.
     params:
       k: { min: 2, max: 4, step: 1 }
       a: { min: 0.6, max: 0.8, step: 0.1 }
       c: { min: 0.1, max: 0.2, step: 0.1 }
-    answer_expr: ((1-a^(k+1))/(1-a))/(k*c+1)
-    tolerance: { abs: 0.005000000001 }
+    answer_expr: round(((1-a^(k+1))/(1-a))/(k*c+1), 2)
+    tolerance: { abs: 0 }
     common_wrong:
       - {
-          answer_expr: (1-a^(k+1))/(1-a),
+          answer_expr: "round((1-a^(k+1))/(1-a), 2)",
           category: incorrect_reasoning,
           feedback: Divide expected tokens by round cost including the draft passes.,
         }
-    solution: The expected token count is $\frac{1-{{=a}}^{({{=k}}+1)}}{1-{{=a}}}$. Dividing by round cost ${{=k}}\times{{=c}}+1$ gives a speed-up of ${{=((1-a^(k+1))/(1-a))/(k*c+1)}}$ before rounding.
+    solution: The expected token count is $\frac{1-{{=a}}^{({{=k}}+1)}}{1-{{=a}}}$. Dividing by round cost ${{=k}}\times{{=c}}+1$ gives a speed-up of ${{=round(((1-a^(k+1))/(1-a))/(k*c+1), 2)}}$ to two decimal places.
   - id: sdp-zero-acceptance
     dimension: math
     type: numeric
@@ -351,7 +351,7 @@ exercises:
     est_minutes: 1
     prompt: A decoder drafts 4 tokens, each costing 0.25 target-pass times. The target rejects the first draft token in every round. The check costs one target-pass time. What is the speed-up relative to plain decoding?
     answer: 0.5
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 0,
@@ -423,9 +423,9 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A speech assistant's text model takes 6 ms per ordinary token. A speculative round drafts 2 tokens at 0.6 ms per draft pass and takes 6 ms to check. Acceptance is independently 0.5 per position. What is its long-run average ms per output token? Give two decimal places.
-    answer: 4.114285714285714
-    tolerance: { abs: 0.005000000001 }
+    prompt: A speech assistant's text model takes 6 ms per ordinary token. A speculative round drafts 2 tokens at 0.6 ms per draft pass and takes 6 ms to check. Acceptance is independently 0.5 per position. Assume replies continue through each round. What is its long-run average ms per output token? Give two decimal places.
+    answer: 4.11
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 2.4,
@@ -498,19 +498,19 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 1
-    prompt: A proposed token has target probability ${{=p}}$ and draft probability ${{=q}}$. What is its exact speculative acceptance probability? Give two decimal places.
+    prompt: A proposed token has target probability ${{=p}}$ and draft probability ${{=q}}$. What is the probability that exact speculative sampling accepts it? Round to two decimal places.
     params:
       p: { min: 0.1, max: 0.3, step: 0.1 }
       q: { min: 0.4, max: 0.6, step: 0.1 }
-    answer_expr: p/q
-    tolerance: { abs: 0.006 }
+    answer_expr: round(p/q, 2)
+    tolerance: { abs: 0 }
     common_wrong:
       - {
-          answer_expr: q/p,
+          answer_expr: "round(q/p, 2)",
           category: math_error,
           feedback: "Divide target probability by draft probability, then cap at one.",
         }
-    solution: Here $p$ is smaller than $q$, so the acceptance probability is ${{=p}}/{{=q}}={{=p/q}}$ before rounding.
+    solution: Here $p$ is smaller than $q$, so the acceptance probability is ${{=p}}/{{=q}}={{=round(p/q, 2)}}$ to two decimal places.
   - id: sdp-cap-probability
     dimension: math
     type: numeric
@@ -519,7 +519,7 @@ exercises:
     est_minutes: 1
     prompt: A draft proposes a token with draft probability 0.2 and target probability 0.6. What is its exact acceptance probability?
     answer: 1
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 3,
@@ -540,11 +540,11 @@ exercises:
     constraints:
       - abs((1-a+b)-a) > 0.000001
       - abs((1-a+b)-(1-b)) > 0.000001
-    answer_expr: 1-abs(a-b)
-    tolerance: { abs: 0.001 }
+    answer_expr: round(1-abs(a-b), 1)
+    tolerance: { abs: 0 }
     common_wrong:
       - {
-          answer_expr: 1+abs(a-b),
+          answer_expr: "round(1+abs(a-b), 1)",
           category: incorrect_reasoning,
           feedback: That sums the larger probabilities. Acceptance sums the smaller probabilities.,
         }
@@ -560,7 +560,7 @@ exercises:
       assigns probabilities $(0.2,0.5,0.3)$, both in token order A, B, C. After a speculative rejection,
       what is the probability that the replacement is A?
     answer: 1
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 0.5,
@@ -759,7 +759,7 @@ exercises:
     est_minutes: 1
     prompt: A lookup finds the earlier phrase `set x = a + b ;`. The current answer ends `set x`, so it proposes `= a + b ;`. Treat each word or symbol as a token. The greedy target agrees on `=` and `a`, then wants `-` instead of `+`. How many output tokens does this round produce?
     answer: 3
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 2,
@@ -985,7 +985,7 @@ exercises:
     knowledge_point: sd-expected-speed
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A speculative round makes $k$ draft guesses. Each passes independently with the same probability $\\alpha$, where $0<\\alpha<1$. Write the expected number of output tokens per round. Type `alpha` for $\\alpha$."
+    prompt: "A speculative round makes $k$ draft guesses. Each passes independently with the same probability $\\alpha$, where $0<\\alpha<1$. Assume the reply continues through the round. Write its expected number of output tokens. Type `alpha` for $\\alpha$."
     answer: "(1-alpha^(k+1))/(1-alpha)"
     variables: { "alpha": [0.1, 0.95], "k": { "values": [2, 6, 12] } }
     solution: "A correction or bonus gives one guaranteed token. Add each guess's probability of surviving up to its position: $1+\\alpha+\\cdots+\\alpha^k=(1-\\alpha^{k+1})/(1-\\alpha)$."

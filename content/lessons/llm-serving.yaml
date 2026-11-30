@@ -27,15 +27,15 @@ knowledge_points:
     explain: |
       ### Generate tokens for several replies together
 
-      We'll compare the gap between one user's tokens (ITL) with the total tokens per second across all replies (throughput).
+      We'll compare inter-token latency (ITL), the gap between one user's tokens, with throughput, the total tokens per second across all replies.
 
       Each decode step makes one reply token per request and reads the weights from GPU memory. At 2 bytes each, Llama 3 8B's weights occupy 16 gigabytes (GB). The H100 SXM's memory bandwidth, the rate at which it reads memory, is about 3.35 terabytes per second (TB/s), where 1 TB is 1,000 GB. At peak bandwidth, reading 16 GB takes $16/3350\approx0.0048$ seconds, or 4.8 milliseconds (ms). For our small batch, assume the maths finishes sooner than the reads, which then set the step time.
 
-      Each request's prompt plus its reply so far is called a **sequence**. If we put several sequences into a **batch** and decode them together, the weights are read once for all of them. For short sequences the step still takes about 5 ms, so each user's ITL stays about 5 ms. Longer sequences have more cached keys and values to read, which can push the step beyond this estimate. A batch of 32 sequences makes 32 tokens per step.
+      Each request's prompt plus its reply so far is called a **sequence**. If we put several sequences into a **batch** and decode them together, the weights are read once for all of them. In this estimate, a batch of 32 short sequences makes 32 tokens in about 5 ms, with an ITL of about 5 ms for each user. Longer sequences have more cached keys and values to read, which can push the step beyond this estimate.
 
       ### Two ways to fill the batch
 
-      But replies have different lengths. Let's take a toy server with 2 slots, which means room for 2 sequences at a time, and 4 requests that arrive together, needing replies of 6, 2, 2 and 2 tokens. To keep things simple we skip their prompts here and come back to prompts in the last step.
+      But replies have different lengths. Let's take a toy server with 2 slots, which means room for 2 sequences at a time, and 4 requests that arrive together, needing replies of 6, 2, 2 and 2 tokens. Assume every prompt has already been processed. We count only decode steps.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" aria-label="Two timelines for a server with 2 slots and 4 requests needing 6, 2, 2 and 2 tokens, at 5 ms per decode step. With static batching, slot 1 runs request 1 for 6 steps then request 3 for 2 steps, while slot 2 runs request 2 for 2 steps, sits idle for 4 steps, then runs request 4 for 2 steps: 8 steps, 40 ms. With continuous batching, slot 1 runs request 1 for 6 steps while slot 2 runs requests 2, 3 and 4 back to back, 2 steps each: 6 steps, 30 ms">
@@ -117,13 +117,13 @@ knowledge_points:
       Let's work out the throughput of both schedules for the toy server, with 2 slots, replies of 6, 2, 2 and 2 tokens, and 5 ms per decode step.
 
       1. **Count the steps for static batching.** The first batch, requests 1 and 2, runs until request 1's 6th token. The second batch, requests 3 and 4, then needs 2 more steps.
-         $$6+2=8\text{ steps}=40\text{ ms}.$$
+         $$6+2=8\text{ steps},\qquad 8\times5\text{ ms}=40\text{ ms}.$$
 
       2. **Find its throughput.** The four replies add up to 12 tokens, made in 40 ms.
          $$\frac{12\text{ tokens}}{0.040\text{ s}}=300\text{ tokens/s}.$$
 
       3. **Count the steps for continuous batching.** Slot 1 runs request 1 for 6 steps. In the same 6 steps, slot 2 runs requests 2, 3 and 4 one after another, 2 steps each. The slot that takes longer sets the total.
-         $$\max(6,\ 2+2+2)=6\text{ steps}=30\text{ ms}.$$
+         $$\max(6,\ 2+2+2)=6\text{ steps},\qquad 6\times5\text{ ms}=30\text{ ms}.$$
 
       4. **Find its throughput.** The same 12 tokens now take 30 ms.
          $$\frac{12\text{ tokens}}{0.030\text{ s}}=400\text{ tokens/s}.$$
@@ -159,7 +159,7 @@ knowledge_points:
 
       ### Blocks and a block table
 
-      The picture splits memory into eight equal pieces called blocks, each with room for four tokens. A **block table** lists a request's blocks in token order. Request A has 10 tokens so far and request B has 5. In the top row, each request reserves 4 blocks, room for a 16-token sequence. In the bottom row, A's blocks sit at places 0, 3 and 5, because in a real server blocks free up all over memory as other requests finish.
+      The picture splits memory into eight equal pieces called blocks, each with room for four tokens. Request A has 10 tokens so far and request B has 5. In the top row, each request reserves 4 blocks, room for a 16-token sequence. In the bottom row, A uses blocks 0, 3 and 5. A **block table** lists those blocks in the order of A's tokens even when the blocks are spread out in memory.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 296" aria-label="A toy memory of 8 blocks, each holding 4 tokens. Request A has 10 tokens and request B has 5. Top: each request reserves one unbroken stretch of 4 blocks, A in blocks 0 to 3 and B in blocks 4 to 7, so most reserved slots are empty and request C has no room. Bottom, paged: A uses blocks 0, 3 and 5, with 2 tokens in block 5, and B uses blocks 1 and 6, with 1 token in block 6. Each request has a block table listing its blocks in order, and blocks 2, 4 and 7 are free for request C">
@@ -248,8 +248,8 @@ knowledge_points:
       <rect x="562" y="182" width="60" height="26" fill="#ffffff" fill-opacity="0" stroke="#737373" stroke-width="1.5"/>
       <text x="592.0" y="176" text-anchor="middle" fill="#737373">block 7</text>
       <text x="90" y="200" text-anchor="end" fill="#171717">memory</text>
-      <text x="100" y="234" text-anchor="start" fill="#3b82f6">block table A: 0, 3, 5</text>
-      <text x="100" y="256" text-anchor="start" fill="#10b981">block table B: 1, 6</text>
+      <text x="100" y="234" text-anchor="start" fill="#1d4ed8">block table A: 0, 3, 5</text>
+      <text x="100" y="256" text-anchor="start" fill="#047857">block table B: 1, 6</text>
       <text x="100" y="278" text-anchor="start" fill="#171717">blocks 2, 4 and 7 are free for request C</text>
       </g>
       </svg>
@@ -263,18 +263,18 @@ knowledge_points:
 
       where $\lceil\ \rceil$ means round up to a whole number. Only the last block can be partly empty, so each sequence wastes less than one block.
 
-      Each token still takes 131,072 bytes. Paging saves memory by reserving fewer unused slots.
+      Each cached token still takes 131,072 bytes. Paging saves memory by reserving fewer unused slots. Here each request uses separate blocks. [PagedAttention paper](https://arxiv.org/abs/2309.06180)
     worked: |
       Let's count how many requests fit in the H100's 64 GB of spare memory, first with fixed reservations and then with paging. Suppose the server allows sequences of up to 2,048 tokens, and each request actually holds 500 tokens. Here GB means $10^9$ bytes.
 
-      1. **Count the tokens that fit.** Each token's KV cache takes 131,072 bytes, so we divide the spare memory by that and round down.
-         $$\frac{64\times10^9}{131{,}072}\approx488{,}281\text{ tokens}.$$
+      1. **Count the tokens that fit.** Each token's KV cache takes 131,072 bytes, so we divide the spare memory by that and round down using $\lfloor\ \rfloor$.
+         $$\left\lfloor\frac{64\times10^9}{131{,}072}\right\rfloor=488{,}281\text{ tokens}.$$
 
-      2. **Reserve 2,048 tokens for every request.** If the server keeps room for sequences up to 2,048 tokens long, each request takes 2,048 token slots whatever its real length. The brackets $\lfloor\ \rfloor$ mean round down.
+      2. **Reserve 2,048 tokens for every request.** If the server keeps room for sequences up to 2,048 tokens long, each request takes 2,048 token slots whatever its real length. We round the number of requests down again.
          $$\left\lfloor\frac{488{,}281}{2{,}048}\right\rfloor=238\text{ requests}.$$
 
       3. **Use 16-token blocks instead.** With blocks of 16 tokens, each 500-token request needs 32 blocks, which is 512 token slots.
-         $$\left\lceil\frac{500}{16}\right\rceil=32\text{ blocks}=512\text{ slots}.$$
+         $$\left\lceil\frac{500}{16}\right\rceil=32\text{ blocks},\qquad 32\times16=512\text{ slots}.$$
 
       4. **Count the requests that fit with paging.** Now each request takes only 512 slots.
          $$\left\lfloor\frac{488{,}281}{512}\right\rfloor=953\text{ requests}.$$
@@ -305,7 +305,7 @@ knowledge_points:
 
       ### Splitting each matrix
 
-      **Tensor parallelism** splits a calculation across GPUs. For a large matrix product, each GPU can store and read one part of the weight matrix. Let's split a tiny multiply $y=Wx$ by rows across 2 GPUs.
+      **Tensor parallelism** splits a calculation across GPUs. For a large matrix product, each GPU can store and read one part of the weight matrix. In the small example $y=Wx$, $W$ is the weight matrix, $x$ is the input vector and $y$ is the result. Let's give each GPU one row of $W$.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" aria-label="Tensor parallelism on the multiply y = W x with W = [[1, 2], [3, 4]] and x = (1, 1). The vector x is sent to both GPUs. GPU 1 holds row 1 of W, (1, 2), and computes the first entry of y, 1 times 1 plus 2 times 1 equals 3. GPU 2 holds row 2, (3, 4), and computes the second entry, 3 plus 4 equals 7. Orange arrows show the GPUs swapping results so both have y = (3, 7)">
@@ -330,7 +330,7 @@ knowledge_points:
       </svg>
       ```
 
-      GPU 1 holds the first row of $W$, so it works out the first entry of $y$. GPU 2 holds the second row and works out the second entry. Then they swap results. Both need all of $y$ because each row of the next weight matrix can use every entry of $y$.
+      Each GPU computes one entry of $y$. They then swap results because each row of the next weight matrix can use both entries of $y$.
 
       In our estimate, we split the weights evenly over $N$ GPUs and leave out any weights stored on every GPU. Each GPU reads about $1/N$ of the weights per step, so at peak bandwidth the read takes about
 
@@ -410,7 +410,7 @@ knowledge_points:
     explain: |
       ### A long prompt joins the batch
 
-      Processing a new prompt can interrupt replies already generating tokens. In our timing model, reading the weights and doing the maths overlap fully, so the slower of the two sets the step time. With continuous batching, a new request's prefill can join the same step as everyone else's decoding. What happens to those other users?
+      Processing a new prompt can delay replies already generating tokens. A continuous batch can process a prompt (prefill) and generate tokens for existing replies (decode) in one step. In our timing model, reading the weights and doing the maths overlap fully, so the slower of the two sets the step time.
 
       Estimate the dominant matrix multiplies by treating all model parameters as weights used once per prompt token. Count a multiply and an add per weight, or two floating-point operations (FLOPs). A TFLOP/s is a trillion floating-point operations per second. The H100 SXM peaks at about 990 TFLOP/s for dense 16-bit matrix products. Round that to 1,000 TFLOP/s for a 2,000-token prompt to Llama 3 8B:
 
@@ -422,7 +422,7 @@ knowledge_points:
       \end{aligned}
       $$
 
-      Every user mid-reply waits 32 ms for their next token instead of 5 ms.
+      In the diagram we leave out the decode arithmetic in mixed steps to show the prompt's effect. A streaming user then waits about 32 ms instead of 5 ms. The worked example counts the decode arithmetic too.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 216" aria-label="Two rows of decode steps drawn to scale, one box per step. Top row, whole prompt: steps of 5, 5, 32, 5 and 5 ms, where the orange 32 ms step carries a whole 2,000-token prompt. Bottom row, 500-token chunks: steps of 5 and 5 ms, then four orange steps of 8 ms each carrying one chunk, then 5 ms. Blue boxes are decode-only steps">
@@ -464,13 +464,11 @@ knowledge_points:
 
       ### Two ways to stop the stall
 
-      **Chunked prefill** splits a long prompt across steps that can also decode other replies. The picture spreads the prompt over four 500-token chunks, each with about 8 ms of prompt arithmetic. Splitting leaves the weight-matrix work unchanged in this estimate. The first token can arrive later if decoding adds work or the server pauses between chunks.
+      **Chunked prefill** splits a long prompt across steps that can also decode other replies. The picture spreads the prompt over four 500-token chunks, each with about 8 ms of prompt arithmetic. Splitting leaves the weight-matrix work unchanged in this estimate. The first token can arrive later if decoding adds work or the server pauses between chunks. [Sarathi-Serve paper](https://arxiv.org/abs/2403.02310)
 
-      **Disaggregated serving** puts prefill and decode on separate GPUs. Prefill can stream the first token, but the decode worker needs the cache before it can make the second. Transferring the cache for a 2,000-token Llama 3 8B prompt means moving about 0.26 GB ($2{,}000\times131{,}072$ bytes). At 50 GB/s the transfer alone takes about 5.2 ms. It can delay the second token, or the first if the server holds it until decode is ready.
+      **Disaggregated serving** puts prefill and decode on separate GPUs. Prefill can stream the first token, but the decode worker needs the cache before it can make the second. Transferring the cache for a 2,000-token Llama 3 8B prompt means moving about 0.26 GB ($2{,}000\times131{,}072$ bytes). At 50 GB/s the transfer alone takes about 5.2 ms. It can delay the second token, or the first if the server holds it until decode is ready. [DistServe paper](https://arxiv.org/abs/2401.09670)
 
       ### Choosing a setup for the whole server
-
-      Here is what to try for each problem.
 
       - If first-token and inter-token waits are both acceptable, raise throughput with bigger batches or more replicas.
       - If every token gap is too long, try tensor parallelism.
@@ -497,7 +495,7 @@ knowledge_points:
 
          The 8.5 ms of maths takes longer than the 4.8 ms weight read, so it sets the step time. A 625-token chunk would go over 10 ms once decoding is included.
 
-      Each step takes about 8.5 ms in this model, below the 10 ms target. Separate prefill GPUs could remove that extra work from the decode GPUs. In a real test, measure which token gaps include the cache transfer.
+      Each step carrying a 500-token chunk and 32 decodes takes about 8.5 ms in this model, below the 10 ms target. Separate prefill GPUs could remove that extra work from the decode GPUs. In a real test, measure which token gaps include the cache transfer.
     problems:
       - lsv-prefill-basics
       - lsv-prefill-self-explain

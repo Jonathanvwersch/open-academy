@@ -55,7 +55,7 @@ exercises:
     est_minutes: 2
     prompt: "A team can spend at most 3 hours on conversion or extra training. On the same 50 held-out prompts, the original model succeeds on 45. PTQ takes 1 hour and succeeds on 42; QAT takes 6 hours and succeeds on 44. Among conversions within the time budget, what is the smallest accuracy drop in percentage points? Give a positive number."
     answer: 6
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: "PTQ fits the time budget. It loses $45-42=3$ successes out of 50, a drop of 6 percentage points."
   - id: qzm-training-score
     dimension: math
@@ -65,7 +65,7 @@ exercises:
     est_minutes: 2
     prompt: "A linear text scoring layer adds the products of its two input features and their weights. One calibration input has features $(2,3)$. The original weights are $(0.5,1)$, and a candidate quantised pair is $(1,1)$. What squared layer-output error does this candidate get on that input?"
     answer: 1
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: "The original and candidate outputs are $4$ and $5$. The squared difference is $(5-4)^2=1$."
   - id: qzm-training-code
     dimension: implementation
@@ -81,7 +81,7 @@ exercises:
       prediction = feature * rounded_weight
       print((prediction - target) ** 2)
     answer: 1
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: "The division gives $2.5$, which rounds to the even integer $2$. The recovered weight is $1$, so the squared loss is $(3-2)^2=1$."
   - id: qzm-training-budget
     dimension: conceptual
@@ -161,8 +161,8 @@ exercises:
     est_minutes: 2
     prompt: "A model row has two groups of weights, $(-14,2)$ and $({{= peak }},0.8)$. Use the maximum-magnitude symmetric scheme with integer codes from $-7$ to $7$. After encoding and recovering weight $0.8$ with its own group's scale, what value do you get?"
     params: { peak: { min: 2.1, max: 4.9, step: 1.4 } }
-    answer_expr: "round(5.6 / peak) * peak / 7"
-    tolerance: { abs: 0.000001 }
+    answer_expr: "round(round(5.6 / peak) * peak / 7, 1)"
+    tolerance: { abs: 0 }
     solution: "The second group's scale is ${{= peak }}/7={{= peak / 7 }}$. Weight $0.8$ gets code ${{= round(5.6 / peak) }}$, so the recovered value is ${{= round(5.6 / peak) * peak / 7 }}$."
   - id: qzm-groups-code
     dimension: implementation
@@ -177,7 +177,7 @@ exercises:
       scale = max(abs(w) for w in group) / 7
       print(round(group[1] / scale))
     answer: 3
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: "The selected group is the second one, whose scale is $7/7=1$. Its second weight therefore gets code $3$."
   - id: qzm-groups-complete
     dimension: implementation
@@ -194,7 +194,7 @@ exercises:
       group_id, offset = divmod(index, 2)
       print(codes[group_id][offset] * scales[group_id])
     answer: 4
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: "Index 3 selects the second weight in the second group. Its scale is $2$ and its code is $2$, so the reader returns $4$."
   - id: qzm-groups-storage
     dimension: math
@@ -204,7 +204,7 @@ exercises:
     est_minutes: 2
     prompt: "A classifier row has 32 weights. Its first format stores 8-bit codes with one scale for the whole row. Its second stores 4-bit codes with one scale per 4 weights. Each scale takes 2 bytes in either format. A byte is 8 bits. How many bytes does the second format save, counting both codes and scales?"
     answer: 2
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: "The first format takes $32+2=34$ bytes. The second takes $16+8\\cdot 2=32$ bytes, saving 2 bytes."
   - id: qzm-split-basics
     dimension: conceptual
@@ -219,7 +219,7 @@ exercises:
         correct: true
         feedback: "The high-precision products include all entries of the selected feature."
       - id: b
-        text: "It uses FP16 for the offending input row and every weight in the layer."
+        text: "It uses FP16 for the token row with the outlier and the weights that row uses."
         correct: false
         category: incorrect_reasoning
         feedback: "Routing follows the feature column, even if the cutoff was crossed in only one row."
@@ -262,7 +262,7 @@ exercises:
     prompt: "A layer multiplies each activation by its matching weight and adds the products. Its inputs are $({{= peak }},3.25)$ and weights $(0.5,4)$. Using one shared activation scale from the largest magnitude with symmetric codes from $-127$ to $127$, how large is the absolute error in the layer output? Use the original weights in both calculations."
     params: { peak: { min: 508, max: 762, step: 127 } }
     answer_expr: "4 * abs(round(3.25 / (peak / 127)) * (peak / 127) - 3.25)"
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: "The large activation recovers exactly. The scale is ${{= peak / 127 }}$, so the smaller input recovers as ${{= round(3.25 / (peak / 127)) * (peak / 127) }}$ and its weight multiplies the absolute change by $4$."
   - id: qzm-split-code
     dimension: implementation
@@ -278,7 +278,7 @@ exercises:
                  if any(abs(row[j]) > cutoff for row in rows)]
       print(len(columns))
     answer: 2
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: "The first and second columns cross the cutoff because of $9$ and $8$. The magnitude $7$ equals the cutoff, so the third column stays on the INT8 path."
   - id: qzm-split-complete
     dimension: implementation
@@ -311,7 +311,7 @@ exercises:
     est_minutes: 2
     prompt: "A layer multiplies activations $(1270,6)$ by their matching weights $(0.5,2)$ and adds the products. The baseline quantises both activations with one maximum-magnitude symmetric INT8 scale and leaves the weights unchanged. The split uses FP16 for the first feature and its own INT8 scale for the second. Both split products are exact in this example. What is the split output minus the baseline output?"
     answer: -8
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: "The shared activation scale is $10$, so the second activation recovers as $10$ instead of $6$. The first product stays the same, and the split changes the second product by $2(6-10)=-8$."
   - id: qzm-recall-training-say
     dimension: conceptual
@@ -526,7 +526,7 @@ exercises:
     est_minutes: 2
     prompt: "A text classifier stores two groups of weights, $(-7,2)$ and $(-3.5,1.25)$. It uses maximum-magnitude scales with symmetric 4-bit codes. It rounds ties to even. What is the absolute error in the recovered weight $1.25$?"
     answer: 0.25
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: "The second group's scale is $3.5/7=0.5$. Dividing by the scale gives $2.5$, which rounds to $2$, so the recovered weight is $1$."
   - id: qzm-review-output
     dimension: math
@@ -536,7 +536,7 @@ exercises:
     est_minutes: 2
     prompt: "A classifier layer separates a high-precision contribution of $-3$ from a second path. The second path multiplies integer codes and sums them to $120$. All activations in that path use scale $0.5$, and all weights in it use scale $0.1$. What output does the layer return after recovering the INT8 contribution and combining the paths?"
     answer: 3
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: "The recovered contribution is $120\\cdot 0.5\\cdot 0.1=6$. Adding the other contribution gives $6+(-3)=3$."
   - id: qzm-review-zero
     dimension: implementation
@@ -551,7 +551,7 @@ exercises:
       scale = largest / 7 if largest else 1
       print(scale)
     answer: 1
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: "The maximum magnitude is zero, so the reader uses the fallback scale $1$."
   - id: qzm-review-feature
     dimension: implementation
@@ -567,7 +567,7 @@ exercises:
                  if any(abs(row[j]) > cutoff for row in rows)]
       print(len(rows) * len(columns))
     answer: 6
-    tolerance: { abs: 0.000001 }
+    tolerance: { abs: 0 }
     solution: "The first and second columns cross the cutoff. Both columns go to FP16 in all three rows, so six activations are routed there."
   - id: qzm-final
     dimension: conceptual
