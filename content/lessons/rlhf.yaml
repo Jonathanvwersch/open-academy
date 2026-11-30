@@ -9,6 +9,8 @@ recap:
     text: 'PPO improves a policy using batches from the old policy $\pi_{\theta_\text{old}}$. A critic estimates values used to compute advantages. The clipped objective $L^{\text{CLIP}}$ caps the improvement credited to each term.'
   - concept: information-theory
     text: 'KL divergence $\mathrm{KL}(p\Vert q)=H(p,q)-H(p)$, cross-entropy minus entropy, is the extra average surprise when outcomes follow $p$ but we forecast with $q$. It is zero when $q=p$, never negative, and can change if we swap them.'
+  - concept: sft
+    text: "Supervised fine-tuning starts from a trained model and fits it on example prompts and desired replies. One copy can then serve as a fixed reference while another keeps training."
 where_this_fits: |
   ### What is RLHF?
 

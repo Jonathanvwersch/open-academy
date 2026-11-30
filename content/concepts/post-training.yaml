@@ -34,11 +34,16 @@ concepts:
       est_minutes: 25,
       goal_weight: 2,
       dimensions: [conceptual, math],
-      prereqs: [{ id: sft }, { id: eigen-svd }],
+      prereqs:
+        [
+          { id: eigen-svd },
+          { id: gradient-descent },
+          { id: backpropagation },
+          { id: sft, strength: soft },
+        ],
       encompassings:
         [
-          { id: sft, weight: 0 },
-          { id: eigen-svd, weight: 0.06 },
+          { id: eigen-svd, weight: 0.01 },
           { id: backpropagation, weight: 0.01 },
           { id: gradient-descent, weight: 0.02 },
           { id: matrices, weight: 0.39 },
@@ -62,10 +67,9 @@ concepts:
       est_minutes: 30,
       goal_weight: 3,
       dimensions: [conceptual, math],
-      prereqs: [{ id: sft }, { id: logistic-regression }],
+      prereqs: [{ id: logistic-regression }, { id: sft, strength: soft }],
       encompassings:
         [
-          { id: sft, weight: 0 },
           { id: logistic-regression, weight: 0.2 },
           { id: chain-rule, weight: 0.04 },
           { id: gradient-descent, weight: 0.02 },
@@ -92,12 +96,12 @@ concepts:
       est_minutes: 35,
       goal_weight: 3,
       dimensions: [conceptual, math],
-      prereqs: [{ id: reward-models }, { id: ppo }, { id: information-theory }],
+      prereqs: [{ id: reward-models }, { id: ppo }, { id: information-theory }, { id: sft }],
       encompassings:
         [
           { id: reward-models, weight: 0.05 },
           { id: ppo, weight: 0.02 },
-          { id: information-theory, weight: 0.06 },
+          { id: information-theory, weight: 0.04 },
           { id: autoregressive-lm, weight: 0.05 },
           { id: mdp, weight: 0.05 },
           { id: policies-returns, weight: 0.04 },

@@ -84,7 +84,7 @@ concepts:
           { id: attention, weight: 0.08 },
           { id: dot-product, weight: 0.08 },
           { id: embeddings, weight: 0.03 },
-          { id: vectors, weight: 0.13 },
+          { id: vectors, weight: 0.05 },
         ],
       objectives:
         [{ text: "Explain why attention is permutation-equivariant", dimension: conceptual }],
@@ -129,11 +129,7 @@ concepts:
       dimensions: [conceptual, implementation],
       prereqs: [{ id: attention }],
       encompassings:
-        [
-          { id: attention, weight: 0.24 },
-          { id: classification-softmax, weight: 0.17 },
-          { id: matrices, weight: 0.05 },
-        ],
+        [{ id: attention, weight: 0.24 }, { id: classification-softmax, weight: 0.17 }],
       objectives:
         [{ text: "Build a causal mask and explain its effect", dimension: implementation }],
       status: authored,
@@ -174,7 +170,7 @@ concepts:
           { id: classification-softmax, weight: 0.02 },
           { id: matrices, weight: 0.12 },
           { id: mlp-forward-pass, weight: 0.02 },
-          { id: vectors, weight: 0.06 },
+          { id: vectors, weight: 0.03 },
         ],
       objectives:
         [

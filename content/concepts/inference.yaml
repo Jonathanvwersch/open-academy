@@ -9,7 +9,7 @@ concepts:
       goal_weight: 2,
       dimensions: [conceptual, math],
       prereqs: [{ id: autoregressive-lm }],
-      encompassings: [{ id: autoregressive-lm, weight: 0.06 }],
+      encompassings: [{ id: autoregressive-lm, weight: 0.04 }],
       objectives:
         [
           {
@@ -157,10 +157,10 @@ concepts:
       prereqs: [{ id: autoregressive-lm }, { id: inference-metrics }],
       encompassings:
         [
-          { id: autoregressive-lm, weight: 0.13 },
+          { id: autoregressive-lm, weight: 0.18 },
           { id: inference-metrics, weight: 0.05 },
           { id: classification-softmax, weight: 0.05 },
-          { id: probability-basics, weight: 0.13 },
+          { id: probability-basics, weight: 0.09 },
         ],
       objectives:
         [
@@ -181,7 +181,7 @@ concepts:
       goal_weight: 3,
       dimensions: [conceptual, math],
       prereqs: [{ id: matrices }, { id: prefill-decode, strength: soft }],
-      encompassings: [{ id: matrices, weight: 0.25 }],
+      encompassings: [{ id: matrices, weight: 0.17 }],
       objectives:
         [
           {
@@ -205,7 +205,7 @@ concepts:
       dimensions: [conceptual, math],
       prereqs: [{ id: arithmetic-intensity }, { id: inference-metrics }],
       encompassings:
-        [{ id: arithmetic-intensity, weight: 0.16 }, { id: inference-metrics, weight: 0.07 }],
+        [{ id: arithmetic-intensity, weight: 0.36 }, { id: inference-metrics, weight: 0.07 }],
       objectives:
         [
           { text: "Estimate a model's memory at fp32, fp16 and int8", dimension: math },
@@ -224,11 +224,11 @@ concepts:
       prereqs: [{ id: prefill-decode }, { id: multi-head-attention }, { id: gpu-inference-basics }],
       encompassings:
         [
-          { id: prefill-decode, weight: 0.06 },
-          { id: multi-head-attention, weight: 0.14 },
-          { id: gpu-inference-basics, weight: 0.05 },
-          { id: attention, weight: 0.09 },
-          { id: causal-masking, weight: 0.16 },
+          { id: prefill-decode, weight: 0.07 },
+          { id: multi-head-attention, weight: 0.02 },
+          { id: gpu-inference-basics, weight: 0.08 },
+          { id: attention, weight: 0.08 },
+          { id: causal-masking, weight: 0.08 },
         ],
       objectives:
         [
@@ -259,9 +259,9 @@ concepts:
         ],
       encompassings:
         [
-          { id: arithmetic-intensity, weight: 0.19 },
-          { id: gpu-inference-basics, weight: 0.23 },
-          { id: attention, weight: 0.41 },
+          { id: arithmetic-intensity, weight: 0.18 },
+          { id: gpu-inference-basics, weight: 0.16 },
+          { id: attention, weight: 0.29 },
           { id: classification-softmax, weight: 0.14 },
           { id: prefill-decode, weight: 0.05 },
         ],
@@ -286,10 +286,10 @@ concepts:
       prereqs: [{ id: gpu-inference-basics }, { id: descriptive-statistics }],
       encompassings:
         [
-          { id: gpu-inference-basics, weight: 0.18 },
+          { id: gpu-inference-basics, weight: 0.14 },
           { id: descriptive-statistics, weight: 0.01 },
-          { id: arithmetic-intensity, weight: 0.09 },
-          { id: supervised-learning, weight: 0.06 },
+          { id: arithmetic-intensity, weight: 0.15 },
+          { id: supervised-learning, weight: 0.04 },
         ],
       objectives:
         [

@@ -117,7 +117,7 @@ knowledge_points:
       - cm-hide-copy
       - cm-hide-which-task
   - id: cm-mask-scores
-    key_prereqs: [classification-softmax, attention, matrices]
+    key_prereqs: [classification-softmax, attention]
     title: "Give later words zero weight"
     tldr: |
       - A blocked token needs exactly zero attention weight.

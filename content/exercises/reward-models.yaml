@@ -668,11 +668,11 @@ exercises:
       - id: "b"
         text: "A prompt with one demonstrated target response."
         correct: false
-        feedback: "One target response supplies an SFT demonstration."
+        feedback: "One target response gives the model a reply to imitate. A preference pair compares two replies."
       - id: "c"
         text: "A text window with each next token as a target."
         correct: false
-        feedback: "Next-token targets from text windows supply pretraining examples."
+        feedback: "Next-token targets teach the model to continue text. A preference pair records which finished reply someone preferred."
     solution: "A preference pair records a comparison between two responses."
   - id: "rmp-recall-pairs-formula"
     dimension: "math"

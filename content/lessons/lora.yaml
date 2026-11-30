@@ -7,10 +7,14 @@ recap:
     text: "In response-only supervised fine-tuning, the prompt provides context and the response tokens are the targets. Full fine-tuning makes the base weights trainable. LoRA can use the same examples while keeping those weights frozen."
   - concept: eigen-svd
     text: "A big matrix can often be closely approximated by a low-rank one, which takes far fewer numbers to describe."
+  - concept: gradient-descent
+    text: "Gradient descent changes the trainable weights using the slopes of the loss. A frozen weight stays fixed when training takes an update step."
+  - concept: backpropagation
+    text: "Backpropagation passes loss slopes through the operations that produced an output. A fixed weight can affect slopes for other weights even when we never update it."
 where_this_fits: |
   ### What is LoRA?
 
-  LoRA, short for low-rank adaptation, is a cheap way to fine-tune a large model. It keeps the pretrained weights fixed and trains only a change to some of the weight matrices. That change is built from two thin matrices, each with only a few rows or columns.
+  LoRA, short for low-rank adaptation, adapts a trained model to a new task. It keeps the existing weights fixed and trains only a change to some of the weight matrices. That change is built from two thin matrices, each with only a few rows or columns.
 
   Full fine-tuning updates the base weights. If we fine-tune separately for each task, keeping a full copy of the weights for each one takes space. LoRA can save that space when a low-rank change is enough.
 knowledge_points:
