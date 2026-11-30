@@ -245,9 +245,25 @@ function sampleValues(
   const midpoint = Object.fromEntries(
     variables.map(([name, variable]) => [name, sampleVariable(variable, () => 0.5)]),
   );
-  for (const [name, variable] of variables) {
-    for (const value of Array.isArray(variable) ? variable : variable.values) {
+  const domains = variables.map(([name, variable]) => {
+    const values = Array.isArray(variable) ? variable : variable.values;
+    const ends = values.filter((_, index) => index === 0 || index === values.length - 1);
+    return { name, values, ends };
+  });
+  for (const { name, values } of domains) {
+    for (const value of values) {
       addSample({ ...midpoint, [name]: value });
+    }
+  }
+
+  // Vary pairs together so that middle values do not hide interactions.
+  for (const [index, first] of domains.entries()) {
+    for (const second of domains.slice(index + 1)) {
+      for (const x of first.ends) {
+        for (const y of second.ends) {
+          addSample({ ...midpoint, [first.name]: x, [second.name]: y });
+        }
+      }
     }
   }
 

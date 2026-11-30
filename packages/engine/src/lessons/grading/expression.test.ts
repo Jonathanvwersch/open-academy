@@ -210,6 +210,35 @@ test('checks range boundaries and each listed value even if random draws miss th
   });
 });
 
+test('rejects wrong pairings that agree when only one input varies', () => {
+  const options = { random: () => 0.5 };
+  const dotProduct: ExpressionExercise = {
+    ...exercise,
+    answer: 'a_1*b_1+a_2*b_2',
+    variables: { a_1: [-5, 5], a_2: [-5, 5], b_1: [-5, 5], b_2: [-5, 5] },
+  };
+  expect(gradeExpression(dotProduct, 'b_2*a_2+b_1*a_1', options)).toMatchObject({ correct: 1 });
+  expect(gradeExpression(dotProduct, 'a_1*a_2+b_1*b_2', options)).toMatchObject({ correct: 0 });
+
+  const weightedAverage: ExpressionExercise = {
+    ...exercise,
+    answer: 'p*x+(1-p)*y',
+    variables: { p: { values: [0, 0.5, 1] }, x: [-10, 10], y: [-10, 10] },
+  };
+  expect(gradeExpression(weightedAverage, 'y+p*(x-y)', options)).toMatchObject({ correct: 1 });
+  expect(gradeExpression(weightedAverage, '(1-p)*x+p*y', options)).toMatchObject({ correct: 0 });
+
+  const actionBackup: ExpressionExercise = {
+    ...exercise,
+    answer: 'max(a+g*u,b+g*v)',
+    variables: { a: [-3, 6], b: [-3, 6], u: [0, 12], v: [0, 12], g: [0.1, 0.9] },
+  };
+  expect(gradeExpression(actionBackup, 'max(b+g*v,a+g*u)', options)).toMatchObject({ correct: 1 });
+  expect(gradeExpression(actionBackup, 'max(a,b)+g*max(u,v)', options)).toMatchObject({
+    correct: 0,
+  });
+});
+
 test('grades log2 of a reciprocal as equivalent to a natural-log ratio', () => {
   const logarithmExercise: ExpressionExercise = {
     ...exercise,
