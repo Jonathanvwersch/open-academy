@@ -240,7 +240,7 @@ exercises:
       size: { min: 2, max: 8, step: 2 }
       epochs: { min: 2, max: 5 }
     answer_expr: "batches*epochs"
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     solution: "There are ${{= batches*size }}/{{= size }}={{= batches }}$ batches per epoch and one update per batch. Over ${{= epochs }}$ epochs, that makes ${{= batches }}\\times{{= epochs }}={{= batches*epochs }}$ updates."
   - id: sgm-short-batch
     dimension: math
@@ -300,7 +300,7 @@ exercises:
           id: a,
           text: "To vary which examples share a batch and the order of updates.",
           correct: true,
-          feedback: "Reshuffling avoids always presenting the same sorted groups in the same sequence.",
+          feedback: "Reshuffling randomizes the groups and their order. A particular shuffle can still repeat an earlier grouping.",
         }
       - {
           id: b,
@@ -408,7 +408,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: Which is a reasonable general expectation when increasing the size of randomly chosen batches?
+    prompt: At the same parameters, which is a reasonable expectation when increasing the size of uniformly sampled batches?
     options:
       - {
           id: a,
@@ -529,7 +529,7 @@ exercises:
         weight: 0.5
         required: false
     exemplar: "Full-batch descent checks every training example before moving. Minibatch descent averages only a chosen group's gradients, all at the current parameters, then subtracts the learning rate times that average. Each batch produces one update; using all the examples once completes an epoch, after which we shuffle and continue from the learned parameters. Small batches need fewer examples before moving but can point against the full gradient, so even correct arithmetic can raise full-data loss. Bigger batches generally give steadier directions but need more examples and usually more memory per update."
-    solution: "The parameter update is unchanged; the examples supplying its gradient change. One epoch can contain many batch updates, and sampling noise trades cheaper updates against less reliable directions."
+    solution: "The update rule stays the same. Changing which examples supply the gradient can change the actual step. One epoch can contain many batch updates, and sampling noise trades cheaper updates against less reliable directions."
   - id: sgm-recall-batch-say
     dimension: conceptual
     type: explain
@@ -555,7 +555,7 @@ exercises:
     knowledge_point: sgm-average-slopes
     difficulty: 1
     est_minutes: 0.5
-    prompt: "The first minibatch changes a weight. In the next minibatch, you find the slope for its first example. Which weight value should you use to find the slope for its second example?"
+    prompt: "The first minibatch changes a weight. In the next minibatch, you find the slope for its first example. Which rule always gives the weight value for evaluating the slope for example 2 of that minibatch?"
     options:
       - id: a
         text: "The value after a move using the first example."
@@ -619,7 +619,7 @@ exercises:
       - id: c
         text: "Keep the current parameters and shuffle the examples."
         correct: true
-        feedback: "Continue from the learned values and shuffle to change which examples are grouped and which batches go first."
+        feedback: "Continue from the learned values and shuffle to randomize which examples are grouped and which batches go first."
       - id: d
         text: "Start from the initial parameters and reuse the same order."
         correct: false

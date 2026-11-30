@@ -10,7 +10,7 @@ recap:
 where_this_fits: |
   ### What are initialization and normalization?
 
-  Initialization is how we choose a network's weights before training starts. Normalization is an extra step inside the network that rescales a layer's outputs so they stay about the same size. Both can keep the numbers in a deep network from growing or shrinking too quickly.
+  Initialization is how we choose a network's weights before training starts. Normalization rescales a layer's outputs using statistics from the data. A learned gain and shift can then change their scale and centre. Both can keep the numbers in a deep network from growing or shrinking too quickly.
 
   Why does that matter? Imagine a chain of layers that each multiply their input by a weight. If each layer doubles its input, ten layers make it about a thousand times bigger. Backpropagation multiplies the slopes in the same way. A tiny slope barely moves a weight, while a huge slope can move it too far in one update. Well-sized starting weights can keep the numbers steady at first. Normalization rescales them during training.
 knowledge_points:
@@ -138,12 +138,12 @@ knowledge_points:
     tldr: |
       - A neuron adds up its inputs, each times a random starting weight.
       - The more inputs it adds, the bigger that total tends to be.
-      - So we use smaller starting weights for more inputs, keeping outputs about as large as inputs.
+      - Use smaller starting weights for more inputs to keep the average squared output across random initializations under control.
       - For symmetric scores, ReLU removes half their average square. Larger starting weights can make up for that.
     explain: |
       ### Many inputs at once
 
-      A neuron's **score** adds its weighted inputs. Random weights let neurons start differently. Identical weights would stay identical under identical updates.
+      A neuron's **score** adds its weighted inputs and bias. Set the bias to zero here. Random weights let neurons start differently. Identical weights would stay identical under identical updates.
 
       We'll measure a list of numbers by its **typical size**, found by squaring the numbers, averaging the squares and taking the square root. Numbers that are all $1$ or $-1$ have typical size $1$.
 
@@ -156,7 +156,7 @@ knowledge_points:
       | $-1,\ +1$ | $0$ | $0$ |
       | $-1,\ -1$ | $-2$ | $4$ |
 
-      The squares average to $2$, one for each input:
+      Across the four equally likely weight pairs, the squared scores average to $2$:
       $$
       \begin{aligned}
       (w_1+w_2)^2&=w_1^2+w_2^2+2w_1w_2 &&\text{expand the square}\\
@@ -168,7 +168,7 @@ knowledge_points:
 
       ### The rule for the starting size
 
-      With $n$ inputs of typical size $1$, start the bias at zero. Choose each weight independently, with positive and negative values of each size equally likely. If $a$ is the weights' typical size, $w_ix_i$ has average square $a^2x_i^2$. The input squares add up to $n$, and each pair of weights gives the same cross-term cancellation as in the two-input case. To keep the score's typical size at $1$:
+      Fix $n$ inputs of typical size $1$. Choose weights independently, with both signs equally likely at each size. If $a$ is the weights' typical size, the square of $w_ix_i$ averages to $a^2x_i^2$ over random weights. The input squares average to $1$, so they add up to $n$, and each pair of weights gives the same cross-term cancellation as in the two-input case. To keep the score's typical size at $1$:
       $$
       \begin{aligned}
       n a^2&=1 &&\text{add }n\text{ contributions}\\
@@ -199,7 +199,7 @@ knowledge_points:
 
       1. **Apply the He rule.** ReLU halves the average square, so we use $2/n$ instead of $1/n$.
          $$a=\sqrt{\tfrac{2}{50}}=\sqrt{0.04}=0.2$$
-      2. **Find each term's average square.** The input's typical size is $1$.
+      2. **Find the average square across the terms.** The $50$ input squares average to $1$.
          $$a^2\times1=0.2^2=0.04$$
       3. **Find the average square of a score.** Add the $50$ contributions; the cross terms average to $0$.
          $$n\,a^2=50\times0.04=2$$
@@ -397,7 +397,7 @@ knowledge_points:
 
       LayerNorm needs only the example itself, so it works the same in training and afterwards, with any batch size. That suits a network that often runs on one input at a time, such as a language model predicting one word at a time.
     worked: |
-      Let's apply BatchNorm to neuron 1 in the grid, whose outputs for the four examples are $1$, $5$, $1$ and $5$, with the gain $1$ and the shift $0$.
+      Let's apply BatchNorm to neuron 1 in the grid, whose outputs for the four examples are $1$, $5$, $1$ and $5$, with gain $1$ and shift $0$. Omit epsilon for this hand calculation.
 
       1. **Find the neuron's mean over the batch.** We add down the column and divide by the $4$ examples.
          $$\mu=\frac{1+5+1+5}{4}=3$$
@@ -417,9 +417,9 @@ knowledge_points:
       - wip-bn-robot
 final: wi-explain
 summary: |
-  - Each layer multiplies the numbers passing through it, so after $d$ layers a chain with weight $w$ gives $h_d=w^dx$: activations explode when the factor's size is above $1$ and vanish when it's below $1$, and backpropagation's slopes do the same.
+  - In a chain of $d$ single-neuron layers with the same weight $w$, no bias and no activation, $h_d=w^dx$. The input-output slope is $w^d$. For $|w|>1$ its magnitude grows with depth, and for $|w|<1$ it tends to zero.
   - A neuron with $n$ inputs, zero bias and independent, symmetric random weights of typical size $a$ gives scores whose average square over weight draws is $n\,a^2$ when the inputs have typical size $1$. LeCun initialization uses $a=1/\sqrt n$, and He initialization uses $a=\sqrt{2/n}$ for ReLU layers.
-  - Layer normalization rescales one example's outputs from a layer via $\hat h_i=(h_i-\mu)/\sqrt{s^2+\epsilon}$, then applies a learned gain $\gamma_i$ and shift $\beta_i$ to adjust the scale and centre of the values the next layer sees.
+  - Layer normalization rescales one example's outputs from a layer via $\hat h_i=(h_i-\mu)/\sqrt{s^2+\epsilon}$, and can apply a learned gain $\gamma_i$ and shift $\beta_i$ to adjust the scale and centre of the values the next layer sees.
   - During training, batch normalization works across the examples in a batch for each neuron. The usual setup uses saved statistics at prediction time. LayerNorm always uses the example itself.
 
   **Next:** The transformer block lesson builds the repeated block inside language models, which uses layer normalization to keep a very deep network trainable.

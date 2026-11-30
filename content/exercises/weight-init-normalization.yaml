@@ -276,7 +276,7 @@ exercises:
       - id: c
         text: Make every weight identical so the neurons produce matching outputs.
         correct: false
-        feedback: Weights should be random; identical weights keep neurons identical.
+        feedback: Neurons can stay identical if they start the same and receive identical updates. Random initialization helps them start differently.
         category: incorrect_reasoning
       - id: d
         text: Make each layer double its typical size to strengthen the outputs.
@@ -710,7 +710,7 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: How do BatchNorm and LayerNorm choose the values they normalize together?
+    prompt: During training, rows represent examples and columns represent neurons. How do BatchNorm and LayerNorm choose the values to normalize together?
     solution:
       BatchNorm normalizes down each neuron's column across examples. LayerNorm normalizes along
       each example's row across neurons.
@@ -774,9 +774,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt:
-      A grid has one row per example and one column per neuron. In which direction does BatchNorm
-      work?
+    prompt: A grid has one row per example and one column per neuron. In which direction does BatchNorm normalize during training?
     solution: BatchNorm uses each neuron's outputs over the batch, which lie down one column in this grid.
     options:
       - id: a
@@ -904,8 +902,7 @@ exercises:
       A language model runs on one example at a time during serving. Which normalization works the same
       as in training without saved averages?
     solution: LayerNorm needs only the current example, so its calculation works the same during
-      training and afterwards. BatchNorm instead needs batch statistics during training and saved
-      values when running alone.
+      training and afterwards. BatchNorm instead needs batch statistics during training and uses saved running statistics in the usual evaluation setup.
     options:
       - id: a
         text: BatchNorm, because a single example supplies the same averages as a training batch.
@@ -1017,7 +1014,7 @@ exercises:
     est_minutes: 0.5
     prompt: "A chain has $d$ layers with weight $w$ in each, no bias and no activation function. For input $x$, write the final output."
     answer: "w^d*x"
-    variables: { "w": [0.2, 2], "d": { "values": [2, 4, 8] }, "x": [0.5, 3] }
+    variables: { "w": [-2, 2], "d": { "values": [1, 2, 3, 4, 8] }, "x": [-3, 3] }
     solution: "Repeated multiplication gives $h_d=w^d x$."
   - id: wi-recall-init-say
     dimension: conceptual
@@ -1068,7 +1065,7 @@ exercises:
     est_minutes: 0.5
     prompt: "A neuron has $n$ inputs of typical size one and uses ReLU. Write the typical size of its starting weights under He initialization. Type `sqrt(...)` for a square root."
     answer: "sqrt(2/n)"
-    variables: { "n": { "values": [2, 32, 512] } }
+    variables: { "n": { "values": [1, 2, 3, 32, 512] } }
     solution: "He initialization uses $a=\\sqrt{2/n}$."
   - id: wi-recall-layer-say
     dimension: conceptual
@@ -1131,7 +1128,7 @@ exercises:
     knowledge_point: wi-batch-norm
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, which outputs does BatchNorm normalize together during training, and which saved values does it use afterwards?"
+    prompt: "In one or two sentences, which outputs does BatchNorm normalize together during training, and which saved values does it use at evaluation when it tracks running statistics?"
     rubric:
       - id: point0
         criterion: "Explain that BatchNorm normalizes each neuron's outputs across the examples in a batch."
@@ -1149,7 +1146,7 @@ exercises:
     knowledge_point: wi-batch-norm
     difficulty: 1
     est_minutes: 0.5
-    prompt: "A trained network with BatchNorm now predicts one example at a time. Which saved values does it use to normalize an output?"
+    prompt: "A network uses BatchNorm in evaluation mode with running statistics tracked during training. It predicts one example at a time. Which saved values does it use to normalize an output?"
     options:
       - id: a
         text: "The current example’s mean and spread across the layer."
@@ -1158,7 +1155,7 @@ exercises:
       - id: b
         text: "The last training batch’s mean and spread for each neuron."
         correct: false
-        feedback: "During training, BatchNorm uses the current batch. The saved statistics combine information from many batches."
+        feedback: "During training, BatchNorm uses the current batch. This evaluation uses the tracked estimates, whose update rule can combine several batches."
       - id: c
         text: "The running statistics saved for each neuron during training."
         correct: true
@@ -1173,5 +1170,12 @@ exercises:
     est_minutes: 0.5
     prompt: "A neuron outputs $h$. Its outputs across the training batch have mean $\\mu$ and standard deviation $s>0$. Ignoring epsilon, write its BatchNorm output including learned gain $\\gamma$ and shift $\\beta$. Type `mu`, `gamma` and `beta`."
     answer: "gamma*(h-mu)/s+beta"
-    variables: { "h": [-10, 10], "mu": [-5, 5], "s": [0.1, 5], "gamma": [0.5, 2], "beta": [-2, 2] }
+    variables:
+      {
+        "h": [-10, 10],
+        "mu": [-5, 5],
+        "s": [0.1, 5],
+        "gamma": { values: [-2, -0.5, 0, 0.5, 2] },
+        "beta": [-2, 2],
+      }
     solution: "Subtract the mean, divide by the standard deviation, multiply by the gain and add the shift to get $\\gamma(h-\\mu)/s+\\beta$."
