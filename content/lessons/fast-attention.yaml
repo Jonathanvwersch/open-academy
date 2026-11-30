@@ -23,7 +23,7 @@ knowledge_points:
     tldr: |
       - In this example, three programs running on the GPU pass tables of scores and weights through main memory.
       - A longer prompt makes both the arithmetic and those tables grow at the same rate.
-      - So the arithmetic per byte stays low, and moving data sets the speed.
+      - In our example, the arithmetic per byte stays low, so moving data sets the roofline limit.
     explain: |
       ### Attention as three kernels
 
@@ -158,7 +158,7 @@ knowledge_points:
       \end{aligned}
       $$
 
-      The five blocks fit in this simplified budget with room for each query's softmax sum and largest score. A real kernel also has to account for its storage layout and other temporary data. The 1,000 query rows fill seven 128-row blocks and part of an eighth. The picture shows four of them.
+      The five blocks fit in this simplified budget with room for two more numbers per query, which we'll use for softmax. A real kernel also has to account for its storage layout and other temporary data. The 1,000 query rows fill seven 128-row blocks and part of an eighth. The picture shows four of them and follows the first query block through one pair of key and value blocks.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" aria-label="Left, the diagram shows four blocks of rows from each of the matrices Q, K, V and O in HBM. Right, the on-chip memory of one SM holds query block 1, loaded once, key block 2 and value block 2, brought in one block at a time, the scores for this pair of blocks, and the running output, which is written once to block 1 of O">
@@ -209,7 +209,7 @@ knowledge_points:
       4. **Compare the two times.** The maths still takes $0.512$ microseconds at $1{,}000$ TFLOP/s, and the bytes now take about $0.31$ microseconds at $3.35$ TB/s.
          $$\frac{1.024\times10^{6}}{3.35\times10^{12}}\approx0.31\times10^{-6}\text{ s}.$$
 
-      If the kernel moved only this minimum, the traffic would fall about $8.8$ times, and with an intensity of $500$, above $300$, the maths would set the time. The last step shows that a real kernel moves somewhat more.
+      If the kernel moved only this minimum, the traffic would fall about $8.8$ times, and with an intensity of $500$, above $300$, the maths would set the time. The last step counts the extra reads in one blocked example.
     problems:
       - fa-fused-basics
       - fa-fused-self-explain
@@ -259,7 +259,7 @@ knowledge_points:
       <text x="495" y="135" fill="#737373">after block 2</text><text x="495" y="160">ℓ ≈ 7.44, u ≈ 20.31</text>
       <path d="M260 152 H366" stroke="#737373" stroke-width="2" marker-end="url(#fa3-muted)"/>
       <text x="145" y="210" fill="#737373">u / ℓ = 2 so far</text>
-      <text x="495" y="210" fill="#f59e0b">output u / ℓ ≈ 2.73</text>
+      <text x="495" y="210" fill="#92400e">output u / ℓ ≈ 2.73</text>
       </g>
       </svg>
       ```
@@ -294,7 +294,7 @@ knowledge_points:
          $$0.366\times(2+4)=2.196$$
          Adding these gives $o\approx2.73$.
 
-      Both ways give $2.73$, so working in blocks changed nothing about the answer.
+      Both ways evaluate the same expression and give $2.73$ to two decimal places here.
     problems:
       - fa-online-basics
       - fa-online-self-explain
@@ -309,7 +309,7 @@ knowledge_points:
 
     tldr: |
       - Large scores can make the exponentials in softmax too big to store.
-      - Subtracting the largest score keeps every exponential at most one and leaves the weights unchanged.
+      - Subtracting the largest score keeps every exponential at most one and leaves the weights unchanged in exact arithmetic.
       - When a later block brings a larger score, we shrink both running totals to match, so the output stays the same.
     explain: |
       ### Big scores break the exponential
@@ -359,7 +359,7 @@ knowledge_points:
 
       Bigger query blocks can reduce rereads if they still fit on chip. The kernel also avoids writing the full score and weight tables to HBM.
 
-      The matrix multiplies still cost $4T^2d_h$ FLOPs in this model. At fixed head width, doubling the prompt quadruples that work. Actual time depends on memory traffic, the hardware and how well the kernel uses it. For finite scores, subtracting the running maximum keeps every exponential at most one. Even when each exponential fits, a sum of many terms may still overflow in its accumulator.
+      The matrix multiplies still cost $4T^2d_h$ FLOPs. Here, $512$ million FLOPs over $4.608$ MB is about $111$ FLOPs per byte. That's below the H100's $300$, so this estimate is memory-bound once we count the extra reads. At fixed head width, doubling the prompt quadruples the work. For finite scores, subtracting the running maximum keeps every exponential at most one. A sum of many terms may still overflow in its accumulator.
     worked: |
       Let's run the four keys again, with scores $0$, $0$, $1$ and $1$ and values $1$, $3$, $2$ and $4$, this time keeping a running largest score $m$.
 
@@ -378,7 +378,7 @@ knowledge_points:
       4. **Divide once at the end.** We divide the two totals, just as before.
          $$o\approx\frac{7.472}{2.736}\approx2.73.$$
 
-      This matches the $2.73$ we got without subtracting, and the biggest exponential we ever computed was $1$. With scores of $12$ or more, the version without subtracting would overflow in FP16, but this one would still compute no exponential bigger than $1$.
+      This matches the $2.73$ we got without subtracting, and the biggest exponential we ever computed was $1$. A score of $12$ or more would overflow when exponentiated directly in FP16. Subtracting the running maximum keeps each exponential at most $1$.
     problems:
       - fa-max-basics
       - fa-max-self-explain

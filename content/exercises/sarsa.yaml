@@ -51,7 +51,7 @@ exercises:
     est_minutes: 1
     prompt: "A SARSA text classifier has a table value of $2$ for submitting a prediction. Submitting earns $8$ points and ends the episode. What is the new table value for submitting with learning rate $0.5$ and discount factor $0.9$?"
     answer: 5
-    tolerance: { abs: 0.0001 }
+    tolerance: { abs: 0 }
     solution: "The target is the final reward, $8$. The new value is $2+0.5(8-2)=5$."
   - id: "sarsa-target-template"
     dimension: "math"
@@ -66,9 +66,10 @@ exercises:
       v: { min: 6, max: 8, step: 2 }
     constraints: ["q + 0.25 * (r + 0.5 * v - q) != r"]
     answer_expr: "q + 0.25 * (r + 0.5 * v - q)"
-    tolerance: { "abs": 0.0001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: "q + 0.25 * (r + 0.5 * 12 - q)"
+        tolerance: { abs: 0.000001 }
         category: "incorrect_reasoning"
         feedback: "A maximum over next actions is the Q-learning rule. SARSA uses the compact ranker because it was chosen."
     solution: "The target uses the chosen ranker's value, so it is ${{=r+0.5*v}}$. Closing a quarter of the gap from ${{=q}}$ gives ${{=q+0.25*(r+0.5*v-q)}}$."
@@ -101,7 +102,7 @@ exercises:
     est_minutes: 2
     prompt: "A SARSA query agent opens a record, gaining $2$ points; the episode continues. In the new state it chooses Submit, valued at $-4$, over Check, valued at $8$. Taking Submit will end the episode on the next move. Opening is currently valued at $3$. With learning rate $0.5$ and discount factor $0.5$, what is the new value of opening?"
     answer: 1.5
-    tolerance: { abs: 0.0001 }
+    tolerance: { abs: 0 }
     solution: "Opening keeps the episode running, so its target includes Submit's current value and is $2+0.5(-4)=0$. The updated value is $3+0.5(0-3)=1.5$."
   - id: "sarsa-policy-basics"
     dimension: "conceptual"
@@ -179,9 +180,10 @@ exercises:
       lo: { min: 2, max: 4, step: 2 }
     constraints: ["0.5 * (hi - lo) != lo"]
     answer_expr: "0.5 * (hi - lo)"
-    tolerance: { "abs": 0.0001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: "hi - lo"
+        tolerance: { abs: 0.000001 }
         category: "incorrect_reasoning"
         feedback: "The reward is shared. The next-state part of each target is scaled by the discount factor."
     solution: "The Q-learning target is ${{=1+0.5*hi}}$ and the SARSA target is ${{=1+0.5*lo}}$. Their difference is ${{=0.5*(hi-lo)}}$."
@@ -214,7 +216,7 @@ exercises:
     est_minutes: 2
     prompt: "A model-routing agent sends a prompt to a second stage and earns $2$ points. The episode continues there; three actions have table values $12$, $6$, and $0$. The policy chooses uniformly among all three with probability $0.6$ and chooses the highest-value action otherwise. With discount factor $0.5$ and those table values held fixed, what is the average SARSA target for sending the prompt?"
     answer: 6.2
-    tolerance: { abs: 0.0001 }
+    tolerance: { abs: 0 }
     solution: "The average continuation value is $0.4(12)+0.6(12+6+0)/3=8.4$. The average target is $2+0.5(8.4)=6.2$."
   - id: "sarsa-loop-basics"
     dimension: "conceptual"
@@ -296,7 +298,7 @@ exercises:
           Q[(s, a)] += 0.25 * (target - Q[(s, a)])
       print(Q[(s, a)])
     answer: 3
-    tolerance: { abs: 0.0001 }
+    tolerance: { abs: 0 }
     solution: "The terminal branch uses the reward of $9$. The update closes one quarter of the gap of $8$, giving $3$."
   - id: "sarsa-loop-template"
     dimension: "math"
@@ -309,9 +311,10 @@ exercises:
       r: { min: -4, max: -2, step: 2 }
       q: { min: 8, max: 12, step: 2 }
     answer_expr: "q + 0.5 * (r + 0.5 * q - q)"
-    tolerance: { "abs": 0.0001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: "q + 0.5 * (r + 0.5 * 2 - q)"
+        tolerance: { abs: 0.000001 }
         category: "incorrect_reasoning"
         feedback: "Choose the next action before updating. Revise has the greater value at that point."
     solution: "Revise wins the greedy comparison before the update. Its old value supplies the future part of the target, so the new value is ${{=q+0.5*(r+0.5*q-q)}}$."
@@ -384,7 +387,7 @@ exercises:
     est_minutes: 2
     prompt: "A SARSA prompt agent chooses Search, earns $-1$ point, and moves to a continuing state where it chooses Answer (table value $4$). The old value for Search is $-2$. With discount factor $0.5$ and learning rate $0.5$, what is the new value for Search?"
     answer: -0.5
-    tolerance: { abs: 0.0001 }
+    tolerance: { abs: 0 }
     solution: "The target is $-1+0.5(4)=1$. Moving halfway from $-2$ to $1$ gives $-0.5$."
   - id: "sarsa-review-compared-target"
     dimension: "math"
@@ -394,7 +397,7 @@ exercises:
     est_minutes: 2
     prompt: "A reranking agent earns $3$ points and enters a continuing state with action values $2$, $5$, and $8$. It chooses the action with value $5$. With both methods using discount factor $0.5$, how much larger is the Q-learning target than the SARSA target on this move?"
     answer: 1.5
-    tolerance: { abs: 0.0001 }
+    tolerance: { abs: 0 }
     solution: "The Q-learning target is $3+0.5(8)=7$. The SARSA target is $3+0.5(5)=5.5$, so the gap is $1.5$."
   - id: "sarsa-review-terminal-loop"
     dimension: "implementation"
@@ -432,7 +435,7 @@ exercises:
       Q[(s, a)] += 0.5 * (target - Q[(s, a)])
       print(Q[("draft", "send")])
     answer: 5
-    tolerance: { abs: 0.0001 }
+    tolerance: { abs: 0 }
     solution: "Reading the Review entry gives target $2+0.5(8)=6$. The Send entry moves halfway from $4$ to $6$, giving $5$."
   - id: "sarsa-recall-target-say"
     dimension: "conceptual"
@@ -484,7 +487,7 @@ exercises:
     prompt: "A SARSA agent has old value $q$ for the move it takes. It receives reward $r$, and the episode continues. The value of the action it chooses next is $v$. Using learning rate $e$ and discount factor $g$, give the updated value of the action just taken. Type `*` for multiplication."
     knowledge_point: "sarsa-next-action"
     answer: "q + e*(r + g*v - q)"
-    variables: { "q": [-5, 5], "r": [-3, 9], "v": [-6, 8], "e": [0.05, 0.95], "g": [0.1, 0.95] }
+    variables: { "q": [-5, 5], "r": [-3, 9], "v": [-6, 8], "e": [0.05, 1], "g": [0, 1] }
     solution: "Add a fraction $e$ of the gap from $q$ to the target $r+gv$. The answer is $q+e(r+gv-q)$."
   - id: "sarsa-recall-policy-say"
     dimension: "conceptual"

@@ -8,7 +8,7 @@ exercises:
     est_minutes: 2
     prompt: A $40\times64$ matrix multiplies a $64\times3$ matrix. What shape is the result? Give rows and columns.
     accept: ["40 x 3", "40×3", "40 by 3", "(40, 3)", "40 rows and 3 columns"]
-    regex: ^\s*(?:40\s*(?:x|×|by)\s*3|\(\s*40\s*,\s*3\s*\)|40\s+rows\s+(?:and\s+)?3\s+columns)\s*$
+    regex: ^\s*(\$?)\s*(?:40\s*(?:x|×|\*|·|by|times|\\times)\s*3|\(\s*40\s*,\s*3\s*\)|\[\s*40\s*,\s*3\s*\]|40\s*,\s*3|40\s+rows\s+(?:and\s+)?3\s+columns)\s*\1\s*$
     solution: The inner sizes both equal $64$, so the product is defined. The outer sizes give $40$ rows and $3$ columns.
   - id: mat-rows-shapes-basics
     dimension: conceptual
@@ -53,7 +53,7 @@ exercises:
         text: Age has a negative weight, so its product cancels out and that entry is dropped from the answer.
         correct: false
         category: incorrect_reasoning
-        feedback: A negative weight only lowers the sum; no entry is dropped. Each row still gives exactly one number.
+        feedback: Both ages are positive, so their negative weight reduces each predicted price. Each row still gives one number.
       - id: c
         text: Only the first two weights are used, because $X$ has two rows and each row takes one weight.
         correct: false
@@ -156,7 +156,7 @@ exercises:
     solution: 'Multiply matching entries and add: $4\cdot2+1\cdot(-1)=8-1=7$.'
     answer: 7
     tolerance:
-      abs: 1.0e-06
+      abs: 0
   - id: matp-vector-template
     dimension: math
     type: numeric
@@ -167,7 +167,7 @@ exercises:
       A house has two measurements $({{=u}},{{=v}})$, written as a $1\times2$ matrix, and the model's weights are $({{=a}},{{=b}})$. What single number does the matrix times the weight vector give?
     solution: 'Multiply matching entries and add: ${{=u}}\cdot{{=a}}+{{=v}}\cdot{{=b}}={{=u*a+v*b}}$.'
     tolerance:
-      abs: 1.0e-06
+      abs: 0
     params:
       u:
         min: 1
@@ -219,14 +219,14 @@ exercises:
     difficulty: 1
     target_seconds: 30
     est_minutes: 1
-    prompt: What does multiplying two matrices produce?
+    prompt: When two matrices can be multiplied, what does their product give?
     options:
       - id: a
         text: A matrix whose entries come from rows of the left matrix paired with rows of the right.
         correct: false
         feedback: Matrix multiplication pairs each left row with a right column to form one output entry.
       - id: b
-        text: A matrix whose entries are dot products of rows and columns from the two input matrices.
+        text: A matrix whose entries are dot products of rows from the left matrix and columns from the right.
         correct: true
         feedback: Each output entry comes from a dot product of one left row with one right column.
       - id: c
@@ -327,7 +327,7 @@ exercises:
     prompt: The second row of $A$ is $({{=a}},{{=b}})$ and the first column of $B$ is $({{=c}},{{=d}})$. What is the entry in row 2, column 1 of $AB$?
     solution: 'Dot the selected row with the selected column: ${{=a}}\cdot{{=c}}+({{=b}})\cdot{{=d}}={{=a*c+b*d}}$. One row-column pair produces one output entry.'
     tolerance:
-      abs: 1.0e-06
+      abs: 0
     params:
       a:
         min: 1
@@ -351,7 +351,7 @@ exercises:
     prompt: For $A=\begin{bmatrix}2&0&1\\1&3&-1\end{bmatrix}$ and $B=\begin{bmatrix}1&2\\0&1\\4&0\end{bmatrix}$, what is entry (row 2, column 1) of $AB$?
     solution: Use row two $(1,3,-1)$ and column one $(1,0,4)$. Their dot product is $1\cdot1+3\cdot0+(-1)\cdot4=1+0-4=-3$.
     tolerance:
-      abs: 1.0e-06
+      abs: 0
     answer: -3
   - id: matp-batch-shape
     dimension: conceptual
@@ -496,7 +496,7 @@ exercises:
       What is the entry in row 2, column 1 of $AB$?
     answer: -3
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
       - answer: 5
         category: math_error
@@ -628,5 +628,5 @@ exercises:
       - (m,p)
       - m,p
       - m·p
-    regex: ^\s*\(?\s*m\s*(?:×|x|\*|·|,|by|times|\\times|\\cdot)\s*p\s*\)?\s*$
+    regex: ^\s*(\$?)\s*(?:m\s*(?:×|x|\*|·|by|times|\\times|\\cdot)\s*p|m\s*,\s*p|\(\s*(?:m\s*(?:×|x|\*|·|by|times|\\times|\\cdot)\s*p|m\s*,\s*p)\s*\)|\[\s*m\s*,\s*p\s*\]|m\s+rows\s+(?:and\s+)?p\s+columns)\s*\1\s*$
     solution: The outer sizes give the output shape $m\times p$.

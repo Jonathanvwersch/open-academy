@@ -39,31 +39,31 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: "How does squared error treat a large miss compared with absolute error?"
+    prompt: "What happens to squared error and absolute error when the size of a nonzero miss doubles?"
     options:
       - {
           id: a,
-          text: "Squared error and absolute error both add the same amount for each extra unit of error.",
+          text: "Both squared error and absolute error double.",
           correct: false,
           feedback: "Squared error grows faster as the miss gets larger.",
         }
       - {
           id: b,
-          text: "Squared error makes large misses count more than absolute error does.",
+          text: "Squared error quadruples and absolute error doubles.",
           correct: true,
           feedback: "Squaring makes the cost grow faster as a miss grows, unlike absolute error.",
         }
       - {
           id: c,
-          text: "Squared error takes the absolute value, while absolute error squares the miss.",
+          text: "Squared error doubles and absolute error quadruples.",
           correct: false,
-          feedback: "Those definitions are reversed.",
+          feedback: "Squaring gives four times the old cost. Taking the absolute value keeps the factor of two.",
         }
       - {
           id: d,
-          text: "Squared error and absolute error stay unchanged as prediction errors grow.",
+          text: "Both squared error and absolute error quadruple.",
           correct: false,
-          feedback: "Both costs increase as the error grows.",
+          feedback: "Absolute error follows the size of the miss, so it doubles.",
         }
     solution: "Squared error makes large misses count far more, because doubling a miss quadruples its cost, while absolute error grows at a constant rate."
   - id: loss-constant-choice-basics
@@ -88,9 +88,9 @@ exercises:
         }
       - {
           id: c,
-          text: "A model that predicts a different number for every example.",
+          text: "Any model that predicts a different number for each example.",
           correct: false,
-          feedback: "A baseline is deliberately simple; a constant baseline predicts one value for every example.",
+          feedback: "A baseline is a reference model. A constant prediction is one way to make a simple baseline.",
         }
       - {
           id: d,
@@ -106,8 +106,8 @@ exercises:
     difficulty: 1
     est_minutes: 2
     prompt: "Predictions $(1, 3, 5)$, targets $(2, 3, 3)$. Compute the MSE to two decimal places."
-    answer: 1.6667
-    tolerance: { abs: 0.005 }
+    answer: 1.67
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 5,
@@ -128,8 +128,8 @@ exercises:
     difficulty: 1
     est_minutes: 2
     prompt: "Predictions $(2, 4, 6)$, targets $(1, 4, 8)$. What is the mean squared error? (2 decimal places)"
-    answer: 1.6667
-    tolerance: { abs: 0.005 }
+    answer: 1.67
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 5,
@@ -150,11 +150,11 @@ exercises:
     est_minutes: 2
     prompt: "Predictions $(10, 12, 9, 20)$, targets $(11, 12, 7, 14)$. Compute the MAE."
     answer: 2.25
-    tolerance: { abs: 0.005 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 10.25,
-          tolerance: { abs: 0.005 },
+          tolerance: { abs: 0 },
           category: misunderstood_definition,
           feedback: "That is the MSE.",
         }
@@ -267,7 +267,7 @@ exercises:
         step: 1
     answer_expr: (a^2+b^2)/2
     tolerance:
-      abs: 0.001
+      abs: 0
     solution:
       "Square both errors, add them, and divide by 2: ({{=a}}² + {{=b}}²)/2 = {{=(a^2+b^2)/2}}.
       Squaring stops their signs cancelling."
@@ -294,7 +294,7 @@ exercises:
         step: 1
     answer_expr: (a+b)/2
     tolerance:
-      abs: 0.001
+      abs: 0
     solution:
       Their absolute errors are {{=a}} and {{=b}}, so MAE = ({{=a}} + {{=b}})/2 = {{=(a+b)/2}}.
       Both misses count positively.
@@ -424,7 +424,7 @@ exercises:
         step: 2
     answer_expr: 2*r
     tolerance:
-      abs: 0.001
+      abs: 0
     solution:
       The error is {{=y+r}} − {{=y}} = {{=r}}. The squared-error derivative is twice the error,
       giving {{=2*r}}.
@@ -567,7 +567,7 @@ exercises:
         step: 1
     answer_expr: a+7
     tolerance:
-      abs: 0.001
+      abs: 0
     solution:
       Add the targets to get {{=3*a+21}}, then divide by 3 to get {{=a+7}}. The mean minimises
       squared error.
@@ -591,7 +591,7 @@ exercises:
         step: 1
     answer_expr: a+3
     tolerance:
-      abs: 0.001
+      abs: 0
     solution: Sort the prices to get {{=a}}, {{=a+3}}, and {{=a+18}}. The middle one, {{=a+3}}, minimises the mean absolute error. Moving away from it increases at least two distances and can shrink at most one.
     common_wrong:
       - answer_expr: a+7
@@ -715,7 +715,7 @@ exercises:
     est_minutes: 2
     prompt: "Two predictions have an MAE of $5$. One error is $-2$ and the other error is positive. What is the positive error?"
     answer: 8
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 12
         category: misunderstood_definition
@@ -788,7 +788,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: "A model predicts runtimes for scheduling data jobs. On two runs, one model misses by $2$ minutes once and gets the other time exactly right. A second model misses by $1$ minute on each run. Which loss gives the first model a higher score, and why?"
+    prompt: "A model predicts runtimes for scheduling data jobs. On two runs, one model misses by $2$ minutes once and gets the other time exactly right. A second model misses by $1$ minute on each run. Which loss gives the first model a higher score than the second, and why?"
     options:
       - id: a
         text: "MSE, because the mean of $4$ and $0$ is higher than the mean of $1$ and $1$."
@@ -889,7 +889,7 @@ exercises:
       - "|y_i - ŷ_i|"
       - '|y_i - \hat y_i|'
       - abs(yhat_i - y_i)
-    regex: '^(?=(?:[^$]*\$[^$]*\$)*[^$]*$)\s*\$?\s*(?:\\left\s*)?(?:\||\\lvert|\\vert|abs\s*\()\s*(?:(?:\\hat\s*\{?\s*y\s*\}?|\\widehat\s*\{\s*y\s*\}|ŷ|ŷ|y_?hat)\s*_?\s*\{?\s*i\s*\}?\s*[-−–]\s*y\s*_?\s*\{?\s*i\s*\}?|y\s*_?\s*\{?\s*i\s*\}?\s*[-−–]\s*(?:\\hat\s*\{?\s*y\s*\}?|\\widehat\s*\{\s*y\s*\}|ŷ|ŷ|y_?hat)\s*_?\s*\{?\s*i\s*\}?)\s*(?:\\right\s*)?(?:\||\\rvert|\\vert|\))\s*\$?\s*$'
+    regex: '^\s*(\$?)\s*(?:(?:\\left\s*)?(?:\||\\lvert|\\vert|\\\|)\s*(?:(?:\\hat\s*(?:\{\s*y\s*\}|y)|\\widehat\s*\{\s*y\s*\}|ŷ|ŷ|y_?hat)\s*(?:_\s*)?(?:\{\s*i\s*\}|i|ᵢ)\s*[-−–]\s*y\s*(?:_\s*)?(?:\{\s*i\s*\}|i|ᵢ)|y\s*(?:_\s*)?(?:\{\s*i\s*\}|i|ᵢ)\s*[-−–]\s*(?:\\hat\s*(?:\{\s*y\s*\}|y)|\\widehat\s*\{\s*y\s*\}|ŷ|ŷ|y_?hat)\s*(?:_\s*)?(?:\{\s*i\s*\}|i|ᵢ))\s*(?:\\right\s*)?(?:\||\\rvert|\\vert|\\\|)|abs\s*\(\s*(?:(?:\\hat\s*(?:\{\s*y\s*\}|y)|\\widehat\s*\{\s*y\s*\}|ŷ|ŷ|y_?hat)\s*(?:_\s*)?(?:\{\s*i\s*\}|i|ᵢ)\s*[-−–]\s*y\s*(?:_\s*)?(?:\{\s*i\s*\}|i|ᵢ)|y\s*(?:_\s*)?(?:\{\s*i\s*\}|i|ᵢ)\s*[-−–]\s*(?:\\hat\s*(?:\{\s*y\s*\}|y)|\\widehat\s*\{\s*y\s*\}|ŷ|ŷ|y_?hat)\s*(?:_\s*)?(?:\{\s*i\s*\}|i|ᵢ))\s*\))\s*\1\s*$'
     solution: 'MAE adds up each error''s size, $|\hat y_i-y_i|$, then divides by $n$. Squaring the error instead would give the MSE.'
   - id: lossp-recall-large-say
     dimension: conceptual
@@ -995,15 +995,9 @@ exercises:
     prompt: A model predicts the same number for targets $y_1,y_2,y_3$. Write the constant that minimises MSE. Type `y1`, `y2`, `y3` for the targets.
     answer: (y1+y2+y3)/3
     variables:
-      y1:
-        - -5
-        - 0
-      y2:
-        - 1
-        - 5
-      y3:
-        - 6
-        - 12
+      y1: [-5, 8]
+      y2: [-3, 11]
+      y3: [-1, 12]
     solution: The best constant under MSE is the mean, $(y_1+y_2+y_3)/3$.
   - id: loss-review-balanced-misses
     dimension: math
@@ -1035,7 +1029,7 @@ exercises:
     est_minutes: 2
     prompt: A model predicts the same value for the targets $2$, $5$ and $8$. Its current prediction is $3$. By how much would the mean squared error fall if it switched to the constant prediction with the lowest mean squared error?
     answer: 4
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     solution: The best constant is the mean, $5$, with MSE $(9+0+9)/3=6$. The current MSE is $(1+4+25)/3=10$, so it falls by $4$.
   - id: loss-review-wait-time
     dimension: transfer

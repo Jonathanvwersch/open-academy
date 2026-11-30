@@ -26,7 +26,7 @@ exercises:
     est_minutes: 2
     prompt: 'Find $\ln(e^3 e^2)+\ln(1/e^2)-\ln(e^4/e)$. Give an exact number.'
     answer: 0
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     hints: ["Turn the product into a sum of logs, and the quotient into a difference."]
     solution: "The product gives $3+2=5$, the reciprocal gives $-2$, and the quotient gives $4-1=3$. The total is $5-2-3=0$."
   - id: derp-log-base
@@ -52,9 +52,9 @@ exercises:
     prompt: >-
       To estimate the slope of a function $f$ at input $a$, a central difference uses a positive input step $h$ and computes $(f(a+h)-f(a-h))/(2h)$. For $f(x)=x^3$, find this estimate at $a=1$ with $h=0.5$.
     answer: 3.25
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     hints: ["Find the two function values before dividing by the distance between the inputs."]
-    solution: "The nearby values are $f(1.5)=3.375$ and $f(0.5)=0.125$. Their difference divided by $1.5-0.5$ is $3.25$."
+    solution: "The nearby values are $f(1.5)=3.375$ and $f(0.5)=0.125$. Their difference is $3.25$. Divide by $2h=1$ to get a slope estimate of $3.25$."
   - id: der-speed-at-instant-basics
     dimension: conceptual
     type: mc
@@ -266,7 +266,7 @@ exercises:
     est_minutes: 2
     prompt: "For $f(x) = 3x^4 - 2x + \\ln x$, what is $f'(1)$?"
     answer: 11
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     hints: ["$f'(x) = 12x^3 - 2 + 1/x$."]
     solution: "$12 - 2 + 1 = 11$."
   - id: der-review-exp-log
@@ -287,7 +287,7 @@ exercises:
     est_minutes: 2
     prompt: "A function satisfies $f(5) = 2.0$ and $f'(5) = -0.4$. **Estimate** $f(5.1)$ using the derivative."
     answer: 1.96
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 2.04,
@@ -328,7 +328,7 @@ exercises:
     prompt: "A function has $f'(4) = 3$. What does this tell you?"
     options:
       - id: a
-        text: "Near $x = 4$, the output rises about $3$ for each unit the input rises"
+        text: "A small rise in the input from $4$ raises the output by about $3$ times that rise"
         correct: true
       - id: b
         text: "The output at $x = 4$ is $3$"
@@ -359,13 +359,13 @@ exercises:
         "Compute $d({{=a+0.1}}) - d({{=a}})$, then divide by 0.1.",
       ]
     solution: "The car gains ${{=(a+0.1)^2}} - {{=a^2}} = {{=(a+0.1)^2-a^2}}$ m in $0.1$ s, so its average speed is ${{=(a+0.1)^2-a^2}} \\div 0.1 = {{=2*a+0.1}}$ m/s. That is close to the instant speed $2 \\times {{=a}} = {{=2*a}}$ m/s, because the window is short."
-    answer_expr: "((a+0.1)^2 - a^2) / 0.1"
+    answer_expr: "2*a + 0.1"
     params:
       a: { min: 1, max: 8, step: 1 }
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
-          answer_expr: "(a+0.1)^2 - a^2",
+          answer_expr: "(20*a+1)/100",
           category: math_error,
           feedback: "That is the distance gained. Divide it by the 0.1 s it took to get a speed.",
         }
@@ -384,18 +384,18 @@ exercises:
     prompt: "On a graph of $f$, what does $f'(2)$ measure?"
     options:
       - id: a
-        text: "The slope of the tangent line that touches the curve at $x = 2$"
+        text: "The slope of the tangent line at $x = 2$"
         correct: true
       - id: b
-        text: "The height of the curve above the axis at $x = 2$"
+        text: "The output value of the function at $x = 2$"
         correct: false
         category: misunderstood_definition
-        feedback: "The height is $f(2)$. The derivative is how steeply the curve rises there."
+        feedback: "The output is $f(2)$. The derivative gives the slope there."
       - id: c
-        text: "The slope of the straight line from $(0, 0)$ to the point at $x = 2$"
+        text: "The slope of the line joining the points at $x = 0$ and $x = 2$"
         correct: false
         category: misunderstood_definition
-        feedback: "That is an average rate over a long stretch. The tangent uses only an instant at $x = 2$."
+        feedback: "That is an average rate over two units. The derivative is the slope at $x = 2$."
       - id: d
         text: "The slope of the line joining the points at $x = 2$ and $x = 3$"
         correct: false
@@ -411,13 +411,13 @@ exercises:
     prompt: "A function has $f({{=x}}) = {{=y}}$ and $f'({{=x}}) = {{=s}}$. Use the derivative to estimate $f({{=x+0.1}})$."
     hints: ["For a small nudge $h$, $f(x + h) \\approx f(x) + f'(x)\\,h$.", "Here $h = 0.1$."]
     solution: "$f({{=x+0.1}}) \\approx {{=y}} + ({{=s}}) \\times 0.1 = {{=y+0.1*s}}$. The slope times the nudge estimates the change in output."
-    answer_expr: "y + 0.1 * s"
+    answer_expr: "round(y + 0.1 * s, 1)"
     params:
       x: { min: 1, max: 5, step: 1 }
       y: { min: 10, max: 30, step: 1 }
       s: { min: -6, max: 6, step: 1 }
     constraints: ["s != 0"]
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer_expr: "y + s",
@@ -526,7 +526,7 @@ exercises:
       n: { min: 2, max: 4, step: 1 }
       b: { min: 1, max: 9, step: 1 }
       x0: { min: 2, max: 3, step: 1 }
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer_expr: "a * n * x0^n + b",
@@ -638,15 +638,15 @@ exercises:
     est_minutes: 2
     prompt: "Let $f(x) = {{=a}}\\ln x$. What is the slope $f'({{=x0}})$? Round to 2 decimal places if needed."
     hints: ["The derivative of $\\ln x$ is $\\frac1x$, and the constant stays in front."]
-    solution: "$f'(x) = \\frac{ {{=a}} }{x}$, so $f'({{=x0}}) = {{=a}} \\div {{=x0}} = {{=a/x0}}$."
-    answer_expr: "a / x0"
+    solution: "$f'(x) = \\frac{ {{=a}} }{x}$, so $f'({{=x0}}) = {{=a}} \\div {{=x0}}$, which gives ${{=round(a/x0, 2)}}$ to two decimal places if needed."
+    answer_expr: "round(a / x0, 2)"
     params:
       a: { min: 2, max: 9, step: 1 }
       x0: { min: 2, max: 5, step: 1 }
-    tolerance: { abs: 0.005000000001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
-          answer_expr: "a * log(x0)",
+          answer_expr: "round(a * log(x0), 2)",
           category: misunderstood_definition,
           feedback: "That is the value $f({{=x0}})$. The slope uses the derivative $\\frac{ {{=a}} }{x}$.",
         }
@@ -711,9 +711,9 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: "A water tank's level after $t$ hours is $L(t) = 10 - 2\\ln t$ metres, for $t \\geq 1$. Give the rate of change $L'(t)$ in metres per hour."
+    prompt: "A water tank's level after $t$ hours is $L(t) = 10 - 2\\ln t$ metres, for $t \\geq 1$. Give the rate of change $L'(t)$ for $t>1$, in metres per hour."
     answer: "-2/t"
-    variables: { t: [1, 5] }
+    variables: { t: [1.1, 5] }
     common_wrong:
       - {
           answer: "10 - 2/t",
@@ -755,12 +755,12 @@ exercises:
       c: { min: 1, max: 6, step: 1 }
       d: { min: 1, max: 6, step: 1 }
     constraints: ["b * d != b * c + a * d", "a * c != b * c + a * d"]
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer_expr: "b * d",
           category: misunderstood_definition,
-          feedback: "Use the product rule $u'v+uv'$. Multiply each derivative by the value of the other factor, then add the two terms.",
+          feedback: "Use both values and both slopes. Multiply each slope by the other factor's value, then add the two products.",
         }
       - {
           answer_expr: "a * c",
@@ -801,9 +801,9 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 3
-    prompt: "Differentiate $f(x) = \\frac{x^2}{x + 1}$."
+    prompt: "Differentiate $f(x) = \\frac{x^2}{x + 1}$ where $x\\ne-1$."
     answer: "(x^2 + 2*x)/(x + 1)^2"
-    variables: { x: [0, 3] }
+    variables: { x: { values: [-4, -2, -0.5, 0, 0.5, 1, 3] } }
     common_wrong:
       - {
           answer: "2*x",
@@ -851,7 +851,7 @@ exercises:
     est_minutes: 2
     prompt: "A rectangle is 4 m wide and 3 m tall. Its width is growing at 0.5 m per second and its height at 0.2 m per second. How fast is its area growing, in square metres per second?"
     answer: 2.3
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 0.1,
@@ -873,7 +873,7 @@ exercises:
     est_minutes: 3
     prompt: "A model's loss, a score of how wrong its predictions are, depends on one adjustable number, its weight $w$, as $L(w)$. At $w = 2$ the loss is $L(2) = 5$ and its slope is $L'(2) = -4$. Use the derivative to estimate the small change $h$ in the weight that brings the loss down to $4.8$. Give $h$ with its sign."
     answer: 0.05
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: -0.05,
@@ -908,7 +908,7 @@ exercises:
     est_minutes: 3
     prompt: "A model's loss, a score of how wrong its predictions are, depends on one adjustable number, its weight $w$, as $L(w) = w^3 - 12w + 20$, for $w > 0$. At which positive weight is the slope $L'(w)$ zero?"
     answer: 2
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 4,
@@ -945,7 +945,7 @@ exercises:
     est_minutes: 3
     prompt: "A model's loss, a score of how wrong its predictions are, depends on one positive adjustable number, its weight $w$, as $L(w) = w - 4\\ln w$. At which weight is the slope $L'(w)$ zero?"
     answer: 4
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 0.25,
@@ -1069,7 +1069,7 @@ exercises:
     est_minutes: 2
     prompt: "Let $f(x) = 3e^x - 2x$. What is the slope $f'(0)$?"
     answer: 1
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 3,
@@ -1121,7 +1121,7 @@ exercises:
     prompt: "For $f(x) = x^2$, we know $f(3) = 9$ and $f'(3) = 6$. Estimating $f(5)$ as $9 + 6 \\times 2$ gives $21$, but in fact $f(5) = 25$. Why is the estimate so far off?"
     options:
       - id: a
-        text: "The estimate assumes the slope stays $6$ all the way, but the curve gets steeper, so it only works for small nudges."
+        text: "The estimate assumes the slope stays $6$ all the way, but the curve gets steeper, so it misses the growing slope between $3$ and $5$."
         correct: true
         feedback: "The slope at 3 describes the curve only near 3. Over a nudge of 2 the curve bends away from its tangent."
       - id: b
@@ -1138,7 +1138,7 @@ exercises:
         text: "The estimate should use the slope at $x = 5$, which is $10$, because that is where we want the answer."
         correct: false
         category: misapplied_technique
-        feedback: "That gives $9 + 10 \\times 2 = 29$, which is off the other way. No single slope is right over such a big nudge."
+        feedback: "That gives $9 + 10 \\times 2 = 29$, which is off the other way. The slope at $5$ overstates the rise, just as the slope at $3$ understates it."
     solution: "The estimate $f(a + h) \\approx f(a) + f'(a)\\,h$ treats the curve as its tangent line. For $x^2$ the slope grows from $6$ to $10$ between $3$ and $5$, so over a nudge of $2$ the tangent falls $4$ short. For small nudges, like $0.1$, the estimate is close."
   - id: der-recall-instant-say
     dimension: conceptual
@@ -1190,7 +1190,7 @@ exercises:
     est_minutes: 0.5
     prompt: "Fill in the blank in the derivative definition: $f'(a)=\\lim_{h\\to0}\\frac{\\underline{\\quad}-f(a)}{h}$. Type the missing function value."
     accept: ["f(a+h)", "f(a + h)", "f(h+a)", "f(h + a)"]
-    regex: "^\\s*f\\s*\\(\\s*(?:a\\s*\\+\\s*h|h\\s*\\+\\s*a)\\s*\\)\\s*$"
+    regex: '^\s*(\$?)\s*f\s*(?:\\left\s*)?\(\s*(?:a\s*\+\s*h|h\s*\+\s*a)\s*(?:\\right\s*)?\)\s*\1\s*$'
     solution: "The numerator is $f(a+h)-f(a)$, the new output minus the old output."
   - id: der-recall-power-say
     dimension: conceptual
@@ -1242,7 +1242,7 @@ exercises:
     est_minutes: 0.5
     prompt: "For positive $x$ and a fixed power $n$, write the derivative of $x^n$ with respect to $x$. Use `^` for powers."
     answer: "n*x^(n-1)"
-    variables: { "x": [0.5, 4], "n": [2, 5] }
+    variables: { "x": [0.5, 4], "n": [-3, 5] }
     solution: "Bring $n$ down in front and lower the power by one: $nx^{n-1}$."
   - id: der-recall-exp-log-say
     dimension: conceptual
@@ -1346,5 +1346,5 @@ exercises:
     est_minutes: 0.5
     prompt: "At one input, $u$ and $v$ have values $a$ and $b$, and their derivatives have values $c$ and $d$. If $b$ is nonzero, what is the derivative of $u/v$ there?"
     answer: "(c*b-a*d)/b^2"
-    variables: { "a": [1, 5], "b": [1, 4], "c": [-3, 3], "d": [1, 3] }
+    variables: { "a": [1, 5], "b": { values: [-4, -1, 1, 2, 4] }, "c": [-3, 3], "d": [-2, 3] }
     solution: "The quotient rule gives $(cb-ad)/b^2$."

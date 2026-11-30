@@ -31,7 +31,7 @@ knowledge_points:
       On the graph, that's the slope of the orange line joining the two points, its rise of $7$ metres over its run of $1$ second. But the car keeps speeding up, so $7$ isn't what its speedometer shows at exactly $t=3$.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 432" aria-label="The curve d equals t squared, the distance in metres a car has driven after t seconds. An orange straight line joins the points at t equals 3 and t equals 4 with slope 7, the average speed over that second. A blue line just touches the curve at t equals 3 with slope 6, the speed at that instant">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 432" aria-label="The curve d equals t squared, the distance in metres a car has driven after t seconds. An orange straight line joins the points at t equals 3 and t equals 4 with slope 7, the average speed over that second. A blue tangent line passes through the point at t equals 3 with slope 6, the speed at that instant">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
         <path d="M70 380 H600 M70 380 V30" stroke="#737373" fill="#ffffff" fill-opacity="0"/>
         <path d="M70 380 L75.9 380 L81.8 379.8 L87.7 379.6 L93.6 379.3 L99.5 378.9 L105.4 378.4 L111.3 377.9 L117.2 377.2 L123.1 376.5 L129 375.6 L134.9 374.7 L140.8 373.7 L146.7 372.6 L152.6 371.4 L158.5 370.2 L164.4 368.8 L170.3 367.4 L176.2 365.8 L182.1 364.2 L188 362.5 L193.9 360.7 L199.8 358.8 L205.7 356.9 L211.6 354.8 L217.5 352.7 L223.4 350.4 L229.3 348.1 L235.2 345.7 L241.1 343.2 L247 340.6 L252.9 338 L258.8 335.2 L264.7 332.4 L270.6 329.4 L276.5 326.4 L282.4 323.3 L288.3 320.1 L294.2 316.8 L300.1 313.5 L306 310 L311.9 306.5 L317.8 302.8 L323.7 299.1 L329.6 295.3 L335.5 291.4 L341.4 287.4 L347.3 283.4 L353.2 279.2 L359.1 275 L365 270.6 L370.9 266.2 L376.8 261.7 L382.7 257.1 L388.6 252.4 L394.5 247.7 L400.4 242.8 L406.3 237.9 L412.2 232.8 L418.1 227.7 L424 222.5 L429.9 217.2 L435.8 211.8 L441.7 206.4 L447.6 200.8 L453.5 195.2 L459.4 189.4 L465.3 183.6 L471.2 177.7 L477.1 171.7 L483 165.6 L488.9 159.5 L494.8 153.2 L500.7 146.9 L506.6 140.4 L512.5 133.9 L518.4 127.3 L524.3 120.6 L530.2 113.8 L536.1 107 L542 100 L547.9 93 L553.8 85.8 L559.7 78.6 L565.6 71.3 L571.5 63.9 L577.4 56.4 L583.3 48.9 L589.2 41.2" stroke="#171717" stroke-width="2.5" fill="#ffffff" fill-opacity="0"/>
@@ -65,7 +65,7 @@ knowledge_points:
       - Over $0.01$ seconds, repeat with a smaller step:
         $$\begin{aligned}d(3.01)&=3.01^2=9.0601 &&\text{new distance}\\(9.0601-9)/0.01&=6.01 &&\text{average speed}\end{aligned}$$
 
-      The averages close in on $6$. Drawn over shorter stretches, the orange line would turn until it just touches the curve at $t=3$. This touching line, drawn in blue, is the **tangent**, and its slope, $6$, is the speed at that instant.
+      The averages close in on $6$. For shorter stretches, the orange line would turn towards the blue line. The blue **tangent** shows the line the orange one approaches. Its slope, $6$, is the speed at that instant.
 
       ### The definition
 
@@ -73,7 +73,7 @@ knowledge_points:
 
       $$f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h}$$
 
-      The fraction divides the change in output by the change in input, so it's an average slope. The **limit**, $\lim_{h\to0}$, is the value these slopes approach as $h$ gets closer to $0$ from either side. For the car, $d'(3)=6$.
+      The fraction divides the change in output by the change in input, so it's an average slope. A positive $h$ steps to the right of $a$ and a negative $h$ steps to the left. The **limit**, $\lim_{h\to0}$, is the value these slopes approach as $h$ gets closer to $0$ from either side. When that limit exists, it gives the derivative. For the car, $d'(3)=6$.
 
       Be careful not to just put $h=0$ into the fraction, because that gives $0/0$, which has no value. So we watch where the average heads instead.
 
@@ -85,7 +85,7 @@ knowledge_points:
       On this curve, the gap between the curve and the tangent grows as we move farther from the point where they meet. For a $2$-second nudge:
       $$\begin{aligned}9+6\times2&=21 &&\text{estimated distance at }t=5\\d(5)&=25 &&\text{true distance}\end{aligned}$$
     worked: |
-      Let's work out the car's speed at exactly $t=3$, when its distance is $d(t)=t^2$.
+      Let's work out the car's speed at exactly $t=3$ from its distance function $d(t)=t^2$.
 
       1. **Write the average for any step $h$.** Letting $h$ stand for the step shows every average at once. We can divide by $h$ because it isn't $0$.
          $$\begin{aligned}\frac{(3+h)^2-9}{h}&=\frac{9+6h+h^2-9}{h} &&\text{expand the square}\\&=\frac{6h+h^2}{h} &&\text{cancel the constants}\\&=6+h &&\text{divide each term by }h\end{aligned}$$
@@ -93,10 +93,10 @@ knowledge_points:
       2. **Let the step shrink to $0$.** As $h$ gets smaller, $6+h$ gets closer to $6$.
          $$d'(3)=\lim_{h\to0}(6+h)=6$$
 
-      3. **Repeat at any time $a$.** The same algebra gives a formula for every time.
+      3. **Repeat for any time $a>0$.** The same algebra gives a formula for any time after the car starts.
          $$\begin{aligned}\frac{(a+h)^2-a^2}{h}&=\frac{a^2+2ah+h^2-a^2}{h} &&\text{expand the square}\\&=\frac{2ah+h^2}{h} &&\text{cancel the constants}\\&=2a+h &&\text{divide by }h\\d'(a)&=2a &&\text{let }h\text{ shrink to zero}\end{aligned}$$
 
-      So the car is doing $6$ m/s at $t=3$. In general its speed is $d'(t)=2t$.
+      So the car is doing $6$ m/s at $t=3$. At any time $t>0$, its speed is $d'(t)=2t$.
     problems:
       - der-speed-at-instant-basics
       - derp-why-shrink
@@ -112,14 +112,14 @@ knowledge_points:
     key_prereqs: []
     title: "Find slopes of powers and sums"
     tldr: |
-      - To find the slope of a power of x, bring the power down in front and lower the power by one.
+      - For positive inputs, find the slope of a power of x by bringing the power down in front and lowering it by one.
       - A number multiplying a term stays, while a number added on its own contributes no slope.
       - These rules let us find a sum's slope one term at a time.
       - Smooth interior tops and bottoms have zero slope.
     explain: |
       ### A pattern in the slopes
 
-      Working out a limit every time is slow, so let's look for a shortcut. In the last step we found that the car's distance $t^2$ has slope $2t$. If we call the input $x$ instead, the curve $f(x)=x^2$ has slope $2x$. In the picture, the blue tangents at $x=-1$, $0$, $1$ and $2$ have slopes $-2$, $0$, $2$ and $4$, twice the input each time. A negative slope means the curve is going down, and a slope of $0$ means it's flat there.
+      Working out a limit every time is slow, so let's look for a shortcut. The car's distance $t^2$ had slope $2t$. Changing the input letter gives the curve $f(x)=x^2$, with slope $2x$. In the picture, the blue tangents at $x=-1$, $0$, $1$ and $2$ have slopes $-2$, $0$, $2$ and $4$, twice the input each time. A negative slope goes down. At slope $0$, the curve is flat there.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 390" aria-label="The curve y equals x squared with blue tangent lines at x equals minus 1, 0, 1 and 2. Their slopes are minus 2, 0, 2 and 4, twice the input each time">
@@ -149,12 +149,12 @@ knowledge_points:
 
       $$(x^n)'=nx^{n-1}$$
 
-      The rule works for real exponents at $x>0$. For $x^{-1}=1/x$, it also applies at negative inputs:
+      For a real exponent, the rule applies at $x>0$. Positive integer powers are polynomials, so their simplified derivatives also apply at zero and at negative inputs. For $x^{-1}=1/x$, the rule applies wherever $x\ne0$.
       $$\begin{aligned}(x^{-1})'&=-x^{-2} &&\text{apply the power rule}\\&=-1/x^2 &&\text{rewrite the negative power}\end{aligned}$$
 
       ### Numbers in front, sums and constants
 
-      Three more rules let us differentiate any **polynomial**, a sum of nonnegative integer powers of $x$ each multiplied by a number, such as $3x^2-4x+5$.
+      A **polynomial**, such as $3x^2-4x+5$, adds nonnegative integer powers of $x$ with fixed multipliers. Three more rules let us differentiate it.
 
       First, a fixed number $c$ multiplying a function multiplies its slope, because every rise gets $c$ times bigger. This is the **constant-multiple rule**, where $cf$ means $c$ times $f$:
 
@@ -186,7 +186,7 @@ knowledge_points:
       3. **Put in $x=2$.**
          $$f'(2)=6\times2-4=8$$
 
-      So at $x=2$ the curve rises about $8$ for each unit of input.
+      Near $x=2$, a small rise in the input gives about eight times that rise in the output.
 
       ### Finding a top or bottom
 
@@ -200,7 +200,7 @@ knowledge_points:
       2. **Solve for the input.** Add four and divide by six.
          $$x=\frac46=\frac23$$
 
-      3. **Check the slopes on either side.** They change from negative to positive.
+      3. **Check the slopes on either side.** Since $6x-4$ increases through zero at $2/3$, it is negative to the left and positive to the right.
          $$f'(0)=-4,\qquad f'(1)=2$$
 
       The curve falls before $2/3$ and rises after it, so this input gives a bottom.
@@ -286,7 +286,7 @@ knowledge_points:
       3. **Put in $x=2$.**
          $$f'(2)=2\times2+\frac62=7$$
 
-      So at $x=2$ the curve rises about $7$ for each unit of input.
+      Near $x=2$, a small rise in the input gives about seven times that rise in the output.
 
       ### Logarithm rules and changing base
 
@@ -328,11 +328,11 @@ knowledge_points:
     explain: |
       ### Two changing parts
 
-      So far every function has been a sum of pieces. But what about two functions multiplied together, like $x^2e^x$, or one divided by the other? Let's call the two functions $u$ and $v$, where both depend on $x$.
+      We can add derivatives when two functions are added. But how do we find the slope when they're multiplied, like $x^2e^x$, or when we divide one by the other? Let's call the functions $u$ and $v$, where both depend on $x$.
 
       ### A growing rectangle
 
-      Think of the product $u\cdot v$ as the area of a rectangle that is $u$ wide and $v$ tall. When $x$ moves a little, the width grows by a small amount $\Delta u$ (read "change in $u$") and the height grows by $\Delta v$. The area gains three pieces: a green strip $\Delta u\cdot v$ down the right side, a red strip $u\cdot\Delta v$ along the top, and a tiny grey corner $\Delta u\cdot\Delta v$.
+      To picture the product $u\cdot v$, imagine that $u$ and $v$ are the sides of a rectangle and both grow when we nudge $x$. The width grows by $\Delta u$ (read "change in $u$") and the height by $\Delta v$. The area gains a green strip $\Delta u\cdot v$ on the right, a red strip $u\cdot\Delta v$ on top, and a tiny grey corner $\Delta u\cdot\Delta v$.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" aria-label="A rectangle u wide and v tall grows a little. It gains a green strip delta u times v down the right side, a red strip u times delta v along the top, and a tiny grey corner delta u times delta v">
@@ -355,21 +355,21 @@ knowledge_points:
 
       A small input nudge $h$ changes each side by about its slope times $h$. Divide the added area by $h$ to find the average slope:
       $$\begin{aligned}\Delta u&\approx u'h &&\text{width change}\\\Delta v&\approx v'h &&\text{height change}\\\frac{\Delta(uv)}h&=\frac{\Delta u\,v+u\,\Delta v+\Delta u\,\Delta v}h &&\text{add strips and corner}\\&\approx u'v+uv'+u'v'h &&\text{substitute the changes}\end{aligned}$$
-      The corner's contribution disappears as $h$ shrinks.
+      The corner's contribution disappears as $h$ shrinks. The same equation works when a side gets shorter, since the change in that side is then negative.
 
       ### The product and quotient rules
 
-      So the **product rule** says that for two functions $u$ and $v$ of $x$,
+      So the **product rule** gives the slope of a product when both factors have derivatives.
 
       $$(uv)'=u'v+uv'$$
 
-      For one function divided by another, the **quotient rule** is
+      When both functions have derivatives and $v\ne0$, the **quotient rule** is
 
       $$\left(\frac uv\right)'=\frac{u'v-uv'}{v^2}$$
 
       To derive it where $v\ne0$, name the fraction $q=u/v$:
       $$\begin{aligned}u&=qv &&\text{multiply by }v\\u'&=q'v+qv' &&\text{use the product rule}\\u'-qv'&=q'v &&\text{subtract }qv'\\q'&=\frac{u'-qv'}v &&\text{divide by }v\\&=\frac{u'-(u/v)v'}v &&\text{substitute }q=u/v\\&=\frac{(u'v-uv')/v}v &&\text{combine the numerator's fractions}\\&=\frac{u'v-uv'}{v^2} &&\text{divide by }v\end{aligned}$$
-      Watch the minus sign. With $u=x$ and $v=x+1$, both slopes are $1$:
+      Watch the minus sign. With $u=x$ and $v=x+1$, both slopes are $1$. The fraction and its derivative are defined for $x\ne-1$.
       $$\begin{aligned}\left(\frac{x}{x+1}\right)'&=\frac{1\cdot(x+1)-x\cdot1}{(x+1)^2} &&\text{substitute the parts}\\&=\frac{1}{(x+1)^2} &&\text{cancel }x\text{ in the numerator}\end{aligned}$$
 
       Be careful not to multiply the slopes. For $x\cdot x=x^2$, that would give $1$. The product rule gives the correct $2x$:
@@ -401,8 +401,8 @@ knowledge_points:
       - derp-rectangle-rate
 summary: |
   - The derivative $f'(a)$ is the slope of $f$ at one input, the value that average slopes $\frac{f(a+h)-f(a)}{h}$ approach as the step $h$ shrinks to $0$. A small nudge changes the output by about $f'(a)$ times the nudge.
-  - Powers follow $(x^n)'=nx^{n-1}$. A number in front multiplies the slope, a sum is differentiated term by term, and a constant on its own has slope $0$.
-  - $e^x$ is its own derivative, $(e^x)'=e^x$, and the natural logarithm has derivative $(\ln x)'=\frac1x$.
-  - A product uses $(uv)'=u'v+uv'$ and a quotient uses $\left(\frac uv\right)'=\frac{u'v-uv'}{v^2}$, never the product of the two slopes.
+  - For $x>0$, powers follow $(x^n)'=nx^{n-1}$. Positive integer powers also work at other real inputs after simplifying. A number in front multiplies the slope, a sum is differentiated term by term, and a constant on its own has slope $0$.
+  - $e^x$ is its own derivative, $(e^x)'=e^x$, and the natural logarithm has derivative $(\ln x)'=\frac1x$ for $x>0$.
+  - A product uses $(uv)'=u'v+uv'$ and a quotient uses $\left(\frac uv\right)'=\frac{u'v-uv'}{v^2}$ where $v\ne0$.
 
   **Next:** Loss functions give the score a model tries to make small, and these slopes show how that score responds as the model's numbers change.

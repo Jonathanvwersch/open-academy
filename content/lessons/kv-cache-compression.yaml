@@ -18,7 +18,7 @@ knowledge_points:
     key_prereqs: [kv-cache]
     title: Find the cache's token limit
     tldr: |
-      - Each token uses a fixed amount of cache space at a given format and model size.
+      - Each token uses the same cache space when the storage format and number of stored heads stay fixed.
       - Independent conversations each use space for their own tokens.
       - Divide the available space by the bytes needed per token and round down to count how many fit.
     explain: |
@@ -46,7 +46,7 @@ knowledge_points:
 
       $$\text{Maximum tokens per conversation}=\left\lfloor\frac{M}{Bc}\right\rfloor.$$
 
-      Rounding up would budget for one more token's keys and values in every conversation and exceed the budget. For unequal lengths, count the actual tokens. For example, conversations of 4 and 6 tokens need $10c$ bytes together.
+      When the quotient has a fractional part, rounding up would exceed the budget. For unequal lengths, count the actual tokens. For example, conversations of 4 and 6 tokens need $10c$ bytes together.
     worked: |
       Our text assistant has 2 layers, 4 key-value heads in each layer and 4 entries per vector. It stores each number in 2 bytes. How many tokens per conversation can it keep for 2 independent conversations with a cache budget of 2,560 bytes?
 
@@ -214,9 +214,9 @@ knowledge_points:
 
       ### Keep a few early tokens
 
-      An **attention sink** is a token that receives a large share of attention even when its content has little to do with the current prediction. When Guangxuan Xiao and colleagues studied sliding windows, they found that the first few tokens often acted as sinks. Attention weights add up to one, so removing those tokens shifts their share to the tokens that remain. Even weak matches can get more weight, so their value vectors have a larger effect on the attention output. In the authors' tests, next-token predictions got worse.
+      An **attention sink** is a token that receives a large share of attention even when its content has little to do with the current prediction. When Guangxuan Xiao and colleagues studied sliding windows, they found that the first few tokens often acted as sinks. Attention weights add up to one, so removing those tokens shifts their share to the tokens that remain. Even weak matches can get more weight, so their value vectors have a larger effect on the attention output. In the authors' tests, this raised perplexity on long text. [StreamingLLM paper](https://arxiv.org/abs/2309.17453)
 
-      The authors' method, **StreamingLLM**, keeps the keys and values of a few initial tokens along with those in the recent window. Suppose the assistant keeps its first two tokens and its three most recent ones. The picture shows what happens when it processes token 9. The blue boxes keep the first two tokens. The orange boxes show the recent window, and grey numbers mark tokens already removed.
+      The authors' method, **StreamingLLM**, keeps a few initial tokens alongside a recent window. It uses positions within the cache for attention as well. Here we only count which tokens it keeps. Suppose the assistant keeps its first two tokens and its three most recent ones. The picture shows what happens when it processes token 9. The blue boxes keep the first two tokens. The orange boxes show the recent window, and grey numbers mark tokens already removed.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 376 104" aria-label="After token 8, the assistant keeps tokens 1, 2, 6, 7 and 8. Tokens 3 to 5 are already out. After token 9, it keeps 1, 2, 7, 8 and 9. Tokens 3 to 6 are out.">
@@ -251,7 +251,8 @@ knowledge_points:
       def retained(positions, start, recent):
           if len(positions) <= start + recent:
               return positions
-          return positions[:start] + (positions[-recent:] if recent > 0 else [])
+          tail = positions[-recent:] if recent > 0 else []
+          return positions[:start] + tail
 
       print(retained(list(range(1, 10)), 2, 3))
       # [1, 2, 7, 8, 9]

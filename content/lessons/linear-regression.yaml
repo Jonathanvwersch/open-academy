@@ -112,9 +112,9 @@ knowledge_points:
     explain: |
       ### Changing one feature at a time
 
-      What does each number in our model say? The way to find out is to change one feature and watch the prediction.
+      In our house-price model, area has weight $3$, bedrooms have weight $10$, and the bias is $50$. To see what a weight means, change one feature and watch the prediction.
 
-      The plot has one line for homes with two bedrooms and another for homes with three. Write down the two predictions as functions of area.
+      The plot shows how predictions change with area for two and three bedrooms.
       $$
       \begin{aligned}
       \hat y&=3\times\text{area}+10\times2+50 &&\text{keep two bedrooms}\\
@@ -238,7 +238,7 @@ knowledge_points:
       The second row in this batch represents a house with area $80$ and $3$ bedrooms. The third is a house with area $120$ and $1$ bedroom. The same calculation gives $320$ and $420$.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" aria-label="The matrix X has one house per row: (100, 2), (80, 3) and (120, 1), with columns area and bedrooms. It is multiplied by the weights w = (3, 10), and the green bias 50 is added, giving one predicted price per row: 370, 320 and 420. The first row and its price are outlined in black, with the sum 3 times 100 plus 10 times 2 plus 50 beside it">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" aria-label="The matrix X has one house per row: (100, 2), (80, 3) and (120, 1), with columns area and bedrooms. It is multiplied by the weights w = (3, 10), and the green bias 50 is added to each row's result, giving one predicted price per row: 370, 320 and 420. The first row and its price are outlined in black, with the sum 3 times 100 plus 10 times 2 plus 50 beside it">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="84" y="56" fill="#737373" text-anchor="middle">X (one house per row)</text>
       <rect x="20" y="70" width="64" height="40" fill="#171717" fill-opacity="0" stroke="#d4d4d4" stroke-width="1.5"/>
@@ -256,14 +256,17 @@ knowledge_points:
       <rect x="20" y="70" width="128" height="40" fill="#171717" fill-opacity="0" stroke="#171717" stroke-width="3"/>
       <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="52" y="212" fill="#737373" text-anchor="middle">area</text>
       <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="116" y="212" fill="#737373" text-anchor="middle">bedrooms</text>
-      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="178" y="135" text-anchor="middle">@</text>
+      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="178" y="135" text-anchor="middle">×</text>
       <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="235" y="56" fill="#737373" text-anchor="middle">w</text>
       <rect x="203" y="90" width="64" height="40" fill="#171717" fill-opacity="0" stroke="#d4d4d4" stroke-width="1.5"/>
       <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="235" y="115" text-anchor="middle">3</text>
       <rect x="203" y="130" width="64" height="40" fill="#171717" fill-opacity="0" stroke="#d4d4d4" stroke-width="1.5"/>
       <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="235" y="155" text-anchor="middle">10</text>
       <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="297" y="135" text-anchor="middle">+</text>
-      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="327" y="135" fill="#10b981" text-anchor="middle">50</text>
+      <text x="327" y="56" fill="#737373" text-anchor="middle">b per row</text>
+      <text x="327" y="95" fill="#10b981" text-anchor="middle">50</text>
+      <text x="327" y="135" fill="#10b981" text-anchor="middle">50</text>
+      <text x="327" y="175" fill="#10b981" text-anchor="middle">50</text>
       <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="357" y="135" text-anchor="middle">=</text>
       <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="409" y="56" fill="#737373" text-anchor="middle">ŷ</text>
       <rect x="377" y="70" width="64" height="40" fill="#171717" fill-opacity="0" stroke="#171717" stroke-width="3"/>
@@ -300,7 +303,7 @@ knowledge_points:
       2. **Take one dot product per row.** Each row's features are multiplied by the weights and added up.
          $$Xw=(300+20,\ 240+30,\ 360+10)=(320,\ 270,\ 370)$$
 
-      3. **Add the bias to every entry.** Each entry is a different house's prediction, so each one needs the same bias $50$ added.
+      3. **Add the bias to every entry.** Each entry is the weighted sum for one house. Adding the same bias $50$ to each sum gives its predicted price.
          $$\hat y=(320+50,\ 270+50,\ 370+50)=(370,\ 320,\ 420)$$
 
       4. **Try the extra-feature method on row 1.** Append $1$ to the input and use $b$ as the last weight.
@@ -318,7 +321,7 @@ final: lr-explain-model
 summary: |
   - A linear regression model multiplies each feature by its weight, adds the results and adds one bias: $\hat y=w\cdot x+b$.
   - A weight is how much the prediction changes when its feature rises by one unit and the other features stay the same, so its size depends on the feature's units. The bias is the prediction when every feature is $0$.
-  - Because each feature adds a fixed amount per unit, the model's predictions change in straight lines.
+  - For a fixed set of other features, the prediction changes by the same amount for each extra unit of a feature.
   - For many examples, we put one per row of $X$, and $Xw+b\mathbf 1$ gives one prediction per row. A column of $1$s with $b$ as its weight can carry the bias instead.
 
   **Next:** In Derivatives, we'll measure how quickly a model's prediction changes when we change an input.

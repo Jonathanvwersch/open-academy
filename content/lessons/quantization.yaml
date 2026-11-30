@@ -29,7 +29,7 @@ knowledge_points:
 
       ### Memory at each precision
 
-      There are 8 bits in a byte, so at 16 bits each number takes 2 bytes. INT8 and INT4 are 8-bit and 4-bit integer formats. Halving the bits halves the space for the weight codes:
+      There are 8 bits in a byte, so at 16 bits each number takes 2 bytes. INT8 and INT4 are 8-bit and 4-bit integer formats. Packing two 4-bit codes into one byte gives half a byte per weight. For now, count just the weight codes and leave out their scales.
 
       $$
       \begin{aligned}
@@ -86,10 +86,10 @@ knowledge_points:
       3. **Divide by the memory bandwidth.** Each token needs one full read of the weights.
          $$\frac{4\times10^9}{3.35\times10^{12}}\approx1.19\times10^{-3}\text{ s}\approx1.2\text{ ms}$$
 
-      4. **Turn the time into tokens per second.** One token every $1.19$ ms, which is $0.00119$ s, gives
-         $$1/0.00119\approx840\text{ tokens/s}$$
+      4. **Turn the time into tokens per second.** Invert the read time using the weight bytes and bandwidth before rounding.
+         $$\frac{3.35\times10^{12}}{4\times10^9}\approx838\text{ tokens/s}$$
 
-      That's four times the 16-bit ceiling of about 209 tokens per second, because the weights are a quarter of the size. That's the best case for one full read at peak bandwidth. Other traffic can slow it down.
+      That's four times the 16-bit ceiling. That's the best case for one full read at peak bandwidth. Other traffic can slow it down.
     problems:
       - qz-memory-speed-basics
       - qzp-memory-self-explain
@@ -231,7 +231,7 @@ knowledge_points:
 
       A floating-point number stores a sign, an exponent and a mantissa. In binary, the exponent picks a power of two and the mantissa supplies the significant digits. For example, $1.5\times2^3=12$. More exponent bits widen the range. More mantissa bits give finer steps.
 
-      An integer format stores evenly spaced whole numbers and needs a scale, as in the previous step. In the diagram below, each box is one bit.
+      An integer format stores evenly spaced whole numbers and needs a scale, as in the previous step. Each box in the diagram is one bit. Beside each format are its finite limits, before applying any quantisation scale.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" aria-label="Bit layouts drawn as one box per bit. FP16 has 1 sign, 5 exponent and 10 mantissa bits and reaches about 65,504. BF16 has 1 sign, 8 exponent and 7 mantissa bits and reaches about 3.4 times 10 to the 38. FP8 E4M3 has 1 sign, 4 exponent and 3 mantissa bits and reaches 448. INT8 has 8 integer bits holding -128 to 127. INT4 has 4 integer bits holding -8 to 7">
@@ -323,16 +323,16 @@ knowledge_points:
       1. **Estimate the prefill maths.** Treat all 8 billion parameters as weights in the matrix multiplies. Count one multiplication and one addition per weight per token. Each counts as one floating-point operation, or FLOP.
          $$2\times8\times10^9\times1000=1.6\times10^{13}\text{ FLOPs}$$
 
-      2. **Time the prefill for INT4 weight-only.** The maths is still 16-bit. We leave out the small cost of turning INT4 weights back into 16 bits.
+      2. **Time the prefill for INT4 weight-only.** The maths is still 16-bit. We leave out the cost of turning INT4 weights back into 16 bits.
          $$\frac{1.6\times10^{13}}{1000\times10^{12}}=0.016\text{ s}=16\text{ ms}$$
 
       3. **Time the prefill for FP8.** The maths runs at twice the rate.
          $$\frac{1.6\times10^{13}}{2000\times10^{12}}=0.008\text{ s}=8\text{ ms}$$
 
-      4. **Time one decode step for each.** Each decode step reads all the weights once. That's 4 GB for INT4 and 8 GB for FP8. For INT4 we again leave out the cost of turning the weights back into 16 bits.
+      4. **Time one decode step for each.** Assume one full read of the weights per decode step. That's 4 GB for INT4 and 8 GB for FP8. For INT4 we again leave out the cost of turning the weights back into 16 bits.
          $$\frac{4\times10^9}{3.35\times10^{12}}\approx1.2\text{ ms},\qquad\frac{8\times10^9}{3.35\times10^{12}}\approx2.4\text{ ms}$$
 
-      FP8 saves 8 ms on prefill, before the first reply token is chosen. INT4 saves about 1.2 ms on each subsequent decode step. In this estimate, about seven decode steps repay the 8 ms, so INT4 is faster from eight reply tokens onward. FP8 can win for long prompts with short outputs, such as assigning a label to a document.
+      FP8 saves 8 ms on prefill, before the first reply token is chosen. INT4 saves about 1.2 ms on each subsequent decode step. Seven later decode steps repay the 8 ms in this estimate, so INT4 is faster from eight reply tokens onward. FP8 can win for long prompts with short outputs, such as assigning a label to a document.
     problems:
       - qz-formats-basics
       - qzp-formats-self-explain
