@@ -77,7 +77,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: Which situation fits the identically distributed part of i.i.d. sampling?
+    prompt: Which situation supports the assumption that all sales come from the same distribution?
     options:
       - {
           id: a,
@@ -92,9 +92,9 @@ exercises:
         }
       - {
           id: c,
-          text: Different sales processes are used but the model stays unchanged.,
+          text: The mix of house sizes changes but the model stays unchanged.,
           correct: false,
-          feedback: Identically distributed describes where examples come from rather than whether the model changes.,
+          feedback: A change in the mix of inputs changes the distribution even with the same model.,
         }
     solution: Identically distributed means each example comes from the same distribution. Examples can have different values even when the process producing them stays the same.
   - id: gen-robot-evidence
@@ -322,10 +322,10 @@ exercises:
     prompt:
       "A validation table has {{=a+2*b}} rows: {{=a}} sales appear once each, and {{=b}} other sales appear
       as two identical copies each. Of the single sales, {{=k}} also appear in training; none of the copied sales
-      appear in training. How many distinct validation sales are new to the model?"
+      appear in training. How many distinct validation sales are absent from training?"
     answer_expr: a+b-k
     tolerance:
-      abs: 0.01
+      abs: 0
     solution:
       There are {{=a}} single sales and {{=b}} distinct copied sales. Remove the {{=k}} sales already seen
       in training, leaving ${{=a}}+{{=b}}-{{=k}}={{=a+b-k}}$ new sales.
@@ -412,14 +412,14 @@ exercises:
     prompt: "In one or two sentences, what do independent and identically distributed mean for house sales?"
     rubric:
       - id: point0
-        criterion: "Explain that independent means knowing one sale gives no information about another."
+        criterion: "Explain that knowing any collection of other sales leaves the chances for this sale unchanged."
         weight: 1
         required: true
       - id: point1
         criterion: "Explain that identically distributed means all examples, including future sales, come from the same unchanged distribution."
         weight: 1
         required: true
-    exemplar: "Independent means knowing one sale gives no information about another. Identically distributed means all examples, including future sales, come from the same unchanged distribution."
+    exemplar: "Independence means knowing any collection of other sales leaves the chances for this sale unchanged. Identically distributed means all examples, including future sales, come from the same unchanged distribution."
   - id: gen-recall-unseen-contrast
     dimension: conceptual
     type: mc
@@ -430,9 +430,9 @@ exercises:
     prompt: "Which condition concerns independence of sale records?"
     options:
       - id: a
-        text: "Knowing one sale tells you nothing about another."
+        text: "Knowing any collection of other sales leaves the chances for this sale unchanged."
         correct: true
-        feedback: "Independence means one example gives no information about another."
+        feedback: "Knowing other examples, even together, tells us nothing about the chances for this one."
       - id: b
         text: "Each sale comes from the same unchanged city market."
         correct: false
@@ -441,7 +441,7 @@ exercises:
         text: "The test set contains many houses of different sizes."
         correct: false
         feedback: "A range of house sizes shows what the set covers. Check how the records are related to assess independence."
-    solution: "Independence means one example gives no information about another."
+    solution: "Knowing other examples, even together, tells us nothing about the chances for this one."
   - id: gen-recall-unseen-formula
     dimension: math
     type: expression
@@ -507,7 +507,7 @@ exercises:
         correct: false
         feedback: "A fresh set from the original market only estimates error for that market."
       - id: b
-        text: "Score the model on new-city sales with recorded prices."
+        text: "Score the model on representative, held-out sales from the new city."
         correct: true
         feedback: "Recorded prices from the new city let you measure the model’s errors on the sales it will now predict."
       - id: c

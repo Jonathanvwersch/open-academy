@@ -6,7 +6,7 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: Which quantity supplies momentum's direction for one parameter update?
+    prompt: With a memory setting strictly between zero and one and a nonempty gradient history, which rule gives the signed average that momentum subtracts after scaling by the learning rate?
     options:
       - id: a
         text: A weighted average of recent signed gradients for that parameter.
@@ -416,7 +416,7 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: "An epoch is one pass through the training data. A run has made $20$ batch updates during $2$ epochs without resetting its averages. Which $t$ belongs in Adam's next bias correction?"
+    prompt: "An epoch is one pass through the training data. A run has made $20$ batch updates during $2$ epochs, updating this parameter’s averages every time. Which $t$ belongs in Adam's next bias correction?"
     options:
       - {
           id: a,
@@ -689,8 +689,7 @@ exercises:
     role: core
     difficulty: 3
     est_minutes: 5
-    prompt:
-      After update $t$, Adam stores two running averages for one parameter, $m_t$ and $v_t$. Bias
+    prompt: At update $t$, before moving the parameter, Adam computes averages $m_t$ and $v_t$. Bias
       correction gives $\hat m_t$ and $\hat v_t$, respectively. Explain what each average tracks and give
       the parameter update using the corrected averages.
     rubric:
@@ -788,7 +787,7 @@ exercises:
     knowledge_point: mad-scale-moves
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Two parameters have the same positive signed average $m_t$. The first has a larger squared-gradient average $v_t$, and both $v_t$ values are positive. How do their scaled values compare?"
+    prompt: "Two parameters have the same positive signed average $m_t$. The first has a larger squared-gradient average $v_t$, and both $v_t$ values are positive. How do their uncorrected ratios $m_t/\\sqrt{v_t}$ compare?"
     options:
       - id: a
         text: "It gives the first parameter a smaller scaled value."
@@ -821,7 +820,7 @@ exercises:
     knowledge_point: mad-correct-start
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, why can Adam's stored averages start too close to zero, and what does bias correction divide them by?"
+    prompt: "Both of Adam's memory settings lie strictly between zero and one. Why can the stored averages start too close to zero, and what does bias correction divide them by?"
     rubric:
       - id: zero
         criterion: "Explain that some of each early average's weight still goes to its starting zero."
@@ -839,7 +838,7 @@ exercises:
     knowledge_point: mad-correct-start
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Adam uses a signed memory setting strictly between zero and one, and the batch gradients have changed from one step to the next. After correcting the signed average for its zero start, what does it describe?"
+    prompt: "Adam uses a signed memory setting strictly between zero and one, and the batch gradients have changed from one step to the next. Which rule describes how to compute the corrected signed average?"
     options:
       - id: a
         text: "The latest batch's gradient alone."
@@ -861,9 +860,9 @@ exercises:
     knowledge_point: mad-correct-start
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Adam started its signed average at zero. At update $t$, its raw average is $m_t$ and its memory setting is $\\beta_1$. Write the bias-corrected signed average $\\hat m_t$. Type m for $m_t$ and beta1 for $\\beta_1$."
+    prompt: "Adam started its signed average at zero. At integer update $t\\ge1$, its raw average is $m_t$ and its memory setting (at least zero and below one) is $\\beta_1$. Write the bias-corrected signed average $\\hat m_t$. Type m for $m_t$ and beta1 for $\\beta_1$."
     answer: "m/(1-beta1^t)"
-    variables: { m: [-5, 5], beta1: [0, 0.99], t: [1, 12] }
+    variables: { m: [-5, 5], beta1: [0, 0.99], t: { values: [1, 2, 3, 4, 7, 12] } }
     solution: "After $t$ updates the starting zero has weight $\\beta_1^t$. Divide the raw average by the remaining weight, $1-\\beta_1^t$."
   - id: mad-recall-adam-say
     dimension: conceptual

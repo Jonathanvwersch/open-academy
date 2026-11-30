@@ -4,7 +4,7 @@ objective: |
   **Goal:** write the Adam update rule and explain how its remembered gradients, size adjustment and correction for a zero start determine each parameter's move.
 recap:
   - concept: sgd-minibatch
-    text: "A minibatch averages its examples' loss gradients, the slopes of prediction error with respect to parameters. Subtract learning rate $\\eta$ times that average, then recompute after moving. A batch can disagree with the whole dataset."
+    text: "A minibatch averages its examples' loss gradients, the slopes of the loss with respect to parameters. Subtract learning rate $\\eta$ times that average, then recompute after moving. A batch can disagree with the whole dataset."
 where_this_fits: |
   ### What are momentum and Adam?
 
@@ -42,7 +42,7 @@ knowledge_points:
 
       ### Keeping part of the old average
 
-      **Momentum** updates parameters using a weighted average of recent gradients. Let $t$ count updates, $g_t$ be the current batch slope, and $m_t$ be the average after including it. Set the initial average $m_0$ to zero.
+      This form of **momentum** updates parameters using a running weighted average of gradients. Some libraries store a scaled version of this average. Let $t$ count updates, $g_t$ be the current batch slope, and $m_t$ be the average after including it. Set the initial average $m_0$ to zero.
 
       $$m_t=\beta_1m_{t-1}+(1-\beta_1)g_t.$$
 
@@ -56,7 +56,7 @@ knowledge_points:
 
       ### Responding to a changed direction
 
-      With $\beta_1=0$, we use only the current gradient. Larger values remember further back, smoothing batch noise but responding slowly to direction changes. Suppose the stored average is $4$ and the new gradient is $-4$:
+      With $\beta_1=0$, we use only the current gradient. Larger values remember further back, smoothing batch noise but responding slowly to direction changes. In a separate example, suppose the stored average is $4$ and the new gradient is $-4$:
 
       $$
       \begin{aligned}
@@ -95,7 +95,7 @@ knowledge_points:
     tldr: |
       - Different parameters can have very different slope sizes.
       - Keep a separate average of squared slopes for each parameter to estimate its usual size.
-      - Dividing the remembered direction by that size adjusts each parameter's move separately.
+      - When the size estimate is positive, dividing by it scales each parameter’s direction separately.
     explain: |
       ### Remembering gradient sizes too
 
@@ -108,9 +108,9 @@ knowledge_points:
       \end{aligned}
       $$
 
-      Reducing the rate to avoid overshooting the first parameter's best value shrinks the second move too.
+      Reducing the shared learning rate shrinks both moves by the same factor.
 
-      Estimate each parameter's gradient size separately. For the short-request parameter, start a fresh run at zero with gradient $4$. Keep three quarters of the old average and one quarter of the new squared gradient:
+      Estimate each parameter's gradient size separately. For the short-request parameter, start the squared average at zero and take the first gradient to be $4$. Keep three quarters of the old average and one quarter of the new squared gradient:
 
       $$
       \begin{aligned}
@@ -163,7 +163,7 @@ knowledge_points:
       3. **Divide by each size.** Each parameter uses the square root of its own average.
          $$\begin{aligned}\frac{1}{\sqrt4}&=0.5\\\frac{0.5}{\sqrt1}&=0.5.\end{aligned}$$
 
-      Parameter $A$ has twice the gradient of $B$. Its square-root size estimate is also twice as large: $2$ versus $1$. The division makes both scaled directions $0.5$, counteracting $B$'s slower movement under a shared learning rate. Future batches build each parameter's own history, so these scaled directions won't always match.
+      Parameter $A$ has twice the gradient of $B$. Its square-root size estimate is also twice as large: $2$ versus $1$. The division makes both scaled directions $0.5$. Future batches build each parameter's own history, so these scaled directions won't always match.
     problems:
       - mad-scale-basics
       - mad-scale-why
@@ -175,13 +175,13 @@ knowledge_points:
     key_prereqs: [sgd-minibatch]
     title: "Fix averages that start at zero"
     tldr: |
-      - A zero start pulls the running averages toward zero, especially during the first few updates.
+      - With positive memory settings, starting the averages at zero shrinks their early values toward zero.
       - Part of each average's weight is still sitting on that starting zero.
       - Dividing by the weight the real gradients have fixes both averages.
     explain: |
       ### How zero affects the first averages
 
-      Early on, some of each average's weight still goes to zero. Suppose every batch gives gradient $4$ and $\beta_1=0.75$:
+      With positive memory settings, some of each early average’s weight still goes to its starting zero. Suppose every batch gives gradient $4$ and $\beta_1=0.75$:
 
       $$
       \begin{aligned}
@@ -290,7 +290,7 @@ knowledge_points:
       <rect x="10" y="78" width="185" height="68" fill="#d4d4d4" fill-opacity="0" stroke="#10b981"/><text x="102" y="103" font-size="16">signed average</text><text x="102" y="128" font-size="16">update, then correct</text>
       <rect x="205" y="78" width="185" height="68" fill="#d4d4d4" fill-opacity="0" stroke="#10b981"/><text x="298" y="103" font-size="16">squared average</text><text x="298" y="128" font-size="16">update, then correct</text>
       <path d="M105 146 L170 180" stroke="#737373" marker-end="url(#mad-combine-arrow)"/><path d="M295 146 L230 180" stroke="#737373" marker-end="url(#mad-combine-arrow)"/>
-      <rect x="10" y="183" width="380" height="87" fill="#d4d4d4" fill-opacity="0" stroke="#f59e0b"/><text x="200" y="208">take square root for size</text><text x="200" y="233">divide by size + epsilon</text><text x="200" y="258">scale by eta, then subtract</text>
+      <rect x="10" y="183" width="380" height="87" fill="#d4d4d4" fill-opacity="0" stroke="#f59e0b"/><text x="200" y="208">square root of corrected squared average</text><text x="200" y="233">divide corrected signed average by size + ε</text><text x="200" y="258">scale by eta, then subtract</text>
       </g></svg>
       ```
 
@@ -349,7 +349,7 @@ knowledge_points:
       $$
       \begin{aligned}
       m_2&=0.75(1)+0.25(0)=0.75 &&\text{correct use of stored raw average}\\
-      0.75(4)+0.25(0)&=3 &&\text{incorrect reuse of corrected average}
+      0.75(4)+0.25(0)&=3 &&\text{wrong reuse}
       \end{aligned}
       $$
 

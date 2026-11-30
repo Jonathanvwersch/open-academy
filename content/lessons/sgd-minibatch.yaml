@@ -52,7 +52,7 @@ knowledge_points:
 
       ### Averaging, then moving
 
-      A **batch** is the group of examples used for one update; its **batch size** is the number of examples. We want to lower loss across all examples, but use the batch's average loss as a cheaper stand-in. We'll call its average slope $g_{\text{batch}}$. For $m$ examples with slopes $g_1$ through $g_m$, divide their sum by $m$:
+      A **batch** is the group of examples used for one update; its **batch size** is the number of examples. We want to lower loss across all examples, but use the batch's average loss as a cheaper stand-in. We'll call its average slope $g_{\text{batch}}$. For $m$ examples with slopes $g_1$ through $g_m$ numbered within the batch, divide their sum by $m$:
 
       $$g_{\text{batch}}=\frac{g_1+\cdots+g_m}{m}.$$
 
@@ -60,7 +60,7 @@ knowledge_points:
 
       $$w_{\text{new}}=w-\eta g_{\text{batch}}.$$
 
-      For two parameters, average gradients $(4,-2)$ and $(0,6)$ entry by entry:
+      In a model with two parameters, suppose two examples give gradients $(4,-2)$ and $(0,6)$. Average them entry by entry:
 
       $$
       \begin{aligned}
@@ -131,9 +131,9 @@ knowledge_points:
 
       ### Count the updates
 
-      An **update** is one application of the update rule after a batch, even if the average gradient is zero. Three epochs with two batches each give $3\times2=6$ updates. Batch size one gives four updates per epoch.
+      An **update** is one application of the update rule after a batch, even if the average gradient is zero. Three epochs with two batches each give $3\times2=6$ updates. With these four examples, batch size one gives four updates per epoch.
 
-      For a dataset of $N$ examples divided into full batches of size $m$, the count is:
+      For a dataset of $N$ examples split into batches that each contain exactly $m$ examples, the count is:
 
       $$\text{updates per epoch}=N/m.$$
 
@@ -155,7 +155,7 @@ knowledge_points:
 
       We chose the order by hand to make our first epoch easy to follow. Repeating these sorted groups keeps pushing toward one part of the data at a time. Our low-target pair first pulled $w$ down, although the full-data gradient at $3$ calls for moving up.
 
-      To avoid repeating such groupings, **shuffle** the examples into a new random order before each epoch, then split them into batches. An order of $1,7,3,5$ instead mixes low and high targets within each pair. Shuffling changes the groups and their update order; it does not guarantee a better update. Each request keeps its recorded duration.
+      To reduce the effect of the sorted order, **shuffle** the examples into a randomly chosen order before splitting them into batches each epoch. An order of $1,7,3,5$ instead mixes low and high targets within each pair. Shuffling can change the groups and their order. It can also repeat an earlier order. Each request keeps its recorded duration.
     worked: |
       Let's finish the epoch that began with targets $1,3$, using the remaining targets $5,7$. Our first update left $w=2.8$, and we keep $\eta=0.1$.
 
@@ -203,7 +203,7 @@ knowledge_points:
       <path d="M60 190 H348 M108 184 V196 M204 184 V196 M300 184 V196" stroke="#d4d4d4"/>
       <path d="M204 190 H300" stroke="#f59e0b" stroke-width="3" marker-end="url(#sgm-three-arrow)"/><circle cx="204" cy="190" r="4" fill="#171717"/>
       <text x="108" y="221">3.6</text><text x="204" y="221">4</text><text x="300" y="221">4.4</text>
-      <path d="M30 243 H370" stroke="#d4d4d4"/><text x="200" y="268">all four: full-data gradient 0</text><text x="200" y="292">no update: stay at 4</text>
+      <path d="M30 243 H370" stroke="#d4d4d4"/><text x="200" y="268">all four: full-data gradient 0</text><text x="200" y="292">no change: stay at 4</text>
       </g></svg>
       ```
 
@@ -258,6 +258,6 @@ summary: |
   - A batch supplies one update: calculate its examples' gradients at the same parameter setting, average them, then subtract the learning rate times that average, $w_{\text{new}}=w-\eta g_{\text{batch}}$.
   - Full-batch gradient descent uses every example, one-example SGD uses one, and minibatch gradient descent uses a smaller group than the whole dataset.
   - An epoch is one complete pass through the data, usually containing several updates; shuffle before the next pass, and average any shorter final batch using its actual size.
-  - Smaller batches need fewer examples per update but usually give noisier directions, so even a correct update can raise the full-data loss; compare batch sizes by progress over time.
+  - With comparable random sampling at the same parameters, smaller batches usually give noisier gradients. A correct batch update can still raise full-data loss, so compare batch sizes by progress over time.
 
   **Next:** The Momentum and Adam lesson shows how using information from earlier batch updates can make training less erratic.
