@@ -17,7 +17,7 @@ where_this_fits: |
 knowledge_points:
   - id: xpl-greedy-trap
     key_prereqs: [probability-basics]
-    title: "Why only taking the best-looking action fails"
+    title: "When greedy choices get stuck"
     tldr: |
       - An agent learns about an action by trying it and recording its rewards.
       - One unlucky result can make a good action look poor.
@@ -27,7 +27,7 @@ knowledge_points:
 
       Imagine one slot-machine game with two buttons, A and B. In the maths of these games each choice is called an **arm**, and a pull means pressing its button. Each pull pays a reward straight away.
 
-      Arm A pays $1$ on every pull. Arm B pays $4$ half the time and nothing the other half, so on average it pays $4\times0.5=2$ per pull, which is more than A. The agent doesn't know any of this. All it can do is pull arms and keep an **estimate** for each one, which is the average of the rewards that arm has paid so far.
+      Arm A pays $1$ on every pull. On each pull, arm B has a fresh chance to pay $4$ or $0$, with equal chances. So on average it pays $4\times0.5=2$ per pull, which is more than A. The agent doesn't know any of this. All it can do is pull arms and keep an **estimate** for each one, which is the average of the rewards that arm has paid so far.
 
       ### Stuck after one unlucky pull
 
@@ -44,7 +44,7 @@ knowledge_points:
       <rect x="130" y="170" width="50" height="70" fill="#10b981"/><rect x="190" y="170" width="50" height="70" fill="#3b82f6"/>
       <text x="155" y="162" text-anchor="middle">1</text><text x="215" y="162" text-anchor="middle">1</text>
       <rect x="390" y="100" width="50" height="140" fill="#10b981"/>
-      <path d="M450 238.5 H500" stroke="#3b82f6" stroke-width="3"/>
+      <path d="M450 240 H500" stroke="#3b82f6" stroke-width="3"/>
       <text x="415" y="92" text-anchor="middle">2</text><text x="475" y="230" text-anchor="middle" fill="#3b82f6">0</text>
       <text x="185" y="264" text-anchor="middle">arm A</text><text x="445" y="264" text-anchor="middle">arm B</text>
       <text x="445" y="288" text-anchor="middle" fill="#3b82f6">estimate stuck at 0</text>
@@ -73,7 +73,7 @@ knowledge_points:
       - xpl-trap-robot-grip
   - id: xpl-epsilon-greedy
     key_prereqs: [probability-basics, policies-returns]
-    title: "Pick a random action some of the time"
+    title: "Sometimes pick an action at random"
     tldr: |
       - Pick at random with probability epsilon. Otherwise pick the best-looking action.
       - The random pick can also land on the best-looking action, which adds a little to its chance.
@@ -89,7 +89,7 @@ knowledge_points:
       In the tree, the agent explores on $0.1$ of all picks. Half of those picks go to each button, so each orange endpoint has probability $0.1\times0.5=0.05$ from the start of the tree. The blue path goes straight to A.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" aria-label="Probability tree for epsilon-greedy on the slot machine with epsilon 0.1, while arm A has the best estimate. Before each pull, the blue exploit branch, probability 0.9, pulls arm A. The orange explore branch, probability 0.1, picks an arm at random: arm A with probability 0.05 and arm B with probability 0.05. In total arm A is pulled with probability 0.95 and arm B with probability 0.05">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" aria-label="Probability tree for epsilon-greedy on the slot machine with epsilon 0.1, while arm A has the best estimate. Before each pull, the blue exploit branch, probability 0.9, pulls arm A. The orange explore branch has probability 0.1 and splits evenly between the two arms, so either path from the start through this branch has probability 0.05. In total arm A is pulled with probability 0.95 and arm B with probability 0.05">
       <defs><marker id="xpl2-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3b82f6"/></marker><marker id="xpl2-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#f59e0b"/></marker></defs>
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <rect x="15" y="150" width="150" height="44" rx="8" fill="#ffffff" stroke="#737373" stroke-width="1.5"/><text x="90.0" y="177" text-anchor="middle" fill="#171717">before each pull</text>
@@ -151,7 +151,7 @@ knowledge_points:
       - xpl-eps-headlines
   - id: xpl-entropy-bonus
     key_prereqs: [policies-returns, probability-basics]
-    title: "Give a higher training score to less certain choices"
+    title: "Reward less predictable choices"
     tldr: |
       - If training changes the probabilities of choices, a lucky early action can become too likely.
       - Entropy measures how spread out the action probabilities are in one state.
@@ -163,21 +163,21 @@ knowledge_points:
 
       ### How spread out the action probabilities are
 
-      **Policy entropy** measures how hard the action is to predict in one state. It is largest when all actions are equally likely and zero when one is certain. The chart gives the entropy scores in a unit called nats. We'll use those scores directly.
+      **Policy entropy** measures how hard the action is to predict in one state. It is largest when all actions are equally likely and zero when one is certain. The chart gives approximate entropy scores in a unit called nats. We'll use these rounded scores in the calculations.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" aria-label="Three policies over two actions A and B, drawn as blue probability bars. Probabilities 0.5 and 0.5 have entropy 0.69, the largest. Probabilities 0.9 and 0.1 have entropy 0.33. Probabilities 0.99 and 0.01 have entropy 0.06, close to 0">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" aria-label="Three policies over two actions A and B, drawn as blue probability bars. Probabilities 0.5 and 0.5 have entropy about 0.69, the largest. Probabilities 0.9 and 0.1 have entropy about 0.33. Probabilities 0.99 and 0.01 have entropy about 0.06, close to 0">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="17" fill="#171717">
       <text x="320" y="24" text-anchor="middle">probability of each action</text>
       <path d="M20 230 H620" stroke="#737373" stroke-width="1.5"/>
-      <rect x="65" y="155.0" width="40" height="75.0" fill="#3b82f6"/><text x="85" y="147.0" text-anchor="middle">0.5</text><text x="85" y="250" text-anchor="middle" fill="#737373">A</text><rect x="115" y="155.0" width="40" height="75.0" fill="#3b82f6"/><text x="135" y="147.0" text-anchor="middle">0.5</text><text x="135" y="250" text-anchor="middle" fill="#737373">B</text><text x="110" y="280" text-anchor="middle">entropy 0.69</text><rect x="275" y="95.0" width="40" height="135.0" fill="#3b82f6"/><text x="295" y="87.0" text-anchor="middle">0.9</text><text x="295" y="250" text-anchor="middle" fill="#737373">A</text><rect x="325" y="215.0" width="40" height="15.0" fill="#3b82f6"/><text x="345" y="207.0" text-anchor="middle">0.1</text><text x="345" y="250" text-anchor="middle" fill="#737373">B</text><text x="320" y="280" text-anchor="middle">entropy 0.33</text><rect x="485" y="81.5" width="40" height="148.5" fill="#3b82f6"/><text x="505" y="73.5" text-anchor="middle">0.99</text><text x="505" y="250" text-anchor="middle" fill="#737373">A</text><rect x="535" y="228.5" width="40" height="1.5" fill="#3b82f6"/><text x="555" y="220.5" text-anchor="middle">0.01</text><text x="555" y="250" text-anchor="middle" fill="#737373">B</text><text x="530" y="280" text-anchor="middle">entropy 0.06</text>
+      <rect x="65" y="155.0" width="40" height="75.0" fill="#3b82f6"/><text x="85" y="147.0" text-anchor="middle">0.5</text><text x="85" y="250" text-anchor="middle" fill="#737373">A</text><rect x="115" y="155.0" width="40" height="75.0" fill="#3b82f6"/><text x="135" y="147.0" text-anchor="middle">0.5</text><text x="135" y="250" text-anchor="middle" fill="#737373">B</text><text x="110" y="280" text-anchor="middle">entropy ≈ 0.69</text><rect x="275" y="95.0" width="40" height="135.0" fill="#3b82f6"/><text x="295" y="87.0" text-anchor="middle">0.9</text><text x="295" y="250" text-anchor="middle" fill="#737373">A</text><rect x="325" y="215.0" width="40" height="15.0" fill="#3b82f6"/><text x="345" y="207.0" text-anchor="middle">0.1</text><text x="345" y="250" text-anchor="middle" fill="#737373">B</text><text x="320" y="280" text-anchor="middle">entropy ≈ 0.33</text><rect x="485" y="81.5" width="40" height="148.5" fill="#3b82f6"/><text x="505" y="73.5" text-anchor="middle">0.99</text><text x="505" y="250" text-anchor="middle" fill="#737373">A</text><rect x="535" y="228.5" width="40" height="1.5" fill="#3b82f6"/><text x="555" y="220.5" text-anchor="middle">0.01</text><text x="555" y="250" text-anchor="middle" fill="#737373">B</text><text x="530" y="280" text-anchor="middle">entropy ≈ 0.06</text>
       </g>
       </svg>
       ```
 
       ### The entropy bonus
 
-      An **objective** is the score we try to raise when training. An **entropy bonus** is an extra term in that score, not a change to the game's rewards. Use $\beta$ (beta) to set how much of the average entropy to add.
+      An **objective** is the score we try to raise when training. An **entropy bonus** is an extra term in that score, not a change to the game's rewards. In this example, average the entropy over visits and use the weight $\beta$ (beta) to decide how much to add.
 
       $$\text{expected return}+\beta\times\text{average entropy per visit}$$
 
@@ -204,7 +204,7 @@ knowledge_points:
       \text{bonus gained}&=0.5\times0.27=0.135 &&\text{apply the bonus weight}
       \end{aligned}
       $$
-      With the bonus, Y wins this comparison. While using Y, the agent tries B on one in ten pulls on average and can eventually gather better evidence about B. The bonus favors this change; it doesn't lock the policy into Y.
+      With the bonus, Y wins this comparison. While using Y, the agent tries B on one in ten pulls on average and can eventually gather better evidence about B. A different reward estimate or bonus weight could change which policy scores higher.
 
       Random choices can still be slow to find rare rewards. In a puzzle that pays only after ten correct button presses in a row, occasional random presses may break the sequence more often than they uncover it.
     problems:

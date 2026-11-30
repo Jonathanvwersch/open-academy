@@ -67,13 +67,14 @@ exercises:
       - "abs((a + b) / 4 - a) > 0.001"
       - "abs((a + b) / 4 - b) > 0.001"
     answer_expr: (a + b) / 4
-    tolerance:
-      abs: 0.001
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: (a + b) / 2
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: The two pulls that paid $0$ count too. Divide the total by all four pulls.
       - answer_expr: a + b
+        tolerance: { abs: 0.000001 }
         category: misunderstood_definition
         feedback: That's the total reward. The estimate is the average per pull, so divide by the four pulls.
     solution: The estimate is the average reward per pull, $({{=a}}+0+0+{{=b}})/4={{=(a+b)/4}}$.
@@ -138,13 +139,14 @@ exercises:
       - "x / 2 > a"
       - "abs(100 * (x / 2 - a) - 100) > 0.001"
     answer_expr: 100 * (x / 2 - a)
-    tolerance:
-      abs: 0.001
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: 100 * (x - a)
+        tolerance: { abs: 0.000001 }
         category: misunderstood_definition
         feedback: B pays ${{=x}}$ only half the time, so its average is $0.5\times{{=x}}={{=x/2}}$ per pull.
       - answer_expr: x / 2 - a
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: That's the gap per pull. Multiply by the 100 pulls.
     solution: B's average is $0.5\times{{=x}}={{=x/2}}$ per pull and A's is ${{=a}}$. Over 100 pulls that's $100\times({{=x/2}}-{{=a}})={{=100*(x/2-a)}}$ less.
@@ -241,14 +243,15 @@ exercises:
       k: { min: 2, max: 4 }
     constraints:
       - "abs(eps - 0.1) + abs(k - 2) > 0.000001"
-    answer_expr: 1 - eps + eps / k
-    tolerance:
-      abs: 0.006
+    answer_expr: "round(1 - eps + eps / k, 2)"
+    tolerance: { abs: 0 }
     common_wrong:
-      - answer_expr: 1 - eps
+      - answer_expr: "round(1 - eps, 2)"
+        tolerance: { abs: 0.000001 }
         category: incorrect_reasoning
         feedback: The random pick can land on the best action too, which adds $\varepsilon/k$.
-      - answer_expr: eps / k
+      - answer_expr: "round(eps / k, 2)"
+        tolerance: { abs: 0.000001 }
         category: misunderstood_definition
         feedback: That's the chance of each other action. The best action also gets the whole exploit branch.
     solution: It exploits with probability $1-{{=eps}}$, and the random pick lands on the best action with probability ${{=eps}}/{{=k}}$, so the probability is $1-{{=eps}}+{{=eps}}/{{=k}}$, which is about ${{=round(1-eps+eps/k, 2)}}$.
@@ -284,10 +287,10 @@ exercises:
     prompt: >-
       At a maze junction a game agent has 4 actions and uses epsilon-greedy with exploration probability $\varepsilon=0.2$. Its random pick gives all 4 actions equal chance. Turn left has a lower estimate than the greedy action. What is the probability the agent chooses turn left?
     answer: 0.05
-    tolerance:
-      abs: 0.001
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 0.2
+        tolerance: { abs: 0.000001 }
         category: incorrect_reasoning
         feedback: $0.2$ is the chance of exploring at all. That chance is shared among the 4 actions.
       - answer: 0.0667
@@ -306,14 +309,15 @@ exercises:
       a: { min: 1, max: 3 }
       b: { min: 4, max: 6 }
       eps: { min: 0.1, max: 0.4, step: 0.1 }
-    answer_expr: (1 - eps / 2) * b + (eps / 2) * a
-    tolerance:
-      abs: 0.001
+    answer_expr: "round((1 - eps / 2) * b + (eps / 2) * a, 2)"
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: (1 - eps) * b + eps * a
+        tolerance: { abs: 0.000001 }
         category: incorrect_reasoning
         feedback: The random pick lands on B half the time, so B's chance is $1-\varepsilon/2$, and A's is only $\varepsilon/2$.
       - answer_expr: b
+        tolerance: { abs: 0.000001 }
         category: incorrect_reasoning
         feedback: The agent still explores on some pulls, and those can pull arm A.
     solution: B is pulled with probability $1-{{=eps}}+{{=eps}}/2={{=1-eps/2}}$ and A with ${{=eps/2}}$. The expected reward is ${{=1-eps/2}}\times{{=b}}+{{=eps/2}}\times{{=a}}={{=(1-eps/2)*b+(eps/2)*a}}$.
@@ -354,13 +358,14 @@ exercises:
     prompt: >-
       A news site shows each visitor one of 3 headlines for a story, and learns which one gets the most clicks. It uses epsilon-greedy with exploration probability $\varepsilon=0.3$, and its random pick chooses among all 3 headlines with equal chance. What fraction of visitors see a headline other than the one that currently looks best?
     answer: 0.2
-    tolerance:
-      abs: 0.001
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 0.3
+        tolerance: { abs: 0.000001 }
         category: incorrect_reasoning
         feedback: A third of the random picks still land on the best-looking headline.
       - answer: 0.1
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: That's the chance of one particular other headline. There are two other headlines.
     solution: Each of the 2 other headlines is shown with probability $0.3/3=0.1$, so together they're shown to $0.2$ of visitors.
@@ -451,14 +456,15 @@ exercises:
       r: { min: 2, max: 8, step: 0.5 }
       h: { min: 0.1, max: 0.6, step: 0.1 }
       b: { min: 0.1, max: 0.5, step: 0.1 }
-    answer_expr: r + b * h - (r + 0.05)
-    tolerance:
-      abs: 0.001
+    answer_expr: "round(r + b * h - (r + 0.05), 2)"
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: r + h - (r + 0.05)
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: The entropy is scaled by $\beta$ before it's added.
       - answer_expr: r - b * h - (r + 0.05)
+        tolerance: { abs: 0.000001 }
         category: misunderstood_definition
         feedback: The bonus rewards spread, so it's added to the return.
     solution: "A's objective is ${{=r}}+{{=b}}\\times{{=h}}={{=r+b*h}}$. Subtract B's objective, ${{=r+0.05}}$, to get ${{=r+b*h-(r+0.05)}}$. A receives a bonus for its spread-out choices even though B has the higher expected return."
@@ -494,14 +500,14 @@ exercises:
     prompt: >-
       Two policies are compared using expected return plus an entropy bonus weighted by $\beta$, with entropy measured in nats. Policy X has expected return $5.0$ and entropy $0.06$. Policy Y has expected return $4.8$ and entropy $0.69$. At what bonus weight $\beta$ do the two policies have the same objective? Round to two decimal places.
     answer: 0.32
-    tolerance:
-      abs: 0.005
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 0.29
         tolerance: { abs: 0.005 }
         category: math_error
         feedback: Use the gap in entropy, $0.69-0.06=0.63$, not Y's entropy alone.
       - answer: 0.2
+        tolerance: { abs: 0.000001 }
         category: incorrect_reasoning
         feedback: $0.2$ is the gap in return. Divide it by the gap in entropy to find the weight.
     solution: Y catches up when $4.8+0.69\beta=5.0+0.06\beta$, so $0.63\beta=0.2$ and $\beta=0.2/0.63\approx0.32$.
@@ -511,7 +517,7 @@ exercises:
     role: practice
     difficulty: 3
     est_minutes: 2
-    prompt: A game pays only for a specific sequence of 20 moves, and gives $0$ otherwise. An agent explores with epsilon-greedy and has seen no reward after many episodes. What is the most likely reason?
+    prompt: A game pays only for a specific sequence of 20 moves, and gives $0$ otherwise. The agent uses epsilon-greedy. Why might it see no reward even after many episodes?
     options:
       - id: a
         text: Random actions almost never produce that exact sequence, so it has no reward to learn from.
@@ -689,7 +695,7 @@ exercises:
       equal probability. Write the chance of choosing one particular action from the rest.
       Type `eps` for $\varepsilon$.
     answer: "eps/k"
-    variables: { "eps": [0.01, 0.9], "k": { "values": [2, 6, 10] } }
+    variables: { "eps": [0, 1], "k": { "values": [2, 3, 4, 5, 6, 10] } }
     common_wrong:
       - answer: "eps"
         category: misunderstood_definition
@@ -713,7 +719,7 @@ exercises:
         weight: 1
         required: true
       - id: beta
-        criterion: Mention that a larger $\beta$ keeps the policy more spread out.
+        criterion: Mention that a larger $\beta$ puts more weight on spreading out the policy’s action probabilities.
         weight: 1
     exemplar: "Policy entropy measures how spread out the action probabilities are in one state. The bonus adds $\\beta$ times the average entropy across visited time steps to the objective, encouraging more spread-out choices."
   - id: xpl-recall-entropy-bonus-contrast
@@ -747,5 +753,5 @@ exercises:
     est_minutes: 0.5
     prompt: "A policy has expected return $R$ and average statewise entropy $H$ across the visited steps. Write the objective with an entropy bonus of weight $\\beta$. Type `beta` for $\\beta$."
     answer: "R + beta*H"
-    variables: { R: [-5, 10], H: [0, 0.69], beta: [0.01, 1] }
+    variables: { R: [-5, 10], H: [0, 2], beta: [0, 100] }
     solution: "The objective is expected return plus $\\beta$ times the average statewise entropy, $R+\\beta H$."

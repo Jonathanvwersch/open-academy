@@ -8,7 +8,7 @@ exercises:
     est_minutes: 3
     prompt: "A Q-learning agent takes action $a$ in state $s$. The table value for that state and action is $Q(s,a)=2$. It earns reward $r=1$ and reaches a state where the episode continues and the two available actions have table values of $3$ and $5$. With learning rate $\\eta=0.5$ and discount factor $\\gamma=0.9$, what is the updated value of $Q(s,a)$?"
     answer: 3.75
-    tolerance: { abs: 0.005 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 5.5,
@@ -131,19 +131,21 @@ exercises:
       - "q1 != q2"
       - "abs(r + 0.9 * max(q1, q2) - q1) > 0.001"
       - "abs(r + 0.9 * max(q1, q2) - q2) > 0.001"
-    answer_expr: r + 0.9 * max(q1, q2)
-    tolerance:
-      abs: 0.001
+    answer_expr: "round(r + 0.9 * max(q1, q2), 1)"
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: r + 0.9 * min(q1, q2)
+        tolerance: { abs: 0.000001 }
         category: misunderstood_definition
         feedback: Use the best value of the next state, the larger of the two.
       - answer_expr: r + max(q1, q2)
+        tolerance: { abs: 0.000001 }
         category: math_error
-        feedback: The next state's value is one step in the future, so multiply it by $\gamma=0.9$.
+        feedback: Count the immediate reward in full. Multiply the largest next-state value by $\gamma=0.9$ before adding it.
       - answer_expr: 0.9 * (r + max(q1, q2))
+        tolerance: { abs: 0.000001 }
         category: math_error
-        feedback: The reward comes straight away and is not discounted. Only the next state's value is multiplied by $\gamma$.
+        feedback: Count the immediate reward in full. Multiply the largest next-state value by $\gamma=0.9$ before adding it.
     solution: "The best value is the reward plus $\\gamma$ times the larger next value: ${{=r}}+0.9\\times{{=max(q1,q2)}}={{=r+0.9*max(q1,q2)}}$."
   - id: qlp-two-moves
     dimension: math
@@ -154,16 +156,18 @@ exercises:
     prompt: >-
       On a short path, moving from A to B gives reward $-1$, and moving from B to C gives reward $+5$ and ends the episode. A and B each have only this one action. With discount factor $\gamma=0.9$, what is the best value of moving from A?
     answer: 3.5
-    tolerance:
-      abs: 0.001
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 4
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: The reward from B to C comes one step later, so multiply it by $\gamma=0.9$.
       - answer: 4.5
+        tolerance: { abs: 0.000001 }
         category: incorrect_reasoning
         feedback: Add the reward of the move from A, which is $-1$.
       - answer: 3.6
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: The first reward, $-1$, comes straight away, so it is not discounted.
     solution: Moving from B is worth $5$, since nothing follows. Moving from A is worth $-1+0.9\times5=3.5$.
@@ -221,7 +225,7 @@ exercises:
     difficulty: 1
     est_minutes: 1
     prompt: >-
-      In Q-learning, what is the TD target for a move from state $s$ to state $s'$ with reward $r$, when the episode doesn't end?
+      In Q-learning, the agent takes action $a$ in state $s$, earns reward $r$, and reaches a nonterminal state $s'$. With discount factor $\gamma$, what is the TD target? In the options, $a'$ is a candidate action and $Q$ is the action-value table.
     options:
       - id: a
         text: $r+\gamma\max_{a'}Q(s',a')$
@@ -299,17 +303,19 @@ exercises:
       - "abs(q + eta * (r + 0.9 * m - q) - m) > 0.001"
       - "abs(q + eta * (r + 0.9 * m - q) - r) > 0.001"
       - "abs(q + eta * (r + 0.9 * m - q) - eta) > 0.001"
-    answer_expr: q + eta * (r + 0.9 * m - q)
-    tolerance:
-      abs: 0.005
+    answer_expr: "round(q + eta * (r + 0.9 * m - q), 2)"
+    tolerance: { abs: 0 }
     common_wrong:
-      - answer_expr: r + 0.9 * m
+      - answer_expr: "round(r + 0.9 * m, 2)"
+        tolerance: { abs: 0.000001 }
         category: misunderstood_definition
-        feedback: That is the TD target. The update only moves $\eta$ of the way toward it.
-      - answer_expr: q + eta * (r + m - q)
+        feedback: Build the target using the immediate reward and $\gamma=0.9$ times the largest next-state value. Then move the old estimate a fraction $\eta$ of the way toward it.
+      - answer_expr: "round(q + eta * (r + m - q), 2)"
+        tolerance: { abs: 0.000001 }
         category: math_error
-        feedback: Multiply the next state's value by $\gamma=0.9$ before adding the reward.
-      - answer_expr: eta * (r + 0.9 * m)
+        feedback: Build the target using the immediate reward and $\gamma=0.9$ times the largest next-state value. Then move the old estimate a fraction $\eta$ of the way toward it.
+      - answer_expr: "round(eta * (r + 0.9 * m), 2)"
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: The update starts from the old value and adds $\eta$ times the TD error.
     solution: "The target is ${{=r}}+0.9\\times{{=m}}={{=r+0.9*m}}$, so $\\delta={{=r+0.9*m}}-{{=q}}={{=r+0.9*m-q}}$. Then $Q(s,a)={{=q}}+{{=eta}}\\times({{=r+0.9*m-q}})={{=q+eta*(r+0.9*m-q)}}$."
@@ -320,18 +326,20 @@ exercises:
     difficulty: 2
     est_minutes: 2
     prompt: >-
-      An agent's current value for action $a$ in state $s$ is $Q(s,a)=1$. Taking $a$ gives reward $4$ and ends the episode. With discount factor $\gamma=0.9$ and learning rate $\eta=0.5$, what is $Q(s,a)$ after one Q-learning update?
+      An agent's current value for action $a$ in state $s$ is $Q(s,a)=1$. Taking $a$ gives reward $4$ and takes the agent to a terminal state. With discount factor $\gamma=0.9$ and learning rate $\eta=0.5$, what is $Q(s,a)$ after one Q-learning update?
     answer: 2.5
-    tolerance:
-      abs: 0.001
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 4
+        tolerance: { abs: 0.000001 }
         category: misunderstood_definition
         feedback: That is the target. The update only moves half of the gap toward it.
       - answer: 2
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: The update starts from the old value, $1$, and adds $\eta$ times the gap $4-1$.
       - answer: 2.3
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: The reward isn't discounted. When the episode ends, the target is just $r=4$.
     solution: The episode ends, so the target is just $4$. The TD error is $4-1=3$, and $Q(s,a)=1+0.5\times3=2.5$.
@@ -392,8 +400,7 @@ exercises:
     prompt: >-
       A game character moves along a path B, then C, then the goal, with one action, forward, in each place. Moving into the goal gives $+6$ and ends the episode, and moving from B to C gives $-1$. The agent makes one tabular Q-learning update immediately after each move. All action values start at $0$. The learning rate is $\eta=0.5$ and the discount factor is $\gamma=0.9$. Episode 1 starts in C and moves to the goal. Episode 2 starts in B and moves to C, then to the goal. What is the action value $Q(\text{B},\text{forward})$ at the end of episode 2? Give two decimal places.
     answer: 0.85
-    tolerance:
-      abs: 0.005
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 1.525
         tolerance:
@@ -401,9 +408,11 @@ exercises:
         category: incorrect_reasoning
         feedback: The move from B happens before C's second update, so its target uses C's value after episode 1, which is $3$.
       - answer: -0.5
+        tolerance: { abs: 0.000001 }
         category: incorrect_reasoning
         feedback: Episode 1 already raised $Q(\text{C},\text{forward})$ to $3$, so the target uses $3$ for C.
       - answer: 1.7
+        tolerance: { abs: 0.000001 }
         category: misunderstood_definition
         feedback: That is the TD target. The update moves only half of the gap toward it.
     solution: Episode 1 gives $Q(\text{C})=0+0.5\times6=3$. In episode 2, the move from B has target $-1+0.9\times3=1.7$, so $Q(\text{B})=0+0.5\times1.7=0.85$. C's second update comes afterwards and doesn't change B.
@@ -482,7 +491,7 @@ exercises:
         correct: false
         category: misunderstood_definition
         feedback: Each update changes only the entry of the move just made.
-    solution: An entry changes only when its move is made. A's value only rises toward $1$, so greedy keeps picking A over B's $0$, so B is never tried and its value stays wrong. Exploration fixes this.
+    solution: An entry changes only when its move is made. A's value only rises toward $1$, so greedy keeps picking A over B's $0$, so B is never tried and its value stays wrong. A random pick gives B a chance of being tried.
   - id: qlp-greedy-chance-template
     dimension: math
     type: numeric
@@ -499,14 +508,15 @@ exercises:
         min: 0.2
         max: 0.5
         step: 0.1
-    answer_expr: 1 - eps + eps / k
-    tolerance:
-      abs: 0.005
+    answer_expr: "round(1 - eps + eps / k, 2)"
+    tolerance: { abs: 0 }
     common_wrong:
-      - answer_expr: 1 - eps
+      - answer_expr: "round(1 - eps, 2)"
+        tolerance: { abs: 0.000001 }
         category: incorrect_reasoning
         feedback: The random pick can also land on the greedy action, which adds $\varepsilon/k$.
-      - answer_expr: eps / k
+      - answer_expr: "round(eps / k, 2)"
+        tolerance: { abs: 0.000001 }
         category: misunderstood_definition
         feedback: That is the chance of one particular action from the random pick alone. Add the greedy share, $1-\varepsilon$.
     solution: "The greedy action contributes $1-\\varepsilon={{=1-eps}}$. Its share from the random pick is $\\varepsilon/k\\approx{{=round(eps/k, 2)}}$. In total about ${{=round(1-eps+eps/k, 2)}}$."
@@ -519,8 +529,7 @@ exercises:
     prompt: >-
       An agent has action value $Q(s,a)=4$ for action $a$ in state $s$. It takes $a$, gets reward $2$ and lands in state $s'$, whose two actions have values $3$ and $7$. Its random next move from $s'$ will use the action with value $3$. With discount factor $\gamma=0.9$ and learning rate $\eta=0.5$, what is $Q(s,a)$ after the Q-learning update? Give two decimal places.
     answer: 6.15
-    tolerance:
-      abs: 0.005
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 4.35
         tolerance:
@@ -528,6 +537,7 @@ exercises:
         category: misunderstood_definition
         feedback: Q-learning's target uses the best value in $s'$, $7$, whatever the next move turns out to be.
       - answer: 8.3
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: That is the TD target. The update only moves half of the gap toward it.
     solution: The target uses the max, $2+0.9\times7=8.3$. The TD error is $8.3-4=4.3$, so $Q(s,a)=4+0.5\times4.3=6.15$.
@@ -668,13 +678,14 @@ exercises:
       Q[(s, a)] += eta * (r + gamma * best_next - Q[(s, a)])
       print(round(Q[(s, a)], 2))
     answer: 4.2
-    tolerance:
-      abs: 0.001
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 6.4
+        tolerance: { abs: 0.000001 }
         category: misunderstood_definition
         feedback: That is the TD target. The code moves only half of the gap toward it.
       - answer: 3.3
+        tolerance: { abs: 0.000001 }
         category: incorrect_reasoning
         feedback: "`max` picks B's larger value, $6$, not the value of `go`, $4$."
     solution: The best next value is $6$, so the target is $1+0.9\times6=6.4$. The new value is $2+0.5\times(6.4-2)=4.2$.
@@ -739,7 +750,7 @@ exercises:
     role: core
     difficulty: 2
     est_minutes: 4
-    prompt: "A Q-table already holds action values. How do you form a target after a move that doesn't end the episode? How do you update the entry for that move toward the target? Explain why random moves help during training."
+    prompt: "A Q-table already holds action values. How do you form a target after a move to a nonterminal state? How do you update the entry for that move toward the target? Explain why random moves help during training."
     rubric:
       - id: r2
         criterion: Build the nonterminal target as $r+\gamma\max_{a'}Q(s',a')$.
@@ -754,11 +765,11 @@ exercises:
         weight: 1
         required: true
       - id: terminal
-        criterion: Use just the reward $r$ as the target when the episode ends.
+        criterion: Use just the reward $r$ as the target when the next state is terminal.
         weight: 0.25
         required: false
-    exemplar: "After a nonterminal move, form the target $r+\\gamma\\max_{a'}Q(s',a')$. Move the visited $Q(s,a)$ a fraction $\\eta$ of the gap toward that target. Random moves keep trying actions that looked bad early and can reveal a better one. When an episode ends, the target is just $r$."
-    solution: "After a nonterminal move, form the target $r+\\gamma\\max_{a'}Q(s',a')$. Move the visited $Q(s,a)$ a fraction $\\eta$ of the gap toward that target. Random moves keep trying actions that looked bad early and can reveal a better one. When an episode ends, the target is just $r$."
+    exemplar: "After a nonterminal move, form the target $r+\\gamma\\max_{a'}Q(s',a')$. Move the visited $Q(s,a)$ a fraction $\\eta$ of the gap toward that target. Random moves keep trying actions that looked bad early and can reveal a better one. When a move reaches a terminal state, the target is just $r$."
+    solution: "After a nonterminal move, form the target $r+\\gamma\\max_{a'}Q(s',a')$. Move the visited $Q(s,a)$ a fraction $\\eta$ of the gap toward that target. Random moves keep trying actions that looked bad early and can reveal a better one. When a move reaches a terminal state, the target is just $r$."
   - id: ql-recall-q-table-say
     dimension: conceptual
     type: explain
@@ -833,7 +844,7 @@ exercises:
     knowledge_point: ql-update-rule
     difficulty: 1
     est_minutes: 1
-    prompt: "In one or two sentences, what is the TD target in Q-learning when the move doesn't end the episode, and how does the update use it?"
+    prompt: "In one or two sentences, what is the TD target in Q-learning when the move reaches a nonterminal state, and how does the update use it?"
     rubric:
       - id: target
         criterion: "Explain that the target is the reward plus the discounted largest table value in the next state, $r+\\gamma\\max_{a'}Q(s',a')$."
@@ -844,7 +855,7 @@ exercises:
         weight: 1
         required: true
       - id: terminal
-        criterion: "Mention that the target is just the reward if the move ends the episode."
+        criterion: "Mention that the target is just the reward if the move reaches a terminal state."
         weight: 1
     exemplar: "The TD target is the reward plus the discounted largest table value in the next state. The update moves $Q(s,a)$ a fraction $\\eta$ of the way from its old value toward the target."
   - id: ql-recall-update-rule-contrast
@@ -882,7 +893,7 @@ exercises:
     est_minutes: 0.5
     prompt: "An agent takes action $a$ in state $s$. It earns reward $r$, the episode goes on, and the biggest table value in the new state is $m$. With learning rate $\\eta$ and discount factor $\\gamma$, write the updated table value $Q(s,a)$ for the action it just took. In your expression, type `q` for the old table value, `eta` for $\\eta$, `gamma` for $\\gamma$, and `*` for multiplication."
     answer: "q + eta*(r + gamma*m - q)"
-    variables: { q: [-5, 5], r: [-5, 10], m: [-5, 10], eta: [0.05, 0.95], gamma: [0.1, 0.95] }
+    variables: { q: [-5, 5], r: [-5, 10], m: [-5, 10], eta: [0.05, 1], gamma: [0, 1] }
     solution: "$Q(s,a)\\leftarrow q+\\eta\\,(r+\\gamma m-q)$: move a fraction $\\eta$ of the TD error."
   - id: ql-recall-explore-say
     dimension: conceptual
@@ -921,7 +932,7 @@ exercises:
       - id: b
         text: "The value of right on tile 2"
         correct: false
-        feedback: "Using the action actually taken next is what SARSA does. Q-learning uses the largest next-state value."
+        feedback: "That is the action taken next. The target uses the largest next-state value even when the policy picks a different action."
       - id: c
         text: "The average of both action values on tile 2"
         correct: false
@@ -940,7 +951,7 @@ exercises:
     est_minutes: 0.5
     prompt: "An agent uses an epsilon-greedy rule. One action has the highest Q-value. With exploration probability $\\varepsilon$, the agent picks at random, giving every available action the same chance, including the best action. Otherwise it picks the best action. What is the probability of taking the best action? Type `k` for the number of available actions, `eps` for $\\varepsilon$, and `/` for division."
     answer: "1 - eps + eps/k"
-    variables: { "eps": [0.01, 0.5], "k": { "values": [2, 5, 10] } }
+    variables: { "eps": [0, 1], "k": { "values": [1, 2, 3, 5, 10] } }
     solution: "The greedy branch gives $1-\\varepsilon$, and the random pick lands on the greedy action with probability $\\varepsilon/k$, so the total is $1-\\varepsilon+\\varepsilon/k$."
   - id: ql-recall-full-run-say
     dimension: conceptual
@@ -1054,7 +1065,7 @@ exercises:
       target = r + gamma * best_next
       ```
 
-      Which line should replace the assignment to `best_next` to give a Q-learning target while leaving the agent's next action unchanged?
+      Which replacement for `best_next` gives the Q-learning target for either value of `a` while leaving the agent's next action unchanged?
     options:
       - id: a
         text: '`best_next = max(Q[(s, "wait")], Q[(s, "advance")])`'

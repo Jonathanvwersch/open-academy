@@ -8,7 +8,7 @@ recap:
 where_this_fits: |
   ### What is a matrix?
 
-  A matrix is a rectangular grid of numbers, arranged in rows and columns. Multiplying a matrix by a vector, or by another matrix, does many dot products in one go.
+  A matrix is a rectangular grid of numbers, arranged in rows and columns. Matrix multiplication uses dot products to handle several examples at once.
 
   We'll use two houses with known measurements. A single matrix product will give a sale price and a monthly rent for each house.
 knowledge_points:
@@ -25,7 +25,7 @@ knowledge_points:
 
       We can price a house by taking a dot product. We list its area in tens of square metres, its bedroom count and its age in years, in that order. Use weights $w=(25,10,-1)$. Every ten square metres adds £25,000. Every bedroom adds £10,000, and every year of age takes away £1,000.
 
-      Put the two houses, $(12,3,20)$ and $(8,2,5)$, on separate rows. Each row runs across the page. The picture lists the weights down a column so they can be used for both houses. Each number in the grid is called an entry. The blue measurements pair with the orange weights to give prices of £310,000 and £215,000.
+      Put the two houses, $(12,3,20)$ and $(8,2,5)$, on separate rows of a grid called $X$. The picture lists the weights down a column so they can be used for both houses. The blue measurements pair with the orange weights in the product $Xw$. The results, $310$ and $215$, are sale prices in thousands of pounds.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 235" aria-label="House rows (12, 3, 20) and (8, 2, 5) are each dotted with weights (25, 10, minus 1) to give prices 310 and 215" font-family="ui-sans-serif, system-ui, sans-serif">
@@ -40,6 +40,7 @@ knowledge_points:
       <rect x="90" y="94" width="44" height="34" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/><text x="112" y="116" text-anchor="middle" font-size="14" fill="#171717">8</text>
       <rect x="134" y="94" width="44" height="34" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/><text x="156" y="116" text-anchor="middle" font-size="14" fill="#171717">2</text>
       <rect x="178" y="94" width="44" height="34" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="1.5"/><text x="200" y="116" text-anchor="middle" font-size="14" fill="#171717">5</text>
+      <text x="236" y="99" text-anchor="middle" font-size="18" fill="#171717">×</text>
       <text x="272" y="50" text-anchor="middle" font-size="13" fill="#737373">w</text>
       <rect x="250" y="60" width="44" height="34" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b" stroke-width="1.5"/><text x="272" y="82" text-anchor="middle" font-size="14" fill="#171717">25</text>
       <rect x="250" y="94" width="44" height="34" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b" stroke-width="1.5"/><text x="272" y="116" text-anchor="middle" font-size="14" fill="#171717">10</text>
@@ -58,9 +59,9 @@ knowledge_points:
 
       ### One dot product per row
 
-      A **matrix** is a rectangular grid of numbers. Each number in it is an **entry**. Entries running across make a **row**, and entries running down make a **column**. A matrix's size is its **shape**, written rows $\times$ columns, so our grid of houses is a $2\times3$ matrix. We'll call it $X$, since matrices usually get capital letters.
+      A **matrix** is a rectangular grid of numbers. Each number in it is an **entry**. Entries running across make a **row**, and entries running down make a **column**. A matrix's size is its **shape**, written rows $\times$ columns, so $X$ is a $2\times3$ matrix.
 
-      We write $X\in\mathbb{R}^{m\times n}$ for a matrix of real numbers with $m$ rows and $n$ columns.
+      The notation $X\in\mathbb{R}^{m\times n}$ says $X$ belongs to the set of real matrices with $m$ rows and $n$ columns.
 
       In general, write $Ax$ to multiply a matrix $A$ by a vector $x$. Take the dot product of each row of $A$ with $x$ and write the answers down a column. The vertical dots mean there can be more rows.
 
@@ -124,7 +125,7 @@ knowledge_points:
     explain: |
       ### A second prediction for each house
 
-      We already have weights for the sale price, measured in thousands of pounds. Now add weights for the monthly rent, measured in pounds. Use $(100,50,-5)$ for the rent. Every ten square metres adds £100 a month, each bedroom adds £50, and each year of age takes away £5.
+      The weights $(25,10,-1)$ give the sale price in thousands of pounds. Now add weights for the monthly rent, measured in pounds. Use $(100,50,-5)$ for the rent. Every ten square metres adds £100 a month, each bedroom adds £50, and each year of age takes away £5.
 
       Put the price weights in column 1 of a new matrix $W$ and the rent weights in column 2. One product then gives all four predictions. In the picture, row 1 of $X$ holds the first house's measurements, and column 2 of $W$ holds the rent weights. Their dot product gives the rent of £1,250.
 
@@ -141,6 +142,7 @@ knowledge_points:
       <rect x="90" y="100" width="40" height="34" fill="#ffffff" stroke="#d4d4d4" stroke-width="1.5"/><text x="110" y="122" text-anchor="middle" font-size="14" fill="#737373">8</text>
       <rect x="130" y="100" width="40" height="34" fill="#ffffff" stroke="#d4d4d4" stroke-width="1.5"/><text x="150" y="122" text-anchor="middle" font-size="14" fill="#737373">2</text>
       <rect x="170" y="100" width="40" height="34" fill="#ffffff" stroke="#d4d4d4" stroke-width="1.5"/><text x="190" y="122" text-anchor="middle" font-size="14" fill="#737373">5</text>
+      <text x="225" y="105" text-anchor="middle" font-size="18" fill="#171717">×</text>
       <text x="264" y="56" text-anchor="middle" font-size="13" fill="#737373">price</text>
       <text x="312" y="56" text-anchor="middle" font-size="13" fill="#737373">rent</text>
       <rect x="240" y="66" width="48" height="34" fill="#ffffff" stroke="#d4d4d4" stroke-width="1.5"/><text x="264" y="88" text-anchor="middle" font-size="14" fill="#737373">25</text>
@@ -178,7 +180,7 @@ knowledge_points:
       If $A$ has shape $m\times n$, then each row has $n$ entries. The columns of $B$ must also have $n$ entries to pair with them. If $B$ has $p$ columns, write the two shapes side by side as $(m\times n)(n\times p)$. The two middle numbers are the **inner sizes**. They must match. The numbers at the ends are the **outer sizes**. They give the shape $m\times p$ of the result.
 
       - $(2\times3)(3\times2)$ gives $2\times2$, a price and a rent for each house.
-      - $(3\times2)(2\times3)$ gives $3\times3$, so swapping the order changes the answer.
+      - Reversing these two factors gives shapes $(3\times2)(2\times3)$, so the product is $3\times3$.
       - $(2\times3)(2\times3)$ isn't defined, because the inner sizes 3 and 2 differ.
 
       Be careful not to think that two matrices of the same shape can always be multiplied. What must match is the number of columns in the first matrix and the number of rows in the second.
@@ -250,5 +252,6 @@ summary: |
   - A matrix is a rectangular grid of numbers with a shape, rows $\times$ columns. A matrix times a vector takes one dot product per row, so an $m\times n$ matrix and an $n$-entry vector give $m$ answers.
   - To find the entry in row $i$ and column $j$ of $AB$, take the dot product of row $i$ of $A$ with column $j$ of $B$. The inner sizes must match and the outer sizes give the shape.
   - The transpose swaps rows and columns. We used it to put each set of prediction weights in a column of $W$ before multiplying by the house matrix $X$.
+  - To apply the same adjustments to every example, repeat the adjustment row and add the entries at matching positions.
 
   **Next:** The determinants lesson uses matrices with the same number of rows and columns. It shows how such a matrix can move points and change the area between them.

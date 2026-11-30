@@ -275,7 +275,7 @@ knowledge_points:
 
       ### Reuse the matching beginning
 
-      **Prefix caching** retains prompt keys and values for later requests with an identical beginning. Reuse requires the same token IDs, model weights and original position numbers. If an earlier token changes, matching tokens farther along can attend to it and get different hidden values. That is why only a matching beginning counts.
+      **Prefix caching** retains prompt keys and values for later requests with an identical beginning. In this text-only example, reuse requires the same token IDs, model weights and original positions. If an earlier token changes, matching tokens farther along can attend to it and get different hidden values. That is why only a matching beginning counts.
 
       When new prompt tokens follow the matching prefix, the number of prompt tokens still to process is
 
@@ -285,7 +285,7 @@ knowledge_points:
 
       ### Limitations
 
-      We must keep prefix entries in memory to reuse them. If we discard them to free memory, a later request must recompute them. Some servers reuse only complete matching blocks. Others can reuse just the matching entries within a block. Both can allocate memory in blocks.
+      We must keep prefix entries in memory to reuse them. If we discard them to free memory, a later request must recompute them. Some servers, such as vLLM, reuse only complete matching blocks. Others can reuse just the matching entries within a block. Both can allocate memory in blocks. [vLLM prefix caching](https://docs.vllm.ai/en/stable/design/prefix_caching/)
 
       Now suppose the new prompt is exactly `[7, 8, 9, 2]` and we can reuse individual entries. The cache stores keys and values. It does not save the last token's query, layer outputs or next-token scores. If we saved the scores too, we could select a token immediately. With only keys and values, we can reuse `[7, 8, 9]` and process token ID 2 again. That rebuilds the fourth entry and recovers the scores, so only three entries are reused in this case.
     worked: |

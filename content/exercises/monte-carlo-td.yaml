@@ -63,8 +63,7 @@ exercises:
     est_minutes: 2
     prompt: "A data-cleaning workflow has active states $S_1$ and $S_2$ and terminal state $T$, with discount factor $\\gamma = 0.5$. Two completed episodes under policy $\\pi$ are Episode 1 ($S_1 \\xrightarrow{0} S_1 \\xrightarrow{0} S_2 \\xrightarrow{+8} T$) and Episode 2 ($S_1 \\xrightarrow{0} S_2 \\xrightarrow{+8} T$). What is the first-visit Monte Carlo estimate of $V(S_1)$?"
     answer: 3
-    tolerance:
-      abs: 0.001
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 3.333333
         tolerance:
@@ -72,9 +71,11 @@ exercises:
         category: misapplied_technique
         feedback: "That is the every-visit average $(2 + 4 + 4)/3 \\approx 3.33$. First-visit MC keeps only the first visit to $S_1$ in each episode."
       - answer: 4
+        tolerance: { abs: 0.000001 }
         category: incorrect_reasoning
         feedback: "In Episode 1, the first visit to $S_1$ is two steps before $S_2 \\to T$, so its return is $0.5^2 \\times 8 = 2$, which averages with $4$ to give $3$."
       - answer: 8
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: "Remember to discount the $+8$ reward by $\\gamma = 0.5$ for each intermediate step before averaging."
     solution: "In Episode 1, the first visit to $S_1$ has return $0 + 0.5(0) + 0.25(8) = 2$. In Episode 2, the first visit to $S_1$ has return $0 + 0.5(8) = 4$. First-visit MC averages those two returns: $(2 + 4)/2 = 3$."
@@ -91,17 +92,18 @@ exercises:
       g: { min: 0.4, max: 0.8, step: 0.2 }
     constraints:
       - abs((g*R + g^2*R + g*R)/3 - R) > 0.1
-    answer_expr: "(2 * g * R + g^2 * R) / 3"
-    tolerance:
-      abs: 0.005000000001
+    answer_expr: "round((2 * g * R + g^2 * R) / 3, 2)"
+    tolerance: { abs: 0 }
     common_wrong:
-      - answer_expr: "(g * R + g^2 * R) / 2"
+      - answer_expr: "round((g * R + g^2 * R) / 2, 2)"
+        tolerance: { abs: 0.000001 }
         category: misapplied_technique
         feedback: "That is the first-visit MC estimate. Every-visit MC includes all three visits to $P$: one in Episode 1 and two in Episode 2."
-      - answer_expr: "R"
+      - answer_expr: "round(R, 2)"
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: "The reward $+{{=R}}$ arrives one or two steps after $P$, so it must be discounted by $\\gamma$ or $\\gamma^2$."
-    solution: "The three visits to $P$ have returns ${{=g*R}}$ (Episode 1), ${{=g^2*R}}$ (first visit in Episode 2), and ${{=g*R}}$ (second visit in Episode 2). Their mean is $({{=g*R}} + {{=g^2*R}} + {{=g*R}})/3 = {{=(2*g*R + g^2*R)/3}}$."
+    solution: "The three visits to $P$ have returns ${{=g*R}}$ (Episode 1), ${{=g^2*R}}$ (first visit in Episode 2), and ${{=g*R}}$ (second visit in Episode 2). Their mean is $({{=g*R}} + {{=g^2*R}} + {{=g*R}})/3 \\approx {{=round((2*g*R+g^2*R)/3, 2)}}$."
 
   - id: mctdp-mc-episodic-requirement
     dimension: conceptual
@@ -159,13 +161,14 @@ exercises:
     est_minutes: 3
     prompt: "A continuous-integration build system has active states $L$ (lint), $B$ (build), and terminal state $T$ (deploy), with discount factor $\\gamma = 0.5$. Each retry of $B$ pays reward $-2$, passing from $L$ to $B$ pays $0$, and deploying from $B$ to $T$ pays $+10$. Two completed episodes are Episode 1 ($L \\xrightarrow{0} B \\xrightarrow{+10} T$) and Episode 2 ($L \\xrightarrow{0} B \\xrightarrow{-2} B \\xrightarrow{+10} T$). What is the every-visit Monte Carlo estimate of $V(B)$ to two decimal places?"
     answer: 7.67
-    tolerance:
-      abs: 0.005
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 6.5
+        tolerance: { abs: 0.000001 }
         category: misapplied_technique
         feedback: "That is the first-visit MC estimate $(10 + 3)/2 = 6.5$. Every-visit MC includes all three visits to $B$."
       - answer: 6
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: "Check the first visit to $B$ in Episode 2: its return is $-2 + 0.5 \\times 10 = 3$, so the three returns are $10$, $3$, and $10$."
     solution: "The returns at the three visits to $B$ are $10$ (Episode 1), $-2 + 0.5(10) = 3$ (first visit in Episode 2), and $10$ (second visit in Episode 2). Their mean is $(10 + 3 + 10)/3 = 23/3 \\approx 7.67$."
@@ -219,10 +222,10 @@ exercises:
         category: misunderstood_definition
         feedback: "The loop updates every state in the episode. Iterating in reverse is simply the clean way to accumulate $G_t$."
       - id: c
-        text: Because Python dictionaries can only be updated in reverse key order.
+        text: Walking backward lets us count the last visit to each state as its first visit.
         correct: false
         category: implementation_error
-        feedback: "Dictionaries can be updated in any order; `reversed(episode)` is for computing $G_t$ from the tail of the episode."
+        feedback: "The backward loop computes returns. The next loop uses them in visit order, including every visit to a repeated state."
     solution: "Iterating backward lets `g = reward + gamma * g` build each step's discounted return $G_t$ from the end of the episode without nested loops."
 
   - id: mctdp-inc-mean-template
@@ -231,7 +234,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: "A state $s$ has been visited ${{=n-1}}$ times with current sample-average estimate $V(s) = {{=v}}$. A new episode visits $s$ (bringing the total visit count to $N(s) = {{=n}}$) and observes complete return $G = {{=g}}$. Using the incremental mean update $V(s) \\leftarrow V(s) + \\frac{1}{N(s)}(G - V(s))$, what is the new estimate $V(s)$?"
+    prompt: "A state $s$ has been visited ${{=n-1}}$ times with current sample-average estimate $V(s) = {{=v}}$. A new episode visits $s$ (bringing the total visit count to $N(s) = {{=n}}$) and observes complete return $G = {{=g}}$. What is the new sample-average estimate for $V(s)$?"
     params:
       v: { min: 2, max: 8, step: 2 }
       n: { min: 3, max: 5, step: 1 }
@@ -242,15 +245,16 @@ exercises:
       - v + (g - v) / n != n
       - v + (g - v) / n != n - 1
     answer_expr: "v + (g - v) / n"
-    tolerance:
-      abs: 0.001
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: "v + (g - v) / (n - 1)"
+        tolerance: { abs: 0.000001 }
         category: math_error
-        feedback: "Use the visit count including the new episode. Divide the difference between the new return and the old estimate by that count, then add it to the old estimate."
+        feedback: "Weight the new return by the reciprocal of the total visit count, including the new visit. That gives the new return $1/{{=n}}$ of the weight."
       - answer_expr: "(v + g) / 2"
+        tolerance: { abs: 0.000001 }
         category: misapplied_technique
-        feedback: "Taking $(V(s) + G)/2$ treats the new episode as half of all data instead of weighting it by $1/{{=n}}$."
+        feedback: "Weight the new return by the reciprocal of the total visit count, including the new visit. That gives the new return $1/{{=n}}$ of the weight."
     solution: "With $N(s) = {{=n}}$, the update is $V(s) \\leftarrow {{=v}} + \\frac{1}{{{=n}}}({{=g}} - {{=v}}) = {{=v + (g - v)/n}}$."
 
   - id: mctdp-const-alpha-template
@@ -266,14 +270,15 @@ exercises:
       a: { min: 0.2, max: 0.6, step: 0.2 }
     constraints:
       - abs(0.5 * R - v) > 0.5
-    answer_expr: "v + a * (0.5 * R - v)"
-    tolerance:
-      abs: 0.001
+    answer_expr: "round(v + a * (0.5 * R - v), 1)"
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: "v + a * (R - v)"
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: "Remember to discount $+{{=R}}$ by $\\gamma = 0.5$ to get $G_0 = 0 + 0.5 \\times {{=R}} = {{=0.5*R}}$."
       - answer_expr: "v - a * (0.5 * R - v)"
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: "Add $\\alpha(G_0 - V(A))$ so the estimate moves toward the observed return."
     solution: "The return from $A$ is $G_0 = 0 + 0.5 \\times {{=R}} = {{=0.5*R}}$. Constant-$\\alpha$ MC updates $V(A) \\leftarrow {{=v}} + {{=a}}({{=0.5*R}} - {{=v}}) = {{=v + a * (0.5 * R - v)}}$."
@@ -298,13 +303,14 @@ exercises:
 
       print(values["S1"])
     answer: 2.75
-    tolerance:
-      abs: 0.001
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 4.0
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: "That uses $G = 10$ for `S1`. Walking backward with `gamma = 0.5` gives $G = 10$ at `S2` and $G = 0 + 0.5 \\times 10 = 5$ at `S1`."
       - answer: 7.0
+        tolerance: { abs: 0.000001 }
         category: incorrect_reasoning
         feedback: "`7.0` is `values['S2']`, whereas the script prints `values['S1']`."
     solution: "Walking backward, `S2` gets `g = 10.0` (updating to `7.0`), and `S1` gets `g = 0 + 0.5 * 10.0 = 5.0`. Then `values['S1']` becomes `2.0 + 0.25 * (5.0 - 2.0) = 2.75`."
@@ -317,13 +323,14 @@ exercises:
     est_minutes: 2
     prompt: "A state $C$ currently has estimate $V(C) = 8$. A new completed episode visits $C$ and yields complete return $G_t = 2$. Using constant-$\\alpha$ Monte Carlo with step size $\\alpha = 0.25$, what is the updated value $V(C)$?"
     answer: 6.5
-    tolerance:
-      abs: 0.001
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 9.5
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: "Because $G_t = 2$ is smaller than $V(C) = 8$, the error $G_t - V(C) = -6$ is negative, pulling $V(C)$ down to $6.5$."
       - answer: 2
+        tolerance: { abs: 0.000001 }
         category: misapplied_technique
         feedback: "That replaces $V(C)$ completely ($\\alpha = 1$). With $\\alpha = 0.25$, $V(C)$ moves only one-quarter of the way toward $2$."
     solution: "The error is $G_t - V(C) = 2 - 8 = -6$, so $V(C) \\leftarrow 8 + 0.25 \\times (-6) = 8 - 1.5 = 6.5$."
@@ -421,13 +428,14 @@ exercises:
       - r + 0.5 * vnext - vs != vnext
       - r + 0.5 * vnext - vs != r
     answer_expr: "r + 0.5 * vnext - vs"
-    tolerance:
-      abs: 0.001
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: "r + 0.5 * vnext"
+        tolerance: { abs: 0.000001 }
         category: misunderstood_definition
         feedback: "That is the TD target. Subtract the current estimate $V(s) = {{=vs}}$ to get the TD error $\\delta_t$."
       - answer_expr: "r + vnext - vs"
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: "Remember to multiply $V(s') = {{=vnext}}$ by $\\gamma = 0.5$."
     solution: "The TD error is $\\delta_t = r + \\gamma V(s') - V(s) = {{=r}} + 0.5({{=vnext}}) - {{=vs}} = {{=r + 0.5 * vnext - vs}}$."
@@ -446,16 +454,17 @@ exercises:
       a: { min: 0.2, max: 0.6, step: 0.2 }
     constraints:
       - abs(r + 0.5 * vnext - vs) > 0.5
-    answer_expr: "vs + a * (r + 0.5 * vnext - vs)"
-    tolerance:
-      abs: 0.001
+    answer_expr: "round(vs + a * (r + 0.5 * vnext - vs), 1)"
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: "r + 0.5 * vnext"
+        tolerance: { abs: 0.000001 }
         category: misapplied_technique
-        feedback: "That sets $V(s)$ directly to the TD target ($\\alpha = 1$). Move only a fraction $\\alpha = {{=a}}$ of the way from $V(s)$."
+        feedback: "Form the target by discounting the next-state estimate by $0.5$ and adding the reward. Then move the old estimate a fraction $\\alpha = {{=a}}$ of the way to that target."
       - answer_expr: "vs + a * (r + vnext - vs)"
+        tolerance: { abs: 0.000001 }
         category: math_error
-        feedback: "Multiply $V(s') = {{=vnext}}$ by the discount factor $\\gamma = 0.5$."
+        feedback: "Form the target by discounting the next-state estimate by $0.5$ and adding the reward. Then move the old estimate a fraction $\\alpha = {{=a}}$ of the way to that target."
     solution: "The TD target is ${{=r}} + 0.5({{=vnext}}) = {{=r + 0.5*vnext}}$, so $\\delta_t = {{=r + 0.5*vnext - vs}}$, and $V(s) \\leftarrow {{=vs}} + {{=a}}({{=r + 0.5*vnext - vs}}) = {{=vs + a*(r + 0.5*vnext - vs)}}$."
 
   - id: mctdp-td0-terminal-value
@@ -466,13 +475,14 @@ exercises:
     est_minutes: 2
     prompt: "In a support-ticket workflow with $\\gamma = 0.9$ and step size $\\alpha = 0.5$, state $C$ has current estimate $V(C) = 6$. The episode transitions from $C$ to terminal state $T$ with reward $r = 10$. What is the updated TD(0) estimate $V(C)$?"
     answer: 8
-    tolerance:
-      abs: 0.001
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 10
+        tolerance: { abs: 0.000001 }
         category: misapplied_technique
         feedback: "That replaces $V(C)$ with the TD target $10$ instead of moving by $\\alpha = 0.5$."
       - answer: 10.7
+        tolerance: { abs: 0.000001 }
         category: incorrect_reasoning
         feedback: "State $T$ is terminal, so $V(T) = 0$ and the TD target is $10 + 0.9 \\times 0 = 10$."
     solution: "Because $T$ is terminal, $V(T) = 0$. The TD error is $10 + 0.9(0) - 6 = 4$, so $V(C) \\leftarrow 6 + 0.5(4) = 8$."
@@ -530,13 +540,14 @@ exercises:
 
       print(values["warm"])
     answer: 3.375
-    tolerance:
-      abs: 0.001
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 3.0
+        tolerance: { abs: 0.000001 }
         category: implementation_error
         feedback: "The first transition updates `values['cold']` to `1.5` before the second transition reads it, so the second target uses `1.5`, not `0.0`."
       - answer: 1.5
+        tolerance: { abs: 0.000001 }
         category: incorrect_reasoning
         feedback: "`1.5` is the updated `values['cold']`. The script prints `values['warm']`."
     solution: "First, `cold` updates to `0 + 0.5 * (1 + 0.5 * 4 - 0) = 1.5`. Second, `warm` uses the new `values['cold'] = 1.5`: `4 + 0.5 * (2 + 0.5 * 1.5 - 4) = 4 + 0.5 * (-1.25) = 3.375`."
@@ -657,15 +668,16 @@ exercises:
     constraints:
       - rA + 2 * k != 0
     answer_expr: "rA + 2 * k"
-    tolerance:
-      abs: 0.001
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: "rA"
+        tolerance: { abs: 0.000001 }
         category: misapplied_technique
-        feedback: "Add the immediate reward for $A\\to B$ to $\\gamma V(B)$, the discounted estimate of the next state."
+        feedback: "Combine both terms. Add the immediate reward for $A\\to B$ to $V(B)$, since the discount factor is $1$."
       - answer_expr: "2 * k"
+        tolerance: { abs: 0.000001 }
         category: math_error
-        feedback: "Do not forget the reward $r = {{=rA}}$ earned on the transition $A \\to B$."
+        feedback: "Combine both terms. Add the immediate reward for $A\\to B$ to $V(B)$, since the discount factor is $1$."
     solution: "State $B$ is visited $5$ times ($1$ from $A$ and $4$ starting at $B$), paying $+10$ on ${{=k}}$ visits, so $V_{\\text{TD}}(B) = 10 \\times {{=k}}/5 = {{=2*k}}$. Since $A$ always transitions to $B$ with reward ${{=rA}}$, batch TD(0) gives $V_{\\text{TD}}(A) = {{=rA}} + 1 \\times {{=2*k}} = {{=rA + 2*k}}$."
 
   - id: mctdp-cmp-non-markov
@@ -715,13 +727,14 @@ exercises:
 
       print(v_td["A"] - v_mc["A"])
     answer: 1.0
-    tolerance:
-      abs: 0.001
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 2.0
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: "The TD target is $0 + 0.5 \\times 4 = 2$, and multiplying the TD error by $\\alpha = 0.5$ moves `v_td['A']` to `1.0`."
       - answer: 0.0
+        tolerance: { abs: 0.000001 }
         category: misunderstood_definition
         feedback: "Even though the episode's final return is $0$, TD(0) bootstraps from `v_td['B'] = 4.0` on the first transition, so `v_td['A']` rises to `1.0`."
     solution: "MC sees return `0.0`, leaving `v_mc['A'] = 0.0`. TD(0) bootstraps from `v_td['B'] = 4.0`, giving `v_td['A'] = 0 + 0.5 * (0 + 0.5 * 4 - 0) = 1.0`. Their difference is `1.0`."
@@ -748,7 +761,7 @@ exercises:
         weight: 1
         required: true
       - id: markov-extra
-        criterion: "Mention that TD(0) exploits the Markov property across states (converging to the certainty-equivalence estimate on a fixed batch), while MC does not rely on the Markov property."
+        criterion: "Mention that TD(0) exploits the Markov property across states (giving the certainty-equivalence estimate when fixed-batch updates converge), while MC does not rely on the Markov property."
         weight: 1
         required: false
     exemplar: "Monte Carlo waits until the episode ends, then updates toward the complete discounted return $G_t$. TD(0) updates after each step toward $r_{t+1} + \\gamma V(s_{t+1})$. It bootstraps by using the next state's estimate to update the current state's estimate. This prediction can cut noise from later rewards, but inaccuracies in it can bias the target."
@@ -810,13 +823,14 @@ exercises:
     est_minutes: 2
     prompt: "A query-caching service has current value estimates $V(S_1) = 3$ and $V(S_2) = 8$, with discount factor $\\gamma = 0.5$ and step size $\\alpha = 0.4$. It observes one transition from $S_1$ to non-terminal state $S_2$ with reward $r = 1$. What is the updated TD(0) estimate $V(S_1)$?"
     answer: 3.8
-    tolerance:
-      abs: 0.001
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 5
+        tolerance: { abs: 0.000001 }
         category: misapplied_technique
         feedback: "That is the TD target $1 + 0.5(8) = 5$. Move $V(S_1)$ by $\\alpha = 0.4$ of the TD error $5 - 3 = 2$."
       - answer: 5.4
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: "Remember to multiply $V(S_2) = 8$ by $\\gamma = 0.5$ before adding $r = 1$."
     solution: "The TD target is $1 + 0.5(8) = 5$, so the TD error is $5 - 3 = 2$, and $V(S_1) \\leftarrow 3 + 0.4(2) = 3.8$."
@@ -829,13 +843,14 @@ exercises:
     est_minutes: 2
     prompt: "A recommendation pipeline uses constant-$\\alpha$ Monte Carlo with $\\gamma = 0.5$ and $\\alpha = 0.2$. State $S_0$ currently has estimate $V(S_0) = 5$. A completed episode runs $S_0 \\xrightarrow{2} S_1 \\xrightarrow{16} T$ (where $T$ is terminal). What is the updated value $V(S_0)$?"
     answer: 6
-    tolerance:
-      abs: 0.001
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 7.6
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: "Discount the second reward by $\\gamma = 0.5$: $G_0 = 2 + 0.5(16) = 10$, giving $5 + 0.2(10 - 5) = 6$."
       - answer: 10
+        tolerance: { abs: 0.000001 }
         category: misapplied_technique
         feedback: "That sets $V(S_0)$ equal to $G_0 = 10$ instead of taking a step of size $\\alpha = 0.2$."
     solution: "The complete return from $S_0$ is $G_0 = 2 + 0.5(16) = 10$. Updating with $\\alpha = 0.2$ gives $V(S_0) \\leftarrow 5 + 0.2(10 - 5) = 6$."
@@ -848,13 +863,14 @@ exercises:
     est_minutes: 2
     prompt: "A fixed batch of $5$ episodes with discount factor $\\gamma = 0.8$ consists of $1$ episode $A \\xrightarrow{2} B \\xrightarrow{0} T$ and $4$ episodes $B \\xrightarrow{+5} T$ (where $T$ is terminal). What value $V(A)$ does batch TD(0) converge to?"
     answer: 5.2
-    tolerance:
-      abs: 0.001
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 2
+        tolerance: { abs: 0.000001 }
         category: misapplied_technique
         feedback: "That is batch Monte Carlo's value $V(A) = 2$. Batch TD(0) uses $V(B) = 4$ to compute $2 + 0.8 \\times 4 = 5.2$."
       - answer: 6
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: "Remember to discount $V(B) = 4$ by $\\gamma = 0.8$: $2 + 0.8 \\times 4 = 5.2$."
     solution: "State $B$ is visited $5$ times ($4$ paying $+5$ and $1$ paying $0$), so $V_{\\text{TD}}(B) = 20/5 = 4$. Since $A$ always moves to $B$ with reward $2$, batch TD(0) gives $V_{\\text{TD}}(A) = 2 + 0.8 \\times 4 = 5.2$."
@@ -940,13 +956,14 @@ exercises:
 
       print(values["review"])
     answer: 7.0
-    tolerance:
-      abs: 0.001
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 51.55
+        tolerance: { abs: 0.000001 }
         category: implementation_error
         feedback: "Because `done` is `True`, `next_v` is `0.0` regardless of `values['closed']`."
       - answer: 10.0
+        tolerance: { abs: 0.000001 }
         category: math_error
         feedback: "The TD error is `10.0 - 4.0 = 6.0`, and multiplying by `alpha = 0.5` gives `4.0 + 3.0 = 7.0`."
     solution: "Since `done` is `True`, `next_v` is `0.0`. Thus `td_error = 10.0 + 0 - 4.0 = 6.0`, and `values['review']` updates to `4.0 + 0.5 * 6.0 = 7.0`."
@@ -1079,7 +1096,7 @@ exercises:
     answer: "v + a * (g - v)"
     variables:
       v: [-5, 5]
-      a: [0.1, 0.9]
+      a: [0.1, 1]
       g: [-5, 5]
     common_wrong:
       - answer: "v + a * (v - g)"
@@ -1147,14 +1164,14 @@ exercises:
     role: recall
     difficulty: 1
     est_minutes: 0.5
-    prompt: "Write the TD(0) updated value for a state with current estimate `v1`, next-state estimate `v2`, transition reward `r`, discount factor `g`, and step size `a`. Use `*` for multiplication."
+    prompt: "Write the TD(0) updated value for a state with current estimate `v1`, estimate `v2` for a nonterminal next state, transition reward `r`, discount factor `g`, and step size `a`. Use `*` for multiplication."
     answer: "v1 + a * (r + g * v2 - v1)"
     variables:
       v1: [-5, 5]
       v2: [-5, 5]
       r: [-5, 5]
-      g: [0.1, 0.9]
-      a: [0.1, 0.9]
+      g: [0, 1]
+      a: [0.1, 1]
     common_wrong:
       - answer: "v1 + a * (r + v2 - v1)"
         category: math_error

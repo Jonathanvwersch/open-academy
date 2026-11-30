@@ -35,7 +35,7 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 2
-    prompt: In the worked example, why is the weights-only decode ceiling for INT4 about four times the 16-bit ceiling of 209 tokens per second?
+    prompt: In the worked example, why is the decode ceiling based on weight reads for INT4 about four times the 16-bit ceiling of 209 tokens per second?
     options:
       - id: a
         text: The INT4 weights take 4 GB, a quarter of 16 GB, and each token needs one full read of them.
@@ -63,15 +63,14 @@ exercises:
     role: practice
     difficulty: 1
     est_minutes: 1
-    prompt: "A model has {{=n}} billion parameters. How many GB do its weights take when stored as INT4? Use GB = $10^9$ bytes."
+    prompt: "A model has {{=n}} billion parameters. How many GB do its packed INT4 weight codes occupy? Use GB = $10^9$ bytes."
     params:
       n:
         min: 2
         max: 14
         step: 2
     answer_expr: n * 0.5
-    tolerance:
-      abs: 0.001
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: n * 2
         category: math_error
@@ -92,14 +91,13 @@ exercises:
         min: 4
         max: 40
         step: 4
-    answer_expr: g / 2 / 3.35
-    tolerance:
-      rel: 0.006
+    answer_expr: round(g / 2 / 3.35 * 10^(1 - floor(log10(g / 2 / 3.35)))) / 10^(1 - floor(log10(g / 2 / 3.35)))
+    tolerance: { abs: 0 }
     common_wrong:
-      - answer_expr: g / 3.35
+      - answer_expr: round((g / 3.35) * 10^(1 - floor(log10(g / 3.35)))) / 10^(1 - floor(log10(g / 3.35)))
         category: math_error
         feedback: That's the 16-bit time. INT8 weights take half the bytes, so halve the size first.
-      - answer_expr: g / 4 / 3.35
+      - answer_expr: round((g / 4 / 3.35) * 10^(1 - floor(log10(g / 4 / 3.35)))) / 10^(1 - floor(log10(g / 4 / 3.35)))
         category: math_error
         feedback: That's a quarter of the bytes, which is INT4. INT8 uses 1 byte, half of the 2 bytes at 16 bits.
     solution: 'At INT8 the weights take {{= g / 2 }} GB. Dividing by 3.35 TB/s gives $\frac{ {{= g / 2 }}\times10^9}{3.35\times10^{12}}$ s ≈ {{= round(g / 2 / 3.35 * 10^(1 - floor(log10(g / 2 / 3.35)))) / 10^(1 - floor(log10(g / 2 / 3.35))) }} ms per token.'
@@ -137,10 +135,9 @@ exercises:
     role: practice
     difficulty: 2
     est_minutes: 2
-    prompt: A larger model has 70 billion parameters. Its weights are stored as INT4 on one H100 with 80 GB of memory. How many GB of memory are left for everything else? Ignore the scales, and use GB = $10^9$ bytes.
+    prompt: A larger model has 70 billion parameters. Its weights are packed as INT4 on one H100 with 80 GB of memory. How many GB of memory are left for everything else? Ignore the scales, and use GB = $10^9$ bytes.
     answer: 45
-    tolerance:
-      abs: 0.01
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 10
         category: math_error
@@ -186,27 +183,27 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: A group contains at least one nonzero weight. In a symmetric INT8 scheme that maps the largest absolute weight to an endpoint of $[-127,127]$, how is the scale $s$ chosen?
+    prompt: Which rule gives the smallest scale that keeps every scaled weight within $[-127,127]$ before rounding, for any group containing at least one nonzero weight?
     options:
       - id: a
-        text: It is the size of the weight farthest from zero divided by 127, so that weight reaches one end of the integer range.
+        text: The largest absolute weight divided by 127.
         correct: true
         feedback: With $s=\max|x|/127$, every number in the group fits in $[-127,127]$ after dividing by $s$.
       - id: b
-        text: It is the average of the group divided by 127, so a typical number lands on 127.
+        text: The mean absolute weight divided by 127.
         correct: false
         category: misunderstood_definition
-        feedback: With the average, larger numbers would fall outside $[-127,127]$ and be clamped. The scale uses the largest size.
+        feedback: Unless all the absolute weights are equal, using the mean puts the largest scaled magnitudes above 127 before rounding.
       - id: c
-        text: It is 127 divided by the largest size in the group, so the scale grows as the numbers shrink.
+        text: 127 divided by the largest absolute weight.
         correct: false
         category: math_error
         feedback: That is upside down. The scale is the spacing between storable values, $\max|x|/127$.
       - id: d
-        text: It is always 1, so each number is simply rounded to the nearest whole number.
+        text: The largest absolute weight divided by 255.
         correct: false
         category: misunderstood_definition
-        feedback: Weights are mostly small, so rounding them directly would make most of them 0. The scale stretches them over the range.
+        feedback: 255 counts all the codes, including zero. A weight uses up to 127 steps from zero.
     solution: The scale is $s=\max|x|/127$, the largest size in the group divided by 127.
   - id: qzp-int8-self-explain
     lesson_only: true
@@ -218,21 +215,21 @@ exercises:
     prompt: In the worked example, why does the weight $0.006$ come back as $0.01$?
     options:
       - id: a
-        text: $0.006/0.01=0.6$ rounds to the integer $1$, and dequantising gives $1\times0.01=0.01$.
+        text: Dividing by $0.01$ gives $0.6$, which rounds to $1$ and recovers as $0.01$.
         correct: true
         feedback: The storable values are steps of $0.01$, and $0.01$ is the nearest one to $0.006$.
       - id: b
-        text: The integer was clamped up to $1$, because INT8 cannot store $0$.
+        text: Dividing by $0.01$ gives $0.6$, which the range limit clips up to $1$.
         correct: false
         category: misunderstood_definition
-        feedback: INT8 can store 0. Clamping only affects values outside $[-127,127]$, and $0.6$ is inside.
+        feedback: The code rounds to 1 before clipping. Clipping only changes rounded codes outside $[-127,127]$.
       - id: c
-        text: The scale was chosen from $0.006$, so it comes back with the biggest error.
+        text: Rounding $0.006$ to $0$ and shifting up by the scale gives $0.01$.
         correct: false
         category: misunderstood_definition
-        feedback: The scale came from the largest size, $1.27$. The value $0.006$ just rounds to its nearest step.
+        feedback: First divide by the scale, then round the quotient. Recovery multiplies by the scale.
       - id: d
-        text: Dequantising adds half a step, $0.005$, to every value, so $0.006$ rises to about $0.01$.
+        text: Adding half a gap to $0.006$ and rounding again gives $0.01$.
         correct: false
         category: incorrect_reasoning
         feedback: Dequantising only multiplies the integer by $s$. Half a step is the largest possible rounding error.
@@ -253,10 +250,10 @@ exercises:
     tolerance:
       abs: 0
     common_wrong:
-      - answer_expr: 127 / m
+      - answer_expr: round((127 / m) * 10^(3 - floor(log10(127 / m)))) / 10^(3 - floor(log10(127 / m)))
         category: math_error
         feedback: That is upside down. Divide the largest size by 127.
-      - answer_expr: m / 255
+      - answer_expr: round((m / 255) * 10^(3 - floor(log10(m / 255)))) / 10^(3 - floor(log10(m / 255)))
         category: misapplied_technique
         feedback: Symmetric INT8 uses 127 on each side of 0, so divide by 127.
     solution: '$s={{=m}}/127\approx{{= round(m / 127 * 10^(3 - floor(log10(m / 127)))) / 10^(3 - floor(log10(m / 127))) }}$.'
@@ -273,8 +270,7 @@ exercises:
         max: 371
         step: 12
     answer_expr: round(a / 3)
-    tolerance:
-      abs: 0.001
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: floor(a / 3)
         category: math_error
@@ -294,8 +290,7 @@ exercises:
       INT8 quantisation and dequantisation, its reconstructed value is $\hat x$. How large is the absolute
       error $|x-\hat x|$?
     answer: 0.003
-    tolerance:
-      abs: 0.0001
+    tolerance: { abs: 0 }
     common_wrong:
       - answer: 0.017
         category: math_error
@@ -465,8 +460,7 @@ exercises:
         max: 15
         step: 1
     answer_expr: 2 * n
-    tolerance:
-      rel: 0.01
+    tolerance: { abs: 0 }
     common_wrong:
       - answer_expr: n
         category: math_error
@@ -632,10 +626,10 @@ exercises:
     tolerance:
       abs: 0
     common_wrong:
-      - answer_expr: exp(1) * L
+      - answer_expr: round((exp(1) * L) * 10^(2 - floor(log10(exp(1) * L)))) / 10^(2 - floor(log10(exp(1) * L)))
         category: math_error
         feedback: Perplexity raises $e$ to the power of the loss. That multiplies them.
-      - answer_expr: 10 ^ L
+      - answer_expr: round((10 ^ L) * 10^(2 - floor(log10(10 ^ L)))) / 10^(2 - floor(log10(10 ^ L)))
         category: misunderstood_definition
         feedback: The loss uses natural logs, so perplexity is $e^{\text{loss}}$, with base $e$.
     solution: 'Perplexity is $e^{ {{=L}} }\approx{{= round(exp(L) * 10^(2 - floor(log10(exp(L))))) / 10^(2 - floor(log10(exp(L)))) }}$.'
@@ -735,14 +729,13 @@ exercises:
         min: 0.02
         max: 0.2
         step: 0.02
-    answer_expr: exp(d)
-    tolerance:
-      abs: 0.000500000001
+    answer_expr: round(exp(d), 3)
+    tolerance: { abs: 0 }
     common_wrong:
-      - answer_expr: (2 + d) / 2
+      - answer_expr: round((2 + d) / 2, 3)
         category: misapplied_technique
         feedback: That is the ratio of the losses. Perplexity is $e^{\text{loss}}$, so divide the two perplexities.
-      - answer_expr: exp(2 + d)
+      - answer_expr: round(exp(2 + d), 3)
         category: incomplete_explanation
         feedback: That is the new perplexity. Divide it by the old perplexity, $e^2$, to get the factor.
     solution: 'The factor is $e^{ {{= 2 + d }} }/e^{2}=e^{ {{=d}} }\approx{{= round(exp(d), 3) }}$.'
@@ -762,11 +755,10 @@ exercises:
         min: 2
         max: 8
         step: 2
-    answer_expr: "(d / 100) * sqrt(100 * m^2 - 1) / sqrt((20 + d) / 100 - (d / 100)^2)"
-    tolerance:
-      abs: 0.05
+    answer_expr: round((d / 100) * sqrt(100 * m^2 - 1) / sqrt((20 + d) / 100 - (d / 100)^2), 1)
+    tolerance: { abs: 0 }
     common_wrong:
-      - answer_expr: "(d / 200) * sqrt(100 * m^2 - 1) / sqrt((20 + d) / 100 - (d / 100)^2)"
+      - answer_expr: round((d / 200) * sqrt(100 * m^2 - 1) / sqrt((20 + d) / 100 - (d / 100)^2), 1)
         category: misapplied_technique
         feedback: That divides the drop by two standard errors. Divide by one standard error to get the number of standard errors.
     solution: |
@@ -1050,7 +1042,7 @@ exercises:
     role: review
     difficulty: 3
     est_minutes: 1
-    prompt: A language model with 12 billion weights stored in INT4 serves one request at a time. During decode it aims to generate 400 output tokens per second for that request. Counting only the weight reads, what is the minimum memory bandwidth it would need in TB/s? Ignore reads of the scales and use 1 TB = one trillion bytes.
+    prompt: A language model with 12 billion weights stored in INT4 serves one request at a time. During decode it aims to generate 400 output tokens per second for that request. Assuming one full read of the packed weights per token, what is the minimum memory bandwidth in TB/s? Ignore reads of the scales and use 1 TB = one trillion bytes.
     answer: 2.4
     tolerance: { abs: 0 }
     solution: The weights take 6 GB at half a byte each. Reading them 400 times a second requires 2,400 GB/s, or 2.4 TB/s.

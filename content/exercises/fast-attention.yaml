@@ -83,7 +83,7 @@ exercises:
     params:
       T: { min: 500, max: 4000, step: 500 }
     answer_expr: 2*T^2/1e6
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer_expr: T^2/1e6,
@@ -106,21 +106,21 @@ exercises:
     params:
       T: { min: 1000, max: 4000, step: 1000 }
       d: { min: 64, max: 128, step: 64 }
-    answer_expr: 2*(4*T*d+4*T^2)/1e6
-    tolerance: { abs: 0.005000000001 }
+    answer_expr: round(2*(4*T*d+4*T^2)/1e6, 2)
+    tolerance: { abs: 0 }
     common_wrong:
       - {
-          answer_expr: 2*(4*T*d+2*T^2)/1e6,
+          answer_expr: "round(2*(4*T*d+2*T^2)/1e6, 2)",
           category: incorrect_reasoning,
           feedback: "Each table is written by one kernel and read by the next, so S and P each move twice.",
         }
       - {
-          answer_expr: (4*T*d+4*T^2)/1e6,
+          answer_expr: "round((4*T*d+4*T^2)/1e6, 2)",
           category: math_error,
           feedback: "That counts numbers. At 16-bit each number is 2 bytes.",
         }
       - {
-          answer_expr: 8*T^2/1e6,
+          answer_expr: "round(8*T^2/1e6, 2)",
           category: incorrect_reasoning,
           feedback: "That leaves out reading Q, K and V and writing O, which add $4Td_h$ numbers.",
         }
@@ -133,7 +133,7 @@ exercises:
     est_minutes: 3
     prompt: "One attention head runs as three kernels that pass the score and weight tables through HBM. The prompt has 1,920 tokens, the head size is 128 and numbers are 16-bit. Counting only the FLOPs of the two matrix multiplies, what is the arithmetic intensity in FLOPs per byte?"
     answer: 60
-    tolerance: { abs: 0.1 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 120,
@@ -195,7 +195,7 @@ exercises:
     est_minutes: 2
     prompt: "A model has attention heads of size 256 and runs at 16-bit. Each of the three attention kernels reads its inputs from HBM once and writes its output there once. Count all query-key pairs and only the FLOPs in the two matrix multiplies. For very long prompts, what arithmetic intensity does attention approach, in FLOPs per byte?"
     answer: 128
-    tolerance: { abs: 0.5 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 64,
@@ -291,16 +291,16 @@ exercises:
     params:
       T: { min: 1000, max: 4000, step: 1000 }
       d: { min: 64, max: 128, step: 64 }
-    answer_expr: 8*T*d/1e6
-    tolerance: { abs: 0.000500000001 }
+    answer_expr: round(8*T*d/1e6, 3)
+    tolerance: { abs: 0 }
     common_wrong:
       - {
-          answer_expr: 6*T*d/1e6,
+          answer_expr: "round(6*T*d/1e6, 3)",
           category: incorrect_reasoning,
           feedback: "That counts reading Q, K and V but leaves out writing O.",
         }
       - {
-          answer_expr: 4*T*d/1e6,
+          answer_expr: "round(4*T*d/1e6, 3)",
           category: math_error,
           feedback: "That counts numbers. At 16-bit each is 2 bytes.",
         }
@@ -316,7 +316,7 @@ exercises:
       T: { min: 512, max: 4096, step: 512 }
       d: { min: 64, max: 128, step: 64 }
     answer_expr: 1+T/d
-    tolerance: { abs: 0.01 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer_expr: T/d,
@@ -334,7 +334,7 @@ exercises:
     params:
       T: { min: 200, max: 2000, step: 200 }
     answer_expr: T/2
-    tolerance: { abs: 0.5 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer_expr: T,
@@ -422,7 +422,7 @@ exercises:
     est_minutes: 3
     prompt: "An array holds 1,000,000 numbers at 2 bytes each. One kernel multiplies every entry by 3 and a second kernel then adds 1 to every entry. Each kernel reads its input from HBM and writes its output to HBM. How many MB ($10^6$ bytes) of HBM traffic does fusing the two kernels into one save?"
     answer: 4
-    tolerance: { abs: 0.01 }
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 2,
@@ -528,16 +528,16 @@ exercises:
         "abs((u+a*p+c*q)/(l+a+c) - (u/l+(a*p+c*q)/(a+c))/2) > 0.02",
         "min(abs((u+a*p+c*q)/(l+a+c) - [l, u, a, c, p, q])) > 0.01",
       ]
-    answer_expr: (u+a*p+c*q)/(l+a+c)
-    tolerance: { abs: 0.005000000001 }
+    answer_expr: round((u+a*p+c*q)/(l+a+c), 2)
+    tolerance: { abs: 0 }
     common_wrong:
       - {
-          answer_expr: (u/l+(a*p+c*q)/(a+c))/2,
+          answer_expr: "round((u/l+(a*p+c*q)/(a+c))/2, 2)",
           category: incorrect_reasoning,
-          feedback: "Averaging the two blocks' outputs ignores how big each block's exponentials are. Add to both totals, then divide.",
+          feedback: "Add the blocks' weighted value sums together and add their exponential sums together. Divide the combined value sum by the combined exponential sum.",
         }
       - {
-          answer_expr: (u+a*p+c*q)/(a+c),
+          answer_expr: "round((u+a*p+c*q)/(a+c), 2)",
           category: incorrect_reasoning,
           feedback: "The total must include the earlier blocks' exponentials too.",
         }
@@ -625,8 +625,8 @@ exercises:
     difficulty: 3
     est_minutes: 3
     prompt: "One query's keys come in two blocks, and each value has one component. Block 1 has two keys with scores 0 and 0 and values 6 and 2. Block 2 has one key with score 2 and value 10. Working block by block, what is the attention output, to two decimal places?"
-    answer: 8.7219
-    tolerance: { abs: 0.005000000001 }
+    answer: 8.72
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 7,
@@ -681,11 +681,11 @@ exercises:
     role: basics
     difficulty: 1
     est_minutes: 1
-    prompt: Why does softmax code subtract the largest score from every score before raising $e$ to the scores?
+    prompt: Given only finite scores as inputs to softmax, what happens when you subtract the largest score from every score before exponentiating?
     options:
       - {
           id: a,
-          text: "It keeps every exponential at most 1 so none overflow, and the weights stay the same.",
+          text: "It keeps every exponential at most 1 and preserves the exact softmax weights.",
           correct: true,
           feedback: "The factor it introduces cancels between the top and bottom of every weight.",
         }
@@ -708,7 +708,7 @@ exercises:
           text: "It changes the weights slightly, giving up a little accuracy for speed.",
           correct: false,
           category: incorrect_reasoning,
-          feedback: "Subtracting the same number from every score leaves the weights unchanged.",
+          feedback: "Subtracting the same number from every score preserves the weights in exact arithmetic.",
         }
     solution: Subtracting $m$ multiplies every exponential by $e^{-m}$, which cancels in each weight, and it keeps every exponential at most $e^0=1$ so none overflow.
   - id: fa-max-self-explain
@@ -794,11 +794,11 @@ exercises:
     params:
       m: { min: 0, max: 2 }
       k: { min: 0.5, max: 3, step: 0.5 }
-    answer_expr: exp(-k)
-    tolerance: { abs: 0.000500000001 }
+    answer_expr: round(exp(-k), 3)
+    tolerance: { abs: 0 }
     common_wrong:
       - {
-          answer_expr: exp(k),
+          answer_expr: "round(exp(k), 3)",
           category: math_error,
           feedback: "The old terms are too big, so the factor is $e^{m-m_{\\text{new}}}$, which is below 1.",
         }
@@ -813,16 +813,16 @@ exercises:
     params:
       l: { min: 2, max: 6 }
       k: { min: 1, max: 2 }
-    answer_expr: l*exp(-k)+2
-    tolerance: { abs: 0.005000000001 }
+    answer_expr: round(l*exp(-k)+2, 2)
+    tolerance: { abs: 0 }
     common_wrong:
       - {
-          answer_expr: l+2,
+          answer_expr: "round(l+2, 2)",
           category: incorrect_reasoning,
           feedback: "The old sum was measured from 0. Multiply it by $e^{0-k}$ before adding.",
         }
       - {
-          answer_expr: l+2*exp(k),
+          answer_expr: "round(l+2*exp(k), 2)",
           category: misapplied_technique,
           feedback: "That keeps measuring from 0, so the new terms are $e^k$ and could overflow. Measure from the new largest score.",
         }
@@ -909,8 +909,8 @@ exercises:
     difficulty: 3
     est_minutes: 3
     prompt: "A model's last layer gives a score for each of the 128,256 tokens in its vocabulary, and a kernel computes their softmax in two halves. The first half has largest score 3, and the sum of $e^{s-3}$ over its scores is 2.0. The second half has largest score 5, and the sum of $e^{s-5}$ over its scores is 1.5. What is the sum of $e^{s-5}$ over all the scores? Give two decimal places."
-    answer: 1.7707
-    tolerance: { abs: 0.005000000001 }
+    answer: 1.77
+    tolerance: { abs: 0 }
     common_wrong:
       - {
           answer: 3.5,
@@ -1146,14 +1146,14 @@ exercises:
     prompt: "In one or two sentences, why does a kernel working in blocks subtract the largest score seen so far from each score, and what does it do to its two running totals, the sum of shifted score exponentials and the sum of values multiplied by those same exponentials, if the largest score rises?"
     rubric:
       - id: shift
-        criterion: "Explain that the largest score isn't known until the last block, so the kernel subtracts the largest so far, which keeps each exponential at most one and avoids overflow."
+        criterion: "Explain that the largest score isn't known until the last block, so the kernel subtracts the largest so far, which keeps each exponential at most one and avoids overflow in the exponential."
         weight: 1
         required: true
       - id: rescale
         criterion: "State that both old totals are multiplied by the same factor before adding the new block's terms."
         weight: 1
         required: true
-    exemplar: "The largest score is only known after the last block, so the kernel subtracts the largest so far, which keeps each exponential at most one and avoids overflow. If that score rises, it multiplies both old totals by the same factor before adding the new terms."
+    exemplar: "The largest score is only known after the last block, so the kernel subtracts the largest so far, which keeps each exponential at most one and avoids overflow in the exponential. If that score rises, it multiplies both old totals by the same factor before adding the new terms."
   - id: fa-recall-running-max-contrast
     dimension: conceptual
     type: mc
@@ -1207,5 +1207,5 @@ exercises:
     est_minutes: 1
     prompt: Online softmax has processed one block for a query. The largest score it has seen is 3. The running sum is 1.5. To get that sum, it subtracts the largest score from each score, raises Euler's number $e$ to each result, and adds the powers. The next block has one key with score 2. What is the running sum after this block? Round to two decimal places.
     answer: 1.87
-    tolerance: { abs: 0.005 }
+    tolerance: { abs: 0 }
     solution: The running maximum stays at 3, so the old sum stays on the same scale. The new key adds $e^{2-3}$, giving $1.5+e^{-1}\approx1.87$.

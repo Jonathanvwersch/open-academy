@@ -490,7 +490,7 @@ exercises:
       def retained(positions, start, recent):
           if len(positions) <= start + recent:
               return positions
-          return positions[:start] + positions[-recent:]
+          return positions[:start] + (positions[-recent:] if recent > 0 else [])
 
       print(len(retained([1, 2, 3], 2, 4)))
     answer: 3

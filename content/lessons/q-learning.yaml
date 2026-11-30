@@ -4,7 +4,7 @@ objective: |
   **Goal:** perform a Q-learning update, run it with epsilon-greedy exploration, and explain the conditions under which tabular estimates approach the optimal action values.
 recap:
   - concept: value-functions
-    text: "$Q^*(s,a)$ is the best expected return after taking $a$ in $s$. Average each outcome's reward plus discounted continuation by its chance. If the move ends the episode, only the entry reward counts."
+    text: "$Q^*(s,a)$ is the best expected return after taking $a$ in $s$. Average each outcome's reward plus discounted continuation by its chance. When the move reaches a terminal state, only its immediate reward counts."
 where_this_fits: |
   ### What is Q-learning?
 
@@ -34,7 +34,7 @@ knowledge_points:
       We know the rules, so we can work out the exact values shown here. The agent starts with guesses instead. Both columns assume the best choices after the first move; the highlights show which first move is better.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" aria-label="A game level of four tiles in a row. Tiles 1, 2 and 3 each show two best values, moving left and moving right. Tile 1: left 4.58, right 6.2. Tile 2: left 4.58, right 8. Tile 3: left 6.2, right 10. The right value is bigger in every tile and is shown in orange. Tile 4 is the goal, worth plus 10, and the agent starts on tile 1">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" aria-label="A game level of four tiles in a row. Tiles 1, 2 and 3 each show two best values, moving left and moving right. Tile 1: left 4.58, right 6.2. Tile 2: left 4.58, right 8. Tile 3: left 6.2, right 10. The right value is bigger in every tile and is shown in orange. Entering the goal on tile 4 pays plus 10, and the agent starts on tile 1">
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <text x="320" y="40" text-anchor="middle">Best values Q*(s, a): moving left (←) and moving right (→)</text>
       <rect x="40" y="70" width="140" height="100" fill="#ffffff" stroke="#737373" stroke-width="1.5"/>
@@ -110,19 +110,19 @@ knowledge_points:
     explain: |
       ### Learning from one move
 
-      Start with guesses. We'll set all entries to $0$ and choose left if greedily breaking a tie. Each move supplies reward $r$ and the new state $s'$. Use them to revise only the entry $Q(s,a)$ for the choice just made. Even when moves always work, a guess for the next state can still be wrong.
+      Start with guesses. We'll set all entries to $0$. Each move supplies reward $r$ and the new state $s'$. Use them to revise only the entry $Q(s,a)$ for the choice just made. Even when a move always has the same outcome, the table's guess for the next state can still be wrong.
 
       ### Set a target for the move you just made
 
-      A **temporal difference** compares the old estimate with a target based on a prediction one turn later. To form this **TD target**, pick the highest estimate in the new state, multiply it by $\gamma$ and add the reward just earned:
+      A **temporal difference** compares the old estimate with a target that uses an estimate from the new state. To form this **TD target**, pick the highest estimate in the new state, multiply it by the discount factor $\gamma$ and add the reward just earned:
 
       $$r+\gamma\max_{a'}Q(s',a').$$
 
-      If the move ends the episode, the target is just $r$.
+      If the move reaches a terminal state, the target is just $r$. If a data-collection cutoff stops play before the task ends, still include the best next-state estimate in the target.
 
       ### Change the estimate by a fraction of the error
 
-      The **TD error**, written $\delta$, is the target minus the current estimate. It can be negative:
+      The **TD error**, written $\delta$, is the target minus the current estimate. With a nonterminal next state, this is
 
       $$\delta=r+\gamma\max_{a'}Q(s',a')-Q(s,a),$$
 
@@ -207,7 +207,7 @@ knowledge_points:
 
       A greedy agent picks whichever move has the biggest estimate so far. An early estimate may be wrong.
 
-      Replace the wall just left of tile 1 with a side exit. Moving left from tile 1 now pays $+1$ and ends the episode. With a table full of zeros, the greedy agent chooses left under our tie rule. With $\eta=0.5$, update its value:
+      Replace the wall just left of tile 1 with a side exit. Moving left from tile 1 now pays $+1$ and ends the episode. Start again with a table full of zeros and have the greedy agent choose left whenever its estimates tie. With $\eta=0.5$, update the value of going left:
       $$Q(1,\text{left})\leftarrow0+0.5\times(1-0)=0.5.$$
 
       ```svg
@@ -232,7 +232,7 @@ knowledge_points:
       <text x="20" y="220" fill="#f59e0b">after one try</text>
       <text x="200" y="200">Q(1, right) = 0</text>
       <text x="200" y="220" fill="#737373">never tried</text>
-      <text x="620" y="170" text-anchor="end" fill="#737373">right never tried</text>
+      <text x="620" y="170" text-anchor="end" fill="#737373">goal unvisited</text>
       </g>
       </svg>
       ```
@@ -249,7 +249,7 @@ knowledge_points:
 
       ### Learning the best values while exploring
 
-      The **behavior policy** picks the move the character actually makes. The **target policy** is the choice rule the update assumes for the next state. Q-learning assumes the greedy move and uses its estimate $\max_{a'}Q(s',a')$, even if the character actually picks at random. Using a target policy different from the behavior policy is called learning **off-policy**.
+      The **behavior policy** picks the move the character actually makes. The **target policy** is the choice rule the update assumes for the next state. Q-learning assumes the greedy move and uses its estimate $\max_{a'}Q(s',a')$, even if the character actually picks at random. Using a target policy different from the behavior policy is called learning **off-policy**. Q-learning can use the same update even when both policies happen to choose the same move.
 
       The estimate for a state and action changes only when the agent actually tries that move there. An untried move keeps its initial guess.
     worked: |
@@ -369,7 +369,7 @@ knowledge_points:
 final: ql-explain-learning
 summary: |
   - A Q-table stores one value $Q(s,a)$ for each available action in each state. Acting greedily means taking the action with the largest current estimate.
-  - After each move, Q-learning builds the TD target $r+\gamma\max_{a'}Q(s',a')$, or just $r$ if the episode ended, and updates $Q(s,a)\leftarrow Q(s,a)+\eta\,\delta$, where $\delta$ is the target minus the old value.
+  - After each move, Q-learning builds the TD target $r+\gamma\max_{a'}Q(s',a')$, or just $r$ if the next state is terminal, and updates $Q(s,a)\leftarrow Q(s,a)+\eta\,\delta$, where $\delta$ is the target minus the old value.
   - Positive $\varepsilon$ gives every available action a chance in states the agent visits. The behavior policy collects experience; Q-learning uses a greedy target and is off-policy.
   - The convergence guarantee assumes finitely many states and actions, fixed bounds on rewards and $\gamma<1$. Keep updating every entry. For each one, the rates must add up without bound but their squares must have a finite sum. A finite run doesn't show these conditions hold forever.
 

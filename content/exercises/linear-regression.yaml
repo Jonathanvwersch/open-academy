@@ -108,7 +108,7 @@ exercises:
     prompt: An estate agent's model predicts a house's price in thousands of pounds. Its weights are 3 per m² of area and 10 per bedroom, and its bias is 50. What price does it predict for a 120 m² house with 3 bedrooms? Give your answer in thousands of pounds.
     answer: 440
     tolerance:
-      abs: 0.01
+      abs: 0
     solution: The area contributes $3\times120=360$ and the bedrooms contribute $10\times3=30$. Adding the bias gives $360+30+50=440$ thousand pounds, or £440,000.
   - id: lr-weight-meaning
     dimension: conceptual
@@ -210,7 +210,7 @@ exercises:
         step: 1
     answer_expr: 3*a+10*k+50
     tolerance:
-      abs: 0.001
+      abs: 0
     solution: Area contributes {{=3*a}} and bedrooms contribute {{=10*k}}. Adding the bias gives {{=3*a}} + {{=10*k}} + 50 = {{=3*a+10*k+50}} thousand pounds.
     common_wrong:
       - answer_expr: 3*a+10*k
@@ -235,7 +235,7 @@ exercises:
         step: 1
     answer_expr: 3*a+10*k
     tolerance:
-      abs: 0.001
+      abs: 0
     solution: The dot product is 3 × {{=a}} + 10 × {{=k}} = {{=3*a+10*k}}. The question asks for
       the weighted sum before the bias is added.
     common_wrong:
@@ -252,7 +252,7 @@ exercises:
     solution: The dot product pairs entries by position, so the program computes $3\times2+10\times120+50=6+1200+50=1256$. To keep the predictions unchanged after swapping the features, swap the weights too, to $(10,3)$.
     answer: 1256
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
       - answer: 430
         category: incorrect_reasoning
@@ -290,7 +290,7 @@ exercises:
     solution: An extra GB with no reports adds $7-5=2$ minutes, so input size contributes $2\times3=6$ minutes at 3 GB. With no reports, the remaining $7-6=1$ minute is the bias.
     answer: 1
     tolerance:
-      abs: 0.001
+      abs: 0
     common_wrong:
       - answer: 5
         category: misunderstood_definition
@@ -336,7 +336,7 @@ exercises:
         step: 2
     answer_expr: 3*d
     tolerance:
-      abs: 0.001
+      abs: 0
     solution: "The change is weight times input change: 3 × {{=d}} = {{=3*d}} thousand pounds. Fixed
       bedroom and bias contributions cancel."
     common_wrong:
@@ -363,7 +363,7 @@ exercises:
         step: 1
     answer_expr: 3*d+10*k
     tolerance:
-      abs: 0.001
+      abs: 0
     solution: "Add both changes: 3 × {{=d}} + 10 × {{=k}} = {{=3*d+10*k}} thousand pounds. Neither
       feature is held fixed here."
     common_wrong:
@@ -465,9 +465,9 @@ exercises:
         step: 10
     answer_expr: 6*a+210
     tolerance:
-      abs: 0.001
+      abs: 0
     solution: The first prediction is {{=3*a+70}} and the second is {{=3*a+140}}. Their sum is
-      {{=6*a+210}}; each row receives its own bias of 50.
+      {{=6*a+210}}. The same bias of 50 is added to each row's weighted sum.
     common_wrong:
       - answer_expr: 6*a+160
         category: math_error
@@ -494,7 +494,7 @@ exercises:
       b: { min: 35, max: 55, step: 5 }
     answer_expr: b
     tolerance:
-      abs: 0.001
+      abs: 0
     solution: The area and bedroom contributions are {{=3*a}} and {{=10*k}}. Subtract both
       from the prediction to get {{=b}}. The extra feature equals 1, so its weight must be {{=b}}.
     common_wrong:
@@ -540,7 +540,7 @@ exercises:
       By how many seconds does the predicted time change? Use a negative number for a drop.
     answer: 1
     tolerance:
-      abs: 0.001
+      abs: 0
     solution: Each feature changes the prediction by its weight times its change. Payload size gives
       2 × (−1) = −2 and lookups give 0.5 × 6 = 3. The bias of 1 is in both predictions, so it
       cancels. The total change is −2 + 3 = 1 second.
@@ -566,7 +566,7 @@ exercises:
       and its last entry carries the bias. What is the sum of the predicted times for the three jobs, in minutes?
     answer: 24
     tolerance:
-      abs: 0.001
+      abs: 0
     solution: Take one dot product per row. Job 1 gives 2 × 3 + 0.5 × 4 + 1 × 1 = 9, job 2 gives
       2 × 1 + 0 + 1 = 3 and job 3 gives 2 × 5 + 0.5 × 2 + 1 = 12. The column of ones already adds
       the bias of 1 to every job, so the total is 9 + 3 + 12 = 24 minutes.
@@ -685,7 +685,7 @@ exercises:
         text: The model can capture it, because large houses have more bedrooms, which slows the rise.
         correct: false
         category: incorrect_reasoning
-        feedback: Extra bedrooms add to the price; they can't make each extra square metre worth less.
+        feedback: Here bedroom count stays fixed, so each extra square metre still adds the same amount.
     solution: The area piece is always $3\times\text{area}$, so going from $50$ to $51$ m² adds $3$, and so does going from $150$ to $151$ m². A pattern where early square metres are worth more needs a model whose predictions can bend.
   - id: lrp-batch-self-explain
     lesson_only: true
@@ -697,7 +697,7 @@ exercises:
     prompt: In step 3 of the worked example, why do we add $50$ to each of the three entries of $Xw$, rather than adding $50$ once?
     options:
       - id: a
-        text: Each entry is a different house's prediction, and every prediction includes its own bias.
+        text: Each entry is a different house's weighted sum, and the same bias completes each prediction.
         correct: true
         feedback: The model is $w\cdot x+b$ for every house, so each of the three prices gets $+50$.
       - id: b
@@ -770,21 +770,11 @@ exercises:
     prompt: Write a linear regression prediction with two features $x_1,x_2$, weights $w_1,w_2$ and bias $b$. Type `x1`, `x2`, `w1` and `w2` for the indexed symbols.
     answer: w1*x1+w2*x2+b
     variables:
-      x1:
-        - 1
-        - 10
-      x2:
-        - 1
-        - 10
-      w1:
-        - -3
-        - 3
-      w2:
-        - -3
-        - 3
-      b:
-        - 1
-        - 5
+      x1: [-4, 10]
+      x2: [-2, 12]
+      w1: [-3, 3]
+      w2: [-4, 6]
+      b: [-5, 7]
     solution: The prediction is $w_1x_1+w_2x_2+b$.
   - id: lrp-recall-weights-say
     dimension: conceptual
@@ -901,7 +891,7 @@ exercises:
       - all-ones vector
       - a column of ones
       - the column vector of ones
-    regex: '^\s*(?:\(\s*1\s*,\s*(?:1\s*,\s*)*(?:\.{3}|…)\s*,\s*1(?:\s*,\s*1)*\s*\)|\[\s*1\s*,\s*(?:1\s*,\s*)*(?:\.{3}|…)\s*,\s*1(?:\s*,\s*1)*\s*\])\s*$'
+    regex: '^\s*(\$?)\s*(?:(?:\(\s*1\s*,\s*(?:1\s*,\s*)*(?:\.{3}|…|\\ldots|\\dots)\s*,\s*1(?:\s*,\s*1)*\s*\)|\[\s*1\s*,\s*(?:1\s*,\s*)*(?:\.{3}|…|\\ldots|\\dots)\s*,\s*1(?:\s*,\s*1)*\s*\])(?:\s*\^\s*(?:\\top|t|\{\s*(?:\\top|t)\s*\}))?|\\mathbf\s*\{\s*1\s*\}|(?:(?:a|an|the)\s+)?(?:column\s+)?vector\s+of\s+(?:n\s+)?ones|(?:(?:a|an|the)\s+)?n[-\s]+(?:entry|element|dimensional)\s+(?:column\s+)?vector\s+of\s+ones)\s*\1\s*$'
     solution: Multiply $b$ by the vector of $n$ ones to add it to every prediction.
   - id: linreg-review-bias-from-reading
     dimension: math
@@ -912,7 +902,7 @@ exercises:
     est_minutes: 0.5
     prompt: A linear regression model uses input $x$ with weight $3$. When $x=4$, its prediction is $17$. What is the bias?
     answer: 5
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     solution: The input contributes $3\times4=12$. The bias supplies the rest, $17-12=5$.
   - id: linreg-review-two-input-change
     dimension: math
@@ -943,7 +933,7 @@ exercises:
     est_minutes: 1
     prompt: The feature matrix $X=\begin{bmatrix}2&5\\4&3\\6&1\end{bmatrix}$ has one example per row and one feature per column. A linear regression model uses the weight vector $(3,-2)$ in column order and has bias $4$. What prediction does it give for the second row of the matrix?
     answer: 10
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     solution: Use the second row $(4,3)$ with the weights and add the bias to get $3\times4-2\times3+4=10$.
   - id: linreg-review-offset-weight
     dimension: math
@@ -953,5 +943,5 @@ exercises:
     est_minutes: 2
     prompt: A linear regression model has weight $-2$ for its first input. When the first input rises by $6$ and the second rises by $3$, the prediction stays the same. What is the weight for the second input?
     answer: 4
-    tolerance: { abs: 0.001 }
+    tolerance: { abs: 0 }
     solution: The first change subtracts $12$ from the prediction. The second must add $12$ across $3$ units, so its weight is $4$.

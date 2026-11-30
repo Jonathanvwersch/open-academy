@@ -55,13 +55,13 @@ knowledge_points:
       <path d="M320 40 V190" stroke="#d4d4d4" stroke-dasharray="4 4"/>
       <path d="M320 60 H428" stroke="#737373" stroke-width="3" marker-end="url(#l1-muted-arrow)"/>
       <circle cx="320" cy="60" r="3.5" fill="#171717"/>
-      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="440" y="65">prediction 1: +3</text>
+      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="440" y="65">error 1: +3</text>
       <path d="M320 105 H428" stroke="#737373" stroke-width="3" marker-end="url(#l1-muted-arrow)"/>
       <circle cx="320" cy="105" r="3.5" fill="#171717"/>
-      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="440" y="110">prediction 2: +3</text>
+      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="440" y="110">error 2: +3</text>
       <path d="M320 150 H104" stroke="#737373" stroke-width="3" marker-end="url(#l1-muted-arrow)"/>
       <circle cx="320" cy="150" r="3.5" fill="#171717"/>
-      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="332" y="155">prediction 3: −6</text>
+      <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="332" y="155">error 3: −6</text>
       <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="40" y="252" fill="#737373">signed average: (3 + 3 − 6) / 3 = 0</text>
       <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="40" y="279" fill="#10b981">average size: (3 + 3 + 6) / 3 = 4</text>
       <text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="40" y="306" fill="#3b82f6">average square: (9 + 9 + 36) / 3 = 18</text>
@@ -121,8 +121,8 @@ knowledge_points:
 
     tldr: |
       - Doubling a miss doubles its absolute error and quadruples its squared error.
-      - The squared-error slope also grows with the miss, while the absolute-error slope keeps the same size.
-      - Squared error therefore gives the biggest misses more influence during training.
+      - As a miss grows, the squared-error slope gets steeper and the absolute-error slope stays just as steep.
+      - With squared error, a nudge to a large miss changes its cost more than the same nudge to a small miss.
     explain: |
       ### Score one error in two ways
 
@@ -170,7 +170,7 @@ knowledge_points:
 
       For the absolute error, if the prediction is above the target, raising it adds $1$ to the cost per unit, so the slope is $+1$. Below the target, raising it moves it closer, so the cost drops by $1$ per unit and the slope is $-1$. The orange lines show the slope of each curve at $e=-6$, which is $-12$ for squared error and $-1$ for absolute error.
 
-      Under squared error the slope's size is proportional to the miss, so the loss is most sensitive to the biggest miss, and moving a nearly correct prediction barely changes it. The absolute-error slope has the same size, $1$, for every miss. Right at $e=0$ the V has a sharp corner where the slope jumps from $-1$ to $+1$, so there's no single slope there.
+      Under squared error the slope's size is proportional to the miss, so the loss is most sensitive to the biggest miss, and moving a nearly correct prediction barely changes it. Away from zero, the absolute-error slope has size $1$. Right at $e=0$ the V has a sharp corner where the slope jumps from $-1$ to $+1$, so there's no single slope there.
 
       Be careful not to conclude that MAE ignores large errors. A miss of $6$ still costs twice as much as a miss of $3$, but MAE doesn't magnify large misses the way squaring does.
     worked: |
@@ -192,7 +192,7 @@ knowledge_points:
       5. **Do the same for the absolute error.**
          $$|-5.9|-|-6|=5.9-6=-0.1=-1\times0.1$$
 
-      Under squared error, the slope sizes are $12$ for the large miss and $6$ for each smaller one. The signs tell us which way to move each prediction. The loss shares also tell a story: the large miss accounts for two thirds of the squared loss but only half of the absolute loss.
+      Under squared error, the slope sizes are $12$ for the large miss and $6$ for each smaller one. Each sign tells us which way to move that prediction to reduce its cost. If only that prediction moves, divide its cost's slope by the number of examples to get the slope of the average loss. The loss shares also tell a story: the large miss accounts for two thirds of the squared loss but only half of the absolute loss.
     problems:
       - loss-large-errors-basics
       - lossp-large-self-explain
@@ -207,7 +207,7 @@ knowledge_points:
     title: "Best single number to predict"
 
     tldr: |
-      - The simplest model predicts the same number every time, and a real model has to beat it.
+      - A model that always predicts the same number gives us a simple score to compare against.
       - Under squared error, the best number is the mean, the sum of the values divided by their count.
       - Under absolute error, the best number is the median, the middle value after sorting.
     explain: |
@@ -217,7 +217,7 @@ knowledge_points:
 
       ### Two curves with different lowest points
 
-      Imagine a model that predicts the same delivery time for three orders that took $1$, $2$ and $6$ hours. The dots mark the actual times. The plots show total loss instead of average loss. Dividing every height by $3$ would make the curves shorter but would leave their lowest points at the same predictions.
+      Imagine a model that predicts the same delivery time for three orders that took $1$, $2$ and $6$ hours. The dots mark the actual times. The plots show total loss and use different vertical scales. Dividing every height by $3$ would make the curves shorter but would leave their lowest points at the same predictions.
 
       ```svg
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" aria-label="For the values 1, 2 and 6, the total squared error of a constant prediction c is a blue bowl that is lowest, 14, at c equals 3. The total absolute error is a green curve made of straight pieces that is lowest, 5, at c equals 2, the middle value">
@@ -280,10 +280,7 @@ knowledge_points:
 
       ### The mean and the median
 
-      For any set of values, the best constant prediction is:
-
-      - under MSE, the **mean**, the sum of the values divided by how many there are;
-      - under MAE, the **median**, the middle value once they're sorted. With an even number of values, anything between the two middle ones is equally good.
+      Under MSE, the best constant prediction is the **mean**, the sum of the values divided by how many there are. Under MAE, sort the values and take the **median**. With an odd count, that's the middle value. With an even count, the usual median is the average of the two middle values, and both endpoints and every prediction between them give the same lowest MAE.
 
       The slopes from the last step explain why $c$, our prediction, works differently in each loss. For squared error, add the slopes $2(c-y)$, which have the sign of the prediction error. The total slope is zero at the mean, as we'll calculate below. For absolute error every target below $c$ contributes a slope of $+1$ and every target above contributes $-1$. Moving towards the middle reduces the loss until those contributions balance or we reach the middle target.
 
@@ -321,9 +318,9 @@ knowledge_points:
          $$\text{squared: }1+0+16=17$$
          $$\text{absolute: }1+0+4=5$$
 
-      Each loss favours a different prediction. Under MAE, the mean $3$ gives a total of $6$, so it loses to the median. In the table, the first two rows keep the middle value fixed and move only the largest value. The last row shows what happens with an even number of values.
+      Each loss favours a different prediction. At the mean $3$, the total absolute error is $6$, giving an MAE of $2$. At the median $2$, the total is $5$, giving a smaller MAE of $5/3$. In the table, the first two rows keep the middle value fixed and move only the largest value. The last row shows what happens with an even number of values.
 
-      | Values | Mean | Median |
+      | Values | Best for MSE | Best for MAE |
       | --- | --- | --- |
       | $1,2,6$ | $3$ | $2$ |
       | $1,2,12$ | $5$ | $2$ |

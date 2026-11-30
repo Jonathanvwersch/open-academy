@@ -77,7 +77,7 @@ knowledge_points:
 
       ### When exploration changes the value of a route
 
-      In this version of the routing example, we'll use new rewards and a different discount. Compare Finish for $4$ points with Send for $0$. Review has two models: Pro earns $6$ points and Lite earns $-6$. Both end the request, so with $\gamma=1$ the return from Send equals the review reward. Suppose the table already holds those values. Pro is the greedy choice because its value is higher. With $\varepsilon=0.5$, half the choices go straight to Pro, and the other half are split evenly between Pro and Lite.
+      Use new rewards and a discount of $1$ in the routing example. Finish earns $4$ points and ends the request. Send earns $0$ immediately and takes us to Review. There, Pro earns $6$ points and Lite earns $-6$, and both end the request. Suppose the table has learned those two review values. Pro is the greedy choice because its value is higher. With $\varepsilon=0.5$, half the choices go straight to Pro, and the other half are split evenly between Pro and Lite.
 
       | Model | Value | Chance |
       | --- | ---: | ---: |
@@ -90,7 +90,7 @@ knowledge_points:
 
       With exploration, Finish gives $4$ points and Send averages $3$, as we'll calculate below. If Review always chooses Pro, Send gives $6$ and beats Finish.
 
-      In Sutton and Barto's cliff-walking example, exploratory moves risk a large penalty, so SARSA learns a safer path. In finite discounted tasks with bounded rewards, SARSA can converge to the optimal action values. One guarantee assumes the chance of a nongreedy move goes to zero, every state-action pair gets infinitely many visits, and step sizes follow the Q-learning conditions. Q-learning uses greedy targets even during exploration.
+      In Sutton and Barto's cliff-walking example, exploratory moves risk a large penalty, so with ongoing exploration SARSA learned a path farther from the cliff than Q-learning did in that experiment. In finite discounted tasks with bounded rewards, SARSA can converge to the optimal action values. One guarantee assumes the chance of a nongreedy move goes to zero, every state-action pair gets infinitely many visits, and step sizes follow the Q-learning conditions. Q-learning uses greedy targets even during exploration.
     worked: |
       Let's compare the targets for sending this draft to review with reward $0$ and discount $1$. Pro is worth $6$, Lite is worth $-6$, and the routing agent explores uniformly with probability $0.5$; otherwise it chooses Pro.
 
@@ -145,7 +145,7 @@ knowledge_points:
     worked: |
       Let's trace that moment in the routing agent. Edit takes us back to Draft with reward $-2$. Before the update, Edit is worth $4$, Finish is worth $3$, and Send is worth $1$. We use greedy choices for this trace, with $\gamma=0.5$ and $\eta=0.5$.
 
-      1. **Save the next action.** Edit has the larger value before we change the table, so the continuing target uses Edit.
+      1. **Save the next action.** Edit has the largest value before we change the table, so the continuing target uses Edit.
          $$y=-2+0.5\times4=0.$$
       2. **Update the visited pair.** The visited action was also Edit in draft, so its entry moves halfway toward $0$.
          $$Q(\text{draft},\text{edit})\leftarrow4+0.5\times(0-4)=2.$$

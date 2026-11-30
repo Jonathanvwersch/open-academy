@@ -17,7 +17,7 @@ knowledge_points:
     title: "Estimate state values from complete episodes"
     tldr: |
       - Monte Carlo prediction estimates a state's value by averaging returns seen after visiting it.
-      - First-visit counts only the first appearance per episode; every-visit counts all appearances.
+      - First-visit counts the first appearance of a state in each episode, and every-visit counts them all.
       - Both estimate a state's value from observed returns. More visits give them more evidence.
       - Because they wait for complete returns, they only work on episodes that end.
     explain: |
@@ -25,7 +25,7 @@ knowledge_points:
 
       **Monte Carlo (MC) prediction** is a model-free method that estimates the state-value function $V^\pi(s) = E[G_t \mid s_t = s]$ as the sample average of observed returns $G_t$ following visits to state $s$ across complete episodes under policy $\pi$.
 
-      Why does this work? In the probability basics lesson, we saw that averaging many outcomes approaches their expected value. Because a state's value is an expected return, running policy $\pi$ and averaging the returns from state $s$ requires no transition probabilities at all.
+      In probability basics, we saw that averaging many outcomes approaches their expected value. Because a state's value is an expected return, running policy $\pi$ and averaging the returns from state $s$ requires no transition probabilities at all.
 
       ### Two episodes in a ticket pipeline
 
@@ -102,11 +102,11 @@ knowledge_points:
 
       ### Limitations
 
-      This approach uses complete returns, so it needs an **episodic task** with runs that end. When you collect a return $G_t$, add every discounted reward still to come after time $t$. The immediate reward $r_{t+1}$ is only the first term.
+      This approach uses complete returns, so it needs an **episodic task** with runs that reach the task’s end. Stopping data collection early leaves the full return unknown. When you collect a return $G_t$, add every discounted reward still to come after time $t$. The immediate reward $r_{t+1}$ is only the first term.
     worked: |
       Let's compute the first-visit and every-visit Monte Carlo estimates of $V(B)$ from the two ticket-pipeline episodes, with $\gamma = 0.5$.
 
-      1. **Find the returns for Episode 1.** Work backward from the end of $A \xrightarrow{0} B \xrightarrow{0} C \xrightarrow{+12} T$ using $G_t = r_{t+1} + \gamma G_{t+1}$ and $G_3 = 0$.
+      1. **Find the returns for Episode 1.** In $A \xrightarrow{0} B \xrightarrow{0} C \xrightarrow{+12} T$, the arrows show the reward for each move. Time starts at $0$ at $A$ and reaches $3$ at $T$, where $G_3=0$ because no rewards remain. Work backward with $G_t=r_{t+1}+\gamma G_{t+1}$, adding the reward for leaving each state to the discounted return from the next state. The state beside each $G_t$ tells us where the ticket was at that time.
          $$
          \begin{aligned}
          G_2(C) &= 12 + 0.5 \times 0 = 12 &&\text{last step into } T\\
@@ -151,7 +151,7 @@ knowledge_points:
     explain: |
       ### Averaging without storing every return
 
-      In the previous step, we stored every return for state $s$ and divided their total by the count. After thousands of tickets, saving every past return wastes memory.
+      In the previous step, we found the average return for a state by adding the returns and dividing by their count. After thousands of tickets, keeping the whole list wastes memory.
 
       Suppose we have counted $n-1$ returns for state $s$ and their average is $V_{n-1}$. When the next return $G_n$ is included, we can update the average without saving the earlier returns. Split $(n-1)V_{n-1}$ into $nV_{n-1}-V_{n-1}$ to get the **incremental mean update**. Here $n=N(s)$ counts the returns included so far. First-visit prediction skips repeat visits in an episode.
       $$
@@ -183,7 +183,9 @@ knowledge_points:
       <marker id="mc2-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#f59e0b"/></marker>
       </defs>
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
-      <line x1="60" y1="88" x2="580" y2="88" stroke="#737373" stroke-width="2"/>
+      <line x1="50" y1="88" x2="590" y2="88" stroke="#737373" stroke-width="2"/>
+      <text x="50" y="116" text-anchor="middle" fill="#737373">3.5</text>
+      <text x="590" y="116" text-anchor="middle" fill="#737373">6.5</text>
       <line x1="140" y1="80" x2="140" y2="96" stroke="#171717" stroke-width="2"/>
       <text x="140" y="116" text-anchor="middle">4.0</text>
       <text x="140" y="136" text-anchor="middle" font-size="13" fill="#737373">old V(B)</text>
@@ -282,10 +284,10 @@ knowledge_points:
 
       $$\delta_t = r_{t+1} + \gamma V(s_{t+1}) - V(s_t).$$
 
-      With this shorthand, the TD(0) rule reads $V(s_t) \leftarrow V(s_t) + \alpha \delta_t$. When $s_{t+1}$ is a terminal state, $V(s_{t+1}) = 0$, so the TD target is simply $r_{t+1}$. The update diagram below compares how far ahead Monte Carlo and TD(0) look before updating $V(s_t)$.
+      With this shorthand, the TD(0) rule reads $V(s_t) \leftarrow V(s_t) + \alpha \delta_t$. When the next state is terminal its value is zero, so the TD target is just the reward. If collection stops while the task could continue, keep the next-state estimate.
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" aria-label="Side-by-side update diagrams for Monte Carlo and TD(0). On the left, Monte Carlo starts at state s_t and follows a chain of transitions all the way down to the terminal state T to form the full return G_t. On the right, TD(0) starts at state s_t, takes one orange transition with reward r_{t+1} to the next state s_{t+1}, and stops there using the current estimate V(s_{t+1})">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" aria-label="Side-by-side update diagrams for Monte Carlo and TD(0). On the left, Monte Carlo starts at state sₜ and follows a chain of transitions all the way down to the terminal state T to form the full return Gₜ. On the right, TD(0) starts at state sₜ, takes one orange transition with reward rₜ₊₁ to the next state sₜ₊₁, and forms a target using the current estimate V(sₜ₊₁)">
       <defs>
       <marker id="td-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3b82f6"/></marker>
       <marker id="td-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#f59e0b"/></marker>
@@ -293,25 +295,25 @@ knowledge_points:
       <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#171717">
       <text x="155" y="28" text-anchor="middle" font-size="15" fill="#3b82f6">Monte Carlo (waits for episode end)</text>
       <circle cx="155" cy="58" r="16" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
-      <text x="155" y="63" text-anchor="middle">s_t</text>
+      <text x="155" y="63" text-anchor="middle">sₜ</text>
       <line x1="155" y1="74" x2="155" y2="100" stroke="#3b82f6" stroke-width="2" marker-end="url(#td-blue)"/>
       <circle cx="155" cy="116" r="14" fill="#ffffff" stroke="#737373" stroke-width="1.5"/>
       <line x1="155" y1="130" x2="155" y2="154" stroke="#3b82f6" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#td-blue)"/>
       <rect x="139" y="160" width="32" height="28" rx="4" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
       <text x="155" y="179" text-anchor="middle" fill="#10b981">T</text>
-      <text x="155" y="212" text-anchor="middle" font-size="13" fill="#737373">target: full return G_t</text>
+      <text x="155" y="212" text-anchor="middle" font-size="13" fill="#737373">target: full return Gₜ</text>
 
       <line x1="320" y1="20" x2="320" y2="215" stroke="#d4d4d4" stroke-width="1.5"/>
 
       <text x="480" y="28" text-anchor="middle" font-size="15" fill="#f59e0b">TD(0) (updates after one step)</text>
       <circle cx="480" cy="58" r="16" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
-      <text x="480" y="63" text-anchor="middle">s_t</text>
+      <text x="480" y="63" text-anchor="middle">sₜ</text>
       <line x1="480" y1="74" x2="480" y2="112" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#td-amber)"/>
-      <text x="515" y="98" font-size="13" fill="#f59e0b">r_{t+1}</text>
+      <text x="515" y="98" font-size="13" fill="#f59e0b">rₜ₊₁</text>
       <circle cx="480" cy="134" r="18" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
-      <text x="480" y="139" text-anchor="middle">s_{t+1}</text>
-      <text x="480" y="176" text-anchor="middle" font-size="13" fill="#171717">use current V(s_{t+1})</text>
-      <text x="480" y="212" text-anchor="middle" font-size="13" fill="#737373">target: r_{t+1} + γ V(s_{t+1})</text>
+      <text x="480" y="139" text-anchor="middle">sₜ₊₁</text>
+      <text x="480" y="176" text-anchor="middle" font-size="13" fill="#171717">use current V(sₜ₊₁)</text>
+      <text x="480" y="212" text-anchor="middle" font-size="13" fill="#737373">target: rₜ₊₁ + γ V(sₜ₊₁)</text>
       </g>
       </svg>
       ```
@@ -380,8 +382,8 @@ knowledge_points:
     key_prereqs: [value-functions, probability-basics]
     title: "Compare Monte Carlo and TD(0)"
     tldr: |
-      - TD(0) updates online on every step and works on continuing tasks; Monte Carlo needs episodes that end.
-      - Monte Carlo uses actual returns, which can vary a lot. TD(0) predicts the later rewards, which can cut noise and introduce bias.
+      - TD(0) updates as each step happens, even in tasks that continue indefinitely.
+      - Monte Carlo waits for an episode to end so it can use the full return. TD(0) estimates the return after the first reward, which can cut noise and introduce bias.
       - On a fixed batch, TD(0) links states using the Markov structure, while Monte Carlo averages each state alone.
     explain: |
       ### Online learning, bias, and noise
@@ -407,7 +409,7 @@ knowledge_points:
       Both methods agree on $V(B) = 6/8 = 0.75$, because $6$ of the $8$ visits to $B$ ended with $+1$ and $2$ ended with $0$. What about $V(A)$?
 
       ```svg
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 190" aria-label="Diagram of an eight-episode batch with states A, B, and terminal state T. One episode goes from A to B with reward 0 and then to T with reward 0. Seven more start at B, six paying plus 1 and one paying 0. Batch Monte Carlo sets V(A) equals 0 from the single observed return from A, while batch TD(0) sets V(A) equals 0.75 because A always transitions to B and V(B) equals 0.75">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 190" aria-label="Diagram of an eight-episode batch with states A, B, and terminal state T. One episode goes from A to B with reward 0 and then to T with reward 0. Seven more start at B, six paying plus 1 and one paying 0. Batch Monte Carlo sets V(A) equals 0 from the single observed return from A, while batch TD(0) sets V(A) equals 0.75 because the only observed move from A goes to B and V(B) equals 0.75">
       <defs>
       <marker id="cmp-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#f59e0b"/></marker>
       <marker id="cmp-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#10b981"/></marker>
